@@ -801,3 +801,9 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: builds/kaido-bakuso-debug.apk (fora do Git); docs/STATUS.md; .claude/coordenacao/LOG.md.
 - Validação: export "[ DONE ]", sem ERROR/SCRIPT ERROR/WARNING no log; apksigner verify OK (Android Debug); dentro do APK: 8 saias skirt_t265 (.import + .scn), 5 fb_wrap_* (front_t264), 18 arquivos paint_wall praia (murais/traseiras/teto, ETC2), side_ladder/bumper_wrap/skirt_fit .gdc, catálogo com skirt/fb_wrap/praia, pt-BR com "Modo de teste" (dev_unlock em settings/game_state/options_panel no HEAD). Protocol.VERSION = 23 na fonte. Não instalado no celular.
 - Decisão pendente: nenhuma. A cópia limpa D:\DEV\tmp_claude\t270 (~840 MB) ficou no disco; apagar só com OK do Marco.
+
+## 2026-10-29 12:40 · T-265 · especialista (sessão retomada) · CONCLUÍDA (sem trabalho novo)
+- Feito: ao retomar, encontrei a T-265 já commitada por outra sessão do especialista (417537f, f87b0b9, b4219e5, 3d33887), com o mesmo código que eu tinha no disco + a correção do friso do recorte (`clip_z`) e o tamanho do catálogo lido dos encaixes. Conferi e não refiz nada; apaguei só a minha sonda duplicada (`tools_dev/probe_t265.gd`, não commitada; a commitada é `probe_t265_out.gd`).
+- Arquivos: nenhum novo (só este LOG).
+- Validação: `build_sockets` 3 caminhões rodado 2x = JSON idênticos (determinístico); `-- --only=t265` 7/7, `-- --only=t233` 6/6, `-- --only=accessories` sem falha; REPORT_ENCAIXE commitado diz 6530/6530; `capture_t265.sh tudo` refeito = as 8 folhas e as 16 prévias saíram byte a byte iguais às commitadas; slot.ladder = "Escada (ao lado da porta ou na quina da carga)" no HEAD.
+- Decisão pendente: a mesma da entrada anterior (tanque corta a saia; cobrir ou não é escolha do Marco).
