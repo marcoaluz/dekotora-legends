@@ -795,3 +795,9 @@ Formato em `docs/AGENTES.md`.
 - Feito: notas de T-264 (para-choques grandes), T-266 (murais praia) e T-268 (modo de teste) acrescentadas nas skills godot-dekotora e blender-pixelart e na tabela "Como validar tudo" do STATUS (commit 894de58).
 - Arquivos: .claude/skills/godot-dekotora/SKILL.md, .claude/skills/blender-pixelart/SKILL.md, docs/STATUS.md, .claude/coordenacao/LOG.md
 - Observação: T-268 (Settings.dev_unlock, game_state.gd, options_panel.gd, pt-BR.json) está modificada no disco mas SEM commit; a nota já a descreve. Trailer do commit: Haiku 5.5 (o pedido dizia Sonnet 5.5). LOG.md não foi commitado.
+
+## 2026-10-29 11:31 · T-270 · especialista · CONCLUÍDA
+- Feito: APK de teste protocolo 23 exportado do commit cfc13fe em cópia limpa (`git archive` em D:\DEV\tmp_claude\t270 + cache game/.godot; LFS conferido, 0 ponteiros), Min/Target SDK vazios só na cópia. 185.331.630 bytes (+12.051.262 sobre 173.280.368 da T-250); SHA-256 2106a40cca6d01db490ece837dbc229ee3090f5c6f9fbc5046d2f225c8d4b0f6; chave de debug. APK antigo preservado como builds/kaido-bakuso-debug_t250.apk.
+- Arquivos: builds/kaido-bakuso-debug.apk (fora do Git); docs/STATUS.md; .claude/coordenacao/LOG.md.
+- Validação: export "[ DONE ]", sem ERROR/SCRIPT ERROR/WARNING no log; apksigner verify OK (Android Debug); dentro do APK: 8 saias skirt_t265 (.import + .scn), 5 fb_wrap_* (front_t264), 18 arquivos paint_wall praia (murais/traseiras/teto, ETC2), side_ladder/bumper_wrap/skirt_fit .gdc, catálogo com skirt/fb_wrap/praia, pt-BR com "Modo de teste" (dev_unlock em settings/game_state/options_panel no HEAD). Protocol.VERSION = 23 na fonte. Não instalado no celular.
+- Decisão pendente: nenhuma. A cópia limpa D:\DEV\tmp_claude\t270 (~840 MB) ficou no disco; apagar só com OK do Marco.
