@@ -658,3 +658,47 @@ def lot5(sk: dict, zones: dict, m: dict, l5: dict) -> None:
         sk["interior"] = {"fit": "face", "rect": it}
         if "windshield" in zones and "interior" not in zones["windshield"]["exempt"]:
             zones["windshield"]["exempt"].append("interior")
+
+
+# ----------------------------------------------------------------------------- frente da T-272 etapa 4a
+def t272(sk: dict, zones: dict, m: dict, data: dict) -> None:
+    """T-272 etapa 4a (frente): grade das cabines HAYATE no painel da grade de fábrica (larga, acima dos faróis), frisos
+    frontais (linhas medidas na chapa), extensão do para-choque e faróis auxiliares (grade da frente do para-choque de
+    fábrica; com um para-choque da oficina o jogo mede a peça montada). Os 3 encaixes novos não têm caixa: o jogo monta
+    a peça pela medida e o teste confere contato, luzes e zonas (game/tests/test_front_t272.gd)."""
+    from . import t234_measure as T, t272_measure as F
+    trees = F._trees()
+    c = m["cab"]
+    fz = c["front_z"]
+    pan = F.grille_panel(trees, data, m)
+    g = sk.get("grille")
+    if pan and g:
+        (x0, y0), (x1, y1) = pan
+        b = [[x0, y0, round(fz - 0.11, 3)], [x1, y1, round(fz + 0.12, 3)]]
+        g2 = {"box": b, "anchor": [0.0, round((y0 + y1) / 2, 3), round(fz, 3)], "width": round(x1 - x0, 3), "fit": "grille"}
+        seat = T.grille_seat(T.TM._bvh(), g2, fz)
+        if seat:
+            hh = (y1 - y0) / 2
+            front = seat["face_z"] - abs(seat["lean"]) * hh
+            b[0][2] = round(min(b[0][2], front - GRILLE_DEPTH), 3)
+            b[1][2] = round(max(b[1][2], seat["back_z"] + 0.01), 3)
+            g2.update(seat)
+            g2["anchor"] = [0.0, round((y0 + y1) / 2, 3), seat["face_z"]]
+        g2["height"] = round(y1 - y0, 3)
+        g2["family"] = "panel"                      # grade de fábrica larga (HAYATE): a peça cobre o painel inteiro
+        # a zona da lanterna da quina destas cabines engloba a fileira de luzinhas da sobrancelha (o jogo tira, StockClean)
+        # e cobriria o painel inteiro: o painel já fica fora das luzes de verdade (raios em grille_panel)
+        for zk in ("front_lamp_l", "front_lamp_r"):
+            if zk in zones and "grille" not in zones[zk]["exempt"] and overlap(b, zones[zk]["box"]):
+                zones[zk]["exempt"].append("grille")
+        if "band" in g:
+            g2["band"] = g["band"]                  # (a faixa do adesivo da lataria não muda)
+        sk["grille"] = g2
+    fs = m.get("front") or {}
+    ns = fs.get("nose")
+    if ns:
+        sk["front_lip"] = {"anchor": [0.0, 0.0, 0.0], "fit": "lip", "face": F.bumper_face(trees, m, ns)}
+        sk["aux_lights"] = {"anchor": [0.0, 0.0, 0.0], "fit": "aux"}
+        lines = F.trim_lines(trees, m, zones, ns["top_y"] + 0.02, [])
+        if lines:
+            sk["front_trim"] = {"anchor": [0.0, 0.0, 0.0], "fit": "trim", "lines": lines}

@@ -133,6 +133,7 @@ def build_one(path: str) -> dict:
     R.clear_mirror(sk, zones)                                   # T-233: haste por fora da viseira/lanterna da quina
     R.lot5(sk, zones, m, T234.measure(m))                       # T-234: grade, buzina e interior (raios)
     R.clear_mirror(sk, zones)                                   # T-263: de novo (a buzina entrou depois)
+    R.t272(sk, zones, m, data)                                  # T-272 e4a: grade HAYATE, frisos, extensão, faróis aux.
     probs = R.check(sk, zones)
     probs += [f"{k}: {v['problem']}" for k, v in sk.items() if "problem" in v]
     out = {
@@ -183,6 +184,9 @@ def build_one(path: str) -> dict:
     print(f"[sockets] {stem:34s} T-234 grade {g.get('width', 0):.2f} x {g.get('height', 0):.2f} frente z {g.get('face_z', 0):.3f}"
           f" | buzina {('y %.2f z %.2f' % (hn['anchor'][1], hn['anchor'][2])) if hn.get('anchor') else 'nao cabe'}"
           f" | interior {('%.2f x %.2f' % (it['w'], it['h'])) if it else 'sem vidro'}")
+    ft = sk.get("front_trim", {}).get("lines", [])
+    print(f"[sockets] {stem:34s} T-272e4a frisos {[(l['y'], l['len']) for l in ft]} | grade {g.get('family', '-')}"
+          f" {g.get('box')} | frente do para-choque {sk.get('front_lip', {}).get('face', {}).get('y')}")
     for p in probs:
         print("   PROBLEMA:", p)
     return out
