@@ -530,15 +530,13 @@ func _spawn_field() -> void:
 			var paint: Color = FIELD_COLORS[i]
 			var diff: int = clampi(base_diff + (i - 2), 0, 2)
 			if i == 1 and rival != null:
-				for pid in rival.part_ids:
-					var d: PartDef = gs.part(String(pid))
-					if d != null:
-						defs.append(d)
+				for pid in PartRules.fitting_ids(Array(rival.part_ids), node.body_kind, node.cab_kind):   # T-272 e3: so o que cabe
+					defs.append(gs.part(pid))
 				paint = rival.paint
 				diff = rival.difficulty
 			else:
 				# T-231: para-choque traseiro/foguete da oficina; T-272: + peca de fabrica do modelo (gueixa do baú rosa)
-				for pid in TruckConfig.with_factory_parts(TruckConfig.bot_part_ids(i * 7 + base_diff), node.body_kind):
+				for pid in TruckConfig.with_factory_parts(TruckConfig.bot_part_ids(i * 7 + base_diff, node.body_kind, node.cab_kind), node.body_kind):
 					defs.append(gs.part(pid))
 			var parts: Array[Dictionary] = []
 			for d in defs:

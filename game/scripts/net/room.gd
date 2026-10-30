@@ -199,9 +199,12 @@ func _build_race(seed_: int) -> void:
 		var idx2: int = sim.add_truck(g2.x, g2.y)
 		var t: TruckSim = sim.trucks[idx2]
 		t.is_bot = true
-		var desc: Dictionary = TruckConfig.bot_descriptor(seed_ + 13 * b)     # T-231: pecas da oficina sorteadas
-		desc["body"] = BodyDef.BOT_POOL[absi(seed_ + 7 * b) % BodyDef.BOT_POOL.size()]   # T-218: sorteio pela semente
-		desc["cab"] = BodyDef.default_cab(String(desc["body"]), String(desc.get("cab", CabCatalog.DEFAULT)))   # T-240
+		var body: String = BodyDef.BOT_POOL[absi(seed_ + 7 * b) % BodyDef.BOT_POOL.size()]   # T-218: sorteio pela semente
+		var cab: String = BodyDef.default_cab(body, CabCatalog.DEFAULT)                     # T-240
+		# T-231: pecas da oficina sorteadas; T-272 etapa 3: mais pecas (P7) e so as que cabem neste caminhao
+		var desc: Dictionary = TruckConfig.bot_descriptor(seed_ + 13 * b, body, cab)
+		desc["body"] = body
+		desc["cab"] = cab
 		var bot_ids: Array[String] = []                 # T-272: + peca de fabrica do modelo (gueixa do baú rosa), peso 0
 		for p in desc["parts"]:
 			bot_ids.append(String(p["id"]))

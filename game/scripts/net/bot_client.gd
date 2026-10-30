@@ -132,6 +132,14 @@ func _on_welcome(profile: Dictionary) -> void:
 		gs.save_preset("cab", "Rede: teste")
 		gs.select_cab("jac")
 		gs.load_preset("cab", "Rede: teste")
+		# T-272 etapa 3: grade x frisos (instalar os frisos tira a grade, no servidor tambem) e compra de peca que nao cabe
+		# mandada direto ao servidor (como um cliente adulterado): o servidor recusa sozinho e diz o motivo
+		for id in ["grille_bars_led", "front_trim_set"]:
+			if gs.owns(id) or gs.buy(gs.part(id)):
+				gs.install(id)
+		gs.select_body("graneleira")
+		gs.action_performed.emit("buy_part", "rocket_round")
+		gs.select_body("base")
 	var loadout: Dictionary = gs.truck_descriptor()
 	if host_mode:
 		var rules: Dictionary = Protocol.default_rules()
@@ -177,6 +185,10 @@ func _on_setup(setup: Dictionary, my_truck: int) -> void:
 		var lo: Dictionary = entry["loadout"]
 		print("[botclient %s] SOM: caminhao %d bot=%s buzina=%s escape=%s motor=%s" % [_name, int(entry["idx"]), str(bool(entry["bot"])),
 			String(lo.get("horn", "?")), String(lo.get("exhaust", "?")), String(EngineSounds.from_descriptor(lo)["set"])])
+		if bool(entry["bot"]):                      # T-272 etapa 3 (P7): bots com viseira/deque/contorno que cabem
+			var bp: String = JSON.stringify(lo.get("parts", []))
+			print("[botclient %s] BOT_PECAS: caminhao %d modelo=%s viseira=%s pecas=%d" % [_name, int(entry["idx"]),
+				String(lo.get("body", "?")), str(bp.contains("visor_")), (lo.get("parts", []) as Array).size()])
 		if not bool(entry["bot"]):                  # T-273: cabine e cor da cabine que o servidor guardou
 			print("[botclient %s] CABINE: caminhao %d cab=%s cor_cabine=%s viseira=%s" % [_name, int(entry["idx"]), String(lo.get("cab", "?")),
 				String(lo.get("cab_paint", "?")), str(JSON.stringify(lo.get("parts", [])).contains("visor_basic"))])
@@ -208,6 +220,8 @@ func _on_end(result: Dictionary) -> void:
 	var gs: Node = get_node("/root/GameState")      # T-273: o perfil que voltou do servidor guardou o modelo salvo
 	print("[botclient %s] T273_PERFIL: cab=%s cor_cabine=%s modelos_cabine=%d guardadas=%s" % [_name, String(gs.profile.get("cab", "")),
 		gs.paint_of("cab"), gs.presets("cab").size(), JSON.stringify((gs.profile.get("builds", {}) as Dictionary).get("cab", {}).keys())])
+	print("[botclient %s] T272E3_PERFIL: grade=%s friso=%s grade_comprada=%s foguete=%s" % [_name, gs.installed_id("grille"),
+		gs.installed_id("front_trim"), str(gs.owns("grille_bars_led")), str(gs.owns("rocket_round"))])
 	print("[botclient %s] BOTCLIENT_DONE" % _name)
 	get_tree().create_timer(0.5).timeout.connect(func() -> void: get_tree().quit(0))
 

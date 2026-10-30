@@ -79,10 +79,25 @@ const BOT_MIRROR: Array[String] = ["mirror_stay_l", "mirror_stay_frame", "mirror
 ## T-234: calota nova em 1 de 3 e grade nova em 1 de 4 (o resto do lote 5 fica so para o jogador).
 const BOT_HUB: Array[String] = ["hub_led_ring", "hub_star_gold", "hub_neon_spinner"]
 const BOT_GRILLE: Array[String] = ["grille_bars_led", "grille_honey_sun", "grille_slats_neon"]
+## T-272 etapa 3 (P7 do Marco): o caminhao de fabrica ficou limpo (sem luzinhas, andons, neon), entao os bots ganham mais
+## pecas da loja com luz: viseira sempre, deque em 2 de 3 e o contorno de LED do bau (teto + 2 lados) em 1 de 2. Pecas
+## leves (35 a 55 kg cada; contornos 12 kg): so as que ja existem na loja, sem mudar preco nem formula.
+const BOT_VISOR: Array[String] = ["visor_dash_long", "visor_twin_line", "visor_lamp_row", "visor_morse", "visor_split_bars",
+		"visor_v_band"]
+const BOT_DECK: Array[String] = ["deck_cap_trio", "deck_pods_round", "deck_pods_square", "deck_pods_long", "deck_led_panel"]
+const BOT_BOXLIGHT: Array[String] = ["boxlight_dash_top", "boxlight_dash_r", "boxlight_dash_l"]
 
 
-## Pecas de um bot pela semente (mesma semente = mesmas pecas no servidor e em todos os clientes).
-static func bot_part_ids(seed_: int) -> Array[String]:
+## Pecas de um bot pela semente (mesma semente = mesmas pecas no servidor e em todos os clientes). Com `body` (e `cab`),
+## so as que cabem nesse caminhao (T-272 etapa 3: peca que nao cabe nao aparece nem pesa; ex.: contorno na cacamba).
+static func bot_part_ids(seed_: int, body: String = "", cab: String = "") -> Array[String]:
+	var all: Array[String] = _bot_pick(seed_)
+	if body == "":
+		return all
+	return PartRules.fitting_ids(all, body, cab)
+
+
+static func _bot_pick(seed_: int) -> Array[String]:
 	var k: int = absi(seed_)
 	var out: Array[String] = ["fb_basic" if k % 5 == 4 else BOT_FRONT[(k / 5) % BOT_FRONT.size()], BOT_REAR[k % BOT_REAR.size()]]
 	if (k / 3) % 2 == 0:
@@ -101,6 +116,11 @@ static func bot_part_ids(seed_: int) -> Array[String]:
 		out.append(BOT_HUB[(k / 21) % BOT_HUB.size()])
 	if (k / 5) % 4 == 2:
 		out.append(BOT_GRILLE[(k / 20) % BOT_GRILLE.size()])
+	out.append(BOT_VISOR[(k / 11) % BOT_VISOR.size()])      # T-272 etapa 3 (P7)
+	if (k / 13) % 3 != 0:
+		out.append(BOT_DECK[(k / 39) % BOT_DECK.size()])
+	if (k / 17) % 2 == 0:
+		out.append_array(BOT_BOXLIGHT)
 	return out
 
 
@@ -123,11 +143,11 @@ static func with_factory_parts(ids: Array[String], body: String) -> Array[String
 	return out
 
 
-## Descritor de bot com as pecas sorteadas pela semente (T-231).
-static func bot_descriptor(seed_: int) -> Dictionary:
+## Descritor de bot com as pecas sorteadas pela semente (T-231); com `body`/`cab`, so as que cabem (T-272 etapa 3).
+static func bot_descriptor(seed_: int, body: String = "", cab: String = "") -> Dictionary:
 	var d: Dictionary = basic_descriptor()
 	var parts: Array = []
-	for id in bot_part_ids(seed_):
+	for id in bot_part_ids(seed_, body, cab):
 		parts.append({"id": id})
 	d["parts"] = parts
 	return d
