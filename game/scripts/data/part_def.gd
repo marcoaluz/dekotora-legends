@@ -21,6 +21,10 @@ extends Resource
 ## T-272 (P5 do Marco): peca de fabrica de um modelo (id de BodyDef, ex.: "pinkbox"): vem de graca e instalada ao comprar
 ## o modelo (BodyDef.factory_parts), so cabe/aparece nele e so pode ser pega de novo (de graca) por quem tem o modelo.
 @export var factory_of: String = ""
+## T-272 etapa 3: cabines (CabCatalog, "canter" no Canter) e modelos (BodyDef) onde a peca cabe; vazio = todos. A regra
+## completa (com os encaixes medidos) fica em PartRules. As etapas seguintes (grades por familia de cabine etc.) usam isto.
+@export var fit_cabs: PackedStringArray = []
+@export var fit_bodies: PackedStringArray = []
 
 
 ## Dicionario usado pela simulacao (DamageModel.make_part): da mais externa para a interna = ordem da lista.

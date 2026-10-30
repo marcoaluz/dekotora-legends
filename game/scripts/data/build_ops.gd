@@ -106,7 +106,7 @@ static func clean_decals(list: Variant) -> Variant:
 # ---------------------------------------------------------------- modelos salvos
 
 ## O que carregar o modelo salvo faria, sem mudar nada:
-## {"ok", "install": {encaixe: id}, "missing": [{"id", "why": gone|not_owned|unfit|locked}], "paint": hex (ou ""),
+## {"ok", "install": {encaixe: id}, "missing": [{"id", "why": gone|not_owned|unfit|locked|conflict}], "paint": hex (ou ""),
 ##  "decals": [...]}. So instala o que o jogador tem E cabe neste caminhao (P18); o resto vai para "missing".
 static func plan(gs: Node, kind: String, name: String) -> Dictionary:
 	var i: int = ProfileBuilds.find_preset(gs.profile, kind, name)
@@ -129,6 +129,12 @@ static func plan(gs: Node, kind: String, name: String) -> Dictionary:
 			missing.append({"id": id, "why": why})
 		else:
 			inst[String(slot)] = id
+	for keep in PartRules.KEEP_ON_CONFLICT:            # T-272 etapa 3 (P9): grade e frisos nunca juntos (fica a grade)
+		if inst.has(keep):
+			for s in PartRules.conflicts_of(keep):
+				if inst.has(s):
+					missing.append({"id": String(inst[s]), "why": "conflict"})
+					inst.erase(s)
 	if top != "":
 		var tw: String = _why(gs, top)
 		var low: String = String(inst.get(DeckStack.LOWER_SLOT, ""))

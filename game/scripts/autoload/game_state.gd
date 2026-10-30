@@ -125,9 +125,13 @@ func migrate_profile() -> bool:
 	return changed
 
 
-## T-215: tira do perfil as pecas que sairam do jogo (RetiredParts) e devolve o preco CHEIO de cada uma em ienes (a
-## peca sai da garagem e do encaixe; o encaixe fica vazio). Soma o total em "retired_notice" para a garagem avisar uma
-## vez. Idempotente: rodar de novo nao paga de novo (a peca ja saiu de "owned"). Devolve true se mudou algo.
+## T-215 (+ T-272 etapa 3): tira do perfil as pecas que sairam do jogo (RetiredParts) e devolve o preco CHEIO de cada
+## uma em ienes (a peca sai da garagem, do encaixe e das montagens guardadas de cada cabine/carga; o encaixe fica vazio;
+## os modelos salvos continuam com ela e a listam como "saiu do jogo"). Soma o total em "retired_notice" para a garagem
+## avisar uma vez. Com o modo de teste ligado (T-268) o dinheiro de verdade esta em "money_real": o reembolso vai para
+## la (senao sumiria ao desligar). Idempotente: rodar de novo nao paga de novo (a peca ja saiu de "owned").
+## Tambem separa grade e frisos frontais instalados juntos (P9: fica a grade, os frisos vao para a garagem).
+## Devolve true se mudou algo.
 func _retire_old_parts() -> bool:
 	var owned: Dictionary = profile.get("owned", {}) as Dictionary
 	var refund: int = 0
@@ -139,13 +143,26 @@ func _retire_old_parts() -> bool:
 			owned.erase(id)
 			(profile.get("part_style", {}) as Dictionary).erase(id)
 			changed = true
-	var inst: Dictionary = profile.get("installed", {}) as Dictionary
-	for slot in inst.keys():
-		if RetiredParts.has(String(inst[slot])) or String(slot) in RetiredParts.SLOTS:
-			inst.erase(slot)
+	var lists: Array = [profile.get("installed", {})]
+	var builds: Variant = profile.get("builds", null)
+	if builds is Dictionary:
+		for k in (builds as Dictionary).values():
+			if k is Dictionary:
+				for b in (k as Dictionary).values():
+					if b is Dictionary and (b as Dictionary).get("installed", null) is Dictionary:
+						lists.append((b as Dictionary)["installed"])
+	for inst in lists:
+		if not (inst is Dictionary):
+			continue
+		for slot in (inst as Dictionary).keys():
+			if RetiredParts.has(String(inst[slot])) or String(slot) in RetiredParts.SLOTS:
+				(inst as Dictionary).erase(slot)
+				changed = true
+		if PartRules.drop_conflicts(inst):
 			changed = true
 	if refund > 0:
-		profile["money"] = int(profile.get("money", 0)) + refund
+		var key: String = "money_real" if profile.has("money_real") else "money"
+		profile[key] = int(profile.get(key, 0)) + refund
 		profile["retired_notice"] = int(profile.get("retired_notice", 0)) + refund
 	return changed
 
@@ -322,6 +339,9 @@ func can_buy(d: PartDef) -> String:
 		return Tr.t("reason.owned")
 	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
 		return Tr.t("reason.factory_part", [Tr.t("body." + d.factory_of)])
+	var unfit: String = fit_reason(d)                # T-272 etapa 3: nao se compra peca que nao cabe no caminhao atual
+	if unfit != "":
+		return unfit
 	if fame() < d.fame_required:
 		return Tr.t("reason.needs_fame", [d.fame_required])
 	if money() < d.price:
@@ -393,10 +413,36 @@ func installed_id(slot: String) -> String:
 	return String((profile["installed"] as Dictionary).get(slot, ""))
 
 
+## Motivo para nao poder instalar a peca ("" = pode): fora de linha, nao comprada ou nao cabe neste caminhao.
+func can_install(id: String) -> String:
+	var d: PartDef = part(id)
+	if d == null:
+		return Tr.t("reason.unavailable")
+	if RetiredParts.has(id):
+		return Tr.t("reason.retired")
+	if not owns(id):
+		return Tr.t("reason.not_owned")
+	return fit_reason(d)
+
+
+## Motivo, em pt-BR, de o servidor recusar uma acao (para a mensagem de erro; "" = sem motivo conhecido).
+func refusal_reason(action: String, arg: String) -> String:
+	match action:
+		"buy_part":
+			var d: PartDef = part(arg)
+			return Tr.t("reason.unavailable") if d == null else can_buy(d)
+		"install":
+			return can_install(arg)
+	return ""
+
+
+## T-272 etapa 3 (P9): instalar a grade tira os frisos frontais e vice-versa (o outro continua comprado). Recusa peca que
+## nao cabe no caminhao atual (cliente e servidor: o servidor roda este mesmo codigo).
 func install(id: String) -> bool:
 	var d: PartDef = part(id)
-	if d == null or not owns(id) or RetiredParts.has(id):
+	if d == null or can_install(id) != "":
 		return false
+	PartRules.drop_conflicts(profile["installed"] as Dictionary, String(d.slot))
 	(profile["installed"] as Dictionary)[String(d.slot)] = id
 	if top_id() == id:                               # a peca de cima desceu para o 1o nivel
 		(profile["installed"] as Dictionary).erase(DeckStack.SLOT)
@@ -436,8 +482,9 @@ func apply_demo_profile() -> void:
 	new_profile()
 	profile["money"] = 900000
 	profile["fame"] = 500
-	for id in ["fb_gold_wing", "visor_gold_lights", "deck_led_box", "skirt_light_bar", "rb_chrome", "mural_lightning", "hub_chrome",
-			"grille_frame_chrome", "aux_round_lamps_pair", "front_crest_ornament", "roof_torii_ornament", "fender_extension", "side_ornament_wave", "rear_lamp_cluster", "mudflap_designed"]:
+	# T-272 etapa 3: sem as pecas que sairam do jogo (asa dourada, ornamentos, mural raios, lanternas, para-barro)
+	for id in ["fb_wrap_chrome", "visor_gold_lights", "deck_led_box", "skirt_light_bar", "rb_chrome", "mural_ryu_nami", "hub_chrome",
+			"grille_frame_chrome", "aux_round_lamps_pair", "rocket_led", "boxlight_dash_r", "boxlight_dash_l", "fender_extension", "rearpaint_hoo"]:
 		var d: PartDef = part(id)
 		if d != null and buy(d):
 			install(id)
@@ -609,10 +656,17 @@ func _acc_id(id: String) -> String:
 
 func installed_part_defs() -> Array[PartDef]:
 	var out: Array[PartDef] = []
-	for slot in profile["installed"]:
-		if String(slot) == DeckStack.SLOT or RetiredParts.has(String(profile["installed"][slot])):
+	var inst: Dictionary = profile["installed"]
+	for slot in inst:
+		if String(slot) == DeckStack.SLOT or RetiredParts.has(String(inst[slot])):
 			continue
-		var d: PartDef = part(String(profile["installed"][slot]))
+		var blocked: bool = false                     # T-272 etapa 3 (P9): grade e frisos nunca juntos (fica a grade)
+		for s in PartRules.conflicts_of(String(slot)):
+			if inst.has(s) and String(s) in PartRules.KEEP_ON_CONFLICT:
+				blocked = true
+		if blocked:
+			continue
+		var d: PartDef = part(String(inst[slot]))
 		if d != null and part_fits_truck(d):         # T-231: foguete/contorno so em bau fechado (guardado nos outros)
 			out.append(d)
 	if stack_ok():                                   # T-215: 2o nivel do deque, so se cabe neste caminhao
@@ -630,14 +684,18 @@ func top_id() -> String:
 
 
 ## A peca tem lugar neste caminhao? Pecas da oficina so montam se o encaixe existe (T-231: foguete e contorno so
-## em bau fechado; na graneleira/lona/tanque/cacamba ficam guardadas, sem aparecer nem contar). Classicas: sempre.
+## em bau fechado; na graneleira/lona/tanque/cacamba ficam guardadas, sem aparecer nem contar). Regra em PartRules
+## (T-272 etapa 3: tambem as listas de cabines/modelos da peca). Classicas sem lista: sempre.
 func part_fits_truck(d: PartDef) -> bool:
-	if d.factory_of != "" and d.factory_of != String(profile.get("body", "base")):   # T-272: so no modelo dela
-		return false
-	var e: Dictionary = AccessoryCatalog.get_instance().entry(d.accessory_id)
-	if not e.has("socket"):
-		return true
-	return (truck_sockets().get("sockets", {}) as Dictionary).has(String(e["socket"]))
+	return PartRules.fits(d, String(profile.get("body", "base")), String(profile.get("cab", "")))
+
+
+## Motivo, em pt-BR, de a peca nao caber no caminhao atual ("" = cabe).
+func fit_reason(d: PartDef) -> String:
+	var key: String = PartRules.reason_key(d, String(profile.get("body", "base")), String(profile.get("cab", "")))
+	if key == "reason.factory_only":
+		return Tr.t(key, [Tr.t("body." + d.factory_of)])
+	return Tr.t(key) if key != "" else ""
 
 
 ## Dados de encaixe do caminhao do perfil (carroceria + cabine).
@@ -783,6 +841,7 @@ func preview(changes: Dictionary) -> Dictionary:
 		if d != null:
 			if not owns(String(d.id)):
 				add_owned(d)
+			PartRules.drop_conflicts(profile["installed"] as Dictionary, String(d.slot))   # P9: grade tira os frisos
 			(profile["installed"] as Dictionary)[String(d.slot)] = String(d.id)
 	if changes.has("uninstall"):
 		(profile["installed"] as Dictionary).erase(String(changes["uninstall"]))

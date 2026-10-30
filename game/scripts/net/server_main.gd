@@ -209,9 +209,10 @@ func on_action(peer: int, action: String, arg: String) -> void:
 		return
 	var code: String = String(peer_player[peer]["code"])
 	var gs: Node = store.get_profile(code)
+	var why: String = gs.refusal_reason(action, arg)     # T-272 etapa 3: motivo antes (a acao pode mudar o perfil)
 	var ok: bool = gs.apply_action(action, arg)
 	if not ok:
-		net().rpc_id(peer, "s_error", "ação recusada: %s %s" % [action, arg])
+		net().rpc_id(peer, "s_error", "ação recusada: %s %s%s" % [action, arg, " (%s)" % why if why != "" else ""])
 	net().rpc_id(peer, "s_profile", JSON.stringify(gs.profile))
 
 

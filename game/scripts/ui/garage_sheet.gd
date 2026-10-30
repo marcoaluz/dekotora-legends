@@ -133,8 +133,11 @@ static func _compare(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 
 
 static func _notes(box: VBoxContainer, gs: Node, d: PartDef, slot: String) -> void:
-	if not gs.part_fits_truck(d):                          # T-231/T-232/T-234: so em bau fechado / sem lugar da buzina
-		reason(box, Tr.t("garage.no_horn_spot" if slot == "horn" else "garage.box_only"))
+	if not gs.part_fits_truck(d) and gs.owns(String(d.id)):   # T-231/T-232/T-234: so em bau fechado / sem lugar da buzina
+		var key: String = PartRules.reason_key(d, String(gs.profile.get("body", "base")), String(gs.profile.get("cab", "")))
+		reason(box, Tr.t("garage.no_horn_spot" if slot == "horn" else "garage.box_only" if key == "reason.unfit_box" else "garage.unfit_kept"))
+	if not PartRules.conflicts_of(slot).is_empty():        # T-272 etapa 3 (P9): grade x frisos frontais
+		box.add_child(GarageStyle.text(Tr.t("garage.exclusive_" + slot), 11, GarageStyle.DIM))
 	if slot == "mural":                                    # T-232: cada mural tem um desenho em cada lado
 		box.add_child(GarageStyle.text(Tr.t("garage.paint_both_sides"), 11, GarageStyle.DIM))
 
@@ -154,7 +157,7 @@ static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) ->
 		only.pressed.connect(func() -> void: scr.shop.buy_only(d))
 	elif st != GarageCards.State.INSTALLED:
 		var bi: Button = primary(box, Tr.t("garage.install"), "check")
-		bi.disabled = not gs.part_fits_truck(d)
+		bi.disabled = gs.can_install(id) != ""                # T-272 etapa 3: mesma regra do GameState/servidor
 		bi.pressed.connect(func() -> void:
 			AudioBus.play_ui("ui_select")
 			gs.install(id))

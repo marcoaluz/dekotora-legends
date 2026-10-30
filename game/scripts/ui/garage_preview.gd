@@ -47,8 +47,9 @@ func loadout(gs: Node) -> Array[PartDef]:
 	if d == null:
 		return defs
 	var out: Array[PartDef] = []
+	var gone: Array = PartRules.conflicts_of(String(d.slot))   # T-272 etapa 3 (P9): a grade tira os frisos e vice-versa
 	for x in defs:
-		if x.slot != d.slot:
+		if x.slot != d.slot and not String(x.slot) in gone:
 			out.append(x)
 	out.append(d)
 	return out
