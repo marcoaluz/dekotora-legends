@@ -1,0 +1,1133 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    test_accessories.gd :: test_catalog_loads_and_has_entries
+  ok    test_accessories.gd :: test_every_model_file_loads
+  ok    test_accessories.gd :: test_mount_points_exist_on_truck
+  ok    test_accessories.gd :: test_dimensions_and_budgets
+  ok    test_accessories.gd :: test_attach_and_mirror
+  ok    test_accessories.gd :: test_catalog_materials_are_defined
+  ok    test_accident_cars.gd :: test_police_car_budget_and_light_bar
+  ok    test_accident_cars.gd :: test_wreck_budget
+  ok    test_accident_cars.gd :: test_accident_scene_has_police_and_wreck
+  ok    test_accident_cars.gd :: test_jeep_in_regular_traffic
+  ok    test_audio.gd :: test_band_weights_sum_to_one_and_follow_rpm
+  ok    test_audio.gd :: test_pitch_rises_with_rpm
+  ok    test_audio.gd :: test_documented_audio_files_exist
+  ok    test_audio.gd :: test_audiobus_loads_streams_and_sets_loops
+  ok    test_box_premium.gd :: test_shared_box_maps_exist
+  ok    test_box_premium.gd :: test_premium_box_on_every_cab
+  ok    test_box_premium.gd :: test_mural_keeps_png_and_gets_baked_maps
+  ok    test_box_premium.gd :: test_other_bodies_keep_classic_box
+  ok    test_cab_chata.gd :: test_models_exist_and_load
+  ok    test_cab_chata.gd :: test_mount_points_present_and_on_the_cab
+  ok    test_cab_chata.gd :: test_materials_are_truck_materials_and_budget
+  ok    test_cab_chata.gd :: test_shared_textures_apply
+  ok    test_cab_chata.gd :: test_garage_lists_chata_and_profile_keeps_it
+  ok    test_cab_gap_t251.gd :: test_cargo_touches_the_cab_in_every_combo
+  ok    test_cab_gap_t251.gd :: test_stretch_keeps_wheels_and_sim_length
+  ok    test_cab_gap_t251.gd :: test_stacks_follow_the_cab
+  ok    test_cab_gap_t251.gd :: test_rocket_bigger_t252
+  ok    test_cab_gap_t251.gd :: test_leve_longo_front_andon_height_t252
+  ok    test_cab_gap_t251.gd :: test_americana_brow_lamps_on_the_cab_t252
+  ok    test_cab_swap_t240.gd :: test_one_mesh_per_material_like_a_single_glb
+  ok    test_cab_swap_t240.gd :: test_merged_mesh_is_cached_and_shared
+  ok    test_cab_swap_t240.gd :: test_cab_keeps_its_place_and_moves_with_box_length
+  ok    test_cab_swap_t240.gd :: test_all_kit_combos_have_measured_sockets_and_stack_table
+  ok    test_cab_swap_t240.gd :: test_buy_comes_with_factory_cab_then_swaps
+  ok    test_cab_swap_t240.gd :: test_rivals_and_bots_keep_factory_cab
+  ok    test_cab_swap_t240.gd :: test_garage_offers_every_cab_on_homage_and_old_boxes
+  ok    test_cab_swap_t240.gd :: test_protocol_20
+  ok    test_cabs_t129.gd :: test_catalog_ids_and_normalize
+  ok    test_cabs_t129.gd :: test_all_models_load_with_wheels_mounts_and_budget
+  ok    test_cabs_t129.gd :: test_jac_is_taller_than_curta_and_americana_has_long_nose
+  ok    test_cabs_t129.gd :: test_removed_code_cabs_are_gone
+  ok    test_cabs_t129.gd :: test_old_profile_migrates
+  ok    test_cabs_t129.gd :: test_server_profiles_and_descriptors_migrate
+  ok    test_campaign_flow.gd :: test_route_1_can_be_finished_and_pays
+  ok    test_campaign_flow.gd :: test_all_three_routes_are_driveable
+  ok    test_canter.gd :: test_models_load_with_wheels_and_mounts
+  ok    test_canter.gd :: test_canter_size_and_scaled_mounts
+  ok    test_canter.gd :: test_materials_budget_and_no_brand
+Canter: 0-100 20.3 s (padrao 23.7 s); troca de faixa 0.77 s (padrao 1.13 s); curva 1,0 segura a 101 km/h (padrao 90)
+  ok    test_canter.gd :: test_canter_balance_light_agile_small
+  ok    test_canter.gd :: test_canter_short_hitbox_and_pushed_by_heavy
+  ok    test_canter.gd :: test_contracts_fit_canter_box
+  ok    test_canter.gd :: test_garage_and_profile
+  ok    test_cargo_loss.gd :: test_loss_is_zero_to_forty_percent
+  ok    test_cargo_loss.gd :: test_touching_another_truck_costs_a_little
+  ok    test_cargo_loss.gd :: test_hard_hit_costs_more_than_touch_and_is_capped
+  ok    test_cargo_loss.gd :: test_fragile_cargo_loses_more_for_the_same_hit
+  ok    test_cargo_loss.gd :: test_part_damage_still_applies_on_top
+  ok    test_cargo_loss.gd :: test_heavy_cargo_accelerates_slower
+  ok    test_cargo_loss.gd :: test_cargo_types_have_traits_and_contracts_carry_them
+  ok    test_cargo_loss.gd :: test_result_shows_the_loss_in_yen
+  ok    test_client_sync.gd :: test_snapshots_reach_mirror_and_others_interpolate
+RTT 150 ms: erro de predicao 0.003 m; posicao desenhada vs servidor: com predicao 1.88 m, sem 3.77 m
+  ok    test_client_sync.gd :: test_prediction_matches_server_and_beats_no_prediction
+  ok    test_client_sync.gd :: test_prediction_survives_packet_loss
+  ok    test_client_sync.gd :: test_damage_update_applies_to_mirror
+  ok    test_collision_damage.gd :: test_impact_damage_formula
+  ok    test_collision_damage.gd :: test_front_parts_absorb_first_then_leftover_to_systems
+  ok    test_collision_damage.gd :: test_part_breaks_and_leftover_splits_engine_and_cargo
+  ok    test_collision_damage.gd :: test_rear_hit_leftover_all_to_cargo
+  ok    test_collision_damage.gd :: test_engine_damage_cuts_power_and_steering_pulls
+  ok    test_collision_damage.gd :: test_rear_end_collision_damages_both_and_transfers_momentum
+  ok    test_collision_damage.gd :: test_side_collision_pushes_lighter_truck_more
+  ok    test_collision_damage.gd :: test_no_event_without_overlap
+  ok    test_collision_damage.gd :: test_part_state_for_presentation
+  ok    test_contracts.gd :: test_generate_is_deterministic_and_fits_capacity
+  ok    test_contracts.gd :: test_locked_routes_have_no_contracts
+  ok    test_contracts.gd :: test_reward_grows_with_weight_and_cargo
+  ok    test_contracts.gd :: test_capacity_blocks_heavy_contract
+  ok    test_contracts.gd :: test_contract_cargo_changes_mass_and_fragility
+  ok    test_contracts.gd :: test_completing_contract_records_history_and_new_board
+  ok    test_data.gd :: test_all_parts_load_and_reference_existing_models
+  ok    test_data.gd :: test_balance_table_values
+  ok    test_data.gd :: test_engines_turbos_exhausts_upgrades
+  ok    test_data.gd :: test_routes_build_tracks_and_rivals_exist
+  ok    test_data.gd :: test_rival_parts_exist
+  ok    test_data.gd :: test_part_to_sim_part
+  ok    test_deadline.gd :: test_route_deadline_comes_from_length
+  ok    test_deadline.gd :: test_contracts_carry_the_deadline
+  ok    test_deadline.gd :: test_time_left_counts_down
+  ok    test_deadline.gd :: test_timeout_is_defeat_and_pays_nothing
+  ok    test_deadline.gd :: test_arriving_first_in_time_wins
+  ok    test_deadline.gd :: test_arriving_after_rival_is_defeat_even_in_time
+  ok    test_deadline.gd :: test_nobody_finishes_after_the_deadline
+  ok    test_decals.gd :: test_catalog_has_the_six_placeholder_decals
+  ok    test_decals.gd :: test_placer_creates_quads_in_the_right_places
+  ok    test_decals.gd :: test_decal_position_size_and_color_change_the_quad
+  ok    test_decals.gd :: test_decals_add_destaque_and_survive_preview
+  ok    test_decals.gd :: test_new_hubcaps_are_in_the_deco_tab
+  ok    test_deck_stack.gd :: test_shape_rules
+  empilhamento: 4251 de 5376 duplas x caminhoes cabem
+  ok    test_deck_stack.gd :: test_stack_table_matches_geometry_on_every_truck
+  ok    test_deck_stack.gd :: test_profile_stack_flow_and_descriptor
+  ok    test_deck_stack.gd :: test_truck_node_mounts_top_on_lower
+  ok    test_deck_stack.gd :: test_garage_lists_only_fitting_tops
+  ok    test_deck_stack.gd :: test_retired_roof_parts_refund_once
+  ok    test_deck_stack.gd :: test_light_colors_separate_from_part_color
+  ok    test_destaque.gd :: test_paint_and_decal_points
+  ok    test_destaque.gd :: test_destaque_sums_parts_paint_and_decals
+  ok    test_destaque.gd :: test_destaque_reaches_the_race_and_the_result
+  ok    test_duel_intro.gd :: test_timeline_full_is_8_9_s_plus_countdown_and_short_is_3_s
+  ok    test_duel_intro.gd :: test_single_short_flash_and_reduced_mode
+  ok    test_duel_intro.gd :: test_overlay_curves
+  ok    test_duel_intro.gd :: test_truck_moves_enter_stop_side_by_side_and_launch
+  ok    test_duel_intro.gd :: test_launch_lens_between_the_trucks
+  ok    test_duel_intro.gd :: test_bolt_is_seeded_and_grows_from_the_sky
+  ok    test_duel_intro.gd :: test_reduce_flash_option_saved_and_assets
+  ok    test_duel_intro.gd :: test_offline_full_first_short_on_rematch_and_quick_race
+  ok    test_duel_intro.gd :: test_online_two_players_full_three_four_short
+  ok    test_duel_intro.gd :: test_online_clock_is_the_same_for_every_client
+  ok    test_duel_intro.gd :: test_start_grid_side_by_side_no_negative_z
+  ok    test_duel_intro.gd :: test_room_two_players_waits_the_whole_intro_then_races
+  ok    test_duel_intro.gd :: test_room_load_wait_has_a_limit_and_ignores_disconnected
+  ok    test_duel_intro.gd :: test_client_clock_waits_for_the_server_start
+ABERTURA: preparada em 9 quadros, 2 ms (o relogio comeca agora)
+LOAD_T208 abertura_comeca              +111193 ms  (total 111193 ms)
+  ok    test_duel_intro.gd :: test_preparation_holds_the_clock_until_smooth
+  ok    test_duel_intro.gd :: test_room_convoy_three_players_short_and_lighter_traffic_then_rematch
+  ok    test_duel_intro.gd :: test_cards_use_real_data
+0-100 km/h: padrao 23.1 s, preparado+turbo 17.1 s, V8+turbo duplo 15.8 s
+  ok    test_engine.gd :: test_zero_to_100_is_sane_and_ordered
+  ok    test_engine.gd :: test_automatic_gears_reach_sixth
+  ok    test_engine.gd :: test_turbo_has_lag_and_blowoff
+  ok    test_engine.gd :: test_engine_brake_and_jake
+  ok    test_engine.gd :: test_power_loss_by_damage
+  ok    test_engine.gd :: test_torque_curve_peaks_midrange
+  ok    test_engine_sounds.gd :: test_exhaust_maps_to_profile
+  ok    test_engine_sounds.gd :: test_profile_layers_exist_and_loop
+  ok    test_engine_sounds.gd :: test_spec_uses_profile_and_turbo_of_profile
+  ok    test_engine_sounds.gd :: test_three_band_weights
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:113)
+       [2] test_engine_audio_builds_profile_layers (res://tests/test_engine_sounds.gd:68)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:113)
+       [2] test_engine_audio_builds_profile_layers (res://tests/test_engine_sounds.gd:68)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:113)
+       [2] test_engine_audio_builds_profile_layers (res://tests/test_engine_sounds.gd:68)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:117)
+       [2] test_engine_audio_builds_profile_layers (res://tests/test_engine_sounds.gd:68)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:119)
+       [2] test_engine_audio_builds_profile_layers (res://tests/test_engine_sounds.gd:68)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_engine_audio_builds_profile_layers (res://tests/test_engine_sounds.gd:68)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+  ok    test_engine_sounds.gd :: test_engine_audio_builds_profile_layers
+  ok    test_engine_sounds.gd :: test_horn_catalog_and_profile
+  ok    test_engine_sounds.gd :: test_server_keeps_chosen_horn_and_exhaust
+  ok    test_engine_sounds.gd :: test_rival_draw_is_deterministic_and_varied
+  ok    test_engine_sounds.gd :: test_turbo_pitch_sweep_is_short
+  ok    test_engine_sounds.gd :: test_sound_preview_curve
+  ok    test_export_listing_t229.gd :: test_parts_and_slots_found
+  ok    test_export_listing_t229.gd :: test_every_listing_handles_remap
+  ok    test_game_state.gd :: test_new_profile_defaults
+  ok    test_game_state.gd :: test_buy_install_and_rules
+  ok    test_game_state.gd :: test_loadout_and_mass_follow_installed_parts
+  ok    test_game_state.gd :: test_repair_cost_formula_and_repair
+  ok    test_game_state.gd :: test_system_repair_and_repair_all
+  ok    test_game_state.gd :: test_mural_repaint_cost
+  ok    test_game_state.gd :: test_race_result_persists_damage_and_pays
+  ok    test_game_state.gd :: test_save_and_load_roundtrip
+  ok    test_game_state.gd :: test_estimate_zero_to_100_depends_on_build
+  ok    test_graneleira.gd :: test_models_load_for_every_cab
+  ok    test_graneleira.gd :: test_mounts_moved_to_open_body
+  ok    test_graneleira.gd :: test_truck_node_builds_and_wheels_spin
+  ok    test_graneleira.gd :: test_body_def_in_simulation
+  ok    test_graneleira.gd :: test_cargo_rule_by_body_kind
+  ok    test_graneleira.gd :: test_block_reasons
+  ok    test_graneleira.gd :: test_board_always_has_a_possible_contract_per_body
+  ok    test_graneleira.gd :: test_switching_body_refreshes_board_when_nothing_fits
+  ok    test_graneleira.gd :: test_profile_migration_and_descriptor
+  ok    test_graneleira.gd :: test_garage_lists_graneleira_and_bots_use_it
+  ok    test_homage_t218.gd :: test_models_lods_and_mounts
+  ok    test_homage_t218.gd :: test_no_real_brand_names
+  ok    test_homage_t218.gd :: test_sockets_measured_without_problems
+  ok    test_homage_t218.gd :: test_truck_node_lods_and_own_mural
+  ok    test_homage_t218.gd :: test_tanker_carries_fuel_and_only_it
+  ok    test_homage_t218.gd :: test_buy_body_in_garage
+ERROR: No loader found for resource: res://data/rivals/.gitkeep (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:332)
+   GDScript backtrace (most recent call first):
+       [0] test_rivals_and_bots_can_get_new_trucks (res://tests/test_homage_t218.gd:171)
+       [1] _run_file (res://tests/run_tests.gd:61)
+       [2] _initialize (res://tests/run_tests.gd:35)
+  ok    test_homage_t218.gd :: test_rivals_and_bots_can_get_new_trucks
+  ok    test_hud_t202.gd :: test_needle_angle_covers_240_degrees_from_bottom_left
+  ok    test_hud_t202.gd :: test_needle_follows_speed_with_small_overshoot
+  ok    test_hud_t202.gd :: test_needle_same_motion_at_any_frame_rate
+  ok    test_hud_t202.gd :: test_needle_kick_on_crash_and_bounded_tremor
+  ok    test_hud_t202.gd :: test_status_levels_follow_thresholds
+  ok    test_hud_t202.gd :: test_status_reads_parts_systems_and_cargo
+  ok    test_hud_t202.gd :: test_hazard_rule
+  ok    test_hud_t202.gd :: test_segments_hit_index
+  ok    test_hud_t202.gd :: test_radar_mapping
+  ok    test_hud_t202.gd :: test_radar_blips
+  ok    test_hud_t202.gd :: test_pc_layout_fits_and_does_not_overlap
+  ok    test_hud_t202.gd :: test_phone_layout_respects_buttons_and_safe_area
+  ok    test_hud_t202.gd :: test_scale_from_dpi
+  ok    test_i18n_keys.gd :: test_json_loads_and_no_empty_text
+  ok    test_i18n_keys.gd :: test_every_key_in_code_exists
+  ok    test_i18n_keys.gd :: test_data_families_have_text
+  ok    test_i18n_keys.gd :: test_result_texts_are_clear
+  ok    test_impacts.gd :: test_hard_brake_at_speed_starts_and_ends_with_events
+  ok    test_impacts.gd :: test_no_hard_brake_when_slow_or_light_pedal
+  ok    test_impacts.gd :: test_horn_makes_car_ahead_give_way
+  ok    test_impacts.gd :: test_horn_too_far_does_nothing
+  ok    test_impacts.gd :: test_horn_goes_through_room_command
+  ok    test_impacts.gd :: test_rear_hit_throws_the_car_out_of_the_truck_line
+  ok    test_impacts.gd :: test_strong_hit_hops_and_car_stays_wrecked
+  ok    test_impacts.gd :: test_light_touch_only_nudges_and_bus_is_not_thrown
+  ok    test_impacts.gd :: test_side_swipe_throws_car_sideways
+  ok    test_impacts.gd :: test_thrown_car_is_deterministic
+  ok    test_impacts.gd :: test_side_hit_shoves_the_other_truck_into_next_lane
+  ok    test_impacts.gd :: test_light_truck_bounces_off_heavy_one
+  ok    test_impacts.gd :: test_truck_against_the_wall_is_not_shoved
+  ok    test_impacts.gd :: test_gentle_side_touch_does_not_shove
+  ok    test_impacts.gd :: test_snapshot_carries_new_flags_and_thrown_cars
+  ok    test_ladder_cargo_t267.gd :: test_cargo_ladder_sockets
+  ok    test_ladder_cargo_t267.gd :: test_ladder_at_cargo_front_corner
+  ok    test_ladder_cargo_t267.gd :: test_truck_node_mounts_cargo_ladder_with_led
+  ok    test_lane_following.gd :: test_player_full_throttle_follows_lane_on_all_routes
+  ok    test_lane_following.gd :: test_bots_follow_lane_on_all_routes
+  ok    test_lane_following.gd :: test_client_prediction_follows_lane_like_server
+  ok    test_lane_following.gd :: test_ten_percent_over_only_scrubs_thirty_five_escapes
+  ok    test_lane_following.gd :: test_warning_comes_before_escape
+  ok    test_lane_following.gd :: test_lane_change_turns_body_at_most_3_deg_around_rear_axle
+  ok    test_lane_following.gd :: test_long_body_aligned_in_tight_curve
+  ok    test_lane_following.gd :: test_traffic_body_yaw_only_on_lane_change
+  ok    test_lane_sections.gd :: test_each_route_has_a_two_lane_section
+  ok    test_lane_sections.gd :: test_sections_survive_any_event_list_and_are_not_sent_as_events
+  ok    test_lane_sections.gd :: test_transition_is_smooth_and_the_line_runs_ahead_of_the_barrier
+  ok    test_lane_sections.gd :: test_lane_ending_truck_must_merge_and_nobody_crosses_the_barrier
+  ok    test_lane_sections.gd :: test_truck_cannot_change_into_the_lane_that_ended
+  ok    test_lane_sections.gd :: test_bots_and_traffic_respect_the_section_on_every_route
+  ok    test_lane_sections.gd :: test_visuals_follow_the_section
+  ok    test_lane_sections.gd :: test_online_setup_carries_the_sections_and_the_server_wins
+  ok    test_lane_sections.gd :: test_section_race_is_deterministic
+  ok    test_lanes.gd :: test_first_tap_only_turns_signal_on
+  ok    test_lanes.gd :: test_second_tap_same_side_changes_lane_in_about_0_7s
+  ok    test_lanes.gd :: test_second_tap_after_window_only_rearms_signal
+  ok    test_lanes.gd :: test_opposite_tap_switches_signal_side
+  ok    test_lanes.gd :: test_holding_the_key_is_one_tap
+  ok    test_lanes.gd :: test_lane_limits_and_shoulder
+  ok    test_lanes.gd :: test_standing_truck_does_not_slide
+  ok    test_lanes.gd :: test_changing_into_occupied_lane_pushes_and_hits
+  ok    test_lanes.gd :: test_bot_changes_lane_with_two_taps
+  ok    test_lanes.gd :: test_snapshot_carries_lane_state
+  ok    test_light_patterns.gd :: test_marker_lamps_get_the_animated_material
+  ok    test_light_patterns.gd :: test_pattern_and_level_reach_the_shader
+  ok    test_light_patterns.gd :: test_part_lamps_also_follow_the_pattern
+  ok    test_light_patterns.gd :: test_patterns_list_matches_translations
+  ok    test_lights_t239.gd :: test_brake_lamp_follows_pedal_with_hysteresis
+  ok    test_lights_t239.gd :: test_snapshot_carries_brake_lamp
+  ok    test_lights_t239.gd :: test_signal_stays_on_during_lane_change
+  ok    test_lights_t239.gd :: test_every_truck_door_without_lamps_and_signals_on_lamps
+  ok    test_lights_t239.gd :: test_signals_go_to_workshop_bumpers
+  ok    test_lights_t239.gd :: test_signal_blinks_only_its_side
+  ok    test_lights_t239.gd :: test_brake_turns_every_light_red
+  ok    test_mirror_ladder_t263.gd :: test_every_cab_has_a_measured_pillar
+  ok    test_mirror_ladder_t263.gd :: test_stay_pads_touch_and_detect_gap
+  ok    test_mirror_ladder_t263.gd :: test_stock_mirror_fully_hidden
+  ok    test_mirror_ladder_t263.gd :: test_ladder_on_cab_side_behind_door
+  ok    test_mirror_ladder_t263.gd :: test_ladder_passes_roof_with_led_box_and_step
+  ok    test_mural_glow.gd :: test_presets_dose_the_glow
+  ok    test_mural_glow.gd :: test_profile_brighter_near_the_skirt
+  ok    test_mural_glow.gd :: test_mural_material_glows_by_level
+  ok    test_mural_glow.gd :: test_emission_texture_is_shared
+  ok    test_net_room.gd :: test_room_code_has_valid_alphabet
+  ok    test_net_room.gd :: test_lobby_limits_host_and_ready
+  ok    test_net_room.gd :: test_rules_only_host_and_reset_ready
+  ok    test_net_room.gd :: test_start_builds_grid_with_bots_filling_to_four
+  ok    test_net_room.gd :: test_race_runs_server_side_and_finishes_with_results
+  ok    test_net_room.gd :: test_race_only_damage_mode_does_not_persist
+  ok    test_net_room.gd :: test_disconnect_mid_race_turns_truck_into_bot
+  ok    test_net_room.gd :: test_commands_ack_and_old_commands_ignored
+  ok    test_net_room.gd :: test_snapshot_roundtrip
+  ok    test_net_room.gd :: test_damage_update_and_events_reach_clients
+  ok    test_paint_groups_t258.gd :: test_group_default_and_values
+  ok    test_paint_groups_t258.gd :: test_filter_keeps_order_and_all
+  ok    test_paint_groups_t258.gd :: test_texts
+  ok    test_paint_t232.gd :: test_catalog_art_and_data
+  ok    test_paint_t232.gd :: test_roof_phrases_are_the_approved_ones
+  ok    test_paint_t232.gd :: test_rects_on_every_closed_box
+  ok    test_paint_t232.gd :: test_every_truck_fits_every_paint
+  ok    test_paint_t232.gd :: test_window_never_stretches_much
+  ok    test_paint_t232.gd :: test_truck_node_mounts_glows_and_never_dents
+  ok    test_paint_t232.gd :: test_box_only_in_profile
+  ok    test_paint_t232.gd :: test_bots_and_rivals_paint
+  ok    test_paint_t266.gd :: test_pieces_in_wallpapers_with_origin
+  ok    test_paint_t266.gd :: test_textures_compressed_with_mipmaps
+  ok    test_paint_t266.gd :: test_apk_weight_budget
+  ok    test_paint_t266.gd :: test_crop_keeps_the_face_and_barely_stretches
+  ok    test_paint_t266.gd :: test_default_window_is_unchanged
+  ok    test_part_fit.gd :: test_every_model_has_sockets
+  ok    test_part_fit.gd :: test_socket_boxes_never_cross
+  ok    test_part_fit.gd :: test_deck_and_visor_fit_every_cab_and_body
+  ok    test_part_fit.gd :: test_all_parts_installed_together_scale_limits
+  ok    test_part_fit.gd :: test_part_data_rarity_no_lock
+  ok    test_part_fit.gd :: test_colors_have_price_and_tiers
+  ok    test_part_fit.gd :: test_color_change_costs_money_and_goes_to_descriptor
+  ok    test_part_fit.gd :: test_style_and_broken_part_keeps_geometry
+  ok    test_part_fit.gd :: test_garage_card_shows_colors_signs_and_rarity
+  ok    test_parts_deluxe.gd :: test_part_data_and_texts
+  ok    test_parts_deluxe.gd :: test_catalog_tier_and_budget
+  ok    test_parts_deluxe.gd :: test_parts_fit_every_truck_model
+  ok    test_parts_deluxe.gd :: test_floor_glow_follows_lights
+  ok    test_parts_deluxe.gd :: test_andon_acrylic_dims_by_day
+  ok    test_parts_t231.gd :: test_catalog_and_data
+  ok    test_parts_t231.gd :: test_every_truck_fits
+  ok    test_parts_t231.gd :: test_contour_covers_most_of_the_box
+  ok    test_parts_t231.gd :: test_rear_bumper_full_width_and_carries_plate
+  ok    test_parts_t231.gd :: test_tail_lamps_light_at_night_and_broken_keeps_geometry
+  ok    test_parts_t231.gd :: test_box_only_parts_hidden_on_open_bodies
+  ok    test_parts_t231.gd :: test_bots_and_rivals_use_new_parts
+  ok    test_parts_t233.gd :: test_catalog_and_data
+  ok    test_parts_t233.gd :: test_every_truck_fits
+  ok    test_parts_t233.gd :: test_bumper_fits_height_and_carries_plate_and_signal
+  ok    test_parts_t233.gd :: test_stock_mirror_hidden_and_restored
+  ok    test_parts_t233.gd :: test_lights_at_night_and_broken_keeps_geometry
+  ok    test_parts_t233.gd :: test_bots_and_rivals_use_new_parts
+  ok    test_parts_t234.gd :: test_catalog_and_data
+  ok    test_parts_t234.gd :: test_every_truck_fits
+  ok    test_parts_t234.gd :: test_grille_stretches_to_each_cab
+  ok    test_parts_t234.gd :: test_hubcaps_on_every_outer_wheel_scaled_by_radius
+  ok    test_parts_t234.gd :: test_interior_on_windshield_and_glows_at_night
+  ok    test_parts_t234.gd :: test_lights_and_broken_keep_geometry
+  ok    test_parts_t234.gd :: test_horn_part_sets_the_horn_sound
+  ok    test_parts_t234.gd :: test_decals_listed_with_names_and_white_ink
+  ok    test_parts_t234.gd :: test_bots_draw_new_hubs_and_grilles
+  ok    test_parts_t234.gd :: test_horn_sides_option
+  ok    test_parts_t234.gd :: test_grille_follows_front_and_cab_art
+  ok    test_parts_t234.gd :: test_new_options_are_free_and_go_to_descriptor
+  ok    test_parts_t264.gd :: test_catalog_and_data
+  ok    test_parts_t264.gd :: test_every_truck_fits_and_touches
+  ok    test_parts_t264.gd :: test_wing_reaches_wheel_and_height
+  ok    test_parts_t264.gd :: test_lod_plate_and_broken
+  ok    test_parts_t264.gd :: test_old_bumpers_unchanged
+  ok    test_parts_t264.gd :: test_bots_rivals_and_protocol
+  ok    test_parts_t265.gd :: test_catalog_and_spec
+  ok    test_parts_t265.gd :: test_shape_math
+  ok    test_parts_t265.gd :: test_catalog_size_matches_sockets
+  ok    test_parts_t265.gd :: test_socket_reaches_floor_and_behind_rear_wheel
+  ok    test_parts_t265.gd :: test_mesh_clears_tires_and_stock_parts
+  ok    test_parts_t265.gd :: test_lod_lights_and_broken
+  ok    test_parts_t265.gd :: test_neon_color_separate
+  ok    test_parts_thirdparty.gd :: test_part_data_and_texts
+  ok    test_parts_thirdparty.gd :: test_models_light_and_credited
+  ok    test_parts_thirdparty.gd :: test_parts_fit_every_truck_model
+  ok    test_parts_thirdparty.gd :: test_buying_raises_destaque
+  ok    test_plates.gd :: test_plate_texts_unique_and_formatted
+  ok    test_plates.gd :: test_plate_atlas_texture_and_uv
+  ok    test_plates.gd :: test_pick_varies_and_does_not_repeat
+  ok    test_plates.gd :: test_traffic_plates_sit_on_every_model
+  ok    test_plates.gd :: test_traffic_plates_vary_per_car_one_draw
+  ok    test_plates.gd :: test_truck_plates_front_and_rear
+  ok    test_profile_store.gd :: test_new_player_gets_default_profile_file
+  ok    test_profile_store.gd :: test_profile_persists_across_store_instances
+  ok    test_profile_store.gd :: test_server_validates_purchases_with_same_rules
+  ok    test_profile_store.gd :: test_rev_based_sync_between_offline_and_server
+  ok    test_profile_store.gd :: test_same_player_code_gives_same_garage_on_two_devices
+  ok    test_profile_store.gd :: test_code_cleaning
+  ok    test_race_cameras.gd :: test_cycle_goes_through_the_five_cameras_and_wraps
+  ok    test_race_cameras.gd :: test_standard_camera_is_the_old_one
+  ok    test_race_cameras.gd :: test_near_is_closer_and_far_is_higher
+  ok    test_race_cameras.gd :: test_clamp_keeps_the_camera_between_the_barriers
+  ok    test_race_cameras.gd :: test_clamp_glides_under_the_tunnel_arch
+  ok    test_race_cameras.gd :: test_clamp_keeps_out_of_the_player_box
+  ok    test_race_cameras.gd :: test_orbit_turns_one_lap_then_returns_behind
+  ok    test_race_cameras.gd :: test_free_poses_stay_finite_and_inside_the_road
+  ok    test_race_cameras.gd :: test_cinema_cuts_every_few_seconds_and_on_overtake
+  ok    test_race_cameras.gd :: test_blend_starts_at_the_old_pose_and_ends_at_the_new
+  ok    test_race_cameras.gd :: test_mirror_defaults_and_initial_camera
+  ok    test_race_cameras.gd :: test_settings_keep_camera_and_mirror
+  ok    test_race_cameras.gd :: test_sim_does_not_know_the_cameras
+  ok    test_race_cinema.gd :: test_cut_lasts_between_one_and_two_seconds
+  ok    test_race_cinema.gd :: test_cut_places_the_camera_beside_the_truck_and_ends
+  ok    test_race_cinema.gd :: test_tunnel_flash_is_stronger_by_day_and_fades
+  ok    test_race_life.gd :: test_wind_names_and_material
+  ok    test_race_life.gd :: test_windy_copy_keeps_surfaces
+  ok    test_race_life.gd :: test_emitter_sources_deterministic
+  ok    test_race_life.gd :: test_birds_and_clouds
+  ok    test_race_life.gd :: test_city_streets
+  ok    test_race_life.gd :: test_ambience_pick_and_missing_files
+  ok    test_race_look_t241.gd :: test_keys_and_sticks_pick_the_direction
+  ok    test_race_look_t241.gd :: test_touch_slide_picks_side_with_hysteresis
+  ok    test_race_look_t241.gd :: test_poses_look_the_right_way
+  ok    test_race_look_t241.gd :: test_poses_stay_inside_the_road_in_any_lane
+  ok    test_race_look_t241.gd :: test_hold_looks_and_release_returns
+  ok    test_race_look_t241.gd :: test_move_is_smooth_without_jumps
+  ok    test_race_look_t241.gd :: test_cut_or_pause_drops_the_look_at_once
+  ok    test_race_look_t241.gd :: test_eye_button_clear_of_the_other_buttons
+  ok    test_race_look_t241.gd :: test_hud_cluster_still_fits_with_the_eye_button
+  ok    test_race_look_t241.gd :: test_sim_does_not_know_the_look
+  ok    test_race_rules.gd :: test_payment_formula
+  ok    test_race_rules.gd :: test_fame_gain_uses_position_factor_and_overtakes
+  ok    test_race_rules.gd :: test_fame_only_counts_intact_parts
+  ok    test_race_rules.gd :: test_draft_builds_behind_another_truck
+  ok    test_race_rules.gd :: test_passing_bar_fills_at_speed_and_drains_when_used
+  ok    test_race_rules.gd :: test_passing_scares_human_but_bots_yield
+  ok    test_race_rules.gd :: test_overtake_counted_once_and_finish_order
+  ok    test_railway.gd :: test_every_route_has_a_railway_and_a_crossing_where_planned
+  ok    test_railway.gd :: test_railway_never_invades_the_road_or_the_barrier
+  ok    test_railway.gd :: test_railway_respects_tunnels_and_two_lane_sections
+  ok    test_railway.gd :: test_known_two_lane_sections_of_t153_stay_free
+  ok    test_railway.gd :: test_trains_are_deterministic
+  ok    test_railway.gd :: test_a_train_meets_the_player_soon_after_the_start
+  ok    test_railway.gd :: test_crossing_train_is_over_the_road_when_the_player_arrives
+  ok    test_railway.gd :: test_car_transforms_follow_the_rails
+  ok    test_railway.gd :: test_city_keeps_buildings_off_the_crossing
+  ok    test_railway.gd :: test_models_are_light_and_textures_small
+  ok    test_railway.gd :: test_freight_composition_varies_and_is_deterministic
+  ok    test_rival_ai.gd :: test_no_rubber_band_speed_is_independent_of_the_player
+  ok    test_rival_ai.gd :: test_fast_rival_gets_stuck_behind_traffic
+  ok    test_rival_ai.gd :: test_rival_rides_alongside_and_pushes
+  ok    test_rival_ai.gd :: test_rival_mirrors_the_players_turn_signal
+  ok    test_rival_ai.gd :: test_easy_non_rival_does_not_duel
+  ok    test_rival_refusal.gd :: test_every_rival_has_requirements_and_a_line
+  ok    test_rival_refusal.gd :: test_first_rival_always_accepts_a_new_player
+  ok    test_rival_refusal.gd :: test_rival_refuses_without_fame_or_destaque_then_accepts
+  ok    test_rival_refusal.gd :: test_refusal_blocks_the_contract
+  ok    test_road_signs.gd :: test_sign_atlas_layout
+  ok    test_road_signs.gd :: test_signs_on_every_route_two_draws
+  ok    test_roadside_kit.gd :: test_models_exist_light_and_with_our_materials
+  ok    test_roadside_kit.gd :: test_plates_match_sign_shapes
+  ok    test_roadside_kit.gd :: test_billboards_and_tunnel_walls_on_every_route
+  ok    test_roadside_kit.gd :: test_events_get_barriers
+  ok    test_roadside_kit.gd :: test_gantries_use_truss
+  ok    test_sanity.gd :: test_math_basics
+  ok    test_sanity.gd :: test_project_settings
+  ok    test_scenery_t169.gd :: test_reduced_models_fit_the_phone_budget
+  ok    test_scenery_t169.gd :: test_overpass_clears_the_road_and_keeps_piers_off_it
+  ok    test_scenery_t169.gd :: test_power_poles_stay_outside_and_away_from_tunnels_and_overpass
+  ok    test_scenery_t169.gd :: test_tunnel_lane_signals_follow_closed_lanes
+  ok    test_scenery_t179.gd :: test_massifs_face_up_and_out
+  ok    test_scenery_t179.gd :: test_snow_is_visible_on_every_route
+  ok    test_scenery_t179.gd :: test_massifs_are_placed_far_but_inside_the_camera_view
+  ok    test_scenery_t186.gd :: test_every_species_has_both_lods
+  ok    test_scenery_t186.gd :: test_all_species_of_the_biome_appear_and_deterministic
+  ok    test_scenery_t186.gd :: test_groves_not_rows_scale_and_yaw
+  ok    test_scenery_t186.gd :: test_coast_sea_side_only_palms
+  ok    test_scenery_t186.gd :: test_rail_keeps_trees_out
+  ok    test_scenery_t186.gd :: test_two_lamp_models_by_stretch
+  ok    test_scenery_t186.gd :: test_people_kit
+  ok    test_scenery_t186.gd :: test_duel_portrait_art
+  ok    test_scenery_t188.gd :: test_zone_default_is_the_whole_route
+  ok    test_scenery_t188.gd :: test_nearest_finds_the_road_coordinates
+  ok    test_scenery_t188.gd :: test_terrain_flat_near_any_road_and_rises_away
+  ok    test_scenery_t188.gd :: test_coast_sea_side_keeps_the_beach_profile
+  ok    test_scenery_t188.gd :: test_mid_ridges_far_from_every_part_of_the_route
+  ok    test_scenery_t188.gd :: test_city_blocks_setback_and_determinism
+  ok    test_scenery_t188.gd :: test_coast_town_on_land_side
+  ok    test_scenery_t188.gd :: test_atmos_tune_is_a_copy_with_moonlight
+  ok    test_scenery_t188.gd :: test_massif_smooth_normals_shared_by_position
+  ok    test_scenery_t192.gd :: test_whole_route_is_the_default_and_segment_still_exists
+  ok    test_scenery_t192.gd :: test_redone_trees_have_leaf_cards_and_two_lods
+  ok    test_scenery_t192.gd :: test_tree_tint_is_deterministic_and_green
+  ok    test_scenery_t192.gd :: test_road_paint_stacked_inside_the_lane
+  ok    test_scenery_t193.gd :: test_city_models_load_light_and_fit_the_lot
+  ok    test_scenery_t193.gd :: test_neon_uses_the_t193_atlas_for_one_sign_in_three
+  ok    test_scenery_t193.gd :: test_unique_car_is_scenery_once_per_route
+  ok    test_scenery_t195.gd :: test_runout_extends_the_drawn_road_only
+  ok    test_scenery_t195.gd :: test_coast_city_only_on_the_land_side
+  ok    test_scenery_t195.gd :: test_marco_locomotive_leads_the_first_train
+  ok    test_scenery_t199.gd :: test_crown_thicken_appends_one_turned_copy
+  ok    test_scenery_t199.gd :: test_city_details_are_deterministic_and_bounded
+  ok    test_scenery_t199.gd :: test_km_post_digits_and_joints_on_every_route
+  ok    test_scenery_t217.gd :: test_opposite_layout_band_and_registry
+  ok    test_scenery_t217.gd :: test_walls_never_on_the_railway_side_nor_in_tunnels_or_bridges
+  ok    test_scenery_t217.gd :: test_wall_terrace_is_behind_the_face
+  ok    test_scenery_t217.gd :: test_danchi_blocks_stay_between_road_and_rail_and_off_the_tunnel
+  ok    test_scenery_t217.gd :: test_opposite_traffic_is_deterministic_and_never_overlaps
+  ok    test_scenery_t217.gd :: test_exposure_adapts_slowly_to_dark_fast_to_light
+  ok    test_sim_basic.gd :: test_accelerate_10s_on_straight
+  ok    test_sim_basic.gd :: test_reaches_top_speed_but_not_beyond
+  ok    test_sim_basic.gd :: test_curve_too_fast_pushes_out_of_lane
+  ok    test_sim_basic.gd :: test_truck_follows_lane_in_curve_at_safe_speed
+  ok    test_sim_basic.gd :: test_brake_stops_truck
+  ok    test_sim_basic.gd :: test_offroad_slows_down
+  ok    test_sim_basic.gd :: test_heavier_truck_accelerates_slower
+  ok    test_smoke_t246.gd :: test_engine_smoke_comes_out_of_the_grille_of_every_truck
+  ok    test_smoke_t246.gd :: test_nothing_opaque_floats_in_front_of_the_windshield
+  ok    test_smoke_t246.gd :: test_smoke_puff_is_soft_and_round
+  ok    test_t197_audio.gd :: test_synth_loops_exist_and_loop
+  ok    test_t197_audio.gd :: test_spec_voice_exhaust_and_fallback
+  ok    test_t197_audio.gd :: test_point_weights_equal_power
+  ok    test_t197_audio.gd :: test_mix_rules
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:119)
+       [2] test_engine_audio_diesel_layers_follow_state (res://tests/test_t197_audio.gd:87)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_engine_audio_diesel_layers_follow_state (res://tests/test_t197_audio.gd:87)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+  ok    test_t197_audio.gd :: test_engine_audio_diesel_layers_follow_state
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_on_700
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:141)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_off_700
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:142)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_on_1000
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:141)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_off_1000
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:142)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_on_1400
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:141)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_off_1400
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:142)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_on_1900
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:141)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_off_1900
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:142)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_on_2500
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:141)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_off_2500
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:142)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_open_1000
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:149)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_open_1600
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:149)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_open_2300
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:149)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_jake_1300
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:152)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_jake_1800
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:152)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+WARNING: AudioBus: som nao encontrado: syn_voz_que_nao_existe_jake_2400
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] stream (res://scripts/autoload/audio_bus.gd:103)
+       [1] _add_layer (res://scripts/audio/engine_audio.gd:209)
+       [2] _setup_diesel (res://scripts/audio/engine_audio.gd:152)
+       [3] setup_spec (res://scripts/audio/engine_audio.gd:110)
+       [4] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [5] _run_file (res://tests/run_tests.gd:61)
+       [6] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_missing_voice_does_not_break (res://tests/test_t197_audio.gd:111)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+  ok    test_t197_audio.gd :: test_missing_voice_does_not_break
+  ok    test_t197_audio.gd :: test_tram_has_own_sounds
+  ok    test_t197_audio.gd :: test_drive_demo_script
+  ok    test_t220_engine_synth.gd :: test_firing_frequency_6_cyl
+  ok    test_t220_engine_synth.gd :: test_light_version_same_rhythm
+  ok    test_t220_engine_synth.gd :: test_generic_cylinders
+  ok    test_t220_engine_synth.gd :: test_ramp_continuous_and_deterministic
+  ok    test_t220_engine_synth.gd :: test_irregular_not_machine
+  ok    test_t220_engine_synth.gd :: test_damage_misfires
+  ok    test_t220_engine_synth.gd :: test_eq_curve_and_cutoff
+  ok    test_t220_engine_synth.gd :: test_mode_resolution
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:119)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:122)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:122)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:119)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:122)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:122)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:119)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:122)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:122)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:119)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:137)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:137)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_engine_audio_layers_per_mode (res://tests/test_t220_engine_synth.gd:142)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+  ok    test_t220_engine_synth.gd :: test_engine_audio_layers_per_mode
+  ok    test_t260_engine_rec.gd :: test_recorded_loops_exist_and_loop
+  ok    test_t260_engine_rec.gd :: test_default_mode_is_recordings
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:45)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:45)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:45)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:45)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:45)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:45)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:53)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_layers_follow_mode (res://tests/test_t260_engine_rec.gd:58)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+  ok    test_t260_engine_rec.gd :: test_layers_follow_mode
+ERROR: Playback can only happen when a node is inside the scene tree
+   at: play_basic (scene/audio/audio_stream_player_internal.cpp:145)
+   GDScript backtrace (most recent call first):
+       [0] _add_layer (res://scripts/audio/engine_audio.gd:233)
+       [1] setup_spec (res://scripts/audio/engine_audio.gd:120)
+       [2] test_crossfade_by_rpm_and_load (res://tests/test_t260_engine_rec.gd:68)
+       [3] _run_file (res://tests/run_tests.gd:61)
+       [4] _initialize (res://tests/run_tests.gd:35)
+  ok    test_t260_engine_rec.gd :: test_crossfade_by_rpm_and_load
+  ok    test_time_of_day.gd :: test_presets_load
+  ok    test_time_of_day.gd :: test_every_route_has_valid_time
+  ok    test_toll_plaza.gd :: test_geometry_two_passages_fit_and_middle_closes
+  ok    test_toll_plaza.gd :: test_routes_have_the_plaza_outside_the_event_list
+  ok    test_toll_plaza.gd :: test_middle_lane_crashes_into_island_with_damage
+  ok    test_toll_plaza.gd :: test_both_passages_are_free
+  ok    test_toll_plaza.gd :: test_shoulder_ends_at_the_funnel_and_merges
+  ok    test_toll_plaza.gd :: test_cannot_change_into_the_island_and_pushes_stay_out
+  ok    test_toll_plaza.gd :: test_two_trucks_shoving_beside_the_island
+  ok    test_toll_plaza.gd :: test_bots_and_rival_pick_a_passage_and_never_cross_the_booth
+  ok    test_toll_plaza.gd :: test_traffic_avoids_the_island
+  ok    test_toll_plaza.gd :: test_same_plaza_on_server_and_client_and_deterministic
+  ok    test_toll_plaza.gd :: test_radar_shows_the_island
+  ok    test_toll_visual.gd :: test_atlas_map_fits_and_does_not_overlap
+TOLL_T207 z=150 ilha=132..164 triangulos=1878 luz=true noite=true
+  ok    test_toll_visual.gd :: test_structure_budget_and_materials
+  ok    test_toll_visual.gd :: test_island_drawn_where_the_physics_is
+  ok    test_toll_visual.gd :: test_race_camera_stays_under_the_canopy_and_signs
+  ok    test_track_events.gd :: test_routes_have_a_fixed_event_and_roll_is_deterministic
+  ok    test_track_events.gd :: test_invalid_events_are_rejected
+  ok    test_track_events.gd :: test_truck_cannot_change_into_closed_lane
+  ok    test_track_events.gd :: test_closed_lane_cones_cost_cargo_and_vehicle_is_a_crash
+  ok    test_track_events.gd :: test_works_steel_plates_shake_cargo_above_limit
+  ok    test_track_events.gd :: test_deadline_stretches_with_events_same_on_server_and_client
+  ok    test_track_events.gd :: test_open_lane_truck_only_grazes_the_block_edge
+  ok    test_track_events.gd :: test_bots_avoid_closures_early
+  ok    test_track_events.gd :: test_narrowing_nobody_crosses_lane_end_and_lane_ending_truck_merges
+  ok    test_track_events.gd :: test_traffic_moves_out_of_closed_lane
+  ok    test_track_events.gd :: test_online_events_come_from_server_and_are_equal_for_all
+  ok    test_traffic_bots.gd :: test_traffic_cars_slower_than_trucks_and_in_lanes
+  ok    test_traffic_bots.gd :: test_traffic_density_levels
+  ok    test_traffic_bots.gd :: test_traffic_deterministic
+  ok    test_traffic_bots.gd :: test_traffic_respawns_ahead
+  ok    test_traffic_bots.gd :: test_truck_hits_slow_car
+  ok    test_traffic_bots.gd :: test_three_bots_finish_track_staying_on_road
+  ok    test_traffic_kinds.gd :: test_kinds_fixed_by_index_and_present
+  ok    test_traffic_kinds.gd :: test_speed_ranges_by_kind
+  ok    test_traffic_kinds.gd :: test_car_queues_behind_slow_bus_when_boxed_in
+  ok    test_traffic_kinds.gd :: test_car_overtakes_slow_bus_when_lane_free
+  ok    test_traffic_kinds.gd :: test_bus_hitbox_is_long_and_heavy
+  ok    test_traffic_models.gd :: test_all_traffic_models_load_with_paint
+  ok    test_traffic_models.gd :: test_new_models_budget_wheels_and_size
+  ok    test_traffic_models.gd :: test_model_choice_deterministic_and_uses_all
+  ok    test_traffic_penalty.gd :: test_weak_front_hit_costs_about_25_percent
+  ok    test_traffic_penalty.gd :: test_strong_front_hit_costs_40_percent_and_still_throws_car
+  ok    test_traffic_penalty.gd :: test_front_penalty_grows_with_force_within_range
+  ok    test_traffic_penalty.gd :: test_side_swipe_costs_8_to_15_percent
+  ok    test_traffic_penalty.gd :: test_bus_costs_more_than_car
+  ok    test_traffic_penalty.gd :: test_jolt_blocks_throttle_for_06_s_but_brake_works
+  ok    test_traffic_penalty.gd :: test_one_penalty_per_hit_even_with_contacts_in_following_ticks
+  ok    test_traffic_penalty.gd :: test_race_rear_hit_once_and_hud_speed_drops
+  ok    test_traffic_penalty.gd :: test_penalty_and_jolt_are_deterministic
+  ok    test_traffic_penalty.gd :: test_snapshot_carries_jolt_and_client_prediction_agrees
+  ok    test_traffic_penalty.gd :: test_client_smooths_the_jump_back_of_a_new_hit
+  ok    test_truck_feel_t219.gd :: test_feel_resource_loads_with_sane_numbers
+  ok    test_truck_feel_t219.gd :: test_legacy_feel_reproduces_the_old_numbers
+T-219 padrao: 0-100 22.6 -> 23.7 s, troca 90% 1.00 -> 1.13 s
+  ok    test_truck_feel_t219.gd :: test_new_feel_is_heavier_but_not_absurd
+  ok    test_truck_feel_t219.gd :: test_full_box_and_heavy_parts_weigh_more
+  ok    test_truck_feel_t219.gd :: test_lane_change_rolls_out_and_swings_back
+  ok    test_truck_feel_t219.gd :: test_curve_rolls_outward
+  ok    test_truck_feel_t219.gd :: test_pitch_on_throttle_and_brake_and_heave_on_dips
+  ok    test_truck_feel_t219.gd :: test_body_tilt_keeps_wheels_on_the_ground
+  ok    test_truck_feel_t219.gd :: test_haptics_respects_option_and_strength
+  ok    test_truck_feel_t219.gd :: test_hitstop_only_on_big_player_hits_and_off_with_reduced_shake
+  ok    test_truck_feel_t219.gd :: test_bot_does_not_get_stuck_trailing_a_bus
+  ok    test_truck_feel_t219.gd :: test_protocol_bumped_for_the_new_sim
+  ok    test_tunnel_portals.gd :: test_arch_profile_is_open_and_ordered
+  ok    test_tunnel_portals.gd :: test_old_tunnel_lamps_sit_on_the_walls_with_light_pools
+  ok    test_tunnel_portals.gd :: test_portal_walls_are_bigger
+  ok    test_turn_signal.gd :: test_blink_starts_lit_and_runs_at_about_1_5_hz
+  ok    test_turn_signal.gd :: test_switching_side_restarts_cycle_lit
+  ok    test_turn_signal.gd :: test_first_tap_clicks_once_and_ticks_until_signal_expires
+  ok    test_turn_signal.gd :: test_second_tap_changes_lane_with_click_and_stops_ticking
+  ok    test_turn_signal.gd :: test_opposite_tap_clicks_again
+  ok    test_turn_signal.gd :: test_no_new_nodes_per_tick
+  ok    test_turn_signal.gd :: test_sound_files_exist_and_are_one_shots
+  ok    test_turn_signal.gd :: test_simulation_does_not_know_the_signal_presentation
+  ok    test_ultra_look.gd :: test_grade_moods
+  ok    test_ultra_look.gd :: test_grade_range
+  ok    test_ultra_look.gd :: test_lut_cached
+  ok    test_ultra_look.gd :: test_tune_tod
+  ok    test_ultra_look.gd :: test_quality_clamp
+  ok    test_ultra_look.gd :: test_viewport_table
+  ok    test_wheels_spin.gd :: test_wheel_part_on_every_outer_wheel
+  ok    test_wheels_spin.gd :: test_wheel_part_spins_with_tire_and_radius
+  ok    test_wheels_spin.gd :: test_canter_and_big_front_wheels_use_their_own_radius
+  ok    test_wheels_spin.gd :: test_front_wheel_parts_steer
+  ok    test_wheels_spin.gd :: test_garage_spins_only_with_spin_button
+  ok    test_wreck.gd :: test_footprint_uses_the_draw_pivot
+  ok    test_wreck.gd :: test_hit_car_stops_and_keeps_its_angle
+  ok    test_wreck.gd :: test_traffic_behind_changes_lane_or_stops_never_drives_through
+  ok    test_wreck.gd :: test_car_that_cannot_brake_bumps_and_stays_behind
+  ok    test_wreck.gd :: test_bot_trucks_avoid_the_wreck
+  ok    test_wreck.gd :: test_second_hit_pushes_but_it_never_drives_again
+  ok    test_wreck.gd :: test_wreck_is_deterministic
+  ok    test_wreck.gd :: test_snapshot_round_trip_and_client_interpolation
+  ok    test_wreck.gd :: test_wreck_goes_away_300m_behind_last_truck
+LOAD_T208 cena_carregada               +322562 ms  (total 433755 ms)
+LOAD_T208 ceu_e_estrada                +  882 ms  (total 434637 ms)
+TOLL_T207 z=150 ilha=132..164 triangulos=1878 luz=true noite=true
+SCENIC_T188 kanto_1_coast zona=0-3000 terreno=32160 tri cordilheira=9 floresta=1095 predios=42 modelos_t193=0 (0 tri)
+UNIQUE_T193 kanto_1_coast z=1350 lateral=-17.5
+ARRIVAL_T195 kanto_1_coast fim=4020 m continuacao=1020 m predios=80 skyline=3
+AMBIENCE_T217 kanto_1_coast contraria=sim (163776 tri, 100 veiculos) muros=1 (4362 tri) danchi=- placas={ "guide_z": 1690, "guide": 1, "parking_z": 1140, "parking": 1, "radio_z": 1860, "radio": 1, "opp_gantry": 4 } marcos={ "lighthouse": 1, "truck_semi": 2, "truck_box": 1, "worker": 3 }
+LOAD_T208 cenario                      + 1874 ms  (total 436511 ms)
+LIFE_T189 kanto_1_coast wind=248 flocks=4 smoke=4 steam=6 insects=0 clouds=false street_cars=0 street_people=0
+LOAD_T208 caminhoes_e_transito         +  524 ms  (total 437035 ms)
+LOAD_T208 camera_hud_toque             +   95 ms  (total 437130 ms)
+LOAD_T208 audio                        +  177 ms  (total 437307 ms)
+ABERTURA: full (8.9 s antes da contagem)
+LOAD_T208 abertura_montada             +  104 ms  (total 437411 ms)
+LOAD_T208 ready_fim                    +   38 ms  (total 437449 ms)
+LOAD_T208 abertura_preparada           +   38 ms  (total 437487 ms)
+ABERTURA: preparada em 4 quadros, 1 ms (o relogio comeca agora)
+LOAD_T208 abertura_comeca              +   66 ms  (total 437553 ms)
+LOAD_T208 cena_carregada               +   78 ms  (total 437631 ms)
+LOAD_T208 ceu_e_estrada                +  984 ms  (total 438615 ms)
+TOLL_T207 z=150 ilha=132..164 triangulos=1878 luz=true noite=true
+SCENIC_T188 kanto_1_coast zona=0-3000 terreno=32160 tri cordilheira=9 floresta=1095 predios=42 modelos_t193=0 (0 tri)
+UNIQUE_T193 kanto_1_coast z=1350 lateral=-17.5
+ARRIVAL_T195 kanto_1_coast fim=4020 m continuacao=1020 m predios=80 skyline=3
+AMBIENCE_T217 kanto_1_coast contraria=sim (163776 tri, 100 veiculos) muros=1 (4362 tri) danchi=- placas={ "guide_z": 1690, "guide": 1, "parking_z": 1140, "parking": 1, "radio_z": 1860, "radio": 1, "opp_gantry": 4 } marcos={ "lighthouse": 1, "truck_semi": 2, "truck_box": 1, "worker": 3 }
+LOAD_T208 cenario                      + 1488 ms  (total 440103 ms)
+LIFE_T189 kanto_1_coast wind=248 flocks=4 smoke=4 steam=6 insects=0 clouds=false street_cars=0 street_people=0
+LOAD_T208 caminhoes_e_transito         +  506 ms  (total 440609 ms)
+LOAD_T208 camera_hud_toque             +   51 ms  (total 440660 ms)
+LOAD_T208 audio                        +   54 ms  (total 440714 ms)
+LOAD_T208 abertura_montada             +   45 ms  (total 440759 ms)
+LOAD_T208 ready_fim                    +   43 ms  (total 440802 ms)
+  ok    test_duel_scene_flow.gd :: test_campaign_is_one_on_one_with_full_intro_skip_and_short_rematch
+LOAD_T208 cena_carregada               +   98 ms  (total 440900 ms)
+LOAD_T208 ceu_e_estrada                +  693 ms  (total 441593 ms)
+SCENIC_T188  zona=0-2900 terreno=32928 tri cordilheira=0 floresta=0 predios=600 modelos_t193=227 (236032 tri)
+UNIQUE_T193  z=1450 lateral=17.0
+ARRIVAL_T195  fim=3920 m continuacao=1020 m predios=195 skyline=3
+AMBIENCE_T217  contraria=sim (107748 tri, 91 veiculos) muros=0 (0 tri) danchi=- placas={ "guide_z": 2200, "guide": 1, "parking_z": 1102, "parking": 1, "radio_z": 1798, "radio": 1, "opp_gantry": 3 } marcos={  }
+LOAD_T208 cenario                      + 1385 ms  (total 442978 ms)
+LIFE_T189  wind=298 flocks=0 smoke=3 steam=0 insects=0 clouds=false street_cars=48 street_people=209
+LOAD_T208 caminhoes_e_transito         +  736 ms  (total 443714 ms)
+LOAD_T208 camera_hud_toque             +  119 ms  (total 443833 ms)
+LOAD_T208 audio                        +   64 ms  (total 443897 ms)
+LOAD_T208 abertura_montada             +   44 ms  (total 443941 ms)
+LOAD_T208 ready_fim                    +   40 ms  (total 443981 ms)
+  ok    test_duel_scene_flow.gd :: test_quick_race_keeps_four_trucks_with_short_intro
+LOAD_T208 cena_carregada               +   93 ms  (total 444074 ms)
+LOAD_T208 ceu_e_estrada                +  754 ms  (total 444828 ms)
+TOLL_T207 z=150 ilha=132..164 triangulos=1878 luz=true noite=true
+SCENIC_T188 kanto_1_coast zona=0-3000 terreno=32160 tri cordilheira=9 floresta=1095 predios=42 modelos_t193=0 (0 tri)
+UNIQUE_T193 kanto_1_coast z=1350 lateral=-17.5
+ARRIVAL_T195 kanto_1_coast fim=4020 m continuacao=1020 m predios=80 skyline=3
+AMBIENCE_T217 kanto_1_coast contraria=sim (163776 tri, 100 veiculos) muros=1 (4362 tri) danchi=- placas={ "guide_z": 1690, "guide": 1, "parking_z": 1140, "parking": 1, "radio_z": 1860, "radio": 1, "opp_gantry": 4 } marcos={ "lighthouse": 1, "truck_semi": 2, "truck_box": 1, "worker": 3 }
+LOAD_T208 cenario                      + 1483 ms  (total 446311 ms)
+LIFE_T189 kanto_1_coast wind=248 flocks=4 smoke=4 steam=6 insects=0 clouds=false street_cars=0 street_people=0
+LOAD_T208 caminhoes_e_transito         +  529 ms  (total 446840 ms)
+LOAD_T208 camera_hud_toque             +   53 ms  (total 446893 ms)
+LOAD_T208 audio                        +   55 ms  (total 446948 ms)
+ABERTURA: full (8.9 s antes da contagem)
+LOAD_T208 abertura_montada             +  130 ms  (total 447078 ms)
+LOAD_T208 ready_fim                    +   45 ms  (total 447123 ms)
+FREECAM: ligada em km 0,016 (kanto_1_coast)
+FREECAM: desligada
+  ok    test_freecam.gd :: test_toggle_freezes_sim_and_returns_to_same_camera
+  ok    test_freecam.gd :: test_teleport_pose_and_km_parsing
+  ok    test_freecam.gd :: test_shot_file_name
+  ok    test_freecam.gd :: test_allowed_never_online
+  ok    test_freecam.gd :: test_explorer_option_is_saved
+  ok    test_freecam.gd :: test_picker_names_object_and_glb
+  ok    test_garage_camera.gd :: test_idle_camera_does_not_move
+  ok    test_garage_camera.gd :: test_drag_has_short_inertia_then_stops
+  ok    test_garage_camera.gd :: test_zoom_wheel_and_pinch_clamped
+  ok    test_garage_deco_nav.gd :: test_categories_are_fixed_and_cover_every_slot
+  ok    test_garage_deco_nav.gd :: test_slot_list_opens_inline_and_reaches_every_slot
+  ok    test_garage_deco_nav.gd :: test_touch_drag_reaches_last_card
+  ok    test_garage_deco_nav.gd :: test_drag_over_part_card_does_not_preview_but_tap_does
+  ok    test_garage_preview.gd :: test_preview_state_never_touches_profile
+  ok    test_garage_preview.gd :: test_garage_preview_reverts_and_buy_installs
+  ok    test_garage_preview.gd :: test_wheels_rest_on_platform
+  ok    test_garage_preview.gd :: test_truck_models_touch_ground_at_zero
+  ok    test_garage_t271.gd :: test_every_part_body_and_cab_has_a_thumbnail
+  ok    test_garage_t271.gd :: test_missing_thumbnail_falls_back_to_icon
+  ok    test_garage_t271.gd :: test_card_states_have_text_and_icon
+  ok    test_garage_t271.gd :: test_three_areas_by_proportion
+  ok    test_garage_t271.gd :: test_tabs_and_subcategories_switch_without_windows
+  ok    test_garage_t271.gd :: test_sheet_buy_install_remove_sell_with_real_data
+  ok    test_garage_t271.gd :: test_no_money_and_fame_messages
+  ok    test_garage_t271.gd :: test_model_and_mech_sheets
+LOAD_T208 cena_carregada               +16658 ms  (total 463781 ms)
+LOAD_T208 ceu_e_estrada                +  738 ms  (total 464519 ms)
+TOLL_T207 z=150 ilha=132..164 triangulos=1878 luz=true noite=true
+SCENIC_T188 kanto_1_coast zona=0-3000 terreno=32160 tri cordilheira=9 floresta=1095 predios=42 modelos_t193=0 (0 tri)
+UNIQUE_T193 kanto_1_coast z=1350 lateral=-17.5
+ARRIVAL_T195 kanto_1_coast fim=4020 m continuacao=1020 m predios=80 skyline=3
+AMBIENCE_T217 kanto_1_coast contraria=sim (163776 tri, 100 veiculos) muros=1 (4362 tri) danchi=- placas={ "guide_z": 1690, "guide": 1, "parking_z": 1140, "parking": 1, "radio_z": 1860, "radio": 1, "opp_gantry": 4 } marcos={ "lighthouse": 1, "truck_semi": 2, "truck_box": 1, "worker": 3 }
+LOAD_T208 cenario                      + 1450 ms  (total 465969 ms)
+LIFE_T189 kanto_1_coast wind=248 flocks=4 smoke=4 steam=6 insects=0 clouds=false street_cars=0 street_people=0
+LOAD_T208 caminhoes_e_transito         +  369 ms  (total 466338 ms)
+LOAD_T208 camera_hud_toque             +   41 ms  (total 466379 ms)
+LOAD_T208 audio                        +   83 ms  (total 466462 ms)
+ABERTURA: full (8.9 s antes da contagem)
+LOAD_T208 abertura_montada             +   99 ms  (total 466561 ms)
+LOAD_T208 ready_fim                    +   42 ms  (total 466603 ms)
+  ok    test_hud_scene_t202.gd :: test_hud_is_built_placed_and_read_only
+LOAD_T208 cena_carregada               +  338 ms  (total 466941 ms)
+LOAD_T208 ceu_e_estrada                +  733 ms  (total 467674 ms)
+TOLL_T207 z=150 ilha=132..164 triangulos=1878 luz=true noite=true
+SCENIC_T188 kanto_1_coast zona=0-3000 terreno=32160 tri cordilheira=9 floresta=1095 predios=42 modelos_t193=0 (0 tri)
+UNIQUE_T193 kanto_1_coast z=1350 lateral=-17.5
+ARRIVAL_T195 kanto_1_coast fim=4020 m continuacao=1020 m predios=80 skyline=3
+AMBIENCE_T217 kanto_1_coast contraria=sim (163776 tri, 100 veiculos) muros=1 (4362 tri) danchi=- placas={ "guide_z": 1690, "guide": 1, "parking_z": 1140, "parking": 1, "radio_z": 1860, "radio": 1, "opp_gantry": 4 } marcos={ "lighthouse": 1, "truck_semi": 2, "truck_box": 1, "worker": 3 }
+LOAD_T208 cenario                      + 1478 ms  (total 469152 ms)
+LIFE_T189 kanto_1_coast wind=248 flocks=4 smoke=4 steam=6 insects=0 clouds=false street_cars=0 street_people=0
+LOAD_T208 caminhoes_e_transito         +  495 ms  (total 469647 ms)
+LOAD_T208 camera_hud_toque             +   40 ms  (total 469687 ms)
+LOAD_T208 audio                        +   70 ms  (total 469757 ms)
+ABERTURA: full (8.9 s antes da contagem)
+LOAD_T208 abertura_montada             +   95 ms  (total 469852 ms)
+LOAD_T208 ready_fim                    +   48 ms  (total 469900 ms)
+  ok    test_race_cameras_scene.gd :: test_camera_cycle_and_mirror_do_not_touch_the_sim
+LOAD_T208 cena_carregada               +  350 ms  (total 470250 ms)
+LOAD_T208 ceu_e_estrada                +  736 ms  (total 470986 ms)
+TOLL_T207 z=150 ilha=132..164 triangulos=1878 luz=true noite=true
+SCENIC_T188 kanto_1_coast zona=0-3000 terreno=32160 tri cordilheira=9 floresta=1095 predios=42 modelos_t193=0 (0 tri)
+UNIQUE_T193 kanto_1_coast z=1350 lateral=-17.5
+ARRIVAL_T195 kanto_1_coast fim=4020 m continuacao=1020 m predios=80 skyline=3
+AMBIENCE_T217 kanto_1_coast contraria=sim (163776 tri, 100 veiculos) muros=1 (4362 tri) danchi=- placas={ "guide_z": 1690, "guide": 1, "parking_z": 1140, "parking": 1, "radio_z": 1860, "radio": 1, "opp_gantry": 4 } marcos={ "lighthouse": 1, "truck_semi": 2, "truck_box": 1, "worker": 3 }
+LOAD_T208 cenario                      + 1516 ms  (total 472502 ms)
+LIFE_T189 kanto_1_coast wind=248 flocks=4 smoke=4 steam=6 insects=0 clouds=false street_cars=0 street_people=0
+LOAD_T208 caminhoes_e_transito         +  367 ms  (total 472869 ms)
+LOAD_T208 camera_hud_toque             +   43 ms  (total 472912 ms)
+LOAD_T208 audio                        +   52 ms  (total 472964 ms)
+ABERTURA: full (8.9 s antes da contagem)
+LOAD_T208 abertura_montada             +  105 ms  (total 473069 ms)
+LOAD_T208 ready_fim                    +   48 ms  (total 473117 ms)
+  ok    test_race_look_scene_t241.gd :: test_look_moves_only_the_camera_in_every_mode
+  ok    test_race_look_scene_t241.gd :: test_touch_eye_button_hold_and_slide
+  ok    test_touch_scroll.gd :: test_drag_on_card_scrolls_and_does_not_select
+  ok    test_touch_scroll.gd :: test_tap_on_card_still_selects
+  ok    test_touch_scroll.gd :: test_plain_scroll_container_had_the_bug
+  ok    test_touch_scroll.gd :: test_children_added_later_let_touch_pass
+  ok    test_touch_scroll.gd :: test_keyboard_and_gamepad_still_select
+  ok    test_touch_scroll_mouse.gd :: test_click_that_rebuilds_list_does_not_glue_list_to_mouse
+  ok    test_touch_scroll_mouse.gd :: test_wheel_scrolls_and_sticks
+  ok    test_touch_scroll_mouse.gd :: test_mouse_drag_with_button_scrolls_and_does_not_click
+  ok    test_touch_scroll_mouse.gd :: test_mouse_drag_works_without_touchscreen
+  ok    test_touch_scroll_mouse.gd :: test_touch_reaches_end_of_long_list
+  ok    test_touch_scroll_mouse.gd :: test_tap_after_scroll_selects_the_item_under_finger
+
+624 testes, 0 falharam
+ERROR: 3 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 47 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -837,3 +837,29 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   chave `dev_unlock` (`Settings.dev_unlock`).
 - `GameState.set_dev_unlock(on)` guarda o dinheiro real ao ligar e devolve ao desligar (gastos do teste somem). Dinheiro
   `DEV_CASH` 99.999.999; Fama `DEV_FAME` 99.999. Só local: o servidor online não muda.
+
+## Garagem em 3 áreas (T-271)
+
+- Arquivos (`game/scripts/ui/`): `garage_screen.gd` (estado: `_tab`, `_sub`, `_slot`, `_sel`; `_refresh` redesenha tudo,
+  `_select(id)` troca só a seleção e a ficha), `garage_layout.gd` (esqueleto por proporção 27 : 49 : 24, barra de cima e de
+  baixo), `garage_categories.gd` (abas e subcategorias, `sub_of_slot`, `slots_of`), `garage_slot_picker.gd` (seletor do
+  encaixe), `garage_cards.gd` (cartão e estados `GarageCards.State`), `garage_shop.gd` (cartões das peças, pintura, luzes,
+  adesivos, comprar), `garage_lists.gd` (modelo, mecânica, reparo), `garage_sheet.gd` / `garage_sheet_more.gd` (ficha),
+  `garage_style.gd` (paleta da garagem e animações), `part_thumbs.gd` (miniaturas com reserva).
+- Encaixe novo: entra em `GarageDecoNav.AREAS` (lugar) e aparece sozinho na subcategoria certa; `GarageCategories.SPLIT`
+  manda `hubcaps` para Rodas e `interior` para Interior.
+- Miniaturas: `godot --path game --resolution 640x400 -s res://tools_dev/make_thumbs_t271.gd -- [--kind=parts|bodies|cabs|all]
+  [--only=id1,id2] [--out=ABS] [--sheet=ABS.png]` (janela; ~4 min tudo). Depois `--import` e, nos `.import` NOVOS de
+  `assets/ui/thumbs/`, troque `compress/mode=0` por `1` e `lossy_quality` para `0.85` (WebP com perda) e rode `--import` de
+  novo. Peça nova sem miniatura: o teste `test_garage_t271` acusa; a tela mostra o ícone de reserva.
+- Armadilhas: (1) `Button.clip_text = true` com tamanho mínimo 0 numa HBox sem expandir = botão sem texto (a barra de baixo
+  usa `clip_text = false`); (2) Label com `OVERRUN_TRIM_ELLIPSIS` e `SIZE_SHRINK_CENTER` encolhe até "PRÉ…" (a etiqueta da
+  prévia não corta: o nome é encurtado no código); (3) o "Modo de teste" do Marco (T-268) deixa o dinheiro infinito: o
+  `run_tests.gd` o desliga na memória antes de cada arquivo e o `--demo` da garagem também; (4) janela de 1920x1080 num
+  monitor de 1080 de altura sai com 1061 (barra de título): `--shot-size=WxH` deixa a janela sem borda no tamanho exato;
+  (5) script `-s` que cita uma classe que usa autoload (ex.: `GarageDecoNav` → `UiTheme` → `AudioBus`) dá "Identifier not
+  found" na compilação: carregue com `load(...)` em tempo de execução.
+- Depuração: `--cat=<sub>` (ex.: `--tab=model --cat=cab`), `--slot=`, `--deco=paint|lights|decals`, `--preview=ID`,
+  `--shot-size=1920x1080`. Prints: `bash tools/capture_t271.sh [PASTA] [RES ...]` (padrão `docs/capturas_t271`, 3 resoluções;
+  `CASES="modelo frente_noite ..."` escolhe os casos).
+- Testes: `-- --only=garage` (`test_garage_t271.gd`, `test_garage_deco_nav.gd`, `test_garage_preview.gd`, `test_garage_camera.gd`).

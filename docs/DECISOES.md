@@ -1773,3 +1773,59 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - Catálogo: `dimensions_m` da saia = a maior saia montada (um lado) num caminhão jogável (0,10 × 1,08 × 10,93 m, baú
   longo com cabine curta), lida dos encaixes; o teste aceita até 11,5 m de comprimento só para a saia (as outras peças
   continuam até 6 m).
+
+## 2026-10-29 · T-271 · Garagem em 3 áreas, com miniaturas renderizadas e ficha única
+
+- **Pedido do Marco**: refazer a garagem com cara de jogo comercial sem reconstruir do zero: categorias à esquerda
+  (~27%), caminhão 3D de verdade no centro, loja/ficha à direita, cartões com miniatura em 2 colunas, ficha única com
+  dados reais, barra de baixo agrupada, paleta própria. Reaproveitado: palco 3D (`GarageStage`), prévia T-171
+  (`GaragePreview`), compra/instalação/venda/reparo do `GameState`, cores L/R e letreiro (`GarageDecoStyle`), deque de 2
+  níveis, adesivos, buzinas, ficha técnica (`GarageInfoPanel`), rolagem por toque (`TouchScroll`).
+- **Não mudou**: preços, fórmulas, progressão, protocolo de rede (continua 23), formato do save. A tela só lê e chama
+  as mesmas funções do `GameState`.
+- **Layout** (`GarageLayout`, só containers e proporções 27 : 49 : 24): ESQUERDA = 4 abas + subcategorias fixas + lista
+  com rolagem; CENTRO livre (o caminhão é enquadrado no meio dessa área: `GarageStage.frame_area`, que também afasta
+  um pouco nas vistas de lado `VIEW_FIT` para o caminhão inteiro caber entre os painéis; o zoom do jogador não é mais
+  zerado a cada clique); DIREITA = ficha. Base 960×540 `canvas_items/expand`: 1920×1080, 1600×900 e 1366×768 dão o
+  mesmo layout (só a escala muda); no celular 20:9 as 3 áreas crescem na mesma proporção.
+- **Categorias só com o que existe nos dados** (`GarageCategories`): MODELO > Carroceria, Cabine ("Chassi" não é escolha
+  separada no jogo: vem com o modelo); DECORAÇÃO > Frente, Teto, Lateral, Traseira, Rodas (calotas), Interior (interior
+  da cabine), Pintura, Luzes, Adesivos; MECÂNICA > Motor, Turbo, Escape, Extras (freio-motor, pneus esportivos), Buzina
+  (não há câmbio nem suspensão no jogo); REPARO > Tudo. Nada foi inventado.
+- **Encaixes**: em cada lugar do caminhão um seletor compacto FIXO acima da lista (anterior / nome + lista que abre na
+  própria tela / próximo) e os cartões do encaixe aberto na lista que rola (a lista rola até a peça escolhida) (antes: 28 botões e a lista de peças no painel da direita).
+- **Cartões** (`GarageCards`, 2 colunas): miniatura, nome, etiqueta de raridade (texto na cor da raridade; "Clássica"
+  para as antigas), linha de estado com ícone + texto (preço, POSSUI, INSTALADA, cadeado + Fama, NÃO CABE, preço em
+  vermelho sem saldo) — nunca só cor; selecionado = borda ciano.
+- **Ficha única** (`GarageSheet`/`GarageSheetMore`): miniatura grande, nome, encaixe · lugar, raridade, estado; AÇÕES
+  logo em cima (COMPRAR E INSTALAR, SÓ COMPRAR, INSTALAR, REMOVER, VENDER, VER NO CAMINHÃO / VOLTAR AO ATUAL, motivo
+  quando não dá: falta Fama/saldo); DADOS (peso, durabilidade, destaque, proteção, Fama); COMPARADO AO ATUAL (massa,
+  0–100 e destaque da montagem com a peça, pelo `GameState.preview`, contra a instalada no encaixe); cores/luzes/
+  letreiro da peça comprada e o 2º nível do deque. A antiga faixa "PRÉVIA" do painel direito saiu (as ações dela estão
+  na ficha); a etiqueta "◉ PRÉVIA · peça" no alto do centro ficou. O botão "VER DE NOITE" por encaixe saiu (repetia o
+  DIA/NOITE da barra de baixo).
+- **Miniaturas renderizadas dos modelos reais** (`tools_dev/make_thumbs_t271.gd`, janela): cada peça é montada de
+  verdade num caminhão (mesma montagem da garagem/corrida, com a variante de cor da peça), o caminhão vai para uma
+  camada que a câmera não vê e a câmera enquadra só a peça (lado direito; calotas de fora); ângulo por lugar (frente,
+  teto, lateral, traseira, rodas, interior; foguete/contorno do teto de lado e de cima), mesma luz, PNG 320×200 com
+  transparência. Escada, retrovisor e escapamento alto levam a silhueta escura do caminhão atrás (sozinhos viravam um
+  risco). Modelos = caminhão inteiro na cor de fábrica; cabines = frente do baú médio. 183 peças + 10 modelos + 6
+  cabines; importadas como WebP com perda (≈ 5–10 KB cada no APK, ~1,5 MB no total; PNG no Git ~7 MB).
+  Sem arquivo (ex.: motor, turbo, escape, que não têm modelo 3D) cai num ícone do lugar/tipo (`PartThumbs`):
+  dá para pôr miniaturas novas depois em `assets/ui/thumbs/<tipo>/<id>.png` sem mexer no código.
+- **Paleta da garagem** (`GarageStyle`, só a garagem; as outras telas continuam com o `UiTheme`): rosa #FF1685,
+  ciano #00DDF5, fundo #101018, painéis #191923, secundário #242431, texto #F1F1F5, texto secundário #9299B0,
+  lendário #FFC83D (cores do pedido do Marco; fora da paleta de pixel art, que é dos sprites).
+- **Ícones novos** (desenho nosso no traço dos Lucide): frente, teto, lateral, traseira, roda, banco, sol, lua,
+  lâmpada, adesivo, buzina e setas.
+- **Animações curtas** (tween de modulate, barato): troca de categoria (a lista e a ficha aparecem suaves), brilho no
+  cartão escolhido, brilho na ficha e no cartão ao comprar, aviso que aparece pulsando, câmera que já deslizava entre
+  as vistas, vista atual destacada na barra de baixo.
+- **Conjuntos salvos (Estrada/Exposição/Noturno): NÃO feitos.** O perfil guarda uma montagem só (`installed`,
+  `paint`, `light_pattern`, `decals`); não existe mecanismo de preset. Fazer exigiria um campo novo no save (lista de
+  montagens com nome) — mudança no formato do save, fica para o Marco decidir.
+- **Prévia de modelo (carroceria) antes de comprar: NÃO feita.** O palco monta o modelo a partir do perfil; mostrar um
+  modelo não comprado precisaria mexer no `GarageStage`/perfil. Hoje a ficha mostra a miniatura, capacidade, carga,
+  preço e Fama.
+- **Testes**: o executor de testes desliga o "Modo de teste" do Marco (T-268) só na memória antes de cada arquivo
+  (com ele ligado o dinheiro é infinito e os testes de compra falhavam no PC dele). `--demo` da garagem também.
