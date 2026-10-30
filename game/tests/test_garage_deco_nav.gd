@@ -107,10 +107,12 @@ func test_categories_are_fixed_and_cover_every_slot() -> void:
 	scene._pick_slot("grille", true)
 	check_eq(scene._slot, "grille", "escolher o encaixe abre as pecas")
 	check_eq(scene.shop.cards.size(), gs.parts_for_slot("grille").size(), "um cartao por peca do encaixe")
-	check(scene._left.find_child("SlotPicker", true, false) != null, "seletor do encaixe (anterior / nome / proximo)")
+	var fixed: Node = scene._ui["left_fixed"]
+	check(fixed.find_child("SlotPicker", true, false) != null, "seletor do encaixe (anterior / nome / proximo)")
+	check(not _inside_scroll(fixed), "seletor fixo, fora da rolagem dos cartoes")
 	scene._set_sub("paint")
 	check_eq(scene._slot, "", "trocar de subcategoria fecha o encaixe")
-	check(_slot_buttons(scene._left).is_empty(), "PINTURA nao mostra os encaixes")
+	check(_slot_buttons(scene._ui["left_fixed"]).is_empty() and _slot_buttons(scene._left).is_empty(), "PINTURA nao mostra os encaixes")
 	check(scene._left.find_children("*", "GridContainer", true, false).size() > 0, "PINTURA mostra as cores")
 	scene._set_sub("decals")
 	check(scene._left.get_child_count() > 2, "ADESIVOS mostra os cartoes de adesivo")
@@ -126,16 +128,17 @@ func test_slot_list_opens_inline_and_reaches_every_slot() -> void:
 	var scene: Node = _open_garage()
 	var gs: Node = _gs()
 	scene._set_sub("side")
-	var name_btn: Button = scene._left.find_child("SlotName", true, false)
+	var fixed: Node = scene._ui["left_fixed"]
+	var name_btn: Button = fixed.find_child("SlotName", true, false)
 	check(name_btn != null, "botao com o nome do encaixe")
 	name_btn.pressed.emit()
-	var slots: Array[Button] = _slot_buttons(scene._left)
+	var slots: Array[Button] = _slot_buttons(fixed)
 	check_eq(slots.size(), GarageCategories.slots_of(gs, "side").size(), "a lista abre na propria tela (sem janela) com todos os encaixes da lateral")
 	var last: String = GarageCategories.slots_of(gs, "side").back()
 	slots[slots.size() - 1].pressed.emit()
 	check_eq(scene._slot, last, "tocar no ultimo encaixe abre ele")
-	check(_slot_buttons(scene._left).is_empty(), "escolher fecha a lista")
-	(scene._left.find_child("SlotNext", true, false) as Button).pressed.emit()
+	check(_slot_buttons(scene._ui["left_fixed"]).is_empty(), "escolher fecha a lista")
+	(scene._ui["left_fixed"].find_child("SlotNext", true, false) as Button).pressed.emit()
 	check_eq(scene._slot, GarageCategories.slots_of(gs, "side")[0], "proximo depois do ultimo volta ao primeiro")
 	scene.free()
 
@@ -169,8 +172,10 @@ func test_drag_over_part_card_does_not_preview_but_tap_does() -> void:
 	scene._pick_slot("front_bumper", true)
 	_settle(scene)
 	var card: Control = null
-	for id in scene.shop.cards:
-		if _gs().installed_id("front_bumper") != String(id):
+	var vis_rect: Rect2 = (scene._left.get_parent() as Control).get_global_rect()
+	for id in scene.shop.cards:                      # cartao de peca nao instalada inteiro na tela (o arraste sobe 40)
+		var cr: Rect2 = (scene.shop.cards[id] as Control).get_global_rect()
+		if _gs().installed_id("front_bumper") != String(id) and vis_rect.encloses(cr) and cr.position.y > vis_rect.position.y + 50:
 			card = scene.shop.cards[id]
 			break
 	check(card != null, "encaixe com cartao de peca para previa")
@@ -178,7 +183,7 @@ func test_drag_over_part_card_does_not_preview_but_tap_does() -> void:
 		scene.free()
 		return
 	var r: Rect2 = card.get_global_rect()
-	var p: Vector2 = r.position + Vector2(r.size.x * 0.5, 14)   # na miniatura do cartao
+	var p: Vector2 = r.get_center()                             # no meio do cartao
 	_touch(p, true)
 	_drag(p, p + Vector2(0, -40), 6)
 	_touch(p + Vector2(0, -40), false)
@@ -186,7 +191,7 @@ func test_drag_over_part_card_does_not_preview_but_tap_does() -> void:
 	_settle(scene)
 	(scene._left.get_parent() as TouchScroll)._stop()   # o embalo do arraste terminou
 	r = card.get_global_rect()
-	p = r.position + Vector2(r.size.x * 0.5, 14)
+	p = r.get_center()
 	_touch(p, true)
 	_touch(p, false)
 	check(scene.preview.active(), "toque parado no cartao abre a previa")

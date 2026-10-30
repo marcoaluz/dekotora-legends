@@ -98,8 +98,13 @@ static func _left(mid: HBoxContainer, ui: Dictionary) -> void:
 	subs.add_theme_constant_override("v_separation", 4)
 	v.add_child(subs)
 	v.add_child(UiKit.divider())
+	var fixed := VBoxContainer.new()            # seletor do encaixe (DECORACAO): fixo, nao rola junto com os cartoes
+	fixed.name = "LeftFixed"
+	fixed.add_theme_constant_override("separation", 4)
+	v.add_child(fixed)
 	var s: Array = _scroll("LeftScroll")
 	v.add_child(s[0])
+	ui["left_fixed"] = fixed
 	ui["left_panel"] = p
 	ui["tabs"] = tabs
 	ui["subs"] = subs

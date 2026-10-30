@@ -8,6 +8,7 @@ extends RefCounted
 static func build(scr: Node) -> void:
 	var gs: Node = scr.gs
 	var left: VBoxContainer = scr._left
+	var fixed: VBoxContainer = scr._ui["left_fixed"]
 	var cur: String = scr._slot
 	var sub: String = scr._sub
 	scr.shop.cards.clear()
@@ -18,7 +19,7 @@ static func build(scr: Node) -> void:
 	var row := HBoxContainer.new()
 	row.name = "SlotPicker"
 	row.add_theme_constant_override("separation", 4)
-	left.add_child(row)
+	fixed.add_child(row)
 	var many: bool = slots.size() > 1
 	var prev: Button = GarageStyle.chip_button("", "chevron-left", false, 32)
 	prev.name = "SlotPrev"
@@ -50,7 +51,7 @@ static func build(scr: Node) -> void:
 		grid.columns = 2
 		grid.add_theme_constant_override("h_separation", 4)
 		grid.add_theme_constant_override("v_separation", 4)
-		left.add_child(grid)
+		fixed.add_child(grid)
 		for slot in slots:
 			var inst: String = gs.installed_id(slot)
 			var b: Button = GarageStyle.chip_button(Tr.t("slot." + slot), "circle-check" if inst != "" else "", slot == cur, 30)
@@ -62,7 +63,7 @@ static func build(scr: Node) -> void:
 				b.add_theme_color_override("icon_normal_color", GarageStyle.PINK)
 			b.pressed.connect(func() -> void: scr._pick_slot(slot, true))
 			grid.add_child(b)
-		left.add_child(UiKit.divider())
+		fixed.add_child(UiKit.divider())
 	if cur != "":
 		var holder := VBoxContainer.new()
 		holder.name = "SlotCards"

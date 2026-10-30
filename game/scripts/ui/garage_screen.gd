@@ -74,6 +74,8 @@ func _apply_debug(dbg: Dictionary) -> void:
 		_slot = _first_slot(_sub)
 	if preview.part_id != "":
 		_sel = preview.part_id
+	elif _tab == "model" and _sub == "cab":
+		stage.focus_view("front")
 
 
 func _wire_bottom() -> void:
@@ -169,6 +171,7 @@ func _refresh() -> void:
 	if _sel == "":
 		_sel = _default_sel()
 	_clear(_left)
+	_clear(_ui["left_fixed"])
 	_build_left()
 	_build_sheet()
 	_reveal_selected.call_deferred()
