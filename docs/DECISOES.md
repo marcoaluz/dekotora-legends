@@ -1829,3 +1829,49 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   preço e Fama.
 - **Testes**: o executor de testes desliga o "Modo de teste" do Marco (T-268) só na memória antes de cada arquivo
   (com ele ligado o dinheiro é infinito e os testes de compra falhavam no PC dele). `--demo` da garagem também.
+
+## 2026-10-30 · T-272 · Decisão do Marco sobre a auditoria (P1–P20) e etapa 2: caminhão de fábrica limpo
+
+- **Decisão do Marco (2026-10-30): "pode aplicar o recomendado"** = todas as opções ★ das perguntas P1 a P19 da seção 7
+  de `docs/AUDITORIA_T272.md`: P1 (a) peça removida devolve o preço cheio e sai do perfil; P2 (a) "Caixa lateral" sai
+  inteira (3 peças + encaixe); P3 (a) as 2 lanternas traseiras saem; P4 (a) "Mural: sol e ondas" sai junto com "Mural:
+  raios"; P5 (a) homenagens limpas e a gueixa vira mural de fábrica grátis e removível do baú rosa; P6 luz funcional =
+  faróis, setas da frente e lanternas de trás do para-choque (o resto sai, inclusive o andon 銀河丸); P7 (a) bots e rivais
+  ganham mais peças da loja (exige protocolo novo: fica para a etapa 3); P8 (a) nenhum caminhão Dekotora com placa
+  (trânsito mantém); P9 (a) grade × frisos: instalar um tira o outro; P10 (a) deque estica até a carga nas HAYATE; P11
+  trilho da escada 0,30 m acima do teto e caixa de LED 0,24 m; P12 (a) contorno de LED da porta de trás como peça nova;
+  P13 (a) LED no retrovisor como opção da peça + degraus/para-lamas com LED como peças novas; P14 (a) faróis auxiliares
+  só nos para-choques com lugar; P15 (a) grades por família de cabine + grades novas; P16 cobertura de lona da graneleira
+  e da Lona verde intocada, tampas com imagem/cor/LED; caçamba "tapada" = lona preta enrolada (só visual); P17
+  frente/teto/retrovisor/degraus/escada = cabine, o resto = carga, rodas da frente com a cabine, mecânica do perfil, e
+  pintura (a) uma cor para a cabine e outra para a carga; P18 modelos salvos separados de cabine e de carga (até 10),
+  instala só o que tem e cabe; P19 peça que não cabe continua sua e sai da montagem, sem reembolso. **P20** (palavra
+  "Controno" solta no fim do docx) ficou sem resposta: tratada como sem observação extra.
+- **Etapa 2 feita no jogo, sem regerar os .glb** (como a `RearDoorLamps` da T-239): `StockClean`
+  (`game/scripts/truck/stock_clean.gd`) corta por peça solta (`LampMesh`) e pela forma/lugar, em todas as 55 combinações
+  jogáveis e nos LODs: luzinhas de 7,5 cm (12 triângulos, nunca `lamp_white`: fileiras do baú, sobrancelha abaixo do
+  para-brisa, grade lateral das abertas, armação da graneleira), marcadores laterais âmbar (4 × 7 × 16 cm), andons
+  (painel `andon_panel`, kanji, luzinhas rosa, moldura e pés cromados) e o neon ciano de baixo (`lamp_cyan` comprido e
+  baixo). As zonas `front_lamp_*` dos encaixes não servem de guarda (englobam as pontas da sobrancelha). Nos LODs as
+  luzinhas são simplificadas: sai a peça a menos de 7 cm de uma tirada do modelo cheio (mesmo material).
+- **Fica** (P6): faróis, lanterna âmbar da quina (seta), lanternas/refletores de trás, rodas, retrovisores, estrutura
+  (trilhos, torii da graneleira sem o andon, molduras) e as luzes que vieram com os modelos de cabine/chassi de terceiros
+  (ex.: as 5 luzes de teto da cabine chata, os marcadores da cabine americana). A lona preta da graneleira e a da Lona
+  verde não mudam.
+- **Mural de fábrica = cor da pintura**: a malha `mural` fica (adesivos e `DecalPlacer.bau_box` usam), sem textura, cor =
+  `set_paint_color` exata, com as normais da chapa e sem a luz falsa das luzinhas (`MuralGlow` só na decoração antiga e
+  nas pinturas compradas). Vale para baús, tampas da graneleira e Canter.
+- **Sem placas** (P8): `TruckNode.show_plates` (falso) — nenhum caminhão Dekotora (jogador, bots, rivais, online) cria
+  placa; o trânsito mantém as dele. O fundo branco da placa que faz parte de algumas peças e do baú continua (a etapa 7
+  traz a categoria Placas).
+- **Gueixa = peça de fábrica do baú rosa** (P5): `mural_geisha_pinkbox` (slot `mural`, ajuste `paint` com a arte e os
+  neons de sempre, `aspect` 3,55 = o retângulo do baú rosa, então a arte estica como antes), preço 0, peso 0, Fama 0
+  (destaque não muda). Campos novos: `PartDef.factory_of` (só cabe/aparece nesse modelo; só quem tem o modelo pode
+  pegar de novo, de graça) e `BodyDef.factory_parts` (comprar o modelo dá e instala). Quem já tinha o baú rosa ganha a
+  peça uma vez na migração (`factory_granted`; instala só se o baú rosa está em uso e o mural vazio; vender não faz
+  voltar). Bots com baú rosa sem mural sorteado (offline e sala online) e o rival Trovão Rosa usam a gueixa
+  (`TruckConfig.with_factory_parts`). Sem mudar `SAVE_VERSION` nem o protocolo (peça de peso 0: física igual; cliente
+  antigo ignora o id desconhecido).
+- **Decoração antiga só para comparar**: `TruckNode.factory_deco = true` (`shot_t231.gd --factory-deco`).
+- **Não mudou**: física, preços, economia, rede/protocolo (continua 23), encaixes (`truck/sockets`), `.glb`. A escada da
+  quina (T-267, estreita por causa das fileiras de luzinhas) continua estreita até regerar os encaixes (etapa 5).

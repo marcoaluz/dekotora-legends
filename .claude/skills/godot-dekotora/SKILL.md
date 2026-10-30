@@ -863,3 +863,25 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `--shot-size=1920x1080`. Prints: `bash tools/capture_t271.sh [PASTA] [RES ...]` (padrão `docs/capturas_t271`, 3 resoluções;
   `CASES="modelo frente_noite ..."` escolhe os casos).
 - Testes: `-- --only=garage` (`test_garage_t271.gd`, `test_garage_deco_nav.gd`, `test_garage_preview.gd`, `test_garage_camera.gd`).
+
+## Caminhão de fábrica limpo (T-272 etapa 2)
+
+- `StockClean.strip(model, sockets)` (`game/scripts/truck/stock_clean.gd`), chamado no `TruckNode._ready` logo depois do
+  `RearDoorLamps.strip` (depois de `_attach_lods`, antes do cromo e do `_apply_light_materials`: precisa dos nomes dos
+  materiais). Corta por peça solta (`LampMesh.pieces`): luzinha = 12 triângulos, maior lado ≤ 0,12 m, nunca `lamp_white`;
+  marcador lateral âmbar 4 × 7 × 16 cm; andon = `andon_panel` + o que está dentro dele (kanji, luzinhas) + moldura/pés
+  `chrome`; neon de baixo = `lamp_cyan` comprido e baixo. LODs (meta `lod`): sai a peça a menos de 7 cm de uma tirada
+  do modelo cheio. `StockClean.left(...)` conta o que sobrou (testes). Corte comum: `LampMesh.without(mesh, tris)`.
+- **Armadilha**: as zonas `front_lamp_*` dos encaixes foram medidas por raios e ENGLOBAM as pontas da sobrancelha de
+  luzinhas: não use como "guarda" de luz funcional (use `headlight_`/`blinker_`/`rear_lamp_`).
+- `TruckNode.factory_deco = true` (antes do `add_child`) volta a decoração antiga (luzinhas, andons, neon, mural
+  sol/montanha, placas): só para capturas "antes" (`shot_t231.gd --factory-deco`, `--paint=#hex`).
+- Mural de fábrica limpo: a malha `mural` FICA (adesivos/`DecalPlacer.bau_box` usam), sem textura, cor =
+  `set_paint_color`, sem emissão (`MuralGlow` só na decoração antiga e nas pinturas compradas).
+- Placas: `TruckNode.show_plates` (falso) — caminhão Dekotora sem placa; o trânsito tem as dele.
+- Peça de fábrica de um modelo: `PartDef.factory_of` (só cabe/monta nele; `TruckNode.apply_loadout` pula em outro
+  modelo) + `BodyDef.factory_parts` (`GameState.buy_body` dá e instala; `_grant_factory_parts` na migração, uma vez por
+  modelo em `factory_granted`). Bots: `TruckConfig.with_factory_parts(ids, body)`. Hoje só `mural_geisha_pinkbox`.
+- Sonda: `godot --headless --path game -s res://tools_dev/probe_t272.gd -- --truck=pinkbox:jac [--clean] [--mats=lamp_]`
+  ou `--all [--clean]`. Prints: `bash tools/capture_t272e2.sh [prints|folhas|tudo] [PASTA_MEDIA_DO_DOCX]`
+  (→ `docs/capturas_t272_e2/`). Testes `-- --only=stock_clean`.

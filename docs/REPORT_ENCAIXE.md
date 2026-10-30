@@ -137,20 +137,20 @@ placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por
 
 | Caminhão | Murais OK | Lateral (m) | Traseiras OK | Traseira (m) | Tetos OK | Teto (m) | Falhas |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| alubox_americana | 15/15 | 8.15 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.18 | nenhuma |
-| alubox_chata | 15/15 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
-| alubox_curta | 15/15 | 9.28 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.28 | nenhuma |
-| alubox_flat_quad | 15/15 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
-| alubox_flat_wide | 15/15 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
-| alubox_jac | 15/15 | 9.18 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.20 | nenhuma |
-| base_americana | 15/15 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_chata | 15/15 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_curta | 15/15 | 9.40 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 9.38 | nenhuma |
-| base_flat_quad | 15/15 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_flat_wide | 15/15 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_jac | 15/15 | 8.82 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.80 | nenhuma |
-| canter | 15/15 | 4.42 × 1.73 | 14/14 | 2.10 × 1.83 | 10/10 | 2.17 × 4.83 | nenhuma |
-| carreta (guardada) | 15/15 | 13.05 × 1.85 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 13.07 | nenhuma |
+| alubox_americana | 16/16 | 8.15 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.18 | nenhuma |
+| alubox_chata | 16/16 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
+| alubox_curta | 16/16 | 9.28 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.28 | nenhuma |
+| alubox_flat_quad | 16/16 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
+| alubox_flat_wide | 16/16 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
+| alubox_jac | 16/16 | 9.18 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.20 | nenhuma |
+| base_americana | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
+| base_chata | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
+| base_curta | 16/16 | 9.40 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 9.38 | nenhuma |
+| base_flat_quad | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
+| base_flat_wide | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
+| base_jac | 16/16 | 8.82 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.80 | nenhuma |
+| canter | 16/16 | 4.42 × 1.73 | 14/14 | 2.10 × 1.83 | 10/10 | 2.17 × 4.83 | nenhuma |
+| carreta (guardada) | 16/16 | 13.05 × 1.85 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 13.07 | nenhuma |
 | dump_americana | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | dump_chata | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | dump_curta | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
@@ -163,24 +163,24 @@ placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por
 | graneleira_flat_quad | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_flat_wide | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_jac | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
-| leve_americana | 15/15 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.10 | nenhuma |
-| leve_chata | 15/15 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
-| leve_curta | 15/15 | 6.03 × 1.80 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 6.38 | nenhuma |
-| leve_flat_quad | 15/15 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
-| leve_flat_wide | 15/15 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
-| leve_jac | 15/15 | 5.45 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.85 | nenhuma |
-| longo_americana | 15/15 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.53 | nenhuma |
-| longo_chata | 15/15 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
-| longo_curta | 15/15 | 10.43 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 10.78 | nenhuma |
-| longo_flat_quad | 15/15 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
-| longo_flat_wide | 15/15 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
-| longo_jac | 15/15 | 9.85 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 10.25 | nenhuma |
-| pinkbox_americana | 15/15 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_chata | 15/15 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_curta | 15/15 | 9.00 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.03 | nenhuma |
-| pinkbox_flat_quad | 15/15 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_flat_wide | 15/15 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_jac | 15/15 | 8.82 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.93 | nenhuma |
+| leve_americana | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.10 | nenhuma |
+| leve_chata | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
+| leve_curta | 16/16 | 6.03 × 1.80 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 6.38 | nenhuma |
+| leve_flat_quad | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
+| leve_flat_wide | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
+| leve_jac | 16/16 | 5.45 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.85 | nenhuma |
+| longo_americana | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.53 | nenhuma |
+| longo_chata | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
+| longo_curta | 16/16 | 10.43 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 10.78 | nenhuma |
+| longo_flat_quad | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
+| longo_flat_wide | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
+| longo_jac | 16/16 | 9.85 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 10.25 | nenhuma |
+| pinkbox_americana | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
+| pinkbox_chata | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
+| pinkbox_curta | 16/16 | 9.00 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.03 | nenhuma |
+| pinkbox_flat_quad | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
+| pinkbox_flat_wide | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
+| pinkbox_jac | 16/16 | 8.82 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.93 | nenhuma |
 | tanker_americana | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | tanker_chata | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | tanker_curta | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
@@ -194,7 +194,7 @@ placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por
 | tarp_flat_wide | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | tarp_jac | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 
-Pinturas: **1248 de 1248** combinações cabem (os murais contam os 2 lados numa combinação). Cada face é um retângulo
+Pinturas: **1280 de 1280** combinações cabem (os murais contam os 2 lados numa combinação). Cada face é um retângulo
 medido por raios no plano real da lataria (`blender/scripts/lib/paint_measure.py`), por dentro do contorno de LED;
 a arte nunca sai espelhada (u × v = normal) e fica fora das zonas protegidas (a traseira é tinta na porta: isenta só
 de `rear_doors`). Conferido por `PaintFit.problems`.
@@ -410,7 +410,7 @@ faróis e estica na caixa de cada cabine. Escapamento: no vão entre a cabine e 
 (caçamba sem topo plano não tem). Calota: em cada roda de fora. Interior: pintura no retângulo do para-brisa (`PaintFit`).
 Conferido vértice a vértice (`Lot5Fit.problems`, `Lot5Fit.wheel_problems`).
 
-**Total geral (lotes 1, 2, 4, 5, para-choques grandes e pinturas): 6530 de 6530 combinações cabem.**
+**Total geral (lotes 1, 2, 4, 5, para-choques grandes e pinturas): 6562 de 6562 combinações cabem.**
 
 ## Falhas
 

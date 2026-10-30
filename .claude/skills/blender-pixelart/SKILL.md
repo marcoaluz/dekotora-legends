@@ -403,3 +403,12 @@ um problema visual não puder ser entendido pelos renders.
 - Depois: `python -I tools/gen_t258_data.py --manifest blender/renders/t266/praia.json` e
   `bash tools/import_textures_3d.sh game/assets/vehicles/dekotora/paint_wall/mural game/assets/vehicles/dekotora/paint_wall/rear game/assets/vehicles/dekotora/paint_wall/roof`.
 - Build determinístico (mesmas imagens = mesmos bytes).
+
+## Decoração de fábrica dos caminhões (T-272 etapa 2)
+
+- Os `.glb` dos caminhões ainda trazem a decoração antiga (`truck3d/deco.py`: fileiras `mk_*`, sobrancelha `cab_brow`,
+  andons `_andon`; `body.py`/`graneleira.py`/`canter.py`/`t218_bodies.py`: `underglow_*`, `side_marker_*`,
+  `guard_lamps`; `build_t240_kits.py` chama `cab_brow`), mas o JOGO tira tudo no carregamento (`StockClean`). Por isso
+  os encaixes (`build_sockets.py`) continuam medidos COM as luzinhas (ex.: escada da quina estreita, T-267).
+- Se um dia regerar os caminhões sem a decoração (APK menor, escada larga de novo): tirar esses blocos, regerar os 56
+  encaixes, `stack_fit.json`, miniaturas e o `REPORT_ENCAIXE`; o `StockClean` passa a não achar nada (inofensivo).
