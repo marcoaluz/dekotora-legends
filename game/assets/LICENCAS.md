@@ -12,6 +12,8 @@
 | Textura Metal 012 (cor, rugosidade, normal; 512 px) | `blender/cc0/Metal012/` (gravada em `tex_box_*.png`) | ambientCG (ambientcg.com/view?id=Metal012) | CC0 1.0 |
 | Textura Rubber 004 (rugosidade, normal; 512 px) | `blender/cc0/Rubber004/` (gravada em `tex_box_*.png`) | ambientCG (ambientcg.com/view?id=Rubber004) | CC0 1.0 |
 | Ícones Lucide v0.400.0 (recoloridos para branco, 48 px) | `assets/ui/icons/*.svg` | lucide.dev (pacote `lucide-static`) | ISC |
+| Ícones da garagem T-271 (car_front, roof, side, rear, wheel, seat, sun, moon, lightbulb, sticker, horn, chevron_*) | `assets/ui/icons/*.svg` | desenho nosso (traço no estilo Lucide) | do projeto |
+| Miniaturas da garagem (T-271), renders dos nossos modelos | `assets/ui/thumbs/` | `tools_dev/make_thumbs_t271.gd` | do projeto |
 | Cabine "cara chata" (malha reduzida e refeita do International CF500; marca apagada) | `assets/vehicles/dekotora/truck/*_chata.glb` | CGTrader, autor dany-sanchez | Royalty Free (no AI), confirmado pelo Marco em 2026-10-18 |
 | Van 01 (reduzida, sem marca) | `assets/vehicles/traffic/car_van01*` | CGTrader, autor foad3d | Royalty Free, confirmado pelo Marco em 2026-10-18 |
 | Caminhão Canter e cabine curta (cabine, chassi, motor, suspensão, tanque e lanternas reduzidos e re-texturizados do JAC 1045; emblema "JAC" apagado; baú, rodas e decoração são nossos) | `assets/vehicles/dekotora/truck/dekotora_truck_canter.glb`, `*_curta.glb` | "JAC 1045 Truck", CGTrader (o arquivo não traz o nome do autor; exportado do Luxion KeyShot) | Royalty Free, confirmado pelo Marco em 2026-10-18 |
