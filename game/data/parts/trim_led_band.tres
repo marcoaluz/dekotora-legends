@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"trim_led_band"
+display_key = "part.trim_led_band"
+slot = &"front_trim"
+zones = PackedStringArray("front")
+weight_kg = 30.0
+durability = 20.0
+fame = 10
+price = 12000
+accessory_id = "trim_led_band"
+rarity = &"comum"
+fame_min = 0

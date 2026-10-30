@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"trim_chrome_triple"
+display_key = "part.trim_chrome_triple"
+slot = &"front_trim"
+zones = PackedStringArray("front")
+weight_kg = 25.0
+durability = 20.0
+fame = 7
+price = 8000
+accessory_id = "trim_chrome_triple"
+rarity = &"comum"
+fame_min = 0

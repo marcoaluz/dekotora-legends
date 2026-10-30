@@ -15,3 +15,4 @@ price = 22000
 accessory_id = "grille_honey_sun"
 rarity = &"incomum"
 fame_min = 20
+fit_cabs = PackedStringArray("chata", "jac", "curta", "canter")

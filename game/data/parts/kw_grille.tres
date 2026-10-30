@@ -14,3 +14,4 @@ fame = 14
 price = 20000
 fame_required = 20
 accessory_id = "kw_grille"
+fit_cabs = PackedStringArray("americana")

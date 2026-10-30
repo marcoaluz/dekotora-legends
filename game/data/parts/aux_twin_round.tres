@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"aux_twin_round"
+display_key = "part.aux_twin_round"
+slot = &"aux_lights"
+zones = PackedStringArray("front")
+weight_kg = 60.0
+durability = 30.0
+fame = 14
+price = 19000
+fame_required = 20
+accessory_id = "aux_twin_round"
+rarity = &"incomum"
+fame_min = 20

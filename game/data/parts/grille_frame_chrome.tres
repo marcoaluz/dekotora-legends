@@ -13,3 +13,4 @@ durability = 50.0
 fame = 8
 price = 12000
 accessory_id = "grille_frame_chrome"
+fit_cabs = PackedStringArray("chata", "jac", "curta", "canter")

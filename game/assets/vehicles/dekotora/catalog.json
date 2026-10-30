@@ -249,7 +249,11 @@
       "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/front/fb_standard_chrome.blend",
       "preview": "res://assets/vehicles/dekotora/previews/fb_standard_chrome_34.png",
       "license": "original (gerado por script; sem texturas externas)",
-      "fit_warnings": []
+      "fit_warnings": [],
+      "aux_room": [
+        "americana",
+        "chata"
+      ]
     },
     {
       "id": "fb_ornate_steps",
@@ -379,118 +383,206 @@
     },
     {
       "id": "bumper_extension_lip",
-      "name": "Extensão decorativa de para-choque",
+      "name": "Lábio do para-choque",
       "category": "front",
-      "model": "res://assets/vehicles/dekotora/accessories/front/bumper_extension_lip.glb",
-      "mount_point": "MOUNT_FRONT_BUMPER",
-      "mount_point_left": null,
-      "mirror_for_left": false,
-      "dimensions_m": {
-        "x": 2.9,
-        "y": 0.292,
-        "z": 0.61
-      },
-      "triangles": 528,
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/bumper_extension_lip.glb",
       "compatibility": [
-        "dekotora_truck_base"
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
       "materials_used": [
         "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_neon",
+        "deco_trim",
         "lamp_amber",
-        "plastic_black"
+        "paint_gold"
       ],
-      "materials_available": {
-        "main": [
-          "chrome",
-          "steel",
-          "paint_gold"
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "lip",
+      "socket": "front_lip",
+      "mount_point": "SOCKET_front_lip",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.5,
+        "y": 0.2,
+        "z": 0.25
+      },
+      "lip": {
+        "up": 0.07,
+        "drop": 0.1,
+        "profile": [
+          [
+            1.0,
+            0.0,
+            "chrome"
+          ],
+          [
+            1.0,
+            0.03,
+            "chrome"
+          ],
+          [
+            0.3,
+            0.13,
+            "chrome"
+          ],
+          [
+            0.0,
+            0.15,
+            "deco_trim"
+          ],
+          [
+            0.0,
+            0.0,
+            "deco_trim"
+          ]
         ],
-        "accent": [
-          "lamp_amber"
+        "leds": [],
+        "motifs": [
+          {
+            "name": "amber",
+            "u": [
+              -0.86,
+              0.86
+            ],
+            "v": 0.42,
+            "d": 0.115
+          }
         ]
       },
-      "customizable": null,
-      "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/front/bumper_extension_lip.blend",
-      "preview": "res://assets/vehicles/dekotora/previews/bumper_extension_lip_34.png",
-      "license": "original (gerado por script; sem texturas externas)",
-      "fit_warnings": []
+      "triangles": 824,
+      "nominal_w": 2.5,
+      "fade_end": 120.0
     },
     {
       "id": "aux_round_lamps_pair",
-      "name": "Par de faróis auxiliares redondos",
+      "name": "Par de faróis auxiliares",
       "category": "front",
-      "model": "res://assets/vehicles/dekotora/accessories/front/aux_round_lamps_pair.glb",
-      "mount_point": "MOUNT_FRONT_BUMPER",
-      "mount_point_left": null,
-      "mirror_for_left": false,
-      "dimensions_m": {
-        "x": 2.07,
-        "y": 0.69,
-        "z": 0.47
-      },
-      "triangles": 3012,
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/aux_round_lamps_pair.glb",
       "compatibility": [
-        "dekotora_truck_base"
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
       "materials_used": [
         "chrome",
-        "lamp_white",
-        "steel"
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
       ],
-      "materials_available": {
-        "main": [
-          "chrome",
-          "steel",
-          "paint_gold"
-        ],
-        "accent": [
-          "lamp_white",
-          "lamp_amber"
-        ]
-      },
+      "materials_available": {},
       "customizable": null,
-      "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/front/aux_round_lamps_pair.blend",
-      "preview": "res://assets/vehicles/dekotora/previews/aux_round_lamps_pair_34.png",
-      "license": "original (gerado por script; sem texturas externas)",
-      "fit_warnings": []
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "aux",
+      "socket": "aux_lights",
+      "mount_point": "SOCKET_aux_lights",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "azul_cromo",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        6.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_aux_round_lamps_pair_day.png",
+      "dimensions_m": {
+        "x": 1.7,
+        "y": 0.25,
+        "z": 0.25
+      },
+      "aux": {
+        "r": 0.1,
+        "bracket": 0.04,
+        "motif": "lamp",
+        "bracket_w": 0.05
+      },
+      "triangles": 1488,
+      "nominal_w": 1.7,
+      "fade_end": 120.0
     },
     {
       "id": "front_trim_set",
-      "name": "Conjunto de frisos frontais",
+      "name": "Frisos frontais",
       "category": "front",
-      "model": "res://assets/vehicles/dekotora/accessories/front/front_trim_set.glb",
-      "mount_point": "MOUNT_FRONT_GRILLE",
-      "mount_point_left": null,
-      "mirror_for_left": false,
-      "dimensions_m": {
-        "x": 2.276,
-        "y": 0.68,
-        "z": 0.06
-      },
-      "triangles": 764,
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/front_trim_set.glb",
       "compatibility": [
-        "dekotora_truck_base"
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
       "materials_used": [
         "chrome",
-        "lamp_pink"
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
       ],
-      "materials_available": {
-        "main": [
-          "chrome",
-          "steel",
-          "paint_gold"
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "trim",
+      "socket": "front_trim",
+      "mount_point": "SOCKET_front_trim",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        1.5
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.3,
+        "y": 0.25,
+        "z": 0.03
+      },
+      "trim": {
+        "lines": [
+          0,
+          1
         ],
-        "accent": [
-          "lamp_pink",
-          "lamp_cyan"
+        "strips": [
+          {
+            "h": 0.04,
+            "d": 0.016,
+            "mat": "chrome"
+          }
         ]
       },
-      "customizable": null,
-      "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/front/front_trim_set.blend",
-      "preview": "res://assets/vehicles/dekotora/previews/front_trim_set_34.png",
-      "license": "original (gerado por script; sem texturas externas)",
-      "fit_warnings": []
+      "triangles": 2220,
+      "nominal_w": 2.3,
+      "fade_end": 90.0
     },
     {
       "id": "front_crest_ornament",
@@ -1668,7 +1760,11 @@
       "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/front/kw_bumper.blend",
       "preview": "res://assets/vehicles/dekotora/previews/kw_bumper_34.png",
       "license": "Kenworth W990 Truck (Sketchfab, Henry S), Royalty Free/Sketchfab Standard; reduzida, sem marca",
-      "fit_warnings": []
+      "fit_warnings": [],
+      "aux_room": [
+        "americana",
+        "chata"
+      ]
     },
     {
       "id": "kw_grille",
@@ -6672,7 +6768,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_fan_amber",
@@ -6743,7 +6840,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_fan_red",
@@ -6814,7 +6912,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_fan_gold",
@@ -6886,7 +6985,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_fan_stripe",
@@ -6958,7 +7058,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_fan_chrome",
@@ -7028,7 +7129,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_box_amber",
@@ -7100,7 +7202,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_box_steps",
@@ -7171,6 +7274,15 @@
       "broken_tilt": [
         2.0,
         4.0
+      ],
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
       ]
     },
     {
@@ -7240,6 +7352,15 @@
       "broken_tilt": [
         2.0,
         4.0
+      ],
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
       ]
     },
     {
@@ -7311,7 +7432,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_deck_neon",
@@ -7383,7 +7505,8 @@
       "broken_tilt": [
         2.0,
         4.0
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "skirt_chrome_rails",
@@ -8998,7 +9121,12 @@
         0.0,
         9.0
       ],
-      "fade_end": 110.0
+      "fade_end": 110.0,
+      "led_option": {
+        "model": "res://assets/vehicles/dekotora/accessories/mirror_t233/mirror_stay_l_led.glb",
+        "price": 4000,
+        "triangles": 468
+      }
     },
     {
       "id": "mirror_stay_truss",
@@ -9079,7 +9207,12 @@
         0.0,
         9.0
       ],
-      "fade_end": 110.0
+      "fade_end": 110.0,
+      "led_option": {
+        "model": "res://assets/vehicles/dekotora/accessories/mirror_t233/mirror_stay_truss_led.glb",
+        "price": 4000,
+        "triangles": 468
+      }
     },
     {
       "id": "mirror_stay_frame",
@@ -9160,7 +9293,12 @@
         0.0,
         9.0
       ],
-      "fade_end": 110.0
+      "fade_end": 110.0,
+      "led_option": {
+        "model": "res://assets/vehicles/dekotora/accessories/mirror_t233/mirror_stay_frame_led.glb",
+        "price": 4000,
+        "triangles": 522
+      }
     },
     {
       "id": "mirror_stay_box",
@@ -9241,7 +9379,12 @@
         0.0,
         9.0
       ],
-      "fade_end": 110.0
+      "fade_end": 110.0,
+      "led_option": {
+        "model": "res://assets/vehicles/dekotora/accessories/mirror_t233/mirror_stay_box_led.glb",
+        "price": 4000,
+        "triangles": 522
+      }
     },
     {
       "id": "mirror_stay_chain",
@@ -9322,7 +9465,12 @@
         0.0,
         9.0
       ],
-      "fade_end": 110.0
+      "fade_end": 110.0,
+      "led_option": {
+        "model": "res://assets/vehicles/dekotora/accessories/mirror_t233/mirror_stay_chain_led.glb",
+        "price": 4000,
+        "triangles": 522
+      }
     },
     {
       "id": "mirror_stay_grand",
@@ -9404,7 +9552,12 @@
         0.0,
         9.0
       ],
-      "fade_end": 110.0
+      "fade_end": 110.0,
+      "led_option": {
+        "model": "res://assets/vehicles/dekotora/accessories/mirror_t233/mirror_stay_grand_led.glb",
+        "price": 4000,
+        "triangles": 612
+      }
     },
     {
       "id": "ladder_neon",
@@ -10068,7 +10221,8 @@
       "broken_tilt": [
         1.5,
         2.5
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_wrap_tower",
@@ -10150,7 +10304,8 @@
       "broken_tilt": [
         1.5,
         2.5
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_wrap_chrome",
@@ -10231,6 +10386,15 @@
       "broken_tilt": [
         1.5,
         2.5
+      ],
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
       ]
     },
     {
@@ -10313,7 +10477,8 @@
       "broken_tilt": [
         1.5,
         2.5
-      ]
+      ],
+      "aux_room": []
     },
     {
       "id": "fb_wrap_deck_wide",
@@ -10395,7 +10560,926 @@
       "broken_tilt": [
         1.5,
         2.5
+      ],
+      "aux_room": []
+    },
+    {
+      "id": "grille_panel_louver",
+      "name": "Grade larga de lâminas cromadas",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/grille_panel_louver.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "grille",
+      "socket": "grille",
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "prata_marinho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_grille_panel_louver_day.png",
+      "dimensions_m": {
+        "x": 1.9,
+        "y": 0.52,
+        "z": 0.092
+      },
+      "bounds_godot": [
+        [
+          -0.95,
+          -0.26,
+          -0.092
+        ],
+        [
+          0.95,
+          0.26,
+          -0.0
+        ]
+      ],
+      "triangles": 1888,
+      "nominal": [
+        1.9,
+        0.52,
+        0.09
+      ],
+      "nominal_w": 1.9,
+      "family": "painel",
+      "fit_cabs": [
+        "flat_wide",
+        "flat_quad"
       ]
+    },
+    {
+      "id": "grille_panel_neon",
+      "name": "Grade larga de colmeia e neon",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/grille_panel_neon.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_honey",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "grille",
+      "socket": "grille",
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_grille_panel_neon_day.png",
+      "dimensions_m": {
+        "x": 1.9,
+        "y": 0.52,
+        "z": 0.097
+      },
+      "bounds_godot": [
+        [
+          -0.95,
+          -0.26,
+          -0.097
+        ],
+        [
+          0.95,
+          0.26,
+          -0.0
+        ]
+      ],
+      "triangles": 720,
+      "nominal": [
+        1.9,
+        0.52,
+        0.09
+      ],
+      "nominal_w": 1.9,
+      "family": "painel",
+      "fit_cabs": [
+        "flat_wide",
+        "flat_quad"
+      ]
+    },
+    {
+      "id": "grille_rad_chrome",
+      "name": "Radiador cromado com LED",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/grille_rad_chrome.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "grille",
+      "socket": "grille",
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_grille_rad_chrome_day.png",
+      "dimensions_m": {
+        "x": 1.2,
+        "y": 0.96,
+        "z": 0.102
+      },
+      "bounds_godot": [
+        [
+          -0.6,
+          -0.48,
+          -0.102
+        ],
+        [
+          0.6,
+          0.48,
+          -0.0
+        ]
+      ],
+      "triangles": 1352,
+      "nominal": [
+        1.2,
+        0.96,
+        0.09
+      ],
+      "nominal_w": 1.2,
+      "family": "radiador",
+      "fit_cabs": [
+        "americana"
+      ]
+    },
+    {
+      "id": "lip_checker_step",
+      "name": "Degrau de chapa xadrez",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/lip_checker_step.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_neon",
+        "deco_trim",
+        "lamp_amber",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "lip",
+      "socket": "front_lip",
+      "mount_point": "SOCKET_front_lip",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "prata_marinho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.5,
+        "y": 0.2,
+        "z": 0.25
+      },
+      "lip": {
+        "up": 0.08,
+        "drop": 0.12,
+        "profile": [
+          [
+            1.0,
+            0.0,
+            "deco_body"
+          ],
+          [
+            1.0,
+            0.025,
+            "deco_body"
+          ],
+          [
+            0.55,
+            0.045,
+            "deco_checker"
+          ],
+          [
+            0.55,
+            0.22,
+            "deco_body"
+          ],
+          [
+            0.0,
+            0.22,
+            "deco_trim"
+          ],
+          [
+            0.0,
+            0.0,
+            "deco_trim"
+          ]
+        ],
+        "leds": [
+          {
+            "v": 0.27,
+            "d": 0.22,
+            "step": 0.09,
+            "size": 0.035,
+            "inset": 0.08
+          }
+        ],
+        "motifs": []
+      },
+      "triangles": 900,
+      "nominal_w": 2.5,
+      "fade_end": 120.0
+    },
+    {
+      "id": "lip_neon_splitter",
+      "name": "Defletor com neon",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/lip_neon_splitter.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_neon",
+        "deco_trim",
+        "lamp_amber",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "lip",
+      "socket": "front_lip",
+      "mount_point": "SOCKET_front_lip",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.5,
+        "y": 0.2,
+        "z": 0.25
+      },
+      "lip": {
+        "up": 0.06,
+        "drop": 0.1,
+        "profile": [
+          [
+            1.0,
+            0.0,
+            "deco_body"
+          ],
+          [
+            1.0,
+            0.02,
+            "deco_body"
+          ],
+          [
+            0.35,
+            0.07,
+            "deco_body"
+          ],
+          [
+            0.35,
+            0.15,
+            "deco_neon"
+          ],
+          [
+            0.0,
+            0.15,
+            "deco_trim"
+          ],
+          [
+            0.0,
+            0.0,
+            "deco_trim"
+          ]
+        ],
+        "leds": [],
+        "motifs": []
+      },
+      "triangles": 840,
+      "nominal_w": 2.5,
+      "fade_end": 120.0
+    },
+    {
+      "id": "lip_led_wing",
+      "name": "Aba de LED",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/lip_led_wing.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_neon",
+        "deco_trim",
+        "lamp_amber",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "lip",
+      "socket": "front_lip",
+      "mount_point": "SOCKET_front_lip",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "preto_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.5,
+        "y": 0.2,
+        "z": 0.25
+      },
+      "lip": {
+        "up": 0.08,
+        "drop": 0.08,
+        "profile": [
+          [
+            1.0,
+            0.0,
+            "chrome"
+          ],
+          [
+            1.0,
+            0.025,
+            "deco_body"
+          ],
+          [
+            0.0,
+            0.11,
+            "deco_trim"
+          ],
+          [
+            0.0,
+            0.0,
+            "deco_trim"
+          ]
+        ],
+        "leds": [
+          {
+            "v": 0.5,
+            "d": 0.066,
+            "step": 0.065,
+            "size": 0.03,
+            "inset": 0.05
+          }
+        ],
+        "motifs": []
+      },
+      "triangles": 644,
+      "nominal_w": 2.5,
+      "fade_end": 120.0
+    },
+    {
+      "id": "lip_gold_bar",
+      "name": "Barra dourada com âmbar",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/lip_gold_bar.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_neon",
+        "deco_trim",
+        "lamp_amber",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "lip",
+      "socket": "front_lip",
+      "mount_point": "SOCKET_front_lip",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "dourado_ambar",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.5,
+        "y": 0.2,
+        "z": 0.25
+      },
+      "lip": {
+        "up": 0.06,
+        "drop": 0.09,
+        "profile": [
+          [
+            1.0,
+            0.0,
+            "paint_gold"
+          ],
+          [
+            1.0,
+            0.05,
+            "paint_gold"
+          ],
+          [
+            0.7,
+            0.1,
+            "paint_gold"
+          ],
+          [
+            0.3,
+            0.1,
+            "paint_gold"
+          ],
+          [
+            0.0,
+            0.05,
+            "paint_gold"
+          ],
+          [
+            0.0,
+            0.0,
+            "deco_trim"
+          ]
+        ],
+        "leds": [],
+        "motifs": [
+          {
+            "name": "amber",
+            "u": [
+              -0.8,
+              -0.48,
+              -0.16,
+              0.16,
+              0.48,
+              0.8
+            ],
+            "v": 0.5,
+            "d": 0.1
+          }
+        ]
+      },
+      "triangles": 1416,
+      "nominal_w": 2.5,
+      "fade_end": 120.0
+    },
+    {
+      "id": "aux_square_pair",
+      "name": "Faróis quadrados de neblina",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/aux_square_pair.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "aux",
+      "socket": "aux_lights",
+      "mount_point": "SOCKET_aux_lights",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "perola_dourado",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        6.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_aux_square_pair_day.png",
+      "dimensions_m": {
+        "x": 1.7,
+        "y": 0.25,
+        "z": 0.25
+      },
+      "aux": {
+        "r": 0.1,
+        "bracket": 0.04,
+        "motif": "lamp",
+        "bracket_w": 0.05
+      },
+      "triangles": 452,
+      "nominal_w": 1.7,
+      "fade_end": 120.0
+    },
+    {
+      "id": "aux_twin_round",
+      "name": "Faróis duplos redondos",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/aux_twin_round.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "aux",
+      "socket": "aux_lights",
+      "mount_point": "SOCKET_aux_lights",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        6.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_aux_twin_round_day.png",
+      "dimensions_m": {
+        "x": 1.7,
+        "y": 0.25,
+        "z": 0.25
+      },
+      "aux": {
+        "r": 0.12,
+        "bracket": 0.04,
+        "motif": "lamp",
+        "bracket_w": 0.05
+      },
+      "triangles": 3048,
+      "nominal_w": 1.7,
+      "fade_end": 120.0
+    },
+    {
+      "id": "aux_led_bar",
+      "name": "Barras de LED",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/aux_led_bar.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "aux",
+      "socket": "aux_lights",
+      "mount_point": "SOCKET_aux_lights",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        6.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_aux_led_bar_day.png",
+      "dimensions_m": {
+        "x": 1.7,
+        "y": 0.25,
+        "z": 0.25
+      },
+      "aux": {
+        "r": 0.12,
+        "bracket": 0.04,
+        "motif": "lamp",
+        "bracket_w": 0.05
+      },
+      "triangles": 880,
+      "nominal_w": 1.7,
+      "fade_end": 120.0
+    },
+    {
+      "id": "aux_cannon",
+      "name": "Canhões cromados",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/aux_cannon.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "aux",
+      "socket": "aux_lights",
+      "mount_point": "SOCKET_aux_lights",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "cromo_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        6.0
+      ],
+      "preview": "res://assets/vehicles/dekotora/previews/t272_aux_cannon_day.png",
+      "dimensions_m": {
+        "x": 1.7,
+        "y": 0.25,
+        "z": 0.25
+      },
+      "aux": {
+        "r": 0.09,
+        "bracket": 0.03,
+        "motif": "lamp",
+        "bracket_w": 0.05
+      },
+      "triangles": 1728,
+      "nominal_w": 1.7,
+      "fade_end": 120.0
+    },
+    {
+      "id": "trim_chrome_triple",
+      "name": "Frisos cromados triplos",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/trim_chrome_triple.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "trim",
+      "socket": "front_trim",
+      "mount_point": "SOCKET_front_trim",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        1.5
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.3,
+        "y": 0.25,
+        "z": 0.03
+      },
+      "trim": {
+        "lines": [
+          0,
+          1,
+          2
+        ],
+        "strips": [
+          {
+            "h": 0.024,
+            "d": 0.013,
+            "mat": "chrome",
+            "bevel": 0.3
+          }
+        ]
+      },
+      "triangles": 2800,
+      "nominal_w": 2.3,
+      "fade_end": 90.0
+    },
+    {
+      "id": "trim_led_band",
+      "name": "Friso largo com LED",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/front_t272/trim_led_band.glb",
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4a)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "trim",
+      "socket": "front_trim",
+      "mount_point": "SOCKET_front_trim",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4a)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        1.5
+      ],
+      "preview": "",
+      "dimensions_m": {
+        "x": 2.3,
+        "y": 0.25,
+        "z": 0.03
+      },
+      "trim": {
+        "lines": [
+          0
+        ],
+        "strips": [
+          {
+            "h": 0.036,
+            "d": 0.012,
+            "mat": "deco_body",
+            "bevel": 0.15
+          },
+          {
+            "h": 0.008,
+            "d": 0.018,
+            "mat": "chrome",
+            "dy": 0.021,
+            "bevel": 0.3
+          },
+          {
+            "h": 0.008,
+            "d": 0.018,
+            "mat": "chrome",
+            "dy": -0.021,
+            "bevel": 0.3
+          }
+        ],
+        "leds": [
+          {
+            "step": 0.06,
+            "size": 0.024,
+            "d": 0.012,
+            "inset": 0.04
+          }
+        ]
+      },
+      "triangles": 3556,
+      "nominal_w": 2.3,
+      "fade_end": 90.0
     }
   ]
 }
