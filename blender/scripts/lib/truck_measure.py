@@ -296,6 +296,53 @@ ROCKET_GAP = 0.012                # m: folga entre o foguete e o contorno de LED
 # baús com andon de fábrica nas pontas do teto (médio premium, baú rosa) o foguete ficava fino (0,13–0,16 m) espremido ao
 # lado dos andons; agora ele fica largo e para antes deles (um pouco mais curto).
 ROCKET_RUN = 0.85
+# T-272 4b (docx imagem 9: "LEDs maiores"): faixa do contorno de LED GRANDE, medida só com as luzes que ficam no caminhão
+# limpo (etapa 2). As faixas antigas (`strips`, 2,5 cm) continuam para as pinturas e o foguete.
+LED_W = 0.06                      # m: largura da faixa do contorno grande
+LED_T = 0.045                     # m: quanto ele sai da face (a lâmpada maior tem 4 cm)
+LED_EDGE = 0.008                  # m: a faixa fica pelo menos isto para dentro da quina (não passa da carroceria)
+
+
+def led_strips(data: dict, m: dict, tree) -> dict:
+    """Faixas do contorno de LED grande (T-272 4b) nas 4 bordas de cada lateral e do teto: como `box_edges.strips`, mas
+    com LED_W de largura, inteira dentro da face (começa LED_W/2 + LED_EDGE para dentro da quina) e só as lâmpadas que
+    ficam no caminhão limpo contam como obstáculo (as luzinhas de enfeite e os marcadores laterais o jogo tira)."""
+    from . import t272b_measure as T4B
+    bx = m["box"]
+    bh, top, bot, bf, rz = bx["half_w"], bx["top_y"], bx["bottom_y"], bx["front_z"], bx["rear_z"]
+    lamps = T4B.functional_lamps()
+    inset = LED_W / 2 + LED_EDGE
+    strips = {"box_light_r": [], "box_light_l": [], "box_light_top": []}
+    for side, sx in (("r", 1), ("l", -1)):
+        n = (sx, 0, 0)
+        x = sx * bh
+        zf0, zr0 = bf + inset + LED_W / 2 + 0.01, rz - inset - LED_W / 2 - 0.01   # (as pontas ficam para as faixas de pé)
+        tl = _best_line(tree, lamps, lambda y: ((x, y, zf0), (x, y, zr0)), _span(None, top - inset, top - 0.34), n, (0, 1, 0), LED_W)
+        bl = _best_line(tree, lamps, lambda y: ((x, y, zf0), (x, y, zr0)), _span(None, bot + inset, bot + 0.34), n, (0, 1, 0), LED_W)
+        key = "box_light_" + side
+        for f in (tl, bl):
+            if f:
+                strips[key] += _strip(f[1], f[2], n, (0, 1, 0), f[3], f[4])
+        ya = (bl[0] + LED_W / 2 + 0.01) if bl else bot + 0.05
+        yb = (tl[0] - LED_W / 2 - 0.01) if tl else top - 0.05
+        for zs in (_span(None, bf + inset, bf + 0.32), _span(None, rz - inset, rz - 0.32)):
+            f = _best_line(tree, lamps, lambda z: ((x, ya, z), (x, yb, z)), zs, n, (0, 0, 1), LED_W)
+            if f:
+                strips[key] += _strip(f[1], f[2], n, (0, 0, 1), f[3], f[4])
+    n = (0, 1, 0)
+    sides = {}
+    for sx in (1, -1):
+        f = _best_line(tree, lamps, lambda xx: ((sx * xx, top, bf + inset + LED_W / 2 + 0.01), (sx * xx, top, rz - inset - LED_W / 2 - 0.01)),
+                       _span(None, bh - inset, bh - 0.32), n, (1, 0, 0), LED_W)
+        if f:
+            sides[sx] = f
+            strips["box_light_top"] += _strip(f[1], f[2], n, (1, 0, 0), f[3], f[4])
+    xe = min(sides[1][0] if 1 in sides else bh - 0.05, sides[-1][0] if -1 in sides else bh - 0.05) - LED_W / 2 - 0.01
+    for zs in (_span(None, bf + inset, bf + 0.32), _span(None, rz - inset, rz - 0.32)):
+        f = _best_line(tree, lamps, lambda z: ((-xe, top, z), (xe, top, z)), zs, n, (0, 0, 1), LED_W)
+        if f:
+            strips["box_light_top"] += _strip(f[1], f[2], n, (0, 0, 1), f[3], f[4])
+    return strips
 
 
 def _protrusion(tree, p, n, reach=0.6):
@@ -309,7 +356,7 @@ def _protrusion(tree, p, n, reach=0.6):
     return reach - hit[3]
 
 
-def _line_cells(tree, lamps, a, b, n, across):
+def _line_cells(tree, lamps, a, b, n, across, w=STRIP_W):
     """Saliência da lataria nas células de a até b (3 pontos na largura) e células com lanterna de fábrica perto."""
     av, bv = np.array(a, float), np.array(b, float)
     length = float(np.linalg.norm(bv - av))
@@ -320,12 +367,12 @@ def _line_cells(tree, lamps, a, b, n, across):
     prs = []
     for i in range(cells):
         c = av + u * (step * (i + 0.5))
-        prs.append([_protrusion(tree, c + acr * (STRIP_W * k), n) for k in (-0.5, 0.0, 0.5)])
+        prs.append([_protrusion(tree, c + acr * (w * k), n) for k in (-0.5, 0.0, 0.5)])
     lamp = np.zeros(cells, bool)
     if len(lamps):
         rel = lamps - av
         t = rel @ u
-        near = (np.abs(rel @ acr) <= STRIP_W / 2 + LAMP_GAP) & (np.abs(rel @ nv) <= 0.10) & (t > -LAMP_GAP) & (t < length + LAMP_GAP)
+        near = (np.abs(rel @ acr) <= w / 2 + LAMP_GAP) & (np.abs(rel @ nv) <= 0.10) & (t > -LAMP_GAP) & (t < length + LAMP_GAP)
         for tt in t[near]:
             for i in range(max(0, int((tt - LAMP_GAP) // step)), min(cells, int((tt + LAMP_GAP) // step) + 1)):
                 lamp[i] = True
@@ -350,13 +397,13 @@ def _runs(prs, lamp, step):
     return runs, plane
 
 
-def _best_line(tree, lamps, line, params, n, across):
+def _best_line(tree, lamps, line, params, n, across, w=STRIP_W):
     """Entre as posições `params` (da borda para dentro), a primeira cuja cobertura livre é >= 90% da melhor.
     `line(p)` -> (a, b). Devolve (p, a, b, trechos, plano) ou None."""
     found = []
     for p in params:
         a, b = line(p)
-        prs, lamp, step, length = _line_cells(tree, lamps, a, b, n, across)
+        prs, lamp, step, length = _line_cells(tree, lamps, a, b, n, across, w)
         runs, plane = _runs(prs, lamp, step)
         found.append((sum(r[1] - r[0] for r in runs), p, a, b, runs, plane))
     best = max(f[0] for f in found) if found else 0.0
@@ -457,6 +504,7 @@ def box_edges(data: dict, m: dict) -> dict:
             cross[k] = f[0]
             strips["box_light_top"] += _strip(f[1], f[2], n, (0, 0, 1), f[3], f[4])
     out["strips"] = strips
+    out["led_strips"] = led_strips(data, m, tree)                # T-272 4b: contorno de LED grande (sem as luzinhas)
     # --- foguete: por dentro do contorno do teto; plano do teto = mediana das saliências na faixa
     roof_plane = float(np.median([s[4] for s in sides.values()])) if sides else 0.0
     zs = np.arange(cross[0] + STRIP_W / 2 + ROCKET_GAP + EDGE_STEP / 2, cross[1] - STRIP_W / 2 - ROCKET_GAP - EDGE_STEP / 2 + 1e-6,
@@ -1008,7 +1056,7 @@ def _stock_islands(stock, sx: int, hw: float, y_min: float) -> list:
 LADDER_W = 0.34                   # m: largura reservada (a escada cromada tem 0,31); encolhe até LADDER_WMIN onde não cabe
 LADDER_WMIN = 0.22
 LADDER_DOOR = 0.03                # m: folga entre a escada e a porta (ou o fim do vidro da porta)
-LADDER_ROOF = 0.10                # m: os trilhos passam um pouco do teto da cabine; a caixa de LED fica em cima (capturas 111–113)
+LADDER_ROOF = 0.30                # m: os trilhos passam do teto da cabine; a caixa de LED fica em cima (T-272 4b, P11; antes 0,10)
 LADDER_FLAT = 0.25                # m: vão máximo entre a escada (inclinada com a lateral) e a lataria (espaçadores cobrem)
 
 
@@ -1079,7 +1127,7 @@ CARGO_GAP_DY = 0.01               # m: passo do vão medido atrás da escada da 
 CARGO_LIFT = 0.40                 # m: a escada pode começar até isto acima do fundo da carga (acima da fileira de luzes)
 STRIP_T = 0.03                    # = socket_rules.STRIP_T (contorno de LED do baú, T-231)
 STRIP_W = 0.025                   # = socket_rules.STRIP_W
-LEDBOX_H = 0.16                   # = accessories/ladder_t233.LEDBOX_H
+LEDBOX_H = 0.24                   # = accessories/ladder_t233.LEDBOX_H (T-272 4b, P11)
 
 
 def _cargo_trees():
@@ -1091,6 +1139,24 @@ def _cargo_trees():
         if o.type != "MESH" or o.name.startswith("wheel_"):
             continue
         base = o.name.split(".")[0]
+        if base.startswith("truck_lamp"):
+            # T-272 4b: luzinhas de enfeite e marcadores laterais saem no caminhão limpo (StockClean): não contam
+            import bmesh
+            from . import t272b_measure as T4B
+            dead = T4B.removed_lamp_faces(o)
+            me = o.to_mesh()
+            tmp = bmesh.new()
+            tmp.from_mesh(me)
+            tmp.transform(o.matrix_world)
+            o.to_mesh_clear()
+            tmp.faces.ensure_lookup_table()
+            bmesh.ops.delete(tmp, geom=[tmp.faces[i] for i in sorted(dead)], context="FACES")
+            me2 = bpy.data.meshes.new("_t272b_tmp")
+            tmp.to_mesh(me2)
+            tmp.free()
+            bms["bad"].from_mesh(me2)
+            bpy.data.meshes.remove(me2)
+            continue
         me = o.to_mesh()
         me.transform(o.matrix_world)
         bms["bad" if base.startswith(CARGO_BAD) else "ok"].from_mesh(me)
@@ -1103,6 +1169,16 @@ def _cargo_trees():
 
 
 def ladder_cargo(m: dict, trees, sx: int, strips: list, edge_min: float, dbg: list | None = None) -> dict | None:
+    """T-272 4b (P11): tenta o trilho LADDER_ROOF acima da borda; se algo da carga (cabeceira, poste com lanternas da
+    graneleira) não deixar, tenta mais baixo (0,20 e 0,10 = a altura da T-267)."""
+    for rf in (LADDER_ROOF, 0.20, 0.10):
+        r = _ladder_cargo_at(m, trees, sx, strips, edge_min, rf, dbg)
+        if r:
+            return r
+    return None
+
+
+def _ladder_cargo_at(m: dict, trees, sx: int, strips: list, edge_min: float, rf: float, dbg: list | None = None) -> dict | None:
     """T-267: escada em pé na LATERAL DA CARGA logo atrás da quina da frente (americana e Canter), virada para fora, do
     fundo da carga até 10 cm acima da borda de cima (caixa de LED por cima), medida por raios de fora para dentro numa
     grade z × y. A escada fica no primeiro lugar a partir da quina onde: as 3 colunas (bordas e meio) batem na lateral da
@@ -1118,10 +1194,10 @@ def ladder_cargo(m: dict, trees, sx: int, strips: list, edge_min: float, dbg: li
     horiz = [g for g in side if abs(g["a"][1] - g["b"][1]) < 1e-3]
     vert = [g for g in side if abs(g["a"][2] - g["b"][2]) < 1e-3 and g["a"][2] < fz + 0.5]
     # (a frente da carga pode ter um poste/cabeceira na frente de `front_z`, como a graneleira: a escada pode montar nele)
-    edge0 = max([m["cab"]["roof_back_z"] + 0.05, edge_min] + [g["a"][2] + STRIP_W * 0.6 + 0.021 for g in vert])
+    edge0 = max([m["cab"]["roof_back_z"] + 0.05, edge_min] + [g["a"][2] + LED_W * 0.6 + 0.021 for g in vert])
     y_bot = round(bot + 0.03, 3)
     ys = [round(y_bot + 0.05 * i, 3) for i in range(int((top + 0.02 - y_bot) / 0.05) + 1)]
-    above = [round(top + 0.03 + 0.05 * i, 3) for i in range(int((LADDER_ROOF + LEDBOX_H + 0.02) / 0.05) + 2)]
+    above = [round(top + 0.03 + 0.05 * i, 3) for i in range(int((rf + LEDBOX_H + 0.02) / 0.05) + 2)]
     cache: dict = {}
 
     def hit(y, z):
@@ -1163,14 +1239,14 @@ def ladder_cargo(m: dict, trees, sx: int, strips: list, edge_min: float, dbg: li
                         if h and h[0] >= hw - CARGO_DEEP:
                             face = max(face, h[0])
                 # luz de marcação (e vidro) em nenhuma coluna, da base da escada até a caixa de LED
-                up = [y for y in lamps if rows[0][0] - 0.03 <= y <= ltop + LADDER_ROOF + LEDBOX_H + 0.03]
+                up = [y for y in lamps if rows[0][0] - 0.03 <= y <= ltop + rf + LEDBOX_H + 0.03]
                 if up:
                     ok = False
                     if dbg is not None:
                         dbg.append((w, round(z, 3), "luz/vidro", up[0]))
             if ok:
                 for y in [q for q in ys if q > ltop] + above:           # acima da borda: nada saindo da lateral
-                    if y > ltop + LADDER_ROOF + LEDBOX_H + 0.03:
+                    if y > ltop + rf + LEDBOX_H + 0.03:
                         break
                     if any((h := hit(y, q)) and h[0] > face - 0.005 for q in cols):
                         ok = False
@@ -1186,9 +1262,9 @@ def ladder_cargo(m: dict, trees, sx: int, strips: list, edge_min: float, dbg: li
                     # por fora do contorno de LED da lateral (faixas que passam por esta escada)
                     zs0, zs1 = z - w / 2 - 0.02, z + w / 2 + 0.02
                     over = [g for g in horiz if min(g["a"][2], g["b"][2]) - 0.01 < zs1 and max(g["a"][2], g["b"][2]) + 0.01 > zs0]
-                    lx = max([face] + [abs(g["a"][0]) + STRIP_T + 0.004 for g in over])
+                    lx = max([face] + [abs(g["a"][0]) + LED_T + 0.004 for g in over])
                     # faixas de altura onde o espaçador pode ficar (entre as faixas do contorno, dentro da lateral medida)
-                    bands = sorted((g["a"][1] - STRIP_W * 0.6 - 0.002, g["a"][1] + STRIP_W * 0.6 + 0.002) for g in over)
+                    bands = sorted((g["a"][1] - LED_W * 0.6 - 0.002, g["a"][1] + LED_W * 0.6 + 0.002) for g in over)
                     y0 = rows[0][0]
                     free, lo = [], y0
                     for b0, b1 in bands:
@@ -1204,7 +1280,7 @@ def ladder_cargo(m: dict, trees, sx: int, strips: list, edge_min: float, dbg: li
                         h = hit(round(y0 + CARGO_GAP_DY * i, 3), z)
                         fine.append(round(float(lx - h[0]), 3) if h and h[0] >= hw - CARGO_DEEP else -1.0)
                     return {"x": round(lx, 3), "lean": 0.0, "z": round(z, 3), "w": w, "y0": y0,
-                            "top": round(ltop + LADDER_ROOF, 3), "dy": CARGO_GAP_DY,
+                            "top": round(ltop + rf, 3), "dy": CARGO_GAP_DY,
                             "gaps": fine, "on": "cargo", "sp_free": free}
             z += 0.01
     return None

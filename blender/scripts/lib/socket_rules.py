@@ -18,10 +18,13 @@ SCALE_MIN, SCALE_MAX = 0.85, 1.15  # escala automática "uniform"
 ROCKET_H = 0.38                    # m: altura máxima do foguete acima do teto do baú (T-231)
 RB_DEPTH = 0.55                    # m: fundo máximo do para-choque traseiro com as lanternas (T-231)
 STRIP_W, STRIP_T = 0.025, 0.03     # m: largura e espessura reservadas ao contorno de LED (T-231)
+LED_W, LED_T = 0.06, 0.045         # = truck_measure.LED_W/LED_T: contorno de LED GRANDE (T-272 4b, docx imagem 9)
+FENDER_T = 0.065                   # m: espessura máxima do para-lama novo (T-272 4b, docx imagem 8)
+FENDER_OUT = 0.03                  # m: quanto o para-lama passa do lado de fora do rodado
 LADDER_OUT = 0.16                  # m: (T-233, antigo) quanto a escada saía da lateral do baú
 TM_LADDER_DEPTH = 0.085            # = truck_measure.LADDER_DEPTH (escada na frente do baú, T-263)
 TM_LADDER_HALF = 0.17              # = truck_measure.LADDER_HALF
-LEDBOX_H = 0.16                    # = accessories/ladder_t233.LEDBOX_H (caixa com LED no alto da escada, T-263)
+LEDBOX_H = 0.24                    # = accessories/ladder_t233.LEDBOX_H (caixa com LED no alto da escada; T-272 4b P11, antes 0,16)
 LADDER_STEP = 0.165                # m: o estribo embaixo sai até isto da lataria (accessories/ladder_t233.STEP_OUT + folga)
 TM_FB_DEPTH = 0.62                 # = truck_measure.FB_DEPTH (para-choque da frente, T-233)
 WRAP_T = 0.10                      # m: espessura nominal da aba lateral do para-choque grande (accessories/front_t264.WT)
@@ -85,7 +88,8 @@ def protected_zones(m: dict, cab: str, extra_stacks: list) -> dict:
         x0, x1 = (b[0][0] - 0.02, out) if sx > 0 else (out, b[1][0] + 0.02)
         # T-265: `round` = cilindro do pneu + 3 cm (o eixo é X): a saia com arco contorna a roda e usa os cantos da caixa
         r = max(b[1][2] - b[0][2], b[1][1] - b[0][1]) / 2 + 0.03
-        z["wheel_" + n[6:]] = {"box": _box(x0, b[0][1], b[0][2] - 0.03, x1, b[1][1] + 0.03, b[1][2] + 0.03), "exempt": ["hubcaps"],
+        # T-272 4b: o para-lama passa em volta do pneu (fora do cilindro); o jogo confere vértice a vértice (PartFit.zone_has)
+        z["wheel_" + n[6:]] = {"box": _box(x0, b[0][1], b[0][2] - 0.03, x1, b[1][1] + 0.03, b[1][2] + 0.03), "exempt": ["hubcaps", "fenders"],
                                "round": [round((b[0][2] + b[1][2]) / 2, 3), round((b[0][1] + b[1][1]) / 2, 3), round(r, 3)]}
     if "box" in m and not m.get("open_body"):
         bx = m["box"]
@@ -248,6 +252,7 @@ def sockets(m: dict, extra_stacks: list) -> dict:
                 rk = ed.get("rocket_" + side)
                 if not rk:
                     continue
+                rk = _rocket_clip(dict(rk), ed.get("led_strips", {}).get("box_light_top", []), sx)   # T-272 4b
                 xa, xb = sx * rk["inner"], sx * rk["outer"]
                 # ponto na borda de FORA da faixa (a peça cresce para dentro; a do lado esquerdo é espelhada)
                 s["rocket_" + side] = {"box": _box(xa, rk["top"] - 0.005, rk["z0"], xb, rk["top"] + ROCKET_H, rk["z1"]),
@@ -255,10 +260,13 @@ def sockets(m: dict, extra_stacks: list) -> dict:
                                        "length": round(rk["z1"] - rk["z0"], 3), "band": round(rk["outer"] - rk["inner"], 3),
                                        "fit": "stretch"}
             # T-231: contorno de LED = faixas nas bordas de cada face, só onde a lataria está livre (raios)
-            for k, segs in ed.get("strips", {}).items():
+            # T-272 4b: as faixas do contorno GRANDE (6 cm, sem as luzinhas que o jogo tira); as antigas ficam para as
+            # pinturas (paint_measure) e o foguete
+            for k, segs in ed.get("led_strips", ed.get("strips", {})).items():
                 if not segs:
                     continue
-                s[k] = {"anchor": [0.0, 0.0, 0.0], "strips": segs, "boxes": [strip_box(g) for g in segs], "fit": "strips"}
+                s[k] = {"anchor": [0.0, 0.0, 0.0], "strips": segs, "boxes": [strip_box(g, LED_W, LED_T) for g in segs],
+                        "fit": "strips", "strip_w": LED_W, "strip_t": LED_T}
         # saia lateral (T-265, antes T-233 só entre as rodas e baixa): embaixo do baú, na faixa da lateral do baú para
         # dentro, da frente do baú (atrás dos escapamentos) até a traseira, de embaixo do baú até quase o chão, com um
         # ARCO em volta de cada roda (`arcs`: [zc, yc, raio]); só nos trechos livres (tanque, bateria e degraus de fábrica
@@ -286,6 +294,7 @@ def sockets(m: dict, extra_stacks: list) -> dict:
             s["rear_bumper"] = {"box": _box(-(hwr + 0.03), 0.12, rr["back_z"] - 0.005, hwr + 0.03, rr["top_y"] + 0.005,
                                             rr["back_z"] + RB_DEPTH),
                                 "anchor": [0.0, rr["top_y"], rr["back_z"]], "width": round(2 * hwr, 3), "fit": "uniform"}
+    fender_sockets(s, m)                                  # T-272 4b: para-lamas por eixo
     # superfícies (sem volume: textura do material) e itens sem lugar físico
     for k in ("mural_r", "mural_l", "roof_paint", "rear_paint"):
         s[k] = {"fit": "face"}
@@ -360,21 +369,60 @@ def zone_hit(box: list, zv: dict) -> bool:
     return (cz - zc) ** 2 + (cy - yc) ** 2 < (r - 0.001) ** 2
 
 
-def strip_box(g: dict) -> list:
-    """Caixa reservada a um segmento do contorno de LED: largura STRIP_W em volta da linha (+1 cm nas pontas), de 4 mm
-    para dentro da face até STRIP_T para fora."""
+def strip_box(g: dict, sw: float = STRIP_W, st: float = STRIP_T) -> list:
+    """Caixa reservada a um segmento do contorno de LED: largura `sw` em volta da linha (+1 cm nas pontas), de 4 mm
+    para dentro da face até `st` para fora."""
     a, b, n, w = g["a"], g["b"], g["n"], g["w"]
     lo, hi = [0.0] * 3, [0.0] * 3
     for i in range(3):
         if n[i] > 0.5:
-            lo[i], hi[i] = a[i] - 0.004, a[i] + STRIP_T
+            lo[i], hi[i] = a[i] - 0.004, a[i] + st
         elif n[i] < -0.5:
-            lo[i], hi[i] = a[i] - STRIP_T, a[i] + 0.004
+            lo[i], hi[i] = a[i] - st, a[i] + 0.004
         elif abs(w[i]) > 0.5:
-            lo[i], hi[i] = min(a[i], b[i]) - STRIP_W * 0.6, max(a[i], b[i]) + STRIP_W * 0.6
+            lo[i], hi[i] = min(a[i], b[i]) - sw * 0.6, max(a[i], b[i]) + sw * 0.6
         else:
             lo[i], hi[i] = min(a[i], b[i]) - 0.01, max(a[i], b[i]) + 0.01
     return _box(lo[0], lo[1], lo[2], hi[0], hi[1], hi[2])
+
+
+def _rocket_clip(rk: dict, top: list, sx: int) -> dict:
+    """T-272 4b: o foguete fica por dentro do contorno de LED GRANDE do teto (borda comprida deste lado e as pontas)."""
+    gap = 0.012
+    longs = [g for g in top if abs(g["w"][0]) > 0.5 and g["a"][0] * sx > 0]
+    if longs:
+        lim = min(abs(g["a"][0]) for g in longs) - LED_W * 0.6 - gap
+        rk["outer"] = round(min(rk["outer"], lim), 3)
+    for g in top:
+        if abs(g["w"][2]) < 0.5:
+            continue                                        # (só as pontas: faixas atravessadas, largura em z)
+        zc = g["a"][2]
+        if abs(zc - rk["z0"]) < abs(zc - rk["z1"]):
+            rk["z0"] = round(max(rk["z0"], zc + LED_W * 0.6 + gap), 3)
+        else:
+            rk["z1"] = round(min(rk["z1"], zc - LED_W * 0.6 - gap), 3)
+    return rk
+
+
+def fender_sockets(s: dict, m: dict) -> None:
+    """T-272 4b (docx imagem 8, "cada carga tem uma quantidade de rodas e fica em local diferente"): um para-lama por
+    eixo de trás e por lado, medido por raios (`t272b_measure.fenders`). Caixas: uma por eixo, em volta do arco (o jogo
+    confere cada vértice fora do cilindro do pneu); por dentro da saia lateral (a saia contorna o arco por fora)."""
+    fd = m.get("fenders") or {}
+    for side, sx in (("r", 1), ("l", -1)):
+        axles = fd.get(side) or []
+        if not axles:
+            continue
+        sk = s.get("side_skirts_" + side)
+        x_lim = (abs(sk["anchor"][0]) - sk["depth"] - 0.003) if sk else 9.0
+        boxes, out = [], []
+        for a in axles:
+            xo = round(min(a["x_out"] + FENDER_OUT, x_lim), 3)
+            ro = a["r_in"] + FENDER_T
+            boxes.append(_box(sx * (a["x_in"] - 0.03), a["yc"] - 0.02, a["zc"] - ro - 0.01, sx * xo, a["yc"] + ro + 0.01,
+                              a["zc"] + ro + 0.01))
+            out.append(dict(a, x_lim=xo))
+        s["fenders_" + side] = {"anchor": [0.0, 0.0, 0.0], "fit": "fender", "axles": out, "boxes": boxes, "box": boxes[0]}
 
 
 def boxes_of(v: dict) -> list:

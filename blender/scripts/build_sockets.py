@@ -22,7 +22,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lib import paint_measure as PM, socket_rules as R, t234_measure as T234, truck_measure as TM  # noqa: E402
+from lib import paint_measure as PM, socket_rules as R, t234_measure as T234, t272b_measure as T4B, truck_measure as TM  # noqa: E402
 
 TRUCK_DIR = "game/assets/vehicles/dekotora/truck"
 OUT_DIR = TRUCK_DIR + "/sockets"
@@ -125,8 +125,9 @@ def build_one(path: str) -> dict:
         edge_min = max(min(p[2] + 0.15, m["box"]["front_z"] - 0.01) for p in st) + 0.021
         ct = TM._cargo_trees()
         for side, sx in (("r", 1), ("l", -1)):
-            strips = [] if body in OPEN_BODIES else m["edges"].get("strips", {}).get("box_light_" + side, [])
+            strips = [] if body in OPEN_BODIES else m["edges"].get("led_strips", {}).get("box_light_" + side, [])   # T-272 4b
             m["ladder_" + side] = TM.ladder_cargo(m, ct, sx, strips, edge_min)
+    m["fenders"] = T4B.fenders(data, TM._bvh())               # T-272 4b: para-lamas por eixo (raios)
     zones = R.protected_zones(m, cab, st)
     m["paint"] = PM.paint_faces(data, m, m["edges"], zones["rear_doors"]["box"]) if "rear_doors" in zones else {}   # T-232
     sk = R.sockets(m, st)
@@ -140,7 +141,7 @@ def build_one(path: str) -> dict:
         "model": stem, "body": body, "cab": cab, "version": 1,
         "units": "metros; Godot: x direita, y cima, frente = -z, traseira do bau em z = 0",
         "scale_limits": [R.SCALE_MIN, R.SCALE_MAX],
-        "measure": {k: v for k, v in m.items() if k not in ("mounts", "surf", "edges", "paint", "front", "ladder_r", "ladder_l")},
+        "measure": {k: v for k, v in m.items() if k not in ("mounts", "surf", "edges", "paint", "front", "ladder_r", "ladder_l", "fenders")},
         "sockets": sk, "protected": zones, "design_problems": probs,
         "surfaces": stem + ".surf.json",
     }
@@ -187,6 +188,9 @@ def build_one(path: str) -> dict:
     ft = sk.get("front_trim", {}).get("lines", [])
     print(f"[sockets] {stem:34s} T-272e4a frisos {[(l['y'], l['len']) for l in ft]} | grade {g.get('family', '-')}"
           f" {g.get('box')} | frente do para-choque {sk.get('front_lip', {}).get('face', {}).get('y')}")
+    fl = [(a["zc"], a["r_in"], sum(1 for q in a["room"] if q is None or q >= a["r_in"] + 0.03)) for a in sk.get("fenders_r", {}).get("axles", [])]
+    print(f"[sockets] {stem:34s} T-272e4b para-lamas dir (z, r_in, raios livres) {fl} | escada {sk.get('ladder_r', {}).get('width')}"
+          f" topo {sk.get('ladder_r', {}).get('height')} | contorno {[len(sk.get(k, {}).get('strips', [])) for k in ('box_light_r', 'box_light_l', 'box_light_top')]}")
     for p in probs:
         print("   PROBLEMA:", p)
     return out
