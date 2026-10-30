@@ -454,7 +454,8 @@ func _spawn_field_online() -> void:
 		if bool(entry["bot"]):
 			paint = FIELD_COLORS[i % FIELD_COLORS.size()].to_html(false)
 			paint = "#" + paint if not paint.begins_with("#") else paint
-		node.set_paint_color(Color(paint))
+		var cab_paint: String = String(entry["loadout"].get("cab_paint", paint)) if not bool(entry["bot"]) else paint
+		node.set_paint_colors(Color(paint), Color(cab_paint if ProfileBuilds.valid_hex(cab_paint) else paint))   # T-273
 		_trucks.append(node)
 		var t: TruckSim = sim.trucks[i]
 		_prev.append(Vector2(t.z, t.x))
@@ -522,7 +523,7 @@ func _spawn_field() -> void:
 		if i == 0:
 			gs.configure_truck(t)
 			node.apply_loadout(gs.installed_part_defs(), gs.part_styles())
-			node.set_paint_color(Color(String(gs.profile.get("paint", "#e9eef5"))))
+			node.set_paint_colors(Color(gs.paint_of("body")), Color(gs.paint_of("cab")))   # T-273: cabine e carga
 			node.apply_decals(gs.profile.get("decals", []) as Array)
 		else:
 			var defs: Array[PartDef] = []

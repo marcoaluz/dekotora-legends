@@ -77,7 +77,7 @@ func spawn_truck() -> void:
 func refresh_truck() -> void:
 	var gs: Node = get_node("/root/GameState")
 	truck.apply_loadout(gs.installed_part_defs(), gs.part_styles())
-	truck.set_paint_color(Color(String(gs.profile.get("paint", "#e9eef5"))))
+	truck.set_paint_colors(Color(gs.paint_of("body")), Color(gs.paint_of("cab")))   # T-273: cabine e carga
 	truck.apply_decals(gs.profile.get("decals", []) as Array)
 	for d in gs.installed_part_defs():
 		var own: Dictionary = gs.profile["owned"][String(d.id)]

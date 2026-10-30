@@ -324,9 +324,20 @@ func set_headlights(on: bool) -> void:
 		_headlight.visible = on and int(Engine.get_main_loop().root.get_node("Settings").quality) >= 1
 
 
-## Tinge a pintura branca (rivais de cores diferentes) sem duplicar o modelo.
+## Tinge a pintura branca (rivais de cores diferentes) sem duplicar o modelo. Uma cor so (cabine = carga).
 func set_paint_color(c: Color) -> void:
+	set_paint_colors(c, c)
+
+
+## Cor da cabine (T-273, P17 do Marco).
+var cab_tint: Color = Color.WHITE
+
+
+## T-273: pintura da CARGA (`c`, tambem o mural de fabrica) e da CABINE (`cab`). Cores diferentes dividem as malhas de
+## pintura que juntam as duas partes (PaintSplit, uma vez por malha; cores iguais = o caminho de sempre).
+func set_paint_colors(c: Color, cab: Color) -> void:
 	tint = c
+	cab_tint = cab
 	if model == null:
 		return
 	if _mural_mat != null and not factory_deco:     # T-272: mural de fabrica = a propria pintura
@@ -334,12 +345,28 @@ func set_paint_color(c: Color) -> void:
 	elif _mural_mat != null and _own_mural() == "":
 		_mural_mat.albedo_color = c.lerp(Color.WHITE, 0.45)          # rivais: mural levemente tingido (o proprio do modelo nao)
 		MuralGlow.set_level(_mural_mat, _mural_glow, _mural_mat.albedo_color)
+	if not cab.is_equal_approx(c):
+		PaintSplit.apply(model, _sockets)
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m: MeshInstance3D = mi as MeshInstance3D
-		if String(m.name).contains("paint_white"):
-			var mat: StandardMaterial3D = (m.get_active_material(0) as StandardMaterial3D).duplicate() as StandardMaterial3D
-			mat.albedo_color = c
-			m.material_override = mat
+		if not String(m.name).contains("paint_white"):
+			continue
+		if m.has_meta(PaintSplit.META):
+			var parts: PackedStringArray = PaintSplit.parts_of(m)
+			var srcs: Array[Material] = []
+			for s in m.mesh.get_surface_count():
+				srcs.append(m.get_active_material(s))
+			m.material_override = null
+			for s in m.mesh.get_surface_count():
+				if not (srcs[s] is StandardMaterial3D):
+					continue
+				var ms: StandardMaterial3D = (srcs[s] as StandardMaterial3D).duplicate() as StandardMaterial3D
+				ms.albedo_color = cab if s < parts.size() and parts[s] == PaintSplit.CAB else c
+				m.set_surface_override_material(s, ms)
+			continue
+		var mat: StandardMaterial3D = (m.get_active_material(0) as StandardMaterial3D).duplicate() as StandardMaterial3D
+		mat.albedo_color = c
+		m.material_override = mat
 
 
 ## Troca a textura do material "mural" (laterais do bau) pelo PNG trocavel.
