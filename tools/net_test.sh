@@ -35,4 +35,6 @@ echo "--- largada (T-156: abertura e relogio comum; T-208: o servidor espera tod
 echo "--- som (T-173: buzina e escapamento no descritor)"; grep -h "SOM:" "$LOGDIR/ana.log"
 SOM_OK=0
 if grep -q "SOM:.*bot=false buzina=$HORN escape=$EXH" "$LOGDIR/ana.log"; then echo "SOM_REDE: OK (Ana ouve a buzina $HORN e o escape $EXH do Beto)"; else echo "SOM_REDE: FALHOU"; SOM_OK=1; fi
+echo "--- cabine/carga e modelos salvos (T-273, protocolo 24)"; grep -h "CABINE:" "$LOGDIR/ana.log" | head -3; grep -h "T273_PERFIL" "$LOGDIR/beto.log"
+if grep -q "CABINE:.*cab=jac cor_cabine=#2b2f3a viseira=true" "$LOGDIR/ana.log" && grep -q "T273_PERFIL: cab=jac cor_cabine=#2b2f3a modelos_cabine=1" "$LOGDIR/beto.log"; then echo "T273_REDE: OK (Ana ve a JAC grafite com a viseira do modelo salvo do Beto; o servidor guardou o modelo)"; else echo "T273_REDE: FALHOU"; SOM_OK=1; fi
 if [ $SOM_OK -eq 0 ] && grep -q BOTCLIENT_DONE "$LOGDIR/ana.log" && grep -q BOTCLIENT_DONE "$LOGDIR/beto.log"; then echo "NET_TEST: PASSOU"; exit 0; else echo "NET_TEST: FALHOU (logs em $LOGDIR)"; exit 1; fi

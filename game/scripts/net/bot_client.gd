@@ -125,6 +125,13 @@ func _on_welcome(profile: Dictionary) -> void:
 		if not gs.owns_mech(_exhaust):
 			gs.buy_mech(_exhaust)
 		gs.install_mech(_exhaust)
+	if not host_mode:                            # T-273: cabine trocada, cor da cabine e modelo salvo, tudo pela rede
+		if gs.buy(gs.part("visor_basic")):
+			gs.install("visor_basic")
+		gs.set_paint("cab", "#2b2f3a")
+		gs.save_preset("cab", "Rede: teste")
+		gs.select_cab("jac")
+		gs.load_preset("cab", "Rede: teste")
 	var loadout: Dictionary = gs.truck_descriptor()
 	if host_mode:
 		var rules: Dictionary = Protocol.default_rules()
@@ -170,6 +177,9 @@ func _on_setup(setup: Dictionary, my_truck: int) -> void:
 		var lo: Dictionary = entry["loadout"]
 		print("[botclient %s] SOM: caminhao %d bot=%s buzina=%s escape=%s motor=%s" % [_name, int(entry["idx"]), str(bool(entry["bot"])),
 			String(lo.get("horn", "?")), String(lo.get("exhaust", "?")), String(EngineSounds.from_descriptor(lo)["set"])])
+		if not bool(entry["bot"]):                  # T-273: cabine e cor da cabine que o servidor guardou
+			print("[botclient %s] CABINE: caminhao %d cab=%s cor_cabine=%s viseira=%s" % [_name, int(entry["idx"]), String(lo.get("cab", "?")),
+				String(lo.get("cab_paint", "?")), str(JSON.stringify(lo.get("parts", [])).contains("visor_basic"))])
 
 
 ## T-156: relogio da abertura/largada como o cliente de verdade calcula (inicio do relogio + ping).
@@ -195,6 +205,9 @@ func _on_end(result: Dictionary) -> void:
 		_name, int(result["position"]), int(result["pay"]), int(result["fame"]), float(result["cargo"]), float(result["time"])])
 	print("[botclient %s] ACIDENTADOS: carros arremessados (eventos) %d, maximo de acidentados ao mesmo tempo no cliente %d" % [
 		_name, _thrown_events, _wrecks_max])
+	var gs: Node = get_node("/root/GameState")      # T-273: o perfil que voltou do servidor guardou o modelo salvo
+	print("[botclient %s] T273_PERFIL: cab=%s cor_cabine=%s modelos_cabine=%d guardadas=%s" % [_name, String(gs.profile.get("cab", "")),
+		gs.paint_of("cab"), gs.presets("cab").size(), JSON.stringify((gs.profile.get("builds", {}) as Dictionary).get("cab", {}).keys())])
 	print("[botclient %s] BOTCLIENT_DONE" % _name)
 	get_tree().create_timer(0.5).timeout.connect(func() -> void: get_tree().quit(0))
 

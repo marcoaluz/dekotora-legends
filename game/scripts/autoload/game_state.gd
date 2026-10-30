@@ -51,7 +51,10 @@ func new_profile() -> void:
 		"jake_brake": false, "sport_tires": false,
 		"owned_mech": {"eng_i6_std": true, "turbo_none": true, "exh_std": true},   # motores/turbos/escapes/upgrades comprados
 		"systems": {"engine": 100.0, "steering": 100.0},
-		"paint": "#e9eef5",
+		"paint": "#e9eef5",                            # cor da CARGA (T-273: a cabine tem "cab_paint")
+		"cab_paint": "#e9eef5",
+		"builds": {"cab": {}, "body": {}},             # T-273: montagem guardada de cada cabine/carga fora de uso
+		"presets": {"cab": [], "body": []},            # T-273: modelos salvos (ProfileBuilds)
 		"decals": [],                                  # adesivos: [{id, slot, x, y, size, color}]
 		"light_pattern": "steady",
 		"cab": CabCatalog.DEFAULT,                     # cabine do caminhao grande (CabCatalog.IDS)
@@ -95,14 +98,19 @@ func load_profile() -> void:
 ## Devolve true se mudou algo. Chamado ao carregar o perfil e quando o servidor adota o perfil de um cliente.
 func migrate_profile() -> bool:
 	var changed: bool = false
+	if ProfileBuilds.migrate(profile):               # T-273: montagem por cabine/carga; a atual fica com as em uso
+		changed = true
 	var old: Variant = profile.get("cab", null)
 	var cab: String = CabCatalog.normalize(old)
 	if not (old is String and String(old) == cab):
 		profile["cab"] = cab
 		changed = true
 	var body: String = String(profile.get("body", "base"))
-	if BodyDef.find(body) == null or not body_owned(body):     # T-218: modelo pago que o perfil nao comprou
+	if BodyDef.find(body) == null:                   # id que nao existe nesta versao
 		profile["body"] = "base"
+		changed = true
+	elif not body_owned(body):                       # T-218: modelo pago que o perfil nao comprou (T-273: guarda a montagem dele)
+		BuildOps.switch_to(self, "base", cab)
 		changed = true
 	if _retire_old_parts():                          # T-215: pecas antigas de teto sairam do jogo
 		changed = true
@@ -365,21 +373,16 @@ func buy_body(id: String) -> bool:
 	if not profile.has("owned_bodies"):
 		profile["owned_bodies"] = {}
 	profile["owned_bodies"][id] = true
-	if bd.default_paint != "":
-		profile["paint"] = bd.default_paint
-	if bd.factory_cab != "":                        # T-240: vem com a cabine de fabrica; depois troca na garagem
-		profile["cab"] = bd.factory_cab
-	profile["body"] = id
 	if not profile.has("factory_granted"):
 		profile["factory_granted"] = {}
 	profile["factory_granted"][id] = true
 	for pid in bd.factory_parts:                    # T-272: pecas de fabrica (mural da gueixa) de graca e instaladas
 		var fd: PartDef = part(pid)
-		if fd == null:
-			continue
-		if not owns(pid):
+		if fd != null and not owns(pid):
 			add_owned(fd)
-		(profile["installed"] as Dictionary)[String(fd.slot)] = pid
+	# T-273: a carga nova comeca de fabrica (cor de fabrica + pecas de fabrica); a montagem da carga que sai fica guardada.
+	# T-240: vem com a cabine de fabrica (a montagem guardada dela, ou de fabrica); depois troca na garagem.
+	BuildOps.switch_to(self, id, bd.factory_cab if bd.factory_cab != "" else String(profile.get("cab", CabCatalog.DEFAULT)), true)
 	save_profile()
 	_act("buy_body", id)
 	profile_changed.emit()
@@ -812,10 +815,117 @@ func truck_descriptor() -> Dictionary:
 	return {
 		"parts": parts, "engine": profile["engine"], "turbo": profile["turbo"], "exhaust": profile["exhaust"],
 		"jake": bool(profile["jake_brake"]), "paint": profile.get("paint", "#e9eef5"), "style_points": style_points(),
+		"cab_paint": paint_of(ProfileBuilds.CAB),                  # T-273: cor da cabine (protocolo 24; sem campo = a da carga)
 		"body": _usable_body(), "cab": CabCatalog.normalize(profile.get("cab", "")),
 		"horn": installed_horn(),                                  # T-173: os outros ouvem a buzina certa (protocolo 7)
 		"systems": {"engine": float(profile["systems"]["engine"]), "steering": float(profile["systems"]["steering"])},
 	}.merged(Contracts.sim_fields(pending_contract))
+
+
+# ---------------------------------------------------------------- montagem por cabine e por carga (T-273)
+
+## Troca a carga (modelo ja do jogador): a montagem da carga que sai fica guardada e a desta volta (ou a de fabrica).
+func select_body(id: String) -> bool:
+	if BodyDef.find(id) == null or not body_owned(id):
+		return false
+	if id != String(profile.get("body", "base")):
+		BuildOps.switch_to(self, id, String(profile.get("cab", CabCatalog.DEFAULT)))
+	save_profile()
+	_act("select_body", id)
+	profile_changed.emit()
+	return true
+
+
+## Troca a cabine: a montagem da cabine que sai fica guardada e a desta volta (ou a de fabrica, sem pecas).
+func select_cab(id: String) -> bool:
+	if not CabCatalog.is_valid(id):
+		return false
+	if id != CabCatalog.normalize(profile.get("cab", "")):
+		BuildOps.switch_to(self, String(profile.get("body", "base")), id)
+	save_profile()
+	_act("select_cab", id)
+	profile_changed.emit()
+	return true
+
+
+## Cor de uma parte ("cab" | "body"). Cor da loja liberada pela Fama ou a de fabrica de um modelo do jogador.
+func set_paint(kind: String, hex: String) -> bool:
+	if not ProfileBuilds.is_kind(kind) or not BuildOps.paint_allowed(self, hex):
+		return false
+	ProfileBuilds.set_paint(profile, kind, hex)
+	save_profile()
+	_act("set_paint", "%s:%s" % [kind, hex.to_lower()])
+	profile_changed.emit()
+	return true
+
+
+func paint_of(kind: String) -> String:
+	return ProfileBuilds.paint_of(profile, kind)
+
+
+## Adesivos (lista inteira; cada parte guarda os seus na troca de cabine/carga).
+func set_decals(list: Array) -> bool:
+	var clean: Variant = BuildOps.clean_decals(list)
+	if clean == null:
+		return false
+	profile["decals"] = clean
+	save_profile()
+	_act("set_decals", JSON.stringify(clean))
+	profile_changed.emit()
+	return true
+
+
+func set_light_pattern(id: String) -> bool:
+	if not id in LightPatterns.IDS:
+		return false
+	profile["light_pattern"] = id
+	save_profile()
+	_act("set_light_pattern", id)
+	profile_changed.emit()
+	return true
+
+
+## Modelos salvos de uma parte (lista do perfil: nao altere direto).
+func presets(kind: String) -> Array:
+	return ProfileBuilds.presets(profile, kind)
+
+
+## Salva a cabine ou a carga em uso como modelo `name` (substitui o de mesmo nome). Devolve "" ou o motivo
+## ("name" | "full" | "kind").
+func save_preset(kind: String, name: String) -> String:
+	var why: String = ProfileBuilds.save_block(profile, kind, name)
+	if why != "":
+		return why
+	var from: String = BuildOps.cab_key(self) if kind == ProfileBuilds.CAB else String(profile.get("body", "base"))
+	ProfileBuilds.save_preset(profile, kind, name, from)
+	save_profile()
+	_act("save_preset", "%s:%s" % [kind, ProfileBuilds.clean_name(name)])
+	profile_changed.emit()
+	return ""
+
+
+## O que carregar o modelo faria (sem mudar nada): BuildOps.plan.
+func preset_plan(kind: String, name: String) -> Dictionary:
+	return BuildOps.plan(self, kind, name)
+
+
+## Carrega o modelo salvo: instala so o que o jogador tem e cabe; devolve o plano com a lista do que faltou.
+func load_preset(kind: String, name: String) -> Dictionary:
+	var pl: Dictionary = BuildOps.load_preset(self, kind, name)
+	if bool(pl.get("ok", false)):
+		save_profile()
+		_act("load_preset", "%s:%s" % [kind, ProfileBuilds.clean_name(name)])
+		profile_changed.emit()
+	return pl
+
+
+func delete_preset(kind: String, name: String) -> bool:
+	if not ProfileBuilds.delete_preset(profile, kind, name):
+		return false
+	save_profile()
+	_act("delete_preset", "%s:%s" % [kind, ProfileBuilds.clean_name(name)])
+	profile_changed.emit()
+	return true
 
 
 ## Modelo do perfil, se ele pode usar (T-218: modelo pago nao comprado vira o baú medio no descritor).
@@ -1027,6 +1137,28 @@ func apply_action(action: String, arg: String) -> bool:
 		"set_part_sign":                              # T-211: "id:celula"
 			var ps: PackedStringArray = arg.split(":")
 			return ps.size() == 2 and ps[1].is_valid_int() and set_part_sign(ps[0], int(ps[1]))
+		# T-273 (protocolo 24): troca de cabine/carga, cor de cada parte, adesivos, luzes e modelos salvos
+		"select_body":
+			return select_body(arg)
+		"select_cab":
+			return select_cab(arg)
+		"set_paint":                                  # "cab|body:#hex"
+			var sp: PackedStringArray = ProfileBuilds.split_arg(arg)
+			return set_paint(sp[0], sp[1])
+		"set_decals":                                 # lista em JSON
+			var dl: Variant = JSON.parse_string(arg)
+			return dl is Array and set_decals(dl)
+		"set_light_pattern":
+			return set_light_pattern(arg)
+		"save_preset":                                # "cab|body:nome"
+			var sv: PackedStringArray = ProfileBuilds.split_arg(arg)
+			return save_preset(sv[0], sv[1]) == ""
+		"load_preset":
+			var lp: PackedStringArray = ProfileBuilds.split_arg(arg)
+			return bool(load_preset(lp[0], lp[1]).get("ok", false))
+		"delete_preset":
+			var dp: PackedStringArray = ProfileBuilds.split_arg(arg)
+			return delete_preset(dp[0], dp[1])
 	return false
 
 

@@ -138,6 +138,8 @@ func _sanitize_loadout(player_code: String, requested: Dictionary) -> Dictionary
 	var desc: Dictionary = gs.truck_descriptor()
 	if requested.has("paint") and String(requested["paint"]).begins_with("#") and String(requested["paint"]).length() == 7:
 		desc["paint"] = String(requested["paint"])
+	if ProfileBuilds.valid_hex(requested.get("cab_paint", null)):   # T-273: cor da cabine (so visual, como a tinta)
+		desc["cab_paint"] = String(requested["cab_paint"])
 	if requested.has("cab"):                       # cabine e so visual: aceita a do cliente (id antigo vira o novo)
 		desc["cab"] = CabCatalog.normalize(requested["cab"])
 	if requested.has("horn") and HornCatalog.is_valid(String(requested["horn"])):   # buzina e so som (T-173)

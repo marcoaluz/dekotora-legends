@@ -1,0 +1,54 @@
+{
+	"body": "graneleira",
+	"cab": "flat_wide",
+	"contracts": {
+		"done": [],
+		"list": [],
+		"seed": 94159.0
+	},
+	"decals": [
+		{"color": "#f5cc5a", "id": "estrela", "size": 0.5, "slot": "side_l", "x": -0.4, "y": 0.0},
+		{"color": "#ffffff", "id": "sol", "size": 0.45, "slot": "cab", "x": 0.0, "y": 0.1}
+	],
+	"engine": "eng_i6_std",
+	"exhaust": "exh_straight",
+	"fame": 1941.0,
+	"horn": "horn_musical_1",
+	"installed": {
+		"andon": "deck_painted_wings",
+		"grille": "grille_frame_chrome",
+		"roof_paint": "roofpaint_02",
+		"side_skirts": "skirt_neon_diamond",
+		"visor": "visor_neon_frame"
+	},
+	"jake_brake": true,
+	"light_pattern": "breathing",
+	"money": 113244,
+	"owned": {
+		"deck_painted_wings": {"broken": false, "dur": 50.0, "scratch": 0.0},
+		"fender_extension": {"broken": false, "dur": 90.0, "scratch": 0.0},
+		"grille_frame_chrome": {"broken": false, "dur": 50.0, "scratch": 0.0},
+		"jac_toolbox": {"broken": false, "dur": 100.0, "scratch": 0.0},
+		"roofpaint_02": {"broken": false, "dur": 0.0, "scratch": 0.0},
+		"side_trim_set": {"broken": false, "dur": 30.0, "scratch": 0.0},
+		"skirt_neon_diamond": {"broken": false, "dur": 80.0, "scratch": 0.0},
+		"visor_neon_frame": {"broken": false, "dur": 35.0, "scratch": 0.0}
+	},
+	"owned_bodies": {"alubox": true, "tarp": true},
+	"owned_mech": {"eng_i6_std": true, "exh_std": true, "exh_straight": true, "jake_brake": true, "tires_sport": true, "turbo_none": true, "turbo_single": true},
+	"paint": "#c8202f",
+	"part_style": {
+		"deck_painted_wings": {"color": "branco_azul", "sign": 5.0},
+		"skirt_neon_diamond": {"color": "dourado_ambar", "neon": "lima"},
+		"visor_neon_frame": {"color": "branco_azul", "led": "violeta", "neon": "branco"}
+	},
+	"player_code": "FIXT2730",
+	"rev": 425,
+	"routes_done": {
+		"kanto_1_coast": {"best_position": 1.0, "best_time": 11.4666666666666, "won": true}
+	},
+	"sport_tires": true,
+	"systems": {"engine": 100.0, "steering": 100.0},
+	"turbo": "turbo_single",
+	"version": 1.0
+}
