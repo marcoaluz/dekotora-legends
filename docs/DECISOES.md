@@ -1925,3 +1925,6 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Depuração**: `--demo --t273=<passo>` (cab_chata, cab_jac, cab_back, body_leve, body_back, paint2, preset_list,
   preset_load) e `bash tools/capture_t273.sh`; sondas `tools_dev/probe_t273.gd` (corte da pintura em todas as
   combinações) e `tools_dev/check_migrate_t273.gd -- --profile=ABS.json` (migra uma CÓPIA e compara).
+
+## 2026-10-30 — Calota única (T-273, P17)
+- Decisão do Marco: uma única calota para a frente e a traseira (calota = peça da carga, como já está). Não separar calotas dianteiras e traseiras.
