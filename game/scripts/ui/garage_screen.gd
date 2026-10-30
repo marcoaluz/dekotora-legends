@@ -72,6 +72,8 @@ func _apply_debug(dbg: Dictionary) -> void:
 		_sub = GarageCategories.sub_of_slot(_slot)
 	elif _tab == "parts" and _sub in GarageCategories.AREA_SUBS:
 		_slot = _first_slot(_sub)
+	if dbg.has("sel"):                              # T-273: modelo salvo escolhido (capturas)
+		_sel = String(dbg["sel"])
 	if preview.part_id != "":
 		_sel = preview.part_id
 	elif _tab == "model" and _sub == "cab":
@@ -112,7 +114,7 @@ func _set_sub(s: String, sound: bool = true) -> void:
 	_slot = _first_slot(s) if _tab == "parts" and s in GarageCategories.AREA_SUBS else ""
 	if _tab == "parts" and GarageCategories.AREA_VIEW.has(s):
 		stage.focus_view(String(GarageCategories.AREA_VIEW[s]))
-	elif _tab == "model" and s == "cab":
+	elif _tab == "model" and (s == "cab" or (s == "saved" and GaragePresets.kind == "cab")):
 		stage.focus_view("front")
 	else:
 		stage.focus_default()
@@ -182,6 +184,8 @@ func _refresh() -> void:
 func _default_sel() -> String:
 	match _tab:
 		"model":
+			if _sub == "saved":                         # T-273: nenhum modelo salvo escolhido = ficha de ajuda
+				return ""
 			return String(gs.profile.get("body", "base")) if _sub == "body" else CabCatalog.normalize(gs.profile.get("cab", ""))
 		"parts":
 			return gs.installed_id(_slot) if _slot != "" else ""
@@ -195,6 +199,8 @@ func _build_left() -> void:
 		"model":
 			if _sub == "cab":
 				GarageLists.build_cabs(_left, gs, _sel, _select, _focus_primary, _cards)
+			elif _sub == "saved":
+				GaragePresets.build(_ui["left_fixed"], _left, self, _sel, _cards)
 			else:
 				GarageLists.build_bodies(_left, gs, _sel, _select, _focus_primary, _cards)
 		"parts":
@@ -227,6 +233,8 @@ func _build_sheet() -> void:
 		"model":
 			if _sub == "cab":
 				GarageSheetMore.cab(_right, self, _sel)
+			elif _sub == "saved":
+				GaragePresets.sheet(_right, self, _sel)
 			else:
 				GarageSheetMore.body(_right, self, _sel)
 		"parts":
@@ -345,8 +353,8 @@ func preview_part(id: String) -> void:
 func preview_paint(hex: String) -> void:
 	if preview.paint_hex == hex.to_lower():
 		return
-	preview.set_paint(hex)
-	stage.focus_view("side")
+	preview.set_paint(hex, GarageShop.paint_part)   # T-273: na parte escolhida (carga ou cabine)
+	stage.focus_view("front" if GarageShop.paint_part == "cab" else "side")
 	_show_preview()
 
 
@@ -390,21 +398,20 @@ func pick_body(kind: String) -> void:
 			flash(why)
 			AudioBus.play_ui("ui_error")
 			return
-		gs.buy_body(kind)                           # tambem pinta na cor de fabrica do modelo
+		_sel = kind
+		gs.buy_body(kind)                           # tambem pinta na cor de fabrica do modelo (carga nova de fabrica)
 		AudioBus.play_ui("ui_buy")
 		flash(Tr.t("garage.body_bought"))
 	AudioBus.play_ui("ui_select")
-	stage.set_body(kind)
-	gs.save_profile()
 	_sel = kind
+	gs.select_body(kind)                            # T-273: a carga que sai guarda a montagem dela; a nova volta como estava
 	_refresh()
 
 
 func pick_cab(kind: String) -> void:
 	AudioBus.play_ui("ui_select")
-	stage.set_cab(kind)
-	gs.save_profile()
 	_sel = kind
+	gs.select_cab(kind)                             # T-273: idem para a cabine
 	_refresh()
 
 

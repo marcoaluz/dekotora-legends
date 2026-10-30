@@ -210,12 +210,18 @@ static func wheel_bottom(t: TruckNode) -> float:
 
 
 ## Monta o caminhao como esta no perfil; com previa ativa, com a peca/cor da previa (o perfil nao muda).
+## T-273: se o perfil mudou de carga/cabine (troca na garagem, perfil vindo do servidor), recria o caminhao antes.
 func refresh_truck() -> void:
 	var gs: Node = get_node("/root/GameState")
+	if truck == null or truck.body_kind != String(gs.profile.get("body", "base")) 			or truck.cab_kind != CabCatalog.normalize(gs.profile.get("cab", "")):
+		if truck != null:
+			truck.queue_free()
+		_spawn_truck()
 	var shown: Array[PartDef] = preview.loadout(gs) if preview != null else gs.installed_part_defs()
 	truck.apply_loadout(shown, gs.part_styles())
-	var col: Color = preview.paint(gs) if preview != null else Color(String(gs.profile.get("paint", "#e9eef5")))
-	truck.set_paint_color(col)
+	var col: Color = preview.paint(gs) if preview != null else Color(gs.paint_of("body"))
+	var cab_col: Color = preview.cab_paint(gs) if preview != null else Color(gs.paint_of("cab"))
+	truck.set_paint_colors(col, cab_col)                 # T-273: cabine e carga com cores proprias
 	truck.apply_decals(gs.profile.get("decals", []) as Array)
 	# pecas quebradas/amassadas do perfil (a peca da previa ainda nao comprada aparece nova)
 	for d in shown:

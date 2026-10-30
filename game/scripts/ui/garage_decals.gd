@@ -36,9 +36,8 @@ static func decal_name(id: String) -> String:
 
 
 func _commit_decals(decals: Array) -> void:
-	gs.profile["decals"] = decals
-	gs.save_profile()
-	gs.profile_changed.emit()
+	if not gs.set_decals(decals):                  # T-273: acao de rede; lista invalida nao entra
+		gs.profile_changed.emit()
 
 
 func _decal_card(box: VBoxContainer, slot: String, options: Array[String]) -> void:

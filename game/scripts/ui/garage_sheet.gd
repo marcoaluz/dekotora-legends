@@ -211,20 +211,20 @@ static func deco_summary(box: VBoxContainer, scr: Node) -> void:
 static func current_style(box: VBoxContainer, scr: Node, sub: String) -> void:
 	var gs: Node = scr.gs
 	match sub:
-		"paint":
-			var hex: String = String(gs.profile.get("paint", "#e9eef5")).to_lower()
-			var nm: String = hex
-			var pts: int = 0
-			for pp in StyleCatalog.PAINTS:
-				if String(pp["hex"]).to_lower() == hex:
-					nm = Tr.t("paint." + String(pp["id"]))
-					pts = int(pp["points"])
-			var sw := ColorRect.new()
-			sw.color = Color(hex)
-			sw.custom_minimum_size = Vector2(0, 26)
-			box.add_child(sw)
-			stat(box, "paintbrush", Tr.t("garage.current"), nm)
-			stat(box, "trophy", Tr.t("garage.destaque"), "+%d" % pts, GarageStyle.PINK.lightened(0.3))
+		"paint":                                     # T-273: cor da carga e da cabine (o destaque conta a da carga)
+			for k in ["body", "cab"]:
+				var hex: String = gs.paint_of(String(k)).to_lower()
+				var nm: String = hex
+				for pp in StyleCatalog.PAINTS:
+					if String(pp["hex"]).to_lower() == hex:
+						nm = Tr.t("paint." + String(pp["id"]))
+				var sw := ColorRect.new()
+				sw.name = "Swatch_" + String(k)
+				sw.color = Color(hex)
+				sw.custom_minimum_size = Vector2(0, 20)
+				box.add_child(sw)
+				stat(box, "package" if k == "body" else "car_front", Tr.t("garage.paint_part." + String(k)), nm)
+			stat(box, "trophy", Tr.t("garage.destaque"), "+%d" % StyleCatalog.paint_points(gs.paint_of("body")), GarageStyle.PINK.lightened(0.3))
 		"lights":
 			stat(box, "lightbulb", Tr.t("garage.current"), Tr.t(LightPatterns.label_key(String(gs.profile.get("light_pattern", "steady")))))
 		"decals":

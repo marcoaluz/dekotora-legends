@@ -9,6 +9,8 @@ extends RefCounted
 var part_id: String = ""
 ## Cor em previa ("" = nenhuma; ex.: cor ainda travada por Fama).
 var paint_hex: String = ""
+## T-273: parte pintada na previa ("body" = carga | "cab" = cabine).
+var paint_part: String = "body"
 
 
 func active() -> bool:
@@ -26,8 +28,9 @@ func set_part(id: String) -> void:
 	paint_hex = ""
 
 
-func set_paint(hex: String) -> void:
+func set_paint(hex: String, part: String = "body") -> void:
 	paint_hex = hex.to_lower()
+	paint_part = part if ProfileBuilds.is_kind(part) else "body"
 	part_id = ""
 
 
@@ -51,9 +54,20 @@ func loadout(gs: Node) -> Array[PartDef]:
 	return out
 
 
-## Cor que o caminhao mostra (a da previa ou a do perfil).
+## Cor que o caminhao mostra na CARGA (a da previa ou a do perfil).
 func paint(gs: Node) -> Color:
-	return Color(paint_hex if paint_hex != "" else String(gs.profile.get("paint", "#e9eef5")))
+	return _color(gs, "body")
+
+
+## T-273: cor que o caminhao mostra na CABINE.
+func cab_paint(gs: Node) -> Color:
+	return _color(gs, "cab")
+
+
+func _color(gs: Node, part: String) -> Color:
+	if paint_hex != "" and paint_part == part:
+		return Color(paint_hex)
+	return Color(ProfileBuilds.paint_of(gs.profile, part))
 
 
 ## Depois de qualquer mudanca no perfil: previa que virou realidade (peca instalada, cor aplicada) ou que nao
@@ -64,7 +78,7 @@ func settle(gs: Node) -> bool:
 		if d == null or gs.installed_id(String(d.slot)) == part_id:
 			part_id = ""
 			return true
-	if paint_hex != "" and String(gs.profile.get("paint", "")).to_lower() == paint_hex:
+	if paint_hex != "" and ProfileBuilds.paint_of(gs.profile, paint_part).to_lower() == paint_hex:
 		paint_hex = ""
 		return true
 	return false

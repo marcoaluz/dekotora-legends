@@ -6,7 +6,8 @@ extends RefCounted
 ## --deco=parts|paint|lights|decals (secao da DECORACAO, T-177), --paint-filter=all|pinturas|wallpapers (T-266),
 ## --shot=ARQUIVO.png (depois de 6 s; --shot-pair = mais um quadro seguido), --preview=<peca> e
 ## --preview-paint=<#hex> (T-171: previa antes de comprar), --cat=<subcategoria> (T-271: body|cab|engine|turbo|...),
-## --shot-size=WxH (T-271: janela sem borda exatamente desse tamanho, para o print sair com a resolucao certa).
+## --shot-size=WxH (T-271: janela sem borda exatamente desse tamanho, para o print sair com a resolucao certa),
+## --t273=<passo> (T-273: GarageDebugT273, troca de cabine/carga e modelos salvos).
 ## O --demo grava em user://demo_profile.json, NUNCA no perfil real do jogador.
 
 const DEMO_PARTS: Array[String] = ["fb_gold_wing", "visor_gold_lights", "deck_led_box", "skirt_light_bar",
@@ -62,7 +63,11 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			stage.set_cab(a.substr(6))
 		elif a.begins_with("--body=") and "--demo" in args:   # --body=canter (T-125)
 			if not gs.body_owned(a.substr(7)):               # T-218: modelo pago: compra no perfil de teste (cor de fabrica)
+				var keep: Dictionary = (gs.profile["installed"] as Dictionary).duplicate()
 				gs.buy_body(a.substr(7))
+				for slot in keep:                            # T-273: a compra comeca a carga de fabrica; a demo mantem as pecas
+					if not (gs.profile["installed"] as Dictionary).has(slot):
+						gs.profile["installed"][slot] = keep[slot]
 			stage.set_body(a.substr(7))
 		elif a.begins_with("--parts=") and "--demo" in args:  # --parts=kw_bumper,fumi_wing (T-126): compra e instala
 			for pid in a.substr(8).split(","):
@@ -107,6 +112,8 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			out["deco"] = a.substr(7)
 		elif a.begins_with("--paint-filter="):             # T-266: seletor de pintura em all|pinturas|wallpapers
 			GarageShop.paint_filter = a.substr(15)
+		elif a.begins_with("--t273=") and "--demo" in args:   # T-273: troca de cabine/carga e modelos salvos (capturas)
+			out.merge(GarageDebugT273.run(a.substr(7), gs, stage), true)
 		elif a.begins_with("--slot="):
 			out["tab"] = "parts"
 			out["slot"] = a.substr(7)

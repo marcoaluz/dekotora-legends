@@ -135,14 +135,42 @@ func buy_only(d: PartDef) -> bool:
 
 # ---------------------------------------------------------------- decoracao (resumo, pintura, luzes, adesivos)
 
-## Secao PINTURA (cada cor soma destaque; as travadas por Fama so dao para ver).
+## T-273: parte que a PINTURA pinta agora ("body" = carga | "cab" = cabine). Vale ate trocar de novo.
+static var paint_part: String = "body"
+
+
+## Secao PINTURA (cada cor soma destaque; as travadas por Fama so dao para ver). T-273: CARGA / CABINE no alto.
 func build_paint(box: VBoxContainer) -> void:
+	var parts := HBoxContainer.new()
+	parts.name = "PaintParts"
+	parts.add_theme_constant_override("separation", 4)
+	box.add_child(parts)
+	for k in ["body", "cab"]:
+		var pk: String = String(k)
+		var pb: Button = GarageStyle.chip_button(Tr.t("garage.paint_part." + pk), "package" if pk == "body" else "car_front", pk == paint_part, 30)
+		pb.name = "PaintPart_" + pk
+		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var sw := ColorRect.new()                   # cor atual da parte, ao lado do nome
+		sw.color = Color(gs.paint_of(pk))
+		sw.custom_minimum_size = Vector2(12, 12)
+		sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sw.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+		sw.position.x -= 8
+		pb.add_child(sw)
+		pb.pressed.connect(func() -> void:
+			if paint_part != pk:
+				paint_part = pk
+				AudioBus.play_ui("ui_select")
+				if focus_view.is_valid():
+					focus_view.call("front" if pk == "cab" else "side")
+				gs.profile_changed.emit())
+		parts.add_child(pb)
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	box.add_child(grid)
-	var cur_hex: String = String(gs.profile.get("paint", "#e9eef5")).to_lower()
+	var cur_hex: String = gs.paint_of(paint_part).to_lower()
 	for p in StyleCatalog.PAINTS:
 		var hex: String = String(p["hex"])
 		var locked: bool = gs.fame() < int(p["fame_required"])
@@ -165,12 +193,11 @@ func build_paint(box: VBoxContainer) -> void:
 				AudioBus.play_ui("ui_select")
 				on_preview_paint.call(hex)
 				return
-			gs.profile["paint"] = hex
-			gs.save_profile()
 			AudioBus.play_ui("ui_select")
-			gs.profile_changed.emit())
+			gs.set_paint(paint_part, hex))             # T-273: cor da parte escolhida (acao de rede)
 		grid.add_child(b)
 	box.add_child(wl(Tr.t("garage.paint_hint"), 12, GarageStyle.DIM))
+	box.add_child(wl(Tr.t("garage.paint_part_hint"), 11, GarageStyle.DIM))
 
 
 ## Secao LUZES (padrao de pisca das luzes do caminhao).
@@ -186,10 +213,8 @@ func build_lights(box: VBoxContainer) -> void:
 		var pb: Button = GarageStyle.chip_button(("✔ " if on else "") + Tr.t(LightPatterns.label_key(id)), "lightbulb" if on else "", on, 34)
 		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pb.pressed.connect(func() -> void:
-			gs.profile["light_pattern"] = id
-			gs.save_profile()
 			AudioBus.play_ui("ui_select")
-			gs.profile_changed.emit())
+			gs.set_light_pattern(id))                  # T-273: acao de rede (o servidor guarda tambem)
 		row.add_child(pb)
 
 

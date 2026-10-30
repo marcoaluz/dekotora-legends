@@ -1,7 +1,8 @@
 class_name GarageCategories
 extends RefCounted
 ## Categorias do painel esquerdo da garagem (T-271). So o que existe nos dados do jogo (nada inventado):
-##  MODELO    > Carroceria (BodyDef), Cabine (CabCatalog). "Chassi" nao e escolha separada no jogo (vem com o modelo).
+##  MODELO    > Carroceria (BodyDef), Cabine (CabCatalog), Salvos (T-273: modelos salvos de cabine e de carga). "Chassi"
+##              nao e escolha separada no jogo (vem com o modelo).
 ##  DECORACAO > Frente, Teto, Lateral, Traseira, Rodas, Interior (encaixes de GarageDecoNav.AREAS) + Pintura, Luzes,
 ##              Adesivos (as secoes de antes).
 ##  MECANICA  > Motor, Turbo, Escapamento, Extras (freio-motor, pneus esportivos), Buzina. Nao ha cambio nem suspensao.
@@ -13,7 +14,7 @@ const TABS: Array = [["model", "garage.tab_model", "truck"], ["parts", "garage.d
 		["mech", "garage.mechanics", "cog"], ["repair", "garage.repair", "hammer"]]
 ## Subcategorias de cada aba: [id, chave do texto, icone]. A primeira e a padrao.
 const SUBS: Dictionary = {
-	"model": [["body", "garage.cat.body", "package"], ["cab", "garage.cat.cab", "car_front"]],
+	"model": [["body", "garage.cat.body", "package"], ["cab", "garage.cat.cab", "car_front"], ["saved", "garage.cat.saved", "save"]],   # T-273: modelos salvos
 	"parts": [["front", "garage.cat.front", "car_front"], ["roof", "garage.cat.roof", "roof"], ["side", "garage.cat.side", "side"],
 		["rear", "garage.cat.rear", "rear"], ["wheels", "garage.cat.wheels", "wheel"], ["interior", "garage.cat.interior", "seat"],
 		["paint", "garage.cat.paint", "paintbrush"], ["lights", "garage.cat.lights", "lightbulb"], ["decals", "garage.cat.decals", "sticker"]],
@@ -96,7 +97,7 @@ static func build_subs(grid: GridContainer, tab: String, current: String, on_pic
 		grid.remove_child(n)
 		n.queue_free()
 	var subs: Array = SUBS.get(tab, [])
-	grid.columns = 3 if subs.size() > 2 else 2
+	grid.columns = 3 if subs.size() > 3 else 2       # T-273: MODELO tem 3 (Carroceria, Cabine, Salvos): 2 colunas, sem cortar o nome
 	grid.visible = subs.size() > 1
 	for s in subs:
 		var id: String = String(s[0])
