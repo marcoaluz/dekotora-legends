@@ -72,6 +72,7 @@ func _apply_debug(dbg: Dictionary) -> void:
 		_sub = GarageCategories.sub_of_slot(_slot)
 	elif _tab == "parts" and _sub in GarageCategories.AREA_SUBS:
 		_slot = _first_slot(_sub)
+	_slot_list = bool(dbg.get("slot_list", false))   # T-272 e3: lista de encaixes aberta (capturas)
 	if dbg.has("sel"):                              # T-273: modelo salvo escolhido (capturas)
 		_sel = String(dbg["sel"])
 	if preview.part_id != "":

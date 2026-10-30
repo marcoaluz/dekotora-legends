@@ -34,7 +34,7 @@ static func run(step: String, gs: Node, stage: GarageStage) -> Dictionary:
 			GaragePresets.kind = "cab"
 			out = {"tab": "model", "cat": "saved", "sel": GaragePresets.sel_id("cab", "Exposição")}
 			if step == "preset_load":
-				gs.sell("front_crest_ornament")          # uma peca vendida: aparece em "O que falta"
+				gs.sell("aux_round_lamps_pair")          # uma peca vendida: aparece em "O que falta"
 				gs.load_preset("cab", "Exposição")
 	stage.refresh_truck()
 	return out

@@ -36,7 +36,7 @@ for res in $RESES; do
 			adesivos) shot "$res" adesivos --deco=decals --decals --day ;;
 			mecanica) shot "$res" mecanica --tab=mech ;;
 			reparo) shot "$res" reparo --tab=repair --damage ;;
-			sem_dinheiro) shot "$res" sem_dinheiro --preview=fb_gold_wing --fame=0 --noparts ;;
+			sem_dinheiro) shot "$res" sem_dinheiro --preview=visor_gold_lights --fame=0 --noparts ;;
 		esac
 	done
 done

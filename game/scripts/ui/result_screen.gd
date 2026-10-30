@@ -129,7 +129,7 @@ func _wrap(text: String, size: int, color: Color) -> Label:
 
 ## Resultado de mentira para capturas/depuracao (`--demo=result|result_lose|result_timeout`). Nao toca no perfil.
 static func demo_result(kind: String) -> Dictionary:
-	var parts: Array = [{"id": "fb_gold_wing", "state": "dent", "dur": 30.0, "max": 60.0},
+	var parts: Array = [{"id": "fb_wrap_chrome", "state": "dent", "dur": 30.0, "max": 60.0},
 			{"id": "rb_chrome", "state": "broken", "dur": 0.0, "max": 50.0},
 			{"id": "hub_chrome", "state": "ok", "dur": 40.0, "max": 40.0}]
 	var res: Dictionary = {"position": 1, "time": 184.37, "outcome": "win", "deadline": 240.0, "time_left": 55.63,

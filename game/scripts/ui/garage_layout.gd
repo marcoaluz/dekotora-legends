@@ -131,7 +131,7 @@ static func _center(mid: HBoxContainer, ui: Dictionary) -> void:
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	msg.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	msg.custom_minimum_size = Vector2(80, 0)
+	msg.custom_minimum_size = Vector2(300, 0)          # T-272 e3: aviso longo (reembolso) virava uma coluna estreita
 	msg.add_theme_stylebox_override("normal", GarageStyle.box(Color(GarageStyle.BG, 0.85), Color(GarageStyle.CYAN, 0.6), 1, 12, 12))
 	msg.visible = false
 	center.add_child(msg)

@@ -134,8 +134,9 @@ static func decorate_profile(gs: Node, args: PackedStringArray) -> void:
 			elif a.begins_with("--cab="):
 				gs.profile["cab"] = CabCatalog.normalize(a.substr(6))
 		return
-	for id in ["fb_gold_wing", "visor_gold_lights", "deck_led_box", "skirt_light_bar", "rb_chrome", "mural_lightning",
-			"hub_gold", "grille_frame_chrome", "aux_round_lamps_pair", "front_crest_ornament", "roof_torii_ornament", "rear_lamp_cluster"]:
+	# T-272 etapa 3: sem as pecas que sairam do jogo (asa dourada, mural raios, ornamentos, lanternas)
+	for id in ["fb_wrap_chrome", "visor_gold_lights", "deck_led_box", "skirt_light_bar", "rb_chrome", "mural_ryu_nami",
+			"hub_gold", "grille_frame_chrome", "aux_round_lamps_pair", "rocket_led", "boxlight_dash_r", "boxlight_dash_l"]:
 		var d: PartDef = gs.part(id)
 		if d != null and gs.buy(d):
 			gs.install(id)

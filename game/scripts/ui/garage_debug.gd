@@ -10,9 +10,10 @@ extends RefCounted
 ## --t273=<passo> (T-273: GarageDebugT273, troca de cabine/carga e modelos salvos).
 ## O --demo grava em user://demo_profile.json, NUNCA no perfil real do jogador.
 
-const DEMO_PARTS: Array[String] = ["fb_gold_wing", "visor_gold_lights", "deck_led_box", "skirt_light_bar",
-		"rb_chrome", "mural_lightning", "hub_chrome", "grille_frame_chrome", "aux_round_lamps_pair", "front_crest_ornament",
-		"roof_torii_ornament", "fender_extension", "side_ornament_wave", "rear_lamp_cluster", "mudflap_designed"]
+## T-272 etapa 3: sem as pecas que sairam do jogo (asa dourada, ornamentos, mural raios, lanternas, para-barro).
+const DEMO_PARTS: Array[String] = ["fb_wrap_chrome", "visor_gold_lights", "deck_led_box", "skirt_light_bar",
+		"rb_chrome", "mural_ryu_nami", "hub_chrome", "grille_frame_chrome", "aux_round_lamps_pair", "rocket_led",
+		"boxlight_dash_r", "boxlight_dash_l", "fender_extension", "rearpaint_hoo"]
 
 
 ## Aplica os argumentos na tela da garagem. Devolve {"tab": ..., "slot": ...} quando pedidos.
@@ -30,6 +31,15 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 				var d: PartDef = gs.part(id)
 				if d != null and gs.buy(d):
 					gs.install(id)
+	if "--retired-demo" in args and "--demo" in args:   # T-272 e3: perfil de teste com pecas que sairam (aviso do reembolso)
+		for id in ["fb_gold_wing", "rear_lamp_cluster", "side_box_decor"]:
+			gs.add_owned(gs.part(id))
+		gs.profile["installed"]["front_bumper"] = "fb_gold_wing"
+		var rf: int = int(gs.profile.get("retired_notice", 0))
+		gs.migrate_profile()
+		rf = int(gs.profile.get("retired_notice", 0)) - rf
+		# o aviso de verdade aparece ao abrir (2,4 s); o print sai aos 6 s: repete o mesmo aviso antes do print
+		screen.get_tree().create_timer(4.6).timeout.connect(func() -> void: screen.flash(Tr.t("garage.retired_refund", [Tr.yen(rf)])))
 	for a in args:
 		if a.begins_with("--fame=") and "--demo" in args:    # T-171: Fama baixa (cores travadas)
 			gs.profile["fame"] = int(a.substr(7))
@@ -97,6 +107,8 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			screen.preview_paint(a.substr(16))
 		elif a.begins_with("--cat="):                       # T-271: subcategoria da aba
 			out["cat"] = a.substr(6)
+		elif a == "--slot-list":                            # T-272 e3: lista de encaixes do lugar aberta (capturas)
+			out["slot_list"] = true
 		elif a.begins_with("--shot-size="):                 # T-271: janela sem borda do tamanho exato do print
 			var wh: PackedStringArray = a.substr(12).split("x")
 			var win: Window = screen.get_window()

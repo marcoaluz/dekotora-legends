@@ -39,7 +39,7 @@ static func build(v: VBoxContainer, gs: Node, d: PartDef, flash: Callable) -> vo
 	v.add_child(GarageShop.wl("%s: %s" % [Tr.t("garage.color_lr"), Tr.t("deco_color." + cur)], 14, UiTheme.GOLD))
 	var grid := GridContainer.new()
 	grid.name = "Colors_" + id
-	grid.columns = 5
+	grid.columns = 4                               # T-272 e3: 5 x 54 px alargava a ficha (286 px > painel da direita)
 	grid.add_theme_constant_override("h_separation", 4)
 	grid.add_theme_constant_override("v_separation", 4)
 	v.add_child(grid)
@@ -48,7 +48,8 @@ static func build(v: VBoxContainer, gs: Node, d: PartDef, flash: Callable) -> vo
 		var price: int = gs.color_price(id, cid)
 		var b := Button.new()
 		b.name = "Color_" + cid
-		b.custom_minimum_size = Vector2(54, 40)
+		b.custom_minimum_size = Vector2(44, 38)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.text = "✔" if cid == cur else ("0" if price == 0 else "%dk" % int(price / 1000))
 		b.tooltip_text = "%s · %s" % [Tr.t("deco_color." + cid), Tr.yen(price)]
 		b.add_theme_font_size_override("font_size", 13)
@@ -95,7 +96,7 @@ static func _light_grid(v: VBoxContainer, gs: Node, id: String, role: String, fl
 	v.add_child(GarageShop.wl("%s: %s" % [Tr.t("garage.light_" + role), cur_name], 14, UiTheme.GOLD))
 	var grid := GridContainer.new()
 	grid.name = "Lights_%s_%s" % [role, id]
-	grid.columns = 6
+	grid.columns = 5                               # T-272 e3: 6 x 44 px alargava a ficha
 	grid.add_theme_constant_override("h_separation", 4)
 	grid.add_theme_constant_override("v_separation", 4)
 	v.add_child(grid)
@@ -105,7 +106,8 @@ static func _light_grid(v: VBoxContainer, gs: Node, id: String, role: String, fl
 		var sel: bool = lid == cur
 		var b := Button.new()
 		b.name = "Light_" + lid
-		b.custom_minimum_size = Vector2(44, 34)
+		b.custom_minimum_size = Vector2(36, 34)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.text = "✔" if sel else ("0" if price == 0 else "%dk" % int(price / 1000))
 		b.tooltip_text = "%s · %s" % [Tr.t("deco_light." + lid), Tr.yen(price)]
 		b.add_theme_font_size_override("font_size", 12)
