@@ -19,3 +19,4 @@ fame_required = 120
 default_paint = "#f06aa8"
 mural = "res://assets/vehicles/dekotora/murals/mural_geisha.png"
 mural_emit = "res://assets/vehicles/dekotora/murals/mural_geisha_emit.png"
+factory_parts = PackedStringArray("mural_geisha_pinkbox")

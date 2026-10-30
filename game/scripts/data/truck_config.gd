@@ -104,6 +104,25 @@ static func bot_part_ids(seed_: int) -> Array[String]:
 	return out
 
 
+## T-272 (P5): `ids` + as pecas de fabrica do modelo `body` (BodyDef.factory_parts) cujo encaixe esta livre. O bot com
+## baú rosa sem mural sorteado continua com a gueixa (antes ela era a textura de fabrica). Peso 0: so visual.
+static func with_factory_parts(ids: Array[String], body: String) -> Array[String]:
+	var bd: BodyDef = BodyDef.find(body)
+	if bd == null or bd.factory_parts.is_empty():
+		return ids
+	var used: Dictionary = {}
+	for id in ids:
+		var d: PartDef = part_def(id)
+		if d != null:
+			used[String(d.slot)] = true
+	var out: Array[String] = ids.duplicate()
+	for pid in bd.factory_parts:
+		var fd: PartDef = part_def(pid)
+		if fd != null and not used.has(String(fd.slot)):
+			out.append(pid)
+	return out
+
+
 ## Descritor de bot com as pecas sorteadas pela semente (T-231).
 static func bot_descriptor(seed_: int) -> Dictionary:
 	var d: Dictionary = basic_descriptor()

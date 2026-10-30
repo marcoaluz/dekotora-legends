@@ -25,7 +25,9 @@ const DIRS: Dictionary = {
 ## Pecas finas e em pe que se perdem sozinhas (escada, retrovisor, escapamento alto): o caminhao aparece como silhueta
 ## escura atras da peca, para dar contexto. (Testado tambem em saias/contornos/foguetes: a silhueta engolia a peca.)
 const CONTEXT_SLOTS: Array[String] = ["ladder", "mirror_stay", "exhaust_stacks"]
-const TRUCKS: Array = [["base", "chata"], ["base", "jac"], ["longo", "chata"], ["alubox", "flat_wide"], ["graneleira", "chata"]]
+# T-272: o baú rosa por ultimo (a peca de fabrica dele, PartDef.factory_of, so monta nele)
+const TRUCKS: Array = [["base", "chata"], ["base", "jac"], ["longo", "chata"], ["alubox", "flat_wide"], ["graneleira", "chata"],
+		["pinkbox", "flat_wide"]]
 
 var _vp: SubViewport
 var _world: Node3D

@@ -106,6 +106,8 @@ func migrate_profile() -> bool:
 		changed = true
 	if _retire_old_parts():                          # T-215: pecas antigas de teto sairam do jogo
 		changed = true
+	if _grant_factory_parts():                       # T-272: mural da gueixa para quem ja tinha o baú rosa
+		changed = true
 	var st: Variant = profile.get("contracts", null)
 	if st is Dictionary and (st as Dictionary).get("list", null) is Array:
 		for c in (st as Dictionary)["list"]:
@@ -137,6 +139,33 @@ func _retire_old_parts() -> bool:
 	if refund > 0:
 		profile["money"] = int(profile.get("money", 0)) + refund
 		profile["retired_notice"] = int(profile.get("retired_notice", 0)) + refund
+	return changed
+
+
+## T-272 (P5 do Marco): pecas de fabrica (BodyDef.factory_parts) de cada modelo comprado entram no perfil UMA vez por
+## modelo ("factory_granted"; vender depois nao faz voltar). Instala so se o modelo esta em uso e o encaixe esta vazio.
+## Idempotente. Devolve true se mudou algo.
+func _grant_factory_parts() -> bool:
+	var owned_b: Dictionary = profile.get("owned_bodies", {}) as Dictionary
+	var done: Dictionary = profile.get("factory_granted", {}) as Dictionary
+	var changed: bool = false
+	for b in owned_b.keys():
+		if not bool(owned_b[b]) or bool(done.get(b, false)):
+			continue
+		var bd: BodyDef = BodyDef.find(String(b))
+		if bd == null:
+			continue
+		done[b] = true
+		changed = true
+		for pid in bd.factory_parts:
+			var d: PartDef = part(pid)
+			if d == null or owns(pid):
+				continue
+			add_owned(d)
+			if String(profile.get("body", "")) == String(b) and installed_id(String(d.slot)) == "":
+				(profile["installed"] as Dictionary)[String(d.slot)] = pid
+	if changed:
+		profile["factory_granted"] = done
 	return changed
 
 
@@ -283,6 +312,8 @@ func can_buy(d: PartDef) -> String:
 		return Tr.t("reason.retired")
 	if owns(String(d.id)):
 		return Tr.t("reason.owned")
+	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
+		return Tr.t("reason.factory_part", [Tr.t("body." + d.factory_of)])
 	if fame() < d.fame_required:
 		return Tr.t("reason.needs_fame", [d.fame_required])
 	if money() < d.price:
@@ -339,6 +370,16 @@ func buy_body(id: String) -> bool:
 	if bd.factory_cab != "":                        # T-240: vem com a cabine de fabrica; depois troca na garagem
 		profile["cab"] = bd.factory_cab
 	profile["body"] = id
+	if not profile.has("factory_granted"):
+		profile["factory_granted"] = {}
+	profile["factory_granted"][id] = true
+	for pid in bd.factory_parts:                    # T-272: pecas de fabrica (mural da gueixa) de graca e instaladas
+		var fd: PartDef = part(pid)
+		if fd == null:
+			continue
+		if not owns(pid):
+			add_owned(fd)
+		(profile["installed"] as Dictionary)[String(fd.slot)] = pid
 	save_profile()
 	_act("buy_body", id)
 	profile_changed.emit()
@@ -588,6 +629,8 @@ func top_id() -> String:
 ## A peca tem lugar neste caminhao? Pecas da oficina so montam se o encaixe existe (T-231: foguete e contorno so
 ## em bau fechado; na graneleira/lona/tanque/cacamba ficam guardadas, sem aparecer nem contar). Classicas: sempre.
 func part_fits_truck(d: PartDef) -> bool:
+	if d.factory_of != "" and d.factory_of != String(profile.get("body", "base")):   # T-272: so no modelo dela
+		return false
 	var e: Dictionary = AccessoryCatalog.get_instance().entry(d.accessory_id)
 	if not e.has("socket"):
 		return true

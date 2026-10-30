@@ -202,6 +202,12 @@ func _build_race(seed_: int) -> void:
 		var desc: Dictionary = TruckConfig.bot_descriptor(seed_ + 13 * b)     # T-231: pecas da oficina sorteadas
 		desc["body"] = BodyDef.BOT_POOL[absi(seed_ + 7 * b) % BodyDef.BOT_POOL.size()]   # T-218: sorteio pela semente
 		desc["cab"] = BodyDef.default_cab(String(desc["body"]), String(desc.get("cab", CabCatalog.DEFAULT)))   # T-240
+		var bot_ids: Array[String] = []                 # T-272: + peca de fabrica do modelo (gueixa do baú rosa), peso 0
+		for p in desc["parts"]:
+			bot_ids.append(String(p["id"]))
+		var with_f: Array[String] = TruckConfig.with_factory_parts(bot_ids, String(desc["body"]))
+		for k in range(bot_ids.size(), with_f.size()):
+			(desc["parts"] as Array).append({"id": with_f[k]})
 		bot_loadouts[idx2] = desc
 		TruckConfig.apply(t, desc)
 		drivers[idx2] = BotDriver.new(clampi(b, 0, 2), seed_ + 10 + b, g2.y)

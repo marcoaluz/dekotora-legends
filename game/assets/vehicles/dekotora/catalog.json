@@ -9813,6 +9813,55 @@
       "socket_left": "mural_l"
     },
     {
+      "id": "mural_geisha_pinkbox",
+      "name": "Mural de fábrica: Gueixa (Baú rosa)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 4,
+      "compatibility": [
+        "só o Baú rosa (mural de fábrica que vem de graça com o modelo; T-272, PartDef.factory_of)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (arte nossa feita por código, T-218)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/murals/mural_geisha.png",
+            "emit": "res://assets/vehicles/dekotora/murals/mural_geisha_emit.png",
+            "aspect": 3.55,
+            "px": [
+              2048,
+              512
+            ]
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/murals/mural_geisha.png",
+            "emit": "res://assets/vehicles/dekotora/murals/mural_geisha_emit.png",
+            "aspect": 3.55,
+            "px": [
+              2048,
+              512
+            ]
+          }
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
       "id": "wallrear_praia_verao",
       "name": "Traseira (wallpaper): Praia, mar de verão 夏の海",
       "category": "paint",

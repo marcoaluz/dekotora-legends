@@ -28,7 +28,8 @@ func test_all_parts_load_and_reference_existing_models() -> void:
 			check(ResourceLoader.exists(String(catalog.entry(p.accessory_id)["model"])), "%s: arquivo .glb existe" % p.id)
 		for z in p.zones:
 			check(z in VALID_ZONES, "%s: zona valida (%s)" % [p.id, z])
-		check(p.price > 0 and p.weight_kg >= 0.0, "%s: preco e peso coerentes" % p.id)
+		# T-272: peca de fabrica de um modelo (mural da gueixa do baú rosa) vem de graca com ele
+		check((p.price > 0 or p.factory_of != "") and p.weight_kg >= 0.0, "%s: preco e peso coerentes" % p.id)
 
 
 func test_balance_table_values() -> void:

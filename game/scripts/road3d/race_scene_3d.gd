@@ -536,7 +536,8 @@ func _spawn_field() -> void:
 				paint = rival.paint
 				diff = rival.difficulty
 			else:
-				for pid in TruckConfig.bot_part_ids(i * 7 + base_diff):    # T-231: para-choque traseiro/foguete da oficina
+				# T-231: para-choque traseiro/foguete da oficina; T-272: + peca de fabrica do modelo (gueixa do baú rosa)
+				for pid in TruckConfig.with_factory_parts(TruckConfig.bot_part_ids(i * 7 + base_diff), node.body_kind):
 					defs.append(gs.part(pid))
 			var parts: Array[Dictionary] = []
 			for d in defs:

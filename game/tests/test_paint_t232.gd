@@ -14,7 +14,8 @@ static func paint_ids(slot: String = "", group: String = "") -> Array[String]:
 	for e in AccessoryCatalog.get_instance().data.get("accessories", []):
 		if PaintFit.handles(e) and (group == "" or PaintFit.group_of(e) == group):
 			var d: PartDef = Engine.get_main_loop().root.get_node("GameState").part(String(e["id"]))
-			if d != null and (slot == "" or String(d.slot) == slot):
+			# T-272: pecas de fabrica de um modelo (gueixa do baú rosa) nao sao pinturas da loja: teste proprio
+			if d != null and d.factory_of == "" and (slot == "" or String(d.slot) == slot):
 				out.append(String(e["id"]))
 	return out
 

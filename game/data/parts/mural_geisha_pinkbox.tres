@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"mural_geisha_pinkbox"
+display_key = "part.mural_geisha_pinkbox"
+slot = &"mural"
+zones = PackedStringArray("left", "right")
+accessory_id = "mural_geisha_pinkbox"
+rarity = &"comum"
+factory_of = "pinkbox"
