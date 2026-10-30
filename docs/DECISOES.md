@@ -1928,3 +1928,37 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 
 ## 2026-10-30 — Calota única (T-273, P17)
 - Decisão do Marco: uma única calota para a frente e a traseira (calota = peça da carga, como já está). Não separar calotas dianteiras e traseiras.
+
+## 2026-10-30 · T-272 etapa 3 · Peças retiradas, compatibilidade real, grade × frisos e bots/rivais com mais peças
+
+- **Peças retiradas** (pedido do Marco + P1–P4 ★): `fb_chrome_steps` (para-choque cromado em degraus), `fb_gold_wing`
+  (asa dourada), `front_crest_ornament` (ornamento frontal), `side_trim_set` (frisos laterais), `side_box_decor`,
+  `kw_fuel_tank`, `jac_toolbox` (caixa lateral, as 3), `side_ornament_wave` (ornamento lateral), `mural_lightning` (raios),
+  `mural_waves` (sol e ondas), `roof_torii_ornament` (ornamento do baú), `rear_lamp_cluster`, `rear_tail_bar_dx` (lanternas
+  traseiras, as 2), `mudflap_designed` (para-barro), `rear_ornament_metal` (ornamento traseiro). Encaixes que ficaram vazios
+  e saem da garagem: `front_ornament`, `side_trim`, `side_box`, `side_ornament`, `body_ornament`, `rear_lamps`, `mudflaps`,
+  `rear_ornament`. Mecanismo da T-215 (`RetiredParts`): `.tres`, `.glb`, entradas do `catalog.json`, nomes em pt-BR e
+  miniaturas FICAM (preço do reembolso, saves antigos, rede). A gueixa de fábrica (`mural_geisha_pinkbox`) fica.
+- **Reembolso (P1 a)**: na migração do perfil (`GameState._retire_old_parts`, também no servidor), preço CHEIO de cada peça
+  retirada; a peça sai de `owned`, `part_style`, da montagem em uso e das montagens guardadas de cada cabine/carga (`builds`);
+  os modelos salvos continuam com ela e a listam como "saiu do jogo". Com o modo de teste ligado (T-268) o reembolso vai para
+  `money_real` (o dinheiro de verdade; senão sumiria ao desligar). Aviso único na garagem: "Algumas peças antigas saíram do
+  jogo: devolvemos o preço cheio, ¥…". `SAVE_VERSION` continua 1. Perfil real do Marco (cópia): saem a caixa de ferramentas e
+  os frisos laterais (não estavam instalados), +¥15.000 no dinheiro de verdade.
+- **Compatibilidade real (P19)**: regra única em `PartRules` (`scripts/data/part_rules.gd`): peça de fábrica só no modelo
+  dela; listas novas `PartDef.fit_cabs`/`fit_bodies` (vazias = todos; prontas para as grades por família e outras peças das
+  etapas seguintes; nenhuma peça usa ainda); peça da oficina só com o encaixe medido no caminhão. `GameState.can_buy` e
+  `can_install` recusam peça que não cabe no caminhão ATUAL com motivo em pt-BR ("só para baú fechado", "a cabine americana
+  não tem lugar para a buzina", "não cabe neste caminhão", "só no …"); o servidor roda o mesmo código e manda o motivo no
+  `s_error` ("ação recusada: buy_part rocket_round (só para baú fechado)"). Peça já comprada que não cabe continua do jogador,
+  guardada na montagem, sem aparecer nem contar (sem reembolso). Peças clássicas sem lista continuam cabendo em todos.
+- **Grade × frisos frontais (P9 a)**: `PartRules.EXCLUSIVE`; instalar a grade tira os frisos e vice-versa (o outro continua
+  comprado), no `GameState.install` (= servidor), na prévia da garagem, nas contas da ficha e ao carregar modelo salvo (os
+  frisos vão para "O que falta" com o motivo "não vai junto com a grade"). Perfil antigo com os dois: fica a GRADE.
+- **Bots e rivais (P7 a)**: bots ganham viseira sempre (6 modelos leves), deque em 2 de 3 (5 modelos leves) e o contorno de
+  LED do baú (teto + 2 lados) em 1 de 2; rivais ganham viseira (+ deque e contorno no Trovão Rosa, deque na montanha). Bots e
+  rivais só levam o que cabe no caminhão deles (antes um foguete sorteado numa caçamba não aparecia mas pesava). Sem mudar
+  preço, economia nem fórmula; as peças novas pesam 35–55 kg (contorno 12 kg cada): os bots ficam ~40–150 kg mais pesados.
+- **Rede: protocolo 25** (descritor e massa dos bots mudaram; servidor recusa compra/instalação que não cabe; migração com
+  reembolso). Precisa APK novo para o celular.
+- **Não mudou**: preços, Fama, física, encaixes (`truck/sockets`), `.glb`, `SAVE_VERSION`.

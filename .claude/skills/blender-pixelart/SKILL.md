@@ -412,3 +412,6 @@ um problema visual não puder ser entendido pelos renders.
   os encaixes (`build_sockets.py`) continuam medidos COM as luzinhas (ex.: escada da quina estreita, T-267).
 - Se um dia regerar os caminhões sem a decoração (APK menor, escada larga de novo): tirar esses blocos, regerar os 56
   encaixes, `stack_fit.json`, miniaturas e o `REPORT_ENCAIXE`; o `StockClean` passa a não achar nada (inofensivo).
+- T-272 etapa 3: peças retiradas (asa dourada `fb_ornate_steps`, ornamentos, frisos laterais, caixas laterais, lanternas
+  avulsas, para-barro, murais `side_panel_decor`/`panel_japanese_theme`) continuam com `.glb`, prévia e miniatura no
+  projeto (saves antigos e reembolso): não apague nem regere; só não entram mais na loja (`RetiredParts` no jogo).

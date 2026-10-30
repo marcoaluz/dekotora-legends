@@ -914,3 +914,21 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `bash tools/capture_t273.sh [PASTA] [RES ...]` (`--demo --t273=<passo>`, `GarageDebugT273`).
 - Armadilha: `const X := ClasseGlobal` nao compila ("isn't a constant expression"): use o nome da classe direto.
 - Armadilha: teste que monta `TruckNode` precisa de `const IN_TREE := true` (sem arvore o `_ready` nao roda e `model` e null).
+
+## Peças retiradas, compatibilidade real e grade × frisos (T-272 etapa 3)
+
+- Retirar peça: id em `RetiredParts.IDS` (+ encaixe que ficou vazio em `SLOTS`); NUNCA apague o `.tres`/`.glb`/entrada do
+  catálogo/nome/miniatura (preço do reembolso, saves antigos, rede). A migração (`GameState._retire_old_parts`) devolve o preço
+  cheio, limpa `owned`, `part_style`, `installed` e as montagens `builds`; com o modo de teste ligado paga em `money_real`.
+  Tire o encaixe também de `GarageDecoNav.AREAS`. Troque a peça em demo/debug (`apply_demo_profile`, `GarageDebug.DEMO_PARTS`,
+  `race_demo.gd`, `result_screen.gd`) e nos testes.
+- "Cabe?" = `PartRules.fits(d, body, cab)` / `reason_key` (fábrica, `PartDef.fit_cabs`/`fit_bodies`, encaixe medido).
+  `GameState.can_buy`/`can_install` recusam com motivo pt-BR; `refusal_reason(acao, arg)` vai no `s_error` do servidor.
+  Bots/rivais: `TruckConfig.bot_part_ids(seed, body, cab)` e `PartRules.fitting_ids(ids, body, cab)`.
+- Exclusivos: `PartRules.EXCLUSIVE` (grade × frisos); `drop_conflicts(installed, slot_que_entrou)`; perfil com os dois fica
+  com `KEEP_ON_CONFLICT` (a grade). Prévia (`GaragePreview.loadout`) e modelo salvo (`BuildOps.plan`, motivo `conflict`) seguem.
+- Conferir um perfil real sem tocar nele: `godot --headless --path game -s res://tools_dev/check_migrate_t272e3.gd --
+  --profile=ABS.json` (`MIGRATE_T272E3 OK`). Prints `bash tools/capture_t272e3.sh` (`--slot-list` abre a lista de encaixes,
+  `--retired-demo` mostra o aviso do reembolso). Testes `-- --only=retired_t272`; rede `bash tools/net_test.sh` (`T272E3_REDE`).
+- Armadilha: o Godot do Marco pode estar ABERTO e gravando o `profile.json` real durante a sessão (código antigo carregado):
+  compare sempre com o backup do scratchpad antes de concluir que foi uma ferramenta sua.

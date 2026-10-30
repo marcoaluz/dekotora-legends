@@ -79,3 +79,11 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - Folha de contato de pintura: mostre a cabine numa cor e a carga em outra (ex.: cabine azul `#1d3f8a`, carga vermelha
   `#c8202f`, como `bash tools/capture_t273.sh`); costura de cor no vão entre cabine e carga é esperada, nunca no meio
   da cabine (se aparecer, o corte `PaintSplit.cut_z` está errado para aquele modelo).
+
+## Peças que o Marco tirou (T-272 etapa 3)
+
+- Fora do jogo (não propor de novo sem ele pedir): para-choque cromado em degraus e asa dourada, ornamento frontal, frisos
+  laterais, caixa lateral, ornamento lateral, mural de raios e "sol e ondas", ornamento do baú (torii), lanternas traseiras
+  avulsas, para-barro desenhado, ornamento traseiro. Motivo dele: "não vejo sentido", "ninguém consegue ver", "horríveis".
+- Grade frontal e frisos frontais NÃO vão juntos (um tira o outro). Luz nos bots agora vem de peças da loja (viseira, deque,
+  contorno do baú), não da lataria de fábrica.
