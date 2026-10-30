@@ -415,3 +415,19 @@ um problema visual não puder ser entendido pelos renders.
 - T-272 etapa 3: peças retiradas (asa dourada `fb_ornate_steps`, ornamentos, frisos laterais, caixas laterais, lanternas
   avulsas, para-barro, murais `side_panel_decor`/`panel_japanese_theme`) continuam com `.glb`, prévia e miniatura no
   projeto (saves antigos e reembolso): não apague nem regere; só não entram mais na loja (`RetiredParts` no jogo).
+
+## Frente da T-272 etapa 4a (grades por família, extensões, faróis auxiliares, frisos, LED do retrovisor)
+
+- Medidas: `lib/t272_measure.py` (`_trees`: BVHs separadas luz/chapa/resto, as luzinhas de ≤ 12 cm da sobrancelha fora, como
+  o `StockClean`; `bumper_face` = grade de raios da frente do para-choque de fábrica; `trim_lines` = linhas de chapa para os
+  frisos; `grille_panel` = painel `vent_slots` das HAYATE). Regras: `socket_rules.t272` (chamada no fim do `build_one`).
+- Peças: `blender -b --factory-startup -P blender/scripts/build_t272e4a_parts.py -- [--only a,b] [--no-preview] [--tris ARQ.json]`
+  (desenhos em `accessories/front_t272.py`). Extensão/faróis/frisos: o .glb só traz `MAT_<material>` e `MOTIF_<nome>` (um
+  objeto, um material por superfície; o jogo tira o sufixo `_001`); o perfil vai no catálogo. Triângulos medidos no jogo:
+  `godot --headless --path game -s res://tools_dev/front_t272.gd -- --tris=ABS.json` e rode o build com `--tris`.
+- Ordem: `build_sockets.py` → `build_t272e4a_parts.py` → `--import` → `tools_dev/front_t272.gd -- --room=ABS.json --tris=ABS.json`
+  → `python -I tools/apply_aux_room_t272.py ABS.json` → `build_t272e4a_parts.py -- --tris ABS.json`.
+- Armadilha: a zona `front_lamp_*` engloba a sobrancelha de luzinhas (cobre o painel da HAYATE inteiro): para achar luz de
+  verdade use raios no BVH de luz sem as peças pequenas.
+- Armadilha: na prévia do build, os objetos de todas as peças (LEDs dos retrovisores, amostras) ficam na cena: esconda todos
+  os MESH antes de fotografar uma peça.

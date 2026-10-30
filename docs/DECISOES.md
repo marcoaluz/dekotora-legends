@@ -1962,3 +1962,52 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Rede: protocolo 25** (descritor e massa dos bots mudaram; servidor recusa compra/instalação que não cabe; migração com
   reembolso). Precisa APK novo para o celular.
 - **Não mudou**: preços, Fama, física, encaixes (`truck/sockets`), `.glb`, `SAVE_VERSION`.
+
+## 2026-10-30 · T-272 etapa 4a · Frente: grades por família de cabine, extensões, faróis auxiliares, frisos e LED do retrovisor
+
+- **Pedido do Marco** (docx, imagens 4, 5 e 6 + texto): mais extensões do para-choque que combinem; grade que encaixe e
+  combine com cada caminhão; frisos frontais melhor desenhados (exclusivos com a grade, já feito na etapa 3); faróis
+  auxiliares que encaixem no para-choque e mais modelos; retrovisores iguais, com opção de LED. Aplicadas as ★ P13 (a), P14 (a)
+  e P15 (a).
+- **Grades por família (P15 a)**: `PartDef.fit_cabs` (etapa 3) preenchido. Japonesas (chata, JAC, curta, Canter): as 3 da
+  T-234 + a clássica com moldura. Americana: a clássica americana (`kw_grille`) + **nova** `grille_rad_chrome` (radiador
+  cromado alto com LED). Planas HAYATE (plana larga e de 4 faróis): **novas** `grille_panel_louver` (lâminas cromadas) e
+  `grille_panel_neon` (colmeia e neon) — largas e baixas, cobrem o painel da grade de fábrica acima dos faróis (antes a caixa da
+  grade ficava entre os faróis, estreita e alta: a "colmeia" da imagem 5 não combinava). Encaixe `grille` das HAYATE medido
+  pelo painel de fábrica (`t272_measure.grille_panel`, luzes achadas por raios; `family: "panel"`). Motivo novo na loja:
+  "feita para outra cabine" (`reason.unfit_cab`). As grades largas/radiador não têm a opção de adesivo na lataria (a faixa
+  cruzaria a grade). Bots nas HAYATE/americana sorteiam a grade da família (`TruckConfig.BOT_GRILLE_FAMILY`).
+- **Extensão do para-choque (imagem 4)**: o "Lábio do para-choque" (mesmo id e preço) foi refeito + 4 novas
+  (`lip_checker_step`, `lip_neon_splitter`, `lip_led_wing`, `lip_gold_bar`). A forma é feita NO JOGO (`FrontFit`, fit "lip"):
+  um perfil (catálogo `lip.profile`) estendido ao longo do fundo da frente do para-choque INSTALADO — o de fábrica (grade de
+  raios medida no Blender, encaixe `front_lip.face`) ou a peça da oficina montada (medida no jogo, `BumperFace`) —, costas no
+  ponto mais à frente de cada coluna (não entra nem flutua), só onde o para-choque chega ao fundo, nunca abaixo de 0,14 m.
+  Por isso uma só peça serve em todas as cabines e com todos os para-choques (não precisou um modelo por cabine).
+- **Faróis auxiliares (imagem 6, P14 a)**: o "Par de faróis auxiliares" (mesmo id e preço) foi refeito + 4 novos
+  (`aux_square_pair`, `aux_twin_round`, `aux_led_bar`, `aux_cannon`), presos por um suporte na frente do para-choque
+  instalado, num lugar plano, sem luz da peça e abaixo do farol da cabine (`FrontShape.aux_spot`), inclinados como a frente;
+  distância entre os dois = espelho. **Só nos para-choques com lugar**: catálogo `aux_room` = cabines com lugar
+  (`tools_dev/front_t272.gd` + `tools/apply_aux_room_t272.py`): simples de fábrica `fb_basic` (chata e americana; nas outras
+  cabines ele fica na frente do farol), americano `kw_bumper` (chata, americana), cromado liso, caixa alta com degraus e
+  cromado envolvente (todas); os de leque, caixas de lâmpadas, deques e os grandes de painéis de luz já têm luzes = sem lugar.
+  Sem para-choque comprado: a mesma conta no para-choque de fábrica (plana larga/4 faróis: os faróis de neblina dela ocupam o
+  lugar). A loja mostra "o para-choque instalado não tem lugar para os faróis auxiliares"; trocar para um para-choque sem lugar
+  tira os faróis da montagem (continuam comprados, a ficha avisa antes); o servidor recusa pela mesma regra.
+- **Frisos frontais**: os "Frisos frontais" (mesmo id e preço) refeitos + 2 novos (`trim_chrome_triple`, `trim_led_band`).
+  Linhas medidas por raios na CHAPA da frente da cabine entre o para-choque e o para-brisa (`t272_measure.trim_lines`: só
+  chapa pintada, reta, simétrica, 3 cm longe das luzes; as luzinhas da sobrancelha que o jogo tira não contam); o friso
+  acompanha a curva da chapa (`FrontFit`, fit "trim"). **Americana: sem frisos** (o capô não tem chapa reta de frente; a loja
+  diz "esta cabine não tem chapa livre para os frisos"). Exclusividade grade × frisos (etapa 3) vale para as peças novas.
+- **LED do retrovisor (P13 a)**: as 6 hastes aprovadas NÃO mudaram; opção "Com LED" no cartão da peça comprada (DECORAÇÃO >
+  ficha da haste): LEDs na costa da cabeça do espelho e ao longo do braço de cima (`accessories/mirror_t233/<id>_led.glb`,
+  `MirrorLed`), cor = a cor de LED da peça (separada da estrutura), acendem à noite e apagam quebrados. **Preço (PROPOSTA):
+  ¥4.000 uma vez**; depois liga/desliga de graça. Estilo `ledopt`, ação de rede `set_part_ledopt`.
+- **Preços das peças novas (PROPOSTA, nas faixas da REFERENCIA_PECAS §18)**: grades 20–22 mil (Fama 20); extensões 19–26 mil
+  (Fama 20); faróis 16–22 mil (Fama 20); frisos 8 e 12 mil (livres). Pesos 25–120 kg (faixa das atuais). Os 3 ids refeitos
+  mantêm preço, peso e destaque.
+- **Encaixes**: `build_sockets.py` rodado UMA vez; diff conferido: mudaram só `front_lip`/`aux_lights` (novos, todos os 56),
+  `front_trim` (novo, menos americana), `grille` das 18 combinações HAYATE e a isenção da grade nas zonas `front_lamp_*` das
+  HAYATE (a zona engloba a sobrancelha de luzinhas, que o jogo tira; o painel fica fora das luzes reais por raios).
+- **Rede: protocolo 26** (peças novas no catálogo do servidor, regra dos faróis, ação `set_part_ledopt`, grade dos bots).
+- **Não mudou**: física e fórmulas, preços existentes, economia, `SAVE_VERSION`, deque/contorno/escapamento/escada/
+  para-lamas/degraus (4b), rodas, traseira, carrocerias. Arquivos antigos dos 3 ids refeitos ficam no projeto (não apagados).

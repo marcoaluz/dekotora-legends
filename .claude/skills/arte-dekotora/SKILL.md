@@ -87,3 +87,11 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
   avulsas, para-barro desenhado, ornamento traseiro. Motivo dele: "não vejo sentido", "ninguém consegue ver", "horríveis".
 - Grade frontal e frisos frontais NÃO vão juntos (um tira o outro). Luz nos bots agora vem de peças da loja (viseira, deque,
   contorno do baú), não da lataria de fábrica.
+
+## Frente por família de cabine (T-272 etapa 4a)
+
+- Grade tem de parecer peça original da cabine: japonesas (chata, JAC, curta, Canter) = painel entre os faróis; americana =
+  radiador alto (barras verticais, topo em arco); planas HAYATE = grade LARGA e baixa no painel de fábrica, acima dos faróis.
+  Nunca um painel estreito e alto numa cabine plana (imagem 5 do Marco).
+- Extensão do para-choque e faróis auxiliares seguem o para-choque instalado; faróis só onde a frente do para-choque é lisa
+  (para-choque que já tem lâmpadas/painéis de luz = sem faróis). Frisos só em chapa reta (americana não tem).

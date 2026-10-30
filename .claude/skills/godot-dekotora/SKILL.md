@@ -932,3 +932,22 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `--retired-demo` mostra o aviso do reembolso). Testes `-- --only=retired_t272`; rede `bash tools/net_test.sh` (`T272E3_REDE`).
 - Armadilha: o Godot do Marco pode estar ABERTO e gravando o `profile.json` real durante a sessão (código antigo carregado):
   compare sempre com o backup do scratchpad antes de concluir que foi uma ferramenta sua.
+
+## Frente da T-272 etapa 4a (grades por família, extensões, faróis auxiliares, frisos, LED do retrovisor)
+
+- `FrontFit` (`truck/front_fit.gd`, fits `lip`/`aux`/`trim`): a forma é feita no jogo (`FrontMesh` extends `SkirtMesh`) pela
+  frente do para-choque INSTALADO (`BumperFace.of_model`: peça no `SOCKET_front_bumper` ou o clássico no `MOUNT_FRONT_BUMPER`,
+  medida por raios com cache no nó; sem peça = grade de fábrica do encaixe `front_lip.face`). Contas puras em `FrontShape`
+  (`lip_spans`, `aux_spot`, `aux_cap`). `TruckNode.apply_loadout` monta extensão e faróis por ÚLTIMO (`FrontFit.ordered`).
+- Regra "cabe?" dos faróis: `PartRules.reason_key(d, body, cab, installed)` → `reason.unfit_bumper`; `aux_room` do catálogo =
+  lista de cabines com lugar; `PartRules.drop_dependents` (GameState.install/uninstall/preview) tira os faróis ao trocar para
+  um para-choque sem lugar. Ficha: aviso `AuxDrop`. Grades: `PartDef.fit_cabs` → `reason.unfit_cab`; frisos sem encaixe →
+  `reason.unfit_trim`.
+- LED do retrovisor: `MirrorLed.apply(n, entry, style)` antes do `_finish_part`; estilo `ledopt` (1/0), `GameState.set_part_ledopt`
+  (paga `led_option.price` só na 1ª vez), ação `set_part_ledopt`; garagem `GarageDecoStyle._led_option`. `shot_t231.gd --ledopt=id:1`.
+- Conferência: `FrontFit.problems` (contato por raios ≤ 1,2 cm sem entrar, zonas protegidas, chão ≥ 0,14 m), em
+  `PartFit.check_part`; testes `-- --only=front_t272`; relatório seção "frente T-272 e4a". Prints `bash tools/capture_t272e4a.sh`.
+- Armadilha: `RegEx.create_from_string("_\d+$")` não compila (escape inválido na string do GDScript): use `"_[0-9]+$"`.
+- Armadilha: o modelo carregado por `PartFit.load_model` NÃO passou pelo `StockClean`: a malha do caminhão ainda tem as
+  luzinhas da sobrancelha; para conferir contato com a chapa, monte a malha sem as malhas `lamp_*` (`FrontFit._truck_mesh`).
+- Protocolo 26.
