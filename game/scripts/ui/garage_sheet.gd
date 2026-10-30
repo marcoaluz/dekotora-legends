@@ -161,6 +161,12 @@ static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) ->
 		bi.pressed.connect(func() -> void:
 			AudioBus.play_ui("ui_select")
 			gs.install(id))
+	if st != GarageCards.State.INSTALLED:                   # T-272 etapa 3 (P9): avisa o que sai ao instalar (grade x frisos)
+		for s in PartRules.conflicts_of(String(d.slot)):
+			if gs.installed_id(String(s)) != "":
+				var sw: Label = GarageStyle.text(Tr.t("garage.exclusive_swap", [Tr.t("part." + gs.installed_id(String(s)))]), 11, GarageStyle.CYAN)
+				sw.name = "ExclusiveSwap"
+				box.add_child(sw)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	box.add_child(row)

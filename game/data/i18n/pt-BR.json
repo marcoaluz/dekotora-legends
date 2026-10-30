@@ -700,6 +700,7 @@
  "garage.box_only": "Só para baú fechado: neste caminhão a peça fica guardada (não aparece nem conta).",
  "garage.unfit_kept": "Não cabe neste caminhão: a peça fica guardada (não aparece nem conta).",
  "garage.exclusive_grille": "Grade e frisos frontais não vão juntos: instalar a grade tira os frisos (eles continuam seus).",
+ "garage.exclusive_swap": "Instalar tira %s (continua seu, guardado).",
  "garage.exclusive_front_trim": "Frisos frontais e grade não vão juntos: instalar os frisos tira a grade (ela continua sua).",
  "part.rb_square_row": "Fileira de lanternas quadradas",
  "part.rb_round_twin": "Duas fileiras redondas",

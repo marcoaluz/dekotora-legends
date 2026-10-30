@@ -2,6 +2,7 @@ extends TestCase
 ## T-272 etapa 3: pecas retiradas (reembolso do preco cheio, migracao segura), compatibilidade real (compra/instalacao
 ## recusadas no GameState = no servidor), grade x frisos frontais exclusivos e bots/rivais com mais pecas (P7).
 
+const IN_TREE := true                            # a ficha da garagem e montada de verdade
 const FIXTURE := "res://tests/fixtures/profile_v1_t273.json"
 const GRILLE := "grille_bars_led"
 const TRIM := "front_trim_set"
@@ -180,7 +181,7 @@ func test_fit_lists_per_part() -> void:
 	d.fit_bodies = PackedStringArray(["tanker"])
 	check(PartRules.fits(d, "tanker", "jac") and not PartRules.fits(d, "base", "jac"), "lista de modelos")
 	for t in ["reason.unfit", "reason.unfit_box", "reason.unfit_horn", "reason.factory_only", "reason.not_owned",
-			"garage.unfit_kept", "garage.exclusive_grille", "garage.exclusive_front_trim", "garage.presets.why.conflict"]:
+			"garage.unfit_kept", "garage.exclusive_swap", "garage.exclusive_grille", "garage.exclusive_front_trim", "garage.presets.why.conflict"]:
 		check(Tr.t(t) != t, "texto pt-BR %s" % t)
 
 
@@ -210,6 +211,21 @@ func test_grille_and_front_trim_are_exclusive() -> void:
 	var pl: Dictionary = gs.load_preset("cab", "Dois")
 	check(gs.installed_id("grille") == GRILLE and gs.installed_id("front_trim") == "", "modelo salvo com os dois: entra a grade")
 	check(String((pl["missing"] as Array)[0]["why"]) == "conflict", "os frisos aparecem em 'O que falta'")
+	gs.new_profile()
+
+
+func test_garage_sheet_warns_what_the_swap_removes() -> void:
+	var gs: Node = _gs()
+	check(gs.buy(gs.part(GRILLE)) and gs.install(GRILLE), "grade instalada")
+	var scene: Node = (load("res://scenes/garage/garage.tscn") as PackedScene).instantiate()
+	Engine.get_main_loop().root.add_child(scene)
+	scene.set_tab("parts")
+	scene._pick_slot("front_trim", true)
+	scene._select(TRIM)
+	var l: Label = scene._right.find_child("ExclusiveSwap", true, false) as Label
+	check(l != null and l.text.contains(Tr.t("part." + GRILLE)), "ficha dos frisos avisa que a grade sai (%s)" % (l.text if l != null else "-"))
+	check(scene._right.find_child("Primary", true, false) != null, "ficha com os botoes")
+	scene.free()
 	gs.new_profile()
 
 
