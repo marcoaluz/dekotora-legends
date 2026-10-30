@@ -140,6 +140,14 @@ func _on_welcome(profile: Dictionary) -> void:
 		gs.select_body("graneleira")
 		gs.action_performed.emit("buy_part", "rocket_round")
 		gs.select_body("base")
+		# T-272 etapa 4a: LED do retrovisor (opcao paga, guardada no servidor) e farois auxiliares recusados no servidor
+		# quando o para-choque instalado ja tem luzes (P14)
+		if gs.owns("mirror_stay_l") or gs.buy(gs.part("mirror_stay_l")):
+			gs.install("mirror_stay_l")
+			gs.set_part_ledopt("mirror_stay_l", true)
+		if gs.owns("fb_wrap_lamps") or gs.buy(gs.part("fb_wrap_lamps")):
+			gs.install("fb_wrap_lamps")
+		gs.action_performed.emit("buy_part", "aux_cannon")
 	var loadout: Dictionary = gs.truck_descriptor()
 	if host_mode:
 		var rules: Dictionary = Protocol.default_rules()
@@ -222,6 +230,8 @@ func _on_end(result: Dictionary) -> void:
 		gs.paint_of("cab"), gs.presets("cab").size(), JSON.stringify((gs.profile.get("builds", {}) as Dictionary).get("cab", {}).keys())])
 	print("[botclient %s] T272E3_PERFIL: grade=%s friso=%s grade_comprada=%s foguete=%s" % [_name, gs.installed_id("grille"),
 		gs.installed_id("front_trim"), str(gs.owns("grille_bars_led")), str(gs.owns("rocket_round"))])
+	print("[botclient %s] T272E4A_PERFIL: led_retrovisor=%d para_choque=%s farol_aux_comprado=%s" % [_name,
+		int(gs.part_style("mirror_stay_l").get("ledopt", -1)), gs.installed_id("front_bumper"), str(gs.owns("aux_cannon"))])
 	print("[botclient %s] BOTCLIENT_DONE" % _name)
 	get_tree().create_timer(0.5).timeout.connect(func() -> void: get_tree().quit(0))
 
