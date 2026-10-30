@@ -5,7 +5,8 @@ extends RefCounted
 ## --top=<peca> (T-215: 2o nivel do deque), --view=<vista>, --spin (rodas em movimento), --zoom=<z>, --tab=model|parts|mech|repair, --slot=<slot>,
 ## --deco=parts|paint|lights|decals (secao da DECORACAO, T-177), --paint-filter=all|pinturas|wallpapers (T-266),
 ## --shot=ARQUIVO.png (depois de 6 s; --shot-pair = mais um quadro seguido), --preview=<peca> e
-## --preview-paint=<#hex> (T-171: previa antes de comprar).
+## --preview-paint=<#hex> (T-171: previa antes de comprar), --cat=<subcategoria> (T-271: body|cab|engine|turbo|...),
+## --shot-size=WxH (T-271: janela sem borda exatamente desse tamanho, para o print sair com a resolucao certa).
 ## O --demo grava em user://demo_profile.json, NUNCA no perfil real do jogador.
 
 const DEMO_PARTS: Array[String] = ["fb_gold_wing", "visor_gold_lights", "deck_led_box", "skirt_light_bar",
@@ -18,6 +19,7 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 	var out: Dictionary = {}
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if "--demo" in args:
+		Settings.dev_unlock = false                  # T-271: modo de teste do Marco desligado SO na memoria (prints iguais)
 		gs.save_path = "user://demo_profile.json"
 		gs.new_profile()
 		gs.profile["money"] = 900000
@@ -88,6 +90,16 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 		elif a.begins_with("--preview-paint=") and screen.has_method("preview_paint"):   # cor travada so para ver
 			out["tab"] = "parts"
 			screen.preview_paint(a.substr(16))
+		elif a.begins_with("--cat="):                       # T-271: subcategoria da aba
+			out["cat"] = a.substr(6)
+		elif a.begins_with("--shot-size="):                 # T-271: janela sem borda do tamanho exato do print
+			var wh: PackedStringArray = a.substr(12).split("x")
+			var win: Window = screen.get_window()
+			win.borderless = true
+			var want := Vector2i(int(wh[0]), int(wh[1]))
+			screen.get_tree().create_timer(0.3).timeout.connect(func() -> void:
+				win.position = Vector2i.ZERO
+				win.size = want)
 		elif a.begins_with("--tab="):
 			out["tab"] = a.substr(6)
 		elif a.begins_with("--deco="):                     # T-177: secao da DECORACAO (parts|paint|lights|decals)

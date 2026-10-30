@@ -1,7 +1,8 @@
 class_name GaragePreviewUi
 extends RefCounted
 ## Pedacos de tela da previa da garagem (T-171): cartao que vira "toque para ver no caminhao", a faixa
-## "PREVIA" no topo do painel direito com COMPRAR E EQUIPAR / EQUIPAR / VOLTAR AO ATUAL e a etiqueta no alto.
+## etiqueta no alto. T-271: as acoes da previa (COMPRAR E INSTALAR / INSTALAR / VOLTAR AO ATUAL) ficam na ficha unica
+## do painel direito (GarageSheet); a antiga faixa PREVIA saiu.
 ##
 ## Toque e mouse: o toque do Android chega como clique de mouse emulado, entao so o clique conta. Soltar perto
 ## de onde apertou (< TAP_SLOP) e sem a lista ter rolado (TouchScroll.scrolling()) = toque; senao o dedo estava
@@ -76,65 +77,6 @@ static func preview_tag() -> Label:
 	return l
 
 
-## Faixa da previa no topo do painel direito (fora da rolagem; nao cobre o caminhao). `act`: {"buy_install": Callable, "install": Callable, "back": Callable}.
-## Devolve o botao principal (para o foco do teclado/controle) ou null.
-static func build_banner(box: Control, gs: Node, pv: GaragePreview, act: Dictionary, delta: String) -> Button:
-	for n in box.get_children():
-		box.remove_child(n)
-		n.queue_free()
-	box.visible = pv.active()
-	if not pv.active():
-		return null
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UiTheme.box(Color(0.03, 0.12, 0.18, 0.92), PREVIEW_COLOR, 2, 10, 10))
-	p.mouse_filter = Control.MOUSE_FILTER_STOP                 # o toque na faixa nao gira a camera
-	box.add_child(p)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	p.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	v.add_child(head)
-	head.add_child(UiKit._icon_rect("eye", 20, PREVIEW_COLOR))
-	head.add_child(UiKit.heading(Tr.t("garage.preview_tag"), 20, PREVIEW_COLOR))
-	var main: Button = null
-	if pv.part_id != "":
-		var d: PartDef = gs.part(pv.part_id)
-		v.add_child(GarageShop.wl(Tr.t("part." + pv.part_id), 17, UiTheme.TEXT, 240.0))
-		v.add_child(GarageShop.wl(Tr.t("garage.preview_hint"), 13, UiTheme.TEXT_DIM, 240.0))
-		if delta != "":
-			v.add_child(GarageShop.wl(delta, 13, UiTheme.CYAN, 240.0))
-		if not gs.owns(pv.part_id):
-			var reason: String = gs.can_buy(d)
-			main = UiKit.primary_button("%s  %s" % [Tr.t("garage.preview_buy_install"), Tr.yen(d.price)], "", Vector2(0, 40))
-			main.add_theme_font_size_override("font_size", 15)
-			main.disabled = reason != ""
-			main.pressed.connect(act["buy_install"])
-			if reason != "":
-				v.add_child(GarageShop.wl(reason, 13, UiTheme.BAD, 240.0))
-		else:
-			main = UiKit.primary_button(Tr.t("garage.preview_equip"), "check", Vector2(0, 40))
-			main.add_theme_font_size_override("font_size", 15)
-			main.pressed.connect(act["install"])
-		v.add_child(main)
-	else:
-		var pid: String = ""
-		var need: int = 0
-		for pp in StyleCatalog.PAINTS:
-			if String(pp["hex"]).to_lower() == pv.paint_hex:
-				pid = String(pp["id"])
-				need = int(pp["fame_required"])
-		v.add_child(GarageShop.wl(Tr.t("paint." + pid) if pid != "" else pv.paint_hex, 17, UiTheme.TEXT, 240.0))
-		v.add_child(GarageShop.wl(Tr.t("garage.preview_paint_locked", [need]), 13, UiTheme.BAD, 240.0))
-	var back: Button = GarageShop.small_button(Tr.t("garage.preview_back"))
-	back.icon = UiKit.icon("rotate-ccw")
-	back.add_theme_constant_override("icon_max_width", 18)
-	back.add_theme_font_size_override("font_size", 15)
-	back.pressed.connect(act["back"])
-	v.add_child(back)
-	return main if main != null and not main.disabled else back
-
-
 ## Etiqueta pequena "PREVIA · nome" no alto do meio da tela (nao cobre o caminhao; nao recebe toque).
 static func update_tag(tag: Label, gs: Node, pv: GaragePreview) -> void:
 	tag.visible = pv.active()
@@ -144,4 +86,6 @@ static func update_tag(tag: Label, gs: Node, pv: GaragePreview) -> void:
 	for pp in StyleCatalog.PAINTS:
 		if pv.part_id == "" and String(pp["hex"]).to_lower() == pv.paint_hex:
 			nm = Tr.t("paint." + String(pp["id"]))
+	if nm.length() > 30:                                       # T-271: a etiqueta tem a largura do texto (nao corta)
+		nm = nm.substr(0, 29) + "…"
 	tag.text = "◉ %s · %s" % [Tr.t("garage.preview_tag"), nm]

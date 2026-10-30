@@ -1,7 +1,7 @@
 extends TestCase
-## T-177: aba DECORACAO da garagem. Secoes PECAS / PINTURA / LUZES / ADESIVOS numa barra fixa (fora da rolagem),
-## encaixes logo no topo da secao PECAS, todos alcancaveis arrastando a lista, e a previa da peca so no toque
-## parado (arrastar sobre o cartao nao abre previa).
+## T-177/T-271: aba DECORACAO da garagem. Abas e subcategorias fixas (fora da rolagem), todo encaixe num lugar do
+## caminhao, lista de encaixes que abre na propria tela, cartoes alcancaveis arrastando a lista, e a previa da peca so
+## no toque parado (arrastar sobre o cartao nao abre previa).
 
 const IN_TREE := true
 
@@ -88,45 +88,70 @@ func _drag(from: Vector2, to: Vector2, steps: int) -> void:
 		prev = p
 
 
-func test_sections_bar_is_fixed_and_slots_come_first() -> void:
+func test_categories_are_fixed_and_cover_every_slot() -> void:
 	var scene: Node = _open_garage()
 	var gs: Node = _gs()
-	var bar: HBoxContainer = scene._deco_bar
-	check(bar.visible, "barra de secoes aparece na DECORACAO")
-	check(not _inside_scroll(bar), "a barra fica fora da rolagem (sempre a mao)")
-	check_eq(bar.get_child_count(), GarageDecoNav.SECTIONS.size(), "PECAS, PINTURA, LUZES, ADESIVOS")
-	var left: VBoxContainer = scene._left
-	check(left.get_child(0) is Label and left.get_child(1) is GridContainer, "PECAS: primeiro grupo de encaixes logo no topo")
-	var slots: Array[Button] = _slot_buttons(left)
-	check_eq(slots.size(), gs.slots().size(), "todos os encaixes estao na lista")
+	var subs: GridContainer = scene._ui["subs"]
+	check(subs.visible and not _inside_scroll(subs), "subcategorias fixas, fora da rolagem (sempre a mao)")
+	check(not _inside_scroll(scene._ui["tabs"]), "abas fora da rolagem")
+	check_eq(subs.get_child_count(), (GarageCategories.SUBS["parts"] as Array).size(), "Frente, Teto, Lateral, Traseira, Rodas, Interior, Pintura, Luzes, Adesivos")
+	var covered: Array[String] = []
+	for sub in GarageCategories.AREA_SUBS:
+		covered.append_array(GarageCategories.slots_of(gs, sub))
+	check_eq(covered.size(), gs.slots().size(), "todo encaixe aparece em um lugar do caminhao (e so em um)")
 	for s in gs.slots():
 		check(GarageDecoNav.area_of(String(s)) != "other", "encaixe %s tem lugar no caminhao" % s)
-	scene._pick_slot("grille")
-	check_eq(scene._slot, "grille", "tocar no encaixe abre as pecas")
-	check(scene._right.find_child("PreviewTag", true, false) != null or gs.parts_for_slot("grille").is_empty()
-			or scene._right.get_child_count() > 1, "painel direito mostra as pecas do encaixe")
-	scene._set_deco("paint")
-	check_eq(scene._slot, "", "trocar de secao fecha o encaixe")
+		check(String(s) in covered, "encaixe %s na lista" % s)
+	check_eq(scene._sub, "front", "DECORACAO abre em Frente")
+	check(scene._slot != "" and not scene.shop.cards.is_empty(), "Frente ja abre um encaixe com cartoes")
+	scene._pick_slot("grille", true)
+	check_eq(scene._slot, "grille", "escolher o encaixe abre as pecas")
+	check_eq(scene.shop.cards.size(), gs.parts_for_slot("grille").size(), "um cartao por peca do encaixe")
+	check(scene._left.find_child("SlotPicker", true, false) != null, "seletor do encaixe (anterior / nome / proximo)")
+	scene._set_sub("paint")
+	check_eq(scene._slot, "", "trocar de subcategoria fecha o encaixe")
 	check(_slot_buttons(scene._left).is_empty(), "PINTURA nao mostra os encaixes")
 	check(scene._left.find_children("*", "GridContainer", true, false).size() > 0, "PINTURA mostra as cores")
-	scene._set_deco("decals")
+	scene._set_sub("decals")
 	check(scene._left.get_child_count() > 2, "ADESIVOS mostra os cartoes de adesivo")
 	scene._set_tab("mech")
-	check(not scene._deco_bar.visible, "barra some fora da DECORACAO")
+	check_eq(scene._sub, "engine", "MECANICA abre em Motor")
+	check(scene._left.find_child("Cards", true, false) != null, "motores em cartoes")
 	scene._set_tab("parts")
-	check_eq(scene._deco, "parts", "voltar a DECORACAO abre em PECAS")
+	check_eq(scene._sub, "front", "voltar a DECORACAO abre em Frente")
 	scene.free()
 
 
-func test_touch_drag_reaches_last_slot() -> void:
+func test_slot_list_opens_inline_and_reaches_every_slot() -> void:
 	var scene: Node = _open_garage()
+	var gs: Node = _gs()
+	scene._set_sub("side")
+	var name_btn: Button = scene._left.find_child("SlotName", true, false)
+	check(name_btn != null, "botao com o nome do encaixe")
+	name_btn.pressed.emit()
+	var slots: Array[Button] = _slot_buttons(scene._left)
+	check_eq(slots.size(), GarageCategories.slots_of(gs, "side").size(), "a lista abre na propria tela (sem janela) com todos os encaixes da lateral")
+	var last: String = GarageCategories.slots_of(gs, "side").back()
+	slots[slots.size() - 1].pressed.emit()
+	check_eq(scene._slot, last, "tocar no ultimo encaixe abre ele")
+	check(_slot_buttons(scene._left).is_empty(), "escolher fecha a lista")
+	(scene._left.find_child("SlotNext", true, false) as Button).pressed.emit()
+	check_eq(scene._slot, GarageCategories.slots_of(gs, "side")[0], "proximo depois do ultimo volta ao primeiro")
+	scene.free()
+
+
+func test_touch_drag_reaches_last_card() -> void:
+	var scene: Node = _open_garage()
+	scene._pick_slot("front_bumper", true)
+	_settle(scene)
 	var sc: ScrollContainer = scene._left.get_parent() as ScrollContainer
 	check(sc is TouchScroll, "lista da esquerda rola pelo toque")
-	var slots: Array[Button] = _slot_buttons(scene._left)
-	var last: Button = slots[slots.size() - 1]
+	var ids: Array = scene.shop.cards.keys()
+	var last: Control = scene.shop.cards[ids[ids.size() - 1]]
 	var vis := Rect2(sc.global_position, sc.size)
 	var start: Vector2 = vis.get_center()
-	for k in 12:                                          # passadas de dedo de baixo para cima
+	var sel0: String = scene._sel
+	for k in 30:                                          # passadas de dedo de baixo para cima
 		_touch(start, true)
 		_drag(start, start + Vector2(0, -vis.size.y * 0.4), 8)
 		_touch(start + Vector2(0, -vis.size.y * 0.4), false)
@@ -134,34 +159,36 @@ func test_touch_drag_reaches_last_slot() -> void:
 	check(max_v > 0, "a lista e maior que a tela (da para testar a rolagem)")
 	check_eq(sc.scroll_vertical, max_v, "arrastando chega ao fim da lista")
 	_settle(scene)
-	check(vis.grow(1.0).encloses(last.get_global_rect()), "o ultimo encaixe (%s) fica inteiro na tela" % last.name)
-	check_eq(scene._slot, "", "arrastar nao abriu nenhum encaixe")
+	check(vis.grow(1.0).encloses(last.get_global_rect()), "o ultimo cartao (%s) fica inteiro na tela" % last.name)
+	check(not scene.preview.active() and scene._sel == sel0, "arrastar nao escolheu nenhuma peca")
 	scene.free()
 
 
 func test_drag_over_part_card_does_not_preview_but_tap_does() -> void:
 	var scene: Node = _open_garage()
-	scene._pick_slot("front_bumper")
+	scene._pick_slot("front_bumper", true)
 	_settle(scene)
 	var card: Control = null
-	for id in scene.shop.preview_cards:
-		card = scene.shop.preview_cards[id]
-		break
+	for id in scene.shop.cards:
+		if _gs().installed_id("front_bumper") != String(id):
+			card = scene.shop.cards[id]
+			break
 	check(card != null, "encaixe com cartao de peca para previa")
 	if card == null:
 		scene.free()
 		return
 	var r: Rect2 = card.get_global_rect()
-	var p: Vector2 = r.position + Vector2(r.size.x * 0.5, 14)   # no titulo do cartao (fora dos botoes)
+	var p: Vector2 = r.position + Vector2(r.size.x * 0.5, 14)   # na miniatura do cartao
 	_touch(p, true)
 	_drag(p, p + Vector2(0, -40), 6)
 	_touch(p + Vector2(0, -40), false)
 	check(not scene.preview.active(), "arrastar sobre o cartao nao abre a previa")
 	_settle(scene)
+	(scene._left.get_parent() as TouchScroll)._stop()   # o embalo do arraste terminou
 	r = card.get_global_rect()
 	p = r.position + Vector2(r.size.x * 0.5, 14)
-	(scene._right.get_parent() as TouchScroll)._stop()   # o embalo do arraste terminou
 	_touch(p, true)
 	_touch(p, false)
 	check(scene.preview.active(), "toque parado no cartao abre a previa")
+	check_eq(scene._sel, String(card.get_meta("item_id")), "... e a ficha mostra a peca tocada")
 	scene.free()

@@ -49,6 +49,9 @@ func _process(_delta: float) -> bool:
 
 
 func _run_file(file: String, script: GDScript) -> void:
+	var settings: Node = root.get_node_or_null("Settings")
+	if settings != null:                        # T-271: o modo de teste do Marco (T-268, dinheiro infinito) nao vale nos testes
+		settings.set("dev_unlock", false)       # (so na memoria; o settings.cfg dele nao muda)
 	for method in script.get_script_method_list():
 		var name: String = method["name"]
 		if not name.begins_with("test_"):

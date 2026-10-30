@@ -38,6 +38,8 @@ const PLATFORM_MESH: String = "turntable"
 const PLATFORM_TOP_FALLBACK: float = 0.1
 
 signal wheel_spin_changed(on: bool)
+## T-271: vista atual mudou (a barra de baixo da garagem destaca o botao da vista).
+signal view_changed(view: String)
 
 var truck: TruckNode
 var day: bool = false                # previa de dia (luz clara) ou noite (luzes do caminhao em destaque)
@@ -71,6 +73,15 @@ var _shift: float = 0.0            # desloca o caminhao para a direita (fracao d
 var _shift_goal: float = 0.0
 var _zoom: float = 1.0
 var _zoom_goal: float = 1.0
+## T-271: area livre entre os paineis da garagem: o caminhao fica centrado nela e cabe na largura dela. 1.0 = tela toda.
+var _frame_k: float = 1.0
+var _frame_k_goal: float = 1.0
+var _framed: bool = false          # a garagem chamou frame_area (paineis dos lados)
+var _fit: float = 1.0
+## Fracao da largura da tela que o caminhao (vista padrao, zoom 1) ocupa sem paineis; usada para caber na area livre.
+const FRAME_REF: float = 0.5
+## Vistas que mostram o caminhao inteiro de lado precisam de mais distancia para caber na area livre (T-271).
+const VIEW_FIT: Dictionary = {"side": 1.22, "side_l": 1.22, "top": 1.1}
 ## Vista atual ("default", "front", "side", "rear", "roof", "wheel", "hero").
 var view: String = "default"
 ## Rodas girando ("Ver em movimento"). Desliga ao trocar de vista.
@@ -233,6 +244,17 @@ func set_layout(right_panel_open: bool) -> void:
 	_zoom_goal = 1.0
 
 
+## T-271: enquadra o caminhao na area livre entre os paineis. `center_frac` = centro da area em relacao ao centro da
+## tela (-1 = borda esquerda, +1 = borda direita); `width_frac` = largura da area / largura da tela. Nao mexe no zoom
+## do jogador (roda do mouse / pinca).
+func frame_area(center_frac: float, width_frac: float) -> void:
+	var vs: Vector2 = get_viewport().get_visible_rect().size
+	var aspect: float = vs.x / maxf(vs.y, 1.0)
+	_shift_goal = center_frac * tan(deg_to_rad(cam.fov if cam != null else 42.0) * 0.5) * aspect
+	_frame_k_goal = clampf(FRAME_REF / maxf(width_frac, 0.05), 0.8, 1.7)
+	_framed = true
+
+
 ## Aproximacao fixa da camera (1.0 = normal; menor = mais perto). Usada nas capturas de depuracao.
 func set_zoom(z: float) -> void:
 	_zoom_goal = clampf(z, 0.2, 3.0)
@@ -258,6 +280,7 @@ func _set_view(v: String) -> void:
 	if v != view:
 		set_wheel_spin(false)
 	view = v
+	view_changed.emit(v)
 
 
 ## Liga/desliga o giro das rodas ("Ver em movimento").
@@ -328,13 +351,15 @@ func _process(delta: float) -> void:
 	var dir := Vector3(sin(a) * cos(e), sin(e), -cos(a) * cos(e))
 	_shift = lerpf(_shift, _shift_goal, k)
 	_zoom = lerpf(_zoom, _zoom_goal, k)
+	_frame_k = lerpf(_frame_k, _frame_k_goal, k)
 	# modelos mais longos/curtos: recua a camera e acompanha o centro (partes da frente andam junto com o comprimento)
 	var len_d: float = float(TruckNode.LENGTH_DELTA.get(truck.body_kind, 0.0))
 	var tg: Vector3 = _target
 	tg.z -= len_d * clampf(-_target.z / 11.5, 0.0, 1.0)
 	var vs: Vector2 = get_viewport().get_visible_rect().size
 	var aspect_k: float = clampf(REF_ASPECT / maxf(vs.x / maxf(vs.y, 1.0), 0.1), 0.8, 1.15)
-	var reach: float = _dist * _zoom * aspect_k * (1.0 + len_d * 0.04)
+	_fit = lerpf(_fit, float(VIEW_FIT.get(view, 1.0)) if _framed else 1.0, k)
+	var reach: float = _dist * _zoom * _frame_k * _fit * aspect_k * (1.0 + len_d * 0.04)
 	cam.global_position = tg + dir * reach
 	cam.look_at(tg, Vector3.UP)
 	cam.global_position -= cam.global_transform.basis.x * (_shift * reach)
