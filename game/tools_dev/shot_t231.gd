@@ -6,6 +6,7 @@ extends SceneTree
 ##       --parts=rb_torpedo,rocket_led,boxlight_dash_r --view=back34|back|side|front|q34|roof|roof_back|rear_low
 ##       [--night] [--color=id:cor] [--led=id:luz] [--neon=id:luz] [--state=id:dent|broken] --out=ABS.png
 ##       T-239: [--signal=-1|1|2] (seta acesa no print) [--brake] (freio apertado)
+##       T-272 e4a: [--ledopt=id:1] (LED do retrovisor ligado)
 ##       T-272: [--factory-deco] (decoracao antiga de fabrica, para o "antes") [--paint=#rrggbb] (cor da pintura)
 ##   ou --batch=ABS.txt (uma linha por print, mesmos argumentos separados por espaco).
 
@@ -65,7 +66,7 @@ static func _parse(args: PackedStringArray) -> Dictionary:
 			(j["decals"] as Array).append(dd)
 		elif a.begins_with("--state="):
 			j["states"][v.get_slice(":", 0)] = v.get_slice(":", 1)
-		elif a.begins_with("--color=") or a.begins_with("--led=") or a.begins_with("--neon=") or a.begins_with("--side=") or a.begins_with("--art="):
+		elif a.begins_with("--color=") or a.begins_with("--led=") or a.begins_with("--neon=") or a.begins_with("--side=") or a.begins_with("--art=") or a.begins_with("--ledopt="):
 			var key: String = a.substr(2, a.find("=") - 2)
 			var pid: String = v.get_slice(":", 0)
 			if not j["styles"].has(pid):

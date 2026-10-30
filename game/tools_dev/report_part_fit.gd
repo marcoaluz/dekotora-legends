@@ -288,6 +288,9 @@ func _lot5(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringArr
 			var k: String = String(e["socket"])
 			if TruckSockets.socket(data, k).is_empty():
 				continue                                    # so o caminhao que nao tem esse encaixe
+			var pd: PartDef = TruckConfig.part_def(id)
+			if pd != null and not pd.fit_cabs.is_empty() and not PartRules.cab_of(body, String(data.get("cab", ""))) in pd.fit_cabs:
+				continue                                    # T-272 e4a (P15): grade de outra familia de cabine
 			n[k] += 1
 			var probs: Array[String] = PartFit.check_part(model, data, c, id)
 			if probs.is_empty():
@@ -310,7 +313,70 @@ func _lot5(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringArr
 	lines.append("Lote 5: **%d de %d** combinações cabem (a carreta guardada não conta). Grade: encosta na frente da cabine entre os" % [_lot5_ok, _lot5_n])
 	lines.append("faróis e estica na caixa de cada cabine. Escapamento: no vão entre a cabine e a carga. Buzina: no topo da carga")
 	lines.append("(caçamba sem topo plano não tem). Calota: em cada roda de fora. Interior: pintura no retângulo do para-brisa (`PaintFit`).")
-	lines.append("Conferido vértice a vértice (`Lot5Fit.problems`, `Lot5Fit.wheel_problems`).")
+	lines.append("Conferido vértice a vértice (`Lot5Fit.problems`, `Lot5Fit.wheel_problems`). T-272 e4a: cada grade só nas cabines da")
+	lines.append("família dela (`PartDef.fit_cabs`); nas cabines planas HAYATE a grade cobre o painel da grade de fábrica.")
+	lines.append("")
+
+
+var _front_ok: int = 0
+var _front_n: int = 0
+
+
+## T-272 etapa 4a: extensao do para-choque, farois auxiliares e frisos (feitos no jogo pela medida, FrontFit), com o
+## para-choque de FABRICA (o teste test_front_t272 confere tambem com cada para-choque da oficina nas 7 cabines).
+func _front(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringArray) -> void:
+	lines.append("## Matriz caminhão × frente da T-272 etapa 4a (extensões, faróis auxiliares, frisos; para-choque de fábrica)")
+	lines.append("")
+	lines.append("| Caminhão | Extensões OK | Faróis auxiliares | Frisos OK | Falhas |")
+	lines.append("| --- | --- | --- | --- | --- |")
+	var by: Dictionary = {"lip": [], "aux": [], "trim": []}
+	for e in c.data.get("accessories", []):
+		if String(e.get("fit", "")) in by:
+			(by[String(e["fit"])] as Array).append(String(e["id"]))
+	var files: Array = Array(DirAccess.get_files_at(TruckSockets.DIR))
+	files.sort()
+	for f in files:
+		if not String(f).ends_with(".json") or String(f).ends_with(".surf.json"):
+			continue
+		var stem: String = String(f).get_basename()
+		var data: Dictionary = TruckSockets.for_model(stem + ".glb")
+		var body: String = String(data.get("body", ""))
+		var cab: String = String(data.get("cab", ""))
+		var model: Node3D = PartFit.load_model(TruckNode.MODEL_DIR + stem + ".glb", body, cab)
+		var cells: PackedStringArray = []
+		var here: int = 0
+		for fit in ["lip", "aux", "trim"]:
+			var ok: int = 0
+			var n: int = 0
+			var room: bool = true
+			for id in by[fit]:
+				var d: PartDef = TruckConfig.part_def(String(id))
+				if d != null and not PartRules.fits(d, body, cab, {}):
+					room = false
+					continue                                # (nao cabe: a loja mostra o motivo)
+				n += 1
+				var probs: Array[String] = PartFit.check_part(model, data, c, String(id))
+				if probs.is_empty():
+					ok += 1
+				else:
+					here += 1
+					fails.append("- `%s` em `%s`: %s" % [id, stem, "; ".join(probs)])
+			if fit == "aux" and not room and n == 0:
+				cells.append("não cabe (o de fábrica já tem luzes)")
+			elif fit == "trim" and not room and n == 0:
+				cells.append("não cabe (sem chapa reta)")
+			else:
+				cells.append("%d/%d" % [ok, n])
+			if body != "carreta":
+				_front_ok += ok
+				_front_n += n
+		model.free()
+		var name: String = stem.replace("dekotora_truck_", "") + (" (guardada)" if body == "carreta" else "")
+		lines.append("| %s | %s | %s | %s | %s |" % [name, cells[0], cells[1], cells[2], "nenhuma" if here == 0 else str(here)])
+	lines.append("")
+	lines.append("Frente T-272 e4a: **%d de %d** combinações cabem (a carreta guardada não conta). Conferido por raios" % [_front_ok, _front_n])
+	lines.append("(`FrontFit.problems`): encosta no para-choque/na chapa (≤ 1,2 cm, sem entrar), nenhum vértice em zona protegida e a")
+	lines.append("extensão acima de 0,14 m do chão. Com cada para-choque da oficina: `game/tests/test_front_t272.gd`.")
 	lines.append("")
 
 
@@ -391,7 +457,10 @@ func _initialize() -> void:
 	_lot5(c, lines, fails)
 	total_ok += _lot5_ok
 	total += _lot5_n
-	lines.append("**Total geral (lotes 1, 2, 4, 5, para-choques grandes e pinturas): %d de %d combinações cabem.**" % [total_ok, total])
+	_front(c, lines, fails)
+	total_ok += _front_ok
+	total += _front_n
+	lines.append("**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): %d de %d combinações cabem.**" % [total_ok, total])
 	lines.append("")
 	lines.append("## Falhas")
 	lines.append("")

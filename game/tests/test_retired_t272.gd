@@ -174,7 +174,7 @@ func test_fit_lists_per_part() -> void:
 	d.fit_cabs = PackedStringArray(["americana"])
 	check(PartRules.fits(d, "base", "americana"), "lista de cabines: cabe na americana")
 	check(not PartRules.fits(d, "base", "chata"), "lista de cabines: nao cabe na chata")
-	check_eq(PartRules.reason_key(d, "base", "chata"), "reason.unfit", "motivo generico")
+	check_eq(PartRules.reason_key(d, "base", "chata"), "reason.unfit_cab", "motivo: feita para outra cabine (T-272 e4a)")
 	d.fit_cabs = PackedStringArray(["canter"])
 	check(PartRules.fits(d, "canter", "chata"), "Canter usa a cabine fixa dele na regra")
 	d.fit_cabs = PackedStringArray()
@@ -253,7 +253,7 @@ func test_bots_get_more_lit_parts_that_fit() -> void:
 						or id.begins_with("roofpaint_")), "%s: bot sem peca de baú fechado (%s)" % [body, id])
 	var some: Array[String] = TruckConfig.bot_part_ids(34, "base", "chata")
 	check(some.size() >= 4, "baú medio: bot bem enfeitado (%s)" % ", ".join(some))
-	check(Protocol.VERSION >= 25, "protocolo 25 (descritor dos bots mudou)")
+	check(Protocol.VERSION >= 25, "protocolo 25 ou mais (descritor dos bots mudou)")
 
 
 func test_rivals_wear_more_parts_that_fit() -> void:
