@@ -1875,3 +1875,53 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Decoração antiga só para comparar**: `TruckNode.factory_deco = true` (`shot_t231.gd --factory-deco`).
 - **Não mudou**: física, preços, economia, rede/protocolo (continua 23), encaixes (`truck/sockets`), `.glb`. A escada da
   quina (T-267, estreita por causa das fileiras de luzinhas) continua estreita até regerar os encaixes (etapa 5).
+
+## 2026-10-30 · T-273 · Montagem por cabine e por carga, pintura em duas cores e modelos salvos
+
+- **Pedido do Marco**: modificar uma cabine ou uma carga não leva a modificação para outra (cada uma fica no padrão
+  dela) e salvar modelos (presets) para reutilizar. Aplicadas as opções ★ da auditoria (P17, P18, P19).
+- **Divisão (P17)**: CABINE = para-choque e friso da frente, grade, enfeite e faróis auxiliares da frente, retrovisor,
+  interior, viseira, deque (+ 2º nível `andon_top`), buzina, degraus, escada (também na americana/Canter, onde ela fica
+  na carga) e escapamentos altos (ficam no vão atrás da cabine). CARGA = todo o resto (lateral, traseira, pinturas do
+  baú, saias, para-lamas, contornos/LEDs, foguete, mural, calotas). Encaixe novo cai na carga
+  (`ProfileBuilds.CAB_SLOTS`). Adesivo "cabine" vai com a cabine; laterais e traseira com a carga. **Do perfil inteiro**
+  (não mudam na troca): mecânica (motor, turbo, escape, freio-motor, pneus, buzina tocada), cores/luzes das peças
+  (`part_style`, a cor paga vale na peça em qualquer caminhão) e o padrão das luzes.
+- **Calotas: decisão provisória**: P17 pede "rodas da frente com a cabine e de trás com a carga", mas hoje a calota é
+  UMA peça para todas as rodas; separar frente/trás = duas peças no caminhão (peso e destaque mudariam: o Marco pediu para
+  não mexer em física/economia). Ficou: calotas = carga. **Precisa do Marco** se quiser frente e trás diferentes.
+- **Pintura (P17 a)**: `paint` continua sendo a cor da CARGA (e do mural de fábrica); campo novo `cab_paint` = cor da
+  CABINE. Garagem: DECORAÇÃO > PINTURA tem CARGA / CABINE no alto. O destaque da pintura conta a cor da carga (como
+  antes, sem mudar a economia). Visual: `PaintSplit` marca cada malha `paint_white*` como cabine ou carga pelo centro de
+  cada triângulo (corte = 3 cm à frente da carga medida nos encaixes; o meio do vão cortava a parede de trás da cabine
+  curta) e divide as malhas que juntam as duas partes (baús leve/longo, graneleira, Canter, JAC/curta em alguns
+  modelos); só quando as cores diferem (bots e rivais de cor única não pagam nada). Rede: descritor com `cab_paint`
+  (sem o campo = cor da carga).
+- **Troca de cabine/carga** (`GameState.select_cab/select_body`, `BuildOps.switch_to`): guarda a montagem da parte que
+  sai em `builds` e põe a guardada da que entra; nunca usada = padrão de fábrica (cabine sem peças, carga com as peças de
+  fábrica que o jogador tem, como a gueixa do baú rosa; cor = a de fábrica do modelo em uso, branco nos baús antigos).
+  Só entram peças que o jogador ainda tem. O Canter tem cabine fixa: as peças de cabine dele ficam na montagem "canter".
+  **Comprar um modelo** começa a carga nova de fábrica e troca para a cabine de fábrica (a montagem guardada dela, se
+  houver). Antes a compra pintava o caminhão inteiro; agora a cabine que não muda mantém a cor.
+- **Peça que não cabe (P19)**: continua do jogador e fica guardada na montagem, sem aparecer nem contar (regra de antes,
+  T-231); ao carregar um modelo salvo ela não entra e aparece na lista "O que falta". Reembolso: nada muda nesta tarefa.
+- **Modelos salvos (P18)**: MODELO > SALVOS, separados CABINE / CARGA, até 10 de cada, nome de até 24 letras (mesmo
+  nome, sem diferença de maiúsculas, substitui). Guardam peças, cor e adesivos da parte e de onde saíram (`from`).
+  CARREGAR instala só o que o jogador tem e cabe no caminhão atual (cor da loja só com a Fama; adesivo que sumiu sai) e
+  lista o que falta com o motivo (você não tem / não cabe aqui / saiu do jogo / pede mais Fama). APAGAR pede um segundo
+  toque. Podem ser carregados em qualquer cabine/carga (não só na de origem). Não guardam a cor paga das peças (é da peça).
+- **Save**: `SAVE_VERSION` continua 1 (a regra que cria perfil novo com outra versão não mudou). Campos novos opcionais
+  `cab_paint`, `builds`, `presets` criados por `ProfileBuilds.migrate` (dentro do `migrate_profile`, idempotente, sem
+  mudar `rev`): a montagem atual (`installed`, `decals`) continua sendo a da cabine e da carga em uso; as outras começam
+  no padrão; a cabine fica com a cor de antes. Conferido no perfil real do Marco (cópia) e numa fixture com a mesma
+  estrutura (`tests/fixtures/profile_v1_t273.json`). Perfil de modelo pago não comprado (modo de teste desligado) volta
+  ao baú médio guardando a montagem do modelo pago (antes as peças iam para o baú médio).
+- **Rede: protocolo 24.** Ações novas validadas no servidor pelas mesmas regras: `select_body`, `select_cab`,
+  `set_paint` ("cab|body:#hex"), `set_decals` (JSON, um por lugar, sem caminho), `set_light_pattern`, `save_preset`,
+  `load_preset`, `delete_preset` ("cab|body:nome"). Antes a garagem escrevia carga, cabine, pintura, adesivos e luzes
+  direto no perfil local, e o servidor não sabia (o próximo `s_profile` desfazia); agora o servidor guarda tudo, inclusive
+  os modelos salvos. `_sanitize_loadout` aceita `cab_paint` como aceita `paint`.
+- **Não mudou**: física, preços, economia, destaque, bots, rivais, perfil de demonstração, modo de teste (T-268).
+- **Depuração**: `--demo --t273=<passo>` (cab_chata, cab_jac, cab_back, body_leve, body_back, paint2, preset_list,
+  preset_load) e `bash tools/capture_t273.sh`; sondas `tools_dev/probe_t273.gd` (corte da pintura em todas as
+  combinações) e `tools_dev/check_migrate_t273.gd -- --profile=ABS.json` (migra uma CÓPIA e compara).

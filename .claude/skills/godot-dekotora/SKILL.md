@@ -885,3 +885,32 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Sonda: `godot --headless --path game -s res://tools_dev/probe_t272.gd -- --truck=pinkbox:jac [--clean] [--mats=lamp_]`
   ou `--all [--clean]`. Prints: `bash tools/capture_t272e2.sh [prints|folhas|tudo] [PASTA_MEDIA_DO_DOCX]`
   (→ `docs/capturas_t272_e2/`). Testes `-- --only=stock_clean`.
+
+## Montagem por cabine e por carga + modelos salvos (T-273)
+
+- Perfil: a montagem EM USO continua em `installed`/`decals`/`paint` (cor da CARGA) + `cab_paint` (cor da CABINE);
+  `builds` = {"cab": {cabine: build}, "body": {modelo: build}} guarda as que sairam de uso; `presets` = {"cab": [...],
+  "body": [...]} (ate 10 de cada). Contas puras em `ProfileBuilds` (`scripts/data/profile_builds.gd`: `CAB_SLOTS`,
+  `capture`, `put`, `migrate`); regras com posse/encaixe/Fama em `BuildOps` (`scripts/data/build_ops.gd`: `switch_to`,
+  `default_build`, `plan`, `paint_allowed`, `clean_decals`). Encaixe novo cai na CARGA: se for da cabine, ponha em `CAB_SLOTS`.
+- **Troque cabine/carga sempre por `GameState.select_cab/select_body`** (guarda a montagem que sai). Escrever
+  `profile["cab"]`/`profile["body"]` direto (testes, `--demo`, `race_demo`, `bot_client`) NAO guarda: as pecas vao junto
+  (comportamento antigo, de proposito para a depuracao). `buy_body` comeca a carga de fabrica. Canter: a chave da cabine
+  e "canter" (`BuildOps.cab_key`).
+- Pintura: `TruckNode.set_paint_colors(carga, cabine)`; `set_paint_color(c)` = as duas iguais (bots/rivais). `PaintSplit`
+  divide as malhas `paint_white*` pelo corte `box.front_z - 0,03` (so quando as cores diferem; cache por malha).
+  Sonda `godot --headless --path game -s res://tools_dev/probe_t273.gd -- [--truck=leve:jac] [--verbose]`.
+- Acoes de rede (protocolo 24): `select_body`, `select_cab`, `set_paint` ("cab|body:#hex"), `set_decals` (JSON),
+  `set_light_pattern`, `save_preset`/`load_preset`/`delete_preset` ("cab|body:nome", `ProfileBuilds.split_arg`). A
+  garagem nao escreve mais pintura/adesivos/luzes direto no perfil (o `s_profile` desfazia online).
+- Garagem: MODELO > SALVOS (`ui/garage_presets.gd`: parte fixa no `left_fixed`, cartoes na rolagem, ficha com o que
+  falta); PINTURA tem CARGA / CABINE (`GarageShop.paint_part`); `GaragePreview.set_paint(hex, part)`; o palco recria o
+  caminhao sozinho se o perfil mudou de carga/cabine (`GarageStage.refresh_truck`).
+- Save: NUNCA suba `SAVE_VERSION` (o `load_profile` cria perfil novo com outra versao). Campos novos = opcionais +
+  `ProfileBuilds.migrate`. Conferir um perfil real sem tocar nele: `godot --headless --path game -s
+  res://tools_dev/check_migrate_t273.gd -- --profile=ABS.json` (migra uma copia e compara; imprime `MIGRATE_T273 OK`).
+- Testes `-- --only=t273` (`test_builds_t273.gd` com a fixture `tests/fixtures/profile_v1_t273.json`, espelho
+  cliente -> servidor, pintura em 2 cores; `test_garage_presets_t273.gd` na garagem de verdade). Prints:
+  `bash tools/capture_t273.sh [PASTA] [RES ...]` (`--demo --t273=<passo>`, `GarageDebugT273`).
+- Armadilha: `const X := ClasseGlobal` nao compila ("isn't a constant expression"): use o nome da classe direto.
+- Armadilha: teste que monta `TruckNode` precisa de `const IN_TREE := true` (sem arvore o `_ready` nao roda e `model` e null).

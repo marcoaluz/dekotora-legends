@@ -70,3 +70,12 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - **Carros de tráfego**: genéricos, sem marca, cores sóbrias para não competir com os caminhões.
 - **UI**: fonte pixel, molduras finas cromadas, destaques em neon; texto mínimo 8 px de altura na base 480×270.
 - **Ícones da garagem**: render frontal 32×32 da peça sozinha, fundo transparente, contorno.
+
+## Cabine × carga (T-273)
+
+- Cada cabine e cada carga têm a sua montagem e a sua cor (`cab_paint` × `paint`). Peça nova: decida se ela "pertence" à
+  cabine (frente, teto da cabine, retrovisor, degraus, escada, escapamento do vão, buzina) ou à carga (o resto) e
+  registre em `ProfileBuilds.CAB_SLOTS` se for da cabine.
+- Folha de contato de pintura: mostre a cabine numa cor e a carga em outra (ex.: cabine azul `#1d3f8a`, carga vermelha
+  `#c8202f`, como `bash tools/capture_t273.sh`); costura de cor no vão entre cabine e carga é esperada, nunca no meio
+  da cabine (se aparecer, o corte `PaintSplit.cut_z` está errado para aquele modelo).
