@@ -821,3 +821,13 @@ Formato em `docs/AGENTES.md`.
 - Validação: leitura de código/dados (scripts Python só de leitura no scratchpad: inventário dos .tres + catálogo + referências; nós/materiais dos .glb). Sem Godot/Blender (auditoria).
 - Achados importantes: (1) nenhuma peça a remover está em bots/rivais; só demo/debug e 9 testes (fb_gold_wing em 7, 2 deles da T-271); (2) hoje dá para COMPRAR peça que não cabe e o servidor aceita `install` dela; (3) `load_profile` descarta o perfil se `version != SAVE_VERSION` (não subir sem migração); (4) garagem troca body/cab/paint direto no perfil, sem ação de rede; (5) limpeza de fábrica pode ser no jogo cortando triângulos por zona, como `RearDoorLamps` (T-239), sem regerar .glb/encaixes; a malha `mural` deve ficar (DecalPlacer usa); (6) rodas distorcidas: suspeita principal = giro dentro de pai com escala não uniforme (JAC 0,95×0,88, Canter 0,88).
 - Decisão pendente: P1–P20 da seção 7 do relatório (reembolso, "Caixa lateral" com 3 peças, lanternas com 2, mural sol e ondas, homenagens limpas, luz funcional, bots sem luzinhas, placas, grade×frisos, deque HAYATE, escada, LED atrás, retrovisor LED, faróis aux. × fb_wrap, grades por família, leitura da "lona dos dois", o que vai com cabine/carga e pintura, presets, peça comprada que não cabe, palavra "Controno" solta no fim do docx).
+
+## 2026-10-29 23:45 · T-274 · ajudante-rapido · CONCLUÍDA
+- Feito: lista de prints de T-271 conferida (folhas 1920 e 1366 vistas; 1600 não aberta). Nenhum print mostra a lista de encaixes aberta; nenhum texto de encaixe cortado com "…" na lista.
+- Arquivos: nenhum (só leitura).
+- Observação: o script tools/capture_t271.sh nunca abre a lista (só o nome do encaixe fechado); os "…" dos prints estão nos cartões de peça (ex.: "Para-choque cromado em…"), não nos nomes de encaixe.
+
+## 2026-10-29 23:45 · T-275 · ajudante-rapido · CONCLUÍDA
+- Feito: conferida a linha "Garagem" da tabela "Como validar tudo" em docs/STATUS.md; não foi alterada (não descreve a tela antiga; as flags de debug ainda existem em garage_debug.gd).
+- Arquivos: nenhum (sem commit).
+- Observação: se o Marco quiser o ponteiro para a linha "Garagem em 3 áreas (T-271)", é trocar uma linha; decisão do coordenador.
