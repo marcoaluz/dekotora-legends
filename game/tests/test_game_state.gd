@@ -31,8 +31,8 @@ func test_buy_install_and_rules() -> void:
 	check_eq(gs.money(), 45000, "pagou 5.000")
 	check(gs.install("visor_basic"), "instalou")
 	check_eq(gs.installed_id("visor"), "visor_basic", "slot ocupado")
-	var gold: PartDef = gs.part("fb_gold_wing")
-	check(gs.can_buy(gold) != "", "asa dourada: bloqueada (Fama/dinheiro)")
+	var gold: PartDef = gs.part("visor_gold_lights")      # T-272 e3: a asa dourada saiu do jogo
+	check(gs.can_buy(gold) != "", "quebra-sol com luzes: bloqueado (Fama)")
 	check(not gs.buy(gold), "nao compra o que nao pode")
 
 
@@ -41,14 +41,14 @@ func test_loadout_and_mass_follow_installed_parts() -> void:
 	var m0: float = gs.total_mass()
 	gs.profile["money"] = 500000
 	gs.profile["fame"] = 500
-	check(gs.buy(gs.part("fb_gold_wing")), "comprou asa dourada")
-	gs.install("fb_gold_wing")
+	check(gs.buy(gs.part("fb_wrap_deck_wide")), "comprou o deque xadrez largo (560 kg)")   # T-272 e3: era a asa dourada
+	gs.install("fb_wrap_deck_wide")
 	check(gs.total_mass() > m0 + 400.0, "peca pesada aumenta a massa (%.0f -> %.0f)" % [m0, gs.total_mass()])
 	var lo: Array[Dictionary] = gs.build_sim_loadout()
 	var ids: Array[String] = []
 	for p in lo:
 		ids.append(String(p["id"]))
-	check("fb_gold_wing" in ids and "fb_basic" not in ids, "montagem usa a peca instalada no slot")
+	check("fb_wrap_deck_wide" in ids and "fb_basic" not in ids, "montagem usa a peca instalada no slot")
 
 
 func test_repair_cost_formula_and_repair() -> void:
@@ -83,9 +83,9 @@ func test_mural_repaint_cost() -> void:
 	var gs: Node = _fresh()
 	gs.profile["money"] = 200000
 	gs.profile["fame"] = 100
-	check(gs.buy(gs.part("mural_waves")), "comprou o mural")
-	gs.profile["owned"]["mural_waves"]["scratch"] = 1.0
-	check_eq(gs.part_repair_cost("mural_waves"), 6000, "repintar = 30%% de 20.000")
+	check(gs.buy(gs.part("mural_nami_fuji")), "comprou o mural")   # T-272 e3: "sol e ondas" saiu do jogo
+	gs.profile["owned"]["mural_nami_fuji"]["scratch"] = 1.0
+	check_eq(gs.part_repair_cost("mural_nami_fuji"), 7800, "repintar = 30%% de 26.000")
 
 
 func test_race_result_persists_damage_and_pays() -> void:

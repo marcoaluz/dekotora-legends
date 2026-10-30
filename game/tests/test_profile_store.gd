@@ -37,7 +37,7 @@ func test_profile_persists_across_store_instances() -> void:
 func test_server_validates_purchases_with_same_rules() -> void:
 	var store: ProfileStore = _fresh_store()
 	var gs: Node = store.get_profile("CCCC4444")
-	check(not gs.apply_action("buy_part", "fb_gold_wing"), "peca cara e bloqueada por Fama/dinheiro")
+	check(not gs.apply_action("buy_part", "fb_wrap_deck_wide"), "peca cara e bloqueada por Fama/dinheiro")
 	check(gs.apply_action("buy_part", "visor_basic"), "compra permitida")
 	check_eq(gs.money(), 45000, "preco debitado no servidor")
 	check(gs.apply_action("install", "visor_basic"), "instalou")

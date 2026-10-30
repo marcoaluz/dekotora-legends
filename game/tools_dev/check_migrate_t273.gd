@@ -4,7 +4,9 @@ extends SceneTree
 ## Uso: godot --headless --path game -s res://tools_dev/check_migrate_t273.gd -- --profile=CAMINHO_ABS.json
 ## (sem --profile usa user://profile.json, so LENDO: a copia e que e migrada). Imprime MIGRATE_T273 OK ou FALHA.
 
-const KEEP: Array[String] = ["money", "fame", "owned", "installed", "part_style", "owned_bodies", "owned_mech",
+## T-272 etapa 3: "money" e "owned" mudam com o reembolso das pecas que sairam do jogo: quem confere e o
+## check_migrate_t272e3.gd (aqui "owned" e comparado sem as RetiredParts).
+const KEEP: Array[String] = ["fame", "owned", "installed", "part_style", "owned_bodies", "owned_mech",
 	"routes_done", "decals", "paint", "light_pattern", "engine", "turbo", "exhaust", "horn", "body", "cab", "player_code",
 	"rev", "contracts", "systems", "jake_brake", "sport_tires"]
 
@@ -31,7 +33,13 @@ func _initialize() -> void:
 	if String(gs.profile.get("player_code", "")) != String((orig as Dictionary).get("player_code", "")):
 		bad.append("virou perfil novo")
 	for k in KEEP:
-		if (orig as Dictionary).has(k) and JSON.stringify(gs.profile.get(k)) != JSON.stringify((orig as Dictionary)[k]):
+		var want: Variant = (orig as Dictionary).get(k)
+		if k == "owned" and want is Dictionary:
+			want = (want as Dictionary).duplicate(true)
+			for id in (want as Dictionary).keys():
+				if RetiredParts.has(String(id)):
+					(want as Dictionary).erase(id)
+		if (orig as Dictionary).has(k) and JSON.stringify(gs.profile.get(k)) != JSON.stringify(want):
 			bad.append(k)
 	print("MIGRATE_T273 cab_paint=", gs.profile.get("cab_paint"), " builds=", JSON.stringify(gs.profile.get("builds")),
 		" presets=", JSON.stringify(gs.profile.get("presets")), " body=", gs.profile.get("body"), " cab=", gs.profile.get("cab"),

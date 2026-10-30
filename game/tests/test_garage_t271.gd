@@ -61,7 +61,7 @@ func test_missing_thumbnail_falls_back_to_icon() -> void:
 	var img: TextureRect = f.find_child("Image", true, false) as TextureRect
 	check(img != null and img.texture != null, "sem arquivo: icone de reserva no lugar")
 	check(not bool(img.get_meta("thumb", true)), "marcado como reserva (nao como miniatura)")
-	var ok: PanelContainer = PartThumbs.frame("parts", "fb_gold_wing", "front", 60.0)
+	var ok: PanelContainer = PartThumbs.frame("parts", "fb_wrap_deck_wide", "front", 60.0)
 	check(bool((ok.find_child("Image", true, false) as TextureRect).get_meta("thumb", false)), "com arquivo: a miniatura")
 	f.free()
 	ok.free()
@@ -157,7 +157,7 @@ func test_no_money_and_fame_messages() -> void:
 	var scene: Node = _open(0, 0)
 	scene.set_tab("parts")
 	scene._pick_slot("front_bumper", true)
-	scene._select("fb_gold_wing")
+	scene._select("fb_wrap_deck_wide")
 	var b: Button = scene._right.find_child("Primary", true, false) as Button
 	check(b != null and b.disabled, "sem Fama/saldo: COMPRAR desligado")
 	var r: Label = scene._right.find_child("Reason", true, false) as Label

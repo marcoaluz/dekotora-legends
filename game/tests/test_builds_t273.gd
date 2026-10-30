@@ -6,7 +6,7 @@ extends TestCase
 const IN_TREE := true                            # os testes da pintura montam o TruckNode (_ready precisa da arvore)
 const FIXTURE := "res://tests/fixtures/profile_v1_t273.json"
 const DIR := "user://test_profiles_t273/"
-const CAB_PARTS: Array[String] = ["visor_basic", "fb_chrome_steps"]
+const CAB_PARTS: Array[String] = ["visor_basic", "fb_box_steps"]
 
 
 func _gs() -> Node:
@@ -56,9 +56,18 @@ func test_old_profile_fixture_migrates_without_losing_anything() -> void:
 	check_eq(String(p.get("player_code", "")), "FIXT2730", "perfil antigo carregou (nao virou perfil novo)")
 	check_eq(int(p["version"]), GameState.SAVE_VERSION, "SAVE_VERSION nao mudou")
 	check_eq(int(p["rev"]), 425, "migrar nao muda rev (sincronizacao)")
-	for k in ["money", "fame", "owned", "installed", "part_style", "owned_bodies", "owned_mech", "routes_done", "decals",
+	for k in ["fame", "installed", "part_style", "owned_bodies", "owned_mech", "routes_done", "decals",
 			"paint", "light_pattern", "engine", "turbo", "exhaust", "horn", "body", "cab"]:
 		check_eq(JSON.stringify(p[k]), JSON.stringify(old[k]), "campo %s intacto" % k)
+	# T-272 etapa 3: caixa de ferramentas e frisos laterais sairam do jogo (reembolso do preco cheio; test_retired_t272)
+	var kept: Dictionary = (old["owned"] as Dictionary).duplicate(true)
+	var refund: int = 0
+	for rid in kept.keys():
+		if RetiredParts.has(String(rid)):
+			refund += gs.part(String(rid)).price
+			kept.erase(rid)
+	check_eq(JSON.stringify(p["owned"]), JSON.stringify(kept), "pecas intactas (menos as que sairam do jogo)")
+	check_eq(int(p["money"]), int(old["money"]) + refund, "dinheiro + reembolso das pecas que sairam")
 	check_eq(String(p["cab_paint"]), String(old["paint"]), "a cabine fica com a cor de antes")
 	check(p["builds"] is Dictionary and (p["builds"]["cab"] as Dictionary).is_empty() and (p["builds"]["body"] as Dictionary).is_empty(),
 		"outras cabines/cargas comecam no padrao (sem montagem guardada)")
@@ -98,14 +107,14 @@ func test_cab_switch_keeps_each_cab_in_its_own_build() -> void:
 	gs.select_cab("chata")
 	for id in CAB_PARTS:
 		_buy(gs, id)
-	_buy(gs, "mural_lightning")
+	_buy(gs, "mural_koi")
 	check(gs.set_paint("cab", "#2b2f3a"), "cor da cabine")
 	check(gs.set_paint("body", "#c8202f"), "cor da carga")
 	var chata: String = JSON.stringify(gs.profile["installed"])
 	check(gs.select_cab("jac"), "troca para a JAC")
 	var inst: Dictionary = gs.profile["installed"]
-	check(not inst.has("visor") and inst.get("front_bumper", "") != "fb_chrome_steps", "JAC no padrao: sem as pecas da chata")
-	check_eq(String(inst.get("mural", "")), "mural_lightning", "a carga continua com o mural")
+	check(not inst.has("visor") and inst.get("front_bumper", "") != "fb_box_steps", "JAC no padrao: sem as pecas da chata")
+	check_eq(String(inst.get("mural", "")), "mural_koi", "a carga continua com o mural")
 	check_eq(gs.paint_of("cab"), "#e9eef5", "JAC na cor de fabrica")
 	check_eq(gs.paint_of("body"), "#c8202f", "a carga mantem a cor")
 	_buy(gs, "visor_gold_lights")
@@ -121,7 +130,7 @@ func test_body_switch_keeps_each_cargo_in_its_own_build() -> void:
 	var gs: Node = _gs()
 	gs.select_body("base")
 	_buy(gs, "visor_basic")
-	_buy(gs, "mural_lightning")
+	_buy(gs, "mural_koi")
 	_buy(gs, "rb_chrome")
 	gs.set_decals([DecalCatalog.make("raio", "side_l"), DecalCatalog.make("sol", "cab")])
 	check(gs.select_body("leve"), "troca para o baú leve")
@@ -133,7 +142,7 @@ func test_body_switch_keeps_each_cargo_in_its_own_build() -> void:
 		slots.append(String(d["slot"]))
 	check_eq(slots, ["cab"], "so o adesivo da cabine fica")
 	check(gs.select_body("base"), "volta ao baú medio")
-	check_eq(String(gs.profile["installed"].get("mural", "")), "mural_lightning", "mural voltou")
+	check_eq(String(gs.profile["installed"].get("mural", "")), "mural_koi", "mural voltou")
 	check_eq(String(gs.profile["installed"].get("rear_bumper", "")), "rb_chrome", "para-choque voltou")
 	check_eq((gs.profile["decals"] as Array).size(), 2, "adesivos da carga voltaram")
 	check(not gs.select_body("pinkbox"), "modelo nao comprado nao entra")
@@ -153,7 +162,7 @@ func test_canter_has_its_own_cab_build() -> void:
 func test_buy_body_starts_at_factory_and_keeps_old_cargo() -> void:
 	var gs: Node = _gs()
 	gs.select_body("base")
-	_buy(gs, "mural_lightning")
+	_buy(gs, "mural_koi")
 	_buy(gs, "visor_basic")
 	check(gs.buy_body("pinkbox"), "compra o baú rosa")
 	var inst: Dictionary = gs.profile["installed"]
@@ -163,7 +172,7 @@ func test_buy_body_starts_at_factory_and_keeps_old_cargo() -> void:
 	check(not inst.has("visor"), "cabine de fabrica sem as pecas da chata")
 	check_eq(gs.paint_of("cab"), "#f06aa8", "cabine de fabrica na cor de fabrica do modelo")
 	gs.select_body("base")
-	check_eq(String(gs.profile["installed"].get("mural", "")), "mural_lightning", "baú medio guardou o mural dele")
+	check_eq(String(gs.profile["installed"].get("mural", "")), "mural_koi", "baú medio guardou o mural dele")
 	gs.select_cab("chata")
 	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_basic", "chata guardou a viseira")
 
@@ -171,13 +180,13 @@ func test_buy_body_starts_at_factory_and_keeps_old_cargo() -> void:
 func test_unowned_body_on_load_is_stored_not_lost() -> void:
 	var gs: Node = _gs()
 	gs.profile["body"] = "tanker"                  # perfil adulterado / modo de teste desligado com modelo pago
-	gs.profile["installed"]["mural"] = "mural_lightning"
-	gs.add_owned(gs.part("mural_lightning"))
+	gs.profile["installed"]["mural"] = "mural_koi"
+	gs.add_owned(gs.part("mural_koi"))
 	gs.migrate_profile()
 	check_eq(String(gs.profile["body"]), "base", "volta ao baú medio")
 	check(not (gs.profile["installed"] as Dictionary).has("mural"), "o mural nao vai para o baú medio")
 	var st: Variant = ProfileBuilds.stored(gs.profile, "body", "tanker")
-	check(st is Dictionary and String((st as Dictionary)["installed"].get("mural", "")) == "mural_lightning", "montagem do tanque guardada")
+	check(st is Dictionary and String((st as Dictionary)["installed"].get("mural", "")) == "mural_koi", "montagem do tanque guardada")
 
 
 func test_dev_unlock_still_works() -> void:
@@ -198,7 +207,7 @@ func test_presets_save_load_missing_and_limit() -> void:
 	gs.select_body("base")
 	gs.select_cab("chata")
 	_buy(gs, "visor_basic")
-	_buy(gs, "fb_chrome_steps")
+	_buy(gs, "fb_box_steps")
 	gs.set_paint("cab", "#1d3f8a")
 	check_eq(gs.save_preset("cab", "  Exposição  "), "", "salva o modelo de cabine")
 	check_eq(gs.presets("cab").size(), 1, "1 modelo de cabine")
@@ -215,7 +224,7 @@ func test_presets_save_load_missing_and_limit() -> void:
 	var miss: Array = res["missing"]
 	check_eq(miss.size(), 1, "falta 1 peca")
 	check_eq(String(miss[0]["why"]), "not_owned", "porque foi vendida")
-	check_eq(String(gs.profile["installed"].get("front_bumper", "")), "fb_chrome_steps", "o resto entrou")
+	check_eq(String(gs.profile["installed"].get("front_bumper", "")), "fb_box_steps", "o resto entrou")
 	# mesmo nome substitui; limite de 10
 	check_eq(gs.save_preset("cab", "EXPOSIÇÃO"), "", "mesmo nome substitui")
 	check_eq(gs.presets("cab").size(), 1, "continua 1")
@@ -232,7 +241,7 @@ func test_presets_save_load_missing_and_limit() -> void:
 func test_preset_part_that_does_not_fit_is_listed() -> void:
 	var gs: Node = _gs()
 	gs.select_body("base")
-	_buy(gs, "mural_lightning")
+	_buy(gs, "mural_koi")
 	var rocket: String = ""
 	for d in gs.parts_for_slot("rocket"):
 		rocket = String(d.id)
@@ -268,7 +277,7 @@ func test_actions_mirror_on_server_profile() -> void:
 	var log: Array = []
 	client.action_performed.connect(func(a: String, arg: String) -> void: log.append([a, arg]))
 	_buy(client, "visor_basic")
-	_buy(client, "mural_lightning")
+	_buy(client, "mural_koi")
 	client.set_paint("cab", "#2b2f3a")
 	client.set_decals([DecalCatalog.make("raio", "side_r")])
 	client.set_light_pattern("sequential")
@@ -295,7 +304,7 @@ func test_descriptor_and_server_loadout_carry_cab_paint() -> void:
 	var desc: Dictionary = gs.truck_descriptor()
 	check_eq(String(desc["cab_paint"]), "#1d3f8a", "descritor com a cor da cabine")
 	check(not TruckConfig.basic_descriptor().has("cab_paint"), "bots sem cor de cabine (= a da carga)")
-	check_eq(Protocol.VERSION, 24, "protocolo 24 (acoes novas)")
+	check(Protocol.VERSION >= 24, "protocolo 24 ou mais novo (acoes novas)")
 
 
 # ---------------------------------------------------------------- pintura em duas cores (visual)

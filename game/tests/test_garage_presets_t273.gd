@@ -26,7 +26,7 @@ func _open() -> Node:
 	gs.new_profile()
 	gs.profile["money"] = 3000000
 	gs.profile["fame"] = 900
-	for id in ["visor_basic", "mural_lightning"]:
+	for id in ["visor_basic", "mural_koi"]:
 		gs.buy(gs.part(id))
 		gs.install(id)
 	GaragePresets.kind = "cab"
