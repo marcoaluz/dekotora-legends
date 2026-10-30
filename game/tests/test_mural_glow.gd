@@ -1,12 +1,15 @@
 extends TestCase
 ## Mural aceso a noite (T-155): o material do mural (bau e tampas da graneleira) ganha emissao com a propria arte;
 ## a forca vem da hora do dia (TimeOfDay.mural_glow) e e 0 de dia (nada muda).
+## T-272: o caminhao de fabrica agora vem limpo (mural na cor da pintura, sem luz falsa); a luz do mural de fabrica vale
+## para a decoracao antiga (`factory_deco`, comparacao) e as pinturas compradas usam a mesma MuralGlow (PaintFit).
 
 
 func _truck(body: String) -> TruckNode:
 	var t := TruckNode.new()
 	t.body_kind = body
 	t.cab_kind = "chata"
+	t.factory_deco = true                       # T-272: mural de fabrica com arte = decoracao antiga
 	t._ready()                                  # fora da arvore: monta o modelo na hora
 	return t
 

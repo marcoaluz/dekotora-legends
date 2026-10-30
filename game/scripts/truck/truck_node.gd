@@ -53,9 +53,15 @@ var body_kind: String = "base"
 var cab_kind: String = CabCatalog.DEFAULT
 ## Cromo por matcap: "night" ou "day" (ChromeMatcap); "" = cromo PBR original. Definir antes de add_child.
 var chrome_mode: String = "night"
+## T-272 etapa 2: false (padrao) = caminhao de fabrica LIMPO (StockClean: sem luzinhas, andons, neon de baixo; mural de
+## fabrica na cor da pintura; sem placas). true = a decoracao antiga de fabrica (so para comparar antes/depois nas
+## capturas: `shot_t231.gd --factory-deco`). Definir antes de add_child.
+var factory_deco: bool = false
 
 ## Placas de veiculo (T-130): camada da cena (corrida, uma chamada de desenho para todos); null = cria a sua.
+## T-272 (P8 do Marco): nenhum caminhao Dekotora vem com placa; so aparecem com `show_plates` (ou `factory_deco`).
 var plates: LicensePlates
+var show_plates: bool = false
 ## Celula do atlas de placas (PlateCatalog); -1 = a camada escolhe. Gancho para a placa do jogador. Antes de add_child.
 var plate_cell: int = -1
 var _plate_ids: Array[int] = []
@@ -104,6 +110,8 @@ func _ready() -> void:
 	_sockets = TruckSockets.for_model(path)
 	_attach_lods(path)                               # T-218: antes do cromo/mural/texturas (valem para os LODs tambem)
 	RearDoorLamps.strip(model, _sockets)             # T-239: porta de tras do bau sem luzes (so as do para-choque; LODs tambem)
+	if not factory_deco:
+		StockClean.strip(model, _sockets)            # T-272: sem luzinhas, andons e neon de baixo de fabrica (LODs tambem)
 	if StockRearLamps.needed(model, _sockets):
 		_stock_rear = StockRearLamps.build(model, _sockets)
 	if chrome_mode != "":
@@ -138,6 +146,11 @@ func _queue_plates() -> void:
 func _place_plates() -> void:
 	_plates_queued = false
 	if model == null or not is_inside_tree():
+		return
+	if not (show_plates or factory_deco):            # T-272: caminhao Dekotora sem placa
+		if plates != null:
+			for pid in _plate_ids:
+				plates.set_plate(pid, Transform3D(), false)
 		return
 	if plates == null:
 		plates = LicensePlates.new()
@@ -316,7 +329,9 @@ func set_paint_color(c: Color) -> void:
 	tint = c
 	if model == null:
 		return
-	if _mural_mat != null and _own_mural() == "":
+	if _mural_mat != null and not factory_deco:     # T-272: mural de fabrica = a propria pintura
+		_mural_mat.albedo_color = c
+	elif _mural_mat != null and _own_mural() == "":
 		_mural_mat.albedo_color = c.lerp(Color.WHITE, 0.45)          # rivais: mural levemente tingido (o proprio do modelo nao)
 		MuralGlow.set_level(_mural_mat, _mural_glow, _mural_mat.albedo_color)
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
@@ -328,7 +343,12 @@ func set_paint_color(c: Color) -> void:
 
 
 ## Troca a textura do material "mural" (laterais do bau) pelo PNG trocavel.
+## T-272: no caminhao limpo a malha do mural FICA (adesivos e pinturas se posicionam por ela), mas sem desenho: a cor e a
+## da pintura (set_paint_color), com a chapa (normais) de sempre e sem a luz falsa das luzinhas (MuralGlow).
 func _apply_mural() -> void:
+	if not factory_deco:
+		_apply_clean_mural()
+		return
 	var tex: Texture2D = null
 	var emit: Texture2D = null
 	if _own_mural() != "":                       # T-218: mural proprio do modelo (baú rosa) + emissao dos neons
@@ -357,6 +377,21 @@ func _apply_mural() -> void:
 					_mural_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 					MuralGlow.setup(_mural_mat, tex, emit)       # T-155: luz falsa das luzinhas (forca 0 ate set_mural_glow)
 					MuralGlow.set_level(_mural_mat, _mural_glow, _mural_mat.albedo_color)
+				m.set_surface_override_material(s, _mural_mat)
+
+
+func _apply_clean_mural() -> void:
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var m: MeshInstance3D = mi as MeshInstance3D
+		for s in m.mesh.get_surface_count():
+			var cur: Material = m.get_active_material(s)
+			if cur != null and cur.resource_name == "mural":
+				if _mural_mat == null:
+					_mural_mat = (cur as StandardMaterial3D).duplicate() as StandardMaterial3D if cur is StandardMaterial3D else StandardMaterial3D.new()
+					_mural_mat.albedo_texture = null
+					_mural_mat.albedo_color = tint
+					_mural_mat.emission_enabled = false
+					TruckTextures.swap_textures(_mural_mat)      # chapa do bau premium (normais/oclusao)
 				m.set_surface_override_material(s, _mural_mat)
 
 
@@ -517,7 +552,7 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 	var lower_entry: Dictionary = {}
 	for d in defs:
 		var entry: Dictionary = catalog.entry(d.accessory_id)
-		if entry.is_empty():
+		if entry.is_empty() or (d.factory_of != "" and d.factory_of != body_kind):   # T-272: peca de fabrica so no modelo dela
 			continue
 		if bool((styles.get(String(d.id), {}) as Dictionary).get("top", false)):
 			tops.append(d)                           # T-215: 2o nivel do deque, montado em cima da peca de baixo

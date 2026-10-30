@@ -18,6 +18,9 @@ extends Resource
 ## T-211 (decisao 4 do Marco): so etiquetas nos dados, NAO travam a compra. "" = peca Classica (antes da T-211).
 @export var rarity: StringName = &""            # comum | incomum | rara | lendaria
 @export var fame_min: int = 0                   # Fama minima sugerida (informativa; quem trava e fame_required)
+## T-272 (P5 do Marco): peca de fabrica de um modelo (id de BodyDef, ex.: "pinkbox"): vem de graca e instalada ao comprar
+## o modelo (BodyDef.factory_parts), so cabe/aparece nele e so pode ser pega de novo (de graca) por quem tem o modelo.
+@export var factory_of: String = ""
 
 
 ## Dicionario usado pela simulacao (DamageModel.make_part): da mais externa para a interna = ordem da lista.

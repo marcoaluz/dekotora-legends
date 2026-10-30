@@ -6,6 +6,7 @@ extends SceneTree
 ##       --parts=rb_torpedo,rocket_led,boxlight_dash_r --view=back34|back|side|front|q34|roof|roof_back|rear_low
 ##       [--night] [--color=id:cor] [--led=id:luz] [--neon=id:luz] [--state=id:dent|broken] --out=ABS.png
 ##       T-239: [--signal=-1|1|2] (seta acesa no print) [--brake] (freio apertado)
+##       T-272: [--factory-deco] (decoracao antiga de fabrica, para o "antes") [--paint=#rrggbb] (cor da pintura)
 ##   ou --batch=ABS.txt (uma linha por print, mesmos argumentos separados por espaco).
 
 var _jobs: Array = []
@@ -47,6 +48,10 @@ static func _parse(args: PackedStringArray) -> Dictionary:
 			j["signal"] = int(v)
 		elif a == "--brake":
 			j["brake"] = true
+		elif a == "--factory-deco":                # T-272: luzinhas/andons/neon/mural/placas de fabrica (antes)
+			j["factory_deco"] = true
+		elif a.begins_with("--paint="):            # T-272: cor da pintura (TruckNode.set_paint_color)
+			j["paint"] = v
 		elif a == "--ghost":                       # T-263: monta as pecas e as esconde (ver o que sobra da lataria)
 			j["ghost"] = true
 		elif a.begins_with("--out="):
@@ -102,7 +107,10 @@ func _build(j: Dictionary) -> void:
 	t.body_kind = String(j["body"])
 	t.cab_kind = String(j["cab"])
 	t.chrome_mode = "night" if night else "day"
+	t.factory_deco = bool(j.get("factory_deco", false))
 	_world.add_child(t)
+	if j.has("paint"):
+		t.set_paint_color(Color.html(String(j["paint"])))
 	j["truck"] = t
 
 

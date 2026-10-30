@@ -127,6 +127,33 @@ static func piece_mesh(list: Array[Piece], push: Vector3, mat: Material) -> Arra
 	return am
 
 
+## Copia de `src` sem os triangulos marcados (`by_surface` = {superficie: PackedInt32Array com o inicio de cada triangulo
+## no vetor de indices}). Superficie que fica vazia ganha um triangulo degenerado (mantem a ordem das superficies).
+## T-239 (porta do bau sem luzes) e T-272 (caminhao de fabrica limpo).
+static func without(src: Mesh, by_surface: Dictionary) -> ArrayMesh:
+	var am := ArrayMesh.new()
+	for si in src.get_surface_count():
+		var arr: Array = src.surface_get_arrays(si)
+		if by_surface.has(si):
+			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			if idx.is_empty():
+				for k in (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size():
+					idx.append(k)
+			var gone: Dictionary = {}
+			for k in by_surface[si]:
+				gone[k] = true
+			var keep := PackedInt32Array()
+			for k in range(0, idx.size(), 3):
+				if not gone.has(k):
+					keep.append_array([idx[k], idx[k + 1], idx[k + 2]])
+			if keep.is_empty():
+				keep.append_array([0, 0, 0])           # (superficie vazia: um triangulo degenerado)
+			arr[Mesh.ARRAY_INDEX] = keep
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		am.surface_set_material(am.get_surface_count() - 1, src.surface_get_material(si))
+	return am
+
+
 ## Todas as pecas de lampada (materiais `prefix`*) das malhas abaixo de `node`, caixas no espaco de `root`.
 ## `skip_parts` = ignora as pecas montadas (SOCKET_/MOUNT_/acc_) quando `node` e o modelo do caminhao.
 static func lamp_pieces(node: Node, root: Node3D, names: Array[String], skip_parts: bool) -> Array[Piece]:

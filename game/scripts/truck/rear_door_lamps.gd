@@ -94,27 +94,7 @@ static func _mark(drop: Dictionary, m: MeshInstance3D, s: int, tris: PackedInt32
 
 
 static func _without(src: Mesh, by_surface: Dictionary) -> ArrayMesh:
-	var am := ArrayMesh.new()
-	for si in src.get_surface_count():
-		var arr: Array = src.surface_get_arrays(si)
-		if by_surface.has(si):
-			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
-			if idx.is_empty():
-				for k in (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size():
-					idx.append(k)
-			var gone: Dictionary = {}
-			for k in by_surface[si]:
-				gone[k] = true
-			var keep := PackedInt32Array()
-			for k in range(0, idx.size(), 3):
-				if not gone.has(k):
-					keep.append_array([idx[k], idx[k + 1], idx[k + 2]])
-			if keep.is_empty():
-				keep.append_array([0, 0, 0])           # (superficie vazia: um triangulo degenerado)
-			arr[Mesh.ARRAY_INDEX] = keep
-		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		am.surface_set_material(am.get_surface_count() - 1, src.surface_get_material(si))
-	return am
+	return LampMesh.without(src, by_surface)          # T-272: o mesmo corte serve a limpeza de fabrica (StockClean)
 
 
 ## Ainda ha luz na porta de tras (testes)? Conta as pecas de lampada inteiras dentro da zona.

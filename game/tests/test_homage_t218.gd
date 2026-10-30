@@ -105,6 +105,8 @@ func test_truck_node_lods_and_own_mural() -> void:
 	var t := TruckNode.new()
 	t.body_kind = "pinkbox"
 	t.cab_kind = "flat_wide"
+	t.factory_deco = true                            # T-272: o mural proprio na lataria e da decoracao antiga; o caminhao
+	                                                 # limpo traz a gueixa como peca (test_stock_clean_t272)
 	t._ready()                                       # fora da arvore: monta o modelo na hora
 	check(t.model != null, "TruckNode abre o baú rosa")
 	check(t.lod_count() == 2, "TruckNode poe os 2 LODs leves (%d)" % t.lod_count())

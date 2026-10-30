@@ -29,6 +29,10 @@ extends Resource
 ## Mural proprio do modelo (PNG 4:1) e a emissao dele para a noite (neons); "" = o mural trocavel de sempre.
 @export var mural: String = ""
 @export var mural_emit: String = ""
+## T-272 (P5 do Marco): pecas que vem de graca e instaladas com o modelo (PartDef.factory_of = este id). O baú rosa traz o
+## mural da gueixa como peca removivel (antes era a textura de fabrica do material "mural"; `mural` acima fica so para a
+## decoracao antiga, TruckNode.factory_deco).
+@export var factory_parts: PackedStringArray = []
 
 const DIR := "res://data/bodies/"
 ## Modelos que os bots (corrida offline sem rival fixo e sala online) podem receber no sorteio (T-218).

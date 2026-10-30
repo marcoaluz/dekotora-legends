@@ -58,13 +58,21 @@ func test_mural_keeps_png_and_gets_baked_maps() -> void:
 	var ma: StandardMaterial3D = _mats(a)["mural"]
 	var mb: StandardMaterial3D = _mats(b)["mural"]
 	check(ma != mb, "mural e um material por caminhao (cor do rival)")
-	check_eq(_path(ma.albedo_texture), TruckNode.MURAL_PATH, "cor = PNG trocavel do mural")
+	check_eq(_path(ma.albedo_texture), "", "T-272: caminhao limpo, mural sem desenho (cor da pintura)")
 	check_eq(_path(ma.normal_texture), TEX_DIR + "tex_box_mural_nrm.png", "normais da chapa no mural")
 	check_eq(_path(ma.ao_texture), TEX_DIR + "tex_box_mural_orm.png", "oclusao da chapa no mural")
 	a.set_paint_color(Color(0.9, 0.2, 0.3))
 	check(ma.albedo_color != mb.albedo_color, "tingir um rival nao mexe no mural do outro")
+	check(ma.albedo_color.is_equal_approx(Color(0.9, 0.2, 0.3)), "T-272: mural na cor da pintura")
 	a.free()
 	b.free()
+	var old := TruckNode.new()                       # T-272: decoracao antiga (comparacao) ainda usa o PNG trocavel
+	old.body_kind = "base"
+	old.cab_kind = "chata"
+	old.factory_deco = true
+	old._ready()
+	check_eq(_path((_mats(old)["mural"] as StandardMaterial3D).albedo_texture), TruckNode.MURAL_PATH, "decoracao antiga = PNG trocavel")
+	old.free()
 
 
 func test_other_bodies_keep_classic_box() -> void:
