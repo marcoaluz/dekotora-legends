@@ -23,12 +23,14 @@ static func cab_of(body: String, cab: String) -> String:
 	return String(TruckNode.FIXED_CAB.get(body, CabCatalog.normalize(cab)))
 
 
-static func fits(d: PartDef, body: String, cab: String) -> bool:
-	return reason_key(d, body, cab) == ""
+static func fits(d: PartDef, body: String, cab: String, installed: Dictionary = {}) -> bool:
+	return reason_key(d, body, cab, installed) == ""
 
 
 ## Chave de i18n do motivo de nao caber ("" = cabe). Para "reason.factory_only" o argumento e o modelo (factory_of).
-static func reason_key(d: PartDef, body: String, cab: String) -> String:
+## `installed` (encaixe -> id; opcional): T-272 etapa 4a (P14 do Marco), os farois auxiliares so cabem se o para-choque
+## instalado (ou o de fabrica, sem para-choque) tem lugar para eles.
+static func reason_key(d: PartDef, body: String, cab: String, installed: Dictionary = {}) -> String:
 	if d == null:
 		return "reason.unavailable"
 	if d.factory_of != "" and d.factory_of != body:
@@ -36,13 +38,18 @@ static func reason_key(d: PartDef, body: String, cab: String) -> String:
 	if not d.fit_bodies.is_empty() and not body in d.fit_bodies:
 		return "reason.unfit"
 	if not d.fit_cabs.is_empty() and not cab_of(body, cab) in d.fit_cabs:
-		return "reason.unfit"
+		return "reason.unfit_cab"                      # T-272 etapa 4a (P15): grade de outra familia de cabine
 	var e: Dictionary = AccessoryCatalog.get_instance().entry(d.accessory_id)
 	if not e.has("socket"):
 		return ""
 	var sock: String = String(e["socket"])
-	if (DeckStack.truck_data(body, cab).get("sockets", {}) as Dictionary).has(sock):
+	var data: Dictionary = DeckStack.truck_data(body, cab)
+	if (data.get("sockets", {}) as Dictionary).has(sock):
+		if String(e.get("fit", "")) == "aux" and not aux_room(data, String(installed.get("front_bumper", "")), cab_of(body, cab)):
+			return "reason.unfit_bumper"
 		return ""
+	if sock == "front_trim":
+		return "reason.unfit_trim"
 	for p in BOX_ONLY_PREFIX:
 		if sock.begins_with(p):
 			return "reason.unfit_box"
@@ -83,3 +90,36 @@ static func drop_conflicts(installed: Dictionary, kept: String = "") -> bool:
 					installed.erase(s)
 					changed = true
 	return changed
+
+
+# ----------------------------------------------------------------------------- farois auxiliares (T-272 etapa 4a, P14)
+
+static var _stock_room: Dictionary = {}           # modelo -> bool (para-choque de fabrica tem lugar?)
+
+
+## O para-choque `bumper_id` (PartDef id; "" = o de fabrica) tem lugar para farois auxiliares neste caminhao? Peca:
+## campo `aux_room` do catalogo = cabines com lugar (tools_dev/front_t272.gd + tools/apply_aux_room_t272.py); de fabrica: a mesma
+## conta do jogo sobre a frente medida (FrontShape.aux_spot com o menor farol).
+static func aux_room(data: Dictionary, bumper_id: String, cab: String = "") -> bool:
+	if bumper_id != "":
+		var bd: PartDef = TruckConfig.part_def(bumper_id)
+		if bd != null:                               # (lista das cabines onde ha lugar)
+			var room: Variant = AccessoryCatalog.get_instance().entry(bd.accessory_id).get("aux_room", [])
+			return cab in (room as Array) if room is Array else bool(room)
+	var key: String = String(data.get("model", ""))
+	if not _stock_room.has(key):
+		_stock_room[key] = not FrontShape.aux_spot(BumperFace.stock(data), FrontShape.AUX_R_MIN, FrontShape.aux_cap(data)).is_empty()
+	return bool(_stock_room[key])
+
+
+## Tira de `installed` o que deixou de caber por causa de outra peca (farois auxiliares sem lugar no para-choque novo).
+## Devolve os encaixes tirados (a peca continua comprada).
+static func drop_dependents(installed: Dictionary, body: String, cab: String) -> Array[String]:
+	var out: Array[String] = []
+	var aux: String = String(installed.get("aux_lights", ""))
+	if aux != "":
+		var d: PartDef = TruckConfig.part_def(aux)
+		if d != null and reason_key(d, body, cab, installed) == "reason.unfit_bumper":
+			installed.erase("aux_lights")
+			out.append("aux_lights")
+	return out

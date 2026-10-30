@@ -76,7 +76,7 @@ static func horn_sides(style: Dictionary) -> Array:
 
 ## T-256: opcoes do jogador que mudam o encaixe depois de montada (arte na lata da grade). Chamar depois do DecoStyle.
 static func apply_style(node: Node3D, entry: Dictionary, style: Dictionary) -> void:
-	if String(entry.get("fit", "")) != "grille" or int(style.get("art", -1)) < 0:
+	if String(entry.get("fit", "")) != "grille" or int(style.get("art", -1)) < 0 or String(entry.get("family", "")) != "":
 		return
 	var mount: Node3D = node.get_parent() as Node3D
 	if mount == null or not mount.has_meta("sockets"):

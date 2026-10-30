@@ -577,7 +577,7 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 	var tops: Array[PartDef] = []
 	var lower: Node3D = null
 	var lower_entry: Dictionary = {}
-	for d in defs:
+	for d in FrontFit.ordered(defs, catalog):          # T-272 e4a: extensao e farois auxiliares depois do para-choque
 		var entry: Dictionary = catalog.entry(d.accessory_id)
 		if entry.is_empty() or (d.factory_of != "" and d.factory_of != body_kind):   # T-272: peca de fabrica so no modelo dela
 			continue
@@ -596,6 +596,7 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 				made.append(catalog.attach(model, d.accessory_id, side))
 		for n in made:
 			if n != null:
+				MirrorLed.apply(n, entry, styles.get(String(d.id), {}))   # T-272 e4a: LED do retrovisor (opcao comprada)
 				_finish_part(n, d, entry, styles)
 				list.append(n)
 				if String(entry.get("socket", "")) == DeckStack.LOWER_SLOT:

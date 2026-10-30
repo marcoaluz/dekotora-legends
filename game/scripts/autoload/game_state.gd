@@ -444,6 +444,7 @@ func install(id: String) -> bool:
 		return false
 	PartRules.drop_conflicts(profile["installed"] as Dictionary, String(d.slot))
 	(profile["installed"] as Dictionary)[String(d.slot)] = id
+	_drop_dependents()                                # T-272 e4a (P14): para-choque sem lugar tira os farois auxiliares
 	if top_id() == id:                               # a peca de cima desceu para o 1o nivel
 		(profile["installed"] as Dictionary).erase(DeckStack.SLOT)
 	save_profile()
@@ -454,6 +455,7 @@ func install(id: String) -> bool:
 
 func uninstall(slot: String) -> void:
 	(profile["installed"] as Dictionary).erase(slot)
+	_drop_dependents()                                # T-272 e4a: o para-choque de fabrica pode nao ter lugar
 	if slot == DeckStack.LOWER_SLOT:                 # sem o deque de baixo, o de cima sai junto (continua comprado)
 		(profile["installed"] as Dictionary).erase(DeckStack.SLOT)
 	save_profile()
@@ -607,6 +609,32 @@ func set_part_art(id: String, cell: int) -> bool:
 	return true
 
 
+## T-272 etapa 4a (P13 a): LED na haste do retrovisor, opcao da propria peca. A primeira vez que liga paga o preco do
+## catalogo (`led_option.price`, proposta); depois liga/desliga de graca. Estilo "ledopt": 1 ligado, 0 desligado.
+func ledopt_price(id: String) -> int:
+	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
+	if not MirrorLed.has_option(e) or part_style(id).has("ledopt"):
+		return 0
+	return MirrorLed.price(e)
+
+
+func set_part_ledopt(id: String, on: bool) -> bool:
+	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
+	if not owns(id) or not MirrorLed.has_option(e):
+		return false
+	var cost: int = ledopt_price(id) if on else 0
+	if not on and not part_style(id).has("ledopt"):
+		return false                                 # (nunca comprado: ja esta sem LED)
+	if money() < cost:
+		return false
+	profile["money"] = money() - cost
+	_style_of(id)["ledopt"] = 1 if on else 0
+	save_profile()
+	_act("set_part_ledopt", "%s:%d" % [id, 1 if on else 0])
+	profile_changed.emit()
+	return true
+
+
 ## Luz atual de um papel ("led" | "neon") da peca (id de DecoLightDef): a escolhida ou a de fabrica da cor (T-214).
 func part_light(id: String, role: String) -> String:
 	var l: String = String(part_style(id).get(role, ""))
@@ -687,12 +715,19 @@ func top_id() -> String:
 ## em bau fechado; na graneleira/lona/tanque/cacamba ficam guardadas, sem aparecer nem contar). Regra em PartRules
 ## (T-272 etapa 3: tambem as listas de cabines/modelos da peca). Classicas sem lista: sempre.
 func part_fits_truck(d: PartDef) -> bool:
-	return PartRules.fits(d, String(profile.get("body", "base")), String(profile.get("cab", "")))
+	return PartRules.fits(d, String(profile.get("body", "base")), String(profile.get("cab", "")), profile["installed"] as Dictionary)
+
+
+## T-272 etapa 4a (P14): tira da montagem o que deixou de caber por causa de outra peca (farois auxiliares).
+func _drop_dependents() -> Array[String]:
+	return PartRules.drop_dependents(profile["installed"] as Dictionary, String(profile.get("body", "base")),
+			String(profile.get("cab", "")))
 
 
 ## Motivo, em pt-BR, de a peca nao caber no caminhao atual ("" = cabe).
 func fit_reason(d: PartDef) -> String:
-	var key: String = PartRules.reason_key(d, String(profile.get("body", "base")), String(profile.get("cab", "")))
+	var key: String = PartRules.reason_key(d, String(profile.get("body", "base")), String(profile.get("cab", "")),
+			profile["installed"] as Dictionary)
 	if key == "reason.factory_only":
 		return Tr.t(key, [Tr.t("body." + d.factory_of)])
 	return Tr.t(key) if key != "" else ""
@@ -845,6 +880,7 @@ func preview(changes: Dictionary) -> Dictionary:
 			(profile["installed"] as Dictionary)[String(d.slot)] = String(d.id)
 	if changes.has("uninstall"):
 		(profile["installed"] as Dictionary).erase(String(changes["uninstall"]))
+	_drop_dependents()
 	for k in ["engine", "turbo", "exhaust"]:
 		if changes.has(k):
 			profile[k] = changes[k]
@@ -1193,6 +1229,9 @@ func apply_action(action: String, arg: String) -> bool:
 		"set_part_art":                               # T-256: "id:celula" (-1 = sem arte)
 			var pa: PackedStringArray = arg.split(":")
 			return pa.size() == 2 and pa[1].is_valid_int() and set_part_art(pa[0], int(pa[1]))
+		"set_part_ledopt":                            # T-272 e4a: "id:1|0" (LED do retrovisor)
+			var lo: PackedStringArray = arg.split(":")
+			return lo.size() == 2 and lo[1] in ["0", "1"] and set_part_ledopt(lo[0], lo[1] == "1")
 		"set_part_sign":                              # T-211: "id:celula"
 			var ps: PackedStringArray = arg.split(":")
 			return ps.size() == 2 and ps[1].is_valid_int() and set_part_sign(ps[0], int(ps[1]))

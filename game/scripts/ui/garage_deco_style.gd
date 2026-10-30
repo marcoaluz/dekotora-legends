@@ -67,7 +67,7 @@ static func build(v: VBoxContainer, gs: Node, d: PartDef, flash: Callable) -> vo
 		grid.add_child(b)
 	var used: Array = entry.get("materials_used", [])
 	for role in DecoLightDef.ROLES:                   # T-214: cor das luzes separada da estrutura
-		if "deco_" + role in used:
+		if "deco_" + role in used or (role == "led" and MirrorLed.is_on(gs.part_style(id)) and MirrorLed.has_option(entry)):
 			_light_grid(v, gs, id, role, flash)
 	_lot5_options(v, gs, id, entry)
 	if not bool(entry.get("has_sign", false)):
@@ -144,6 +144,11 @@ static func _lot5_options(v: VBoxContainer, gs: Node, id: String, entry: Diction
 		v.add_child(GarageShop.wl(Tr.t("garage.horn_side"), 14, UiTheme.GOLD))
 		for sd in Lot5Fit.HORN_SIDES:
 			opts.append([sd, Tr.t("garage.horn_side." + sd)])
+	elif fit == "stay" and MirrorLed.has_option(entry):  # T-272 e4a (P13 a): LED na propria haste do retrovisor
+		_led_option(v, gs, id)
+		return
+	elif fit == "grille" and String(entry.get("family", "")) != "":
+		return                                         # (grade larga/radiador: o adesivo da lataria nao combina)
 	elif fit == "grille":
 		cur = str(int(gs.part_style(id).get("art", -1)))
 		v.add_child(GarageShop.wl(Tr.t("garage.cab_art"), 14, UiTheme.GOLD))
@@ -165,3 +170,31 @@ static func _lot5_options(v: VBoxContainer, gs: Node, id: String, entry: Diction
 			if ok:
 				AudioBus.play_ui("ui_select"))
 		row.add_child(b)
+
+
+## T-272 etapa 4a: "Sem LED" / "Com LED (preco)" na haste do retrovisor comprada. Pagar so na primeira vez.
+static func _led_option(v: VBoxContainer, gs: Node, id: String) -> void:
+	v.add_child(GarageShop.wl(Tr.t("garage.mirror_led"), 14, UiTheme.GOLD))
+	var on: bool = MirrorLed.is_on(gs.part_style(id))
+	var price: int = gs.ledopt_price(id)
+	var row := HBoxContainer.new()
+	row.name = "MirrorLed_" + id
+	row.add_theme_constant_override("separation", 4)
+	v.add_child(row)
+	var off_b: Button = GarageShop.small_button(Tr.t("garage.mirror_led.off") + ("" if on else " ✔"), 90)
+	off_b.name = "LedOff"
+	off_b.disabled = not on
+	off_b.pressed.connect(func() -> void:
+		if gs.set_part_ledopt(id, false):
+			AudioBus.play_ui("ui_select"))
+	row.add_child(off_b)
+	var txt: String = Tr.t("garage.mirror_led.on") + " ✔" if on else (Tr.t("garage.mirror_led.buy", [Tr.yen(price)]) if price > 0 else Tr.t("garage.mirror_led.on"))
+	var on_b: Button = GarageShop.small_button(txt, 120)
+	on_b.name = "LedOn"
+	on_b.disabled = on or gs.money() < price
+	on_b.pressed.connect(func() -> void:
+		if gs.set_part_ledopt(id, true):
+			AudioBus.play_ui("ui_buy" if price > 0 else "ui_select")
+		else:
+			AudioBus.play_ui("ui_error"))
+	row.add_child(on_b)

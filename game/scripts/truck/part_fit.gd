@@ -170,6 +170,14 @@ static func check_part(model: Node3D, data: Dictionary, catalog: AccessoryCatalo
 			pn.get_parent().remove_child(pn)
 			pn.free()
 		return po
+	if FrontFit.handles(e):                          # T-272 e4a: extensao, farois auxiliares e frisos (pela medida)
+		var fn: Node3D = catalog.attach(model, id)
+		if fn == null:
+			return ["nao montou (sem SOCKET_%s)" % String(e.get("socket", "?"))]
+		var fp: Array[String] = FrontFit.problems(model, data, e, fn)
+		fn.get_parent().remove_child(fn)
+		fn.free()
+		return fp
 	if Lot5Fit.is_wheel(e):                          # T-234: calota em cada roda de fora
 		return Lot5Fit.wheel_problems(model, data, catalog, id)
 	if Lot5Fit.handles(e):                           # T-234: grade, escapamento (2 lados) e buzina

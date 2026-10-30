@@ -134,7 +134,8 @@ static func _compare(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 
 static func _notes(box: VBoxContainer, gs: Node, d: PartDef, slot: String) -> void:
 	if not gs.part_fits_truck(d) and gs.owns(String(d.id)):   # T-231/T-232/T-234: so em bau fechado / sem lugar da buzina
-		var key: String = PartRules.reason_key(d, String(gs.profile.get("body", "base")), String(gs.profile.get("cab", "")))
+		var key: String = PartRules.reason_key(d, String(gs.profile.get("body", "base")), String(gs.profile.get("cab", "")),
+				gs.profile["installed"] as Dictionary)
 		reason(box, Tr.t("garage.no_horn_spot" if slot == "horn" else "garage.box_only" if key == "reason.unfit_box" else "garage.unfit_kept"))
 	if not PartRules.conflicts_of(slot).is_empty():        # T-272 etapa 3 (P9): grade x frisos frontais
 		box.add_child(GarageStyle.text(Tr.t("garage.exclusive_" + slot), 11, GarageStyle.DIM))
@@ -167,6 +168,13 @@ static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) ->
 				var sw: Label = GarageStyle.text(Tr.t("garage.exclusive_swap", [Tr.t("part." + gs.installed_id(String(s)))]), 11, GarageStyle.CYAN)
 				sw.name = "ExclusiveSwap"
 				box.add_child(sw)
+		if String(d.slot) == "front_bumper" and gs.installed_id("aux_lights") != "":   # T-272 e4a (P14)
+			var inst: Dictionary = (gs.profile["installed"] as Dictionary).duplicate()
+			inst["front_bumper"] = id
+			if not PartRules.drop_dependents(inst, String(gs.profile.get("body", "base")), String(gs.profile.get("cab", ""))).is_empty():
+				var ad: Label = GarageStyle.text(Tr.t("garage.aux_drop"), 11, GarageStyle.CYAN)
+				ad.name = "AuxDrop"
+				box.add_child(ad)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	box.add_child(row)

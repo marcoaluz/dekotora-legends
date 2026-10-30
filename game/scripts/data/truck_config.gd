@@ -79,6 +79,8 @@ const BOT_MIRROR: Array[String] = ["mirror_stay_l", "mirror_stay_frame", "mirror
 ## T-234: calota nova em 1 de 3 e grade nova em 1 de 4 (o resto do lote 5 fica so para o jogador).
 const BOT_HUB: Array[String] = ["hub_led_ring", "hub_star_gold", "hub_neon_spinner"]
 const BOT_GRILLE: Array[String] = ["grille_bars_led", "grille_honey_sun", "grille_slats_neon"]
+## T-272 e4a: grades das cabines planas HAYATE e da americana (as de cima sao das cabines japonesas)
+const BOT_GRILLE_FAMILY: Array[String] = ["grille_panel_louver", "grille_panel_neon", "grille_rad_chrome"]
 ## T-272 etapa 3 (P7 do Marco): o caminhao de fabrica ficou limpo (sem luzinhas, andons, neon), entao os bots ganham mais
 ## pecas da loja com luz: viseira sempre, deque em 2 de 3 e o contorno de LED do bau (teto + 2 lados) em 1 de 2. Pecas
 ## leves (35 a 55 kg cada; contornos 12 kg): so as que ja existem na loja, sem mudar preco nem formula.
@@ -94,7 +96,13 @@ static func bot_part_ids(seed_: int, body: String = "", cab: String = "") -> Arr
 	var all: Array[String] = _bot_pick(seed_)
 	if body == "":
 		return all
-	return PartRules.fitting_ids(all, body, cab)
+	var out: Array[String] = PartRules.fitting_ids(all, body, cab)
+	for id in all:                                   # T-272 e4a (P15): grade da familia da cabine do bot
+		if id in BOT_GRILLE and not id in out:
+			var alt: Array[String] = PartRules.fitting_ids(BOT_GRILLE_FAMILY, body, cab)
+			if not alt.is_empty():
+				out.append(alt[(seed_ / 20) % alt.size()])
+	return out
 
 
 static func _bot_pick(seed_: int) -> Array[String]:

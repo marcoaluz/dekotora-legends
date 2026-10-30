@@ -52,7 +52,8 @@ func loadout(gs: Node) -> Array[PartDef]:
 		if x.slot != d.slot and not String(x.slot) in gone:
 			out.append(x)
 	out.append(d)
-	return out
+	return out                                         # (farois auxiliares sem lugar no para-choque da previa: o
+	                                                   #  caminhao nao os monta, FrontFit; a ficha avisa, AuxDrop)
 
 
 ## Cor que o caminhao mostra na CARGA (a da previa ou a do perfil).
