@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "21"
+ja = "おい、もう終わりか？"
+romaji = "Oi, mō owari ka?"
+ja_f = "あら、もうおしまい？"
+romaji_f = "Ara, mō oshimai?"
+pt = "Já acabou?"
+tone = "D/F"
+triggers = PackedStringArray("front_braking", "rival_crash", "target_slow", "provoked")
+intensity = 2
+strong = true
+duration = 1.4
+when_pt = "o outro perde velocidade"

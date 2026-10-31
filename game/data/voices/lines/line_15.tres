@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "15"
+ja = "上等だ、かかってこい！"
+romaji = "Jōtō da, kakatte koi!"
+ja_f = "上等よ、かかってきな！"
+romaji_f = "Jōtō yo, kakatte kina!"
+pt = "Beleza, vem!"
+tone = "C"
+triggers = PackedStringArray("crash_given", "pressing", "duel_start", "provoked")
+intensity = 2
+strong = false
+duration = 1.5
+when_pt = "aceita o desafio"

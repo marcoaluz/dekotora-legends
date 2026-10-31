@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "24"
+ja = "覚えてろよ！"
+romaji = "Oboetero yo!"
+ja_f = "覚えてなさいよ！"
+romaji_f = "Oboetenasai yo!"
+pt = "Vou me lembrar disso!"
+tone = "G"
+triggers = PackedStringArray("lose")
+intensity = 3
+strong = true
+duration = 1.0
+when_pt = "perdeu a corrida"

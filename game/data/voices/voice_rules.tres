@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="VoiceRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_rules.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+chances = {
+"behind_close": 0.3,
+"blocked_traffic": 0.3,
+"cut_suffered": 0.8,
+"front_braking": 0.5,
+"crash_suffered": 0.85,
+"crash_side": 0.8,
+"crash_given": 0.6,
+"traffic_hit": 0.5,
+"heavy_damage": 0.9,
+"rival_crash": 0.5,
+"overtake": 0.7,
+"overtaken": 0.8,
+"lead_pressured": 0.35,
+"lead_comfortable": 0.3,
+"pressing": 0.35,
+"target_slow": 0.35,
+"given_way": 0.7,
+"boost": 0.6,
+"duel_start": 1.0,
+"win": 1.0,
+"lose": 1.0,
+"provoked": 1.0
+}

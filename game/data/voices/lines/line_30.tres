@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "30"
+ja = "ありがとよ、助かったぜ。"
+romaji = "Arigatō yo, tasukatta ze."
+ja_f = "ありがとね、助かったわ。"
+romaji_f = "Arigato ne, tasukatta wa."
+pt = "Valeu, ajudou."
+tone = "C"
+triggers = PackedStringArray("given_way")
+intensity = 2
+strong = false
+duration = 1.7
+when_pt = "o outro abre passagem"

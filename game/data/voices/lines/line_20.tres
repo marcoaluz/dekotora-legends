@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "20"
+ja = "勝負だ！"
+romaji = "Shōbu da!"
+ja_f = "勝負よ！"
+romaji_f = "Shōbu yo!"
+pt = "Vamos nessa!"
+tone = "G/C"
+triggers = PackedStringArray("duel_start")
+intensity = 3
+strong = false
+duration = 0.9
+when_pt = "início do duelo"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "08"
+ja = "危ねえだろ、バカ野郎！"
+romaji = "Abunee daro, bakayarō!"
+ja_f = "危ないじゃない、バカ！"
+romaji_f = "Abunai ja nai, baka!"
+pt = "Perigoso, seu idiota!"
+tone = "G"
+triggers = PackedStringArray("cut_suffered", "crash_side")
+intensity = 3
+strong = true
+duration = 1.6
+when_pt = "troca de faixa fechando o rival"

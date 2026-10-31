@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "06"
+ja = "邪魔なんだよ！"
+romaji = "Jama nan da yo!"
+ja_f = "邪魔なのよ！"
+romaji_f = "Jama na no yo!"
+pt = "Você está me atrapalhando!"
+tone = "G"
+triggers = PackedStringArray("blocked_traffic", "cut_suffered", "front_braking")
+intensity = 3
+strong = true
+duration = 1.2
+when_pt = "rival na frente freando"

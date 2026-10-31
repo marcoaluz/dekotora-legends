@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "04"
+ja = "すみません、通ります。"
+romaji = "Sumimasen, tōrimasu."
+ja_f = ""
+romaji_f = ""
+pt = "Com licença, vou passar."
+tone = "E"
+triggers = PackedStringArray("behind_close")
+intensity = 1
+strong = false
+duration = 1.5
+when_pt = "antes de ultrapassar"

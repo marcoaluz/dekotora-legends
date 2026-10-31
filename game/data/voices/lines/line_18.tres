@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "18"
+ja = "遅すぎて話にならねえな。"
+romaji = "Ososugite hanashi ni naranee na."
+ja_f = "遅すぎて話にならないわね。"
+romaji_f = "Ososugite hanashi ni naranai wa ne."
+pt = "Tão lento que nem dá conversa."
+tone = "F"
+triggers = PackedStringArray("lead_comfortable", "win")
+intensity = 2
+strong = true
+duration = 2.0
+when_pt = "lidera folgado"

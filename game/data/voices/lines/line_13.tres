@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "13"
+ja = "どこ見て運転してんだ！"
+romaji = "Doko mite unten shitenda!"
+ja_f = "どこ見て運転してんのよ！"
+romaji_f = "Doko mite unten shiten no yo!"
+pt = "Onde cê tá olhando?!"
+tone = "G"
+triggers = PackedStringArray("crash_side", "traffic_hit")
+intensity = 3
+strong = true
+duration = 1.8
+when_pt = "bateu de lado"

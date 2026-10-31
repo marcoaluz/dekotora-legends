@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "10"
+ja = "失せろ！"
+romaji = "Usero!"
+ja_f = "失せな！"
+romaji_f = "Usena!"
+pt = "Some daqui!"
+tone = "G/F"
+triggers = PackedStringArray("behind_close", "lead_pressured", "pressing", "boost", "provoked")
+intensity = 3
+strong = true
+duration = 0.7
+when_pt = "pressão forte atrás"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "22"
+ja = "待て、この野郎！"
+romaji = "Mate, kono yarō!"
+ja_f = "待ちな、この野郎！"
+romaji_f = "Machina, kono yarō!"
+pt = "Espera, seu...!"
+tone = "G"
+triggers = PackedStringArray("behind_close", "overtaken")
+intensity = 3
+strong = true
+duration = 1.2
+when_pt = "perseguindo"

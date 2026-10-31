@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "28"
+ja = "道を空けろ、デコトラ魂を見せてやる！"
+romaji = "Michi o akero, dekotora damashii o misete yaru!"
+ja_f = "道を空けな、デコトラ魂を見せてあげる！"
+romaji_f = "Michi o akena, dekotora damashii o misete ageru!"
+pt = "Abre caminho, vou mostrar a alma do Dekotora!"
+tone = "G/C"
+triggers = PackedStringArray("boost", "duel_start", "win")
+intensity = 3
+strong = false
+duration = 2.5
+when_pt = "boost/nitro, intro"

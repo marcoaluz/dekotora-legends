@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "02"
+ja = "邪魔だ、どけよ！"
+romaji = "Jama da, doke yo!"
+ja_f = "邪魔よ、どきな！"
+romaji_f = "Jama yo, dokina!"
+pt = "Tá atrapalhando, sai!"
+tone = "G"
+triggers = PackedStringArray("behind_close", "blocked_traffic")
+intensity = 3
+strong = true
+duration = 1.3
+when_pt = "bloqueado por carro/caminhão"

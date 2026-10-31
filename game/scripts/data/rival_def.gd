@@ -16,3 +16,5 @@ extends Resource
 @export var refuse_key: String = ""            # fala curta de recusa (i18n)
 ## Caminhao do rival (T-218): id de BodyDef (ex.: "pinkbox"); "" = sorteado a cada corrida (RaceScene3D.RIVAL_POOL).
 @export var body: String = ""
+## T-276: fixed voice of this rival (VoiceDef id in data/voices/voices/; "" = VoiceBank.bot_voice by seed).
+@export var voice: String = ""

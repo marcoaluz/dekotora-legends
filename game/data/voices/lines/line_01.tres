@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "01"
+ja = "どけっ！"
+romaji = "Doke!"
+ja_f = "どきな！"
+romaji_f = "Dokina!"
+pt = "Sai da frente!"
+tone = "G"
+triggers = PackedStringArray("behind_close", "boost")
+intensity = 3
+strong = true
+duration = 0.7
+when_pt = "está logo atrás de alguém e quer passar"

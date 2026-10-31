@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "23"
+ja = "しまった、やっちまった…"
+romaji = "Shimatta, yacchimatta…"
+ja_f = "しまった、やっちゃった…"
+romaji_f = "Shimatta, yacchatta…"
+pt = "Droga, me ferrei…"
+tone = "R"
+triggers = PackedStringArray("traffic_hit", "heavy_damage")
+intensity = 1
+strong = false
+duration = 1.7
+when_pt = "levou dano grave"

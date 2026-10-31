@@ -1,0 +1,196 @@
+class_name VoiceBank
+extends RefCounted
+## T-276: the voice bank (pure data access: no audio, no nodes; the server uses it too). Lines in
+## data/voices/lines/, voices in data/voices/voices/. Picks lines for a voice and a trigger, the player's wheel,
+## the "Falas fortes" substitution and the audio path. Every pick takes the caller's RNG (deterministic).
+
+const LINES_DIR := "res://data/voices/lines/"
+const VOICES_DIR := "res://data/voices/voices/"
+const AUDIO_DIR := "res://assets/audio/voices/"
+const AUDIO_EXTS: Array[String] = [".ogg", ".mp3", ".wav"]
+const PLAYER_DEFAULT := "yankii_m35"
+## Player's wheel (hold the voice button): slot -> wanted lines, first one in the voice's profile wins.
+## Missing in the profile = the fallbacks after "|" (so every voice can fill every slot).
+const WHEEL: Array[String] = ["provoke", "polite", "thanks", "insult"]
+const WHEEL_LINES: Dictionary = {
+	"provoke": ["01", "15", "29"], "polite": ["04", "27"], "thanks": ["30"], "insult": ["09"],
+}
+const WHEEL_FALLBACK: Dictionary = {
+	"provoke": ["10", "12", "21"], "polite": ["05", "17"], "thanks": ["17", "26"], "insult": ["10", "07", "03"],
+}
+
+static var _lines: Dictionary = {}       # id -> VoiceLineDef
+static var _voices: Dictionary = {}      # id -> VoiceDef
+static var _ids: Array[String] = []      # voice ids, sorted
+
+
+static func _load() -> void:
+	if not _lines.is_empty():
+		return
+	for f in DirAccess.get_files_at(LINES_DIR):
+		var path: String = LINES_DIR + f.trim_suffix(".remap")
+		if path.ends_with(".tres"):
+			var l: VoiceLineDef = load(path) as VoiceLineDef
+			if l != null:
+				_lines[l.id] = l
+	for f in DirAccess.get_files_at(VOICES_DIR):
+		var path2: String = VOICES_DIR + f.trim_suffix(".remap")
+		if path2.ends_with(".tres"):
+			var v: VoiceDef = load(path2) as VoiceDef
+			if v != null:
+				_voices[v.id] = v
+				_ids.append(v.id)
+	_ids.sort()
+
+
+static func line(id: String) -> VoiceLineDef:
+	_load()
+	return _lines.get(id)
+
+
+static func voice(id: String) -> VoiceDef:
+	_load()
+	return _voices.get(id)
+
+
+static func voice_ids() -> Array[String]:
+	_load()
+	return _ids.duplicate()
+
+
+static func line_ids() -> Array[String]:
+	_load()
+	var out: Array[String] = []
+	for k in _lines:
+		out.append(String(k))
+	out.sort()
+	return out
+
+
+static func is_valid(voice_id: String) -> bool:
+	return voice(voice_id) != null
+
+
+## Text of `line_id` said by `voice_id`: {ja, romaji, pt, duration} (override > gender register > base).
+static func text(voice_id: String, line_id: String) -> Dictionary:
+	var l: VoiceLineDef = line(line_id)
+	if l == null:
+		return {"ja": "", "romaji": "", "pt": "", "duration": 1.0}
+	var v: VoiceDef = voice(voice_id)
+	var out: Dictionary = {"ja": l.ja, "romaji": l.romaji, "pt": l.pt, "duration": l.duration}
+	if v != null and v.gender == "f" and l.ja_f != "":
+		out["ja"] = l.ja_f
+		out["romaji"] = l.romaji_f
+	if v != null and v.overrides.has(line_id):
+		var p: PackedStringArray = String(v.overrides[line_id]).split("|")
+		out["ja"] = p[0]
+		if p.size() > 1:
+			out["romaji"] = p[1]
+		if p.size() > 2 and p[2] != "":
+			out["pt"] = p[2]
+		if p.size() > 3 and p[3].is_valid_float():
+			out["duration"] = float(p[3])
+	return out
+
+
+static func duration(voice_id: String, line_id: String) -> float:
+	return float(text(voice_id, line_id)["duration"])
+
+
+## Lines of `voice_id` that answer `trigger` (only the mild ones without "Falas fortes").
+static func candidates(voice_id: String, trigger: String, allow_strong: bool) -> Array[String]:
+	var out: Array[String] = []
+	var v: VoiceDef = voice(voice_id)
+	if v == null:
+		return out
+	for id in v.lines:
+		var l: VoiceLineDef = line(id)
+		if l != null and trigger in l.triggers and (allow_strong or not l.strong):
+			out.append(id)
+	return out
+
+
+## One line for the trigger (weighted: angry mood prefers the intense ones); `avoid` = lines just said
+## (dropped when something else is left). "" = this voice has nothing to say.
+static func pick(voice_id: String, trigger: String, allow_strong: bool, rng: RandomNumberGenerator,
+		avoid: Array[String] = [], angry: bool = false) -> String:
+	var c: Array[String] = candidates(voice_id, trigger, allow_strong)
+	var kept: Array[String] = c.filter(func(id: String) -> bool: return not id in avoid)
+	if not kept.is_empty():
+		c = kept
+	if c.is_empty():
+		return ""
+	var weights: Array[float] = []
+	var total: float = 0.0
+	for id in c:
+		var w: float = float(line(id).intensity) ** 2 if angry else 1.0
+		weights.append(w)
+		total += w
+	var r: float = rng.randf() * total
+	for i in c.size():
+		r -= weights[i]
+		if r <= 0.0:
+			return c[i]
+	return c[c.size() - 1]
+
+
+## Line for a slot of the player's wheel ("tap" = the voice's default taunt). Picks among the wanted lines
+## the profile has (rotating with the RNG, avoiding `last`).
+static func wheel_line(voice_id: String, slot: String, allow_strong: bool, rng: RandomNumberGenerator, last: String = "") -> String:
+	var v: VoiceDef = voice(voice_id)
+	if v == null:
+		return ""
+	var wanted: Array = [v.default_taunt] if slot == "tap" else WHEEL_LINES.get(slot, [])
+	var pool: Array[String] = _usable(v, wanted, allow_strong)
+	if pool.is_empty():
+		pool = _usable(v, WHEEL_LINES["provoke"] if slot == "tap" else WHEEL_FALLBACK.get(slot, []), allow_strong)
+	if pool.is_empty() and not allow_strong:
+		pool = _usable(v, ["15", "17", "20", "04", "30"], false)      # mild taunt for every voice
+	if pool.size() > 1 and last in pool:
+		pool.erase(last)
+	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else ""
+
+
+static func _usable(v: VoiceDef, ids: Array, allow_strong: bool) -> Array[String]:
+	var out: Array[String] = []
+	for id in ids:
+		var l: VoiceLineDef = line(String(id))
+		if String(id) in v.lines and l != null and (allow_strong or not l.strong):
+			out.append(String(id))
+	return out
+
+
+## Client side of "Falas fortes" off (online the server picks from every line): a strong line becomes a mild one
+## of the same voice for the same trigger, or "" (skip it).
+static func substitute(voice_id: String, line_id: String, trigger: String, allow_strong: bool) -> String:
+	var l: VoiceLineDef = line(line_id)
+	if l == null or allow_strong or not l.strong:
+		return line_id
+	var c: Array[String] = candidates(voice_id, trigger, false)
+	if c.is_empty() and trigger.begins_with("player_"):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(voice_id + line_id)
+		return wheel_line(voice_id, trigger.substr(7), false, rng)
+	return c[absi(hash(line_id)) % c.size()] if not c.is_empty() else ""
+
+
+## Audio file of a line ("" = not generated yet: the game shows the subtitle and plays nothing).
+static func audio_path(voice_id: String, line_id: String) -> String:
+	for ext in AUDIO_EXTS:
+		var p: String = "%s%s/%s_%s%s" % [AUDIO_DIR, voice_id, voice_id, line_id, ext]
+		if ResourceLoader.exists(p):
+			return p
+	return ""
+
+
+## File name the docs ask for (ElevenLabs export, converted to .ogg).
+static func file_name(voice_id: String, line_id: String) -> String:
+	return "%s/%s_%s.ogg" % [voice_id, voice_id, line_id]
+
+
+## Voice of a bot (quick race and online): deterministic from the race seed and the grid slot.
+static func bot_voice(seed_: int, idx: int) -> String:
+	var ids: Array[String] = voice_ids()
+	if ids.is_empty():
+		return PLAYER_DEFAULT
+	return ids[absi(seed_ * 31 + idx * 7) % ids.size()]

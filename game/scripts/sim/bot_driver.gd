@@ -66,6 +66,7 @@ var _pressing_t: float = 0.0
 var _react_t: float = 0.0
 var _seen_signal: int = 0
 var _was_off: bool = false
+var provoked_t: float = 0.0            # T-276: s left of bad mood (the player's voice line): opens the duel for sure
 
 
 ## `no_duel_`: o bot dirige um HUMANO (piloto automatico, cliente de teste) e nao deve duelar com outros humanos.
@@ -243,8 +244,15 @@ func _lane_tap(sim: RaceSim, me: TruckSim, index: int, dt: float) -> int:
 	return out
 
 
+## T-276: the player's voice line made this rival angry for `seconds` (VoiceDirector).
+func provoke(seconds: float) -> void:
+	provoked_t = maxf(provoked_t, seconds)
+
+
 func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	var me: TruckSim = sim.trucks[index]
+	if provoked_t > 0.0:
+		provoked_t = maxf(provoked_t - dt, 0.0)
 	var track: Track = sim.track
 	var speed: float = me.speed
 	var look: float = 30.0 + speed * 1.6
@@ -363,7 +371,8 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 	_duel_check -= dt
 	if _duel_t <= 0.0 and _duel_check <= 0.0 and absf(dz) < DUEL_RANGE_M:
 		_duel_check = 1.0
-		if _rng.randf() < DUEL_CHANCE[difficulty]:
+		var roll: float = _rng.randf()                    # always rolled: the random sequence never depends on the mood
+		if roll < DUEL_CHANCE[difficulty] or provoked_t > 0.0:
 			_duel_t = _rng.randf_range(DUEL_TIME.x, DUEL_TIME.y)
 			_press_t = _rng.randf_range(PRESS_EVERY.x, PRESS_EVERY.y)
 			duel_count += 1

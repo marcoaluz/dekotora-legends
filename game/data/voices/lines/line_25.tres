@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "25"
+ja = "くそっ、やられた！"
+romaji = "Kuso, yarareta!"
+ja_f = "くっ、やられた！"
+romaji_f = "Ku', yarareta!"
+pt = "Droga, me pegou!"
+tone = "R/G"
+triggers = PackedStringArray("overtaken", "lose")
+intensity = 2
+strong = false
+duration = 1.2
+when_pt = "foi ultrapassado"

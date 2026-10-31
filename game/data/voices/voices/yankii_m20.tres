@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "yankii_m20"
+gender = "m"
+age = 20
+age_band = "young"
+archetype = "yankii"
+wave = 2
+lines = PackedStringArray("01", "02", "03", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "19", "20", "22", "23", "24", "25", "27", "28", "30")
+default_taunt = "15"
+chatty = 1.1
+timbre_pt = "Homem de 20 anos. Tenor RASGADO e meio anasalado, fica AGUDO quando grita, esquentado e impaciente."
+design_prompt = "A 20-year-old Japanese man, raspy nasal tenor that cracks high when he yells, hot-headed young delinquent street racer. Native Japanese."
+overrides = {}

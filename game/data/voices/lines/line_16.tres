@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "16"
+ja = "ははは、ざまあみろ！"
+romaji = "Hahaha, zamā miro!"
+ja_f = "あはは、ざまあみろ！"
+romaji_f = "Ahaha, zamā miro!"
+pt = "Haha, bem feito!"
+tone = "D"
+triggers = PackedStringArray("crash_given", "rival_crash", "win")
+intensity = 2
+strong = true
+duration = 1.8
+when_pt = "rival bate/derrapa"

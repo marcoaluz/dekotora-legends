@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "27"
+ja = "ちょっと通してくれ、急いでるんだ。"
+romaji = "Chotto tōshite kure, isoide'run da."
+ja_f = "ちょっと通して、急いでるの。"
+romaji_f = "Chotto tōshite, isoideru no."
+pt = "Deixa passar, tô com pressa."
+tone = "E"
+triggers = PackedStringArray("behind_close", "blocked_traffic")
+intensity = 1
+strong = false
+duration = 2.2
+when_pt = "trânsito lento"

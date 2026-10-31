@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "03"
+ja = "死にてえのか、てめえ！"
+romaji = "Shinitee no ka, temee!"
+ja_f = "死にたいのかい、あんた！"
+romaji_f = "Shinitai no kai, anta!"
+pt = "Tá querendo morrer, seu...!"
+tone = "G/F"
+triggers = PackedStringArray("cut_suffered", "crash_suffered")
+intensity = 3
+strong = true
+duration = 1.6
+when_pt = "levou fechada ou batida"

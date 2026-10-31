@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "14"
+ja = "ぶつけやがったな、やってやる！"
+romaji = "Butsukeyagatta na, yatte yaru!"
+ja_f = "ぶつけたわね、やってやろうじゃない！"
+romaji_f = "Butsuketa wa ne, yatte yarō ja nai!"
+pt = "Bateu em mim? É guerra!"
+tone = "G"
+triggers = PackedStringArray("crash_suffered", "crash_side", "provoked")
+intensity = 3
+strong = true
+duration = 2.1
+when_pt = "revida"

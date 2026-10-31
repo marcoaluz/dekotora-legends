@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "09"
+ja = "くたばれ！"
+romaji = "Kutabare!"
+ja_f = "くたばりな！"
+romaji_f = "Kutabarina!"
+pt = "Vai à m***!"
+tone = "G"
+triggers = PackedStringArray("crash_suffered", "overtaken")
+intensity = 3
+strong = true
+duration = 0.8
+when_pt = "raiva máxima (batida forte, perde posição)"

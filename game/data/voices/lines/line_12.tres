@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "12"
+ja = "遅えんだよ！"
+romaji = "Osoin da yo!"
+ja_f = "遅いのよ！"
+romaji_f = "Osoi no yo!"
+pt = "Você é lento!"
+tone = "D/G"
+triggers = PackedStringArray("crash_given", "overtake", "lead_comfortable", "target_slow")
+intensity = 2
+strong = true
+duration = 1.0
+when_pt = "ultrapassa devagar"

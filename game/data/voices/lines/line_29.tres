@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "29"
+ja = "ビビってんのか？"
+romaji = "Bibitten no ka?"
+ja_f = "ビビってんの？"
+romaji_f = "Bibitten no?"
+pt = "Tá com medo?"
+tone = "D"
+triggers = PackedStringArray("front_braking", "crash_given", "target_slow", "provoked")
+intensity = 2
+strong = true
+duration = 1.0
+when_pt = "o outro freia perto"

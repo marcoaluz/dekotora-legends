@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "19"
+ja = "俺の道だ、邪魔すんな！"
+romaji = "Ore no michi da, jama sun'na!"
+ja_f = "あたしの道だ、邪魔すんな！"
+romaji_f = "Atashi no michi da, jama sun'na!"
+pt = "A estrada é minha!"
+tone = "G"
+triggers = PackedStringArray("lead_pressured")
+intensity = 3
+strong = true
+duration = 1.9
+when_pt = "na liderança, pressionado"

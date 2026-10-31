@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "07"
+ja = "ふざけんな！"
+romaji = "Fuzaken'na!"
+ja_f = "ふざけんじゃないよ！"
+romaji_f = "Fuzaken ja nai yo!"
+pt = "Tá de brincadeira?!"
+tone = "G"
+triggers = PackedStringArray("crash_suffered", "crash_side", "traffic_hit", "heavy_damage", "provoked")
+intensity = 3
+strong = true
+duration = 1.0
+when_pt = "depois de uma batida"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceLineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_line_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "26"
+ja = "見事だ…今度は負けを認める。"
+romaji = "Migoto da… kondo wa make o mitomeru."
+ja_f = "見事ね…今度は負けを認めるわ。"
+romaji_f = "Migoto ne… kondo wa make o mitomeru wa."
+pt = "Admirável... dessa vez eu perdi."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.5
+when_pt = "derrota digna"
