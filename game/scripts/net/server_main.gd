@@ -144,6 +144,8 @@ func _sanitize_loadout(player_code: String, requested: Dictionary) -> Dictionary
 		desc["cab"] = CabCatalog.normalize(requested["cab"])
 	if requested.has("horn") and HornCatalog.is_valid(String(requested["horn"])):   # buzina e so som (T-173)
 		desc["horn"] = String(requested["horn"])
+	if requested.has("voice") and VoiceBank.is_valid(String(requested["voice"])):   # T-276: voz e so som
+		desc["voice"] = String(requested["voice"])
 	return desc
 
 
@@ -202,6 +204,13 @@ func on_commands(peer: int, tick: int, steer: float, throttle: float, brake: flo
 	var room: Room = _room_of(peer)
 	if room != null and room.state == Protocol.RoomState.RACING:
 		room.apply_command(peer, tick, steer, throttle, brake, passing, horn)
+
+
+## T-276: botao de voz do jogador. O servidor decide (recarga, prioridade, revide) e manda o evento "voice" a todos.
+func on_voice(peer: int, slot: String) -> void:
+	var room: Room = _room_of(peer)
+	if room != null:
+		room.request_voice(peer, slot.substr(0, 16))
 
 
 func on_action(peer: int, action: String, arg: String) -> void:

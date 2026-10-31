@@ -51,6 +51,7 @@ var load_wait: float = 0.0
 var _last_race_sig: String = ""                 # mesma rota e mesmas pessoas da corrida anterior = revanche (versao curta)
 var _acc: float = 0.0
 var _prev_damage: Dictionary = {}               # truck_idx -> assinatura do dano
+var voice: VoiceDirector                        # T-276: quem fala (o servidor decide; os clientes so tocam)
 
 
 func _init(code_: String = "") -> void:
@@ -161,6 +162,7 @@ func try_start(peer: int, seed_: int) -> String:
 	intro = DuelPlan.pick_online(order.size(), sim.trucks.size(), sig == _last_race_sig)
 	_last_race_sig = sig
 	countdown_total = DuelPlan.total_seconds(intro)
+	_setup_voice()
 	countdown = countdown_total
 	loading = true
 	load_wait = 0.0
@@ -216,6 +218,29 @@ func _build_race(seed_: int) -> void:
 		drivers[idx2] = BotDriver.new(clampi(b, 0, 2), seed_ + 10 + b, g2.y)
 		bot_names[idx2] = names[b % names.size()]
 		slot += 1
+
+
+## T-276: voz de cada caminhao (humano = descritor `voice`; bot = sorteio pela semente, igual ao cliente) e o diretor.
+func _setup_voice() -> void:
+	var voices: Array[String] = []
+	for i in sim.trucks.size():
+		voices.append(VoiceBank.bot_voice(seed_value, i))
+	for p in order:
+		var m: Member = members[p]
+		var v: String = String(m.loadout.get("voice", VoiceBank.PLAYER_DEFAULT))
+		if m.truck_idx >= 0:
+			voices[m.truck_idx] = v if VoiceBank.is_valid(v) else VoiceBank.PLAYER_DEFAULT
+	voice = VoiceDirector.new()
+	voice.setup(voices, seed_value, true, intro == DuelPlan.FULL)     # clientes filtram "Falas fortes"
+	voice.drivers = drivers
+
+
+## T-276: o jogador apertou o botao de voz (`slot` = "tap" ou VoiceBank.WHEEL). Recarga de 4 s aqui.
+func request_voice(peer: int, slot: String) -> bool:
+	if voice == null or state != Protocol.RoomState.RACING or not members.has(peer):
+		return false
+	var m: Member = members[peer]
+	return m.truck_idx >= 0 and voice.request_player(m.truck_idx, slot, sim.time)
 
 
 func apply_command(peer: int, tick: int, steer: float, throttle: float, brake: float, passing: bool, horn: bool = false) -> void:
@@ -279,6 +304,8 @@ func step_tick() -> void:
 	sim.step()
 	var evs: Array[Dictionary] = sim.drain_events()
 	events.append_array(evs)
+	if voice != null:
+		events.append_array(voice.step(sim, evs, RaceSim.FIXED_DT))   # T-276: (evento, fala, voz); nunca audio
 	_track_damage_changes(evs)
 	if end_timer < 0.0:
 		for p in order:

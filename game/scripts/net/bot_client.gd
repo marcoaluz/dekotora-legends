@@ -20,6 +20,9 @@ var _started_sent: bool = false
 var _elapsed: float = 0.0
 var _wrecks_max: int = 0                  # T-183: mais carros acidentados vistos ao mesmo tempo (vindos do servidor)
 var _thrown_events: int = 0               # T-183: batidas que arremessaram carro do transito
+var _voice_events: int = 0                # T-276: falas recebidas (evento "voice")
+var _voice_mine: int = 0                  # T-276: falas do proprio botao de voz que voltaram do servidor
+var _voice_acc: float = 0.0
 var _body: String = ""
 var _max_runtime: float = 300.0
 var _log_acc: float = 0.0
@@ -30,6 +33,7 @@ var _err_n: int = 0
 var _err_big: int = 0                   # snapshots com erro acima de 1 m
 var _start_predicted_msec: int = 0      # T-156: hora da largada pelo relogio da abertura (setup + ping)
 var _horn: String = ""                  # T-173: --horn=ID
+var _voice_id: String = ""              # T-276: --voice=ID (voz do botao de voz)
 var _exhaust: String = ""               # T-173: --exhaust=ID
 var _load_delay: float = 0.0            # T-208: --load-delay=MS (simula um celular lento montando a corrida)
 
@@ -68,6 +72,8 @@ func _ready() -> void:
 			_body = a.substr(7)
 		elif a.begins_with("--horn="):
 			_horn = a.substr(7)
+		elif a.begins_with("--voice="):
+			_voice_id = a.substr(8)
 		elif a.begins_with("--exhaust="):
 			_exhaust = a.substr(10)
 		elif a.begins_with("--load-delay="):
@@ -121,6 +127,8 @@ func _on_welcome(profile: Dictionary) -> void:
 	# T-173: buzina e escapamento como um jogador faria na garagem online (acoes repassadas ao servidor, que valida)
 	if _horn != "":
 		gs.set_horn(_horn)
+	if _voice_id != "":
+		gs.set_voice(_voice_id)
 	if _exhaust != "":
 		if not gs.owns_mech(_exhaust):
 			gs.buy_mech(_exhaust)
@@ -216,6 +224,12 @@ func _on_events(events: Array) -> void:
 			print("[botclient %s] evento: %s" % [_name, JSON.stringify(e)])
 		if String(e["type"]) == "traffic" and bool(e.get("thrown", false)):
 			_thrown_events += 1
+		if String(e["type"]) == "voice":                # T-276
+			_voice_events += 1
+			if sync != null and int(e["truck"]) == sync.me:
+				_voice_mine += 1
+			print("[botclient %s] VOZ: caminhao %d voz=%s fala=%s gatilho=%s" % [_name, int(e["truck"]), String(e["voice"]),
+				String(e["line"]), String(e["trigger"])])
 
 
 func _on_end(result: Dictionary) -> void:
@@ -232,6 +246,7 @@ func _on_end(result: Dictionary) -> void:
 		gs.installed_id("front_trim"), str(gs.owns("grille_bars_led")), str(gs.owns("rocket_round"))])
 	print("[botclient %s] T272E4A_PERFIL: led_retrovisor=%d para_choque=%s farol_aux_comprado=%s" % [_name,
 		int(gs.part_style("mirror_stay_l").get("ledopt", -1)), gs.installed_id("front_bumper"), str(gs.owns("aux_cannon"))])
+	print("[botclient %s] VOZES_REDE: falas recebidas %d, do meu botao %d" % [_name, _voice_events, _voice_mine])
 	print("[botclient %s] BOTCLIENT_DONE" % _name)
 	get_tree().create_timer(0.5).timeout.connect(func() -> void: get_tree().quit(0))
 
@@ -251,6 +266,10 @@ func _process(delta: float) -> void:
 		var tk: int = sync.local_step(cmd)
 		Net.send_commands(tk, cmd)
 	sync.interpolate(Time.get_ticks_msec(), delta)
+	_voice_acc += delta
+	if _voice_acc >= 6.0:                          # T-276: aperta o botao de voz de vez em quando (provocacao)
+		_voice_acc = 0.0
+		Net.send_voice("tap")
 	if sync.sim.traffic != null:                    # T-183: carros acidentados que chegaram pelo snapshot
 		_wrecks_max = maxi(_wrecks_max, sync.sim.traffic.wreck_count())
 	_log_acc += delta

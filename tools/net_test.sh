@@ -22,7 +22,7 @@ for i in $(seq 1 40); do
   sleep 0.5
 done
 echo "sala criada: $CODE"
-"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Beto --code=BETO3333 --join=$CODE --latency=$LAT --loss=$LOSS ${BODY:+--body=$BODY} --horn=$HORN --exhaust=$EXH ${LOAD_DELAY:+--load-delay=$LOAD_DELAY} > "$LOGDIR/beto.log" 2>&1 &
+"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Beto --code=BETO3333 --join=$CODE --latency=$LAT --loss=$LOSS ${BODY:+--body=$BODY} --horn=$HORN --exhaust=$EXH --voice=anego_f30 ${LOAD_DELAY:+--load-delay=$LOAD_DELAY} > "$LOGDIR/beto.log" 2>&1 &
 BETO=$!
 wait $ANA; RA=$?
 wait $BETO; RB=$?
@@ -41,4 +41,6 @@ echo "--- pecas retiradas, compatibilidade e grade x frisos (T-272 etapa 3, prot
 if grep -q "recusada: buy_part rocket_round (só para baú fechado)" "$LOGDIR/beto.log" && grep -q "T272E3_PERFIL: grade= friso=front_trim_set grade_comprada=true foguete=false" "$LOGDIR/beto.log" && grep -q "BOT_PECAS:.*viseira=true" "$LOGDIR/ana.log"; then echo "T272E3_REDE: OK (servidor recusou o foguete na graneleira com o motivo, os frisos tiraram a grade no servidor, bot com viseira)"; else echo "T272E3_REDE: FALHOU"; SOM_OK=1; fi
 echo "--- frente (T-272 etapa 4a, protocolo 26)"; grep -hE "T272E4A_PERFIL|recusada: buy_part aux_cannon" "$LOGDIR/beto.log"
 if grep -q "recusada: buy_part aux_cannon (o para-choque instalado não tem lugar para os faróis auxiliares)" "$LOGDIR/beto.log" && grep -q "T272E4A_PERFIL: led_retrovisor=1 para_choque=fb_wrap_lamps farol_aux_comprado=false" "$LOGDIR/beto.log"; then echo "T272E4A_REDE: OK (servidor guardou o LED do retrovisor e recusou os farois no para-choque de paineis de luz, com o motivo)"; else echo "T272E4A_REDE: FALHOU"; SOM_OK=1; fi
+echo "--- vozes (T-276, protocolo 27: so (evento, fala, voz) no s_events; o Beto usa a voz anego_f30)"; grep -h "VOZES_REDE" "$LOGDIR/ana.log" "$LOGDIR/beto.log"; grep -h "VOZ:" "$LOGDIR/ana.log" | head -4
+if grep -q "VOZ:.*voz=anego_f30" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/beto.log"; then echo "T276_REDE: OK (o servidor decidiu as falas, os dois receberam as do proprio botao e a Ana ouviu a voz do Beto)"; else echo "T276_REDE: FALHOU"; SOM_OK=1; fi
 if [ $SOM_OK -eq 0 ] && grep -q BOTCLIENT_DONE "$LOGDIR/ana.log" && grep -q BOTCLIENT_DONE "$LOGDIR/beto.log"; then echo "NET_TEST: PASSOU"; exit 0; else echo "NET_TEST: FALHOU (logs em $LOGDIR)"; exit 1; fi

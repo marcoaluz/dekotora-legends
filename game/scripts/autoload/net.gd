@@ -171,6 +171,12 @@ func send_commands(tick: int, cmd: Commands) -> void:
 	rpc_id(1, "c_commands", tick, cmd.steer, cmd.throttle, cmd.brake, cmd.passing, cmd.horn)
 
 
+## T-276: botao de voz ("tap" ou VoiceBank.WHEEL). So o pedido vai: o servidor manda de volta o evento "voice".
+func send_voice(slot: String) -> void:
+	if online and not is_server:
+		rpc_id(1, "c_voice", slot)
+
+
 func _process(delta: float) -> void:
 	if not _delayed.is_empty():
 		var now: int = Time.get_ticks_msec()
@@ -259,6 +265,12 @@ func c_commands(tick: int, steer: float, throttle: float, brake: float, passing:
 func c_action(action: String, arg: String) -> void:
 	if is_server:
 		host.on_action(multiplayer.get_remote_sender_id(), action, arg)
+
+
+@rpc("any_peer", "reliable")
+func c_voice(slot: String) -> void:
+	if is_server:
+		host.on_voice(multiplayer.get_remote_sender_id(), slot)
 
 
 @rpc("any_peer", "unreliable")
