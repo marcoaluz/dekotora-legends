@@ -8,6 +8,8 @@ extends SceneTree
 ##       T-239: [--signal=-1|1|2] (seta acesa no print) [--brake] (freio apertado)
 ##       T-272 e4a: [--ledopt=id:1] (LED do retrovisor ligado)
 ##       T-272: [--factory-deco] (decoracao antiga de fabrica, para o "antes") [--paint=#rrggbb] (cor da pintura)
+##       T-272 e5: [--spin=GRAUS] (giro das rodas no print) [--steer=-1..1] (esterçamento); vistas wheels_rear (rodas de
+##       fora da direita, de tras, de lado e de perto) e wheel_front (roda da frente direita)
 ##   ou --batch=ABS.txt (uma linha por print, mesmos argumentos separados por espaco).
 
 var _jobs: Array = []
@@ -55,6 +57,10 @@ static func _parse(args: PackedStringArray) -> Dictionary:
 			j["paint"] = v
 		elif a == "--ghost":                       # T-263: monta as pecas e as esconde (ver o que sobra da lataria)
 			j["ghost"] = true
+		elif a.begins_with("--spin="):             # T-272 e5: giro das rodas (graus)
+			j["spin"] = float(v)
+		elif a.begins_with("--steer="):
+			j["steer"] = float(v)
 		elif a.begins_with("--out="):
 			j["out"] = v
 		elif a.begins_with("--decal="):            # T-234: --decal=id:lugar:cor (lugar side_l|side_r|rear|cab)
@@ -198,6 +204,12 @@ func _mount(j: Dictionary) -> void:
 		"sk_low": [Vector3(6.0, 0.35, -2.3), Vector3(0.0, 0.55, -2.3)],
 		"sk_far": [Vector3(46.0, 2.5, mid), Vector3(0.0, 1.0, mid)],          # (com --fov=12: malha de longe, LOD)
 	}
+	if j.has("spin") or j.has("steer"):           # T-272 e5: rodas (e calotas) giradas para a sequencia de quadros
+		for i in t.wheels.angles.size():
+			t.wheels.angles[i] = deg_to_rad(float(j.get("spin", 0.0)))
+		t.wheels.steer_yaw = -float(j.get("steer", 0.0)) * TruckWheels.STEER_MAX
+		t.wheels.apply()
+	views.merge(_wheel_views(t))
 	var v: Array = views.get(String(j["view"]), views["back34"])
 	# T-263: vistas do retrovisor relativas ao ponto de encaixe da esquerda (cada cabine tem a coluna num lugar)
 	var sock: Node3D = t.model.find_child("SOCKET_mirror_stay_l", true, false) as Node3D if t.model != null else null
@@ -231,6 +243,28 @@ func _mount(j: Dictionary) -> void:
 	_world.add_child(cam)
 	cam.look_at_from_position(v[0], v[1])
 	cam.current = true
+
+
+## T-272 e5: cameras de lado, de perto, nas rodas de fora da direita (pela posicao real de cada roda no modelo).
+static func _wheel_views(t: TruckNode) -> Dictionary:
+	var rear: Array[Vector3] = []
+	var front := Vector3(1.0, 0.5, -10.2)
+	for w in t.wheels.outer_wheels():
+		var p: Vector3 = (t.global_transform.affine_inverse() * w.global_transform).origin
+		if p.x <= 0.0:
+			continue
+		if TruckWheels.is_front(w):
+			front = p
+		else:
+			rear.append(p)
+	var out: Dictionary = {"wheel_front": [front + Vector3(2.9, 0.15, 0.0), front + Vector3(0.0, 0.0, 0.0)]}
+	if not rear.is_empty():
+		var c := Vector3.ZERO
+		for p in rear:
+			c += p
+		c /= float(rear.size())
+		out["wheels_rear"] = [c + Vector3(3.9, 0.15, 0.0), c]
+	return out
 
 
 func _process(_dt: float) -> bool:
