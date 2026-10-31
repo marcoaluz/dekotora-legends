@@ -123,8 +123,8 @@ VOICES = [
      "Homem de 30 anos. Barítono SUAVE e limpo, calmo, frio, keigo perfeito com ironia, quase sem emoção.",
      "A 30-year-old Japanese man, smooth clean baritone, calm, cold and extremely polite, speaks perfect keigo with quiet sarcasm and almost no emotion. Native Japanese."),
     ("reigi_f32", "f", 32, "adult", "educado", 2, "29", 0.9,
-     "Mulher de 32 anos. Mezzo CLARO e controlado, elegante, fria, fala devagar com um sorriso de desdém.",
-     "A 32-year-old Japanese woman, clear controlled mezzo-soprano, elegant, icy and very polite, speaks slowly in keigo with a disdainful smile. Native Japanese."),
+     "Mulher de 32 anos. Contralto BAIXO, rouco e aveludado, SENSUAL e provocante (onee-san sedutora), keigo lento com um sorriso; nada explícito (T-278).",
+     "A 32-year-old Japanese woman, low husky velvety alto, sultry and teasing, a seductive elegant onee-san who speaks slow polite keigo with a smoky, provocative smile. Adult character voice, playful, not explicit. Native Japanese."),
     ("kozo_m19", "m", 19, "young", "debochado", 2, "29", 1.3,
      "Homem de 19 anos. Tenor LEVE e agudo, RI o tempo todo, fala cantada provocando.",
      "A 19-year-old Japanese guy, light high tenor, laughs constantly, teasing sing-song mocking tone, cheeky brat. Native Japanese."),
@@ -141,8 +141,8 @@ VOICES = [
      "Mulher de 30 anos. Contralto FORTE e encorpado, projeta a voz, confiante; a onee-san que manda no comboio.",
      "A 30-year-old Japanese woman, strong full-bodied contralto that projects, confident and commanding, the tough big-sister boss (anego) of a truck convoy. Native Japanese."),
     ("aniki_m40", "m", 40, "adult", "durona", 2, "15", 1.0,
-     "Homem de 40 anos. Barítono-baixo ENCORPADO e quente, irmão mais velho durão (aniki), fala firme e ri curto.",
-     "A 40-year-old Japanese man, warm full bass-baritone, the tough reliable big-brother (aniki) type, firm speech with short laughs. Native Japanese."),
+     "Homem de 40 anos. Caminhoneiro de ESTRADA: voz RASGADA e rouca de tanto gritar, fala ALTO como por cima do motor e do vento, aniki durão e barulhento (T-278).",
+     "A 40-year-old Japanese long-haul truck driver, hoarse torn voice worn out from years of shouting, loud and strained, always yelling as if over a roaring diesel engine and highway wind, rough tough big-brother (aniki) road guy. Native Japanese."),
 ]
 
 

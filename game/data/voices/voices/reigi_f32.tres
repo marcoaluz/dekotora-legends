@@ -13,8 +13,8 @@ wave = 2
 lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
 default_taunt = "29"
 chatty = 0.9
-timbre_pt = "Mulher de 32 anos. Mezzo CLARO e controlado, elegante, fria, fala devagar com um sorriso de desdém."
-design_prompt = "A 32-year-old Japanese woman, clear controlled mezzo-soprano, elegant, icy and very polite, speaks slowly in keigo with a disdainful smile. Native Japanese."
+timbre_pt = "Mulher de 32 anos. Contralto BAIXO, rouco e aveludado, SENSUAL e provocante (onee-san sedutora), keigo lento com um sorriso; nada explícito (T-278)."
+design_prompt = "A 32-year-old Japanese woman, low husky velvety alto, sultry and teasing, a seductive elegant onee-san who speaks slow polite keigo with a smoky, provocative smile. Adult character voice, playful, not explicit. Native Japanese."
 overrides = {
 "01": "退いていただけますか。|Doite itadakemasu ka.|Poderia sair da frente?|1.4",
 "03": "死にたいんですか？|Shinitai n desu ka?|O senhor quer morrer?|1.3",

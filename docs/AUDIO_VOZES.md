@@ -131,8 +131,8 @@ Leva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos da
 
 ## `aniki_m40` — durona, homem, 40 anos
 
-- **Timbre:** Homem de 40 anos. Barítono-baixo ENCORPADO e quente, irmão mais velho durão (aniki), fala firme e ri curto.
-- **Voice Design (colar no ElevenLabs):** `A 40-year-old Japanese man, warm full bass-baritone, the tough reliable big-brother (aniki) type, firm speech with short laughs. Native Japanese.`
+- **Timbre:** Homem de 40 anos. Caminhoneiro de ESTRADA: voz RASGADA e rouca de tanto gritar, fala ALTO como por cima do motor e do vento, aniki durão e barulhento (T-278).
+- **Voice Design (colar no ElevenLabs):** `A 40-year-old Japanese long-haul truck driver, hoarse torn voice worn out from years of shouting, loud and strained, always yelling as if over a roaring diesel engine and highway wind, rough tough big-brother (aniki) road guy. Native Japanese.`
 - **Direção geral:** durão/durona: voz que manda, projeta, confiante. Provocação padrão do botão: fala 15.
 
 | Arquivo | Texto para colar (v3) | Japonês | Romaji | Legenda | Tom | Dur. | Direção |
@@ -263,8 +263,8 @@ Leva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos da
 
 ## `reigi_f32` — educado, mulher, 32 anos
 
-- **Timbre:** Mulher de 32 anos. Mezzo CLARO e controlado, elegante, fria, fala devagar com um sorriso de desdém.
-- **Voice Design (colar no ElevenLabs):** `A 32-year-old Japanese woman, clear controlled mezzo-soprano, elegant, icy and very polite, speaks slowly in keigo with a disdainful smile. Native Japanese.`
+- **Timbre:** Mulher de 32 anos. Contralto BAIXO, rouco e aveludado, SENSUAL e provocante (onee-san sedutora), keigo lento com um sorriso; nada explícito (T-278).
+- **Voice Design (colar no ElevenLabs):** `A 32-year-old Japanese woman, low husky velvety alto, sultry and teasing, a seductive elegant onee-san who speaks slow polite keigo with a smoky, provocative smile. Adult character voice, playful, not explicit. Native Japanese.`
 - **Direção geral:** educado frio: keigo impecável, nunca grita, a ofensa vem no tom. Provocação padrão do botão: fala 29.
 
 | Arquivo | Texto para colar (v3) | Japonês | Romaji | Legenda | Tom | Dur. | Direção |
