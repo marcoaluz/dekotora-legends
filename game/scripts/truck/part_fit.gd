@@ -178,6 +178,18 @@ static func check_part(model: Node3D, data: Dictionary, catalog: AccessoryCatalo
 		fn.get_parent().remove_child(fn)
 		fn.free()
 		return fp
+	if FenderFit.handles(e):                         # T-272 4b: para-lamas por eixo, os 2 lados
+		var fo: Array[String] = []
+		for side in ["R", "L"]:
+			var fnode: Node3D = catalog.attach(model, id, side)
+			if fnode == null or int(fnode.get_meta("fender_axles", 0)) == 0:
+				fo.append("nao montou (sem eixo com lugar em %s)" % FenderFit.socket_name(e, side))
+			else:
+				fo.append_array(FenderFit.problems(model, data, e, fnode, side))
+			if fnode != null:
+				fnode.get_parent().remove_child(fnode)
+				fnode.free()
+		return fo
 	if Lot5Fit.is_wheel(e):                          # T-234: calota em cada roda de fora
 		return Lot5Fit.wheel_problems(model, data, catalog, id)
 	if Lot5Fit.handles(e):                           # T-234: grade, escapamento (2 lados) e buzina

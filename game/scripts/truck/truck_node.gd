@@ -617,11 +617,17 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 ## T-233: espelho de fabrica some onde ha haste de retrovisor da oficina; seta da frente vai para o para-choque novo.
 func _after_frame_parts(catalog: AccessoryCatalog, defs: Array[PartDef]) -> void:
 	var sides: Array = []
+	var fender: bool = false
 	for d in defs:
-		if String(catalog.entry(d.accessory_id).get("fit", "")) == "stay":
+		var fit: String = String(catalog.entry(d.accessory_id).get("fit", ""))
+		if fit == "stay":
 			sides = ["r", "l"]
+		elif fit == "fender" and (d.factory_of == "" or d.factory_of == body_kind):
+			fender = true
 	var data: Dictionary = TruckSockets.for_model(model_path(body_kind, cab_kind))
-	FrameFit.hide_stock(model, FrameFit.stock_boxes(data, sides), FrameFit.stock_mats(data, sides))   # T-263: por material
+	# T-263: por material; T-272 4b: o para-lama de fabrica some quando ha um novo (o novo ocupa o lugar dele)
+	FrameFit.hide_stock(model, FrameFit.stock_boxes(data, sides), FrameFit.stock_mats(data, sides),
+			FenderFit.stock_rings(data) if fender else [])
 	_place_blinkers()
 
 

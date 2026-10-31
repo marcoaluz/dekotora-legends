@@ -123,6 +123,7 @@ static func seat(node: Node3D, mount: Node3D, data: Dictionary, entry: Dictionar
 	if slot == "andon":
 		var floor_y: float = float(s["box"][0][1]) + 0.005 if s.has("box") else -INF
 		_seat_deck(node, anchor, surf, entry, sc, floor_y)
+		DeckTail.add(node, mount, s, surf, entry)        # T-272 4b (P10): teto fundo (HAYATE) = o deque estica para tras
 	elif slot == "visor":
 		_seat_visor(node, anchor, surf, s, entry, sc)
 

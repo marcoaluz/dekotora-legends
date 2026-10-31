@@ -61,6 +61,7 @@ func test_ladder_at_cargo_front_corner() -> void:
 		var mb: Dictionary = data["measure"]["box"]
 		var cab: Dictionary = data["measure"]["cab"]
 		var model: Node3D = PartFit.load_model(m["path"], m["body"], m["cab"])
+		StockClean.strip(model, data)   # T-272 4b: luzinhas que o jogo tira nao contam
 		for id in LADDERS:
 			var e: Dictionary = c.entry(id)
 			for side in ["R", "L"]:

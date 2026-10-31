@@ -188,11 +188,14 @@ static func boxes_for(m: Node, boxes: Array[AABB], mats: Array[String]) -> Array
 
 ## Esconde os triangulos de `model` (cabine, LODs) com os 3 vertices dentro de alguma caixa (T-263: caixas por pedaco); caixas vazias = mostra
 ## tudo de novo. Nao mexe nas pecas (nos SOCKET_*/MOUNT_*). A malha original fica guardada no no (meta "stock_mesh").
-static func hide_stock(model: Node3D, all_boxes: Array[AABB], mats: Array[String] = []) -> void:
+## T-272 4b: `rings` = aneis do para-lama de fabrica (FenderFit.stock_rings) que somem quando ha um para-lama novo
+## (triangulo com os 3 vertices no anel; as rodas nunca).
+static func hide_stock(model: Node3D, all_boxes: Array[AABB], mats: Array[String] = [], rings: Array = []) -> void:
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m: MeshInstance3D = mi as MeshInstance3D
 		if _in_part(m, model):
 			continue
+		var ring_here: Array = [] if _is_wheel(m, model) else rings
 		var boxes: Array[AABB] = boxes_for(m, all_boxes, mats)
 		var orig: Mesh = m.get_meta("stock_mesh") if m.has_meta("stock_mesh") else m.mesh
 		if orig == null:
@@ -203,14 +206,20 @@ static func hide_stock(model: Node3D, all_boxes: Array[AABB], mats: Array[String
 		for b in boxes:
 			if wb.intersects(b):
 				hit.append(b)
-		if hit.is_empty():
+		var rh: Array = []
+		for g in ring_here:
+			var rb := AABB(Vector3(float(g["x0"]), float(g["yc"]) - 0.05, float(g["zc"]) - float(g["r_hi"])),
+					Vector3(float(g["x1"]) - float(g["x0"]), float(g["r_hi"]) + 0.05, 2.0 * float(g["r_hi"])))
+			if wb.intersects(rb):
+				rh.append(g)
+		if hit.is_empty() and rh.is_empty():
 			if m.has_meta("stock_mesh"):
 				m.mesh = orig
 				m.remove_meta("stock_mesh")
 			continue
-		var key: String = "%d|%s|%s" % [orig.get_rid().get_id(), str(t), str(hit)]
+		var key: String = "%d|%s|%s|%s" % [orig.get_rid().get_id(), str(t), str(hit), str(rh)]
 		if not _hidden_cache.has(key):
-			_hidden_cache[key] = _without(orig, t, hit)
+			_hidden_cache[key] = _without(orig, t, hit, rh)
 		m.set_meta("stock_mesh", orig)
 		m.mesh = _hidden_cache[key]
 
@@ -225,7 +234,16 @@ static func _in_part(m: Node, model: Node3D) -> bool:
 	return false
 
 
-static func _without(src: Mesh, t: Transform3D, boxes: Array[AABB]) -> ArrayMesh:
+static func _is_wheel(m: Node, model: Node3D) -> bool:
+	var cur: Node = m
+	while cur != null and cur != model:
+		if String(cur.name).begins_with("wheel_"):
+			return true
+		cur = cur.get_parent()
+	return false
+
+
+static func _without(src: Mesh, t: Transform3D, boxes: Array[AABB], rings: Array = []) -> ArrayMesh:
 	var am := ArrayMesh.new()
 	for si in src.get_surface_count():
 		var arr: Array = src.surface_get_arrays(si)
@@ -238,6 +256,8 @@ static func _without(src: Mesh, t: Transform3D, boxes: Array[AABB]) -> ArrayMesh
 		for k in range(0, idx.size(), 3):
 			# T-263: caixas justas por pedaco (hide_parts), os 3 vertices dentro
 			if _center_in(t, verts, idx[k], idx[k + 1], idx[k + 2], boxes):
+				continue
+			if not rings.is_empty() and FenderFit.in_ring(t * verts[idx[k]], rings) 					and FenderFit.in_ring(t * verts[idx[k + 1]], rings) and FenderFit.in_ring(t * verts[idx[k + 2]], rings):
 				continue
 			keep.append_array([idx[k], idx[k + 1], idx[k + 2]])
 		arr[Mesh.ARRAY_INDEX] = keep

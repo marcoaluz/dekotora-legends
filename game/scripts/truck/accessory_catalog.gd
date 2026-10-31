@@ -90,7 +90,9 @@ func attach(truck_model: Node3D, id: String, side: String = "R") -> Node3D:
 	mount.add_child(node)
 	if mirror and side == "L":
 		node.scale = Vector3(-1, 1, 1)
-	if mount.has_meta("sockets") and FrontFit.handles(e):    # T-272 e4a: extensao, farois auxiliares e frisos frontais
+	if mount.has_meta("sockets") and FenderFit.handles(e):   # T-272 4b: para-lamas por eixo (pela medida)
+		FenderFit.apply(node, mount.get_meta("sockets"), e, side)
+	elif mount.has_meta("sockets") and FrontFit.handles(e):  # T-272 e4a: extensao, farois auxiliares e frisos frontais
 		FrontFit.apply(node, truck_model, mount.get_meta("sockets"), e)
 	elif mount.has_meta("sockets") and Lot5Fit.handles(e):     # T-234: grade, escapamento e buzina
 		Lot5Fit.apply(node, mount.get_meta("sockets"), e, side)
