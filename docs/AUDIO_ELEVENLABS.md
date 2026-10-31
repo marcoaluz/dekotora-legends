@@ -319,3 +319,8 @@ explode 116 vezes por segundo; os loops ficam em 50 Hz). O caminho agora é:
 | `game/data/audio/voice_i6.tres` | voz do 6 cil. padrão: cilindros, irregularidade, estouro, ruído, ressonâncias (grave 105 Hz, médio 520 Hz) |
 | `engines/rec_<voz>_<on\|off>_<rpm>.wav` | (futuro) loops de gravação real, feitos pelo `cut_loops.py` |
 | `docs/audio_t220/*.wav` | gravações do jogo na mesma rampa 700 → 2400 rpm: antes (ElevenLabs, loops T-197) × depois (sintetizador PC, leve, mistura) |
+
+## Vozes dos rivais e do jogador (T-276)
+
+Falas em japonês (11 vozes, 30 falas, 24 por voz): textos exatos, prompts de Voice Design, nomes dos arquivos e direção em
+`docs/AUDIO_VOZES.md` (planilha `docs/audio_vozes.csv`). Arquivos em `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg`.

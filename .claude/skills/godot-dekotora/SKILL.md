@@ -970,3 +970,29 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   que o jogo tira não contam). `test_accessories` espelho: fit `fender` = lado L medido (escala +1, centro em x < 0).
 - Armadilha: `make_thumbs_t271.gd` com muitas peças pode deixar a janela "Não respondendo" por minutos; rode em lotes
   menores em segundo plano e confira a linha `THUMBS ok=`.
+
+## Vozes dos rivais e botão de voz (T-276)
+
+- Dados: `data/voices/lines/line_XX.tres` (`VoiceLineDef`: ja/romaji masculino, `ja_f`/`romaji_f` feminino, pt, tom,
+  gatilhos, intensidade, `strong`, duração alvo), `data/voices/voices/<id>.tres` (`VoiceDef`: gênero, idade, arquétipo,
+  24 falas, `overrides` "ja|romaji|pt|dur" — o educado fala keigo), `data/voices/voice_rules.tres` (`VoiceRules`: recargas,
+  chances por gatilho). **Fonte dos textos = `tools/gen_voice_data_t276.py`** (`python -I`); depois rode
+  `godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd` (regrava `docs/AUDIO_VOZES.md` e
+  `docs/audio_vozes.csv`; o teste confere o número de linhas do CSV).
+- Sim (puro, roda no servidor): `sim/voice_bank.gd` (texto por voz, `pick`, roda `wheel_line`, `substitute` para "Falas
+  fortes", `audio_path`), `sim/voice_triggers.gd` (eventos + estado → pedidos; só bots), `sim/voice_director.gd` (regras;
+  `step(sim, evs)` devolve eventos `voice`; `request_player`; `inject` para testes). Nunca dentro do `RaceSim.step`: o
+  cliente online não pode gerar falas (o servidor manda).
+- Apresentação: `road3d/voice_race.gd` (cola na corrida: diretor offline, V/botão/roda, abertura), `audio/voice_player.gd`
+  (1 fala por vez, barramentos Voice/VoiceRadio/VoiceTunnel do `AudioBus._setup_voice_buses`, ducking `AudioBus.set_duck`),
+  `ui/hud/voice_subtitle.gd`, `ui/hud/voice_wheel.gd`. Botão de toque `voice` em `TouchControls.button_layout`
+  (`LocalInput.touch_voice*`). Garagem `ui/garage_voices.gd` (chamado no fim de `GarageHorns.build`).
+- Arquivos: `assets/audio/voices/<voz>/<voz>_<fala>.ogg` (.mp3/.wav também). Falta arquivo = `VoicePlayer.play` devolve
+  false e a legenda aparece (sem aviso no console).
+- Depuração: `-- --voice-log` imprime `VOZ t=... caminhao=... fala=... gatilho=... audio=... lugar=0|1|2`;
+  `--no-strong-voices`; cena `scenes/tools/voice_test.tscn` (`-- --burst` sem tela imprime `VOICE_TEST`).
+- **Armadilha**: a fala da abertura cheia é tocada pelo `VoiceRace` (cliente), não pelo diretor; por isso o diretor com
+  `skip_start` deixa o rival 3 s quieto na largada (`START_QUIET_S`).
+- **Armadilha**: `BotDriver.provoke` não pode mudar a sequência do RNG do bot: o sorteio do duelo é sempre feito e só a
+  comparação muda (senão os testes de corrida mudam de resultado).
+- Testes `-- --only=voices_t276`; rede `tools/net_test.sh` (linha `T276_REDE`).

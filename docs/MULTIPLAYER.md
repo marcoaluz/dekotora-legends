@@ -140,3 +140,11 @@ leva `z`, `x`, **giro** (s16, milirradianos), **altura** (u8, 2 cm) — o carro 
 **Protocolo 14 (T-218)**: o descritor pode trazer os modelos novos (`body`: alubox, tarp, pinkbox, tanker, dump; o
 servidor só aceita modelo comprado: `GameState._usable_body`), os bots do `race_setup` trazem um `loadout` com o modelo
 sorteado pela semente da sala e existe a ação de perfil `buy_body`.
+
+**Protocolo 27 (T-276, vozes)**: nunca vai áudio. O servidor roda o `VoiceDirector` (semente da sala) depois de cada tick e
+põe no `s_events` (reliable) o evento `{"type": "voice", "truck", "line", "voice", "trigger", "dur"}`; cada cliente toca o
+arquivo local `assets/audio/voices/<voz>/<voz>_<fala>.ogg` (sem arquivo = só a legenda) e aplica a própria opção
+"Falas fortes". Botão de voz do jogador: mensagem nova `c_voice(slot)` (`tap` | `provoke` | `polite` | `thanks` |
+`insult`, reliable); a recarga de 4 s, a prioridade e o revide do rival são decididos no servidor. O descritor leva `voice`
+(o servidor aceita a do cliente, como a buzina: é só som). Bots: `VoiceBank.bot_voice(semente, índice)` nos dois lados.
+`tools/net_test.sh` confere (linha `T276_REDE`; o Beto usa `anego_f30`).

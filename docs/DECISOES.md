@@ -2058,3 +2058,42 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   isenção `fenders` nas zonas das rodas (o teste confere cada vértice fora do cilindro do pneu). `.surf.json` iguais.
 - **Rede**: protocolo continua **26** (sem ação nova; peças novas só aparecem para quem tem o cliente novo; ids refeitos
   com o mesmo peso). **Não mudou**: física, fórmulas, economia, preços existentes, rodas, traseira, carrocerias.
+
+## T-276 — Vozes dos rivais e botão de voz do jogador (2026-10-30)
+
+- **Catálogo de vozes (ajuste do Marco no meio da tarefa)**: em vez de 5 vozes fixas, **11 vozes** = 5 arquétipos ×
+  gênero × idade, todas em **japonês** e com timbres bem diferentes: yankii (`yankii_m35` grave rouco, `yankii_m20`
+  tenor rasgado, `yankii_f22` garota yankii rouca), educado frio (`reigi_m30`, `reigi_f32`, tudo em keigo), debochado
+  (`kozo_m19`, `kozo_f18`, riem muito), veterano (`oyaji_m60`, `oyaji_f60`), durão/durona (`anego_f30` onee-san,
+  `aniki_m40`). Cada voz tem id, gênero, idade, arquétipo, timbre (pt), prompt de Voice Design (inglês) e as 24 falas do
+  perfil (6 das 30 não combinam com a personalidade). Dados em `game/data/voices/` (gerados por
+  `tools/gen_voice_data_t276.py`).
+- **Texto por gênero**: cada fala tem o registro masculino (base) e o feminino de mulher durona (atashi, imperativo
+  -na, finais wa/yo: ex. 19 「俺の道だ」 → 「あたしの道だ」); a voz educada (homem e mulher) tem o texto todo em keigo
+  (ex. 09 「くたばってください」). A legenda (pt) segue o texto da voz. 26: kanji 今度は para bater com o romaji "kondo wa".
+- **1ª leva (72 arquivos)**: `yankii_m35`, `anego_f30`, `oyaji_m60` (2 homens + 1 mulher, timbres bem distintos), que
+  cobrem os rivais da campanha. **Proposta para o Marco**: Dragão de Aço (viaduto) = `yankii_m35`, Trovão Rosa (litoral)
+  = `anego_f30`, Imperador da Estrada (montanha, chefe) = `oyaji_m60`, Lua Cromada (sem rota hoje) = `reigi_m30`; bots
+  da corrida rápida/online = sorteio pela semente entre todas. **Jogador começa com `yankii_m35`** (troca na garagem,
+  MECÂNICA > BUZINA > VOZ DO PILOTO): na rota do viaduto ele e o rival usam a mesma voz até o Marco escolher outra.
+- **Gatilhos** (a coluna "Quando toca" virou eventos da simulação, `VoiceTriggers`): 22 gatilhos; chance de cada um em
+  `game/data/voices/voice_rules.tres`. Só os bots falam sozinhos; o jogador fala pelo botão. Rival só fala a até 220 m
+  de um humano. Sem falas de estado nos primeiros 4 s (largada lado a lado).
+- **Regras**: 1 fala por rival a cada 8 s; 1 fala no ar (a mais intensa ganha; largada/vitória/derrota esperam até 1,5 s);
+  o canal fica ocupado pela duração alvo da fala + 0,35 s; ninguém repete a fala anterior. Botão do jogador: 4 s de
+  recarga, corta a fala de um rival (não a de outro humano); provoca o rival mais perto (até 90 m): 6 s de mau humor
+  (mais falas, as mais fortes, e o bot abre o duelo com certeza: `BotDriver.provoke`) e 55% de chance de revide (espera
+  a recarga do rival).
+- **"Falas fortes" desligado** = só as falas não marcadas como fortes: educadas (E), respeito (R) **e confiantes (C:
+  15, 17, 20, 28, 30)**, porque não ofendem e sem elas largada/ultrapassagem ficariam mudas. É um campo `strong` em cada
+  `line_XX.tres`: se o Marco quiser só E e R, é só marcar as C como fortes.
+- **Rede (protocolo 27)**: nunca áudio. O servidor roda o diretor (semente da sala) e manda o evento
+  `{"type": "voice", truck, line, voice, trigger, dur}` no `s_events`; o botão é a mensagem `c_voice(slot)`; o descritor
+  leva `voice`. Cada cliente filtra "Falas fortes" sozinho (troca a fala por uma leve do mesmo gatilho). A fala da
+  abertura cheia é calculada em cada cliente pela semente (todos ouvem a mesma).
+- **Som**: barramento "Voice" (volume próprio em Opções > Áudio > Volume das vozes), "VoiceRadio" (rival a mais de 70 m:
+  faixa estreita + leve saturação), "VoiceTunnel" (eco curto no túnel); motor e música abaixam 7 dB durante a fala.
+  Sem arquivo = legenda e silêncio. Legenda: Português (padrão), + romaji, + japonês e romaji, ou desligada.
+- **Botão no celular**: VOZ entre a buzina e o olho, um pouco acima (nem a área de toque encosta em nenhum botão em nenhuma escala); toque curto =
+  provocação padrão da voz; segurar 0,32 s abre a roda (cima provocar, direita educado, esquerda agradecer, baixo xingar),
+  desliza e solta. PC: V (segurar + 1–4).

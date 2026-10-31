@@ -1,0 +1,139 @@
+extends SceneTree
+## T-276: writes docs/AUDIO_VOZES.md and docs/audio_vozes.csv from the voice data (game/data/voices/), so the
+## texts to paste into ElevenLabs are always the ones the game shows. Headless:
+##   godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd
+
+const TAG := {"G": "[shouting]", "G/F": "[angry]", "F": "[coldly]", "E": "[politely]", "D": "[mockingly]",
+	"D/G": "[mockingly]", "D/F": "[sarcastic]", "R": "[sighs]", "R/G": "[frustrated]", "C": "[confident]", "G/C": "[excited]"}
+const DIRECTION := {
+	"G": "grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes",
+	"G/F": "raiva contida que explode no fim, voz baixa e perigosa",
+	"F": "frio e lento, ameaça falada quase sem subir o volume",
+	"E": "educado na superfície, ironia no sorriso, ritmo calmo",
+	"D": "deboche, risada no começo ou no fim, entonação cantada",
+	"D/G": "deboche com irritação, quase rindo",
+	"D/F": "deboche frio, pausa curta antes da pergunta",
+	"R": "respeito ou derrota, suspiro, mais baixo e mais lento",
+	"R/G": "frustração rápida, entre os dentes",
+	"C": "confiante e firme, sorriso na voz, volume médio",
+	"G/C": "empolgado, grito de guerra curto, cheio de energia",
+}
+const ARCH_NOTE := {
+	"yankii": "yankii: arrasta as vogais, garganta, sem polidez",
+	"educado": "educado frio: keigo impecável, nunca grita, a ofensa vem no tom",
+	"debochado": "debochado: ri muito, provoca, ritmo rápido",
+	"veterano": "veterano: firme e pausado, autoridade, nunca histérico",
+	"durona": "durão/durona: voz que manda, projeta, confiante",
+}
+const BAND := {"young": "jovem", "adult": "adulto(a)", "old": "veterano(a)"}
+
+
+func _initialize() -> void:
+	var root: String = ProjectSettings.globalize_path("res://").path_join("..")
+	var md: PackedStringArray = []
+	var csv: PackedStringArray = ["id_fala,voz,genero,idade,arquetipo,onda,texto_elevenlabs,japones,romaji,legenda_pt,tom,duracao_alvo_s,arquivo"]
+	var users: Dictionary = _users()
+	md.append("# AUDIO_VOZES — vozes dos rivais e do jogador (T-276)\n")
+	md.append("> Gerado por `godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd` a partir de `game/data/voices/`")
+	md.append("> (textos em `tools/gen_voice_data_t276.py`). Não edite à mão: mude o gerador e rode os dois de novo. Planilha: `docs/audio_vozes.csv`.\n")
+	md.append("## Como gerar no ElevenLabs\n")
+	md.append("- **Todas as vozes falam JAPONÊS.** Crie cada voz em *Voice Design* colando o prompt em inglês da seção da voz (idioma japonês), gere 3 prévias e fique com a que mais bate com o timbre descrito. Os timbres foram escolhidos para serem bem diferentes entre si.")
+	md.append("- Modelo: o mais expressivo da conta (ex.: **Eleven v3**, que aceita as marcações entre colchetes como `[shouting]`, `[laughs]`). Em modelo sem marcação, cole só o japonês (coluna *Japonês*) e baixe *Stability* / suba *Style*.")
+	md.append("- Gere cada fala 2–3 vezes e fique com a melhor. **Duração alvo 0,6 a 2,5 s** (coluna *Dur.*): corte o silêncio do começo e do fim.")
+	md.append("- Arquivo: `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg` (ex.: `yankii_m35/yankii_m35_01.ogg`). `.mp3` e `.wav` com o mesmo nome também funcionam. Mono, 44,1 ou 48 kHz, pico em −1 dBFS, volume parecido entre as falas.")
+	md.append("- O jogo funciona sem os arquivos: a legenda aparece e nada toca. Arquivo novo vale depois de abrir o editor uma vez (ou `godot --headless --path game --import`).")
+	md.append("- Sem ofensa a raça, etnia, religião ou grupo; nada de palavrão extremo. Na Google Play, declarar linguagem agressiva.\n")
+	md.append("## Vozes\n")
+	md.append("| Voz (id) | Gênero | Idade | Arquétipo | Leva | Quem usa |")
+	md.append("| --- | --- | --- | --- | --- | --- |")
+	var ids: Array[String] = VoiceBank.voice_ids()
+	ids.sort_custom(func(a: String, b: String) -> bool:
+		var va: VoiceDef = VoiceBank.voice(a)
+		var vb: VoiceDef = VoiceBank.voice(b)
+		return [va.wave, a] < [vb.wave, b])
+	for vid in ids:
+		var v: VoiceDef = VoiceBank.voice(vid)
+		md.append("| `%s` | %s | %d (%s) | %s | %s | %s |" % [vid, "masculina" if v.gender == "m" else "feminina", v.age, BAND[v.age_band],
+			v.archetype, "**1 (gerar primeiro)**" if v.wave == 1 else str(v.wave), users.get(vid, "jogador (garagem), bots por sorteio")])
+	md.append("\nLeva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos dados (legenda) e entram quando forem geradas.\n")
+	for vid in ids:
+		_voice_section(vid, md, csv)
+	_bank(md)
+	_write(root.path_join("docs/AUDIO_VOZES.md"), "\n".join(md) + "\n")
+	_write(root.path_join("docs/audio_vozes.csv"), "\n".join(csv) + "\n")
+	print("T276_DOCS vozes=%d linhas_csv=%d" % [ids.size(), csv.size() - 1])
+	quit(0)
+
+
+func _voice_section(vid: String, md: PackedStringArray, csv: PackedStringArray) -> void:
+	var v: VoiceDef = VoiceBank.voice(vid)
+	md.append("## `%s` — %s, %s, %d anos%s\n" % [vid, v.archetype, "homem" if v.gender == "m" else "mulher", v.age, " (LEVA 1)" if v.wave == 1 else ""])
+	md.append("- **Timbre:** %s" % v.timbre_pt)
+	md.append("- **Voice Design (colar no ElevenLabs):** `%s`" % v.design_prompt)
+	md.append("- **Direção geral:** %s. Provocação padrão do botão: fala %s.\n" % [ARCH_NOTE[v.archetype], v.default_taunt])
+	md.append("| Arquivo | Texto para colar (v3) | Japonês | Romaji | Legenda | Tom | Dur. | Direção |")
+	md.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
+	for lid in v.lines:
+		var l: VoiceLineDef = VoiceBank.line(lid)
+		var tx: Dictionary = VoiceBank.text(vid, lid)
+		var paste: String = "%s %s" % [_tag(v, l), String(tx["ja"])]
+		var dir: String = String(DIRECTION.get(l.tone, ""))
+		var file: String = "%s_%s.ogg" % [vid, lid]
+		md.append("| `%s` | %s | %s | %s | %s | %s | %.1f s | %s |" % [file, paste, String(tx["ja"]), String(tx["romaji"]), String(tx["pt"]),
+			l.tone, float(tx["duration"]), dir])
+		csv.append(",".join(PackedStringArray([lid, vid, v.gender, str(v.age), v.archetype, str(v.wave), _q(paste), _q(String(tx["ja"])),
+			_q(String(tx["romaji"])), _q(String(tx["pt"])), l.tone, "%.1f" % float(tx["duration"]), VoiceBank.file_name(vid, lid)])))
+	md.append("")
+
+
+## ElevenLabs v3 tag for this voice and line (the archetype changes how a tone is said).
+func _tag(v: VoiceDef, l: VoiceLineDef) -> String:
+	var t: String = String(TAG.get(l.tone, ""))
+	match v.archetype:
+		"educado":
+			if l.tone.begins_with("G"):
+				t = "[coldly]"
+			elif l.tone.begins_with("D"):
+				t = "[sarcastic]"
+		"veterano":
+			if l.tone == "G" or l.tone == "G/F":
+				t = "[firmly]"
+		"debochado":
+			if l.tone.begins_with("D") or l.tone == "C":
+				t = "[laughs] " + t
+	if l.id == "16" and not t.contains("[laughs]"):
+		t = "[laughs] " + t
+	return t
+
+
+func _bank(md: PackedStringArray) -> void:
+	md.append("## Banco de falas (30)\n")
+	md.append("Tons: G grito, F frio, E educado irônico, D deboche, R respeito/derrota, C confiante. *Forte* = some com a opção \"Falas fortes\" desligada.")
+	md.append("Texto feminino = registro de mulher durona (atashi, imperativo -na, finais wa/yo); a voz educada fala tudo em keigo.\n")
+	md.append("| # | Japonês (masc.) | Japonês (fem.) | Português | Tom | Forte | Gatilhos | Quando toca |")
+	md.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
+	for lid in VoiceBank.line_ids():
+		var l: VoiceLineDef = VoiceBank.line(lid)
+		md.append("| %s | %s (%s) | %s | %s | %s | %s | %s | %s |" % [lid, l.ja, l.romaji, ("%s (%s)" % [l.ja_f, l.romaji_f]) if l.ja_f != "" else "=",
+			l.pt, l.tone, "sim" if l.strong else "não", ", ".join(l.triggers), l.when_pt])
+	md.append("\nGatilhos (quando o rival fala): `behind_close` logo atrás na mesma faixa · `blocked_traffic` preso atrás de carro · `cut_suffered` levou fechada · `front_braking` o da frente freou forte · `crash_suffered` bateram na traseira dele · `crash_side` batida de lado · `crash_given` ele bateu de frente em alguém · `traffic_hit` bateu no trânsito · `heavy_damage` quebrou peça · `rival_crash` outro bateu perto · `overtake` ultrapassou · `overtaken` foi ultrapassado · `lead_pressured` lidera com alguém colado · `lead_comfortable` lidera folgado · `pressing` lado a lado · `target_slow` o outro perdeu velocidade · `given_way` o jogador abriu passagem · `boost` Passing · `duel_start` início do duelo · `win`/`lose` fim · `provoked` revide ao botão de voz do jogador.")
+
+
+func _users() -> Dictionary:
+	var out: Dictionary = {"yankii_m35": "jogador (padrão)"}
+	for f in DirAccess.get_files_at("res://data/rivals/"):
+		if f.ends_with(".tres"):
+			var r: RivalDef = load("res://data/rivals/" + f) as RivalDef
+			if r != null and r.voice != "":
+				out[r.voice] = (String(out[r.voice]) + ", " if out.has(r.voice) else "") + "rival %s" % r.display_name
+	return out
+
+
+static func _q(s: String) -> String:
+	return "\"" + s.replace("\"", "\"\"") + "\""
+
+
+static func _write(path: String, text: String) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(text)
+	f.close()
