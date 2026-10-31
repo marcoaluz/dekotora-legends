@@ -446,3 +446,14 @@ um problema visual não puder ser entendido pelos renders.
   escadas `build_t233_parts.py -- --only ladder_...`; dados `python -I tools/gen_t272e4b_data.py`.
 - Armadilha: importar um .glb numa cena que já tem materiais com o mesmo nome cria `chrome.001`; o jogo procura os materiais
   pelo nome: troque o slot pelo material original antes de exportar (feito em `build_steps`).
+
+## T-272 etapa 5: aro de roda redondo (`lib/wheel_round.py`)
+
+- Peça de roda (origem = centro da roda, eixo = X) tirada de modelo de terceiros pode vir oval/torta/fora do centro (JAC
+  1045: 717 × 766 mm e 1,35°; Fumi: 5,7 mm fora). `wheel_round.true_round(objs)` ajusta uma elipse ao contorno de fora
+  (o vértice mais longe do eixo a cada 10°, cônica por mínimos quadrados), gira o aro para ficar perpendicular a X, põe o
+  centro no eixo e transforma a elipse em círculo de mesma área (3 iterações; a mesma matriz em todas as malhas).
+  `accessories/thirdparty.py`: `round_wheel=True` em `_from_glb`/`_from_jac` (imprime antes/depois).
+- Armadilha: ajustar a elipse a TODOS os vértices do aro (ou ao raio máximo por setor com setores finos demais numa malha
+  reduzida) mistura raios de dentro e erra o centro; use só o contorno de fora, com setores largos o bastante.
+- `truck_measure.import_truck` não estica os pontos `MOUNT_WHEEL_*` do kit (igual ao jogo; nenhum encaixe usa esses pontos).

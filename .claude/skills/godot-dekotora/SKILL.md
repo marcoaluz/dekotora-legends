@@ -996,3 +996,18 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - **Armadilha**: `BotDriver.provoke` não pode mudar a sequência do RNG do bot: o sorteio do duelo é sempre feito e só a
   comparação muda (senão os testes de corrida mudam de resultado).
 - Testes `-- --only=voices_t276`; rede `tools/net_test.sh` (linha `T276_REDE`).
+
+## T-272 etapa 5: rodas girando (sonda e armadilhas)
+
+- Sonda `tools_dev/probe_wheels_t272.gd` (55 combinações × pneu + 6 peças de roda; base ortonormal girando, centro da
+  roda parado, peça fora do eixo, elipse e aro torto); as funções `measure`/`shape_of` são estáticas e o teste
+  `tests/test_wheels_t272.gd` usa a sonda por `preload`.
+- Pontos `MOUNT_WHEEL_*` são do eixo: `TruckKit._fit_body` não os estica (`TruckKit.is_axle_mount`). Peça de roda fica
+  sempre no centro do eixo (`TruckWheels.part_transform` só usa a distância ao longo do eixo do ponto).
+- Armadilha: `for arr in [a, b]: arr.resize(n)` NÃO muda `a`/`b` quando são Packed*Array (são valores): o laço mexe em
+  cópias, o índice estoura e cada erro impresso deixa o script minutos parado.
+- Armadilha: `var x: Array[Node3D] = [] if c else f()` dá SCRIPT ERROR (Array sem tipo) e o `_process` do `-s` para sem
+  sair (processo fica pendurado): use `if`.
+- Armadilha: GDScript não tem `%e` nem `%+f` no `%`: o texto sai sem formatar.
+- `shot_t231.gd --spin=GRAUS [--steer=x]` gira as rodas no print; vistas `wheels_rear` e `wheel_front` pela posição real
+  das rodas de fora da direita. Sequência antes/depois: `bash tools/capture_t272e5.sh` (o "antes" roda num worktree).

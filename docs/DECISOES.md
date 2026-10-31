@@ -2097,3 +2097,30 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Botão no celular**: VOZ entre a buzina e o olho, um pouco acima (nem a área de toque encosta em nenhum botão em nenhuma escala); toque curto =
   provocação padrão da voz; segurar 0,32 s abre a roda (cima provocar, direita educado, esquerda agradecer, baixo xingar),
   desliza e solta. PC: V (segurar + 1–4).
+
+## T-272 etapa 5 — rodas que "deformavam" girando (2026-10-30)
+
+- **Causa confirmada pela sonda** (`tools_dev/probe_wheels_t272.gd`, 55 combinações × pneu + 6 peças de roda, 8 ângulos ×
+  parado/esterçando/carroceria inclinada): a hipótese da auditoria (escala desigual da cabine JAC/Canter) **não se
+  confirmou**: a base global de toda roda e peça fica ortonormal girando (maior |cos| entre eixos 2e-7, razão entre eixos
+  1,0000002), pivô do pneu no centro (0,0 mm) e eixo reto (0,00°); a escala 0,95 × 0,88 da JAC é só da malha da cabine
+  e as rodas são nossas (`wheels.make_wheel`). O pneu de fábrica nunca deformou. O que deformava eram as **peças de
+  roda** (calotas e rodas da loja):
+  1. **Órbita** nas rodas de trás dos caminhões montados pelo kit com a carga esticada até a cabine (`TruckKit._fit_body`
+     esticava também os pontos `MOUNT_WHEEL_REAR_*`, mas rodas e eixos ficam): a calota ficava até **213 mm** fora do eixo
+     e girava em volta dele. Caçamba 58–213 mm (todas as cabines), tanque/baú de alumínio 17–173 mm, lona/baú rosa com
+     JAC/curta 126–141 mm. Corrigido na raiz: `TruckKit.is_axle_mount` (pontos das rodas não esticam; o mesmo no
+     `truck_measure.import_truck` do Blender, que não muda nenhum encaixe porque eles não usam esses pontos) e, por
+     garantia, `TruckWheels.part_transform` só aproveita do ponto a distância AO LONGO do eixo (no plano da roda a peça
+     fica sempre no centro).
+  2. **Aros de terceiros fora de forma**: "Rodas de aço cromadas" (`jac_steel_rims`, do JAC 1045) oval ±10 mm
+     (717 × 766 mm) e 1,35° torto; "Rodas esportivas" (`fumi_sport_rims`) 5,7 mm fora do centro e 0,46° torto: em todo
+     caminhão. Corrigido na malha: `blender/scripts/lib/wheel_round.py` (elipse ajustada ao contorno de fora → círculo
+     de mesma área, centro no eixo, aro reto) chamado com `round_wheel=True` em `accessories/thirdparty.py`; as duas
+     peças regeradas (`build_accessories.py -- --only fumi_sport_rims,jac_steel_rims`; no catálogo só mudaram as medidas
+     do JAC). Depois: elipse ≤ 1,3 mm, torto ≤ 0,07°, fora ≤ 0,6 mm.
+- Física, posições dos encaixes e rede não mudam (só visual; protocolo continua o atual). REPORT_ENCAIXE igual (7317/7317).
+- **Não é deformação de malha e ficou como está** (decisão do Marco se incomodar): em velocidade alta os raios das
+  calotas podem parecer parados ou girando para trás (efeito estroboscópico: a 100 km/h a roda dá ~55° por quadro a
+  60 FPS); no PC Ultra o FSR2 (antisserrilhado temporal) pode borrar os raios girando. Solução possível: disco borrado
+  acima de X km/h.
