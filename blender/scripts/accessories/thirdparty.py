@@ -14,7 +14,7 @@ import os
 
 import bpy
 
-from lib import extract
+from lib import extract, wheel_round
 
 _DOCS = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "docs"))
 _NOVO = os.path.join(_DOCS, "Modelos", "Modelos Melhorados")   # T-162: pasta nova; volta para a antiga se não existir
@@ -60,8 +60,16 @@ def _purge(before, keep_meshes=()):
         bpy.data.images.remove(im)
 
 
+def _round_wheel(objs, name):
+    """T-272 e5: aro de roda redondo, centrado no eixo e reto (girando no jogo não "respira" nem bamboleia)."""
+    before, after = wheel_round.true_round(objs)
+    print(f"[{name}] roda antes: {wheel_round.summary(before)}")
+    print(f"[{name}] roda depois: {wheel_round.summary(after)}")
+    return objs
+
+
 def _from_glb(path, boxes, mats, origin, scale=1.0, rot=0.0, budget=3000, max_size=99.0, min_size=0.0, exclude=(),
-              keep_box=None, objects=None, mat_override=None):
+              keep_box=None, objects=None, mat_override=None, round_wheel=False):
     def build(m):
         _need(path)
         before = set(bpy.data.objects)
@@ -80,7 +88,8 @@ def _from_glb(path, boxes, mats, origin, scale=1.0, rot=0.0, budget=3000, max_si
         if mat_override:
             for o in objs:
                 o["our_mat"] = mat_override.get(o["our_mat"], o["our_mat"])
-        return _finish(m, objs, budget)
+        objs = _finish(m, objs, budget)
+        return _round_wheel(objs, os.path.basename(path)) if round_wheel else objs
     return build
 
 
@@ -92,7 +101,7 @@ def _squash_x(objs, k):
         o.data.update()
 
 
-def _from_jac(parts: dict, origin, scale=1.0, budget=2000, keep_box=None, squash_x=1.0):
+def _from_jac(parts: dict, origin, scale=1.0, budget=2000, keep_box=None, squash_x=1.0, round_wheel=False):
     """Peças do JAC pelo NOME (`jac_src`, quadro do Canter): {nome: material nosso}."""
     def build(m):
         from truck3d import jac_src
@@ -110,7 +119,8 @@ def _from_jac(parts: dict, origin, scale=1.0, budget=2000, keep_box=None, squash
             extract.clip(out, *keep_box)
         out = [o for o in out if len(o.data.polygons) > 0]
         _purge(snap, out)
-        return _finish(m, out, budget)
+        out = _finish(m, out, budget)
+        return _round_wheel(out, "jac") if round_wheel else out
     return build
 
 
@@ -150,13 +160,13 @@ fumi_wing = _from_glb(
 fumi_sport_rims = _from_glb(
     FUMI, [((0.7, 0.4, 0.0), (1.2, 1.2, 0.8))], {"UCB_BOTTOM": "plastic"},
     origin=(1.02, 0.82, 0.38), rot=0.0, scale=1.22, budget=4000, min_size=0.3, objects=["wheel.tire.002_UCB_BOTTOM_0"],
-    keep_box=((-0.07, -0.5, -0.5), (0.05, 0.5, 0.5)), mat_override={"plastic": "paint_gold"})
+    keep_box=((-0.07, -0.5, -0.5), (0.05, 0.5, 0.5)), mat_override={"plastic": "paint_gold"}, round_wheel=True)
 
 # ---------------------------------------------------------------- JAC 1045 (quadro do Canter: frente +Y, metros)
 
 jac_steel_rims = _from_jac(
     {"Llantas_delantera_derecha.001": "chrome", "Llantas_delantera_derecha": "steel"},
-    origin=(1.17, 5.73, 0.45), scale=1.29, budget=3500, squash_x=0.2)
+    origin=(1.17, 5.73, 0.45), scale=1.29, budget=3500, squash_x=0.2, round_wheel=True)
 
 jac_toolbox = _from_jac(
     {"Tanque_y_caja.001": "steel", "Tanque_y_caja": "chrome"},

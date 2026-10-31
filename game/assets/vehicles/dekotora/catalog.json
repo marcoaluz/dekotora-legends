@@ -1889,9 +1889,9 @@
       "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
       "mirror_for_left": true,
       "dimensions_m": {
-        "x": 0.112,
-        "y": 0.717,
-        "z": 0.766
+        "x": 0.121,
+        "y": 0.737,
+        "z": 0.746
       },
       "triangles": 3300,
       "compatibility": [
