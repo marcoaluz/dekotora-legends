@@ -137,7 +137,7 @@ static func _fit_body(host: Node3D, body: String, cab: String, box: String, fram
 				if not _merged.has(ck):
 					_merged[ck] = _stretched(mi.mesh, mi.transform, y0, front, ext, sh)
 				mi.mesh = _merged[ck]
-			elif c is Node3D and String(c.name).begins_with("MOUNT_"):
+			elif c is Node3D and String(c.name).begins_with("MOUNT_") and not is_axle_mount(String(c.name)):
 				var n3: Node3D = c as Node3D
 				n3.position.z = -stretch_y(-n3.position.z, y0, front, ext, sh)
 	for c in host.get_children():
@@ -154,6 +154,13 @@ static func _fit_body(host: Node3D, body: String, cab: String, box: String, fram
 				c.free()
 				continue
 		c.name = target
+
+
+## T-272 e5: pontos presos aos eixos (MOUNT_WHEEL_*: calotas e rodas da loja) NAO esticam com a carga: as rodas, os
+## eixos e o chassi ficam onde estao. Antes o ponto da roda de tras andava ate 0,21 m para a frente (cacamba + curta)
+## e a calota girava em orbita em volta do eixo (rodas "tortas" em movimento).
+static func is_axle_mount(name: String) -> bool:
+	return name.begins_with("MOUNT_WHEEL_")
 
 
 static func _stretched(src: Mesh, xf: Transform3D, y0: float, front: float, ext: float, sh: float) -> Mesh:

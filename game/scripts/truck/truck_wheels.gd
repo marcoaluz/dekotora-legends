@@ -111,7 +111,10 @@ func part_transform(w: Node3D) -> Transform3D:
 		# deslocamento do ponto em relacao a roda que ele enfeita (frente: a propria; tras: a externa do 1o eixo),
 		# repetido no eixo de `w` (todos os eixos traseiros tem a mesma roda)
 		var off: Vector3 = m.origin - (_rel(ref).origin if ref != null else w_rest.origin)
-		target = Transform3D(m.basis, w_rest.origin + off)
+		# T-272 e5: so a distancia AO LONGO do eixo vale (face de fora do pneu); no plano da roda a peca fica sempre no
+		# centro do eixo, senao ela gira em orbita em volta dele (calota "torta" em movimento)
+		var axle: Vector3 = _rel(w.get_parent()).basis.x.normalized()
+		target = Transform3D(m.basis, w_rest.origin + axle * off.dot(axle))
 	if left:
 		target.basis = target.basis * Basis.from_scale(Vector3(-1, 1, 1))
 	return w_rest.affine_inverse() * target

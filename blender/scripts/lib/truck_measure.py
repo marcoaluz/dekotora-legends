@@ -52,7 +52,7 @@ def import_truck(path) -> dict:
                         w.y = kit_stretch(w.y, *st)
                         v.co = inv @ w
                     o.data.update()
-                elif o.name.startswith("MOUNT_"):
+                elif o.name.startswith("MOUNT_") and not o.name.startswith("MOUNT_WHEEL_"):   # T-272 e5: eixos não esticam
                     o.location.y = kit_stretch(o.matrix_world.translation.y, *st) - (o.matrix_world.translation.y - o.location.y)
             for o in new:
                 if o.type == "MESH" and o.name.startswith("frame_"):
