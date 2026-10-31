@@ -191,6 +191,8 @@ func _mount(j: Dictionary) -> void:
 		"sk_side": [Vector3(15.5, 1.3, mid), Vector3(0.0, 1.0, mid)],
 		"sk_ref": [Vector3(10.5, 1.5, -3.6), Vector3(0.0, 1.25, -3.6)],
 		"sk_arch": [Vector3(4.6, 1.0, 0.6), Vector3(1.2, 0.62, -2.3)],
+		"deck_tail": [Vector3(4.2, 5.0, front + 5.4), Vector3(0.0, 3.0, front + 1.8)],   # T-272 4b: deque e teto da cabine
+		"fender_close": [Vector3(4.2, 1.25, 0.4), Vector3(1.1, 0.75, -2.1)],          # T-272 4b: para-lamas de tras
 		"sk_front": [Vector3(4.8, 1.1, front + 2.4), Vector3(1.2, 0.6, front + 6.0)],
 		"sk_left": [Vector3(-15.5, 1.3, mid), Vector3(0.0, 1.0, mid)],
 		"sk_low": [Vector3(6.0, 0.35, -2.3), Vector3(0.0, 0.55, -2.3)],

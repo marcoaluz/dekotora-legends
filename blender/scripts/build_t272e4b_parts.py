@@ -233,6 +233,8 @@ def _treads(objs):
     """Degraus de um modelo: faces viradas para cima agrupadas pela altura -> [(z, x0, x1, y0, y1)] (Blender)."""
     groups = {}
     for o in objs:
+        if any(sl.material and "plastic" in sl.material.name for sl in o.material_slots):
+            continue                                              # (suportes pretos que sobem para o chassi: não é pisada)
         mw = o.matrix_world
         for p in o.data.polygons:
             n = (mw.to_3x3() @ p.normal).normalized()
@@ -272,7 +274,10 @@ def build_steps(m, todo):
                     sl.material = bpy.data.materials[sl.material.name.split(".")[0]]
         leds = []
         for k, (z, x0, x1, y0, y1) in enumerate(treads):
-            xe = x1 if sgn > 0 else x0
+            # face de fora: a borda mais saliente do degrau (friso cromado em volta da chapa), sem os suportes pretos
+            outer = [M.bounds([o])[1].x for o in meshes if not any(sl.material and "plastic" in sl.material.name
+                                                                     for sl in o.material_slots)]
+            xe = max([x1] + outer)
             ln = (y1 - y0) - 0.04
             face = K.Face((xe, y0 + 0.02 if sgn > 0 else y1 - 0.02, z - 0.032), (0, sgn * ln, 0), (0, 0, 0.024))
             cols = max(2, int(ln / 0.055))
@@ -282,8 +287,10 @@ def build_steps(m, todo):
         rel = f"accessories/sides/{s['id']}.glb"
         allm = meshes + leds
         roots = [o for o in new if o.parent is None]
-        for o in leds:
-            o.parent = roots[0] if roots else None
+        for o in leds:                                            # (mantém o lugar: o pai pode ter transformação)
+            if roots:
+                o.parent = roots[0]
+                o.matrix_parent_inverse = roots[0].matrix_world.inverted()
         export_glb(os.path.join(OUT, rel), new + leds)
         built[s["id"]] = allm
         e = dict(src)

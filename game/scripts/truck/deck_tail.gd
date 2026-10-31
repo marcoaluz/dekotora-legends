@@ -27,7 +27,8 @@ static func add(node: Node3D, mount: Node3D, s: Dictionary, surf: Dictionary, en
 	if room(s) <= 0.0:
 		return
 	var anchor: Vector3 = mount.position
-	var b: AABB = PartFit.aabb_in(node, mount)
+	# caixa da PECA (catalogo) no espaco do encaixe: o assento (SEAT_skirt) desce ate o teto e nao conta
+	var b: AABB = node.transform * SocketSeat.bounds(entry)
 	var hx: float = float((s["box"] as Array)[1][0]) - 0.006 if s.has("box") else 1.2
 	var x0: float = maxf(b.position.x, -hx)
 	var x1: float = minf(b.end.x, hx)
