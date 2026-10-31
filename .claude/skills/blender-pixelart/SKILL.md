@@ -431,3 +431,18 @@ um problema visual não puder ser entendido pelos renders.
   verdade use raios no BVH de luz sem as peças pequenas.
 - Armadilha: na prévia do build, os objetos de todas as peças (LEDs dos retrovisores, amostras) ficam na cena: esconda todos
   os MESH antes de fotografar uma peça.
+
+## Teto e laterais da T-272 etapa 4b
+
+- Medidas novas em `lib/t272b_measure.py`: `functional_lamps` (luzes que ficam no caminhão limpo: sem peça de luz de até
+  12 cm nem marcador âmbar 4×7×16 cm), `removed_lamp_faces` (para a BVH da escada da quina), `fenders` (eixos de trás por
+  lado, raio do para-lama de fábrica e espaço livre a cada 5° numa BVH SEM o para-lama de fábrica).
+- `truck_measure.led_strips` (chamada no `box_edges`, chave `led_strips`): contorno de 6 cm dentro da face; `strips`
+  (2,5 cm) continua para `paint_measure` e o foguete; `socket_rules._rocket_clip` põe o foguete por dentro do contorno grande.
+- Escada: `LADDER_ROOF` 0,30, `LEDBOX_H` 0,24 (truck_measure, socket_rules e accessories/ladder_t233); `ladder_cargo` tenta
+  0,30 / 0,20 / 0,10 acima da borda (`_ladder_cargo_at`).
+- Peças: `blender -b --factory-startup -P blender/scripts/build_t272e4b_parts.py -- [--only ids] [--no-preview]` (módulos
+  do contorno, amostras dos para-lamas, degraus com LED). Depois: escapamentos `build_t234_parts.py -- --only stack_... --no-art`,
+  escadas `build_t233_parts.py -- --only ladder_...`; dados `python -I tools/gen_t272e4b_data.py`.
+- Armadilha: importar um .glb numa cena que já tem materiais com o mesmo nome cria `chrome.001`; o jogo procura os materiais
+  pelo nome: troque o slot pelo material original antes de exportar (feito em `build_steps`).

@@ -2011,3 +2011,50 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Rede: protocolo 26** (peças novas no catálogo do servidor, regra dos faróis, ação `set_part_ledopt`, grade dos bots).
 - **Não mudou**: física e fórmulas, preços existentes, economia, `SAVE_VERSION`, deque/contorno/escapamento/escada/
   para-lamas/degraus (4b), rodas, traseira, carrocerias. Arquivos antigos dos 3 ids refeitos ficam no projeto (não apagados).
+
+## 2026-10-30 · T-272 etapa 4b · Teto e laterais: deque nas HAYATE, contorno de LED grande, escada, escapamentos, para-lamas por eixo e degraus com LED
+
+- **Pedido do Marco** (docx, imagens 7, 8 e 9 + texto): deque frontal certo nas cabines planas (sem espaço sobrando
+  atrás); contorno do baú/teto mais evidente, LEDs maiores e vários modelos; escapamentos iguais com LED/luz maior;
+  escada com o topo maior passando da cabine; para-lamas refeitos, vários modelos (alguns com LED), certos para cada
+  carga e número de rodas; degraus aprovados + versões com LED. Aplicadas as ★ P10 (a), P11 e P13 (peças novas).
+- **Deque (P10 a)**: só nas cabines com teto fundo (planas HAYATE: ~1,7 m de teto vazio atrás do deque) o deque ESTICA
+  PARA TRÁS até o fim do teto (`DeckTail`, nó `SEAT_tail`): plataforma na largura do deque e na cor da peça, assentada no
+  teto pela grade de raios, friso no alto e LEDs na lateral quando o deque tem LED. Regra: teto livre atrás do deque
+  ≥ 0,60 m (as outras cabines já ocupam o teto). O vão entre a cabine e a carga (~0,25 m, onde ficam os escapamentos)
+  continua. O encaixe `andon` não mudou (a caixa dele já ia até o fim do teto). Os 17 deques e o 2º nível não mudaram.
+- **Contorno do baú (imagem 9)**: faixas novas de 6 cm (antes 2,5 cm), inteiras dentro da face (não passam da quina) e
+  medidas só com as luzes que ficam no caminhão limpo (`t272b_measure.functional_lamps`: as luzinhas e marcadores que o
+  jogo tira não cortam mais o contorno), encaixe `box_light_*` com `strip_w`/`strip_t`. As faixas antigas continuam
+  medidas para as pinturas e o foguete. "Contorno de luz" (mesmos ids e preço) refeito com traços de LED de 4 × 22 cm
+  (antes 1,6 × 14 cm) + 3 modelos novos em cada lado (direita, esquerda, teto): lâmpadas grandes em copo cromado, blocos
+  de LED entre frisos e neon contínuo em canal cromado (módulos de 45 cm). LED/neon com a cor da luz separada.
+- **Foguete**: a faixa dele agora fica por dentro do contorno grande do teto (encolhe ~3–4 cm na largura e, em 7
+  caminhões, alguns cm no comprimento). Mesmos ids e preços.
+- **Escapamentos**: os 3 modelos aprovados não mudaram de forma; neon da ponta mais grosso + 2º anel e fendas do protetor
+  acesas (chaminé dupla), fendas âmbar 50% maiores (chaminé em J), discos acesos maiores + anel de neon (saída tripla).
+- **Escada (P11)**: trilho 0,30 m acima do teto (antes 0,10) e caixa de LED de 0,24 m (antes 0,16; LEDs maiores),
+  respeitando o deque (onde o deque passa por cima, como na JAC e nas planas, a escada para embaixo dele, como antes). Na
+  quina da carga (americana e Canter) a escada voltou a 0,34 m em todos os 9 caminhões com lugar (antes 0,20–0,22 nos
+  baús com fileiras de luzinhas); se a cabeceira da carga não deixa o trilho subir 0,30 m (graneleira), tenta 0,20 e
+  0,10. Tanque com americana continua sem escada.
+- **Para-lamas (imagem 8)**: UM para-lama por eixo de trás e por lado, lido do caminhão real por raios
+  (`t272b_measure.fenders`, encaixe `fenders_r/l`): leve 1, médio/graneleira/homenagens 2, longo 3, Canter 1; centro e
+  raio de cada pneu, largura do rodado de fora e, a cada 5°, o espaço até o fundo da carga, chassi, tanque e para-barro.
+  O arco é feito no jogo (`FenderFit`, como a saia da T-265): lado de dentro a 4,5 cm do pneu, espessura que encolhe onde
+  o espaço aperta e arco que para antes do que estiver no caminho (no alto ele entra embaixo do fundo da carga, como o
+  de fábrica); nunca entre rodas erradas; por dentro da saia lateral (as duas cabem juntas). O para-lama de FÁBRICA some
+  quando há um novo (`FenderFit.stock_rings` + `FrameFit.hide_stock`) e volta quando o novo sai. "Extensão de para-lama"
+  (mesmo id e preço) refeito como "Para-lama em arco com friso" + 4 novos: cromado com nervuras, com pontos de LED, com
+  linha de neon e xadrez com LED. Antes era uma peça clássica num ponto fixo do baú médio.
+- **Degraus (P13)**: os 3 aprovados não mudaram; 2 novos com LED que acompanha cada degrau (`step_metal_led`,
+  `kw_steps_led`: o modelo aprovado + fileira de LED na borda de fora de cada pisada, cor do LED escolhida na garagem).
+  Ficam no mesmo ponto dos aprovados (clássicos).
+- **Preços (PROPOSTA, faixas da REFERENCIA_PECAS §18)**: contornos novos ¥9.000–11.000 por lado (Fama 0/20), para-lamas
+  novos ¥18.000–26.000 (Fama 20), degraus com LED ¥7.000 e ¥18.000. Pesos nas faixas das atuais (contorno 13–15 kg,
+  para-lama 100–120 kg, degraus 38/63 kg). Os ids refeitos mantêm preço, peso e destaque.
+- **Encaixes**: `build_sockets.py` rodado UMA vez (56); diff por campo: mudaram só `box_light_*` (32 baús fechados),
+  `fenders_r/l` (novos, 56), `ladder_r/l` (altura; largura/lugar nos 10 da quina), `rocket_r/l` (faixa/ponta) e a
+  isenção `fenders` nas zonas das rodas (o teste confere cada vértice fora do cilindro do pneu). `.surf.json` iguais.
+- **Rede**: protocolo continua **26** (sem ação nova; peças novas só aparecem para quem tem o cliente novo; ids refeitos
+  com o mesmo peso). **Não mudou**: física, fórmulas, economia, preços existentes, rodas, traseira, carrocerias.

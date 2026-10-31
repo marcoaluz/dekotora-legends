@@ -95,3 +95,10 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
   Nunca um painel estreito e alto numa cabine plana (imagem 5 do Marco).
 - Extensão do para-choque e faróis auxiliares seguem o para-choque instalado; faróis só onde a frente do para-choque é lisa
   (para-choque que já tem lâmpadas/painéis de luz = sem faróis). Frisos só em chapa reta (americana não tem).
+
+## Teto e laterais (T-272 etapa 4b)
+
+- LED do contorno do baú tem de ler de longe: módulo de 6 cm de largura, lâmpada de 4 cm ou mais, sempre dentro da face
+  (nunca passando da quina). Para-lama acompanha cada eixo e some embaixo do fundo da carga (como o de fábrica); com LED,
+  pontos na face de fora; nunca um arco único cobrindo eixos diferentes.
+- Deque nas planas HAYATE estica até o fim do teto (plataforma na cor da peça), sem teto vazio atrás dele (imagem 7).

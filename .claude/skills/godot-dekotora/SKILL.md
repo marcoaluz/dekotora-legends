@@ -951,3 +951,22 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Armadilha: o modelo carregado por `PartFit.load_model` NÃO passou pelo `StockClean`: a malha do caminhão ainda tem as
   luzinhas da sobrancelha; para conferir contato com a chapa, monte a malha sem as malhas `lamp_*` (`FrontFit._truck_mesh`).
 - Protocolo 26.
+
+## Teto e laterais da T-272 etapa 4b (deque HAYATE, contorno grande, escada, para-lamas, degraus com LED)
+
+- Para-lamas: `FenderFit` (`truck/fender_fit.gd`, fit `fender`, encaixes `fenders_r/l` com `axles`: zc, yc, r, x_in/x_out,
+  x_lim, r_in, `room` a cada 5°). Um arco por eixo de trás feito no jogo (FrontMesh); `outer_radii`/`runs` = contas puras.
+  O lado esquerdo NÃO é espelhado (vem medido do lado dele: `apply` zera a escala). O para-lama de fábrica some pelo anel
+  (`FenderFit.stock_rings` + `FrameFit.hide_stock(..., rings)`, rodas nunca, `_is_wheel`); `TruckNode._after_frame_parts`
+  liga quando há peça de fit `fender`. Conferência `FenderFit.problems` (caixas + vértice fora do cilindro do pneu, mesmo
+  com a isenção `fenders` na zona da roda + nada abaixo de 0,10 m), chamada no `PartFit.check_part`.
+- Deque nas HAYATE: `DeckTail.add` (no `SocketSeat.seat`, depois do `_seat_deck`): plataforma `SEAT_tail` até o
+  `roof_end_z` quando o teto livre atrás do deque passa de 0,60 m. Malha no espaço do deque (inversa do transform).
+- Contorno grande: encaixe `box_light_*` com `strip_w` 0,06 / `strip_t` 0,045; módulos em `accessories/boxlight_t272/`
+  (dash 0,30 m; bulb/block/neon 0,45 m: `stretch.mid`). Triângulos do catálogo = módulo × pior caso de módulos lido dos encaixes.
+- Degraus com LED: clássicos (`MOUNT_STEP_*`) com `style: "deco"` (cor do LED pela garagem); `led_of` = id do aprovado.
+- Testes `-- --only=side_t272`; prints `bash tools/capture_t272e4b.sh [prints|folhas|tudo] [PASTA_MEDIA_DOCX]`.
+- Armadilha: `test_ladder_cargo_t267` conta luzes atrás da escada: passe o modelo pelo `StockClean.strip` antes (as luzinhas
+  que o jogo tira não contam). `test_accessories` espelho: fit `fender` = lado L medido (escala +1, centro em x < 0).
+- Armadilha: `make_thumbs_t271.gd` com muitas peças pode deixar a janela "Não respondendo" por minutos; rode em lotes
+  menores em segundo plano e confira a linha `THUMBS ok=`.

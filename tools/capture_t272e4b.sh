@@ -87,9 +87,29 @@ batch() {
     echo "--body=base --cab=chata --paint=#e9eef5 --parts=$s --view=fb_side --night --out=$RAW/degrau_${s}_noite.png" >> "$f"
   done
   # mesmos casos das imagens 7, 8 e 9 do docx
-  echo "--body=leve --cab=flat_wide --paint=#e9eef5 --parts=deck_cap_trio --view=ref34 --night --out=$RAW/docx7_agora.png" >> "$f"
-  echo "--body=base --cab=flat_wide --paint=#e9eef5 --parts=fender_extension --view=sk_side --night --out=$RAW/docx8_agora.png" >> "$f"
+  echo "--body=leve --cab=flat_wide --paint=#e9eef5 --parts=deck_cap_trio --view=deck_tail --out=$RAW/docx7_agora.png" >> "$f"
+  echo "--body=base --cab=flat_wide --paint=#e9eef5 --parts=fender_extension --view=fender_close --out=$RAW/docx8_agora.png" >> "$f"
   echo "--body=base --cab=flat_wide --paint=#e9eef5 --parts=boxlight_dash_r,boxlight_dash_l,boxlight_dash_top --view=back34 --night --out=$RAW/docx9_agora.png" >> "$f"
+  # de perto: deque nas HAYATE (estica até o fim do teto), para-lamas por eixo (sem/com/LED de noite), degraus com LED
+  for t in "base flat_wide" "leve flat_quad" "base chata"; do
+    read -r body cab <<< "$t"
+    for d in deck_cap_trio deck_led_box deck_pods_round; do
+      echo "--body=$body --cab=$cab --paint=#e9eef5 --parts=$d --view=deck_tail --out=$RAW/tail_${body}_${cab}_${d}.png" >> "$f"
+      echo "--body=$body --cab=$cab --paint=#e9eef5 --parts=$d --view=deck_tail --night --out=$RAW/tailn_${body}_${cab}_${d}.png" >> "$f"
+    done
+  done
+  for t in "leve chata" "base jac" "longo curta" "canter canter" "tanker chata"; do
+    read -r body cab <<< "$t"
+    echo "--body=$body --cab=$cab --paint=#e9eef5 --parts= --view=fender_close --out=$RAW/fc_${body}_sem.png" >> "$f"
+    for p in fender_extension fender_led_dots; do
+      echo "--body=$body --cab=$cab --paint=#e9eef5 --parts=$p --view=fender_close --out=$RAW/fc_${body}_${p}.png" >> "$f"
+    done
+    echo "--body=$body --cab=$cab --paint=#e9eef5 --parts=fender_led_dots --view=fender_close --night --out=$RAW/fc_${body}_led_noite.png" >> "$f"
+  done
+  for s in step_metal_led kw_steps_led; do
+    echo "--body=base --cab=chata --paint=#e9eef5 --parts=$s --view=wheel_close --out=$RAW/st_${s}_dia.png" >> "$f"
+    echo "--body=base --cab=chata --paint=#e9eef5 --parts=$s --view=wheel_close --night --out=$RAW/st_${s}.png" >> "$f"
+  done
   echo "$f"
 }
 
@@ -127,6 +147,13 @@ sheets() {
   for s in "${STEPS[@]}"; do L+=("$r/degrau_${s}_dia.png" "$r/degrau_${s}_noite.png"); done
   for b in leve canter base tanker longo dump; do L+=("$r/plsaia_${b}_dia.png"); done
   sheet "$OUT/folha_escapamentos_degraus_paralama_saia.png" 4 400 "${L[@]}"
+  L=(); for t in base_flat_wide leve_flat_quad; do for d in deck_cap_trio deck_led_box deck_pods_round; do L+=("$r/tail_${t}_${d}.png"); done
+    for d in deck_cap_trio deck_led_box deck_pods_round; do L+=("$r/tailn_${t}_${d}.png"); done; done
+  for d in deck_cap_trio deck_led_box deck_pods_round; do L+=("$r/tail_base_chata_${d}.png"); done
+  sheet "$OUT/folha_deque_perto.png" 3 420 "${L[@]}"
+  L=(); for b in leve base longo canter tanker; do L+=("$r/fc_${b}_sem.png" "$r/fc_${b}_fender_extension.png" "$r/fc_${b}_fender_led_dots.png" "$r/fc_${b}_led_noite.png"); done
+  sheet "$OUT/folha_paralamas_perto.png" 4 400 "${L[@]}"
+  sheet "$OUT/folha_degraus_led_perto.png" 2 400 "$r/st_step_metal_led.png" "$r/st_step_metal_led_dia.png" "$r/st_kw_steps_led.png" "$r/st_kw_steps_led_dia.png"
   if [ -n "$MEDIA" ]; then
     sheet "$OUT/docx_imagens_7_8_9_antes_agora.png" 2 640 "$MEDIA/image7.png" "$r/docx7_agora.png" "$MEDIA/image8.png" "$r/docx8_agora.png" \
       "$MEDIA/image9.png" "$r/docx9_agora.png"
