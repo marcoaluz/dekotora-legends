@@ -65,6 +65,68 @@ func _setup_buses() -> void:
 		hp.cutoff_hz = EngineSoundMode.config().crossover_hz
 		hp.resonance = 0.5
 		AudioServer.add_bus_effect(hpi, hp)
+	_setup_voice_buses()
+
+
+## T-276: falas dos rivais e do jogador. "Voice" (volume das Opcoes) <- "VoiceRadio" (rival longe: radio de faixa
+## estreita) e "VoiceTunnel" (um pouco de eco). Music e Engine ganham um Amplify no fim: o "ducking" durante a fala.
+func _setup_voice_buses() -> void:
+	if AudioServer.get_bus_index("Voice") < 0:
+		AudioServer.add_bus()
+		var v: int = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(v, "Voice")
+		AudioServer.set_bus_send(v, "Master")
+	if AudioServer.get_bus_index("VoiceRadio") < 0:
+		AudioServer.add_bus()
+		var r: int = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(r, "VoiceRadio")
+		AudioServer.set_bus_send(r, "Voice")
+		var hp := AudioEffectHighPassFilter.new()
+		hp.cutoff_hz = 420.0
+		AudioServer.add_bus_effect(r, hp)
+		var lp := AudioEffectLowPassFilter.new()
+		lp.cutoff_hz = 2900.0
+		lp.resonance = 0.8
+		AudioServer.add_bus_effect(r, lp)
+		var dist := AudioEffectDistortion.new()
+		dist.mode = AudioEffectDistortion.MODE_OVERDRIVE
+		dist.drive = 0.18
+		dist.post_gain = -3.0
+		AudioServer.add_bus_effect(r, dist)
+	if AudioServer.get_bus_index("VoiceTunnel") < 0:
+		AudioServer.add_bus()
+		var t: int = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(t, "VoiceTunnel")
+		AudioServer.set_bus_send(t, "Voice")
+		var rv := AudioEffectReverb.new()
+		rv.room_size = 0.55
+		rv.damping = 0.6
+		rv.wet = 0.18
+		rv.dry = 0.9
+		rv.predelay_msec = 35.0
+		AudioServer.add_bus_effect(t, rv)
+	for name in ["Music", "Engine"]:
+		var idx: int = AudioServer.get_bus_index(name)
+		if idx >= 0 and _duck_effect(idx) < 0:
+			var amp := AudioEffectAmplify.new()
+			amp.resource_name = "voice_duck"
+			AudioServer.add_bus_effect(idx, amp)
+
+
+func _duck_effect(bus: int) -> int:
+	for i in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i).resource_name == "voice_duck":
+			return i
+	return -1
+
+
+## T-276: abaixa motor e musica (dB <= 0) enquanto alguem fala. 0 = volta ao normal.
+func set_duck(db: float) -> void:
+	for name in ["Music", "Engine"]:
+		var idx: int = AudioServer.get_bus_index(name)
+		var e: int = _duck_effect(idx) if idx >= 0 else -1
+		if e >= 0:
+			(AudioServer.get_bus_effect(idx, e) as AudioEffectAmplify).volume_db = db
 
 
 func apply_settings() -> void:
@@ -75,6 +137,7 @@ func apply_settings() -> void:
 	_set_bus("SFX", float(s.sfx_volume))
 	_set_bus("Engine", float(s.sfx_volume))
 	_set_bus("UI", float(s.sfx_volume))
+	_set_bus("Voice", float(s.voice_volume))                 # T-276
 
 
 func _set_bus(name: String, linear: float) -> void:

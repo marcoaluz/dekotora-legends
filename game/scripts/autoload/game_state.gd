@@ -513,6 +513,22 @@ func set_horn(id: String) -> void:
 	profile_changed.emit()
 
 
+## T-276: voz do jogador (botao de voz; VoiceBank, data/voices/voices/). Perfil "voice"; sem campo = a padrao.
+func player_voice() -> String:
+	var v: String = String(profile.get("voice", VoiceBank.PLAYER_DEFAULT))
+	return v if VoiceBank.is_valid(v) else VoiceBank.PLAYER_DEFAULT
+
+
+func set_voice(id: String) -> bool:
+	if not VoiceBank.is_valid(id):
+		return false
+	profile["voice"] = id
+	save_profile()
+	_act("set_voice", id)
+	profile_changed.emit()
+	return true
+
+
 # ---------------------------------------------------------------- cor L/R e letreiro (T-211)
 
 ## Estilo de uma peca da oficina: {"color": id de DecoColorDef, "sign": celula do letreiro}; vazio = de fabrica.
@@ -913,6 +929,7 @@ func truck_descriptor() -> Dictionary:
 		"cab_paint": paint_of(ProfileBuilds.CAB),                  # T-273: cor da cabine (protocolo 24; sem campo = a da carga)
 		"body": _usable_body(), "cab": CabCatalog.normalize(profile.get("cab", "")),
 		"horn": installed_horn(),                                  # T-173: os outros ouvem a buzina certa (protocolo 7)
+		"voice": player_voice(),                                   # T-276: voz do botao de voz (protocolo 27)
 		"systems": {"engine": float(profile["systems"]["engine"]), "steering": float(profile["systems"]["steering"])},
 	}.merged(Contracts.sim_fields(pending_contract))
 
@@ -1217,6 +1234,8 @@ func apply_action(action: String, arg: String) -> bool:
 		"set_horn":                                   # T-173
 			set_horn(arg)
 			return true
+		"set_voice":                                  # T-276
+			return set_voice(arg)
 		"set_part_color":                             # T-211: "id:cor"
 			var pc: PackedStringArray = arg.split(":")
 			return pc.size() == 2 and set_part_color(pc[0], pc[1])

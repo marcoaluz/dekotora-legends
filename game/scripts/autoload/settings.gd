@@ -32,6 +32,9 @@ var race_cam_routes: Dictionary = {}    # T-198: rota -> camera usada nela da ul
 var mirror_mode: int = 0                # T-198: retrovisor 0 automatico (RaceCamView.mirror_auto_on), 1 ligado, 2 desligado
 var cam_letterbox: bool = true          # T-198: faixas pretas da camera cinema
 var dev_unlock: bool = false            # modo de teste: dinheiro/Fama infinitos e tudo liberado (GameState.set_dev_unlock)
+var voice_volume: float = 0.9           # T-276: volume das falas (barramento Voice)
+var voice_strong: bool = true           # T-276: "Falas fortes" (desligado = so as educadas, de respeito e confiantes)
+var voice_subs: int = 1                 # T-276: legenda das falas 0 desligada, 1 portugues, 2 + romaji, 3 + kanji e romaji
 ## T-189: versao do arquivo de opcoes. Quem vinha de antes (sem a chave) e estava em Alta num PC com Forward+ sobe uma vez para Ultra.
 const GRAPHICS_VERSION: int = 2
 
@@ -77,6 +80,9 @@ func load_settings(path: String = PATH) -> void:
 	music_volume = float(cfg.get_value("audio", "music_volume", music_volume))
 	sfx_volume = float(cfg.get_value("audio", "sfx_volume", sfx_volume))
 	engine_sound = String(cfg.get_value("audio", "engine_sound", engine_sound))
+	voice_volume = float(cfg.get_value("audio", "voice_volume", voice_volume))
+	voice_strong = bool(cfg.get_value("audio", "voice_strong", voice_strong))
+	voice_subs = clampi(int(cfg.get_value("audio", "voice_subs", voice_subs)), 0, 3)
 	language = String(cfg.get_value("general", "language", language))
 	player_name = String(cfg.get_value("net", "player_name", player_name))
 	server_address = String(cfg.get_value("net", "server_address", server_address))
@@ -112,6 +118,9 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
 	cfg.set_value("audio", "engine_sound", engine_sound)
+	cfg.set_value("audio", "voice_volume", voice_volume)
+	cfg.set_value("audio", "voice_strong", voice_strong)
+	cfg.set_value("audio", "voice_subs", voice_subs)
 	cfg.set_value("general", "language", language)
 	cfg.set_value("net", "player_name", player_name)
 	cfg.set_value("net", "server_address", server_address)

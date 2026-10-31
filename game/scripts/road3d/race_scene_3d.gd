@@ -94,6 +94,7 @@ var _amb: RouteAmbience                 # T-217: outra pista, muros de pedra, ma
 var _vis_t: float = 0.0                 # T-217: relogio do cenario vivo (para na camera livre e na pausa)
 var _exposure: ExposureAdapt            # T-217: adaptacao do olho na boca dos tuneis (PC Forward+; null = celular)
 var _world_env: Environment
+var _voice: VoiceRace                   # T-276: vozes dos rivais e botao de voz (V / botao VOZ)
 
 
 func _ready() -> void:
@@ -374,6 +375,7 @@ func _ready() -> void:
 	_update_visuals(0.0, 0.0)
 	_snap_camera()
 	_setup_intro(args)
+	_setup_voices()
 	LoadClock.mark("abertura_montada")
 	var hidden: Vector3 = path.world_point(_player_z() + 22.0, _player_x(), -1.2)   # embaixo do asfalto, na frente da camera
 	_impact.warmup(hidden)
@@ -423,6 +425,45 @@ func _setup_audio() -> void:
 		_truck_sfx.append(sfx)
 	_turn_audio = TurnSignalAudio.new()          # T-170: tique-taque da seta e clique da alavanca (so do jogador)
 	_turn_audio.setup_from_bus(self, sim.trucks[player])
+
+
+## T-276: vozes. Offline: jogador = voz da garagem, rival da rota = a voz dele, bots = sorteio; online: a do grid
+## (descritor `voice`; bots pela semente, igual ao servidor).
+func _setup_voices() -> void:
+	var voices: Array[String] = []
+	var names: Array[String] = []
+	var seed_: int = int(Net.pending_setup.get("seed", 0)) if online else randi()
+	var rv: RivalDef = null if online else _route_rival()
+	for k in sim.trucks.size():
+		var vid: String = VoiceBank.bot_voice(seed_, k)
+		var who: String = Tr.t("voice.rival_n", [k + 1])
+		if online:
+			for e in Net.pending_setup["grid"]:
+				if int(e["idx"]) == k:
+					who = String(e.get("name", who)) if String(e.get("name", "")) != "" else who
+					if not bool(e["bot"]):
+						vid = String((e["loadout"] as Dictionary).get("voice", VoiceBank.PLAYER_DEFAULT))
+		elif k == player:
+			vid = gs.player_voice()
+		elif k == 1 and rv != null:
+			vid = rv.voice if VoiceBank.is_valid(rv.voice) else vid
+			who = rv.display_name
+		if k == player:
+			who = Tr.t("voice.you")
+		voices.append(vid if VoiceBank.is_valid(vid) else VoiceBank.PLAYER_DEFAULT)
+		names.append(who)
+	_voice = VoiceRace.attach(self, sim, player, online, voices, names, seed_, _hud_layer, input)
+	_voice.tunnel_amount = func() -> float: return _tunnel.amount if _tunnel != null else 0.0
+	_voice.player_z = _player_z
+	var full: bool = _intro != null and _intro.kind == DuelPlan.FULL
+	if full:
+		_voice.intro = _intro
+		_voice.intro_rival = _intro.pair[1] if _intro.pair.size() > 1 else -1
+	if not online:
+		var bots: Dictionary = {}
+		for b in _bots.size():
+			bots[b + 1] = _bots[b]
+		_voice.start_director(bots, full)
 
 
 ## Corrida online: monta os caminhoes do grid recebido do servidor (pecas, tinta, bots).
@@ -717,7 +758,9 @@ func _process(delta: float) -> void:
 			for b in _bots.size():
 				sim.set_command(b + 1, _bots[b].command_for(sim, b + 1, RaceSim.FIXED_DT))
 			sim.step()
-			_handle_events(sim.drain_events())
+			var evs: Array[Dictionary] = sim.drain_events()
+			evs.append_array(_voice.after_step(evs))      # T-276: quem fala (offline; online e o servidor)
+			_handle_events(evs)
 			_acc -= RaceSim.FIXED_DT
 	var alpha: float = clampf(_acc / RaceSim.FIXED_DT, 0.0, 1.0)
 	_update_visuals(alpha, dt)
@@ -803,6 +846,7 @@ func _handle_events(events: Array[Dictionary]) -> void:
 		_audio.on_event(e, player)
 		_feel.on_event(e)                            # T-219: congelamento, vibracao, pancada grave, fumaca de pneu
 		_demo.on_event(e, player, sim.time)
+		_voice.on_event(e)                           # T-276: fala (legenda + som)
 		if _debug_events:
 			print("EVENTO frame=%d %s" % [Engine.get_frames_drawn(), e])
 		match String(e["type"]):

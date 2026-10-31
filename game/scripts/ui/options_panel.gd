@@ -121,6 +121,11 @@ func _show(id: String) -> void:
 			_choice(Tr.t("options.engine_sound"), es.map(func(k: String) -> String: return Tr.t("options.engine_sound_" + (k if k != "" else "default"))),
 					maxi(es.find(String(_s.engine_sound)), 0), func(i: int) -> void: _s.engine_sound = es[i])
 			_hint(Tr.t("options.engine_sound_hint"))
+			_slider(Tr.t("options.voices"), _s.voice_volume, 0.0, 1.0, 0.05, func(v: float) -> void: _s.voice_volume = v, true)   # T-276
+			_toggle(Tr.t("options.voice_strong"), _s.voice_strong, func(on: bool) -> void: _s.voice_strong = on)
+			_choice(Tr.t("options.voice_subs"), [Tr.t("options.voice_subs_0"), Tr.t("options.voice_subs_1"), Tr.t("options.voice_subs_2"),
+					Tr.t("options.voice_subs_3")], int(_s.voice_subs), func(i: int) -> void: _s.voice_subs = i)
+			_hint(Tr.t("options.voice_hint"))
 		"account":
 			_account()
 		"advanced":                                   # T-181: camera livre de exploracao

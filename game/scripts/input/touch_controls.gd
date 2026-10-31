@@ -6,6 +6,7 @@ extends Control
 ## Tamanho ajustavel por Settings.touch_scale; semitransparente para nao esconder a estrada.
 ## T-241: botao OLHAR (olho, acima e a direita da seta direita): segurar = olhar para tras; deslizar o dedo para a
 ## esquerda/direita = olhar para aquele lado; soltar = volta. So a camera (escreve LocalInput.touch_look).
+## T-276: botao VOZ (ao lado da buzina, entre ela e o olho): toque curto = provocacao; segurar = roda de falas (deslizar e soltar).
 
 const BTN_COLOR := Color(0.03, 0.04, 0.09, 0.42)     # vidro escuro (nao esconde a estrada)
 const BTN_PRESSED := Color(1, 0.18, 0.53, 0.45)
@@ -22,6 +23,8 @@ var _look_from := Vector2.ZERO     # where that finger pressed
 var _look_dir: int = 0             # RaceLook.Dir chosen by the slide
 var _eye: Texture2D
 var _short: Dictionary = {}
+var _voice_finger: int = -1        # T-276: finger holding the voice button (sliding picks a wheel slot)
+var _voice_from := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -29,6 +32,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_font = UiTheme.heading_font(true)
 	_labels["horn"] = Tr.t("touch.horn")
+	_labels["voice"] = Tr.t("touch.voice")
 	_eye = UiKit.icon("eye")
 	for id in ["back", "left", "right"]:
 		_short[id] = Tr.t("look.short_" + id)
@@ -63,6 +67,7 @@ static func button_layout(hud_size: Vector2, s: float) -> Dictionary:
 		"passing": {"center": Vector2(w - 48, h - 135), "radius": 24.0 * s},
 		"horn": {"center": Vector2(99, h - 50 - 70.0 * s), "radius": 22.0 * s},     # T-144: entre e acima das setas
 		"look": {"center": Vector2(146 + 46.0 * s, h - 50 - 70.0 * s), "radius": 20.0 * s},   # T-241: acima/direita da seta >
+		"voice": {"center": Vector2(122.5 + 23.0 * s, h - 50 - 98.0 * s), "radius": 16.0 * s},  # T-276: entre a buzina e o olho, um pouco acima
 	}
 
 
@@ -75,6 +80,9 @@ func _input(event: InputEvent) -> void:
 				_look_finger = t.index
 				_look_from = t.position
 				_look_dir = RaceLook.Dir.BACK
+			elif b == "voice":
+				_voice_finger = t.index
+				_voice_from = _buttons["voice"]["center"]
 			if b != "":
 				_fingers[t.index] = b
 		else:
@@ -82,12 +90,18 @@ func _input(event: InputEvent) -> void:
 			if t.index == _look_finger:
 				_look_finger = -1
 				_look_dir = RaceLook.Dir.NONE
+			if t.index == _voice_finger:
+				_voice_finger = -1
 		_apply()
 	elif event is InputEventScreenDrag:
 		var d: InputEventScreenDrag = make_input_local(event) as InputEventScreenDrag
 		if d.index == _look_finger:                    # T-241: the slide picks the side; it stays the eye button
 			_look_dir = RaceLook.touch_dir(d.position.x - _look_from.x, float(_buttons["look"]["radius"]), _look_dir)
 			_apply()
+			return
+		if d.index == _voice_finger:                   # T-276: the slide picks a wheel slot; it stays the voice button
+			if target != null:
+				target.touch_voice_offset = d.position - _voice_from
 			return
 		var b2: String = _hit(d.position, false)
 		if b2 != "":
@@ -111,7 +125,7 @@ func _hit(p: Vector2, allow_look: bool) -> String:
 	var best: String = ""
 	var best_d: float = 1e9
 	for name in _buttons:
-		if name == "look" and not allow_look:
+		if (name == "look" or name == "voice") and not allow_look:
 			continue
 		var d: float = p.distance_to(_buttons[name]["center"])
 		if d <= float(_buttons[name]["radius"]) * HIT_MUL and d < best_d:
@@ -130,6 +144,9 @@ func _apply() -> void:
 	target.touch_passing = "passing" in held
 	target.touch_horn = "horn" in held
 	target.touch_look = _look_dir if _look_finger >= 0 else RaceLook.Dir.NONE
+	target.touch_voice = _voice_finger >= 0
+	if _voice_finger < 0:
+		target.touch_voice_offset = Vector2.ZERO
 	queue_redraw()
 
 
@@ -145,13 +162,15 @@ func _draw() -> void:
 		if name == "look":
 			_draw_look(c, r, on)
 			continue
+		if name == "voice" and target != null and target.voice_cooldown > 0.0:   # T-276: recharge ring
+			draw_arc(c, r - 2.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - target.voice_cooldown), 32, UiTheme.CYAN, 2.0, true)
 		if name == "left" or name == "right":            # seta desenhada (chevron)
 			var d: float = -1.0 if name == "left" else 1.0
 			var k: float = r * 0.28
 			draw_polyline(PackedVector2Array([c + Vector2(-d * k * 0.6, -k), c + Vector2(d * k * 0.6, 0), c + Vector2(-d * k * 0.6, k)]), Color(1, 1, 1, 0.9), 2.5, true)
 			continue
 		var text: String = _labels[name]
-		var fs: int = 15 if name == "throttle" else (8 if name == "horn" else 11)
+		var fs: int = 15 if name == "throttle" else (8 if name in ["horn", "voice"] else 11)
 		var sz: Vector2 = _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 		draw_string(_font, c + Vector2(-sz.x * 0.5, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.92))
 

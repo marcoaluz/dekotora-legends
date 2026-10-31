@@ -48,3 +48,4 @@ static func build(box: VBoxContainer, gs: Node) -> void:
 				gs.set_horn(id)
 			SoundPreview.horn(gs.get_node("/root/AudioBus"), gs.installed_horn()))
 		grid.add_child(b)
+	GarageVoices.build(box, gs)                    # T-276: voz do jogador (botao de voz na corrida)
