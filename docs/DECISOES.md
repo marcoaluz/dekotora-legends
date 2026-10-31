@@ -2124,3 +2124,58 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   calotas podem parecer parados ou girando para trás (efeito estroboscópico: a 100 km/h a roda dá ~55° por quadro a
   60 FPS); no PC Ultra o FSR2 (antisserrilhado temporal) pode borrar os raios girando. Solução possível: disco borrado
   acima de X km/h.
+
+## T-277 — Vozes geradas no ElevenLabs: como foram criadas (2026-10-31, etapa 1 = amostras; aguardando o OK do Marco)
+
+- **Autorização**: o Marco autorizou o Claude a usar a conta ElevenLabs dele para criar as vozes e gerar as falas.
+  Chave só em `.chaves.env` (nunca impressa nem gravada em outro lugar).
+- **Ferramenta**: `tools/gen_voices.py` (Python do sistema, **sem `-I`**, porque usa o numpy do usuário) + `tools/voice_post.py`
+  (Blender: decodifica, corta o silêncio, iguala o volume e grava OGG Vorbis; o PC não tem ffmpeg). Lê os textos de
+  `docs/audio_vozes.csv`. Reexecutável: `--only`, `--voice`, `--wave`, `--force`, `--takes N`, `--repost` (refaz o corte
+  sem gastar créditos), `--check` (duração), `--verify` (transcreve no ElevenLabs para conferir o japonês), `--status`.
+- **Vozes = Voice Design** (`eleven_ttv_v3`), uma por voz do jogo, com o `design_prompt` do `VoiceDef`. Os `voice_id`
+  (não são segredo) ficam em `game/data/voices/elevenlabs_voices.json`, junto com a prévia escolhida e as medidas.
+  - O **texto da prévia é uma fala CALMA no personagem** (5 registros: rude masculino/feminino, veterano m/f, educado em
+    keigo), não os gritos: na primeira tentativa, com o texto só de gritos, as 3 prévias do yankii saíram agudas
+    (250–370 Hz) e com o idioma detectado errado ("wuu"). A voz salva herda o jeito da prévia; os gritos vêm depois,
+    pelas marcações do v3 em cada fala. Essa voz errada foi apagada no ElevenLabs.
+  - Escolha automática entre as 3 prévias pelo tom (F0 mediano por YIN, alvo por idade/gênero; yankii e veteranos
+    preferem voz mais áspera). `--pick N` troca.
+  - Prévias escolhidas: yankii_m35 130 Hz, oyaji_m60 112 Hz, anego_f30 205 Hz (todas detectadas como japonês).
+- **Falas**: `eleven_v3` (aceita as marcações `[shouting]`, `[firmly]`, `[sighs]`...), `language_code` = `ja`,
+  stability 0,5 (Natural), saída `mp3_44100_192` (o plano Creator não libera PCM 44,1 kHz) → OGG mono 44,1 kHz, 80 kb/s,
+  silêncio cortado (25 ms antes, 70 ms depois), volume das partes faladas a −17 dBFS RMS, pico até −1 dBFS.
+  Semente fixa por fala e tomada (repetível no que o ElevenLabs permite). Com `--takes N` fica a tomada dentro de
+  0,6–2,5 s mais perto da duração alvo. Tomadas brutas em `audio_src/voices/` (fora do Git).
+  - O v3 às vezes deixa uma rajada curta (respiração ou borda do MP3) colada no fim do arquivo, depois de uma pausa:
+    o corte ignora isso (senão sobravam até 0,6 s de silêncio).
+- Existe também o `eleven_v4` (mesmo custo por caractere, lançado em setembro de 2026). Ficou o v3 porque é o que
+  `AUDIO_VOZES.md` pede e as marcações foram escritas para ele. Trocar é `--model eleven_v4` (decisão do Marco).
+- Créditos (plano Creator, 131.000 por mês): ~1 crédito por caractere do texto. Voice Design ~100–130 por voz. Amostras
+  (9 falas) ~150. A transcrição de conferência não apareceu no contador.
+
+## T-278 — Leva 1 aprovada + 2 vozes novas: mulher sensual e homem "estrada gritando" (2026-10-31)
+
+- O Marco ouviu e **aprovou** yankii_m35, anego_f30 e oyaji_m60. Sem escolha dele de tomadas/modelo: vale o recomendado
+  (v3, 2 tomadas por fala, fica a de melhor duração).
+- Pedido dele: "uma das vozes de mulher mais sexy e dos homens algumas meio estrada, gritando". Para não criar id nem
+  mexer nos rivais, foram **redesenhadas duas vozes do catálogo que ainda não tinham áudio** (prompt e timbre mudados na
+  fonte `tools/gen_voice_data_t276.py`, `.tres` e `AUDIO_VOZES.md`/CSV regerados):
+  - **reigi_f32** (educada, 32 anos) → contralto baixo, rouco e aveludado, sensual e provocante, onee-san sedutora em
+    keigo lento; nada explícito. Escolhida porque é adulta, fala keigo com ironia (fala 16 "ふふ、いい気味ですね") e
+    não é rival de ninguém. kozo_f18 foi descartada (18 anos); anego_f30 já estava aprovada.
+  - **aniki_m40** (durão, 40 anos) → caminhoneiro de estrada, voz rasgada de tanto gritar, fala alto como por cima do
+    motor e do vento. Diferente do yankii_m35 (briguento rápido) e do oyaji_m60 (grave e calmo).
+  - O texto falado das falas não mudou. Muda só a marcação v3 enviada ao ElevenLabs, pelo `tag_map` de cada voz em
+    `game/data/voices/elevenlabs_voices.json`: reigi_f32 coldly→seductively, sarcastic→teasing, politely→softly,
+    confident→sultry; aniki_m40 shouting→shouting hoarsely, confident/politely→loudly, excited→shouting,
+    mockingly→shouting mockingly. As duas com speed 1,1 (no v3 quase não muda a duração).
+  - Prévias do Voice Design com texto próprio: sensual em keigo e "falando alto por cima do motor" em frases inteiras
+    (prévia só de gritos dá idioma errado, ver T-277). Escolhidas: reigi_f32 161 Hz, aniki_m40 151 Hz e a mais áspera
+    das 3 (0,100); todas em japonês.
+- `take_picks` no json: tomada escolhida à mão (vale no `--repost`). yankii_m35_09 くたばれ = tomada 3, a 1ª transcrita
+  em japonês (t1 tinha saído "그때 말이야", coreano; t2 "くたぶれ").
+- Pós-processo: pausas internas acima de 0,22 s viram 0,16 s (falas lentas cabem melhor na janela, sem mexer na fala).
+- A janela 0,6–2,5 s é guia: o diretor segura o canal pela duração ALVO dos dados (`VoiceLineDef.duration`), não pelo
+  arquivo; fala um pouco mais longa só pode encostar na próxima. As falas longas gritadas (28, "道を空けろ、デコトラ魂を
+  見せてやる！") passam de 2,5 s em várias tomadas.
