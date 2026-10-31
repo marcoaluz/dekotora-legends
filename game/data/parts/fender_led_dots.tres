@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"fender_led_dots"
+display_key = "part.fender_led_dots"
+slot = &"fenders"
+zones = PackedStringArray("left", "right")
+weight_kg = 105.0
+durability = 90.0
+fame = 14
+price = 22000
+fame_required = 20
+accessory_id = "fender_led_dots"
+rarity = &"incomum"
+fame_min = 20

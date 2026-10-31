@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"fender_checker_led"
+display_key = "part.fender_checker_led"
+slot = &"fenders"
+zones = PackedStringArray("left", "right")
+weight_kg = 120.0
+durability = 95.0
+fame = 16
+price = 26000
+fame_required = 20
+accessory_id = "fender_checker_led"
+rarity = &"raro"
+fame_min = 20

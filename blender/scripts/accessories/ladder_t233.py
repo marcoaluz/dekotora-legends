@@ -31,7 +31,7 @@ def _brackets(m, z, wx, name):
             for k, sx in enumerate((-1, 1))]
 
 
-LEDBOX_H = 0.16                    # m: caixa com LED no alto da escada (passa do teto da cabine, como nas capturas 111–113)
+LEDBOX_H = 0.24                    # m: caixa com LED no alto da escada (T-272 4b, P11: 0,24; antes 0,16 da T-263)
 STEP_OUT = 0.15                    # m: estribo embaixo, junto da soleira (sai da lateral)
 
 
@@ -40,7 +40,7 @@ def _ledbox(m, wx, z0, name="ledbox"):
     from . import t211_kit as K
     o = [M.box(f"{name}_body", (2 * wx + 0.02, 0.09, LEDBOX_H), (0.0, BR + 0.045, z0 + LEDBOX_H / 2), m["body"], bevel=0.008, seg=1)]
     face = K.Face((wx - 0.01, BR + 0.09, z0 + 0.02), (-(2 * wx - 0.02), 0, 0), (0, 0, LEDBOX_H - 0.04))
-    o.append(K.led_grid(f"{name}_led", face, 0.0, 0.0, 1.0, 1.0, 4, 3, m["led"], fill=0.66, off=0.012, depth=0.010))
+    o.append(K.led_grid(f"{name}_led", face, 0.0, 0.0, 1.0, 1.0, 4, 3, m["led"], fill=0.78, off=0.012, depth=0.012))
     return o
 
 

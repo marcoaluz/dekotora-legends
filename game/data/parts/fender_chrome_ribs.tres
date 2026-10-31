@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"fender_chrome_ribs"
+display_key = "part.fender_chrome_ribs"
+slot = &"fenders"
+zones = PackedStringArray("left", "right")
+weight_kg = 100.0
+durability = 90.0
+fame = 12
+price = 18000
+fame_required = 20
+accessory_id = "fender_chrome_ribs"
+rarity = &"incomum"
+fame_min = 20

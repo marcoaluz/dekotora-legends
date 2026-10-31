@@ -79,10 +79,12 @@ def stack_neon_twin(m):
         o.append(M.cylinder(f"pipe_{k}", 0.05, STACK_H - 0.05, (x, 0, (STACK_H - 0.05) / 2), m["chrome"], axis="Z", seg=12))
         o.append(Z.lathe(f"tip_{k}", [(0.05, STACK_H - 0.06), (0.058, STACK_H - 0.02), (0.058, STACK_H), (0.045, STACK_H - 0.005)],
                          m["chrome"], axis="Z", seg=12, loc=(x, 0, 0)))
-        o.append(M.torus(f"neon_{k}", 0.058, 0.010, (x, 0, STACK_H - 0.035), m["neon"], axis="Z", seg=14, tube_seg=4))
+        # T-272 4b ("aumentar os led e luz deles"): neon mais grosso + 2o anel logo abaixo (a chaminé não muda)
+        o.append(M.torus(f"neon_{k}", 0.060, 0.017, (x, 0, STACK_H - 0.035), m["neon"], axis="Z", seg=16, tube_seg=6))
+        o.append(M.torus(f"neon2_{k}", 0.056, 0.012, (x, 0, STACK_H - 0.13), m["neon"], axis="Z", seg=16, tube_seg=6))
     o.append(M.box("guard", (0.02, 0.15, 0.80), (0.125, 0, 1.95), m["gold"], bevel=0.008, seg=1))
     for k in range(7):
-        o.append(M.box(f"slot_{k}", (0.006, 0.10, 0.035), (0.137, 0, 1.68 + k * 0.09), m["trim"], bevel=0.002, seg=1))
+        o.append(M.box(f"slot_{k}", (0.010, 0.11, 0.05), (0.137, 0, 1.68 + k * 0.09), m["neon"], bevel=0.002, seg=1))   # (4b: acesas)
     o += [_clamp(m, z, x=-0.10) for z in (0.6, 1.5, 2.3)]
     o.append(M.box("base", (0.28, 0.14, 0.05), (0.0, 0, 0.025), m["body"], bevel=0.01, seg=1))
     return o
@@ -99,7 +101,7 @@ def stack_j_amber(m):
     o.append(M.cylinder("guard", 0.085, 0.80, (0, 0, 1.6), m["body"], axis="Z", seg=14))
     for k in range(5):
         a = math.radians(-60 + k * 30)                    # fendas só no lado de fora (+X)
-        o.append(M.box(f"slit_{k}", (0.012, 0.022, 0.60), (math.cos(a) * 0.088, math.sin(a) * 0.088, 1.6), m["amber"],
+        o.append(M.box(f"slit_{k}", (0.018, 0.034, 0.68), (math.cos(a) * 0.089, math.sin(a) * 0.089, 1.6), m["amber"],   # (4b: maiores)
                        bevel=0.003, seg=1, rot=(0, 0, math.degrees(a))))
     for z in (1.18, 2.02):
         o.append(M.cylinder(f"band_{z}", 0.092, 0.03, (0, 0, z), m["chrome"], axis="Z", seg=14))
@@ -115,7 +117,8 @@ def stack_side_triple(m):
         o.append(M.cylinder(f"pipe_{k}", 0.035, 0.24, (0.01, 0, z), m["chrome"], axis="X", seg=12))
         o.append(Z.lathe(f"tip_{k}", [(0.035, 0.12), (0.045, 0.15), (0.045, 0.16), (0.03, 0.155)], m["chrome"],
                          axis="X", seg=12, loc=(0, 0, z)))
-        o.append(M.cylinder(f"glow_{k}", 0.03, 0.006, (0.152, 0, z), m["neon"], axis="X", seg=12))
+        o.append(M.cylinder(f"glow_{k}", 0.040, 0.010, (0.155, 0, z), m["neon"], axis="X", seg=14))   # (4b: maior)
+        o.append(M.torus(f"ring_{k}", 0.047, 0.008, (0.152, 0, z), m["neon"], axis="X", seg=16, tube_seg=6))
     o.append(M.box("heat_plate", (0.012, 0.12, 0.36), (-0.10, 0, 0.20), m["gold"], bevel=0.004, seg=1))
     return o
 

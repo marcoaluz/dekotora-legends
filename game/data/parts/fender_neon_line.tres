@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"fender_neon_line"
+display_key = "part.fender_neon_line"
+slot = &"fenders"
+zones = PackedStringArray("left", "right")
+weight_kg = 100.0
+durability = 90.0
+fame = 14
+price = 21000
+fame_required = 20
+accessory_id = "fender_neon_line"
+rarity = &"incomum"
+fame_min = 20

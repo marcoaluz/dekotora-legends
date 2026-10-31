@@ -1029,43 +1029,57 @@
     },
     {
       "id": "fender_extension",
-      "name": "Extensão de para-lama",
+      "name": "Para-lama em arco com friso",
       "category": "sides",
-      "model": "res://assets/vehicles/dekotora/accessories/sides/fender_extension.glb",
-      "mount_point": "MOUNT_FENDER_R",
-      "mount_point_left": "MOUNT_FENDER_L",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_fenders_r",
+      "mount_point_left": "SOCKET_fenders_l",
       "mirror_for_left": true,
-      "dimensions_m": {
-        "x": 0.373,
-        "y": 0.615,
-        "z": 1.94
+      "socket": "fenders_r",
+      "socket_left": "fenders_l",
+      "fit": "fender",
+      "fender": {
+        "t": 0.055,
+        "band": "deco_body",
+        "face": "chrome",
+        "inner": "deco_trim",
+        "stripes": [
+          0.82
+        ]
       },
-      "triangles": 1056,
+      "dimensions_m": {
+        "x": 0.75,
+        "y": 0.7,
+        "z": 1.4
+      },
+      "triangles": 1656,
       "compatibility": [
-        "dekotora_truck_base"
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
       "materials_used": [
         "chrome",
-        "paint_pink"
+        "deco_body",
+        "deco_trim"
       ],
-      "materials_available": {
-        "main": [
-          "paint_pink",
-          "paint_blue",
-          "paint_red",
-          "paint_white"
-        ],
-        "accent": [
-          "chrome",
-          "steel",
-          "paint_gold"
-        ]
-      },
+      "materials_available": {},
       "customizable": null,
-      "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/sides/fender_extension.blend",
-      "preview": "res://assets/vehicles/dekotora/previews/fender_extension_34.png",
-      "license": "original (gerado por script; sem texturas externas)",
-      "fit_warnings": []
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "nominal_w": 0.7,
+      "default_color": "rosa_branco",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "fade_end": 120.0
     },
     {
       "id": "hubcap_decorative",
@@ -5068,28 +5082,28 @@
       "id": "boxlight_dash_r",
       "name": "Contorno de luz – direita",
       "category": "lighting",
-      "model": "res://assets/vehicles/dekotora/accessories/rocket_t231/boxlight_dash.glb",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_dash.glb",
       "mount_point": "SOCKET_box_light_r",
       "mount_point_left": null,
       "mirror_for_left": false,
       "dimensions_m": {
-        "x": 0.022,
-        "y": 0.014,
+        "x": 0.055,
+        "y": 0.02,
         "z": 0.3
       },
       "bounds_godot": [
         [
-          -0.011,
+          -0.028,
           0.0,
           -0.3
         ],
         [
-          0.011,
-          0.014,
+          0.028,
+          0.02,
           -0.0
         ]
       ],
-      "triangles": 2106,
+      "triangles": 2340,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
@@ -5099,18 +5113,18 @@
       ],
       "materials_available": {},
       "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t231_boxlight_dash_day.png",
-      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_dash_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
       "fit_warnings": [],
       "tier": "oficina",
       "style": "deco",
       "socket": "box_light_r",
       "fit": "strips",
-      "nominal_w": 0.025,
+      "nominal_w": 0.06,
       "default_color": "preto_verde",
       "has_sign": false,
       "sign_cell": -1,
-      "captures": "102",
+      "captures": "docx do Marco (T-272 etapa 4b)",
       "pods": 0,
       "stack": null,
       "stretch": {
@@ -5118,41 +5132,41 @@
       },
       "module_tris": {
         "HEAD": 0,
-        "MID": 26,
+        "MID": 30,
         "TAIL": 0
       },
       "broken_tilt": [
         0.0,
         0.0
       ],
-      "fade_end": 90.0
+      "fade_end": 110.0
     },
     {
       "id": "boxlight_dash_l",
       "name": "Contorno de luz – esquerda",
       "category": "lighting",
-      "model": "res://assets/vehicles/dekotora/accessories/rocket_t231/boxlight_dash.glb",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_dash.glb",
       "mount_point": "SOCKET_box_light_l",
       "mount_point_left": null,
       "mirror_for_left": false,
       "dimensions_m": {
-        "x": 0.022,
-        "y": 0.014,
+        "x": 0.055,
+        "y": 0.02,
         "z": 0.3
       },
       "bounds_godot": [
         [
-          -0.011,
+          -0.028,
           0.0,
           -0.3
         ],
         [
-          0.011,
-          0.014,
+          0.028,
+          0.02,
           -0.0
         ]
       ],
-      "triangles": 2106,
+      "triangles": 2340,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
@@ -5162,18 +5176,18 @@
       ],
       "materials_available": {},
       "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t231_boxlight_dash_day.png",
-      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_dash_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
       "fit_warnings": [],
       "tier": "oficina",
       "style": "deco",
       "socket": "box_light_l",
       "fit": "strips",
-      "nominal_w": 0.025,
+      "nominal_w": 0.06,
       "default_color": "preto_verde",
       "has_sign": false,
       "sign_cell": -1,
-      "captures": "103",
+      "captures": "docx do Marco (T-272 etapa 4b)",
       "pods": 0,
       "stack": null,
       "stretch": {
@@ -5181,41 +5195,41 @@
       },
       "module_tris": {
         "HEAD": 0,
-        "MID": 26,
+        "MID": 30,
         "TAIL": 0
       },
       "broken_tilt": [
         0.0,
         0.0
       ],
-      "fade_end": 90.0
+      "fade_end": 110.0
     },
     {
       "id": "boxlight_dash_top",
       "name": "Contorno de luz – teto",
       "category": "lighting",
-      "model": "res://assets/vehicles/dekotora/accessories/rocket_t231/boxlight_dash.glb",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_dash.glb",
       "mount_point": "SOCKET_box_light_top",
       "mount_point_left": null,
       "mirror_for_left": false,
       "dimensions_m": {
-        "x": 0.022,
-        "y": 0.014,
+        "x": 0.055,
+        "y": 0.02,
         "z": 0.3
       },
       "bounds_godot": [
         [
-          -0.011,
+          -0.028,
           0.0,
           -0.3
         ],
         [
-          0.011,
-          0.014,
+          0.028,
+          0.02,
           -0.0
         ]
       ],
-      "triangles": 2314,
+      "triangles": 2640,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
@@ -5225,18 +5239,18 @@
       ],
       "materials_available": {},
       "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t231_boxlight_dash_day.png",
-      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_dash_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
       "fit_warnings": [],
       "tier": "oficina",
       "style": "deco",
       "socket": "box_light_top",
       "fit": "strips",
-      "nominal_w": 0.025,
+      "nominal_w": 0.06,
       "default_color": "preto_verde",
       "has_sign": false,
       "sign_cell": -1,
-      "captures": "104",
+      "captures": "docx do Marco (T-272 etapa 4b)",
       "pods": 0,
       "stack": null,
       "stretch": {
@@ -5244,14 +5258,14 @@
       },
       "module_tris": {
         "HEAD": 0,
-        "MID": 26,
+        "MID": 30,
         "TAIL": 0
       },
       "broken_tilt": [
         0.0,
         0.0
       ],
-      "fade_end": 90.0
+      "fade_end": 110.0
     },
     {
       "id": "mural_ryu_kumo",
@@ -8382,192 +8396,6 @@
       "wheel_r": 0.52
     },
     {
-      "id": "stack_neon_twin",
-      "name": "Chaminé dupla com ponta neon",
-      "category": "sides",
-      "model": "res://assets/vehicles/dekotora/accessories/stack_t234/stack_neon_twin.glb",
-      "dimensions_m": {
-        "x": 0.28,
-        "y": 2.85,
-        "z": 0.15
-      },
-      "bounds_godot": [
-        [
-          -0.14,
-          0.0,
-          -0.075
-        ],
-        [
-          0.14,
-          2.85,
-          0.075
-        ]
-      ],
-      "triangles": 1968,
-      "compatibility": [
-        "todos (encaixe por caminhão: truck/sockets/*.json)"
-      ],
-      "materials_used": [
-        "chrome",
-        "deco_body",
-        "deco_neon",
-        "deco_trim",
-        "paint_gold"
-      ],
-      "materials_available": {},
-      "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t234_stack_neon_twin_day.png",
-      "license": "original (gerado por script; desenho nosso pelas propostas da T-211, nada copiado)",
-      "fit_warnings": [],
-      "tier": "oficina",
-      "style": "deco",
-      "fit": "stack",
-      "nominal_w": 0.3,
-      "default_color": "cromo_ciano",
-      "has_sign": false,
-      "sign_cell": -1,
-      "captures": "proposta T-211 (seção 19)",
-      "pods": 0,
-      "stack": null,
-      "broken_tilt": [
-        2.0,
-        5.0
-      ],
-      "mount_point": "SOCKET_exhaust_stacks_r",
-      "socket": "exhaust_stacks_r",
-      "mount_point_left": "SOCKET_exhaust_stacks_l",
-      "mirror_for_left": true,
-      "socket_left": "exhaust_stacks_l",
-      "nominal": [
-        0.3,
-        2.85,
-        0.18
-      ]
-    },
-    {
-      "id": "stack_j_amber",
-      "name": "Chaminé em J com fendas âmbar",
-      "category": "sides",
-      "model": "res://assets/vehicles/dekotora/accessories/stack_t234/stack_j_amber.glb",
-      "dimensions_m": {
-        "x": 0.291,
-        "y": 2.807,
-        "z": 0.184
-      },
-      "bounds_godot": [
-        [
-          -0.125,
-          0.0,
-          -0.092
-        ],
-        [
-          0.166,
-          2.807,
-          0.092
-        ]
-      ],
-      "triangles": 1392,
-      "compatibility": [
-        "todos (encaixe por caminhão: truck/sockets/*.json)"
-      ],
-      "materials_used": [
-        "chrome",
-        "deco_body",
-        "lamp_amber"
-      ],
-      "materials_available": {},
-      "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t234_stack_j_amber_day.png",
-      "license": "original (gerado por script; desenho nosso pelas propostas da T-211, nada copiado)",
-      "fit_warnings": [],
-      "tier": "oficina",
-      "style": "deco",
-      "fit": "stack",
-      "nominal_w": 0.3,
-      "default_color": "preto_ciano",
-      "has_sign": false,
-      "sign_cell": -1,
-      "captures": "proposta T-211 (seção 19)",
-      "pods": 0,
-      "stack": null,
-      "broken_tilt": [
-        2.0,
-        5.0
-      ],
-      "mount_point": "SOCKET_exhaust_stacks_r",
-      "socket": "exhaust_stacks_r",
-      "mount_point_left": "SOCKET_exhaust_stacks_l",
-      "mirror_for_left": true,
-      "socket_left": "exhaust_stacks_l",
-      "nominal": [
-        0.3,
-        2.85,
-        0.18
-      ]
-    },
-    {
-      "id": "stack_side_triple",
-      "name": "Saída lateral tripla acesa",
-      "category": "sides",
-      "model": "res://assets/vehicles/dekotora/accessories/stack_t234/stack_side_triple.glb",
-      "dimensions_m": {
-        "x": 0.295,
-        "y": 0.4,
-        "z": 0.14
-      },
-      "bounds_godot": [
-        [
-          -0.135,
-          0.0,
-          -0.07
-        ],
-        [
-          0.16,
-          0.4,
-          0.07
-        ]
-      ],
-      "triangles": 1136,
-      "compatibility": [
-        "todos (encaixe por caminhão: truck/sockets/*.json)"
-      ],
-      "materials_used": [
-        "chrome",
-        "deco_body",
-        "deco_neon",
-        "paint_gold"
-      ],
-      "materials_available": {},
-      "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t234_stack_side_triple_day.png",
-      "license": "original (gerado por script; desenho nosso pelas propostas da T-211, nada copiado)",
-      "fit_warnings": [],
-      "tier": "oficina",
-      "style": "deco",
-      "fit": "stack",
-      "nominal_w": 0.3,
-      "default_color": "cromo_rosa",
-      "has_sign": false,
-      "sign_cell": -1,
-      "captures": "proposta T-211 (seção 19)",
-      "pods": 0,
-      "stack": null,
-      "broken_tilt": [
-        2.0,
-        5.0
-      ],
-      "mount_point": "SOCKET_exhaust_stacks_r",
-      "socket": "exhaust_stacks_r",
-      "mount_point_left": "SOCKET_exhaust_stacks_l",
-      "mirror_for_left": true,
-      "socket_left": "exhaust_stacks_l",
-      "nominal": [
-        0.3,
-        2.85,
-        0.18
-      ]
-    },
-    {
       "id": "interior_curtain",
       "name": "Cortina franzida vermelha",
       "category": "front",
@@ -9558,232 +9386,6 @@
         "price": 4000,
         "triangles": 612
       }
-    },
-    {
-      "id": "ladder_neon",
-      "name": "Escada de neon",
-      "category": "sides",
-      "model": "res://assets/vehicles/dekotora/accessories/ladder_t233/ladder_neon.glb",
-      "mount_point": "SOCKET_ladder_r",
-      "mount_point_left": "SOCKET_ladder_l",
-      "mirror_for_left": true,
-      "dimensions_m": {
-        "x": 0.3,
-        "y": 1.02,
-        "z": 0.15
-      },
-      "bounds_godot": [
-        [
-          -0.15,
-          0.0,
-          -0.15
-        ],
-        [
-          0.15,
-          1.02,
-          -0.0
-        ]
-      ],
-      "triangles": 2184,
-      "compatibility": [
-        "todos (encaixe por caminhão: truck/sockets/*.json)"
-      ],
-      "materials_used": [
-        "chrome",
-        "deco_body",
-        "deco_checker",
-        "deco_led",
-        "deco_neon",
-        "deco_trim"
-      ],
-      "materials_available": {},
-      "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t233_ladder_neon_day.png",
-      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
-      "fit_warnings": [],
-      "tier": "oficina",
-      "style": "deco",
-      "socket": "ladder_r",
-      "fit": "ladder",
-      "nominal_w": 0.26,
-      "default_color": "preto_ciano",
-      "has_sign": false,
-      "sign_cell": -1,
-      "captures": "111",
-      "pods": 0,
-      "stack": null,
-      "socket_left": "ladder_l",
-      "module_tris": {
-        "TOP": 428,
-        "MID": 136,
-        "BOT": 256,
-        "CEN": 0,
-        "HEAD": 0,
-        "TAIL": 0,
-        "PADF": 0,
-        "PADS": 0
-      },
-      "stretch": {
-        "head": 0.12,
-        "mid": 0.62,
-        "tail": 0.12
-      },
-      "broken_tilt": [
-        0.0,
-        4.0
-      ],
-      "fade_end": 110.0,
-      "depth": 0.075
-    },
-    {
-      "id": "ladder_green",
-      "name": "Escada de luzes verdes",
-      "category": "sides",
-      "model": "res://assets/vehicles/dekotora/accessories/ladder_t233/ladder_green.glb",
-      "mount_point": "SOCKET_ladder_r",
-      "mount_point_left": "SOCKET_ladder_l",
-      "mirror_for_left": true,
-      "dimensions_m": {
-        "x": 0.3,
-        "y": 0.57,
-        "z": 0.15
-      },
-      "bounds_godot": [
-        [
-          -0.15,
-          0.0,
-          -0.15
-        ],
-        [
-          0.15,
-          0.57,
-          -0.0
-        ]
-      ],
-      "triangles": 4360,
-      "compatibility": [
-        "todos (encaixe por caminhão: truck/sockets/*.json)"
-      ],
-      "materials_used": [
-        "chrome",
-        "deco_body",
-        "deco_checker",
-        "deco_led",
-        "deco_trim"
-      ],
-      "materials_available": {},
-      "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t233_ladder_green_day.png",
-      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
-      "fit_warnings": [],
-      "tier": "oficina",
-      "style": "deco",
-      "socket": "ladder_r",
-      "fit": "ladder",
-      "nominal_w": 0.26,
-      "default_color": "preto_verde",
-      "has_sign": false,
-      "sign_cell": -1,
-      "captures": "112",
-      "pods": 0,
-      "stack": null,
-      "socket_left": "ladder_l",
-      "module_tris": {
-        "TOP": 408,
-        "MID": 156,
-        "BOT": 212,
-        "CEN": 0,
-        "HEAD": 0,
-        "TAIL": 0,
-        "PADF": 0,
-        "PADS": 0
-      },
-      "stretch": {
-        "head": 0.1,
-        "mid": 0.21,
-        "tail": 0.1
-      },
-      "broken_tilt": [
-        0.0,
-        4.0
-      ],
-      "fade_end": 110.0,
-      "depth": 0.075
-    },
-    {
-      "id": "ladder_chrome",
-      "name": "Escada cromada",
-      "category": "sides",
-      "model": "res://assets/vehicles/dekotora/accessories/ladder_t233/ladder_chrome.glb",
-      "mount_point": "SOCKET_ladder_r",
-      "mount_point_left": "SOCKET_ladder_l",
-      "mirror_for_left": true,
-      "dimensions_m": {
-        "x": 0.35,
-        "y": 0.66,
-        "z": 0.15
-      },
-      "bounds_godot": [
-        [
-          -0.175,
-          0.0,
-          -0.15
-        ],
-        [
-          0.175,
-          0.66,
-          -0.0
-        ]
-      ],
-      "triangles": 3608,
-      "compatibility": [
-        "todos (encaixe por caminhão: truck/sockets/*.json)"
-      ],
-      "materials_used": [
-        "chrome",
-        "deco_body",
-        "deco_checker",
-        "deco_led",
-        "deco_trim"
-      ],
-      "materials_available": {},
-      "customizable": null,
-      "preview": "res://assets/vehicles/dekotora/previews/t233_ladder_chrome_day.png",
-      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
-      "fit_warnings": [],
-      "tier": "oficina",
-      "style": "deco",
-      "socket": "ladder_r",
-      "fit": "ladder",
-      "nominal_w": 0.31,
-      "default_color": "cromo_ciano",
-      "has_sign": false,
-      "sign_cell": -1,
-      "captures": "113",
-      "pods": 0,
-      "stack": null,
-      "socket_left": "ladder_l",
-      "module_tris": {
-        "TOP": 512,
-        "MID": 136,
-        "BOT": 340,
-        "CEN": 0,
-        "HEAD": 0,
-        "TAIL": 0,
-        "PADF": 0,
-        "PADS": 0
-      },
-      "stretch": {
-        "head": 0.1,
-        "mid": 0.3,
-        "tail": 0.1
-      },
-      "broken_tilt": [
-        0.0,
-        4.0
-      ],
-      "fade_end": 110.0,
-      "depth": 0.075
     },
     {
       "id": "wall_praia_raposa_dourada",
@@ -11480,6 +11082,1306 @@
       "triangles": 3556,
       "nominal_w": 2.3,
       "fade_end": 90.0
+    },
+    {
+      "id": "boxlight_bulb_r",
+      "name": "Contorno de lâmpadas grandes – direita",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_bulb.glb",
+      "mount_point": "SOCKET_box_light_r",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.055,
+        "y": 0.032,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.028,
+          0.0,
+          -0.45
+        ],
+        [
+          0.028,
+          0.032,
+          -0.0
+        ]
+      ],
+      "triangles": 3744,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_bulb_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_r",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_bulb_l",
+      "name": "Contorno de lâmpadas grandes – esquerda",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_bulb.glb",
+      "mount_point": "SOCKET_box_light_l",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.055,
+        "y": 0.032,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.028,
+          0.0,
+          -0.45
+        ],
+        [
+          0.028,
+          0.032,
+          -0.0
+        ]
+      ],
+      "triangles": 3744,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_bulb_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_l",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_bulb_top",
+      "name": "Contorno de lâmpadas grandes – teto",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_bulb.glb",
+      "mount_point": "SOCKET_box_light_top",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.055,
+        "y": 0.032,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.028,
+          0.0,
+          -0.45
+        ],
+        [
+          0.028,
+          0.032,
+          -0.0
+        ]
+      ],
+      "triangles": 4176,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_bulb_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_top",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_block_r",
+      "name": "Contorno de blocos de LED – direita",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_block.glb",
+      "mount_point": "SOCKET_box_light_r",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.059,
+        "y": 0.022,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.022,
+          -0.0
+        ]
+      ],
+      "triangles": 3744,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_block_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_r",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_block_l",
+      "name": "Contorno de blocos de LED – esquerda",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_block.glb",
+      "mount_point": "SOCKET_box_light_l",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.059,
+        "y": 0.022,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.022,
+          -0.0
+        ]
+      ],
+      "triangles": 3744,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_block_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_l",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_block_top",
+      "name": "Contorno de blocos de LED – teto",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_block.glb",
+      "mount_point": "SOCKET_box_light_top",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.059,
+        "y": 0.022,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.022,
+          -0.0
+        ]
+      ],
+      "triangles": 4176,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_block_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_top",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_neon_r",
+      "name": "Contorno de neon contínuo – direita",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_neon.glb",
+      "mount_point": "SOCKET_box_light_r",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.058,
+        "y": 0.034,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.034,
+          -0.0
+        ]
+      ],
+      "triangles": 3328,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_neon_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_r",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 64,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_neon_l",
+      "name": "Contorno de neon contínuo – esquerda",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_neon.glb",
+      "mount_point": "SOCKET_box_light_l",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.058,
+        "y": 0.034,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.034,
+          -0.0
+        ]
+      ],
+      "triangles": 3328,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_neon_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_l",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 64,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_neon_top",
+      "name": "Contorno de neon contínuo – teto",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_neon.glb",
+      "mount_point": "SOCKET_box_light_top",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.058,
+        "y": 0.034,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.034,
+          -0.0
+        ]
+      ],
+      "triangles": 3712,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_neon_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_top",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 64,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "fender_chrome_ribs",
+      "name": "Para-lama cromado com nervuras",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_fenders_r",
+      "mount_point_left": "SOCKET_fenders_l",
+      "mirror_for_left": true,
+      "socket": "fenders_r",
+      "socket_left": "fenders_l",
+      "fit": "fender",
+      "fender": {
+        "t": 0.05,
+        "band": "chrome",
+        "face": "chrome",
+        "inner": "deco_trim",
+        "stripes": [
+          0.2,
+          0.45,
+          0.7
+        ],
+        "stripe_mat": "deco_trim"
+      },
+      "dimensions_m": {
+        "x": 0.75,
+        "y": 0.7,
+        "z": 1.4
+      },
+      "triangles": 2280,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "nominal_w": 0.7,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "fender_led_dots",
+      "name": "Para-lama com pontos de LED",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_fenders_r",
+      "mount_point_left": "SOCKET_fenders_l",
+      "mirror_for_left": true,
+      "socket": "fenders_r",
+      "socket_left": "fenders_l",
+      "fit": "fender",
+      "fender": {
+        "t": 0.06,
+        "band": "deco_body",
+        "face": "deco_trim",
+        "inner": "deco_trim",
+        "stripes": [
+          0.9
+        ],
+        "led": {
+          "step": 0.1,
+          "size": 0.034
+        }
+      },
+      "dimensions_m": {
+        "x": 0.75,
+        "y": 0.7,
+        "z": 1.4
+      },
+      "triangles": 1800,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "nominal_w": 0.7,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "fender_neon_line",
+      "name": "Para-lama com linha de neon",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_fenders_r",
+      "mount_point_left": "SOCKET_fenders_l",
+      "mirror_for_left": true,
+      "socket": "fenders_r",
+      "socket_left": "fenders_l",
+      "fit": "fender",
+      "fender": {
+        "t": 0.055,
+        "band": "deco_body",
+        "face": "chrome",
+        "inner": "deco_trim",
+        "neon": {
+          "w": 0.02
+        }
+      },
+      "dimensions_m": {
+        "x": 0.75,
+        "y": 0.7,
+        "z": 1.4
+      },
+      "triangles": 1656,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "nominal_w": 0.7,
+      "default_color": "preto_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "fender_checker_led",
+      "name": "Para-lama xadrez com LED",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_fenders_r",
+      "mount_point_left": "SOCKET_fenders_l",
+      "mirror_for_left": true,
+      "socket": "fenders_r",
+      "socket_left": "fenders_l",
+      "fit": "fender",
+      "fender": {
+        "t": 0.06,
+        "band": "deco_checker",
+        "face": "deco_body",
+        "inner": "deco_trim",
+        "stripes": [
+          0.05,
+          0.95
+        ],
+        "led": {
+          "step": 0.16,
+          "size": 0.04
+        }
+      },
+      "dimensions_m": {
+        "x": 0.75,
+        "y": 0.7,
+        "z": 1.4
+      },
+      "triangles": 2064,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "nominal_w": 0.7,
+      "default_color": "prata_marinho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        1.5,
+        3.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "step_metal_led",
+      "name": "Degrau metálico com LED",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/sides/step_metal_led.glb",
+      "mount_point": "MOUNT_STEP_R",
+      "mount_point_left": "MOUNT_STEP_L",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.345,
+        "y": 0.32,
+        "z": 0.75
+      },
+      "triangles": 1468,
+      "compatibility": [
+        "dekotora_truck_base"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led",
+        "plastic_black",
+        "steel"
+      ],
+      "materials_available": {
+        "main": [
+          "steel",
+          "chrome"
+        ],
+        "accent": [
+          "chrome"
+        ]
+      },
+      "customizable": null,
+      "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/sides/step_metal.blend",
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_step_metal_led_day.png",
+      "license": "original (gerado por script; sem texturas externas); LED: original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "style": "deco",
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "led_of": "step_metal"
+    },
+    {
+      "id": "kw_steps_led",
+      "name": "Degraus cromados com LED",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/sides/kw_steps_led.glb",
+      "mount_point": "MOUNT_STEP_R",
+      "mount_point_left": "MOUNT_STEP_L",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.252,
+        "y": 0.459,
+        "z": 0.852
+      },
+      "triangles": 2348,
+      "compatibility": [
+        "dekotora_truck_base"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led"
+      ],
+      "materials_available": {
+        "main": [
+          "chrome",
+          "steel",
+          "paint_gold"
+        ]
+      },
+      "customizable": null,
+      "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/sides/kw_steps.blend",
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_kw_steps_led_day.png",
+      "license": "Kenworth W990 Truck (Sketchfab, Henry S), Royalty Free/Sketchfab Standard; reduzida, sem marca; LED: original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "style": "deco",
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "led_of": "kw_steps"
+    },
+    {
+      "id": "stack_neon_twin",
+      "name": "Chaminé dupla com ponta neon",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/stack_t234/stack_neon_twin.glb",
+      "dimensions_m": {
+        "x": 0.282,
+        "y": 2.85,
+        "z": 0.154
+      },
+      "bounds_godot": [
+        [
+          -0.14,
+          0.0,
+          -0.077
+        ],
+        [
+          0.142,
+          2.85,
+          0.077
+        ]
+      ],
+      "triangles": 3056,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t234_stack_neon_twin_day.png",
+      "license": "original (gerado por script; desenho nosso pelas propostas da T-211, nada copiado)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "stack",
+      "nominal_w": 0.3,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "proposta T-211 (seção 19)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ],
+      "mount_point": "SOCKET_exhaust_stacks_r",
+      "socket": "exhaust_stacks_r",
+      "mount_point_left": "SOCKET_exhaust_stacks_l",
+      "mirror_for_left": true,
+      "socket_left": "exhaust_stacks_l",
+      "nominal": [
+        0.3,
+        2.85,
+        0.18
+      ]
+    },
+    {
+      "id": "stack_j_amber",
+      "name": "Chaminé em J com fendas âmbar",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/stack_t234/stack_j_amber.glb",
+      "dimensions_m": {
+        "x": 0.291,
+        "y": 2.807,
+        "z": 0.184
+      },
+      "bounds_godot": [
+        [
+          -0.125,
+          0.0,
+          -0.092
+        ],
+        [
+          0.166,
+          2.807,
+          0.092
+        ]
+      ],
+      "triangles": 1392,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "lamp_amber"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t234_stack_j_amber_day.png",
+      "license": "original (gerado por script; desenho nosso pelas propostas da T-211, nada copiado)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "stack",
+      "nominal_w": 0.3,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "proposta T-211 (seção 19)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ],
+      "mount_point": "SOCKET_exhaust_stacks_r",
+      "socket": "exhaust_stacks_r",
+      "mount_point_left": "SOCKET_exhaust_stacks_l",
+      "mirror_for_left": true,
+      "socket_left": "exhaust_stacks_l",
+      "nominal": [
+        0.3,
+        2.85,
+        0.18
+      ]
+    },
+    {
+      "id": "stack_side_triple",
+      "name": "Saída lateral tripla acesa",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/stack_t234/stack_side_triple.glb",
+      "dimensions_m": {
+        "x": 0.295,
+        "y": 0.4,
+        "z": 0.14
+      },
+      "bounds_godot": [
+        [
+          -0.135,
+          0.0,
+          -0.07
+        ],
+        [
+          0.16,
+          0.4,
+          0.07
+        ]
+      ],
+      "triangles": 2336,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t234_stack_side_triple_day.png",
+      "license": "original (gerado por script; desenho nosso pelas propostas da T-211, nada copiado)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "stack",
+      "nominal_w": 0.3,
+      "default_color": "cromo_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "proposta T-211 (seção 19)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ],
+      "mount_point": "SOCKET_exhaust_stacks_r",
+      "socket": "exhaust_stacks_r",
+      "mount_point_left": "SOCKET_exhaust_stacks_l",
+      "mirror_for_left": true,
+      "socket_left": "exhaust_stacks_l",
+      "nominal": [
+        0.3,
+        2.85,
+        0.18
+      ]
+    },
+    {
+      "id": "ladder_neon",
+      "name": "Escada de neon",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/ladder_t233/ladder_neon.glb",
+      "mount_point": "SOCKET_ladder_r",
+      "mount_point_left": "SOCKET_ladder_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.3,
+        "y": 1.1,
+        "z": 0.15
+      },
+      "bounds_godot": [
+        [
+          -0.15,
+          0.0,
+          -0.15
+        ],
+        [
+          0.15,
+          1.1,
+          -0.0
+        ]
+      ],
+      "triangles": 2184,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t233_ladder_neon_day.png",
+      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "ladder_r",
+      "fit": "ladder",
+      "nominal_w": 0.26,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "111",
+      "pods": 0,
+      "stack": null,
+      "socket_left": "ladder_l",
+      "module_tris": {
+        "TOP": 428,
+        "MID": 136,
+        "BOT": 256,
+        "CEN": 0,
+        "HEAD": 0,
+        "TAIL": 0,
+        "PADF": 0,
+        "PADS": 0
+      },
+      "stretch": {
+        "head": 0.12,
+        "mid": 0.62,
+        "tail": 0.12
+      },
+      "broken_tilt": [
+        0.0,
+        4.0
+      ],
+      "fade_end": 110.0,
+      "depth": 0.075
+    },
+    {
+      "id": "ladder_green",
+      "name": "Escada de luzes verdes",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/ladder_t233/ladder_green.glb",
+      "mount_point": "SOCKET_ladder_r",
+      "mount_point_left": "SOCKET_ladder_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.3,
+        "y": 0.65,
+        "z": 0.15
+      },
+      "bounds_godot": [
+        [
+          -0.15,
+          0.0,
+          -0.15
+        ],
+        [
+          0.15,
+          0.65,
+          -0.0
+        ]
+      ],
+      "triangles": 4360,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t233_ladder_green_day.png",
+      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "ladder_r",
+      "fit": "ladder",
+      "nominal_w": 0.26,
+      "default_color": "preto_verde",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "112",
+      "pods": 0,
+      "stack": null,
+      "socket_left": "ladder_l",
+      "module_tris": {
+        "TOP": 408,
+        "MID": 156,
+        "BOT": 212,
+        "CEN": 0,
+        "HEAD": 0,
+        "TAIL": 0,
+        "PADF": 0,
+        "PADS": 0
+      },
+      "stretch": {
+        "head": 0.1,
+        "mid": 0.21,
+        "tail": 0.1
+      },
+      "broken_tilt": [
+        0.0,
+        4.0
+      ],
+      "fade_end": 110.0,
+      "depth": 0.075
+    },
+    {
+      "id": "ladder_chrome",
+      "name": "Escada cromada",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/ladder_t233/ladder_chrome.glb",
+      "mount_point": "SOCKET_ladder_r",
+      "mount_point_left": "SOCKET_ladder_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.35,
+        "y": 0.74,
+        "z": 0.15
+      },
+      "bounds_godot": [
+        [
+          -0.175,
+          0.0,
+          -0.15
+        ],
+        [
+          0.175,
+          0.74,
+          -0.0
+        ]
+      ],
+      "triangles": 3608,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_checker",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t233_ladder_chrome_day.png",
+      "license": "original (gerado por script; desenho nosso inspirado nas capturas da oficina, nada copiado)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "ladder_r",
+      "fit": "ladder",
+      "nominal_w": 0.31,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "113",
+      "pods": 0,
+      "stack": null,
+      "socket_left": "ladder_l",
+      "module_tris": {
+        "TOP": 512,
+        "MID": 136,
+        "BOT": 340,
+        "CEN": 0,
+        "HEAD": 0,
+        "TAIL": 0,
+        "PADF": 0,
+        "PADS": 0
+      },
+      "stretch": {
+        "head": 0.1,
+        "mid": 0.3,
+        "tail": 0.1
+      },
+      "broken_tilt": [
+        0.0,
+        4.0
+      ],
+      "fade_end": 110.0,
+      "depth": 0.075
     }
   ]
 }
