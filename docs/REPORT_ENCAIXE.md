@@ -71,64 +71,64 @@ Regras: `game/scripts/truck/part_fit.gd`; encaixes e zonas: `game/assets/vehicle
 
 | Caminhão | Para-choques OK | Escala | Foguetes OK | Faixa / comprimento do foguete | Contornos OK | Contorno (m: dir/esq/teto) | Falhas |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| alubox_americana | 11/11 | 1.03 | 7/7 | 0.29 / 8.13 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
-| alubox_chata | 11/11 | 1.03 | 7/7 | 0.29 / 8.16 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
-| alubox_curta | 11/11 | 1.03 | 7/7 | 0.29 / 9.24 m | 12/12 | 22.9/22.9/23.2 | nenhuma |
-| alubox_flat_quad | 11/11 | 1.03 | 7/7 | 0.29 / 8.16 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
-| alubox_flat_wide | 11/11 | 1.03 | 7/7 | 0.29 / 8.16 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
-| alubox_jac | 11/11 | 1.03 | 7/7 | 0.29 / 9.15 m | 12/12 | 22.7/22.7/23.0 | nenhuma |
-| base_americana | 11/11 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
-| base_chata | 11/11 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
-| base_curta | 11/11 | 1.08 | 7/7 | 0.29 / 8.94 m | 12/12 | 21.7/21.7/23.5 | nenhuma |
-| base_flat_quad | 11/11 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
-| base_flat_wide | 11/11 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
-| base_jac | 11/11 | 1.08 | 7/7 | 0.29 / 8.39 m | 12/12 | 20.5/20.5/22.4 | nenhuma |
-| canter | 11/11 | 0.95 | 7/7 | 0.29 / 4.54 m | 12/12 | 11.4/11.4/14.0 | nenhuma |
-| carreta (guardada) | 11/11 | 1.03 | 7/7 | 0.29 / 13.03 m | 12/12 | 27.1/27.1/30.8 | nenhuma |
-| dump_americana | 11/11 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_chata | 11/11 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_curta | 11/11 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_flat_quad | 11/11 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_flat_wide | 11/11 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_jac | 11/11 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_americana | 11/11 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_chata | 11/11 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_curta | 11/11 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_flat_quad | 11/11 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_flat_wide | 11/11 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_jac | 11/11 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| leve_americana | 11/11 | 1.03 | 7/7 | 0.29 / 4.89 m | 12/12 | 12.4/12.4/15.0 | nenhuma |
-| leve_chata | 11/11 | 1.03 | 7/7 | 0.29 / 4.94 m | 12/12 | 12.3/12.3/15.2 | nenhuma |
-| leve_curta | 11/11 | 1.03 | 7/7 | 0.29 / 6.09 m | 12/12 | 14.8/14.8/17.5 | nenhuma |
-| leve_flat_quad | 11/11 | 1.03 | 7/7 | 0.29 / 4.94 m | 12/12 | 12.3/12.3/15.2 | nenhuma |
-| leve_flat_wide | 11/11 | 1.03 | 7/7 | 0.29 / 4.94 m | 12/12 | 12.3/12.3/15.2 | nenhuma |
-| leve_jac | 11/11 | 1.03 | 7/7 | 0.29 / 5.59 m | 12/12 | 13.8/13.8/16.5 | nenhuma |
-| longo_americana | 11/11 | 1.03 | 7/7 | 0.29 / 9.29 m | 12/12 | 20.7/20.7/23.8 | nenhuma |
-| longo_chata | 11/11 | 1.03 | 7/7 | 0.29 / 9.34 m | 12/12 | 20.8/20.8/24.0 | nenhuma |
-| longo_curta | 11/11 | 1.03 | 7/7 | 0.29 / 10.49 m | 12/12 | 23.1/23.1/26.3 | nenhuma |
-| longo_flat_quad | 11/11 | 1.03 | 7/7 | 0.29 / 9.34 m | 12/12 | 20.8/20.8/24.0 | nenhuma |
-| longo_flat_wide | 11/11 | 1.03 | 7/7 | 0.29 / 9.34 m | 12/12 | 20.8/20.8/24.0 | nenhuma |
-| longo_jac | 11/11 | 1.03 | 7/7 | 0.29 / 9.99 m | 12/12 | 22.0/22.0/25.3 | nenhuma |
-| pinkbox_americana | 11/11 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
-| pinkbox_chata | 11/11 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
-| pinkbox_curta | 11/11 | 1.03 | 7/7 | 0.29 / 8.69 m | 12/12 | 22.5/22.5/22.8 | nenhuma |
-| pinkbox_flat_quad | 11/11 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
-| pinkbox_flat_wide | 11/11 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
-| pinkbox_jac | 11/11 | 1.03 | 7/7 | 0.29 / 8.59 m | 12/12 | 22.3/22.3/22.6 | nenhuma |
-| tanker_americana | 11/11 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tanker_chata | 11/11 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tanker_curta | 11/11 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tanker_flat_quad | 11/11 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tanker_flat_wide | 11/11 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tanker_jac | 11/11 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_americana | 11/11 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_chata | 11/11 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_curta | 11/11 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_flat_quad | 11/11 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_flat_wide | 11/11 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_jac | 11/11 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
+| alubox_americana | 12/12 | 1.03 | 7/7 | 0.29 / 8.13 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
+| alubox_chata | 12/12 | 1.03 | 7/7 | 0.29 / 8.16 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
+| alubox_curta | 12/12 | 1.03 | 7/7 | 0.29 / 9.24 m | 12/12 | 22.9/22.9/23.2 | nenhuma |
+| alubox_flat_quad | 12/12 | 1.03 | 7/7 | 0.29 / 8.16 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
+| alubox_flat_wide | 12/12 | 1.03 | 7/7 | 0.29 / 8.16 m | 12/12 | 20.7/20.7/21.0 | nenhuma |
+| alubox_jac | 12/12 | 1.03 | 7/7 | 0.29 / 9.15 m | 12/12 | 22.7/22.7/23.0 | nenhuma |
+| base_americana | 12/12 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
+| base_chata | 12/12 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
+| base_curta | 12/12 | 1.08 | 7/7 | 0.29 / 8.94 m | 12/12 | 21.7/21.7/23.5 | nenhuma |
+| base_flat_quad | 12/12 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
+| base_flat_wide | 12/12 | 1.08 | 7/7 | 0.29 / 7.74 m | 12/12 | 19.1/19.1/21.1 | nenhuma |
+| base_jac | 12/12 | 1.08 | 7/7 | 0.29 / 8.39 m | 12/12 | 20.5/20.5/22.4 | nenhuma |
+| canter | 12/12 | 0.95 | 7/7 | 0.29 / 4.54 m | 12/12 | 11.4/11.4/14.0 | nenhuma |
+| carreta (guardada) | 12/12 | 1.03 | 7/7 | 0.29 / 13.03 m | 12/12 | 27.1/27.1/30.8 | nenhuma |
+| dump_americana | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
+| dump_chata | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
+| dump_curta | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
+| dump_flat_quad | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
+| dump_flat_wide | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
+| dump_jac | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
+| graneleira_americana | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
+| graneleira_chata | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
+| graneleira_curta | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
+| graneleira_flat_quad | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
+| graneleira_flat_wide | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
+| graneleira_jac | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
+| leve_americana | 12/12 | 1.03 | 7/7 | 0.29 / 4.89 m | 12/12 | 12.4/12.4/15.0 | nenhuma |
+| leve_chata | 12/12 | 1.03 | 7/7 | 0.29 / 4.94 m | 12/12 | 12.3/12.3/15.2 | nenhuma |
+| leve_curta | 12/12 | 1.03 | 7/7 | 0.29 / 6.09 m | 12/12 | 14.8/14.8/17.5 | nenhuma |
+| leve_flat_quad | 12/12 | 1.03 | 7/7 | 0.29 / 4.94 m | 12/12 | 12.3/12.3/15.2 | nenhuma |
+| leve_flat_wide | 12/12 | 1.03 | 7/7 | 0.29 / 4.94 m | 12/12 | 12.3/12.3/15.2 | nenhuma |
+| leve_jac | 12/12 | 1.03 | 7/7 | 0.29 / 5.59 m | 12/12 | 13.8/13.8/16.5 | nenhuma |
+| longo_americana | 12/12 | 1.03 | 7/7 | 0.29 / 9.29 m | 12/12 | 20.7/20.7/23.8 | nenhuma |
+| longo_chata | 12/12 | 1.03 | 7/7 | 0.29 / 9.34 m | 12/12 | 20.8/20.8/24.0 | nenhuma |
+| longo_curta | 12/12 | 1.03 | 7/7 | 0.29 / 10.49 m | 12/12 | 23.1/23.1/26.3 | nenhuma |
+| longo_flat_quad | 12/12 | 1.03 | 7/7 | 0.29 / 9.34 m | 12/12 | 20.8/20.8/24.0 | nenhuma |
+| longo_flat_wide | 12/12 | 1.03 | 7/7 | 0.29 / 9.34 m | 12/12 | 20.8/20.8/24.0 | nenhuma |
+| longo_jac | 12/12 | 1.03 | 7/7 | 0.29 / 9.99 m | 12/12 | 22.0/22.0/25.3 | nenhuma |
+| pinkbox_americana | 12/12 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
+| pinkbox_chata | 12/12 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
+| pinkbox_curta | 12/12 | 1.03 | 7/7 | 0.29 / 8.69 m | 12/12 | 22.5/22.5/22.8 | nenhuma |
+| pinkbox_flat_quad | 12/12 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
+| pinkbox_flat_wide | 12/12 | 1.03 | 7/7 | 0.29 / 7.74 m | 12/12 | 20.5/20.5/20.8 | nenhuma |
+| pinkbox_jac | 12/12 | 1.03 | 7/7 | 0.29 / 8.59 m | 12/12 | 22.3/22.3/22.6 | nenhuma |
+| tanker_americana | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tanker_chata | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tanker_curta | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tanker_flat_quad | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tanker_flat_wide | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tanker_jac | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tarp_americana | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tarp_chata | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tarp_curta | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tarp_flat_quad | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tarp_flat_wide | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tarp_jac | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
 
-Lote 2: **1224 de 1224** combinações cabem. Para-choque traseiro: largura do baú, atrás de tudo o que fica
+Lote 2: **1280 de 1280** combinações cabem. Para-choque traseiro: largura do baú, atrás de tudo o que fica
 embaixo dele (substitui o para-choque e as lanternas de fábrica de baixo: leva lanternas próprias e a caixa da
 placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por raios na lataria real
 (`truck_measure.box_edges`); conferidos vértice a vértice (`StripFit.problems`).
@@ -476,7 +476,7 @@ Frente T-272 e4a: **503 de 503** combinações cabem (a carreta guardada não co
 (`FrontFit.problems`): encosta no para-choque/na chapa (≤ 1,2 cm, sem entrar), nenhum vértice em zona protegida e a
 extensão acima de 0,14 m do chão. Com cada para-choque da oficina: `game/tests/test_front_t272.gd`.
 
-**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): 7317 de 7317 combinações cabem.**
+**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): 7373 de 7373 combinações cabem.**
 
 ## Falhas
 
@@ -487,9 +487,9 @@ largura do teto. Imagem das caixas e zonas: `docs/capturas_t211/encaixes_zonas.p
 ## Zonas protegidas e encaixes (exemplos)
 
 **base_chata**: windshield, headlight_l, headlight_r, front_lamp_l, front_lamp_r, blinker_front_l, blinker_rear_l, blinker_front_r, blinker_rear_r, rear_lamp_l, rear_lamp_r, front_plate, rear_plate, door_l, door_r, wheel_f_L, wheel_f_R, wheel_r_L_1, wheel_r_L_3, wheel_r_R_1, wheel_r_R_3, rear_doors
-encaixes: andon (seat), visor (seat), mirror_stay_r (stay), mirror_stay_l (stay), front_bumper (bumper), grille (grille), exhaust_stacks_r (point), exhaust_stacks_l (point), ladder_r (ladder), ladder_l (ladder), rocket_r (stretch), rocket_l (stretch), box_light_r (strips), box_light_l (strips), box_light_top (strips), side_skirts_r (skirt), side_skirts_l (skirt), rear_bumper (uniform), fenders_r (fender), fenders_l (fender), mural_r (face), mural_l (face), roof_paint (face), rear_paint (face), hubcaps (none), decals (none), horn_r (horn), horn_l (horn), interior (face), front_lip (lip), aux_lights (aux), front_trim (trim)
+encaixes: andon (seat), visor (seat), mirror_stay_r (stay), mirror_stay_l (stay), front_bumper (bumper), grille (grille), exhaust_stacks_r (point), exhaust_stacks_l (point), ladder_r (ladder), ladder_l (ladder), rocket_r (stretch), rocket_l (stretch), box_light_r (strips), box_light_l (strips), box_light_top (strips), box_light_rear (strips), side_skirts_r (skirt), side_skirts_l (skirt), rear_bumper (uniform), fenders_r (fender), fenders_l (fender), plate_front (plate), plate_rear (plate), mural_r (face), mural_l (face), roof_paint (face), rear_paint (face), hubcaps (none), decals (none), horn_r (horn), horn_l (horn), interior (face), front_lip (lip), aux_lights (aux), front_trim (trim)
 **canter**: windshield, headlight_l, headlight_r, front_lamp_l, front_lamp_r, blinker_front_l, blinker_rear_l, blinker_front_r, blinker_rear_r, rear_lamp_l, rear_lamp_r, front_plate, rear_plate, door_l, door_r, wheel_f_L, wheel_f_R, wheel_r_L_1, wheel_r_R_1, rear_doors
-encaixes: andon (seat), visor (seat), mirror_stay_r (stay), mirror_stay_l (stay), front_bumper (bumper), grille (grille), exhaust_stacks_r (point), exhaust_stacks_l (point), ladder_r (ladder), ladder_l (ladder), rocket_r (stretch), rocket_l (stretch), box_light_r (strips), box_light_l (strips), box_light_top (strips), side_skirts_r (skirt), side_skirts_l (skirt), rear_bumper (uniform), fenders_r (fender), fenders_l (fender), mural_r (face), mural_l (face), roof_paint (face), rear_paint (face), hubcaps (none), decals (none), horn_r (horn), horn_l (horn), interior (face), front_lip (lip), aux_lights (aux), front_trim (trim)
+encaixes: andon (seat), visor (seat), mirror_stay_r (stay), mirror_stay_l (stay), front_bumper (bumper), grille (grille), exhaust_stacks_r (point), exhaust_stacks_l (point), ladder_r (ladder), ladder_l (ladder), rocket_r (stretch), rocket_l (stretch), box_light_r (strips), box_light_l (strips), box_light_top (strips), box_light_rear (strips), side_skirts_r (skirt), side_skirts_l (skirt), rear_bumper (uniform), fenders_r (fender), fenders_l (fender), plate_front (plate), plate_rear (plate), mural_r (face), mural_l (face), roof_paint (face), rear_paint (face), hubcaps (none), decals (none), horn_r (horn), horn_l (horn), interior (face), front_lip (lip), aux_lights (aux), front_trim (trim)
 
 Isenções declaradas: `front_plate` (a placa fica em cima do para-choque) e `blinker_front_*` (o para-choque novo
 leva a seta junto) para `front_bumper`; `rear_plate` e `rear_lamp_*` (T-231: a peça leva lanternas e caixa da

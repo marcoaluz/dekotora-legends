@@ -27,10 +27,17 @@ static func handles(e: Dictionary) -> bool:
 ## `rb_decorative`), poe o topo-frente-meio da peca no ponto do encaixe.
 static func apply(node: Node3D, data: Dictionary, e: Dictionary) -> void:
 	var sc: float = TruckSockets.fit_scale(data, e)
-	node.scale = Vector3.ONE * sc
 	if String(e.get("align", "")) == "top_front":
 		var b: AABB = PartFit.aabb_in(node, node)
+		var rb: Dictionary = TruckSockets.socket(data, "rear_bumper")
+		if rb.has("box") and b.size.x > 0.0 and b.size.z > 0.0:
+			# (o classico tem pontas e e fundo: encolhe por igual ate caber na caixa do encaixe, na largura e no fundo)
+			var box: AABB = TruckSockets.aabb_of(rb["box"])
+			sc = minf(sc, minf(box.size.x / b.size.x, (box.end.z - float(rb["anchor"][2])) / b.size.z) * 0.995)
+		node.scale = Vector3.ONE * sc
 		node.position = -Vector3(b.get_center().x, b.end.y, b.position.z) * sc
+		return
+	node.scale = Vector3.ONE * sc
 
 
 static func rear(data: Dictionary) -> Dictionary:
