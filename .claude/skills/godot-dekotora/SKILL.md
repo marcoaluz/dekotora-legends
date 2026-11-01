@@ -1011,3 +1011,22 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Armadilha: GDScript não tem `%e` nem `%+f` no `%`: o texto sai sem formatar.
 - `shot_t231.gd --spin=GRAUS [--steer=x]` gira as rodas no print; vistas `wheels_rear` e `wheel_front` pela posição real
   das rodas de fora da direita. Sequência antes/depois: `bash tools/capture_t272e5.sh` (o "antes" roda num worktree).
+
+## T-272 etapa 6: traseira, placas e LED da porta (T-279)
+
+- Para-choque traseiro: `RearFit` (`truck/rear_fit.gd`; encaixe `rear_bumper.rear` medido no Blender): `apply` (escala pela
+  largura; `align: top_front` põe o topo-frente da peça no ponto, usado pelo clássico `rb_decorative`), `add_hidden`
+  (conjunto de fábrica some com peça), `strip_plate` (retângulo branco da placa de fábrica, P8, no `_ready` depois do
+  `StockClean`), `update` (suportes `RB_MOUNT` na cor `plastic_black`). Tudo junto em `TruckNode._refresh_stock` (um só
+  `FrameFit.hide_stock` para espelho + para-lama + para-choque).
+- Placas: `PlateFit` (`truck/plate_fit.gd`, fit `plate`, encaixes `plate_front`/`plate_rear`, lugares `plate_front`/`plate`).
+  `AccessoryCatalog.attach` só pendura; quem põe no lugar é `TruckNode._place_plates` → `TruckPlateSpots.spots` →
+  `PlateFit.place` (+ `tint_holders`). A placa (quad do `LicensePlates`) só aparece com moldura comprada (ou `show_plates`/
+  `factory_deco`). `PlateSpot.triangle_meshes` ignora malhas sob `SOCKET_plate_*` (`PlateSpot.in_plate`).
+- **Armadilha**: raio "de dentro" acha a face da FRENTE de um bloco (tanque: placa ficava dentro do bloco de trás). Use
+  `PlateSpot.surface_z_window` (raio vem de longe, 1º toque, aceita até 2 raios num pino saliente).
+- **Armadilha**: `FrameFit._without` deixa um triângulo degenerado [0,0,0] quando a superfície fica vazia: em teste que conta
+  triângulos "que sobraram", pule os degenerados.
+- Sonda `godot --headless --path game -s res://tools_dev/probe_rear_t272.gd -- [--only=stems] [--parts=ids] [--verbose]`;
+  testes `-- --only=rear_t272`; prints `bash tools/capture_t272e6.sh` (o "antes" num worktree; vistas `rb_*`, `plate_close`,
+  `plate_low`, `plate_fclose`).

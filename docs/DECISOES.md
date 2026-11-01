@@ -2179,3 +2179,43 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - A janela 0,6–2,5 s é guia: o diretor segura o canal pela duração ALVO dos dados (`VoiceLineDef.duration`), não pelo
   arquivo; fala um pouco mais longa só pode encostar na próxima. As falas longas gritadas (28, "道を空けろ、デコトラ魂を
   見せてやる！") passam de 2,5 s em várias tomadas.
+
+## T-272 etapa 6 — Traseira: para-choque encostado, placas compráveis e LED da porta de trás (2026-10-31, T-279)
+
+- **Para-choque traseiro sem flutuar (docx imagem 10)**, medido no Blender (`blender/scripts/lib/t272e6_measure.py`,
+  encaixe `rear_bumper.rear` nos 56 caminhões): longarinas do chassi (`rails`, onde terminam), o conjunto do para-choque de
+  fábrica (`hide_parts`: barra, lanternas e suportes, caixa justa por peça + material) e o fundo da carga (`sill_y`).
+  - Peça da oficina e o clássico (`rb_basic`/`rb_chrome`, modelo `rb_decorative`, agora no encaixe medido com
+    `align: top_front`): topo ENCOSTADO no fundo da carga (0,6 cm de folga) e frente encostada no que fica do caminhão;
+    o conjunto de fábrica some; a longarina continua até a frente da peça (+ chapa de pendurar se a peça fica toda acima
+    ou abaixo dela), na cor do chassi (`RearFit`, nós `RB_MOUNT`). Onde algo do caminhão já encosta na peça (escoras
+    cromadas da caçamba e da lona verde: `touch`) a longarina não é estendida.
+  - Sem peça: o para-choque de fábrica fica; a barra solta dos baús antigos (leve/médio/longo) ganha longarina + chapa de
+    pendurar; a dos de homenagem (alumínio, rosa, lona, caçamba) escora curta até o suporte mais perto. Graneleira, tanque
+    e Canter já eram presos (sem suporte extra). Peça clássica quebrada que some = o de fábrica volta (sem buraco).
+- **Placa de fábrica (retângulo branco) some de vez** (P8, `RearFit.strip_plate`, LODs também; `factory_deco` mantém).
+  O retângulo branco "caixa da placa" dos para-choques comprados fica na cor de acabamento da peça quando não há placa
+  comprada (nada de placa vazia branca) e volta branco com placa.
+- **Categoria Placas (proposta do Claude, conferir)**: 4 molduras × frente/trás = 8 peças. Lugares: `plate_front`
+  ("Placa dianteira", vai com a CABINE, P17) e `plate` ("Placa traseira", vai com a CARGA). Modelos: moldura cromada
+  (a de trás é a "Placa personalizada" antiga REFEITA, mesmo id `rear_plate_custom`, preço ¥3.000 e peso), moldura de LED
+  (¥8.000), moldura de lâmpadas "olho de peixe" (¥12.000, Fama 20) e aba iluminada com asinhas e neon (¥10.000, Fama 20);
+  cor das luzes pela garagem como nas outras peças com LED. A placa em si é a japonesa fictícia verde (comercial) de
+  sempre (`LicensePlates`/`PlateCatalog`), desenhada dentro da moldura; só aparece com placa comprada.
+  - Lugar (`PlateFit` + `TruckPlateSpots`): na caixa da placa do para-choque instalado (frente: da oficina ou o clássico;
+    trás: da oficina), a moldura encolhe para caber; sem caixa, na lataria (frente) ou, atrás, na face do para-choque
+    clássico, na barra de lanternas de fábrica (procura até 24 cm abaixo) ou pendurada 17 cm abaixo do fundo da carga,
+    recolhida 3,5 cm sob a quina, com uma chapa de suporte até o fundo da carga (nunca solta: conferido por raios nas 55
+    combinações × 8 placas, `tools_dev/probe_rear_t272.gd`).
+  - Pesos/destaque/preços = proposta (faixa das placas: 6–10 kg, Fama +5 a +10). Bots e rivais continuam sem placa (P8).
+- **Contorno de LED da porta de trás** (P12 a): os 4 modelos do contorno do baú (luz, lâmpadas grandes, blocos, neon) num
+  lugar novo `box_light_rear` ("Contorno da porta de trás", carga), faixa de 6 cm medida por raios nas 4 bordas da face
+  de trás, só nos trechos livres (trincos e travas da porta cortam as faixas) e 1,2 cm para dentro das faixas das
+  laterais; só baú fechado (graneleira, lona, tanque e caçamba: "só para baú fechado"). Preços proposta ¥5.000–9.000
+  (o contorno é menor que o das laterais).
+- **Rede**: protocolo continua **27** (nenhum APK desde o 23; o 27 da T-276 ainda não saiu). Peças novas mudam massa e
+  descritor: cliente e servidor precisam do mesmo catálogo (o APK novo leva).
+- **Encaixes regerados uma vez** (`build_sockets.py`, 56 JSON): só mudaram `rear_bumper` (ponto/caixa + `rear`),
+  `box_light_rear` (novo, 32 baús fechados), `plate_front`/`plate_rear` (novos) e isenções das zonas `blinker_rear_*`,
+  `rear_plate`, `front_plate`, `rear_doors`; `.surf.json` iguais.
+- Não é placa: o retângulo branco na porta de trás do Canter é do modelo da cabine/baú (não foi tirado).

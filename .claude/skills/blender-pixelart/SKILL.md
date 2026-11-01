@@ -457,3 +457,15 @@ um problema visual não puder ser entendido pelos renders.
 - Armadilha: ajustar a elipse a TODOS os vértices do aro (ou ao raio máximo por setor com setores finos demais numa malha
   reduzida) mistura raios de dentro e erra o centro; use só o contorno de fora, com setores largos o bastante.
 - `truck_measure.import_truck` não estica os pontos `MOUNT_WHEEL_*` do kit (igual ao jogo; nenhum encaixe usa esses pontos).
+
+## T-272 etapa 6: traseira medida e molduras de placa (T-279)
+
+- `lib/t272e6_measure.py` (`rear_mount`, chamado no `build_sockets.py` para todo caminhão com `box`): ilhas soltas de
+  todas as malhas (bmesh, vértices juntados), longarinas (> 2,5 m, estreitas), conjunto do para-choque de fábrica atrás do fim
+  delas e abaixo do fundo da carga, placa de fábrica (`paint_white` 0,40–0,60 × 0,17–0,30), barras soltas → suportes, lugar da
+  peça (topo no fundo da carga, frente encostada, por raios). Saída em `rear_bumper.rear`.
+- `truck_measure.rear_led_strips`: contorno da porta de trás (faixas de 6 cm, 4 bordas da face de trás).
+- `build_sockets.py -- --out PASTA_ABS` grava os JSON em outra pasta: gere lá, compare por chave com o HEAD (só as chaves
+  esperadas mudam) e só então copie para o jogo.
+- `build_t272e6_parts.py`: 4 molduras de placa (placa nominal 0,40 × 0,20 na origem, virada para +Z do Godot = −Y do
+  Blender, costas em 0); escreve o catálogo; depois `python -I tools/gen_t272e6_data.py` (contornos da porta, .tres, nomes).
