@@ -22,10 +22,11 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lib import paint_measure as PM, socket_rules as R, t234_measure as T234, t272b_measure as T4B, truck_measure as TM  # noqa: E402
+from lib import paint_measure as PM, socket_rules as R, t234_measure as T234, t272b_measure as T4B, t272e6_measure as T6, truck_measure as TM  # noqa: E402
 
 TRUCK_DIR = "game/assets/vehicles/dekotora/truck"
 OUT_DIR = TRUCK_DIR + "/sockets"
+OUT = [OUT_DIR]                                         # T-272 e6: --out PASTA grava em outro lugar (conferir antes)
 # Iguais ao TruckNode do jogo (LENGTH_DELTA e extra_mounts): onde ficam os escapamentos altos.
 LENGTH_DELTA = {"base": 0.0, "leve": -2.8, "longo": 1.6, "carreta": 5.5, "canter": -4.6, "graneleira": 0.0}
 # Carrocerias abertas (sem baú fechado; T-218: lona, tanque e caçamba).
@@ -110,6 +111,8 @@ def build_one(path: str) -> dict:
     data = TM.import_truck(source_of(path))
     m = TM.measure(data, body)
     m["open_body"] = body in OPEN_BODIES
+    if m.get("box"):
+        m["rear"] = T6.rear_mount(m)                            # T-272 e6: para-choque traseiro ligado ao chassi, placa
     m["surf"] = TM.surfaces(m)                                  # T-214: teto e testa medidos por raios
     m["edges"] = TM.box_edges(data, m)                          # T-231: traseira, foguete e contorno do baú
     m["front"] = TM.front_side(data, m)                         # T-233: frente, retrovisor e saias
@@ -141,15 +144,15 @@ def build_one(path: str) -> dict:
         "model": stem, "body": body, "cab": cab, "version": 1,
         "units": "metros; Godot: x direita, y cima, frente = -z, traseira do bau em z = 0",
         "scale_limits": [R.SCALE_MIN, R.SCALE_MAX],
-        "measure": {k: v for k, v in m.items() if k not in ("mounts", "surf", "edges", "paint", "front", "ladder_r", "ladder_l", "fenders")},
+        "measure": {k: v for k, v in m.items() if k not in ("mounts", "surf", "edges", "paint", "front", "ladder_r", "ladder_l", "fenders", "rear")},
         "sockets": sk, "protected": zones, "design_problems": probs,
         "surfaces": stem + ".surf.json",
     }
-    os.makedirs(OUT_DIR, exist_ok=True)
-    with open(os.path.join(OUT_DIR, stem + ".json"), "w", encoding="utf-8", newline="\n") as f:
+    os.makedirs(OUT[0], exist_ok=True)
+    with open(os.path.join(OUT[0], stem + ".json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     # grades de apoio (T-214) num arquivo a parte, compacto (milhares de numeros)
-    with open(os.path.join(OUT_DIR, stem + ".surf.json"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(OUT[0], stem + ".surf.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(m["surf"], f, ensure_ascii=False, separators=(",", ":"))
     c = m["cab"]
     an, vi = sk["andon"], sk["visor"]
@@ -159,7 +162,11 @@ def build_one(path: str) -> dict:
           f" para-brisa topo {c['windshield'][1][1]:.2f} viseira z {c['visor_back_z']:.2f} | {len(sk)} encaixes, {len(zones)} zonas,"
           f" {len(probs)} problemas")
     rb = sk.get("rear_bumper", {})
-    txt = f"para-choque tras larg {rb.get('width', 0):.2f} topo {rb.get('anchor', [0, 0])[1]:.2f} z {rb.get('anchor', [0, 0, 0])[2]:.2f}"
+    txt = f"para-choque tras larg {rb.get('width', 0):.2f} topo {rb.get('anchor', [0, 0])[1]:.3f} z {rb.get('anchor', [0, 0, 0])[2]:.3f}"
+    rq = rb.get("rear", {})
+    print(f"[sockets] {stem:34s} T-272e6 fundo {rq.get('sill_y')} longarinas {rq.get('rails')} fim {rq.get('rail_end_z')}"
+          f" | fabrica some {len(rq.get('hide_parts', []))} pecas, solto {m.get('rear', {}).get('stock_loose')}"
+          f" suportes {[(b['kind'], b['b']) for b in rq.get('stock_braces', [])]} | placa {rq.get('plate')} | peca {m.get('rear', {}).get('part')}")
     for k in ("rocket_r", "rocket_l"):
         if k in sk:
             txt += f" | {k} faixa {sk[k]['band']:.2f} compr {sk[k]['length']:.2f}"
@@ -253,7 +260,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="", help="lista de modelos sem o prefixo, ex.: base_chata,canter")
     ap.add_argument("--preview", default="", help="pasta ABSOLUTA para as imagens de conferência")
+    ap.add_argument("--out", default="", help="pasta ABSOLUTA para gravar os JSON (padrão: o jogo)")
     args = ap.parse_args(argv)
+    if args.out:
+        OUT[0] = args.out
     files = sorted(glob.glob(os.path.join(TRUCK_DIR, "dekotora_truck_*.glb")) +
                    [os.path.join(TRUCK_DIR, f"dekotora_truck_{b}_{c}.glb") for b, c in KIT_COMBOS])
     if args.only:

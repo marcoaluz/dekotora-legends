@@ -37,7 +37,7 @@ SKIRT_MIN = 0.40                   # = truck_measure.SKIRT_MIN (T-265; T-233: 0,
 # Encaixes que só existem em baú fechado (a graneleira é aberta).
 # T-232: o mural também (a graneleira/lona/tanque/caçamba não têm lateral de baú fechado)
 BOX_ONLY = ("rocket_r", "rocket_l", "box_light_top", "box_light_r", "box_light_l", "roof_paint", "rear_paint",
-            "mural_r", "mural_l")
+            "mural_r", "mural_l", "box_light_rear")
 
 
 def _box(x0, y0, z0, x1, y1, z1) -> list:
@@ -65,7 +65,10 @@ def protected_zones(m: dict, cab: str, extra_stacks: list) -> dict:
     for side, sx in (("l", -1), ("r", 1)):
         # a seta da frente fica na quina do para-choque: um para-choque novo leva a seta junto (ponto SIGNAL_* da peça)
         z[f"blinker_front_{side}"] = {"box": _box(sx * 1.05, 0.85, fz - 1.0, sx * 1.39, 1.05, fz + 0.07), "exempt": ["front_bumper"]}
-        z[f"blinker_rear_{side}"] = {"box": _box(sx * 1.05, 0.95, max(0.05, rz + 0.01), sx * 1.39, 1.15, 0.9), "exempt": []}
+        # T-272 e6: o para-choque traseiro da oficina leva as setas de trás (TruckSignals: lanterna mais de fora da peça)
+        # e agora sobe até o fundo da carga: isento desta zona (antiga, das caixas de seta soltas)
+        z[f"blinker_rear_{side}"] = {"box": _box(sx * 1.05, 0.95, max(0.05, rz + 0.01), sx * 1.39, 1.15, 0.9),
+                                     "exempt": ["rear_bumper", "box_light_rear"]}
     for side, b in m["rear_lamps"].items():
         # T-231: o para-choque traseiro novo SUBSTITUI as lanternas de fábrica de baixo (fica atrás delas e leva
         # lanternas próprias, que acendem): isento desta zona, como o da frente é isento da seta
@@ -74,10 +77,12 @@ def protected_zones(m: dict, cab: str, extra_stacks: list) -> dict:
     fy = FRONT_PLATE_Y.get(cab, 0.7)
     fb = m["mounts"].get("MOUNT_FRONT_BUMPER", [0, 0.5, fz])
     z["front_plate"] = {"box": _box(-PLATE_HALF[0], fy - PLATE_HALF[1], fb[2] - 0.6, PLATE_HALF[0], fy + PLATE_HALF[1], fb[2] - 0.12),
-                        "exempt": ["front_bumper"]}
+                        "exempt": ["front_bumper", "plate_front"]}
     ry = m["mounts"].get("MOUNT_REAR_PLATE", [0, 1.0, 0])[1]
+    # T-272 e6: sem placa de fábrica (P8); a placa comprada fica embaixo do fundo da carga (ou no para-choque) e o
+    # contorno de LED da porta de trás fica em cima dele
     z["rear_plate"] = {"box": _box(-PLATE_HALF[0], ry - PLATE_HALF[1], 0.02, PLATE_HALF[0], ry + PLATE_HALF[1], 0.6),
-                       "exempt": ["rear_bumper"]}
+                       "exempt": ["rear_bumper", "box_light_rear", "plate_rear"]}
     d = c["door"]
     for side, sx in (("l", -1), ("r", 1)):
         z[f"door_{side}"] = {"box": _box(sx * (c["half_w"] - 0.02), d["y"][0], d["z"][0], sx * (c["half_w"] + 0.35), d["y"][1], d["z"][1]),
@@ -94,7 +99,8 @@ def protected_zones(m: dict, cab: str, extra_stacks: list) -> dict:
     if "box" in m and not m.get("open_body"):
         bx = m["box"]
         z["rear_doors"] = {"box": _box(-(bx["half_w"] - 0.1), bx["bottom_y"] + 0.12, bx["rear_z"] + 0.01,
-                                       bx["half_w"] - 0.1, bx["top_y"] - 0.1, bx["rear_z"] + 0.35), "exempt": ["rear_paint"]}   # T-232: tinta na porta
+                                       bx["half_w"] - 0.1, bx["top_y"] - 0.1, bx["rear_z"] + 0.35),
+                               "exempt": ["rear_paint", "box_light_rear"]}   # T-232: tinta na porta; T-272 e6: LED da porta
     return z
 
 
@@ -289,12 +295,32 @@ def sockets(m: dict, extra_stacks: list) -> dict:
         # as lanternas de fábrica, levando lanternas próprias), topo abaixo das setas de trás; a placa vai na caixa da
         # placa da peça. Antes (T-211) a caixa ficava entre as lanternas de fábrica (1,5 m; 8 cm no Canter).
         rr = ed.get("rear")
-        if rr:
+        rm = m.get("rear")
+        if rm:
+            # T-272 etapa 6 (docx imagem 10: "tem que estar junto do caminhão e não flutuando"): topo ENCOSTADO no fundo da
+            # carga e frente encostada no que fica do caminhão (o conjunto de fábrica some com a peça; t272e6_measure). A
+            # longarina continua até a peça (`rear.rails`, o jogo monta: RearFit); o de fábrica solto ganha suportes.
+            pl = rm["part"]
+            hwr, top, face = pl["half_w"], pl["top"], pl["face"]
+            s["rear_bumper"] = {"box": _box(-(hwr + 0.03), max(0.12, top - 0.80), face - 0.005, hwr + 0.03, top + 0.005,
+                                            face + RB_DEPTH),
+                                "anchor": [0.0, top, face], "width": round(2 * hwr, 3), "fit": "uniform",
+                                "rear": {k: rm[k] for k in ("sill_y", "rail_end_z", "rails", "hide_parts", "plate_parts",
+                                                            "stock_braces", "stock_back_z", "plate")}}
+        elif rr:
             hwr = rr["half_w"] - 0.01
             s["rear_bumper"] = {"box": _box(-(hwr + 0.03), 0.12, rr["back_z"] - 0.005, hwr + 0.03, rr["top_y"] + 0.005,
                                             rr["back_z"] + RB_DEPTH),
                                 "anchor": [0.0, rr["top_y"], rr["back_z"]], "width": round(2 * hwr, 3), "fit": "uniform"}
     fender_sockets(s, m)                                  # T-272 4b: para-lamas por eixo
+    # T-272 etapa 6 (P8 + docx: "algumas placas... modelos com led e luz"): placas compráveis da frente e de trás. O lugar
+    # é do jogo (TruckPlateSpots: caixa da placa do para-choque instalado ou raios na lataria; PlateFit); aqui só o ponto
+    # padrão (placa de fábrica medida, ou o MOUNT_REAR_PLATE) para o nó existir em todo caminhão.
+    rp = (m.get("rear") or {}).get("plate")
+    ry = m["mounts"].get("MOUNT_REAR_PLATE", [0, 1.0, 0])
+    s["plate_front"] = {"anchor": [0.0, 0.0, 0.0], "fit": "plate"}
+    s["plate_rear"] = {"anchor": [0.0, rp["c"][1], rp["c"][2]] if rp else [0.0, round(ry[1], 3), round(ry[2], 3)],
+                       "fit": "plate"}
     # superfícies (sem volume: textura do material) e itens sem lugar físico
     for k in ("mural_r", "mural_l", "roof_paint", "rear_paint"):
         s[k] = {"fit": "face"}

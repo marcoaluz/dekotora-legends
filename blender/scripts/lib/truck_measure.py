@@ -301,6 +301,7 @@ ROCKET_RUN = 0.85
 LED_W = 0.06                      # m: largura da faixa do contorno grande
 LED_T = 0.045                     # m: quanto ele sai da face (a lâmpada maior tem 4 cm)
 LED_EDGE = 0.008                  # m: a faixa fica pelo menos isto para dentro da quina (não passa da carroceria)
+REAR_LED_CLEAR = 0.012            # m: T-272 e6: o contorno da porta de trás fica isto mais para dentro (caixas das laterais)
 
 
 def led_strips(data: dict, m: dict, tree) -> dict:
@@ -342,7 +343,34 @@ def led_strips(data: dict, m: dict, tree) -> dict:
         f = _best_line(tree, lamps, lambda z: ((-xe, top, z), (xe, top, z)), zs, n, (0, 0, 1), LED_W)
         if f:
             strips["box_light_top"] += _strip(f[1], f[2], n, (0, 0, 1), f[3], f[4])
+    strips["box_light_rear"] = rear_led_strips(tree, lamps, bx)
     return strips
+
+
+def rear_led_strips(tree, lamps, bx: dict) -> list:
+    """T-272 etapa 6 (P12 do Marco): contorno de LED da PORTA DE TRÁS (face de trás do baú), mesmas regras do contorno
+    grande: 4 bordas, faixa inteira dentro da face, só nos trechos livres. As lâmpadas da porta o jogo já tira
+    (RearDoorLamps, T-239): na face de trás só contam as saliências da lataria (trincos, frisos, faixa refletiva)."""
+    bh, top, bot, rz = bx["half_w"], bx["top_y"], bx["bottom_y"], bx["rear_z"]
+    inset = LED_W / 2 + LED_EDGE
+    if len(lamps):                                   # (a zona da porta de tras: lampadas que o jogo tira)
+        lamps = lamps[~((np.abs(lamps[:, 0]) <= bh + 0.06) & (lamps[:, 1] >= bot - 0.05) & (lamps[:, 2] >= rz - 0.03))]
+    n = (0, 0, 1)
+    out = []
+    xi = bh - inset - LED_W / 2 - 0.01
+    e = REAR_LED_CLEAR                               # (longe das caixas do contorno das laterais e do teto)
+    tl = _best_line(tree, lamps, lambda y: ((-xi, y, rz), (xi, y, rz)), _span(None, top - inset - e, top - 0.34), n, (0, 1, 0), LED_W)
+    bl = _best_line(tree, lamps, lambda y: ((-xi, y, rz), (xi, y, rz)), _span(None, bot + inset + e, bot + 0.34), n, (0, 1, 0), LED_W)
+    for f in (tl, bl):
+        if f:
+            out += _strip(f[1], f[2], n, (0, 1, 0), f[3], f[4])
+    ya = (bl[0] + LED_W / 2 + 0.01) if bl else bot + 0.05
+    yb = (tl[0] - LED_W / 2 - 0.01) if tl else top - 0.05
+    for sx in (-1, 1):
+        f = _best_line(tree, lamps, lambda xx: ((sx * xx, ya, rz), (sx * xx, yb, rz)), _span(None, bh - inset - e, bh - 0.32), n, (1, 0, 0), LED_W)
+        if f:
+            out += _strip(f[1], f[2], n, (1, 0, 0), f[3], f[4])
+    return out
 
 
 def _protrusion(tree, p, n, reach=0.6):
