@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"plate_wing_rear"
+display_key = "part.plate_wing_rear"
+slot = &"plate"
+zones = PackedStringArray("rear")
+weight_kg = 9.0
+durability = 15.0
+fame = 9
+price = 10000
+fame_required = 20
+accessory_id = "plate_wing_rear"
+rarity = &"incomum"
+fame_min = 20

@@ -20,7 +20,7 @@ const CAB := "cab"
 const BODY := "body"
 const KINDS: Array[String] = [CAB, BODY]
 ## Encaixes da CABINE (o resto e da carga; encaixe novo cai na carga). `andon_top` = 2o nivel do deque (T-215).
-const CAB_SLOTS: Array[String] = ["front_bumper", "front_lip", "grille", "front_trim", "front_ornament", "aux_lights",
+const CAB_SLOTS: Array[String] = ["front_bumper", "front_lip", "grille", "front_trim", "front_ornament", "aux_lights", "plate_front",
 	"mirror_stay", "interior", "visor", "roof_lights", "roof_frame", "roof_ornament", "roof_wing", "andon", "andon_top",
 	"horn", "steps", "ladder", "exhaust_stacks"]
 ## Lugares de adesivo da cabine (DecalCatalog.SLOTS); laterais e traseira sao da carga.

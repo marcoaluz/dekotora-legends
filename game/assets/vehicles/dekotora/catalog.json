@@ -1285,7 +1285,7 @@
       "name": "Para-choque traseiro decorativo",
       "category": "rear",
       "model": "res://assets/vehicles/dekotora/accessories/rear/rb_decorative.glb",
-      "mount_point": "MOUNT_REAR",
+      "mount_point": "SOCKET_rear_bumper",
       "mount_point_left": null,
       "mirror_for_left": false,
       "dimensions_m": {
@@ -1295,7 +1295,7 @@
       },
       "triangles": 1732,
       "compatibility": [
-        "dekotora_truck_base"
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
       "materials_used": [
         "chrome",
@@ -1318,7 +1318,11 @@
       "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/rear/rb_decorative.blend",
       "preview": "res://assets/vehicles/dekotora/previews/rb_decorative_34.png",
       "license": "original (gerado por script; sem texturas externas)",
-      "fit_warnings": []
+      "fit_warnings": [],
+      "socket": "rear_bumper",
+      "fit": "uniform",
+      "nominal_w": 2.6,
+      "align": "top_front"
     },
     {
       "id": "rear_panel_frame",
@@ -1444,48 +1448,59 @@
     },
     {
       "id": "rear_plate_custom",
-      "name": "Placa decorativa personalizável",
+      "name": "Placa com moldura cromada – traseira",
       "category": "rear",
-      "model": "res://assets/vehicles/dekotora/accessories/rear/rear_plate_custom.glb",
-      "mount_point": "MOUNT_REAR_PLATE",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_chrome.glb",
+      "mount_point": "SOCKET_plate_rear",
       "mount_point_left": null,
       "mirror_for_left": false,
       "dimensions_m": {
-        "x": 0.62,
-        "y": 0.39,
-        "z": 0.075
+        "x": 0.452,
+        "y": 0.252,
+        "z": 0.017
       },
-      "triangles": 4388,
+      "bounds_godot": [
+        [
+          -0.226,
+          -0.126,
+          -0.0
+        ],
+        [
+          0.226,
+          0.126,
+          0.017
+        ]
+      ],
+      "triangles": 260,
       "compatibility": [
-        "dekotora_truck_base"
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
       "materials_used": [
         "chrome",
-        "lamp_white",
-        "paint_white",
-        "plastic_black",
-        "steel"
+        "deco_trim"
       ],
-      "materials_available": {
-        "main": [
-          "chrome",
-          "steel",
-          "paint_gold"
-        ],
-        "accent": [
-          "paint_white",
-          "paint_gold",
-          "paint_pink"
-        ]
-      },
-      "customizable": {
-        "text_node": "PLATE_TEXT",
-        "face_node": "PLATE_FACE"
-      },
-      "source_blend": "res://assets/vehicles/dekotora/source_blend/accessories/rear/rear_plate_custom.blend",
-      "preview": "res://assets/vehicles/dekotora/previews/rear_plate_custom_34.png",
-      "license": "original (gerado por script; sem texturas externas)",
-      "fit_warnings": []
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_chrome_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_rear",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
     },
     {
       "id": "mudflap_designed",
@@ -5251,6 +5266,69 @@
       "has_sign": false,
       "sign_cell": -1,
       "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.3
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 30,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_dash_rear",
+      "name": "Contorno de luz – porta de trás",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_dash.glb",
+      "mount_point": "SOCKET_box_light_rear",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.055,
+        "y": 0.02,
+        "z": 0.3
+      },
+      "bounds_godot": [
+        [
+          -0.028,
+          0.0,
+          -0.3
+        ],
+        [
+          0.028,
+          0.02,
+          -0.0
+        ]
+      ],
+      "triangles": 810,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_dash_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_rear",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "preto_verde",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6, P12)",
       "pods": 0,
       "stack": null,
       "stretch": {
@@ -11276,6 +11354,70 @@
       "fade_end": 110.0
     },
     {
+      "id": "boxlight_bulb_rear",
+      "name": "Contorno de lâmpadas grandes – porta de trás",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_bulb.glb",
+      "mount_point": "SOCKET_box_light_rear",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.055,
+        "y": 0.032,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.028,
+          0.0,
+          -0.45
+        ],
+        [
+          0.028,
+          0.032,
+          -0.0
+        ]
+      ],
+      "triangles": 1296,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_bulb_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_rear",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6, P12)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
       "id": "boxlight_block_r",
       "name": "Contorno de blocos de LED – direita",
       "category": "lighting",
@@ -11468,6 +11610,70 @@
       "fade_end": 110.0
     },
     {
+      "id": "boxlight_block_rear",
+      "name": "Contorno de blocos de LED – porta de trás",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_block.glb",
+      "mount_point": "SOCKET_box_light_rear",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.059,
+        "y": 0.022,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.022,
+          -0.0
+        ]
+      ],
+      "triangles": 1296,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_block_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_rear",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6, P12)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 72,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
       "id": "boxlight_neon_r",
       "name": "Contorno de neon contínuo – direita",
       "category": "lighting",
@@ -11643,6 +11849,70 @@
       "has_sign": false,
       "sign_cell": -1,
       "captures": "docx do Marco (T-272 etapa 4b)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "mid": 0.45
+      },
+      "module_tris": {
+        "HEAD": 0,
+        "MID": 64,
+        "TAIL": 0
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 110.0
+    },
+    {
+      "id": "boxlight_neon_rear",
+      "name": "Contorno de neon contínuo – porta de trás",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boxlight_t272/boxlight_neon.glb",
+      "mount_point": "SOCKET_box_light_rear",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.058,
+        "y": 0.034,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -0.029,
+          0.0,
+          -0.45
+        ],
+        [
+          0.029,
+          0.034,
+          -0.0
+        ]
+      ],
+      "triangles": 1152,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272b_boxlight_neon_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 4b)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "box_light_rear",
+      "fit": "strips",
+      "nominal_w": 0.06,
+      "default_color": "cromo_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6, P12)",
       "pods": 0,
       "stack": null,
       "stretch": {
@@ -12382,6 +12652,410 @@
       ],
       "fade_end": 110.0,
       "depth": 0.075
+    },
+    {
+      "id": "plate_chrome_front",
+      "name": "Placa com moldura cromada – dianteira",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_chrome.glb",
+      "mount_point": "SOCKET_plate_front",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.452,
+        "y": 0.252,
+        "z": 0.017
+      },
+      "bounds_godot": [
+        [
+          -0.226,
+          -0.126,
+          -0.0
+        ],
+        [
+          0.226,
+          0.126,
+          0.017
+        ]
+      ],
+      "triangles": 260,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_chrome_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_front",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
+    },
+    {
+      "id": "plate_led_front",
+      "name": "Placa com moldura de LED – dianteira",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_led.glb",
+      "mount_point": "SOCKET_plate_front",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.484,
+        "y": 0.288,
+        "z": 0.022
+      },
+      "bounds_godot": [
+        [
+          -0.242,
+          -0.144,
+          -0.0
+        ],
+        [
+          0.242,
+          0.144,
+          0.022
+        ]
+      ],
+      "triangles": 968,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_led_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_front",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
+    },
+    {
+      "id": "plate_led_rear",
+      "name": "Placa com moldura de LED – traseira",
+      "category": "rear",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_led.glb",
+      "mount_point": "SOCKET_plate_rear",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.484,
+        "y": 0.288,
+        "z": 0.022
+      },
+      "bounds_godot": [
+        [
+          -0.242,
+          -0.144,
+          -0.0
+        ],
+        [
+          0.242,
+          0.144,
+          0.022
+        ]
+      ],
+      "triangles": 968,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_led_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_rear",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
+    },
+    {
+      "id": "plate_bulbs_front",
+      "name": "Placa com moldura de lâmpadas – dianteira",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_bulbs.glb",
+      "mount_point": "SOCKET_plate_front",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.54,
+        "y": 0.33,
+        "z": 0.034
+      },
+      "bounds_godot": [
+        [
+          -0.27,
+          -0.165,
+          -0.0
+        ],
+        [
+          0.27,
+          0.165,
+          0.034
+        ]
+      ],
+      "triangles": 2020,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_bulbs_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_front",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
+    },
+    {
+      "id": "plate_bulbs_rear",
+      "name": "Placa com moldura de lâmpadas – traseira",
+      "category": "rear",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_bulbs.glb",
+      "mount_point": "SOCKET_plate_rear",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.54,
+        "y": 0.33,
+        "z": 0.034
+      },
+      "bounds_godot": [
+        [
+          -0.27,
+          -0.165,
+          -0.0
+        ],
+        [
+          0.27,
+          0.165,
+          0.034
+        ]
+      ],
+      "triangles": 2020,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_bulbs_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_rear",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
+    },
+    {
+      "id": "plate_wing_front",
+      "name": "Placa com aba iluminada – dianteira",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_wing.glb",
+      "mount_point": "SOCKET_plate_front",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.68,
+        "y": 0.299,
+        "z": 0.075
+      },
+      "bounds_godot": [
+        [
+          -0.34,
+          -0.142,
+          -0.0
+        ],
+        [
+          0.34,
+          0.157,
+          0.075
+        ]
+      ],
+      "triangles": 636,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_wing_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_front",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "preto_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
+    },
+    {
+      "id": "plate_wing_rear",
+      "name": "Placa com aba iluminada – traseira",
+      "category": "rear",
+      "model": "res://assets/vehicles/dekotora/accessories/plate_t272/plate_wing.glb",
+      "mount_point": "SOCKET_plate_rear",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 0.68,
+        "y": 0.299,
+        "z": 0.075
+      },
+      "bounds_godot": [
+        [
+          -0.34,
+          -0.142,
+          -0.0
+        ],
+        [
+          0.34,
+          0.157,
+          0.075
+        ]
+      ],
+      "triangles": 636,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t272e6_plate_wing_day.png",
+      "license": "original (gerado por script; desenho nosso, T-272 etapa 6)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "plate_rear",
+      "fit": "plate",
+      "nominal_w": 0.4,
+      "plate_z": 0.01,
+      "default_color": "preto_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "docx do Marco (T-272 etapa 6)",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        4.0,
+        0.0
+      ],
+      "fade_end": 80.0
     }
   ]
 }

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"plate_bulbs_front"
+display_key = "part.plate_bulbs_front"
+slot = &"plate_front"
+zones = PackedStringArray("front")
+weight_kg = 8.0
+durability = 15.0
+fame = 10
+price = 12000
+fame_required = 20
+accessory_id = "plate_bulbs_front"
+rarity = &"incomum"
+fame_min = 20

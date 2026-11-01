@@ -37,6 +37,8 @@ static func build(model: Node3D, data: Dictionary) -> Node3D:
 		face_z = b.position.z
 	var rb: Dictionary = TruckSockets.socket(data, "rear_bumper")
 	var limit_z: float = TruckSockets.aabb_of(rb["box"]).position.z - 0.004 if rb.has("box") else face_z + 0.02
+	if rb.has("rear"):                         # T-272 e6: o encaixe da peca encostou na carga; a lanterna fica atras da barra
+		limit_z = float(rb["rear"].get("stock_back_z", limit_z)) + 0.005
 	var cy: float = strip_top + 0.03 + RADIUS + 0.025
 	var host: Node = model.get_child(0) if model.get_child_count() >= 1 and model.get_child(0) is Node3D else model
 	var root := Node3D.new()

@@ -87,6 +87,8 @@ var _blink := SignalBlink.new()             # T-170: ritmo do pisca (1,5 Hz)
 var _blink_shown: int = 0
 var _sockets: Dictionary = {}               # encaixes/medidas do .glb (TruckSockets)
 var _stock_rear: Node3D                     # T-239: lanterna de fabrica do jogo (so baus sem lanterna ambar atras)
+var _mirror_sides: Array = []               # T-272 e6: lados com haste de retrovisor (espelho de fabrica escondido)
+var _fender_on: bool = false                # T-272 e6: para-lama novo montado (o de fabrica some)
 var _brake: float = 0.0                     # T-239: 0..1 luz de freio (todas as luzes vermelhas)
 var _red_mats: Array[StandardMaterial3D] = []   # lanternas vermelhas de fabrica deste caminhao (brilham mais no freio)
 var _red_base: Array[float] = []
@@ -112,6 +114,7 @@ func _ready() -> void:
 	RearDoorLamps.strip(model, _sockets)             # T-239: porta de tras do bau sem luzes (so as do para-choque; LODs tambem)
 	if not factory_deco:
 		StockClean.strip(model, _sockets)            # T-272: sem luzinhas, andons e neon de baixo de fabrica (LODs tambem)
+		RearFit.strip_plate(model, _sockets)         # T-272 e6 (P8): sem o retangulo branco da placa de fabrica
 	if StockRearLamps.needed(model, _sockets):
 		_stock_rear = StockRearLamps.build(model, _sockets)
 	if chrome_mode != "":
@@ -133,6 +136,7 @@ func _ready() -> void:
 	_headlight.shadow_enabled = false
 	_headlight.visible = int(Engine.get_main_loop().root.get_node("Settings").quality) >= 1
 	add_child(_headlight)
+	_refresh_stock()                                 # T-272 e6: para-choque traseiro de fabrica com suportes
 	_queue_plates()
 
 
@@ -147,7 +151,11 @@ func _place_plates() -> void:
 	_plates_queued = false
 	if model == null or not is_inside_tree():
 		return
-	if not (show_plates or factory_deco):            # T-272: caminhao Dekotora sem placa
+	var legacy: bool = show_plates or factory_deco
+	if not legacy:
+		PlateFit.tint_holders(self, model)          # T-272 e6: caixa da placa do para-choque sem placa = cor da peca
+	var bought: bool = PlateFit.part_node(model, "plate_front") != null or PlateFit.part_node(model, "plate_rear") != null
+	if not (legacy or bought):                       # T-272: caminhao Dekotora sem placa (so a comprada, etapa 6)
 		if plates != null:
 			for pid in _plate_ids:
 				plates.set_plate(pid, Transform3D(), false)
@@ -156,12 +164,19 @@ func _place_plates() -> void:
 		plates = LicensePlates.new()
 		add_child(plates)
 	var s: Array = TruckPlateSpots.spots(self, model, shown_cab())
+	var q: Array = PlateFit.place(self, model, s)    # T-272 e6: molduras compradas no lugar (placa dentro delas)
 	if _plate_ids.is_empty():
 		var cell: int = plate_cell if plate_cell >= 0 else plates.pick(PlateCatalog.Style.GREEN, 0)
 		plate_cell = cell
 		_plate_ids = [plates.add_plate(self, s[0], cell), plates.add_plate(self, s[1], cell)]
-	plates.set_plate(_plate_ids[0], s[0], true)
-	plates.set_plate(_plate_ids[1], s[1], bool(s[2]))
+	if q[0] != null:
+		plates.set_plate(_plate_ids[0], q[0], true)
+	else:
+		plates.set_plate(_plate_ids[0], s[0], legacy)
+	if q[1] != null:
+		plates.set_plate(_plate_ids[1], q[1], true)
+	else:
+		plates.set_plate(_plate_ids[1], s[1], legacy and bool(s[2]))
 
 
 ## Luzinhas de marcacao (fileiras do bau, cabine, andon e das pecas): `on` = acesas (noite/tunel); apagadas
@@ -624,11 +639,24 @@ func _after_frame_parts(catalog: AccessoryCatalog, defs: Array[PartDef]) -> void
 			sides = ["r", "l"]
 		elif fit == "fender" and (d.factory_of == "" or d.factory_of == body_kind):
 			fender = true
-	var data: Dictionary = TruckSockets.for_model(model_path(body_kind, cab_kind))
-	# T-263: por material; T-272 4b: o para-lama de fabrica some quando ha um novo (o novo ocupa o lugar dele)
-	FrameFit.hide_stock(model, FrameFit.stock_boxes(data, sides), FrameFit.stock_mats(data, sides),
-			FenderFit.stock_rings(data) if fender else [])
+	_mirror_sides = sides
+	_fender_on = fender
+	_refresh_stock()
 	_place_blinkers()
+
+
+## O que as pecas substituem some da lataria de fabrica: espelho (T-263, por material), para-lama (T-272 4b, o novo ocupa
+## o lugar dele), para-choque traseiro de fabrica (T-272 e6, com peca da oficina) e a placa de fabrica (P8); e refaz os
+## suportes do para-choque traseiro (RearFit). Um so `hide_stock` (ele recalcula a malha a partir da original).
+func _refresh_stock() -> void:
+	if model == null:
+		return
+	var data: Dictionary = TruckSockets.for_model(model_path(body_kind, cab_kind))
+	var boxes: Array[AABB] = FrameFit.stock_boxes(data, _mirror_sides)
+	var mats: Array[String] = FrameFit.stock_mats(data, _mirror_sides)
+	RearFit.add_hidden(data, RearFit.part_node(model) != null, boxes, mats)
+	FrameFit.hide_stock(model, boxes, mats, FenderFit.stock_rings(data) if _fender_on else [])
+	RearFit.update(model, data)
 
 
 ## T-239: setas em cima das lampadas (TruckSignals). A lanterna de fabrica do jogo some quando ha para-choque traseiro
@@ -713,6 +741,16 @@ func set_part_state(part_id: String, state: String) -> void:
 			catalog.swap_material(node, "chrome", "steel")
 			if not node.has_meta("wheel_part"):          # peca de roda gira com o pneu: sem inclinar o encaixe
 				node.rotation.x = 0.06
+	for n in _acc_nodes[part_id]:                     # T-272 e6: para-choque traseiro que some volta o de fabrica (sem buraco)
+		if not is_instance_valid(n) or (n as Node).get_parent() == null:
+			continue
+		var pname: String = String((n as Node).get_parent().name)
+		if pname == "SOCKET_rear_bumper":
+			_refresh_stock()
+			_place_blinkers()
+		if (pname.ends_with("_bumper") or pname == "MOUNT_FRONT_BUMPER") and not (n as Node).has_meta("deco"):
+			_queue_plates()                          # (para-choque classico sumiu: a placa comprada vai para a lataria)
+		break
 
 
 ## Sincroniza todos os acessorios com o dano da simulacao (lista de pecas de TruckSim.loadout).

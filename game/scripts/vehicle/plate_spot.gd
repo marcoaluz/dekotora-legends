@@ -19,6 +19,8 @@ static func triangle_meshes(root: Node, y0: float = -INF, y1: float = INF) -> Ar
 		var m: MeshInstance3D = mi as MeshInstance3D
 		if m.mesh == null or not m.visible or dying(m, root) or m.has_meta("lod"):   # T-218: LODs nao contam
 			continue
+		if in_plate(m, root):                     # T-272 e6: a moldura da placa comprada nao e lataria
+			continue
 		var xf: Transform3D = rel_transform(m, root)
 		if not (xf * m.mesh.get_aabb()).intersects(band):
 			continue
@@ -26,6 +28,16 @@ static func triangle_meshes(root: Node, y0: float = -INF, y1: float = INF) -> Ar
 		if tm != null:
 			out.append([tm, xf])
 	return out
+
+
+## T-272 e6: malha de uma moldura de placa comprada (filha de SOCKET_plate_front/SOCKET_plate_rear)?
+static func in_plate(n: Node, root: Node) -> bool:
+	var c: Node = n.get_parent()
+	while c != null and c != root:
+		if String(c.name).begins_with("SOCKET_plate_"):
+			return true
+		c = c.get_parent()
+	return false
 
 
 ## `n` ou um pai ate `root` foi marcado para sair (queue_free de peca trocada no mesmo quadro).
@@ -67,6 +79,37 @@ static func surface_z(tms: Array, xy: Vector2, half_w: float, front: bool, half_
 				if is_nan(best) or (z < best if front else z > best):
 					best = z
 	return best
+
+
+## T-272 e6: como `surface_z` (olhando de tras, +Z para -Z), mas so aceita superficie com z entre `zmin` e `zmax`
+## (o raio vem de longe, de tras: vale o 1o toque, se cair na faixa); NAN se nada nessa faixa em pelo menos 5 dos 9 raios.
+## Ate 2 raios podem tocar algo mais saliente (pino, gancho): a placa fica no plano dos outros. Para a placa de tras sem para-choque
+## da oficina: sem o retangulo de fabrica, o raio passava por baixo da carga e achava o eixo.
+static func surface_z_window(tms: Array, xy: Vector2, half_w: float, half_h: float, zmin: float, zmax: float) -> float:
+	var hits: Array[float] = []
+	var dir := Vector3(0.0, 0.0, -1.0)
+	for dx in [-half_w, 0.0, half_w]:
+		for dy in [-half_h, 0.0, half_h]:
+			var from := Vector3(xy.x + dx, xy.y + dy, 60.0)
+			var hit: float = NAN
+			for e in tms:
+				var xf: Transform3D = e[1]
+				var inv: Transform3D = xf.affine_inverse()
+				var r: Dictionary = (e[0] as TriangleMesh).intersect_ray(inv * from, (inv.basis * dir).normalized())
+				if r.is_empty():
+					continue
+				var z: float = (xf * (r["position"] as Vector3)).z
+				if is_nan(hit) or z > hit:
+					hit = z
+			if not is_nan(hit) and hit >= zmin and hit <= zmax:
+				hits.append(hit)
+	if hits.size() < 5:
+		return NAN
+	hits.sort()
+	# plano = o toque mais de tras que ainda tem pelo menos 5 raios atras dele; ate 2 raios na frente (pino, gancho)
+	# atravessam a placa (antes: o maior; um pino no meio deixava a placa solta no ar)
+	var i: int = maxi(hits.size() - 3, 4)
+	return hits[mini(i, hits.size() - 1)]
 
 
 ## Transform local da placa (centro, virada para fora) para um veiculo cuja malha esta em `tms`.

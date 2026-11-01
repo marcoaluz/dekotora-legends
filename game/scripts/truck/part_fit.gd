@@ -170,6 +170,18 @@ static func check_part(model: Node3D, data: Dictionary, catalog: AccessoryCatalo
 			pn.get_parent().remove_child(pn)
 			pn.free()
 		return po
+	if PlateFit.handles(e):                          # T-272 e6: placa no lugar das placas (sem flutuar)
+		var pl: Node3D = catalog.attach(model, id)
+		if pl == null:
+			return ["nao montou (sem SOCKET_%s)" % String(e.get("socket", "?"))]
+		if not model.has_meta("plate_stripped"):       # (como no jogo: sem o retangulo branco de fabrica, P8)
+			RearFit.strip_plate(model, data)
+			model.set_meta("plate_stripped", true)
+		PlateFit.place(model, model, TruckPlateSpots.spots(model, model, String(data.get("cab", ""))))
+		var pp: Array[String] = PlateFit.problems(model, pl, e)
+		pl.get_parent().remove_child(pl)
+		pl.free()
+		return pp
 	if FrontFit.handles(e):                          # T-272 e4a: extensao, farois auxiliares e frisos (pela medida)
 		var fn: Node3D = catalog.attach(model, id)
 		if fn == null:

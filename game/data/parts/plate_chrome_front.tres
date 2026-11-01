@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"plate_chrome_front"
+display_key = "part.plate_chrome_front"
+slot = &"plate_front"
+zones = PackedStringArray("front")
+weight_kg = 10.0
+durability = 15.0
+fame = 5
+price = 3000
+fame_required = 0
+accessory_id = "plate_chrome_front"
+rarity = &"comum"
+fame_min = 0

@@ -26,6 +26,7 @@ const SLOT_FOCUS: Dictionary = {
 	"rear_lamps": "rear", "plate": "rear", "mudflaps": "rear", "rear_ornament": "rear",
 	"mirror_stay": "front", "ladder": "side", "rocket": "box_roof", "box_light_top": "box_roof", "box_light_r": "side", "box_light_l": "side_l",
 	"roof_paint": "box_roof", "rear_paint": "rear",                                      # T-232
+	"plate_front": "front", "box_light_rear": "rear",                                    # T-272 e6
 }
 ## Velocidade de mentira das rodas em "Ver em movimento" (m/s; ~1 volta a cada 3 s).
 const WHEEL_VIEW_SPEED: float = 1.0

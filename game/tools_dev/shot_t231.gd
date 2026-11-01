@@ -203,6 +203,16 @@ func _mount(j: Dictionary) -> void:
 		"sk_left": [Vector3(-15.5, 1.3, mid), Vector3(0.0, 1.0, mid)],
 		"sk_low": [Vector3(6.0, 0.35, -2.3), Vector3(0.0, 0.55, -2.3)],
 		"sk_far": [Vector3(46.0, 2.5, mid), Vector3(0.0, 1.0, mid)],          # (com --fov=12: malha de longe, LOD)
+		# T-272 e6: traseira (para-choque ligado ao chassi, placas, LED da porta): de lado bem perto, de baixo olhando o
+		# chassi, de tras reta e de perto, e a frente de perto (placa da frente)
+		"rb_side": [Vector3(3.6, 0.95, 0.9), Vector3(0.0, 0.85, 0.05)],
+		"rb_under": [Vector3(-1.9, 0.10, 2.6), Vector3(0.0, 0.95, -0.9)],
+		"rb_back": [Vector3(0.0, 1.25, 4.2), Vector3(0.0, 0.95, 0.0)],
+		"rb_34": [Vector3(-2.6, 1.35, 3.4), Vector3(0.0, 0.85, 0.0)],
+		"plate_front": [Vector3(-1.3, 1.3, front - 3.6), Vector3(0.0, 0.85, front)],
+		"plate_close": [Vector3(1.5, 1.05, 1.5), Vector3(0.0, 0.95, -0.05)],      # (placa de tras de perto, 3/4)
+		"plate_low": [Vector3(0.9, 0.55, 1.2), Vector3(0.0, 1.0, -0.1)],          # (de baixo: suporte ate a carga)
+		"plate_fclose": [Vector3(-0.9, 1.0, front - 1.6), Vector3(0.0, 0.75, front)],
 	}
 	if j.has("spin") or j.has("steer"):           # T-272 e5: rodas (e calotas) giradas para a sequencia de quadros
 		for i in t.wheels.angles.size():
