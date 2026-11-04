@@ -362,6 +362,17 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(func() -> void: _camv.layout(get_viewport().get_visible_rect().size.x / 2.0))
 	_build_pause_menu()
 	_fps_log = "--fps-log" in args
+	if PerfProbe.enabled():                      # T-289: medidor de desempenho (APK de teste; so le o motor)
+		var probe := PerfProbe.new()
+		probe.name = "PerfProbe"
+		probe.route_id = String(route.id) if route != null else ""
+		probe.time_id = String(tod.id) if tod != null else ""
+		probe.extra = {"Caminhoes na pista": sim.trucks.size(), "Online": online}
+		probe.phase_fn = func() -> String:
+			if (_intro != null and _intro.running()) or _countdown > 0.0:
+				return "abertura"
+			return "fim" if sim.is_over() else "corrida"
+		add_child(probe)
 	if _fps_log:
 		_print_surface_budget()
 	if "--paused" in args:                       # depuracao: abre ja na tela de pausa (capturas)

@@ -1,0 +1,27 @@
+=== KAIDO BAKUSO - RELATORIO DE DESEMPENHO (T-289) ===
+Data: 2026-11-04 13:12:40   motivo: fim da corrida / saiu da corrida
+Rota: kanto_3_mountain   Hora: day   Modo grafico: media (qualidade 1)   Renderizador: gl_compatibility
+Aparelho: TUF H310M-PLUS GAMING/BR | Windows 10.0.19045 | CPU Intel(R) Core(TM) i3-8100 CPU @ 3.60GHz (4 nucleos) | GPU Radeon RX 580 Series / ATI Technologies Inc.
+Tela: janela (1280, 720), viewport 960x540, vsync 1, limite FPS 0
+Opcoes: vida do cenario sim, chuva nao, reflexos sim, rastro sim, retrovisor 1, camera near
+Versao do jogo: 0.1.0 (APK de teste)   protocolo 29
+Caminhoes na pista: 2
+Online: false
+Tempo total na cena: 27 s
+
+-- CORRIDA (sem os 2 s iniciais) --
+Quadros: 584 em 8 s
+FPS medio: 71.6   FPS minimo (pior segundo): 68.7   1% pior: 42.2   0,1% pior: 26.6
+Tempo de quadro (ms): medio 14.0  mediana 13.9  95% 15.2  99% 17.6  pior 38
+Engasgos: 1 quadros acima de 33 ms, 0 acima de 50 ms
+Memoria: RAM media 132 MB (pico 132)  video 152 MB (pico 152)  texturas 76 MB
+Desenho: 786 chamadas por quadro (pico 858), 397 mil triangulos (pico 476 mil)
+
+-- ABERTURA (sem os 2 s iniciais) --
+Quadros: 698 em 11 s
+FPS medio: 63.1   FPS minimo (pior segundo): 55.8   1% pior: 7.1   0,1% pior: 6.8
+Tempo de quadro (ms): medio 15.8  mediana 13.3  95% 16.7  99% 137.0  pior 147
+Engasgos: 14 quadros acima de 33 ms, 14 acima de 50 ms
+Memoria: RAM media 128 MB (pico 132)  video 150 MB (pico 151)  texturas 76 MB
+Desenho: 374 chamadas por quadro (pico 787), 202 mil triangulos (pico 388 mil)
+=== fim ===

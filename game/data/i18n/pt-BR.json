@@ -1038,5 +1038,10 @@
  "voice_test.player": "BOTÃO DE VOZ",
  "voice_test.hint": "Clique numa fala para ouvir. Os gatilhos passam pelo diretor de verdade (recarga de 8 s por rival, uma fala por vez). Sem arquivo de áudio aparece só a legenda.",
  "voice_test.no_audio": "(sem áudio)",
- "voice_test.wave": "onda %d"
+ "voice_test.wave": "onda %d",
+ "options.perf_probe": "Medidor de desempenho (teste)",
+ "options.perf_probe_hint": "Só no APK de teste: mostra FPS, tempo do quadro e memória no alto da corrida e, no fim de cada corrida, grava um relatório e o copia (cole numa mensagem).",
+ "options.perf_copy": "Copiar relatórios de desempenho",
+ "options.perf_copied": "Relatórios copiados: cole numa mensagem.",
+ "options.perf_none": "Ainda não há relatório: ligue o medidor e faça uma corrida."
 }

@@ -129,6 +129,19 @@ func _show(id: String) -> void:
 		"account":
 			_account()
 		"advanced":                                   # T-181: camera livre de exploracao
+			if OS.is_debug_build():                    # T-289: medidor de desempenho do APK de teste
+				_toggle(Tr.t("options.perf_probe"), _s.perf_probe, func(on: bool) -> void: _s.perf_probe = on)
+				_hint(Tr.t("options.perf_probe_hint"))
+				var cp: Button = UiTheme.button(Tr.t("options.perf_copy"), Vector2(340, 46))
+				var msg: Label = UiTheme.label("", 15, UiTheme.TEXT_DIM)
+				msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				cp.pressed.connect(func() -> void:
+					var txt: String = PerfProbe.all_reports_text()
+					if txt != "":
+						DisplayServer.clipboard_set(txt)
+					msg.text = Tr.t("options.perf_copied") if txt != "" else Tr.t("options.perf_none"))
+				_content.add_child(cp)
+				_content.add_child(msg)
 			_toggle(Tr.t("options.dev_unlock"), _s.dev_unlock, func(on: bool) -> void: GameState.set_dev_unlock(on))
 			_hint(Tr.t("options.dev_unlock_hint"))
 			_toggle(Tr.t("options.explorer_mode"), _s.explorer_mode, func(on: bool) -> void: _s.explorer_mode = on)
