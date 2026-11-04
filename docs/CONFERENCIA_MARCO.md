@@ -7,7 +7,7 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
-## 1. Preços e pesos propostos (ainda não aprovados)
+## 1. Preços e pesos das etapas 4a e 4b (APROVADOS pelo Marco em 2026-11-04: "aprovo tudo")
 
 ### 1a. Peças novas
 
@@ -123,5 +123,19 @@ Cada pasta tem folhas de imagem (`.png`) com antes e depois, dia e noite. Abra n
 ## Medir o celular (T-289)
 - Instale `builds/kaido-bakuso-debug.apk` (protocolo 29) e siga `docs/MEDICAO_CELULAR.md` (6 corridas com o "Medidor de desempenho (teste)" ligado em Opções > Avançado; cole o relatório na conversa).
 
-## Neon de chão (T-288)
-- Olhe `docs/capturas_t288/folha_neon_*.png`, escolha quais dos 4 modelos viram peças da loja e diga se o neon contínuo substitui a peça de hoje.
+## Neon de chão entre as rodas (T-291) — PROPOSTA de preço e peso para aprovar
+
+Os 4 modelos que você aprovou viraram peças NOVAS da loja (GARAGEM > LATERAL > Neon de chão). A peça de hoje
+(`underglow_neon_dx`, 24.000 ¥, 18 kg) continua igual e à venda. Um neon de chão por vez (mesmo lugar).
+
+| Nome (pt-BR) | id | Preço (¥) | Peso (kg) | Durab. | Destaque | Fama nec. | Cor de fábrica |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Neon de chão contínuo | underglow_tube | 22.000 | 16 | 25 | 18 | 20 | Cromo + ciano |
+| Neon de chão tracejado | underglow_dash | 20.000 | 14 | 25 | 16 | 20 | Preto + rosa |
+| Neon de chão de 2 linhas | underglow_twin | 26.000 | 20 | 25 | 22 | 20 | Preto + verde |
+| Trilho de LED cromado | underglow_led | 28.000 | 24 | 35 | 22 | 20 | LED âmbar (trilho sempre cromado) |
+
+Onde olhar: `docs/capturas_t291/` (`folha_modelos.png`: os 4 de noite/de perto/de dia; `folha_caminhoes_1.png` e
+`folha_caminhoes_2.png`: 8 caminhões, lado direito, de perto, de dia e lado esquerdo; `folha_vizinhos_cor_dano.png`:
+com saia, para-lama, degrau e escada, a peça de hoje, luz rosa e quebrado; `folha_garagem.png`: a garagem).
+No Canter o lado esquerdo tem pouco neon (o tanque de combustível ocupa o lugar).

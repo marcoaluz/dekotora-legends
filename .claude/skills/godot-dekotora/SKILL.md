@@ -1092,6 +1092,28 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   que passa atrás dos pneus). `bash tools/capture_t288.sh [neon|folhas]`.
 - `len` é função global do GDScript: não use como nome de parâmetro.
 
+## T-291: neon de chão entre as rodas (4 peças novas)
+
+- `UnderglowFit` (`truck/underglow_fit.gd`, fit `underglow`, encaixe `side_skirts_r/l`, .glb = `fender_mats.glb` só pelos
+  materiais): `layout(data, side)` = linha do neon {x, y, spans} pelos `runs` da saia, cortada pelo pneu na altura da peça
+  (`tyre_half`, zona `wheel_*` + `TYRE_GAP`), topo `AXLE_GAP` abaixo do eixo e trechos bloqueados da TABELA
+  `truck/underglow_fit.json`. Desenho por `underglow.kind` (tube/dash/twin/led) com `FrontMesh`; mancha no chão = malha
+  `<id>_floor_glow_floor_ug` (material `glow_*`: `AccessoryGlow`; `UnderglowFit.is_floor_glow`).
+- Tabela: `godot --headless --path game -s res://tools_dev/measure_underglow_t291.gd [-- --check]` (triângulos da malha real
+  na laje da linha, `UnderglowCheck.measure`). Rode de novo se mudar a malha de um caminhão, os encaixes ou as constantes
+  da linha (`UnderglowFit.params()` vai gravado; o teste acusa).
+- Conferência `UnderglowCheck.problems` (no `PartFit.check_part`): zonas/pneu, chão ≥ 0,15 m, caixa de cada elemento ×
+  triângulos (`tri_hits_box`). A malha do `PartFit.load_model` NÃO passou pelo `StockClean`: o neon de fábrica (lamp_cyan
+  em x = ±0,98) está lá; por isso as superfícies `lamp_*`/`glow_*` ficam fora da conta.
+- Sonda `godot --headless --path game -s res://tools_dev/probe_underglow_t291.gd -- [--only=base_chata,canter] [--why]`
+  (`--why` diz qual malha/material cada elemento cruza). Dados: `python -I tools/gen_t291_data.py` (.tres, pt-BR, catálogo;
+  triângulos do pior caso vêm da sonda). Prints `bash tools/capture_t291.sh [prints|garagem|folhas|tudo]`. Testes
+  `-- --only=underglow_t291`. Rede: `T291_REDE` no `tools/net_test.sh`.
+- Armadilhas: `AABB.grow(-x)` em caixa achatada (LED = quadrado) dá "AABB size is negative" a cada chamada (use
+  `UnderglowCheck.shrunk`); `\` para quebrar linha dentro de lambda num `.filter(func...)` dá Parse Error; o `AccessoryGlow`
+  procurava a cor só em `LightPatterns.ANIMATED` e o LED com lente (`lamp_x@lens`) deixava o chão preto (agora
+  `is_animated`); peça comprida rente ao chão: meta `no_tilt` (amassada não gira, `TruckNode.set_part_state`).
+
 ## T-289: APK em cópia limpa e medidor de desempenho
 
 - APK de teste (só quando o Marco pedir): `bash tools/export_apk_clean.sh [PASTA_DA_COPIA] [SUFIXO_DO_ANTERIOR]` (sai do

@@ -2384,3 +2384,46 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   medido**. Exemplo do formato medido no PC em `docs/capturas_t289/exemplo_relatorio_PC_nao_celular.txt`.
 - **Precisa do Marco**: não existe meta de FPS para o celular escrita nos docs; ele decide com os números (referência
   comum: 30 FPS estáveis).
+
+## 2026-11-04 · Respostas do Marco: T-288, T-289 e conferência
+- **Aprovado** ("aprovo tudo"): retrato novo do duelo, árvores (Gleditsias d/e/f) e os preços/pesos propostos das etapas 4a e 4b do T-272 (lista em `docs/CONFERENCIA_MARCO.md`; deixam de ser proposta).
+- **Neon de chão**: os 4 modelos (contínuo, tracejado, duas linhas, trilho de LED cromado) viram peças da loja e ACRESCENTAM; NÃO substituem a peça de hoje (`underglow_neon_dx` fica).
+- **Vozes**: o Marco não disse que ouviu a reigi_f32 e a aniki_m40; as 42 falas restantes (gasto de créditos) só depois de aprovação explícita das vozes.
+
+## 2026-11-04 · T-291 · Neon de chão entre as rodas: 4 peças NOVAS da loja (aprovação do Marco; a peça de hoje fica)
+
+- **Peças** (lugar LATERAL > Neon de chão, o mesmo da `underglow_neon_dx`, que continua igual e à venda; como é o mesmo
+  lugar, fica UM neon de chão instalado por vez e o outro volta para a garagem): `underglow_tube` "Neon de chão contínuo"
+  (canal + tubo; cor de fábrica Cromo + ciano), `underglow_dash` "Neon de chão tracejado" (traços de ~0,28 m numa base
+  estreita; Preto + rosa), `underglow_twin` "Neon de chão de 2 linhas" (2 tubos, o de baixo mais fino; Preto + verde) e
+  `underglow_led` "Trilho de LED cromado" (trilho cromado com LEDs virados para fora; LED âmbar). Desenho e medidas da
+  proposta da T-288 (`docs/capturas_t288/folha_neon_modelos.png`).
+- **Encaixe medido em cada caminhão** (`game/scripts/truck/underglow_fit.gd`, `UnderglowFit`, fit `underglow`), sem
+  Blender e sem regerar encaixes: usa os trechos livres medidos do baixo da lateral (`side_skirts_r/l.runs`: tanque,
+  bateria, degraus e postes da lona já ficam de fora), 20 cm para dentro da face da saia e 12 cm acima do fundo dela;
+  corta pelo PNEU de cada roda daquele lado na altura da peça (zona `wheel_*`: pneu + 3 cm, mais 4 cm: no mínimo 7 cm do
+  pneu, por isso entra um trecho curto entre as rodas do tandem, como na proposta); o topo fica sempre 5 cm abaixo do
+  centro da roda (para-lamas de fábrica e comprados ficam acima do eixo: no Canter a linha desce para 0,29 m); e corta pelo
+  que está NA LINHA do neon por dentro da lataria (caixa de bateria na frente do tanque, suportes, para-barro/para-lama de
+  fábrica do Canter, tanque do Canter à esquerda), medido por triângulos na malha real (`UnderglowCheck.measure`) e
+  gravado numa tabela (`game/assets/vehicles/dekotora/truck/underglow_fit.json`, `tools_dev/measure_underglow_t291.gd`;
+  jogo e servidor só leem a tabela). Consequência: o Canter fica com pouco neon no lado esquerdo (1 trecho de ~1 m atrás
+  da roda: o tanque ocupa o resto). Mancha de luz no asfalto para fora (mesmo shader do neon de chão antigo,
+  `AccessoryGlow`).
+- **Cor e padrão** como as outras luzes da oficina (`style: deco`): cor L/R pinta o canal (o trilho de LED é sempre
+  cromo) e a cor da luz (neon ou LED) é separada; o chão acende na cor da luz escolhida (também com LED de lente:
+  `AccessoryGlow._lamp_color` agora usa `LightPatterns.is_animated`) e segue o padrão de pisca, o freio e dia/noite.
+  Quebrada: luzes apagam e o chão deixa de acender; amassada não gira (meta `no_tilt` no `TruckNode.set_part_state`).
+- **Regras** (`PartRules`, cliente e servidor): cabe em todo caminhão com trecho livre (os 55 jogáveis e a carreta);
+  sem trecho = `reason.unfit`. **Rede**: formato igual (peça comum no descritor; cor da luz no estilo `neon`/`led` que já
+  existe), protocolo NÃO muda por causa desta tarefa. **Bots**: NÃO mudaram (o sorteio dos bots é feito em cada cliente
+  pela semente: mudar exigiria subir o protocolo e um APK novo). **Rivais** (só no modo offline): Trovão Rosa com o
+  contínuo, o da montanha com o trilho de LED, o urbano com o tracejado e o chefe de Kanto com o de 2 linhas.
+- **PROPOSTA de preço e peso** (faixa da `underglow_neon_dx`: 24.000 ¥, 18 kg, Destaque 20; regra de Fama pelo preço:
+  < 30 mil = 20; raridade Incomum), para o Marco aprovar (lista em `docs/CONFERENCIA_MARCO.md`):
+  contínuo 22.000 ¥ / 16 kg / durab. 25 / Destaque 18; tracejado 20.000 ¥ / 14 kg / 25 / 16; 2 linhas 26.000 ¥ / 20 kg /
+  25 / 22; trilho de LED 28.000 ¥ / 24 kg / 35 / 22. Ficam em `BALANCEAMENTO.md` só depois da aprovação.
+- Conferência: `tests/test_underglow_t291.gd` (55 combinações × 4 modelos × 2 lados, longe do pneu, abaixo do eixo,
+  tabela atual, junto com saias/para-lamas/degraus/escadas/escapamentos/para-choque traseiro em 8 caminhões, cor/padrão/
+  dano no caminhão, loja e servidor), `docs/REPORT_ENCAIXE.md` (seção do neon de chão), sonda
+  `tools_dev/probe_underglow_t291.gd`, prints `bash tools/capture_t291.sh` → `docs/capturas_t291/`.

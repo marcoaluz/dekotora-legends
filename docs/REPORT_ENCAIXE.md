@@ -476,7 +476,74 @@ Frente T-272 e4a: **688 de 688** combinações cabem (a carreta guardada não co
 (`FrontFit.problems`): encosta no para-choque/na chapa (≤ 1,2 cm, sem entrar), nenhum vértice em zona protegida e a
 extensão acima de 0,14 m do chão. Com cada para-choque da oficina: `game/tests/test_front_t272.gd`.
 
-**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): 7882 de 7882 combinações cabem.**
+## Matriz caminhão × neon de chão entre as rodas (T-291: 4 modelos, os 2 lados)
+
+| Caminhão | Neon OK | Altura da linha | Trechos direita (m) | Trechos esquerda (m) | Falhas |
+| --- | --- | --- | --- | --- | --- |
+| alubox_americana | 4/4 | 0.34 m | 0.58 + 1.44 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| alubox_chata | 4/4 | 0.34 m | 0.61 + 1.46 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| alubox_curta | 4/4 | 0.34 m | 1.69 + 1.46 + 0.33 + 0.79 | 0.93 + 1.80 + 0.33 + 0.79 | nenhuma |
+| alubox_flat_quad | 4/4 | 0.34 m | 0.61 + 1.46 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| alubox_flat_wide | 4/4 | 0.34 m | 0.61 + 1.46 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| alubox_jac | 4/4 | 0.34 m | 1.60 + 1.45 + 0.33 + 0.79 | 0.84 + 1.81 + 0.33 + 0.79 | nenhuma |
+| base_americana | 4/4 | 0.34 m | 0.46 + 1.46 + 0.33 + 0.87 | 1.80 + 0.33 + 0.87 | nenhuma |
+| base_chata | 4/4 | 0.34 m | 0.46 + 1.46 + 0.33 + 0.87 | 1.80 + 0.33 + 0.87 | nenhuma |
+| base_curta | 4/4 | 0.34 m | 1.73 + 1.46 + 0.33 + 0.87 | 0.97 + 1.80 + 0.33 + 0.87 | nenhuma |
+| base_flat_quad | 4/4 | 0.34 m | 0.46 + 1.46 + 0.33 + 0.87 | 1.80 + 0.33 + 0.87 | nenhuma |
+| base_flat_wide | 4/4 | 0.34 m | 0.46 + 1.46 + 0.33 + 0.87 | 1.80 + 0.33 + 0.87 | nenhuma |
+| base_jac | 4/4 | 0.34 m | 1.18 + 1.45 + 0.33 + 0.87 | 0.42 + 1.81 + 0.33 + 0.87 | nenhuma |
+| canter | 4/4 | 0.29 m | 2.47 + 0.99 | 0.99 | nenhuma |
+| carreta (guardada) | 4/4 | 0.34 m | 0.62 + 4.93 + 0.33 + 0.33 + 0.79 | 0.62 + 4.93 + 0.33 + 0.33 + 0.79 | nenhuma |
+| dump_americana | 4/4 | 0.34 m | 1.45 + 0.33 + 0.51 | 1.81 + 0.33 + 0.51 | nenhuma |
+| dump_chata | 4/4 | 0.34 m | 1.45 + 0.33 + 0.51 | 1.81 + 0.33 + 0.51 | nenhuma |
+| dump_curta | 4/4 | 0.34 m | 1.45 + 0.33 + 0.51 | 1.81 + 0.33 + 0.51 | nenhuma |
+| dump_flat_quad | 4/4 | 0.34 m | 1.45 + 0.33 + 0.51 | 1.81 + 0.33 + 0.51 | nenhuma |
+| dump_flat_wide | 4/4 | 0.34 m | 1.45 + 0.33 + 0.51 | 1.81 + 0.33 + 0.51 | nenhuma |
+| dump_jac | 4/4 | 0.34 m | 1.45 + 0.33 + 0.51 | 1.81 + 0.33 + 0.51 | nenhuma |
+| graneleira_americana | 4/4 | 0.34 m | 0.36 + 1.46 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| graneleira_chata | 4/4 | 0.34 m | 0.36 + 1.46 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| graneleira_curta | 4/4 | 0.34 m | 1.53 + 1.45 + 0.33 + 0.79 | 0.77 + 1.81 + 0.33 + 0.79 | nenhuma |
+| graneleira_flat_quad | 4/4 | 0.34 m | 0.36 + 1.46 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| graneleira_flat_wide | 4/4 | 0.34 m | 0.36 + 1.46 + 0.33 + 0.79 | 1.80 + 0.33 + 0.79 | nenhuma |
+| graneleira_jac | 4/4 | 0.34 m | 1.00 + 1.45 + 0.33 + 0.79 | 1.81 + 0.33 + 0.79 | nenhuma |
+| leve_americana | 4/4 | 0.34 m | 0.42 + 0.79 | 0.51 + 0.79 | nenhuma |
+| leve_chata | 4/4 | 0.34 m | 0.45 + 0.79 | 0.51 + 0.79 | nenhuma |
+| leve_curta | 4/4 | 0.34 m | 1.66 + 0.79 | 0.90 + 0.51 + 0.79 | nenhuma |
+| leve_flat_quad | 4/4 | 0.34 m | 0.45 + 0.79 | 0.51 + 0.79 | nenhuma |
+| leve_flat_wide | 4/4 | 0.34 m | 0.45 + 0.79 | 0.51 + 0.79 | nenhuma |
+| leve_jac | 4/4 | 0.34 m | 1.15 + 0.79 | 0.39 + 0.50 + 0.79 | nenhuma |
+| longo_americana | 4/4 | 0.34 m | 0.42 + 1.55 + 0.33 + 0.33 + 0.79 | 1.91 + 0.33 + 0.33 + 0.79 | nenhuma |
+| longo_chata | 4/4 | 0.34 m | 0.45 + 1.55 + 0.33 + 0.33 + 0.79 | 1.91 + 0.33 + 0.33 + 0.79 | nenhuma |
+| longo_curta | 4/4 | 0.34 m | 1.66 + 1.55 + 0.33 + 0.33 + 0.79 | 0.90 + 1.91 + 0.33 + 0.33 + 0.79 | nenhuma |
+| longo_flat_quad | 4/4 | 0.34 m | 0.45 + 1.55 + 0.33 + 0.33 + 0.79 | 1.91 + 0.33 + 0.33 + 0.79 | nenhuma |
+| longo_flat_wide | 4/4 | 0.34 m | 0.45 + 1.55 + 0.33 + 0.33 + 0.79 | 1.91 + 0.33 + 0.33 + 0.79 | nenhuma |
+| longo_jac | 4/4 | 0.34 m | 1.15 + 1.56 + 0.33 + 0.33 + 0.79 | 0.39 + 1.90 + 0.33 + 0.33 + 0.79 | nenhuma |
+| pinkbox_americana | 4/4 | 0.34 m | 0.45 + 1.45 + 0.33 + 0.79 | 1.81 + 0.33 + 0.79 | nenhuma |
+| pinkbox_chata | 4/4 | 0.34 m | 0.45 + 1.45 + 0.33 + 0.79 | 1.81 + 0.33 + 0.79 | nenhuma |
+| pinkbox_curta | 4/4 | 0.34 m | 1.47 + 1.45 + 0.33 + 0.79 | 0.71 + 1.81 + 0.33 + 0.79 | nenhuma |
+| pinkbox_flat_quad | 4/4 | 0.34 m | 0.45 + 1.45 + 0.33 + 0.79 | 1.81 + 0.33 + 0.79 | nenhuma |
+| pinkbox_flat_wide | 4/4 | 0.34 m | 0.45 + 1.45 + 0.33 + 0.79 | 1.81 + 0.33 + 0.79 | nenhuma |
+| pinkbox_jac | 4/4 | 0.34 m | 1.38 + 1.46 + 0.33 + 0.79 | 0.63 + 1.80 + 0.33 + 0.79 | nenhuma |
+| tanker_americana | 4/4 | 0.34 m | 0.40 + 1.45 + 0.33 + 0.57 | 1.81 + 0.33 + 0.57 | nenhuma |
+| tanker_chata | 4/4 | 0.34 m | 0.43 + 1.46 + 0.33 + 0.57 | 1.80 + 0.33 + 0.57 | nenhuma |
+| tanker_curta | 4/4 | 0.34 m | 1.52 + 1.45 + 0.33 + 0.57 | 0.76 + 1.81 + 0.33 + 0.57 | nenhuma |
+| tanker_flat_quad | 4/4 | 0.34 m | 0.43 + 1.46 + 0.33 + 0.57 | 1.80 + 0.33 + 0.57 | nenhuma |
+| tanker_flat_wide | 4/4 | 0.34 m | 0.43 + 1.46 + 0.33 + 0.57 | 1.80 + 0.33 + 0.57 | nenhuma |
+| tanker_jac | 4/4 | 0.34 m | 1.43 + 1.46 + 0.33 + 0.57 | 0.67 + 1.80 + 0.33 + 0.57 | nenhuma |
+| tarp_americana | 4/4 | 0.34 m | 0.39 + 0.78 + 0.37 + 0.71 | 1.14 + 0.37 + 0.71 | nenhuma |
+| tarp_chata | 4/4 | 0.34 m | 0.39 + 0.78 + 0.37 + 0.71 | 1.14 + 0.37 + 0.71 | nenhuma |
+| tarp_curta | 4/4 | 0.34 m | 1.42 + 0.84 + 0.70 | 0.66 + 0.64 + 0.86 + 0.70 | nenhuma |
+| tarp_flat_quad | 4/4 | 0.34 m | 0.39 + 0.78 + 0.37 + 0.71 | 1.14 + 0.37 + 0.71 | nenhuma |
+| tarp_flat_wide | 4/4 | 0.34 m | 0.39 + 0.78 + 0.37 + 0.71 | 1.14 + 0.37 + 0.71 | nenhuma |
+| tarp_jac | 4/4 | 0.34 m | 1.33 + 0.32 + 0.81 + 0.71 | 0.57 + 0.68 + 0.81 + 0.71 | nenhuma |
+
+Neon de chão T-291: **220 de 220** combinações cabem (a carreta guardada não conta). Nos trechos livres medidos do
+baixo da lateral (os da saia), 20 cm para dentro, cortado pelo pneu de cada roda na altura da peça (+7 cm) e pelo que
+está na linha (tabela `truck/underglow_fit.json`, `tools_dev/measure_underglow_t291.gd`); topo 5 cm abaixo do eixo
+(para-lamas acima). Conferido (`UnderglowCheck.problems`): nenhum vértice no pneu/zona protegida, nada abaixo de
+0,15 m (fora a mancha no chão) e nenhum elemento cruza a lataria/chassi. Com as peças vizinhas: `test_underglow_t291.gd`.
+
+**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas, frente T-272 e4a e neon de chão T-291): 8102 de 8102 combinações cabem.**
 
 ## Falhas
 
