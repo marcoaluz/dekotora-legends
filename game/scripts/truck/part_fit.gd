@@ -152,7 +152,9 @@ static func socket_parts(catalog: AccessoryCatalog, slots: Array = []) -> Array[
 	var out: Array[String] = []
 	for e in catalog.data.get("accessories", []):
 		if (e as Dictionary).has("socket") and (slots.is_empty() or String(e["socket"]) in slots):
-			out.append(String(e["id"]))
+			if RoofBox.is_roofbox(e) and not "roofbox" in slots:
+				continue                                   # (T-282: a segunda parte do teto usa o encaixe do deque, mas
+			out.append(String(e["id"]))                    #  nao e deque: tabelas/lotes de deque ficam sem ela; peca "roofbox")
 	return out
 
 

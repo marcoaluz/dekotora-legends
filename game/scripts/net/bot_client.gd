@@ -173,6 +173,11 @@ func _on_welcome(profile: Dictionary) -> void:
 				gs.install(id)
 		gs.select_body("graneleira")
 		gs.action_performed.emit("buy_part", "boxlight_neon_rear")
+		# T-282: segunda parte do teto POR BAIXO do deque (posicao guardada no servidor, acao set_part_pos)
+		for id in ["deck_led_box", "roofbox_led"]:
+			if gs.owns(id) or gs.buy(gs.part(id)):
+				gs.install(id)
+		gs.set_part_pos("roofbox_led", "under")
 		gs.select_body("base")
 	var loadout: Dictionary = gs.truck_descriptor()
 	if host_mode:
@@ -265,6 +270,8 @@ func _on_end(result: Dictionary) -> void:
 	print("[botclient %s] T272E4A_PERFIL: led_retrovisor=%d para_choque=%s farol_aux_comprado=%s farol_aux_instalado=%s" % [_name,
 		int(gs.part_style("mirror_stay_l").get("ledopt", -1)), gs.installed_id("front_bumper"), str(gs.owns("aux_cannon")),
 		gs.installed_id("aux_lights")])
+	print("[botclient %s] T282_PERFIL: teto=%s posicao=%s deque=%s" % [_name, gs.installed_id("roof_box"),
+		String(gs.part_style("roofbox_led").get("pos", "top")), gs.installed_id("andon")])
 	print("[botclient %s] T272E6_PERFIL: placa_frente=%s placa_tras=%s contorno_porta_comprado=%s" % [_name,
 		gs.installed_id("plate_front"), gs.installed_id("plate"), str(gs.owns("boxlight_neon_rear"))])
 	print("[botclient %s] VOZES_REDE: falas recebidas %d, do meu botao %d" % [_name, _voice_events, _voice_mine])

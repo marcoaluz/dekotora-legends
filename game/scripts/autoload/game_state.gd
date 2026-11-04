@@ -610,6 +610,21 @@ func set_part_side(id: String, side: String) -> bool:
 	return true
 
 
+## T-282: segunda parte do teto POR CIMA ("top", padrao) ou POR BAIXO ("under") do deque, de graca.
+func set_part_pos(id: String, pos: String) -> bool:
+	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
+	if not owns(id) or not RoofBox.is_roofbox(e) or not pos in RoofBox.POSITIONS:
+		return false
+	if pos == RoofBox.POS_TOP:
+		_style_of(id).erase("pos")
+	else:
+		_style_of(id)["pos"] = pos
+	save_profile()
+	_act("set_part_pos", "%s:%s" % [id, pos])
+	profile_changed.emit()
+	return true
+
+
 ## T-256: arte na lata da cabine acima da grade (celula do atlas, -1 = sem arte), de graca.
 func set_part_art(id: String, cell: int) -> bool:
 	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
@@ -780,6 +795,7 @@ func stack_candidates() -> Array[PartDef]:
 func install_top(id: String) -> bool:
 	if not stack_ok(id):
 		return false
+	(profile["installed"] as Dictionary).erase(RoofBox.SLOT)    # T-282: o 2o nivel e um so (peca do teto sai, continua comprada)
 	(profile["installed"] as Dictionary)[DeckStack.SLOT] = id
 	save_profile()
 	_act("install_top", id)
@@ -1245,6 +1261,9 @@ func apply_action(action: String, arg: String) -> bool:
 		"set_part_side":                              # T-256: "id:both|left|right"
 			var pd: PackedStringArray = arg.split(":")
 			return pd.size() == 2 and set_part_side(pd[0], pd[1])
+		"set_part_pos":                               # T-282: "id:top|under" (segunda parte do teto)
+			var pp: PackedStringArray = arg.split(":")
+			return pp.size() == 2 and set_part_pos(pp[0], pp[1])
 		"set_part_art":                               # T-256: "id:celula" (-1 = sem arte)
 			var pa: PackedStringArray = arg.split(":")
 			return pa.size() == 2 and pa[1].is_valid_int() and set_part_art(pa[0], int(pa[1]))

@@ -10,7 +10,8 @@ extends RefCounted
 ## na americana, escada sem lugar no tanque com americana). Pecas classicas sem encaixe medido: sempre cabem.
 
 ## P9 do Marco (a): instalar um tira o outro (o outro continua comprado).
-const EXCLUSIVE: Dictionary = {"grille": ["front_trim"], "front_trim": ["grille"]}
+const EXCLUSIVE: Dictionary = {"grille": ["front_trim"], "front_trim": ["grille"],
+	"roof_box": ["andon_top"]}                     # T-282: a segunda parte do teto ocupa o 2o nivel do deque
 ## Quando um perfil antigo tem os dois instalados, fica este (o outro vai para a garagem).
 const KEEP_ON_CONFLICT: Array[String] = ["grille"]
 
@@ -49,6 +50,8 @@ static func reason_key(d: PartDef, body: String, cab: String, installed: Diction
 			return "reason.unfit_bumper"
 		if String(e.get("fit", "")) == "aux" and lip_blocks_aux(installed, cab_of(body, cab)):
 			return "reason.unfit_bumper_lip"            # T-281: extensao no para-choque de fabrica tira o lugar
+		if String(d.slot) == RoofBox.SLOT and not RoofBox.fits_with_deck(body, cab, String(installed.get("andon", "")), String(d.id)):
+			return "reason.unfit_stack"                 # T-282: alto demais com o deque instalado (nem por cima nem por baixo)
 		return ""
 	if sock == "front_trim":
 		return "reason.unfit_trim"
@@ -138,4 +141,10 @@ static func drop_dependents(installed: Dictionary, body: String, cab: String) ->
 		if d != null and reason_key(d, body, cab, installed) in ["reason.unfit_bumper", "reason.unfit_bumper_lip"]:
 			installed.erase("aux_lights")
 			out.append("aux_lights")
+	var box: String = String(installed.get(RoofBox.SLOT, ""))         # T-282: deque novo que nao combina com a peca do teto
+	if box != "":
+		var bd: PartDef = TruckConfig.part_def(box)
+		if bd != null and reason_key(bd, body, cab, installed) == "reason.unfit_stack":
+			installed.erase(RoofBox.SLOT)
+			out.append(RoofBox.SLOT)
 	return out

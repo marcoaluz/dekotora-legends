@@ -201,7 +201,7 @@ func test_room_sends_only_ids_and_handles_the_button() -> void:
 	for e in voice_evs:
 		mine = mine or (int(e["truck"]) == 0 and String(e["voice"]) == "anego_f30")
 	check(mine, "a fala do jogador foi para os clientes")
-	check_eq(Protocol.VERSION, 27, "protocolo subiu")
+	check(Protocol.VERSION >= 27, "protocolo subiu (27 = vozes; T-282: 28)")
 
 
 func test_presentation_without_audio_files_shows_subtitle() -> void:

@@ -24,7 +24,7 @@ static func room(s: Dictionary) -> float:
 
 ## Cria a plataforma no deque `node` (filho do SOCKET_andon `mount`). `surf` = grades do teto (SocketSeat.surfaces).
 static func add(node: Node3D, mount: Node3D, s: Dictionary, surf: Dictionary, entry: Dictionary) -> void:
-	if room(s) <= 0.0:
+	if room(s) <= 0.0 or not bool(entry.get("deck_tail", true)):   # (T-282: os cilindros de teto nao esticam)
 		return
 	var anchor: Vector3 = mount.position
 	# caixa da PECA (catalogo) no espaco do encaixe: o assento (SEAT_skirt) desce ate o teto e nao conta

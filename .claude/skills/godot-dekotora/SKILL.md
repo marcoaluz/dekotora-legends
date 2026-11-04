@@ -1052,3 +1052,15 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Armadilha: `var a: Array[String] = [x] if c else [y, x]` dá SCRIPT ERROR e o executor de testes conta o teste como "ok":
   procure `SCRIPT ERROR` na saída, não só a linha final.
 - Placa traseira pendurada fora do meio por modelo: `TruckPlateSpots.HANG_X` (tanque = lado esquerdo).
+
+## T-282: segunda parte do teto (baú/cilindro) por cima ou por baixo do deque
+
+- Lugar `roof_box` (`RoofBox`, `truck/roof_box.gd`): peças com socket `andon` e `stack.kind = "roofbox"` (catálogo
+  `roofbox: box|cylinder`, `deck_tail` liga/desliga o `DeckTail`). `RoofBox.roles(defs, styles, data)` decide no
+  `TruckNode.apply_loadout` quem vai no 2º nível (`_mount_top`): POR CIMA = a peça em cima do deque; POR BAIXO = o deque em
+  cima dela. `DeckStack.fits` com roofbox = só a altura (`SocketSeat.stack_fits`), sem a tabela `stack_fit.json`.
+- Estilo `pos` (`GameState.set_part_pos`, ação `set_part_pos`, protocolo 28). Exclusivo com `andon_top` (PartRules.EXCLUSIVE +
+  `install_top`). Prévia: `GaragePreview.pos_override` + `styles(gs)` (o palco usa); ficha `ui/garage_roof_box.gd`
+  (`RoofPos`, `Pos_top`/`Pos_under`); `buy_install` grava a posição vista.
+- Prints: `shot_t231.gd --pos=id:under --view=roof_stack` (vista pelo SOCKET_andon); garagem `--preview=ID --preview-pos=under`.
+- Armadilha (de novo): `var a: Array[String] = [x, y] if c else [y, x]` = SCRIPT ERROR; use `reverse()`.

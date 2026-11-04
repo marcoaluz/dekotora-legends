@@ -95,6 +95,8 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 		box.add_child(pv)
 	section(box, "garage.sheet_actions")
 	_part_actions(box, scr, d, st)
+	if slot == RoofBox.SLOT:                                # T-282: POR CIMA / POR BAIXO do deque (ve antes de comprar)
+		GarageRoofBox.build(box, scr, d)
 	section(box, "garage.sheet_data")
 	stat(box, "weight", Tr.t("garage.weight"), "%d kg" % int(d.weight_kg))
 	stat(box, "shield", Tr.t("garage.durability"), "—" if d.durability <= 0.0 else str(int(d.durability)))

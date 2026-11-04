@@ -380,7 +380,10 @@ func _show_preview() -> void:
 ## COMPRAR E INSTALAR a peca `id` (a da previa, se nada for passado).
 func buy_install(id: String = "") -> void:
 	var d: PartDef = gs.part(id if id != "" else preview.part_id)
+	var pos: String = preview.pos_override if d != null and preview.part_id == String(d.id) else ""   # T-282: o que viu
 	if shop.buy_install(d):
+		if pos != "" and gs.owns(String(d.id)):
+			gs.set_part_pos(String(d.id), pos)
 		GarageStyle.pulse(_right, 0.35, 0.4)
 		var c: Control = shop.cards.get(String(d.id))
 		GarageStyle.pulse(c, 0.6, 0.45)

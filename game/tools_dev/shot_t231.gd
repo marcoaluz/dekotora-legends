@@ -7,7 +7,7 @@ extends SceneTree
 ##       [--night] [--color=id:cor] [--led=id:luz] [--neon=id:luz] [--state=id:dent|broken] --out=ABS.png
 ##       T-239: [--signal=-1|1|2] (seta acesa no print) [--brake] (freio apertado)
 ##       T-272 e4a: [--ledopt=id:1] (LED do retrovisor ligado)
-##       T-281: [--label=texto_com_sublinhado] [--rules] (so as pecas que a loja/servidor deixam instalar: PartRules.fits com o que esta instalado)
+##       T-281: [--label=texto_com_sublinhado] [--rules]; T-282: [--pos=id:top|under] (segunda parte do teto) (so as pecas que a loja/servidor deixam instalar: PartRules.fits com o que esta instalado)
 ##       T-272: [--factory-deco] (decoracao antiga de fabrica, para o "antes") [--paint=#rrggbb] (cor da pintura)
 ##       T-272 e5: [--spin=GRAUS] (giro das rodas no print) [--steer=-1..1] (esterçamento); vistas wheels_rear (rodas de
 ##       fora da direita, de tras, de lado e de perto) e wheel_front (roda da frente direita)
@@ -77,7 +77,7 @@ static func _parse(args: PackedStringArray) -> Dictionary:
 			(j["decals"] as Array).append(dd)
 		elif a.begins_with("--state="):
 			j["states"][v.get_slice(":", 0)] = v.get_slice(":", 1)
-		elif a.begins_with("--color=") or a.begins_with("--led=") or a.begins_with("--neon=") or a.begins_with("--side=") or a.begins_with("--art=") or a.begins_with("--ledopt="):
+		elif a.begins_with("--color=") or a.begins_with("--led=") or a.begins_with("--neon=") or a.begins_with("--side=") or a.begins_with("--art=") or a.begins_with("--ledopt=") or a.begins_with("--pos="):
 			var key: String = a.substr(2, a.find("=") - 2)
 			var pid: String = v.get_slice(":", 0)
 			if not j["styles"].has(pid):
@@ -261,6 +261,10 @@ func _mount(j: Dictionary) -> void:
 		}
 		if lrel.has(String(j["view"])):
 			v = [q + lrel[String(j["view"])][0], q + lrel[String(j["view"])][1]]
+	var asock: Node3D = t.model.find_child("SOCKET_andon", true, false) as Node3D if t.model != null else null
+	if String(j["view"]) == "roof_stack" and asock != null:      # T-282: deque e segunda parte do teto de perto (3/4 frente)
+		var ap: Vector3 = asock.global_position
+		v = [ap + Vector3(-3.2, 1.5, -3.4), ap + Vector3(0.0, 0.55, -0.45)]
 	if String(j["view"]).begins_with("mirror_") and sock != null:
 		var p: Vector3 = sock.global_position
 		var rel: Dictionary = {

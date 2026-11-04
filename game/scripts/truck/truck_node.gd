@@ -592,11 +592,20 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 	var tops: Array[PartDef] = []
 	var lower: Node3D = null
 	var lower_entry: Dictionary = {}
+	# T-282: segunda parte do teto (bau/cilindro) por cima ou por baixo do deque: quem vai no 2o nivel sai do laço
+	var rb: Dictionary = RoofBox.roles(defs, styles, TruckSockets.for_model(model_path(body_kind, cab_kind)))
 	for d in FrontFit.ordered(defs, catalog):          # T-272 e4a: extensao e farois auxiliares depois do para-choque
 		var entry: Dictionary = catalog.entry(d.accessory_id)
 		if entry.is_empty() or (d.factory_of != "" and d.factory_of != body_kind):   # T-272: peca de fabrica so no modelo dela
 			continue
+		if d == rb["skip"]:
+			continue
+		if d == rb["upper"]:
+			tops.append(d)
+			continue
 		if bool((styles.get(String(d.id), {}) as Dictionary).get("top", false)):
+			if rb["box"] != null:                    # (a peca do teto ocupa o 2o nivel: o deque de cima fica de fora)
+				continue
 			tops.append(d)                           # T-215: 2o nivel do deque, montado em cima da peca de baixo
 			continue
 		var list: Array = []

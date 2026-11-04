@@ -13193,6 +13193,262 @@
         0.0
       ],
       "fade_end": 80.0
+    },
+    {
+      "id": "roofbox_chrome",
+      "name": "Baú de teto cromado",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t282/roofbox_chrome.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.04,
+        "y": 0.393,
+        "z": 0.938
+      },
+      "bounds_godot": [
+        [
+          -1.02,
+          0.0,
+          -0.916
+        ],
+        [
+          1.02,
+          0.393,
+          0.022
+        ]
+      ],
+      "triangles": 948,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t282_roofbox_chrome_day.png",
+      "license": "original (gerado por script; desenho nosso, T-282)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.04,
+      "default_color": "prata_marinho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-282, 2026-11-03)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.389,
+        "top_rect": [
+          -1.0,
+          1.0,
+          -0.876,
+          0.0
+        ]
+      },
+      "roofbox": "box",
+      "deck_tail": true
+    },
+    {
+      "id": "roofbox_led",
+      "name": "Baú de teto com LED",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t282/roofbox_led.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.044,
+        "y": 0.403,
+        "z": 0.935
+      },
+      "bounds_godot": [
+        [
+          -1.022,
+          0.0,
+          -0.915
+        ],
+        [
+          1.022,
+          0.403,
+          0.02
+        ]
+      ],
+      "triangles": 3152,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t282_roofbox_led_day.png",
+      "license": "original (gerado por script; desenho nosso, T-282)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.044,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-282, 2026-11-03)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.399,
+        "top_rect": [
+          -1.002,
+          1.002,
+          -0.875,
+          0.0
+        ]
+      },
+      "roofbox": "box",
+      "deck_tail": true
+    },
+    {
+      "id": "roofcyl_chrome",
+      "name": "Cilindro de teto cromado",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t282/roofcyl_chrome.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 0.458,
+        "z": 0.934
+      },
+      "bounds_godot": [
+        [
+          -1.0,
+          0.0,
+          -0.934
+        ],
+        [
+          1.0,
+          0.458,
+          -0.0
+        ]
+      ],
+      "triangles": 2212,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t282_roofcyl_chrome_day.png",
+      "license": "original (gerado por script; desenho nosso, T-282)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.0,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-282, 2026-11-03)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.454,
+        "top_rect": [
+          -0.98,
+          0.98,
+          -0.894,
+          0.0
+        ]
+      },
+      "roofbox": "cylinder",
+      "deck_tail": false
+    },
+    {
+      "id": "roofcyl_twin_led",
+      "name": "Cilindros duplos com LED",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t282/roofcyl_twin_led.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 0.38,
+        "z": 0.94
+      },
+      "bounds_godot": [
+        [
+          -1.0,
+          0.0,
+          -0.92
+        ],
+        [
+          1.0,
+          0.38,
+          0.02
+        ]
+      ],
+      "triangles": 3516,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t282_roofcyl_twin_led_day.png",
+      "license": "original (gerado por script; desenho nosso, T-282)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.0,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-282, 2026-11-03)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.376,
+        "top_rect": [
+          -0.98,
+          0.98,
+          -0.88,
+          0.0
+        ]
+      },
+      "roofbox": "cylinder",
+      "deck_tail": false
     }
   ]
 }

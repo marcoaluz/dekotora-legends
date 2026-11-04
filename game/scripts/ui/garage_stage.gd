@@ -21,7 +21,7 @@ const SLOT_FOCUS: Dictionary = {
 	"front_bumper": "front", "front_lip": "front", "grille": "front", "front_trim": "front", "front_ornament": "front",
 	"aux_lights": "front", "visor": "front", "roof_lights": "roof", "roof_ornament": "roof", "roof_frame": "roof", "roof_wing": "roof",
 	"exhaust_stacks": "side", "underglow": "side",
-	"body_ornament": "roof", "andon": "roof", "side_skirts": "side", "fenders": "side", "steps": "side", "side_trim": "side",
+	"body_ornament": "roof", "andon": "roof", "roof_box": "roof", "side_skirts": "side", "fenders": "side", "steps": "side", "side_trim": "side",
 	"side_box": "side", "side_ornament": "side", "mural": "side", "hubcaps": "wheel", "rear_bumper": "rear",
 	"rear_lamps": "rear", "plate": "rear", "mudflaps": "rear", "rear_ornament": "rear",
 	"mirror_stay": "front", "ladder": "side", "rocket": "box_roof", "box_light_top": "box_roof", "box_light_r": "side", "box_light_l": "side_l",
@@ -219,7 +219,7 @@ func refresh_truck() -> void:
 			truck.queue_free()
 		_spawn_truck()
 	var shown: Array[PartDef] = preview.loadout(gs) if preview != null else gs.installed_part_defs()
-	truck.apply_loadout(shown, gs.part_styles())
+	truck.apply_loadout(shown, preview.styles(gs) if preview != null else gs.part_styles())   # T-282: posicao em previa
 	var col: Color = preview.paint(gs) if preview != null else Color(gs.paint_of("body"))
 	var cab_col: Color = preview.cab_paint(gs) if preview != null else Color(gs.paint_of("cab"))
 	truck.set_paint_colors(col, cab_col)                 # T-273: cabine e carga com cores proprias

@@ -11,6 +11,8 @@ var part_id: String = ""
 var paint_hex: String = ""
 ## T-273: parte pintada na previa ("body" = carga | "cab" = cabine).
 var paint_part: String = "body"
+## T-282: posicao da segunda parte do teto em previa ("top" | "under"; "" = a do perfil ou POR CIMA).
+var pos_override: String = ""
 
 
 func active() -> bool:
@@ -20,12 +22,27 @@ func active() -> bool:
 func clear() -> void:
 	part_id = ""
 	paint_hex = ""
+	pos_override = ""
 
 
 ## Mostra a peca `id` (a cor em previa sai: uma previa por vez).
 func set_part(id: String) -> void:
+	if id != part_id:
+		pos_override = ""
 	part_id = id
 	paint_hex = ""
+
+
+## T-282: estilos das pecas que o caminhao mostra (os do perfil + a posicao em previa da segunda parte do teto).
+func styles(gs: Node) -> Dictionary:
+	var st: Dictionary = gs.part_styles()
+	if part_id == "" or pos_override == "":
+		return st
+	var out: Dictionary = st.duplicate(true)
+	var one: Dictionary = (out.get(part_id, {}) as Dictionary).duplicate()
+	one["pos"] = pos_override
+	out[part_id] = one
+	return out
 
 
 func set_paint(hex: String, part: String = "body") -> void:

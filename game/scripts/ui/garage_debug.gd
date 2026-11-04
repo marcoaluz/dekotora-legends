@@ -102,6 +102,10 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			if pp != null:
 				out["slot"] = String(pp.slot)
 				screen.preview_part(a.substr(10))
+		elif a.begins_with("--preview-pos=") and screen.has_method("preview_part"):   # T-282: POR CIMA/POR BAIXO em previa
+			var pid: String = screen.preview.part_id
+			if pid != "":
+				screen.get_tree().create_timer(0.5).timeout.connect(func() -> void: GarageRoofBox.pick(screen, pid, a.substr(14)))
 		elif a.begins_with("--preview-paint=") and screen.has_method("preview_paint"):   # cor travada so para ver
 			out["tab"] = "parts"
 			screen.preview_paint(a.substr(16))

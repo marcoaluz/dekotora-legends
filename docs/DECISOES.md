@@ -2286,3 +2286,25 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   pesos APROVADOS** (deixam de ser proposta).
 - **Rede**: protocolo continua **27** (nenhum APK saiu com o 27; a regra mudou só no catálogo e no `PartRules`, que o servidor
   roda igual). Física, preços, pesos e peças não mudaram (os faróis são as mesmas 5 peças).
+
+## 2026-11-03 · T-282 · Segunda parte do teto (baú ou cilindro), POR CIMA ou POR BAIXO do deque, vista antes de comprar
+
+- **Pedido do Marco**: "precisamos colocar a segunda parte do teto com baú ou cilindro; precisamos VER antes de comprar e ter
+  fotinha (miniatura) do item; podemos escolher se vai por cima ou por baixo".
+- **Leitura adotada (conferir com o Marco)**: a "segunda parte" é o 2º nível do teto da cabine, junto do deque (o teto livre
+  atrás do deque é curto em quase todas as cabines: 3–47 cm, só as planas HAYATE têm ~1,7 m). Lugar novo `roof_box`
+  ("Segunda parte do teto", DECORAÇÃO > PEÇAS > TETO, vai com a CABINE). **POR CIMA** (padrão) = em cima do deque instalado;
+  **POR BAIXO** = a peça no teto e o deque em cima dela. Sem deque: a peça fica no teto, assentada como um deque (nas planas
+  HAYATE os baús esticam até o fim do teto, `DeckTail`; os cilindros não). Se a posição pedida não cabe com aquele deque
+  (deque que não aceita nada em cima, ou alto demais acima do limite `stack_max_y`), vai na outra; se nenhuma cabe, a loja diz
+  "com o deque instalado fica alto demais" (`reason.unfit_stack`; nenhum caso nas 7 cabines com os deques atuais).
+  Ocupa o 2º nível do deque: instalar a peça do teto tira a peça de cima do deque (andon_top) e vice-versa (continuam
+  compradas). Alternativa, se o Marco quis outra coisa: peça só na parte de TRÁS do teto (atrás do deque), mas só caberia
+  nas planas HAYATE.
+- **Peças (PROPOSTA de preço/peso, faixa dos deques)**: Baú de teto cromado ¥18.000 (70 kg, Fama livre), Baú de teto com LED
+  ¥24.000 (75 kg), Cilindro de teto cromado ¥20.000 (90 kg), Cilindros duplos com LED ¥26.000 (85 kg); Fama sugerida 20 (não trava, decisão 4) nas três
+  últimas. Cor L/R e luz como as outras peças da oficina. Modelos em `blender/scripts/build_t282_parts.py` (desenho nosso).
+- **Ver antes de comprar**: a ficha da peça mostra POR CIMA / POR BAIXO também para quem ainda não comprou; o botão põe o
+  caminhão da garagem em prévia nessa posição (nada gasto) e "COMPRAR E INSTALAR" compra já na posição vista. Miniatura
+  no cartão (`tools_dev/make_thumbs_t271.gd`). Comprada, a escolha é grátis e fica salva (`part_style.pos`).
+- **Rede: protocolo 28** (lugar e peças novas no descritor e na massa; ação `set_part_pos`). Bots/rivais: sem a peça nova.
