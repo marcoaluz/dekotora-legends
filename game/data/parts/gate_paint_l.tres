@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"gate_paint_l"
+display_key = "part.gate_paint_l"
+slot = &"gate_l"
+zones = PackedStringArray()
+fame = 0
+price = 0
+accessory_id = "gate_paint_l"
+rarity = &"comum"
+fit_bodies = PackedStringArray("graneleira", "tarp")

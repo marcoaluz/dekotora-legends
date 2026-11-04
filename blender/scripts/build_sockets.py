@@ -23,6 +23,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import paint_measure as PM, socket_rules as R, t234_measure as T234, t272b_measure as T4B, t272e6_measure as T6, truck_measure as TM  # noqa: E402
+from lib import t283_measure as T283  # noqa: E402
 
 TRUCK_DIR = "game/assets/vehicles/dekotora/truck"
 OUT_DIR = TRUCK_DIR + "/sockets"
@@ -133,7 +134,10 @@ def build_one(path: str) -> dict:
     m["fenders"] = T4B.fenders(data, TM._bvh())               # T-272 4b: para-lamas por eixo (raios)
     zones = R.protected_zones(m, cab, st)
     m["paint"] = PM.paint_faces(data, m, m["edges"], zones["rear_doors"]["box"]) if "rear_doors" in zones else {}   # T-232
+    m["open_faces"] = T283.faces(data, m, body)                 # T-283 (T-272 e8): cacamba, graneleira e lona verde
     sk = R.sockets(m, st)
+    sk.update(T283.sockets(m, body, R.strip_box))
+    T283.clear_ladders(sk, R.strip_box)
     R.clear_mirror(sk, zones)                                   # T-233: haste por fora da viseira/lanterna da quina
     R.lot5(sk, zones, m, T234.measure(m))                       # T-234: grade, buzina e interior (raios)
     R.clear_mirror(sk, zones)                                   # T-263: de novo (a buzina entrou depois)
@@ -144,7 +148,7 @@ def build_one(path: str) -> dict:
         "model": stem, "body": body, "cab": cab, "version": 1,
         "units": "metros; Godot: x direita, y cima, frente = -z, traseira do bau em z = 0",
         "scale_limits": [R.SCALE_MIN, R.SCALE_MAX],
-        "measure": {k: v for k, v in m.items() if k not in ("mounts", "surf", "edges", "paint", "front", "ladder_r", "ladder_l", "fenders", "rear")},
+        "measure": {k: v for k, v in m.items() if k not in ("mounts", "surf", "edges", "paint", "front", "ladder_r", "ladder_l", "fenders", "rear", "open_faces")},
         "sockets": sk, "protected": zones, "design_problems": probs,
         "surfaces": stem + ".surf.json",
     }
@@ -184,7 +188,7 @@ def build_one(path: str) -> dict:
     print(f"[sockets] {stem:34s} T-265 saia dir x {sr2.get('x_in')}..{sr2.get('x_out')} y {sr2.get('y')} arcos {sr2.get('arcs')}"
           f" | bloqueado {sr2.get('blocked')} | caixas {len(sr.get('boxes', []))}")
     print(f"[sockets] {stem:34s} T-264 aba dir {wf['wrap_r']} | esq {wf['wrap_l']} | encaixe {fb.get('wrap')}")
-    for k in ("mural_r", "mural_l", "rear_paint", "roof_paint"):
+    for k in ("mural_r", "mural_l", "rear_paint", "roof_paint", "gate_r", "gate_l", "gate_rear"):
         r = sk.get(k, {}).get("rect")
         if r:
             print(f"[sockets] {stem:34s} {k} {r['w']:.2f} x {r['h']:.2f} m centro {r['c']}")

@@ -206,7 +206,8 @@ static func problems(model: Node3D, data: Dictionary, entry: Dictionary, node: N
 
 
 ## Area minima de cada face (m2): o menor bau (Canter) tem lateral 4,4 x 1,7 e traseira 2,1 x 1,8.
-const MIN_AREA: Dictionary = {"mural": 6.0, "rear_paint": 3.0, "roof_paint": 8.0, "interior": 0.6}
+const MIN_AREA: Dictionary = {"mural": 6.0, "rear_paint": 2.5,   # (T-283: a traseira da cacamba tem 2,7 m2)
+	 "roof_paint": 8.0, "interior": 0.6}
 
 
 static func _v(a: Array) -> Vector3:

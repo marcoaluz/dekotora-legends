@@ -13,9 +13,9 @@ const AREAS: Array = [
 	["front", ["front_bumper", "front_lip", "grille", "front_trim", "aux_lights", "plate_front", "mirror_stay", "interior"]],   # T-272 e6: placa da frente   # T-272 e3: front_ornament saiu   # T-234: interior
 	["roof", ["visor", "andon", "roof_box", "rocket", "box_light_top", "roof_paint", "horn"]],   # T-234: buzina no topo da carga   # T-232: pintura do teto          # T-231: foguete e contorno do teto do bau                       # T-215: roof_lights/frame/ornament/wing sairam (RetiredParts)
 	# T-272 etapa 3: body_ornament, side_trim, side_box, side_ornament, rear_lamps, mudflaps e rear_ornament sairam (RetiredParts)
-	["side", ["exhaust_stacks", "ladder", "side_skirts", "underglow", "fenders", "steps", "mural", "box_light_r", "box_light_l",
+	["side", ["exhaust_stacks", "ladder", "side_skirts", "underglow", "fenders", "steps", "mural", "gate_r", "gate_l", "box_light_r", "box_light_l",
 			"hubcaps"]],
-	["rear", ["rear_bumper", "plate", "box_light_rear", "rear_paint"]],   # T-232; T-272 e6: contorno da porta de tras
+	["rear", ["rear_bumper", "plate", "box_light_rear", "rear_paint", "gate_rear", "dump_cover"]],   # T-283: tampa de tras, lona da cacamba   # T-232; T-272 e6: contorno da porta de tras
 ]
 
 

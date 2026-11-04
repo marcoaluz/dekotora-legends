@@ -191,6 +191,28 @@ func _grant_factory_parts() -> bool:
 				(profile["installed"] as Dictionary)[String(d.slot)] = pid
 	if changed:
 		profile["factory_granted"] = done
+	# T-283 (D3): tampas da graneleira com o mural de fabrica, pecas de fabrica NOVAS para quem ja tinha o modelo (uma vez)
+	var done2: Dictionary = profile.get("factory_granted_t283", {}) as Dictionary
+	var bodies: Array = owned_b.keys()
+	for fb in GateFit.FACTORY_ART.keys():            # (a graneleira e gratis: nao aparece em owned_bodies)
+		if not fb in bodies:
+			bodies.append(fb)
+	for b in bodies:
+		if not body_owned(String(b)) or bool(done2.get(b, false)):
+			continue
+		var bd2: BodyDef = BodyDef.find(String(b))
+		if bd2 == null:
+			continue
+		done2[b] = true
+		profile["factory_granted_t283"] = done2
+		changed = true
+		for pid in bd2.factory_parts:
+			var d2: PartDef = part(pid)
+			if d2 == null or not GateFit.SLOTS.has(String(d2.slot)) or owns(pid):
+				continue
+			add_owned(d2)
+			if String(profile.get("body", "")) == String(b) and installed_id(String(d2.slot)) == "":
+				(profile["installed"] as Dictionary)[String(d2.slot)] = pid
 	return changed
 
 
@@ -340,7 +362,7 @@ func can_buy(d: PartDef) -> String:
 	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
 		return Tr.t("reason.factory_part", [Tr.t("body." + d.factory_of)])
 	var unfit: String = fit_reason(d)                # T-272 etapa 3: nao se compra peca que nao cabe no caminhao atual
-	if unfit != "":
+	if unfit != "" and _fit_key(d) != "reason.use_gates":   # (T-283: mural/pintura comprado na graneleira vale nas tampas)
 		return unfit
 	if fame() < d.fame_required:
 		return Tr.t("reason.needs_fame", [d.fame_required])
@@ -396,6 +418,9 @@ func buy_body(id: String) -> bool:
 	if not profile.has("factory_granted"):
 		profile["factory_granted"] = {}
 	profile["factory_granted"][id] = true
+	if not profile.has("factory_granted_t283"):
+		profile["factory_granted_t283"] = {}
+	profile["factory_granted_t283"][id] = true
 	for pid in bd.factory_parts:                    # T-272: pecas de fabrica (mural da gueixa) de graca e instaladas
 		var fd: PartDef = part(pid)
 		if fd != null and not owns(pid):
@@ -625,6 +650,20 @@ func set_part_pos(id: String, pos: String) -> bool:
 	return true
 
 
+## T-283 (D3): o que aparece na tampa da graneleira/lona: "color" (cor lisa L/R), "factory" (mural de fabrica) ou o id de um
+## mural (tampas dos lados) / pintura da traseira (tampa de tras) que o jogador tem. De graca.
+func set_part_img(id: String, img: String) -> bool:
+	var d: PartDef = part(id)
+	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
+	if d == null or not owns(id) or not GateFit.handles(e) or not GateFit.image_ok(img, String(d.slot), owns):
+		return false
+	_style_of(id)["img"] = img
+	save_profile()
+	_act("set_part_img", "%s:%s" % [id, img])
+	profile_changed.emit()
+	return true
+
+
 ## T-256: arte na lata da cabine acima da grade (celula do atlas, -1 = sem arte), de graca.
 func set_part_art(id: String, cell: int) -> bool:
 	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
@@ -753,6 +792,11 @@ func part_fits_truck(d: PartDef) -> bool:
 func _drop_dependents() -> Array[String]:
 	return PartRules.drop_dependents(profile["installed"] as Dictionary, String(profile.get("body", "base")),
 			String(profile.get("cab", "")))
+
+
+func _fit_key(d: PartDef) -> String:
+	return PartRules.reason_key(d, String(profile.get("body", "base")), String(profile.get("cab", "")),
+			profile["installed"] as Dictionary)
 
 
 ## Motivo, em pt-BR, de a peca nao caber no caminhao atual ("" = cabe).
@@ -956,6 +1000,7 @@ func truck_descriptor() -> Dictionary:
 func select_body(id: String) -> bool:
 	if BodyDef.find(id) == null or not body_owned(id):
 		return false
+	_grant_factory_parts()                           # T-283: tampas de fabrica da graneleira (gratis) antes da 1a vez nela
 	if id != String(profile.get("body", "base")):
 		BuildOps.switch_to(self, id, String(profile.get("cab", CabCatalog.DEFAULT)))
 	save_profile()
@@ -1261,6 +1306,9 @@ func apply_action(action: String, arg: String) -> bool:
 		"set_part_side":                              # T-256: "id:both|left|right"
 			var pd: PackedStringArray = arg.split(":")
 			return pd.size() == 2 and set_part_side(pd[0], pd[1])
+		"set_part_img":                               # T-283: "id:color|factory|<id da pintura>" (tampa da graneleira/lona)
+			var pg: PackedStringArray = arg.split(":")
+			return pg.size() == 2 and set_part_img(pg[0], pg[1])
 		"set_part_pos":                               # T-282: "id:top|under" (segunda parte do teto)
 			var pp: PackedStringArray = arg.split(":")
 			return pp.size() == 2 and set_part_pos(pp[0], pp[1])

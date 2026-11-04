@@ -97,6 +97,8 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	_part_actions(box, scr, d, st)
 	if slot == RoofBox.SLOT:                                # T-282: POR CIMA / POR BAIXO do deque (ve antes de comprar)
 		GarageRoofBox.build(box, scr, d)
+	if GateFit.SLOTS.has(slot):                             # T-283: imagem/cor de cada tampa da graneleira/lona
+		GarageGate.build(box, scr, d)
 	section(box, "garage.sheet_data")
 	stat(box, "weight", Tr.t("garage.weight"), "%d kg" % int(d.weight_kg))
 	stat(box, "shield", Tr.t("garage.durability"), "—" if d.durability <= 0.0 else str(int(d.durability)))

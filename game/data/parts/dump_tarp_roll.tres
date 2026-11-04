@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"dump_tarp_roll"
+display_key = "part.dump_tarp_roll"
+slot = &"dump_cover"
+zones = PackedStringArray()
+weight_kg = 25.0
+fame = 0
+price = 0
+accessory_id = "dump_tarp_roll"
+rarity = &"comum"
+fit_bodies = PackedStringArray("dump")

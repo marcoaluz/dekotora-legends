@@ -24,12 +24,14 @@ func test_all_parts_load_and_reference_existing_models() -> void:
 			continue
 		check(String(p.id) != "" and String(p.slot) != "", "%s tem id e slot" % p.id)
 		check(catalog.entry(p.accessory_id) != {}, "%s: acessorio %s existe no catalogo" % [p.id, p.accessory_id])
-		if catalog.entry(p.accessory_id) != {} and not PaintFit.handles(catalog.entry(p.accessory_id)):   # T-232: pintura sem .glb
+		var ce: Dictionary = catalog.entry(p.accessory_id)
+		if ce != {} and not PaintFit.handles(ce) and not GateFit.handles(ce) and not DumpCover.handles(ce):   # T-232/T-283: sem .glb
 			check(ResourceLoader.exists(String(catalog.entry(p.accessory_id)["model"])), "%s: arquivo .glb existe" % p.id)
 		for z in p.zones:
 			check(z in VALID_ZONES, "%s: zona valida (%s)" % [p.id, z])
 		# T-272: peca de fabrica de um modelo (mural da gueixa do baú rosa) vem de graca com ele
-		check((p.price > 0 or p.factory_of != "") and p.weight_kg >= 0.0, "%s: preco e peso coerentes" % p.id)
+		var free_ok: bool = String(p.slot) in ["gate_r", "gate_l", "gate_rear", "dump_cover"]   # T-283: tampas e lona gratis (D1/D3)
+		check((p.price > 0 or p.factory_of != "" or free_ok) and p.weight_kg >= 0.0, "%s: preco e peso coerentes" % p.id)
 
 
 func test_balance_table_values() -> void:

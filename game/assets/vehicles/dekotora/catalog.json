@@ -13449,6 +13449,130 @@
       },
       "roofbox": "cylinder",
       "deck_tail": false
+    },
+    {
+      "category": "paint",
+      "model": "",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "graneleira e lona verde (encaixes gate_* medidos: blender/scripts/lib/t283_measure.py)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "fit_warnings": [],
+      "license": "original (gerado pelo jogo; T-283)",
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "gate",
+      "default_color": "branco_azul",
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "captures": "pedido do Marco (T-283, D3)",
+      "id": "gate_paint_r",
+      "name": "Tampa direita",
+      "mount_point": "SOCKET_gate_r",
+      "socket": "gate_r"
+    },
+    {
+      "category": "paint",
+      "model": "",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "graneleira e lona verde (encaixes gate_* medidos: blender/scripts/lib/t283_measure.py)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "fit_warnings": [],
+      "license": "original (gerado pelo jogo; T-283)",
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "gate",
+      "default_color": "branco_azul",
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "captures": "pedido do Marco (T-283, D3)",
+      "id": "gate_paint_l",
+      "name": "Tampa esquerda",
+      "mount_point": "SOCKET_gate_l",
+      "socket": "gate_l"
+    },
+    {
+      "category": "paint",
+      "model": "",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "graneleira e lona verde (encaixes gate_* medidos: blender/scripts/lib/t283_measure.py)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "fit_warnings": [],
+      "license": "original (gerado pelo jogo; T-283)",
+      "tier": "oficina",
+      "style": "deco",
+      "fit": "gate",
+      "default_color": "branco_azul",
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "captures": "pedido do Marco (T-283, D3)",
+      "id": "gate_paint_rear",
+      "name": "Tampa traseira",
+      "mount_point": "SOCKET_gate_rear",
+      "socket": "gate_rear"
+    },
+    {
+      "id": "dump_tarp_roll",
+      "name": "Lona da caçamba (tapada)",
+      "category": "body",
+      "model": "",
+      "mount_point": "SOCKET_dump_cover",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 600,
+      "compatibility": [
+        "caçamba (encaixe dump_cover)"
+      ],
+      "materials_used": [
+        "tarp_black",
+        "plastic_black"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "fit_warnings": [],
+      "license": "original (gerado pelo jogo; T-283)",
+      "tier": "oficina",
+      "socket": "dump_cover",
+      "fit": "dump_cover",
+      "pods": 0,
+      "stack": null,
+      "captures": "pedido do Marco (T-283, D1)"
     }
   ]
 }

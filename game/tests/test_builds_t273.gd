@@ -53,6 +53,11 @@ func test_old_profile_fixture_migrates_without_losing_anything() -> void:
 	var gs: Node = _new_state(path)
 	gs.load_profile()
 	var p: Dictionary = gs.profile
+	# T-283: a fixture esta na graneleira e a migracao da as 3 tampas de fabrica (gratis, novas; test_open_t283): fora daqui
+	for gid in ["gate_paint_r", "gate_paint_l", "gate_paint_rear"]:
+		(p["owned"] as Dictionary).erase(gid)
+	for gs_slot in ["gate_r", "gate_l", "gate_rear"]:
+		(p["installed"] as Dictionary).erase(gs_slot)
 	check_eq(String(p.get("player_code", "")), "FIXT2730", "perfil antigo carregou (nao virou perfil novo)")
 	check_eq(int(p["version"]), GameState.SAVE_VERSION, "SAVE_VERSION nao mudou")
 	check_eq(int(p["rev"]), 425, "migrar nao muda rev (sincronizacao)")

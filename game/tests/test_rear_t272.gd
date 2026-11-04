@@ -54,7 +54,8 @@ func test_rear_measured_in_every_truck() -> void:
 		for k in ["plate_front", "plate_rear"]:
 			check(TruckSockets.socket(data, k).has("anchor"), "%s: encaixe %s" % [stem, k])
 		var body: String = String(data["body"])
-		check_eq(TruckSockets.socket(data, "box_light_rear").has("strips"), not body in OPEN, "%s: contorno da porta so em bau fechado" % stem)
+		check_eq(TruckSockets.socket(data, "box_light_rear").has("strips"), not body in OPEN or body != "tanker",   # T-283 (D4)
+				"%s: contorno da porta no bau fechado e nas cargas abertas (menos o tanque)" % stem)
 
 
 # ---------------------------------------------------------------- para-choque encostado
@@ -214,8 +215,9 @@ func test_rear_door_led_contour_fits_closed_boxes_only() -> void:
 			var probs: Array[String] = PartFit.check_part(md[0], md[1], c, id)
 			check(probs.is_empty(), "%s %s: %s" % [stem, id, str(probs)])
 		(md[0] as Node3D).free()
-	for body in OPEN:
-		check_eq(PartRules.reason_key(TruckConfig.part_def("boxlight_neon_rear"), body, "chata"), "reason.unfit_box", "%s: so bau fechado" % body)
+	for body in OPEN:                                # T-283 (D4): so o tanque continua sem
+		check_eq(PartRules.reason_key(TruckConfig.part_def("boxlight_neon_rear"), body, "chata"), "reason.unfit_box" if body == "tanker" else "",
+				"%s: contorno da porta" % body)
 
 
 func test_slots_names_and_cab_or_cargo() -> void:

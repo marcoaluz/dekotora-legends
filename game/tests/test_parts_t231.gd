@@ -55,7 +55,8 @@ func test_every_truck_fits() -> void:
 		for id in all_ids():
 			var e: Dictionary = c.entry(id)
 			var has_socket: bool = TruckSockets.socket(m["data"], String(e["socket"])).size() > 0
-			if open and id not in REAR:
+			var led_open: bool = String(e["socket"]).begins_with("box_light_") and String(e["socket"]) != "box_light_top" 					and String(m["body"]) in ["dump", "graneleira", "tarp"]   # T-283 (D4): contorno nas cargas abertas
+			if open and id not in REAR and not led_open:
 				check(not has_socket, "%s em %s: so para bau fechado" % [id, m["stem"]])
 				continue
 			check(has_socket, "%s em %s: encaixe existe" % [id, m["stem"]])

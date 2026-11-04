@@ -13,3 +13,4 @@ agility = 1.0
 torque_mult = 1.0
 fixed_cab = ""
 cargo_kind = &"open"
+factory_parts = PackedStringArray("gate_paint_r", "gate_paint_l", "gate_paint_rear")

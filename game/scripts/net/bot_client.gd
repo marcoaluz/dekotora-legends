@@ -172,7 +172,16 @@ func _on_welcome(profile: Dictionary) -> void:
 			if gs.owns(id) or gs.buy(gs.part(id)):
 				gs.install(id)
 		gs.select_body("graneleira")
-		gs.action_performed.emit("buy_part", "boxlight_neon_rear")
+		# T-283 (D4/D3): o contorno da porta de tras agora cabe na graneleira (tampa de tras); tampa direita com o mural de
+		# fabrica (estilo img, guardado no servidor); mural da loja recusado na graneleira (a imagem vai nas Tampas)
+		if gs.owns("boxlight_neon_rear") or gs.buy(gs.part("boxlight_neon_rear")):
+			gs.install("boxlight_neon_rear")
+		if gs.owns("gate_paint_r") or gs.buy(gs.part("gate_paint_r")):
+			gs.install("gate_paint_r")
+		gs.set_part_img("gate_paint_r", "color")
+		gs.set_part_img("gate_paint_r", "factory")
+		if gs.owns("mural_ryu_kumo") or gs.buy(gs.part("mural_ryu_kumo")):   # (comprar pode: vale nas tampas)
+			gs.action_performed.emit("install", "mural_ryu_kumo")
 		# T-282: segunda parte do teto POR BAIXO do deque (posicao guardada no servidor, acao set_part_pos)
 		for id in ["deck_led_box", "roofbox_led"]:
 			if gs.owns(id) or gs.buy(gs.part(id)):
@@ -270,6 +279,9 @@ func _on_end(result: Dictionary) -> void:
 	print("[botclient %s] T272E4A_PERFIL: led_retrovisor=%d para_choque=%s farol_aux_comprado=%s farol_aux_instalado=%s" % [_name,
 		int(gs.part_style("mirror_stay_l").get("ledopt", -1)), gs.installed_id("front_bumper"), str(gs.owns("aux_cannon")),
 		gs.installed_id("aux_lights")])
+	var gb: Dictionary = (((gs.profile.get("builds", {}) as Dictionary).get("body", {}) as Dictionary).get("graneleira", {}) as Dictionary)
+	print("[botclient %s] T283_PERFIL: tampa_dir=%s img=%s contorno_porta=%s" % [_name, String((gb.get("installed", {}) as Dictionary).get("gate_r", "")),
+		String(gs.part_style("gate_paint_r").get("img", "")), str(gs.owns("boxlight_neon_rear"))])
 	print("[botclient %s] T282_PERFIL: teto=%s posicao=%s deque=%s" % [_name, gs.installed_id("roof_box"),
 		String(gs.part_style("roofbox_led").get("pos", "top")), gs.installed_id("andon")])
 	print("[botclient %s] T272E6_PERFIL: placa_frente=%s placa_tras=%s contorno_porta_comprado=%s" % [_name,

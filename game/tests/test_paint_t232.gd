@@ -57,6 +57,9 @@ func test_rects_on_every_closed_box() -> void:
 		var open: bool = String(m["body"]) in OPEN_BODIES
 		for k in ["mural_r", "mural_l", "rear_paint", "roof_paint"]:
 			var s: Dictionary = TruckSockets.socket(m["data"], k)
+			if String(m["body"]) == "dump" and k != "roof_paint":   # T-283 (D2): a cacamba tem lados e traseira medidos
+				check(not s.get("rect", {}).is_empty(), "%s %s: cacamba com a face medida" % [m["stem"], k])
+				continue
 			if open:
 				check(s.is_empty(), "%s %s: carroceria aberta nao tem a face" % [m["stem"], k])
 				continue

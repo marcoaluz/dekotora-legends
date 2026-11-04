@@ -117,6 +117,11 @@ func test_old_profile_fixture_migrates_with_refund() -> void:
 	var gs: Node = _new_state(path)
 	gs.load_profile()
 	var p: Dictionary = gs.profile
+	# T-283: a fixture esta na graneleira: a migracao tambem da as 3 tampas de fabrica (test_open_t283); fora daqui
+	for gid in ["gate_paint_r", "gate_paint_l", "gate_paint_rear"]:
+		(p["owned"] as Dictionary).erase(gid)
+	for gsl in ["gate_r", "gate_l", "gate_rear"]:
+		(p["installed"] as Dictionary).erase(gsl)
 	check_eq(String(p.get("player_code", "")), "FIXT2730", "perfil antigo carregou (nao virou perfil novo)")
 	check_eq(int(p["rev"]), int(old["rev"]), "rev igual")
 	var refund: int = gs.part("jac_toolbox").price + gs.part("side_trim_set").price
@@ -249,7 +254,9 @@ func test_bots_get_more_lit_parts_that_fit() -> void:
 	for body in ["dump", "tanker", "graneleira", "tarp"]:
 		for s in range(0, 60):
 			for id in TruckConfig.bot_part_ids(s, body, BodyDef.default_cab(body, "chata")):
-				check(not (id.begins_with("boxlight_") or id.begins_with("rocket_") or id.begins_with("mural_") or id.begins_with("rearpaint_")
+				# T-283: na cacamba cabem murais, pinturas da traseira e contornos (D2/D4); nas outras abertas so o contorno
+				var ok_open: bool = (body == "dump" and (id.begins_with("mural_") or id.begins_with("rearpaint_"))) 						or (body != "tanker" and id.begins_with("boxlight_") and not id.ends_with("_top"))
+				check(ok_open or not (id.begins_with("boxlight_") or id.begins_with("rocket_") or id.begins_with("mural_") or id.begins_with("rearpaint_")
 						or id.begins_with("roofpaint_")), "%s: bot sem peca de baú fechado (%s)" % [body, id])
 	var some: Array[String] = TruckConfig.bot_part_ids(34, "base", "chata")
 	check(some.size() >= 4, "baú medio: bot bem enfeitado (%s)" % ", ".join(some))

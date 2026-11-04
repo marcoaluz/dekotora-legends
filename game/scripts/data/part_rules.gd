@@ -55,6 +55,8 @@ static func reason_key(d: PartDef, body: String, cab: String, installed: Diction
 		return ""
 	if sock == "front_trim":
 		return "reason.unfit_trim"
+	if (sock.begins_with("mural_") or sock == "rear_paint") and (data.get("sockets", {}) as Dictionary).has("gate_r"):
+		return "reason.use_gates"                      # T-283 (D3): na graneleira/lona a imagem vai nas Tampas
 	for p in BOX_ONLY_PREFIX:
 		if sock.begins_with(p):
 			return "reason.unfit_box"

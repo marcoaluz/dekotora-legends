@@ -104,6 +104,8 @@ func _lot3(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringArr
 		var here: int = 0
 		for id in ids:
 			var k: String = String(c.entry(id)["socket"])
+			if not TruckSockets.socket(data, k).has("rect"):
+				continue                                   # (T-283: a cacamba tem lados e traseira, sem teto)
 			n[k] += 1
 			var probs: Array[String] = PartFit.check_part(model, data, c, id)
 			if probs.is_empty():
@@ -114,8 +116,8 @@ func _lot3(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringArr
 		model.free()
 		var sz: Dictionary = {}
 		for k in ["mural_r", "rear_paint", "roof_paint"]:
-			var r: Dictionary = TruckSockets.socket(data, k)["rect"]
-			sz[k] = "%.2f × %.2f" % [float(r["w"]), float(r["h"])]
+			var r: Dictionary = TruckSockets.socket(data, k).get("rect", {})
+			sz[k] = "%.2f × %.2f" % [float(r["w"]), float(r["h"])] if not r.is_empty() else "—"
 		lines.append("| %s | %d/%d | %s | %d/%d | %s | %d/%d | %s | %s |" % [name, ok["mural_r"], n["mural_r"], sz["mural_r"],
 				ok["rear_paint"], n["rear_paint"], sz["rear_paint"], ok["roof_paint"], n["roof_paint"], sz["roof_paint"],
 				"nenhuma" if here == 0 else str(here)])

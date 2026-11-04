@@ -20,11 +20,16 @@ func test_catalog_loads_and_has_entries() -> void:
 	check(c.categories().size() == 4, "4 categorias")
 
 
+## T-283: tampas e lona da cacamba so existem nas cargas abertas e sao feitas no jogo (conferidas em test_open_t283).
+static func _open_only(e: Dictionary) -> bool:
+	return GateFit.handles(e) or DumpCover.handles(e)
+
+
 func test_every_model_file_loads() -> void:
 	var c := _catalog()
 	for id in c.ids():
 		var e: Dictionary = c.entry(String(id))
-		if PaintFit.handles(e):                      # T-232: pintura = textura (sem .glb), conferida em test_paint_t232
+		if PaintFit.handles(e) or _open_only(e):     # T-232: pintura = textura (sem .glb), conferida em test_paint_t232
 			continue
 		check(ResourceLoader.exists(String(e["model"])), "arquivo existe: " + String(e["model"]))
 		var n: Node3D = c.instantiate(String(id))
@@ -42,6 +47,8 @@ func test_mount_points_exist_on_truck() -> void:
 	TruckSockets.add_nodes(truck, TruckNode.MODEL_PATH)                  # T-211: encaixes das pecas da oficina
 	for id in c.ids():
 		var e: Dictionary = c.entry(String(id))
+		if _open_only(e):
+			continue
 		check(truck.find_child(String(e["mount_point"]), true, false) != null, "%s: ponto %s existe" % [id, e["mount_point"]])
 		if bool(e.get("mirror_for_left", false)):
 			check(truck.find_child(String(e["mount_point_left"]), true, false) != null, "%s: ponto %s existe" % [id, e["mount_point_left"]])
@@ -52,7 +59,7 @@ func test_dimensions_and_budgets() -> void:
 	var c := _catalog()
 	for id in c.ids():
 		var e: Dictionary = c.entry(String(id))
-		if PaintFit.handles(e):                      # T-232: pintura sem volume (retangulo medido por caminhao)
+		if PaintFit.handles(e) or _open_only(e):     # T-232: pintura sem volume (retangulo medido por caminhao); T-283
 			continue
 		var d: Dictionary = e["dimensions_m"]
 		for k in ["x", "y", "z"]:
@@ -70,6 +77,8 @@ func test_attach_and_mirror() -> void:
 	TruckSockets.add_nodes(truck, TruckNode.MODEL_PATH)                  # T-211: encaixes das pecas da oficina
 	for id in c.ids():
 		var e: Dictionary = c.entry(String(id))
+		if _open_only(e):
+			continue
 		var r: Node3D = c.attach(truck, String(id), "R")
 		check(r != null, "%s monta no lado R" % id)
 		if bool(e.get("mirror_for_left", false)):

@@ -612,6 +612,10 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 		var made: Array[Node3D] = []
 		if TruckWheels.is_wheel_part(entry):            # calota/roda da loja: em TODAS as rodas externas, presa no pneu
 			made = wheels.attach_part(catalog, d.accessory_id)
+		elif GateFit.handles(entry):                    # T-283: tampa da graneleira/lona com imagem ou cor (estilo)
+			made.append(GateFit.attach(model, d, entry, styles.get(String(d.id), {}), body_kind))
+		elif DumpCover.handles(entry):                  # T-283: cacamba tapada (lona preta por cima)
+			made.append(DumpCover.attach(model, d))
 		else:
 			var sides: Array = ["R", "L"] if bool(entry.get("mirror_for_left", false)) else ["R"]
 			if String(entry.get("fit", "")) == "horn":        # T-256: cornetas na esquerda, na direita ou nos dois lados

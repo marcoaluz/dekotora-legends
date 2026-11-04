@@ -27,7 +27,7 @@ const DIRS: Dictionary = {
 const CONTEXT_SLOTS: Array[String] = ["ladder", "mirror_stay", "exhaust_stacks"]
 # T-272: o baú rosa por ultimo (a peca de fabrica dele, PartDef.factory_of, so monta nele)
 const TRUCKS: Array = [["base", "chata"], ["base", "jac"], ["longo", "chata"], ["alubox", "flat_wide"], ["graneleira", "chata"],
-		["pinkbox", "flat_wide"]]
+		["pinkbox", "flat_wide"], ["dump", "chata"]]   # T-283: lona da cacamba
 
 var _vp: SubViewport
 var _world: Node3D
