@@ -145,29 +145,29 @@ Leva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos da
 | Arquivo | Texto para colar (v3) | Japonês | Romaji | Legenda | Tom | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `aniki_m40_01.ogg` | [shouting] どけっ！ | どけっ！ | Doke! | Sai da frente! | G | 0.7 s (real 1.12) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_02.ogg` | [shouting] 邪魔だ、どけよ！ | 邪魔だ、どけよ！ | Jama da, doke yo! | Tá atrapalhando, sai! | G | 1.3 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_03.ogg` | [angry] 死にてえのか、てめえ！ | 死にてえのか、てめえ！ | Shinitee no ka, temee! | Tá querendo morrer, seu...! | G/F | 1.6 s | raiva contida que explode no fim, voz baixa e perigosa |
-| `aniki_m40_04.ogg` | [politely] すみません、通ります。 | すみません、通ります。 | Sumimasen, tōrimasu. | Com licença, vou passar. | E | 1.5 s | educado na superfície, ironia no sorriso, ritmo calmo |
-| `aniki_m40_06.ogg` | [shouting] 邪魔なんだよ！ | 邪魔なんだよ！ | Jama nan da yo! | Você está me atrapalhando! | G | 1.2 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_07.ogg` | [shouting] ふざけんな！ | ふざけんな！ | Fuzaken'na! | Tá de brincadeira?! | G | 1.0 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_08.ogg` | [shouting] 危ねえだろ、バカ野郎！ | 危ねえだろ、バカ野郎！ | Abunee daro, bakayarō! | Perigoso, seu idiota! | G | 1.6 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_09.ogg` | [shouting] くたばれ！ | くたばれ！ | Kutabare! | Vai à m***! | G | 0.8 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_10.ogg` | [angry] 失せろ！ | 失せろ！ | Usero! | Some daqui! | G/F | 0.7 s | raiva contida que explode no fim, voz baixa e perigosa |
-| `aniki_m40_12.ogg` | [mockingly] 遅えんだよ！ | 遅えんだよ！ | Osoin da yo! | Você é lento! | D/G | 1.0 s | deboche com irritação, quase rindo |
+| `aniki_m40_02.ogg` | [shouting] 邪魔だ、どけよ！ | 邪魔だ、どけよ！ | Jama da, doke yo! | Tá atrapalhando, sai! | G | 1.3 s (real 1.80) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `aniki_m40_03.ogg` | [angry] 死にてえのか、てめえ！ | 死にてえのか、てめえ！ | Shinitee no ka, temee! | Tá querendo morrer, seu...! | G/F | 1.6 s (real 1.89) | raiva contida que explode no fim, voz baixa e perigosa |
+| `aniki_m40_04.ogg` | [politely] すみません、通ります。 | すみません、通ります。 | Sumimasen, tōrimasu. | Com licença, vou passar. | E | 1.5 s (real 2.11) | educado na superfície, ironia no sorriso, ritmo calmo |
+| `aniki_m40_06.ogg` | [shouting] 邪魔なんだよ！ | 邪魔なんだよ！ | Jama nan da yo! | Você está me atrapalhando! | G | 1.2 s (real 1.43) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `aniki_m40_07.ogg` | [shouting] ふざけんな！ | ふざけんな！ | Fuzaken'na! | Tá de brincadeira?! | G | 1.0 s (real 1.20) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `aniki_m40_08.ogg` | [shouting] 危ねえだろ、バカ野郎！ | 危ねえだろ、バカ野郎！ | Abunee daro, bakayarō! | Perigoso, seu idiota! | G | 1.6 s (real 1.98) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `aniki_m40_09.ogg` | [shouting] くたばれ！ | くたばれ！ | Kutabare! | Vai à m***! | G | 0.8 s (real 1.02) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `aniki_m40_10.ogg` | [angry] 失せろ！ | 失せろ！ | Usero! | Some daqui! | G/F | 0.7 s (real 0.97) | raiva contida que explode no fim, voz baixa e perigosa |
+| `aniki_m40_12.ogg` | [mockingly] 遅えんだよ！ | 遅えんだよ！ | Osoin da yo! | Você é lento! | D/G | 1.0 s (real 1.63) | deboche com irritação, quase rindo |
 | `aniki_m40_13.ogg` | [shouting] どこ見て運転してんだ！ | どこ見て運転してんだ！ | Doko mite unten shitenda! | Onde cê tá olhando?! | G | 1.8 s (real 1.96) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_15.ogg` | [confident] 上等だ、かかってこい！ | 上等だ、かかってこい！ | Jōtō da, kakatte koi! | Beleza, vem! | C | 1.5 s | confiante e firme, sorriso na voz, volume médio |
-| `aniki_m40_16.ogg` | [laughs] [mockingly] ははは、ざまあみろ！ | ははは、ざまあみろ！ | Hahaha, zamā miro! | Haha, bem feito! | D | 1.8 s | deboche, risada no começo ou no fim, entonação cantada |
-| `aniki_m40_17.ogg` | [confident] 悪いな、先に行かせてもらうぜ。 | 悪いな、先に行かせてもらうぜ。 | Warui na, saki ni ikasete morau ze. | Foi mal, vou na frente. | C | 2.2 s | confiante e firme, sorriso na voz, volume médio |
-| `aniki_m40_20.ogg` | [excited] 勝負だ！ | 勝負だ！ | Shōbu da! | Vamos nessa! | G/C | 0.9 s | empolgado, grito de guerra curto, cheio de energia |
-| `aniki_m40_21.ogg` | [sarcastic] おい、もう終わりか？ | おい、もう終わりか？ | Oi, mō owari ka? | Já acabou? | D/F | 1.4 s | deboche frio, pausa curta antes da pergunta |
-| `aniki_m40_23.ogg` | [sighs] しまった、やっちまった… | しまった、やっちまった… | Shimatta, yacchimatta… | Droga, me ferrei… | R | 1.7 s | respeito ou derrota, suspiro, mais baixo e mais lento |
-| `aniki_m40_24.ogg` | [shouting] 覚えてろよ！ | 覚えてろよ！ | Oboetero yo! | Vou me lembrar disso! | G | 1.0 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `aniki_m40_25.ogg` | [frustrated] くそっ、やられた！ | くそっ、やられた！ | Kuso, yarareta! | Droga, me pegou! | R/G | 1.2 s | frustração rápida, entre os dentes |
-| `aniki_m40_26.ogg` | [sighs] 見事だ…今度は負けを認める。 | 見事だ…今度は負けを認める。 | Migoto da… kondo wa make o mitomeru. | Admirável... dessa vez eu perdi. | R | 2.5 s | respeito ou derrota, suspiro, mais baixo e mais lento |
-| `aniki_m40_27.ogg` | [politely] ちょっと通してくれ、急いでるんだ。 | ちょっと通してくれ、急いでるんだ。 | Chotto tōshite kure, isoide'run da. | Deixa passar, tô com pressa. | E | 2.2 s | educado na superfície, ironia no sorriso, ritmo calmo |
+| `aniki_m40_15.ogg` | [confident] 上等だ、かかってこい！ | 上等だ、かかってこい！ | Jōtō da, kakatte koi! | Beleza, vem! | C | 1.5 s (real 2.27) | confiante e firme, sorriso na voz, volume médio |
+| `aniki_m40_16.ogg` | [laughs] [mockingly] ははは、ざまあみろ！ | ははは、ざまあみろ！ | Hahaha, zamā miro! | Haha, bem feito! | D | 1.8 s (real 3.77) | deboche, risada no começo ou no fim, entonação cantada |
+| `aniki_m40_17.ogg` | [confident] 悪いな、先に行かせてもらうぜ。 | 悪いな、先に行かせてもらうぜ。 | Warui na, saki ni ikasete morau ze. | Foi mal, vou na frente. | C | 2.2 s (real 2.96) | confiante e firme, sorriso na voz, volume médio |
+| `aniki_m40_20.ogg` | [excited] 勝負だ！ | 勝負だ！ | Shōbu da! | Vamos nessa! | G/C | 0.9 s (real 0.84) | empolgado, grito de guerra curto, cheio de energia |
+| `aniki_m40_21.ogg` | [sarcastic] おい、もう終わりか？ | おい、もう終わりか？ | Oi, mō owari ka? | Já acabou? | D/F | 1.4 s (real 1.51) | deboche frio, pausa curta antes da pergunta |
+| `aniki_m40_23.ogg` | [sighs] しまった、やっちまった… | しまった、やっちまった… | Shimatta, yacchimatta… | Droga, me ferrei… | R | 1.7 s (real 2.92) | respeito ou derrota, suspiro, mais baixo e mais lento |
+| `aniki_m40_24.ogg` | [shouting] 覚えてろよ！ | 覚えてろよ！ | Oboetero yo! | Vou me lembrar disso! | G | 1.0 s (real 1.56) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `aniki_m40_25.ogg` | [frustrated] くそっ、やられた！ | くそっ、やられた！ | Kuso, yarareta! | Droga, me pegou! | R/G | 1.2 s (real 1.91) | frustração rápida, entre os dentes |
+| `aniki_m40_26.ogg` | [sighs] 見事だ…今度は負けを認める。 | 見事だ…今度は負けを認める。 | Migoto da… kondo wa make o mitomeru. | Admirável... dessa vez eu perdi. | R | 2.5 s (real 3.42) | respeito ou derrota, suspiro, mais baixo e mais lento |
+| `aniki_m40_27.ogg` | [politely] ちょっと通してくれ、急いでるんだ。 | ちょっと通してくれ、急いでるんだ。 | Chotto tōshite kure, isoide'run da. | Deixa passar, tô com pressa. | E | 2.2 s (real 2.36) | educado na superfície, ironia no sorriso, ritmo calmo |
 | `aniki_m40_28.ogg` | [excited] 道を空けろ、デコトラ魂を見せてやる！ | 道を空けろ、デコトラ魂を見せてやる！ | Michi o akero, dekotora damashii o misete yaru! | Abre caminho, vou mostrar a alma do Dekotora! | G/C | 2.5 s (real 3.54) | empolgado, grito de guerra curto, cheio de energia |
-| `aniki_m40_29.ogg` | [mockingly] ビビってんのか？ | ビビってんのか？ | Bibitten no ka? | Tá com medo? | D | 1.0 s | deboche, risada no começo ou no fim, entonação cantada |
-| `aniki_m40_30.ogg` | [confident] ありがとよ、助かったぜ。 | ありがとよ、助かったぜ。 | Arigatō yo, tasukatta ze. | Valeu, ajudou. | C | 1.7 s | confiante e firme, sorriso na voz, volume médio |
+| `aniki_m40_29.ogg` | [mockingly] ビビってんのか？ | ビビってんのか？ | Bibitten no ka? | Tá com medo? | D | 1.0 s (real 1.37) | deboche, risada no começo ou no fim, entonação cantada |
+| `aniki_m40_30.ogg` | [confident] ありがとよ、助かったぜ。 | ありがとよ、助かったぜ。 | Arigatō yo, tasukatta ze. | Valeu, ajudou. | C | 1.7 s (real 2.40) | confiante e firme, sorriso na voz, volume médio |
 
 ## `kozo_f18` — debochado, mulher, 18 anos
 
@@ -276,28 +276,28 @@ Leva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos da
 
 | Arquivo | Texto para colar (v3) | Japonês | Romaji | Legenda | Tom | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `reigi_f32_01.ogg` | [coldly] 退いていただけますか。 | 退いていただけますか。 | Doite itadakemasu ka. | Poderia sair da frente? | G | 1.4 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `reigi_f32_03.ogg` | [coldly] 死にたいんですか？ | 死にたいんですか？ | Shinitai n desu ka? | O senhor quer morrer? | G/F | 1.3 s | raiva contida que explode no fim, voz baixa e perigosa |
-| `reigi_f32_04.ogg` | [politely] すみません、通ります。 | すみません、通ります。 | Sumimasen, tōrimasu. | Com licença, vou passar. | E | 1.5 s | educado na superfície, ironia no sorriso, ritmo calmo |
-| `reigi_f32_05.ogg` | [politely] 前、空けてくれません？ | 前、空けてくれません？ | Mae, akete kuremasen? | Pode abrir a frente? | E | 1.5 s | educado na superfície, ironia no sorriso, ritmo calmo |
-| `reigi_f32_09.ogg` | [coldly] くたばってください。 | くたばってください。 | Kutabatte kudasai. | Morra, por favor. | G | 1.3 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `reigi_f32_10.ogg` | [coldly] 消えてください。 | 消えてください。 | Kiete kudasai. | Suma, por favor. | G/F | 1.0 s | raiva contida que explode no fim, voz baixa e perigosa |
-| `reigi_f32_11.ogg` | [coldly] 邪魔をするなら、潰しますよ。 | 邪魔をするなら、潰しますよ。 | Jama o suru nara, tsubushimasu yo. | Se atrapalhar, eu esmago. | F | 2.0 s | frio e lento, ameaça falada quase sem subir o volume |
-| `reigi_f32_12.ogg` | [sarcastic] 遅いですね。 | 遅いですね。 | Osoi desu ne. | Que lento. | D/G | 1.0 s | deboche com irritação, quase rindo |
-| `reigi_f32_14.ogg` | [coldly] ぶつけましたね…お返ししますよ。 | ぶつけましたね…お返ししますよ。 | Butsukemashita ne… okaeshi shimasu yo. | Bateu em mim... vou devolver. | G | 2.3 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `reigi_f32_15.ogg` | [confident] いいでしょう、どうぞかかってきなさい。 | いいでしょう、どうぞかかってきなさい。 | Ii deshō, dōzo kakatte kinasai. | Muito bem, pode vir. | C | 2.2 s | confiante e firme, sorriso na voz, volume médio |
+| `reigi_f32_01.ogg` | [coldly] 退いていただけますか。 | 退いていただけますか。 | Doite itadakemasu ka. | Poderia sair da frente? | G | 1.4 s (real 1.43) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `reigi_f32_03.ogg` | [coldly] 死にたいんですか？ | 死にたいんですか？ | Shinitai n desu ka? | O senhor quer morrer? | G/F | 1.3 s (real 1.28) | raiva contida que explode no fim, voz baixa e perigosa |
+| `reigi_f32_04.ogg` | [politely] すみません、通ります。 | すみません、通ります。 | Sumimasen, tōrimasu. | Com licença, vou passar. | E | 1.5 s (real 1.54) | educado na superfície, ironia no sorriso, ritmo calmo |
+| `reigi_f32_05.ogg` | [politely] 前、空けてくれません？ | 前、空けてくれません？ | Mae, akete kuremasen? | Pode abrir a frente? | E | 1.5 s (real 1.54) | educado na superfície, ironia no sorriso, ritmo calmo |
+| `reigi_f32_09.ogg` | [coldly] くたばってください。 | くたばってください。 | Kutabatte kudasai. | Morra, por favor. | G | 1.3 s (real 1.24) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `reigi_f32_10.ogg` | [coldly] 消えてください。 | 消えてください。 | Kiete kudasai. | Suma, por favor. | G/F | 1.0 s (real 0.98) | raiva contida que explode no fim, voz baixa e perigosa |
+| `reigi_f32_11.ogg` | [coldly] 邪魔をするなら、潰しますよ。 | 邪魔をするなら、潰しますよ。 | Jama o suru nara, tsubushimasu yo. | Se atrapalhar, eu esmago. | F | 2.0 s (real 1.86) | frio e lento, ameaça falada quase sem subir o volume |
+| `reigi_f32_12.ogg` | [sarcastic] 遅いですね。 | 遅いですね。 | Osoi desu ne. | Que lento. | D/G | 1.0 s (real 1.06) | deboche com irritação, quase rindo |
+| `reigi_f32_14.ogg` | [coldly] ぶつけましたね…お返ししますよ。 | ぶつけましたね…お返ししますよ。 | Butsukemashita ne… okaeshi shimasu yo. | Bateu em mim... vou devolver. | G | 2.3 s (real 2.33) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `reigi_f32_15.ogg` | [confident] いいでしょう、どうぞかかってきなさい。 | いいでしょう、どうぞかかってきなさい。 | Ii deshō, dōzo kakatte kinasai. | Muito bem, pode vir. | C | 2.2 s (real 2.21) | confiante e firme, sorriso na voz, volume médio |
 | `reigi_f32_16.ogg` | [laughs] [sarcastic] ふふ、いい気味ですね。 | ふふ、いい気味ですね。 | Fufu, ii kimi desu ne. | Hehe, bem feito. | D | 1.6 s (real 1.65) | deboche, risada no começo ou no fim, entonação cantada |
-| `reigi_f32_17.ogg` | [confident] 失礼、お先に。 | 失礼、お先に。 | Shitsurei, osaki ni. | Com licença, vou na frente. | C | 1.2 s | confiante e firme, sorriso na voz, volume médio |
-| `reigi_f32_18.ogg` | [coldly] 遅すぎて話になりませんね。 | 遅すぎて話になりませんね。 | Ososugite hanashi ni narimasen ne. | Tão lento que nem dá conversa. | F | 2.1 s | frio e lento, ameaça falada quase sem subir o volume |
-| `reigi_f32_19.ogg` | [coldly] ここは私の道です。邪魔しないでください。 | ここは私の道です。邪魔しないでください。 | Koko wa watashi no michi desu. Jama shinaide kudasai. | Esta estrada é minha. Não atrapalhe. | G | 2.5 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `reigi_f32_20.ogg` | [coldly] 勝負しましょう。 | 勝負しましょう。 | Shōbu shimashō. | Vamos decidir isso. | G/C | 1.1 s | empolgado, grito de guerra curto, cheio de energia |
-| `reigi_f32_21.ogg` | [sarcastic] おや、もう終わりですか？ | おや、もう終わりですか？ | Oya, mō owari desu ka? | Ora, já acabou? | D/F | 1.4 s | deboche frio, pausa curta antes da pergunta |
-| `reigi_f32_23.ogg` | [sighs] しまった…やってしまいました。 | しまった…やってしまいました。 | Shimatta… yatte shimaimashita. | Droga... errei. | R | 1.8 s | respeito ou derrota, suspiro, mais baixo e mais lento |
-| `reigi_f32_24.ogg` | [coldly] 覚えておいてくださいね。 | 覚えておいてくださいね。 | Oboete oite kudasai ne. | Guarde bem isso. | G | 1.4 s | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
-| `reigi_f32_25.ogg` | [frustrated] くっ…やられましたね。 | くっ…やられましたね。 | Ku'… yararemashita ne. | Droga... me pegou. | R/G | 1.4 s | frustração rápida, entre os dentes |
-| `reigi_f32_26.ogg` | [sighs] 見事です…今度は負けを認めます。 | 見事です…今度は負けを認めます。 | Migoto desu… kondo wa make o mitomemasu. | Admirável... dessa vez eu perdi. | R | 2.5 s | respeito ou derrota, suspiro, mais baixo e mais lento |
-| `reigi_f32_27.ogg` | [politely] 少し通していただけますか、急いでいるので。 | 少し通していただけますか、急いでいるので。 | Sukoshi tōshite itadakemasu ka, isoide iru node. | Poderia me deixar passar? Estou com pressa. | E | 2.5 s | educado na superfície, ironia no sorriso, ritmo calmo |
-| `reigi_f32_28.ogg` | [coldly] 道を空けなさい。デコトラの魂、お見せします。 | 道を空けなさい。デコトラの魂、お見せします。 | Michi o akenasai. Dekotora no tamashii, omise shimasu. | Abra caminho. Vou mostrar a alma do Dekotora. | G/C | 2.5 s | empolgado, grito de guerra curto, cheio de energia |
+| `reigi_f32_17.ogg` | [confident] 失礼、お先に。 | 失礼、お先に。 | Shitsurei, osaki ni. | Com licença, vou na frente. | C | 1.2 s (real 1.33) | confiante e firme, sorriso na voz, volume médio |
+| `reigi_f32_18.ogg` | [coldly] 遅すぎて話になりませんね。 | 遅すぎて話になりませんね。 | Ososugite hanashi ni narimasen ne. | Tão lento que nem dá conversa. | F | 2.1 s (real 2.13) | frio e lento, ameaça falada quase sem subir o volume |
+| `reigi_f32_19.ogg` | [coldly] ここは私の道です。邪魔しないでください。 | ここは私の道です。邪魔しないでください。 | Koko wa watashi no michi desu. Jama shinaide kudasai. | Esta estrada é minha. Não atrapalhe. | G | 2.5 s (real 2.86) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `reigi_f32_20.ogg` | [coldly] 勝負しましょう。 | 勝負しましょう。 | Shōbu shimashō. | Vamos decidir isso. | G/C | 1.1 s (real 1.11) | empolgado, grito de guerra curto, cheio de energia |
+| `reigi_f32_21.ogg` | [sarcastic] おや、もう終わりですか？ | おや、もう終わりですか？ | Oya, mō owari desu ka? | Ora, já acabou? | D/F | 1.4 s (real 1.50) | deboche frio, pausa curta antes da pergunta |
+| `reigi_f32_23.ogg` | [sighs] しまった…やってしまいました。 | しまった…やってしまいました。 | Shimatta… yatte shimaimashita. | Droga... errei. | R | 1.8 s (real 2.16) | respeito ou derrota, suspiro, mais baixo e mais lento |
+| `reigi_f32_24.ogg` | [coldly] 覚えておいてくださいね。 | 覚えておいてくださいね。 | Oboete oite kudasai ne. | Guarde bem isso. | G | 1.4 s (real 1.40) | grito curto e rasgado, ataque forte na 1a sílaba, sem respirar antes |
+| `reigi_f32_25.ogg` | [frustrated] くっ…やられましたね。 | くっ…やられましたね。 | Ku'… yararemashita ne. | Droga... me pegou. | R/G | 1.4 s (real 1.60) | frustração rápida, entre os dentes |
+| `reigi_f32_26.ogg` | [sighs] 見事です…今度は負けを認めます。 | 見事です…今度は負けを認めます。 | Migoto desu… kondo wa make o mitomemasu. | Admirável... dessa vez eu perdi. | R | 2.5 s (real 2.71) | respeito ou derrota, suspiro, mais baixo e mais lento |
+| `reigi_f32_27.ogg` | [politely] 少し通していただけますか、急いでいるので。 | 少し通していただけますか、急いでいるので。 | Sukoshi tōshite itadakemasu ka, isoide iru node. | Poderia me deixar passar? Estou com pressa. | E | 2.5 s (real 2.85) | educado na superfície, ironia no sorriso, ritmo calmo |
+| `reigi_f32_28.ogg` | [coldly] 道を空けなさい。デコトラの魂、お見せします。 | 道を空けなさい。デコトラの魂、お見せします。 | Michi o akenasai. Dekotora no tamashii, omise shimasu. | Abra caminho. Vou mostrar a alma do Dekotora. | G/C | 2.5 s (real 3.62) | empolgado, grito de guerra curto, cheio de energia |
 | `reigi_f32_29.ogg` | [sarcastic] 怖いんですか？ | 怖いんですか？ | Kowai n desu ka? | Está com medo? | D | 1.0 s (real 0.99) | deboche, risada no começo ou no fim, entonação cantada |
 | `reigi_f32_30.ogg` | [confident] ありがとうございます、助かりました。 | ありがとうございます、助かりました。 | Arigatō gozaimasu, tasukarimashita. | Muito obrigado, ajudou. | C | 2.0 s (real 2.08) | confiante e firme, sorriso na voz, volume médio |
 

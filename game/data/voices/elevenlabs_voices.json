@@ -509,7 +509,9 @@
     }
   },
   "_tag_map_about": "tag_map por voz: troca a marcação do v3 só no texto enviado ao ElevenLabs (as palavras não mudam). text_overrides: texto inteiro de uma fala.",
-  "text_overrides": {},
+  "text_overrides": {
+    "aniki_m40_10": "[angry] うせろっ！"
+  },
   "take_picks": {
     "yankii_m35_09": 3,
     "anego_f30_01": 3,
@@ -522,8 +524,11 @@
     "yankii_m35_15": 2,
     "yankii_m35_20": 2,
     "yankii_m35_22": 3,
-    "yankii_m35_16": 2
+    "yankii_m35_16": 2,
+    "aniki_m40_15": 2,
+    "aniki_m40_10": 6
   },
   "_take_picks_about": "take_picks: tomada escolhida à mão (número _tN em audio_src/voices); vale no --repost. Escolhidas pela transcrição do ElevenLabs (Scribe) quando a tomada de melhor duração saía com outra palavra (ex.: yankii_m35_09 t1 coreano, t3 'くたばれ'; *_15 'じょうとう' ouvido como 'しょうとう').",
-  "_t292_about": "T-292: 6 vozes originais de tom dramático, descritas só por tom/arquétipo (sem imitar pessoa real, dublador ou personagem; nenhum nome de obra nos prompts). Tom de cada fala no texto do CSV (VOICE_TAGS em gen_voice_docs_t276.gd); prévias comparadas com tools/voice_compare.py."
+  "_t292_about": "T-292: 6 vozes originais de tom dramático, descritas só por tom/arquétipo (sem imitar pessoa real, dublador ou personagem; nenhum nome de obra nos prompts). Tom de cada fala no texto do CSV (VOICE_TAGS em gen_voice_docs_t276.gd); prévias comparadas com tools/voice_compare.py.",
+  "_text_overrides_about": "text_overrides: texto inteiro enviado ao ElevenLabs para uma fala (mesmas palavras). T-293: aniki_m40_10 em hiragana, o kanji 失せろ era lido 'shisero' nas 4 tomadas."
 }

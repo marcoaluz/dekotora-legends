@@ -2465,3 +2465,12 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   de 2,5 s (vilão 19 e 16 ~3,5 s; tímida 27 3,6 s e 30 3,4 s): o diretor usa a duração real, sem sobrepor.
 - **Precisa do Marco**: ouvir as 18 amostras e aprovar cada voz (ou pedir ajuste); só com a aprovação gerar as outras
   21 falas de cada (126 falas; nesta tarefa cada tomada custou ~10 créditos, então ~2.500–3.500 créditos com 2 tomadas e as regeradas).
+
+## 2026-11-04 · T-293: reigi_f32 e aniki_m40 completas
+- As 42 falas que faltavam (21 de cada) geradas com 2 tomadas; a tomada fica pela duração, exceto quando a
+  transcrição (Scribe) mostrou outra palavra: `aniki_m40_15` = tomada 2 (a 1 saiu "しゃおとう" em vez de じょうとう) e
+  `aniki_m40_10` 失せろ, lido "shisero" em 4 tomadas (o v3 erra a leitura do kanji 失 na voz rouca) → enviado em
+  hiragana `うせろっ！` (`text_overrides`, mesmas palavras), tomada 6 correta. `reigi_f32_10` saiu "冷えて" numa
+  leitura e "消えて" na outra: é o reconhecedor, ficou.
+- 9 das 48 falas das duas passam de 2,5 s (aniki 16, 17, 23, 26, 28; reigi 19, 26, 27, 28; a mais longa é aniki 16, 3,8 s com risada): ficam, o
+  diretor segura o canal pela duração real.

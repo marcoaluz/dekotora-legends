@@ -78,6 +78,10 @@ As 5 grades que já existiam (`grille_bars_led`, `grille_frame_chrome`, `grille_
 
 ## 2. Ouvir as vozes
 
+> **Feito (T-293, 2026-11-04)**: você aprovou `reigi_f32` e `aniki_m40`; as duas agora têm as 24 falas completas
+> (as 42 que faltavam foram geradas). Para ouvir tudo, use o mesmo passo a passo abaixo e clique em qualquer fala.
+> A seção "Ouvir as 6 vozes novas (T-292)" no fim desta página é a conferência que está pendente.
+
 Você vai ouvir 6 falas de 2 vozes: `reigi_f32` (feminina, educada) e `aniki_m40` (masculina, durona).
 
 ### Passo a passo (no PC, com o Godot)

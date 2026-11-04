@@ -968,3 +968,10 @@ Formato em `docs/AGENTES.md`.
 - Créditos: 68.404 → 69.626 usados de 131.000 (gasto 1.222: 8 Voice Designs ~107 cada + 36 tomadas ~10 cada). Livres 61.374.
 - Armadilhas: prévia do Voice Design precisa de ≥ 100 caracteres (HTTP 422); prévia só de exclamações + "tenor" = voz de menino; "soft delicate girl" = voz infantil; dois net_test ao mesmo tempo se atropelam (mesma porta e /tmp/kb_nettest).
 - Decisão pendente: Marco ouve as 18 amostras (falas em docs/CONFERENCIA_MARCO.md) e aprova/ajusta/descarta cada voz; com aprovação, gerar 21 falas de cada (~2.500–3.500 créditos). Vilão e tímida passam de 2,5 s em falas longas (o diretor espera). Sem APK (protocolo 30).
+
+## 2026-11-04 · T-293 (reigi_f32 e aniki_m40 completas) · especialista · CONCLUÍDA
+- Feito: as 42 falas que faltavam das duas vozes aprovadas pelo Marco (21 de cada), v3, 2 tomadas, escolhidas pela duração e pela transcrição (Scribe): `aniki_m40_15` tomada 2 (a 1 saiu "しゃおとう"); `aniki_m40_10` 失せろ saía "shisero" em 4 tomadas (o v3 lê errado o kanji na voz rouca) → `text_overrides` em hiragana うせろっ！, tomada 6 certa; `reigi_f32_10` "冷えて"/"消えて" é dúvida do reconhecedor (as duas tomadas transcritas como 消えて depois). `--durations` (138 arquivos medidos), .tres e AUDIO_VOZES regerados.
+- Arquivos: game/assets/audio/voices/{reigi_f32,aniki_m40}/*.ogg (+ .import, 42 novos); game/data/voices/{elevenlabs_voices.json (take_picks/text_overrides), audio_durations.json, voices/reigi_f32.tres, voices/aniki_m40.tres}; docs (AUDIO_VOZES.md, DECISOES, STATUS, ROADMAP, CONFERENCIA_MARCO).
+- Validação: `--check --voice reigi_f32,aniki_m40` 48/48 presentes, 9 acima de 2,5 s (aniki 16/17/23/26/28, reigi 19/26/27/28; a maior 3,77 s com risada); transcrição das 42 = texto japonês fora as 3 acima (corrigidas); `godot --import` OK; `-- --only=voices_t2` 19/19; suíte completa 748/748 (saída 0). Protocolo não muda (30 da T-292): net_test não rodado de novo.
+- Créditos: 69.626 → 70.562 usados de 131.000 (gasto ~936: 46 tomadas + ~300 da transcrição Scribe, que custa ~6 por arquivo). Livres 60.438.
+- Decisão pendente: nenhuma (vale ouvir aniki_m40_10 e _15, as que foram escolhidas pela transcrição).
