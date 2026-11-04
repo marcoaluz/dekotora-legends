@@ -2,9 +2,13 @@
 # Run from the project root:  python -I tools/gen_voice_data_t276.py
 # Source of truth for the texts: this file (the docs are generated from the .tres by
 # game/tools_dev/gen_voice_docs_t276.gd). Deterministic: same input, same files.
+# T-280: the real length of every generated .ogg comes from game/data/voices/audio_durations.json (written by
+# `python tools/gen_voices.py --durations`, which then runs this file) into VoiceDef.audio_durations.
+import json
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game", "data", "voices")
+DURATIONS_JSON = os.path.join(ROOT, "audio_durations.json")
 
 # id, ja, romaji, ja_f, romaji_f, pt, tone, intensity, strong, duration, when (prompt table)
 LINES = [
@@ -123,8 +127,8 @@ VOICES = [
      "Homem de 30 anos. Barítono SUAVE e limpo, calmo, frio, keigo perfeito com ironia, quase sem emoção.",
      "A 30-year-old Japanese man, smooth clean baritone, calm, cold and extremely polite, speaks perfect keigo with quiet sarcasm and almost no emotion. Native Japanese."),
     ("reigi_f32", "f", 32, "adult", "educado", 2, "29", 0.9,
-     "Mulher de 32 anos. Contralto BAIXO, rouco e aveludado, SENSUAL e provocante (onee-san sedutora), keigo lento com um sorriso; nada explícito (T-278).",
-     "A 32-year-old Japanese woman, low husky velvety alto, sultry and teasing, a seductive elegant onee-san who speaks slow polite keigo with a smoky, provocative smile. Adult character voice, playful, not explicit. Native Japanese."),
+     "Mulher de 32 anos. Meio-soprano CLARO e sereno, CALMA, FIRME e educada: profissional que fala keigo impecável com segurança tranquila; nada sensual nem sussurrado (T-280).",
+     "A 32-year-old Japanese woman, clear composed mid-range voice, calm, firm and courteous, a professional long-distance truck driver who speaks impeccable polite keigo at a steady even pace with quiet self-assurance. Natural speaking voice, not breathy, not whispery, not flirtatious, not seductive. Native Japanese."),
     ("kozo_m19", "m", 19, "young", "debochado", 2, "29", 1.3,
      "Homem de 19 anos. Tenor LEVE e agudo, RI o tempo todo, fala cantada provocando.",
      "A 19-year-old Japanese guy, light high tenor, laughs constantly, teasing sing-song mocking tone, cheeky brat. Native Japanese."),
@@ -164,7 +168,16 @@ def write(path, cls, script, fields):
         f.write("\n".join(out) + "\n")
 
 
+def audio_durations():
+    """voice id -> {line id: real seconds} (empty when the json does not exist yet)."""
+    if not os.path.exists(DURATIONS_JSON):
+        return {}
+    with open(DURATIONS_JSON, encoding="utf-8") as f:
+        return json.load(f).get("voices", {})
+
+
 def main():
+    real = audio_durations()
     by_line = {lid: [] for lid, *_ in LINES}
     for trig, ids in TRIGGERS.items():
         for lid in ids:
@@ -178,14 +191,17 @@ def main():
     for (vid, g, age, band, arch, wave, taunt, chatty, timbre, prompt) in VOICES:
         ov = POLITE if arch == "educado" else {}
         ov_txt = "{}" if not ov else "{\n" + ",\n".join("%s: %s" % (q(k), q(v)) for k, v in sorted(ov.items())) + "\n}"
+        rd = {k: v for k, v in real.get(vid, {}).items() if k in PROFILES[arch]}
+        rd_txt = "{}" if not rd else "{\n" + ",\n".join("%s: %s" % (q(k), repr(float(v))) for k, v in sorted(rd.items())) + "\n}"
         write(os.path.join(ROOT, "voices", "%s.tres" % vid), "VoiceDef", "voice_def.gd", [
             "id = %s" % q(vid), "gender = %s" % q(g), "age = %d" % age, "age_band = %s" % q(band),
             "archetype = %s" % q(arch), "wave = %d" % wave, "lines = %s" % psa(PROFILES[arch]),
             "default_taunt = %s" % q(taunt), "chatty = %s" % chatty, "timbre_pt = %s" % q(timbre),
-            "design_prompt = %s" % q(prompt), "overrides = %s" % ov_txt])
+            "design_prompt = %s" % q(prompt), "overrides = %s" % ov_txt, "audio_durations = %s" % rd_txt])
     ch = "{\n" + ",\n".join("%s: %s" % (q(k), v) for k, v in CHANCES.items()) + "\n}"
     write(os.path.join(ROOT, "voice_rules.tres"), "VoiceRules", "voice_rules.gd", ["chances = %s" % ch])
-    print("T276_DATA lines=%d voices=%d" % (len(LINES), len(VOICES)))
+    print("T276_DATA lines=%d voices=%d audio_durations=%d" % (len(LINES), len(VOICES),
+                                                                sum(len(v) for v in real.values())))
 
 
 if __name__ == "__main__":

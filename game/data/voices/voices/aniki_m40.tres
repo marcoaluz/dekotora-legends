@@ -16,3 +16,8 @@ chatty = 1.0
 timbre_pt = "Homem de 40 anos. Caminhoneiro de ESTRADA: voz RASGADA e rouca de tanto gritar, fala ALTO como por cima do motor e do vento, aniki durão e barulhento (T-278)."
 design_prompt = "A 40-year-old Japanese long-haul truck driver, hoarse torn voice worn out from years of shouting, loud and strained, always yelling as if over a roaring diesel engine and highway wind, rough tough big-brother (aniki) road guy. Native Japanese."
 overrides = {}
+audio_durations = {
+"01": 1.12,
+"13": 1.96,
+"28": 3.535
+}

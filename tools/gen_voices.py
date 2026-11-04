@@ -10,6 +10,8 @@ Uso (na raiz do projeto, Python do sistema SEM -I: precisa do numpy do usuário;
     python tools/gen_voices.py --wave 1 --force               # regrava a leva 1 inteira
     python tools/gen_voices.py --check                        # mede a duração dos .ogg que existem (Blender)
     python tools/gen_voices.py --only a,b --verify            # + transcreve no ElevenLabs (idioma e texto)
+    python tools/gen_voices.py --durations                    # T-280: grava a duração real de cada .ogg nos dados
+                                                              # (audio_durations.json -> VoiceDef.audio_durations)
 
 A chave vem de .chaves.env (ELEVENLABS_API_KEY) pelo tools/gen_audio.py e NUNCA é impressa. Os voice_ids (não são
 segredo) ficam em game/data/voices/elevenlabs_voices.json. Tomadas brutas (MP3) e prévias ficam em audio_src/voices/
@@ -44,6 +46,8 @@ VOICE_TRES = os.path.join(ROOT, "game", "data", "voices", "voices", "%s.tres")
 OUT = os.path.join(ROOT, "game", "assets", "audio", "voices")
 RAW = os.path.join(ROOT, "audio_src", "voices")
 POST = os.path.join(HERE, "voice_post.py")
+DURATIONS_JSON = os.path.join(ROOT, "game", "data", "voices", "audio_durations.json")
+GEN_DATA = os.path.join(HERE, "gen_voice_data_t276.py")
 API = gen_audio.API
 MIN_S, MAX_S = 0.6, 2.5
 TTS_FORMAT = "mp3_44100_192"
@@ -51,9 +55,10 @@ DESIGN_MODEL = "eleven_ttv_v3"
 # Pitch the auto pick aims for (median F0 of the preview, Hz) and whether a rough voice is preferred.
 F0_TARGET = {"m60": 85.0, "m40": 100.0, "m35": 110.0, "m30": 120.0, "m20": 135.0, "m19": 140.0,
              "f60": 170.0, "f30": 185.0, "f32": 200.0, "f22": 230.0, "f18": 260.0}
-ROUGH = {"yankii_m35", "yankii_m20", "yankii_f22", "oyaji_f60", "oyaji_m60", "aniki_m40", "reigi_f32"}
-# T-278: the sultry reigi_f32 aims low; the road-shouting aniki_m40 is designed loud, so its preview sits high.
-F0_VOICE = {"reigi_f32": 170.0, "aniki_m40": 175.0}
+ROUGH = {"yankii_m35", "yankii_m20", "yankii_f22", "oyaji_f60", "oyaji_m60", "aniki_m40"}
+# T-278: the road-shouting aniki_m40 is designed loud, so its preview sits high. T-280: the calm reigi_f32 (the sultry
+# T-278 version was rejected) aims at a natural adult woman, neither low and smoky nor girlish; no rough bonus.
+F0_VOICE = {"reigi_f32": 195.0, "aniki_m40": 175.0}
 
 
 def blender_exe():
@@ -157,15 +162,15 @@ PREVIEW = {
                  "デコトラの灯りは、仲間への挨拶よ。あたしの後ろを走るなら、よく見て覚えておきなさい。勝負はそれからよ。",
     "polite": "本日はよろしくお願いいたします。私はこの道を十年走ってまいりました。デコトラの電飾は、私にとって大切な誇りです。"
               "ですが、勝負となれば手加減はいたしません。遅れた方は、どうぞ後ろからご覧ください。最後までついてきてくださいね。",
-    # T-278: sultry polite onee-san (slow, low, teasing; adult character voice, nothing explicit)
-    "sultry_polite": "ふふ…こんな夜更けに、お一人で走っていらっしゃるんですか？デコトラの灯りは、夜がいちばん綺麗なんですよ。"
-                     "私の後ろを走るなら、見失わないでくださいね。でも、追いつけるかしら。勝負は、ゆっくり楽しみましょう。",
+    # T-280: calm, firm, courteous professional (the T-278 sultry onee-san preview was rejected by Marco: "estranho")
+    "calm_polite_f": "本日はよろしくお願いいたします。私はこの国道を十年、毎晩走ってまいりました。荷物は時間どおりに、必ずお届けします。"
+                     "デコトラの灯りは、私にとって大切な誇りです。勝負となれば、手加減はいたしません。どうぞ、最後までついてきてください。",
     # T-278: road trucker talking loud over the diesel and the wind (raised voice in full sentences, not bare shouts:
     # a preview made only of shouts came out in the wrong language in T-277)
     "road_loud_m": "おーい、聞こえるか！エンジンがうるせえから、でけえ声で言うぞ！俺は二十年、この国道を走りっぱなしだ！"
                    "喉なんかとっくに潰れちまったよ！雨でも雪でも、荷物は必ず届けるんだ！遅えやつは、さっさと道を空けやがれ！",
 }
-PREVIEW_VOICE = {"reigi_f32": "sultry_polite", "aniki_m40": "road_loud_m"}
+PREVIEW_VOICE = {"reigi_f32": "calm_polite_f", "aniki_m40": "road_loud_m"}
 
 
 def preview_text(vid):
@@ -332,6 +337,33 @@ def place(rows, takes, picks=None):
             " ".join("%.2f" % t["dur"] for t in got), os.path.basename(b["src"])))
 
 
+def write_durations(rows):
+    """T-280: measures every generated .ogg (one Blender run), writes game/data/voices/audio_durations.json and
+    regenerates the .tres (tools/gen_voice_data_t276.py), so the director holds the channel for the real length
+    of the long takes. No API call, no credits. Rerun after any new or regenerated line."""
+    have = [r for r in rows if os.path.exists(out_path(r))]
+    res = run_post([{"src": out_path(r), "measure": True} for r in have])
+    voices = {}
+    for r, t in zip(have, res):
+        voices.setdefault(r["voz"], {})[r["id_fala"]] = round(float(t["dur"]), 3)
+    data = {"_about": "T-280: duração real (s) de cada .ogg gerado, medida por `python tools/gen_voices.py --durations` "
+                      "(não edite à mão). Vai para VoiceDef.audio_durations; o diretor de falas segura o canal por "
+                      "max(duração alvo, real).",
+            "voices": {v: dict(sorted(d.items())) for v, d in sorted(voices.items())}}
+    with open(DURATIONS_JSON, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    longer = [(r, t["dur"]) for r, t in zip(have, res) if t["dur"] > r["dur"] + 1e-3]
+    over = [x for x in longer if x[1] > MAX_S]
+    for r, d in sorted(longer, key=lambda x: -x[1]):
+        print("%s %-16s real %.3f s > alvo %.1f s" % ("ACIMA 2,5" if d > MAX_S else "         ", r["name"], d, r["dur"]))
+    print("%d arquivos medidos; %d mais longos que o alvo (%d acima de %.1f s)" % (len(have), len(longer), len(over), MAX_S))
+    cp = subprocess.run([sys.executable, "-I", GEN_DATA], capture_output=True, text=True, encoding="utf-8")
+    print(cp.stdout.strip() or cp.stderr[-1000:])
+    if cp.returncode != 0:
+        raise RuntimeError("gen_voice_data_t276.py falhou")
+
+
 def transcribe(path, key):
     """ElevenLabs speech-to-text (Scribe): returns (language_code, probability, text)."""
     bnd = uuid.uuid4().hex
@@ -365,6 +397,7 @@ def main():
     ap.add_argument("--verify", action="store_true", help="transcreve as falas geradas (confere o japonês)")
     ap.add_argument("--prefix", default="", help='marcação extra antes do texto das tomadas novas (ex.: "[quickly]")')
     ap.add_argument("--repost", action="store_true", help="refaz o corte/volume das tomadas já baixadas (sem gastar)")
+    ap.add_argument("--durations", action="store_true", help="grava a duração real dos .ogg nos dados (sem gastar)")
     args = ap.parse_args()
     global PREFIX
     PREFIX = args.prefix
@@ -384,6 +417,10 @@ def main():
         sel = [r for r in rows if r["voz"] in want]
     elif args.wave:
         sel = [r for r in rows if int(r["onda"]) == args.wave]
+
+    if args.durations:
+        write_durations(rows)  # always every voice and line (the json is the whole bank)
+        return
 
     if args.check:
         have = [r for r in sel if os.path.exists(out_path(r))]

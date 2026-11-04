@@ -40,6 +40,7 @@ func _initialize() -> void:
 	md.append("- **Todas as vozes falam JAPONÊS.** Crie cada voz em *Voice Design* colando o prompt em inglês da seção da voz (idioma japonês), gere 3 prévias e fique com a que mais bate com o timbre descrito. Os timbres foram escolhidos para serem bem diferentes entre si.")
 	md.append("- Modelo: o mais expressivo da conta (ex.: **Eleven v3**, que aceita as marcações entre colchetes como `[shouting]`, `[laughs]`). Em modelo sem marcação, cole só o japonês (coluna *Japonês*) e baixe *Stability* / suba *Style*.")
 	md.append("- Gere cada fala 2–3 vezes e fique com a melhor. **Duração alvo 0,6 a 2,5 s** (coluna *Dur.*): corte o silêncio do começo e do fim.")
+	md.append("- Depois de gerar ou trocar um arquivo, rode `python tools/gen_voices.py --durations` (T-280): mede a duração REAL de cada .ogg e grava nos dados (`VoiceDef.audio_durations`). O diretor de falas segura o canal pelo maior entre o alvo e o real, para uma fala nunca tocar em cima da outra. Na coluna *Dur.*, \"real\" é o arquivo que está no jogo.")
 	md.append("- Arquivo: `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg` (ex.: `yankii_m35/yankii_m35_01.ogg`). `.mp3` e `.wav` com o mesmo nome também funcionam. Mono, 44,1 ou 48 kHz, pico em −1 dBFS, volume parecido entre as falas.")
 	md.append("- O jogo funciona sem os arquivos: a legenda aparece e nada toca. Arquivo novo vale depois de abrir o editor uma vez (ou `godot --headless --path game --import`).")
 	md.append("- Sem ofensa a raça, etnia, religião ou grupo; nada de palavrão extremo. Na Google Play, declarar linguagem agressiva.\n")
@@ -79,8 +80,11 @@ func _voice_section(vid: String, md: PackedStringArray, csv: PackedStringArray) 
 		var paste: String = "%s %s" % [_tag(v, l), String(tx["ja"])]
 		var dir: String = String(DIRECTION.get(l.tone, ""))
 		var file: String = "%s_%s.ogg" % [vid, lid]
-		md.append("| `%s` | %s | %s | %s | %s | %s | %.1f s | %s |" % [file, paste, String(tx["ja"]), String(tx["romaji"]), String(tx["pt"]),
-			l.tone, float(tx["duration"]), dir])
+		var dur_txt: String = "%.1f s" % float(tx["duration"])
+		if v.audio_durations.has(lid):
+			dur_txt += " (real %.2f)" % float(v.audio_durations[lid])
+		md.append("| `%s` | %s | %s | %s | %s | %s | %s | %s |" % [file, paste, String(tx["ja"]), String(tx["romaji"]), String(tx["pt"]),
+			l.tone, dur_txt, dir])
 		csv.append(",".join(PackedStringArray([lid, vid, v.gender, str(v.age), v.archetype, str(v.wave), _q(paste), _q(String(tx["ja"])),
 			_q(String(tx["romaji"])), _q(String(tx["pt"])), l.tone, "%.1f" % float(tx["duration"]), VoiceBank.file_name(vid, lid)])))
 	md.append("")

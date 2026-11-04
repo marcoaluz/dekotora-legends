@@ -17,3 +17,6 @@ extends Resource
 @export var design_prompt: String = ""         # ElevenLabs "Voice Design" prompt (English, voice speaks Japanese)
 ## Per-line text for this voice: id -> "ja|romaji|pt|duration" (pt and duration optional, "" = keep the line's).
 @export var overrides: Dictionary = {}
+## T-280: real length (s) of each generated audio file (line id -> s), measured by `tools/gen_voices.py --durations`
+## (via tools/gen_voice_data_t276.py). The director holds the channel for max(target, real): no overlap.
+@export var audio_durations: Dictionary = {}

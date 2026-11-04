@@ -13,8 +13,8 @@ wave = 2
 lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
 default_taunt = "29"
 chatty = 0.9
-timbre_pt = "Mulher de 32 anos. Contralto BAIXO, rouco e aveludado, SENSUAL e provocante (onee-san sedutora), keigo lento com um sorriso; nada explícito (T-278)."
-design_prompt = "A 32-year-old Japanese woman, low husky velvety alto, sultry and teasing, a seductive elegant onee-san who speaks slow polite keigo with a smoky, provocative smile. Adult character voice, playful, not explicit. Native Japanese."
+timbre_pt = "Mulher de 32 anos. Meio-soprano CLARO e sereno, CALMA, FIRME e educada: profissional que fala keigo impecável com segurança tranquila; nada sensual nem sussurrado (T-280)."
+design_prompt = "A 32-year-old Japanese woman, clear composed mid-range voice, calm, firm and courteous, a professional long-distance truck driver who speaks impeccable polite keigo at a steady even pace with quiet self-assurance. Natural speaking voice, not breathy, not whispery, not flirtatious, not seductive. Native Japanese."
 overrides = {
 "01": "退いていただけますか。|Doite itadakemasu ka.|Poderia sair da frente?|1.4",
 "03": "死にたいんですか？|Shinitai n desu ka?|O senhor quer morrer?|1.3",
@@ -38,4 +38,9 @@ overrides = {
 "28": "道を空けなさい。デコトラの魂、お見せします。|Michi o akenasai. Dekotora no tamashii, omise shimasu.|Abra caminho. Vou mostrar a alma do Dekotora.|2.5",
 "29": "怖いんですか？|Kowai n desu ka?|Está com medo?|1.0",
 "30": "ありがとうございます、助かりました。|Arigatō gozaimasu, tasukarimashita.|Muito obrigado, ajudou.|2.0"
+}
+audio_durations = {
+"16": 1.645,
+"29": 0.992,
+"30": 2.075
 }

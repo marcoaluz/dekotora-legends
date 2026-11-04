@@ -16,3 +16,29 @@ chatty = 1.0
 timbre_pt = "Homem de 35 anos. Voz GRAVE e ROUCA, garganta arranhada de quem grita no rádio, fala rápida arrastando as vogais, briguento."
 design_prompt = "A 35-year-old Japanese man, deep raspy gravelly voice, an aggressive delinquent 'yankii' truck driver who shouts a lot. Rough, fast, slurred speech. Native Japanese."
 overrides = {}
+audio_durations = {
+"01": 0.992,
+"02": 1.845,
+"03": 1.865,
+"06": 1.405,
+"07": 1.245,
+"08": 1.955,
+"09": 1.095,
+"10": 1.195,
+"11": 1.925,
+"12": 1.515,
+"13": 1.755,
+"14": 2.105,
+"15": 2.545,
+"16": 3.475,
+"17": 2.775,
+"19": 2.385,
+"20": 1.05,
+"22": 1.445,
+"23": 2.675,
+"24": 1.325,
+"25": 1.965,
+"27": 2.515,
+"28": 3.185,
+"30": 2.465
+}

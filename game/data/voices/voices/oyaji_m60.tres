@@ -16,3 +16,29 @@ chatty = 0.8
 timbre_pt = "Homem de 60 anos. BAIXO grave, firme e pausado, voz gasta pelo tempo mas calma; respeito e autoridade."
 design_prompt = "A 60-year-old Japanese man, deep bass voice worn by years on the road, firm, slow and calm, a respected veteran truck driver with natural authority. Native Japanese."
 overrides = {}
+audio_durations = {
+"01": 0.872,
+"02": 1.74,
+"04": 1.985,
+"05": 1.855,
+"06": 1.425,
+"07": 1.315,
+"10": 1.165,
+"11": 2.215,
+"12": 1.565,
+"14": 2.585,
+"15": 2.375,
+"17": 2.725,
+"18": 2.485,
+"19": 2.085,
+"20": 1.12,
+"21": 1.685,
+"22": 1.825,
+"23": 2.62,
+"24": 1.165,
+"25": 1.815,
+"26": 3.585,
+"27": 2.195,
+"28": 3.525,
+"30": 2.335
+}

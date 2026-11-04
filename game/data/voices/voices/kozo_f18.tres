@@ -16,3 +16,4 @@ chatty = 1.3
 timbre_pt = "Mulher de 18 anos. Soprano BRILHANTE, risadinha zombeteira, provocadora e rápida."
 design_prompt = "An 18-year-old Japanese girl, bright high voice, mocking giggle, playful and provocative, fast talker. Native Japanese."
 overrides = {}
+audio_durations = {}

@@ -93,8 +93,14 @@ static func text(voice_id: String, line_id: String) -> Dictionary:
 	return out
 
 
+## How long the line keeps the channel: the target duration, or the real length of the audio file when it is longer
+## (T-280: VoiceDef.audio_durations, so a long take never runs under the next line).
 static func duration(voice_id: String, line_id: String) -> float:
-	return float(text(voice_id, line_id)["duration"])
+	var d: float = float(text(voice_id, line_id)["duration"])
+	var v: VoiceDef = voice(voice_id)
+	if v != null and v.audio_durations.has(line_id):
+		d = maxf(d, float(v.audio_durations[line_id]))
+	return d
 
 
 ## Lines of `voice_id` that answer `trigger` (only the mild ones without "Falas fortes").
