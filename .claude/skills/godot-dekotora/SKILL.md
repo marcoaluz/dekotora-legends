@@ -1064,3 +1064,17 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   (`RoofPos`, `Pos_top`/`Pos_under`); `buy_install` grava a posição vista.
 - Prints: `shot_t231.gd --pos=id:under --view=roof_stack` (vista pelo SOCKET_andon); garagem `--preview=ID --preview-pos=under`.
 - Armadilha (de novo): `var a: Array[String] = [x, y] if c else [y, x]` = SCRIPT ERROR; use `reverse()`.
+
+## T-283: cargas abertas (caçamba, graneleira, Lona verde)
+
+- Encaixes medidos em `blender/scripts/lib/t283_measure.py` (raios só na malha da face; `clear_ladders` tira o LED de
+  trás da escada da quina): caçamba `mural_*`/`rear_paint`/`dump_cover`; graneleira/lona `gate_r/gate_l/gate_rear`; as três
+  `box_light_r/l/rear`. Mudou malha de carga aberta? `build_sockets.py -- --only dump_chata,...`.
+- Tampas: `GateFit` (montada no `TruckNode.apply_loadout`, não no `AccessoryCatalog.attach`, porque depende do estilo
+  `img`: color | factory | id de mural/pintura que o jogador tem; meta `gate_img`). `GameState.set_part_img`, ação
+  `set_part_img` (protocolo 29). Ficha `ui/garage_gate.gd`. Mural na graneleira: compra liberada, instalação recusada
+  (`reason.use_gates`; `GameState._fit_key`).
+- Caçamba tapada: `DumpCover` (lona feita no jogo pela caixa `dump_cover.bed`), peça grátis `dump_tarp_roll`.
+- Peças de fábrica NOVAS para quem já tinha o modelo: `factory_granted_t283` (a graneleira é grátis e não está em
+  `owned_bodies`: o laço usa `body_owned`); `select_body` chama `_grant_factory_parts` antes de trocar.
+- `shot_t231.gd --img=gate_paint_r:mural_ryu_kumo`; prints `bash tools/capture_t283.sh`; testes `-- --only=open_t283`.

@@ -85,18 +85,18 @@ Regras: `game/scripts/truck/part_fit.gd`; encaixes e zonas: `game/assets/vehicle
 | base_jac | 12/12 | 1.08 | 7/7 | 0.29 / 8.39 m | 12/12 | 20.5/20.5/22.4 | nenhuma |
 | canter | 12/12 | 0.95 | 7/7 | 0.29 / 4.54 m | 12/12 | 11.4/11.4/14.0 | nenhuma |
 | carreta (guardada) | 12/12 | 1.03 | 7/7 | 0.29 / 13.03 m | 12/12 | 27.1/27.1/30.8 | nenhuma |
-| dump_americana | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_chata | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_curta | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_flat_quad | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_flat_wide | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_jac | 12/12 | 1.06 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_americana | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_chata | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_curta | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_flat_quad | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_flat_wide | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
-| graneleira_jac | 12/12 | 1.00 | só baú fechado | — | só baú fechado | — | nenhuma |
+| dump_americana | 12/12 | 1.06 | só baú fechado | — | 8/8 | 12.6/12.6/0.0 | nenhuma |
+| dump_chata | 12/12 | 1.06 | só baú fechado | — | 8/8 | 13.3/13.3/0.0 | nenhuma |
+| dump_curta | 12/12 | 1.06 | só baú fechado | — | 8/8 | 15.1/15.1/0.0 | nenhuma |
+| dump_flat_quad | 12/12 | 1.06 | só baú fechado | — | 8/8 | 13.3/13.3/0.0 | nenhuma |
+| dump_flat_wide | 12/12 | 1.06 | só baú fechado | — | 8/8 | 13.3/13.3/0.0 | nenhuma |
+| dump_jac | 12/12 | 1.06 | só baú fechado | — | 8/8 | 14.8/14.8/0.0 | nenhuma |
+| graneleira_americana | 12/12 | 1.00 | só baú fechado | — | 8/8 | 15.1/15.1/0.0 | nenhuma |
+| graneleira_chata | 12/12 | 1.00 | só baú fechado | — | 8/8 | 15.8/15.8/0.0 | nenhuma |
+| graneleira_curta | 12/12 | 1.00 | só baú fechado | — | 8/8 | 18.3/18.3/0.0 | nenhuma |
+| graneleira_flat_quad | 12/12 | 1.00 | só baú fechado | — | 8/8 | 15.8/15.8/0.0 | nenhuma |
+| graneleira_flat_wide | 12/12 | 1.00 | só baú fechado | — | 8/8 | 15.8/15.8/0.0 | nenhuma |
+| graneleira_jac | 12/12 | 1.00 | só baú fechado | — | 8/8 | 17.1/17.1/0.0 | nenhuma |
 | leve_americana | 12/12 | 1.03 | 7/7 | 0.29 / 4.89 m | 12/12 | 12.4/12.4/15.0 | nenhuma |
 | leve_chata | 12/12 | 1.03 | 7/7 | 0.29 / 4.94 m | 12/12 | 12.3/12.3/15.2 | nenhuma |
 | leve_curta | 12/12 | 1.03 | 7/7 | 0.29 / 6.09 m | 12/12 | 14.8/14.8/17.5 | nenhuma |
@@ -121,14 +121,14 @@ Regras: `game/scripts/truck/part_fit.gd`; encaixes e zonas: `game/assets/vehicle
 | tanker_flat_quad | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
 | tanker_flat_wide | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
 | tanker_jac | 12/12 | 0.97 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_americana | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_chata | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_curta | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_flat_quad | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_flat_wide | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
-| tarp_jac | 12/12 | 1.03 | só baú fechado | — | só baú fechado | — | nenhuma |
+| tarp_americana | 12/12 | 1.03 | só baú fechado | — | 8/8 | 15.5/15.5/0.0 | nenhuma |
+| tarp_chata | 12/12 | 1.03 | só baú fechado | — | 8/8 | 16.3/16.3/0.0 | nenhuma |
+| tarp_curta | 12/12 | 1.03 | só baú fechado | — | 8/8 | 18.4/18.4/0.0 | nenhuma |
+| tarp_flat_quad | 12/12 | 1.03 | só baú fechado | — | 8/8 | 16.3/16.3/0.0 | nenhuma |
+| tarp_flat_wide | 12/12 | 1.03 | só baú fechado | — | 8/8 | 16.3/16.3/0.0 | nenhuma |
+| tarp_jac | 12/12 | 1.03 | só baú fechado | — | 8/8 | 18.2/18.2/0.0 | nenhuma |
 
-Lote 2: **1280 de 1280** combinações cabem. Para-choque traseiro: largura do baú, atrás de tudo o que fica
+Lote 2: **1424 de 1424** combinações cabem. Para-choque traseiro: largura do baú, atrás de tudo o que fica
 embaixo dele (substitui o para-choque e as lanternas de fábrica de baixo: leva lanternas próprias e a caixa da
 placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por raios na lataria real
 (`truck_measure.box_edges`); conferidos vértice a vértice (`StripFit.problems`).
@@ -151,12 +151,12 @@ placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por
 | base_jac | 16/16 | 8.82 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.80 | nenhuma |
 | canter | 16/16 | 4.42 × 1.73 | 14/14 | 2.10 × 1.83 | 10/10 | 2.17 × 4.83 | nenhuma |
 | carreta (guardada) | 16/16 | 13.05 × 1.85 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 13.07 | nenhuma |
-| dump_americana | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_chata | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_curta | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_flat_quad | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_flat_wide | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
-| dump_jac | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
+| dump_americana | 16/16 | 6.60 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_chata | 16/16 | 6.65 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_curta | 16/16 | 7.55 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_flat_quad | 16/16 | 6.65 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_flat_wide | 16/16 | 6.65 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_jac | 16/16 | 7.42 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
 | graneleira_americana | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_chata | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_curta | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
@@ -194,7 +194,7 @@ placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por
 | tarp_flat_wide | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | tarp_jac | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 
-Pinturas: **1280 de 1280** combinações cabem (os murais contam os 2 lados numa combinação). Cada face é um retângulo
+Pinturas: **1460 de 1460** combinações cabem (os murais contam os 2 lados numa combinação). Cada face é um retângulo
 medido por raios no plano real da lataria (`blender/scripts/lib/paint_measure.py`), por dentro do contorno de LED;
 a arte nunca sai espelhada (u × v = normal) e fica fora das zonas protegidas (a traseira é tinta na porta: isenta só
 de `rear_doors`). Conferido por `PaintFit.problems`.
@@ -476,7 +476,7 @@ Frente T-272 e4a: **688 de 688** combinações cabem (a carreta guardada não co
 (`FrontFit.problems`): encosta no para-choque/na chapa (≤ 1,2 cm, sem entrar), nenhum vértice em zona protegida e a
 extensão acima de 0,14 m do chão. Com cada para-choque da oficina: `game/tests/test_front_t272.gd`.
 
-**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): 7558 de 7558 combinações cabem.**
+**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): 7882 de 7882 combinações cabem.**
 
 ## Falhas
 

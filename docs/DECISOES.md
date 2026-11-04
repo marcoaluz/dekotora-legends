@@ -2308,3 +2308,31 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   caminhão da garagem em prévia nessa posição (nada gasto) e "COMPRAR E INSTALAR" compra já na posição vista. Miniatura
   no cartão (`tools_dev/make_thumbs_t271.gd`). Comprada, a escolha é grátis e fica salva (`part_style.pos`).
 - **Rede: protocolo 28** (lugar e peças novas no descritor e na massa; ação `set_part_pos`). Bots/rivais: sem a peça nova.
+
+## 2026-11-04 · Respostas do Marco: T-282 (leitura e preços) e T-283 (D1–D4)
+- **T-282**: "por cima / por baixo" = junto do deque (leitura confirmada). Preços e pesos APROVADOS: ¥18.000 / 24.000 / 20.000 / 26.000; 70 / 75 / 90 / 85 kg (deixam de ser proposta).
+- **T-283**: o Marco aceitou todas as recomendadas (★): D1 caçamba tapada/aberta = opção grátis na ficha; D2 murais e pinturas traseiras existentes passam a caber na caçamba; D3 graneleira e lona verde com 3 lugares (direita, esquerda, traseira) com imagem/cor próprias e mural de fábrica como peça grátis removível (como a gueixa); D4 os 4 contornos de LED do baú passam a caber nas cargas abertas.
+
+## 2026-11-04 · T-283 · T-272 etapa 8: caçamba, graneleira e Lona verde (★ D1–D4 aprovadas pelo Marco)
+
+- **Medida (Blender, `blender/scripts/lib/t283_measure.py`)**: raios só na malha da face (caçamba `truck_dump_bed`; tampas da
+  graneleira `truck_mural`; tampas da Lona verde `truck_box_alu`): corda, lona pendurada e ferragens ficam na frente da
+  pintura. Encaixes regerados (`build_sockets.py`; só os 18 JSON das cargas abertas ganharam chaves, nenhuma outra mudou):
+  caçamba `mural_r`/`mural_l` (6,65 × 1,07 m), `rear_paint` (2,45 × 1,10 m) e `dump_cover` (caixa da caçamba); graneleira
+  e Lona verde `gate_r`/`gate_l`/`gate_rear` (graneleira 7,9 × 0,68 m, lona 7,9–9,1 × 0,40 m); nas três `box_light_r`/
+  `box_light_l`/`box_light_rear` (faixas de cima e de baixo de cada face; na americana começam atrás da escada da quina).
+  O tanque continua sem nada disso.
+- **D1 caçamba tapada/aberta**: peça GRÁTIS "Caçamba tapada (lona preta)" (lugar "Lona da caçamba", DECORAÇÃO > TRASEIRA, só
+  na caçamba): instalada = lona preta esticada por cima, rolo da lona na frente, abas e cintas (feita no jogo, `DumpCover`);
+  removida = aberta. Só visual (peso 25 kg da lona como as peças; carga/contratos iguais).
+- **D2**: os murais e pinturas da traseira que já existem cabem na caçamba (mesmas peças e preços; a arte recorta para a
+  chapa; área mínima da traseira 2,5 m²).
+- **D3**: graneleira e Lona verde com 3 lugares "Tampa direita / esquerda / traseira" (LATERAIS e TRASEIRA), cada um com uma
+  peça grátis cuja ficha escolhe a imagem: cor lisa (cores L/R), mural de fábrica (só graneleira) ou qualquer mural (tampas
+  dos lados: a arte daquele lado) / pintura da traseira (tampa de trás) que o jogador TEM (comprar mural na graneleira é
+  permitido; instalar o mural do baú nela diz "nesta carga a imagem vai nas Tampas"). O mural de fábrica da graneleira (sol,
+  montanha e ondas) volta como as 3 tampas de fábrica, grátis, instaladas e removíveis (como a gueixa; migração uma vez,
+  `factory_granted_t283`). A cobertura de lona não muda.
+- **D4**: os 4 contornos de LED do baú (luz, lâmpadas, blocos, neon; lados e porta de trás) cabem nas 3 cargas abertas
+  (mesmos ids e preços). Bots dessas cargas podem sortear contorno (só os que cabem).
+- **Rede: protocolo 29** (lugares/peças novas, estilo `img`, ação `set_part_img`).
