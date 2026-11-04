@@ -142,8 +142,8 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 - [x] [T-241] Olhar para trás/esquerda/direita segurando um botão (Q/E/X; analógico direito, RB/R3; botão do olho com deslize no celular), por cima de todas as câmeras, retrovisor some enquanto olha, só visual (2026-10-26, `tests/test_race_look*_t241.gd`, `docs/capturas_t241/`; celular de verdade não testado)
 - [x] [T-240] Cabine trocável: as 6 cabines nos 5 caminhões de homenagem e as 2 HAYATE nos baús leve/médio/longo/graneleira, montadas em tempo de jogo (kit cabine + carroceria, `TruckKit`, sem .glb por combinação; protocolo 20); foguetes até 35% maiores (faixa larga que para antes dos andons) (2026-10-27, `tests/test_cab_swap_t240.gd`, `docs/capturas_t240/`)
 - [x] [T-246] Quadrado cinza no para-brisa olhando para trás = fumaça do motor quebrado; agora sai da grade e é redonda; test_smoke_t246 (2026-10-26)
-- [ ] [T-211+] Próximos lotes da oficina (ordem da seção 16.2 do catálogo), um por vez com folha aprovada
-- [ ] [T-192b] Pendências do Marco (não agora): copas ralas das Gleditsias adultas (d/e/f) e boneco com cara de manequim no retrato do duelo
+- [ ] [T-211+] Próximos lotes da oficina (ordem da seção 16.2 do catálogo), um por vez com folha aprovada. A ordem da 16.2 está toda feita (T-231…T-234); T-288 fez a PROPOSTA do item que sobrou da auditoria T-272 (neon de chão entre as rodas, 4 modelos) só até a folha (`docs/capturas_t288/folha_neon_*.png`). **Falta**: Marco aprovar para virar peça
+- [x] [T-192b] Copas ralas das Gleditsias adultas (d/e/f: 44 tufos maiores + pé do tronco que faltava no LOD0) e retrato do duelo desenhado no estilo dos guardiões no lugar do boneco-manequim (T-288, 2026-11-04, `docs/capturas_t288/`). **Falta**: Marco aprovar o visual
 - [ ] [V8] Medir no celular — PRECISA MARCO (Android SDK + JDK 17 para gerar o APK)
 
 ## Fase 8 — Publicação (opcional)

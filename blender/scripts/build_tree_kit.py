@@ -38,18 +38,22 @@ OUT_TEX = os.path.join(ROOT, "game", "assets", "textures", "backdrop")
 WORK = os.path.join(ROOT, "blender", "renders", "t186")
 FBX_DIR = os.path.join("Gledista_Triacanthos_FBX", "Gledista_Triacanthos_FBX")
 
-# variacao -> (arquivo, nome no jogo, escala, tufos LOD0, triangulos do tronco LOD0)
+# variacao -> (arquivo, nome no jogo, escala, tufos LOD0, triangulos do tronco LOD0, tamanho do cartao, tufos LOD1)
 # As 3 primeiras tem 9-11,5 m (decimetros); as 3 ultimas 22-24 m (arvores adultas, ficam com 11-12 m no jogo).
+# T-288 (pendencia T-192b do Marco): as adultas tinham a copa rala (28 tufos de 1,35 x o raio: o ceu aparecia pela
+# copa) e o tronco do LOD0 comecava a 4-5 m do chao (o decimate comia o pe do tronco). Agora mais tufos e maiores,
+# LOD1 com 9 tufos e o pe do tronco garantido (`_base_trunk`). As 3 primeiras nao mudam.
 VARIANTS = {
-    "a": ("Gledista_Triacanthos.fbx", "tree_leafy", 0.07, 20, 200),
-    "b": ("Gledista_Triacanthos_2.fbx", "tree_leafy_b", 0.07, 22, 220),
-    "c": ("Gledista_Triacanthos_3.fbx", "tree_leafy_c", 0.065, 24, 240),
-    "d": ("Gledista_Triacanthos_4.fbx", "tree_leafy_d", 0.05, 28, 260),
-    "e": ("Gledista_Triacanthos_5.fbx", "tree_leafy_e", 0.05, 28, 260),
-    "f": ("Gledista_Triacanthos_6.fbx", "tree_leafy_f", 0.05, 28, 260),
+    "a": ("Gledista_Triacanthos.fbx", "tree_leafy", 0.07, 20, 200, 1.35, 6),
+    "b": ("Gledista_Triacanthos_2.fbx", "tree_leafy_b", 0.07, 22, 220, 1.35, 6),
+    "c": ("Gledista_Triacanthos_3.fbx", "tree_leafy_c", 0.065, 24, 240, 1.35, 6),
+    "d": ("Gledista_Triacanthos_4.fbx", "tree_leafy_d", 0.05, 44, 260, 1.6, 9),
+    "e": ("Gledista_Triacanthos_5.fbx", "tree_leafy_e", 0.05, 44, 260, 1.6, 9),
+    "f": ("Gledista_Triacanthos_6.fbx", "tree_leafy_f", 0.05, 44, 260, 1.6, 9),
 }
-LOD1_CARDS = 6
+LOD1_CARDS = 6          # tufos do LOD1 das 3 primeiras (cada variacao diz o seu em VARIANTS)
 LOD1_TRUNK = 36
+BASE_GAP = 0.3          # T-288: tronco reduzido que comeca acima disto (m) ganha um pe ate o chao
 BARK = (0.30, 0.27, 0.24)
 
 
@@ -149,26 +153,77 @@ def _simple_trunk(src, top: float):
     return bm
 
 
-def make_tree(bm, bark_i: int, cards: int, trunk_tris: int, name: str) -> bpy.types.Object:
+def _base_trunk(src_bm, tro, name: str):
+    """T-288: o decimate (COLLAPSE, razao ~1%) apagava o pe do tronco comprido e liso das adultas: o LOD0 comecava a
+    4-5 m do chao (copa "voando"). Se o tronco reduzido comeca acima de BASE_GAP, poe um cone de 8 lados do chao ate
+    0,6 m DENTRO do que sobrou, com centro e raio medidos no original (no pe e no topo do cone). O decimate deixa
+    agulhas degeneradas (area ~0) descendo ate o chao: so contam as faces com area de verdade."""
+    me = tro.data
+    zs = [min(me.vertices[i].co.z for i in p.vertices) for p in me.polygons if p.area > 2e-3]
+    zmin = min(zs) if zs else 0.0
+    if zmin <= BASE_GAP:
+        return None
+    pts = np.array([v.co[:] for v in src_bm.verts])
+    low = pts[pts[:, 2] < 0.6]
+    ctr = low[:, :2].mean(0) if len(low) else np.zeros(2)
+    r0 = float(np.percentile(np.linalg.norm(low[:, :2] - ctr, axis=1), 80)) if len(low) else 0.25
+    top = zmin + 0.6
+    ctr_t, r1 = ctr, r0 * 0.7
+    band = pts[np.abs(pts[:, 2] - top) < 0.25]
+    if len(band):
+        near = band[np.linalg.norm(band[:, :2] - ctr, axis=1) < r0 * 3.0]
+        if len(near):
+            ctr_t = near[:, :2].mean(0)
+            r1 = float(np.percentile(np.linalg.norm(near[:, :2] - ctr_t, axis=1), 80))
+    r1 = min(max(r1, r0 * 0.45), r0)
+    bm = bmesh.new()
+    ring = []
+    for cc, z, r in ((ctr, 0.0, r0), (ctr_t, top, r1)):
+        ring.append([bm.verts.new((cc[0] + r * np.cos(a), cc[1] + r * np.sin(a), z))
+                     for a in np.linspace(0, 2 * np.pi, 9)[:-1]])
+    for i in range(8):
+        j = (i + 1) % 8
+        bm.faces.new((ring[0][i], ring[0][j], ring[1][j], ring[1][i]))
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    base = RK.mesh_obj(name + "_base", bm, ["tree_bark"])
+    print("TREE_BASE %s zmin=%.2f -> cone 0..%.2f r=%.2f/%.2f" % (name, zmin, top, r0, r1))
+    return base
+
+
+def make_tree(bm, bark_i: int, cards: int, trunk_tris: int, name: str, grow: float = 1.35,
+              lod1: bool = False) -> bpy.types.Object:
     """Tronco reduzido + cartoes cruzados da copa, num objeto so (materiais tree_bark e tree_leaves)."""
     c, radii, axis, crown, _ = crown_clusters(bm, bark_i, cards)
     trunk = bm.copy()
     trunk.faces.ensure_lookup_table()
     bmesh.ops.delete(trunk, geom=[f for f in trunk.faces if f.material_index != bark_i], context="FACES")
-    if cards <= LOD1_CARDS:                              # LOD1: o tronco vira um cone de 6 lados ate o pe da copa
+    src_trunk = None
+    if lod1:                                             # LOD1: o tronco vira um cone de 6 lados ate o pe da copa
         top = float(np.percentile(c[:, 2], 40)) if len(c) else 3.0   # entra na copa (sem tronco "solto")
         trunk = _simple_trunk(trunk, max(top, 1.5))
     else:
         _keep_big_islands(trunk, 0.03)
+        src_trunk = trunk.copy()
     tro = RK.mesh_obj(name + "_trunk", trunk, ["tree_bark"])
     for p_ in tro.data.polygons:
         p_.material_index = 0
-    if cards > LOD1_CARDS:
+    if not lod1:
         RK.decimate(tro, trunk_tris)                     # galhos abertos: o decimate para em ~2x o alvo nas grandes
+        base = _base_trunk(src_trunk, tro, name)
+        src_trunk.free()
+        if base is not None:
+            for p_ in base.data.polygons:
+                p_.material_index = 0
+            bpy.ops.object.select_all(action="DESELECT")
+            base.select_set(True)
+            tro.select_set(True)
+            bpy.context.view_layer.objects.active = tro
+            bpy.ops.object.join()
+            tro = bpy.context.view_layer.objects.active
     attr = tro.data.color_attributes.new("Col", "FLOAT_COLOR", "CORNER")
     for d in attr.data:
         d.color = (*BARK, 1.0)
-    leaves = TA.crown_cards(c, radii, axis, crown, name + "_cards")
+    leaves = TA.crown_cards(c, radii, axis, crown, name + "_cards", grow)
     bpy.ops.object.select_all(action="DESELECT")
     for o in (tro, leaves):
         o.hide_render = False
@@ -193,7 +248,7 @@ def export_tree(obj, name: str) -> str:
 
 
 def build_variant(src_dir: str, key: str) -> list:
-    fname, name, scale, cards, trunk_tris = VARIANTS[key]
+    fname, name, scale, cards, trunk_tris, grow, lod1_cards = VARIANTS[key]
     src = os.path.join(src_dir, FBX_DIR, fname)
     if not os.path.isfile(src):
         raise SystemExit("ERRO: arvore nao encontrada: %s (use --src)" % src)
@@ -204,8 +259,8 @@ def build_variant(src_dir: str, key: str) -> list:
     TA.render_atlas(bm, bark_i, tree, c, radii, axis, counts, tex, os.path.join(WORK, name))
     RK.write_import(tex)
     out = []
-    for lod, (k, tt, suffix) in enumerate(((cards, trunk_tris, ""), (LOD1_CARDS, LOD1_TRUNK, "_lod1"))):
-        obj = make_tree(bm, bark_i, k, tt, name + suffix)
+    for lod, (k, tt, suffix) in enumerate(((cards, trunk_tris, ""), (lod1_cards, LOD1_TRUNK, "_lod1"))):
+        obj = make_tree(bm, bark_i, k, tt, name + suffix, grow, lod == 1)
         path = export_tree(obj, name + suffix)
         h = max(v.co.z for v in obj.data.vertices)
         w = max(max(abs(v.co.x), abs(v.co.y)) for v in obj.data.vertices) * 2.0

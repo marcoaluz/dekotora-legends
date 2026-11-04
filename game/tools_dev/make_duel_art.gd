@@ -5,11 +5,14 @@ extends SceneTree
 ##   title_taiketsu.png      1024x560 kanji 対決, red-orange gradient, ink + gold outline (Noto Sans JP Black, OFL)
 ##   aura.png                512x512 white flame halo (tinted and added in the game)
 ##   fog_puff.png            256x256 white soft cloud puff (ground fog of the studio)
+##   driver_base.png / driver_shirt.png  256x256 T-288 portrait of the duel bands (duel_art_driver.gd; the
+##                           shirt layer is grey and gets the truck colour in the game)
 ## Deterministic (fixed seeds). Shapes are drawn 2x bigger with 4x MSAA and reduced (smooth edges).
 
 const OUT_DIR := "res://assets/textures/duel"
 const RAIJIN = preload("res://tools_dev/duel_art_raijin.gd")
 const FUJIN = preload("res://tools_dev/duel_art_fujin.gd")
+const DRIVER = preload("res://tools_dev/duel_art_driver.gd")
 const SS: int = 2
 
 var _only: PackedStringArray = []
@@ -38,6 +41,14 @@ func _run() -> void:
 		_save(_aura(512), "aura.png")
 	if _want("fog"):
 		_save(_fog_puff(256), "fog_puff.png")
+	if _want("driver"):
+		for layer in [["driver_base.png", DRIVER.paint_base], ["driver_shirt.png", DRIVER.paint_shirt]]:
+			var painter: Callable = layer[1]
+			var img: Image = await _render(Vector2i(1024, 1024), func(ci: CanvasItem) -> void:
+				ci.draw_set_transform(-DRIVER.VIEW_ORIGIN * DRIVER.VIEW_ZOOM * SS, 0.0, Vector2.ONE * DRIVER.VIEW_ZOOM * SS)
+				painter.call(ci))
+			img.resize(256, 256, Image.INTERPOLATE_LANCZOS)
+			_save(img, layer[0])
 	quit()
 
 

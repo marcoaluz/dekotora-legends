@@ -1078,3 +1078,16 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Peças de fábrica NOVAS para quem já tinha o modelo: `factory_granted_t283` (a graneleira é grátis e não está em
   `owned_bodies`: o laço usa `body_owned`); `select_body` chama `_grant_factory_parts` antes de trocar.
 - `shot_t231.gd --img=gate_paint_r:mural_ryu_kumo`; prints `bash tools/capture_t283.sh`; testes `-- --only=open_t283`.
+
+## T-288: retrato do duelo desenhado e proposta do neon de chão
+
+- Retrato das faixas do duelo = `assets/textures/duel/driver_base.png` + `driver_shirt.png` (256 px, camisa em cinzas que o
+  `DuelBand._crest` multiplica pela cor do caminhão; o desenho olha para a esquerda e a faixa do jogador espelha). Desenho em
+  `tools_dev/duel_art_driver.gd` (kit da T-204, tela 1024 com `VIEW_ORIGIN`/`VIEW_ZOOM`); gerar com
+  `godot --path game -s res://tools_dev/make_duel_art.gd -- --only=driver` (janela) e conferir os `.import` (`compress/mode=2`,
+  mipmaps). Print grande nas 3 cores: `-s res://tools_dev/shot_bust_t288.gd -- --out=ABS.png`. `DuelBust` não existe mais.
+- Proposta de peça SEM entrar no catálogo: estender o `shot_t231.gd` (`extends "res://tools_dev/shot_t231.gd"`, sobrescrever
+  `_mount` chamando `super._mount(j)` e montar a geometria por código). Exemplo `tools_dev/proposal_underglow_t288.gd`
+  (`--ug=MODELO:cor`; trechos `side_skirts_*.runs` cortados pelas rodas reais `t.wheels.wheels`: algumas cargas têm UM trecho
+  que passa atrás dos pneus). `bash tools/capture_t288.sh [neon|folhas]`.
+- `len` é função global do GDScript: não use como nome de parâmetro.

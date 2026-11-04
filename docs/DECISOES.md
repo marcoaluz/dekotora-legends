@@ -2336,3 +2336,29 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **D4**: os 4 contornos de LED do baú (luz, lâmpadas, blocos, neon; lados e porta de trás) cabem nas 3 cargas abertas
   (mesmos ids e preços). Bots dessas cargas podem sortear contorno (só os que cabem).
 - **Rede: protocolo 29** (lugares/peças novas, estilo `img`, ação `set_part_img`).
+
+## 2026-11-04 · T-288 · T-192b (Gleditsias adultas e retrato do duelo) e proposta do neon de chão (T-211+)
+
+- **Gleditsias adultas d/e/f** (`blender/scripts/build_tree_kit.py`, só essas 3; a/b/c iguais): a copa era rala (28 tufos
+  com cartão de 1,35 × o raio do grupo) e, achado novo, o tronco do modelo de perto (LOD0) começava a 4–5 m do chão (o
+  decimate COLLAPSE com razão ~1% apagava o pé do tronco comprido e liso, deixando agulhas de área zero): a copa
+  "voava". Agora 44 tufos de 1,6 × o raio, LOD1 com 9 tufos (era 6) e, quando o tronco reduzido começa acima de 0,3 m, um
+  cone de 8 lados do chão até 0,6 m dentro do que sobrou (`_base_trunk`, raio medido no original). Triângulos no .glb:
+  LOD0 460–646 (a faixa das 6 era 279–655), LOD1 48 (era 36). Mesmas alturas, mesmos lugares (sem mudar `roadside_trees.gd`).
+- **Retrato do duelo**: o busto renderizado do boneco do cenário (T-186) + rosto desenhado por cima (T-199) continuava com
+  cara de manequim. Trocado por um DESENHO nosso no mesmo estilo dos guardiões Raijin/Fujin (kit da T-204): motorista de
+  3/4 com permanente "punch", hachimaki branco com nó atrás, óculos aviador com reflexo neon, bigode fino, corrente de
+  ouro sobre camiseta escura e happi (casaco) com lapelas. Duas camadas como antes: `assets/textures/duel/driver_base.png`
+  (cores fixas) e `driver_shirt.png` (cinzas; o jogo multiplica pela cor do caminhão). Gerar:
+  `godot --path game -s res://tools_dev/make_duel_art.gd -- --only=driver` (janela). `scripts/ui/duel_bust.gd` saiu (era
+  só o desenho por cima do busto antigo); os PNG antigos `people/bust_*.png` ficaram no disco sem uso. Um retrato para
+  todos os pilotos (rivais mulheres também usam o homem, como antes): retrato por arquétipo/voz fica como ideia, não feito.
+- **T-211+ (próximo lote da oficina)**: a ordem da seção 16.2 do catálogo está toda feita (etapas 3–6 = T-231…T-234, lacunas
+  = T-234; a etapa 7 é cor L/R/rede/APK/medida = T-211 + T-289). O item aprovado que ficou de fora é da auditoria T-272
+  (etapa 6, imagem 3 do Marco): **neon de chão comprável entre as rodas, sem passar sobre o pneu** (a peça de hoje
+  `underglow_neon_dx` está marcada AJUSTAR). Feito SÓ até a folha de contato, nada no jogo/loja: 4 modelos (neon contínuo =
+  o de hoje refeito, tracejado, 2 linhas, trilho de LED cromado), montados nos trechos livres medidos da saia
+  (`side_skirts_r/l.runs`) e cortados também pelas rodas reais (tanque/caçamba tinham um trecho só que passava atrás dos
+  pneus), 20 cm para dentro da face da saia e 12 cm acima do fundo dela, mancha de luz no asfalto (shader do neon de chão
+  antigo). Ferramenta `tools_dev/proposal_underglow_t288.gd`, prints `bash tools/capture_t288.sh [neon|folhas]`.
+  **Precisa do Marco**: aprovar (ou não) os 4 modelos antes de virarem peças.

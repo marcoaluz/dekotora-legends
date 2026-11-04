@@ -155,8 +155,9 @@ def render_atlas(bm, bark_i: int, tree, c, radii, axis, counts, tex: str, work_p
     EX.save_png(np.concatenate([col, al[..., None].astype(np.float32)], -1), tex)
 
 
-def crown_cards(c, radii, axis, crown, name: str) -> bpy.types.Object:
-    """Cada grupo vira 2 cartoes cruzados com UV num dos 4 tufos do atlas e normal "de volume"."""
+def crown_cards(c, radii, axis, crown, name: str, grow: float = 1.35) -> bpy.types.Object:
+    """Cada grupo vira 2 cartoes cruzados com UV num dos 4 tufos do atlas e normal "de volume".
+    `grow` = metade do lado do cartao / raio do grupo (T-288: 1,6 nas adultas d/e/f, que tinham a copa rala)."""
     cb = bmesh.new()
     lay = cb.loops.layers.color.new("Col")
     uvl = cb.loops.layers.uv.new("UVMap")
@@ -164,7 +165,7 @@ def crown_cards(c, radii, axis, crown, name: str) -> bpy.types.Object:
     zlo, zhi = float(zs.min()), float(zs.max())
     for j in range(len(c)):
         ctr = Vector(c[j])
-        r = float(radii[j]) * 1.35
+        r = float(radii[j]) * grow
         out = Vector((ctr.x - axis[0], ctr.y - axis[1], 0.0))
         out = out.normalized() if out.length > 1e-3 else Vector((0, -1, 0))
         side = out.cross(Vector((0, 0, 1))).normalized()

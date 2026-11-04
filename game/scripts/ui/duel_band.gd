@@ -9,8 +9,10 @@ const PINK := Color("#ff2e88")
 const GOLD := Color("#f5cc5a")
 const CYAN := Color("#21e6ff")
 const BAR_H: float = 16.0
-const BUST_BASE := "res://assets/textures/people/bust_base.png"      # T-186 (build_t186_props.py)
-const BUST_SHIRT := "res://assets/textures/people/bust_shirt.png"
+# T-288: drawn portrait (tools_dev/make_duel_art.gd --only=driver); before it, the T-186 bust of the scenery man
+# (people/bust_*.png) with the T-199 overlay looked like a shop mannequin.
+const BUST_BASE := "res://assets/textures/duel/driver_base.png"
+const BUST_SHIRT := "res://assets/textures/duel/driver_shirt.png"
 const TITLE_TEX := "res://assets/textures/duel/title_taiketsu.png"   # T-204 (tools_dev/make_duel_art.gd)
 const NAME_SIZES: Array[int] = [16, 13, 11]                          # fixed sizes only (one glyph cache each)
 
@@ -189,8 +191,8 @@ func _name_size(s: String, width: float) -> int:
 	return NAME_SIZES[NAME_SIZES.size() - 1]
 
 
-## Portrait square: T-186 the driver (bust of the standing man of the scenery library, PeopleKit) in a shirt of the
-## truck's paint, facing the other band, with the crest kanji as a small badge; without the art, the crest circle.
+## Portrait square: the driver (T-288 drawing; base layer + happi coat layer in the truck's paint), facing the
+## other band, with the crest kanji as a small badge; without the art, the crest circle.
 func _crest(c: Vector2, r: float, col: Color, kanji: String, edge: Color, right: bool = false) -> void:
 	var sq := Rect2(c - Vector2(r + 3, r + 3), Vector2(r + 3, r + 3) * 2.0)
 	draw_rect(sq, Color(0, 0, 0, 0.6))
@@ -204,7 +206,6 @@ func _crest(c: Vector2, r: float, col: Color, kanji: String, edge: Color, right:
 		var art := Rect2(-sq.size * 0.5 + Vector2(1, 1), sq.size - Vector2(2, 2))
 		draw_texture_rect(_bust_base, art, false)
 		draw_texture_rect(_bust_shirt, art, false, col.lerp(Color.WHITE, 0.08))
-		DuelBust.features(self, art, col.lerp(Color.WHITE, 0.08))   # T-199: face, headband, collar (was a mannequin)
 		draw_set_transform(Vector2.ZERO)
 		draw_rect(sq, edge, false, 1.5)
 		var b := Vector2(sq.position.x + 6.0, sq.end.y - 6.0) if right else Vector2(sq.end.x - 6.0, sq.end.y - 6.0)

@@ -469,3 +469,10 @@ um problema visual não puder ser entendido pelos renders.
   esperadas mudam) e só então copie para o jogo.
 - `build_t272e6_parts.py`: 4 molduras de placa (placa nominal 0,40 × 0,20 na origem, virada para +Z do Godot = −Y do
   Blender, costas em 0); escreve o catálogo; depois `python -I tools/gen_t272e6_data.py` (contornos da porta, .tres, nomes).
+
+## T-288: Gleditsias adultas (build_tree_kit.py)
+
+- `VARIANTS` tem tufos do LOD0, tamanho do cartão (`grow`, 1,35 nas jovens, 1,6 nas adultas) e tufos do LOD1 (6 / 9).
+- Armadilha: o decimate COLLAPSE com razão ~1% apaga o tronco comprido e liso, mas deixa agulhas de área zero até o chão
+  (o `min(z)` dos vértices mente). Meça só faces com área > 2e-3 m²; `_base_trunk` põe o cone do pé quando falta.
+- Sonda do .fbx (materiais, alturas, ilhas do tronco): `blender -b --factory-startup -P blender/scripts/t288_probe_tree.py -- --only d --trunk`.
