@@ -1091,3 +1091,15 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   (`--ug=MODELO:cor`; trechos `side_skirts_*.runs` cortados pelas rodas reais `t.wheels.wheels`: algumas cargas têm UM trecho
   que passa atrás dos pneus). `bash tools/capture_t288.sh [neon|folhas]`.
 - `len` é função global do GDScript: não use como nome de parâmetro.
+
+## T-289: APK em cópia limpa e medidor de desempenho
+
+- APK de teste (só quando o Marco pedir): `bash tools/export_apk_clean.sh [PASTA_DA_COPIA] [SUFIXO_DO_ANTERIOR]` (sai do
+  HEAD; avisa se `game/` tem mudança sem commit). Instalar: `adb install -r builds/kaido-bakuso-debug.apk`.
+- Medidor: `PerfProbe` (`scripts/debug/perf_probe.gd`) criado pela `race_scene_3d` quando `PerfProbe.enabled()` (build de
+  debug + Opções > Avançado, ou `-- --perf` no PC). Relatórios em `user://perf/` (no celular:
+  `adb shell run-as com.marco.kaidobakuso cat files/perf/resumo.txt`), logcat `PERF_T289`. Testes `-- --only=perf_probe`.
+- Armadilha: `PackedFloat32Array` dentro de um Dictionary é VALOR: `(d[k] as PackedFloat32Array).append(x)` não muda nada;
+  pegue, mude e guarde de volta. `--only=` aceita um filtro só (lista com vírgula = 0 testes).
+- O print do menu `--screen=options` mostra "Parse Error ... race3d.tscn:6" ao sair (já acontecia no HEAD da T-288: a
+  leitura da corrida em segundo plano é cortada pelo fim do print); não é erro do jogo.

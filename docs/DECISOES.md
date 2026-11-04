@@ -2362,3 +2362,25 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   pneus), 20 cm para dentro da face da saia e 12 cm acima do fundo dela, mancha de luz no asfalto (shader do neon de chão
   antigo). Ferramenta `tools_dev/proposal_underglow_t288.gd`, prints `bash tools/capture_t288.sh [neon|folhas]`.
   **Precisa do Marco**: aprovar (ou não) os 4 modelos antes de virarem peças.
+
+## 2026-11-04 · T-289 · V8: APK de teste (protocolo 29) e medidor de desempenho para o celular
+
+- **APK gerado a pedido explícito do Marco** ("item 5"), pelo procedimento da T-270 agora num script:
+  `bash tools/export_apk_clean.sh [PASTA_DA_COPIA] [SUFIXO_DO_ANTERIOR]` (`git archive` do commit + cache `game/.godot`,
+  Min/Target SDK vazios só na cópia, confere ponteiros do LFS, assinatura e SHA-256; o APK anterior fica como
+  `builds/kaido-bakuso-debug_<sufixo>.apk`).
+- **Medidor de desempenho** (`game/scripts/debug/perf_probe.gd`, `PerfProbe`): só existe na build de DEBUG (o APK de teste)
+  ou com `--perf`; Opções > Avançado > "Medidor de desempenho (teste)" (desligado por padrão, `[advanced] perf_probe`).
+  Na corrida mostra uma linha embaixo do retrovisor (FPS, ms do quadro, pior quadro, RAM, vídeo, rota, modo, fase) e grava
+  cada quadro por fase (abertura / corrida / fim; os 2 s iniciais de cada fase ficam de fora). Ao sair da corrida grava
+  `user://perf/perf_<data>_<rota>_<modo>.txt` + uma linha em `user://perf/resumo.txt`, imprime `PERF_T289 ...` (logcat) e
+  COPIA o relatório (o Marco cola numa mensagem); app indo para o fundo = `perf_parcial.txt`. Botão "Copiar relatórios
+  de desempenho" junta o resumo e os 3 últimos. Números: FPS médio, FPS do pior segundo, 1% e 0,1% pior (FPS médio dos
+  quadros mais lentos), tempo de quadro médio/mediana/95%/99%/pior, quadros > 33 ms e > 50 ms, RAM/vídeo/texturas
+  (média e pico), chamadas de desenho e triângulos; cabeçalho com aparelho, Android, CPU, GPU, tela, rota, hora, modo e
+  opções. Só lê o motor (nada de simulação, rede, física ou preços).
+- **Roteiro**: `docs/MEDICAO_CELULAR.md` (instalar com adb, 6 corridas: 3 rotas na Média + viaduto Baixa/Alta + montanha
+  com vida do cenário, como mandar o resultado). Nenhum celular estava ligado no adb: **nenhum número de celular foi
+  medido**. Exemplo do formato medido no PC em `docs/capturas_t289/exemplo_relatorio_PC_nao_celular.txt`.
+- **Precisa do Marco**: não existe meta de FPS para o celular escrita nos docs; ele decide com os números (referência
+  comum: 30 FPS estáveis).

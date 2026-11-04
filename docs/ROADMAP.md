@@ -144,7 +144,7 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 - [x] [T-246] Quadrado cinza no para-brisa olhando para trás = fumaça do motor quebrado; agora sai da grade e é redonda; test_smoke_t246 (2026-10-26)
 - [ ] [T-211+] Próximos lotes da oficina (ordem da seção 16.2 do catálogo), um por vez com folha aprovada. A ordem da 16.2 está toda feita (T-231…T-234); T-288 fez a PROPOSTA do item que sobrou da auditoria T-272 (neon de chão entre as rodas, 4 modelos) só até a folha (`docs/capturas_t288/folha_neon_*.png`). **Falta**: Marco aprovar para virar peça
 - [x] [T-192b] Copas ralas das Gleditsias adultas (d/e/f: 44 tufos maiores + pé do tronco que faltava no LOD0) e retrato do duelo desenhado no estilo dos guardiões no lugar do boneco-manequim (T-288, 2026-11-04, `docs/capturas_t288/`). **Falta**: Marco aprovar o visual
-- [ ] [V8] Medir no celular — PRECISA MARCO (Android SDK + JDK 17 para gerar o APK)
+- [ ] [V8] Medir no celular — PRECISA MARCO. T-289 (2026-11-04): APK de teste protocolo 29 em `builds/kaido-bakuso-debug.apk`, medidor de desempenho no APK de teste (Opções > Avançado) e roteiro `docs/MEDICAO_CELULAR.md`. **Falta**: o Marco correr as 6 corridas no celular e mandar os relatórios
 
 ## Fase 8 — Publicação (opcional)
 - [x] [P80] (guia docs/RELEASE_ANDROID.md; chave e AAB PRECISAM MARCO) Builds de release (AAB assinado, .exe)
