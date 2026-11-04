@@ -119,3 +119,9 @@ Cada pasta tem folhas de imagem (`.png`) com antes e depois, dia e noite. Abra n
 | docs/capturas_t281 | Faróis auxiliares em qualquer para-choque da frente e placa do tanque na lateral. |
 | docs/capturas_t282 | Segunda parte do teto: baú ou cilindro por cima ou por baixo do deque. |
 | docs/capturas_t283 | Cargas abertas: caçamba tapada e aberta, pinturas e LED na caçamba, tampas da graneleira e da lona verde. |
+
+## Medir o celular (T-289)
+- Instale `builds/kaido-bakuso-debug.apk` (protocolo 29) e siga `docs/MEDICAO_CELULAR.md` (6 corridas com o "Medidor de desempenho (teste)" ligado em Opções > Avançado; cole o relatório na conversa).
+
+## Neon de chão (T-288)
+- Olhe `docs/capturas_t288/folha_neon_*.png`, escolha quais dos 4 modelos viram peças da loja e diga se o neon contínuo substitui a peça de hoje.
