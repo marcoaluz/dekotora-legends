@@ -192,6 +192,18 @@ static func check_part(model: Node3D, data: Dictionary, catalog: AccessoryCatalo
 		fn.get_parent().remove_child(fn)
 		fn.free()
 		return fp
+	if UnderglowFit.handles(e):                      # T-291: neon de chao entre as rodas, os 2 lados
+		var uo: Array[String] = []
+		for side in ["R", "L"]:
+			var un: Node3D = catalog.attach(model, id, side)
+			if un == null or int(un.get_meta("underglow_spans", 0)) == 0:
+				uo.append("nao montou (sem trecho livre em %s)" % UnderglowFit.socket_name(e, side))
+			else:
+				uo.append_array(UnderglowCheck.problems(model, data, un, side))
+			if un != null:
+				un.get_parent().remove_child(un)
+				un.free()
+		return uo
 	if FenderFit.handles(e):                         # T-272 4b: para-lamas por eixo, os 2 lados
 		var fo: Array[String] = []
 		for side in ["R", "L"]:

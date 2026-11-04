@@ -752,7 +752,7 @@ func set_part_state(part_id: String, state: String) -> void:
 		node.visible = state != "broken"
 		if state == "dent":
 			catalog.swap_material(node, "chrome", "steel")
-			if not node.has_meta("wheel_part"):          # peca de roda gira com o pneu: sem inclinar o encaixe
+			if not node.has_meta("wheel_part") and not node.has_meta("no_tilt"):   # roda gira com o pneu; T-291: neon rente ao chao
 				node.rotation.x = 0.06
 	for n in _acc_nodes[part_id]:                     # T-272 e6: para-choque traseiro que some volta o de fabrica (sem buraco)
 		if not is_instance_valid(n) or (n as Node).get_parent() == null:

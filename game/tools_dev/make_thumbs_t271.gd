@@ -20,6 +20,7 @@ const DIRS: Dictionary = {
 	"front": Vector3(0.62, 0.30, -1.0), "roof": Vector3(0.62, 0.78, -0.9), "side": Vector3(1.0, 0.26, -0.42),
 	"rear": Vector3(0.62, 0.30, 1.0), "wheels": Vector3(1.0, 0.10, -0.22), "interior": Vector3(0.30, 0.22, -1.0),
 	"roof_long": Vector3(1.0, 0.55, -0.30), "body": Vector3(0.80, 0.30, -1.0), "cab": Vector3(0.70, 0.26, -1.0),
+	"underglow": Vector3(1.0, 0.50, -0.55),        # T-291: de cima e de lado (a mancha de luz no chao aparece)
 }
 ## Caminhoes tentados, em ordem, ate a peca caber (pinturas e foguetes so em bau fechado; buzina nao vai na americana).
 ## Pecas finas e em pe que se perdem sozinhas (escada, retrovisor, escapamento alto): o caminhao aparece como silhueta
@@ -155,9 +156,25 @@ func _part(gs: Node, d: PartDef) -> void:
 			area = "interior"
 		elif String(d.slot) in ["rocket", "box_light_top"]:      # compridos no teto do bau: de lado e de cima
 			area = "roof_long"
+		if UnderglowFit.handles(AccessoryCatalog.get_instance().entry(d.accessory_id)):   # T-291: o trecho mais comprido
+			box = _underglow_box(t, box)
+			area = "underglow"
 		await _shoot(box, DIRS.get(area, DIRS["front"]) as Vector3, "parts", id)
 		return
 	_failed.append(id)
+
+
+## T-291: neon de chao = ~2,6 m em volta do trecho mais comprido do lado direito (o lado inteiro some de tao fino).
+func _underglow_box(t: TruckNode, box: AABB) -> AABB:
+	var lay: Dictionary = UnderglowFit.layout(TruckSockets.for_model(TruckNode.model_path(t.body_kind, t.cab_kind)), "R")
+	var best := Vector2.ZERO
+	for v in lay.get("spans", []):
+		if (v as Vector2).y - (v as Vector2).x > best.y - best.x:
+			best = v
+	if best == Vector2.ZERO:
+		return box
+	var zc: float = t.global_position.z + (best.x + best.y) * 0.5
+	return AABB(Vector3(box.position.x, box.position.y, zc - 1.3), Vector3(box.size.x, box.size.y, 2.6))
 
 
 ## Peca do lado direito (+X): pares R/L e calotas (uma por roda) mostram so a da direita, vista de fora.

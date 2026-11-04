@@ -50,6 +50,8 @@ static func reason_key(d: PartDef, body: String, cab: String, installed: Diction
 			return "reason.unfit_bumper"
 		if String(e.get("fit", "")) == "aux" and lip_blocks_aux(installed, cab_of(body, cab)):
 			return "reason.unfit_bumper_lip"            # T-281: extensao no para-choque de fabrica tira o lugar
+		if UnderglowFit.handles(e) and not UnderglowFit.has_room(data):
+			return "reason.unfit"                       # T-291: neon de chao sem trecho livre entre as rodas
 		if String(d.slot) == RoofBox.SLOT and not RoofBox.fits_with_deck(body, cab, String(installed.get("andon", "")), String(d.id)):
 			return "reason.unfit_stack"                 # T-282: alto demais com o deque instalado (nem por cima nem por baixo)
 		return ""

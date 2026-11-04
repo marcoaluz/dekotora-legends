@@ -2117,6 +2117,194 @@
       "tier": "deluxe"
     },
     {
+      "id": "underglow_tube",
+      "name": "Neon de chão contínuo",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "underglow",
+      "underglow": {
+        "kind": "tube"
+      },
+      "dimensions_m": {
+        "x": 1.3,
+        "y": 0.43,
+        "z": 11.23
+      },
+      "triangles": 420,
+      "compatibility": [
+        "todos (entre as rodas, pela medida de cada caminhão: side_skirts_r/l; UnderglowFit)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "glow_floor_ug"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (feito pelo jogo; desenho nosso, proposta T-288 aprovada pelo Marco, T-291)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "proposta T-288 (docs/capturas_t288/folha_neon_modelos.png), aprovada pelo Marco",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "underglow_dash",
+      "name": "Neon de chão tracejado",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "underglow",
+      "underglow": {
+        "kind": "dash"
+      },
+      "dimensions_m": {
+        "x": 1.3,
+        "y": 0.43,
+        "z": 11.23
+      },
+      "triangles": 784,
+      "compatibility": [
+        "todos (entre as rodas, pela medida de cada caminhão: side_skirts_r/l; UnderglowFit)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "glow_floor_ug"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (feito pelo jogo; desenho nosso, proposta T-288 aprovada pelo Marco, T-291)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "proposta T-288 (docs/capturas_t288/folha_neon_modelos.png), aprovada pelo Marco",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "underglow_twin",
+      "name": "Neon de chão de 2 linhas",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "underglow",
+      "underglow": {
+        "kind": "twin"
+      },
+      "dimensions_m": {
+        "x": 1.3,
+        "y": 0.43,
+        "z": 11.23
+      },
+      "triangles": 700,
+      "compatibility": [
+        "todos (entre as rodas, pela medida de cada caminhão: side_skirts_r/l; UnderglowFit)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "glow_floor_ug"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (feito pelo jogo; desenho nosso, proposta T-288 aprovada pelo Marco, T-291)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_verde",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "proposta T-288 (docs/capturas_t288/folha_neon_modelos.png), aprovada pelo Marco",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "underglow_led",
+      "name": "Trilho de LED cromado",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "underglow",
+      "underglow": {
+        "kind": "led"
+      },
+      "dimensions_m": {
+        "x": 1.3,
+        "y": 0.43,
+        "z": 11.23
+      },
+      "triangles": 338,
+      "compatibility": [
+        "todos (entre as rodas, pela medida de cada caminhão: side_skirts_r/l; UnderglowFit)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led",
+        "glow_floor_ug"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (feito pelo jogo; desenho nosso, proposta T-288 aprovada pelo Marco, T-291)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "dourado_ambar",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "proposta T-288 (docs/capturas_t288/folha_neon_modelos.png), aprovada pelo Marco",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 120.0
+    },
+    {
       "id": "side_bumper_dx",
       "name": "Estrutura lateral cromada deluxe",
       "category": "sides",

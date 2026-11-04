@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"underglow_tube"
+display_key = "part.underglow_tube"
+slot = &"underglow"
+zones = PackedStringArray("left", "right")
+weight_kg = 16.0
+durability = 25.0
+fame = 18
+price = 22000
+fame_required = 20
+accessory_id = "underglow_tube"
+rarity = &"incomum"
+fame_min = 20

@@ -143,6 +143,9 @@ static func set_broken(node: Node3D, catalog: AccessoryCatalog) -> void:
 		var m: MeshInstance3D = mi as MeshInstance3D
 		if m.mesh == null:
 			continue
+		if UnderglowFit.is_floor_glow(m):              # T-291: neon de chao quebrado nao ilumina o asfalto
+			m.visible = false
+			continue
 		for s in m.mesh.get_surface_count():
 			var cur: Material = m.get_active_material(s)
 			var src: Material = m.mesh.surface_get_material(s)

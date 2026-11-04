@@ -139,7 +139,7 @@ const LOT4: Array = ["front_bumper", "mirror_stay_r", "ladder_r", "side_skirts_r
 
 ## T-233: matriz caminhao x lote 4 (11 para-choques da frente, 6 retrovisores, 3 escadas, 8 saias).
 func _lot4(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringArray) -> void:
-	var ids: Array[String] = PartFit.socket_parts(c, LOT4).filter(func(i: String) -> bool: return not BumperWrap.handles(c.entry(i)))
+	var ids: Array[String] = PartFit.socket_parts(c, LOT4).filter(func(i: String) -> bool: return not BumperWrap.handles(c.entry(i)) and not UnderglowFit.handles(c.entry(i)))   # T-291: secao propria
 	lines.append("## Matriz caminhão × lote 4 (T-233: 11 para-choques da frente, 6 retrovisores, 3 escadas; T-265: 8 saias grandes)")
 	lines.append("")
 	lines.append("| Caminhão | Para-choques OK | Altura livre / faixa do meio | Retrovisores OK | Escadas OK | Saias OK | Trechos da saia (dir., m) | Falhas |")
@@ -382,6 +382,60 @@ func _front(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringAr
 	lines.append("")
 
 
+var _ug_ok: int = 0
+var _ug_n: int = 0
+
+
+## T-291: neon de chao entre as rodas (4 modelos, os 2 lados; UnderglowFit pela medida + tabela do que esta na linha).
+func _underglow(c: AccessoryCatalog, lines: PackedStringArray, fails: PackedStringArray) -> void:
+	var ids: Array[String] = []
+	for e in c.data.get("accessories", []):
+		if UnderglowFit.handles(e):
+			ids.append(String(e["id"]))
+	lines.append("## Matriz caminhão × neon de chão entre as rodas (T-291: %d modelos, os 2 lados)" % ids.size())
+	lines.append("")
+	lines.append("| Caminhão | Neon OK | Altura da linha | Trechos direita (m) | Trechos esquerda (m) | Falhas |")
+	lines.append("| --- | --- | --- | --- | --- | --- |")
+	var files: Array = Array(DirAccess.get_files_at(TruckSockets.DIR))
+	files.sort()
+	for f in files:
+		if not String(f).ends_with(".json") or String(f).ends_with(".surf.json"):
+			continue
+		var stem: String = String(f).get_basename()
+		var data: Dictionary = TruckSockets.for_model(stem + ".glb")
+		var body: String = String(data.get("body", ""))
+		var model: Node3D = PartFit.load_model(TruckNode.MODEL_DIR + stem + ".glb", body, String(data.get("cab", "")))
+		var ok: int = 0
+		var here: int = 0
+		for id in ids:
+			var probs: Array[String] = PartFit.check_part(model, data, c, id)
+			if probs.is_empty():
+				ok += 1
+			else:
+				here += 1
+				fails.append("- `%s` em `%s`: %s" % [id, stem, "; ".join(probs)])
+		model.free()
+		var cells: PackedStringArray = []
+		for side in ["R", "L"]:
+			var sp: PackedStringArray = []
+			for v in UnderglowFit.layout(data, side).get("spans", []):
+				sp.append("%.2f" % ((v as Vector2).y - (v as Vector2).x))
+			cells.append(" + ".join(sp) if not sp.is_empty() else "—")
+		var name: String = stem.replace("dekotora_truck_", "") + (" (guardada)" if body == "carreta" else "")
+		lines.append("| %s | %d/%d | %.2f m | %s | %s | %s |" % [name, ok, ids.size(), float(UnderglowFit.layout(data, "R").get("y", 0.0)),
+				cells[0], cells[1], "nenhuma" if here == 0 else str(here)])
+		if body != "carreta":
+			_ug_ok += ok
+			_ug_n += ids.size()
+	lines.append("")
+	lines.append("Neon de chão T-291: **%d de %d** combinações cabem (a carreta guardada não conta). Nos trechos livres medidos do" % [_ug_ok, _ug_n])
+	lines.append("baixo da lateral (os da saia), 20 cm para dentro, cortado pelo pneu de cada roda na altura da peça (+7 cm) e pelo que")
+	lines.append("está na linha (tabela `truck/underglow_fit.json`, `tools_dev/measure_underglow_t291.gd`); topo 5 cm abaixo do eixo")
+	lines.append("(para-lamas acima). Conferido (`UnderglowCheck.problems`): nenhum vértice no pneu/zona protegida, nada abaixo de")
+	lines.append("0,15 m (fora a mancha no chão) e nenhum elemento cruza a lataria/chassi. Com as peças vizinhas: `test_underglow_t291.gd`.")
+	lines.append("")
+
+
 func _initialize() -> void:
 	var c := AccessoryCatalog.new()
 	c.reload()
@@ -462,7 +516,10 @@ func _initialize() -> void:
 	_front(c, lines, fails)
 	total_ok += _front_ok
 	total += _front_n
-	lines.append("**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): %d de %d combinações cabem.**" % [total_ok, total])
+	_underglow(c, lines, fails)
+	total_ok += _ug_ok
+	total += _ug_n
+	lines.append("**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas, frente T-272 e4a e neon de chão T-291): %d de %d combinações cabem.**" % [total_ok, total])
 	lines.append("")
 	lines.append("## Falhas")
 	lines.append("")

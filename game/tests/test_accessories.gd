@@ -63,7 +63,7 @@ func test_dimensions_and_budgets() -> void:
 			continue
 		var d: Dictionary = e["dimensions_m"]
 		for k in ["x", "y", "z"]:
-			var lim: float = MAX_SKIRT_LEN if k == "z" and SkirtFit.handles(e) else MAX_DIM
+			var lim: float = MAX_SKIRT_LEN if k == "z" and (SkirtFit.handles(e) or UnderglowFit.handles(e)) else MAX_DIM   # T-291: neon de chao tambem
 			check(float(d[k]) > 0.0 and float(d[k]) < lim, "%s dimensao %s em metros (%.2f)" % [id, k, float(d[k])])
 		var budget: int = 6000 if String(e.get("tier", "")) == "deluxe" else 4500      # T-172: deluxe gasta mais
 		check(int(e["triangles"]) <= budget, "%s dentro do orcamento de triangulos (%d)" % [id, e["triangles"]])
@@ -85,7 +85,7 @@ func test_attach_and_mirror() -> void:
 			var l: Node3D = c.attach(truck, String(id), "L")
 			if PaintFit.handles(e):                  # T-232: o lado esquerdo do mural e outra arte (nunca espelhada)
 				check(l != null and l.scale.x > 0.0, "%s: lado L com arte propria, sem espelhar" % id)
-			elif String(e.get("fit", "")) == "fender":   # T-272 4b: para-lama feito pela medida do lado esquerdo (sem espelho)
+			elif String(e.get("fit", "")) in ["fender", UnderglowFit.FIT]:   # T-272 4b / T-291: feito pela medida do lado esquerdo (sem espelho)
 				check(l != null and l.scale.x > 0.0 and PartFit.aabb_in(l, truck).get_center().x < 0.0, "%s: lado L medido" % id)
 			elif String(e.get("fit", "")) == "ladder":   # T-263: escada simetrica, girada para fora de cada lado
 				check(l != null and l.transform.basis.z.x * r.transform.basis.z.x < 0.0, "%s virada para o lado L" % id)

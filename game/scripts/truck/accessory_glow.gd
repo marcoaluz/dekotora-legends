@@ -114,7 +114,7 @@ static func _lamp_color(root: Node) -> Color:
 			continue
 		for s in m.mesh.get_surface_count():
 			var cur: Material = m.get_active_material(s)
-			if cur is BaseMaterial3D and LightPatterns.ANIMATED.has(cur.resource_name):
+			if cur is BaseMaterial3D and LightPatterns.is_animated(cur.resource_name):   # T-291: LED com lente (lamp_x@lens) tambem
 				var b: BaseMaterial3D = cur as BaseMaterial3D
 				return b.emission if b.emission_enabled else b.albedo_color
 	return Color(0, 0, 0, 0)

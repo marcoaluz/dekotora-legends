@@ -5,7 +5,7 @@ extends RefCounted
 ## no topo do encaixe (como nas capturas: ver as luzes acesas).
 
 const DAY_NIGHT_SLOTS: Array[String] = ["andon", "visor", "front_bumper", "mirror_stay", "ladder", "side_skirts", "rear_bumper", "rocket", "box_light_r", "box_light_l", "box_light_top",
-		"box_light_rear", "plate_front", "plate"]   # T-272 e6
+		"box_light_rear", "plate_front", "plate", "underglow"]   # T-272 e6; T-291
 const RARITY_COLOR: Dictionary = {"comum": Color("#c9d2e3"), "incomum": Color("#3dff7a"), "rara": Color("#21e6ff"),
 		"lendaria": Color("#f0b83a")}
 
