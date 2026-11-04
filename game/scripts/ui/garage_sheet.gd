@@ -168,9 +168,9 @@ static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) ->
 				var sw: Label = GarageStyle.text(Tr.t("garage.exclusive_swap", [Tr.t("part." + gs.installed_id(String(s)))]), 11, GarageStyle.CYAN)
 				sw.name = "ExclusiveSwap"
 				box.add_child(sw)
-		if String(d.slot) == "front_bumper" and gs.installed_id("aux_lights") != "":   # T-272 e4a (P14)
+		if String(d.slot) in ["front_bumper", "front_lip"] and gs.installed_id("aux_lights") != "":   # T-272 e4a (P14); T-281: extensao
 			var inst: Dictionary = (gs.profile["installed"] as Dictionary).duplicate()
-			inst["front_bumper"] = id
+			inst[String(d.slot)] = id
 			if not PartRules.drop_dependents(inst, String(gs.profile.get("body", "base")), String(gs.profile.get("cab", ""))).is_empty():
 				var ad: Label = GarageStyle.text(Tr.t("garage.aux_drop"), 11, GarageStyle.CYAN)
 				ad.name = "AuxDrop"

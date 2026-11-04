@@ -1036,3 +1036,19 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Sonda `godot --headless --path game -s res://tools_dev/probe_rear_t272.gd -- [--only=stems] [--parts=ids] [--verbose]`;
   testes `-- --only=rear_t272`; prints `bash tools/capture_t272e6.sh` (o "antes" num worktree; vistas `rb_*`, `plate_close`,
   `plate_low`, `plate_fclose`).
+
+## T-281: faróis auxiliares em qualquer para-choque
+
+- Lugar = `FrontShape.aux_place(f, r, y_cap, x_cap)` na frente medida (`BumperFace.of_model_with_lip`: para-choque + extensão
+  montada): modos `face` (como a 4a), `under` (pendurado, alça até `BumperFace.bottom_y`, grade com `bot` medido por raio de
+  baixo), `tight` (folga mínima, janela redonda), `top` (em pé no topo, `top` medido por raio de cima, por dentro de
+  `FrontShape.aux_x_cap(data)` = borda de dentro dos faróis da cabine). O nó guarda `aux_mode`/`aux_spot` e os contatos
+  `front_contacts` (frente), `front_contacts_up` (alça) e `front_contacts_down` (pé), conferidos em `FrontFit.problems`.
+- Regra: catálogo `aux_room` (agora pela medida, sem filtro de desenho) + `aux_stock_block` das extensões (de fábrica +
+  extensão sem lugar) → `reason.unfit_bumper_lip`. Regerar: `tools_dev/front_t272.gd -- --room=ABS.json` e
+  `python -I tools/apply_aux_room_t272.py ABS.json` (o diff do catálogo deve tocar só `aux_room`/`aux_stock_block`).
+- `FrontFit.ordered`: extensão ANTES dos faróis (os faróis medem a extensão). Sonda `tools_dev/probe_aux_t281.gd` (`--map`
+  desenha a grade: `.` vão, `#` estrutura, `*` luz). `shot_t231.gd --rules` (só o que a loja deixa) e `--label=`.
+- Armadilha: `var a: Array[String] = [x] if c else [y, x]` dá SCRIPT ERROR e o executor de testes conta o teste como "ok":
+  procure `SCRIPT ERROR` na saída, não só a linha final.
+- Placa traseira pendurada fora do meio por modelo: `TruckPlateSpots.HANG_X` (tanque = lado esquerdo).

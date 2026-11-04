@@ -155,7 +155,17 @@ func _on_welcome(profile: Dictionary) -> void:
 			gs.set_part_ledopt("mirror_stay_l", true)
 		if gs.owns("fb_wrap_lamps") or gs.buy(gs.part("fb_wrap_lamps")):
 			gs.install("fb_wrap_lamps")
-		gs.action_performed.emit("buy_part", "aux_cannon")
+		# T-281: os farois agora encaixam no para-choque de paineis de luz (o servidor aceita); a unica recusa que sobrou e
+		# a extensao no para-choque de FABRICA das planas/Canter (motivo novo)
+		if gs.owns("aux_cannon") or gs.buy(gs.part("aux_cannon")):
+			gs.install("aux_cannon")
+		var cab_was: String = String(gs.profile.get("cab", ""))
+		gs.select_cab("flat_wide")
+		gs.uninstall("front_bumper")
+		if gs.owns("bumper_extension_lip") or gs.buy(gs.part("bumper_extension_lip")):
+			gs.install("bumper_extension_lip")
+		gs.action_performed.emit("install", "aux_cannon")
+		gs.select_cab(cab_was)
 		# T-272 etapa 6: placas compradas (frente com a cabine, tras com a carga) e contorno da porta de tras recusado na
 		# graneleira (so bau fechado) pelo servidor
 		for id in ["plate_led_front", "plate_bulbs_rear"]:
@@ -252,8 +262,9 @@ func _on_end(result: Dictionary) -> void:
 		gs.paint_of("cab"), gs.presets("cab").size(), JSON.stringify((gs.profile.get("builds", {}) as Dictionary).get("cab", {}).keys())])
 	print("[botclient %s] T272E3_PERFIL: grade=%s friso=%s grade_comprada=%s foguete=%s" % [_name, gs.installed_id("grille"),
 		gs.installed_id("front_trim"), str(gs.owns("grille_bars_led")), str(gs.owns("rocket_round"))])
-	print("[botclient %s] T272E4A_PERFIL: led_retrovisor=%d para_choque=%s farol_aux_comprado=%s" % [_name,
-		int(gs.part_style("mirror_stay_l").get("ledopt", -1)), gs.installed_id("front_bumper"), str(gs.owns("aux_cannon"))])
+	print("[botclient %s] T272E4A_PERFIL: led_retrovisor=%d para_choque=%s farol_aux_comprado=%s farol_aux_instalado=%s" % [_name,
+		int(gs.part_style("mirror_stay_l").get("ledopt", -1)), gs.installed_id("front_bumper"), str(gs.owns("aux_cannon")),
+		gs.installed_id("aux_lights")])
 	print("[botclient %s] T272E6_PERFIL: placa_frente=%s placa_tras=%s contorno_porta_comprado=%s" % [_name,
 		gs.installed_id("plate_front"), gs.installed_id("plate"), str(gs.owns("boxlight_neon_rear"))])
 	print("[botclient %s] VOZES_REDE: falas recebidas %d, do meu botao %d" % [_name, _voice_events, _voice_mine])

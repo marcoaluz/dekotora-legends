@@ -6,8 +6,9 @@ extends RefCounted
 ##    para-choque INSTALADO (o de fabrica ou a peca da oficina, BumperFace), costas no ponto mais a frente de cada coluna
 ##    (nao entra nem flutua), so onde o para-choque chega ao fundo; LEDs e enfeites (MOTIF_* do .glb) por cima;
 ##  - fit "aux" (farois auxiliares): o par de farois do .glb (MOTIF_lamp*) preso na frente do para-choque instalado por um
-##    suporte, num lugar plano e sem luz da peca (FrontShape.aux_spot), inclinado como a frente; sem lugar = nao monta
-##    (P14 do Marco: a loja mostra "nao cabe", PartRules);
+##    suporte, num lugar plano e sem luz da peca (FrontShape.aux_place), inclinado como a frente; T-281: sem lugar na
+##    frente, pendurados embaixo do para-choque ou na frente com folga minima; com a extensao montada, ela conta como
+##    frente; sem lugar nenhum = nao monta (a loja mostra "nao cabe", PartRules);
 ##  - fit "trim" (frisos frontais): frisos cromados/LED nas linhas de chapa medidas na frente da cabine (encaixe
 ##    `front_trim`, blender/scripts/lib/t272_measure.py), recortados em volta das luzes.
 ## O .glb traz uma amostra de cada material (MAT_<material>) e os enfeites; o no da peca fica no centro dela (a peca
@@ -39,8 +40,15 @@ static func apply(node: Node3D, model: Node3D, data: Dictionary, entry: Dictiona
 	match String(entry.get("fit", "")):
 		"lip":
 			ok = _lip(mesh, BumperFace.of_model(model, data), entry.get("lip", {}), src["motifs"])
-		"aux":
-			ok = _aux(mesh, BumperFace.of_model(model, data), entry.get("aux", {}), src["motifs"], FrontShape.aux_cap(data))
+		"aux":                                         # T-281: com a extensao montada, ela conta como parte da frente
+			mesh.set_meta("contacts_up", [])
+			mesh.set_meta("contacts_down", [])
+			ok = _aux(mesh, BumperFace.of_model_with_lip(model, data), entry.get("aux", {}), src["motifs"], FrontShape.aux_cap(data),
+					FrontShape.aux_x_cap(data))
+			node.set_meta("aux_mode", String((mesh.get_meta("spot", {}) as Dictionary).get("mode", "")))
+			node.set_meta("aux_spot", mesh.get_meta("spot", {}))
+			node.set_meta("front_contacts_up", mesh.get_meta("contacts_up", []))
+			node.set_meta("front_contacts_down", mesh.get_meta("contacts_down", []))
 		"trim":
 			ok = _trim(mesh, TruckSockets.socket(data, "front_trim"), entry.get("trim", {}))
 	node.set_meta("front_ok", ok)
@@ -221,14 +229,19 @@ static func _lip_motifs(mesh: FrontMesh, f: Dictionary, s: Dictionary, mo: Dicti
 
 # ----------------------------------------------------------------------------- farois auxiliares
 
-static func _aux(mesh: FrontMesh, f: Dictionary, spec: Dictionary, motifs: Dictionary, y_cap: float = INF) -> bool:
+static func _aux(mesh: FrontMesh, f: Dictionary, spec: Dictionary, motifs: Dictionary, y_cap: float = INF, x_cap: float = INF) -> bool:
 	var r: float = float(spec.get("r", 0.09))
-	var spot: Dictionary = FrontShape.aux_spot(f, r, y_cap)
+	var spot: Dictionary = FrontShape.aux_place(f, r, y_cap, x_cap)
+	mesh.set_meta("spot", spot)
 	if spot.is_empty():
 		return false
 	var k: float = float(spot["r"]) / r
 	var br: float = float(spec.get("bracket", 0.04))
 	var lamp: String = String(spec.get("motif", "lamp"))
+	if String(spot.get("mode", "face")) == "under":
+		return _aux_under(mesh, spot, spec, motifs, k)
+	if String(spot.get("mode", "face")) == "top":
+		return _aux_top(mesh, spot, spec, motifs, k)
 	for q in 2:
 		var sx: float = 1.0 if q == 0 else -1.0
 		var yaw: float = float(spot["yaw"]) * sx
@@ -243,6 +256,47 @@ static func _aux(mesh: FrontMesh, f: Dictionary, spec: Dictionary, motifs: Dicti
 	return mesh.tris > 0
 
 
+## T-281: farois PENDURADOS embaixo do para-choque (sem lugar na frente): cada farol nivelado, costas UNDER_BACK atras da
+## frente do fundo, e uma alca vertical do topo do farol ate o fundo do para-choque (4 mm dentro dele, sem vao).
+static func _aux_under(mesh: FrontMesh, spot: Dictionary, spec: Dictionary, motifs: Dictionary, k: float) -> bool:
+	var lamp: String = String(spec.get("motif", "lamp"))
+	var rr: float = float(spot["r"])
+	var w: float = float(spec.get("bracket_w", 0.05)) * k
+	for q in 2:
+		var sx: float = 1.0 if q == 0 else -1.0
+		var yaw: float = float(spot["yaw"]) * sx
+		var basis := Basis.from_euler(Vector3(0.0, -yaw, 0.0)) * Basis.from_scale(Vector3.ONE * k)
+		var zf: float = float(spot["zc"][q])
+		var x: float = float(spot["x"]) * sx
+		var back := Vector3(x, float(spot["y"]), zf + FrontShape.UNDER_BACK)
+		_motif(mesh, motifs, lamp, Transform3D(basis, back))
+		var top := Vector3(x, float(spot["yb"][q]), zf + FrontShape.UNDER_STRAP_Z)
+		var low := Vector3(x, float(spot["y"]) + rr * 0.55, top.z)
+		(mesh.get_meta("contacts_up") as Array).append(top)
+		_bracket(mesh, String(spec.get("bracket_mat", "deco_trim")), top, low, w)
+	return mesh.tris > 0
+
+
+## T-281: farois EM PE no topo do para-choque (os grandes de deque/paineis nas cabines baixas): nivelados, costas TOP_BACK
+## atras da frente, pe vertical do fundo do farol ate o topo do para-choque (4 mm dentro).
+static func _aux_top(mesh: FrontMesh, spot: Dictionary, spec: Dictionary, motifs: Dictionary, k: float) -> bool:
+	var lamp: String = String(spec.get("motif", "lamp"))
+	var rr: float = float(spot["r"])
+	var w: float = float(spec.get("bracket_w", 0.05)) * k
+	for q in 2:
+		var sx: float = 1.0 if q == 0 else -1.0
+		var yaw: float = float(spot["yaw"]) * sx
+		var basis := Basis.from_euler(Vector3(0.0, -yaw, 0.0)) * Basis.from_scale(Vector3.ONE * k)
+		var zf: float = float(spot["zc"][q])
+		var x: float = float(spot["x"]) * sx
+		_motif(mesh, motifs, lamp, Transform3D(basis, Vector3(x, float(spot["y"]), zf + FrontShape.TOP_BACK)))
+		var foot := Vector3(x, float(spot["yt"][q]), zf + FrontShape.TOP_IN)
+		var high := Vector3(x, float(spot["y"]) - rr * 0.55, foot.z)
+		(mesh.get_meta("contacts_down") as Array).append(foot)
+		_bracket(mesh, String(spec.get("bracket_mat", "deco_trim")), foot, high, w)
+	return mesh.tris > 0
+
+
 ## Suporte (caixa) do farol: das costas do farol ate 4 mm dentro da frente do para-choque (encostado, sem vao).
 static func _bracket(mesh: FrontMesh, mat: String, face: Vector3, back: Vector3, w: float) -> void:
 	var d: Vector3 = face - back
@@ -250,7 +304,8 @@ static func _bracket(mesh: FrontMesh, mat: String, face: Vector3, back: Vector3,
 	if len < 0.005:
 		return
 	var axis: Vector3 = d.normalized()
-	var u: Vector3 = Vector3.UP.cross(axis).normalized()
+	var side: Vector3 = Vector3.UP if absf(axis.dot(Vector3.UP)) < 0.9 else Vector3.BACK   # (T-281: alca vertical)
+	var u: Vector3 = side.cross(axis).normalized()
 	var v: Vector3 = axis.cross(u).normalized()
 	var h: float = w * 0.5
 	var a: Vector3 = back
@@ -359,11 +414,18 @@ static func _interp_z(pts: Array, x: float) -> float:
 ## Pecas na ordem de montagem: a extensao e os farois auxiliares por ultimo (medem o para-choque ja montado).
 static func ordered(defs: Array[PartDef], catalog: AccessoryCatalog) -> Array[PartDef]:
 	var first: Array[PartDef] = []
-	var last: Array[PartDef] = []
+	var lips: Array[PartDef] = []
+	var auxes: Array[PartDef] = []
 	for d in defs:
 		var fit: String = String(catalog.entry(d.accessory_id).get("fit", ""))
-		(last if fit == "lip" or fit == "aux" else first).append(d)
-	first.append_array(last)
+		if fit == "lip":
+			lips.append(d)
+		elif fit == "aux":
+			auxes.append(d)                             # (T-281: depois da extensao, que conta como frente)
+		else:
+			first.append(d)
+	first.append_array(lips)
+	first.append_array(auxes)
 	return first
 
 
@@ -372,6 +434,7 @@ static func ordered(defs: Array[PartDef], catalog: AccessoryCatalog) -> Array[Pa
 
 const TOUCH: float = 0.012             # m: folga maxima entre a peca e a frente onde ela encosta
 const SINK: float = 0.006              # m: o quanto a frente pode estar NA FRENTE do ponto de contato (peca enterrada)
+const UNDER_PROBE: float = 0.04        # m: (T-281) a alca do farol pendurado pode entrar no fundo ate isto (escondida dentro)
 const ZONE_EXEMPT: Array[String] = ["front_plate"]   # (sem placa desde a etapa 2; a caixa da placa da peca conta como luz)
 
 
@@ -384,7 +447,14 @@ static func problems(model: Node3D, data: Dictionary, entry: Dictionary, node: N
 	if not bool(node.get_meta("front_ok", false)):
 		return ["nao montou (%s)" % ("sem lugar no para-choque" if fit == "aux" else "sem frente medida")]
 	var part: Node3D = BumperFace.installed_part(model) if fit != "trim" else null
-	var tm: TriangleMesh = _part_mesh(part, model) if part != null else _truck_mesh(model, fit == "trim")
+	var lip: Node3D = BumperFace.installed_lip(model) if fit == "aux" else null     # T-281: a extensao conta como frente
+	var tm: TriangleMesh = null
+	if part != null:
+		tm = _part_mesh(part, model, [lip] if lip != null else [])
+	elif lip != null:                                 # (para-choque de fabrica + extensao)
+		tm = _truck_mesh(model, false, lip)
+	else:
+		tm = _truck_mesh(model, fit == "trim")
 	var bad: int = 0
 	for c in node.get_meta("front_contacts", []):
 		var p: Vector3 = c
@@ -394,6 +464,22 @@ static func problems(model: Node3D, data: Dictionary, entry: Dictionary, node: N
 			bad += 1
 			if bad <= 3:
 				out.append("%s: contato em (%.2f, %.2f, %.2f) a %.3f m da frente" % [fit, p.x, p.y, p.z, d])
+	for c in node.get_meta("front_contacts_up", []):  # T-281: alca do farol pendurado chega ao fundo do para-choque
+		var p: Vector3 = c
+		var r: Dictionary = tm.intersect_ray(p - Vector3(0, UNDER_PROBE, 0), Vector3.UP)
+		var d: float = (r["position"] as Vector3).y - p.y if not r.is_empty() else INF
+		if d > TOUCH or d < -UNDER_PROBE + 0.002:
+			bad += 1
+			if bad <= 3:
+				out.append("%s: alca em (%.2f, %.2f, %.2f) a %.3f m do fundo" % [fit, p.x, p.y, p.z, d])
+	for c in node.get_meta("front_contacts_down", []):  # T-281: pe do farol em cima chega ao topo do para-choque
+		var p: Vector3 = c
+		var r: Dictionary = tm.intersect_ray(p + Vector3(0, UNDER_PROBE, 0), Vector3.DOWN)
+		var d: float = p.y - (r["position"] as Vector3).y if not r.is_empty() else INF
+		if d > TOUCH or d < -UNDER_PROBE + 0.002:
+			bad += 1
+			if bad <= 3:
+				out.append("%s: pe em (%.2f, %.2f, %.2f) a %.3f m do topo" % [fit, p.x, p.y, p.z, d])
 	var zones: Dictionary = data.get("protected", {})
 	var hits: Dictionary = {}
 	var low: float = INF
@@ -424,12 +510,14 @@ static var _truck_cache: Dictionary = {}
 
 ## Malha do caminhao no espaco do modelo, sem rodas e pecas. `no_lamps`: sem as malhas de luz (as luzinhas da
 ## sobrancelha saem no jogo, StockClean; o friso encosta na chapa).
-static func _truck_mesh(model: Node3D, no_lamps: bool) -> TriangleMesh:
-	var key: String = "%d|%s" % [model.get_instance_id(), no_lamps]
+static func _truck_mesh(model: Node3D, no_lamps: bool, extra: Node3D = null) -> TriangleMesh:
+	var key: String = "%d|%s|%d" % [model.get_instance_id(), no_lamps, extra.get_instance_id() if extra != null else 0]
 	if _truck_cache.has(key):
 		return _truck_cache[key]
 	_truck_cache.clear()
 	var faces := PackedVector3Array()
+	if extra != null:                               # (T-281: extensao do para-choque junto)
+		faces.append_array(_faces_of(extra, model))
 	for c in model.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = c as MeshInstance3D
 		if mi.mesh == null or PartFitSeat._skip_truck(mi, model) or mi.has_meta("lod"):
@@ -445,7 +533,16 @@ static func _truck_mesh(model: Node3D, no_lamps: bool) -> TriangleMesh:
 	return tm
 
 
-static func _part_mesh(part: Node3D, model: Node3D) -> TriangleMesh:
+static func _part_mesh(part: Node3D, model: Node3D, extra: Array = []) -> TriangleMesh:
+	var faces: PackedVector3Array = _faces_of(part, model)
+	for e in extra:
+		faces.append_array(_faces_of(e as Node3D, model))
+	var tm := TriangleMesh.new()
+	tm.create_from_faces(faces)
+	return tm
+
+
+static func _faces_of(part: Node3D, model: Node3D) -> PackedVector3Array:
 	var faces := PackedVector3Array()
 	for c in part.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = c as MeshInstance3D
@@ -454,6 +551,4 @@ static func _part_mesh(part: Node3D, model: Node3D) -> TriangleMesh:
 		var t: Transform3D = PartFit.rel_xform(mi, model)
 		for v in mi.mesh.get_faces():
 			faces.append(t * v)
-	var tm := TriangleMesh.new()
-	tm.create_from_faces(faces)
-	return tm
+	return faces

@@ -47,6 +47,8 @@ static func reason_key(d: PartDef, body: String, cab: String, installed: Diction
 	if (data.get("sockets", {}) as Dictionary).has(sock):
 		if String(e.get("fit", "")) == "aux" and not aux_room(data, String(installed.get("front_bumper", "")), cab_of(body, cab)):
 			return "reason.unfit_bumper"
+		if String(e.get("fit", "")) == "aux" and lip_blocks_aux(installed, cab_of(body, cab)):
+			return "reason.unfit_bumper_lip"            # T-281: extensao no para-choque de fabrica tira o lugar
 		return ""
 	if sock == "front_trim":
 		return "reason.unfit_trim"
@@ -99,7 +101,7 @@ static var _stock_room: Dictionary = {}           # modelo -> bool (para-choque 
 
 ## O para-choque `bumper_id` (PartDef id; "" = o de fabrica) tem lugar para farois auxiliares neste caminhao? Peca:
 ## campo `aux_room` do catalogo = cabines com lugar (tools_dev/front_t272.gd + tools/apply_aux_room_t272.py); de fabrica: a mesma
-## conta do jogo sobre a frente medida (FrontShape.aux_spot com o menor farol).
+## conta do jogo sobre a frente medida (FrontShape.aux_place com o menor farol; T-281: frente, embaixo ou apertada).
 static func aux_room(data: Dictionary, bumper_id: String, cab: String = "") -> bool:
 	if bumper_id != "":
 		var bd: PartDef = TruckConfig.part_def(bumper_id)
@@ -108,8 +110,22 @@ static func aux_room(data: Dictionary, bumper_id: String, cab: String = "") -> b
 			return cab in (room as Array) if room is Array else bool(room)
 	var key: String = String(data.get("model", ""))
 	if not _stock_room.has(key):
-		_stock_room[key] = not FrontShape.aux_spot(BumperFace.stock(data), FrontShape.AUX_R_MIN, FrontShape.aux_cap(data)).is_empty()
+		_stock_room[key] = not FrontShape.aux_place(BumperFace.stock(data), FrontShape.AUX_R_MIN, FrontShape.aux_cap(data), FrontShape.aux_x_cap(data)).is_empty()
 	return bool(_stock_room[key])
+
+
+## T-281: a extensao instalada no para-choque de FABRICA (sem para-choque comprado) tira o lugar dos farois nesta cabine?
+## (catalogo `aux_stock_block` da extensao = cabines; tools_dev/front_t272.gd + tools/apply_aux_room_t272.py)
+static func lip_blocks_aux(installed: Dictionary, cab: String) -> bool:
+	if String(installed.get("front_bumper", "")) != "":
+		return false
+	var lip: String = String(installed.get("front_lip", ""))
+	if lip == "":
+		return false
+	var ld: PartDef = TruckConfig.part_def(lip)
+	if ld == null:
+		return false
+	return cab in (AccessoryCatalog.get_instance().entry(ld.accessory_id).get("aux_stock_block", []) as Array)
 
 
 ## Tira de `installed` o que deixou de caber por causa de outra peca (farois auxiliares sem lugar no para-choque novo).
@@ -119,7 +135,7 @@ static func drop_dependents(installed: Dictionary, body: String, cab: String) ->
 	var aux: String = String(installed.get("aux_lights", ""))
 	if aux != "":
 		var d: PartDef = TruckConfig.part_def(aux)
-		if d != null and reason_key(d, body, cab, installed) == "reason.unfit_bumper":
+		if d != null and reason_key(d, body, cab, installed) in ["reason.unfit_bumper", "reason.unfit_bumper_lip"]:
 			installed.erase("aux_lights")
 			out.append("aux_lights")
 	return out

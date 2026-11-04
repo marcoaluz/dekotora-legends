@@ -417,66 +417,66 @@ família dela (`PartDef.fit_cabs`); nas cabines planas HAYATE a grade cobre o pa
 | --- | --- | --- | --- | --- |
 | alubox_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | alubox_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| alubox_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| alubox_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| alubox_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| alubox_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| alubox_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| alubox_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| alubox_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| alubox_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 | base_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | base_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| base_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| base_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| base_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| base_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| canter | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| base_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| base_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| base_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| base_jac | 5/5 | 5/5 | 3/3 | nenhuma |
+| canter | 5/5 | 5/5 | 3/3 | nenhuma |
 | carreta (guardada) | 5/5 | 5/5 | 3/3 | nenhuma |
 | dump_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | dump_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| dump_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| dump_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| dump_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| dump_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| dump_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| dump_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| dump_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| dump_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 | graneleira_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | graneleira_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| graneleira_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| graneleira_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| graneleira_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| graneleira_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| graneleira_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| graneleira_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| graneleira_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| graneleira_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 | leve_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | leve_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| leve_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| leve_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| leve_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| leve_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| leve_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| leve_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| leve_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| leve_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 | longo_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | longo_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| longo_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| longo_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| longo_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| longo_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| longo_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| longo_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| longo_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| longo_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 | pinkbox_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | pinkbox_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| pinkbox_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| pinkbox_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| pinkbox_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| pinkbox_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| pinkbox_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| pinkbox_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| pinkbox_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| pinkbox_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 | tanker_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | tanker_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| tanker_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| tanker_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| tanker_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| tanker_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| tanker_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| tanker_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| tanker_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| tanker_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 | tarp_americana | 5/5 | 5/5 | não cabe (sem chapa reta) | nenhuma |
 | tarp_chata | 5/5 | 5/5 | 3/3 | nenhuma |
-| tarp_curta | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| tarp_flat_quad | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| tarp_flat_wide | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
-| tarp_jac | 5/5 | não cabe (o de fábrica já tem luzes) | 3/3 | nenhuma |
+| tarp_curta | 5/5 | 5/5 | 3/3 | nenhuma |
+| tarp_flat_quad | 5/5 | 5/5 | 3/3 | nenhuma |
+| tarp_flat_wide | 5/5 | 5/5 | 3/3 | nenhuma |
+| tarp_jac | 5/5 | 5/5 | 3/3 | nenhuma |
 
-Frente T-272 e4a: **503 de 503** combinações cabem (a carreta guardada não conta). Conferido por raios
+Frente T-272 e4a: **688 de 688** combinações cabem (a carreta guardada não conta). Conferido por raios
 (`FrontFit.problems`): encosta no para-choque/na chapa (≤ 1,2 cm, sem entrar), nenhum vértice em zona protegida e a
 extensão acima de 0,14 m do chão. Com cada para-choque da oficina: `game/tests/test_front_t272.gd`.
 
-**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): 7373 de 7373 combinações cabem.**
+**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas e frente T-272 e4a): 7558 de 7558 combinações cabem.**
 
 ## Falhas
 

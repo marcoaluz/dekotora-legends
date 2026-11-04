@@ -2,7 +2,7 @@ extends SceneTree
 ## T-272 etapa 4a: medidas das pecas da frente feitas no jogo (sem tela).
 ##   godot --headless --path game -s res://tools_dev/front_t272.gd -- --room=ABS.json [--tris=ABS.json] [--verbose]
 ## --room: para cada para-choque (encaixe front_bumper), monta nas 7 cabines (bau medio + Canter), mede a frente da peca
-##         montada (BumperFace) e procura o lugar dos farois auxiliares (FrontShape.aux_spot com o menor farol). Grava
+##         montada (BumperFace) e procura o lugar dos farois auxiliares (FrontShape.aux_place com o menor farol; T-281: frente, embaixo ou apertada). Grava
 ##         {id: [cabines com lugar]} (abaixo do farol da cabine). Depois: python tools/apply_aux_room_t272.py ABS.json
 ##         (escreve `aux_room` no catalog.json).
 ## --tris: pior caso de triangulos de cada extensao/farol (com cada para-choque) e friso (nas linhas de cada cabine),
@@ -46,9 +46,24 @@ func _initialize() -> void:
 			if b != "":
 				c.attach(model, b, "R")
 			var f: Dictionary = BumperFace.of_model(model, data)
-			var spot: Dictionary = FrontShape.aux_spot(f, FrontShape.AUX_R_MIN, FrontShape.aux_cap(data))
+			var spot: Dictionary = FrontShape.aux_place(f, FrontShape.AUX_R_MIN, FrontShape.aux_cap(data), FrontShape.aux_x_cap(data))
 			if b != "" and not spot.is_empty():
 				(room[b] as Array).append(PartRules.cab_of(String(data["body"]), String(data["cab"])))
+			if b == "":                                # T-281: para-choque de fabrica + extensao: sobra lugar para os farois?
+				for lid in front:
+					if String(c.entry(lid).get("fit", "")) != "lip":
+						continue
+					var ln: Node3D = c.attach(model, lid, "R")
+					var fl: Dictionary = BumperFace.of_model_with_lip(model, data)
+					if FrontShape.aux_place(fl, FrontShape.AUX_R_MIN, FrontShape.aux_cap(data), FrontShape.aux_x_cap(data)).is_empty():
+						var blk: Dictionary = room.get("__stock_lip_block__", {})
+						if not blk.has(lid):
+							blk[lid] = []
+						(blk[lid] as Array).append(PartRules.cab_of(String(data["body"]), String(data["cab"])))
+						room["__stock_lip_block__"] = blk
+					if ln != null:
+						ln.get_parent().remove_child(ln)
+						ln.free()
 			if verbose:
 				print("%-16s %-22s fundo %.2f topo %.2f farol %s" % [stem, b if b != "" else "(fabrica)", FrontShape.mid_bottom(f),
 						float(f.get("y", [0, 0])[1]), str(spot) if not spot.is_empty() else "SEM LUGAR"])

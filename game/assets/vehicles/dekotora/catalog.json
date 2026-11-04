@@ -252,7 +252,12 @@
       "fit_warnings": [],
       "aux_room": [
         "americana",
-        "chata"
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
       ]
     },
     {
@@ -471,7 +476,12 @@
       },
       "triangles": 824,
       "nominal_w": 2.5,
-      "fade_end": 120.0
+      "fade_end": 120.0,
+      "aux_stock_block": [
+        "canter",
+        "flat_quad",
+        "flat_wide"
+      ]
     },
     {
       "id": "aux_round_lamps_pair",
@@ -1792,7 +1802,12 @@
       "fit_warnings": [],
       "aux_room": [
         "americana",
-        "chata"
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
       ]
     },
     {
@@ -6861,7 +6876,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_fan_amber",
@@ -6933,7 +6956,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_fan_red",
@@ -7005,7 +7036,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_fan_gold",
@@ -7078,7 +7117,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_fan_stripe",
@@ -7151,7 +7198,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_fan_chrome",
@@ -7222,7 +7277,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_box_amber",
@@ -7295,7 +7358,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_box_steps",
@@ -7525,7 +7596,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_deck_neon",
@@ -7598,7 +7677,15 @@
         2.0,
         4.0
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "skirt_chrome_rails",
@@ -9902,7 +9989,15 @@
         1.5,
         2.5
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_wrap_tower",
@@ -9985,7 +10080,15 @@
         1.5,
         2.5
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_wrap_chrome",
@@ -10158,7 +10261,15 @@
         1.5,
         2.5
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "fb_wrap_deck_wide",
@@ -10241,7 +10352,15 @@
         1.5,
         2.5
       ],
-      "aux_room": []
+      "aux_room": [
+        "americana",
+        "canter",
+        "chata",
+        "curta",
+        "flat_quad",
+        "flat_wide",
+        "jac"
+      ]
     },
     {
       "id": "grille_panel_louver",
@@ -10536,7 +10655,12 @@
       },
       "triangles": 900,
       "nominal_w": 2.5,
-      "fade_end": 120.0
+      "fade_end": 120.0,
+      "aux_stock_block": [
+        "canter",
+        "flat_quad",
+        "flat_wide"
+      ]
     },
     {
       "id": "lip_neon_splitter",
@@ -10623,7 +10747,12 @@
       },
       "triangles": 840,
       "nominal_w": 2.5,
-      "fade_end": 120.0
+      "fade_end": 120.0,
+      "aux_stock_block": [
+        "canter",
+        "flat_quad",
+        "flat_wide"
+      ]
     },
     {
       "id": "lip_led_wing",
@@ -10708,7 +10837,11 @@
       },
       "triangles": 644,
       "nominal_w": 2.5,
-      "fade_end": 120.0
+      "fade_end": 120.0,
+      "aux_stock_block": [
+        "flat_quad",
+        "flat_wide"
+      ]
     },
     {
       "id": "lip_gold_bar",
@@ -10809,7 +10942,11 @@
       },
       "triangles": 1416,
       "nominal_w": 2.5,
-      "fade_end": 120.0
+      "fade_end": 120.0,
+      "aux_stock_block": [
+        "flat_quad",
+        "flat_wide"
+      ]
     },
     {
       "id": "aux_square_pair",

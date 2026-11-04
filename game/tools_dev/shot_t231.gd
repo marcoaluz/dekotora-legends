@@ -7,6 +7,7 @@ extends SceneTree
 ##       [--night] [--color=id:cor] [--led=id:luz] [--neon=id:luz] [--state=id:dent|broken] --out=ABS.png
 ##       T-239: [--signal=-1|1|2] (seta acesa no print) [--brake] (freio apertado)
 ##       T-272 e4a: [--ledopt=id:1] (LED do retrovisor ligado)
+##       T-281: [--label=texto_com_sublinhado] [--rules] (so as pecas que a loja/servidor deixam instalar: PartRules.fits com o que esta instalado)
 ##       T-272: [--factory-deco] (decoracao antiga de fabrica, para o "antes") [--paint=#rrggbb] (cor da pintura)
 ##       T-272 e5: [--spin=GRAUS] (giro das rodas no print) [--steer=-1..1] (esterçamento); vistas wheels_rear (rodas de
 ##       fora da direita, de tras, de lado e de perto) e wheel_front (roda da frente direita)
@@ -55,6 +56,10 @@ static func _parse(args: PackedStringArray) -> Dictionary:
 			j["factory_deco"] = true
 		elif a.begins_with("--paint="):            # T-272: cor da pintura (TruckNode.set_paint_color)
 			j["paint"] = v
+		elif a.begins_with("--label="):            # T-281: texto no canto do print ("_" vira espaco)
+			j["label"] = v.replace("_", " ")
+		elif a == "--rules":                       # T-281: como a loja/servidor (PartRules): tira o que nao cabe
+			j["rules"] = true
 		elif a == "--ghost":                       # T-263: monta as pecas e as esconde (ver o que sobra da lataria)
 			j["ghost"] = true
 		elif a.begins_with("--spin="):             # T-272 e5: giro das rodas (graus)
@@ -119,6 +124,17 @@ func _build(j: Dictionary) -> void:
 	if j.has("paint"):
 		t.set_paint_color(Color.html(String(j["paint"])))
 	j["truck"] = t
+	if j.has("label"):                              # T-281: nome do caso no print (folhas de comparacao)
+		var cl := CanvasLayer.new()
+		var lb := Label.new()
+		lb.text = String(j["label"])
+		lb.position = Vector2(8, 6)
+		lb.add_theme_font_size_override("font_size", 22)
+		lb.add_theme_color_override("font_color", Color(1, 1, 0.6))
+		lb.add_theme_color_override("font_outline_color", Color.BLACK)
+		lb.add_theme_constant_override("outline_size", 6)
+		cl.add_child(lb)
+		_world.add_child(cl)
 
 
 func _mount(j: Dictionary) -> void:
@@ -131,6 +147,15 @@ func _mount(j: Dictionary) -> void:
 			defs.append(d)
 		else:
 			push_warning("shot_t231: peca desconhecida " + String(id))
+	if bool(j.get("rules", false)):                # T-281: o que a garagem deixaria instalado (farois sem lugar saem)
+		var inst: Dictionary = {}
+		for d in defs:
+			inst[String(d.slot)] = String(d.id)
+		var kept: Array[PartDef] = []
+		for d in defs:
+			if PartRules.fits(d, String(j["body"]), String(j["cab"]), inst):
+				kept.append(d)
+		defs = kept
 	t.apply_loadout(defs, j["styles"])
 	t.set_lights_on(bool(j["night"]), not bool(j["night"]))
 	if not (j["decals"] as Array).is_empty():

@@ -2255,3 +2255,34 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   - Rede: o evento `voice` já leva `dur` decidido pelo servidor; protocolo continua 27 (cliente antigo só mostra a
     legenda pela duração antiga).
 - Créditos: 68.220 → 68.404 usados de 131.000 (T-280 gastou 184: Voice Design 115 + 6 tomadas 69; transcrição não conta). Livres 62.596.
+
+## 2026-11-03 · T-281 · Faróis auxiliares em QUALQUER para-choque da frente + placa do tanque na lateral
+
+- **Pedido do Marco**: "os faróis adicionais não aparecem no para-choque dianteiro quando modificamos, e esses faróis devem
+  encaixar também nessas estruturas". **Causa real** (reproduzida nas 7 cabines × 18 para-choques, `bash tools/capture_t281.sh
+  antes`): não era a ordem de montagem nem a prévia; era a REGRA da etapa 4a (P14 a). O catálogo (`aux_room`) só dava lugar a
+  5 para-choques "de frente lisa" (filtro de desenho `ROOM_DESIGN`) e, mesmo neles, o simples de fábrica `fb_basic` (que TODO
+  perfil tem) e o americano só tinham lugar na chata e na americana. Resultado: em 106 das 133 combinações (com o de fábrica; só 27 tinham lugar)
+  a loja dizia NÃO CABE e, ao trocar o para-choque, `PartRules.drop_dependents` tirava os faróis da montagem (sumiam).
+- **P14 revista (cobre o máximo, sem mudar o design)**: a regra de desenho saiu; vale a medida no jogo. Os faróis procuram
+  lugar no para-choque INSTALADO, nesta ordem (`FrontShape.aux_place`):
+  1. **frente** com folga, plana e sem luz da peça (como na 4a; agora também nos de leque, caixas de lâmpadas e deques, entre
+     as luzes deles);
+  2. **pendurados embaixo** do para-choque por uma alça até o fundo dele (para-choque alto: o simples/americano nas cabines de
+     farol baixo, o de fábrica da JAC/curta/planas/Canter, os de deque na chata);
+  3. **frente apertada**: folga mínima, farol até 6,5 cm de raio e janela redonda (para-choques grandes cheios de painéis de luz
+     que só deixam uma faixa de estrutura, ex. torre na chata);
+  4. **em pé em cima** do para-choque, por dentro dos faróis da cabine (os grandes de deque/painéis nas cabines baixas).
+  Resultado: os 18 para-choques têm lugar nas 7 cabines (126/126) e o de fábrica também (7/7). Trocar o para-choque não tira
+  mais os faróis.
+- **Extensão do para-choque + faróis**: a extensão montada conta como parte da frente (medida junto, `BumperFace.with_overlay`):
+  os faróis nunca entram nela. Único caso sem lugar: extensão no para-choque DE FÁBRICA das planas HAYATE (as 5 extensões) e
+  do Canter (3 das 5) — a loja diz "com a extensão no para-choque de fábrica desta cabine não sobra lugar para os faróis
+  auxiliares (compre um para-choque)" (`reason.unfit_bumper_lip`, catálogo `aux_stock_block` da extensão; o servidor usa a mesma
+  regra; instalar a extensão nesse caso tira os faróis, que continuam comprados; a ficha avisa).
+- **Placa do tanque na LATERAL** (aprovado pelo Marco em 2026-11-03): sem para-choque traseiro comprado, a placa pendurada do
+  tanque saiu do meio (ficava atrás da lanterna vermelha do pino) para o lado esquerdo, ao lado da escada
+  (`TruckPlateSpots.HANG_X`); continua presa (sonda `probe_rear_t272` 48/48 nos tanques). **Placas da T-279: modelos, preços e
+  pesos APROVADOS** (deixam de ser proposta).
+- **Rede**: protocolo continua **27** (nenhum APK saiu com o 27; a regra mudou só no catálogo e no `PartRules`, que o servidor
+  roda igual). Física, preços, pesos e peças não mudaram (os faróis são as mesmas 5 peças).

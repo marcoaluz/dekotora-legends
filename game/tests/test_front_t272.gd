@@ -1,6 +1,6 @@
 extends TestCase
 ## T-272 etapa 4a (frente; docx do Marco, imagens 4, 5 e 6): grades por familia de cabine (P15), extensoes do para-choque
-## e farois auxiliares que seguem o para-choque instalado (P14: so nos que tem lugar), frisos frontais nas linhas de chapa
+## e farois auxiliares que seguem o para-choque instalado (P14; T-281: em todos), frisos frontais nas linhas de chapa
 ## medidas (exclusivos com a grade, P9) e LED opcional na haste do retrovisor (P13 a).
 
 const IN_TREE := true
@@ -105,38 +105,34 @@ func test_lips_and_aux_follow_the_installed_bumper() -> void:
 
 # ---------------------------------------------------------------- farois auxiliares (imagem 6, P14)
 
-func test_aux_only_where_the_bumper_has_room() -> void:
+## T-281 (pedido do Marco): a regra P14 "so nos para-choques com lugar" foi revista: TODOS os 18 tem lugar nas 7
+## cabines (frente, pendurados embaixo, frente apertada ou em cima). O que sobra da regra: sem frente medida = nao cabe.
+func test_aux_rule_covers_every_bumper() -> void:
 	var c := AccessoryCatalog.get_instance()
-	for id in ["fb_wrap_lamps", "fb_wrap_tower", "fb_wrap_deck4", "fb_wrap_deck_wide", "fb_fan_amber", "fb_box_amber"]:
-		check((c.entry(id).get("aux_room", [0]) as Array).is_empty(), "%s ja tem luzes: sem farol auxiliar" % id)
-	for id in ["fb_smooth_chrome", "fb_wrap_chrome"]:
-		check((c.entry(id).get("aux_room", []) as Array).size() == 7, "%s tem lugar nas 7 cabines" % id)
-	check("chata" in (c.entry("fb_standard_chrome").get("aux_room", []) as Array), "o simples de fabrica tem lugar na chata")
+	for id in ["fb_wrap_lamps", "fb_wrap_tower", "fb_wrap_deck4", "fb_wrap_deck_wide", "fb_fan_amber", "fb_box_amber",
+			"fb_smooth_chrome", "fb_wrap_chrome", "fb_standard_chrome", "kw_bumper"]:
+		check_eq((c.entry(id).get("aux_room", []) as Array).size(), 7, "%s tem lugar nas 7 cabines" % id)
 	var aux: PartDef = TruckConfig.part_def("aux_round_lamps_pair")
-	check_eq(PartRules.reason_key(aux, "base", "flat_wide", {}), "reason.unfit_bumper", "plana larga de fabrica: os farois de neblina dela ocupam o lugar")
-	check_eq(PartRules.reason_key(aux, "base", "flat_wide", {"front_bumper": "fb_smooth_chrome"}), "", "com o cromado liso cabe")
-	check_eq(PartRules.reason_key(aux, "base", "chata", {"front_bumper": "fb_wrap_lamps"}), "reason.unfit_bumper", "nao cabe no de paineis de luz")
-	# na pratica: comprar, trocar o para-choque (sai, continua comprado), recusa no servidor (mesmo codigo)
+	check_eq(PartRules.reason_key(aux, "base", "flat_wide", {}), "", "plana larga de fabrica: pendurados embaixo do para-choque")
+	check_eq(PartRules.reason_key(aux, "base", "chata", {"front_bumper": "fb_wrap_lamps"}), "", "cabe no de paineis de luz")
 	var gs: Node = _gs()
 	gs.profile["cab"] = "chata"
 	check(gs.buy(aux) and gs.install("aux_round_lamps_pair"), "farois no para-choque simples")
 	var wl: PartDef = gs.part("fb_wrap_lamps")
 	check(gs.buy(wl) and gs.install("fb_wrap_lamps"), "instala o de paineis de luz")
-	check_eq(gs.installed_id("aux_lights"), "", "os farois sairam da montagem")
-	check(gs.owns("aux_round_lamps_pair"), "e continuam comprados")
-	check(gs.can_install("aux_round_lamps_pair") != "", "nao reinstala sem lugar")
-	check(not gs.apply_action("install", "aux_round_lamps_pair"), "servidor recusa (apply_action)")
-	gs.uninstall("front_bumper")
-	check(gs.install("aux_round_lamps_pair"), "sem para-choque comprado: o de fabrica da chata tem lugar")
+	check_eq(gs.installed_id("aux_lights"), "aux_round_lamps_pair", "os farois continuam (agora encaixam nele)")
+	check(gs.apply_action("install", "aux_round_lamps_pair"), "servidor aceita (mesma regra)")
 	gs.new_profile()
 
 
-func test_aux_does_not_mount_on_a_bumper_without_room() -> void:
+func test_aux_does_not_mount_without_a_measured_front() -> void:
 	var c := AccessoryCatalog.get_instance()
 	var md: Array = _model("base_flat_wide")
 	var n: Node3D = c.attach(md[0], "aux_round_lamps_pair")
-	check(n != null and not bool(n.get_meta("front_ok", true)) and not n.visible, "sem lugar: nao monta (nada flutuando)")
+	check(n != null and bool(n.get_meta("front_ok", false)) and n.visible, "plana larga de fabrica: monta (T-281, embaixo)")
+	check_eq(String(n.get_meta("aux_mode", "")), "under", "pendurados embaixo do para-choque de fabrica")
 	(md[0] as Node3D).free()
+	check(FrontShape.aux_place({}, 0.1).is_empty(), "sem frente medida: sem lugar (nao monta, nada flutuando)")
 
 
 # ---------------------------------------------------------------- frisos frontais (P9)

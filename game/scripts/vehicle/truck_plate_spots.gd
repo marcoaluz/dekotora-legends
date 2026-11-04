@@ -13,6 +13,9 @@ const DEFAULT_FRONT_Y: float = 0.7
 const HANG_Y: float = 0.172
 const HANG_TUCK: float = 0.035
 const HANG_SCAN: float = 0.24                 # m: procura a barra de lanternas de fabrica ate isto abaixo
+## T-281 (aprovado pelo Marco em 2026-11-03): no tanque a placa pendurada no meio ficava atras da lanterna vermelha do
+## pino; vai para a LATERAL (lado esquerdo do caminhao, ao lado da escada), x do centro da placa por modelo.
+const HANG_X: Dictionary = {"tanker": -0.42}
 
 
 ## [transform da placa da frente, transform da traseira, traseira visivel] no espaco de `truck`.
@@ -54,19 +57,20 @@ static func spots(truck: Node3D, model: Node3D, cab: String) -> Array:
 			var wz: float = PlateSpot.surface_z_window(tms, Vector2(0.0, py), size.x * 0.4, size.y * 0.35, pb.position.z, pb.end.z + 0.02)
 			rear = Transform3D(Basis.from_scale(Vector3(size.x, size.y, 1.0)), Vector3(0.0, py, (pb.end.z if is_nan(wz) else wz) + PlateSpot.GAP))
 		else:
-			var hp: Vector3 = mt * Vector3(0.0, float(rm["sill_y"]) - HANG_Y, float(rm["rear_z"]) - HANG_TUCK)
+			var hx: float = float(HANG_X.get(String(rm.get("body", "")), 0.0))
+			var hp: Vector3 = mt * Vector3(hx, float(rm["sill_y"]) - HANG_Y, float(rm["rear_z"]) - HANG_TUCK)
 			# (barra de lanternas de fabrica alta logo atras, ate HANG_SCAN abaixo: a placa desce para a face dela)
 			var py: float = hp.y
 			var pz: float = hp.z
 			var dy: float = 0.0
 			while dy <= HANG_SCAN + 1e-4:
-				var bz: float = PlateSpot.surface_z_window(tms, Vector2(0.0, hp.y - dy), size.x * 0.4, size.y * 0.35, hp.z, hp.z + 0.45)
+				var bz: float = PlateSpot.surface_z_window(tms, Vector2(hp.x, hp.y - dy), size.x * 0.4, size.y * 0.35, hp.z, hp.z + 0.45)
 				if not is_nan(bz):
 					py = hp.y - dy
 					pz = bz + PlateSpot.GAP
 					break
 				dy += 0.02
-			rear = Transform3D(Basis.from_scale(Vector3(size.x, size.y, 1.0)), Vector3(0.0, py, pz))
+			rear = Transform3D(Basis.from_scale(Vector3(size.x, size.y, 1.0)), Vector3(hp.x, py, pz))
 	var rh: Dictionary = _rear_holder(truck, model)
 	if not rh.is_empty():                                   # T-231: para-choque traseiro da oficina com caixa da placa
 		var rb: AABB = rh["box"]
@@ -87,7 +91,7 @@ static func _rear_measure(model: Node3D) -> Dictionary:
 	var bx: Dictionary = (data.get("measure", {}) as Dictionary).get("box", {})
 	if r.is_empty() or bx.is_empty():
 		return {}
-	return {"sill_y": float(r["sill_y"]), "rear_z": float(bx["rear_z"])}
+	return {"sill_y": float(r["sill_y"]), "rear_z": float(bx["rear_z"]), "body": String(data.get("body", ""))}
 
 
 ## T-272 e6 (PlateFit): caixa da placa do para-choque da frente / de tras ({"box", "mesh"} ou {}).

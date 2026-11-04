@@ -855,6 +855,7 @@
  "part.trim_led_band": "Friso largo com LED",
  "reason.unfit_cab": "feita para outra cabine",
  "reason.unfit_bumper": "o para-choque instalado não tem lugar para os faróis auxiliares",
+ "reason.unfit_bumper_lip": "com a extensão no para-choque de fábrica desta cabine não sobra lugar para os faróis auxiliares (compre um para-choque)",
  "reason.unfit_trim": "esta cabine não tem chapa livre para os frisos",
  "garage.mirror_led": "LED no retrovisor:",
  "garage.mirror_led.off": "Sem LED",
