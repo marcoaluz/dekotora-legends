@@ -2219,3 +2219,39 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   `box_light_rear` (novo, 32 baús fechados), `plate_front`/`plate_rear` (novos) e isenções das zonas `blinker_rear_*`,
   `rear_plate`, `front_plate`, `rear_doors`; `.surf.json` iguais.
 - Não é placa: o retângulo branco na porta de trás do Canter é do modelo da cabine/baú (não foi tirado).
+
+## 2026-11-03 · Respostas do Marco (vozes, placas, pedidos novos)
+- **Vozes**: `reigi_f32` (sensual) REPROVADA ("ficou estranho"): refazer como voz feminina adulta calma, sem sensual. Rival não usa voz sensual (Lua Cromada/Trovão Rosa ficam como estão). `aniki_m40`: o Marco não comentou; não gerar as 42 falas até ele ouvir e aprovar as duas. Falas acima de 2,5 s: gravar a duração real nos dados (decisão do coordenador: é o que o diretor de falas já usa e evita sobreposição).
+- **Placas (T-279)**: modelos, preços e pesos APROVADOS (deixam de ser proposta). Placa do tanque: ir para a LATERAL (o Marco escreveu "aprovo" à opção de levar para a lateral).
+- **Pedidos novos**: (1) faróis auxiliares não aparecem no para-choque dianteiro trocado e devem encaixar nas estruturas dele; (2) segunda parte do teto com baú ou cilindro: ver antes de comprar com miniatura, escolher por cima ou por baixo; (3) seguir a sequência do prompt T-272 (etapa 8).
+
+## T-280 — reigi_f32 refeita calma e duração real das falas (2026-11-03)
+
+- **reigi_f32 nova** (a sensual da T-278 foi reprovada: "ficou estranho"): mulher de 32 anos, voz clara e serena, CALMA,
+  FIRME e educada, keigo impecável em ritmo constante; o prompt pede "not breathy, not whispery, not flirtatious, not
+  seductive". Mesmo id, mesmo arquétipo (educado) e mesmos textos em keigo; mudam timbre/prompt na fonte
+  `tools/gen_voice_data_t276.py` (+ .tres e AUDIO_VOZES.md/CSV regerados).
+  - Prévia do Voice Design com texto próprio calmo em keigo (`calm_polite_f` em `tools/gen_voices.py`), sem bônus de voz
+    áspera, alvo de tom 195 Hz (nem grave/esfumaçada nem de menina). Escolhida a prévia 2 (207 Hz, japonês). A voz
+    sensual foi apagada no ElevenLabs; os brutos/prévias dela foram guardados (não apagados) em
+    `audio_src/voices/_reprovadas_t280/` (fora do Git). As 3 amostras dela no jogo foram SUBSTITUÍDAS pelas novas.
+  - Marcações do v3 trocadas só no envio (`tag_map` no `elevenlabs_voices.json`): coldly→firmly, sarcastic→calmly,
+    laughs→softly, confident→politely; sem `speed` (velocidade natural).
+  - Só as 3 amostras (16, 29, 30; 2 tomadas, fica a de melhor duração): 1,65 s, 0,99 s e 2,08 s; transcrição Scribe em
+    japonês igual ao texto (na 16 o "ふふ" sai como respiração, não como palavra). aniki_m40 e as 42 falas que faltam das
+    duas vozes: NÃO geradas (esperam o Marco ouvir e aprovar).
+  - reigi_f32 não é voz de nenhum rival (rivais: oyaji_m60, anego_f30, reigi_m30, yankii_m35); aparece só no sorteio de
+    bots, na garagem (voz do piloto) e na cena de teste.
+- **Duração real nos dados** (decisão do coordenador, 2026-11-03): `python tools/gen_voices.py --durations` mede todos os
+  .ogg (Blender, sem créditos), grava `game/data/voices/audio_durations.json` e roda `gen_voice_data_t276.py`, que põe
+  `audio_durations` em cada `VoiceDef`. `VoiceBank.duration` = maior entre a duração alvo e a real; o diretor segura o canal
+  por ela (+ 0,35 s de folga). A medição mostrou que **72 dos 78 arquivos** passam do alvo (não só as 14 acima de 2,5 s;
+  ex.: yankii_m35_10 alvo 0,7 s, real 1,20 s), por isso a regra vale para todas: com só as 14, as outras ainda encostariam
+  na fala seguinte. O alvo (`VoiceLineDef.duration`) não mudou e continua sendo o guia de geração (0,6–2,5 s).
+  - Acima de 2,5 s (15 = as 14 da leva 1 + a amostra aniki_m40_28): oyaji_m60_26 3,59; aniki_m40_28 3,54; oyaji_m60_28
+    3,53; yankii_m35_16 3,48; yankii_m35_28 3,19; anego_f30_28 3,05; anego_f30_26 2,90; yankii_m35_17 2,78;
+    oyaji_m60_17 2,73; yankii_m35_23 2,68; oyaji_m60_23 2,62; oyaji_m60_14 2,59; yankii_m35_15 2,55; yankii_m35_27 2,52;
+    anego_f30_23 2,51 s.
+  - Rede: o evento `voice` já leva `dur` decidido pelo servidor; protocolo continua 27 (cliente antigo só mostra a
+    legenda pela duração antiga).
+- Créditos: 68.220 → 68.404 usados de 131.000 (T-280 gastou 184: Voice Design 115 + 6 tomadas 69; transcrição não conta). Livres 62.596.

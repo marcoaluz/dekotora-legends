@@ -996,6 +996,12 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - **Armadilha**: `BotDriver.provoke` não pode mudar a sequência do RNG do bot: o sorteio do duelo é sempre feito e só a
   comparação muda (senão os testes de corrida mudam de resultado).
 - Testes `-- --only=voices_t276`; rede `tools/net_test.sh` (linha `T276_REDE`).
+- **Duração real (T-280)**: o diretor segura o canal por `VoiceBank.duration` = maior entre o alvo (`VoiceLineDef.duration`/override)
+  e a duração REAL do .ogg (`VoiceDef.audio_durations`). Depois de gerar/trocar qualquer fala rode
+  `python tools/gen_voices.py --durations` (mede no Blender, grava `game/data/voices/audio_durations.json` e roda o
+  `gen_voice_data_t276.py`); o teste `voices_t280` falha se faltar. 72 dos 78 arquivos eram mais longos que o alvo.
+- **Armadilha**: `VoiceRules.current()` devolve o .tres em cache (o mesmo objeto para todos): em teste, `d.rules = d.rules.duplicate()`
+  antes de mudar recargas, senão vaza para os testes seguintes.
 
 ## T-272 etapa 5: rodas girando (sonda e armadilhas)
 
