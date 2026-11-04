@@ -14,6 +14,9 @@ Uso (na raiz do projeto, Python do sistema SEM -I: precisa do numpy do usuário;
     python tools/gen_voices.py --only a,b --verify            # + transcreve no ElevenLabs (idioma e texto)
     python tools/gen_voices.py --durations                    # T-280: grava a duração real de cada .ogg nos dados
                                                               # (audio_durations.json -> VoiceDef.audio_durations)
+    python tools/gen_voices.py --candidate --only rookie_m18_01,rookie_m18_17 --takes 2 --verify
+                                  # T-294: amostras da CANDIDATA (cfg["candidates"], outro falante da biblioteca) em
+                                  # game/assets/audio/voices_v2/<voz>/ (não toca na voz em uso nem nos dados do jogo)
 
 A chave vem de .chaves.env (ELEVENLABS_API_KEY) pelo tools/gen_audio.py e NUNCA é impressa. Os voice_ids (não são
 segredo) ficam em game/data/voices/elevenlabs_voices.json. Tomadas brutas (MP3) e prévias ficam em audio_src/voices/
@@ -46,6 +49,7 @@ CSV = os.path.join(ROOT, "docs", "audio_vozes.csv")
 VOICES_JSON = os.path.join(ROOT, "game", "data", "voices", "elevenlabs_voices.json")
 VOICE_TRES = os.path.join(ROOT, "game", "data", "voices", "voices", "%s.tres")
 OUT = os.path.join(ROOT, "game", "assets", "audio", "voices")
+OUT_V2 = os.path.join(ROOT, "game", "assets", "audio", "voices_v2")  # T-294: candidates, heard side by side
 RAW = os.path.join(ROOT, "audio_src", "voices")
 POST = os.path.join(HERE, "voice_post.py")
 DURATIONS_JSON = os.path.join(ROOT, "game", "data", "voices", "audio_durations.json")
@@ -303,8 +307,19 @@ def design(vid, key, cfg, pick=0, seed=None, force=False, previews_only=False):
 
 # ---------- Text to speech ----------
 
+CANDIDATE = False  # T-294 --candidate: every TTS step uses cfg["candidates"][voice] and writes to voices_v2/
+
+
+def voice_cfg(cfg, vid):
+    return cfg["candidates"][vid] if CANDIDATE else cfg["voices"][vid]
+
+
 def out_path(r):
-    return os.path.join(OUT, r["voz"], r["name"] + ".ogg")
+    return os.path.join(OUT_V2 if CANDIDATE else OUT, r["voz"], r["name"] + ".ogg")
+
+
+def raw_dir(vid):
+    return os.path.join(RAW, vid + "_v2" if CANDIDATE else vid)
 
 
 PREFIX = ""  # --prefix: extra v3 tag before the text of the new takes (ex.: "[quickly]" for lines that run long)
@@ -313,7 +328,10 @@ PREFIX = ""  # --prefix: extra v3 tag before the text of the new takes (ex.: "[q
 def tts_text(r, cfg):
     """Text sent to ElevenLabs: the CSV text, or cfg["text_overrides"][line], with the voice's "tag_map" applied
     (ex.: the sultry reigi_f32 says [teasing] where the shared table says [coldly]). Spoken words never change."""
-    v = cfg["voices"][r["voz"]]
+    v = voice_cfg(cfg, r["voz"])
+    if CANDIDATE and r["id_fala"] in v.get("sample_text", {}):  # T-294: the candidate's own wording + tags
+        t = v["sample_text"][r["id_fala"]]["v3"]
+        return (PREFIX + " " + t) if PREFIX else t
     t = cfg.get("text_overrides", {}).get(r["name"], r["texto_elevenlabs"])
     for a, b in v.get("tag_map", {}).items():
         t = t.replace("[%s]" % a, "[%s]" % b)
@@ -321,13 +339,14 @@ def tts_text(r, cfg):
 
 
 def tts(r, key, cfg, take, model):
-    v = cfg["voices"][r["voz"]]
+    v = voice_cfg(cfg, r["voz"])
+    model = v.get("tts_model", model)
     body = {"text": tts_text(r, cfg), "model_id": model, "language_code": "ja",
             "voice_settings": v.get("voice_settings", {"stability": 0.5}),
             "seed": (zlib.crc32(r["name"].encode()) + 7919 * take) % 4294967295}
     data = request("/v1/text-to-speech/%s?output_format=%s" % (v["elevenlabs_voice_id"], TTS_FORMAT), key, body,
                    accept="audio/mpeg")
-    p = os.path.join(RAW, r["voz"], "%s_t%d.mp3" % (r["name"], take))
+    p = os.path.join(raw_dir(r["voz"]), "%s_t%d.mp3" % (r["name"], take))
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "wb") as f:
         f.write(data)
@@ -363,7 +382,7 @@ def best(takes, target):
 
 
 def raw_takes(r):
-    d = os.path.join(RAW, r["voz"])
+    d = raw_dir(r["voz"])
     if not os.path.isdir(d):
         return []
     pat = re.compile(re.escape(r["name"]) + r"_t(\d+)\.mp3$")
@@ -458,9 +477,14 @@ def main():
     ap.add_argument("--prefix", default="", help='marcação extra antes do texto das tomadas novas (ex.: "[quickly]")')
     ap.add_argument("--repost", action="store_true", help="refaz o corte/volume das tomadas já baixadas (sem gastar)")
     ap.add_argument("--durations", action="store_true", help="grava a duração real dos .ogg nos dados (sem gastar)")
+    ap.add_argument("--candidate", action="store_true",
+                    help="T-294: usa a candidata da voz (cfg candidates) e grava em game/assets/audio/voices_v2/")
     args = ap.parse_args()
-    global PREFIX
+    global PREFIX, CANDIDATE
     PREFIX = args.prefix
+    CANDIDATE = args.candidate
+    if CANDIDATE and (args.durations or args.design or args.adopt):
+        sys.exit("--candidate só gera/mede falas (as candidatas não entram nos dados do jogo antes da aprovação)")
     rows = load_rows()
     cfg = load_cfg()
     model = args.model or cfg.get("tts_model", "eleven_v3")
@@ -519,17 +543,21 @@ def main():
             adopt(vid, key, cfg, args.pick, args.force)
         return
 
+    picks = cfg.get("take_picks")
+    if CANDIDATE:
+        picks = {k: v for c in cfg.get("candidates", {}).values() for k, v in c.get("take_picks", {}).items()}
     if args.repost:  # re-run the post-process on every downloaded take (no API call, no credits)
         takes = {r["name"]: raw_takes(r) for r in sel}
-        place(sel, takes, cfg.get("take_picks"))
+        place([r for r in sel if takes[r["name"]]], takes, picks)
         return
 
     todo = [r for r in sel if args.force or not os.path.exists(out_path(r))]
-    lacking = sorted({r["voz"] for r in todo if r["voz"] not in cfg["voices"]})
+    lacking = sorted({r["voz"] for r in todo if r["voz"] not in cfg.get("candidates" if CANDIDATE else "voices", {})})
     if lacking:
         sys.exit("vozes sem voice_id (rode --design antes): %s" % ", ".join(lacking))
     start, limit = credits(key)
-    print("modelo %s, %d falas × %d tomada(s); créditos usados %d de %d" % (model, len(todo), args.takes, start, limit))
+    models = sorted({voice_cfg(cfg, r["voz"]).get("tts_model", model) for r in todo}) or [model]
+    print("modelo %s, %d falas × %d tomada(s); créditos usados %d de %d" % ("/".join(models), len(todo), args.takes, start, limit))
     takes, done = {}, []
     for n, r in enumerate(todo, 1):
         if n % 6 == 0:
@@ -547,14 +575,17 @@ def main():
             time.sleep(0.5)
         if r["name"] in takes:
             done.append(r)
-    place(done, takes, cfg.get("take_picks") if not args.force else None)
+    place(done, takes, picks if not args.force else None)
     end, _ = credits(key)
     print("créditos gastos nesta execução: %d (livres %d; o contador do ElevenLabs atualiza com atraso)"
           % (end - start, limit - end))
     if args.verify and done:
         for r in done:
             lang, prob, text = transcribe(out_path(r), key)
-            print("  transcrição %s: idioma=%s (%.2f) \"%s\"  (texto: %s)" % (r["name"], lang, prob or 0, text, r["japones"]))
+            want = r["japones"]
+            if CANDIDATE:
+                want = voice_cfg(cfg, r["voz"]).get("sample_text", {}).get(r["id_fala"], {}).get("ja", want)
+            print("  transcrição %s: idioma=%s (%.2f) \"%s\"  (texto: %s)" % (r["name"], lang, prob or 0, text, want))
         fin, _ = credits(key)
         print("créditos da transcrição: %d" % (fin - end))
 

@@ -131,6 +131,21 @@ def main():
             out.append({"src": j["src"], "dur": round(len(raw) / RATE, 3),
                         "peak_db": round(20 * math.log10(max(float(np.abs(raw).max()), 1e-9)), 2)})
             continue
+        if j.get("wav"):  # T-294: plain decode to 24 kHz mono 16-bit WAV for tools/voice_compare.py (no processing)
+            s = aud.Sound(j["src"])
+            if int(s.specs[0]) != 24000:
+                s = s.resample(24000, True)
+            d = np.asarray(s.data(), dtype=np.float64)
+            d = d.mean(axis=1) if d.ndim == 2 else d
+            os.makedirs(os.path.dirname(j["dst"]), exist_ok=True)
+            import wave
+            with wave.open(j["dst"], "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(24000)
+                w.writeframes((np.clip(d, -1.0, 1.0) * 32767.0).astype("<i2").tobytes())
+            out.append({"src": j["src"], "dst": j["dst"], "dur": round(len(d) / 24000, 3)})
+            continue
         x = fades(level(squeeze_pauses(trim(raw.copy()))))
         x = np.concatenate([x, np.zeros(int(TAIL_PAD_S * RATE))])
         os.makedirs(os.path.dirname(j["dst"]), exist_ok=True)

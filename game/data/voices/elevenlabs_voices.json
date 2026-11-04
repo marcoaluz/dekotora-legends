@@ -530,5 +530,543 @@
   },
   "_take_picks_about": "take_picks: tomada escolhida à mão (número _tN em audio_src/voices); vale no --repost. Escolhidas pela transcrição do ElevenLabs (Scribe) quando a tomada de melhor duração saía com outra palavra (ex.: yankii_m35_09 t1 coreano, t3 'くたばれ'; *_15 'じょうとう' ouvido como 'しょうとう').",
   "_t292_about": "T-292: 6 vozes originais de tom dramático, descritas só por tom/arquétipo (sem imitar pessoa real, dublador ou personagem; nenhum nome de obra nos prompts). Tom de cada fala no texto do CSV (VOICE_TAGS em gen_voice_docs_t276.gd); prévias comparadas com tools/voice_compare.py.",
-  "_text_overrides_about": "text_overrides: texto inteiro enviado ao ElevenLabs para uma fala (mesmas palavras). T-293: aniki_m40_10 em hiragana, o kanji 失せろ era lido 'shisero' nas 4 tomadas."
+  "_text_overrides_about": "text_overrides: texto inteiro enviado ao ElevenLabs para uma fala (mesmas palavras). T-293: aniki_m40_10 em hiragana, o kanji 失せろ era lido 'shisero' nas 4 tomadas.",
+  "candidates": {
+    "oyaji_m60": {
+      "elevenlabs_voice_id": "C6EwdDpfpjUWhKn1xeaG",
+      "source": "voice_library",
+      "library_voice_id": "C6EwdDpfpjUWhKn1xeaG",
+      "public_owner_id": "ed4f275a90c794f70579e18b4612bcc41489a0e3e26d95317f4d4e52565f9c2d",
+      "labels": {
+        "gender": "male",
+        "age": "old",
+        "accent": "kansai",
+        "descriptive": "calm",
+        "use_case": "narrative_story",
+        "category": "professional",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": false,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.88
+      },
+      "added": "2026-11-04",
+      "label_pt": "Veterano de 60 ('washi', fala de velho, lento e firme)",
+      "sample_text": {
+        "01": {
+          "v3": "[firmly] どかんか、若造！",
+          "ja": "どかんか、若造！",
+          "romaji": "Dokan ka, wakazō!",
+          "pt": "Sai da frente, moleque!"
+        },
+        "17": {
+          "v3": "[calmly] すまんのう、先に行かせてもらうぞ。",
+          "ja": "すまんのう、先に行かせてもらうぞ。",
+          "romaji": "Suman nō, saki ni ikasete morau zo.",
+          "pt": "Desculpe, vou na frente."
+        },
+        "30": {
+          "v3": "[warmly] ありがとよ。助かったわい。",
+          "ja": "ありがとよ。助かったわい。",
+          "romaji": "Arigatō yo. Tasukatta wai.",
+          "pt": "Obrigado. Ajudou."
+        }
+      }
+    },
+    "reigi_m30": {
+      "elevenlabs_voice_id": "NvSwc1Fm9CxYkup0obxp",
+      "source": "voice_library",
+      "library_voice_id": "NvSwc1Fm9CxYkup0obxp",
+      "public_owner_id": "10c33610fbe5d1a1c78c9fc8deac322929f662fcbb4879c3b917c28da96bed30",
+      "labels": {
+        "gender": "male",
+        "age": "young",
+        "accent": "standard",
+        "descriptive": "crisp",
+        "use_case": "narrative_story",
+        "category": "professional",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": true,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "added": "2026-11-04",
+      "label_pt": "Educado frio, 30 (keigo impecável, voz de locutor, ironia)",
+      "sample_text": {
+        "01": {
+          "v3": "[coldly] 退いていただけますか。",
+          "ja": "退いていただけますか。",
+          "romaji": "Doite itadakemasu ka.",
+          "pt": "Poderia sair da frente?"
+        },
+        "17": {
+          "v3": "[politely] 失礼、お先に。",
+          "ja": "失礼、お先に。",
+          "romaji": "Shitsurei, osaki ni.",
+          "pt": "Com licença, vou na frente."
+        },
+        "30": {
+          "v3": "[politely] ありがとうございます、助かりました。",
+          "ja": "ありがとうございます、助かりました。",
+          "romaji": "Arigatō gozaimasu, tasukarimashita.",
+          "pt": "Muito obrigado, ajudou."
+        }
+      }
+    },
+    "aniki_m40": {
+      "elevenlabs_voice_id": "OixLI492Bx532sSKQRim",
+      "source": "voice_library",
+      "library_voice_id": "OixLI492Bx532sSKQRim",
+      "public_owner_id": "942aa316c536f112fc2a0cb845f6701a4732563412eb593f6e397c14e4f157d9",
+      "labels": {
+        "gender": "male",
+        "age": "middle_aged",
+        "accent": "kansai",
+        "descriptive": "casual",
+        "use_case": "characters_animation",
+        "category": "high_quality",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": true,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "added": "2026-11-04",
+      "label_pt": "Caminhoneiro de Osaka, 40 (kansai-ben, voz grossa e rude, ri alto)",
+      "sample_text": {
+        "01": {
+          "v3": "[gruffly] どかんかい、ボケェ！",
+          "ja": "どかんかい、ボケェ！",
+          "romaji": "Dokan kai, bokē!",
+          "pt": "Sai da frente, seu pamonha!"
+        },
+        "17": {
+          "v3": "[chuckles] すまんな、先行かしてもらうで。",
+          "ja": "すまんな、先行かしてもらうで。",
+          "romaji": "Suman na, saki ikashite morau de.",
+          "pt": "Foi mal, vou na frente."
+        },
+        "30": {
+          "v3": "[gruffly] おおきに。ほんま助かったわ。",
+          "ja": "おおきに。ほんま助かったわ。",
+          "romaji": "Ōkini. Honma tasukatta wa.",
+          "pt": "Valeu. Ajudou de verdade."
+        }
+      }
+    },
+    "boss_m50": {
+      "elevenlabs_voice_id": "TlxVR97quVHvTxE8Qkcm",
+      "source": "voice_library",
+      "library_voice_id": "TlxVR97quVHvTxE8Qkcm",
+      "public_owner_id": "5885b0d4fe065d2eea01c95efb31cb6ef3adc160da4d01f9024f4ff96462b25b",
+      "labels": {
+        "gender": "male",
+        "age": "young",
+        "accent": "kanto",
+        "descriptive": "calm",
+        "use_case": "conversational",
+        "category": "professional",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": true,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.9
+      },
+      "added": "2026-11-04",
+      "label_pt": "Vilão sombrio, 50 (grave, lento, arrogante, ri com desprezo)",
+      "sample_text": {
+        "01": {
+          "v3": "[menacingly] どけ、雑魚が。",
+          "ja": "どけ、雑魚が。",
+          "romaji": "Doke, zako ga.",
+          "pt": "Sai, verme."
+        },
+        "17": {
+          "v3": "[arrogantly] ふっ…先に行かせてもらう。",
+          "ja": "ふっ…先に行かせてもらう。",
+          "romaji": "Fu'… saki ni ikasete morau.",
+          "pt": "Hmph... vou na frente."
+        },
+        "30": {
+          "v3": "[coldly] 礼を言う。助かった。",
+          "ja": "礼を言う。助かった。",
+          "romaji": "Rei o iu. Tasukatta.",
+          "pt": "Agradeço. Ajudou."
+        }
+      }
+    },
+    "leader_m35": {
+      "elevenlabs_voice_id": "KJje3wzepLiSIQjVGCB6",
+      "source": "voice_library",
+      "library_voice_id": "KJje3wzepLiSIQjVGCB6",
+      "public_owner_id": "8ba35297aef97a378726d15ccb8199850362418eab37e14b70067fb83e5d360b",
+      "labels": {
+        "gender": "male",
+        "age": "middle_aged",
+        "accent": "standard",
+        "descriptive": "calm",
+        "use_case": "conversational",
+        "category": "high_quality",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": true,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "added": "2026-11-04",
+      "label_pt": "Líder frio, 35 (monótono, frases curtas, nunca grita)",
+      "sample_text": {
+        "01": {
+          "v3": "[coldly] どけ。",
+          "ja": "どけ。",
+          "romaji": "Doke.",
+          "pt": "Sai."
+        },
+        "17": {
+          "v3": "[calmly] 先に行く。",
+          "ja": "先に行く。",
+          "romaji": "Saki ni iku.",
+          "pt": "Vou na frente."
+        },
+        "30": {
+          "v3": "[calmly] 感謝する。",
+          "ja": "感謝する。",
+          "romaji": "Kansha suru.",
+          "pt": "Agradeço."
+        }
+      }
+    },
+    "rookie_m18": {
+      "elevenlabs_voice_id": "F8ocrZHRdjmRh0HR6mJL",
+      "source": "voice_library",
+      "library_voice_id": "F8ocrZHRdjmRh0HR6mJL",
+      "public_owner_id": "5498d21af18cdfbc8d8aa2edf1d300afc67bb38db5e8b04e6539991b6237d35e",
+      "labels": {
+        "gender": "male",
+        "age": "young",
+        "accent": "standard",
+        "descriptive": "",
+        "use_case": "advertisement",
+        "category": "high_quality",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": false,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 1.12
+      },
+      "added": "2026-11-04",
+      "label_pt": "Novato teimoso, 18 (calouro: '-ssu', 'senpai', grita com garra)",
+      "sample_text": {
+        "01": {
+          "v3": "[shouting] どけどけーっ！",
+          "ja": "どけどけーっ！",
+          "romaji": "Dokedoke!",
+          "pt": "Sai, sai da frente!"
+        },
+        "17": {
+          "v3": "[excited] すんません先輩、お先っす！",
+          "ja": "すんません先輩、お先っす！",
+          "romaji": "Sunmasen senpai, osaki ssu!",
+          "pt": "Foi mal, veterano, vou na frente!"
+        },
+        "30": {
+          "v3": "[excited] あざっす！マジ助かったっす！",
+          "ja": "あざっす！マジ助かったっす！",
+          "romaji": "Azassu! Maji tasukatta ssu!",
+          "pt": "Valeu demais! Ajudou muito!"
+        }
+      }
+    },
+    "anego_f30": {
+      "elevenlabs_voice_id": "ugYcuAusTuWCSOpJD0Xd",
+      "source": "voice_library",
+      "library_voice_id": "ugYcuAusTuWCSOpJD0Xd",
+      "public_owner_id": "2021c51ef905fb863c4c0291a8e169cfefcfd25c9da5487d1b8f50ddf9731cca",
+      "labels": {
+        "gender": "female",
+        "age": "young",
+        "accent": "kansai",
+        "descriptive": "casual",
+        "use_case": "characters_animation",
+        "category": "professional",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": true,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "added": "2026-11-04",
+      "label_pt": "Durona do comboio, 30 (manda, fala de irmã mais velha, ri alto)",
+      "sample_text": {
+        "01": {
+          "v3": "[shouting] どきなっ！",
+          "ja": "どきなっ！",
+          "romaji": "Dokina!",
+          "pt": "Sai da frente!"
+        },
+        "17": {
+          "v3": "[confident] 悪いねぇ、お先に失礼するよ。",
+          "ja": "悪いねぇ、お先に失礼するよ。",
+          "romaji": "Warui nee, osaki ni shitsurei suru yo.",
+          "pt": "Foi mal, vou na frente."
+        },
+        "30": {
+          "v3": "[laughs] ありがとね、助かったよ。",
+          "ja": "ありがとね、助かったよ。",
+          "romaji": "Arigato ne, tasukatta yo.",
+          "pt": "Valeu, ajudou."
+        }
+      }
+    },
+    "cool_f30": {
+      "elevenlabs_voice_id": "ioLsi3BGjCKHDhF2fNod",
+      "source": "voice_library",
+      "library_voice_id": "ioLsi3BGjCKHDhF2fNod",
+      "public_owner_id": "c1f16853a7a051c40da1739e9f73cbceb0ff39545bd323c0a8ab7f40ef8d744c",
+      "labels": {
+        "gender": "female",
+        "age": "middle_aged",
+        "accent": "standard",
+        "descriptive": "calm",
+        "use_case": "narrative_story",
+        "category": "high_quality",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": false,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.92
+      },
+      "added": "2026-11-04",
+      "label_pt": "Serena e fria, 30 (fala baixa e por igual, pouca emoção)",
+      "sample_text": {
+        "01": {
+          "v3": "[coldly] どいて。",
+          "ja": "どいて。",
+          "romaji": "Doite.",
+          "pt": "Sai."
+        },
+        "17": {
+          "v3": "[calmly] 先に行くわ。",
+          "ja": "先に行くわ。",
+          "romaji": "Saki ni iku wa.",
+          "pt": "Vou na frente."
+        },
+        "30": {
+          "v3": "[calmly] ありがとう。助かったわ。",
+          "ja": "ありがとう。助かったわ。",
+          "romaji": "Arigatō. Tasukatta wa.",
+          "pt": "Obrigada. Ajudou."
+        }
+      }
+    },
+    "gentle_f18": {
+      "elevenlabs_voice_id": "K4K6BTclwhxowAzvqVs9",
+      "source": "voice_library",
+      "library_voice_id": "K4K6BTclwhxowAzvqVs9",
+      "public_owner_id": "fad75fb6f00644a13bcb5dc763f941da6842dc7e00f0e11dc38b8af6ff1a3645",
+      "labels": {
+        "gender": "female",
+        "age": "young",
+        "accent": "standard",
+        "descriptive": "soft",
+        "use_case": "narrative_story",
+        "category": "professional",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": true,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "added": "2026-11-04",
+      "label_pt": "Tímida e gentil, 18 (keigo hesitante, gaguejo leve, voz baixa)",
+      "sample_text": {
+        "01": {
+          "v3": "[timidly] あの…どいてください…",
+          "ja": "あの…どいてください…",
+          "romaji": "Ano… doite kudasai…",
+          "pt": "Hã... pode sair da frente...?"
+        },
+        "17": {
+          "v3": "[shyly] す、すみません、お先に…！",
+          "ja": "す、すみません、お先に…！",
+          "romaji": "Su, sumimasen, osaki ni…!",
+          "pt": "D-desculpe, vou na frente...!"
+        },
+        "30": {
+          "v3": "[shyly] あ、ありがとうございます…！助かりました。",
+          "ja": "あ、ありがとうございます…！助かりました。",
+          "romaji": "A, arigatō gozaimasu…! Tasukarimashita.",
+          "pt": "O-obrigada...! Ajudou."
+        }
+      }
+    },
+    "yankii_m35": {
+      "elevenlabs_voice_id": "4YdULuX6cCG6iCRjMFZM",
+      "source": "voice_library",
+      "library_voice_id": "4YdULuX6cCG6iCRjMFZM",
+      "public_owner_id": "b6abf1b689fa093e92ba588494cedb77ad31c5f089f09a817c158e56f295188b",
+      "labels": {
+        "gender": "male",
+        "age": "middle_aged",
+        "accent": "kanto",
+        "descriptive": "calm",
+        "use_case": "conversational",
+        "category": "high_quality",
+        "locale": "ja-JP"
+      },
+      "tts_model": "eleven_v4",
+      "license": {
+        "plan": "creator",
+        "rate": 1.0,
+        "live_moderation": false,
+        "notice_period_days": 730,
+        "free_users_allowed": true,
+        "terms": "ElevenLabs Terms of Service + Prohibited Use Policy + Voice Library Addendum (paid plan: commercial use of the generated audio)"
+      },
+      "voice_settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 1.06
+      },
+      "added": "2026-11-04",
+      "label_pt": "Yankii briguento, 35 (Kanto: arrasta as vogais, enrola o R, 'gorā')",
+      "sample_text": {
+        "01": {
+          "v3": "[shouting] どけっつってんだろ、ゴラァ！",
+          "ja": "どけっつってんだろ、ゴラァ！",
+          "romaji": "Doke ttsutten daro, gorā!",
+          "pt": "Mandei sair, ô!"
+        },
+        "17": {
+          "v3": "[mockingly] わりぃなぁ、お先ぃ！",
+          "ja": "わりぃなぁ、お先ぃ！",
+          "romaji": "Warii naa, osakii!",
+          "pt": "Foi maaal, vou na frente!"
+        },
+        "30": {
+          "v3": "[laughs] へっ、ありがとよぉ。助かったぜ。",
+          "ja": "へっ、ありがとよぉ。助かったぜ。",
+          "romaji": "He', arigatō yoo. Tasukatta ze.",
+          "pt": "Heh, valeu. Ajudou."
+        }
+      }
+    }
+  },
+  "_t294_tried": {
+    "yankii_m35": {
+      "library_voice_id": "j1cKPdeOzvDo6raIjloZ",
+      "why_not": "nas 3 falas gritadas ficou colado no aniki_m40_v2 e no rookie_m18_v2 (0,28-0,37): trocado por um falante grave e rouco; amostras em audio_src/voices/_t294_alt/"
+    }
+  }
 }

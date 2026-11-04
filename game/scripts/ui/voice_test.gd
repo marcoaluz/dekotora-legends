@@ -2,6 +2,8 @@ extends Control
 ## T-276: voice test scene (scenes/tools/voice_test.tscn). Pick a voice, click a line to hear it (subtitle always),
 ## simulate a trigger through the real VoiceDirector (8 s per rival, one line at a time), a burst of every trigger,
 ## and the player's voice button. Headless check: `-- --burst` prints VOICE_TEST lines and quits.
+## T-294: lines with a candidate sample (another speaker, res://assets/audio/voices_v2) get a NOVA button next to them.
+## `-- --candidates` prints VOICE_CAND lines (every candidate sample loads) and quits.
 
 var _sim: RaceSim
 var _voice: VoiceRace
@@ -14,6 +16,7 @@ var _acc: float = 0.0
 var _logged: int = 0
 var _headless_burst: bool = false
 var _burst_t: float = -1.0
+var _cand_player: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -29,6 +32,9 @@ func _ready() -> void:
 	_rebuild_voice()
 	_build_ui()
 	_headless_burst = "--burst" in OS.get_cmdline_user_args()
+	if "--candidates" in OS.get_cmdline_user_args():
+		_check_candidates()
+		return
 	if _headless_burst:
 		_burst()
 
@@ -72,6 +78,7 @@ func _build_ui() -> void:
 	left.add_child(vrow)
 	var scroll := TouchScroll.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED   # T-294: the NOVA button stays in view
 	left.add_child(scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -103,14 +110,65 @@ func _fill_lines() -> void:
 	for c in _list.get_children():
 		c.queue_free()
 	var v: VoiceDef = VoiceBank.voice(_vid)
+	var cand: Dictionary = VoiceCandidates.of(_vid)
+	if not cand.is_empty():
+		var info: Label = UiTheme.label(Tr.t("voice_test.cand_info", [String(cand.get("label", ""))]), 13, UiTheme.PINK)
+		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_list.add_child(info)
 	for lid in v.lines:
 		var tx: Dictionary = VoiceBank.text(_vid, lid)
 		var has: bool = VoiceBank.audio_path(_vid, lid) != ""
+		var row := HBoxContainer.new()
 		var b: Button = UiTheme.button("%s  %s  %s%s" % [lid, String(tx["ja"]), String(tx["pt"]), "" if has else "  " + Tr.t("voice_test.no_audio")], Vector2(0, 34))
 		b.add_theme_font_size_override("font_size", 13)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = true
+		b.tooltip_text = b.text
 		b.pressed.connect(func() -> void: _voice.say(1, _vid, lid, "test"))
-		_list.add_child(b)
+		var path: String = VoiceCandidates.audio_path(_vid, lid)
+		if path != "":   # T-294: the candidate (another speaker) says the same line: old x new side by side
+			var nb: Button = UiTheme.button(Tr.t("voice_test.new"), Vector2(84, 34))
+			nb.add_theme_font_size_override("font_size", 13)
+			var ctx: Dictionary = VoiceCandidates.line_text(_vid, lid)
+			nb.tooltip_text = "%s  %s" % [String(ctx.get("ja", "")), String(ctx.get("pt", ""))]
+			nb.pressed.connect(func() -> void:
+				_voice.vplayer.stop()
+				_play_candidate(path)
+				_log.text = "%s_v2 %s  %s  %s" % [_vid, lid, String(ctx.get("ja", "")), String(ctx.get("pt", ""))])
+			row.add_child(nb)   # left of the line, always visible
+		row.add_child(b)
+		_list.add_child(row)
+
+
+## T-294: plays a candidate sample straight from res://assets/audio/voices_v2 (outside the VoiceBank: nothing in the
+## game data changes until Marco approves the new voice).
+func _play_candidate(path: String) -> void:
+	if _cand_player == null:
+		_cand_player = AudioStreamPlayer.new()
+		_cand_player.bus = "Voice" if AudioServer.get_bus_index("Voice") >= 0 else "Master"
+		add_child(_cand_player)
+	var s: AudioStream = load(path) as AudioStream
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = false
+	_cand_player.stream = s
+	_cand_player.play()
+
+
+func _check_candidates() -> void:
+	var n: int = 0
+	var bad: int = 0
+	for vid in VoiceCandidates.voice_ids():
+		for lid in VoiceBank.voice(vid).lines:
+			var path: String = VoiceCandidates.audio_path(vid, lid)
+			if path == "":
+				continue
+			var s: AudioStream = load(path) as AudioStream
+			n += 1
+			bad += int(s == null)
+			print("VOICE_CAND %s %s %s %.2f s" % [vid, lid, "ok" if s != null else "ERRO", s.get_length() if s != null else 0.0])
+	print("VOICE_CAND_DONE vozes=%d amostras=%d erros=%d" % [VoiceCandidates.voice_ids().size(), n, bad])
+	get_tree().quit(1 if bad > 0 else 0)
 
 
 func _burst() -> void:
