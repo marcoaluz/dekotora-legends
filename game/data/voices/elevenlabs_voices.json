@@ -130,54 +130,53 @@
       "created": "2026-10-31"
     },
     "reigi_f32": {
-      "elevenlabs_voice_id": "ZkElICBV3uBfeiaFv2Bd",
+      "elevenlabs_voice_id": "olhRUcz84yQjFOecuU0Q",
       "name": "Kaido Bakuso reigi_f32",
       "source": "voice_design eleven_ttv_v3",
-      "design_prompt": "A 32-year-old Japanese woman, low husky velvety alto, sultry and teasing, a seductive elegant onee-san who speaks slow polite keigo with a smoky, provocative smile. Adult character voice, playful, not explicit. Native Japanese.",
-      "preview_text": "ふふ…こんな夜更けに、お一人で走っていらっしゃるんですか？デコトラの灯りは、夜がいちばん綺麗なんですよ。私の後ろを走るなら、見失わないでくださいね。でも、追いつけるかしら。勝負は、ゆっくり楽しみましょう。",
+      "design_prompt": "A 32-year-old Japanese woman, clear composed mid-range voice, calm, firm and courteous, a professional long-distance truck driver who speaks impeccable polite keigo at a steady even pace with quiet self-assurance. Natural speaking voice, not breathy, not whispery, not flirtatious, not seductive. Native Japanese.",
+      "preview_text": "本日はよろしくお願いいたします。私はこの国道を十年、毎晩走ってまいりました。荷物は時間どおりに、必ずお届けします。デコトラの灯りは、私にとって大切な誇りです。勝負となれば、手加減はいたしません。どうぞ、最後までついてきてください。",
       "picked_preview": 2,
       "auto_pick": true,
       "previews": [
         {
           "n": 1,
-          "f0_hz": 228.6,
-          "aperiodicity": 0.027,
-          "score": 0.256,
+          "f0_hz": 226.4,
+          "aperiodicity": 0.031,
+          "score": 0.149,
           "language": "ja",
-          "secs": 26.72
+          "secs": 23.52
         },
         {
           "n": 2,
-          "f0_hz": 161.1,
-          "aperiodicity": 0.052,
-          "score": -0.024,
+          "f0_hz": 206.9,
+          "aperiodicity": 0.033,
+          "score": 0.059,
           "language": "ja",
-          "secs": 28.48
+          "secs": 23.04
         },
         {
           "n": 3,
-          "f0_hz": 181.8,
-          "aperiodicity": 0.035,
-          "score": 0.015,
+          "f0_hz": 210.5,
+          "aperiodicity": 0.027,
+          "score": 0.077,
           "language": "ja",
-          "secs": 29.76
+          "secs": 26.24
         }
       ],
       "voice_settings": {
         "stability": 0.5,
         "similarity_boost": 0.75,
         "style": 0.0,
-        "use_speaker_boost": true,
-        "speed": 1.1
+        "use_speaker_boost": true
       },
-      "created": "2026-10-31",
+      "created": "2026-11-03",
       "tag_map": {
-        "coldly": "seductively",
-        "sarcastic": "teasing",
-        "politely": "softly",
-        "confident": "sultry"
+        "coldly": "firmly",
+        "sarcastic": "calmly",
+        "laughs": "softly",
+        "confident": "politely"
       },
-      "note": "T-278: versão sensual (onee-san sedutora, keigo lento); nada explícito"
+      "note": "T-280: versão calma, firme e educada (keigo), sem sensualidade; substitui a sensual da T-278, reprovada pelo Marco"
     },
     "aniki_m40": {
       "elevenlabs_voice_id": "td3pacJ2jdDKioqyAlfG",
