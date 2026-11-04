@@ -1012,6 +1012,16 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   --pick N` (cria sem novo gasto). **Armadilhas**: a prévia precisa de ≥ 100 caracteres (HTTP 422); prévia só de
   exclamações + "tenor" deu voz de menino (270–350 Hz) e "soft, delicate girl" deu voz infantil (420–450 Hz): diga
   "clearly male, mid-range, not a boy" / "natural medium pitch, not childish" e use frases normais na prévia.
+- **Outra PESSOA, não outro tom (T-294)**: o Voice Design devolve sempre o mesmo "falante médio" (6 masculinas a
+  0,08–0,65 entre si). Para vozes distintas use a biblioteca: `python tools/voice_library.py --fetch` (prévias grátis,
+  filtro ja-JP/custo 1×/sem moderação/aviso ≥ 365 d) → `python tools/voice_compare.py --library male` e a matriz
+  `--matrix [--v2]` (referência FIXA `tools/voice_timbre_ref.json`: mesma pessoa ≈ 0,07, pessoas diferentes ≈ 1,0) →
+  `--add VOZ=ID` (vira `cfg["candidates"]`, modelo eleven_v4) → `tools/voice_personas_t294.py` (texto/ritmo por
+  personagem) → `gen_voices.py --candidate` (grava em `assets/audio/voices_v2/`; o jogo não muda) → `--export`
+  (`candidates.json`, botão NOVA da `voice_test.tscn`, classe `VoiceCandidates`). **Armadilhas**: a medida em 3 falas
+  curtas gritadas é dominada pela entrega (mesma pessoa 0,1–0,7): decida pelo falante (prévia longa) e pelo ouvido;
+  "middle-aged" contém "aged" (filtro de idade por palavra pega errado); `aud` não grava WAV S16 (use `wave` no
+  voice_post); o `--write-movie` precisa da pasta já criada; não copie nome/descrição da biblioteca para docs.
 
 ## T-272 etapa 5: rodas girando (sonda e armadilhas)
 

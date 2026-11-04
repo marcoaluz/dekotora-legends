@@ -167,3 +167,57 @@ aparecem pelo nome; o toque curto toca a provocação padrão, que ainda não te
 Responda, para cada uma: **aprovar** (gerar as outras 21 falas dela), **ajustar** (diga o que mudar: mais grave, mais
 lenta, menos infantil...; refazer a voz custa ~107 créditos) ou **descartar** (sai do jogo). Observação: o vilão e a
 tímida falam devagar/hesitando, então algumas falas passam de 2,5 s (o jogo espera a fala acabar).
+
+## Ouvir as vozes de OUTRA PESSOA para cada personagem (T-294)
+
+**O que você disse:** as masculinas pareciam a mesma pessoa, só mais animada ou mais brava.
+**O que a medida mostrou:** você tinha razão. Medi o "timbre" (a cor da voz) de cada uma. Entre as 6 masculinas que
+existem, os 15 pares ficaram abaixo do limite de pessoas diferentes; o líder e o novato deram 0,08, o mesmo número
+que dá quando comparo uma pessoa com ela mesma. O Voice Design (as vozes inventadas por texto) sempre puxa para o
+mesmo timbre. Entre as femininas, a durona (`anego_f30`), a educada (`reigi_f32`) e a serena (`cool_f30`) também
+eram quase a mesma mulher.
+
+**O que mudou:** cada personagem ganhou uma CANDIDATA, que é a voz de outra pessoa de verdade, japonesa, tirada da
+biblioteca de vozes do ElevenLabs (o dono da voz autorizou o uso; não imita ninguém; licença em
+`docs/AUDIO_FONTES.md`). Também mudei o JEITO DE FALAR de cada uma (gírias, sotaque, ritmo). Nada no jogo mudou:
+a corrida e a garagem continuam com as vozes de hoje até você aprovar.
+
+### Como ouvir antiga × nova lado a lado
+
+1. Abra o Godot, no painel **FileSystem** abra `res://scenes/tools/voice_test.tscn` e aperte **F6**.
+2. No alto, escolha a voz na lista (ex.: `oyaji_m60`). Aparece em rosa "Candidata T-294 (outra pessoa): ...".
+3. Nas falas **01**, **17** e **30** há um botão **NOVA** à esquerda. **NOVA** = a pessoa nova. O botão comprido da
+   fala = a voz de hoje (quando ela existe). As três falas são as mesmas em todos os personagens: "sai da frente",
+   "vou na frente" e "valeu", então dá para comparar uma pessoa com a outra dizendo a mesma coisa.
+4. Sem o Godot: os arquivos estão em `game/assets/audio/voices_v2/<voz>/<voz>_01.ogg` (e `_17`, `_30`); dá dois
+   cliques no Windows.
+
+| Personagem | Pessoa nova (jeito de falar) | O que ela diz nas 3 falas | Voz de hoje para comparar |
+| --- | --- | --- | --- |
+| `yankii_m35` | grave e rouco, uns 30 anos; yankii de Kanto que arrasta as vogais | どけっつってんだろ、ゴラァ！ · わりぃなぁ、お先ぃ！ · へっ、ありがとよぉ。助かったぜ。 | 01, 17, 30 |
+| `oyaji_m60` | homem de verdade com uns 60 anos, calmo e firme; fala de velho ("washi", "-wai") | どかんか、若造！ · すまんのう、先に行かせてもらうぞ。 · ありがとよ。助かったわい。 | 01, 17, 30 |
+| `reigi_m30` | voz limpa e bem articulada, de locutor; keigo frio | 退いていただけますか。 · 失礼、お先に。 · ありがとうございます、助かりました。 | não tinha voz (rival Lua Cromada) |
+| `aniki_m40` | caminhoneiro de Osaka de uns 40 anos, fala kansai de verdade, voz grossa | どかんかい、ボケェ！ · すまんな、先行かしてもらうで。 · おおきに。ほんま助かったわ。 | 01, 17, 30 |
+| `boss_m50` | vilão: voz forte e pesada, lento e arrogante | どけ、雑魚が。 · ふっ…先に行かせてもらう。 · 礼を言う。助かった。 | 01 |
+| `leader_m35` | voz grave e calma, sem emoção, frases curtas | どけ。 · 先に行く。 · 感謝する。 | 30 |
+| `rookie_m18` | rapaz de 20 e poucos anos, voz clara e jovem; fala de calouro ("-ssu", "senpai") | どけどけーっ！ · すんません先輩、お先っす！ · あざっす！マジ助かったっす！ | 01, 30 |
+| `anego_f30` | atriz versátil, voz mais aberta e expressiva; irmã mais velha que manda | どきなっ！ · 悪いねぇ、お先に失礼するよ。 · ありがとね、助かったよ。 | 01, 17, 30 |
+| `cool_f30` | voz baixa, séria e contida | どいて。 · 先に行くわ。 · ありがとう。助かったわ。 | 30 |
+| `gentle_f18` | voz suave e natural (não infantil), fala com hesitação | あの…どいてください… · す、すみません、お先に…！ · あ、ありがとうございます…！助かりました。 | 30 |
+
+`reigi_f32` (aprovada na T-293) e `fierce_f20` (brava) ficam como estão: medidas contra as novas, já são outras
+mulheres. Para o yankii testei também outra pessoa (mais nova e agitada); ficou parecida com o novato e o aniki nas
+falas gritadas, então deixei a grave e rouca. Se quiser ouvir: `audio_src/voices/_t294_alt/yankii_m35_j1cK/ogg/`.
+
+Algumas amostras passam de 2,5 s (o jeito novo de falar é mais arrastado: yankii 30, aniki 17 e 30, oyaji 17,
+anego 17 e 30, tímida 17 e 30). O jogo espera a fala acabar; se ficar longo demais, dá para pedir mais rápido.
+
+**O que você decide, para cada personagem:**
+
+1. **Trocar**: a pessoa nova fica. Depois eu escrevo as outras 21 falas no jeito novo e gero (cerca de 1.000 a 1.150
+   créditos por personagem com 2 tomadas; os 10 juntos dão uns 10.000 a 11.500 créditos, de ~59.700 livres).
+2. **Manter a de hoje**: a candidata sai, nada muda.
+3. **Outra pessoa**: diga o que mudar (mais velho, mais grave, mais rouco...). Ouvir outra candidata custa ~60
+   créditos (3 amostras, 2 tomadas).
+
+Também diga se gosta dos sotaques (o aniki e o veterano têm voz do Kansai; o aniki fala kansai-ben) e das gírias novas.

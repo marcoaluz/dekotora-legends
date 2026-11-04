@@ -100,3 +100,44 @@ Os 4 mp3 de `docs/som caminhão/` (SFX Jar) são do **BigSoundBank (Joseph Sardi
 4. Análise das gravações: `python -P tools/audio_t260_analyze.py audio_src/engine` → `docs/audio_t260/analise.txt` + PNG.
 
 (`-P` em vez de `-I`: o `-I` esconde o numpy instalado no usuário.)
+
+## Vozes da biblioteca do ElevenLabs (T-294) — CANDIDATAS, ainda não estão no jogo
+
+Origem: **Voice Library** (vozes compartilhadas) do ElevenLabs, consultada pela API (`GET /v1/shared-voices?language=ja`)
+em 2026-11-04 pelo `python tools/voice_library.py --fetch`. São vozes de **pessoas reais que publicaram a própria voz**
+na biblioteca para uso de terceiros (clonagem profissional ou de alta qualidade feita pelo próprio dono). Não é
+imitação de ninguém: a pessoa autorizou o uso e recebe pelo uso. Não copiamos nome nem descrição da biblioteca para o
+jogo ou para os docs (podem ser o nome da pessoa); fica só o `voice_id`, o id do dono e as etiquetas.
+
+Regra de uso que a ferramenta aplica (só baixa e só aceita a voz se tudo for verdade):
+
+- locale **ja-JP** (japonês nativo);
+- **custo 1×** (`rate` 1.0: o mesmo crédito por caractere das nossas vozes; há vozes com 2× e 3×);
+- **sem moderação ao vivo** (`live_moderation_enabled` falso: a moderação pode bloquear as falas agressivas da corrida);
+- **aviso de remoção ≥ 365 dias** (`notice_period`: se o dono tirar a voz da biblioteca, a conta continua podendo usar
+  por esse tempo; os arquivos que já geramos são nossos);
+- descrição sem "imitação/impressão/paródia/sounds like".
+
+Licença: a conta é **Creator (paga)**, o que dá direito de uso comercial do áudio gerado, nos termos dos *Terms of
+Service*, da *Prohibited Use Policy* e do *Voice Library Addendum* do ElevenLabs. Contas grátis não podem usar a
+biblioteca pela API. Cada voz adicionada fica registrada em `game/data/voices/elevenlabs_voices.json` → `candidates`
+(campos `library_voice_id`, `public_owner_id`, `labels`, `license`). Modelo de fala: **Eleven v4** (as vozes da
+biblioteca são verificadas para ele; aceita as mesmas marcações entre colchetes do v3; mesmo custo).
+
+| Personagem | voice_id da biblioteca | Idade | Sotaque | Estilo | Uso | Tipo | Custo | Moderação | Aviso |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `yankii_m35` | `4YdULuX6cCG6iCRjMFZM` | middle_aged | kanto | calm | conversational | high_quality | 1.0× | não | 730 dias |
+| `oyaji_m60` | `C6EwdDpfpjUWhKn1xeaG` | old | kansai | calm | narrative_story | professional | 1.0× | não | 730 dias |
+| `reigi_m30` | `NvSwc1Fm9CxYkup0obxp` | young | standard | crisp | narrative_story | professional | 1.0× | não | 730 dias |
+| `aniki_m40` | `OixLI492Bx532sSKQRim` | middle_aged | kansai | casual | characters_animation | high_quality | 1.0× | não | 730 dias |
+| `boss_m50` | `TlxVR97quVHvTxE8Qkcm` | young | kanto | calm | conversational | professional | 1.0× | não | 730 dias |
+| `leader_m35` | `KJje3wzepLiSIQjVGCB6` | middle_aged | standard | calm | conversational | high_quality | 1.0× | não | 730 dias |
+| `rookie_m18` | `F8ocrZHRdjmRh0HR6mJL` | young | standard | - | advertisement | high_quality | 1.0× | não | 730 dias |
+| `anego_f30` | `ugYcuAusTuWCSOpJD0Xd` | young | kansai | casual | characters_animation | professional | 1.0× | não | 730 dias |
+| `cool_f30` | `ioLsi3BGjCKHDhF2fNod` | middle_aged | standard | calm | narrative_story | high_quality | 1.0× | não | 730 dias |
+| `gentle_f18` | `K4K6BTclwhxowAzvqVs9` | young | standard | soft | narrative_story | professional | 1.0× | não | 730 dias |
+
+Testada e deixada de lado (continua na conta, amostras em `audio_src/voices/_t294_alt/yankii_m35_j1cK/ogg/`):
+`yankii_m35` = `j1cKPdeOzvDo6raIjloZ` (young, standard, entertainment_tv), mesmas condições de licença.
+
+Prévias da biblioteca (grátis, sem crédito) e a lista completa ficam em `audio_src/voices/library/` (fora do Git).
