@@ -228,6 +228,284 @@
         "mockingly": "shouting mockingly"
       },
       "note": "T-278: caminhoneiro de estrada gritando por cima do motor, voz rasgada"
+    },
+    "boss_m50": {
+      "elevenlabs_voice_id": "urKebTrde1bZO9KB7Axf",
+      "name": "Kaido Bakuso boss_m50",
+      "source": "voice_design eleven_ttv_v3",
+      "design_prompt": "A 50-year-old Japanese man, very deep, dark and imposing bass-baritone with a slight gravelly resonance, speaks slowly and deliberately with cold arrogance and quiet menace, a powerful villain who looks down on everyone, dramatic Japanese anime-style delivery. Native Japanese.",
+      "preview_text": "ふん…この峠を、俺より速く走れる者などいない。貴様らのトラックは、ただの鉄くずだ。デコトラの光も、俺の前では色あせて見える。せいぜい後ろで、俺の背中を眺めているがいい。力の差というものを、ゆっくりと教えてやろう。",
+      "picked_preview": 3,
+      "auto_pick": false,
+      "previews": [
+        {
+          "n": 1,
+          "f0_hz": 117.6,
+          "aperiodicity": 0.074,
+          "spread_st": 4.84,
+          "score": 0.286,
+          "language": "ja",
+          "secs": 30.48
+        },
+        {
+          "n": 2,
+          "f0_hz": 95.6,
+          "aperiodicity": 0.083,
+          "spread_st": 5.71,
+          "score": 0.079,
+          "language": "ja",
+          "secs": 30.32
+        },
+        {
+          "n": 3,
+          "f0_hz": 98.0,
+          "aperiodicity": 0.074,
+          "spread_st": 6.21,
+          "score": 0.124,
+          "language": "ja",
+          "secs": 28.56
+        }
+      ],
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.92
+      },
+      "created": "2026-11-04",
+      "note": "T-292: vilão sombrio original (grave, lento, arrogante); prévia 3 escolhida por ser a mais distante do oyaji_m60 no timbre"
+    },
+    "leader_m35": {
+      "elevenlabs_voice_id": "Qz5PtraV15C2G9tWnvb1",
+      "name": "Kaido Bakuso leader_m35",
+      "source": "voice_design eleven_ttv_v3",
+      "design_prompt": "A 35-year-old Japanese man, low calm baritone, cold, flat and monotone, almost emotionless, speaks in short measured sentences with absolute authority, a detached leader who never raises his voice, dramatic Japanese anime-style delivery. Native Japanese.",
+      "preview_text": "俺はこの車団を率いている。感情で走る者は、すぐに道を誤る。必要なのは、冷静な判断だけだ。命令には従え。遅れる者は置いていく。今夜の峠も、予定どおりに抜ける。デコトラの灯りは、仲間の位置を示す印にすぎない。それだけだ。",
+      "picked_preview": 1,
+      "auto_pick": false,
+      "previews": [
+        {
+          "n": 1,
+          "f0_hz": 102.6,
+          "aperiodicity": 0.066,
+          "spread_st": 4.3,
+          "score": 0.152,
+          "language": "ja",
+          "secs": 28.0
+        },
+        {
+          "n": 2,
+          "f0_hz": 95.6,
+          "aperiodicity": 0.082,
+          "spread_st": 4.91,
+          "score": 0.241,
+          "language": "ja",
+          "secs": 28.96
+        },
+        {
+          "n": 3,
+          "f0_hz": 94.5,
+          "aperiodicity": 0.074,
+          "spread_st": 4.89,
+          "score": 0.252,
+          "language": "ja",
+          "secs": 27.84
+        }
+      ],
+      "voice_settings": {
+        "stability": 1.0,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "created": "2026-11-04",
+      "note": "T-292: líder calmo, frio e monótono original; prévia 1 = a de melodia mais plana; stability 1.0 (Robust) para falar sem variar"
+    },
+    "rookie_m18": {
+      "elevenlabs_voice_id": "CWCL2UE4RRcLzeLSH4bX",
+      "name": "Kaido Bakuso rookie_m18",
+      "source": "voice_design eleven_ttv_v3",
+      "design_prompt": "An 18-year-old Japanese young man with a clearly male, mid-range youthful tenor voice (not a child, not a boy, not high-pitched), energetic, loud, passionate and stubborn, raises his voice with fiery determination, an impulsive hot-blooded rookie truck driver who hates to lose, Japanese anime-style delivery. Native Japanese.",
+      "preview_text": "俺はまだ新人だけど、走りには自信があるんだ。先輩たちには、毎晩この峠で負けてばかりさ。でも、何回負けたって、また走るだけだ。今夜こそ一番になってやる！デコトラの電飾を光らせて、全員まとめて抜いてやるぜ！",
+      "picked_preview": 3,
+      "auto_pick": false,
+      "previews": [
+        {
+          "n": 1,
+          "f0_hz": 181.8,
+          "aperiodicity": 0.078,
+          "spread_st": 7.02,
+          "score": -0.018,
+          "language": "ja",
+          "secs": 19.28
+        },
+        {
+          "n": 2,
+          "f0_hz": 172.7,
+          "aperiodicity": 0.075,
+          "spread_st": 5.91,
+          "score": -0.037,
+          "language": "ja",
+          "secs": 18.64
+        },
+        {
+          "n": 3,
+          "f0_hz": 155.8,
+          "aperiodicity": 0.08,
+          "spread_st": 6.04,
+          "score": -0.143,
+          "language": "ja",
+          "secs": 18.32
+        }
+      ],
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "created": "2026-11-04",
+      "note": "T-292: novato enérgico e teimoso original; 2o Voice Design (o 1o saiu agudo demais, 270-350 Hz, voz de menino; prévias em audio_src/voices/design/rookie_m18/_r1)"
+    },
+    "cool_f30": {
+      "elevenlabs_voice_id": "rNbEvXudm7h9I1ToV0ZJ",
+      "name": "Kaido Bakuso cool_f30",
+      "source": "voice_design eleven_ttv_v3",
+      "design_prompt": "A 30-year-old Japanese woman, calm, serene and cool mid-low voice, serious and composed, quiet cold elegance, speaks slowly and evenly with little emotion, Japanese anime-style delivery. Natural speaking voice, not breathy, not seductive. Native Japanese.",
+      "preview_text": "私はこの国道を、毎晩ひとりで走っているわ。焦る必要はないの。道はいつも、静かに答えを教えてくれる。デコトラの灯りは、私にとって大切な誇り。勝負となれば、手加減はしない。ついてこられるなら、どうぞ。最後まで、静かに見ていてあげる。",
+      "picked_preview": 1,
+      "auto_pick": false,
+      "previews": [
+        {
+          "n": 1,
+          "f0_hz": 184.6,
+          "aperiodicity": 0.032,
+          "spread_st": 3.04,
+          "score": 0.116,
+          "language": "ja",
+          "secs": 29.44
+        },
+        {
+          "n": 2,
+          "f0_hz": 165.5,
+          "aperiodicity": 0.039,
+          "spread_st": 3.47,
+          "score": 0.188,
+          "language": "ja",
+          "secs": 32.24
+        },
+        {
+          "n": 3,
+          "f0_hz": 166.7,
+          "aperiodicity": 0.031,
+          "spread_st": 4.67,
+          "score": 0.217,
+          "language": "ja",
+          "secs": 32.4
+        }
+      ],
+      "voice_settings": {
+        "stability": 1.0,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "created": "2026-11-04",
+      "note": "T-292: mulher calma, serena e fria original; prévia 1 = a mais plana e a mais distante da reigi_f32; stability 1.0"
+    },
+    "fierce_f20": {
+      "elevenlabs_voice_id": "wIzOZr9ySa8oQv3zG55E",
+      "name": "Kaido Bakuso fierce_f20",
+      "source": "voice_design eleven_ttv_v3",
+      "design_prompt": "A 20-year-old Japanese young woman, strong clear expressive voice, fiery, quick-tempered and decisive, shouts with energy when angry, bold and determined, Japanese anime-style delivery. Native Japanese.",
+      "preview_text": "ちょっと、あたしをなめないでよね！この峠は、あたしが一番速いんだから！デコトラの電飾だって、誰にも負けないわ。邪魔する人は、まとめて抜いてあげる。文句があるなら、かかってきなさいよ！あたしは逃げも隠れもしないから！",
+      "picked_preview": 3,
+      "auto_pick": false,
+      "previews": [
+        {
+          "n": 1,
+          "f0_hz": 285.7,
+          "aperiodicity": 0.069,
+          "spread_st": 4.14,
+          "score": 0.071,
+          "language": "ja",
+          "secs": 21.28
+        },
+        {
+          "n": 2,
+          "f0_hz": 279.1,
+          "aperiodicity": 0.073,
+          "spread_st": 4.27,
+          "score": 0.044,
+          "language": "ja",
+          "secs": 20.24
+        },
+        {
+          "n": 3,
+          "f0_hz": 315.8,
+          "aperiodicity": 0.067,
+          "spread_st": 5.35,
+          "score": 0.135,
+          "language": "ja",
+          "secs": 20.96
+        }
+      ],
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "created": "2026-11-04",
+      "note": "T-292: jovem forte, brava e decidida original; prévia 3 = a mais expressiva, distante da anego_f30"
+    },
+    "gentle_f18": {
+      "elevenlabs_voice_id": "3PBnaJkKKR5JpYFs8khy",
+      "name": "Kaido Bakuso gentle_f18",
+      "source": "voice_design eleven_ttv_v3",
+      "design_prompt": "An 18-year-old Japanese young woman, soft, gentle and delicate voice at a natural medium pitch (not childish, not squeaky, not high-pitched), shy and timid, speaks quietly and politely with a little hesitation, kind and calm, Japanese anime-style delivery. Native Japanese.",
+      "preview_text": "あの…はじめまして。私は、まだトラックに乗って一年なんです。夜の国道で見たデコトラの灯りが、とてもきれいで…それで、この道を走ることにしました。少し怖いですけど、自分のペースでがんばります。今夜は、どうぞよろしくお願いします。",
+      "picked_preview": 2,
+      "auto_pick": false,
+      "previews": [
+        {
+          "n": 1,
+          "f0_hz": 428.6,
+          "aperiodicity": 0.037,
+          "spread_st": 2.81,
+          "score": 0.539,
+          "language": "ja",
+          "secs": 26.24
+        },
+        {
+          "n": 2,
+          "f0_hz": 307.7,
+          "aperiodicity": 0.032,
+          "spread_st": 2.74,
+          "score": 0.208,
+          "language": "ja",
+          "secs": 26.96
+        },
+        {
+          "n": 3,
+          "f0_hz": 369.2,
+          "aperiodicity": 0.027,
+          "spread_st": 2.42,
+          "score": 0.39,
+          "language": "ja",
+          "secs": 29.12
+        }
+      ],
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "created": "2026-11-04",
+      "note": "T-292: jovem tímida e gentil original; 2o Voice Design (o 1o saiu infantil, 420-450 Hz; prévias em audio_src/voices/design/gentle_f18/_r1); speed 0.95"
     }
   },
   "_tag_map_about": "tag_map por voz: troca a marcação do v3 só no texto enviado ao ElevenLabs (as palavras não mudam). text_overrides: texto inteiro de uma fala.",
@@ -246,5 +524,6 @@
     "yankii_m35_22": 3,
     "yankii_m35_16": 2
   },
-  "_take_picks_about": "take_picks: tomada escolhida à mão (número _tN em audio_src/voices); vale no --repost. Escolhidas pela transcrição do ElevenLabs (Scribe) quando a tomada de melhor duração saía com outra palavra (ex.: yankii_m35_09 t1 coreano, t3 'くたばれ'; *_15 'じょうとう' ouvido como 'しょうとう')."
+  "_take_picks_about": "take_picks: tomada escolhida à mão (número _tN em audio_src/voices); vale no --repost. Escolhidas pela transcrição do ElevenLabs (Scribe) quando a tomada de melhor duração saía com outra palavra (ex.: yankii_m35_09 t1 coreano, t3 'くたばれ'; *_15 'じょうとう' ouvido como 'しょうとう').",
+  "_t292_about": "T-292: 6 vozes originais de tom dramático, descritas só por tom/arquétipo (sem imitar pessoa real, dublador ou personagem; nenhum nome de obra nos prompts). Tom de cada fala no texto do CSV (VOICE_TAGS em gen_voice_docs_t276.gd); prévias comparadas com tools/voice_compare.py."
 }

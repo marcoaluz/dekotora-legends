@@ -2390,6 +2390,10 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Neon de chão**: os 4 modelos (contínuo, tracejado, duas linhas, trilho de LED cromado) viram peças da loja e ACRESCENTAM; NÃO substituem a peça de hoje (`underglow_neon_dx` fica).
 - **Vozes**: o Marco não disse que ouviu a reigi_f32 e a aniki_m40; as 42 falas restantes (gasto de créditos) só depois de aprovação explícita das vozes.
 
+## 2026-11-04 · Vozes aprovadas pelo Marco (T-293)
+- `reigi_f32` (calma, educada) e `aniki_m40` (caminhoneiro gritando) APROVADAS depois de ouvir as amostras: gerar as 42 falas restantes (21 de cada), 2 tomadas, ~2.000–2.600 créditos.
+- As 6 vozes novas por estilo (T-292) devem soar DIFERENTES das já existentes e próximas do tom pedido (confirmado pelo Marco).
+
 ## 2026-11-04 · T-291 · Neon de chão entre as rodas: 4 peças NOVAS da loja (aprovação do Marco; a peça de hoje fica)
 
 - **Peças** (lugar LATERAL > Neon de chão, o mesmo da `underglow_neon_dx`, que continua igual e à venda; como é o mesmo
@@ -2427,3 +2431,37 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   tabela atual, junto com saias/para-lamas/degraus/escadas/escapamentos/para-choque traseiro em 8 caminhões, cor/padrão/
   dano no caminhão, loja e servidor), `docs/REPORT_ENCAIXE.md` (seção do neon de chão), sonda
   `tools_dev/probe_underglow_t291.gd`, prints `bash tools/capture_t291.sh` → `docs/capturas_t291/`.
+
+## 2026-11-04 · T-292: 6 vozes novas de tom dramático (só amostras)
+- **Pedido do Marco**: vozes com o ESTILO/tonalidade de anime de ação que ele citou, mas **originais**: nada de imitar
+  voz de dublador, pessoa real ou personagem; **nenhum nome** de personagem, ator ou obra nos prompts do ElevenLabs,
+  nos ids, nos nomes em pt-BR nem nos docs do jogo. Todas descritas só por tom e arquétipo, todas em japonês.
+- **As 6 vozes (leva 3)**, id neutro + nome na garagem (`voice.name.<id>` no i18n; as antigas continuam com o nome do
+  arquétipo) + perfil de 24 falas de um dos 5 arquétipos (mesmos ids de fala, texto próprio em `VoiceDef.overrides`):
+  - `boss_m50` "Sombrio, 50 anos": vilão grave, imponente, lento, arrogante (perfil educado, mas fala SEM keigo:
+    ore/kisama, -n); prévia 3 (98 Hz) porque a de melhor nota (2) tinha o timbre colado no oyaji_m60; speed 0.92.
+  - `leader_m35` "Líder frio, 35 anos": calmo, frio, monótono, frases curtas (perfil veterano); prévia 1, a mais
+    plana (103 Hz, 4,3 semitons); stability 1.0 (Robust).
+  - `rookie_m18` "Novato teimoso, 18 anos": jovem, enérgico, gritado, determinado (perfil yankii, menos vulgar);
+    **2º Voice Design**: o 1º saiu agudo demais (270–350 Hz, voz de menino; prompt pedia "tenor", prévia só de gritos);
+    o 2º pede "clearly male, mid-range, not a boy" com prévia de frases normais + exclamações → prévia 3, 156 Hz.
+  - `cool_f30` "Serena e fria, 30 anos": calma, séria, fria (perfil veterano); prévia 1 (185 Hz, a mais plana e a
+    mais distante da reigi_f32; a 2 era quase igual a ela); stability 1.0.
+  - `fierce_f20` "Brava e decidida, 20 anos": forte, expressiva, brava (perfil durona); prévia 3 (316 Hz, a mais
+    expressiva; a 2 era colada na anego_f30).
+  - `gentle_f18` "Tímida e gentil, 18 anos": suave, tímida, voz baixa, keigo simples com hesitação (perfil educado);
+    **2º Voice Design**: o 1º saiu infantil (420–450 Hz) → prompt "natural medium pitch, not childish/squeaky" →
+    prévia 2, 308 Hz; speed 0.95.
+- **Escolha da prévia**: o Voice Design agora tem 2 passos (`--design VOZ --previews-only` gera e analisa;
+  `--adopt VOZ --pick N` cria a voz sem novo gasto); a nota soma altura (F0 alvo por voz), aspereza e, nas vozes
+  frias/enérgicas, a melodia (IQR do F0 em semitons, `SPREAD_PREF`). `tools/voice_compare.py` compara timbre (MFCC),
+  altura e melodia com as vozes que já existem (sem créditos): as escolhidas ficaram longe das antigas.
+- **Tom de cada fala** (marcação do v3) por voz em `VOICE_TAGS` (`tools_dev/gen_voice_docs_t276.gd`), já no texto do
+  CSV (ex.: tímida `[timidly]`, líder `[coldly]`/`[calmly]`, vilão `[arrogantly]`/`[menacingly]`).
+- **Rede**: protocolo **30** — o sorteio da voz dos bots pela semente (servidor e cliente) passa a ter 17 vozes; as
+  6 novas entram no sorteio dos bots e na lista da garagem. APK novo só quando o Marco pedir.
+- **Amostras** (3 por voz, 2 tomadas, escolhidas pela duração; transcrição Scribe igual ao texto nas 18): boss 01/16/19,
+  leader 02/19/30, rookie 01/14/30, cool 02/19/30, fierce 01/26/29, gentle 10/27/30. As falas lentas/hesitantes passam
+  de 2,5 s (vilão 19 e 16 ~3,5 s; tímida 27 3,6 s e 30 3,4 s): o diretor usa a duração real, sem sobrepor.
+- **Precisa do Marco**: ouvir as 18 amostras e aprovar cada voz (ou pedir ajuste); só com a aprovação gerar as outras
+  21 falas de cada (126 falas; nesta tarefa cada tomada custou ~10 créditos, então ~2.500–3.500 créditos com 2 tomadas e as regeradas).

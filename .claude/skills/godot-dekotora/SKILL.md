@@ -1002,6 +1002,16 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `gen_voice_data_t276.py`); o teste `voices_t280` falha se faltar. 72 dos 78 arquivos eram mais longos que o alvo.
 - **Armadilha**: `VoiceRules.current()` devolve o .tres em cache (o mesmo objeto para todos): em teste, `d.rules = d.rules.duplicate()`
   antes de mudar recargas, senão vaza para os testes seguintes.
+- **Voz nova com jeito próprio (T-292)**: escolha um dos 5 perfis (as 24 falas) e dê o texto da voz em `VOICE_TEXT`
+  (`gen_voice_data_t276.py`, "ja|romaji|pt|dur" por fala, mesmos ids), a marcação do v3 por tom em `VOICE_TAGS` e a
+  nota de direção em `VOICE_NOTE` (`tools_dev/gen_voice_docs_t276.gd`), o nome da garagem em `voice.name.<id>` (i18n;
+  sem a chave fica o nome do arquétipo), prévia/alvo de F0/`SPREAD_PREF`/`DESIGN_SETTINGS` em `tools/gen_voices.py`.
+  Voz nova muda o sorteio dos bots (`VoiceBank.bot_voice` pela semente, servidor e cliente): **sobe o protocolo**.
+- Voice Design em 2 passos: `--design VOZ --previews-only` (gera e mede as 3 prévias; ~107 créditos) → ouvir/comparar
+  com `python tools/voice_compare.py --new VOZ` (timbre MFCC, F0, melodia contra as vozes que existem) → `--adopt VOZ
+  --pick N` (cria sem novo gasto). **Armadilhas**: a prévia precisa de ≥ 100 caracteres (HTTP 422); prévia só de
+  exclamações + "tenor" deu voz de menino (270–350 Hz) e "soft, delicate girl" deu voz infantil (420–450 Hz): diga
+  "clearly male, mid-range, not a boy" / "natural medium pitch, not childish" e use frases normais na prévia.
 
 ## T-272 etapa 5: rodas girando (sonda e armadilhas)
 

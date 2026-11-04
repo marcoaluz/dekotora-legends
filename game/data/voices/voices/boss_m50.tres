@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "boss_m50"
+gender = "m"
+age = 50
+age_band = "old"
+archetype = "educado"
+wave = 3
+lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
+default_taunt = "29"
+chatty = 0.8
+timbre_pt = "Homem de 50 anos. Vilão SOMBRIO: baixo-barítono muito grave e imponente, fala LENTA e pausada, arrogante, ameaça sem gritar; olha todo mundo de cima (T-292)."
+design_prompt = "A 50-year-old Japanese man, very deep, dark and imposing bass-baritone with a slight gravelly resonance, speaks slowly and deliberately with cold arrogance and quiet menace, a powerful villain who looks down on everyone, dramatic Japanese anime-style delivery. Native Japanese."
+overrides = {
+"01": "どけ、雑魚が。|Doke, zako ga.|Sai, verme.|1.2",
+"03": "死にたいのか、貴様。|Shinitai no ka, kisama.|Quer morrer, é?|1.6",
+"04": "通らせてもらうぞ。|Tōrasete morau zo.|Vou passar.|1.4",
+"05": "前を空けろ。二度は言わん。|Mae o akero. Nido wa iwan.|Abra a frente. Não vou repetir.|2.2",
+"09": "消え失せろ。|Kieusero.|Desapareça.|1.0",
+"10": "失せろ。|Usero.|Some daqui.|0.8",
+"11": "邪魔をするなら、潰すまでだ。|Jama o suru nara, tsubusu made da.|Se atrapalhar, eu esmago.|2.0",
+"12": "遅い…遅すぎる。|Osoi… ososugiru.|Lento... lento demais.|1.6",
+"14": "俺にぶつけたな…後悔させてやる。|Ore ni butsuketa na… kōkai sasete yaru.|Bateu em mim... vai se arrepender.|2.3",
+"15": "いいだろう、かかってこい。|Ii darō, kakatte koi.|Muito bem, venha.|1.6",
+"16": "ふははは、無様だな。|Fuhahaha, buzama da na.|Hahaha, patético.|1.8",
+"17": "先に行かせてもらう。|Saki ni ikasete morau.|Vou na frente.|1.4",
+"18": "遅すぎて、話にもならんな。|Ososugite, hanashi ni mo naran na.|Tão lento que nem dá conversa.|2.0",
+"19": "この道は俺のものだ。邪魔をするな。|Kono michi wa ore no mono da. Jama o suru na.|Esta estrada é minha. Não atrapalhe.|2.5",
+"20": "さあ、始めようか。|Saa, hajimeyō ka.|Vamos começar.|1.3",
+"21": "もう終わりか？つまらん。|Mō owari ka? Tsumaran.|Já acabou? Que tédio.|1.8",
+"23": "ちっ…しくじったか。|Chi'… shikujitta ka.|Tsc... errei.|1.6",
+"24": "覚えておけ。|Oboete oke.|Guarde bem isso.|1.0",
+"25": "くっ…やるではないか。|Ku'… yaru dewa nai ka.|Hm... nada mal.|1.6",
+"26": "見事だ…今回は負けを認めてやろう。|Migoto da… konkai wa make o mitomete yarō.|Admirável... dessa vez admito a derrota.|2.5",
+"27": "道を空けろ。急いでいる。|Michi o akero. Isoide iru.|Abra caminho. Tenho pressa.|1.8",
+"28": "道を空けろ。デコトラの真の力を見せてやる。|Michi o akero. Dekotora no shin no chikara o misete yaru.|Abra caminho. Vou mostrar o verdadeiro poder do Dekotora.|2.5",
+"29": "怖いか？|Kowai ka?|Tá com medo?|0.9",
+"30": "礼を言う。助かった。|Rei o iu. Tasukatta.|Agradeço. Ajudou.|1.5"
+}
+audio_durations = {
+"01": 2.065,
+"16": 3.525,
+"19": 3.545
+}

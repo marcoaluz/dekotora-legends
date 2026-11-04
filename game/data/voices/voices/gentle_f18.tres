@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "gentle_f18"
+gender = "f"
+age = 18
+age_band = "young"
+archetype = "educado"
+wave = 3
+lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
+default_taunt = "15"
+chatty = 0.8
+timbre_pt = "Mulher de 18 anos. TÍMIDA e gentil: voz suave, baixa e delicada, fala educada (keigo simples) com um pouco de hesitação, doce; nunca grita de verdade (T-292)."
+design_prompt = "An 18-year-old Japanese young woman, soft, gentle and delicate voice at a natural medium pitch (not childish, not squeaky, not high-pitched), shy and timid, speaks quietly and politely with a little hesitation, kind and calm, Japanese anime-style delivery. Native Japanese."
+overrides = {
+"01": "あの…どいてください…|Ano… doite kudasai…|Hã... pode sair da frente...?|1.6",
+"03": "あ、危ないです…！|A, abunai desu…!|C-cuidado, é perigoso...!|1.2",
+"04": "す、すみません、通ります…|Su, sumimasen, tōrimasu…|D-desculpe, vou passar...|1.7",
+"05": "あの、前を空けてもらえますか…？|Ano, mae o akete moraemasu ka…?|Hã, pode abrir a frente...?|2.0",
+"09": "も、もう…ひどいです！|Mo, mō… hidoi desu!|P-poxa... que maldade!|1.4",
+"10": "こ、来ないでください！|Ko, konaide kudasai!|N-não chega perto!|1.3",
+"11": "じゃ、邪魔しないでください…本気、出しますから。|Ja, jama shinaide kudasai… honki, dashimasu kara.|N-não atrapalhe... vou falar sério.|2.5",
+"12": "ちょっと…遅い、です。|Chotto… osoi, desu.|Um pouco... lento.|1.4",
+"14": "ぶつかりましたよね…？お、お返しします！|Butsukarimashita yo ne…? O, okaeshi shimasu!|Bateu em mim, né...? V-vou devolver!|2.4",
+"15": "が、頑張ります…！|Ga, ganbarimasu…!|V-vou dar o meu melhor...!|1.2",
+"16": "ふふ…ごめんなさい。|Fufu… gomen nasai.|Hehe... desculpa.|1.4",
+"17": "す、すみません、お先に…！|Su, sumimasen, osaki ni…!|D-desculpe, vou na frente...!|1.6",
+"18": "あの…ちょっと遅すぎます…|Ano… chotto ososugimasu…|Hã... lento demais...|1.8",
+"19": "こ、この道は…譲れません！|Ko, kono michi wa… yuzuremasen!|E-esta estrada... eu não cedo!|1.8",
+"20": "よ、よろしくお願いします！|Yo, yoroshiku onegai shimasu!|V-vamos lá, conto com você!|1.6",
+"21": "あの…もう、終わりですか？|Ano… mō, owari desu ka?|Hã... já acabou?|1.6",
+"23": "ど、どうしよう…やっちゃいました…|Do, dō shiyō… yacchaimashita…|E-e agora... errei...|2.0",
+"24": "つ、次は負けませんから…！|Tsu, tsugi wa makemasen kara…!|N-na próxima eu não perco...!|1.6",
+"25": "あっ…抜かれちゃいました…|A'… nukarechaimashita…|Ah... me passaram...|1.6",
+"26": "すごいです…今回は、私の負けです。|Sugoi desu… konkai wa, watashi no make desu.|Incrível... dessa vez eu perdi.|2.3",
+"27": "あの、通していただけますか…？急いでいて…|Ano, tōshite itadakemasu ka…? Isoide ite…|Hã, poderia me deixar passar...? Estou com pressa...|2.5",
+"28": "道を空けてください…！デコトラの魂、見せます！|Michi o akete kudasai…! Dekotora no tamashii, misemasu!|Abram caminho...! Vou mostrar a alma do Dekotora!|2.5",
+"29": "こ、怖いんですか…？|Ko, kowai n desu ka…?|E-está com medo...?|1.2",
+"30": "あ、ありがとうございます…！助かりました。|A, arigatō gozaimasu…! Tasukarimashita.|O-obrigada...! Ajudou.|2.2"
+}
+audio_durations = {
+"10": 1.765,
+"27": 3.605,
+"30": 3.395
+}

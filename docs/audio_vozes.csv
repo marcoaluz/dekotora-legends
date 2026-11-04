@@ -263,3 +263,147 @@ id_fala,voz,genero,idade,arquetipo,onda,texto_elevenlabs,japones,romaji,legenda_
 27,yankii_m20,m,20,yankii,2,"[politely] ちょっと通してくれ、急いでるんだ。","ちょっと通してくれ、急いでるんだ。","Chotto tōshite kure, isoide'run da.","Deixa passar, tô com pressa.",E,2.2,yankii_m20/yankii_m20_27.ogg
 28,yankii_m20,m,20,yankii,2,"[excited] 道を空けろ、デコトラ魂を見せてやる！","道を空けろ、デコトラ魂を見せてやる！","Michi o akero, dekotora damashii o misete yaru!","Abre caminho, vou mostrar a alma do Dekotora!",G/C,2.5,yankii_m20/yankii_m20_28.ogg
 30,yankii_m20,m,20,yankii,2,"[confident] ありがとよ、助かったぜ。","ありがとよ、助かったぜ。","Arigatō yo, tasukatta ze.","Valeu, ajudou.",C,1.7,yankii_m20/yankii_m20_30.ogg
+01,boss_m50,m,50,educado,3,"[coldly] どけ、雑魚が。","どけ、雑魚が。","Doke, zako ga.","Sai, verme.",G,1.2,boss_m50/boss_m50_01.ogg
+03,boss_m50,m,50,educado,3,"[menacingly] 死にたいのか、貴様。","死にたいのか、貴様。","Shinitai no ka, kisama.","Quer morrer, é?",G/F,1.6,boss_m50/boss_m50_03.ogg
+04,boss_m50,m,50,educado,3,"[arrogantly] 通らせてもらうぞ。","通らせてもらうぞ。","Tōrasete morau zo.","Vou passar.",E,1.4,boss_m50/boss_m50_04.ogg
+05,boss_m50,m,50,educado,3,"[arrogantly] 前を空けろ。二度は言わん。","前を空けろ。二度は言わん。","Mae o akero. Nido wa iwan.","Abra a frente. Não vou repetir.",E,2.2,boss_m50/boss_m50_05.ogg
+09,boss_m50,m,50,educado,3,"[coldly] 消え失せろ。","消え失せろ。","Kieusero.","Desapareça.",G,1.0,boss_m50/boss_m50_09.ogg
+10,boss_m50,m,50,educado,3,"[menacingly] 失せろ。","失せろ。","Usero.","Some daqui.",G/F,0.8,boss_m50/boss_m50_10.ogg
+11,boss_m50,m,50,educado,3,"[menacingly] 邪魔をするなら、潰すまでだ。","邪魔をするなら、潰すまでだ。","Jama o suru nara, tsubusu made da.","Se atrapalhar, eu esmago.",F,2.0,boss_m50/boss_m50_11.ogg
+12,boss_m50,m,50,educado,3,"[arrogantly] 遅い…遅すぎる。","遅い…遅すぎる。","Osoi… ososugiru.","Lento... lento demais.",D/G,1.6,boss_m50/boss_m50_12.ogg
+14,boss_m50,m,50,educado,3,"[coldly] 俺にぶつけたな…後悔させてやる。","俺にぶつけたな…後悔させてやる。","Ore ni butsuketa na… kōkai sasete yaru.","Bateu em mim... vai se arrepender.",G,2.3,boss_m50/boss_m50_14.ogg
+15,boss_m50,m,50,educado,3,"[arrogantly] いいだろう、かかってこい。","いいだろう、かかってこい。","Ii darō, kakatte koi.","Muito bem, venha.",C,1.6,boss_m50/boss_m50_15.ogg
+16,boss_m50,m,50,educado,3,"[laughs] [mockingly] ふははは、無様だな。","ふははは、無様だな。","Fuhahaha, buzama da na.","Hahaha, patético.",D,1.8,boss_m50/boss_m50_16.ogg
+17,boss_m50,m,50,educado,3,"[arrogantly] 先に行かせてもらう。","先に行かせてもらう。","Saki ni ikasete morau.","Vou na frente.",C,1.4,boss_m50/boss_m50_17.ogg
+18,boss_m50,m,50,educado,3,"[menacingly] 遅すぎて、話にもならんな。","遅すぎて、話にもならんな。","Ososugite, hanashi ni mo naran na.","Tão lento que nem dá conversa.",F,2.0,boss_m50/boss_m50_18.ogg
+19,boss_m50,m,50,educado,3,"[coldly] この道は俺のものだ。邪魔をするな。","この道は俺のものだ。邪魔をするな。","Kono michi wa ore no mono da. Jama o suru na.","Esta estrada é minha. Não atrapalhe.",G,2.5,boss_m50/boss_m50_19.ogg
+20,boss_m50,m,50,educado,3,"[menacingly] さあ、始めようか。","さあ、始めようか。","Saa, hajimeyō ka.","Vamos começar.",G/C,1.3,boss_m50/boss_m50_20.ogg
+21,boss_m50,m,50,educado,3,"[arrogantly] もう終わりか？つまらん。","もう終わりか？つまらん。","Mō owari ka? Tsumaran.","Já acabou? Que tédio.",D/F,1.8,boss_m50/boss_m50_21.ogg
+23,boss_m50,m,50,educado,3,"[coldly] ちっ…しくじったか。","ちっ…しくじったか。","Chi'… shikujitta ka.","Tsc... errei.",R,1.6,boss_m50/boss_m50_23.ogg
+24,boss_m50,m,50,educado,3,"[coldly] 覚えておけ。","覚えておけ。","Oboete oke.","Guarde bem isso.",G,1.0,boss_m50/boss_m50_24.ogg
+25,boss_m50,m,50,educado,3,"[coldly] くっ…やるではないか。","くっ…やるではないか。","Ku'… yaru dewa nai ka.","Hm... nada mal.",R/G,1.6,boss_m50/boss_m50_25.ogg
+26,boss_m50,m,50,educado,3,"[coldly] 見事だ…今回は負けを認めてやろう。","見事だ…今回は負けを認めてやろう。","Migoto da… konkai wa make o mitomete yarō.","Admirável... dessa vez admito a derrota.",R,2.5,boss_m50/boss_m50_26.ogg
+27,boss_m50,m,50,educado,3,"[arrogantly] 道を空けろ。急いでいる。","道を空けろ。急いでいる。","Michi o akero. Isoide iru.","Abra caminho. Tenho pressa.",E,1.8,boss_m50/boss_m50_27.ogg
+28,boss_m50,m,50,educado,3,"[menacingly] 道を空けろ。デコトラの真の力を見せてやる。","道を空けろ。デコトラの真の力を見せてやる。","Michi o akero. Dekotora no shin no chikara o misete yaru.","Abra caminho. Vou mostrar o verdadeiro poder do Dekotora.",G/C,2.5,boss_m50/boss_m50_28.ogg
+29,boss_m50,m,50,educado,3,"[mockingly] 怖いか？","怖いか？","Kowai ka?","Tá com medo?",D,0.9,boss_m50/boss_m50_29.ogg
+30,boss_m50,m,50,educado,3,"[arrogantly] 礼を言う。助かった。","礼を言う。助かった。","Rei o iu. Tasukatta.","Agradeço. Ajudou.",C,1.5,boss_m50/boss_m50_30.ogg
+01,cool_f30,f,30,veterano,3,"[coldly] どいて。","どいて。","Doite.","Sai.",G,0.7,cool_f30/cool_f30_01.ogg
+02,cool_f30,f,30,veterano,3,"[coldly] 邪魔よ。どいて。","邪魔よ。どいて。","Jama yo. Doite.","Atrapalha. Sai.",G,1.3,cool_f30/cool_f30_02.ogg
+04,cool_f30,f,30,veterano,3,"[calmly] 通るわ。","通るわ。","Tōru wa.","Vou passar.",E,0.9,cool_f30/cool_f30_04.ogg
+05,cool_f30,f,30,veterano,3,"[calmly] 前を空けて。","前を空けて。","Mae o akete.","Abra a frente.",E,1.0,cool_f30/cool_f30_05.ogg
+06,cool_f30,f,30,veterano,3,"[coldly] 邪魔ね。","邪魔ね。","Jama ne.","Você atrapalha.",G,0.8,cool_f30/cool_f30_06.ogg
+07,cool_f30,f,30,veterano,3,"[coldly] ふざけないで。","ふざけないで。","Fuzakenaide.","Não brinque comigo.",G,1.0,cool_f30/cool_f30_07.ogg
+10,cool_f30,f,30,veterano,3,"[coldly] 消えて。","消えて。","Kiete.","Suma.",G/F,0.7,cool_f30/cool_f30_10.ogg
+11,cool_f30,f,30,veterano,3,"[coldly] 邪魔をするなら、容赦しないわ。","邪魔をするなら、容赦しないわ。","Jama o suru nara, yōsha shinai wa.","Se atrapalhar, não terei piedade.",F,2.0,cool_f30/cool_f30_11.ogg
+12,cool_f30,f,30,veterano,3,"[calmly] 遅いわね。","遅いわね。","Osoi wa ne.","Que lento.",D/G,0.9,cool_f30/cool_f30_12.ogg
+14,cool_f30,f,30,veterano,3,"[coldly] ぶつけたわね。…後悔するわよ。","ぶつけたわね。…後悔するわよ。","Butsuketa wa ne. …Kōkai suru wa yo.","Bateu em mim... vai se arrepender.",G,2.2,cool_f30/cool_f30_14.ogg
+15,cool_f30,f,30,veterano,3,"[calmly] いいわ。来なさい。","いいわ。来なさい。","Ii wa. Kinasai.","Tudo bem. Venha.",C,1.3,cool_f30/cool_f30_15.ogg
+17,cool_f30,f,30,veterano,3,"[calmly] 先に行くわ。","先に行くわ。","Saki ni iku wa.","Vou na frente.",C,1.0,cool_f30/cool_f30_17.ogg
+18,cool_f30,f,30,veterano,3,"[coldly] 話にならないわね。","話にならないわね。","Hanashi ni naranai wa ne.","Nem dá conversa.",F,1.4,cool_f30/cool_f30_18.ogg
+19,cool_f30,f,30,veterano,3,"[coldly] ここは私の道。下がりなさい。","ここは私の道。下がりなさい。","Koko wa watashi no michi. Sagarinasai.","Esta estrada é minha. Para trás.",G,2.0,cool_f30/cool_f30_19.ogg
+20,cool_f30,f,30,veterano,3,"[calmly] 始めましょう。","始めましょう。","Hajimemashō.","Vamos começar.",G/C,1.0,cool_f30/cool_f30_20.ogg
+21,cool_f30,f,30,veterano,3,"[coldly] もう終わり？","もう終わり？","Mō owari?","Já acabou?",D/F,0.9,cool_f30/cool_f30_21.ogg
+22,cool_f30,f,30,veterano,3,"[coldly] 待ちなさい。","待ちなさい。","Machinasai.","Espere.",G,0.9,cool_f30/cool_f30_22.ogg
+23,cool_f30,f,30,veterano,3,"[quietly] …しくじったわ。","…しくじったわ。","…Shikujitta wa.","Falhei...",R,1.1,cool_f30/cool_f30_23.ogg
+24,cool_f30,f,30,veterano,3,"[coldly] この借りは返すわ。","この借りは返すわ。","Kono kari wa kaesu wa.","Vou cobrar essa.",G,1.3,cool_f30/cool_f30_24.ogg
+25,cool_f30,f,30,veterano,3,"[quietly] …抜かれたわね。","…抜かれたわね。","…Nukareta wa ne.","Me passou...",R/G,1.1,cool_f30/cool_f30_25.ogg
+26,cool_f30,f,30,veterano,3,"[quietly] 見事ね。今回は私の負けよ。","見事ね。今回は私の負けよ。","Migoto ne. Konkai wa watashi no make yo.","Admirável. Dessa vez, perdi.",R,2.2,cool_f30/cool_f30_26.ogg
+27,cool_f30,f,30,veterano,3,"[calmly] 道を空けて。急いでいるの。","道を空けて。急いでいるの。","Michi o akete. Isoide iru no.","Abra caminho. Estou com pressa.",E,1.8,cool_f30/cool_f30_27.ogg
+28,cool_f30,f,30,veterano,3,"[calmly] 道を空けなさい。デコトラの魂、見せてあげる。","道を空けなさい。デコトラの魂、見せてあげる。","Michi o akenasai. Dekotora no tamashii, misete ageru.","Abra caminho. Vou mostrar a alma do Dekotora.",G/C,2.5,cool_f30/cool_f30_28.ogg
+30,cool_f30,f,30,veterano,3,"[calmly] ありがとう。助かったわ。","ありがとう。助かったわ。","Arigatō. Tasukatta wa.","Obrigada. Ajudou.",C,1.6,cool_f30/cool_f30_30.ogg
+01,fierce_f20,f,20,durona,3,"[shouting] どいてよっ！","どいてよっ！","Doite yo!","Sai da frente!",G,0.8,fierce_f20/fierce_f20_01.ogg
+02,fierce_f20,f,20,durona,3,"[shouting] 邪魔！どいてってば！","邪魔！どいてってば！","Jama! Doite tteba!","Atrapalha! Sai, já falei!",G,1.4,fierce_f20/fierce_f20_02.ogg
+03,fierce_f20,f,20,durona,3,"[angry] ちょっと、死にたいわけ？！","ちょっと、死にたいわけ？！","Chotto, shinitai wake?!","Ei, tá querendo morrer?!",G/F,1.5,fierce_f20/fierce_f20_03.ogg
+04,fierce_f20,f,20,durona,3,"[impatiently] ごめん、通るよ！","ごめん、通るよ！","Gomen, tōru yo!","Foi mal, vou passar!",E,1.0,fierce_f20/fierce_f20_04.ogg
+06,fierce_f20,f,20,durona,3,"[shouting] 邪魔なのよ！","邪魔なのよ！","Jama na no yo!","Você está me atrapalhando!",G,1.2,fierce_f20/fierce_f20_06.ogg
+07,fierce_f20,f,20,durona,3,"[shouting] ふざけないでよ！","ふざけないでよ！","Fuzakenaide yo!","Não brinca comigo!",G,1.1,fierce_f20/fierce_f20_07.ogg
+08,fierce_f20,f,20,durona,3,"[shouting] 危ないじゃない、バカ！","危ないじゃない、バカ！","Abunai ja nai, baka!","Perigoso, seu idiota!",G,1.6,fierce_f20/fierce_f20_08.ogg
+09,fierce_f20,f,20,durona,3,"[shouting] もう、ぶっ飛ばすわよ！","もう、ぶっ飛ばすわよ！","Mō, buttobasu wa yo!","Chega, vou te arrebentar!",G,1.4,fierce_f20/fierce_f20_09.ogg
+10,fierce_f20,f,20,durona,3,"[angry] あっち行って！","あっち行って！","Acchi itte!","Vai pra lá!",G/F,0.8,fierce_f20/fierce_f20_10.ogg
+12,fierce_f20,f,20,durona,3,"[mockingly] 遅いのよ！","遅いのよ！","Osoi no yo!","Você é lento!",D/G,1.0,fierce_f20/fierce_f20_12.ogg
+13,fierce_f20,f,20,durona,3,"[shouting] どこ見て運転してんのよ！","どこ見て運転してんのよ！","Doko mite unten shiten no yo!","Onde cê tá olhando?!",G,1.8,fierce_f20/fierce_f20_13.ogg
+15,fierce_f20,f,20,durona,3,"[confident] 上等よ、かかってきなさい！","上等よ、かかってきなさい！","Jōtō yo, kakatte kinasai!","Beleza, pode vir!",C,1.5,fierce_f20/fierce_f20_15.ogg
+16,fierce_f20,f,20,durona,3,"[laughs] [mockingly] あはは、ざまあみろ！","あはは、ざまあみろ！","Ahaha, zamā miro!","Haha, bem feito!",D,1.8,fierce_f20/fierce_f20_16.ogg
+17,fierce_f20,f,20,durona,3,"[confident] 悪いけど、先に行くから！","悪いけど、先に行くから！","Warui kedo, saki ni iku kara!","Foi mal, vou na frente!",C,1.5,fierce_f20/fierce_f20_17.ogg
+20,fierce_f20,f,20,durona,3,"[excited] 勝負よ！","勝負よ！","Shōbu yo!","Vamos nessa!",G/C,0.9,fierce_f20/fierce_f20_20.ogg
+21,fierce_f20,f,20,durona,3,"[sarcastic] なに、もう終わり？","なに、もう終わり？","Nani, mō owari?","Quê, já acabou?",D/F,1.2,fierce_f20/fierce_f20_21.ogg
+23,fierce_f20,f,20,durona,3,"[sighs] しまった…やっちゃった！","しまった…やっちゃった！","Shimatta… yacchatta!","Droga, me ferrei!",R,1.6,fierce_f20/fierce_f20_23.ogg
+24,fierce_f20,f,20,durona,3,"[shouting] 覚えてなさいよ！","覚えてなさいよ！","Oboetenasai yo!","Vou me lembrar disso!",G,1.0,fierce_f20/fierce_f20_24.ogg
+25,fierce_f20,f,20,durona,3,"[frustrated] くっ、やられた！","くっ、やられた！","Ku', yarareta!","Droga, me pegou!",R/G,1.2,fierce_f20/fierce_f20_25.ogg
+26,fierce_f20,f,20,durona,3,"[sighs] …やるじゃない。今回は認めてあげる。","…やるじゃない。今回は認めてあげる。","…Yaru ja nai. Konkai wa mitomete ageru.","...Nada mal. Dessa vez eu admito.",R,2.3,fierce_f20/fierce_f20_26.ogg
+27,fierce_f20,f,20,durona,3,"[impatiently] ちょっと通して、急いでるの！","ちょっと通して、急いでるの！","Chotto tōshite, isoideru no!","Deixa passar, tô com pressa!",E,1.8,fierce_f20/fierce_f20_27.ogg
+28,fierce_f20,f,20,durona,3,"[excited] 道を空けな、デコトラ魂を見せてあげる！","道を空けな、デコトラ魂を見せてあげる！","Michi o akena, dekotora damashii o misete ageru!","Abre caminho, vou mostrar a alma do Dekotora!",G/C,2.5,fierce_f20/fierce_f20_28.ogg
+29,fierce_f20,f,20,durona,3,"[mockingly] なに、ビビってんの？","なに、ビビってんの？","Nani, bibitten no?","Que foi, tá com medo?",D,1.2,fierce_f20/fierce_f20_29.ogg
+30,fierce_f20,f,20,durona,3,"[confident] ありがと、助かった！","ありがと、助かった！","Arigato, tasukatta!","Valeu, ajudou!",C,1.3,fierce_f20/fierce_f20_30.ogg
+01,gentle_f18,f,18,educado,3,"[timidly] あの…どいてください…","あの…どいてください…","Ano… doite kudasai…","Hã... pode sair da frente...?",G,1.6,gentle_f18/gentle_f18_01.ogg
+03,gentle_f18,f,18,educado,3,"[nervously] あ、危ないです…！","あ、危ないです…！","A, abunai desu…!","C-cuidado, é perigoso...!",G/F,1.2,gentle_f18/gentle_f18_03.ogg
+04,gentle_f18,f,18,educado,3,"[shyly] す、すみません、通ります…","す、すみません、通ります…","Su, sumimasen, tōrimasu…","D-desculpe, vou passar...",E,1.7,gentle_f18/gentle_f18_04.ogg
+05,gentle_f18,f,18,educado,3,"[shyly] あの、前を空けてもらえますか…？","あの、前を空けてもらえますか…？","Ano, mae o akete moraemasu ka…?","Hã, pode abrir a frente...?",E,2.0,gentle_f18/gentle_f18_05.ogg
+09,gentle_f18,f,18,educado,3,"[timidly] も、もう…ひどいです！","も、もう…ひどいです！","Mo, mō… hidoi desu!","P-poxa... que maldade!",G,1.4,gentle_f18/gentle_f18_09.ogg
+10,gentle_f18,f,18,educado,3,"[nervously] こ、来ないでください！","こ、来ないでください！","Ko, konaide kudasai!","N-não chega perto!",G/F,1.3,gentle_f18/gentle_f18_10.ogg
+11,gentle_f18,f,18,educado,3,"[softly] じゃ、邪魔しないでください…本気、出しますから。","じゃ、邪魔しないでください…本気、出しますから。","Ja, jama shinaide kudasai… honki, dashimasu kara.","N-não atrapalhe... vou falar sério.",F,2.5,gentle_f18/gentle_f18_11.ogg
+12,gentle_f18,f,18,educado,3,"[softly] ちょっと…遅い、です。","ちょっと…遅い、です。","Chotto… osoi, desu.","Um pouco... lento.",D/G,1.4,gentle_f18/gentle_f18_12.ogg
+14,gentle_f18,f,18,educado,3,"[timidly] ぶつかりましたよね…？お、お返しします！","ぶつかりましたよね…？お、お返しします！","Butsukarimashita yo ne…? O, okaeshi shimasu!","Bateu em mim, né...? V-vou devolver!",G,2.4,gentle_f18/gentle_f18_14.ogg
+15,gentle_f18,f,18,educado,3,"[shyly] が、頑張ります…！","が、頑張ります…！","Ga, ganbarimasu…!","V-vou dar o meu melhor...!",C,1.2,gentle_f18/gentle_f18_15.ogg
+16,gentle_f18,f,18,educado,3,"[laughs] [softly] ふふ…ごめんなさい。","ふふ…ごめんなさい。","Fufu… gomen nasai.","Hehe... desculpa.",D,1.4,gentle_f18/gentle_f18_16.ogg
+17,gentle_f18,f,18,educado,3,"[shyly] す、すみません、お先に…！","す、すみません、お先に…！","Su, sumimasen, osaki ni…!","D-desculpe, vou na frente...!",C,1.6,gentle_f18/gentle_f18_17.ogg
+18,gentle_f18,f,18,educado,3,"[softly] あの…ちょっと遅すぎます…","あの…ちょっと遅すぎます…","Ano… chotto ososugimasu…","Hã... lento demais...",F,1.8,gentle_f18/gentle_f18_18.ogg
+19,gentle_f18,f,18,educado,3,"[timidly] こ、この道は…譲れません！","こ、この道は…譲れません！","Ko, kono michi wa… yuzuremasen!","E-esta estrada... eu não cedo!",G,1.8,gentle_f18/gentle_f18_19.ogg
+20,gentle_f18,f,18,educado,3,"[nervously] よ、よろしくお願いします！","よ、よろしくお願いします！","Yo, yoroshiku onegai shimasu!","V-vamos lá, conto com você!",G/C,1.6,gentle_f18/gentle_f18_20.ogg
+21,gentle_f18,f,18,educado,3,"[softly] あの…もう、終わりですか？","あの…もう、終わりですか？","Ano… mō, owari desu ka?","Hã... já acabou?",D/F,1.6,gentle_f18/gentle_f18_21.ogg
+23,gentle_f18,f,18,educado,3,"[sadly] ど、どうしよう…やっちゃいました…","ど、どうしよう…やっちゃいました…","Do, dō shiyō… yacchaimashita…","E-e agora... errei...",R,2.0,gentle_f18/gentle_f18_23.ogg
+24,gentle_f18,f,18,educado,3,"[timidly] つ、次は負けませんから…！","つ、次は負けませんから…！","Tsu, tsugi wa makemasen kara…!","N-na próxima eu não perco...!",G,1.6,gentle_f18/gentle_f18_24.ogg
+25,gentle_f18,f,18,educado,3,"[sadly] あっ…抜かれちゃいました…","あっ…抜かれちゃいました…","A'… nukarechaimashita…","Ah... me passaram...",R/G,1.6,gentle_f18/gentle_f18_25.ogg
+26,gentle_f18,f,18,educado,3,"[sadly] すごいです…今回は、私の負けです。","すごいです…今回は、私の負けです。","Sugoi desu… konkai wa, watashi no make desu.","Incrível... dessa vez eu perdi.",R,2.3,gentle_f18/gentle_f18_26.ogg
+27,gentle_f18,f,18,educado,3,"[shyly] あの、通していただけますか…？急いでいて…","あの、通していただけますか…？急いでいて…","Ano, tōshite itadakemasu ka…? Isoide ite…","Hã, poderia me deixar passar...? Estou com pressa...",E,2.5,gentle_f18/gentle_f18_27.ogg
+28,gentle_f18,f,18,educado,3,"[nervously] 道を空けてください…！デコトラの魂、見せます！","道を空けてください…！デコトラの魂、見せます！","Michi o akete kudasai…! Dekotora no tamashii, misemasu!","Abram caminho...! Vou mostrar a alma do Dekotora!",G/C,2.5,gentle_f18/gentle_f18_28.ogg
+29,gentle_f18,f,18,educado,3,"[softly] こ、怖いんですか…？","こ、怖いんですか…？","Ko, kowai n desu ka…?","E-está com medo...?",D,1.2,gentle_f18/gentle_f18_29.ogg
+30,gentle_f18,f,18,educado,3,"[shyly] あ、ありがとうございます…！助かりました。","あ、ありがとうございます…！助かりました。","A, arigatō gozaimasu…! Tasukarimashita.","O-obrigada...! Ajudou.",C,2.2,gentle_f18/gentle_f18_30.ogg
+01,leader_m35,m,35,veterano,3,"[coldly] どけ。","どけ。","Doke.","Sai.",G,0.7,leader_m35/leader_m35_01.ogg
+02,leader_m35,m,35,veterano,3,"[coldly] 邪魔だ。どけ。","邪魔だ。どけ。","Jama da. Doke.","Atrapalha. Sai.",G,1.3,leader_m35/leader_m35_02.ogg
+04,leader_m35,m,35,veterano,3,"[calmly] 通るぞ。","通るぞ。","Tōru zo.","Vou passar.",E,0.9,leader_m35/leader_m35_04.ogg
+05,leader_m35,m,35,veterano,3,"[calmly] 前を空けろ。","前を空けろ。","Mae o akero.","Abra a frente.",E,1.1,leader_m35/leader_m35_05.ogg
+06,leader_m35,m,35,veterano,3,"[coldly] 邪魔だ。","邪魔だ。","Jama da.","Você atrapalha.",G,0.8,leader_m35/leader_m35_06.ogg
+07,leader_m35,m,35,veterano,3,"[coldly] ふざけるな。","ふざけるな。","Fuzakeru na.","Não brinque comigo.",G,1.0,leader_m35/leader_m35_07.ogg
+10,leader_m35,m,35,veterano,3,"[coldly] 消えろ。","消えろ。","Kiero.","Suma.",G/F,0.7,leader_m35/leader_m35_10.ogg
+11,leader_m35,m,35,veterano,3,"[coldly] 邪魔をするなら、排除する。","邪魔をするなら、排除する。","Jama o suru nara, haijo suru.","Se atrapalhar, eu tiro você do caminho.",F,1.9,leader_m35/leader_m35_11.ogg
+12,leader_m35,m,35,veterano,3,"[coldly] 遅いな。","遅いな。","Osoi na.","Lento.",D/G,0.8,leader_m35/leader_m35_12.ogg
+14,leader_m35,m,35,veterano,3,"[coldly] ぶつけたか。…なら、容赦はしない。","ぶつけたか。…なら、容赦はしない。","Butsuketa ka. …Nara, yōsha wa shinai.","Bateu? Então, sem piedade.",G,2.3,leader_m35/leader_m35_14.ogg
+15,leader_m35,m,35,veterano,3,"[calmly] いいだろう。来い。","いいだろう。来い。","Ii darō. Koi.","Muito bem. Venha.",C,1.3,leader_m35/leader_m35_15.ogg
+17,leader_m35,m,35,veterano,3,"[calmly] 先に行く。","先に行く。","Saki ni iku.","Vou na frente.",C,0.9,leader_m35/leader_m35_17.ogg
+18,leader_m35,m,35,veterano,3,"[coldly] 話にならないな。","話にならないな。","Hanashi ni naranai na.","Nem dá conversa.",F,1.3,leader_m35/leader_m35_18.ogg
+19,leader_m35,m,35,veterano,3,"[coldly] ここは俺の道だ。下がれ。","ここは俺の道だ。下がれ。","Koko wa ore no michi da. Sagare.","Esta estrada é minha. Para trás.",G,2.0,leader_m35/leader_m35_19.ogg
+20,leader_m35,m,35,veterano,3,"[firmly] 始めるぞ。","始めるぞ。","Hajimeru zo.","Vamos começar.",G/C,0.9,leader_m35/leader_m35_20.ogg
+21,leader_m35,m,35,veterano,3,"[coldly] もう終わりか。","もう終わりか。","Mō owari ka.","Já acabou.",D/F,1.0,leader_m35/leader_m35_21.ogg
+22,leader_m35,m,35,veterano,3,"[coldly] 待て。","待て。","Mate.","Espere.",G,0.6,leader_m35/leader_m35_22.ogg
+23,leader_m35,m,35,veterano,3,"[quietly] …しくじったか。","…しくじったか。","…Shikujitta ka.","Falhei...",R,1.2,leader_m35/leader_m35_23.ogg
+24,leader_m35,m,35,veterano,3,"[coldly] この借りは返す。","この借りは返す。","Kono kari wa kaesu.","Vou cobrar essa.",G,1.3,leader_m35/leader_m35_24.ogg
+25,leader_m35,m,35,veterano,3,"[quietly] …抜かれたか。","…抜かれたか。","…Nukareta ka.","Me passou...",R/G,1.1,leader_m35/leader_m35_25.ogg
+26,leader_m35,m,35,veterano,3,"[quietly] 見事だ。今回は、俺の負けだ。","見事だ。今回は、俺の負けだ。","Migoto da. Konkai wa, ore no make da.","Admirável. Dessa vez, perdi.",R,2.3,leader_m35/leader_m35_26.ogg
+27,leader_m35,m,35,veterano,3,"[calmly] 道を空けろ。急いでいる。","道を空けろ。急いでいる。","Michi o akero. Isoide iru.","Abra caminho. Tenho pressa.",E,1.8,leader_m35/leader_m35_27.ogg
+28,leader_m35,m,35,veterano,3,"[firmly] 道を空けろ。デコトラの魂、見せてやる。","道を空けろ。デコトラの魂、見せてやる。","Michi o akero. Dekotora no tamashii, misete yaru.","Abra caminho. Vou mostrar a alma do Dekotora.",G/C,2.5,leader_m35/leader_m35_28.ogg
+30,leader_m35,m,35,veterano,3,"[calmly] 感謝する。","感謝する。","Kansha suru.","Agradeço.",C,0.9,leader_m35/leader_m35_30.ogg
+01,rookie_m18,m,18,yankii,3,"[shouting] どけどけーっ！","どけどけーっ！","Dokedoke!","Sai, sai da frente!",G,1.0,rookie_m18/rookie_m18_01.ogg
+02,rookie_m18,m,18,yankii,3,"[shouting] 邪魔だ、どいてくれ！","邪魔だ、どいてくれ！","Jama da, doite kure!","Tá atrapalhando, sai!",G,1.3,rookie_m18/rookie_m18_02.ogg
+03,rookie_m18,m,18,yankii,3,"[angry] 危ねえだろ、死にてえのか！","危ねえだろ、死にてえのか！","Abunee daro, shinitee no ka!","Perigoso! Quer morrer?!",G/F,1.8,rookie_m18/rookie_m18_03.ogg
+06,rookie_m18,m,18,yankii,3,"[shouting] 邪魔なんだよ！","邪魔なんだよ！","Jama nan da yo!","Você está me atrapalhando!",G,1.2,rookie_m18/rookie_m18_06.ogg
+07,rookie_m18,m,18,yankii,3,"[shouting] ふざけんなよ！","ふざけんなよ！","Fuzaken'na yo!","Tá de brincadeira?!",G,1.0,rookie_m18/rookie_m18_07.ogg
+08,rookie_m18,m,18,yankii,3,"[shouting] 危ねえだろ、バカ野郎！","危ねえだろ、バカ野郎！","Abunee daro, bakayarō!","Perigoso, seu idiota!",G,1.6,rookie_m18/rookie_m18_08.ogg
+09,rookie_m18,m,18,yankii,3,"[shouting] くたばれーっ！","くたばれーっ！","Kutabare!","Vai à m***!",G,1.0,rookie_m18/rookie_m18_09.ogg
+10,rookie_m18,m,18,yankii,3,"[angry] どけって言ってんだろ！","どけって言ってんだろ！","Doke tte itten daro!","Eu falei pra sair!",G/F,1.4,rookie_m18/rookie_m18_10.ogg
+11,rookie_m18,m,18,yankii,3,"[determined] 邪魔するなら、ぶっ飛ばすぞ！","邪魔するなら、ぶっ飛ばすぞ！","Jama suru nara, buttobasu zo!","Se atrapalhar, eu te arrebento!",F,1.9,rookie_m18/rookie_m18_11.ogg
+12,rookie_m18,m,18,yankii,3,"[mockingly] おっせえんだよ！","おっせえんだよ！","Osseen da yo!","Lento demais!",D/G,1.0,rookie_m18/rookie_m18_12.ogg
+13,rookie_m18,m,18,yankii,3,"[shouting] どこ見て運転してんだ！","どこ見て運転してんだ！","Doko mite unten shitenda!","Onde cê tá olhando?!",G,1.8,rookie_m18/rookie_m18_13.ogg
+14,rookie_m18,m,18,yankii,3,"[shouting] やりやがったな！倍にして返してやる！","やりやがったな！倍にして返してやる！","Yariyagatta na! Bai ni shite kaeshite yaru!","Fez isso? Vou devolver em dobro!",G,2.3,rookie_m18/rookie_m18_14.ogg
+15,rookie_m18,m,18,yankii,3,"[excited] 上等だ、かかってこい！","上等だ、かかってこい！","Jōtō da, kakatte koi!","Beleza, vem!",C,1.5,rookie_m18/rookie_m18_15.ogg
+16,rookie_m18,m,18,yankii,3,"[laughs] [mockingly] へへっ、ざまあみろ！","へへっ、ざまあみろ！","Hehe', zamā miro!","Hehe, bem feito!",D,1.4,rookie_m18/rookie_m18_16.ogg
+17,rookie_m18,m,18,yankii,3,"[excited] わりいな、先に行かせてもらうぜ！","わりいな、先に行かせてもらうぜ！","Warii na, saki ni ikasete morau ze!","Foi mal, vou na frente!",C,2.0,rookie_m18/rookie_m18_17.ogg
+19,rookie_m18,m,18,yankii,3,"[shouting] この道は譲らねえ！","この道は譲らねえ！","Kono michi wa yuzuranee!","Essa estrada eu não cedo!",G,1.6,rookie_m18/rookie_m18_19.ogg
+20,rookie_m18,m,18,yankii,3,"[excited] よっしゃあ、勝負だ！","よっしゃあ、勝負だ！","Yosshaa, shōbu da!","Bora, vamos nessa!",G/C,1.3,rookie_m18/rookie_m18_20.ogg
+22,rookie_m18,m,18,yankii,3,"[shouting] 待ちやがれ、この野郎！","待ちやがれ、この野郎！","Machiyagare, kono yarō!","Espera aí, seu...!",G,1.4,rookie_m18/rookie_m18_22.ogg
+23,rookie_m18,m,18,yankii,3,"[frustrated] しまった…けど、まだまだぁ！","しまった…けど、まだまだぁ！","Shimatta… kedo, mada madaa!","Droga... mas ainda não acabou!",R,2.0,rookie_m18/rookie_m18_23.ogg
+24,rookie_m18,m,18,yankii,3,"[shouting] 次は絶対負けねえからな！","次は絶対負けねえからな！","Tsugi wa zettai makenee kara na!","Na próxima eu não perco de jeito nenhum!",G,1.8,rookie_m18/rookie_m18_24.ogg
+25,rookie_m18,m,18,yankii,3,"[frustrated] くそっ、抜かれた！","くそっ、抜かれた！","Kuso', nukareta!","Droga, me passou!",R/G,1.1,rookie_m18/rookie_m18_25.ogg
+27,rookie_m18,m,18,yankii,3,"[impatiently] ちょっと通してくれ、急いでるんだ。","ちょっと通してくれ、急いでるんだ。","Chotto tōshite kure, isoide'run da.","Deixa passar, tô com pressa.",E,2.2,rookie_m18/rookie_m18_27.ogg
+28,rookie_m18,m,18,yankii,3,"[excited] 道を空けろ！デコトラ魂、見せてやるぜ！","道を空けろ！デコトラ魂、見せてやるぜ！","Michi o akero! Dekotora damashii, misete yaru ze!","Abre caminho! Vou mostrar a alma do Dekotora!",G/C,2.5,rookie_m18/rookie_m18_28.ogg
+30,rookie_m18,m,18,yankii,3,"[excited] サンキュー、助かったぜ！","サンキュー、助かったぜ！","Sankyū, tasukatta ze!","Valeu, ajudou!",C,1.5,rookie_m18/rookie_m18_30.ogg

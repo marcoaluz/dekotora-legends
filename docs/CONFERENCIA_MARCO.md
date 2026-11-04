@@ -139,3 +139,27 @@ Onde olhar: `docs/capturas_t291/` (`folha_modelos.png`: os 4 de noite/de perto/d
 `folha_caminhoes_2.png`: 8 caminhões, lado direito, de perto, de dia e lado esquerdo; `folha_vizinhos_cor_dano.png`:
 com saia, para-lama, degrau e escada, a peça de hoje, luz rosa e quebrado; `folha_garagem.png`: a garagem).
 No Canter o lado esquerdo tem pouco neon (o tanque de combustível ocupa o lugar).
+
+## Ouvir as 6 vozes novas de tom dramático (T-292)
+
+São vozes ORIGINAIS (não imitam ninguém), todas em japonês, cada uma com o próprio jeito de falar. Por enquanto
+só **3 falas de cada** existem; as outras mostram "(sem áudio)" (só legenda).
+
+| Voz (id) | Nome na garagem | Tom pedido | Ouvir as falas |
+| --- | --- | --- | --- |
+| `boss_m50` | Sombrio, 50 anos | vilão grave, imponente, lento, arrogante | **01** (curta), **19** (longa), **16** (risada de desprezo) |
+| `leader_m35` | Líder frio, 35 anos | calmo, frio, monótono, voz de líder | **02** (curta), **19** (longa), **30** (agradece) |
+| `rookie_m18` | Novato teimoso, 18 anos | jovem, enérgico, gritado, teimoso | **01** (grito), **14** (longa), **30** (agradece) |
+| `cool_f30` | Serena e fria, 30 anos | adulta calma, serena, fria, séria | **02** (curta), **19** (longa), **30** (agradece) |
+| `fierce_f20` | Brava e decidida, 20 anos | jovem forte, expressiva, brava | **01** (grito), **26** (longa), **29** (provoca) |
+| `gentle_f18` | Tímida e gentil, 18 anos | jovem suave, tímida, voz baixa | **10** (curta), **27** (longa), **30** (agradece) |
+
+Passo a passo: igual à seção 2 (abra `res://scenes/tools/voice_test.tscn` e aperte **F6**; escolha a voz na lista
+do alto, ela aparece como `boss_m50  (Sombrio, 50 anos, onda 3)`; clique nas falas da tabela). Também dá para
+ouvir os arquivos direto no Windows: `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg` (ex.:
+`game/assets/audio/voices/boss_m50/boss_m50_19.ogg`). Na garagem (MECÂNICA > BUZINA > VOZ DO PILOTO) as 6 já
+aparecem pelo nome; o toque curto toca a provocação padrão, que ainda não tem áudio em algumas (só a legenda).
+
+Responda, para cada uma: **aprovar** (gerar as outras 21 falas dela), **ajustar** (diga o que mudar: mais grave, mais
+lenta, menos infantil...; refazer a voz custa ~107 créditos) ou **descartar** (sai do jogo). Observação: o vilão e a
+tímida falam devagar/hesitando, então algumas falas passam de 2,5 s (o jogo espera a fala acabar).

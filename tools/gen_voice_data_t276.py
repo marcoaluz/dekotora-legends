@@ -112,6 +112,159 @@ POLITE = {
     "30": "ありがとうございます、助かりました。|Arigatō gozaimasu, tasukarimashita.|Muito obrigado, ajudou.|2.0",
 }
 
+# T-292: six original voices described only by tone/archetype (no real person, character or work is imitated or
+# named). Each one says its profile's lines in its own register, same line ids. id -> ja|romaji|pt|dur.
+# Dark imposing villain (educado profile, but arrogant plain speech instead of keigo: ore/kisama, -n endings).
+SOMBER = {
+    "01": "どけ、雑魚が。|Doke, zako ga.|Sai, verme.|1.2",
+    "03": "死にたいのか、貴様。|Shinitai no ka, kisama.|Quer morrer, é?|1.6",
+    "04": "通らせてもらうぞ。|Tōrasete morau zo.|Vou passar.|1.4",
+    "05": "前を空けろ。二度は言わん。|Mae o akero. Nido wa iwan.|Abra a frente. Não vou repetir.|2.2",
+    "09": "消え失せろ。|Kieusero.|Desapareça.|1.0",
+    "10": "失せろ。|Usero.|Some daqui.|0.8",
+    "11": "邪魔をするなら、潰すまでだ。|Jama o suru nara, tsubusu made da.|Se atrapalhar, eu esmago.|2.0",
+    "12": "遅い…遅すぎる。|Osoi… ososugiru.|Lento... lento demais.|1.6",
+    "14": "俺にぶつけたな…後悔させてやる。|Ore ni butsuketa na… kōkai sasete yaru.|Bateu em mim... vai se arrepender.|2.3",
+    "15": "いいだろう、かかってこい。|Ii darō, kakatte koi.|Muito bem, venha.|1.6",
+    "16": "ふははは、無様だな。|Fuhahaha, buzama da na.|Hahaha, patético.|1.8",
+    "17": "先に行かせてもらう。|Saki ni ikasete morau.|Vou na frente.|1.4",
+    "18": "遅すぎて、話にもならんな。|Ososugite, hanashi ni mo naran na.|Tão lento que nem dá conversa.|2.0",
+    "19": "この道は俺のものだ。邪魔をするな。|Kono michi wa ore no mono da. Jama o suru na.|Esta estrada é minha. Não atrapalhe.|2.5",
+    "20": "さあ、始めようか。|Saa, hajimeyō ka.|Vamos começar.|1.3",
+    "21": "もう終わりか？つまらん。|Mō owari ka? Tsumaran.|Já acabou? Que tédio.|1.8",
+    "23": "ちっ…しくじったか。|Chi'… shikujitta ka.|Tsc... errei.|1.6",
+    "24": "覚えておけ。|Oboete oke.|Guarde bem isso.|1.0",
+    "25": "くっ…やるではないか。|Ku'… yaru dewa nai ka.|Hm... nada mal.|1.6",
+    "26": "見事だ…今回は負けを認めてやろう。|Migoto da… konkai wa make o mitomete yarō.|Admirável... dessa vez admito a derrota.|2.5",
+    "27": "道を空けろ。急いでいる。|Michi o akero. Isoide iru.|Abra caminho. Tenho pressa.|1.8",
+    "28": "道を空けろ。デコトラの真の力を見せてやる。|Michi o akero. Dekotora no shin no chikara o misete yaru.|Abra caminho. Vou mostrar o verdadeiro poder do Dekotora.|2.5",
+    "29": "怖いか？|Kowai ka?|Tá com medo?|0.9",
+    "30": "礼を言う。助かった。|Rei o iu. Tasukatta.|Agradeço. Ajudou.|1.5",
+}
+# Cold monotone leader (veterano profile): short flat sentences, never shouts.
+LEADER = {
+    "01": "どけ。|Doke.|Sai.|0.7",
+    "02": "邪魔だ。どけ。|Jama da. Doke.|Atrapalha. Sai.|1.3",
+    "04": "通るぞ。|Tōru zo.|Vou passar.|0.9",
+    "05": "前を空けろ。|Mae o akero.|Abra a frente.|1.1",
+    "06": "邪魔だ。|Jama da.|Você atrapalha.|0.8",
+    "07": "ふざけるな。|Fuzakeru na.|Não brinque comigo.|1.0",
+    "10": "消えろ。|Kiero.|Suma.|0.7",
+    "11": "邪魔をするなら、排除する。|Jama o suru nara, haijo suru.|Se atrapalhar, eu tiro você do caminho.|1.9",
+    "12": "遅いな。|Osoi na.|Lento.|0.8",
+    "14": "ぶつけたか。…なら、容赦はしない。|Butsuketa ka. …Nara, yōsha wa shinai.|Bateu? Então, sem piedade.|2.3",
+    "15": "いいだろう。来い。|Ii darō. Koi.|Muito bem. Venha.|1.3",
+    "17": "先に行く。|Saki ni iku.|Vou na frente.|0.9",
+    "18": "話にならないな。|Hanashi ni naranai na.|Nem dá conversa.|1.3",
+    "19": "ここは俺の道だ。下がれ。|Koko wa ore no michi da. Sagare.|Esta estrada é minha. Para trás.|2.0",
+    "20": "始めるぞ。|Hajimeru zo.|Vamos começar.|0.9",
+    "21": "もう終わりか。|Mō owari ka.|Já acabou.|1.0",
+    "22": "待て。|Mate.|Espere.|0.6",
+    "23": "…しくじったか。|…Shikujitta ka.|Falhei...|1.2",
+    "24": "この借りは返す。|Kono kari wa kaesu.|Vou cobrar essa.|1.3",
+    "25": "…抜かれたか。|…Nukareta ka.|Me passou...|1.1",
+    "26": "見事だ。今回は、俺の負けだ。|Migoto da. Konkai wa, ore no make da.|Admirável. Dessa vez, perdi.|2.3",
+    "27": "道を空けろ。急いでいる。|Michi o akero. Isoide iru.|Abra caminho. Tenho pressa.|1.8",
+    "28": "道を空けろ。デコトラの魂、見せてやる。|Michi o akero. Dekotora no tamashii, misete yaru.|Abra caminho. Vou mostrar a alma do Dekotora.|2.5",
+    "30": "感謝する。|Kansha suru.|Agradeço.|0.9",
+}
+# Young loud stubborn rookie (yankii profile): shouts with energy, less vulgar than the delinquent.
+ROOKIE = {
+    "01": "どけどけーっ！|Dokedoke!|Sai, sai da frente!|1.0",
+    "02": "邪魔だ、どいてくれ！|Jama da, doite kure!|Tá atrapalhando, sai!|1.3",
+    "03": "危ねえだろ、死にてえのか！|Abunee daro, shinitee no ka!|Perigoso! Quer morrer?!|1.8",
+    "07": "ふざけんなよ！|Fuzaken'na yo!|Tá de brincadeira?!|1.0",
+    "09": "くたばれーっ！|Kutabare!|Vai à m***!|1.0",
+    "10": "どけって言ってんだろ！|Doke tte itten daro!|Eu falei pra sair!|1.4",
+    "11": "邪魔するなら、ぶっ飛ばすぞ！|Jama suru nara, buttobasu zo!|Se atrapalhar, eu te arrebento!|1.9",
+    "12": "おっせえんだよ！|Osseen da yo!|Lento demais!|1.0",
+    "14": "やりやがったな！倍にして返してやる！|Yariyagatta na! Bai ni shite kaeshite yaru!|Fez isso? Vou devolver em dobro!|2.3",
+    "16": "へへっ、ざまあみろ！|Hehe', zamā miro!|Hehe, bem feito!|1.4",
+    "17": "わりいな、先に行かせてもらうぜ！|Warii na, saki ni ikasete morau ze!|Foi mal, vou na frente!|2.0",
+    "19": "この道は譲らねえ！|Kono michi wa yuzuranee!|Essa estrada eu não cedo!|1.6",
+    "20": "よっしゃあ、勝負だ！|Yosshaa, shōbu da!|Bora, vamos nessa!|1.3",
+    "22": "待ちやがれ、この野郎！|Machiyagare, kono yarō!|Espera aí, seu...!|1.4",
+    "23": "しまった…けど、まだまだぁ！|Shimatta… kedo, mada madaa!|Droga... mas ainda não acabou!|2.0",
+    "24": "次は絶対負けねえからな！|Tsugi wa zettai makenee kara na!|Na próxima eu não perco de jeito nenhum!|1.8",
+    "25": "くそっ、抜かれた！|Kuso', nukareta!|Droga, me passou!|1.1",
+    "28": "道を空けろ！デコトラ魂、見せてやるぜ！|Michi o akero! Dekotora damashii, misete yaru ze!|Abre caminho! Vou mostrar a alma do Dekotora!|2.5",
+    "30": "サンキュー、助かったぜ！|Sankyū, tasukatta ze!|Valeu, ajudou!|1.5",
+}
+# Calm, serene, cold adult woman (veterano profile): quiet plain feminine speech, little emotion.
+COOL = {
+    "01": "どいて。|Doite.|Sai.|0.7",
+    "02": "邪魔よ。どいて。|Jama yo. Doite.|Atrapalha. Sai.|1.3",
+    "04": "通るわ。|Tōru wa.|Vou passar.|0.9",
+    "05": "前を空けて。|Mae o akete.|Abra a frente.|1.0",
+    "06": "邪魔ね。|Jama ne.|Você atrapalha.|0.8",
+    "07": "ふざけないで。|Fuzakenaide.|Não brinque comigo.|1.0",
+    "10": "消えて。|Kiete.|Suma.|0.7",
+    "11": "邪魔をするなら、容赦しないわ。|Jama o suru nara, yōsha shinai wa.|Se atrapalhar, não terei piedade.|2.0",
+    "12": "遅いわね。|Osoi wa ne.|Que lento.|0.9",
+    "14": "ぶつけたわね。…後悔するわよ。|Butsuketa wa ne. …Kōkai suru wa yo.|Bateu em mim... vai se arrepender.|2.2",
+    "15": "いいわ。来なさい。|Ii wa. Kinasai.|Tudo bem. Venha.|1.3",
+    "17": "先に行くわ。|Saki ni iku wa.|Vou na frente.|1.0",
+    "18": "話にならないわね。|Hanashi ni naranai wa ne.|Nem dá conversa.|1.4",
+    "19": "ここは私の道。下がりなさい。|Koko wa watashi no michi. Sagarinasai.|Esta estrada é minha. Para trás.|2.0",
+    "20": "始めましょう。|Hajimemashō.|Vamos começar.|1.0",
+    "21": "もう終わり？|Mō owari?|Já acabou?|0.9",
+    "22": "待ちなさい。|Machinasai.|Espere.|0.9",
+    "23": "…しくじったわ。|…Shikujitta wa.|Falhei...|1.1",
+    "24": "この借りは返すわ。|Kono kari wa kaesu wa.|Vou cobrar essa.|1.3",
+    "25": "…抜かれたわね。|…Nukareta wa ne.|Me passou...|1.1",
+    "26": "見事ね。今回は私の負けよ。|Migoto ne. Konkai wa watashi no make yo.|Admirável. Dessa vez, perdi.|2.2",
+    "27": "道を空けて。急いでいるの。|Michi o akete. Isoide iru no.|Abra caminho. Estou com pressa.|1.8",
+    "28": "道を空けなさい。デコトラの魂、見せてあげる。|Michi o akenasai. Dekotora no tamashii, misete ageru.|Abra caminho. Vou mostrar a alma do Dekotora.|2.5",
+    "30": "ありがとう。助かったわ。|Arigatō. Tasukatta wa.|Obrigada. Ajudou.|1.6",
+}
+# Strong, expressive, angry, decisive young woman (durona profile): direct and loud, young register.
+FIERCE = {
+    "01": "どいてよっ！|Doite yo!|Sai da frente!|0.8",
+    "02": "邪魔！どいてってば！|Jama! Doite tteba!|Atrapalha! Sai, já falei!|1.4",
+    "03": "ちょっと、死にたいわけ？！|Chotto, shinitai wake?!|Ei, tá querendo morrer?!|1.5",
+    "04": "ごめん、通るよ！|Gomen, tōru yo!|Foi mal, vou passar!|1.0",
+    "07": "ふざけないでよ！|Fuzakenaide yo!|Não brinca comigo!|1.1",
+    "09": "もう、ぶっ飛ばすわよ！|Mō, buttobasu wa yo!|Chega, vou te arrebentar!|1.4",
+    "10": "あっち行って！|Acchi itte!|Vai pra lá!|0.8",
+    "15": "上等よ、かかってきなさい！|Jōtō yo, kakatte kinasai!|Beleza, pode vir!|1.5",
+    "17": "悪いけど、先に行くから！|Warui kedo, saki ni iku kara!|Foi mal, vou na frente!|1.5",
+    "21": "なに、もう終わり？|Nani, mō owari?|Quê, já acabou?|1.2",
+    "23": "しまった…やっちゃった！|Shimatta… yacchatta!|Droga, me ferrei!|1.6",
+    "26": "…やるじゃない。今回は認めてあげる。|…Yaru ja nai. Konkai wa mitomete ageru.|...Nada mal. Dessa vez eu admito.|2.3",
+    "27": "ちょっと通して、急いでるの！|Chotto tōshite, isoideru no!|Deixa passar, tô com pressa!|1.8",
+    "29": "なに、ビビってんの？|Nani, bibitten no?|Que foi, tá com medo?|1.2",
+    "30": "ありがと、助かった！|Arigato, tasukatta!|Valeu, ajudou!|1.3",
+}
+# Soft, shy, gentle young woman (educado profile): quiet teineigo with a little hesitation.
+GENTLE = {
+    "01": "あの…どいてください…|Ano… doite kudasai…|Hã... pode sair da frente...?|1.6",
+    "03": "あ、危ないです…！|A, abunai desu…!|C-cuidado, é perigoso...!|1.2",
+    "04": "す、すみません、通ります…|Su, sumimasen, tōrimasu…|D-desculpe, vou passar...|1.7",
+    "05": "あの、前を空けてもらえますか…？|Ano, mae o akete moraemasu ka…?|Hã, pode abrir a frente...?|2.0",
+    "09": "も、もう…ひどいです！|Mo, mō… hidoi desu!|P-poxa... que maldade!|1.4",
+    "10": "こ、来ないでください！|Ko, konaide kudasai!|N-não chega perto!|1.3",
+    "11": "じゃ、邪魔しないでください…本気、出しますから。|Ja, jama shinaide kudasai… honki, dashimasu kara.|N-não atrapalhe... vou falar sério.|2.5",
+    "12": "ちょっと…遅い、です。|Chotto… osoi, desu.|Um pouco... lento.|1.4",
+    "14": "ぶつかりましたよね…？お、お返しします！|Butsukarimashita yo ne…? O, okaeshi shimasu!|Bateu em mim, né...? V-vou devolver!|2.4",
+    "15": "が、頑張ります…！|Ga, ganbarimasu…!|V-vou dar o meu melhor...!|1.2",
+    "16": "ふふ…ごめんなさい。|Fufu… gomen nasai.|Hehe... desculpa.|1.4",
+    "17": "す、すみません、お先に…！|Su, sumimasen, osaki ni…!|D-desculpe, vou na frente...!|1.6",
+    "18": "あの…ちょっと遅すぎます…|Ano… chotto ososugimasu…|Hã... lento demais...|1.8",
+    "19": "こ、この道は…譲れません！|Ko, kono michi wa… yuzuremasen!|E-esta estrada... eu não cedo!|1.8",
+    "20": "よ、よろしくお願いします！|Yo, yoroshiku onegai shimasu!|V-vamos lá, conto com você!|1.6",
+    "21": "あの…もう、終わりですか？|Ano… mō, owari desu ka?|Hã... já acabou?|1.6",
+    "23": "ど、どうしよう…やっちゃいました…|Do, dō shiyō… yacchaimashita…|E-e agora... errei...|2.0",
+    "24": "つ、次は負けませんから…！|Tsu, tsugi wa makemasen kara…!|N-na próxima eu não perco...!|1.6",
+    "25": "あっ…抜かれちゃいました…|A'… nukarechaimashita…|Ah... me passaram...|1.6",
+    "26": "すごいです…今回は、私の負けです。|Sugoi desu… konkai wa, watashi no make desu.|Incrível... dessa vez eu perdi.|2.3",
+    "27": "あの、通していただけますか…？急いでいて…|Ano, tōshite itadakemasu ka…? Isoide ite…|Hã, poderia me deixar passar...? Estou com pressa...|2.5",
+    "28": "道を空けてください…！デコトラの魂、見せます！|Michi o akete kudasai…! Dekotora no tamashii, misemasu!|Abram caminho...! Vou mostrar a alma do Dekotora!|2.5",
+    "29": "こ、怖いんですか…？|Ko, kowai n desu ka…?|E-está com medo...?|1.2",
+    "30": "あ、ありがとうございます…！助かりました。|A, arigatō gozaimasu…! Tasukarimashita.|O-obrigada...! Ajudou.|2.2",
+}
+VOICE_TEXT = {"boss_m50": SOMBER, "leader_m35": LEADER, "rookie_m18": ROOKIE,
+              "cool_f30": COOL, "fierce_f20": FIERCE, "gentle_f18": GENTLE}
+
 # id, gender, age, band, archetype, wave, default taunt, chatty, timbre (pt-BR), Voice Design prompt (English)
 VOICES = [
     ("yankii_m35", "m", 35, "adult", "yankii", 1, "15", 1.0,
@@ -147,6 +300,25 @@ VOICES = [
     ("aniki_m40", "m", 40, "adult", "durona", 2, "15", 1.0,
      "Homem de 40 anos. Caminhoneiro de ESTRADA: voz RASGADA e rouca de tanto gritar, fala ALTO como por cima do motor e do vento, aniki durão e barulhento (T-278).",
      "A 40-year-old Japanese long-haul truck driver, hoarse torn voice worn out from years of shouting, loud and strained, always yelling as if over a roaring diesel engine and highway wind, rough tough big-brother (aniki) road guy. Native Japanese."),
+    # T-292 (wave 3): original voices in a dramatic anime-like tone, described only by tone and archetype.
+    ("boss_m50", "m", 50, "old", "educado", 3, "29", 0.8,
+     "Homem de 50 anos. Vilão SOMBRIO: baixo-barítono muito grave e imponente, fala LENTA e pausada, arrogante, ameaça sem gritar; olha todo mundo de cima (T-292).",
+     "A 50-year-old Japanese man, very deep, dark and imposing bass-baritone with a slight gravelly resonance, speaks slowly and deliberately with cold arrogance and quiet menace, a powerful villain who looks down on everyone, dramatic Japanese anime-style delivery. Native Japanese."),
+    ("leader_m35", "m", 35, "adult", "veterano", 3, "15", 0.7,
+     "Homem de 35 anos. LÍDER calmo e frio: barítono baixo, monótono, quase sem emoção, frases curtas e medidas, autoridade total, nunca levanta a voz (T-292).",
+     "A 35-year-old Japanese man, low calm baritone, cold, flat and monotone, almost emotionless, speaks in short measured sentences with absolute authority, a detached leader who never raises his voice, dramatic Japanese anime-style delivery. Native Japanese."),
+    ("rookie_m18", "m", 18, "young", "yankii", 3, "15", 1.2,
+     "Homem de 18 anos. NOVATO enérgico: tenor jovem e brilhante, fala ALTO e GRITA com garra, determinado e teimoso, impulsivo, não aceita perder (T-292).",
+     "An 18-year-old Japanese young man with a clearly male, mid-range youthful tenor voice (not a child, not a boy, not high-pitched), energetic, loud, passionate and stubborn, raises his voice with fiery determination, an impulsive hot-blooded rookie truck driver who hates to lose, Japanese anime-style delivery. Native Japanese."),
+    ("cool_f30", "f", 30, "adult", "veterano", 3, "15", 0.8,
+     "Mulher de 30 anos. CALMA, serena e fria: voz média-grave, séria e contida, fala devagar e por igual, pouca emoção, elegância fria; nada sensual (T-292).",
+     "A 30-year-old Japanese woman, calm, serene and cool mid-low voice, serious and composed, quiet cold elegance, speaks slowly and evenly with little emotion, Japanese anime-style delivery. Natural speaking voice, not breathy, not seductive. Native Japanese."),
+    ("fierce_f20", "f", 20, "young", "durona", 3, "29", 1.1,
+     "Mulher de 20 anos. FORTE e expressiva: voz clara e firme, brava e decidida, explode quando fica com raiva, ousada, grita com energia (T-292).",
+     "A 20-year-old Japanese young woman, strong clear expressive voice, fiery, quick-tempered and decisive, shouts with energy when angry, bold and determined, Japanese anime-style delivery. Native Japanese."),
+    ("gentle_f18", "f", 18, "young", "educado", 3, "15", 0.8,
+     "Mulher de 18 anos. TÍMIDA e gentil: voz suave, baixa e delicada, fala educada (keigo simples) com um pouco de hesitação, doce; nunca grita de verdade (T-292).",
+     "An 18-year-old Japanese young woman, soft, gentle and delicate voice at a natural medium pitch (not childish, not squeaky, not high-pitched), shy and timid, speaks quietly and politely with a little hesitation, kind and calm, Japanese anime-style delivery. Native Japanese."),
 ]
 
 
@@ -189,7 +361,9 @@ def main():
             "intensity = %d" % inten, "strong = %s" % ("true" if strong else "false"), "duration = %s" % dur,
             "when_pt = %s" % q(when)])
     for (vid, g, age, band, arch, wave, taunt, chatty, timbre, prompt) in VOICES:
-        ov = POLITE if arch == "educado" else {}
+        ov = VOICE_TEXT.get(vid, POLITE if arch == "educado" else {})
+        extra = sorted(set(ov) - set(PROFILES[arch]))
+        assert not extra, "%s: texto para falas fora do perfil %s" % (vid, extra)
         ov_txt = "{}" if not ov else "{\n" + ",\n".join("%s: %s" % (q(k), q(v)) for k, v in sorted(ov.items())) + "\n}"
         rd = {k: v for k, v in real.get(vid, {}).items() if k in PROFILES[arch]}
         rd_txt = "{}" if not rd else "{\n" + ",\n".join("%s: %s" % (q(k), repr(float(v))) for k, v in sorted(rd.items())) + "\n}"

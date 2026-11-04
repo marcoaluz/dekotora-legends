@@ -36,9 +36,11 @@ static func build(box: VBoxContainer, gs: Node) -> void:
 	box.add_child(said)
 
 
-## "Yankii, 35 anos".
+## "Yankii, 35 anos"; a voice with its own name in the i18n (`voice.name.<id>`, T-292) uses it: "Sombrio, 50 anos".
 static func label(v: VoiceDef) -> String:
-	return Tr.t("voice.label", [Tr.t("voice.arch." + v.archetype), v.age])
+	var key: String = "voice.name." + v.id
+	var own: String = Tr.t(key)
+	return Tr.t("voice.label", [own if own != key else Tr.t("voice.arch." + v.archetype), v.age])
 
 
 ## Plays the default taunt of `vid` (Voice bus) and returns the subtitle text shown under the list.

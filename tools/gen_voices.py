@@ -5,6 +5,8 @@ Uso (na raiz do projeto, Python do sistema SEM -I: precisa do numpy do usuário;
     python tools/gen_voices.py --status                      # créditos, o que falta e o custo estimado
     python tools/gen_voices.py --design yankii_m35            # Voice Design: 3 prévias, escolhe pelo tom, salva a voz
     python tools/gen_voices.py --design anego_f30 --pick 2    # salva a prévia 2 (em vez da escolha automática)
+    python tools/gen_voices.py --design boss_m50 --previews-only   # T-292: só as 3 prévias (ouvir/analisar antes)
+    python tools/gen_voices.py --adopt boss_m50 --pick 3      # cria a voz com a prévia 3 já salva (sem novo Voice Design)
     python tools/gen_voices.py --only yankii_m35_01,oyaji_m60_30   # gera estas falas
     python tools/gen_voices.py --voice anego_f30 --takes 2    # gera as que faltam da voz (2 tomadas, fica a melhor)
     python tools/gen_voices.py --wave 1 --force               # regrava a leva 1 inteira
@@ -58,7 +60,18 @@ F0_TARGET = {"m60": 85.0, "m40": 100.0, "m35": 110.0, "m30": 120.0, "m20": 135.0
 ROUGH = {"yankii_m35", "yankii_m20", "yankii_f22", "oyaji_f60", "oyaji_m60", "aniki_m40"}
 # T-278: the road-shouting aniki_m40 is designed loud, so its preview sits high. T-280: the calm reigi_f32 (the sultry
 # T-278 version was rejected) aims at a natural adult woman, neither low and smoky nor girlish; no rough bonus.
-F0_VOICE = {"reigi_f32": 195.0, "aniki_m40": 175.0}
+F0_VOICE = {"reigi_f32": 195.0, "aniki_m40": 175.0,
+            # T-292: the six original dramatic voices (deep villain, low flat leader, bright young shouter; calm low
+            # woman, clear strong young woman, soft young girl)
+            "boss_m50": 85.0, "leader_m35": 105.0, "rookie_m18": 150.0,
+            "cool_f30": 180.0, "fierce_f20": 235.0, "gentle_f18": 250.0}
+ROUGH.add("boss_m50")
+# T-292: pitch spread preference (+1 = lively, wide melody; -1 = flat, monotone). The score adds -0.03 * pref * IQR of
+# the preview's F0 in semitones, so the monotone leader picks the flattest preview and the rookie the liveliest one.
+SPREAD_PREF = {"leader_m35": -1.0, "cool_f30": -1.0, "boss_m50": -0.5, "rookie_m18": 1.0, "fierce_f20": 1.0}
+# T-292: TTS settings saved with the voice (v3 stability is 0.0 creative / 0.5 natural / 1.0 robust; speed 0.7..1.2).
+DESIGN_SETTINGS = {"boss_m50": {"speed": 0.92}, "leader_m35": {"stability": 1.0}, "cool_f30": {"stability": 1.0},
+                   "gentle_f18": {"speed": 0.95}}
 
 
 def blender_exe():
@@ -119,7 +132,8 @@ def credits(key):
 # ---------- Voice Design ----------
 
 def f0_stats(pcm, rate):
-    """Median F0 (Hz) and aperiodicity (YIN dip; higher = rougher/breathier) of voiced 40 ms frames (YIN)."""
+    """Median F0 (Hz), aperiodicity (YIN dip; higher = rougher/breathier) and pitch spread (IQR of F0 in semitones;
+    low = monotone) of the voiced 40 ms frames (YIN)."""
     import numpy as np
     x = np.frombuffer(pcm, dtype="<i2").astype(np.float64) / 32768.0
     w, hop = int(rate * 0.04), int(rate * 0.01)
@@ -127,7 +141,7 @@ def f0_stats(pcm, rate):
     starts = range(0, len(x) - w - tmax, hop)
     en = np.array([np.sqrt(np.mean(x[i:i + w] ** 2)) for i in starts])
     if en.size == 0:
-        return 0.0, 0.0
+        return 0.0, 0.0, 0.0
     f0s, ap = [], []
     for i, e in zip(starts, en):
         if e < en.max() * 0.12:
@@ -145,8 +159,9 @@ def f0_stats(pcm, rate):
         f0s.append(rate / t)
         ap.append(c[t])
     if not f0s:
-        return 0.0, 0.0
-    return float(np.median(f0s)), float(np.median(ap))
+        return 0.0, 0.0, 0.0
+    st = 12.0 * np.log2(np.array(f0s) / np.median(f0s))
+    return float(np.median(f0s)), float(np.median(ap)), float(np.percentile(st, 75) - np.percentile(st, 25))
 
 
 # Calm in-character preview (the designed voice keeps the preview's manner, so no shouting here: the v3 tags of
@@ -169,8 +184,25 @@ PREVIEW = {
     # a preview made only of shouts came out in the wrong language in T-277)
     "road_loud_m": "おーい、聞こえるか！エンジンがうるせえから、でけえ声で言うぞ！俺は二十年、この国道を走りっぱなしだ！"
                    "喉なんかとっくに潰れちまったよ！雨でも雪でも、荷物は必ず届けるんだ！遅えやつは、さっさと道を空けやがれ！",
+    # T-292: one in-character preview per original dramatic voice (full sentences, no bare shouts)
+    "somber_m": "ふん…この峠を、俺より速く走れる者などいない。貴様らのトラックは、ただの鉄くずだ。デコトラの光も、俺の前では色あせて見える。"
+                "せいぜい後ろで、俺の背中を眺めているがいい。力の差というものを、ゆっくりと教えてやろう。",
+    "leader_m": "俺はこの車団を率いている。感情で走る者は、すぐに道を誤る。必要なのは、冷静な判断だけだ。"
+                "命令には従え。遅れる者は置いていく。今夜の峠も、予定どおりに抜ける。デコトラの灯りは、仲間の位置を示す印にすぎない。それだけだ。",
+    # T-292 (2nd design): fewer exclamations, the 1st preview (all shouts) came out 270-350 Hz, boyish
+    "rookie_m": "俺はまだ新人だけど、走りには自信があるんだ。先輩たちには、毎晩この峠で負けてばかりさ。"
+                "でも、何回負けたって、また走るだけだ。今夜こそ一番になってやる！デコトラの電飾を光らせて、全員まとめて抜いてやるぜ！",
+    "cool_f": "私はこの国道を、毎晩ひとりで走っているわ。焦る必要はないの。道はいつも、静かに答えを教えてくれる。"
+              "デコトラの灯りは、私にとって大切な誇り。勝負となれば、手加減はしない。ついてこられるなら、どうぞ。最後まで、静かに見ていてあげる。",
+    "fierce_f": "ちょっと、あたしをなめないでよね！この峠は、あたしが一番速いんだから！デコトラの電飾だって、誰にも負けないわ。"
+                "邪魔する人は、まとめて抜いてあげる。文句があるなら、かかってきなさいよ！あたしは逃げも隠れもしないから！",
+    # T-292 (2nd design): calmer and longer sentences, the 1st preview came out 420-450 Hz, childish
+    "gentle_f": "あの…はじめまして。私は、まだトラックに乗って一年なんです。夜の国道で見たデコトラの灯りが、とてもきれいで…"
+                "それで、この道を走ることにしました。少し怖いですけど、自分のペースでがんばります。今夜は、どうぞよろしくお願いします。",
 }
-PREVIEW_VOICE = {"reigi_f32": "calm_polite_f", "aniki_m40": "road_loud_m"}
+PREVIEW_VOICE = {"reigi_f32": "calm_polite_f", "aniki_m40": "road_loud_m", "boss_m50": "somber_m",
+                 "leader_m35": "leader_m", "rookie_m18": "rookie_m", "cool_f30": "cool_f", "fierce_f20": "fierce_f",
+                 "gentle_f18": "gentle_f"}
 
 
 def preview_text(vid):
@@ -191,7 +223,9 @@ def delete_voice(voice_id, key):
         r.read()
 
 
-def design(vid, key, cfg, pick=0, seed=None, force=False):
+def design_previews(vid, key, cfg, seed=None, force=False):
+    """Voice Design: 3 previews of `vid` (~115 credits), saved with their analysis in audio_src/voices/design/<vid>/
+    (preview_N.wav + design_response.json). Nothing is created in the account yet (see adopt)."""
     old = cfg["voices"].get(vid, {}).get("elevenlabs_voice_id")
     if old and not force:
         sys.exit("%s já tem voz (%s); use --force para apagar e criar outra" % (vid, old))
@@ -203,11 +237,9 @@ def design(vid, key, cfg, pick=0, seed=None, force=False):
     res = json.loads(request("/v1/text-to-voice/design?output_format=pcm_24000", key, body))
     ddir = os.path.join(RAW, "design", vid)
     os.makedirs(ddir, exist_ok=True)
-    with open(os.path.join(ddir, "design_response.json"), "w", encoding="utf-8") as f:  # ids survive a crash
-        json.dump({"text": res.get("text"), "previews": [{k: v for k, v in p.items() if k != "audio_base_64"}
-                                                         for p in res["previews"]]}, f, ensure_ascii=False, indent=1)
     band = vid.split("_")[1][:3]
     target = F0_VOICE.get(vid, F0_TARGET.get(band, 150.0))
+    pref = SPREAD_PREF.get(vid, 0.0)
     stats = []
     for i, p in enumerate(res["previews"], 1):
         pcm = base64.b64decode(p["audio_base_64"])
@@ -217,31 +249,56 @@ def design(vid, key, cfg, pick=0, seed=None, force=False):
             wv.setsampwidth(2)
             wv.setframerate(24000)
             wv.writeframes(pcm)
-        f0, ap = f0_stats(pcm, 24000)
-        score = abs(math.log(max(f0, 1.0) / target)) - (1.5 * ap if vid in ROUGH else 0.0)
-        stats.append({"n": i, "f0_hz": round(f0, 1), "aperiodicity": round(ap, 3), "score": round(score, 3),
-                      "language": p.get("language"), "secs": p.get("duration_secs"),
+        f0, ap, spread = f0_stats(pcm, 24000)
+        score = abs(math.log(max(f0, 1.0) / target)) - (1.5 * ap if vid in ROUGH else 0.0) - 0.03 * pref * spread
+        stats.append({"n": i, "f0_hz": round(f0, 1), "aperiodicity": round(ap, 3), "spread_st": round(spread, 2),
+                      "score": round(score, 3), "language": p.get("language"), "secs": p.get("duration_secs"),
                       "generated_voice_id": p["generated_voice_id"]})
-        print("  prévia %d: F0 %.0f Hz (alvo %.0f)  aspereza %.3f  idioma %s  %.1f s  nota %.3f"
-              % (i, f0, target, ap, p.get("language"), p.get("duration_secs") or 0, score))
+        print("  prévia %d: F0 %.0f Hz (alvo %.0f)  aspereza %.3f  melodia %.1f st  idioma %s  %.1f s  nota %.3f"
+              % (i, f0, target, ap, spread, p.get("language"), p.get("duration_secs") or 0, score))
+    with open(os.path.join(ddir, "design_response.json"), "w", encoding="utf-8") as f:  # ids survive a crash
+        json.dump({"voice": vid, "prompt": prompt, "text": res.get("text") or text, "target_f0": target,
+                   "spread_pref": pref, "previews": stats}, f, ensure_ascii=False, indent=1)
+    best_n = min(stats, key=lambda s: s["score"])["n"]
+    print("  melhor nota: prévia %d (ouça em %s)" % (best_n, os.path.relpath(ddir, ROOT)))
+    return best_n
+
+
+def adopt(vid, key, cfg, pick=0, force=False):
+    """Creates the voice in the account from the saved previews (pick = preview number; 0 = best score)."""
+    ddir = os.path.join(RAW, "design", vid)
+    with open(os.path.join(ddir, "design_response.json"), encoding="utf-8") as f:
+        saved = json.load(f)
+    stats = saved["previews"]
+    old = cfg["voices"].get(vid, {}).get("elevenlabs_voice_id")
+    if old and not force:
+        sys.exit("%s já tem voz (%s); use --force para apagar e criar outra" % (vid, old))
     chosen = next(s for s in stats if s["n"] == pick) if pick else min(stats, key=lambda s: s["score"])
     if old:
         delete_voice(old, key)
         print("  voz antiga apagada no ElevenLabs: %s" % old)
     others = [s["generated_voice_id"] for s in stats if s is not chosen]
+    prompt = saved.get("prompt") or design_prompt(vid)
     made = json.loads(request("/v1/text-to-voice", key, {
         "voice_name": "Kaido Bakuso %s" % vid, "voice_description": prompt,
         "generated_voice_id": chosen["generated_voice_id"], "labels": {"project": "kaido-bakuso", "game_voice": vid},
         "played_not_selected_voice_ids": others}))
     shutil.copyfile(os.path.join(ddir, "preview_%d.wav" % chosen["n"]), os.path.join(ddir, "chosen.wav"))
+    settings = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}
+    settings.update(DESIGN_SETTINGS.get(vid, {}))
     cfg["voices"][vid] = {
         "elevenlabs_voice_id": made["voice_id"], "name": made.get("name"), "source": "voice_design " + DESIGN_MODEL,
-        "design_prompt": prompt, "preview_text": text, "picked_preview": chosen["n"],
+        "design_prompt": prompt, "preview_text": saved.get("text") or preview_text(vid), "picked_preview": chosen["n"],
         "auto_pick": not pick, "previews": [{k: v for k, v in s.items() if k != "generated_voice_id"} for s in stats],
-        "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True},
-        "created": time.strftime("%Y-%m-%d")}
+        "voice_settings": settings, "created": time.strftime("%Y-%m-%d")}
     save_cfg(cfg)
     print("  voz salva: %s = prévia %d (voice_id em %s)" % (vid, chosen["n"], os.path.relpath(VOICES_JSON, ROOT)))
+
+
+def design(vid, key, cfg, pick=0, seed=None, force=False, previews_only=False):
+    design_previews(vid, key, cfg, seed, force)
+    if not previews_only:
+        adopt(vid, key, cfg, pick, force)
 
 
 # ---------- Text to speech ----------
@@ -386,6 +443,9 @@ def main():
     ap.add_argument("--design", default="", help="vozes (separadas por vírgula) para criar no Voice Design")
     ap.add_argument("--pick", type=int, default=0, help="com --design: número da prévia a salvar (1..3); 0 = automático")
     ap.add_argument("--seed", type=int, default=None, help="com --design: semente do Voice Design")
+    ap.add_argument("--previews-only", action="store_true",
+                    help="com --design: só gera e analisa as 3 prévias (ouvir antes); depois --adopt VOZ [--pick N]")
+    ap.add_argument("--adopt", default="", help="vozes: cria a voz a partir das prévias já salvas (sem gastar Voice Design)")
     ap.add_argument("--only", default="", help="falas: yankii_m35_01,oyaji_m60_30 ...")
     ap.add_argument("--voice", default="", help="todas as falas destas vozes")
     ap.add_argument("--wave", type=int, default=0, help="todas as falas das vozes desta leva")
@@ -434,7 +494,7 @@ def main():
         return
 
     key = gen_audio.load_key()
-    if args.status or not (args.design or args.only or args.voice or args.wave):
+    if args.status or not (args.design or args.adopt or args.only or args.voice or args.wave):
         used, limit = credits(key)
         todo = [r for r in rows if not os.path.exists(out_path(r))]
         for w in sorted({int(r["onda"]) for r in rows}):
@@ -448,9 +508,15 @@ def main():
         for vid in args.design.split(","):
             before, _ = credits(key)
             print("Voice Design %s:" % vid)
-            design(vid, key, cfg, args.pick, args.seed, args.force)
+            design(vid, key, cfg, args.pick, args.seed, args.force, args.previews_only)
             after, limit = credits(key)
             print("  créditos gastos: %d (livres %d)" % (after - before, limit - after))
+        return
+
+    if args.adopt:
+        for vid in args.adopt.split(","):
+            print("Voz %s a partir das prévias salvas:" % vid)
+            adopt(vid, key, cfg, args.pick, args.force)
         return
 
     if args.repost:  # re-run the post-process on every downloaded take (no API call, no credits)

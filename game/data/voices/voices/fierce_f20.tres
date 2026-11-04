@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "fierce_f20"
+gender = "f"
+age = 20
+age_band = "young"
+archetype = "durona"
+wave = 3
+lines = PackedStringArray("01", "02", "03", "04", "06", "07", "08", "09", "10", "12", "13", "15", "16", "17", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
+default_taunt = "29"
+chatty = 1.1
+timbre_pt = "Mulher de 20 anos. FORTE e expressiva: voz clara e firme, brava e decidida, explode quando fica com raiva, ousada, grita com energia (T-292)."
+design_prompt = "A 20-year-old Japanese young woman, strong clear expressive voice, fiery, quick-tempered and decisive, shouts with energy when angry, bold and determined, Japanese anime-style delivery. Native Japanese."
+overrides = {
+"01": "どいてよっ！|Doite yo!|Sai da frente!|0.8",
+"02": "邪魔！どいてってば！|Jama! Doite tteba!|Atrapalha! Sai, já falei!|1.4",
+"03": "ちょっと、死にたいわけ？！|Chotto, shinitai wake?!|Ei, tá querendo morrer?!|1.5",
+"04": "ごめん、通るよ！|Gomen, tōru yo!|Foi mal, vou passar!|1.0",
+"07": "ふざけないでよ！|Fuzakenaide yo!|Não brinca comigo!|1.1",
+"09": "もう、ぶっ飛ばすわよ！|Mō, buttobasu wa yo!|Chega, vou te arrebentar!|1.4",
+"10": "あっち行って！|Acchi itte!|Vai pra lá!|0.8",
+"15": "上等よ、かかってきなさい！|Jōtō yo, kakatte kinasai!|Beleza, pode vir!|1.5",
+"17": "悪いけど、先に行くから！|Warui kedo, saki ni iku kara!|Foi mal, vou na frente!|1.5",
+"21": "なに、もう終わり？|Nani, mō owari?|Quê, já acabou?|1.2",
+"23": "しまった…やっちゃった！|Shimatta… yacchatta!|Droga, me ferrei!|1.6",
+"26": "…やるじゃない。今回は認めてあげる。|…Yaru ja nai. Konkai wa mitomete ageru.|...Nada mal. Dessa vez eu admito.|2.3",
+"27": "ちょっと通して、急いでるの！|Chotto tōshite, isoideru no!|Deixa passar, tô com pressa!|1.8",
+"29": "なに、ビビってんの？|Nani, bibitten no?|Que foi, tá com medo?|1.2",
+"30": "ありがと、助かった！|Arigato, tasukatta!|Valeu, ajudou!|1.3"
+}
+audio_durations = {
+"01": 1.045,
+"26": 2.855,
+"29": 1.725
+}

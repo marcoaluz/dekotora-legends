@@ -26,6 +26,28 @@ const ARCH_NOTE := {
 	"durona": "durão/durona: voz que manda, projeta, confiante",
 }
 const BAND := {"young": "jovem", "adult": "adulto(a)", "old": "veterano(a)"}
+## T-292: v3 tag per tone for the voices whose delivery differs from their archetype's (wins over the archetype rule).
+const VOICE_TAGS := {
+	"boss_m50": {"G": "[coldly]", "G/F": "[menacingly]", "F": "[menacingly]", "E": "[arrogantly]", "D": "[mockingly]",
+		"D/G": "[arrogantly]", "D/F": "[arrogantly]", "R": "[coldly]", "R/G": "[coldly]", "C": "[arrogantly]", "G/C": "[menacingly]"},
+	"leader_m35": {"G": "[coldly]", "G/F": "[coldly]", "F": "[coldly]", "E": "[calmly]", "D": "[coldly]", "D/G": "[coldly]",
+		"D/F": "[coldly]", "R": "[quietly]", "R/G": "[quietly]", "C": "[calmly]", "G/C": "[firmly]"},
+	"rookie_m18": {"F": "[determined]", "E": "[impatiently]", "R": "[frustrated]", "C": "[excited]"},
+	"cool_f30": {"G": "[coldly]", "G/F": "[coldly]", "F": "[coldly]", "E": "[calmly]", "D": "[calmly]", "D/G": "[calmly]",
+		"D/F": "[coldly]", "R": "[quietly]", "R/G": "[quietly]", "C": "[calmly]", "G/C": "[calmly]"},
+	"fierce_f20": {"E": "[impatiently]"},
+	"gentle_f18": {"G": "[timidly]", "G/F": "[nervously]", "F": "[softly]", "E": "[shyly]", "D": "[softly]", "D/G": "[softly]",
+		"D/F": "[softly]", "R": "[sadly]", "R/G": "[sadly]", "C": "[shyly]", "G/C": "[nervously]"},
+}
+## T-292: voices whose register differs from their archetype's (same line ids, own text in VoiceDef.overrides).
+const VOICE_NOTE := {
+	"boss_m50": "vilão sombrio: grave, lento e arrogante (ore/kisama, sem keigo), ameaça sem gritar, risada curta de desprezo",
+	"leader_m35": "líder frio: monótono, frases curtas, autoridade, nunca grita",
+	"rookie_m18": "novato teimoso: grita com garra e energia, determinado, menos vulgar que o yankii",
+	"cool_f30": "serena e fria: calma, séria, fala baixa e por igual, pouca emoção",
+	"fierce_f20": "brava e decidida: direta, explode na raiva, fala de garota jovem",
+	"gentle_f18": "tímida e gentil: keigo simples, voz baixa, hesita (gaguejo leve), nunca grita de verdade",
+}
 
 
 func _initialize() -> void:
@@ -56,7 +78,7 @@ func _initialize() -> void:
 		var v: VoiceDef = VoiceBank.voice(vid)
 		md.append("| `%s` | %s | %d (%s) | %s | %s | %s |" % [vid, "masculina" if v.gender == "m" else "feminina", v.age, BAND[v.age_band],
 			v.archetype, "**1 (gerar primeiro)**" if v.wave == 1 else str(v.wave), users.get(vid, "jogador (garagem), bots por sorteio")])
-	md.append("\nLeva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos dados (legenda) e entram quando forem geradas.\n")
+	md.append("\nLeva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos dados (legenda) e entram quando forem geradas. Leva 3 (T-292) = 6 vozes originais de tom dramático (vilão, líder, novato, serena, brava, tímida), cada uma com o próprio jeito de falar as mesmas falas; por enquanto só 3 amostras por voz.\n")
 	for vid in ids:
 		_voice_section(vid, md, csv)
 	_bank(md)
@@ -68,10 +90,10 @@ func _initialize() -> void:
 
 func _voice_section(vid: String, md: PackedStringArray, csv: PackedStringArray) -> void:
 	var v: VoiceDef = VoiceBank.voice(vid)
-	md.append("## `%s` — %s, %s, %d anos%s\n" % [vid, v.archetype, "homem" if v.gender == "m" else "mulher", v.age, " (LEVA 1)" if v.wave == 1 else ""])
+	md.append("## `%s` — %s, %s, %d anos%s\n" % [vid, v.archetype, "homem" if v.gender == "m" else "mulher", v.age, " (LEVA 1)" if v.wave == 1 else (" (LEVA 3, T-292: só amostras)" if v.wave == 3 else "")])
 	md.append("- **Timbre:** %s" % v.timbre_pt)
 	md.append("- **Voice Design (colar no ElevenLabs):** `%s`" % v.design_prompt)
-	md.append("- **Direção geral:** %s. Provocação padrão do botão: fala %s.\n" % [ARCH_NOTE[v.archetype], v.default_taunt])
+	md.append("- **Direção geral:** %s. Provocação padrão do botão: fala %s.\n" % [VOICE_NOTE.get(vid, ARCH_NOTE[v.archetype]), v.default_taunt])
 	md.append("| Arquivo | Texto para colar (v3) | Japonês | Romaji | Legenda | Tom | Dur. | Direção |")
 	md.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
 	for lid in v.lines:
@@ -79,6 +101,8 @@ func _voice_section(vid: String, md: PackedStringArray, csv: PackedStringArray) 
 		var tx: Dictionary = VoiceBank.text(vid, lid)
 		var paste: String = "%s %s" % [_tag(v, l), String(tx["ja"])]
 		var dir: String = String(DIRECTION.get(l.tone, ""))
+		if VOICE_NOTE.has(vid):   # T-292: the voice's own manner wins over the shared tone direction
+			dir = "no jeito da voz (%s): %s" % [String(VOICE_NOTE[vid]).get_slice(":", 0), _tag(v, l)]
 		var file: String = "%s_%s.ogg" % [vid, lid]
 		var dur_txt: String = "%.1f s" % float(tx["duration"])
 		if v.audio_durations.has(lid):
@@ -105,6 +129,9 @@ func _tag(v: VoiceDef, l: VoiceLineDef) -> String:
 		"debochado":
 			if l.tone.begins_with("D") or l.tone == "C":
 				t = "[laughs] " + t
+	var own: Dictionary = VOICE_TAGS.get(v.id, {})
+	if own.has(l.tone):
+		t = String(own[l.tone])
 	if l.id == "16" and not t.contains("[laughs]"):
 		t = "[laughs] " + t
 	return t

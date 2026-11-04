@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "rookie_m18"
+gender = "m"
+age = 18
+age_band = "young"
+archetype = "yankii"
+wave = 3
+lines = PackedStringArray("01", "02", "03", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "19", "20", "22", "23", "24", "25", "27", "28", "30")
+default_taunt = "15"
+chatty = 1.2
+timbre_pt = "Homem de 18 anos. NOVATO enérgico: tenor jovem e brilhante, fala ALTO e GRITA com garra, determinado e teimoso, impulsivo, não aceita perder (T-292)."
+design_prompt = "An 18-year-old Japanese young man with a clearly male, mid-range youthful tenor voice (not a child, not a boy, not high-pitched), energetic, loud, passionate and stubborn, raises his voice with fiery determination, an impulsive hot-blooded rookie truck driver who hates to lose, Japanese anime-style delivery. Native Japanese."
+overrides = {
+"01": "どけどけーっ！|Dokedoke!|Sai, sai da frente!|1.0",
+"02": "邪魔だ、どいてくれ！|Jama da, doite kure!|Tá atrapalhando, sai!|1.3",
+"03": "危ねえだろ、死にてえのか！|Abunee daro, shinitee no ka!|Perigoso! Quer morrer?!|1.8",
+"07": "ふざけんなよ！|Fuzaken'na yo!|Tá de brincadeira?!|1.0",
+"09": "くたばれーっ！|Kutabare!|Vai à m***!|1.0",
+"10": "どけって言ってんだろ！|Doke tte itten daro!|Eu falei pra sair!|1.4",
+"11": "邪魔するなら、ぶっ飛ばすぞ！|Jama suru nara, buttobasu zo!|Se atrapalhar, eu te arrebento!|1.9",
+"12": "おっせえんだよ！|Osseen da yo!|Lento demais!|1.0",
+"14": "やりやがったな！倍にして返してやる！|Yariyagatta na! Bai ni shite kaeshite yaru!|Fez isso? Vou devolver em dobro!|2.3",
+"16": "へへっ、ざまあみろ！|Hehe', zamā miro!|Hehe, bem feito!|1.4",
+"17": "わりいな、先に行かせてもらうぜ！|Warii na, saki ni ikasete morau ze!|Foi mal, vou na frente!|2.0",
+"19": "この道は譲らねえ！|Kono michi wa yuzuranee!|Essa estrada eu não cedo!|1.6",
+"20": "よっしゃあ、勝負だ！|Yosshaa, shōbu da!|Bora, vamos nessa!|1.3",
+"22": "待ちやがれ、この野郎！|Machiyagare, kono yarō!|Espera aí, seu...!|1.4",
+"23": "しまった…けど、まだまだぁ！|Shimatta… kedo, mada madaa!|Droga... mas ainda não acabou!|2.0",
+"24": "次は絶対負けねえからな！|Tsugi wa zettai makenee kara na!|Na próxima eu não perco de jeito nenhum!|1.8",
+"25": "くそっ、抜かれた！|Kuso', nukareta!|Droga, me passou!|1.1",
+"28": "道を空けろ！デコトラ魂、見せてやるぜ！|Michi o akero! Dekotora damashii, misete yaru ze!|Abre caminho! Vou mostrar a alma do Dekotora!|2.5",
+"30": "サンキュー、助かったぜ！|Sankyū, tasukatta ze!|Valeu, ajudou!|1.5"
+}
+audio_durations = {
+"01": 1.115,
+"14": 2.95,
+"30": 1.62
+}
