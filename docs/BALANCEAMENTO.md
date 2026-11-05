@@ -674,3 +674,18 @@ Dados em `game/data/parts/*.tres` (gerados por `python tools/gen_t234_data.py`).
 | 11 adesivos novos (9 frases, labaredas, sol) | — | — | +6 cada (regra antiga) | grátis (regra antiga) | — |
 
 - **Bots** (T-234): calota nova em 1 de 3 e grade nova em 1 de 4 (`TruckConfig.BOT_HUB/BOT_GRILLE`). Protocolo 21.
+
+## Pinturas T-299 (aprovadas)
+
+Preço e Destaque **aprovados pelo Marco em 2026-11-05** (T-302). São as 31 peças do grupo Pinturas. Peso 0 e sem
+durabilidade, como as demais pinturas. Lista de peças com ids e nomes: `docs/CONFERENCIA_MARCO.md`, seção T-299.
+
+| Tipo | Quantas | Preço ¥ | Destaque | Obs. |
+| --- | --- | --- | --- | --- |
+| Mural (os 2 lados) | 9 | 30.000 | +22 | uma compra = os 2 lados (`mural_*`) |
+| Pintura da traseira | 20 | 14.000 | +12 | uma por imagem e painéis da galeria (`rearpaint_*`) |
+| Pintura do teto | 2 | 12.000 | +10 | só nos 2 dragões (`roofpaint_*`) |
+
+- **Conferência por amostra** (T-302): `mural_dragao_lua` (30.000 / 22), `rearpaint_dragao_lua_dourada` (14.000 / 12) e
+  `roofpaint_dragao_lua_dourada` (12.000 / 10) batem com os `.tres` de `game/data/parts/`. No `.tres` o Destaque fica no
+  campo `fame`. Nada foi alterado no código.

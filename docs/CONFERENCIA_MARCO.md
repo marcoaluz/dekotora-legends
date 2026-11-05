@@ -259,7 +259,7 @@ Mistura e, novo, **Antigo (ElevenLabs)**. Vale na próxima corrida e na prévia 
 **ElevenLabs** como padrão (o V8 e o Canter ficam nos loops, porque o V8 do ElevenLabs você não escolheu e o Canter
 não tem som do ElevenLabs).
 
-## Imagens novas nos caminhões (T-299) — olhar, conferir os preços (PROPOSTA) e decidir 2 coisas
+## Imagens novas nos caminhões (T-299) — APROVADO em 2026-11-05 (preços); decisões que faltam abaixo
 
 As 17 imagens de `docs/Murais/Pinturas` estão no jogo (grupo **Pinturas** da garagem). A mesma imagem pode ir na
 lateral E na traseira (peças separadas; teto nos 2 dragões). Funciona nos baús, na caçamba e nas tampas da graneleira
