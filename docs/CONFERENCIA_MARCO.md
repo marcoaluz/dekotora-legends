@@ -168,7 +168,7 @@ Responda, para cada uma: **aprovar** (gerar as outras 21 falas dela), **ajustar*
 lenta, menos infantil...; refazer a voz custa ~107 créditos) ou **descartar** (sai do jogo). Observação: o vilão e a
 tímida falam devagar/hesitando, então algumas falas passam de 2,5 s (o jogo espera a fala acabar).
 
-## Ouvir as vozes de OUTRA PESSOA para cada personagem (T-294)
+## Ouvir as vozes de OUTRA PESSOA para cada personagem (T-294) — APROVADAS e no jogo (T-295, ver o fim)
 
 **O que você disse:** as masculinas pareciam a mesma pessoa, só mais animada ou mais brava.
 **O que a medida mostrou:** você tinha razão. Medi o "timbre" (a cor da voz) de cada uma. Entre as 6 masculinas que
@@ -221,3 +221,23 @@ anego 17 e 30, tímida 17 e 30). O jogo espera a fala acabar; se ficar longo dem
    créditos (3 amostras, 2 tomadas).
 
 Também diga se gosta dos sotaques (o aniki e o veterano têm voz do Kansai; o aniki fala kansai-ben) e das gírias novas.
+
+## Vozes novas NO JOGO (T-295) — o que conferir
+
+As 10 pessoas que você aprovou agora são as vozes do jogo, com as **24 falas** de cada uma, no jeito novo de falar
+(yankii rouco de Kanto, veterano com fala de velho, educado em keigo, aniki em kansai-ben, vilão, líder seco,
+novato "-ssu", durona, serena e tímida). `reigi_f32` e `fierce_f20` continuam como estavam (a brava ainda tem só
+as 3 amostras dela). As vozes antigas saíram do jogo; os arquivos estão guardados em `audio_src/voices/_antigas_t295/`.
+
+Como ouvir: abra `res://scenes/tools/voice_test.tscn`, aperte **F6**, escolha a voz no alto e clique nas falas (todas
+têm som agora). Na corrida, os rivais e os bots já falam com as vozes novas; na garagem (MECÂNICA > BUZINA > VOZ DO
+PILOTO) a voz escolhida também. O rival Lua Cromada (`reigi_m30`) passou a ter voz.
+
+Vale ouvir principalmente:
+- As falas que ficaram **mais longas que 2,5 s** (o jogo espera a fala acabar): a maior agora tem 3,6 s. As que
+  passavam de 3,6 s foram refeitas mais rápidas.
+- `yankii_m35_28` e `aniki_m40_28` ("abre caminho..."): o leitor dizia "doa/mitsu" no lugar de 道 (michi); foram
+  refeitas com みち em hiragana e agora dizem "michi".
+- `oyaji_m60_12` (遅いのう): ficou a tomada que diz "nō" (a outra dizia "naa").
+
+Se alguma fala soar errada, diga o arquivo (ex.: `aniki_m40_09`): refazer uma fala custa ~15 créditos.

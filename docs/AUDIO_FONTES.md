@@ -101,7 +101,7 @@ Os 4 mp3 de `docs/som caminhão/` (SFX Jar) são do **BigSoundBank (Joseph Sardi
 
 (`-P` em vez de `-I`: o `-I` esconde o numpy instalado no usuário.)
 
-## Vozes da biblioteca do ElevenLabs (T-294) — CANDIDATAS, ainda não estão no jogo
+## Vozes da biblioteca do ElevenLabs (T-294/T-295) — NO JOGO desde a T-295 (aprovadas pelo Marco em 2026-11-04)
 
 Origem: **Voice Library** (vozes compartilhadas) do ElevenLabs, consultada pela API (`GET /v1/shared-voices?language=ja`)
 em 2026-11-04 pelo `python tools/voice_library.py --fetch`. São vozes de **pessoas reais que publicaram a própria voz**
@@ -120,7 +120,7 @@ Regra de uso que a ferramenta aplica (só baixa e só aceita a voz se tudo for v
 
 Licença: a conta é **Creator (paga)**, o que dá direito de uso comercial do áudio gerado, nos termos dos *Terms of
 Service*, da *Prohibited Use Policy* e do *Voice Library Addendum* do ElevenLabs. Contas grátis não podem usar a
-biblioteca pela API. Cada voz adicionada fica registrada em `game/data/voices/elevenlabs_voices.json` → `candidates`
+biblioteca pela API. Cada voz fica registrada em `game/data/voices/elevenlabs_voices.json` → `voices` (até a T-294, `candidates`)
 (campos `library_voice_id`, `public_owner_id`, `labels`, `license`). Modelo de fala: **Eleven v4** (as vozes da
 biblioteca são verificadas para ele; aceita as mesmas marcações entre colchetes do v3; mesmo custo).
 
@@ -136,6 +136,9 @@ biblioteca são verificadas para ele; aceita as mesmas marcações entre colchet
 | `anego_f30` | `ugYcuAusTuWCSOpJD0Xd` | young | kansai | casual | characters_animation | professional | 1.0× | não | 730 dias |
 | `cool_f30` | `ioLsi3BGjCKHDhF2fNod` | middle_aged | standard | calm | narrative_story | high_quality | 1.0× | não | 730 dias |
 | `gentle_f18` | `K4K6BTclwhxowAzvqVs9` | young | standard | soft | narrative_story | professional | 1.0× | não | 730 dias |
+
+As 10 vozes acima falam as 24 falas de cada personagem no jogo (T-295). As vozes antigas (Voice Design) saíram do
+jogo; os arquivos delas estão em `audio_src/voices/_antigas_t295/` (fora do Git) e o registro em `_antigas_t295` no json.
 
 Testada e deixada de lado (continua na conta, amostras em `audio_src/voices/_t294_alt/yankii_m35_j1cK/ogg/`):
 `yankii_m35` = `j1cKPdeOzvDo6raIjloZ` (young, standard, entertainment_tv), mesmas condições de licença.
