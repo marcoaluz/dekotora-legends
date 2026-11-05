@@ -35,7 +35,12 @@ func test_duration_is_the_longer_of_target_and_real() -> void:
 			if real > 2.5:
 				long_lines += 1
 	check(long_lines >= 14, "as falas acima de 2,5 s estao nos dados (%d)" % long_lines)
-	check(VoiceBank.duration("yankii_m35", "16") > 3.0, "risada longa do yankii (16) segura mais de 3 s")
+	# T-295: the yankii's long laugh (16) is another person now (2.6 s); any line over 3 s holds the channel that long
+	var longest: float = 0.0
+	for vid in VoiceBank.voice_ids():
+		for lid in VoiceBank.voice(vid).audio_durations:
+			longest = maxf(longest, VoiceBank.duration(vid, String(lid)))
+	check(longest > 3.0, "a fala mais longa (%.2f s) segura o canal mais de 3 s" % longest)
 	check_near(VoiceBank.duration("kozo_f18", "29"), float(VoiceBank.text("kozo_f18", "29")["duration"]), 1e-6, "voz sem audio usa o alvo")
 
 

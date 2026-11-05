@@ -43,13 +43,16 @@ func test_garage_shows_the_descriptive_name() -> void:
 
 
 func test_only_three_samples_per_new_voice_with_real_length() -> void:
+	# T-295: boss, leader, rookie, cool and gentle became other people (Voice Library) with the 24 lines; only the
+	# fierce girl is still the T-292 Voice Design with its 3 samples
 	for vid in NEW:
 		var v: VoiceDef = VoiceBank.voice(vid)
 		var have: Array[String] = []
 		for lid in v.lines:
 			if VoiceBank.audio_path(vid, lid) != "":
 				have.append(lid)
-		check_eq(",".join(have), ",".join(SAMPLES[vid]), "%s: so as 3 amostras" % vid)
+		var want: String = ",".join(SAMPLES[vid]) if vid == "fierce_f20" else ",".join(v.lines)
+		check_eq(",".join(have), want, "%s: %s" % [vid, "so as 3 amostras" if vid == "fierce_f20" else "24 falas (T-295)"])
 		for lid in have:
 			check(v.audio_durations.has(lid), "%s_%s: duracao real gravada" % [vid, lid])
 
