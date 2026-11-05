@@ -118,7 +118,7 @@ para um lado ajuda a escolher o lado do caminhão. Se tiver texto/kanji, eu não
    O build procura a imagem primeiro em `docs/Murais/` e depois em `blender/renders/t242/fontes/`. Imagens grandes em
    `docs/Murais/` entram no Git se forem commitadas: prefira deixar só o link anotado e a imagem fora do commit.
 
-## T-242 (ampliação) — murais estilo anime gerados pelo Marco (EXCEÇÃO dele; proposta, ainda fora do jogo)
+## T-242 (ampliação) — murais estilo anime gerados pelo Marco (EXCEÇÃO dele; NO JOGO desde a T-303, ver o fim)
 
 Origem de todos: **gerada pelo Marco (Gemini)**, uso por decisão dele (registrado em `docs/DECISOES.md`, T-242). Sem link de
 museu. Só personagens adultas, sem nudez explícita; nenhum texto/kanji nas imagens. Arquivos em `docs/Murais/` (fora do
@@ -237,3 +237,27 @@ escolhidos (olhos, lua/sol, lanternas, chamas azuis, joias das máscaras); o res
   12,1 MB (cor em JPG; em PNG seriam 42 MB). Teste `test_paint_t299` segura < 15 MB.
 - **Soltas de `docs/Murais/`** (`laterado D.jpeg`, `lateral*.png/jpeg`): são os 5 murais anime da T-242, que ainda estão
   só em proposta (`docs/capturas_t242/anime_proposta.png`), **fora do jogo**: nada foi duplicado. `docs/Murais/Paria/` = T-266.
+
+## T-303 — os murais anime soltos de `docs/Murais` (T-242) — no jogo, grupo Wallpapers
+
+Origem: **arte do Marco, gerada por ele no Gemini** (exceção dele registrada na T-242), uso por decisão dele; aprovados
+por ele em 2026-11-05 ao ver `docs/capturas_t242/anime_proposta.png`. Personagens adultas, sem nudez explícita. Não é
+domínio público. Originais em `docs/Murais/` (fora do Git), **não alterados nem apagados**. Mesma ferramenta da T-299
+(`python -I tools/import_murais_t299.py`, tabela `blender/scripts/lib/t299_murais.py`, bloco T-303), texturas em
+`game/assets/vehicles/dekotora/paint_t303/` (cor JPG q92 + emissão PNG em 1/4). Os 5 pares da proposta continuam os
+mesmos; o lado de cada imagem segue o rosto (rosto à direita no lado direito, à esquerda no esquerdo), espelhando só a
+imagem que precisava (nenhuma tem texto, menos a do carro com placa, que não é espelhada).
+
+| arquivo (docs/Murais) | tamanho | o que entra na textura | usos no jogo |
+| --- | --- | --- | --- |
+| `laterado D.jpeg` | 2064 x 512 | inteira | `wall_anime_neon` (dir.), `wallrear_anime_neon_a`, `wallroof_anime_neon` |
+| `lateral esquerdo.jpeg` | 2064 x 512 | inteira | `wall_anime_neon` (esq., espelhada: rosto para a frente), `wallrear_anime_neon_b` |
+| `lateral 4.jpeg` | 2064 x 512 | inteira | `wall_anime_quimono` (dir., espelhada), `wallrear_anime_quimono_a` |
+| `lateral esquerdo 2.jpeg` | 2064 x 512 | inteira | `wall_anime_quimono` (esq.), `wallrear_anime_quimono_b` |
+| `lateral.png` | 1536 x 1024 (tarja preta) | faixa 16–84% da altura (sem a tarja) | `wall_anime_lua` (dir., espelhada), `wallrear_anime_lua` |
+| `lateral 2.png` | 1536 x 1024 (tarja preta) | faixa 15–84,5% (placa do carro: sem espelho) | `wall_anime_cyber` (esq.), `wallrear_anime_cyber` |
+| `lateral 3.png` | 1536 x 1024 (4 faixas de ~6:1) | inteira; cada faixa é uma arte | faixa 1 `wall_anime_kitsune` (dir., espelhada), faixa 2 `wall_anime_cyber` (dir., espelhada), faixa 3 `wall_anime_lua` (esq.), faixa 4 `wall_anime_kitsune` (esq.); sem traseira (250 px de altura: borrado na porta) |
+
+- Na proposta da T-242 o lado direito do "cyber" era a `lateral 2.png`; aqui ela foi para a esquerda (o rosto está à
+  esquerda e a placa do carro impede espelhar) e a faixa 2 da `lateral 3.png` foi para a direita, espelhada. Mesmo par.
+- **Peso medido**: ETC2 **4,31 MB** (7 texturas + 7 emissões) para as 12 peças; Git 3,1 MB. Teste `test_paint_t303` < 5 MB.

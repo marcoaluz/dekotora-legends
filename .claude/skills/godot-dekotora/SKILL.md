@@ -843,6 +843,8 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Dados: `python -I tools/import_murais_t299.py [--scan] [--force] [--sheet PASTA_ABS]` (varre docs/Murais, só gera o que
   falta; tabela `blender/scripts/lib/t299_murais.py`). Entradas do catálogo têm a chave `t299` (os testes da T-232 pulam
   elas na contagem/"arte única"). Prints `bash tools/capture_t299.sh [prints|garagem|folhas|tudo]`; testes `-- --only=paint_t299`.
+- T-303 (anime da T-242, Wallpapers) usa a mesma ferramenta: texturas em `paint_t303/`, chave `t299.task = "T-303"`
+  (o `test_paint_t299` filtra pela tarefa; o da T-303 é `-- --only=paint_t303`); prints `bash tools/capture_t303.sh`.
 - Armadilha: outro agente pode commitar `pt-BR.json` inteiro com os seus nomes dentro; confira `git show HEAD:...` antes
   de montar o blob.
 

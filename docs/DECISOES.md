@@ -2547,3 +2547,22 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 ## 2026-11-05 · Marco aceita as recomendações (T-299, T-300, T-302)
 - **T-299**: galeria de máscaras = (a) como está (1 traseira com as 6 + 3 traseiras das máscaras só da galeria); grupo = Pinturas; preços APROVADOS: mural ¥30.000/+22, traseira ¥14.000/+12, teto ¥12.000/+10 (31 peças). Murais anime soltos da T-242: NÃO entram agora (dependem de o Marco aprovar `docs/capturas_t242/anime_proposta.png`).
 - **T-300**: toque no celular = 1 toque entra (como está). Rival1: substituído pela T-301 (o Marco liberou o uso: fotinha em Fretes/Campanha e 3D ao lado do caminhão na apresentação).
+
+## 2026-11-05 · Murais anime da T-242 aprovados (T-303)
+- O Marco mandou colocar no jogo os 5 murais anime soltos de `docs/Murais` (`laterado D.jpeg`, `lateral 2.png`, `lateral 3.png`, `lateral 4.jpeg`, `lateral esquerdo 2.jpeg`, `lateral esquerdo.jpeg`, `lateral.png`; ver `docs/capturas_t242/anime_proposta.png`), no grupo Wallpapers (+~4 MB). Aprovação dada ao ver a proposta.
+
+## 2026-11-05 · T-303 · Murais anime da T-242 no jogo (grupo Wallpapers)
+
+- Os 7 arquivos soltos de `docs/Murais` viraram **12 peças Wallpapers**: 5 murais (os pares da proposta da T-242), 6
+  pinturas da traseira (as 6 imagens com resolução que serve na porta) e 1 teto (`laterado D`, cidade neon). Ids
+  `wall_anime_*`, `wallrear_anime_*`, `wallroof_anime_neon`. Preços = PROPOSTA (como a T-299): mural 30.000 ¥/+22,
+  traseira 14.000 ¥/+12, teto 12.000 ¥/+10.
+- Mesma ferramenta da T-299 (a tabela ganhou, opcionais: `box` = só um pedaço vai para a textura, sem a tarja preta;
+  `regions` = faixas dentro da imagem, cada uma com o seu rosto; `mural_aspect` = imagens largas (4:1, 6:1) usam a própria
+  proporção; `out`/`group`/`task`/`origin` por imagem/peça). As peças da T-299 não mudaram (só ganharam `task: "T-299"`).
+- **Escolha do Claude**: rosto olhando para a frente do caminhão, como na T-266/T-299, espelhando as imagens sem texto que
+  estavam com o rosto do lado errado (neon esq., quimono dir., lua dir., kitsune dir., cyber dir.). A `lateral 2.png` tem
+  um carro com placa: não espelha; por isso no "cyber" ela foi para o lado esquerdo e a faixa 2 da `lateral 3.png` para o
+  direito (mesmo par da proposta, lados trocados).
+- `lateral 3.png` (faixas de 250 px de altura) não ganhou traseira: ficaria borrada na porta. Peso ETC2 4,31 MB.
+- Bots/rivais não usam: protocolo não muda (30). APK novo só quando o Marco pedir.

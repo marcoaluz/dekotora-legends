@@ -484,4 +484,6 @@ um problema visual não puder ser entendido pelos renders.
   `SOURCES` (rosto `focus`, `mural_fy`, `rear_focus`, `text`, `glow`; galeria com `layout`) e `PIECES`.
 - `--grid` grava cada imagem com régua de 10% para marcar olhos/lua (as coordenadas são frações da imagem ORIGINAL).
 - Brilho `(x, y, rx, ry, cor, tol, força)`; cor `None` = a elipse inteira (lua/sol: com cor alvo a lua sai manchada).
+- T-303: opcionais por imagem `box` (só esse pedaço vai para a textura), `regions` (faixas com o seu rosto e
+  `mural_aspect`), `out`/`group`/`task`/`origin`; coordenadas sempre em frações da imagem ORIGINAL inteira.
 - Cor em JPG q92 (Git 5x menor que PNG; o APK leva o ETC2 de qualquer jeito); emissão PNG em 1/4.

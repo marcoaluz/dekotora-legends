@@ -331,6 +331,22 @@ Licença do modelo (Meshy + Mixamo): conferida por você, pode usar (registrado 
    só nos Fretes.
 3. Qualidade Baixa fica sem o 3D (só a foto). Na Média (celular) o 3D aparece; o custo medido no PC foi ~3% de FPS.
 
+## Murais anime no jogo (T-303) — olhar e conferir os preços (PROPOSTA)
+
+Os 5 murais anime que você aprovou estão na garagem, botão **Wallpapers** (junto com a Praia): DECORAÇÃO > Lateral
+(Mural), Traseira e Teto. Prints em `docs/capturas_t303/`: `laterais.png` (direita e esquerda, dia e noite, 4 caminhões),
+`traseiras.png`, `cargas_abertas.png` (caçamba, graneleira, Lona verde), `teto.png`, `garagem.png` e `recortes_anime.jpg`.
+
+| Tipo | Quantas | Preço (¥) | Destaque | Peças |
+| --- | --- | --- | --- | --- |
+| Mural (os 2 lados) | 5 | 30.000 | +22 | Dama do quimono na cidade neon; Dama do quimono vermelho e ondas; Damas da lua; Dama cyber e glicínias; Dama da raposa e borboleta azul |
+| Pintura da traseira | 6 | 14.000 | +12 | cidade neon (1) e (2), quimono vermelho (1) e (2), dama da lua e do torii, dama cyber e o dekotora |
+| Pintura do teto | 1 | 12.000 | +10 | Cidade neon e a dama do quimono |
+
+O que mudou da proposta: o rosto agora olha sempre para a frente do caminhão (algumas imagens foram espelhadas; nenhuma
+tem texto) e no "cyber" a imagem com o carro (tem placa) foi para o lado esquerdo. As 4 faixas da `lateral 3.png` são
+baixas demais para a porta de trás, então só viraram murais. Peso no APK: +4,3 MB.
+
 ## T-304 — mapa da estrada na tela de Campanha (2026-11-05) — A CONFERIR
 
 **Como ver**: menu > CAMPANHA. À esquerda a carinha do chefe; no meio o mapa de Kanto com os 3 trechos (dourado = vencido,
