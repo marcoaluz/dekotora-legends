@@ -286,3 +286,26 @@ e da Lona verde (escolha a imagem na ficha da tampa).
 
 Peso no APK: +14,0 MB (as 31 peças; repetir a imagem na traseira/teto não pesa nada a mais). Para ver no celular é
 preciso um APK novo (só quando você pedir).
+
+## T-300 — nome novo e menu principal (2026-11-05) — A CONFERIR
+
+**Como ver no PC**: abra o jogo normalmente. A tela inicial já é a nova.
+- Passe o mouse (ou use as setas / o controle) pelas faixas: cada uma acende, dá um pulinho, faz "tac" e a câmera vai
+  ao lugar dela (mapa na mesa, balcão de fretes, oficina com a porta abrindo, pátio com os rivais...). Enter/clique
+  confirma (taiko e 0,3 s) e abre a tela.
+- Clique no caminhão (ou aperte **H**) para buzinar: os faróis acendem.
+- O dinheiro, a fama e o código ficam nas placas do canto; o rádio embaixo à direita mostra o progresso.
+- DIÁRIO (faixa pequena, embaixo) = recordes por trecho e o botão NOVA CARREIRA (saiu da lista principal).
+- Prints: `docs/capturas_t300/folha_pc_1920x1080.png`, `folha_pc_1600x900.png`, `folha_pc_1366x768.png`,
+  `folha_celular_2400x1080_media.png`, `sequencia_camera_1920x1080.png` (6 quadros de cada movimento) e as telas
+  `tela_*.png`. Vídeo: `builds/t300_menu_camera.avi`.
+
+**Decisões que faltam**:
+1. **Personagem Rival1** (`docs/Referencias/chefe_01/Rival1`, Meshy + Mixamo): ★ (a) não usar no menu agora (a cena já
+   está cheia e o celular agradece); (b) motorista encostado no caminhão no menu (animação parada em loop; +1 modelo com
+   esqueleto, custo a medir no celular); (c) só na abertura do duelo do chefe. A licença do modelo Meshy precisa ser
+   conferida antes de qualquer uso.
+2. **Toque no celular**: hoje 1 toque já confirma (a câmera começa a ir e a tela abre em 0,3 s). Se preferir
+   "1º toque mostra o lugar, 2º toque entra", é só dizer.
+3. Rótulo embaixo do ícone no Android: **Chrome Dynasty** (o nome inteiro não cabe). O título da janela no PC e o .exe
+   usam o nome inteiro.

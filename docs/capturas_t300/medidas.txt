@@ -1,0 +1,15 @@
+T-300 - menu principal novo (cena viva do posto), medido no PC do Marco em 2026-11-05 com o medidor T-289
+(-- --perf), sem vsync, percorrendo as 8 faixas (MenuTour: camera indo a cada lugar, ~26 s cada execucao).
+O "1% pior" inclui as 9 pausas para gravar os prints (PNG 1920x1080), nao e engasgo do jogo.
+
+PC Ultra (Forward+, qualidade 3: SSR nas pocas, nevoa volumetrica, bloom forte, SDFGI), 1920x1080:
+  FPS medio 80,1 | pior segundo 63,6 | 669 chamadas de desenho por quadro (pico 1247) | 290 mil triangulos
+PC Media (Forward+, qualidade 1), 1920x1080:
+  FPS medio 326,5 | pior segundo 271,6 | 311 chamadas (pico 499) | 65 mil triangulos
+Simulacao do celular NO PC (Compatibility, qualidade Media, 2400x1080):
+  FPS medio 356,1 | pior segundo 290,3 | 318 chamadas (pico 496) | 68 mil triangulos
+  -> isto e a GPU do PC, NAO e numero de celular. Nenhum aparelho conectado: no celular, medir com o APK de
+     teste (Opcoes > Avancado > Medidor de desempenho) abrindo o menu; o relatorio sai em files/perf/.
+Referencia: a corrida na Media (T-204) tem 227-322 chamadas; o menu no celular fica na mesma faixa
+(1 caminhao rival no patio em vez de 2, 140 gotas, 10 insetos por poste, sem reflexo em tempo real: as pocas
+usam reflexo falso por shader).

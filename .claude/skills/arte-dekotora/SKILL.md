@@ -102,3 +102,10 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
   (nunca passando da quina). Para-lama acompanha cada eixo e some embaixo do fundo da carga (como o de fábrica); com LED,
   pontos na face de fora; nunca um arco único cobrindo eixos diferentes.
 - Deque nas planas HAYATE estica até o fim do teto (plataforma na cor da peça), sem teto vazio atrás dele (imagem 7).
+
+## Menu principal (T-300)
+
+- Identidade do menu: faixas pintadas (noren, placa de oficina, andon) com padrão japonês, rótulo em pt-BR + kanji dourado
+  em pincel; paleta azul-escuro, vinho, laca e dourado; nada de lista de botões com ícone sobre foto ("cara de IA").
+- A cena atrás é um lugar vivo (posto à noite com chuva) e cada item do menu tem um lugar nela; o caminhão é o do jogador
+  de verdade. No celular: mesma composição com menos partículas e reflexo falso nas poças.

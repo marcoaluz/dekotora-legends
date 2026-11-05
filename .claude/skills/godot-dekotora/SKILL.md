@@ -1171,3 +1171,28 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   Grave o "antes" ANTES de mexer em `game/` (cada gravação abre um Godot novo, que lê os arquivos do momento).
 - Camada de ronco aberto só no caminhão do jogador: `"open_near_only": true` em `EngineSounds.SYN_EXHAUST` (rivais = `positional`).
 - Regerar uma voz dos loops: `python -P tools/synth_truck_audio.py --only syn_i6_` (o filtro `i6` pega também o `i6t`).
+
+## Menu principal novo e nome do jogo (T-300)
+
+- Nome: `config/name` = "Chrome Dynasty: Truck Dekotora", mas a pasta de dados continua a antiga por
+  `config/use_custom_user_dir=true` + `custom_user_dir_name="godot/app_userdata/Kaido Bakuso"` (minúsculo: igual no Windows,
+  que não liga para maiúsculas, e no servidor Linux). **Nunca** tire isso: o perfil do Marco "sumiria". Package id continua.
+- Logo: `ChromeLogo` (`ui/components/chrome_logo.gd`, um shader; as passadas do texto são marcadas pela cor do vértice:
+  magenta = cromo, ciano = dourado) + `NeonSeal` (爆走). Splash: `scenes/tools/make_splash_t300.tscn` (precisa de janela).
+- Padrões japoneses: `JpPattern` (seigaiha/asanoha/kumo/sakura/kikko; `JpPattern.FUNCS` é reaproveitado pelo shader das faixas).
+- Menu: `ui/menu/menu_home.gd` (layout), `menu_banner.gd` (Button: foco = hover; `quiet` no 1º foco não move a câmera;
+  `finish_confirm()` = fim dos 0,3 s, os testes chamam direto), `menu_banner_look.gd` (visual de cada faixa), `menu_plates.gd`,
+  `menu_radio.gd`, `driving_diary.gd`. Fundo: `MenuBgTruckStop` + `MenuStopBuild` (peças), `MenuStopGround` (chão molhado com
+  reflexo falso das luzes registradas por `add_light`, máx. 12), `MenuStopLife` (chuva, vapor, insetos, escape, carros, trem).
+- `MenuBackdrop.focus_spot(id)` / `spot_frame(id)` (`len_k: 0` = lugar fixo; 1 = segue o comprimento do caminhão), movimento
+  de grua automático (sobe e recua enquanto o alvo está longe), parallax, `honk()`, `truck_hit(pos)`.
+- Depuração: `-- --menu-focus=ID`, `--menu-horn`, `--menu-train`, `--screen=diary`, `--menu-tour=PASTA [--tour-every=S]
+  [--tour-no-frames] [--tour-ids=a,b]` (prints de cada lugar + quadros da transição; com `--write-movie X.avi` vira vídeo),
+  `--perf` também no menu (PerfProbe, rota "menu_principal"). Folha de contato sem Pillow:
+  `godot --headless --path game -s res://tools_dev/contact_sheet_t300.gd -- --out=X.png --cols=3 --w=640 A.png B.png`
+  (passe os caminhos num array do bash: a pasta do usuário tem espaço).
+- **Armadilha**: `sign` é função global do GDScript (não use como nome de função estática: "Too many arguments for sign()").
+- **Armadilha (teste de toque)**: num teste sem quadros, rode `notification(Container.NOTIFICATION_SORT_CHILDREN)` nos
+  containers e converta a posição com `root.get_final_transform() * pos` antes de `push_input` (base 960x540 -> janela).
+- **Armadilha (índice do git compartilhado)**: outro agente commitando ao mesmo tempo usa o MESMO índice; prepare os seus
+  blobs só imediatamente antes do seu commit.
