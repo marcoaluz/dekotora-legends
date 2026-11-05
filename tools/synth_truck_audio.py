@@ -36,8 +36,11 @@ PAT_V8 = [(k / 8.0, k, 1.0 if b == "L" else 0.58) for k, b in enumerate("LRRLRLL
 
 VOICES = {
     # lp = muffler low-pass, boom/mid = (Hz, Q, dB) peaks, comb = (pipe echo s, gain), drive = grit
-    "i6": dict(pat=PAT_I6, lp=1900.0, boom=(105.0, 1.0, 3.0), mid=(520.0, 1.0, 7.0), comb=(0.0075, 0.35),
-               drive=2.0, clatter=0.55, bias=0.10, width=0.06, level=1.0, seed=11),
+    # T-298: i6 moved towards Marco's favourites (docs/audio_t298/analise.txt): less 62-125 Hz hum, more 500 Hz-4 kHz
+    # growl/presence. Was lp=1900, boom=(105, 1.0, 3.0), mid=(520, 1.0, 7.0), comb=(0.0075, 0.35), drive=2.0,
+    # clatter=0.55, bias=0.10. i6t, v8 and i4 unchanged (Marco liked them as they are).
+    "i6": dict(pat=PAT_I6, lp=2500.0, boom=(122.0, 1.1, 2.0), mid=(610.0, 0.9, 8.5), comb=(0.0068, 0.41),
+               drive=2.5, clatter=0.65, bias=0.11, width=0.06, level=1.0, seed=11),
     "i6t": dict(pat=PAT_I6, lp=2700.0, boom=(118.0, 1.1, 3.0), mid=(640.0, 1.0, 8.0), comb=(0.0062, 0.42),
                 drive=2.7, clatter=0.45, bias=0.08, width=0.05, level=1.0, seed=23),
     "v8": dict(pat=PAT_V8, lp=2300.0, boom=(85.0, 0.9, 4.0), mid=(420.0, 0.9, 7.0), comb=(0.0092, 0.45),

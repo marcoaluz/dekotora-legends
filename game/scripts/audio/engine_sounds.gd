@@ -31,12 +31,33 @@ const AUDIO_ROOT: String = "res://assets/audio/engines/"
 const SYN_VOICE: Dictionary = {"eng_i6_std": "i6", "eng_i6_tuned": "i6t", "eng_v8": "v8"}
 const LIGHT_BODIES: Array[String] = ["canter"]
 ## Exhaust in the synthesized mode: open-pipe rasp layer (dB; -80 = none), overrun pops, overall gain.
+## T-298 (Marco's favourites, docs/audio_t298/analise.txt): the stock exhaust gets a little open rasp under load (the
+## favourite 6 cyl. runs had it: chrome cut -4 dB, stacks -6 dB; the plain stock one, without it, was rejected 3 times),
+## only on the player's truck (`open_near_only`: rivals far away would not hear it, and it saves 2 voices each); the
+## straight pipe drops from -1 to -4 dB (the tuned 6 cyl. with straight pipe was rejected in the game but liked without
+## the rasp layer: too thin and raspy).
 const SYN_EXHAUST: Dictionary = {
-	"exh_std": {"open_db": -80.0, "pops": false, "gain_db": 0.0},
-	"exh_straight": {"open_db": -1.0, "pops": false, "gain_db": 1.0},
+	"exh_std": {"open_db": -10.0, "pops": false, "gain_db": 0.0, "open_near_only": true},
+	"exh_straight": {"open_db": -4.0, "pops": false, "gain_db": 1.0},
 	"exh_stack": {"open_db": -6.0, "pops": false, "gain_db": 2.5},
 	"exh_chrome_cut": {"open_db": -4.0, "pops": true, "gain_db": 1.0}}
+## T-298: single turbo whine 3 dB lower over the synthesized loops (its 1.45 kHz tone stood +7 dB over the engine in the
+## two rejected runs with it; the twin turbo of the favourite V8 stays as it was).
+const SYN_TURBO_DB: Dictionary = {"turbo_single": -3.0, "turbo_twin": 0.0}
+## T-298: extra level per voice. The light truck (i4) was liked in the preview but rejected in the game, where it was
+## 3 dB quieter at idle than the other runs and got buried under the road noise.
+const SYN_VOICE_DB: Dictionary = {"i4": 2.0}
 static var legacy_default: bool = "--engine-sound=old" in OS.get_cmdline_user_args()
+
+
+## T-298: ElevenLabs loops for this engine sound mode ("old" in Options > Audio, or `--engine-sound=old`).
+static func legacy_for_mode(mode: String) -> bool:
+	return legacy_default or mode == "old"
+
+
+## T-298: ElevenLabs loops on the player's truck now? (Options > Audio > Engine sound = old.) Rivals keep the default.
+static func player_legacy() -> bool:
+	return legacy_for_mode(EngineSoundMode.current())
 
 
 ## Profile of an exhaust id ("" = engine loops). Reads the .tres (data drives the mapping).
@@ -119,10 +140,13 @@ static func synth_spec(engine_id: String, turbo_id: String, exhaust_id: String, 
 	var out: Dictionary = {"set": "syn_" + voice, "voice": voice, "bands": [], "pitch": 1.0, "turbo": "",
 		"turbo_pitch": 1.0, "turbo_db": 0.0, "blowoffs": ["turbo_blowoff_1", "turbo_blowoff_2"], "straight": false,
 		"gains": {}, "profile": exhaust_profile(exhaust_id), "exhaust": exhaust_id, "redline": redline_of(engine_id),
-		"open_db": float(ex["open_db"]), "pops": bool(ex["pops"]), "gain_db": float(ex["gain_db"])}
+		"open_db": float(ex["open_db"]), "pops": bool(ex["pops"]),
+		"gain_db": float(ex["gain_db"]) + float(SYN_VOICE_DB.get(voice, 0.0)),
+		"open_near_only": bool(ex.get("open_near_only", false))}
 	if turbo_id == "turbo_single" or turbo_id == "turbo_twin":
 		out["turbo"] = "turbo_twin_whine" if turbo_id == "turbo_twin" else "turbo_single_whine"
 		out["turbo_pitch"] = 1.0
+		out["turbo_db"] = float(SYN_TURBO_DB.get(turbo_id, 0.0))
 	return out
 
 

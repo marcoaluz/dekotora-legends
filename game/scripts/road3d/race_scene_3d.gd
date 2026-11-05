@@ -422,7 +422,7 @@ func _setup_audio() -> void:
 			music = "boss_enka_rock"
 		elif not tod.headlights:
 			music = "race_day_rock"
-	_audio.setup(sim.trucks[player], EngineSounds.from_descriptor(gs.truck_descriptor()), music)
+	_audio.setup(sim.trucks[player], EngineSounds.from_descriptor(gs.truck_descriptor(), EngineSounds.player_legacy()), music)   # T-298: "old" = ElevenLabs
 	for k in range(_trucks.size()):
 		if k != player:
 			if not online:

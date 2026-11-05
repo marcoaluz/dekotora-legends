@@ -8,7 +8,7 @@ extends RefCounted
 static func preview_engine(gs: Node, changes: Dictionary) -> void:
 	var desc: Dictionary = {"engine": String(gs.profile["engine"]), "turbo": String(gs.profile["turbo"]), "exhaust": String(gs.profile["exhaust"])}
 	desc.merge(changes, true)
-	SoundPreview.engine(gs.get_node("/root/AudioBus"), EngineSounds.from_descriptor(desc))
+	SoundPreview.engine(gs.get_node("/root/AudioBus"), EngineSounds.from_descriptor(desc, EngineSounds.player_legacy()))
 
 
 ## Row: the card's main button (expands) + a small LISTEN button.

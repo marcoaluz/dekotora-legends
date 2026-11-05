@@ -6,8 +6,9 @@ extends RefCounted
 ## game/data/audio/engine_audio.tres (mode on PC, mode_mobile on phones). Pure helpers (tests, no playback).
 
 ## T-260: "rec" = gravacoes reais (rec_*, tools/rec_engine_t260.py) onde existem, senao os loops sintetizados;
-## "loops" = so os loops sintetizados da T-197 (comparar).
-const MODES: Array[String] = ["rec", "loops", "synth", "mix"]
+## "loops" = so os loops sintetizados da T-197 (padrao desde a T-298, pelos favoritos do Marco).
+## T-298: "old" = loops do ElevenLabs no caminhao do jogador (EngineSounds.legacy_for_mode); antes so por linha de comando.
+const MODES: Array[String] = ["rec", "loops", "synth", "mix", "old"]
 const CONFIG_PATH: String = "res://data/audio/engine_audio.tres"
 const VOICE_PATH: String = "res://data/audio/voice_%s.tres"
 
@@ -22,7 +23,7 @@ static func config() -> EngineAudioConfig:
 	return _cfg
 
 
-## Mode from the command line ("" = none given; "old" is the ElevenLabs switch handled by EngineSounds).
+## Mode from the command line ("" = none given; "old" = ElevenLabs, also read by EngineSounds.legacy_default).
 static func cmdline_mode(args: PackedStringArray = OS.get_cmdline_user_args()) -> String:
 	for a in args:
 		if a.begins_with("--engine-sound="):

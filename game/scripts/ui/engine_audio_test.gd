@@ -8,7 +8,8 @@ extends Control
 ##   --cfg=MOTOR:TURBO:ESCAPE:CARROCERIA:jake|nojake:new|old:out|cab [--quit-at-end]. Com --write-movie X.png o
 ##   Godot grava o som exato em X.wav (tools/render_t197_audio.sh, tools/render_t220_audio.sh).
 
-const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops T-197"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
+## T-298: a cena abre no modo padrao do jogo (data/audio/engine_audio.tres; hoje "loops").
+const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops (padrão)"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
 const ACCEL_S: float = 6.0             # ACELERAR: lenta -> corte em 6 s (pé no fundo, uma marcha longa)
 const RELEASE_S: float = 3.0
 ## --ramp (gravacoes da T-220): lenta 2 s, acelera 8 s ate o corte, segura 1 s, solta 4 s, lenta 2 s.
@@ -35,7 +36,7 @@ var _cpu: Label
 var _sliders: Dictionary = {}
 var _body: String = ""
 var _legacy: bool = false
-var _mode: String = "rec"
+var _mode: String = EngineSoundMode.config().mode
 var _interior: bool = false
 var _drive: AudioDriveDemo
 var _quit_at_end: bool = false
@@ -96,7 +97,7 @@ func _build_left(v: VBoxContainer) -> void:
 		_engine_id = "eng_i6_std" if id == "canter" else id)
 	_row(v, "Escapamento", [["exh_std", "Padrão"], ["exh_straight", "Reto"], ["exh_stack", "Chaminés"], ["exh_chrome_cut", "Cromado"]], func(id: String) -> void: _exhaust = id)
 	_row(v, "Turbina", [["turbo_none", "Sem turbo"], ["turbo_single", "Simples"], ["turbo_twin", "Duplo"]], func(id: String) -> void: _turbo = id)
-	_row(v, "Som (T-220: compare)", MODES, func(id: String) -> void:
+	_row(v, "Som (T-220/T-298: compare)", MODES, func(id: String) -> void:
 		_mode = id
 		_legacy = id == "old")
 	for opt in [["Freio-motor", "_jake"], ["Dentro da cabine", "_interior"]]:

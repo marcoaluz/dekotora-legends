@@ -107,7 +107,7 @@ func test_mode_resolution() -> void:
 	check_eq(EngineSoundMode.resolve("synth", "mix", false, cfg), "synth", "linha de comando vence tudo")
 	check_eq(EngineSoundMode.resolve("", "xyz", false, cfg), "loops", "valor invalido = padrao")
 	check_eq(EngineSoundMode.cmdline_mode(PackedStringArray(["--engine-sound=mix"])), "mix", "le --engine-sound=")
-	check_eq(EngineSoundMode.cmdline_mode(PackedStringArray(["--engine-sound=old"])), "", "old e do EngineSounds")
+	check_eq(EngineSoundMode.cmdline_mode(PackedStringArray(["--engine-sound=old"])), "old", "T-298: old e um modo (ElevenLabs)")
 	check(EngineSoundMode.config() != null, "engine_audio.tres carrega")
 	check(EngineSoundMode.voice_def("i6") != null, "voz do 6 cil. existe")
 	check(EngineSoundMode.voice_def("v8") == null, "V8 espera a aprovacao do Marco (continua nos loops)")

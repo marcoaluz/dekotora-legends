@@ -42,7 +42,7 @@ func test_spec_voice_exhaust_and_fallback() -> void:
 	check(float(s["open_db"]) > -60.0, "chamines: ronco de escape aberto")
 	check_near(float(s["redline"]), 2500.0, 0.1, "corte do V8 vem do .tres")
 	check_eq(String(EngineSounds.spec("eng_i6_tuned", "turbo_none", "exh_std")["voice"]), "i6t", "6 cil. preparado")
-	check(float(EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std")["open_db"]) < -60.0, "escape padrao: abafado")
+	check(float(EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std")["open_db"]) <= -8.0, "escape padrao: abafado (T-298: so um pouco de ronco aberto)")
 	check(bool(EngineSounds.spec("eng_i6_std", "turbo_none", "exh_chrome_cut")["pops"]), "cromado cortado: estalos")
 	check_eq(String(EngineSounds.from_descriptor({"engine": "eng_v8", "body": "canter"})["voice"]), "i4", "Canter = 4 cil. leve")
 	check_eq(String(EngineSounds.spec("eng_v8", "turbo_none", "exh_std", true, "", true)["set"]), "v8", "som antigo pedido")

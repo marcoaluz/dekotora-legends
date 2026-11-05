@@ -10,7 +10,9 @@ extends Node
 ## T-220: modo do som (EngineSoundMode): "loops" (acima), "synth" (diesel procedural EngineSynthVoice no lugar dos
 ## loops ON/OFF) ou "mix" (procedural nos graves + loops so nos medios/agudos, barramento EngineLoopsHP). Gravacoes
 ## reais recortadas (rec_<voz>_<on|off>_<rpm>, tools/cut_loops.py) substituem os loops syn_ quando existem.
-## T-260: modo "rec" (padrao) = gravacoes reais (tools/rec_engine_t260.py); "loops" = so os sintetizados (comparar).
+## T-260: modo "rec" = gravacoes reais (tools/rec_engine_t260.py); "loops" = so os sintetizados.
+## T-298: padrao = "loops" (favoritos do Marco, docs/audio_t298); "old" = ElevenLabs no jogador (EngineSounds.player_legacy);
+## com spec do diesel (rivais) "old" toca como "loops".
 
 const BANDS: Array[String] = ["idle", "low", "mid", "high"]
 const CENTERS: Array[float] = [0.0, 0.3, 0.62, 0.95]       # rpm normalizado (0..1) onde cada camada e mais forte
@@ -64,7 +66,7 @@ var _pop_rng := RandomNumberGenerator.new()
 var _doppler: float = 1.0
 var _prev_dist: float = -1.0
 # T-220
-## "" = EngineSoundMode.current(); "loops" | "synth" | "mix" forca (cena de teste). Vale antes do setup_spec.
+## "" = EngineSoundMode.current(); "rec" | "loops" | "synth" | "mix" | "old" forca (cena de teste). Vale antes do setup_spec.
 var mode_override: String = ""
 var sound_mode: String = "loops"
 var proc: EngineSynthVoice = null
@@ -127,6 +129,8 @@ func _setup_diesel(s: Dictionary) -> void:
 	_pops = bool(s.get("pops", false))
 	_pop_rng.seed = hash(_voice) + get_instance_id()
 	var m: String = mode_override if mode_override in EngineSoundMode.MODES else EngineSoundMode.current()
+	if m == "old":                                      # T-298: spec do diesel (rival, ou faltou o arquivo antigo)
+		m = "loops"
 	# T-260: gravacoes reais (rec_*) em todo modo menos "loops" (= os sintetizados da T-197, para comparar)
 	_src = "rec" if m != "loops" and recordings_complete(_voice) else "syn"
 	sound_mode = "rec" if _src == "rec" else "loops"
@@ -144,6 +148,8 @@ func _setup_diesel(s: Dictionary) -> void:
 		_add_proc(vdef)
 	if not positional and "--synth-log" in OS.get_cmdline_user_args():
 		print("ENGINE_SOUND voz=%s modo=%s fonte=%s" % [_voice, sound_mode, _src])
+	if _open_db > -60.0 and positional and bool(s.get("open_near_only", false)):
+		_open_db = -80.0                                 # T-298: ronco leve do escape padrao so no caminhao do jogador
 	if _open_db > -60.0:
 		for r in DieselMix.OPEN_POINTS:
 			_add_layer(DieselMix.layer(_voice, "open", r), true)

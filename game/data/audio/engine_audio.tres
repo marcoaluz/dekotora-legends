@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_ea")
-mode = "rec"
-mode_mobile = "rec"
+mode = "loops"
+mode_mobile = "loops"
 crossover_hz = 300.0
 rate_pc = 22050
 rate_light = 11025
