@@ -357,3 +357,16 @@ Prints dos 6 casos (perfil novo, meio, trecho do chefe, rival que recusa, trecho
 
 **Mudou uma regra**: se o próximo trecho ainda precisa de Fama, a tela agora mostra esse trecho e quanto falta (antes dizia
 "todos concluídos" por engano). Nada mais a decidir.
+
+## T-308 etapa 1 — cerimônia do fim da corrida (2026-11-05) — A CONFERIR
+
+**Como ver**: termine qualquer corrida (Campanha ou Fretes). Na tela de resultado o PAGAMENTO e a Fama sobem contando com
+moedas; depois a placa da NOTA cai com o taiko (letra S, A, B ou C) no canto direito; se você bateu o recorde
+do trecho, ganhou o trecho pela primeira vez, melhorou a nota ou terminou com o maior Destaque de sempre, a faixa rosa
+NOVO RECORDE aparece à esquerda do título com brilho. Toque na tela (ou qualquer tecla/botão) para pular; toque de novo
+em CONTINUAR. Sem corrida: `godot --path game res://scenes/race/race3d.tscn -- --demo=result` (também `result_first`,
+`result_lose`, `result_timeout`).
+Prints (PC 1920x1080 e celular 2400x1080): `docs/capturas_t308_e1/` (contando, placa caindo, final, primeira vitória
+com S, derrota, tempo esgotado).
+
+**Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.

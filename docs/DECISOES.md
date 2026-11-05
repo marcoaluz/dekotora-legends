@@ -2566,3 +2566,20 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   direito (mesmo par da proposta, lados trocados).
 - `lateral 3.png` (faixas de 250 px de altura) não ganhou traseira: ficaria borrada na porta. Peso ETC2 4,31 MB.
 - Bots/rivais não usam: protocolo não muda (30). APK novo só quando o Marco pedir.
+
+## 2026-11-05 · T-308 etapa 1 · Cerimônia do fim da corrida (B1 + B2 + B4)
+
+- **O que entrou**: a tela de resultado conta o PAGAMENTO e a Fama subindo (moedas tilintando, o tom sobe junto), a placa
+  laqueada da NOTA cai com o taiko (letra S / A / B / C, no estilo das placas do menu T-300; sem kanji, T-309) e, se algo melhorou, a
+  faixa NOVO RECORDE aparece com brilho e sino (primeira vitória no trecho, tempo melhor, nota melhor, Destaque maior).
+  O primeiro toque/tecla/botão do controle PULA a animação (mostra tudo pronto); o seguinte é o CONTINUAR de sempre.
+- **Nota não muda dinheiro nem Fama** (é só meta). Números da nota = proposta em `docs/BALANCEAMENTO.md` ("Nota da
+  corrida"): S ≥ 90, A ≥ 72, B ≥ 52, C abaixo ou derrota. **Escolha do Claude**: derrota e tempo esgotado = C sempre.
+- **Perfil**: chaves novas opcionais `routes_done[trecho].best_grade` e `best_destaque` (perfil antigo funciona sem
+  elas; a primeira corrida depois da atualização só preenche, sem faixa falsa). Nada foi migrado nem apagado.
+- **Rede**: o servidor já chama `apply_race_result`; a nota e as faixas vão dentro do resultado (`grade`,
+  `highlights`). Cliente antigo ignora; servidor antigo não manda (o cliente calcula a nota e fica sem faixa). Protocolo
+  não muda por esta etapa.
+- **Sons**: sintetizados no PC (sem ElevenLabs, 0 créditos): `tools/synth_t308_audio.py` grava `coin_tick` e
+  `record_sparkle` (e os das próximas etapas); taiko, `fame_up` e fanfarra já existiam.
+- **Sem escrita japonesa na interface (T-309)**: a nota é a letra, a faixa usa ícones (troféu, relógio, estrela, raio).

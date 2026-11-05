@@ -705,3 +705,27 @@ Preço e Destaque **aprovados pelo Marco em 2026-11-05** (T-307). São as 12 pe�
 - **Conferência por amostra** (T-307): `wall_anime_neon` (30.000 / 22), `wallrear_anime_lua` (14.000 / 12) e
   `wallroof_anime_neon` (12.000 / 10) batem com os `.tres` de `game/data/parts/`. No `.tres` o Destaque fica no
   campo `fame`. Nada foi alterado no código.
+
+## Nota da corrida e "novo recorde" (T-308 etapa 1) — PROPOSTA
+
+A nota **não muda dinheiro nem Fama**: é só uma meta para melhorar (pura, `game/scripts/data/race_grade.gd`).
+Pontos (máximo 100), calculados do resultado da corrida:
+
+| Parte | Pontos | Regra |
+| --- | --- | --- |
+| Vitória | 40 | só se ganhou (derrota/tempo esgotado = nota C sempre) |
+| Folga no prazo | 0–20 | cheio com 25% do prazo sobrando; corrida rápida sem prazo = 15 |
+| Carga | 0–20 | 20 × (1 − perda / 40%) |
+| Peças | 0–10 | 10 − 5 por peça quebrada − 2 por amassada |
+| Ultrapassagens | 0–10 | 2 por ultrapassagem, até 5 |
+
+| Nota | Pontos |
+| --- | --- |
+| S | 90 ou mais |
+| A | 72–89 |
+| B | 52–71 |
+| C | abaixo de 52, ou derrota |
+
+"Novo recorde" (faixa com brilho): primeira vitória no trecho, tempo melhor que o recorde do trecho, nota melhor que a
+melhor do trecho, Destaque maior que o maior com que você já terminou uma corrida. Perfil antigo: a primeira corrida só
+guarda a nota e o Destaque (sem faixa falsa).

@@ -1218,3 +1218,19 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   confere com `Geometry2D.triangulate_polygon`). Rota nova = pôr as cidades e a estrada dela nessas tabelas.
 - Prints da Campanha: `-- --campaign-demo=novo|meio|chefe|recusa|fama|tudo --screen=campaign` (perfil de teste
   `user://demo_profile.json`; "meio"/"chefe" ligam o modo de teste só na memória para o rival aceitar).
+
+## Dopamina T-308 (etapa 1: cerimônia do resultado)
+
+- Tela de resultado = `ui/result_screen.gd` + linha do tempo PURA `ui/result_ceremony.gd` (`step(dt)` devolve eventos
+  `coin/pay_done/fame_done/stamp/highlight/done`; `skip()` sem sons) + `ui/result_grade_plate.gd` (placa laqueada) +
+  `ui/result_highlight.gd` (faixa NOVO RECORDE). Nota pura `data/race_grade.gd` (`RaceGrade.of(res)`, S=0..C=3);
+  faixas `data/race_highlights.gd` (chamado no começo de `GameState.apply_race_result`, ANTES de gravar o recorde;
+  servidor também: vai no resultado em `grade`/`highlights`).
+- Filho de Container que precisa de `scale` (placa caindo): ponha num `Control` simples e posicione à mão
+  (`fit_child_in_rect` zera a escala). `visible = false` num filho de HBox tira o espaço dele: esconda o conteúdo.
+- Depuração: `-- --demo=result|result_first|result_lose|result_timeout --result-at=S` (congela em S s). Prints
+  `bash tools/capture_t308.sh e1` (`--window=WxH` = tamanho exato, PC 1920x1080 e celular 2400x1080).
+- Interface SEM kanji/kana (T-309): só pt-BR/en; japonês só em letreiros do mundo 3D. Sons de UI sintetizados: `python -P tools/synth_t308_audio.py [--only nome]`.
+- i18n sem reformatar: `python -I tools/i18n_add.py CHAVE_ANTERIOR novas.json`.
+- **Armadilha (testes)**: tocar som num teste (`AudioBus.play_sfx`, botão com `pressed.emit()` toca `ui_select`) deixa
+  "ObjectDB instances leaked" no fim: use `quiet = true` na tela e chame o handler direto.

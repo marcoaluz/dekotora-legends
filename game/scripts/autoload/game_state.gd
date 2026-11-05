@@ -1350,6 +1350,8 @@ func apply_action(action: String, arg: String) -> bool:
 
 ## Aplica o resultado: dinheiro, Fama, dano persistente (pecas e sistemas) e progresso da rota.
 func apply_race_result(res: Dictionary, route_id: String, truck: TruckSim) -> void:
+	res["grade"] = RaceGrade.of(res)                                  # T-308: grade and highlights for the result screen
+	res["highlights"] = RaceHighlights.apply(profile, res, route_id)  # (before the route record below is overwritten)
 	profile["money"] = money() + int(res["pay"])
 	profile["fame"] = fame() + int(res["fame"])
 	for p in truck.loadout:
