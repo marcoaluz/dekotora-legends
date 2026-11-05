@@ -1,0 +1,219 @@
+class_name MenuBgTruckStop
+extends MenuBackdrop
+## T-300: the living scene behind the main menu (default "a"): a truck-stop yard at night in fine rain. The player's
+## REAL truck (parts, paint, decals) idles in its bay: the body shivers a little, hazard lights blink, the exhaust
+## puffs, the engine murmurs; puddles reflect the neon, steam rises, moths circle the lamps, cars run on the
+## expressway and a train passes now and then. Each menu banner has a place here (`spot_frame`): Campaign = the map on
+## the terrace table, Freight = the freight counter, Garage = the workshop (its door rolls up), Multiplayer = the yard
+## with two parked rivals, plus the truck itself for Quick race / Settings / Diary. Pieces: MenuStopBuild (static
+## props), MenuStopGround (wet ground), MenuStopLife (moving things). Quality: Settings.quality (phone = Media).
+
+const HEADLIGHT_S: float = 6.0          # headlights stay on after the horn
+const DOOR_OPEN_S: float = 1.1
+const IDLE_RPM: float = 0.05
+const YARD_RIVALS: Array[String] = ["boss_kanto", "rival_coast"]
+
+var q: int = 1
+var tod: TimeOfDay
+var ground := MenuStopGround.new()
+var life: MenuStopLife
+var door: Node3D
+var door_open: float = 0.0              # 0 closed .. 1 open (tests read it)
+var yard: Array[TruckNode] = []
+var engine: EngineAudio
+var _door_goal: float = 0.0
+var _inside: OmniLight3D
+var _head_t: float = 0.0
+var _head_light: int = -1
+var _signs: Dictionary = {}
+var _heads: Array[Vector3] = []
+
+
+func _build_scene() -> void:
+	q = int(get_node("/root/Settings").quality)
+	tod = UltraLook.tune_tod(TimeOfDay.by_id(&"night"), q, true)
+	WorldEnv.create(self, false, tod)
+	ground.build(self, 260.0, UltraLook.active(q), q >= 1)
+	MenuStopBuild.markings(self)
+	_signs = MenuStopBuild.store(self)
+	MenuStopBuild.freight_office(self)
+	var ws: Dictionary = MenuStopBuild.workshop(self)
+	door = ws["door"]
+	_inside = ws["inside"]
+	var tower: Label3D = MenuStopBuild.tower(self)
+	var posts: Array[Vector3] = [Vector3(6.2, 0, -2.0), Vector3(-6.2, 0, 5.0), Vector3(6.2, 0, -24.0), Vector3(-7.0, 0, -22.0)]
+	var heads: Array[Vector3] = MenuStopBuild.lamps(self, posts, 2 if q <= 1 else 3)
+	_heads = heads
+	var mast: Vector3 = MenuStopBuild.yard_mast(self, q >= 2)
+	var ex: Dictionary = MenuStopBuild.expressway(self, MenuStopLife.cars_count(q))
+	var train: Node3D = MenuStopBuild.railway(self) if q >= 1 else null
+	var beacons: Array[MeshInstance3D] = MenuStopBuild.skyline(self)
+	# lights reflected in the puddles (fake below Ultra)
+	ground.add_light(Vector3(MenuStopBuild.STORE_X + 0.45, 5.2, -1.0), MenuStopBuild.NEON_PINK, 1.3, 2.2)
+	ground.add_light(Vector3(MenuStopBuild.STORE_X + 0.45, 5.2, -9.0), MenuStopBuild.NEON_CYAN, 1.0, 1.4)
+	ground.add_light(Vector3(-14.5, 9.6, 12.5), MenuStopBuild.NEON_GOLD, 1.2, 1.6)
+	ground.add_light(Vector3(MenuStopBuild.WORKSHOP_X - 0.25, 6.4, MenuStopBuild.DOOR_Z), MenuStopBuild.NEON_CYAN, 0.9, 2.5)
+	ground.add_light(Vector3(-8.5, 3.0, MenuStopBuild.OFFICE_Z), MenuStopBuild.NEON_GOLD, 0.8, 1.5)
+	ground.add_light(mast, Color(0.85, 0.9, 1.0), 0.9, 1.2)
+	for h in heads:
+		ground.add_light(h, MenuStopBuild.SODIUM, 1.1, 1.0)
+	_head_light = ground.add_light(Vector3(0, 1.0, -12.5), Color(1.0, 0.96, 0.88), 0.0, 3.0)
+	life = MenuStopLife.new()
+	add_child(life)
+	life.set_cars(ex["cars"])
+	life.set_train(train)
+	life.set_beacons(beacons)
+	life.add_flicker(_signs["drivein"], [Vector2(4.0, 4.06), Vector2(4.12, 4.2), Vector2(4.3, 4.34)], 7.3)
+	life.add_flicker(_signs["open_sign"], [Vector2(1.0, 1.5)], 2.0)
+	life.add_flicker(tower, [Vector2(9.1, 9.16)], 11.0)
+	_spawn_yard()
+
+
+func _ready() -> void:
+	super._ready()
+	life.setup(q, cam, tod)
+	life.add_insects(_heads, tod)
+	_after_truck()
+	for a in OS.get_cmdline_user_args():
+		if a == "--menu-train":                  # screenshots: the train passes now
+			life.send_train()
+
+
+func hero_frame() -> Dictionary:
+	return {"target": Vector3(-0.6, 1.9, -6.0), "dist": 19.5, "az": 38.0, "el": 6.5, "shift": 0.13}
+
+
+## Where the camera goes for each banner (absolute places use len_k = 0).
+func spot_frame(id: String) -> Dictionary:
+	match id:
+		"campaign":
+			return {"target": Vector3(MenuStopBuild.STORE_X + 2.3, 1.1, -6.5), "dist": 4.5, "az": 68.0, "el": 30.0, "shift": 0.13, "len_k": 0.0}
+		"freight":
+			return {"target": Vector3(-6.4, 2.0, MenuStopBuild.OFFICE_Z), "dist": 12.5, "az": 18.0, "el": 8.0, "shift": 0.18, "len_k": 0.0}
+		"garage":
+			return {"target": Vector3(MenuStopBuild.WORKSHOP_X + 2.0, 3.4, MenuStopBuild.DOOR_Z), "dist": 17.0, "az": -100.0, "el": 6.0, "shift": 0.17, "len_k": 0.0}
+		"multiplayer":
+			return {"target": Vector3(10.5, 2.2, 10.0), "dist": 18.5, "az": -12.0, "el": 8.0, "shift": 0.16, "len_k": 0.0}
+		"quick":
+			return {"target": Vector3(0.0, 1.5, -10.5), "dist": 9.5, "az": 18.0, "el": 3.0, "shift": 0.2}
+		"settings":
+			return {"target": Vector3(0.4, 2.2, -10.0), "dist": 10.0, "az": 58.0, "el": 6.0, "shift": 0.17}
+		"diary":
+			return {"target": Vector3(0.9, 2.4, -10.4), "dist": 6.8, "az": 52.0, "el": 11.0, "shift": 0.12}
+		"quit":
+			return {"target": Vector3(0.0, 2.0, -2.0), "dist": 34.0, "az": 48.0, "el": 20.0, "shift": 0.1, "len_k": 0.0}
+	return {}
+
+
+func _spot_changed(id: String) -> void:
+	_door_goal = 1.0 if id == "garage" else 0.0
+	if id == "quick":
+		_light_up(3.0)
+
+
+func spawn_truck() -> void:
+	super.spawn_truck()
+	truck.set_headlights(false)                  # parked: marker lights on, headlights only after the horn
+	if life != null and life.cam != null:       # after setup (the first truck is dressed in _ready)
+		_after_truck()
+
+
+## Exhaust and idle engine of the (new) player truck.
+func _after_truck() -> void:
+	var stack: Vector3 = _stack_top()
+	life.add_exhaust(truck, stack if stack != Vector3.INF else Vector3(1.05, 0.42, -8.4), stack != Vector3.INF)
+	if engine != null:
+		engine.queue_free()
+	var gs: Node = get_node("/root/GameState")
+	var desc: Dictionary = {"engine": String(gs.profile.get("engine", "eng_i6_std")), "turbo": String(gs.profile.get("turbo", "turbo_none")),
+			"exhaust": String(gs.profile.get("exhaust", "exh_std"))}
+	var spec: Dictionary = EngineSounds.from_descriptor(desc, EngineSounds.player_legacy())
+	spec["gain_db"] = float(spec.get("gain_db", 0.0)) - 15.0
+	engine = EngineAudio.new()
+	engine.name = "IdleEngine"
+	if q <= 1:
+		engine.mode_override = "loops"           # phone: no CPU synth in the menu
+	add_child(engine)
+	engine.setup_spec(spec, false)
+
+
+## Top of the installed exhaust stacks in truck coordinates (INF = none: the stock pipe under the chassis).
+func _stack_top() -> Vector3:
+	var gs: Node = get_node("/root/GameState")
+	for d in gs.installed_part_defs():
+		if String(d.slot) != "exhaust_stacks":
+			continue
+		var best := Vector3.INF
+		for n in truck._acc_nodes.get(String(d.id), []):
+			for mi in (n as Node).find_children("*", "MeshInstance3D", true, false):
+				var m: MeshInstance3D = mi
+				var bb: AABB = m.global_transform * m.get_aabb()
+				var top: Vector3 = truck.to_local(bb.get_center() + Vector3(0, bb.size.y * 0.5, 0))
+				if best == Vector3.INF or top.y > best.y:
+					best = top
+		return best
+	return Vector3.INF
+
+
+## Two parked rivals in the yard (Multiplayer spot), with their own parts and paint. Fewer on the phone.
+func _spawn_yard() -> void:
+	var n: int = 0 if q <= 0 else (1 if q == 1 else 2)
+	var gs: Node = get_node("/root/GameState")
+	for i in n:
+		var r: RivalDef = load("res://data/rivals/%s.tres" % YARD_RIVALS[i]) as RivalDef
+		var t := TruckNode.new()
+		t.body_kind = r.body if r.body != "" else "base"
+		t.cab_kind = BodyDef.default_cab(t.body_kind, CabCatalog.DEFAULT)
+		t.chrome_mode = "night"
+		t.position = Vector3(11.4 + i * 5.9, 0.0, 18.0)
+		add_child(t)
+		var defs: Array[PartDef] = []
+		for pid in PartRules.fitting_ids(Array(r.part_ids), t.body_kind, t.cab_kind):
+			var d: PartDef = gs.part(pid)
+			if d != null:
+				defs.append(d)
+		t.apply_loadout(defs)
+		t.set_paint_color(r.paint)
+		t.set_lights_on(true)
+		t.set_headlights(false)
+		t.set_light_pattern(LightPatterns.IDS[(i + 2) % LightPatterns.IDS.size()])
+		yard.append(t)
+
+
+## Horn: the player's horn plays, the headlights light up (and their glint in the puddles) for a few seconds.
+func honk() -> void:
+	super.honk()
+	_light_up(HEADLIGHT_S)
+
+
+func _light_up(s: float) -> void:
+	_head_t = maxf(_head_t, s)
+	if truck != null:
+		truck.set_headlights(true)
+
+
+func headlights_on() -> bool:
+	return _head_t > 0.0
+
+
+func _animate(delta: float) -> void:
+	if truck != null:
+		# idle: the body shivers with the engine (two frequencies), the hazard lights blink
+		var shiver: float = sin(_t * 2.0 * PI * 11.0) * 0.6 + sin(_t * 2.0 * PI * 17.3) * 0.4
+		var length: float = 11.5 + truck.front_delta()
+		truck.set_body_motion(shiver * 0.0012, sin(_t * 2.0 * PI * 0.7) * 0.0006, shiver * 0.0035, length)
+		truck.set_signal(2)
+	for t in yard:
+		t.set_signal(0)
+	if engine != null:
+		engine.update(delta, IDLE_RPM, 0.0, 0.0)
+	if _head_t > 0.0:
+		_head_t -= delta
+		if _head_t <= 0.0 and truck != null:
+			truck.set_headlights(false)
+	ground.set_light(_head_light, 1.6 if _head_t > 0.0 else 0.0)
+	door_open = move_toward(door_open, _door_goal, delta / DOOR_OPEN_S)
+	var k: float = door_open * door_open * (3.0 - 2.0 * door_open)
+	door.position.y = k * (MenuStopBuild.DOOR_H - 0.3)
+	door.scale.y = 1.0 - k * 0.9
+	_inside.light_energy = 0.15 + 1.6 * k

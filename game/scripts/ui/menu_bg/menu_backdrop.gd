@@ -1,10 +1,14 @@
 class_name MenuBackdrop
 extends Node3D
 ## Fundo 3D da tela inicial (T-138): o caminhao do jogador numa cena leve. Duas opcoes nas Opcoes > Graficos:
-##   a  = posto de estrada a noite com neon (MenuBgRestStop) — padrao
+##   a  = patio do posto de caminhoneiros a noite, cena viva (MenuBgTruckStop, T-300) — padrao
+##   a_old = o posto da T-138 (MenuBgRestStop; so por argumento, para comparar)
 ##   b  = rodovia a noite, caminhao passando em camera lenta (MenuBgHighway)
 ##   hall = galpao da garagem (o fundo antigo, MenuBgHall; so por argumento, para comparar)
 ## Escolha: Settings.menu_bg, ou o argumento `-- --menu-bg=a|b|hall` (manda). A base cuida do caminhao e da camera.
+## T-300: a camera tambem vai a "lugares" da cena quando uma faixa do menu ganha o foco (`focus_spot(id)`, cada cena
+## diz onde fica cada lugar em `spot_frame`), tem parallax leve (mouse no PC, inclinacao ou arrasto no celular) e o
+## caminhao buzina e acende os farois ao ser tocado (`honk()`).
 
 const DEFAULT_KIND: String = "a"
 ## Fundos que aparecem nas Opcoes (texto em options.menu_bg_<kind>).
@@ -17,6 +21,11 @@ var cam: Camera3D
 var _goal: Dictionary = {"target": Vector3(0, 1.6, -6.0), "dist": 15.0, "az": 36.0, "el": 6.0, "shift": 0.22}
 var _cur: Dictionary = {}
 var _t: float = 0.0
+var spot: String = ""                    # T-300: lugar da cena em foco ("" = vitrine)
+var _par: Vector2 = Vector2.ZERO          # T-300: parallax atual (-1..1) e o alvo vindo do mouse/inclinacao/toque
+var _par_goal: Vector2 = Vector2.ZERO
+var _drag: Vector2 = Vector2.ZERO
+const PARALLAX_DEG := Vector2(3.2, 1.6)   # quanto o parallax gira a camera (graus de azimute e elevacao)
 
 
 ## Cria o fundo pedido por `--menu-bg=` (ou o padrao).
@@ -32,7 +41,9 @@ static func create(kind: String = "") -> MenuBackdrop:
 			return MenuBgHighway.new()
 		"hall":
 			return MenuBgHall.new()
-	return MenuBgRestStop.new()
+		"a_old":
+			return MenuBgRestStop.new()
+	return MenuBgTruckStop.new()
 
 
 func _ready() -> void:
@@ -92,7 +103,69 @@ func set_body(kind: String) -> void:
 
 ## Vitrine da tela inicial: caminhao a direita (menu a esquerda).
 func focus_hero() -> void:
-	_goal = hero_frame()
+	spot = ""
+	_goal = _norm(hero_frame())
+	_spot_changed("")
+
+
+## T-300: leva a camera ao lugar da cena ligado a faixa `id` do menu (sem lugar = vitrine).
+func focus_spot(id: String) -> void:
+	var f: Dictionary = spot_frame(id)
+	if f.is_empty():
+		focus_hero()
+		return
+	spot = id
+	_goal = _norm(f)
+	_spot_changed(id)
+
+
+## Campos de todo enquadramento: `len_k` = 1 segue o comprimento do caminhao (vitrine), 0 = lugar fixo da cena.
+static func _norm(f: Dictionary) -> Dictionary:
+	var g: Dictionary = f.duplicate()
+	if not g.has("len_k"):
+		g["len_k"] = 1.0
+	return g
+
+
+## Enquadramento de cada lugar (subclasses). Vazio = vitrine.
+func spot_frame(_id: String) -> Dictionary:
+	return {}
+
+
+## A camera foi para outro lugar (subclasses: abrir a porta da oficina etc.). "" = vitrine.
+func _spot_changed(_id: String) -> void:
+	pass
+
+
+## T-300: buzina do caminhao do jogador (a escolhida na oficina) e farois acesos por alguns segundos.
+func honk() -> void:
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null:
+		SoundPreview.horn(gs, String(gs.installed_horn()))
+	if truck != null:
+		truck.set_headlights(true)
+
+
+## T-300: o ponto da tela (pixels da janela) esta em cima do caminhao do jogador?
+func truck_hit(screen_pos: Vector2) -> bool:
+	if truck == null or cam == null:
+		return false
+	var from: Vector3 = cam.project_ray_origin(screen_pos)
+	var dir: Vector3 = cam.project_ray_normal(screen_pos)
+	var front: float = -11.8 - truck.front_delta()
+	var box := AABB(truck.global_position + Vector3(-1.45, 0.0, front), Vector3(2.9, 4.2, -front + 0.3))
+	return box.intersects_ray(from, dir) != null
+
+
+func _input(event: InputEvent) -> void:
+	var vs: Vector2 = get_viewport().get_visible_rect().size
+	if event is InputEventMouseMotion and not OS.has_feature("mobile"):
+		var m: Vector2 = (event as InputEventMouseMotion).position
+		_par_goal = ((m / vs) * 2.0 - Vector2.ONE).clamp(-Vector2.ONE, Vector2.ONE)
+	elif event is InputEventScreenDrag:
+		_drag += (event as InputEventScreenDrag).relative / (vs * 0.5)
+		_drag = _drag.clamp(-Vector2.ONE, Vector2.ONE)
+		_par_goal = _drag
 
 
 ## Painel grande aberto (mercado, opcoes): o caminhao fica centralizado e mais longe, atras do vidro.
@@ -100,7 +173,9 @@ func focus_default() -> void:
 	var g: Dictionary = hero_frame()
 	g["dist"] = float(g["dist"]) * 1.25
 	g["shift"] = 0.0
-	_goal = g
+	spot = ""
+	_goal = _norm(g)
+	_spot_changed("")
 
 
 ## Enquadramento de vitrine de cada cena (subclasses podem trocar).
@@ -110,6 +185,13 @@ func hero_frame() -> Dictionary:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if OS.has_feature("mobile"):                    # inclinacao do aparelho (sem sensor = 0: so o toque)
+		var g: Vector3 = Input.get_gravity()
+		if g.length() > 1.0:
+			var tilt := Vector2(clampf(g.x / 4.0, -1.0, 1.0), clampf((g.z + 4.0) / 4.0, -1.0, 1.0))
+			_par_goal = (tilt + _drag).clamp(-Vector2.ONE, Vector2.ONE)
+		_drag = _drag.move_toward(Vector2.ZERO, delta * 0.15)
+	_par = _par.lerp(_par_goal, 1.0 - exp(-2.5 * delta))
 	_place_camera(1.0 - exp(-3.0 * delta))
 	_animate(delta)
 
@@ -128,18 +210,22 @@ func _place_camera(k: float) -> void:
 			_cur[key] = (_cur[key] as Vector3).lerp(_goal[key], k)
 		else:
 			_cur[key] = _goal[key]
-	var len_d: float = float(TruckNode.LENGTH_DELTA.get(truck.body_kind, 0.0)) if truck != null else 0.0
+	var len_d: float = float(TruckNode.LENGTH_DELTA.get(truck.body_kind, 0.0)) * float(_cur.get("len_k", 1.0)) if truck != null else 0.0
 	var tg: Vector3 = _cur["target"]
+	# T-300: crane move: while the camera travels between places it rises and backs off (no clipping into the
+	# truck or the buildings on the way), and settles when it arrives
+	var travel: float = clampf((tg.distance_to(_goal["target"] as Vector3)) / 22.0, 0.0, 1.0)
 	tg.z -= len_d * 0.5
-	var az: float = deg_to_rad(float(_cur["az"]) + sin(_t * 0.12) * 3.0)
-	var el: float = deg_to_rad(float(_cur["el"]) + sin(_t * 0.09) * 0.8)
+	var az: float = deg_to_rad(float(_cur["az"]) + sin(_t * 0.12) * 3.0 + _par.x * PARALLAX_DEG.x)
+	var el: float = deg_to_rad(float(_cur["el"]) + sin(_t * 0.09) * 0.8 - _par.y * PARALLAX_DEG.y + travel * 16.0)
 	var dir := Vector3(sin(az) * cos(el), sin(el), -cos(az) * cos(el))
 	var vs: Vector2 = get_viewport().get_visible_rect().size
 	var aspect_k: float = clampf((16.0 / 9.0) / maxf(vs.x / maxf(vs.y, 1.0), 0.1), 0.8, 1.15)
-	var reach: float = float(_cur["dist"]) * aspect_k * (1.0 + len_d * 0.04)
+	var reach: float = float(_cur["dist"]) * aspect_k * (1.0 + len_d * 0.04) * (1.0 + travel * 0.35)
 	cam.global_position = tg + dir * reach
 	cam.look_at(tg, Vector3.UP)
 	cam.global_position -= cam.global_transform.basis.x * (float(_cur["shift"]) * reach)
+	cam.global_position.y += sin(_t * 0.31) * 0.03 * reach / 15.0      # T-300: respiracao (sobe e desce bem pouco)
 
 
 # ---------------------------------------------------------------- pecas simples (cenas leves)

@@ -1,14 +1,20 @@
 extends Node3D
-## Tela inicial: logo, caminhao do jogador em destaque (fundo 3D MenuBackdrop: posto a noite ou rodovia,
-## `--menu-bg=a|b|hall`) e menu com acoes reais: Continuar (proximo frete liberado), Nova carreira (com
-## confirmacao), Garagem, Mercado de fretes, Multiplayer, Corrida rapida, Configuracoes e Sair.
-## Saldo e fama no topo direito; progresso e codigo do jogador no rodape. Layout por containers (T-138).
-## Depuracao: --screen=options|market|newcareer, --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de
-## teste user://demo_profile.json com Fama 500 e esse modelo: Mercado com os bloqueios por carroceria, T-145).
+## Tela inicial (T-300): cena viva 3D atras (MenuBackdrop; padrao = patio do posto de caminhoneiros, MenuBgTruckStop) e
+## o menu em faixas pintadas (MenuHome): Campanha (proximo frete liberado), Fretes (mercado), Garagem, Multiplayer,
+## Corrida rapida e as pequenas Configuracoes, Diario de direcao (recordes, nova carreira) e Sair. Focar uma faixa
+## leva a camera ao lugar dela na cena; confirmar toca o taiko e espera 0,3 s. Tocar no caminhao (ou H / botao X do
+## controle) buzina e acende os farois. Dinheiro, fama e codigo nas placas do canto; progresso no radio do caminhao.
+## Depuracao: --screen=options|market|newcareer|diary, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
+## --menu-train, --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
+
+## Seconds without input before the camera goes back to the truck (attract mode).
+const IDLE_BACK_S: float = 9.0
 
 var stage: MenuBackdrop
+var home: MenuHome
 var _ui: Control
 var _panel: Control
+var _idle: float = 0.0
 
 
 func _ready() -> void:
@@ -23,6 +29,7 @@ func _ready() -> void:
 			gs.new_profile()
 			gs.profile["fame"] = 500
 			gs.profile["body"] = a.substr(12)
+	DebugShot.force_window(self)
 	stage = MenuBackdrop.create()
 	add_child(stage)
 	var layer := CanvasLayer.new()
@@ -33,25 +40,43 @@ func _ready() -> void:
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_ui)
 	var screen: String = ""
+	var focus: String = ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--screen="):
 			screen = a.substr(9)
+		elif a.begins_with("--menu-focus="):
+			focus = a.substr(13)
 	match screen:
 		"options":
 			_show_options()
 		"market", "campaign":
 			_show_market()
+		"diary":
+			_show_diary()
 		"newcareer":
 			_show_main()
 			_confirm_new_career()
 		_:
-			_show_main()
+			_show_main(focus)
+	if PerfProbe.enabled():                       # T-289 no menu: Opcoes > Avancado (build de teste) ou -- --perf
+		var probe := PerfProbe.new()
+		probe.route_id = "menu_principal"
+		probe.time_id = "noite"
+		probe.phase_fn = func() -> String: return "corrida"   # a fase "corrida" e a que entra no resumo
+		add_child(probe)
+	if MenuTour.wanted():                         # depuracao: prints e video da camera por faixa (T-300)
+		var tour := MenuTour.new()
+		add_child(tour)
+		tour.home = home
+	if "--menu-horn" in OS.get_cmdline_user_args():
+		get_tree().create_timer(0.6).timeout.connect(stage.honk)
 	DebugShot.arm(self)
 
 
 func _clear_panel() -> void:
 	if _panel != null:
 		_panel.queue_free()
+	home = null
 	_panel = Control.new()
 	_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -67,82 +92,43 @@ func _next_route() -> RouteDef:
 	return null
 
 
-func _show_main() -> void:
+## Menu de faixas. `focus` = faixa que comeca com foco E com a camera no lugar dela (capturas); "" = Campanha sem
+## mexer a camera (o caminhao fica na vitrine).
+func _show_main(focus: String = "") -> void:
 	_clear_panel()
 	stage.focus_hero()
-	var gs: Node = get_node("/root/GameState")
-	# faixa escura a esquerda (leitura do menu) com degrade para a direita; presa a esquerda, altura toda
-	var grad := Gradient.new()
-	grad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	grad.colors = PackedColorArray([Color(0.02, 0.03, 0.07, 0.9), Color(0.02, 0.03, 0.07, 0.6), Color(0.02, 0.03, 0.07, 0.0)])
-	var gt := GradientTexture2D.new()
-	gt.gradient = grad
-	gt.fill_to = Vector2(1, 0)
-	var scrim := TextureRect.new()
-	scrim.texture = gt
-	scrim.stretch_mode = TextureRect.STRETCH_SCALE
-	scrim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	scrim.anchor_bottom = 1.0
-	scrim.offset_right = 600.0
-	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.add_child(scrim)
-	var margin: MarginContainer = UiKit.screen_margin(32, 16)
-	_panel.add_child(margin)
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(row)
-	# coluna esquerda: logo, menu, rodape (progresso)
-	var left := VBoxContainer.new()
-	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	left.add_theme_constant_override("separation", 6)
-	row.add_child(left)
-	left.add_child(UiKit.logo(0.9))
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 0)
-	left.add_child(box)
-	var items: Array = [
-		[Tr.t("menu.continue"), "play", _continue],
-		[Tr.t("menu.new_career"), "rotate-ccw", _confirm_new_career],
-		[Tr.t("menu.garage"), "warehouse", func() -> void: SceneFader.go(get_tree(), "res://scenes/garage/garage.tscn")],
-		[Tr.t("menu.market"), "package", _show_market],
-		[Tr.t("menu.multiplayer"), "users", func() -> void: SceneFader.go(get_tree(), "res://scenes/lobby/lobby.tscn")],
-		[Tr.t("menu.race_quick"), "flag", _quick_race],
-		[Tr.t("menu.settings"), "settings", _show_options],
-		[Tr.t("menu.quit"), "log-out", func() -> void: get_tree().quit()],
-	]
-	var first: Button = null
-	for it in items:
-		var b: Button = UiKit.nav_button(String(it[0]), String(it[1]), Vector2(330, 38))
-		b.pressed.connect(it[2])
-		box.add_child(b)
-		if first == null:
-			first = b
-	first.grab_focus.call_deferred()
-	left.add_child(UiKit.spacer(true))
-	var next: RouteDef = _next_route()
-	var done: int = (gs.profile["routes_done"] as Dictionary).size()
-	var total: int = FreightMarket.all_routes().size()
-	var foot := VBoxContainer.new()
-	foot.add_theme_constant_override("separation", 0)
-	foot.add_child(UiTheme.label(Tr.t("menu.progress", [done, total]), 14, UiTheme.TEXT_DIM))
-	var nxt: String = Tr.t("menu.next", [Tr.t("route." + String(next.id))]) if next != null else Tr.t("menu.all_done")
-	foot.add_child(UiTheme.label(nxt, 14, UiTheme.CYAN))
-	left.add_child(foot)
-	row.add_child(UiKit.spacer())
-	# coluna direita: saldo e fama no topo, codigo do jogador embaixo
-	var right := VBoxContainer.new()
-	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(right)
-	var chips := HBoxContainer.new()
-	chips.add_theme_constant_override("separation", 8)
-	chips.alignment = BoxContainer.ALIGNMENT_END
-	chips.add_child(UiKit.chip("coins", Tr.yen(gs.money()), UiTheme.GOLD))
-	chips.add_child(UiKit.chip("star", "%s %d" % [Tr.t("hud.fame"), gs.fame()]))
-	right.add_child(chips)
-	right.add_child(UiKit.spacer(true))
-	var code: Label = UiTheme.label(Tr.t("menu.player_code", [String(gs.profile["player_code"])]), 13, UiTheme.TEXT_DIM)
-	code.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	right.add_child(code)
+	home = MenuHome.new()
+	home.build(get_node("/root/GameState"))
+	home.spotlight.connect(func(id: String) -> void:
+		_idle = 0.0
+		stage.focus_spot(id))
+	home.chosen.connect(_choose)
+	_panel.add_child(home)
+	if focus != "" and home.banner(focus) != null:
+		home.banner(focus).grab_focus.call_deferred()
+	else:
+		home.focus_first.call_deferred("campaign")
+
+
+## O que cada faixa abre (depois da animacao de confirmacao).
+func _choose(id: String) -> void:
+	match id:
+		"campaign":
+			_continue()
+		"freight":
+			_show_market()
+		"garage":
+			SceneFader.go(get_tree(), "res://scenes/garage/garage.tscn")
+		"multiplayer":
+			SceneFader.go(get_tree(), "res://scenes/lobby/lobby.tscn")
+		"quick":
+			_quick_race()
+		"settings":
+			_show_options()
+		"diary":
+			_show_diary()
+		"quit":
+			get_tree().quit()
 
 
 func _continue() -> void:
@@ -171,13 +157,33 @@ func _quick_race() -> void:
 
 func _show_market() -> void:
 	_clear_panel()
-	stage.focus_default()
+	stage.focus_spot("freight")
 	var fm := FreightMarket.new()
-	fm.back_pressed.connect(_show_main)
+	fm.back_pressed.connect(_back_to("freight"))
 	fm.contract_chosen.connect(func(c: Dictionary) -> void:
 		get_node("/root/GameState").accept_contract(c)
 		SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn"))
 	_panel.add_child(fm)
+
+
+func _show_diary() -> void:
+	_clear_panel()
+	stage.focus_spot("diary")
+	var d := DrivingDiary.new()
+	d.build(get_node("/root/GameState"))
+	d.back_pressed.connect(_back_to("diary"))
+	d.new_career_pressed.connect(_confirm_new_career)
+	_panel.add_child(d)
+	d.first_button.grab_focus.call_deferred()
+
+
+## Volta ao menu com o foco na faixa de onde veio.
+func _back_to(id: String) -> Callable:
+	return func() -> void:
+		_show_main()
+		if home != null and home.banner(id) != null:
+			home.banner(id).quiet = true
+			home.banner(id).grab_focus.call_deferred()
 
 
 func _confirm_new_career() -> void:
@@ -217,9 +223,9 @@ func _confirm_new_career() -> void:
 
 func _show_options() -> void:
 	_clear_panel()
-	stage.focus_default()
+	stage.focus_spot("settings")
 	var op := OptionsPanel.new()
-	op.back_pressed.connect(_show_main)
+	op.back_pressed.connect(_back_to("settings"))
 	op.profile_changed.connect(func() -> void:
 		stage.refresh_truck()
 		_show_main())
@@ -235,3 +241,32 @@ func _swap_backdrop() -> void:
 	move_child(stage, old.get_index())
 	old.queue_free()
 	stage.focus_default()
+
+
+func _process(delta: float) -> void:
+	_idle += delta
+	if _idle > IDLE_BACK_S and home != null and stage.spot != "":
+		stage.focus_hero()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion or event is InputEventKey or event is InputEventJoypadButton or event is InputEventScreenTouch:
+		_idle = 0.0
+
+
+## Buzina: tecla/botao "horn" em qualquer momento do menu; toque/clique em cima do caminhao (fora das faixas).
+func _unhandled_input(event: InputEvent) -> void:
+	if home == null:
+		return
+	if event.is_action_pressed("horn"):
+		stage.honk()
+		get_viewport().set_input_as_handled()
+		return
+	var pos := Vector2.INF
+	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		pos = (event as InputEventMouseButton).position
+	elif event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		pos = (event as InputEventScreenTouch).position
+	if pos != Vector2.INF and stage.truck_hit(pos):
+		stage.honk()
+		get_viewport().set_input_as_handled()
