@@ -1159,6 +1159,7 @@ func _setup_intro(args: PackedStringArray) -> void:
 	var pair: Array[int] = [player, -1]
 	var cards: Array[Dictionary] = []
 	var kind: String = DuelPlan.NONE
+	var figure: String = ""                      # T-301: figura 3D do rival na apresentacao (RivalDef.figure)
 	if online:
 		kind = String(Net.pending_setup.get("intro", DuelPlan.NONE)) if forced == "" else forced
 		pair = DuelPlan.online_pair(Net.pending_setup["grid"], player)
@@ -1175,6 +1176,7 @@ func _setup_intro(args: PackedStringArray) -> void:
 		if rv != null:
 			pair = [player, 1]
 			cards = [DuelCards.player(gs, hash(key)), DuelCards.rival(rv, sim.trucks[1])]
+			figure = rv.figure
 		var debug_off: bool = _countdown <= 0.0 or _demo.active() or "--no-intro" in args
 		kind = DuelPlan.pick_offline(rv != null, sim.trucks.size(), rematch, forced if forced != "" else (DuelPlan.NONE if debug_off else ""))
 		if kind != DuelPlan.NONE:
@@ -1192,6 +1194,10 @@ func _setup_intro(args: PackedStringArray) -> void:
 		_intro.rival_engine = _rival_audio[j] if j < _rival_audio.size() else null
 		var h: String = _horns[pair[1]] if pair[1] < _horns.size() else ""
 		_intro.rival_horn = h if h.begins_with("horn_musical") else "horn_musical_1"
+	for a in args:                                   # T-301 depuracao: --rival-figure=rival1 (qualquer rota) | none
+		if a.begins_with("--rival-figure="):
+			figure = "" if a.substr(15) == "none" else a.substr(15)
+	_intro.rival_figure = figure
 	_intro.finished.connect(_on_intro_finished)
 	_intro.prepared.connect(func() -> void:          # T-208: abertura preparada (shaders aquecidos)
 		LoadClock.mark("abertura_preparada")

@@ -55,13 +55,18 @@ func _ready() -> void:
 	var back: Button = UiKit.back_button()
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	foot.add_child(back)
+	_boss_board(foot)                         # T-301: a foto do chefe da regiao (Rival1) e se ele aceita o desafio
 	var sp2 := Control.new()
 	sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(sp2)
 	var done: Array = _gs.contracts_state()["done"]
 	if not done.is_empty():
 		var last: Dictionary = done[0]
-		foot.add_child(UiTheme.label(Tr.t("market.last", [String(last["origin"]), String(last["destination"]), Tr.yen(int(last["paid"]))]), 14, UiTheme.GOOD))
+		var ll: Label = UiTheme.label(Tr.t("market.last", [String(last["origin"]), String(last["destination"]), Tr.yen(int(last["paid"]))]), 12, UiTheme.GOOD)
+		ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ll.custom_minimum_size = Vector2(170, 0)
+		ll.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		foot.add_child(ll)
 	var refresh: Button = UiTheme.button(Tr.t("market.refresh"), Vector2(170, 44))
 	refresh.icon = UiKit.icon("rotate-ccw")
 	refresh.pressed.connect(func() -> void:
@@ -71,6 +76,21 @@ func _ready() -> void:
 	root.add_child(foot)
 	if first_btn != null:
 		first_btn.grab_focus.call_deferred()
+
+
+## T-301: o chefe da regiao em "foto" (placa do menu novo) e se ele aceita o desafio ou o que falta.
+func _boss_board(parent: Control) -> void:
+	var boss: RivalDef = CampaignBriefing.rival_for(null)
+	if boss == null:
+		return
+	var route_id: String = ""
+	for r in all_routes():
+		if String(r.rival_id) == String(boss.id):
+			route_id = String(r.id)
+	var ok: bool = bool((_gs.rival_refusal(route_id) if route_id != "" else {"ok": true}).get("ok", true))
+	var plate: RivalPortrait = RivalPortrait.make(boss, "%s · %s" % [Tr.t("briefing.boss"), Tr.t("market.boss_ready" if ok else "market.boss_refuses")], 0.0, true)
+	plate.name = "BossPlate"
+	parent.add_child(plate)
 
 
 ## Redesenha a tela inteira (depois de ATUALIZAR).

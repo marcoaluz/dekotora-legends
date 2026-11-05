@@ -23,7 +23,8 @@ static func player(gs: Node, line_seed: int) -> Dictionary:
 static func rival(rv: RivalDef, truck: TruckSim) -> Dictionary:
 	return {"driver": rv.display_name, "truck": Tr.t(rv.truck_key) if rv.truck_key != "" else "", "crest": rv.crest,
 		"color": rv.paint, "destaque": roundi(RaceRules.intact_fame(truck)),
-		"line": Tr.t(rv.taunt_key) if rv.taunt_key != "" else ""}
+		"line": Tr.t(rv.taunt_key) if rv.taunt_key != "" else "",
+		"portrait": RivalFigure.portrait_path(rv.figure)}     # T-301: photo of the 3D figure ("" = drawn driver)
 
 
 ## Card of a grid entry online (humans and bots): name, paint and the destaque of the truck in the sim.

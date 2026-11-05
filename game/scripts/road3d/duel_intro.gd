@@ -33,6 +33,14 @@ var band: DuelBand
 var audio: RaceAudio
 var rival_engine: EngineAudio
 var rival_horn: String = "horn_musical_1"
+var rival_figure: String = ""            # T-301: RivalFigure id standing next to the rival's truck ("" = none)
+var figure: RivalFigure
+## T-301: the 3D figure from this quality up (Baixa = only the portrait on the band).
+const FIGURE_MIN_QUALITY: int = 1
+## Where the figure stands (studio space): beside the rival's nose, outside, turned a little towards the centre.
+const FIGURE_POS := Vector3(6.6, 0.0, 3.2)
+const FIGURE_YAW_DEG: float = -22.0
+const FIGURE_SCALE: float = 1.08          # a little taller than life: he reads next to the 3.5 m trucks
 var demo: RaceDemo
 var sun: DirectionalLight3D             # the race's sun/moon: off while the studio is on screen
 var reduced: bool = false               # Settings.fx_reduce_flash (or --reduce-flash)
@@ -77,7 +85,15 @@ func setup(kind_: String, _tod: TimeOfDay, trucks_: Array[TruckNode], pair_: Arr
 	if kind == DuelPlan.FULL:
 		stage = DuelStage.new()
 		add_child(stage)
-		stage.build(int(st.get("quality")) if st != null else 1)
+		var q: int = int(st.get("quality")) if st != null else 1
+		stage.build(q)
+		if rival_figure != "" and q >= FIGURE_MIN_QUALITY:
+			figure = RivalFigure.create(rival_figure)
+			if figure != null:
+				figure.position = FIGURE_POS
+				figure.rotation_degrees.y = FIGURE_YAW_DEG
+				figure.scale = Vector3.ONE * FIGURE_SCALE
+				stage.add_child(figure)
 		for k in pair:
 			if k >= 0 and k < trucks.size():
 				trucks[k].set_lights_on(true)

@@ -18,3 +18,5 @@ extends Resource
 @export var body: String = ""
 ## T-276: fixed voice of this rival (VoiceDef id in data/voices/voices/; "" = VoiceBank.bot_voice by seed).
 @export var voice: String = ""
+## T-301: 3D figure / portrait of this rival (RivalFigure.MODELS id, e.g. "rival1"); "" = drawn driver of the bands.
+@export var figure: String = ""

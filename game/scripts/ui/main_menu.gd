@@ -4,7 +4,7 @@ extends Node3D
 ## Corrida rapida e as pequenas Configuracoes, Diario de direcao (recordes, nova carreira) e Sair. Focar uma faixa
 ## leva a camera ao lugar dela na cena; confirmar toca o taiko e espera 0,3 s. Tocar no caminhao (ou H / botao X do
 ## controle) buzina e acende os farois. Dinheiro, fama e codigo nas placas do canto; progresso no radio do caminhao.
-## Depuracao: --screen=options|market|newcareer|diary, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
+## Depuracao: --screen=options|market|campaign|newcareer|diary, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
 ## --menu-train, --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
 
 ## Seconds without input before the camera goes back to the truck (attract mode).
@@ -49,8 +49,10 @@ func _ready() -> void:
 	match screen:
 		"options":
 			_show_options()
-		"market", "campaign":
+		"market":
 			_show_market()
+		"campaign":
+			_show_campaign()
 		"diary":
 			_show_diary()
 		"newcareer":
@@ -114,7 +116,7 @@ func _show_main(focus: String = "") -> void:
 func _choose(id: String) -> void:
 	match id:
 		"campaign":
-			_continue()
+			_show_campaign()
 		"freight":
 			_show_market()
 		"garage":
@@ -164,6 +166,19 @@ func _show_market() -> void:
 		get_node("/root/GameState").accept_contract(c)
 		SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn"))
 	_panel.add_child(fm)
+
+
+## T-301: tela da Campanha: o proximo trecho e o rival dele com a foto (o chefe = Rival1), CORRER ou o mercado.
+func _show_campaign() -> void:
+	_clear_panel()
+	stage.focus_spot("campaign")
+	var b := CampaignBriefing.new()
+	b.build(get_node("/root/GameState"), _next_route())
+	b.back_pressed.connect(_back_to("campaign"))
+	b.race_pressed.connect(_continue)
+	b.market_pressed.connect(_show_market)
+	_panel.add_child(b)
+	b.main_button.grab_focus.call_deferred()
 
 
 func _show_diary() -> void:

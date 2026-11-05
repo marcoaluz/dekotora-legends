@@ -33,6 +33,7 @@ var _bf: Font
 var _jf: Font
 var _bust_base: Texture2D
 var _bust_shirt: Texture2D
+var _photos: Dictionary = {}             # T-301: portrait path -> Texture2D
 var _title: Texture2D
 var _bolt: Array[PackedVector2Array] = []
 var _bolt_key: Vector4 = Vector4.ZERO
@@ -172,7 +173,7 @@ func _band(i: int, slide: float, w: float, h: float) -> void:
 	draw_rect(Rect2(r.position.x + (r.size.x - 4.0 if right else 0.0), r.position.y + 5, 4, r.size.y - 10), accent)
 	var col: Color = c.get("color", Color.WHITE)
 	var pc := Vector2(r.end.x - 25.0, r.position.y + 21.0) if right else Vector2(r.position.x + 25.0, r.position.y + 21.0)
-	_crest(pc, 15.0, col, String(c.get("crest", "")), accent, right)
+	_crest(pc, 15.0, col, String(c.get("crest", "")), accent, right, String(c.get("portrait", "")))
 	var tx: float = r.position.x + (14.0 if right else 48.0)
 	var tw: float = bw - 62.0
 	var al: int = HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
@@ -193,9 +194,18 @@ func _name_size(s: String, width: float) -> int:
 
 ## Portrait square: the driver (T-288 drawing; base layer + happi coat layer in the truck's paint), facing the
 ## other band, with the crest kanji as a small badge; without the art, the crest circle.
-func _crest(c: Vector2, r: float, col: Color, kanji: String, edge: Color, right: bool = false) -> void:
+func _crest(c: Vector2, r: float, col: Color, kanji: String, edge: Color, right: bool = false, portrait: String = "") -> void:
 	var sq := Rect2(c - Vector2(r + 3, r + 3), Vector2(r + 3, r + 3) * 2.0)
 	draw_rect(sq, Color(0, 0, 0, 0.6))
+	if portrait != "":                                   # T-301: photo of the rival's 3D figure (face and chest)
+		if not _photos.has(portrait):
+			_photos[portrait] = load(portrait) as Texture2D
+		var ph: Texture2D = _photos[portrait]
+		draw_rect(sq.grow(-1.0), col.darkened(0.55).lerp(Color(0.1, 0.1, 0.16), 0.4))
+		var src := Rect2(ph.get_width() * 0.23, ph.get_height() * 0.09, ph.get_width() * 0.55, ph.get_width() * 0.55)
+		draw_texture_rect_region(ph, sq.grow(-1.0), src)
+		draw_rect(sq, edge, false, 1.5)
+		return
 	if _bust_base == null and ResourceLoader.exists(BUST_BASE) and ResourceLoader.exists(BUST_SHIRT):
 		_bust_base = load(BUST_BASE) as Texture2D
 		_bust_shirt = load(BUST_SHIRT) as Texture2D
