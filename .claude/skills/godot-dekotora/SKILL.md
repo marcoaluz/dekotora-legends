@@ -832,6 +832,20 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Testes `-- --only=paint_t266` (`tests/test_paint_t266.gd`); prints `bash tools/capture_t266.sh [PASTA_ABS]`.
 - Armadilha: `catalog.json` e `pt-BR.json` podem ter mudanças de outra tarefa no disco; commite por blob (só as entradas da tarefa).
 
+## Murais das imagens do Marco (T-299)
+
+- UMA textura por imagem (`assets/vehicles/dekotora/paint_t299/<stem>.jpg` + `_emit.png`) e várias peças por recorte:
+  `PaintFit.tex_uv(art, p)` lê os opcionais da arte no catálogo: `crop` [x, y, w, h] (UV, v = 0 no topo), `flip`
+  (espelho, SÓ imagem sem texto) e `rot` (teto: recorte girado 90° anti-horário). `aspect`/`focus`/janela são da arte
+  como aparece. Sem os campos = textura inteira (pinturas antigas iguais). Cobre GateFit e caçamba (tudo passa por `build`).
+- Variantes por proporção (mesma textura, `PaintFit.art_for` pega a mais perto): mural 3:1 + faixa 20:1 (tampas), traseira
+  1,17 + 2,2 (caçamba) + 5:1 (tampa de trás), teto 1:3.
+- Dados: `python -I tools/import_murais_t299.py [--scan] [--force] [--sheet PASTA_ABS]` (varre docs/Murais, só gera o que
+  falta; tabela `blender/scripts/lib/t299_murais.py`). Entradas do catálogo têm a chave `t299` (os testes da T-232 pulam
+  elas na contagem/"arte única"). Prints `bash tools/capture_t299.sh [prints|garagem|folhas|tudo]`; testes `-- --only=paint_t299`.
+- Armadilha: outro agente pode commitar `pt-BR.json` inteiro com os seus nomes dentro; confira `git show HEAD:...` antes
+  de montar o blob.
+
 ## Modo de teste do Marco (T-268)
 
 - Opções > Avançado > "Modo de teste (dinheiro infinito, tudo liberado)". Guardado em `user://settings.cfg`, seção `[advanced]`,

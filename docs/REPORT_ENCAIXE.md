@@ -137,50 +137,50 @@ placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por
 
 | Caminhão | Murais OK | Lateral (m) | Traseiras OK | Traseira (m) | Tetos OK | Teto (m) | Falhas |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| alubox_americana | 16/16 | 8.15 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.18 | nenhuma |
-| alubox_chata | 16/16 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
-| alubox_curta | 16/16 | 9.28 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.28 | nenhuma |
-| alubox_flat_quad | 16/16 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
-| alubox_flat_wide | 16/16 | 8.20 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.20 | nenhuma |
-| alubox_jac | 16/16 | 9.18 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.20 | nenhuma |
-| base_americana | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_chata | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_curta | 16/16 | 9.40 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 9.38 | nenhuma |
-| base_flat_quad | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_flat_wide | 16/16 | 8.13 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.15 | nenhuma |
-| base_jac | 16/16 | 8.82 × 1.98 | 14/14 | 2.40 × 1.90 | 10/10 | 2.42 × 8.80 | nenhuma |
-| canter | 16/16 | 4.42 × 1.73 | 14/14 | 2.10 × 1.83 | 10/10 | 2.17 × 4.83 | nenhuma |
-| carreta (guardada) | 16/16 | 13.05 × 1.85 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 13.07 | nenhuma |
-| dump_americana | 16/16 | 6.60 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
-| dump_chata | 16/16 | 6.65 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
-| dump_curta | 16/16 | 7.55 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
-| dump_flat_quad | 16/16 | 6.65 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
-| dump_flat_wide | 16/16 | 6.65 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
-| dump_jac | 16/16 | 7.42 × 1.08 | 14/14 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| alubox_americana | 25/25 | 8.15 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.18 | nenhuma |
+| alubox_chata | 25/25 | 8.20 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.20 | nenhuma |
+| alubox_curta | 25/25 | 9.28 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 9.28 | nenhuma |
+| alubox_flat_quad | 25/25 | 8.20 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.20 | nenhuma |
+| alubox_flat_wide | 25/25 | 8.20 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.20 | nenhuma |
+| alubox_jac | 25/25 | 9.18 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 9.20 | nenhuma |
+| base_americana | 25/25 | 8.13 × 1.98 | 34/34 | 2.40 × 1.90 | 12/12 | 2.42 × 8.15 | nenhuma |
+| base_chata | 25/25 | 8.13 × 1.98 | 34/34 | 2.40 × 1.90 | 12/12 | 2.42 × 8.15 | nenhuma |
+| base_curta | 25/25 | 9.40 × 1.98 | 34/34 | 2.40 × 1.90 | 12/12 | 2.42 × 9.38 | nenhuma |
+| base_flat_quad | 25/25 | 8.13 × 1.98 | 34/34 | 2.40 × 1.90 | 12/12 | 2.42 × 8.15 | nenhuma |
+| base_flat_wide | 25/25 | 8.13 × 1.98 | 34/34 | 2.40 × 1.90 | 12/12 | 2.42 × 8.15 | nenhuma |
+| base_jac | 25/25 | 8.82 × 1.98 | 34/34 | 2.40 × 1.90 | 12/12 | 2.42 × 8.80 | nenhuma |
+| canter | 25/25 | 4.42 × 1.73 | 34/34 | 2.10 × 1.83 | 12/12 | 2.17 × 4.83 | nenhuma |
+| carreta (guardada) | 25/25 | 13.05 × 1.85 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 13.07 | nenhuma |
+| dump_americana | 25/25 | 6.60 × 1.08 | 34/34 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_chata | 25/25 | 6.65 × 1.08 | 34/34 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_curta | 25/25 | 7.55 × 1.08 | 34/34 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_flat_quad | 25/25 | 6.65 × 1.08 | 34/34 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_flat_wide | 25/25 | 6.65 × 1.08 | 34/34 | 2.45 × 1.10 | 0/0 | — | nenhuma |
+| dump_jac | 25/25 | 7.42 × 1.08 | 34/34 | 2.45 × 1.10 | 0/0 | — | nenhuma |
 | graneleira_americana | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_chata | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_curta | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_flat_quad | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_flat_wide | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | graneleira_jac | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
-| leve_americana | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.10 | nenhuma |
-| leve_chata | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
-| leve_curta | 16/16 | 6.03 × 1.80 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 6.38 | nenhuma |
-| leve_flat_quad | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
-| leve_flat_wide | 16/16 | 4.80 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.20 | nenhuma |
-| leve_jac | 16/16 | 5.45 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 5.85 | nenhuma |
-| longo_americana | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.53 | nenhuma |
-| longo_chata | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
-| longo_curta | 16/16 | 10.43 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 10.78 | nenhuma |
-| longo_flat_quad | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
-| longo_flat_wide | 16/16 | 9.20 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 9.60 | nenhuma |
-| longo_jac | 16/16 | 9.85 × 1.70 | 14/14 | 2.27 × 1.88 | 10/10 | 2.38 × 10.25 | nenhuma |
-| pinkbox_americana | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_chata | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_curta | 16/16 | 9.00 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 9.03 | nenhuma |
-| pinkbox_flat_quad | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_flat_wide | 16/16 | 7.90 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.00 | nenhuma |
-| pinkbox_jac | 16/16 | 8.82 × 2.23 | 14/14 | 2.27 × 2.13 | 10/10 | 2.38 × 8.93 | nenhuma |
+| leve_americana | 25/25 | 4.80 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 5.10 | nenhuma |
+| leve_chata | 25/25 | 4.80 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 5.20 | nenhuma |
+| leve_curta | 25/25 | 6.03 × 1.80 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 6.38 | nenhuma |
+| leve_flat_quad | 25/25 | 4.80 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 5.20 | nenhuma |
+| leve_flat_wide | 25/25 | 4.80 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 5.20 | nenhuma |
+| leve_jac | 25/25 | 5.45 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 5.85 | nenhuma |
+| longo_americana | 25/25 | 9.20 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 9.53 | nenhuma |
+| longo_chata | 25/25 | 9.20 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 9.60 | nenhuma |
+| longo_curta | 25/25 | 10.43 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 10.78 | nenhuma |
+| longo_flat_quad | 25/25 | 9.20 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 9.60 | nenhuma |
+| longo_flat_wide | 25/25 | 9.20 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 9.60 | nenhuma |
+| longo_jac | 25/25 | 9.85 × 1.70 | 34/34 | 2.27 × 1.88 | 12/12 | 2.38 × 10.25 | nenhuma |
+| pinkbox_americana | 25/25 | 7.90 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.00 | nenhuma |
+| pinkbox_chata | 25/25 | 7.90 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.00 | nenhuma |
+| pinkbox_curta | 25/25 | 9.00 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 9.03 | nenhuma |
+| pinkbox_flat_quad | 25/25 | 7.90 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.00 | nenhuma |
+| pinkbox_flat_wide | 25/25 | 7.90 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.00 | nenhuma |
+| pinkbox_jac | 25/25 | 8.82 × 2.23 | 34/34 | 2.27 × 2.13 | 12/12 | 2.38 × 8.93 | nenhuma |
 | tanker_americana | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | tanker_chata | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | tanker_curta | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
@@ -194,7 +194,7 @@ placa), topo a 0,93 m (abaixo das setas). Foguete e contorno: faixas medidas por
 | tarp_flat_wide | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 | tarp_jac | só baú fechado | — | só baú fechado | — | só baú fechado | — | nenhuma |
 
-Pinturas: **1460 de 1460** combinações cabem (os murais contam os 2 lados numa combinação). Cada face é um retângulo
+Pinturas: **2626 de 2626** combinações cabem (os murais contam os 2 lados numa combinação). Cada face é um retângulo
 medido por raios no plano real da lataria (`blender/scripts/lib/paint_measure.py`), por dentro do contorno de LED;
 a arte nunca sai espelhada (u × v = normal) e fica fora das zonas protegidas (a traseira é tinta na porta: isenta só
 de `rear_doors`). Conferido por `PaintFit.problems`.
@@ -543,7 +543,7 @@ está na linha (tabela `truck/underglow_fit.json`, `tools_dev/measure_underglow_
 (para-lamas acima). Conferido (`UnderglowCheck.problems`): nenhum vértice no pneu/zona protegida, nada abaixo de
 0,15 m (fora a mancha no chão) e nenhum elemento cruza a lataria/chassi. Com as peças vizinhas: `test_underglow_t291.gd`.
 
-**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas, frente T-272 e4a e neon de chão T-291): 8102 de 8102 combinações cabem.**
+**Total geral (lotes 1, 2, 4, 5, para-choques grandes, pinturas, frente T-272 e4a e neon de chão T-291): 9268 de 9268 combinações cabem.**
 
 ## Falhas
 

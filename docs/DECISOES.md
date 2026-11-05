@@ -2500,3 +2500,37 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Padrão do jogo = `loops`** (sintetizados, T-197) no PC e no celular (`engine_audio.tres`); `rec`, `synth`, `mix` continuam em Opções > Áudio > Som do motor e na cena de teste, e entrou **"Antigo (ElevenLabs)"** (`old`; antes só com `--engine-sound=old`), que vale para o caminhão do jogador (`EngineSounds.player_legacy()`); rivais ficam nos loops. CPU: no padrão o sintetizador fica desligado (igual ao `rec`).
 - Ajustes: voz `i6` refeita em `tools/synth_truck_audio.py` (lp 1900→2500, ronco 105→122 Hz +2 dB, médio 520→610 Hz +8,5 dB, cano 7,5→6,8 ms, aspereza 2,0→2,5, batida 0,55→0,65, irregularidade 0,10→0,11): 62–125 Hz −2,2 dB, 500 Hz–1 kHz +3,6 dB, brilho 359→469 Hz. `i6t`, `v8` e `i4` iguais (o Marco gostou deles). Escapamento padrão com ronco aberto a −10 dB só no caminhão do jogador (`open_near_only`); escape reto −1→−4 dB; turbina simples −3 dB sobre os loops (`SYN_TURBO_DB`, dupla igual); Canter +2 dB (`SYN_VOICE_DB`). Nada muda na simulação nem na rede (protocolo igual).
 - **Decisão pendente do Marco**: ficar com os loops ajustados (padrão de hoje) ou pôr o ElevenLabs como padrão do 6 cil. (padrão e preparado; V8 e Canter continuam nos loops). Ouvir `docs/audio_t298/` (README).
+
+## 2026-11-05 · T-299 · Imagens do Marco em docs/Murais/Pinturas: murais, traseiras e tetos (grupo Pinturas)
+
+- **17 imagens** (Animal 3, Demon 4, Dragon 4, Mascara 6; a 7ª da Mascara, "Galeria ... Kitsune1.png", é cópia idêntica
+  da "Galeria" e foi ignorada) viraram **31 peças**: 9 murais (um desenho por lado), 20 pinturas da traseira (uma por
+  imagem + a galeria inteira + os 3 painéis que só existem na galeria) e 2 tetos (dragões). Arte do Marco gerada por IA
+  por ele (uso por decisão dele; créditos em `docs/CREDITOS_MURAIS.md`, sem afirmar domínio público). Grupo **Pinturas**
+  (a pasta do Marco chama "Pinturas"; trocar para Wallpapers = um campo `group`).
+- **Escolha do Claude: uma textura por imagem, várias peças por recorte.** `PaintFit.tex_uv` (opcionais por arte no
+  catálogo): `crop` (pedaço da textura), `flip` (espelho na horizontal, só imagem SEM texto/kanji; o gerador recusa as
+  outras) e `rot` (teto: recorte girado 90°). A mesma imagem no mural, na traseira e no teto não pesa nada a mais no APK.
+  Sem os campos = textura inteira (todas as pinturas antigas iguais).
+- **Variantes por proporção, de graça** (mesma textura): mural 3:1 (baús e caçamba, `keep` 0,45 seguindo o rosto) e
+  faixa 20:1 (tampas da graneleira/Lona verde: antes esticavam até 3x); traseira 1,17:1 (portas), 2,2:1 (caçamba) e 5:1
+  (tampa de trás); teto 1:3. Cada face pega a mais perto e estica no máximo 7%.
+- **Lados**: rosto/cabeça à direita no lado direito; no esquerdo vai outra imagem com o rosto à esquerda ou (sem texto) a
+  mesma espelhada (pantera negra, tigre branco, dragão vermelho dos templos). O oni com 鬼/鬼神 nunca é espelhado: os
+  pares são oni com o rosto mais à direita (dir.) × mais à esquerda (esq.). Máscaras ficam de frente (qualquer lado).
+- **Galeria de máscaras** (6 painéis 3 x 2): rearrumada em 2 colunas x 3 linhas (1,34:1, quase a porta; a fresta das
+  portas cai entre as colunas). Os painéis neon/hannya/azul repetem imagens que já vêm sozinhas com mais resolução, por
+  isso só os 3 novos (oni vermelho e dourado, oni negro e dourado, kitsune) viraram traseira própria. **PRECISA DECISÃO**
+  (opções no LOG): manter assim, galeria também como mural, ou cada painel como peça.
+- Preços = PROPOSTA (faixa da T-266): mural 30.000 ¥ / Destaque +22, traseira 14.000 ¥ / +12, teto 12.000 ¥ / +10
+  (incomum, sem trava de fama).
+- **Peso**: ETC2 14,0 MB (17 texturas até 1536 x 1024, cor em JPG q92 no Git = 12,1 MB; em PNG seriam 42 MB). Teste
+  `test_paint_t299` segura < 15 MB. Reduzir (ex.: imagens 16:9 e 3:2 para 1280 px) baixaria para ~10 MB com murais menos
+  nítidos de perto.
+- **Reexecutável**: `python -I tools/import_murais_t299.py [--scan]` varre `docs/Murais` (md5: cópia repetida é ignorada;
+  Paria = T-266 e as soltas anime = T-242 são só relatadas), regera só a textura nova/mudada (`paint_t299/fontes.json`) e
+  escreve catálogo/.tres/nome de todas as peças da tabela (idempotente).
+- **Soltas de docs/Murais** (`laterado D.jpeg`, `lateral*.png/jpeg`): são os 5 murais anime da T-242, ainda em proposta
+  e **fora do jogo** (nenhuma duplicação). Colocar no jogo depende do OK do Marco na folha `docs/capturas_t242/anime_proposta.png`.
+- Bots/rivais **não** usam as peças novas (listas fixas em `TruckConfig`): **protocolo não muda** (30). Para ver no
+  celular é preciso um APK novo (só quando o Marco pedir).

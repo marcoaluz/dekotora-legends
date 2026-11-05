@@ -476,3 +476,12 @@ um problema visual não puder ser entendido pelos renders.
 - Armadilha: o decimate COLLAPSE com razão ~1% apaga o tronco comprido e liso, mas deixa agulhas de área zero até o chão
   (o `min(z)` dos vértices mente). Meça só faces com área > 2e-3 m²; `_base_trunk` põe o cone do pé quando falta.
 - Sonda do .fbx (materiais, alturas, ilhas do tronco): `blender -b --factory-startup -P blender/scripts/t288_probe_tree.py -- --only d --trunk`.
+
+## Murais das imagens do Marco (T-299)
+
+- `blender -b --factory-startup -P blender/scripts/build_t299_murais.py -- [--only a,b] [--sheet PASTA_ABS] [--grid PASTA_ABS]`
+  (normalmente chamado por `python -I tools/import_murais_t299.py`). Tabela pura (sem bpy) em `lib/t299_murais.py`:
+  `SOURCES` (rosto `focus`, `mural_fy`, `rear_focus`, `text`, `glow`; galeria com `layout`) e `PIECES`.
+- `--grid` grava cada imagem com régua de 10% para marcar olhos/lua (as coordenadas são frações da imagem ORIGINAL).
+- Brilho `(x, y, rx, ry, cor, tol, força)`; cor `None` = a elipse inteira (lua/sol: com cor alvo a lua sai manchada).
+- Cor em JPG q92 (Git 5x menor que PNG; o APK leva o ETC2 de qualquer jeito); emissão PNG em 1/4.

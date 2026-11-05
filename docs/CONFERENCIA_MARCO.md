@@ -258,3 +258,31 @@ Mistura e, novo, **Antigo (ElevenLabs)**. Vale na próxima corrida e na prévia 
 **Decisão que falta**: para o 6 cil. (padrão e preparado), ficar com os **loops ajustados** (padrão de hoje) ou voltar ao
 **ElevenLabs** como padrão (o V8 e o Canter ficam nos loops, porque o V8 do ElevenLabs você não escolheu e o Canter
 não tem som do ElevenLabs).
+
+## Imagens novas nos caminhões (T-299) — olhar, conferir os preços (PROPOSTA) e decidir 2 coisas
+
+As 17 imagens de `docs/Murais/Pinturas` estão no jogo (grupo **Pinturas** da garagem). A mesma imagem pode ir na
+lateral E na traseira (peças separadas; teto nos 2 dragões). Funciona nos baús, na caçamba e nas tampas da graneleira
+e da Lona verde (escolha a imagem na ficha da tampa).
+
+**Como ver no PC**: abra o jogo > Garagem > DECORAÇÃO > Lateral (Mural) / Traseira (Pintura da traseira) / Teto, botão
+**Pinturas**, clique numa peça: o caminhão mostra a prévia antes de comprar. Prints prontos em `docs/capturas_t299/`:
+`animal_laterais.png`, `animal_traseiras.png` (e o mesmo para `demon`, `dragon`, `mascara`), `cargas_abertas.png`,
+`teto.png`, `garagem.png`; os recortes de cada imagem em `recortes_<grupo>.jpg` (ciano = mural, rosa = traseira, amarelo = teto).
+
+| Tipo | Quantas | Preço (¥) | Destaque | Peças |
+| --- | --- | --- | --- | --- |
+| Mural (os 2 lados) | 9 | 30.000 | +22 | Panteras negras sob a lua; Tigre branco sob a lua mística; Oni sob a lua (cheia e vermelha); Oni do templo e da sakura; Dragão da lua dourada e do sol vermelho; Dragões celestiais (verde e vermelho); Máscaras oni de sakura; Máscaras oni: ondas e neon; Hannya sob o sol vermelho |
+| Pintura da traseira | 20 | 14.000 | +12 | uma por imagem (17) + galeria de máscaras (as 6) + máscara oni vermelha e dourada, oni negra e dourada e kitsune (só existem na galeria) |
+| Pintura do teto | 2 | 12.000 | +10 | Dragão da lua dourada; Dragão verde das montanhas |
+
+**Decisões que faltam**:
+1. **Galeria de máscaras**: hoje = 1 traseira com as 6 máscaras (rearrumadas em 2 colunas x 3 linhas) + 3 traseiras
+   dos painéis que só existem nela. Opções: (a) ★ deixar assim; (b) também um mural com a galeria; (c) os 6 painéis como 6
+   traseiras (3 repetem imagens que já existem sozinhas, com menos nitidez).
+2. **Grupo**: ficaram em **Pinturas** (o nome da sua pasta). Se preferir em **Wallpapers** (onde está a Praia), é só dizer.
+3. Os murais anime soltos em `docs/Murais` (`laterado D.jpeg`, `lateral*.png/jpeg`, T-242) **continuam fora do jogo**:
+   estão esperando você aprovar `docs/capturas_t242/anime_proposta.png`. Quer que eu coloque (grupo Wallpapers, ~+4 MB)?
+
+Peso no APK: +14,0 MB (as 31 peças; repetir a imagem na traseira/teto não pesa nada a mais). Para ver no celular é
+preciso um APK novo (só quando você pedir).

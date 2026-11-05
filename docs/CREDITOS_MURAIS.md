@@ -87,6 +87,16 @@ retratos e o kanji das traseiras. A máscara aparece nas folhas `docs/capturas_t
 
 ## Como o Marco adiciona imagens
 
+**Imagens suas (criadas por você ou geradas por IA por você)** (T-299, o jeito mais simples): ponha o PNG/JPG em
+`docs/Murais/Pinturas/<Grupo>/` (ex.: `docs/Murais/Pinturas/Dragon/Dragão azul.png`) e me peça "importar os murais novos".
+Eu rodo `python -I tools/import_murais_t299.py --scan` (lista o que é novo, o que é cópia repetida e o que já está no
+jogo), olho cada imagem nova, anoto rosto/lado/brilho na tabela `blender/scripts/lib/t299_murais.py` e rodo
+`python -I tools/import_murais_t299.py --sheet <PASTA_ABS>/docs/capturas_t299` (só gera o que falta) + as miniaturas e
+`bash tools/capture_t299.sh`. Melhor tamanho: largo (3:1 ou 16:9, pelo menos 1536 px de largura); o rosto/cabeça olhando
+para um lado ajuda a escolher o lado do caminhão. Se tiver texto/kanji, eu não espelho.
+
+**Obras de museu (domínio público / CC0)** (T-242):
+
 1. **Onde achar** (só estes, ou outro acervo que escreva CC0/Public Domain na ficha da obra): The Met
    (metmuseum.org, filtro "Open Access"), Cleveland Museum of Art (clevelandart.org, filtro "Open Access"/CC0),
    Art Institute of Chicago (artic.edu, "Public Domain"), Rijksmuseum (CC0), Wikimedia Commons só com etiqueta
@@ -184,3 +194,46 @@ Script próprio (recorte, rosto e brilho escolhidos à mão por imagem): `blende
 - **Peso** (medido): originais 20,61 MB (8 PNGs, fora do jogo). No Git: 10,85 MB (18 PNGs com filtro por linha, mesmos
   pixels). No APK Android vai a textura ETC2 com mipmaps: **4,42 MB** (≈3,6 MB comprimidos no APK); antes da redução
   (murais 2048 x 684) eram 7,16 MB. Murais em 1536 x 512 = a mesma densidade de pixels por metro dos murais da T-232.
+
+## T-299 — imagens do Marco em `docs/Murais/Pinturas/` (Animal, Demon, Dragon, Mascara) — no jogo, grupo Pinturas
+
+Origem: **arte do Marco, gerada por IA por ele** (os nomes dos arquivos são os títulos do gerador), uso por decisão dele.
+Nada de museu nem de terceiros; **não é domínio público**: é arte dele, usada no jogo por decisão dele. Sem personagens
+humanos (animais, oni, dragões e máscaras). Os originais ficam em `docs/Murais/Pinturas/` (fora do Git) e **não foram
+alterados nem apagados**. Grupo **Pinturas** porque o Marco pôs na pasta "Pinturas" (trocar para Wallpapers = um campo).
+
+**Como foi feito** (`blender/scripts/build_t299_murais.py`, tabela `blender/scripts/lib/t299_murais.py`, dados e
+varredura `python -I tools/import_murais_t299.py`): **uma textura por imagem** (cor em JPG q92 + emissão PNG em 1/4,
+`game/assets/vehicles/dekotora/paint_t299/`); cada peça usa **recortes** dela (`crop` no catálogo): a mesma imagem no
+mural, na traseira e no teto não pesa nada a mais no APK. Recortes por proporção (o jogo escolhe o mais perto da face):
+mural 3:1 (baús e caçamba, segue o rosto, `keep` 0,45) e faixa 20:1 (tampas da graneleira/Lona verde); traseira 1,17:1
+(portas), 2,2:1 (caçamba) e 5:1 (tampa de trás); teto = recorte 3:1 girado (cabeça do dragão para a frente). Cor quase
+igual à original (níveis e gama leves). **Espelho** (lado esquerdo) só em imagem SEM texto (panteras, tigre, dragões);
+as do oni (鬼, 鬼神), a placa do torii e o símbolo dourado da galeria nunca são espelhados. Brilho noturno só em pontos
+escolhidos (olhos, lua/sol, lanternas, chamas azuis, joias das máscaras); o resto acende fraco (20%).
+
+| arquivo (docs/Murais/Pinturas) | tamanho | texto? | usos no jogo |
+| --- | --- | --- | --- |
+| `Animal/Pantera Lunar no Bosque de Bambu.png` | 1672 x 941 | placa do torii | `mural_pantera_lua` (dir.), `rearpaint_pantera_lua` |
+| `Animal/Pantera Negra sob a Lua na Floresta.png` | 1672 x 941 | não | `mural_pantera_lua` (esq., espelhada: rosto para a frente), `rearpaint_pantera_negra` |
+| `Animal/Tigre Branco Sob a Lua Mística.png` | 1536 x 1024 | não | `mural_tigre_branco` (dir. e esq. espelhada), `rearpaint_tigre_branco` |
+| `Demon/Oni Samurai sob a Lua Cheia.png` | 1672 x 941 | 鬼 | `mural_oni_lua` (esq.), `rearpaint_oni_lua_cheia` (com o 鬼) |
+| `Demon/Oni sob a Lua Vermelha.png` | 1672 x 941 | 鬼 | `mural_oni_lua` (dir.), `rearpaint_oni_lua_vermelha` |
+| `Demon/Oni Sob a Lua no Templo Japonês.png` | 1536 x 1024 | 鬼神 | `mural_oni_templo` (dir.), `rearpaint_oni_templo` (com o 鬼神) |
+| `Demon/Oni Samurai sob a Lua de Sakura.png` | 1536 x 1024 | 鬼 | `mural_oni_templo` (esq.), `rearpaint_oni_sakura` (com o 鬼) |
+| `Dragon/Dragão Oriental Sob a Lua Dourada.png` | 2172 x 724 | não | `mural_dragao_lua` (dir.), `rearpaint_dragao_lua_dourada`, `roofpaint_dragao_lua_dourada` |
+| `Dragon/Dragão oriental diante do sol vermelho.png` | 1536 x 1024 | não | `mural_dragao_lua` (esq.: já olha para a esquerda), `rearpaint_dragao_sol_vermelho` |
+| `Dragon/Dragão Celestial Entre Montanhas e Nuvens.png` | 2048 x 768 | não | `mural_dragao_celeste` (dir.), `rearpaint_dragao_montanhas`, `roofpaint_dragao_montanhas` |
+| `Dragon/Dragão Celestial entre Templos e Nuvens.png` | 1774 x 887 | não | `mural_dragao_celeste` (esq., espelhada), `rearpaint_dragao_templos` |
+| `Mascara/Máscara Oni entre Sakura e Fumaça.png` | 2172 x 724 | não | `mural_mascara_sakura` (dir.), `rearpaint_mascara_fumaca` |
+| `Mascara/Máscara Oni entre Sakura e Névoa.png` | 2172 x 724 | não | `mural_mascara_sakura` (esq.), `rearpaint_mascara_nevoa` |
+| `Mascara/Oni Samurái Entre Ondas Tempestuosas.png` | 2172 x 724 | não | `mural_mascara_azul` (dir.), `rearpaint_mascara_ondas` |
+| `Mascara/Máscara Oni Neon com Flores de Cerejeira.png` | 2172 x 724 | não | `mural_mascara_azul` (esq.), `rearpaint_mascara_neon` |
+| `Mascara/Máscara Oni sob o Sol Vermelho.png` | 2172 x 724 | não | `mural_mascara_hannya` (os dois lados: máscara de frente), `rearpaint_mascara_sol` |
+| `Mascara/Galeria de Máscaras Oni e Kitsune.png` | 2172 x 724 (6 painéis) | símbolo dourado | rearrumada em 2 colunas x 3 linhas: `rearpaint_mascara_galeria` (as 6) e os 3 painéis que só existem nela: `rearpaint_mascara_oni_ouro`, `rearpaint_mascara_oni_negro`, `rearpaint_mascara_kitsune` |
+| `Mascara/Galeria de Máscaras Oni e Kitsune1.png` | — | — | cópia idêntica da de cima (mesmos bytes): ignorada |
+
+- **Peso medido**: ETC2 (o que vai no APK Android) **14,0 MB** para as 31 peças (17 texturas + 17 emissões); no Git
+  12,1 MB (cor em JPG; em PNG seriam 42 MB). Teste `test_paint_t299` segura < 15 MB.
+- **Soltas de `docs/Murais/`** (`laterado D.jpeg`, `lateral*.png/jpeg`): são os 5 murais anime da T-242, que ainda estão
+  só em proposta (`docs/capturas_t242/anime_proposta.png`), **fora do jogo**: nada foi duplicado. `docs/Murais/Paria/` = T-266.
