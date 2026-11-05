@@ -689,3 +689,19 @@ durabilidade, como as demais pinturas. Lista de peças com ids e nomes: `docs/CO
 - **Conferência por amostra** (T-302): `mural_dragao_lua` (30.000 / 22), `rearpaint_dragao_lua_dourada` (14.000 / 12) e
   `roofpaint_dragao_lua_dourada` (12.000 / 10) batem com os `.tres` de `game/data/parts/`. No `.tres` o Destaque fica no
   campo `fame`. Nada foi alterado no código.
+
+## Murais anime T-303 (aprovados)
+
+Preço e Destaque **aprovados pelo Marco em 2026-11-05** (T-307). São as 12 peças do grupo Wallpapers (`wall_anime_*`,
+`wallrear_anime_*`, `wallroof_anime_neon`). Peso 0 e sem durabilidade, como as demais pinturas. Lista de peças com nomes:
+`docs/CONFERENCIA_MARCO.md`, seção T-303.
+
+| Tipo | Quantas | Preço ¥ | Destaque | Obs. |
+| --- | --- | --- | --- | --- |
+| Mural (os 2 lados) | 5 | 30.000 | +22 | uma compra = os 2 lados (`wall_anime_*`) |
+| Pintura da traseira | 6 | 14.000 | +12 | uma por imagem (`wallrear_anime_*`) |
+| Pintura do teto | 1 | 12.000 | +10 | só a cidade neon (`wallroof_anime_neon`) |
+
+- **Conferência por amostra** (T-307): `wall_anime_neon` (30.000 / 22), `wallrear_anime_lua` (14.000 / 12) e
+  `wallroof_anime_neon` (12.000 / 10) batem com os `.tres` de `game/data/parts/`. No `.tres` o Destaque fica no
+  campo `fame`. Nada foi alterado no código.
