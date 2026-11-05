@@ -1,0 +1,149 @@
+T-298: favoritos do Marco (8) x nao escolhidos (12). Efeito = diferenca em desvios-padrao (|d|>0,8 = grande).
+
+medida                      favoritos     outros  efeito
+oct_loud_62-125               -10.748     -5.946   -1.51
+fluxo                           0.810      0.793   +1.34
+faixa_db                        6.542      8.234   -0.77
+oct_loud_125-250               -7.769     -9.804   +0.62
+am_lento_4_15                   0.163      0.142   +0.61
+f0_faixa_semitons              23.228     26.847   -0.55
+curtose_agudos                 15.092     10.493   +0.54
+oct_idle_31-62                -14.769    -12.024   -0.52
+oct_loud_4k-8k                -18.604    -21.908   +0.51
+acima300_loud_pct              51.352     45.926   +0.47
+oct_loud_8k-12k               -26.149    -33.091   +0.47
+harmonicidade_lt1k              0.590      0.650   -0.46
+brilho_idle_hz                430.841    380.124   +0.44
+oct_loud_500-1k                -8.045     -8.727   +0.41
+sub80_idle_pct                 18.112     28.235   -0.40
+acima300_idle_pct              44.515     39.540   +0.38
+rms_idle_db                   -26.452    -27.844   +0.33
+brilho_loud_hz                782.730    674.258   +0.32
+sub80_loud_pct                 15.694     10.980   +0.31
+am_grao_15_150                  0.631      0.691   -0.30
+planura_idle                    0.087      0.103   -0.30
+shimmer                         0.213      0.221   -0.30
+oct_loud_31-62                -14.167    -16.041   +0.28
+oct_idle_4k-8k                -30.715    -28.436   -0.26
+oct_idle_500-1k                -7.224     -7.682   +0.22
+oct_idle_1k-2k                -13.147    -12.592   -0.20
+oct_idle_2k-4k                -19.857    -18.896   -0.17
+oct_idle_250-500               -8.233     -8.834   +0.15
+planura_loud                    0.136      0.145   -0.15
+oct_idle_125-250               -8.178     -8.725   +0.13
+oct_loud_250-500               -7.785     -8.204   +0.12
+oct_idle_62-125                -8.853     -8.355   -0.12
+oct_idle_8k-12k               -45.021    -43.754   -0.11
+rms_loud_db                   -19.910    -19.611   -0.09
+oct_loud_2k-4k                -15.239    -15.456   +0.08
+estalos_por_s                   1.495      1.623   -0.07
+oct_loud_1k-2k                -10.510    -10.336   -0.06
+periodicidade                   0.380      0.385   -0.03
+
+Por arquivo (grupo, medidas principais):
+arquivo                    grp  rms_idle_  faixa_db brilho_lo acima300_ sub80_lou periodici harmonici am_grao_1   shimmer planura_l estalos_p     fluxo f0_faixa_
+antes_6cil_padrao          FAV     -27.74      4.65   1324.27     52.46     33.92      0.19      0.50      0.44      0.24      0.21      0.35      0.81     13.60
+antes_6cil_prep_reto       FAV     -28.47      4.97   1188.09     46.52     33.64      0.20      0.45      0.40      0.21      0.21      0.38      0.82     21.70
+antes_elevenlabs           FAV     -26.50      3.56    654.09     46.60     39.74      0.22      0.58      0.47      0.24      0.16      0.00      0.83     13.88
+demo_i4_syn                FAV     -24.04      7.16    500.34     45.27      4.97      0.40      0.63      0.97      0.26      0.15      5.35      0.80     21.01
+demo_i6t_syn               FAV     -22.20      8.09    501.82     67.12      1.04      0.56      0.68      0.71      0.19      0.07      0.50      0.83     21.26
+depois_6cil_cabine         FAV     -26.77      7.80    632.86     35.82      5.64      0.53      0.70      0.68      0.18      0.07      1.46      0.80     30.25
+depois_6cil_estalos        FAV     -29.09      8.17    696.72     60.87      4.60      0.46      0.58      0.71      0.21      0.13      3.46      0.80     30.50
+depois_v8_chamines_jake    FAV     -26.80      7.94    763.66     56.15      2.01      0.48      0.60      0.67      0.18      0.10      0.46      0.79     33.64
+antes_loops_t197           nao     -28.85      7.72    347.38     42.21      1.46      0.62      0.78      0.87      0.19      0.05      3.23      0.80     32.34
+antes_v8_chamines_jake     nao     -25.21      4.16    920.55     50.65     14.59      0.22      0.27      0.40      0.19      0.16      0.35      0.79     21.95
+demo_i4_rec                nao     -23.51      6.48    611.22     38.81     51.95      0.15      0.75      0.49      0.24      0.26      0.50      0.80     20.20
+demo_i6_rec                nao     -21.05      6.23    436.14     29.94     16.10      0.19      0.81      0.47      0.22      0.19      0.05      0.80     20.19
+demo_i6_syn                nao     -21.88      6.82    358.95     41.90      1.84      0.57      0.73      0.76      0.19      0.05      2.35      0.81     31.57
+demo_i6t_rec               nao     -21.22      6.27    811.53     50.29     12.57      0.17      0.73      0.44      0.22      0.27      0.05      0.79     20.12
+depois_6cil_padrao         nao     -30.09      8.80   1321.34     58.54      4.68      0.45      0.59      0.67      0.20      0.14      3.03      0.79     30.10
+depois_6cil_prep_reto      nao     -29.41     10.08   1193.93     77.22      1.98      0.45      0.54      0.60      0.22      0.14      0.73      0.80     30.22
+depois_leve_canter         nao     -32.24      8.65    926.33     47.35     10.41      0.34      0.49      0.87      0.24      0.17      5.72      0.78     19.46
+depois_mistura             nao     -32.70      9.92    346.65     36.69      3.71      0.54      0.72      0.82      0.22      0.09      3.29      0.80     32.90
+depois_sintetizador        nao     -33.79     12.09    395.43     36.32      3.07      0.53      0.69      0.88      0.25      0.08      0.00      0.78     31.55
+depois_sintetizador_leve   nao     -34.17     11.58    421.65     41.18      9.39      0.41      0.69      1.03      0.27      0.13      0.18      0.78     31.56
+t298/antes_6cil_cabine     novo    -28.25      3.63    451.11     15.25     34.35      0.22      0.83      0.50      0.23      0.10      0.46      0.79     17.41
+t298/antes_6cil_estalos    novo    -32.51      6.28    749.89     47.22     19.98      0.22      0.66      0.47      0.23      0.20      0.69      0.79     17.57
+t298/antes_6cil_padrao     novo    -33.51      6.69   1385.51     50.40     17.60      0.19      0.67      0.44      0.21      0.24      0.42      0.79     20.68
+t298/antes_6cil_prep_reto  novo    -32.63      8.07   1325.58     67.75      6.07      0.24      0.63      0.42      0.21      0.25      0.35      0.80     19.34
+t298/antes_leve_canter     novo    -35.97      6.83    878.51     38.93     52.72      0.13      0.65      0.45      0.22      0.24      0.54      0.79     17.57
+t298/antes_loops_6cil_padrao novo    -34.31      8.77   1307.60     58.13      4.69      0.44      0.58      0.69      0.20      0.14      3.00      0.79     30.04
+t298/antes_v8_chamines_jake novo    -31.02      7.61    779.17     56.22      2.03      0.46      0.60      0.68      0.17      0.11      0.46      0.79     33.40
+t298/depois_6cil_cabine    novo    -32.47      7.78    818.95     39.95      4.98      0.51      0.64      0.61      0.19      0.07      0.81      0.79     30.35
+t298/depois_6cil_estalos   novo    -33.98      7.94    813.16     60.92      4.41      0.44      0.54      0.63      0.26      0.14      1.96      0.79     36.67
+t298/depois_6cil_padrao    novo    -34.98      8.59   1430.32     61.77      4.43      0.43      0.54      0.61      0.25      0.15      1.34      0.79     35.41
+t298/depois_6cil_prep_reto novo    -33.63      9.08   1199.73     75.96      2.61      0.44      0.53      0.59      0.22      0.14      0.73      0.80     31.38
+t298/depois_leve_canter    novo    -34.46      7.69    887.70     50.94      9.28      0.33      0.49      0.87      0.25      0.18      5.80      0.79     19.10
+t298/depois_v8_chamines_jake novo    -31.02      7.62    785.25     56.32      2.04      0.46      0.60      0.68      0.17      0.11      0.46      0.79     33.40
+t298/eleven_6cil_cabine    novo    -27.78      2.72    491.76     18.77     66.37      0.21      0.71      0.49      0.25      0.09      0.58      0.81     13.12
+t298/eleven_6cil_estalos   novo    -34.06      5.59    725.41     34.17     30.58      0.22      0.48      0.41      0.20      0.19      0.46      0.80     15.15
+t298/eleven_6cil_padrao    novo    -31.96      4.28   1372.32     53.87     32.80      0.19      0.50      0.44      0.23      0.21      0.38      0.82     13.37
+t298/eleven_6cil_prep_reto novo    -32.68      5.05   1179.52     46.15     33.56      0.20      0.45      0.40      0.22      0.21      0.35      0.82     20.07
+t298/eleven_v8_chamines_jake novo    -29.43      4.34    919.60     50.52     15.14      0.22      0.28      0.41      0.19      0.16      0.31      0.79     26.42
+t298/previa_6cil_loops_antes novo    -21.88      6.82    358.95     41.90      1.84      0.57      0.73      0.76      0.19      0.05      2.35      0.81     31.57
+t298/previa_6cil_loops_depois novo    -22.55      7.67    469.33     54.17      0.92      0.58      0.71      0.69      0.22      0.07      0.85      0.82     30.98
+
+Arquivos novos: distancia ao perfil dos favoritos (media de |valor - favoritos| / desvio, nas 12 medidas que mais separam; menor = mais parecido; compare so arquivos do mesmo roteiro):
+  t298/antes_6cil_cabine        1.69   loud_62-125=-1.54  fluxo=0.79  faixa_db=3.63  loud_125-250=-15.35  am_lento_4_15=0.20  f0_faixa_semit=17.41
+  t298/antes_6cil_estalos       0.88   loud_62-125=-4.05  fluxo=0.79  faixa_db=6.28  loud_125-250=-11.74  am_lento_4_15=0.20  f0_faixa_semit=17.57
+  t298/antes_6cil_padrao        0.90   loud_62-125=-4.12  fluxo=0.79  faixa_db=6.69  loud_125-250=-14.07  am_lento_4_15=0.18  f0_faixa_semit=20.68
+  t298/antes_6cil_prep_reto     0.97   loud_62-125=-6.18  fluxo=0.80  faixa_db=8.07  loud_125-250=-14.66  am_lento_4_15=0.16  f0_faixa_semit=19.34
+  t298/antes_leve_canter        0.93   loud_62-125=-7.38  fluxo=0.79  faixa_db=6.83  loud_125-250=-13.04  am_lento_4_15=0.18  f0_faixa_semit=17.57
+  t298/antes_loops_6cil_padrao  0.67   loud_62-125=-7.79  fluxo=0.79  faixa_db=8.77  loud_125-250=-7.90  am_lento_4_15=0.16  f0_faixa_semit=30.04
+  t298/antes_v8_chamines_jake   0.55   loud_62-125=-8.79  fluxo=0.79  faixa_db=7.61  loud_125-250=-7.50  am_lento_4_15=0.15  f0_faixa_semit=33.40
+  t298/depois_6cil_cabine       0.92   loud_62-125=-6.01  fluxo=0.79  faixa_db=7.78  loud_125-250=-6.56  am_lento_4_15=0.17  f0_faixa_semit=30.35
+  t298/depois_6cil_estalos      0.65   loud_62-125=-10.27  fluxo=0.79  faixa_db=7.94  loud_125-250=-7.64  am_lento_4_15=0.19  f0_faixa_semit=36.67
+  t298/depois_6cil_padrao       0.81   loud_62-125=-9.70  fluxo=0.79  faixa_db=8.59  loud_125-250=-7.98  am_lento_4_15=0.16  f0_faixa_semit=35.41
+  t298/depois_6cil_prep_reto    0.80   loud_62-125=-10.65  fluxo=0.80  faixa_db=9.08  loud_125-250=-10.75  am_lento_4_15=0.15  f0_faixa_semit=31.38
+  t298/depois_leve_canter       0.54   loud_62-125=-10.48  fluxo=0.79  faixa_db=7.69  loud_125-250=-5.31  am_lento_4_15=0.18  f0_faixa_semit=19.10
+  t298/depois_v8_chamines_jake  0.55   loud_62-125=-8.80  fluxo=0.79  faixa_db=7.62  loud_125-250=-7.51  am_lento_4_15=0.15  f0_faixa_semit=33.40
+  t298/eleven_6cil_cabine       1.29   loud_62-125=-13.36  fluxo=0.81  faixa_db=2.72  loud_125-250=-9.96  am_lento_4_15=0.23  f0_faixa_semit=13.12
+  t298/eleven_6cil_estalos      0.86   loud_62-125=-6.19  fluxo=0.80  faixa_db=5.59  loud_125-250=-8.18  am_lento_4_15=0.21  f0_faixa_semit=15.15
+  t298/eleven_6cil_padrao       0.80   loud_62-125=-14.86  fluxo=0.82  faixa_db=4.28  loud_125-250=-10.22  am_lento_4_15=0.22  f0_faixa_semit=13.37
+  t298/eleven_6cil_prep_reto    0.72   loud_62-125=-12.11  fluxo=0.82  faixa_db=5.05  loud_125-250=-8.71  am_lento_4_15=0.19  f0_faixa_semit=20.07
+  t298/eleven_v8_chamines_jake  0.88   loud_62-125=-8.46  fluxo=0.79  faixa_db=4.34  loud_125-250=-6.81  am_lento_4_15=0.15  f0_faixa_semit=26.42
+  t298/previa_6cil_loops_antes  1.08   loud_62-125=-5.58  fluxo=0.81  faixa_db=6.82  loud_125-250=-6.77  am_lento_4_15=0.10  f0_faixa_semit=31.57
+  t298/previa_6cil_loops_depois  0.94   loud_62-125=-7.79  fluxo=0.82  faixa_db=7.67  loud_125-250=-7.56  am_lento_4_15=0.11  f0_faixa_semit=30.98
+  (referencia: favoritos 0.73 em media, nao escolhidos 1.00)
+
+O que e cada arquivo:
+  antes_6cil_padrao          ElevenLabs 6cil turbo, jogo (sweep)
+  antes_6cil_prep_reto       ElevenLabs 6cil prep. escape reto (exh_rasp), jogo
+  antes_elevenlabs           ElevenLabs 6cil sem turbo, rampa
+  antes_loops_t197           loops syn i6 sem turbo, rampa
+  antes_v8_chamines_jake     ElevenLabs V8 chamines + jake, jogo
+  demo_i4_rec                gravacao real Iveco i4, prevista offline
+  demo_i4_syn                loops syn i4 puros, offline
+  demo_i6_rec                gravacao real recriada i6, offline
+  demo_i6_syn                loops syn i6 puros, offline
+  demo_i6t_rec               gravacao real recriada i6t, offline
+  demo_i6t_syn               loops syn i6t puros, offline
+  depois_6cil_cabine         loops syn i6 turbo, dentro da cabine, jogo
+  depois_6cil_estalos        loops syn i6 cromado (open -4 dB + estalos), jogo
+  depois_6cil_padrao         loops syn i6 turbo, jogo
+  depois_6cil_prep_reto      loops syn i6t reto (open -1 dB), jogo
+  depois_leve_canter         loops syn i4 (Canter), jogo
+  depois_mistura             DieselSynth + loops agudos, rampa
+  depois_sintetizador        DieselSynth (procedural), rampa
+  depois_sintetizador_leve   DieselSynth leve, rampa
+  depois_v8_chamines_jake    loops syn v8 chamines (open -6) + jake, jogo
+  t298/antes_6cil_cabine     (novo)
+  t298/antes_6cil_estalos    (novo)
+  t298/antes_6cil_padrao     (novo)
+  t298/antes_6cil_prep_reto  (novo)
+  t298/antes_leve_canter     (novo)
+  t298/antes_loops_6cil_padrao (novo)
+  t298/antes_v8_chamines_jake (novo)
+  t298/depois_6cil_cabine    (novo)
+  t298/depois_6cil_estalos   (novo)
+  t298/depois_6cil_padrao    (novo)
+  t298/depois_6cil_prep_reto (novo)
+  t298/depois_leve_canter    (novo)
+  t298/depois_v8_chamines_jake (novo)
+  t298/eleven_6cil_cabine    (novo)
+  t298/eleven_6cil_estalos   (novo)
+  t298/eleven_6cil_padrao    (novo)
+  t298/eleven_6cil_prep_reto (novo)
+  t298/eleven_v8_chamines_jake (novo)
+  t298/previa_6cil_loops_antes (novo)
+  t298/previa_6cil_loops_depois (novo)

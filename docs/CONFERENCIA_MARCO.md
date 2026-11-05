@@ -241,3 +241,20 @@ Vale ouvir principalmente:
 - `oyaji_m60_12` (遅いのう): ficou a tomada que diz "nō" (a outra dizia "naa").
 
 Se alguma fala soar errada, diga o arquivo (ex.: `aniki_m40_09`): refazer uma fala custa ~15 créditos.
+
+## Som do motor pelos seus favoritos (T-298) — ouvir e decidir
+
+Você escolheu 8 sons (3 do ElevenLabs e 5 dos loops sintetizados; nenhuma gravação real nem o sintetizador novo).
+O jogo agora usa **os loops sintetizados** como padrão, com o 6 cil. refeito para soar como os seus favoritos.
+
+Como ouvir antes × depois (sem abrir o jogo): abra a pasta `docs/audio_t298/` e leia o `README.md`. O primeiro trio é
+`antes_6cil_padrao.wav` (o que tocava até hoje), `depois_6cil_padrao.wav` (o novo padrão) e
+`eleven_6cil_padrao.wav` (ElevenLabs). Cada arquivo tem 26 s: lenta, aceleração trocando marchas, freio-motor, freada.
+
+No jogo: Opções > Áudio > **Som do motor** tem Padrão (= loops), Loops sintetizados, Gravação real, Sintetizador novo,
+Mistura e, novo, **Antigo (ElevenLabs)**. Vale na próxima corrida e na prévia da garagem. Na cena de teste
+(`res://scenes/tools/engine_audio_test.tscn`, F6), a linha "Som" troca entre os mesmos modos; aperte DIRIGIR.
+
+**Decisão que falta**: para o 6 cil. (padrão e preparado), ficar com os **loops ajustados** (padrão de hoje) ou voltar ao
+**ElevenLabs** como padrão (o V8 e o Canter ficam nos loops, porque o V8 do ElevenLabs você não escolheu e o Canter
+não tem som do ElevenLabs).

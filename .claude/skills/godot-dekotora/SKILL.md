@@ -440,7 +440,8 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 
 ## Som do motor gravado (T-260)
 
-- Modo padrão = `rec` (gravação real, Iveco Daily, CC0). `EngineSoundMode.MODES = [rec, loops, synth, mix]`
+- T-298: modo padrão = `loops` (o Marco preferiu os sintetizados); `rec` = gravação real (Iveco Daily, CC0), opção.
+  `EngineSoundMode.MODES = [rec, loops, synth, mix, old]` (`old` = ElevenLabs no caminhão do jogador: `EngineSounds.player_legacy()`)
   (`scripts/audio/engine_sound_mode.gd`). `EngineAudio.loop_source()` devolve `"rec"` ou `"syn"` (o que está tocando
   de fato; cai para `"syn"` se faltar arquivo `rec_*`).
 - Sintetizador (`DieselSynth`/`EngineSynthVoice`) só liga com `synth` ou `mix`. Em `rec` e `loops` ele fica desligado.
@@ -1145,3 +1146,14 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   pegue, mude e guarde de volta. `--only=` aceita um filtro só (lista com vírgula = 0 testes).
 - O print do menu `--screen=options` mostra "Parse Error ... race3d.tscn:6" ao sair (já acontecia no HEAD da T-288: a
   leitura da corrida em segundo plano é cortada pelo fim do print); não é erro do jogo.
+
+## Som do motor pelos favoritos do Marco (T-298)
+
+- Análise "o que os favoritos têm em comum": `python -P tools/audio_t298_analyze.py [extra.wav ...]` (mede as demos de
+  `docs/audio_t197|t220|t260`, marca os 8 favoritos, tabela de efeito e "distância aos favoritos" dos extras).
+  **Armadilha**: `docs/audio_t298` repete nomes da T-197 (`depois_6cil_cabine`...); o script prefixa os extras com a pasta
+  (`t298/...`), senão um sobrescreve o outro no dicionário.
+- Gravar antes × depois do jogo: `bash tools/render_t298_audio.sh antes|depois|eleven` (Movie Maker, janela; roteiro DIRIGIR).
+  Grave o "antes" ANTES de mexer em `game/` (cada gravação abre um Godot novo, que lê os arquivos do momento).
+- Camada de ronco aberto só no caminhão do jogador: `"open_near_only": true` em `EngineSounds.SYN_EXHAUST` (rivais = `positional`).
+- Regerar uma voz dos loops: `python -P tools/synth_truck_audio.py --only syn_i6_` (o filtro `i6` pega também o `i6t`).
