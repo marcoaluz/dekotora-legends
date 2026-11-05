@@ -29,6 +29,8 @@ func _ready() -> void:
 			gs.new_profile()
 			gs.profile["fame"] = 500
 			gs.profile["body"] = a.substr(12)
+		elif a.begins_with("--campaign-demo="):            # T-304 capturas: novo|meio|recusa|chefe|fama|tudo (perfil de teste)
+			_campaign_demo(a.substr(16))
 	DebugShot.force_window(self)
 	stage = MenuBackdrop.create()
 	add_child(stage)
@@ -73,6 +75,20 @@ func _ready() -> void:
 	if "--menu-horn" in OS.get_cmdline_user_args():
 		get_tree().create_timer(0.6).timeout.connect(stage.honk)
 	DebugShot.arm(self)
+
+
+## T-304 (depuracao): perfil de teste em user://demo_profile.json no ponto pedido da campanha (nunca o perfil real).
+func _campaign_demo(kind: String) -> void:
+	var gs: Node = get_node("/root/GameState")
+	gs.save_path = "user://demo_profile.json"
+	gs.new_profile()
+	get_node("/root/Settings").dev_unlock = false
+	var routes: Array[RouteDef] = FreightMarket.all_routes()
+	var won: int = {"novo": 0, "meio": 1, "recusa": 1, "chefe": 2, "fama": 2, "tudo": routes.size()}.get(kind, 0)
+	gs.profile["fame"] = {"novo": 0, "meio": 30, "recusa": 30, "chefe": 80, "fama": 35, "tudo": 120}.get(kind, 0)
+	get_node("/root/Settings").dev_unlock = kind in ["meio", "chefe"]   # o rival aceita (perfil de teste sem pecas)
+	for i in won:
+		gs.profile["routes_done"][String(routes[i].id)] = {"won": true, "best_time": 130.0 + i * 11.5, "best_position": 1}
 
 
 func _clear_panel() -> void:
@@ -168,12 +184,22 @@ func _show_market() -> void:
 	_panel.add_child(fm)
 
 
+## T-304: trecho da Campanha = o primeiro ainda nao vencido, mesmo que falte Fama (a tela mostra o que falta);
+## null = todos vencidos. CORRER so aparece se ele esta liberado (e o _continue usa o mesmo trecho).
+func _campaign_route() -> RouteDef:
+	var gs: Node = get_node("/root/GameState")
+	for r in FreightMarket.all_routes():
+		if not gs.route_won(String(r.id)):
+			return r
+	return null
+
+
 ## T-301: tela da Campanha: o proximo trecho e o rival dele com a foto (o chefe = Rival1), CORRER ou o mercado.
 func _show_campaign() -> void:
 	_clear_panel()
 	stage.focus_spot("campaign")
 	var b := CampaignBriefing.new()
-	b.build(get_node("/root/GameState"), _next_route())
+	b.build(get_node("/root/GameState"), _campaign_route())
 	b.back_pressed.connect(_back_to("campaign"))
 	b.race_pressed.connect(_continue)
 	b.market_pressed.connect(_show_market)

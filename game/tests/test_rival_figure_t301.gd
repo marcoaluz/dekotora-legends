@@ -102,7 +102,7 @@ func test_campaign_screen() -> void:
 	var refusal := CampaignBriefing.new()
 	refusal.build(gs, boss_route)
 	_root().add_child(refusal)
-	check(refusal.refused, "perfil novo: o chefe recusa (Fama/Destaque baixos)")
+	check(refusal.refused or refusal.locked, "perfil novo: o trecho do chefe fechado (Fama) ou o chefe recusa")
 	var to_market: Array[String] = []
 	refusal.market_pressed.connect(func() -> void: to_market.append("m"))
 	refusal.main_button.pressed.emit()

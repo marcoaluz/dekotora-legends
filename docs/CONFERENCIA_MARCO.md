@@ -330,3 +330,14 @@ Licença do modelo (Meshy + Mixamo): conferida por você, pode usar (registrado 
 2. **Tela de Campanha** antes da corrida (1 toque a mais): ★ manter / voltar a ir direto para a corrida e mostrar a foto
    só nos Fretes.
 3. Qualidade Baixa fica sem o 3D (só a foto). Na Média (celular) o 3D aparece; o custo medido no PC foi ~3% de FPS.
+
+## T-304 — mapa da estrada na tela de Campanha (2026-11-05) — A CONFERIR
+
+**Como ver**: menu > CAMPANHA. À esquerda a carinha do chefe; no meio o mapa de Kanto com os 3 trechos (dourado = vencido,
+rosa = o próximo, cinza com cadeado = ainda precisa de Fama), VOCÊ no início do próximo trecho e o chefe no fim da estrada
+da Montanha; à direita o próximo trecho, o recorde e CORRER.
+Prints dos 6 casos (perfil novo, meio, trecho do chefe, rival que recusa, trecho fechado por Fama, tudo vencido):
+`docs/capturas_t304/folha_pc.png` e `folha_celular.png` (e cada um em `pc_*.png` / `cel_*.png`).
+
+**Mudou uma regra**: se o próximo trecho ainda precisa de Fama, a tela agora mostra esse trecho e quanto falta (antes dizia
+"todos concluídos" por engano). Nada mais a decidir.

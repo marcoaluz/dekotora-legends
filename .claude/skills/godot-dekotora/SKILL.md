@@ -1208,3 +1208,11 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   desenhado da T-288). `CampaignBriefing` = tela da Campanha. `DuelIntro.rival_figure` + `FIGURE_MIN_QUALITY`/`FIGURE_POS`.
 - Depuração: `-- --rival-figure=rival1|none` na corrida (qualquer rota), `--screen=campaign` no menu.
 - **Armadilha**: não sobrescreva `name` no `_ready` de um Control que outra tela procura pelo nome (`BossPlate`).
+
+## Mapa da estrada na Campanha (T-304)
+
+- `RoadMap` (`ui/components/road_map.gd`): mapa 2D por `_draw` (lon/lat -> pixels em `to_px`; cidades em `CITY`, estradas de
+  cada trecho em `ROADS`, mar em `SEA` — o polígono precisa ser simples, senão `draw_colored_polygon` não desenha nada; o teste
+  confere com `Geometry2D.triangulate_polygon`). Rota nova = pôr as cidades e a estrada dela nessas tabelas.
+- Prints da Campanha: `-- --campaign-demo=novo|meio|chefe|recusa|fama|tudo --screen=campaign` (perfil de teste
+  `user://demo_profile.json`; "meio"/"chefe" ligam o modo de teste só na memória para o rival aceitar).

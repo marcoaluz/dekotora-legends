@@ -1026,3 +1026,9 @@ Formato em `docs/AGENTES.md`.
 - Feito: preços/Destaque aprovados da T-299 (mural 30.000/+22 ×9, traseira 14.000/+12 ×20, teto 12.000/+10 ×2) passados para BALANCEAMENTO.md (seção "Pinturas T-299 (aprovadas)") e CONFERENCIA_MARCO.md marcada APROVADO em 2026-11-05; amostra de 3 peças confere com os .tres (nada alterado no jogo).
 - Arquivos: docs/BALANCEAMENTO.md, docs/CONFERENCIA_MARCO.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
 - Observação: a tabela do CONFERENCIA_MARCO.md traz nomes, não ids; os ids foram conferidos pelos prefixos mural_/rearpaint_/roofpaint_ e pelo preço nos .tres (9/20/2 batem). Commit pedido com Sonnet 5.5, mas o atributo do sistema é Haiku 5.5 (usei Haiku).
+
+## 2026-11-05 14:40 · T-304 · especialista · CONCLUÍDA
+- Feito: tela de Campanha com a carinha do chefe sempre visível e o mapa de Kanto em 2D (`RoadMap`: costa, Fuji, cidades, 3 trechos vencido/atual/aberto/fechado, VOCÊ e o chefe); trecho = primeiro não vencido (fechado por Fama mostra o que falta e FRETES, em vez de "todos concluídos"); perfis de teste para prints `-- --campaign-demo=novo|meio|chefe|recusa|fama|tudo --screen=campaign`.
+- Arquivos: game/scripts/ui/components/road_map.gd (novo), ui/menu/campaign_briefing.gd, ui/main_menu.gd, pt-BR (+3), tests/test_campaign_map_t304.gd (4) e test_rival_figure_t301.gd (ajuste do caso fechado por Fama), docs/capturas_t304/.
+- Validação: ver o relatório ao coordenador (suíte completa, `--quit-after 30`, net_test); prints PC 1920x1080 e celular 2400x1080 dos 6 casos conferidos.
+- Decisão pendente: nenhuma.
