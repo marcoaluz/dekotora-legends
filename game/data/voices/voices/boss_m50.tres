@@ -13,8 +13,8 @@ wave = 3
 lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
 default_taunt = "29"
 chatty = 0.8
-timbre_pt = "Homem de 50 anos. Vilão SOMBRIO: baixo-barítono muito grave e imponente, fala LENTA e pausada, arrogante, ameaça sem gritar; olha todo mundo de cima (T-292)."
-design_prompt = "A 50-year-old Japanese man, very deep, dark and imposing bass-baritone with a slight gravelly resonance, speaks slowly and deliberately with cold arrogance and quiet menace, a powerful villain who looks down on everyone, dramatic Japanese anime-style delivery. Native Japanese."
+timbre_pt = "Vilão SOMBRIO: voz forte e pesada (biblioteca, T-295), fala LENTA e arrogante, ameaça sem gritar."
+design_prompt = "Voice Library (T-295): voz TlxVR97quVHvTxE8Qkcm da biblioteca do ElevenLabs (pessoa real, uso licenciado; ver docs/AUDIO_FONTES.md)."
 overrides = {
 "01": "どけ、雑魚が。|Doke, zako ga.|Sai, verme.|1.2",
 "03": "死にたいのか、貴様。|Shinitai no ka, kisama.|Quer morrer, é?|1.6",
@@ -27,7 +27,7 @@ overrides = {
 "14": "俺にぶつけたな…後悔させてやる。|Ore ni butsuketa na… kōkai sasete yaru.|Bateu em mim... vai se arrepender.|2.3",
 "15": "いいだろう、かかってこい。|Ii darō, kakatte koi.|Muito bem, venha.|1.6",
 "16": "ふははは、無様だな。|Fuhahaha, buzama da na.|Hahaha, patético.|1.8",
-"17": "先に行かせてもらう。|Saki ni ikasete morau.|Vou na frente.|1.4",
+"17": "ふっ…先に行かせてもらう。|Fu'… saki ni ikasete morau.|Hmph... vou na frente.|1.9",
 "18": "遅すぎて、話にもならんな。|Ososugite, hanashi ni mo naran na.|Tão lento que nem dá conversa.|2.0",
 "19": "この道は俺のものだ。邪魔をするな。|Kono michi wa ore no mono da. Jama o suru na.|Esta estrada é minha. Não atrapalhe.|2.5",
 "20": "さあ、始めようか。|Saa, hajimeyō ka.|Vamos começar.|1.3",
@@ -42,7 +42,28 @@ overrides = {
 "30": "礼を言う。助かった。|Rei o iu. Tasukatta.|Agradeço. Ajudou.|1.5"
 }
 audio_durations = {
-"01": 2.065,
-"16": 3.525,
-"19": 3.545
+"01": 1.685,
+"03": 2.195,
+"04": 1.465,
+"05": 2.185,
+"09": 1.1,
+"10": 0.942,
+"11": 2.675,
+"12": 2.06,
+"14": 2.655,
+"15": 1.755,
+"16": 2.6,
+"17": 1.965,
+"18": 2.805,
+"19": 2.545,
+"20": 2.19,
+"21": 2.195,
+"23": 1.87,
+"24": 1.002,
+"25": 1.895,
+"26": 2.935,
+"27": 1.965,
+"28": 2.905,
+"29": 1.3,
+"30": 1.845
 }

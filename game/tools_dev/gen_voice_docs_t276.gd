@@ -36,8 +36,23 @@ const VOICE_TAGS := {
 	"cool_f30": {"G": "[coldly]", "G/F": "[coldly]", "F": "[coldly]", "E": "[calmly]", "D": "[calmly]", "D/G": "[calmly]",
 		"D/F": "[coldly]", "R": "[quietly]", "R/G": "[quietly]", "C": "[calmly]", "G/C": "[calmly]"},
 	"fierce_f20": {"E": "[impatiently]"},
+	# T-295: the voices that came from the ElevenLabs Voice Library (approved personas, eleven_v4)
+	"yankii_m35": {"C": "[mockingly]", "E": "[impatiently]", "R": "[annoyed]"},
+	"oyaji_m60": {"C": "[calmly]", "E": "[calmly]", "D/F": "[dryly]", "G/C": "[firmly]"},
+	"reigi_m30": {"C": "[politely]"},
+	"aniki_m40": {"G": "[gruffly]", "G/F": "[angrily]", "E": "[casually]", "D/G": "[gruffly]", "C": "[gruffly]",
+		"G/C": "[gruffly]"},
+	"anego_f30": {"E": "[casually]"},
 	"gentle_f18": {"G": "[timidly]", "G/F": "[nervously]", "F": "[softly]", "E": "[shyly]", "D": "[softly]", "D/G": "[softly]",
 		"D/F": "[softly]", "R": "[sadly]", "R/G": "[sadly]", "C": "[shyly]", "G/C": "[nervously]"},
+}
+## T-295: tag of one line of one voice (wins over VOICE_TAGS; the approved T-294 samples used these).
+const LINE_TAGS := {
+	"yankii_m35": {"30": "[laughs]"},
+	"oyaji_m60": {"30": "[warmly]"},
+	"aniki_m40": {"17": "[chuckles]"},
+	"anego_f30": {"30": "[laughs]"},
+	"boss_m50": {"01": "[menacingly]", "30": "[coldly]"},
 }
 ## T-292: voices whose register differs from their archetype's (same line ids, own text in VoiceDef.overrides).
 const VOICE_NOTE := {
@@ -47,6 +62,10 @@ const VOICE_NOTE := {
 	"cool_f30": "serena e fria: calma, séria, fala baixa e por igual, pouca emoção",
 	"fierce_f20": "brava e decidida: direta, explode na raiva, fala de garota jovem",
 	"gentle_f18": "tímida e gentil: keigo simples, voz baixa, hesita (gaguejo leve), nunca grita de verdade",
+	"yankii_m35": "yankii rouco: grave, arrasta as vogais, enrola o R (gorā), deboche",
+	"oyaji_m60": "veterano: fala de velho (washi, -ja, -nō, -wai), calmo e firme, chama os outros de wakazō",
+	"aniki_m40": "caminhoneiro de Osaka: kansai-ben (-ya, -nen, ōkini, honma), voz grossa, ri alto",
+	"anego_f30": "irmã mais velha do comboio: manda (anta, -kai, -sa, choito), ri alto",
 }
 
 
@@ -92,7 +111,10 @@ func _voice_section(vid: String, md: PackedStringArray, csv: PackedStringArray) 
 	var v: VoiceDef = VoiceBank.voice(vid)
 	md.append("## `%s` — %s, %s, %d anos%s\n" % [vid, v.archetype, "homem" if v.gender == "m" else "mulher", v.age, " (LEVA 1)" if v.wave == 1 else (" (LEVA 3, T-292: só amostras)" if v.wave == 3 else "")])
 	md.append("- **Timbre:** %s" % v.timbre_pt)
-	md.append("- **Voice Design (colar no ElevenLabs):** `%s`" % v.design_prompt)
+	if v.design_prompt.begins_with("Voice Library"):   # T-295: another person, from the ElevenLabs Voice Library
+		md.append("- **Origem:** %s Gerar com `python tools/gen_voices.py --voice %s` (modelo eleven_v4)." % [v.design_prompt, v.id])
+	else:
+		md.append("- **Voice Design (colar no ElevenLabs):** `%s`" % v.design_prompt)
 	md.append("- **Direção geral:** %s. Provocação padrão do botão: fala %s.\n" % [VOICE_NOTE.get(vid, ARCH_NOTE[v.archetype]), v.default_taunt])
 	md.append("| Arquivo | Texto para colar (v3) | Japonês | Romaji | Legenda | Tom | Dur. | Direção |")
 	md.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
@@ -132,6 +154,9 @@ func _tag(v: VoiceDef, l: VoiceLineDef) -> String:
 	var own: Dictionary = VOICE_TAGS.get(v.id, {})
 	if own.has(l.tone):
 		t = String(own[l.tone])
+	var line_own: Dictionary = LINE_TAGS.get(v.id, {})
+	if line_own.has(l.id):
+		t = String(line_own[l.id])
 	if l.id == "16" and not t.contains("[laughs]"):
 		t = "[laughs] " + t
 	return t

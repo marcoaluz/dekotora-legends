@@ -13,8 +13,8 @@ wave = 2
 lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
 default_taunt = "29"
 chatty = 0.9
-timbre_pt = "Homem de 30 anos. Barítono SUAVE e limpo, calmo, frio, keigo perfeito com ironia, quase sem emoção."
-design_prompt = "A 30-year-old Japanese man, smooth clean baritone, calm, cold and extremely polite, speaks perfect keigo with quiet sarcasm and almost no emotion. Native Japanese."
+timbre_pt = "Homem de 30 anos, voz limpa e bem articulada de locutor (biblioteca, T-295); keigo impecável, frio e irônico."
+design_prompt = "Voice Library (T-295): voz NvSwc1Fm9CxYkup0obxp da biblioteca do ElevenLabs (pessoa real, uso licenciado; ver docs/AUDIO_FONTES.md)."
 overrides = {
 "01": "退いていただけますか。|Doite itadakemasu ka.|Poderia sair da frente?|1.4",
 "03": "死にたいんですか？|Shinitai n desu ka?|O senhor quer morrer?|1.3",
@@ -39,4 +39,29 @@ overrides = {
 "29": "怖いんですか？|Kowai n desu ka?|Está com medo?|1.0",
 "30": "ありがとうございます、助かりました。|Arigatō gozaimasu, tasukarimashita.|Muito obrigado, ajudou.|2.0"
 }
-audio_durations = {}
+audio_durations = {
+"01": 1.535,
+"03": 1.245,
+"04": 1.645,
+"05": 1.615,
+"09": 1.145,
+"10": 1.095,
+"11": 2.235,
+"12": 1.415,
+"14": 2.365,
+"15": 2.115,
+"16": 2.24,
+"17": 1.305,
+"18": 2.235,
+"19": 2.715,
+"20": 1.015,
+"21": 2.115,
+"23": 2.985,
+"24": 1.475,
+"25": 2.235,
+"26": 3.115,
+"27": 2.845,
+"28": 3.335,
+"29": 1.305,
+"30": 2.095
+}

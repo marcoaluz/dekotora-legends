@@ -13,8 +13,8 @@ wave = 3
 lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
 default_taunt = "15"
 chatty = 0.8
-timbre_pt = "Mulher de 18 anos. TÍMIDA e gentil: voz suave, baixa e delicada, fala educada (keigo simples) com um pouco de hesitação, doce; nunca grita de verdade (T-292)."
-design_prompt = "An 18-year-old Japanese young woman, soft, gentle and delicate voice at a natural medium pitch (not childish, not squeaky, not high-pitched), shy and timid, speaks quietly and politely with a little hesitation, kind and calm, Japanese anime-style delivery. Native Japanese."
+timbre_pt = "Mulher jovem TÍMIDA e gentil: voz suave e natural, não infantil (biblioteca, T-295), keigo com hesitação."
+design_prompt = "Voice Library (T-295): voz K4K6BTclwhxowAzvqVs9 da biblioteca do ElevenLabs (pessoa real, uso licenciado; ver docs/AUDIO_FONTES.md)."
 overrides = {
 "01": "あの…どいてください…|Ano… doite kudasai…|Hã... pode sair da frente...?|1.6",
 "03": "あ、危ないです…！|A, abunai desu…!|C-cuidado, é perigoso...!|1.2",
@@ -42,7 +42,28 @@ overrides = {
 "30": "あ、ありがとうございます…！助かりました。|A, arigatō gozaimasu…! Tasukarimashita.|O-obrigada...! Ajudou.|2.2"
 }
 audio_durations = {
-"10": 1.765,
-"27": 3.605,
-"30": 3.395
+"01": 2.335,
+"03": 1.835,
+"04": 3.055,
+"05": 2.885,
+"09": 2.605,
+"10": 1.635,
+"11": 3.545,
+"12": 2.495,
+"14": 3.445,
+"15": 1.745,
+"16": 2.355,
+"17": 2.915,
+"18": 2.645,
+"19": 2.715,
+"20": 2.425,
+"21": 2.835,
+"23": 3.195,
+"24": 2.415,
+"25": 2.695,
+"26": 3.355,
+"27": 3.385,
+"28": 3.495,
+"29": 1.825,
+"30": 3.175
 }
