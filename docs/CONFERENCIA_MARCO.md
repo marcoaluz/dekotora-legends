@@ -127,7 +127,7 @@ Cada pasta tem folhas de imagem (`.png`) com antes e depois, dia e noite. Abra n
 ## Medir o celular (T-289)
 - Instale `builds/kaido-bakuso-debug.apk` (protocolo 29) e siga `docs/MEDICAO_CELULAR.md` (6 corridas com o "Medidor de desempenho (teste)" ligado em Opções > Avançado; cole o relatório na conversa).
 
-## Neon de chão entre as rodas (T-291) — PROPOSTA de preço e peso para aprovar
+## Neon de chão entre as rodas (T-291) — APROVADO em 2026-11-04
 
 Os 4 modelos que você aprovou viraram peças NOVAS da loja (GARAGEM > LATERAL > Neon de chão). A peça de hoje
 (`underglow_neon_dx`, 24.000 ¥, 18 kg) continua igual e à venda. Um neon de chão por vez (mesmo lugar).

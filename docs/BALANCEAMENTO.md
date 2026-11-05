@@ -325,6 +325,18 @@ encaixe, porque têm mais cromo e luz; ajustar depois que o Marco aprovar o visu
 | `step_lit_dx` | Degraus | Esq./Dir. | 40 | 60 | 12 | 16.000 | 20 | `step_metal` (4), `kw_steps` (10) |
 | `rear_tail_bar_dx` | Lanternas traseiras | Traseira | 55 | 40 | 22 | 26.000 | 20 | `rear_lamp_cluster` (9) |
 
+## Neons de chão entre as rodas (T-291 / T-296)
+
+Valores **aprovados** pelo Marco em 2026-11-04 (preço e peso propostos em T-291). Fama necessária 20 (regra do preço < 30 mil).
+Um neon de chão por vez (mesmo lugar). O neon deluxe `underglow_neon_dx` está na tabela acima.
+
+| ID | Encaixe | Zona | Peso (kg) | Durab. | Destaque | Preço (¥) | Fama nec. |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `underglow_tube` | Neon de chão | Esq./Dir. | 16 | 25 | 18 | 22.000 | 20 |
+| `underglow_dash` | Neon de chão | Esq./Dir. | 14 | 25 | 16 | 20.000 | 20 |
+| `underglow_twin` | Neon de chão | Esq./Dir. | 20 | 25 | 22 | 26.000 | 20 |
+| `underglow_led` | Neon de chão | Esq./Dir. | 24 | 35 | 22 | 28.000 | 20 |
+
 ## Carroceria graneleira e regra carga x carroceria (T-145)
 
 Proposta para testar (`data/bodies/graneleira.tres`, `CargoDef.needs`, `BodyDef.cargo_kind`).
