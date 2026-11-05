@@ -1,0 +1,297 @@
+"""T-299: imagens do Marco em docs/Murais/Pinturas (Animal, Demon, Dragon, Mascara) viram murais (um desenho por lado),
+pinturas da traseira e do teto. Python puro (sem bpy): lido pelo build do Blender (`build_t299_murais.py`) e pela
+ferramenta que importa e gera os dados (`tools/import_murais_t299.py`).
+
+UMA textura por imagem (`game/assets/vehicles/dekotora/paint_t299/<stem>.jpg` + `_emit.png`) e as pecas usam RECORTES
+dela (`crop` no catalogo; PaintFit.tex_uv): a mesma imagem no mural e na traseira (e no teto) nao pesa nada a mais no APK.
+Cada peca leva variantes de recorte por proporcao (o jogo escolhe a mais perto da face de cada carga): mural 3:1 (baus e
+cacamba) e faixa 20:1 (tampas da graneleira/Lona verde); traseira 1,17:1 (portas), 2,2:1 (cacamba) e 5:1 (tampa de tras);
+teto 1:3 (recorte 3:1 girado).
+
+Coordenadas: fracoes da imagem ORIGINAL (x da esquerda, y de cima). `focus` = rosto/olho (o corte fica centrado nele);
+`mural_fy` = altura do centro da faixa do mural; `rear_focus` = centro do recorte da traseira (quando deve pegar o kanji).
+`text` = a imagem tem texto/kanji/simbolo: NUNCA espelhar (flip). `glow` = pontos que acendem a noite, por COR dentro de
+uma elipse: (x, y, rx, ry, cor alvo, tolerancia, forca), rx/ry em fracoes da ALTURA (elipse redonda), como na T-266.
+
+Lados do mural: no lado direito a direita da imagem e a frente do caminhao; no esquerdo, a esquerda. Rosto/cabeca a
+direita vai no lado direito; no esquerdo vai uma imagem com o rosto a esquerda ou (sem texto) a mesma espelhada.
+"""
+from __future__ import annotations
+
+SRC_DIR = "docs/Murais"
+OUT_DIR = "game/assets/vehicles/dekotora/paint_t299"
+ORIGIN = ("arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele "
+          "(T-299; ver docs/CREDITOS_MURAIS.md)")
+GROUP = "pinturas"              # pasta "Pinturas" do Marco (T-258: os grupos sao Pinturas / Wallpapers)
+MAX_W, MAX_H = 1536, 1024       # mesma densidade dos murais da T-232/T-266 (512 px de altura na faixa 3:1)
+JPG_QUALITY = 92               # cor da textura (o jogo comprime para ETC2/S3TC; JPG so deixa o Git leve)
+EMIT_SCALE = 4                  # emissao em 1/4 (a luz e suave; o APK agradece)
+DIM = 0.2                       # a arte inteira a noite (luzinhas do bau), como T-232/T-258/T-266
+PRICE = {"mural": (30000, 22), "rear": (14000, 12), "roof": (12000, 10)}     # PROPOSTA (faixa da T-266)
+# variantes por tipo: (proporcao da arte como aparece, keep)
+VARIANTS = {"mural": [(3.0, 0.45), (20.0, 0.6)], "rear": [(1.17, None), (2.2, None), (5.0, 0.7)], "roof": [(3.0, 0.45)]}
+
+YEL = (1.0, 0.82, 0.25)         # olhos amarelos
+WARM = (1.0, 0.62, 0.18)        # lanternas
+MOON = (0.86, 0.9, 1.0)         # lua branca-azulada
+GOLD_MOON = (1.0, 0.88, 0.55)
+RED = (1.0, 0.16, 0.12)
+CYAN = (0.35, 0.95, 1.0)
+BLUE_EYE = (0.45, 0.9, 1.0)
+PINK = (1.0, 0.32, 0.72)
+MAGENTA = (0.92, 0.38, 0.95)
+GOLD = (0.92, 0.68, 0.28)
+CREAM = (0.92, 0.86, 0.74)
+WHITE = (0.95, 0.94, 0.9)
+
+SOURCES = {
+    # ---------------------------------------------------------------- Animal
+    "pantera_lua": {"src": "Pinturas/Animal/Pantera Lunar no Bosque de Bambu.png", "group": "Animal", "text": True,
+                    "focus": (0.615, 0.45), "mural_fy": 0.48,
+                    "glow": [(0.565, 0.412, 0.05, 0.04, YEL, 0.38, 1.3), (0.664, 0.425, 0.05, 0.04, YEL, 0.38, 1.3),
+                             (0.806, 0.143, 0.15, 0.15, None, None, 0.75), (0.06, 0.51, 0.07, 0.1, WARM, 0.34, 1.1),
+                             (0.977, 0.553, 0.04, 0.06, WARM, 0.34, 1.1), (0.939, 0.77, 0.04, 0.05, WARM, 0.34, 1.1)]},
+    "pantera_negra": {"src": "Pinturas/Animal/Pantera Negra sob a Lua na Floresta.png", "group": "Animal", "text": False,
+                      "focus": (0.62, 0.40), "mural_fy": 0.45,
+                      "glow": [(0.571, 0.34, 0.05, 0.04, YEL, 0.38, 1.3), (0.669, 0.343, 0.05, 0.04, YEL, 0.38, 1.3),
+                               (0.748, 0.143, 0.14, 0.14, None, None, 0.75), (0.051, 0.34, 0.02, 0.02, WARM, 0.4, 1.2),
+                               (0.882, 0.409, 0.02, 0.02, WARM, 0.4, 1.2), (0.944, 0.829, 0.02, 0.02, WARM, 0.4, 1.2)]},
+    "tigre_branco": {"src": "Pinturas/Animal/Tigre Branco Sob a Lua Mística.png", "group": "Animal", "text": False,
+                     "focus": (0.61, 0.42), "mural_fy": 0.45,
+                     "glow": [(0.565, 0.379, 0.04, 0.035, BLUE_EYE, 0.36, 1.4), (0.658, 0.379, 0.04, 0.035, BLUE_EYE, 0.36, 1.4),
+                              (0.807, 0.146, 0.19, 0.19, None, None, 0.7), (0.964, 0.527, 0.04, 0.05, WARM, 0.34, 1.1),
+                              (0.911, 0.674, 0.04, 0.05, WARM, 0.34, 1.1), (0.45, 0.5, 0.7, 0.5, CYAN, 0.32, 0.45)]},
+    # ---------------------------------------------------------------- Demon (todas com kanji 鬼: nunca espelhar)
+    "oni_lua_cheia": {"src": "Pinturas/Demon/Oni Samurai sob a Lua Cheia.png", "group": "Demon", "text": True,
+                      "focus": (0.48, 0.30), "mural_fy": 0.45, "rear_focus": (0.36, 0.5),
+                      "glow": [(0.475, 0.26, 0.03, 0.03, (1.0, 0.95, 0.75), 0.4, 1.3),
+                               (0.505, 0.268, 0.03, 0.03, (1.0, 0.95, 0.75), 0.4, 1.3), (0.748, 0.202, 0.2, 0.2, None, None, 0.7),
+                               (0.04, 0.66, 0.06, 0.09, WARM, 0.34, 1.1), (0.79, 0.625, 0.04, 0.05, WARM, 0.34, 1.1),
+                               (0.866, 0.73, 0.04, 0.06, WARM, 0.34, 1.1), (0.97, 0.88, 0.04, 0.06, WARM, 0.34, 1.1)]},
+    "oni_sakura": {"src": "Pinturas/Demon/Oni Samurai sob a Lua de Sakura.png", "group": "Demon", "text": True,
+                   "focus": (0.52, 0.33), "mural_fy": 0.40, "rear_focus": (0.61, 0.5),
+                   "glow": [(0.485, 0.322, 0.04, 0.03, YEL, 0.4, 1.3), (0.563, 0.337, 0.04, 0.03, YEL, 0.4, 1.3),
+                            (0.221, 0.137, 0.19, 0.19, None, None, 0.7), (0.2, 0.39, 0.1, 0.06, WARM, 0.34, 0.9),
+                            (0.5, 0.55, 0.7, 0.5, CYAN, 0.3, 0.45)]},
+    "oni_templo": {"src": "Pinturas/Demon/Oni Sob a Lua no Templo Japonês.png", "group": "Demon", "text": True,
+                   "focus": (0.58, 0.28), "mural_fy": 0.40, "rear_focus": (0.39, 0.5),
+                   "glow": [(0.553, 0.264, 0.04, 0.03, YEL, 0.4, 1.3), (0.625, 0.273, 0.04, 0.03, YEL, 0.4, 1.3),
+                            (0.768, 0.122, 0.17, 0.17, None, None, 0.7), (0.03, 0.547, 0.05, 0.06, WARM, 0.34, 1.1),
+                            (0.964, 0.508, 0.05, 0.06, WARM, 0.34, 1.1), (0.111, 0.25, 0.13, 0.25, CREAM, 0.2, 0.6)]},
+    "oni_lua_vermelha": {"src": "Pinturas/Demon/Oni sob a Lua Vermelha.png", "group": "Demon", "text": True,
+                         "focus": (0.64, 0.35), "mural_fy": 0.45, "rear_focus": (0.58, 0.5),
+                         "glow": [(0.622, 0.318, 0.03, 0.03, YEL, 0.4, 1.3), (0.664, 0.341, 0.03, 0.03, YEL, 0.4, 1.3),
+                                  (0.339, 0.174, 0.25, 0.25, None, None, 0.35),
+                                  (0.046, 0.8, 0.05, 0.08, WARM, 0.34, 1.1), (0.957, 0.654, 0.05, 0.08, WARM, 0.34, 1.1)]},
+    # ---------------------------------------------------------------- Dragon (sem texto)
+    "dragao_montanhas": {"src": "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png", "group": "Dragon",
+                         "text": False, "focus": (0.66, 0.43), "mural_fy": 0.45,
+                         "glow": [(0.657, 0.368, 0.04, 0.04, CYAN, 0.38, 1.4), (0.713, 0.247, 0.3, 0.3, None, None, 0.45),
+                                  (0.4, 0.5, 0.9, 0.5, CYAN, 0.28, 0.4)]},
+    "dragao_templos": {"src": "Pinturas/Dragon/Dragão Celestial entre Templos e Nuvens.png", "group": "Dragon",
+                       "text": False, "focus": (0.75, 0.37), "mural_fy": 0.42,
+                       "glow": [(0.736, 0.287, 0.035, 0.035, (1.0, 0.45, 0.2), 0.36, 1.4),
+                                (0.902, 0.192, 0.2, 0.2, None, None, 0.55), (0.4, 0.55, 0.9, 0.5, (1.0, 0.85, 0.3), 0.22, 0.4)]},
+    "dragao_lua_dourada": {"src": "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png", "group": "Dragon",
+                           "text": False, "focus": (0.63, 0.42), "mural_fy": 0.5,
+                           "glow": [(0.612, 0.311, 0.035, 0.04, RED, 0.36, 1.4), (0.76, 0.283, 0.23, 0.23, None, None, 0.65),
+                                    (0.87, 0.456, 0.05, 0.12, RED, 0.3, 0.8)]},
+    "dragao_sol_vermelho": {"src": "Pinturas/Dragon/Dragão oriental diante do sol vermelho.png", "group": "Dragon",
+                            "text": False, "focus": (0.30, 0.37), "mural_fy": 0.42,
+                            "glow": [(0.355, 0.327, 0.03, 0.03, RED, 0.36, 1.4), (0.195, 0.322, 0.29, 0.29, (0.92, 0.1, 0.1), 0.3, 0.5)]},
+    # ---------------------------------------------------------------- Mascara (mascaras simetricas, sem texto)
+    "mascara_fumaca": {"src": "Pinturas/Mascara/Máscara Oni entre Sakura e Fumaça.png", "group": "Mascara", "text": False,
+                       "focus": (0.5, 0.5), "mural_fy": 0.5,
+                       "glow": [(0.437, 0.477, 0.05, 0.05, RED, 0.38, 1.3), (0.559, 0.49, 0.05, 0.05, RED, 0.38, 1.3),
+                                (0.318, 0.477, 0.06, 0.08, GOLD, 0.3, 0.7), (0.679, 0.477, 0.06, 0.08, GOLD, 0.3, 0.7),
+                                (0.5, 0.25, 0.05, 0.05, RED, 0.38, 0.9)]},
+    "mascara_nevoa": {"src": "Pinturas/Mascara/Máscara Oni entre Sakura e Névoa.png", "group": "Mascara", "text": False,
+                      "focus": (0.5, 0.48), "mural_fy": 0.5,
+                      "glow": [(0.433, 0.407, 0.05, 0.05, PINK, 0.38, 1.3), (0.562, 0.414, 0.05, 0.05, PINK, 0.38, 1.3),
+                               (0.866, 0.33, 0.06, 0.12, RED, 0.3, 0.9), (0.5, 0.235, 0.05, 0.05, PINK, 0.35, 0.9)]},
+    "mascara_neon": {"src": "Pinturas/Mascara/Máscara Oni Neon com Flores de Cerejeira.png", "group": "Mascara",
+                     "text": False, "focus": (0.5, 0.48), "mural_fy": 0.5,
+                     "glow": [(0.437, 0.394, 0.05, 0.05, MAGENTA, 0.38, 1.3), (0.564, 0.394, 0.05, 0.05, MAGENTA, 0.38, 1.3),
+                              (0.499, 0.117, 0.05, 0.06, MAGENTA, 0.38, 1.1), (0.5, 0.5, 0.35, 0.5, CYAN, 0.3, 0.5)]},
+    "mascara_sol": {"src": "Pinturas/Mascara/Máscara Oni sob o Sol Vermelho.png", "group": "Mascara", "text": False,
+                    "focus": (0.505, 0.5), "mural_fy": 0.5,
+                    "glow": [(0.505, 0.45, 0.3, 0.42, WHITE, 0.16, 0.45), (0.5, 0.45, 0.5, 0.5, RED, 0.25, 0.4)]},
+    "mascara_ondas": {"src": "Pinturas/Mascara/Oni Samurái Entre Ondas Tempestuosas.png", "group": "Mascara",
+                      "text": False, "focus": (0.5, 0.52), "mural_fy": 0.5,
+                      "glow": [(0.428, 0.497, 0.05, 0.05, BLUE_EYE, 0.36, 1.4), (0.566, 0.497, 0.05, 0.05, BLUE_EYE, 0.36, 1.4)]},
+    # Galeria (6 paineis 3 x 2, ~2:1 cada): REARRUMADA em 2 colunas x 3 linhas (proporcao 1,34:1, quase a das portas;
+    # a fresta das portas cai na separacao das colunas). `layout` = ordem dos paineis (indice 0..5 lido da esquerda para a
+    # direita, de cima para baixo na original): linha 1 = oni vermelho e oni negro (simbolo dourado no meio da testa),
+    # linha 2 = kitsune e hannya, linha 3 = oni neon e oni azul das ondas. O simbolo dourado parece um kanji: sem espelho.
+    # `focus`/`glow` da galeria sao da imagem REARRUMADA; os paineis sozinhos usam `cells`.
+    "mascara_galeria": {"src": "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png", "group": "Mascara", "text": True,
+                        "layout": [[2, 5], [3, 1], [0, 4]], "gutter": 8, "focus": (0.5, 0.5),
+                        # paineis que so existem na galeria (os outros 3 sao as imagens sozinhas, com mais resolucao)
+                        "cells": {"oni_ouro": (0, 0), "oni_negro": (0, 1), "kitsune": (1, 0)},
+                        "glow_panels": {  # (x, y) do painel (0..1), mesmas regras dos outros
+                            0: [(0.41, 0.48, 0.08, 0.08, MAGENTA, 0.38, 1.2), (0.61, 0.48, 0.08, 0.08, MAGENTA, 0.38, 1.2),
+                                (0.5, 0.13, 0.07, 0.08, MAGENTA, 0.38, 1.1)],
+                            2: [(0.43, 0.5, 0.07, 0.06, YEL, 0.4, 1.3), (0.58, 0.5, 0.07, 0.06, YEL, 0.4, 1.3),
+                                (0.5, 0.24, 0.06, 0.1, GOLD, 0.3, 0.9)],
+                            3: [(0.5, 0.5, 0.6, 0.5, (0.85, 0.1, 0.1), 0.3, 0.4)],
+                            4: [(0.42, 0.5, 0.07, 0.06, BLUE_EYE, 0.36, 1.4), (0.58, 0.5, 0.07, 0.06, BLUE_EYE, 0.36, 1.4)],
+                            5: [(0.42, 0.49, 0.07, 0.06, YEL, 0.4, 1.3), (0.57, 0.49, 0.07, 0.06, YEL, 0.4, 1.3),
+                                (0.5, 0.28, 0.06, 0.1, GOLD, 0.3, 0.9)],
+                        }},
+}
+
+# Imagens de docs/Murais que NAO sao desta tarefa (a ferramenta so relata): ja tratadas ou esperando o Marco.
+OTHER = {
+    "Paria/": "T-266 (tema Praia, no jogo: grupo Wallpapers)",
+    "wallpaper/": "T-258 (pasta dos wallpapers do Marco; build_t258_wallpapers.py)",
+    "laterado D.jpeg": "T-242 anime (proposta mural_anime_neon, ainda fora do jogo: espera o Marco)",
+    "lateral esquerdo.jpeg": "T-242 anime (proposta mural_anime_neon, ainda fora do jogo: espera o Marco)",
+    "lateral 4.jpeg": "T-242 anime (proposta mural_anime_quimono, ainda fora do jogo: espera o Marco)",
+    "lateral esquerdo 2.jpeg": "T-242 anime (proposta mural_anime_quimono, ainda fora do jogo: espera o Marco)",
+    "lateral.png": "T-242 anime (proposta mural_anime_lua, ainda fora do jogo: espera o Marco)",
+    "lateral 2.png": "T-242 anime (proposta mural_anime_cyber, ainda fora do jogo: espera o Marco)",
+    "lateral 3.png": "T-242 anime (4 faixas: propostas kitsune/cyber/lua, ainda fora do jogo: espera o Marco)",
+}
+
+# Pecas. Mural: "R"/"L" = (fonte, espelhar?). Traseira/teto: "src" (+ "cell" = painel da galeria).
+PIECES = [
+    # murais (um desenho por lado)
+    {"id": "mural_pantera_lua", "kind": "mural", "name": "Panteras negras sob a lua",
+     "R": ("pantera_lua", False), "L": ("pantera_negra", True)},
+    {"id": "mural_tigre_branco", "kind": "mural", "name": "Tigre branco sob a lua mística",
+     "R": ("tigre_branco", False), "L": ("tigre_branco", True)},
+    {"id": "mural_oni_lua", "kind": "mural", "name": "Oni sob a lua (cheia e vermelha)",
+     "R": ("oni_lua_vermelha", False), "L": ("oni_lua_cheia", False)},
+    {"id": "mural_oni_templo", "kind": "mural", "name": "Oni do templo e da sakura",
+     "R": ("oni_templo", False), "L": ("oni_sakura", False)},
+    {"id": "mural_dragao_lua", "kind": "mural", "name": "Dragão da lua dourada e do sol vermelho",
+     "R": ("dragao_lua_dourada", False), "L": ("dragao_sol_vermelho", False)},
+    {"id": "mural_dragao_celeste", "kind": "mural", "name": "Dragões celestiais (verde e vermelho)",
+     "R": ("dragao_montanhas", False), "L": ("dragao_templos", True)},
+    {"id": "mural_mascara_sakura", "kind": "mural", "name": "Máscaras oni de sakura",
+     "R": ("mascara_fumaca", False), "L": ("mascara_nevoa", False)},
+    {"id": "mural_mascara_azul", "kind": "mural", "name": "Máscaras oni: ondas e neon",
+     "R": ("mascara_ondas", False), "L": ("mascara_neon", False)},
+    {"id": "mural_mascara_hannya", "kind": "mural", "name": "Hannya sob o sol vermelho",
+     "R": ("mascara_sol", False), "L": ("mascara_sol", False)},
+    # traseiras (uma por imagem; a galeria inteira e os 3 paineis que so existem nela)
+    {"id": "rearpaint_pantera_lua", "kind": "rear", "name": "Traseira: pantera da lua e do torii", "src": "pantera_lua"},
+    {"id": "rearpaint_pantera_negra", "kind": "rear", "name": "Traseira: pantera negra na floresta", "src": "pantera_negra"},
+    {"id": "rearpaint_tigre_branco", "kind": "rear", "name": "Traseira: tigre branco", "src": "tigre_branco"},
+    {"id": "rearpaint_oni_lua_cheia", "kind": "rear", "name": "Traseira: oni da lua cheia 鬼", "src": "oni_lua_cheia"},
+    {"id": "rearpaint_oni_sakura", "kind": "rear", "name": "Traseira: oni azul da sakura 鬼", "src": "oni_sakura"},
+    {"id": "rearpaint_oni_templo", "kind": "rear", "name": "Traseira: oni do templo 鬼神", "src": "oni_templo"},
+    {"id": "rearpaint_oni_lua_vermelha", "kind": "rear", "name": "Traseira: oni da lua vermelha 鬼", "src": "oni_lua_vermelha"},
+    {"id": "rearpaint_dragao_montanhas", "kind": "rear", "name": "Traseira: dragão verde das montanhas", "src": "dragao_montanhas"},
+    {"id": "rearpaint_dragao_templos", "kind": "rear", "name": "Traseira: dragão vermelho dos templos", "src": "dragao_templos"},
+    {"id": "rearpaint_dragao_lua_dourada", "kind": "rear", "name": "Traseira: dragão da lua dourada", "src": "dragao_lua_dourada"},
+    {"id": "rearpaint_dragao_sol_vermelho", "kind": "rear", "name": "Traseira: dragão do sol vermelho", "src": "dragao_sol_vermelho"},
+    {"id": "rearpaint_mascara_fumaca", "kind": "rear", "name": "Traseira: máscara oni entre sakura e fumaça", "src": "mascara_fumaca"},
+    {"id": "rearpaint_mascara_nevoa", "kind": "rear", "name": "Traseira: máscara oni entre sakura e névoa", "src": "mascara_nevoa"},
+    {"id": "rearpaint_mascara_neon", "kind": "rear", "name": "Traseira: máscara oni neon", "src": "mascara_neon"},
+    {"id": "rearpaint_mascara_sol", "kind": "rear", "name": "Traseira: hannya sob o sol vermelho", "src": "mascara_sol"},
+    {"id": "rearpaint_mascara_ondas", "kind": "rear", "name": "Traseira: oni samurai das ondas", "src": "mascara_ondas"},
+    {"id": "rearpaint_mascara_galeria", "kind": "rear", "name": "Traseira: galeria de máscaras (6)", "src": "mascara_galeria"},
+    {"id": "rearpaint_mascara_oni_ouro", "kind": "rear", "name": "Traseira: máscara oni vermelha e dourada",
+     "src": "mascara_galeria", "cell": "oni_ouro"},
+    {"id": "rearpaint_mascara_oni_negro", "kind": "rear", "name": "Traseira: máscara oni negra e dourada",
+     "src": "mascara_galeria", "cell": "oni_negro"},
+    {"id": "rearpaint_mascara_kitsune", "kind": "rear", "name": "Traseira: máscara kitsune", "src": "mascara_galeria",
+     "cell": "kitsune"},
+    # tetos (o corpo comprido do dragao serve de cima; o alto da imagem fica no lado esquerdo, a cabeca na frente)
+    {"id": "roofpaint_dragao_lua_dourada", "kind": "roof", "name": "Teto: dragão da lua dourada", "src": "dragao_lua_dourada"},
+    {"id": "roofpaint_dragao_montanhas", "kind": "roof", "name": "Teto: dragão verde das montanhas", "src": "dragao_montanhas"},
+]
+
+
+# ------------------------------------------------------------------------------------------------ contas (sem bpy)
+def tex_size(w: int, h: int) -> tuple:
+    """Tamanho da textura de uma imagem w x h: cabe em MAX_W x MAX_H sem ampliar, multiplo de 4 (blocos do ETC2)."""
+    k = min(1.0, MAX_W / w, MAX_H / h)
+    return max(4, int(round(w * k / 4.0)) * 4), max(4, int(round(h * k / 4.0)) * 4)
+
+
+def gallery_size(src_w: int, src_h: int, spec: dict) -> tuple:
+    """Imagem rearrumada da galeria (antes de reduzir): paineis do tamanho original, `gutter` px entre eles."""
+    rows, cols = len(spec["layout"]), len(spec["layout"][0])
+    pw, ph = src_w / 3.0, src_h / 2.0
+    g = spec["gutter"]
+    return int(round(cols * pw + (cols - 1) * g)), int(round(rows * ph + (rows - 1) * g))
+
+
+def box(aspect: float, focus: tuple, img_aspect: float, region=(0.0, 0.0, 1.0, 1.0)) -> tuple:
+    """Maior recorte de proporcao `aspect` dentro de `region` (fracoes x, y, w, h da imagem), centrado no `focus`
+    (fracoes da imagem) o quanto der. Devolve (x, y, w, h) em fracoes da imagem."""
+    rx, ry, rw, rh = region
+    reg_aspect = img_aspect * rw / rh
+    if aspect >= reg_aspect:                        # largura inteira da regiao, altura menor
+        w, h = rw, rw * img_aspect / aspect
+    else:
+        w, h = rh * aspect / img_aspect, rh
+    x = min(max(focus[0] - w / 2.0, rx), rx + rw - w)
+    y = min(max(focus[1] - h / 2.0, ry), ry + rh - h)
+    return x, y, w, h
+
+
+def cell_region(spec: dict, cell: tuple, src_w: int, src_h: int) -> tuple:
+    """Regiao (fracoes, x, y, w, h) de um painel (linha, coluna) da galeria rearrumada (fracoes nao mudam ao reduzir)."""
+    gw, gh = gallery_size(src_w, src_h, spec)
+    g = spec["gutter"]
+    pw, ph = src_w / 3.0, src_h / 2.0
+    r, c = cell
+    return c * (pw + g) / gw, r * (ph + g) / gh, pw / gw, ph / gh
+
+
+def layout_size(stem: str, src_w: int, src_h: int) -> tuple:
+    """Tamanho da imagem antes de reduzir (a galeria e rearrumada; as outras sao a propria imagem)."""
+    spec = SOURCES[stem]
+    return gallery_size(src_w, src_h, spec) if "layout" in spec else (src_w, src_h)
+
+
+def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: str = "") -> list:
+    """Variantes da arte (dicionarios do catalogo, sem tex/emit) de uma peca; src_w x src_h = imagem original."""
+    spec = SOURCES[stem]
+    if flip and spec["text"]:
+        raise ValueError("%s tem texto/kanji: nao pode espelhar" % stem)
+    img_w, img_h = tex_size(*layout_size(stem, src_w, src_h))
+    lw, lh = layout_size(stem, src_w, src_h)
+    ia = lw / lh                                    # proporcao real (a textura arredonda para multiplo de 4)
+    region = (0.0, 0.0, 1.0, 1.0)
+    fx, fy = spec["focus"]
+    if cell:
+        region = cell_region(spec, spec["cells"][cell], src_w, src_h)
+        fx, fy = region[0] + region[2] * 0.5, region[1] + region[3] * 0.5
+    out = []
+    for aspect, keep in VARIANTS[piece_kind]:
+        if piece_kind == "mural":
+            f = (fx, spec.get("mural_fy", fy)) if aspect < 10 else (fx, fy)
+            x, y, w, h = box(aspect, f, ia, region)
+        elif piece_kind == "rear":
+            f = spec.get("rear_focus", (fx, fy)) if aspect < 2 and not cell else (fx, fy)
+            x, y, w, h = box(aspect, f, ia, region)
+        else:                                       # teto: recorte 3:1 da imagem, girado (1:3 como aparece)
+            x, y, w, h = box(aspect, (fx, spec.get("mural_fy", fy)), ia, region)
+        # foco como aparece (fracoes do recorte; espelho/giro aplicados)
+        u, v = (fx - x) / w, (fy - y) / h
+        u, v = min(max(u, 0.0), 1.0), min(max(v, 0.0), 1.0)
+        if flip:
+            u = 1.0 - u
+        a = {"aspect": round(w * lw / (h * lh), 4), "px": [img_w, img_h],
+             "crop": [round(x, 5), round(y, 5), round(w, 5), round(h, 5)], "focus": [round(u, 3), round(v, 3)]}
+        if piece_kind == "roof":
+            a["aspect"] = round(1.0 / a["aspect"], 4)
+            a["rot"] = True
+            a["focus"] = [round(v, 3), round(1.0 - u, 3)]   # giro anti-horario: (u, v) -> (v, 1 - u)
+        if flip:
+            a["flip"] = True
+        if keep:
+            a["keep"] = keep
+        out.append(a)
+    return out
+
+
+def sides(piece: dict) -> dict:
+    """{lado: (fonte, espelhar, painel)} de uma peca."""
+    if piece["kind"] == "mural":
+        return {"R": (piece["R"][0], piece["R"][1], ""), "L": (piece["L"][0], piece["L"][1], "")}
+    return {"R": (piece["src"], False, piece.get("cell", ""))}

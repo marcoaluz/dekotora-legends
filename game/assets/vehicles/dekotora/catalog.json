@@ -13761,6 +13761,3022 @@
       "pods": 0,
       "stack": null,
       "captures": "pedido do Marco (T-283, D1)"
+    },
+    {
+      "id": "mural_pantera_lua",
+      "name": "Panteras negras sob a lua",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_lua_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.18386,
+              1.0,
+              0.59228
+            ],
+            "focus": [
+              0.615,
+              0.449
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_lua_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.40558,
+              1.0,
+              0.08884
+            ],
+            "focus": [
+              0.615,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_negra.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_negra_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.15386,
+              1.0,
+              0.59228
+            ],
+            "focus": [
+              0.38,
+              0.416
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_negra.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_negra_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.35558,
+              1.0,
+              0.08884
+            ],
+            "focus": [
+              0.38,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Animal/Pantera Lunar no Bosque de Bambu.png",
+          "Pinturas/Animal/Pantera Negra sob a Lua na Floresta.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_tigre_branco",
+      "name": "Tigre branco sob a lua mística",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/tigre_branco.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/tigre_branco_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.2,
+              1.0,
+              0.5
+            ],
+            "focus": [
+              0.61,
+              0.44
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/tigre_branco.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/tigre_branco_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.3825,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.61,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/tigre_branco.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/tigre_branco_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.2,
+              1.0,
+              0.5
+            ],
+            "focus": [
+              0.39,
+              0.44
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/tigre_branco.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/tigre_branco_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.3825,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.39,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Animal/Tigre Branco Sob a Lua Mística.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_oni_lua",
+      "name": "Oni sob a lua (cheia e vermelha)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.15386,
+              1.0,
+              0.59228
+            ],
+            "focus": [
+              0.64,
+              0.331
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.30558,
+              1.0,
+              0.08884
+            ],
+            "focus": [
+              0.64,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.15386,
+              1.0,
+              0.59228
+            ],
+            "focus": [
+              0.48,
+              0.247
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.25558,
+              1.0,
+              0.08884
+            ],
+            "focus": [
+              0.48,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Demon/Oni Samurai sob a Lua Cheia.png",
+          "Pinturas/Demon/Oni sob a Lua Vermelha.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_oni_templo",
+      "name": "Oni do templo e da sakura",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_templo.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_templo_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.15,
+              1.0,
+              0.5
+            ],
+            "focus": [
+              0.58,
+              0.26
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_templo.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_templo_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.2425,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.58,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_sakura.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_sakura_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.15,
+              1.0,
+              0.5
+            ],
+            "focus": [
+              0.52,
+              0.36
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_sakura.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_sakura_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.2925,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.52,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Demon/Oni Samurai sob a Lua de Sakura.png",
+          "Pinturas/Demon/Oni Sob a Lua no Templo Japonês.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_dragao_lua",
+      "name": "Dragão da lua dourada e do sol vermelho",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.63,
+              0.42
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.345,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.63,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.17,
+              1.0,
+              0.5
+            ],
+            "focus": [
+              0.3,
+              0.4
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.3325,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.3,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png",
+          "Pinturas/Dragon/Dragão oriental diante do sol vermelho.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_dragao_celeste",
+      "name": "Dragões celestiais (verde e vermelho)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              576
+            ],
+            "crop": [
+              0.0,
+              0.00556,
+              1.0,
+              0.88889
+            ],
+            "focus": [
+              0.66,
+              0.477
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              576
+            ],
+            "crop": [
+              0.0,
+              0.36333,
+              1.0,
+              0.13333
+            ],
+            "focus": [
+              0.66,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_templos.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_templos_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              768
+            ],
+            "crop": [
+              0.0,
+              0.08667,
+              1.0,
+              0.66667
+            ],
+            "focus": [
+              0.25,
+              0.425
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_templos.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_templos_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              768
+            ],
+            "crop": [
+              0.0,
+              0.32,
+              1.0,
+              0.1
+            ],
+            "focus": [
+              0.25,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png",
+          "Pinturas/Dragon/Dragão Celestial entre Templos e Nuvens.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_mascara_sakura",
+      "name": "Máscaras oni de sakura",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.425,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.48
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.405,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Máscara Oni entre Sakura e Fumaça.png",
+          "Pinturas/Mascara/Máscara Oni entre Sakura e Névoa.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_mascara_azul",
+      "name": "Máscaras oni: ondas e neon",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.52
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.445,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_neon.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_neon_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.48
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_neon.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_neon_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.405,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Máscara Oni Neon com Flores de Cerejeira.png",
+          "Pinturas/Mascara/Oni Samurái Entre Ondas Tempestuosas.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "mural_mascara_hannya",
+      "name": "Hannya sob o sol vermelho",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_sol.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_sol_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.505,
+              0.5
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_sol.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_sol_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.425,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.505,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_sol.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_sol_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.505,
+              0.5
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_sol.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_sol_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.425,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.505,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Máscara Oni sob o Sol Vermelho.png"
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "rearpaint_pantera_lua",
+      "name": "Traseira: pantera da lua e do torii",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_lua_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.28576,
+              0.0,
+              0.65847,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.45
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_lua_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.04617,
+              1.0,
+              0.80765
+            ],
+            "focus": [
+              0.615,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_lua_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.27232,
+              1.0,
+              0.35537
+            ],
+            "focus": [
+              0.615,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Animal/Pantera Lunar no Bosque de Bambu.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_pantera_negra",
+      "name": "Traseira: pantera negra na floresta",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_negra.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_negra_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.29076,
+              0.0,
+              0.65847,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.4
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_negra.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_negra_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.80765
+            ],
+            "focus": [
+              0.62,
+              0.495
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/pantera_negra.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/pantera_negra_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.22232,
+              1.0,
+              0.35537
+            ],
+            "focus": [
+              0.62,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Animal/Pantera Negra sob a Lua na Floresta.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_tigre_branco",
+      "name": "Traseira: tigre branco",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/tigre_branco.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/tigre_branco_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.22,
+              0.0,
+              0.78,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.42
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/tigre_branco.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/tigre_branco_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.07909,
+              1.0,
+              0.68182
+            ],
+            "focus": [
+              0.61,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/tigre_branco.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/tigre_branco_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.27,
+              1.0,
+              0.3
+            ],
+            "focus": [
+              0.61,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Animal/Tigre Branco Sob a Lua Mística.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_oni_lua_cheia",
+      "name": "Traseira: oni da lua cheia 鬼",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.03076,
+              0.0,
+              0.65847,
+              1.0
+            ],
+            "focus": [
+              0.682,
+              0.3
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.80765
+            ],
+            "focus": [
+              0.48,
+              0.371
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_cheia_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.12232,
+              1.0,
+              0.35537
+            ],
+            "focus": [
+              0.48,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Demon/Oni Samurai sob a Lua Cheia.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_oni_sakura",
+      "name": "Traseira: oni azul da sakura 鬼",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_sakura.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_sakura_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.22,
+              0.0,
+              0.78,
+              1.0
+            ],
+            "focus": [
+              0.385,
+              0.33
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_sakura.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_sakura_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.68182
+            ],
+            "focus": [
+              0.52,
+              0.484
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_sakura.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_sakura_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.18,
+              1.0,
+              0.3
+            ],
+            "focus": [
+              0.52,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Demon/Oni Samurai sob a Lua de Sakura.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_oni_templo",
+      "name": "Traseira: oni do templo 鬼神",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_templo.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_templo_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              0.78,
+              1.0
+            ],
+            "focus": [
+              0.744,
+              0.28
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_templo.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_templo_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.68182
+            ],
+            "focus": [
+              0.58,
+              0.411
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_templo.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_templo_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.13,
+              1.0,
+              0.3
+            ],
+            "focus": [
+              0.58,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Demon/Oni Sob a Lua no Templo Japonês.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_oni_lua_vermelha",
+      "name": "Traseira: oni da lua vermelha 鬼",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.25076,
+              0.0,
+              0.65847,
+              1.0
+            ],
+            "focus": [
+              0.591,
+              0.35
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.80765
+            ],
+            "focus": [
+              0.64,
+              0.433
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/oni_lua_vermelha_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              864
+            ],
+            "crop": [
+              0.0,
+              0.17232,
+              1.0,
+              0.35537
+            ],
+            "focus": [
+              0.64,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Demon/Oni sob a Lua Vermelha.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_dragao_montanhas",
+      "name": "Traseira: dragão verde das montanhas",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              576
+            ],
+            "crop": [
+              0.44063,
+              0.0,
+              0.43875,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.43
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              576
+            ],
+            "crop": [
+              0.175,
+              0.0,
+              0.825,
+              1.0
+            ],
+            "focus": [
+              0.588,
+              0.43
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              576
+            ],
+            "crop": [
+              0.0,
+              0.16333,
+              1.0,
+              0.53333
+            ],
+            "focus": [
+              0.66,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_dragao_templos",
+      "name": "Traseira: dragão vermelho dos templos",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_templos.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_templos_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              768
+            ],
+            "crop": [
+              0.415,
+              0.0,
+              0.585,
+              1.0
+            ],
+            "focus": [
+              0.573,
+              0.37
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_templos.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_templos_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              768
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.90909
+            ],
+            "focus": [
+              0.75,
+              0.407
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_templos.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_templos_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              768
+            ],
+            "crop": [
+              0.0,
+              0.17,
+              1.0,
+              0.4
+            ],
+            "focus": [
+              0.75,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão Celestial entre Templos e Nuvens.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_dragao_lua_dourada",
+      "name": "Traseira: dragão da lua dourada",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.435,
+              0.0,
+              0.39,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.42
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.26333,
+              0.0,
+              0.73333,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.42
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.12,
+              1.0,
+              0.6
+            ],
+            "focus": [
+              0.63,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_dragao_sol_vermelho",
+      "name": "Traseira: dragão do sol vermelho",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              0.78,
+              1.0
+            ],
+            "focus": [
+              0.385,
+              0.37
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.02909,
+              1.0,
+              0.68182
+            ],
+            "focus": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_sol_vermelho_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.22,
+              1.0,
+              0.3
+            ],
+            "focus": [
+              0.3,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão oriental diante do sol vermelho.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_fumaca",
+      "name": "Traseira: máscara oni entre sakura e fumaça",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.305,
+              0.0,
+              0.39,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.13333,
+              0.0,
+              0.73333,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_fumaca_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.2,
+              1.0,
+              0.6
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Máscara Oni entre Sakura e Fumaça.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_nevoa",
+      "name": "Traseira: máscara oni entre sakura e névoa",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.305,
+              0.0,
+              0.39,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.48
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.13333,
+              0.0,
+              0.73333,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.48
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_nevoa_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.18,
+              1.0,
+              0.6
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Máscara Oni entre Sakura e Névoa.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_neon",
+      "name": "Traseira: máscara oni neon",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_neon.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_neon_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.305,
+              0.0,
+              0.39,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.48
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_neon.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_neon_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.13333,
+              0.0,
+              0.73333,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.48
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_neon.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_neon_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.18,
+              1.0,
+              0.6
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Máscara Oni Neon com Flores de Cerejeira.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_sol",
+      "name": "Traseira: hannya sob o sol vermelho",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_sol.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_sol_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.31,
+              0.0,
+              0.39,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_sol.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_sol_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.13833,
+              0.0,
+              0.73333,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_sol.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_sol_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.2,
+              1.0,
+              0.6
+            ],
+            "focus": [
+              0.505,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Máscara Oni sob o Sol Vermelho.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_ondas",
+      "name": "Traseira: oni samurai das ondas",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.305,
+              0.0,
+              0.39,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.13333,
+              0.0,
+              0.73333,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_ondas_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.22,
+              1.0,
+              0.6
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Oni Samurái Entre Ondas Tempestuosas.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_galeria",
+      "name": "Traseira: galeria de máscaras (6)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.05723,
+              0.0,
+              0.88554,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.19972,
+              1.0,
+              0.60056
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.36788,
+              1.0,
+              0.26425
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_oni_ouro",
+      "name": "Traseira: máscara oni vermelha e dourada",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.10318,
+              0.0,
+              0.29089,
+              0.32849
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.01493,
+              0.49725,
+              0.29863
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.09855,
+              0.49725,
+              0.1314
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_oni_negro",
+      "name": "Traseira: máscara oni negra e dourada",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.60593,
+              0.0,
+              0.29089,
+              0.32849
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.50275,
+              0.01493,
+              0.49725,
+              0.29863
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.50275,
+              0.09855,
+              0.49725,
+              0.1314
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
+        ]
+      }
+    },
+    {
+      "id": "rearpaint_mascara_kitsune",
+      "name": "Traseira: máscara kitsune",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.10318,
+              0.33575,
+              0.29089,
+              0.32849
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.35068,
+              0.49725,
+              0.29863
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/mascara_galeria_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1352,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.4343,
+              0.49725,
+              0.1314
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
+        ]
+      }
+    },
+    {
+      "id": "roofpaint_dragao_lua_dourada",
+      "name": "Teto: dragão da lua dourada",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_lua_dourada_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.42,
+              0.37
+            ],
+            "rot": true,
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png"
+        ]
+      }
+    },
+    {
+      "id": "roofpaint_dragao_montanhas",
+      "name": "Teto: dragão verde das montanhas",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele, docs/Murais/Pinturas), uso por decisão dele (T-299; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t299/dragao_montanhas_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              1536,
+              576
+            ],
+            "crop": [
+              0.0,
+              0.00556,
+              1.0,
+              0.88889
+            ],
+            "focus": [
+              0.477,
+              0.34
+            ],
+            "rot": true,
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png"
+        ]
+      }
     }
   ]
 }

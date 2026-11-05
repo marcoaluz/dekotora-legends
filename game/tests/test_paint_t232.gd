@@ -12,6 +12,9 @@ const PF := preload("res://tests/test_part_fit.gd")
 static func paint_ids(slot: String = "", group: String = "") -> Array[String]:
 	var out: Array[String] = []
 	for e in AccessoryCatalog.get_instance().data.get("accessories", []):
+		# T-299: as imagens do Marco (grupo Pinturas) tem teste proprio (recortes de UMA textura por imagem)
+		if e.has("t299") and group != "":
+			continue
 		if PaintFit.handles(e) and (group == "" or PaintFit.group_of(e) == group):
 			var d: PartDef = Engine.get_main_loop().root.get_node("GameState").part(String(e["id"]))
 			# T-272: pecas de fabrica de um modelo (gueixa do baú rosa) nao sao pinturas da loja: teste proprio
@@ -37,12 +40,14 @@ func test_catalog_art_and_data() -> void:
 		for side in (e["paint"] as Dictionary):
 			for art in e["paint"][side]:
 				check(ResourceLoader.exists(String(art["tex"])) and ResourceLoader.exists(String(art["emit"])), "%s %s: arte e emissao" % [id, side])
+				if e.has("t299"):                    # T-299: recortes da mesma textura (mural, traseira, teto, variantes)
+					continue
 				check(not seen_tex.has(String(art["tex"])), "%s: arte unica" % id)
 				seen_tex[String(art["tex"])] = true
-		if String(d.slot) == "mural":
+		if String(d.slot) == "mural" and not e.has("t299"):
 			check(bool(e["mirror_for_left"]) and e["paint"].has("L"), "%s: lado esquerdo proprio" % id)
 			check(String(e["paint"]["R"][0]["tex"]) != String(e["paint"]["L"][0]["tex"]), "%s: esquerdo diferente do direito" % id)
-		if String(d.slot) == "roof_paint" and PaintFit.group_of(e) == "pinturas":
+		if String(d.slot) == "roof_paint" and PaintFit.group_of(e) == "pinturas" and not e.has("t299"):
 			check_eq((e["paint"]["R"] as Array).size(), 2, "%s: teto comprido e curto" % id)
 
 

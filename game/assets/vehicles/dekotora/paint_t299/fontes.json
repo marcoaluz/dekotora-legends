@@ -1,0 +1,87 @@
+{
+ "dragao_lua_dourada": {
+  "src": "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png",
+  "md5": "fee298a9dcbda865807d108b8a2b3f8c",
+  "spec": "e634bea2b983"
+ },
+ "dragao_montanhas": {
+  "src": "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png",
+  "md5": "ccff1b9fa5163f9de74fbd74154455e0",
+  "spec": "074418b14096"
+ },
+ "dragao_sol_vermelho": {
+  "src": "Pinturas/Dragon/Dragão oriental diante do sol vermelho.png",
+  "md5": "b856bedff5f941bd24dd782428eef5f4",
+  "spec": "d262145bedc7"
+ },
+ "dragao_templos": {
+  "src": "Pinturas/Dragon/Dragão Celestial entre Templos e Nuvens.png",
+  "md5": "5efd073f04813eeb99c11969e8475584",
+  "spec": "4801c68ca5ea"
+ },
+ "mascara_fumaca": {
+  "src": "Pinturas/Mascara/Máscara Oni entre Sakura e Fumaça.png",
+  "md5": "c274c7166544b05ddad9cff87a1e532e",
+  "spec": "e1e5cc4181f2"
+ },
+ "mascara_galeria": {
+  "src": "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png",
+  "md5": "f378b81ab7ef9fb284f7c7724a49c734",
+  "spec": "77aef6b52532"
+ },
+ "mascara_neon": {
+  "src": "Pinturas/Mascara/Máscara Oni Neon com Flores de Cerejeira.png",
+  "md5": "40df2d4eec975c7226384a6bf29266b6",
+  "spec": "cc1071ddb0f7"
+ },
+ "mascara_nevoa": {
+  "src": "Pinturas/Mascara/Máscara Oni entre Sakura e Névoa.png",
+  "md5": "736e3095b867cc116e581394567cd587",
+  "spec": "348ad9d5871e"
+ },
+ "mascara_ondas": {
+  "src": "Pinturas/Mascara/Oni Samurái Entre Ondas Tempestuosas.png",
+  "md5": "06ca9ef291c8a67bd4b45072e2af07b9",
+  "spec": "b912f990012a"
+ },
+ "mascara_sol": {
+  "src": "Pinturas/Mascara/Máscara Oni sob o Sol Vermelho.png",
+  "md5": "4e9a7084e276aca0627e62d9d9399348",
+  "spec": "0f9a70257f58"
+ },
+ "oni_lua_cheia": {
+  "src": "Pinturas/Demon/Oni Samurai sob a Lua Cheia.png",
+  "md5": "723258f226c09e971861c708306cfb10",
+  "spec": "e38a65071662"
+ },
+ "oni_lua_vermelha": {
+  "src": "Pinturas/Demon/Oni sob a Lua Vermelha.png",
+  "md5": "4504ba26f08e6d76274679eac0349f43",
+  "spec": "8f4e8afd4c10"
+ },
+ "oni_sakura": {
+  "src": "Pinturas/Demon/Oni Samurai sob a Lua de Sakura.png",
+  "md5": "1898ec7a620bf23f5303e430a320384a",
+  "spec": "c769d52a09dc"
+ },
+ "oni_templo": {
+  "src": "Pinturas/Demon/Oni Sob a Lua no Templo Japonês.png",
+  "md5": "94242b24c013e2d8a91d4eda0f0306c1",
+  "spec": "9d1d4c8b2622"
+ },
+ "pantera_lua": {
+  "src": "Pinturas/Animal/Pantera Lunar no Bosque de Bambu.png",
+  "md5": "9142e072de5ecffbe738348e6a9d96bb",
+  "spec": "21c1f1832c7b"
+ },
+ "pantera_negra": {
+  "src": "Pinturas/Animal/Pantera Negra sob a Lua na Floresta.png",
+  "md5": "0c7edfe21facaa9914875bc5bb8e5a17",
+  "spec": "6eeb306e6a8c"
+ },
+ "tigre_branco": {
+  "src": "Pinturas/Animal/Tigre Branco Sob a Lua Mística.png",
+  "md5": "2cd44fa4444988599c408dca09fb544d",
+  "spec": "6b01bbec8fd1"
+ }
+}
