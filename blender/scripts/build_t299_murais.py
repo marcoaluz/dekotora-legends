@@ -32,10 +32,19 @@ def _args():
 
 def png_size(path):
     with open(path, "rb") as f:
-        b = f.read(32)
+        b = f.read()
     if b[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", b[16:24])
-    raise ValueError("só PNG: %s" % path)
+    i = 2
+    while i < len(b) - 9:                                   # T-303: JPEG (quadro SOF)
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        if b[i + 1] in (0xC0, 0xC1, 0xC2):
+            h, w = struct.unpack(">HH", b[i + 5:i + 9])
+            return w, h
+        i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+    raise ValueError("tamanho desconhecido: %s" % path)
 
 
 def color_glow(col, spots):
@@ -116,13 +125,18 @@ def build_source(stem):
                     spots.append(((x0 + fx * pw) / gw, (y0 + fy * ph) / gh, rx * ph / gh, ry * ph / gh, col, tol, k))
         base = lay
     else:
-        spots = spec["glow"]
+        spots = T.local_glow(spec)
         base = img
+        if "box" in spec:                                   # T-303: so o pedaco sem a tarja preta
+            b = spec["box"]
+            H, W = img.shape[:2]
+            base = PH.resample(img, (b[0] * W, b[1] * H, b[2] * W, b[3] * H),
+                               int(round(W * (b[2] - b[0]))), int(round(H * (b[3] - b[1]))))
     tw, th = T.tex_size(base.shape[1], base.shape[0])
     col = PH.tone(PH.resample(base, (0, 0, base.shape[1], base.shape[0]), tw, th), **TONE)
     glow = color_glow(col, spots)
     em = np.clip(p.downsample(col * T.DIM + glow, T.EMIT_SCALE), 0, 1)
-    stem_path = os.path.join(ROOT, T.OUT_DIR, stem)
+    stem_path = os.path.join(ROOT, T.out_dir(stem), stem)
     os.makedirs(os.path.dirname(stem_path), exist_ok=True)
     save_jpg(col, stem_path + ".jpg", quality=T.JPG_QUALITY)   # cor em JPG: Git 5x menor; o APK leva o ETC2 (mesmo peso)
     p.save_png(em, stem_path + "_emit.png", filtered=True)

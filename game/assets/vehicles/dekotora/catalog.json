@@ -13878,7 +13878,8 @@
         "src": [
           "Pinturas/Animal/Pantera Lunar no Bosque de Bambu.png",
           "Pinturas/Animal/Pantera Negra sob a Lua na Floresta.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -13997,7 +13998,8 @@
       "t299": {
         "src": [
           "Pinturas/Animal/Tigre Branco Sob a Lua Mística.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14115,7 +14117,8 @@
         "src": [
           "Pinturas/Demon/Oni Samurai sob a Lua Cheia.png",
           "Pinturas/Demon/Oni sob a Lua Vermelha.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14233,7 +14236,8 @@
         "src": [
           "Pinturas/Demon/Oni Samurai sob a Lua de Sakura.png",
           "Pinturas/Demon/Oni Sob a Lua no Templo Japonês.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14351,7 +14355,8 @@
         "src": [
           "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png",
           "Pinturas/Dragon/Dragão oriental diante do sol vermelho.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14471,7 +14476,8 @@
         "src": [
           "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png",
           "Pinturas/Dragon/Dragão Celestial entre Templos e Nuvens.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14589,7 +14595,8 @@
         "src": [
           "Pinturas/Mascara/Máscara Oni entre Sakura e Fumaça.png",
           "Pinturas/Mascara/Máscara Oni entre Sakura e Névoa.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14707,7 +14714,8 @@
         "src": [
           "Pinturas/Mascara/Máscara Oni Neon com Flores de Cerejeira.png",
           "Pinturas/Mascara/Oni Samurái Entre Ondas Tempestuosas.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14824,7 +14832,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Máscara Oni sob o Sol Vermelho.png"
-        ]
+        ],
+        "task": "T-299"
       },
       "socket_left": "mural_l"
     },
@@ -14917,7 +14926,8 @@
       "t299": {
         "src": [
           "Pinturas/Animal/Pantera Lunar no Bosque de Bambu.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15009,7 +15019,8 @@
       "t299": {
         "src": [
           "Pinturas/Animal/Pantera Negra sob a Lua na Floresta.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15101,7 +15112,8 @@
       "t299": {
         "src": [
           "Pinturas/Animal/Tigre Branco Sob a Lua Mística.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15193,7 +15205,8 @@
       "t299": {
         "src": [
           "Pinturas/Demon/Oni Samurai sob a Lua Cheia.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15285,7 +15298,8 @@
       "t299": {
         "src": [
           "Pinturas/Demon/Oni Samurai sob a Lua de Sakura.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15377,7 +15391,8 @@
       "t299": {
         "src": [
           "Pinturas/Demon/Oni Sob a Lua no Templo Japonês.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15469,7 +15484,8 @@
       "t299": {
         "src": [
           "Pinturas/Demon/Oni sob a Lua Vermelha.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15561,7 +15577,8 @@
       "t299": {
         "src": [
           "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15653,7 +15670,8 @@
       "t299": {
         "src": [
           "Pinturas/Dragon/Dragão Celestial entre Templos e Nuvens.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15745,7 +15763,8 @@
       "t299": {
         "src": [
           "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15837,7 +15856,8 @@
       "t299": {
         "src": [
           "Pinturas/Dragon/Dragão oriental diante do sol vermelho.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -15929,7 +15949,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Máscara Oni entre Sakura e Fumaça.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16021,7 +16042,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Máscara Oni entre Sakura e Névoa.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16113,7 +16135,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Máscara Oni Neon com Flores de Cerejeira.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16205,7 +16228,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Máscara Oni sob o Sol Vermelho.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16297,7 +16321,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Oni Samurái Entre Ondas Tempestuosas.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16389,7 +16414,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16481,7 +16507,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16573,7 +16600,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16665,7 +16693,8 @@
       "t299": {
         "src": [
           "Pinturas/Mascara/Galeria de Máscaras Oni e Kitsune.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16720,7 +16749,8 @@
       "t299": {
         "src": [
           "Pinturas/Dragon/Dragão Oriental Sob a Lua Dourada.png"
-        ]
+        ],
+        "task": "T-299"
       }
     },
     {
@@ -16775,7 +16805,1226 @@
       "t299": {
         "src": [
           "Pinturas/Dragon/Dragão Celestial Entre Montanhas e Nuvens.png"
+        ],
+        "task": "T-299"
+      }
+    },
+    {
+      "id": "wall_anime_neon",
+      "name": "Wallpaper: Dama do quimono na cidade neon",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a_emit.png",
+            "aspect": 4.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.00775,
+              0.0,
+              0.99225,
+              1.0
+            ],
+            "focus": [
+              0.591,
+              0.235
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.13422,
+              1.0,
+              0.20156
+            ],
+            "focus": [
+              0.594,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b_emit.png",
+            "aspect": 4.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.00775,
+              0.0,
+              0.99225,
+              1.0
+            ],
+            "focus": [
+              0.429,
+              0.215
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.11422,
+              1.0,
+              0.20156
+            ],
+            "focus": [
+              0.426,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
         ]
+      },
+      "t299": {
+        "src": [
+          "laterado D.jpeg",
+          "lateral esquerdo.jpeg"
+        ],
+        "task": "T-303"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wall_anime_quimono",
+      "name": "Wallpaper: Dama do quimono vermelho e ondas",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a_emit.png",
+            "aspect": 4.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              0.99225,
+              1.0
+            ],
+            "focus": [
+              0.577,
+              0.225
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.12422,
+              1.0,
+              0.20156
+            ],
+            "focus": [
+              0.58,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b_emit.png",
+            "aspect": 4.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              0.99225,
+              1.0
+            ],
+            "focus": [
+              0.33,
+              0.185
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.08422,
+              1.0,
+              0.20156
+            ],
+            "focus": [
+              0.327,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral 4.jpeg",
+          "lateral esquerdo 2.jpeg"
+        ],
+        "task": "T-303"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wall_anime_lua",
+      "name": "Wallpaper: Damas da lua",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_lua_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              696
+            ],
+            "crop": [
+              0.0,
+              0.01454,
+              1.0,
+              0.73563
+            ],
+            "focus": [
+              0.652,
+              0.28
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_lua_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              696
+            ],
+            "crop": [
+              0.0,
+              0.16542,
+              1.0,
+              0.11034
+            ],
+            "focus": [
+              0.652,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 5.8,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.504,
+              0.9512,
+              0.246
+            ],
+            "focus": [
+              0.287,
+              0.293
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.5385,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.273,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral 3.png",
+          "lateral.png"
+        ],
+        "task": "T-303"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wall_anime_cyber",
+      "name": "Wallpaper: Dama cyber e glicínias",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 5.8,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.25,
+              0.95893,
+              0.248
+            ],
+            "focus": [
+              0.694,
+              0.29
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.2845,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.707,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_cyber.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_cyber_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              712
+            ],
+            "crop": [
+              0.0,
+              0.02894,
+              1.0,
+              0.7191
+            ],
+            "focus": [
+              0.355,
+              0.246
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_cyber.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_cyber_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              712
+            ],
+            "crop": [
+              0.0,
+              0.15182,
+              1.0,
+              0.10787
+            ],
+            "focus": [
+              0.355,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral 2.png",
+          "lateral 3.png"
+        ],
+        "task": "T-303"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wall_anime_kitsune",
+      "name": "Wallpaper: Dama da raposa e borboleta azul",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 5.8,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              0.94347,
+              0.244
+            ],
+            "focus": [
+              0.746,
+              0.492
+            ],
+            "flip": true,
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.0825,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.76,
+              0.5
+            ],
+            "flip": true,
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 5.8,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.756,
+              0.94347,
+              0.244
+            ],
+            "focus": [
+              0.079,
+              0.344
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_faixas.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_faixas_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              1024
+            ],
+            "crop": [
+              0.0,
+              0.8025,
+              1.0,
+              0.075
+            ],
+            "focus": [
+              0.075,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral 3.png"
+        ],
+        "task": "T-303"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wallrear_anime_neon_a",
+      "name": "Traseira (wallpaper): Dama do quimono na cidade neon (1)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.44888,
+              0.0,
+              0.29023,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.235
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.32113,
+              0.0,
+              0.54574,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.235
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.80625
+            ],
+            "focus": [
+              0.594,
+              0.291
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "laterado D.jpeg"
+        ],
+        "task": "T-303"
+      }
+    },
+    {
+      "id": "wallrear_anime_neon_b",
+      "name": "Traseira (wallpaper): Dama do quimono na cidade neon (2)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.42888,
+              0.0,
+              0.29023,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.215
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.30113,
+              0.0,
+              0.54574,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.215
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_b_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.80625
+            ],
+            "focus": [
+              0.574,
+              0.267
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral esquerdo.jpeg"
+        ],
+        "task": "T-303"
+      }
+    },
+    {
+      "id": "wallrear_anime_quimono_a",
+      "name": "Traseira (wallpaper): Dama do quimono vermelho (1)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.27488,
+              0.0,
+              0.29023,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.225
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.14713,
+              0.0,
+              0.54574,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.225
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_a_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.80625
+            ],
+            "focus": [
+              0.42,
+              0.279
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral 4.jpeg"
+        ],
+        "task": "T-303"
+      }
+    },
+    {
+      "id": "wallrear_anime_quimono_b",
+      "name": "Traseira (wallpaper): Dama do quimono vermelho (2)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.18188,
+              0.0,
+              0.29023,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.185
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.05413,
+              0.0,
+              0.54574,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.185
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_quimono_b_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.80625
+            ],
+            "focus": [
+              0.327,
+              0.229
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral esquerdo 2.jpeg"
+        ],
+        "task": "T-303"
+      }
+    },
+    {
+      "id": "wallrear_anime_lua",
+      "name": "Traseira (wallpaper): Dama da lua e do torii",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_lua_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              696
+            ],
+            "crop": [
+              0.08292,
+              0.0,
+              0.53016,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.221
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_lua_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              696
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              0.99688,
+              1.0
+            ],
+            "focus": [
+              0.349,
+              0.221
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_lua.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_lua_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              696
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.44138
+            ],
+            "focus": [
+              0.348,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral.png"
+        ],
+        "task": "T-303"
+      }
+    },
+    {
+      "id": "wallrear_anime_cyber",
+      "name": "Traseira (wallpaper): Dama cyber e o dekotora",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_cyber.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_cyber_emit.png",
+            "aspect": 1.17,
+            "px": [
+              1536,
+              712
+            ],
+            "crop": [
+              0.08383,
+              0.0,
+              0.54234,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.206
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_cyber.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_cyber_emit.png",
+            "aspect": 2.2,
+            "px": [
+              1536,
+              712
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.98059
+            ],
+            "focus": [
+              0.355,
+              0.21
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_cyber.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_cyber_emit.png",
+            "aspect": 5.0,
+            "px": [
+              1536,
+              712
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              0.43146
+            ],
+            "focus": [
+              0.355,
+              0.477
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "lateral 2.png"
+        ],
+        "task": "T-303"
+      }
+    },
+    {
+      "id": "wallroof_anime_neon",
+      "name": "Teto (wallpaper): Cidade neon e a dama do quimono",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele (grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t303/anime_neon_a_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              1536,
+              380
+            ],
+            "crop": [
+              0.22191,
+              0.0,
+              0.74419,
+              1.0
+            ],
+            "focus": [
+              0.235,
+              0.5
+            ],
+            "rot": true,
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "laterado D.jpeg"
+        ],
+        "task": "T-303"
       }
     }
   ]

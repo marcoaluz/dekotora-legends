@@ -30,8 +30,6 @@ GAME = os.path.join(ROOT, "game")
 CATALOG = os.path.join(GAME, "assets", "vehicles", "dekotora", "catalog.json")
 I18N = os.path.join(GAME, "data", "i18n", "pt-BR.json")
 PARTS = os.path.join(GAME, "data", "parts")
-OUT = os.path.join(ROOT, T.OUT_DIR)
-FONTES = os.path.join(OUT, "fontes.json")
 EXTS = (".png", ".jpg", ".jpeg")
 SLOT = {"mural": ("mural", "mural_r", "mural_l", "SOCKET_mural_r", "SOCKET_mural_l", 'left", "right'),
         "rear": ("rear_paint", "rear_paint", None, "SOCKET_rear_paint", None, "rear"),
@@ -127,7 +125,7 @@ def scan():
 
 
 def print_scan(rep):
-    labels = {"tabela": "na tabela da T-299", "duplicada": "cópia repetida (mesmos bytes; ignorada)",
+    labels = {"tabela": "na tabela (T-299/T-303)", "duplicada": "cópia repetida (mesmos bytes; ignorada)",
               "outra": "de outra tarefa (não mexo)", "nova": "NOVA (falta escolher rosto/lado/brilho na tabela)",
               "faltando": "na tabela mas o arquivo sumiu"}
     for k in ("tabela", "duplicada", "outra", "nova", "faltando"):
@@ -138,15 +136,28 @@ def print_scan(rep):
 
 
 # ------------------------------------------------------------------------------------------------ 2. texturas
+def out_of(stem):
+    """Pasta da textura (T-303: cada tarefa na sua pasta, com o seu fontes.json)."""
+    return os.path.join(ROOT, T.out_dir(stem))
+
+
+def fontes_of(stem):
+    return os.path.join(out_of(stem), "fontes.json")
+
+
+def _load(fp):
+    return json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {}
+
+
 def pending(force):
-    old = json.load(open(FONTES, encoding="utf-8")) if os.path.exists(FONTES) else {}
     out = []
     for stem, v in T.SOURCES.items():
         src = os.path.join(ROOT, T.SRC_DIR, v["src"])
         if not os.path.exists(src):
             continue
-        rec = old.get(stem, {})
-        have = os.path.exists(os.path.join(OUT, stem + ".jpg")) and os.path.exists(os.path.join(OUT, stem + "_emit.png"))
+        rec = _load(fontes_of(stem)).get(stem, {})
+        o = out_of(stem)
+        have = os.path.exists(os.path.join(o, stem + ".jpg")) and os.path.exists(os.path.join(o, stem + "_emit.png"))
         if force or not have or rec.get("md5") != md5(src) or rec.get("spec") != spec_hash(stem):
             out.append(stem)
     return out
@@ -166,13 +177,15 @@ def build(stems, sheet):
     if r.returncode != 0 or "[t299] OK" not in r.stdout:
         say(r.stdout[-3000:], r.stderr[-3000:])
         raise SystemExit("o build do Blender falhou")
-    old = json.load(open(FONTES, encoding="utf-8")) if os.path.exists(FONTES) else {}
-    for stem in stems:
-        src = os.path.join(ROOT, T.SRC_DIR, T.SOURCES[stem]["src"])
-        old[stem] = {"src": T.SOURCES[stem]["src"], "md5": md5(src), "spec": spec_hash(stem)}
-    with open(FONTES, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(dict(sorted(old.items())), f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    for fp in sorted({fontes_of(s) for s in stems}):
+        old = _load(fp)
+        for stem in stems:
+            if fontes_of(stem) == fp:
+                src = os.path.join(ROOT, T.SRC_DIR, T.SOURCES[stem]["src"])
+                old[stem] = {"src": T.SOURCES[stem]["src"], "md5": md5(src), "spec": spec_hash(stem)}
+        with open(fp, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(dict(sorted(old.items())), f, ensure_ascii=False, indent=1)
+            f.write("\n")
 
 
 # ------------------------------------------------------------------------------------------------ 3. dados
@@ -203,14 +216,15 @@ def entry(pc):
     for side, (stem, flip, cell) in T.sides(pc).items():
         src = os.path.join(ROOT, T.SRC_DIR, T.SOURCES[stem]["src"])
         w, h = image_size(src)
-        res = "res://" + T.OUT_DIR[len("game/"):] + "/" + stem
+        res = "res://" + T.out_dir(stem)[len("game/"):] + "/" + stem
         paint[side] = [dict({"tex": res + ".jpg", "emit": res + "_emit.png"}, **a)
                        for a in T.arts(pc["kind"], stem, flip, w, h, cell)]
     e = {"id": pc["id"], "name": pc["name"], "category": "paint", "model": "", "mount_point": mp, "mount_point_left": mp_l,
          "mirror_for_left": sock_l is not None, "dimensions_m": None, "triangles": 2, "compatibility": [COMPAT[pc["kind"]]],
-         "materials_used": ["paint_art"], "materials_available": {}, "customizable": None, "license": T.ORIGIN,
-         "fit_warnings": [], "tier": "oficina", "socket": sock, "fit": "paint", "group": T.GROUP, "paint": paint,
-         "t299": {"src": sorted({T.SOURCES[s]["src"] for s, _f, _c in T.sides(pc).values()})}}
+         "materials_used": ["paint_art"], "materials_available": {}, "customizable": None, "license": T.SOURCES[T.sides(pc)["R"][0]].get("origin", T.ORIGIN),
+         "fit_warnings": [], "tier": "oficina", "socket": sock, "fit": "paint", "group": pc.get("group", T.GROUP), "paint": paint,
+         "t299": {"src": sorted({T.SOURCES[s]["src"] for s, _f, _c in T.sides(pc).values()}),
+                  "task": pc.get("task", "T-299")}}
     if sock_l:
         e["socket_left"] = sock_l
     return e
@@ -224,7 +238,7 @@ def gen_data():
     tr_changed = False
     for pc in T.PIECES:
         stems = [s for s, _f, _c in T.sides(pc).values()]
-        if not all(os.path.exists(os.path.join(OUT, s + ".jpg")) for s in stems):
+        if not all(os.path.exists(os.path.join(out_of(s), s + ".jpg")) for s in stems):
             say("  pulei %s: falta a textura (%s)" % (pc["id"], ", ".join(stems)))
             continue
         e = entry(pc)
@@ -265,7 +279,8 @@ def main():
     if new:
         say("   novas: " + ", ".join(new))
     if "--no-godot" not in args and (todo or new):
-        r = subprocess.run(["bash", "tools/import_textures_3d.sh", T.OUT_DIR], cwd=ROOT, capture_output=True, text=True)
+        dirs = sorted({T.out_dir(s) for s in T.SOURCES})
+        r = subprocess.run(["bash", "tools/import_textures_3d.sh"] + dirs, cwd=ROOT, capture_output=True, text=True)
         say("  " + (r.stdout.strip().splitlines() or ["(import sem saída)"])[-1])
     if new:
         say("Miniaturas da garagem (janela, ~1 min):\n  godot --path game --resolution 640x400 -s res://tools_dev/make_thumbs_t271.gd"

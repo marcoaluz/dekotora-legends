@@ -1,0 +1,37 @@
+{
+ "anime_cyber": {
+  "src": "lateral 2.png",
+  "md5": "a64fa8e9d06a1f212f9a7183cdc45344",
+  "spec": "121c25b03086"
+ },
+ "anime_faixas": {
+  "src": "lateral 3.png",
+  "md5": "b47ddb7e131a494a26cc86f246647728",
+  "spec": "58dd0e559878"
+ },
+ "anime_lua": {
+  "src": "lateral.png",
+  "md5": "e39755b0401b643266a73d4a95e993f5",
+  "spec": "40e2f4d779c7"
+ },
+ "anime_neon_a": {
+  "src": "laterado D.jpeg",
+  "md5": "ecd0064c2a419b9b9ffac20361216935",
+  "spec": "336b7b6dc654"
+ },
+ "anime_neon_b": {
+  "src": "lateral esquerdo.jpeg",
+  "md5": "1156ae431c303d3567f12c658b787239",
+  "spec": "eabf59d14856"
+ },
+ "anime_quimono_a": {
+  "src": "lateral 4.jpeg",
+  "md5": "05f355bd835f15dceb98c05bdb227a8d",
+  "spec": "50a7d9a7eedf"
+ },
+ "anime_quimono_b": {
+  "src": "lateral esquerdo 2.jpeg",
+  "md5": "f05d9396dc2718e4c21bd102010bad39",
+  "spec": "f4411aff238a"
+ }
+}

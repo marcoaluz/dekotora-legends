@@ -23,7 +23,8 @@ const ROOF_RECTS: Array[float] = [0.182, 0.22, 0.25, 0.276, 0.298, 0.373, 0.406,
 static func ids(slot: String = "") -> Array[String]:
 	var out: Array[String] = []
 	for e in AccessoryCatalog.get_instance().data.get("accessories", []):
-		if PaintFit.handles(e) and e.has("t299"):
+		# T-303 usa a mesma ferramenta (chave `t299` com task "T-303"): teste proprio (test_paint_t303)
+		if PaintFit.handles(e) and e.has("t299") and String((e["t299"] as Dictionary).get("task", "T-299")) == "T-299":
 			var d: PartDef = TruckConfig.part_def(String(e["id"]))
 			if d != null and (slot == "" or String(d.slot) == slot):
 				out.append(String(e["id"]))

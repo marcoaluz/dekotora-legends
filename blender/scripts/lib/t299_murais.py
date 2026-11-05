@@ -144,13 +144,6 @@ SOURCES = {
 OTHER = {
     "Paria/": "T-266 (tema Praia, no jogo: grupo Wallpapers)",
     "wallpaper/": "T-258 (pasta dos wallpapers do Marco; build_t258_wallpapers.py)",
-    "laterado D.jpeg": "T-242 anime (proposta mural_anime_neon, ainda fora do jogo: espera o Marco)",
-    "lateral esquerdo.jpeg": "T-242 anime (proposta mural_anime_neon, ainda fora do jogo: espera o Marco)",
-    "lateral 4.jpeg": "T-242 anime (proposta mural_anime_quimono, ainda fora do jogo: espera o Marco)",
-    "lateral esquerdo 2.jpeg": "T-242 anime (proposta mural_anime_quimono, ainda fora do jogo: espera o Marco)",
-    "lateral.png": "T-242 anime (proposta mural_anime_lua, ainda fora do jogo: espera o Marco)",
-    "lateral 2.png": "T-242 anime (proposta mural_anime_cyber, ainda fora do jogo: espera o Marco)",
-    "lateral 3.png": "T-242 anime (4 faixas: propostas kitsune/cyber/lua, ainda fora do jogo: espera o Marco)",
 }
 
 # Pecas. Mural: "R"/"L" = (fonte, espelhar?). Traseira/teto: "src" (+ "cell" = painel da galeria).
@@ -204,6 +197,82 @@ PIECES = [
 ]
 
 
+# ------------------------------------------------------------------------------------------------ T-303
+# Murais anime soltos de docs/Murais (T-242, gerados pelo Marco no Gemini; aprovados por ele em 2026-11-05) no grupo
+# Wallpapers. Mesmos pares da proposta (docs/capturas_t242/anime_proposta.png); o lado de cada imagem segue o rosto
+# (espelho so sem texto: a imagem com o carro tem placa). Coordenadas em fracoes da imagem ORIGINAL inteira; `box` = so
+# esse pedaco vai para a textura (tarja preta fora); `regions` = faixas dentro da imagem (lateral 3 tem 4), cada uma com o
+# seu rosto (`focus`, fracoes da imagem) e a proporcao do mural (`mural_aspect`). `rear: False` = sem traseira (baixa demais).
+ORIGIN_T303 = ("arte do Marco (imagem gerada por IA por ele no Gemini, docs/Murais), uso por decisão dele "
+               "(grupo Wallpapers, T-303; ver docs/CREDITOS_MURAIS.md)")
+OUT_T303 = "game/assets/vehicles/dekotora/paint_t303"
+NEON_C = (0.25, 0.95, 0.95)
+NEON_P = (1.0, 0.35, 0.85)
+LANT = (1.0, 0.62, 0.22)
+_A = {"group": "Anime", "task": "T-303", "out": OUT_T303, "origin": ORIGIN_T303}
+SOURCES.update({
+    "anime_neon_a": dict(_A, src="laterado D.jpeg", text=False, focus=(0.594, 0.235), mural_fy=0.5, mural_aspect=4.0,
+                         glow=[(0.33, 0.35, 0.95, 0.42, NEON_C, 0.36, 0.9), (0.33, 0.35, 0.95, 0.42, NEON_P, 0.36, 0.9),
+                               (0.09, 0.42, 0.12, 0.12, LANT, 0.32, 0.8)]),
+    "anime_neon_b": dict(_A, src="lateral esquerdo.jpeg", text=False, focus=(0.574, 0.215), mural_fy=0.5, mural_aspect=4.0,
+                         glow=[(0.38, 0.4, 0.8, 0.4, NEON_C, 0.36, 0.9), (0.38, 0.4, 0.8, 0.4, NEON_P, 0.36, 0.9),
+                               (0.09, 0.45, 0.12, 0.12, LANT, 0.32, 0.8)]),
+    "anime_quimono_a": dict(_A, src="lateral 4.jpeg", text=False, focus=(0.42, 0.225), mural_fy=0.5, mural_aspect=4.0,
+                            glow=[(0.25, 0.4, 0.7, 0.4, NEON_C, 0.36, 0.9), (0.25, 0.4, 0.7, 0.4, NEON_P, 0.36, 0.9)]),
+    "anime_quimono_b": dict(_A, src="lateral esquerdo 2.jpeg", text=False, focus=(0.327, 0.185), mural_fy=0.5,
+                            mural_aspect=4.0,
+                            glow=[(0.16, 0.35, 0.35, 0.35, NEON_C, 0.36, 0.9), (0.16, 0.35, 0.35, 0.35, NEON_P, 0.36, 0.9),
+                                  (0.6, 0.3, 0.12, 0.25, NEON_P, 0.36, 0.8)]),
+    "anime_lua": dict(_A, src="lateral.png", text=False, box=(0.0, 0.16, 1.0, 0.84), focus=(0.348, 0.31), mural_fy=0.42,
+                      glow=[(0.796, 0.21, 0.075, 0.075, None, None, 0.8), (0.8, 0.4, 0.3, 0.1, (1.0, 0.25, 0.2), 0.3, 0.8),
+                            (0.98, 0.37, 0.05, 0.06, LANT, 0.32, 0.9)]),
+    # placa do carro (letras): nunca espelhar
+    "anime_cyber": dict(_A, src="lateral 2.png", text=True, box=(0.0, 0.15, 1.0, 0.845), focus=(0.355, 0.293),
+                        mural_fy=0.42,
+                        glow=[(0.661, 0.186, 0.05, 0.05, None, None, 0.8), (0.928, 0.488, 0.04, 0.03, (1.0, 0.2, 0.3), 0.35, 1.2),
+                              (0.68, 0.4, 0.25, 0.16, (0.85, 0.35, 1.0), 0.32, 0.9), (0.8, 0.25, 0.3, 0.12, NEON_P, 0.34, 0.8),
+                              (0.8, 0.25, 0.3, 0.12, NEON_C, 0.34, 0.8)]),
+    # 4 faixas de ~6:1 (1536 x ~250 cada): so murais (baixas demais para a porta de tras)
+    "anime_faixas": dict(_A, src="lateral 3.png", text=False, focus=(0.5, 0.5), rear=False, regions={
+        "kitsune_raposa": {"box": (0.0, 0.0, 1.0, 0.244), "focus": (0.24, 0.12), "mural_aspect": 5.8},
+        "cyber_glicinias": {"box": (0.0, 0.25, 1.0, 0.248), "focus": (0.293, 0.322), "mural_aspect": 5.8},
+        "lua_vermelha": {"box": (0.0, 0.504, 1.0, 0.246), "focus": (0.273, 0.576), "mural_aspect": 5.8},
+        "kitsune_borboleta": {"box": (0.0, 0.756, 1.0, 0.244), "focus": (0.075, 0.84), "mural_aspect": 5.8}},
+        glow=[(0.148, 0.145, 0.025, 0.02, (1.0, 0.15, 0.15), 0.4, 1.4), (0.21, 0.125, 0.025, 0.02, (1.0, 0.15, 0.15), 0.4, 1.4),
+              (0.77, 0.02, 0.04, 0.04, None, None, 0.7), (0.6, 0.12, 0.25, 0.1, (1.0, 0.2, 0.2), 0.3, 0.7),
+              (0.736, 0.293, 0.02, 0.02, None, None, 0.8), (0.45, 0.36, 0.05, 0.06, LANT, 0.32, 1.0),
+              (0.84, 0.39, 0.3, 0.06, LANT, 0.32, 0.9), (0.658, 0.542, 0.045, 0.045, None, None, 0.6),
+              (0.081, 0.82, 0.03, 0.03, (0.3, 0.6, 1.0), 0.36, 1.4), (0.45, 0.81, 0.04, 0.06, LANT, 0.32, 1.0),
+              (0.62, 0.81, 0.04, 0.06, LANT, 0.32, 1.0), (0.97, 0.86, 0.04, 0.07, LANT, 0.32, 1.0),
+              (0.856, 0.796, 0.045, 0.045, None, None, 0.7)]),
+})
+_W = {"group": "wallpapers", "task": "T-303"}
+PIECES += [
+    dict(_W, id="wall_anime_neon", kind="mural", name="Wallpaper: Dama do quimono na cidade neon",
+         R=("anime_neon_a", False), L=("anime_neon_b", True)),
+    dict(_W, id="wall_anime_quimono", kind="mural", name="Wallpaper: Dama do quimono vermelho e ondas",
+         R=("anime_quimono_a", True), L=("anime_quimono_b", False)),
+    dict(_W, id="wall_anime_lua", kind="mural", name="Wallpaper: Damas da lua",
+         R=("anime_lua", True), L=("anime_faixas", False, "lua_vermelha")),
+    dict(_W, id="wall_anime_cyber", kind="mural", name="Wallpaper: Dama cyber e glicínias",
+         R=("anime_faixas", True, "cyber_glicinias"), L=("anime_cyber", False)),
+    dict(_W, id="wall_anime_kitsune", kind="mural", name="Wallpaper: Dama da raposa e borboleta azul",
+         R=("anime_faixas", True, "kitsune_raposa"), L=("anime_faixas", False, "kitsune_borboleta")),
+    dict(_W, id="wallrear_anime_neon_a", kind="rear", name="Traseira (wallpaper): Dama do quimono na cidade neon (1)",
+         src="anime_neon_a"),
+    dict(_W, id="wallrear_anime_neon_b", kind="rear", name="Traseira (wallpaper): Dama do quimono na cidade neon (2)",
+         src="anime_neon_b"),
+    dict(_W, id="wallrear_anime_quimono_a", kind="rear", name="Traseira (wallpaper): Dama do quimono vermelho (1)",
+         src="anime_quimono_a"),
+    dict(_W, id="wallrear_anime_quimono_b", kind="rear", name="Traseira (wallpaper): Dama do quimono vermelho (2)",
+         src="anime_quimono_b"),
+    dict(_W, id="wallrear_anime_lua", kind="rear", name="Traseira (wallpaper): Dama da lua e do torii", src="anime_lua"),
+    dict(_W, id="wallrear_anime_cyber", kind="rear", name="Traseira (wallpaper): Dama cyber e o dekotora", src="anime_cyber"),
+    dict(_W, id="wallroof_anime_neon", kind="roof", name="Teto (wallpaper): Cidade neon e a dama do quimono",
+         src="anime_neon_a"),
+]
+
+
 # ------------------------------------------------------------------------------------------------ contas (sem bpy)
 def tex_size(w: int, h: int) -> tuple:
     """Tamanho da textura de uma imagem w x h: cabe em MAX_W x MAX_H sem ampliar, multiplo de 4 (blocos do ETC2)."""
@@ -245,7 +314,36 @@ def cell_region(spec: dict, cell: tuple, src_w: int, src_h: int) -> tuple:
 def layout_size(stem: str, src_w: int, src_h: int) -> tuple:
     """Tamanho da imagem antes de reduzir (a galeria e rearrumada; as outras sao a propria imagem)."""
     spec = SOURCES[stem]
-    return gallery_size(src_w, src_h, spec) if "layout" in spec else (src_w, src_h)
+    if "layout" in spec:
+        return gallery_size(src_w, src_h, spec)
+    if "box" in spec:                               # T-303: so o pedaco `box` (x0, y0, x1, y1) vai para a textura
+        b = spec["box"]
+        return int(round(src_w * (b[2] - b[0]))), int(round(src_h * (b[3] - b[1])))
+    return src_w, src_h
+
+
+def out_dir(stem: str) -> str:
+    return SOURCES[stem].get("out", OUT_DIR)
+
+
+def local(spec: dict, x: float, y: float) -> tuple:
+    """Fracao da imagem original -> fracao da textura (T-303: imagens com `box`)."""
+    if "box" not in spec:
+        return x, y
+    b = spec["box"]
+    return (x - b[0]) / (b[2] - b[0]), (y - b[1]) / (b[3] - b[1])
+
+
+def local_glow(spec: dict) -> list:
+    """Pontos de brilho em fracoes da textura (rx/ry continuam em fracoes da altura)."""
+    if "box" not in spec:
+        return spec.get("glow", [])
+    bh = spec["box"][3] - spec["box"][1]
+    out = []
+    for x, y, rx, ry, col, tol, k in spec["glow"]:
+        lx, ly = local(spec, x, y)
+        out.append((lx, ly, rx / bh, ry / bh, col, tol, k))
+    return out
 
 
 def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: str = "") -> list:
@@ -257,20 +355,32 @@ def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: s
     lw, lh = layout_size(stem, src_w, src_h)
     ia = lw / lh                                    # proporcao real (a textura arredonda para multiplo de 4)
     region = (0.0, 0.0, 1.0, 1.0)
-    fx, fy = spec["focus"]
-    if cell:
+    fx, fy = local(spec, *spec["focus"])
+    mfy = local(spec, 0.0, spec["mural_fy"])[1] if "mural_fy" in spec else fy
+    rfocus = local(spec, *spec["rear_focus"]) if "rear_focus" in spec else None
+    mural_aspect = spec.get("mural_aspect", 0.0)
+    if cell and cell in spec.get("regions", {}):    # T-303: faixa dentro da imagem, com o seu rosto
+        rg = spec["regions"][cell]
+        region = rg["box"]
+        fx, fy = rg["focus"]
+        mfy = fy
+        mural_aspect = rg.get("mural_aspect", mural_aspect)
+    elif cell:
         region = cell_region(spec, spec["cells"][cell], src_w, src_h)
         fx, fy = region[0] + region[2] * 0.5, region[1] + region[3] * 0.5
+        mfy = fy
     out = []
     for aspect, keep in VARIANTS[piece_kind]:
+        if piece_kind == "mural" and aspect < 10 and mural_aspect:
+            aspect = mural_aspect                   # T-303: imagem larga (4:1, 6:1) usa a propria proporcao
         if piece_kind == "mural":
-            f = (fx, spec.get("mural_fy", fy)) if aspect < 10 else (fx, fy)
+            f = (fx, mfy) if aspect < 10 else (fx, fy)
             x, y, w, h = box(aspect, f, ia, region)
         elif piece_kind == "rear":
-            f = spec.get("rear_focus", (fx, fy)) if aspect < 2 and not cell else (fx, fy)
+            f = rfocus if (rfocus and aspect < 2 and not cell) else (fx, fy)
             x, y, w, h = box(aspect, f, ia, region)
         else:                                       # teto: recorte 3:1 da imagem, girado (1:3 como aparece)
-            x, y, w, h = box(aspect, (fx, spec.get("mural_fy", fy)), ia, region)
+            x, y, w, h = box(aspect, (fx, mfy), ia, region)
         # foco como aparece (fracoes do recorte; espelho/giro aplicados)
         u, v = (fx - x) / w, (fy - y) / h
         u, v = min(max(u, 0.0), 1.0), min(max(v, 0.0), 1.0)
@@ -293,5 +403,5 @@ def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: s
 def sides(piece: dict) -> dict:
     """{lado: (fonte, espelhar, painel)} de uma peca."""
     if piece["kind"] == "mural":
-        return {"R": (piece["R"][0], piece["R"][1], ""), "L": (piece["L"][0], piece["L"][1], "")}
+        return {k: (piece[k][0], piece[k][1], piece[k][2] if len(piece[k]) > 2 else "") for k in ("R", "L")}
     return {"R": (piece["src"], False, piece.get("cell", ""))}
