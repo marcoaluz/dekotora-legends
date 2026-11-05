@@ -1,4 +1,7 @@
-# Servidor do multiplayer (Kaido Bakuso)
+# Servidor do multiplayer (Chrome Dynasty: Truck Dekotora)
+
+> A pasta de dados continua com o nome antigo `Kaido Bakuso` (o jogo fixa `custom_user_dir_name` no
+> `project.godot` desde a T-300, para não perder perfis já salvos).
 
 O servidor é o **mesmo projeto Godot**, exportado como Linux headless e iniciado com `--server`.
 Ele decide colisões, dano, Passing, chegada e pagamento, e guarda o perfil de cada jogador

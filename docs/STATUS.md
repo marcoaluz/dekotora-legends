@@ -283,7 +283,7 @@ snapshot e a interpolação do cliente estão cobertos pelo teste `test_wreck.gd
 
 ## Decisões que o Claude tomou sem o Marco (confirmar!) — ver `docs/DECISOES.md`
 
-1. **Nome**: Kaidō Bakusō — Chrome Legends (homenagem discreta a *Bakusō Dekotora Densetsu*). Alternativas: "Ichiban Kaidō", "Hoshi Bakusō".
+1. **Nome**: ~~Kaidō Bakusō — Chrome Legends~~ (nome de trabalho até a T-300) → **Chrome Dynasty: Truck Dekotora** (escolhido pelo Marco na T-300; o kanji 爆走 continua como selo neon do logo). Pasta, repositório, package id `com.marco.kaidobakuso` e a pasta de dados `Kaido Bakuso` não mudam.
 2. **Plano B (3D real) em vez do pixel art**, em resposta a "quero muito mais qualidade nas imagens". O plano A continua no repositório.
 3. **32 acessórios** (prompt do Marco) em vez de 16 peças só em sprite; valores de preço/peso/durabilidade das 18 peças extras são **propostas**.
 4. Regras que o GDD não definia (1 Fama = 50 ¥; ultrapassagem = 2 Fama; vácuo +20% tração; Passing 4%/s e 35%/s; revenda 50%; reparo de motor 30.000 ¥ e direção 20.000 ¥; Fama mínima para liberar peças).

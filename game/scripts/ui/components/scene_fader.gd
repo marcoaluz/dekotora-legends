@@ -59,6 +59,15 @@ func _run(path: String) -> void:
 	_fog.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fog.draw.connect(func() -> void: LoadingFog.draw_on(_fog, _fog.size, LoadingFog.now(), _fog_a))
 	_root.add_child(_fog)
+	if heavy:                                      # T-300: the game name in the corner of the loading screen
+		var logo := ChromeLogo.new(0.42, false)
+		logo.name = "LoadingLogo"
+		logo.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		logo.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		logo.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		logo.offset_right = -26.0
+		logo.offset_bottom = -20.0
+		_root.add_child(logo)
 	var tw: Tween = create_tween()
 	tw.tween_property(_root, "modulate:a", 1.0, FADE_S)
 	await tw.finished

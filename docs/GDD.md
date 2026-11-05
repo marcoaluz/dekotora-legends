@@ -1,4 +1,4 @@
-# Kaidō Bakusō: Chrome Legends — GDD (v0.2, 15/10/2026)
+# Chrome Dynasty: Truck Dekotora — GDD (v0.2, 15/10/2026; nome de trabalho até a T-300: Kaidō Bakusō: Chrome Legends)
 
 Versão em Markdown para o Claude Code. A versão editável com diagramas fica no claude.ai
 (documento "Dekotora Legends — Game Design Document"). Se as duas divergirem, a do claude.ai vale;

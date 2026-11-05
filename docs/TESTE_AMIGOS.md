@@ -13,7 +13,7 @@ Todos precisam estar na **mesma versão** do jogo e do servidor. No Windows o am
 
 ## Mensagem para os amigos (copie e cole)
 
-> Oi! Vem testar meu jogo de corrida de caminhões decorados, o **Kaidō Bakusō**. 🚛✨
+> Oi! Vem testar meu jogo de corrida de caminhões decorados, o **Chrome Dynasty: Truck Dekotora**. 🚛✨
 > 1. Instale: (Windows) abra o `dekotora.exe` · (Android) instale o `.apk` (pode pedir "permitir apps desconhecidos").
 > 2. Abra o jogo → **MULTIPLAYER**. Em **Servidor** digite: `___.___.___.___:24600` (eu passo o endereço).
 > 3. Digite seu nome, toque em **CONECTAR**. Eu crio a sala e te mando o código de 6 letras; você toca em **ENTRAR**.

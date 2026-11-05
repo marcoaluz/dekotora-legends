@@ -1,6 +1,6 @@
 """
 pxlib.py — biblioteca de referência TESTADA (Blender 5.2, headless) para o pipeline
-Blender -> pixel art do Dekotora Legends.
+Blender -> pixel art do Chrome Dynasty: Truck Dekotora.
 
 Uso dentro de um script rodado com:
     blender -b --factory-startup -P meu_script.py -- --out <pasta>

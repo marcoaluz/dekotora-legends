@@ -1,4 +1,4 @@
-# Política de Privacidade — Kaidō Bakusō: Chrome Legends
+# Política de Privacidade — Chrome Dynasty: Truck Dekotora
 
 *Última atualização: 16/10/2026. Texto-base: revise e complete com o seu e-mail de contato antes de publicar.*
 

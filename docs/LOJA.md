@@ -1,19 +1,20 @@
 # Material para a loja (P81)
 
-Nome de trabalho: **Kaidō Bakusō — Chrome Legends** (provisório até o Marco aprovar).
+Nome do jogo: **Chrome Dynasty: Truck Dekotora** (escolhido pelo Marco na T-300; antes, nome de trabalho "Kaidō Bakusō — Chrome Legends").
+No celular o nome embaixo do ícone é **Chrome Dynasty** (o nome inteiro não cabe na tela inicial do Android).
 Arquivos visuais prontos em `docs/store/`: `icon_512.png`, `feature_graphic_1024x500.png`, `screen_1…5_*.png`
 (1440×810, gerados no próprio jogo; refaça com `tools/image_resize.py` e `store_art.tscn` se mudar o visual).
 
 ## Textos — Português (Brasil)
 
-**Título (30 caracteres):** Kaidō Bakusō: Chrome Legends
+**Título (30 caracteres):** Chrome Dynasty: Truck Dekotora
 
 **Descrição curta (80):** Corrida de caminhões decorados com cromo, neon, batidas e multiplayer entre amigos.
 
 **Descrição completa:**
 > Entregue a carga, bata de frente com os rivais e deixe seu caminhão brilhar!
 >
-> **Kaidō Bakusō** é uma corrida arcade de caminhões decorados no estilo japonês dekotora: cromo, neon,
+> **Chrome Dynasty: Truck Dekotora** é uma corrida arcade de caminhões decorados no estilo japonês dekotora: cromo, neon,
 > andons luminosos e muito exagero. Cada peça muda o peso, a resistência e a Fama do seu caminhão — e, quando
 > quebra, o conserto sai do seu bolso.
 >
@@ -30,14 +31,14 @@ Arquivos visuais prontos em `docs/store/`: `icon_512.png`, `feature_graphic_1024
 
 ## Texts — English
 
-**Title:** Kaidō Bakusō: Chrome Legends
+**Title:** Chrome Dynasty: Truck Dekotora
 
 **Short description:** Decorated-truck arcade racing with chrome, neon, crashes and multiplayer with friends.
 
 **Full description:**
 > Deliver the cargo, ram your rivals and make your truck shine!
 >
-> **Kaidō Bakusō** is an arcade racer about Japanese *dekotora* art trucks: chrome, neon, glowing andon signs and
+> **Chrome Dynasty: Truck Dekotora** is an arcade racer about Japanese *dekotora* art trucks: chrome, neon, glowing andon signs and
 > pure excess. Every part changes your truck's weight, durability and Fame — and when it breaks, repairs come out of your pocket.
 >
 > • **Full garage:** 30+ 3D accessories (bumpers, skirts, roof lights, hubcaps, murals…), engines, turbo, straight-pipe exhaust and engine brake.

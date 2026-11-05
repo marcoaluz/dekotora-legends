@@ -1,9 +1,9 @@
 ---
 name: arte-dekotora
-description: Use quando for decidir COMO algo do Dekotora Legends deve parecer — desenhar ou modelar um caminhão, peça decorativa, mural, cenário, UI ou ícone; escolher cores; avaliar uma folha de contato; ou traduzir um pedido visual do Marco ("mais brilho", "mais Dekotora") em mudanças concretas. Direção de arte e critérios de qualidade; o como-fazer técnico está nas skills blender-pixelart e godot-dekotora.
+description: Use quando for decidir COMO algo do Chrome Dynasty: Truck Dekotora (antes Dekotora Legends / Kaidō Bakusō) deve parecer — desenhar ou modelar um caminhão, peça decorativa, mural, cenário, UI ou ícone; escolher cores; avaliar uma folha de contato; ou traduzir um pedido visual do Marco ("mais brilho", "mais Dekotora") em mudanças concretas. Direção de arte e critérios de qualidade; o como-fazer técnico está nas skills blender-pixelart e godot-dekotora.
 ---
 
-# Direção de arte — Dekotora Legends
+# Direção de arte — Chrome Dynasty: Truck Dekotora
 
 ## A identidade em uma frase
 

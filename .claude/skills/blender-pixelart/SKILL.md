@@ -1,9 +1,9 @@
 ---
 name: blender-pixelart
-description: Use SEMPRE que for criar, alterar, rodar ou depurar scripts Python do Blender do Dekotora Legends (blender/scripts/), gerar sprites de pixel art a partir de modelos 3D, renderizar ângulos do caminhão, camadas de peças com holdout, máscaras de brilho, estados de dano ou folhas de contato. Traz uma biblioteca de referência TESTADA (scripts/pxlib.py) e as armadilhas já descobertas.
+description: Use SEMPRE que for criar, alterar, rodar ou depurar scripts Python do Blender do Chrome Dynasty: Truck Dekotora (blender/scripts/), gerar sprites de pixel art a partir de modelos 3D, renderizar ângulos do caminhão, camadas de peças com holdout, máscaras de brilho, estados de dano ou folhas de contato. Traz uma biblioteca de referência TESTADA (scripts/pxlib.py) e as armadilhas já descobertas.
 ---
 
-# Blender → pixel art (Dekotora Legends)
+# Blender → pixel art (Chrome Dynasty: Truck Dekotora)
 
 Leia também `docs/PIPELINE_ARTE_BLENDER.md` (o "o quê"). Esta skill é o "como", com código testado.
 

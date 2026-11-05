@@ -32,30 +32,9 @@ static func _icon_rect(name: String, size: float, color: Color) -> TextureRect:
 	return tr
 
 
-## Logo do jogo: nome inclinado em branco/rosa, faixa rosa, subtitulo ciano e slogan.
-static func logo(scale: float = 1.0) -> VBoxContainer:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(-10 * scale))
-	var words: PackedStringArray = Tr.t("game.title").split(" ")
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", int(14 * scale))
-	for i in words.size():
-		var l := Label.new()
-		l.text = words[i]
-		l.add_theme_font_override("font", UiTheme.heading_font(true, -0.22))
-		l.add_theme_font_size_override("font_size", int(64 * scale))
-		l.add_theme_color_override("font_color", Color.WHITE if i == 0 else UiTheme.PINK)
-		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
-		l.add_theme_constant_override("shadow_offset_y", 3)
-		row.add_child(l)
-	v.add_child(row)
-	var sub := Label.new()
-	sub.text = Tr.t("game.subtitle").to_upper()
-	sub.add_theme_font_override("font", UiTheme.heading_font(true, -0.22))
-	sub.add_theme_font_size_override("font_size", int(22 * scale))
-	sub.add_theme_color_override("font_color", UiTheme.CYAN)
-	v.add_child(sub)
-	return v
+## Logo do jogo (T-300): CHROME DYNASTY cromado com brilho que passeia, TRUCK DEKOTORA dourado e o selo neon 爆走.
+static func logo(scale: float = 1.0, seal: bool = true) -> ChromeLogo:
+	return ChromeLogo.new(scale, seal)
 
 
 ## Titulo de tela: icone rosa + texto em caixa alta (ex.: casa + GARAGEM).

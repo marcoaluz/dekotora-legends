@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala o servidor do Kaido Bakuso num VPS Ubuntu 22.04/24.04 (rode como root ou com sudo).
+# Instala o servidor do Chrome Dynasty: Truck Dekotora num VPS Ubuntu 22.04/24.04 (rode como root ou com sudo).
 # Antes: copie dekotora_server.x86_64 para o VPS (veja server/README.md). Uso: sudo bash install_ubuntu.sh [caminho_do_binario]
 set -euo pipefail
 BIN="${1:-./dekotora_server.x86_64}"

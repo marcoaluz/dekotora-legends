@@ -1,5 +1,5 @@
 [Unit]
-Description=Kaido Bakuso - servidor multiplayer (Godot headless)
+Description=Chrome Dynasty: Truck Dekotora - servidor multiplayer (Godot headless)
 After=network-online.target
 Wants=network-online.target
 

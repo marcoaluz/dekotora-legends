@@ -181,7 +181,7 @@ static func safe(s: String) -> String:
 func report_text(reason: String) -> String:
 	var L: PackedStringArray = []
 	var now: Dictionary = Time.get_datetime_dict_from_system()
-	L.append("=== KAIDO BAKUSO - RELATORIO DE DESEMPENHO (T-289) ===")
+	L.append("=== CHROME DYNASTY: TRUCK DEKOTORA - RELATORIO DE DESEMPENHO (T-289) ===")
 	L.append("Data: %04d-%02d-%02d %02d:%02d:%02d   motivo: %s" % [now.year, now.month, now.day, now.hour, now.minute,
 		now.second, reason])
 	L.append("Rota: %s   Hora: %s   Modo grafico: %s (qualidade %d)   Renderizador: %s" % [route_id, time_id, mode_name(),
