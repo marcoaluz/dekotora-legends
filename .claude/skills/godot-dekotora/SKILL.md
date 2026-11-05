@@ -1196,3 +1196,15 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   containers e converta a posição com `root.get_final_transform() * pos` antes de `push_input` (base 960x540 -> janela).
 - **Armadilha (índice do git compartilhado)**: outro agente commitando ao mesmo tempo usa o MESMO índice; prepare os seus
   blobs só imediatamente antes do seu commit.
+
+## Personagem 3D do rival (T-301)
+
+- Modelo: `blender -b --factory-startup -P blender/scripts/build_t301_rival1.py [-- --only glb,portrait,preview]` (lê o .fbx
+  de `docs/Referencias/chefe_01/Rival1`, fora do Git; textura 1024/512, animação renomeada para "idle"). Depois do
+  `--import`, as texturas extraídas do .glb vêm em compress/mode=0: ponha `compress/mode=2` e `detect_3d/compress_to=0`
+  nos `.jpg.import` e importe de novo (ETC2 no celular; o teste confere).
+- `RivalFigure.create(id)` (`scripts/people/rival_figure.gd`; ids em `MODELS`/`PORTRAITS`), `RivalDef.figure` liga o rival
+  ao modelo. `RivalPortrait.make(rival, legenda, largura, compacto)` = "foto" no estilo do menu (sem figura = piloto
+  desenhado da T-288). `CampaignBriefing` = tela da Campanha. `DuelIntro.rival_figure` + `FIGURE_MIN_QUALITY`/`FIGURE_POS`.
+- Depuração: `-- --rival-figure=rival1|none` na corrida (qualquer rota), `--screen=campaign` no menu.
+- **Armadilha**: não sobrescreva `name` no `_ready` de um Control que outra tela procura pelo nome (`BossPlate`).

@@ -309,3 +309,24 @@ preciso um APK novo (só quando você pedir).
    "1º toque mostra o lugar, 2º toque entra", é só dizer.
 3. Rótulo embaixo do ícone no Android: **Chrome Dynasty** (o nome inteiro não cabe). O título da janela no PC e o .exe
    usam o nome inteiro.
+
+## T-301 — Rival1 nas telas e na apresentação (2026-11-05) — A CONFERIR
+
+Licença do modelo (Meshy + Mixamo): conferida por você, pode usar (registrado em `game/assets/LICENCAS.md`).
+
+**Como ver no PC**:
+- Menu > **CAMPANHA**: agora abre uma tela antes da corrida, com o próximo trecho e a "foto" do rival numa placa dourada.
+  O Rival1 é o **chefe** (Imperador da Estrada): aparece quando o próximo trecho é o da Montanha ou quando tudo já foi
+  vencido. Os outros rivais mostram o piloto desenhado de antes. CORRER começa a corrida.
+- Menu > **FRETES**: no rodapé, a plaquinha com o rosto do chefe e "aceita o desafio" / "ainda recusa".
+- **Apresentação**: corra o Trecho 3 (Montanha, o do chefe) — na abertura do duelo ele fica em pé, de braços cruzados,
+  ao lado do caminhão dourado, e a foto dele aparece na faixa do piloto.
+- Prints: `docs/capturas_t301/` (`pc_campanha*.png`, `pc_fretes.png`, `cel_*.png`, `apresentacao_pc*.png`,
+  `apresentacao_cel.png`) e custo em `docs/capturas_t301/medidas.txt`.
+
+**Decisões que faltam**:
+1. **Quem usa o modelo**: ★ só o chefe (hoje) / todos os rivais com o mesmo Rival1 (o mesmo rosto para 4 pessoas,
+   incluindo a Trovão Rosa) / esperar modelos novos para os outros.
+2. **Tela de Campanha** antes da corrida (1 toque a mais): ★ manter / voltar a ir direto para a corrida e mostrar a foto
+   só nos Fretes.
+3. Qualidade Baixa fica sem o 3D (só a foto). Na Média (celular) o 3D aparece; o custo medido no PC foi ~3% de FPS.

@@ -1,0 +1,8 @@
+T-301 - custo do Rival1 3D na abertura do duelo (rota do chefe, kanto_3_mountain), PC do Marco, 2026-11-05,
+medidor T-289 (-- --perf), sem vsync, 1920x1080, mesma corrida com e sem a figura (-- --rival-figure=none).
+Fase ABERTURA (a figura so existe nela):
+  PC Ultra (Forward+, q3):            com 55,9 FPS medio (pior segundo 53,3) | sem 55,9 (53,3)  -> sem diferenca medida
+  Compatibility Media (simula celular, NA GPU DO PC): com 276,6 (263,2) | sem 284,4 (269,4) -> ~3% a menos
+  (a abertura no Ultra ja ficava em ~56 FPS antes da T-301: nevoa volumetrica do estudio; nao e da figura)
+Modelo: 10.408 triangulos, 66 ossos, 1 material; texturas ETC2 0,70 + 0,17 MB; cena importada 0,55 MB; retrato PNG 0,37 MB.
+Celular NAO medido (nenhum aparelho conectado). Qualidade Baixa: sem a figura 3D.
