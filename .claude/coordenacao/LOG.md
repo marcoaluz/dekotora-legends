@@ -1088,3 +1088,8 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: game/scripts/people/{lit_cigarette.gd (novo), rival_figure.gd}; game/tests/test_cigarette_t316.gd (novo); blender/scripts/lib/t316_cigarette.py (novo), build_t313_boss_portraits.py, build_t301_rival1.py; game/assets/ui/portraits/rival1{,_taunt,_angry,_confident}.png; docs/capturas_t316/; docs/ROADMAP.md, docs/CONFERENCIA_MARCO.md.
 - Validação: cigarette_t316 4/4, rival_figure_t301 6/6, campaign_t313 9/9, duel_intro 17/17. Suíte completa NÃO rodada.
 - Observação: botão PULAR cobre o texto "Capítulo ..." no diálogo da Campanha.
+
+## 2026-11-06 · T-320 · coordenador · CONCLUÍDA
+- Feito: botão PULAR do diálogo da Campanha foi do canto da tela para dentro do quadro de diálogo (canto superior direito) e o texto ganhou margem à direita; não cobre mais o cabeçalho "Capítulo 1 · Kantō".
+- Arquivo: game/scripts/ui/components/dialogue_box.gd; prints docs/capturas_t313/*dialogo* refeitos (PC e celular).
+- Validação: --only=campaign 15/15; prints rival e jogador conferidos.

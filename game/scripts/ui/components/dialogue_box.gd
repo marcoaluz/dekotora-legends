@@ -121,7 +121,9 @@ func _layout() -> void:
 	var m: float = 22.0
 	_box.position = Vector2(m, h - BOX_H - m)
 	_box.size = Vector2(w - m * 2.0, BOX_H)
-	_skip.position = Vector2(w - 110.0 - m, m)            # top right corner (never over a portrait)
+	# T-320: inside the dialogue box, top right (empty strip above the text); the screen corner covered the
+	# "Chapter ..." header of the briefing behind it
+	_skip.position = Vector2(_box.position.x + _box.size.x - 110.0 - 14.0, _box.position.y + 12.0)
 	_place_portrait()
 
 
@@ -131,7 +133,7 @@ func _place_portrait() -> void:
 	_portrait.position = Vector2(x, size.y - BOX_H - 22.0 - PORTRAIT.y + 26.0)
 	var sb: StyleBoxFlat = _box.get_theme_stylebox("panel") as StyleBoxFlat
 	sb.content_margin_left = 14.0 if right else PORTRAIT.x + 36.0
-	sb.content_margin_right = PORTRAIT.x + 36.0 if right else 14.0
+	sb.content_margin_right = PORTRAIT.x + 36.0 if right else 134.0       # T-320: room for SKIP (top right of the box)
 
 
 func _line() -> Dictionary:
