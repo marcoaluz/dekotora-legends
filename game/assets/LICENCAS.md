@@ -3,6 +3,10 @@
 | Asset | Pasta | Origem | Licença |
 | --- | --- | --- | --- |
 | Fonte Rajdhani (Bold, SemiBold) | `assets/fonts/Rajdhani-*.ttf` | Google Fonts (Indian Type Foundry) | SIL Open Font License 1.1 |
+| Fonte Saira ExtraCondensed (ExtraBold, Black), display do kit de UI (T-328; texto da licença em `assets/fonts/SairaExtraCondensed-OFL.txt`) | `assets/fonts/SairaExtraCondensed-*.ttf` | Google Fonts (github.com/google/fonts, `ofl/sairaextracondensed`), Omnibus-Type | SIL Open Font License 1.1 |
+| Fonte Barlow Semi Condensed (Medium, Bold), texto do kit de UI (T-328; licença em `assets/fonts/BarlowSemiCondensed-OFL.txt`) | `assets/fonts/BarlowSemiCondensed-*.ttf` | Google Fonts (`ofl/barlowsemicondensed`), Jeremy Tribby | SIL Open Font License 1.1 |
+| Fonte Share Tech Mono (Regular), números de painel do kit de UI (T-328; licença em `assets/fonts/ShareTechMono-OFL.txt`) | `assets/fonts/ShareTechMono-Regular.ttf` | Google Fonts (`ofl/sharetechmono`), Carrois Apostrophe | SIL Open Font License 1.1 |
+| Brasões (kamon) da interface, sem letras (T-328) | `assets/ui/kamon/*.svg` | desenho nosso, gerado por `tools/gen_kamon_t328.py` | do projeto |
 | Fonte Noto Sans JP | `assets/fonts/NotoSansJP.ttf` | Google Fonts | SIL Open Font License 1.1 |
 | Fonte Yuji Syuku, recorte só com os kanji do menu (T-300, `python -m fontTools.subset`; texto da licença em `assets/fonts/YujiSyuku-OFL.txt`) | `assets/fonts/YujiSyuku-Menu.ttf` | Google Fonts / Kinuta Font Factory | SIL Open Font License 1.1 |
 | Fonte Yuji Syuku (pincel; só no Blender, gravada no atlas `assets/vehicles/dekotora/textures/deck_signs.png` e, na T-232, nas pinturas `assets/vehicles/dekotora/paint_t232/`; texto da licença em `blender/fonts/YujiSyuku-OFL.txt`) | `blender/fonts/YujiSyuku-Regular.ttf` | Google Fonts / Kinuta Font Factory (github.com/Kinutafontfactory/Yuji) | SIL Open Font License 1.1 (T-211) |
