@@ -15,6 +15,9 @@ func _snapshot(sim: RaceSim) -> Array:
 
 
 func test_camera_cycle_and_mirror_do_not_touch_the_sim() -> void:
+	# T-327: o teste monta a corrida com a camera de tras (nao a de cabine); devolve a escolha do jogador no fim.
+	var saved_cockpit: bool = Settings.cockpit_view
+	Settings.cockpit_view = false
 	var gs: Node = Engine.get_main_loop().root.get_node("GameState")
 	gs.new_profile()
 	gs.last_duel_key = ""
@@ -26,6 +29,7 @@ func test_camera_cycle_and_mirror_do_not_touch_the_sim() -> void:
 	check(camv != null and camv.mirror != null and camv.button != null, "cameras e retrovisor montados")
 	if camv == null or race.sim == null:
 		race.free()
+		Settings.cockpit_view = saved_cockpit
 		return
 	camv._save = false                                # o teste nao grava nas opcoes do jogador
 	var saved_cam: String = Settings.race_cam
@@ -61,6 +65,7 @@ func test_camera_cycle_and_mirror_do_not_touch_the_sim() -> void:
 	check(not camv.mirror.active(), "no cinema o retrovisor some")
 	check_eq(Settings.race_cam, saved_cam, "opcoes do jogador intactas")
 	race.free()
+	Settings.cockpit_view = saved_cockpit
 	gs.last_duel_key = ""
 	gs.pending_route = null
 	gs.new_profile()

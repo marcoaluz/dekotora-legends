@@ -87,6 +87,11 @@ game/
       sfx_player.gd         efeitos pontuais
     ui/                     HUD, menus, garagem
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)
+      menu_bg/menu_stop_t323.gd    MenuStopT323: casinha de Fretes e loja do menu a partir dos .glb da T-323, materiais trocados pelo nome
+      menu_bg/menu_stop_terrace.gd MenuStopTerrace: mapa de papel de Kantō, piso, luminária e fumaça do terraço da loja (T-323)
+    people/
+      freight_clerk.gd      FreightClerk: atendente da casinha de Fretes com idle, aceno e reverência (T-323)
+      clerk_look.gd         ClerkLook: pescoço e cabeça que seguem a câmera do menu (T-323)
     net/
       server_main.gd        entrada do servidor headless
       room.gd               uma sala: jogadores, regras, corrida, conta o combo de estilo (StyleCombo) e aplica o bônus no resultado
