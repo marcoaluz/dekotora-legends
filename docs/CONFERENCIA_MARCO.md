@@ -418,3 +418,27 @@ Conferir os objetos do menu (4 pacotes de terceiros, com licença a confirmar). 
 2. **Tamanho:** opção A (leve, ~1 MB), B (média, ~3–4 MB, **recomendada**) ou C (ousada, ~7–9 MB).
 3. **.gitignore:** autoriza a linha nova `docs/Referencias/Menu - Objetos/`?
 4. **Aspecto:** manter sujo/enferrujado ou repintar nas cores da paleta?
+
+---
+
+## T-321 combo na corrida (2026-11-06) — A CONFERIR
+
+**Como ver**: o COMBO fica no canto direito, logo abaixo dos relógios. Cada ultrapassagem rente (e passar outro caminhão)
+soma pontos; o número dourado sobe com um estalo de madeira a cada ponto (o tom sobe com a sequência). Em x5, x10,
+x15... aparecem brilho, gongo e vibração. Batida zera o combo; de x3 para cima aparece COMBO PERDIDO. Passar o rival da
+rota ou passar muito rente dá a pausa dramática (a tela congela um instante e a câmera fica lenta).
+
+Passos de teste:
+1. **PC** (Corrida rápida ou Campanha, 1920x1080): ultrapasse carros rente e veja o COMBO subir à direita. Chegue a x5
+   (brilho e gongo). Bata de propósito: o combo zera. Passe o rival da rota: tem que aparecer a pausa dramática.
+2. **Celular** (mesmo roteiro): o mesmo do PC, e mais a vibração a cada ultrapassagem rente e em x5. No PC não vibra.
+3. **Opções**: em Configurações > Gráficos, veja "Combo de estilo na tela da corrida" e "Pausa dramática" (ligue e
+   desligue cada um e corra um trecho). Em Configurações > Controles, veja "Vibração" (celular).
+
+Prints em `docs/capturas_t321/`: `pc_x5.png`, `pc_x10.png`, `pc_x10_en.png` (inglês), `cel_x5.png`, `cel_x10.png`,
+`cel_x5_noite.png`; e `raw/` (capturas brutas).
+
+**Decisões para o Marco**:
+1. Aprovar os números da seção "Combo de estilo, pausa dramática e vibração" de `docs/BALANCEAMENTO.md` (pontos por ação,
+   120 ¥ por ponto com teto de 6.000 ¥ só na vitória, duração da pausa e da vibração). Hoje são PROPOSTA.
+2. O estalo de madeira a cada ponto do combo cansa? (sim / não / diminuir / trocar o som).

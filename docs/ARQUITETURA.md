@@ -69,6 +69,8 @@ game/
       road_renderer.gd      desenha a pista pseudo-3D e posiciona sprites por profundidade
       parallax_bg.gd        céu, montanhas, cidade
       sprite_projector.gd   converte (x, z) em posição/escala na tela
+    road3d/
+      race_dopamine.gd      cola da T-308 etapa 2 / T-321: combo de estilo no HUD, pausa dramática e vibração; criada por race_scene_3d._setup_dopamine
     truck/
       truck_view.gd         monta o caminhão em camadas (base + peças + estado de dano)
       fx_view.gd            fumaça, faíscas, peças voando
@@ -82,7 +84,7 @@ game/
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)
     net/
       server_main.gd        entrada do servidor headless
-      room.gd               uma sala: jogadores, regras, corrida
+      room.gd               uma sala: jogadores, regras, corrida, conta o combo de estilo (StyleCombo) e aplica o bônus no resultado
       snapshot.gd           empacota/desempacota RaceState
       client_sync.gd        predição e interpolação no cliente
       profile_store.gd      perfis no servidor (um JSON por jogador)

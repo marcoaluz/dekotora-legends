@@ -52,6 +52,7 @@ var _last_race_sig: String = ""                 # mesma rota e mesmas pessoas da
 var _acc: float = 0.0
 var _prev_damage: Dictionary = {}               # truck_idx -> assinatura do dano
 var voice: VoiceDirector                        # T-276: quem fala (o servidor decide; os clientes so tocam)
+var combo: StyleCombo                           # T-321: combo de estilo (o servidor conta; vai nos s_events, campo novo)
 
 
 func _init(code_: String = "") -> void:
@@ -183,6 +184,11 @@ func _build_race(seed_: int) -> void:
 	sim = RaceSim.new(track, int(race_rules["traffic"]), seed_)
 	sim.freight = route.freight if route != null else 25000
 	sim.deadline = (route.deadline() + track.events.time_allowance()) if route != null else 0.0   # T-139: folga dos eventos
+	combo = StyleCombo.new()                    # T-321: online nao ha chefe da Campanha (boss -1); tunel x2 da rota
+	var tunnels: Array[Vector2] = []
+	if route != null:
+		tunnels = route.tunnels
+	combo.setup(0, tunnels, -1)
 	drivers.clear()
 	bot_loadouts.clear()
 	var bots: int = mini(int(rules["bots"]), Protocol.MAX_PLAYERS - order.size())
@@ -303,6 +309,8 @@ func step_tick() -> void:
 		sim.set_command(int(idx), (drivers[idx] as BotDriver).command_for(sim, int(idx), RaceSim.FIXED_DT))
 	sim.step()
 	var evs: Array[Dictionary] = sim.drain_events()
+	if combo != null:                           # T-321: observador puro (nao muda a fisica); o rival reage ao combo
+		evs.append_array(combo.step(sim, evs, RaceSim.FIXED_DT))
 	events.append_array(evs)
 	if voice != null:
 		events.append_array(voice.step(sim, evs, RaceSim.FIXED_DT))   # T-276: (evento, fala, voz); nunca audio
@@ -355,6 +363,8 @@ func _finish() -> void:
 		res["persist_damage"] = int(rules["damage"]) == Protocol.DamageMode.REAL
 		res["truck_idx"] = m.truck_idx
 		res["parts_final"] = damage_of(m.truck_idx)
+		if combo != null:                       # T-321: bonus de estilo (so na vitoria, com teto); cliente antigo ignora
+			StyleCombo.apply_to_result(res, combo.best_of(m.truck_idx))
 		results[p] = res
 
 

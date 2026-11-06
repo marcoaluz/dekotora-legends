@@ -148,3 +148,11 @@ arquivo local `assets/audio/voices/<voz>/<voz>_<fala>.ogg` (sem arquivo = só a 
 `insult`, reliable); a recarga de 4 s, a prioridade e o revide do rival são decididos no servidor. O descritor leva `voice`
 (o servidor aceita a do cliente, como a buzina: é só som). Bots: `VoiceBank.bot_voice(semente, índice)` nos dois lados.
 `tools/net_test.sh` confere (linha `T276_REDE`; o Beto usa `anego_f30`).
+
+**Combo de estilo (T-321, protocolo continua 30)**: o servidor roda o `StyleCombo` (observador puro, mesma regra do
+offline, determinístico pela simulação) depois de cada tick e põe no `s_events` (reliable) `{"type": "combo", "truck",
+"value", "gain", "why", "very", "tunnel"}` e `{"type": "combo_break", "truck", "value"}`. Os eventos de combo entram no
+`VoiceDirector` junto com os da corrida (o rival comenta x5/x10/x20 e a ultrapassagem rente). O resultado (`s_race_end`)
+leva `style_best` e `style_bonus` (bônus só na vitória, já somado em `pay`). Cada cliente mostra só o combo do próprio
+caminhão; a pausa dramática online não muda o tempo (só câmera e borda). Cliente antigo ignora os eventos novos; servidor
+antigo não manda (corrida sem combo). Teste: linha `T321_REDE` do `tools/net_test.sh`.

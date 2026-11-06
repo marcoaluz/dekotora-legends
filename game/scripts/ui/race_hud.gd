@@ -30,6 +30,7 @@ var strip: IndicatorStrip
 var segments: DamageSegments
 var clocks: RouteClocks
 var radar: RadarStrip
+var combo: ComboMeter                    # T-321: style combo (fed by RaceDopamine; hidden by Opções > "Combo na tela")
 var _scale_override: float = -1.0
 var _safe_override: Rect2 = Rect2(-1, -1, -1, -1)
 var _layout_key: String = ""
@@ -53,7 +54,9 @@ func bind(sim_: RaceSim, player_: int) -> void:
 	gauge = SpeedGauge.new()
 	strip = IndicatorStrip.new()
 	segments = DamageSegments.new()
-	for c in [radar, clocks, strip, gauge, segments]:
+	combo = ComboMeter.new()
+	combo.visible = Settings.combo_hud
+	for c in [radar, clocks, strip, gauge, segments, combo]:
 		add_child(c)
 	for c in [radar, clocks]:
 		c.sim = sim
@@ -98,6 +101,7 @@ func _apply_layout() -> void:
 	_place(gauge, layout.gauge_at, layout.cluster_s)
 	_place(strip, layout.strip_at, layout.cluster_s)
 	_place(segments, layout.seg_at, layout.cluster_s)
+	_place(combo, layout.combo_at, layout.combo_s)
 	radar.position = layout.radar.position
 	radar.size = layout.radar.size
 	gauge.fancy = not touch_layout or Settings.quality >= 2

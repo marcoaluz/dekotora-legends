@@ -7,6 +7,8 @@ extends RefCounted
 ##         (arrows + lamps above the gauge, the 5 status segments below), like the original.
 ##  Phone: same pieces, bigger (DPI), inside the safe area; the cluster sits between the thumbs: gauge just left of
 ##         the brake button, arrows/lamps + segments beside it under the truck; nothing under a button.
+##  T-321: the style combo (ComboMeter) right under the clocks, right-aligned with them; on the phone it slides left
+##         past the PASSING button and never covers the truck, the cluster or the warnings.
 
 const GAUGE: float = 84.0                  # gauge diameter with the bezel (local units)
 const STRIP := Vector2(100, 24)            # arrows + lamps + lane dots
@@ -18,6 +20,7 @@ const RADAR_W: float = 16.0
 const MIRROR := Vector2(144, 42)           # RearMirror.RECT_SIZE
 const EVENT_W: float = 224.0               # EventHud.PANEL_W
 const NOTICE_W: float = 260.0
+const COMBO := Vector2(104, 44)            # ComboMeter.SIZE (T-321)
 const M: float = 6.0                       # margin from the screen / safe-area edge
 const GAP: float = 3.0
 const TRUCK_HALF_W: float = 32.0           # the player's truck on screen (standard camera): centre column ...
@@ -50,6 +53,8 @@ var event_top: float = 54.0
 var notice_y: float = 78.0
 var refused_at := Vector2.ZERO
 var curve_y: float = 122.0
+var combo_at := Vector2.ZERO
+var combo_s: float = 1.0
 
 
 ## Wanted HUD scale from the screen: 1 on a PC; on a touch screen it grows when the screen is physically small
@@ -91,6 +96,7 @@ func compute() -> HudLayout:
 		notice_y = maxf(notice_y, clocks_at.y + CLOCKS.y * clocks_s + 6.0)
 	refused_at = strip_at + Vector2(STRIP.x * 0.5, -2.0) * cluster_s
 	curve_y = h * 0.45
+	_place_combo(w, h)
 	return self
 
 
@@ -114,6 +120,10 @@ func mirror_rect() -> Rect2:
 	return Rect2(size.x * 0.5 - MIRROR.x * 0.5, mirror_top, MIRROR.x, MIRROR.y)
 
 
+func combo_rect() -> Rect2:
+	return Rect2(combo_at, COMBO * combo_s)
+
+
 ## Rects that must stay clear of the touch buttons (tests).
 func cluster_rects() -> Array[Rect2]:
 	return [gauge_rect(), strip_rect(), seg_rect()]
@@ -128,6 +138,48 @@ func _place_clocks(w: float) -> void:
 		if (not r.grow(2.0).intersects(mr) and _clear(r)) or clocks_s <= MIN_SCALE:
 			break
 		clocks_s -= 0.05
+
+
+## T-321: under the clocks, right edge with theirs; slides left (then shrinks) until it is clear of the buttons and
+## the cluster, and stays right of the truck column and of the event warning panel.
+func _place_combo(w: float, h: float) -> void:
+	var cr: Rect2 = clocks_rect()
+	var top: float = cr.end.y + 4.0
+	var min_x: float = w * 0.5 + TRUCK_HALF_W + 4.0
+	combo_s = s
+	while true:
+		var sz: Vector2 = COMBO * combo_s
+		var x: float = cr.end.x - sz.x
+		while x >= min_x:
+			var r := Rect2(Vector2(x, top), sz)
+			if _clear(r) and not _hits_cluster(r) and r.end.y <= h - inset_b - M and not _hits_warnings(r):
+				combo_at = r.position
+				return
+			x -= 4.0
+		if combo_s <= MIN_SCALE:
+			combo_at = Vector2(maxf(min_x, cr.end.x - sz.x), top)       # last resort (never seen on 16:9 / 20:9)
+			return
+		combo_s = maxf(combo_s - 0.05, MIN_SCALE)
+
+
+## EventHud boxes: the alert (up to 36 tall) and the "plates" line under it (EventHud._draw_plates).
+func warning_rects() -> Array[Rect2]:
+	return [Rect2(event_cx - EVENT_W * 0.5, event_top, EVENT_W, 36.0), Rect2(event_cx - 90.0, event_top + 42.0, 180.0, 15.0),
+			Rect2(event_cx + EVENT_W * 0.5 - 62.0, event_top + 38.0, 62.0, 11.0)]
+
+
+func _hits_warnings(r: Rect2) -> bool:
+	for c in warning_rects():
+		if r.grow(2.0).intersects(c):
+			return true
+	return false
+
+
+func _hits_cluster(r: Rect2) -> bool:
+	for c in cluster_rects():
+		if r.grow(2.0).intersects(c):
+			return true
+	return false
 
 
 func _place_cluster_pc(w: float, h: float) -> void:

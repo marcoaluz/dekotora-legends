@@ -10,7 +10,8 @@ extends RefCounted
 ## Any contact (truck, traffic, cone, scrape, obstacle) breaks the chain. The best chain of the race pays a small
 ## style bonus in the result (only on a win; numbers in docs/BALANCEAMENTO.md, "Combo de estilo").
 ## Output events: {"type": "combo", "truck", "value", "gain", "why", "very", "tunnel"} and
-## {"type": "combo_break", "truck", "value"}; online the server sends them like the other events (protocol 31).
+## {"type": "combo_break", "truck", "value"}; online the server (Room) sends them in s_events like the other events
+## (T-321: new event types only, the protocol stays 30; an old client ignores them).
 
 const X_TO_M: float = 7.2                 # x units -> metres (Lanes: 0,5 = 3,6 m)
 const PASS_GAP_M: float = 3.0             # passes farther than this (2 lanes away) do not count
@@ -27,7 +28,7 @@ const DRIFT_EVERY: float = 1.0
 const CLEAN_EVERY: float = 15.0
 const MIN_SPEED: float = 15.0             # m/s: drift/clean only count at speed
 const MILESTONE: int = 5                  # the HUD flares at x5, x10, x15...
-const BREAK_MIN: int = 3                  # a break is only announced if the chain had this much
+const BREAK_MIN: int = 3                  # the HUD only says "COMBO PERDIDO" if the chain had this much (else it hides)
 const BONUS_PER_POINT: int = 120          # ¥ per point of the best chain (proposal)
 const BONUS_MAX: int = 6000
 const ALONG_PAD: float = 1.0              # m: "alongside" window around the truck body
@@ -175,8 +176,7 @@ func _break(i: int, out: Array[Dictionary]) -> void:
 	ch.drift_t = 0.0
 	if ch.value <= 0:
 		return
-	if ch.value >= BREAK_MIN:
-		out.append({"type": "combo_break", "truck": i, "value": ch.value})
+	out.append({"type": "combo_break", "truck": i, "value": ch.value})   # T-321: always (the HUD must zero)
 	ch.value = 0
 
 

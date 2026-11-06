@@ -1093,3 +1093,14 @@ Formato em `docs/AGENTES.md`.
 - Feito: botão PULAR do diálogo da Campanha foi do canto da tela para dentro do quadro de diálogo (canto superior direito) e o texto ganhou margem à direita; não cobre mais o cabeçalho "Capítulo 1 · Kantō".
 - Arquivo: game/scripts/ui/components/dialogue_box.gd; prints docs/capturas_t313/*dialogo* refeitos (PC e celular).
 - Validação: --only=campaign 15/15; prints rival e jogador conferidos.
+
+## 2026-11-06 08:40 · T-321 · especialista · CONCLUÍDA
+- Feito: T-308 etapa 2 ligada na corrida offline e online. Combo de estilo no HUD (ComboMeter abaixo dos relógios, PC e celular, desvia do botão P e dos avisos de evento, textos guardados sem alocar por quadro), pausa dramática (só atrasa os ticks offline; online só câmera/borda), vibração pela opção, rival reage (retake/close_pass/scrape/combo; rival_combo agora em x5, x10, x20...), bônus de estilo só na vitória com teto (offline na cena, online no Room._finish), servidor conta o combo e manda eventos `combo`/`combo_break` no s_events (protocolo 30 igual). Opções novas "Combo de estilo na tela" e "Pausa dramática". Correção: `combo_break` sai sempre (antes só de x3, o HUD ficava preso em x1/x2). Sons combo_tick/combo_milestone já existiam (synth_t308_audio.py, regerados iguais, 0 créditos).
+- Arquivos: game/scripts/{road3d/race_scene_3d, road3d/race_dopamine, sim/style_combo, sim/voice_triggers, ui/hud/combo_meter, ui/hud/hud_layout, ui/race_hud, ui/options_panel, autoload/settings, net/room, net/bot_client}.gd; game/tests/test_combo_scene_t321.gd (novo); i18n pt/en; tools/{capture_t321.sh (novo), net_test.sh}; docs/capturas_t321/ (6 prints; raw/ no .gitignore); docs STATUS, ROADMAP, DECISOES, BALANCEAMENTO, MULTIPLAYER; skill godot-dekotora.
+- Validação: --only=combo_ 16/16 (combo_t308 9/9 + combo_scene_t321 7/7); voices 23/23; result_t310 8/8; hud_ 14/14; i18n 11/11; net_room 10/10; net_test.sh PASSOU 2 vezes (T321_REDE OK; PRED médio 0,58 e 0,42 m, varia por ser tempo real; o combo não toca na predição); corrida headless --fixed-fps 30 com eventos combo até x5 e quebra na batida; --quit-after 30 só com o vazamento antigo da música do menu; suíte completa 837/837 (saída 0). Prints PC 1920x1080 e celular 2400x1080 conferidos.
+- Decisão pendente: nenhuma obrigatória. Números do combo/bônus = PROPOSTA (BALANCEAMENTO) para o Marco aprovar; servidor online precisa ser atualizado para o combo aparecer online.
+
+## 2026-11-06 08:26 · T-322 · ajudante-rapido · CONCLUÍDA
+- Feito: linha de race_dopamine.gd e texto de room.gd em ARQUITETURA.md; bloco T-321 combo na corrida em CONFERENCIA_MARCO.md (PC, celular, opções, decisões).
+- Arquivos: docs/ARQUITETURA.md, docs/CONFERENCIA_MARCO.md, .claude/coordenacao/LOG.md
+- Observação: sem commit. ARQUITETURA não tinha a pasta road3d/; a linha ficou como bloco novo "road3d/". Ao testar, confirmar se o menu se chama "Configurações" ou "Opções" (STATUS usa "Opções", o pedido usou "Configurações").

@@ -23,6 +23,10 @@ var _thrown_events: int = 0               # T-183: batidas que arremessaram carr
 var _voice_events: int = 0                # T-276: falas recebidas (evento "voice")
 var _voice_mine: int = 0                  # T-276: falas do proprio botao de voz que voltaram do servidor
 var _voice_acc: float = 0.0
+var _combo_events: int = 0                # T-321: eventos "combo" do meu caminhao (o servidor conta)
+var _combo_best: int = 0
+var _combo_breaks: int = 0
+var _combo_other: int = 0                 # combo de outro caminhao (o cliente so mostra o proprio)
 var _body: String = ""
 var _max_runtime: float = 300.0
 var _log_acc: float = 0.0
@@ -260,6 +264,15 @@ func _on_events(events: Array) -> void:
 			print("[botclient %s] evento: %s" % [_name, JSON.stringify(e)])
 		if String(e["type"]) == "traffic" and bool(e.get("thrown", false)):
 			_thrown_events += 1
+		if String(e["type"]) == "combo" or String(e["type"]) == "combo_break":   # T-321
+			if sync != null and int(e["truck"]) == sync.me:
+				if String(e["type"]) == "combo":
+					_combo_events += 1
+					_combo_best = maxi(_combo_best, int(e["value"]))
+				else:
+					_combo_breaks += 1
+			else:
+				_combo_other += 1
 		if String(e["type"]) == "voice":                # T-276
 			_voice_events += 1
 			if sync != null and int(e["truck"]) == sync.me:
@@ -293,6 +306,8 @@ func _on_end(result: Dictionary) -> void:
 	print("[botclient %s] T272E6_PERFIL: placa_frente=%s placa_tras=%s contorno_porta_comprado=%s" % [_name,
 		gs.installed_id("plate_front"), gs.installed_id("plate"), str(gs.owns("boxlight_neon_rear"))])
 	print("[botclient %s] VOZES_REDE: falas recebidas %d, do meu botao %d" % [_name, _voice_events, _voice_mine])
+	print("[botclient %s] COMBO_REDE: eventos %d, melhor x%d, quebras %d, de outros %d, resultado style_best=%d style_bonus=%d" % [
+		_name, _combo_events, _combo_best, _combo_breaks, _combo_other, int(result.get("style_best", -1)), int(result.get("style_bonus", -1))])
 	print("[botclient %s] BOTCLIENT_DONE" % _name)
 	get_tree().create_timer(0.5).timeout.connect(func() -> void: get_tree().quit(0))
 

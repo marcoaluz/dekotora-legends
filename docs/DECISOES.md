@@ -2738,3 +2738,33 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   de fumaça (a cena mais perto dele é dos prints `perto_*`, que o jogo não mostra). Se o Marco quiser ver de perto no jogo,
   precisaria de um plano novo de câmera no rosto dele na abertura (mudança de roteiro da abertura: perguntar).
 - Rede/protocolo: não mudam (só visual).
+
+## 2026-11-06 · T-321 · T-308 etapa 2 ligada na corrida (combo, rival reage, pausa dramática, vibração)
+
+- **Feito**: o combo de estilo, a pausa dramática e a vibração (peças da T-308 etapa 2/T-312) agora rodam na corrida
+  de verdade, offline (`race_scene_3d.gd` → `RaceDopamine`) e online (o servidor `Room` conta). Números em
+  `docs/BALANCEAMENTO.md` ("Combo de estilo..."), todos PROPOSTA do Claude, como já estavam no código.
+- **HUD**: medidor COMBO do lado direito, logo abaixo dos relógios (`HudLayout.combo_at`): número dourado que pula a cada
+  ponto, o motivo embaixo ("+3 RENTE!", "· TÚNEL x2"), brilho + "x10!" piscando nos marcos x5, x10, x15...; some quando
+  não há corrente. No celular desvia do botão P (Passing) e fica 8% menor (escala 1,15 em vez de 1,25) para não encostar
+  no aviso de evento. **Escolha do Claude**: corrente de x1/x2 perdida só some (sem "COMBO PERDIDO"); de x3 para cima
+  aparece o aviso vermelho. O `StyleCombo` passa a mandar `combo_break` sempre (antes só de x3), senão o HUD ficava em x1.
+- **Rival reage**: os gatilhos da T-312 (`retake`, `rival_close_pass`, `rival_scrape`, `rival_combo`) recebem os eventos
+  de combo junto com os da corrida (offline e no servidor). **Mudança**: `rival_combo` agora em **x5, x10, x20, x30...**
+  (antes x10, x20...), como pedido na T-321. "Falas fortes" desligado continua trocando as falas fortes
+  (`VoiceBank.substitute`) e a raspada continua só com falas fortes.
+- **Pausa dramática**: ao passar o rival da rota/chefe ou numa ultrapassagem "rentíssima" (< 0,45 m). Só apresentação:
+  offline a cena só atrasa os ticks (cada tick continua igual, teste `test_combo_scene_t321`); online o tempo nunca muda
+  (só o soco de câmera e a borda branca). Recarga 6 s.
+- **Opções novas** (Configurações > Gráficos): "Combo de estilo na tela da corrida" (desligado: o medidor e os sons do
+  combo somem, mas a corrente e o bônus continuam contando) e "Pausa dramática". Vibração = a opção que já existia
+  (texto agora cita ultrapassagens e combo). Depuração: `--no-drama`, `--no-combo-hud`, `--combo-demo=N` (prints).
+- **Bônus de estilo**: só na vitória e com teto (120 ¥/ponto do melhor combo, máx. 6.000 ¥), no pagamento. Offline a cena
+  aplica no resultado antes do `apply_race_result`; online o servidor aplica no `Room._finish` (o perfil do servidor recebe).
+- **Rede**: o servidor manda os eventos `combo` {truck, value, gain, why, very, tunnel} e `combo_break` {truck, value} no
+  `s_events` (reliable, como os outros) e `style_best`/`style_bonus` no resultado. **Protocolo continua 30** (só tipos de
+  evento e campos novos; cliente antigo ignora). Mas o combo online só aparece com o **servidor atualizado**; servidor
+  antigo = corrida sem combo (sem erro).
+- **Sons**: `combo_tick` (estalo de madeira, 0,12 s, 10 KB) e `combo_milestone` (sino + estalo, 1,0 s, 86 KB),
+  sintetizados por `python -P tools/synth_t308_audio.py --only combo_tick,combo_milestone` (0 créditos ElevenLabs), em
+  `game/assets/audio/sfx/ui/`. O tom do estalo sobe com a corrente.

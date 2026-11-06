@@ -95,6 +95,8 @@ var _vis_t: float = 0.0                 # T-217: relogio do cenario vivo (para n
 var _exposure: ExposureAdapt            # T-217: adaptacao do olho na boca dos tuneis (PC Forward+; null = celular)
 var _world_env: Environment
 var _voice: VoiceRace                   # T-276: vozes dos rivais e botao de voz (V / botao VOZ)
+var _dopamine: RaceDopamine             # T-321: combo de estilo, pausa dramatica e vibracao (so apresentacao)
+var _fov_punch: float = 0.0             # T-321: graus tirados do FOV neste quadro (soco da pausa dramatica)
 
 
 func _ready() -> void:
@@ -387,6 +389,7 @@ func _ready() -> void:
 	_snap_camera()
 	_setup_intro(args)
 	_setup_voices()
+	_setup_dopamine(tunnels)
 	LoadClock.mark("abertura_montada")
 	var hidden: Vector3 = path.world_point(_player_z() + 22.0, _player_x(), -1.2)   # embaixo do asfalto, na frente da camera
 	_impact.warmup(hidden)
@@ -477,6 +480,13 @@ func _setup_voices() -> void:
 		for b in _bots.size():
 			bots[b + 1] = _bots[b]
 		_voice.start_director(bots, full)
+
+
+## T-321 (T-308 etapa 2): combo de estilo no HUD, pausa dramatica e vibracao. Offline o StyleCombo roda aqui depois
+## de cada tick (o rival da rota = caminhao 1 vale +5 e pausa); online quem conta e o servidor (eventos "combo").
+func _setup_dopamine(tunnels: Array[Vector2]) -> void:
+	var boss: int = 1 if not online and _route_rival() != null and sim.trucks.size() > 1 else -1
+	_dopamine = RaceDopamine.attach(self, sim, player, online, _hud, _hud_layer, tunnels, boss)
 
 
 ## Corrida online: monta os caminhoes do grid recebido do servidor (pecas, tinta, bots).
@@ -758,6 +768,7 @@ func _process(delta: float) -> void:
 		if before > 0.0 and _countdown <= 0.0:
 			_hud.show_banner(Tr.t("hud.go"), 1.3)
 	_cinema.update_flash(dt)
+	var time_k: float = _dopamine.time_scale(dt) if _dopamine != null else 1.0   # T-321: pausa dramatica (online = 1)
 	if online:
 		_process_online(dt)
 		return
@@ -774,7 +785,7 @@ func _process(delta: float) -> void:
 			cmd = Commands.make(0.0, 0.0, 0.35)          # passou da linha: deixa o caminhao frear sozinho
 		sim.set_command(player, cmd)
 		_steer_smooth = lerpf(_steer_smooth, cmd.steer, minf(8.0 * dt, 1.0))
-		_acc += dt
+		_acc += dt * time_k                          # T-321: a pausa so atrasa os ticks (cada tick e o mesmo)
 		while _acc >= RaceSim.FIXED_DT:
 			for k in _prev.size():
 				_prev[k] = Vector2(sim.trucks[k].z, sim.trucks[k].x)
@@ -782,6 +793,8 @@ func _process(delta: float) -> void:
 				sim.set_command(b + 1, _bots[b].command_for(sim, b + 1, RaceSim.FIXED_DT))
 			sim.step()
 			var evs: Array[Dictionary] = sim.drain_events()
+			if _dopamine != null:
+				evs.append_array(_dopamine.after_step(evs))   # T-321: combo (le a sim; o rival reage a ele na fala)
 			evs.append_array(_voice.after_step(evs))      # T-276: quem fala (offline; online e o servidor)
 			_handle_events(evs)
 			_acc -= RaceSim.FIXED_DT
@@ -803,6 +816,8 @@ func _process(delta: float) -> void:
 	if sim.is_over() and not _result_shown:
 		if _final_result.is_empty():
 			_final_result = sim.result_for(player)          # fixa o resultado: o que acontece depois da linha nao conta
+			if _dopamine != null:
+				_dopamine.apply_result(_final_result)       # T-321: bonus de estilo (so na vitoria, com teto)
 		_over_time += dt
 		if _over_time >= _end_delay():
 			_result_shown = true
@@ -853,6 +868,8 @@ func _update_audio(dt: float) -> void:
 	for k in _truck_sfx.size():
 		_truck_sfx[k].update(sim.trucks[k], dt)
 	_turn_audio.update(t)
+	if _dopamine != null:
+		_dopamine.horn(t.horn)                       # T-321: toque leve no celular ao buzinar
 	_feel.update_audio(dt, t)                         # T-219: vibracao da carroceria e rangido ao frear
 	for k in _rival_audio.size():
 		var rt: TruckSim = sim.trucks[_rival_idx[k]]
@@ -870,6 +887,8 @@ func _handle_events(events: Array[Dictionary]) -> void:
 		_feel.on_event(e)                            # T-219: congelamento, vibracao, pancada grave, fumaca de pneu
 		_demo.on_event(e, player, sim.time)
 		_voice.on_event(e)                           # T-276: fala (legenda + som)
+		if _dopamine != null:
+			_dopamine.on_event(e)                    # T-321: combo no HUD, sons, vibracao e pausa dramatica
 		if _debug_events:
 			print("EVENTO frame=%d %s" % [Engine.get_frames_drawn(), e])
 		match String(e["type"]):
@@ -960,6 +979,8 @@ func _snap_camera() -> void:
 
 ## T-241: the race camera, then "look back / left / right" over it while the button is held (local only).
 func _update_camera(dt: float) -> void:
+	_cam.fov += _fov_punch                           # T-321: tira o soco do quadro anterior (o lerp do FOV fica limpo)
+	_fov_punch = 0.0
 	_camv.restore_base(_cam)
 	_update_camera_base(dt)
 	var t: TruckSim = sim.trucks[player]
@@ -968,6 +989,9 @@ func _update_camera(dt: float) -> void:
 	_camv.apply_look(dt, _cam, input.look_dir() if input != null else RaceLook.Dir.NONE, allowed,
 			Vector3(me.x, me.y * Track.ROAD_HALF_WIDTH_M, t.length),
 			_shake * _feel.feel.impact_shake_m * _feel.shake_scale(), _feel.feel.cam_follow_rate)
+	if _dopamine != null and _countdown <= 0.0 and not _result_shown:
+		_fov_punch = _dopamine.fov_punch()               # T-321: soco da pausa dramatica (so a camera)
+		_cam.fov -= _fov_punch
 
 
 func _update_camera_base(dt: float) -> void:
@@ -1135,6 +1159,8 @@ func _end_delay() -> float:
 
 func _show_result() -> void:
 	var res: Dictionary = _final_result if not _final_result.is_empty() else sim.result_for(player)
+	if _dopamine != null:
+		_dopamine.apply_result(res)                  # T-321 (nao soma duas vezes)
 	print("RESULTADO: ", res)
 	_audio.finish_race(int(res["position"]) == 1)
 	gs.apply_race_result(res, String(route.id) if route != null else "", sim.trucks[player])

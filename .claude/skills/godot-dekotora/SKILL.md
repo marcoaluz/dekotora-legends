@@ -1269,11 +1269,22 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `notification(Container.NOTIFICATION_SORT_CHILDREN)` em todos os containers várias vezes (4–6 passadas).
 - Peça com durabilidade 0 (pinturas/murais) = sempre "ok" em `DamageModel.part_state` (igual ao `apply_impact`, que as pula).
 
-## Dopamina T-308 etapa 2 (combo, rival reage, pausa dramática) — peças prontas, AINDA NÃO ligadas na corrida
+## Dopamina T-308 etapa 2 (combo, rival reage, pausa dramática, vibração) — ligada na corrida pela T-321
 
 - `sim/style_combo.gd` (observador puro: lê RaceSim + eventos, nunca muda a física), `road3d/dramatic_pause.gd` (escala do tempo
-  só offline; online = 1), `road3d/race_dopamine.gd` (cola; `RaceDopamine.attach(...)` ainda não é chamado), `ui/hud/combo_meter.gd`
-  (o `RaceHud` ainda não tem `combo`). Testes `-- --only=combo_t308`.
+  só offline; online = 1), `road3d/race_dopamine.gd` (cola: `RaceScene3D._setup_dopamine`), `ui/hud/combo_meter.gd`
+  (`RaceHud.combo`, lugar `HudLayout.combo_at/combo_s`, abaixo dos relógios; `warning_rects()` = caixas do EventHud).
+- Ordem no tick offline: `sim.drain_events()` → `+= _dopamine.after_step(evs)` (combo) → `+= _voice.after_step(evs)` (o rival
+  reage ao combo) → `_handle_events` (→ `_dopamine.on_event`). Pausa: `_acc += dt * _dopamine.time_scale(dt)` (chamado 1 vez
+  por quadro, antes do hit-stop); soco de FOV tirado no fim de `_update_camera` e devolvido no começo (`_fov_punch`).
+- Online: `Room.step_tick` roda o `StyleCombo` (eventos no `s_events`, protocolo 30 igual) e `Room._finish` aplica o bônus.
+  `tools/net_test.sh` linha `T321_REDE` (o cliente automático imprime `COMBO_REDE`).
+- `combo_break` sai SEMPRE que a corrente zera (o HUD precisa zerar); o aviso "COMBO PERDIDO" só de x3 (`BREAK_MIN`).
+- Opções `Settings.combo_hud` / `Settings.fx_drama` (Gráficos); flags `--no-combo-hud`, `--no-drama`, `--combo-demo=N`
+  (medidor parado em xN com o brilho; prints `bash tools/capture_t321.sh [PASTA] [pc_x5 pc_x10 cel_x5 cel_x10 ...]`).
+- Testes `-- --only=combo_` (`test_combo_t308` peças + `test_combo_scene_t321` cena real, servidor, layout, vibração).
+- **Armadilha (teste na cena)**: chame `race._process(dt)` à mão (o executor não roda quadros); o `ComboMeter._process`
+  também não roda: avance com `meter._process(s)`. Tire os bots da frente (2 km) e limpe o trânsito antes.
 - Gatilhos do rival (T-312) em `sim/voice_triggers.gd`: `retake` (passou de volta quem o passou em até 30 s; substitui o
   `overtake`), `rival_close_pass` / `rival_combo` (eventos `combo` do StyleCombo no mesmo array de eventos; combo x10, x20...),
   `rival_scrape` (evento `event_scrape` do jogador; rivais a menos de 60 m). Falas = as que existem, tabela `TRIGGERS` de

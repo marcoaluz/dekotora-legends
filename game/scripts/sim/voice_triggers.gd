@@ -21,7 +21,8 @@ const START_GRACE_S: float = 4.0         # side by side at the start: no state l
 ## T-308 etapa 2 (A2): the rival reacts to the player.
 const RETAKE_S: float = 30.0             # passing back someone who passed me within this = "retake" (not "overtake")
 const REACT_M: float = 60.0              # a rival this close (z) comments the player's close pass / scrape / combo
-const COMBO_REACT_EVERY: int = 10        # the rival reacts when the player's combo reaches x10, x20...
+const COMBO_REACT_FIRST: int = 5         # T-321: the rival reacts when the player's combo reaches x5, then x10, x20...
+const COMBO_REACT_EVERY: int = 10
 
 var _prev_lane: Array[int] = []
 var _prev_passing: Array[bool] = []
@@ -48,8 +49,7 @@ func from_events(sim: RaceSim, evs: Array[Dictionary], out: Array[Dictionary]) -
 				if String(e.get("why", "")) == "close":
 					_near_rivals(sim, out, p, "rival_close_pass")
 				var v: int = int(e["value"])
-				var before: int = v - int(e.get("gain", 0))
-				if v > 0 and v / COMBO_REACT_EVERY > before / COMBO_REACT_EVERY:
+				if combo_level(v) > combo_level(v - int(e.get("gain", 0))):
 					_near_rivals(sim, out, p, "rival_combo")
 			"event_scrape":
 				_near_rivals(sim, out, int(e["truck"]), "rival_scrape")
@@ -186,6 +186,14 @@ func _leading(sim: RaceSim, out: Array[Dictionary], k: int) -> void:
 		_add(sim, out, k, "lead_pressured", who)
 	elif nearest > LEAD_FAR_M:
 		_add(sim, out, k, "lead_comfortable", who)
+
+
+## T-321: combo "reaction level": 0 below x5, 1 from x5, 2 from x10, 3 from x20, 4 from x30... The rival comments
+## (rival_combo) each time the player's chain climbs a level.
+static func combo_level(v: int) -> int:
+	if v < COMBO_REACT_FIRST:
+		return 0
+	return 1 + v / COMBO_REACT_EVERY
 
 
 ## Every bot within REACT_M of human truck `p` reacts to what `p` just did (A2).

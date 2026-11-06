@@ -730,6 +730,35 @@ Pontos (máximo 100), calculados do resultado da corrida:
 melhor do trecho, Destaque maior que o maior com que você já terminou uma corrida. Perfil antigo: a primeira corrida só
 guarda a nota e o Destaque (sem faixa falsa).
 
+## Combo de estilo, pausa dramática e vibração (T-308 etapa 2, ligado na T-321) — PROPOSTA
+
+O combo **não muda a física** (observador puro, `game/scripts/sim/style_combo.gd`, constantes no topo). Conta só para
+caminhões de jogadores (bots não fazem combo). Offline a cena da corrida conta; online quem conta é o servidor.
+
+| Ação | Pontos | Regra |
+| --- | --- | --- |
+| Ultrapassar carro do trânsito | +1 | carro na faixa ao lado (folga lateral até 3,0 m), você pelo menos 0,5 m/s mais rápido |
+| Ultrapassagem rente | +3 | folga lateral abaixo de 0,9 m (abaixo de 0,45 m = "rentíssimo", dispara a pausa dramática) |
+| Dentro do túnel | ×2 | vale para ultrapassagem e rente |
+| Passar outro caminhão | +3 | |
+| Passar o rival da rota / chefe | +5 | dispara a pausa dramática (só offline: online não há chefe da Campanha) |
+| Pneu cantando na curva | +1 por segundo | `skid` ≥ 0,55 a 15 m/s ou mais, sem perder a faixa |
+| Sem bater | +1 a cada 15 s | a 15 m/s ou mais |
+| Qualquer contato | zera | caminhão, trânsito, cone, raspada, obstáculo; "COMBO PERDIDO" na tela só de x3 para cima |
+
+- Marcos no HUD (brilho + gongo + vibração longa): x5, x10, x15, x20...
+- **Bônus de estilo**: 120 ¥ por ponto do MELHOR combo da corrida, teto 6.000 ¥, **só na vitória** (derrota/tempo
+  esgotado mostra o combo e não paga). Vai no pagamento (`res.pay`), linha própria na tela de resultado. Não dá Fama.
+  Referência: frete da Costa 25.000 ¥, então o teto é ~24% de um frete (um combo x20 = 2.400 ¥).
+- **Rival reage** (chance por gatilho em `game/data/voices/voice_rules.tres`): passa de volta quem o passou em até 30 s
+  (`retake`, 0,8), comenta a sua ultrapassagem rente até 60 m dele (0,45), ri da raspada (0,5, só com "Falas fortes"),
+  comenta o seu combo ao chegar em **x5, x10, x20, x30...** (0,7). Recargas de fala de sempre (`rival_cooldown`).
+- **Pausa dramática** (só apresentação): congela 0,2 s, câmera lenta 0,35 s a 30%, volta suave 0,2 s; recarga 6 s.
+  Mesma duração em PC e celular (relógio real). Soco de câmera 7° (2,8° com "Reduzir tremor"), borda branca 16% (nada com
+  "Reduzir clarões"; sem borda na qualidade Baixa).
+- **Vibração** (celular; PC ignora; Opções > Controles > Vibração): rente 22 ms, passar caminhão 28 ms, pausa 45 ms,
+  marco 70 ms, buzina 14 ms (× `TruckFeel.haptic_strength`).
+
 ## Campanha por capítulos (T-313) — PROPOSTA
 
 Prêmio pago só na **primeira** vitória de cada etapa, em cima do pagamento normal da corrida (frete). Revanche e

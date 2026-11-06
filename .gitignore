@@ -63,3 +63,4 @@ docs/Murais/*
 
 # Materia-prima de audio (gravacoes originais baixadas; tools/fetch_t260_sources.sh baixa de novo)
 audio_src/
+docs/capturas_t321/raw/
