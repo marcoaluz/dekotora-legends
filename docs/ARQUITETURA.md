@@ -49,6 +49,7 @@ game/
     lobby/                  salas multiplayer
     creator/                editor de rivais (T-314), fora dos presets de lançamento
     results/                tela de resultado
+    ui/kit/                 cenas de cada peça do kit de UI (T-328), uma por arquivo .tscn (ver scripts/ui/kit/)
   scripts/
     autoload/
       game_state.gd         perfil, dinheiro, Fama, garagem (singleton)
@@ -86,6 +87,12 @@ game/
       engine_audio.gd       mistura de loops por RPM + turbo + freio-motor
       sfx_player.gd         efeitos pontuais
     ui/                     HUD, menus, garagem
+      kit/                  peças do kit de UI (T-328, docs/DIRECAO_UI.md): KitPalette, KitStyle, KitTheme, MetalPlate,
+                            EngravedTag, StatusLed, LedBar, MetalSwitch, Keycap, PaperSlip, GoldFrame, TitleBand,
+                            RibbonBanner, Hanko, GoldText, CountUpLabel, KamonIcon, NeonButton, BrandMark, ResultSeal
+      result_header.gd      ResultHeader: topo do resultado no kit (faixa de título, selo e nota) (T-328)
+      result_demo.gd        ResultDemo: resultados de demonstração para print e depuração; não toca no perfil (T-328)
+      result_kit_cards.gd   ResultKitCards: grupos do resultado montados com o kit (T-328)
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)
       menu_bg/menu_stop_t323.gd    MenuStopT323: casinha de Fretes e loja do menu a partir dos .glb da T-323, materiais trocados pelo nome
       menu_bg/menu_stop_terrace.gd MenuStopTerrace: mapa de papel de Kantō, piso, luminária e fumaça do terraço da loja (T-323)
@@ -107,8 +114,10 @@ game/
     campaign/*.tres         CampaignDef → CampaignChapterDef → CampaignStageDef (etapas, rival, diálogos), BossTuning
                             (chefe); gerados por tools/gen_t313_campaign.py (T-313)
     i18n/                   textos de interface
+    ui/theme.tres           tema do kit de UI (T-328), gerado por tools_dev/gen_kit_theme_t328.gd
   assets/
     sprites/ backgrounds/ ui/ fonts/ audio/
+    ui/kamon/               brasões SVG do kit (T-328), gerados por tools/gen_kamon_t328.py
 ```
 
 ## Recursos de dados (Resources)

@@ -41,6 +41,7 @@ var voice_strong: bool = true           # T-276: "Falas fortes" (desligado = so 
 var boss_difficulty: int = 1           # T-313: Campanha, chefes 0 facil, 1 normal, 2 dificil (BossTuning)
 var combo_hud: bool = true              # T-321: combo de estilo na tela da corrida (o combo e o bonus contam mesmo escondido)
 var fx_drama: bool = true               # T-321: pausa dramatica (congela 0,2 s + camera lenta curta; so apresentacao)
+var fx_ui_reduce: bool = false          # T-328: reduzir efeitos da interface (sem tremor, piscar de neon, reflexo que passeia)
 var voice_subs: int = 1                 # T-309: legenda das falas 0 desligada, 1 portugues, 2 ingles (nunca japones na tela)
 ## T-309: idiomas da interface (game/data/i18n/<id>.json). pt-BR e o padrao.
 const LANGUAGES: Array[String] = ["pt-BR", "en"]
@@ -76,6 +77,8 @@ func _ready() -> void:
 			fx_reduce_flash = true
 		elif a == "--reduce-shake":                   # T-219 depuracao: tremor reduzido (nao grava)
 			fx_reduce_shake = true
+		elif a == "--reduce-ui-fx":                   # T-328 depuracao: efeitos da interface reduzidos (nao grava)
+			fx_ui_reduce = true
 		elif a.begins_with("--lang="):                # T-309 depuracao/capturas: --lang=pt-BR|en
 			set_language(a.substr(7))
 	quality = UltraLook.clamp_quality(quality)    # Ultra so com Forward+ (celular: Compatibility -> Alta no maximo)
@@ -138,6 +141,7 @@ func load_settings(path: String = PATH) -> void:
 	haptics = bool(cfg.get_value("controls", "haptics", haptics))
 	combo_hud = bool(cfg.get_value("graphics", "combo_hud", combo_hud))
 	fx_drama = bool(cfg.get_value("graphics", "fx_drama", fx_drama))
+	fx_ui_reduce = bool(cfg.get_value("graphics", "fx_ui_reduce", fx_ui_reduce))
 	race_cam = String(cfg.get_value("camera", "race_cam", race_cam))
 	var per_route: Variant = cfg.get_value("camera", "race_cam_routes", {})
 	race_cam_routes = per_route if per_route is Dictionary else {}
@@ -182,6 +186,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("controls", "haptics", haptics)
 	cfg.set_value("graphics", "combo_hud", combo_hud)
 	cfg.set_value("graphics", "fx_drama", fx_drama)
+	cfg.set_value("graphics", "fx_ui_reduce", fx_ui_reduce)
 	cfg.set_value("graphics", "version", GRAPHICS_VERSION)
 	cfg.set_value("camera", "race_cam", race_cam)
 	cfg.set_value("camera", "race_cam_routes", race_cam_routes)

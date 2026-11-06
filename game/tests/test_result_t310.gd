@@ -5,6 +5,8 @@ extends TestCase
 ## parts (icon + state, at most 3 + "na garagem"), condition bars with the old percentages and colours, the summary
 ## chips, no Japanese script anywhere, CONTINUE keeps its behaviour (first press skips, next continues), the
 ## ceremony order (title, seal, numbers, bars, damages, banner) and the result camera framing.
+## T-328: the screen is now built with the UI kit (LED bars instead of ResultBar, metal headline, ink stamp after the
+## payment, states in capitals); the checks are the same.
 
 const IN_TREE := true
 const KINDS: Array[String] = ["result", "result_first", "result_lose", "result_timeout", "result_zero", "result_wreck"]
@@ -36,7 +38,7 @@ func _texts(n: Node, out: PackedStringArray) -> PackedStringArray:
 
 
 func _bars(n: Node, out: Array) -> Array:
-	if n is ResultBar:
+	if n is LedBar:
 		out.append(n)
 	for c in n.get_children():
 		_bars(c, out)
@@ -65,8 +67,8 @@ func test_every_number_comes_from_the_result() -> void:
 		var sys: Dictionary = res["systems"]
 		for i in 3:
 			var want: int = roundi(float(sys[["engine", "steering", "cargo"][i]]))
-			check_eq((bars[i] as ResultBar).pct, want, "%s: barra %d" % [kind, i])
-			check_eq((bars[i] as ResultBar).shown_pct(), want, "%s: barra %d cheia depois de pular" % [kind, i])
+			check_eq((bars[i] as LedBar).pct, want, "%s: barra %d" % [kind, i])
+			check_eq((bars[i] as LedBar).shown_pct(), want, "%s: barra %d cheia depois de pular" % [kind, i])
 		check_eq(s.plate.letter_text(), RaceGrade.letter(RaceGrade.of(res)), "%s: nota" % kind)
 		check_eq(s.plate.letter_text(), RaceGrade.letter(int(res.get("grade", RaceGrade.of(res)))), "%s: nota (grade do resultado)" % kind)
 		for txt in t:
@@ -85,10 +87,10 @@ func test_headline_colours_and_grades_cover_all_letters() -> void:
 	check_eq(ResultText.position_text(ResultScreen.demo_result("result_lose")), "2º LUGAR", "posicao")
 	var win: ResultScreen = _screen("result")
 	var lose: ResultScreen = _screen("result_lose")
-	var tw: Label = win._title_holder.child as Label
-	var tl: Label = lose._title_holder.child as Label
-	check_eq(tw.get_theme_color("font_color"), UiTheme.GOLD, "vitoria dourada")
-	check_eq(tl.get_theme_color("font_color"), ResultScreen.RED, "derrota vermelha")
+	check_eq(win.header.title_text.metal, GoldText.Metal.GOLD, "vitoria em ouro")
+	check_eq(lose.header.title_text.metal, GoldText.Metal.RED, "derrota em laca vermelha")
+	check_eq(lose.header.title_text.metal_colour(), ResultScreen.RED, "derrota vermelha")
+	check_eq(win.header.title_text.text, "VITÓRIA", "titulo da vitoria")
 	_free(win)
 	_free(lose)
 
@@ -116,7 +118,7 @@ func test_damages_icons_states_and_garage_overflow() -> void:
 	check_eq((rows[0] as ResultDamageRow).integrity, 0.0, "quebrada = 0%")
 	var t: PackedStringArray = _texts(s, PackedStringArray())
 	check(t.has(Tr.t("result.more_in_garage", [3])), "+3 na garagem")
-	check(t.has(ResultText.state_name("broken")) and t.has(ResultText.state_name("dent")), "estados escritos")
+	check(t.has(ResultText.state_name("broken").to_upper()) and t.has(ResultText.state_name("dent").to_upper()), "estados escritos")
 	_free(s)
 	var ok: ResultScreen = _screen("result_zero")
 	check(_texts(ok, PackedStringArray()).has(Tr.t("result.no_damage")), "sem dano: aviso verde")
@@ -190,7 +192,7 @@ func test_ceremony_order_and_rows() -> void:
 		for e in c.step(1.0 / 60.0):
 			if e != "coin" and (evs.is_empty() or evs[evs.size() - 1] != e):
 				evs.append(e)
-	check_eq(evs, ["title", "stamp", "fame_done", "pay_done", "damage", "highlight", "done"], "ordem")
+	check_eq(evs, ["title", "stamp", "fame_done", "pay_done", "hanko", "damage", "highlight", "done"], "ordem")
 	var c2 := ResultCeremony.new(1000, 10, false, 8, 0)
 	c2.step(ResultCeremony.ROWS_AT + 0.01)
 	check(c2.row(0) > 0.0 and c2.row(7) == 0.0, "linhas aparecem em sequencia")

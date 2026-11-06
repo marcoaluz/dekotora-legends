@@ -1,0 +1,52 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontVariation" path="res://assets/fonts/kit_display.tres" id="1_lpvwh"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kit_display_black.tres" id="2_w6fav"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kit_mono.tres" id="3_lr2ob"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kit_text.tres" id="4_hlmhw"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kit_text_bold.tres" id="5_wf07k"]
+
+[resource]
+default_font = ExtResource("4_hlmhw")
+default_font_size = 14
+Button/colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+Button/colors/font_disabled_color = Color(0.6039216, 0.6392157, 0.7529412, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.9607843, 0.8, 0.3529412, 1)
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("1_lpvwh")
+HBoxContainer/constants/separation = 8
+Kit/colors/bronze = Color(0.8117647, 0.5411765, 0.29803923, 1)
+Kit/colors/chrome = Color(0.8901961, 0.9098039, 0.9490196, 1)
+Kit/colors/cyan = Color(0.12941177, 0.9019608, 1, 1)
+Kit/colors/gold = Color(0.9607843, 0.8, 0.3529412, 1)
+Kit/colors/gold_dark = Color(0.5411765, 0.3529412, 0.07058824, 1)
+Kit/colors/gold_light = Color(1, 0.94509804, 0.72156864, 1)
+Kit/colors/ink = Color(0.16862746, 0.16470589, 0.2, 1)
+Kit/colors/lacquer = Color(0.16470589, 0.07058824, 0.047058824, 1)
+Kit/colors/led_amber = Color(1, 0.7019608, 0.2784314, 1)
+Kit/colors/led_green = Color(0.24705882, 0.8784314, 0.47843137, 1)
+Kit/colors/led_red = Color(1, 0.23137255, 0.1882353, 1)
+Kit/colors/navy = Color(0.043137256, 0.07058824, 0.13333334, 1)
+Kit/colors/navy_light = Color(0.078431375, 0.13725491, 0.2901961, 1)
+Kit/colors/neon = Color(1, 0.18039216, 0.53333336, 1)
+Kit/colors/neon_core = Color(1, 0.88235295, 0.9372549, 1)
+Kit/colors/night = Color(0.02745098, 0.03137255, 0.047058824, 1)
+Kit/colors/paper = Color(0.94509804, 0.9098039, 0.8235294, 1)
+Kit/colors/stamp = Color(0.78431374, 0.1254902, 0.18431373, 1)
+Kit/colors/steel = Color(0.5411765, 0.5764706, 0.65882355, 1)
+Kit/colors/steel_dark = Color(0.105882354, 0.13333334, 0.2, 1)
+Kit/colors/text = Color(0.9137255, 0.93333334, 0.9607843, 1)
+Kit/colors/text_dim = Color(0.6039216, 0.6392157, 0.7529412, 1)
+Kit/colors/wine = Color(0.3529412, 0.05882353, 0.13333334, 1)
+Kit/colors/wine_light = Color(0.65882355, 0.20392157, 0.24705882, 1)
+Kit/colors/wood_light = Color(0.43137255, 0.27058825, 0.15686275, 1)
+Kit/fonts/display = ExtResource("1_lpvwh")
+Kit/fonts/display_black = ExtResource("2_w6fav")
+Kit/fonts/mono = ExtResource("3_lr2ob")
+Kit/fonts/text = ExtResource("4_hlmhw")
+Kit/fonts/text_bold = ExtResource("5_wf07k")
+Label/colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+LineEdit/fonts/font = ExtResource("4_hlmhw")
+VBoxContainer/constants/separation = 6

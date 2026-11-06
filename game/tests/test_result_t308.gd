@@ -88,7 +88,7 @@ func test_ceremony_timeline_and_skip() -> void:
 			elif not e in evs:
 				evs.append(e)
 		steps += 1
-	check_eq(evs, ["title", "stamp", "fame_done", "pay_done", "highlight", "done"], "ordem (T-310): titulo, nota, fama, dinheiro, faixa, fim")
+	check_eq(evs, ["title", "stamp", "fame_done", "pay_done", "hanko", "highlight", "done"], "ordem (T-310; T-328 carimbo depois do dinheiro): titulo, nota, fama, dinheiro, carimbo, faixa, fim")
 	check(coins >= 14 and coins <= 20, "moedas enquanto o dinheiro sobe (%d)" % coins)
 	check_eq(c.pay_shown(), 66520, "valor final do pagamento")
 	check(c.end_at < 4.5, "cerimonia curta (%.2f s)" % c.end_at)

@@ -23,13 +23,9 @@ func setup(g: int) -> void:
 	name = "GradePlate"
 	custom_minimum_size = SIZE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_plate = PanelContainer.new()
-	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb: StyleBoxFlat = UiTheme.box(Color("#0b1222"), METAL[grade], 3, 8, 2)
-	sb.shadow_color = Color(METAL[grade], 0.45) if grade == RaceGrade.S else Color(0, 0, 0, 0.55)
-	sb.shadow_size = 10 if grade == RaceGrade.S else 6
-	sb.shadow_offset = Vector2(0, 2)
-	_plate.add_theme_stylebox_override("panel", sb)
+	var frame: GoldFrame = GoldFrame.make(METAL[grade], KitPalette.NAVY)     # T-328: kit gold frame (accent = grade metal)
+	frame.set_glow(1.0 if grade == RaceGrade.S else 0.0)
+	_plate = frame
 	add_child(_plate)
 	var v := VBoxContainer.new()
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -37,8 +33,8 @@ func setup(g: int) -> void:
 	_plate.add_child(v)
 	_big = Label.new()
 	_big.text = RaceGrade.letter(grade)
-	_big.add_theme_font_override("font", UiTheme.heading_font(true))
-	_big.add_theme_font_size_override("font_size", 56)
+	_big.add_theme_font_override("font", KitPalette.display(true))
+	_big.add_theme_font_size_override("font_size", 54)
 	_big.add_theme_color_override("font_color", LETTER_COL[grade])
 	_big.add_theme_color_override("font_outline_color", Color(METAL[grade], 0.5))
 	_big.add_theme_constant_override("outline_size", 2)
@@ -46,7 +42,7 @@ func setup(g: int) -> void:
 	_big.add_theme_constant_override("shadow_offset_y", 2)
 	_big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_big)
-	_caption = UiKit.heading(Tr.t("result.grade").to_upper(), 11, Color(METAL[grade], 0.9))
+	_caption = KitPalette.label(Tr.t("result.grade").to_upper(), KitPalette.display(), 11, Color(METAL[grade], 0.9))
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_caption)
 	_glint = ShineSweep.new()
@@ -75,6 +71,12 @@ func set_stamp(k: float) -> void:
 		return
 	_plate.visible = _k > 0.0
 	var s: float
+	if KitPalette.reduced_fx():                     # T-328: "Reduzir efeitos": only fades in
+		_plate.scale = Vector2.ONE
+		_plate.rotation = 0.0
+		_plate.modulate = Color(1, 1, 1, _k)
+		_glint.visible = false
+		return
 	if _k < 0.7:
 		s = lerpf(1.9, 0.92, _k / 0.7)
 	else:

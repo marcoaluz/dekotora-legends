@@ -2877,3 +2877,28 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **No celular** o olhar fica 3,5° mais baixo (o HUD de toque cobre a parte de baixo da tela). Mesmo assim o velocímetro
   grande e a faixa de status do HUD cobrem o volante e o painel: **PRECISA DECISÃO** do Marco (proposta: esconder o
   velocímetro do HUD no celular enquanto se está dentro).
+
+## 2026-11-06 · Refazer a UI com personalidade (T-328)
+- O Marco mandou refazer as telas (começando por Vitória/Derrota, depois Garagem, Fretes, Diário e Opções), SEM japonês, com logos/marcas animados e "vida", e tirar a cara de IA, com a mesma personalidade do menu inicial. `docs/DIRECAO_UI.md` não existia: o especialista escreve a direção (a partir do menu T-300, da T-310 e dos materiais do jogo) para o Marco aprovar. Kit de UI próprio em game/scenes/ui/kit/, tema em game/data/ui/theme.tres, fontes OFL (Google Fonts), ícones de brasão desenhados como SVG próprio (sem letras japonesas). Não instalar skills/plugins de terceiros; usar as skills do projeto.
+- **Fase 1 feita pelo especialista (2026-11-06), sem mexer na economia**: (0) auditoria (pagamento da vitória somando o
+  bônus de Fama; tempos m:ss,cc no Diário/Fretes/Campanha; recordes impossíveis ignorados), commit de35c11b;
+  (1) `docs/DIRECAO_UI.md` + 3 fontes OFL (Saira ExtraCondensed, Barlow Semi Condensed, Share Tech Mono), commit 6cf0674c;
+  (2) kit de UI em `game/scripts/ui/kit/` + cenas em `game/scenes/ui/kit/` (17 peças), tema `game/data/ui/theme.tres`;
+  (3) 16 brasões SVG próprios em `game/assets/ui/kamon/` (2 tamanhos, sem letras); (4) Vitória/Derrota/Tempo esgotado
+  refeitas com o kit; (5) opção nova Opções > Gráficos "Reduzir efeitos da interface" (`Settings.fx_ui_reduce`).
+- Decisões técnicas tomadas sem o Marco (confirmar): as fontes do kit **não** usam o NotoSansJP como reserva (a
+  interface não tem japonês; a reserva deixava cada linha ~25% mais alta); o título em metal usa uma variação da fonte
+  com menos sobra em cima/embaixo (`GoldText.tight_font`); os brasões grandes são importados a 2x e desenhados com
+  filtro suave (o padrão do projeto é "Nearest" e o anel ficava serrilhado).
+- Tela de resultado: a placa de aço **cai e balança** (0,5 s em vez de 0,3 s de entrada; a cerimônia continua < 3,5 s),
+  o selo (medalha) gira e pousa com a fita da posição ("1º LUGAR" vai na fita, não numa placa separada), o carimbo
+  PAGO / NÃO PAGO bate no recibo logo depois do dinheiro parar de contar (evento novo "hanko", som do taiko mais agudo),
+  o CONTINUAR em neon acende piscando no fim. Os números do Desempenho contam enquanto aparecem. Nada recalculado.
+- Economia ainda não feita (estrelas do trecho, anúncio para recuperar a carga): o espaço existe na tela e fica
+  escondido por `ResultScreen.economy_slots = false` (o teste confere que fica escondido e que aparece com a flag).
+- Diferenças do mock da seção 10 (para caber na altura de 540 da base e não cobrir números): DANOS foi para a coluna da
+  direita embaixo do recibo (janela escura, não etiqueta de papel: "um material por nível"); o subtítulo FINANCEIRO do
+  recibo saiu; o carimbo fica no alto do recibo, ao lado do título; botão GARAGEM não foi criado (navegação igual,
+  pergunta 4 da seção 12 da DIRECAO_UI).
+- **Parada para aprovação** (pedido do Marco): Garagem, Mercado de fretes, Diário e Opções só depois de o Marco aprovar
+  a tela de VITÓRIA e a folha de brasões (`docs/capturas_t328/folha_marcas.png`).

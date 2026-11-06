@@ -74,6 +74,27 @@ void fragment() {
 @export var logo_scale: float = 1.0
 ## Show the neon 爆走 seal on the right.
 @export var with_seal: bool = true
+## T-328: a faint mirror image of CHROME DYNASTY under the logo, as on a wet/glossy floor (fades down).
+@export var reflect: bool = false
+
+const REFLECT_SHADER := """
+shader_type canvas_item;
+uniform float face_top = 0.0;
+uniform float face_h = 64.0;
+uniform float strength = 0.32;
+varying vec2 lp;
+void vertex() { lp = VERTEX; }
+void fragment() {
+	vec4 c = COLOR;
+	if (c.r > 0.9 && c.g < 0.1 && c.b > 0.9) {
+		float t = clamp((lp.y - face_top) / face_h, 0.0, 1.0);
+		vec3 col = mix(vec3(0.55, 0.66, 0.9), vec3(0.85, 0.5, 0.4), t);
+		COLOR = vec4(col, c.a * strength * smoothstep(0.15, 1.0, t));
+	} else {
+		COLOR = vec4(c.rgb, c.a * strength * 0.5);
+	}
+}
+"""
 
 var title: String = "CHROME DYNASTY"
 var subtitle: String = "TRUCK DEKOTORA"
@@ -114,9 +135,33 @@ func _ready() -> void:
 		seal.position = Vector2(_title_w + 14.0 * logo_scale, 4.0 * logo_scale)
 	custom_minimum_size = Vector2(_title_w + (14.0 + NeonSeal.BOX.x) * logo_scale if with_seal else _title_w,
 			_sub_top() + _sub_size * 1.25)
+	if reflect:
+		_add_reflection()
 	for a in OS.get_cmdline_user_args():         # screenshots: shine frozen half way
 		if a.begins_with("--logo-shine="):
 			_mat.set_shader_parameter("shine_still", float(a.substr(13)))
+
+
+## T-328: the reflection is a flipped child (scale y = -1) drawing the title again with its own fading material.
+func _add_reflection() -> void:
+	var refl := Control.new()
+	refl.name = "Reflection"
+	refl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = REFLECT_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("face_top", _ascent() - _title_size * 0.70)
+	m.set_shader_parameter("face_h", _title_size * 0.70)
+	refl.material = m
+	refl.draw.connect(func() -> void:
+		refl.draw_string(_font, Vector2(0.0, _ascent()), title, HORIZONTAL_ALIGNMENT_LEFT, -1, _title_size, CHROME_TAG))
+	add_child(refl)
+	var floor_y: float = custom_minimum_size.y + 4.0 * logo_scale
+	refl.scale = Vector2(1, -1)
+	refl.position = Vector2(0.0, floor_y + _ascent())
+	refl.size = Vector2(_title_w, _ascent())
+	custom_minimum_size.y = floor_y + _title_size * 0.5
 
 
 func _ascent() -> float:

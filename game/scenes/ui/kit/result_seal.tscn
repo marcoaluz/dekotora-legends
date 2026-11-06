@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/kit/result_seal.gd" id="1_kit"]
+
+[node name="ResultSeal" type="Control"]
+script = ExtResource("1_kit")

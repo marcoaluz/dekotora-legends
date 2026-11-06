@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/kit/count_up_label.gd" id="1_kit"]
+
+[node name="CountUpLabel" type="Label"]
+script = ExtResource("1_kit")

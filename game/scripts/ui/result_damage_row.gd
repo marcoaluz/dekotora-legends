@@ -2,6 +2,7 @@ class_name ResultDamageRow
 extends HBoxContainer
 ## T-310: one damaged part on the result screen: icon (hammer = amassada, wrench = quebrada), the part name, the state
 ## in its colour and a small integrity bar (durability left, from the result). `set_k(k)` = appear + short flash.
+## T-328: kit look (text font for the name, display font for the state, LED colours, the gauge as 5 LED segments).
 
 const ICONS: Dictionary = {"dent": "hammer", "broken": "wrench"}
 const NAME_MIN_PX: int = 11                      # T-312: smallest size of the part name before it wraps
@@ -17,11 +18,11 @@ func setup(p: Dictionary) -> void:
 	add_theme_constant_override("separation", 5)
 	state = String(p.get("state", "ok"))
 	integrity = 0.0 if state == "broken" else clampf(float(p.get("dur", 0.0)) / maxf(float(p.get("max", 1.0)), 0.001), 0.0, 1.0)
-	var col: Color = ResultText.state_color(state)
+	var col: Color = KitPalette.LED_RED if state == "broken" else (KitPalette.LED_AMBER if state == "dent" else KitPalette.LED_GREEN)
 	var ic: TextureRect = UiKit._icon_rect(String(ICONS.get(state, "wrench")), 13, col)
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER       # the name may take 2 lines
 	add_child(ic)
-	var n: Label = UiTheme.label(Tr.t("part." + String(p.get("id", ""))), 13, UiTheme.TEXT)
+	var n: Label = KitPalette.label(Tr.t("part." + String(p.get("id", ""))), KitPalette.text(), 12, KitPalette.TEXT)
 	n.name = "PartName"
 	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -29,7 +30,7 @@ func setup(p: Dictionary) -> void:
 	n.add_theme_constant_override("line_spacing", -4)     # 2 lines stay close (one row, not two)
 	LabelFit.attach(n, NAME_MIN_PX, true, NAME_LINES)      # T-312: long names shrink a little, then use NAME_LINES lines (no "…")
 	add_child(n)
-	var s: Label = UiTheme.label(ResultText.state_name(state), 12, col)
+	var s: Label = KitPalette.label(ResultText.state_name(state).to_upper(), KitPalette.display(), 12, col)
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	add_child(s)
 	_bar = Control.new()
@@ -41,9 +42,11 @@ func setup(p: Dictionary) -> void:
 
 
 func _draw_bar() -> void:
-	var r := Rect2(0, 5, _bar.size.x, 4)
-	_bar.draw_rect(r, Color(1, 1, 1, 0.1))
-	_bar.draw_rect(Rect2(r.position, Vector2(r.size.x * integrity, r.size.y)), ResultText.state_color(state))
+	var col: Color = KitPalette.led_for(integrity * 100.0)
+	var lit: int = ceili(integrity * 5.0 - 0.001)
+	for i in 5:                                       # 5 LED segments of integrity
+		var r := Rect2(float(i) * 5.0, 3, 4, 8)
+		_bar.draw_rect(r, col if i < lit else Color(col.darkened(0.8), 0.9))
 
 
 ## 0 hidden .. 1 shown; `flash` 0..1 brightens it for a moment.

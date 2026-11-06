@@ -6,8 +6,11 @@ extends RefCounted
 ## condition bars fill, (7) the damaged parts flash one by one, (8) the NEW RECORD banner and the CONTINUE glint.
 ## Pure: `step(dt)` advances the clock and returns the events of the interval (the screen plays the sounds);
 ## `skip()` jumps to the end without sounds. Same input = same timeline (`--result-at=S` freezes it).
+## T-328 (kit look): the result seal drops in with the title (seal()), the panel numbers count while they appear
+## (count_k(i)), the ink stamp PAGO / NAO PAGO hits the receipt right after the payment ("hanko" event) and the neon
+## CONTINUE switches on near the end (neon()). The order and the ~3 s length stay the same.
 
-const PANEL_S: float = 0.3
+const PANEL_S: float = 0.5                  # T-328: 0.3 -> 0.5 (the plate falls and swings)
 const TITLE_AT: float = 0.2
 const TITLE_S: float = 0.3
 const STAMP_AT: float = 0.45
@@ -28,6 +31,12 @@ const HIGHLIGHT_GAP: float = 0.15
 const HIGHLIGHT_S: float = 0.35
 const END_GAP: float = 0.25
 const COIN_EVERY: float = 0.075             # one coin tick every 75 ms while the yen counts
+const SEAL_S: float = 0.55                  # T-328: result seal (medal turns and lands, ribbon unfurls)
+const COUNT_S: float = 0.6                  # T-328: a panel number counts up in this time after its row appears
+const HANKO_GAP: float = 0.05               # T-328: stamp after the payment stops counting
+const HANKO_NO_PAY: float = 0.35            # T-328: no payment = stamp after the receipt is printed (from PAY_AT)
+const HANKO_S: float = 0.22
+const NEON_S: float = 0.5                   # T-328: the neon CONTINUE switching on (ends at the end of the ceremony)
 
 var t: float = 0.0
 var pay: int = 0
@@ -40,6 +49,7 @@ var fame_s: float = 0.0
 var highlight_at: float = -1.0
 var end_at: float = 0.0
 var skipped: bool = false
+var hanko_at: float = 0.0
 var _next_coin: float = 0.0
 
 
@@ -60,6 +70,7 @@ func _init(pay_: int = 0, fame_: int = 0, highlight: bool = false, rows_: int = 
 		last = highlight_at + HIGHLIGHT_S
 	end_at = last + END_GAP
 	_next_coin = PAY_AT
+	hanko_at = PAY_AT + pay_s + HANKO_GAP if pay > 0 else PAY_AT + HANKO_NO_PAY
 
 
 static func from_result(res: Dictionary, rows_: int = 10, damages_: int = -1) -> ResultCeremony:
@@ -75,7 +86,7 @@ func done() -> bool:
 
 
 ## Advances the clock; returns the events in (t_old, t_new]: "title", "stamp", "coin", "fame_done", "pay_done",
-## "damage" (once per damaged part), "highlight", "done".
+## "hanko" (T-328, the ink stamp), "damage" (once per damaged part), "highlight", "done".
 func step(dt: float) -> Array[String]:
 	var evs: Array[String] = []
 	if done():
@@ -94,6 +105,8 @@ func step(dt: float) -> Array[String]:
 		evs.append("fame_done")
 	if pay_s > 0.0 and _crossed(t0, PAY_AT + pay_s):
 		evs.append("pay_done")
+	if _crossed(t0, hanko_at):
+		evs.append("hanko")
 	for i in damages:
 		if _crossed(t0, DAMAGE_AT + DAMAGE_STEP * i):
 			evs.append("damage")
@@ -193,3 +206,23 @@ func since_highlight() -> float:
 func button_glint() -> float:
 	var at: float = end_at - END_GAP
 	return t - at if t >= at else -1.0
+
+
+## T-328: result seal, 0 = not shown .. 1 = landed with the ribbon open (ResultSeal.set_k).
+func seal() -> float:
+	return _k(t, TITLE_AT, SEAL_S)
+
+
+## T-328: counting progress of the panel number in row `i` (CountUpLabel.set_k).
+func count_k(i: int) -> float:
+	return _k(t, ROWS_AT + ROW_STEP * i, COUNT_S)
+
+
+## T-328: the ink stamp on the receipt (Hanko.set_stamp).
+func hanko() -> float:
+	return _k(t, hanko_at, HANKO_S)
+
+
+## T-328: switch-on curve of the neon CONTINUE (NeonButton.flicker of it): 1 at the end of the ceremony.
+func neon() -> float:
+	return _k(t, end_at - NEON_S, NEON_S)

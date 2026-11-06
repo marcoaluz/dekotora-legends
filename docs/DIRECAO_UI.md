@@ -138,7 +138,7 @@ o caminhão 3D fica à esquerda e o painel à direita nas telas de resultado e d
 
 ## 10. Mock das telas
 
-### Vitória (T-328, feita nesta tarefa)
+### Vitória (T-328, FEITA: `scripts/ui/result_screen.gd` + `result_header.gd` + `result_kit_cards.gd`)
 
 ```
 +--------------------------------------------------------------------------------------------+
@@ -163,6 +163,18 @@ o caminhão 3D fica à esquerda e o painel à direita nas telas de resultado e d
 
 Mesma placa, título **DERROTA** em vinho/aço (sem ouro), selo do anel rachado, recibo com o carimbo **NÃO PAGO** e o
 motivo ("Sem vitória, o frete não é pago"), sem Fama; LEDs âmbar/vermelho; CONTINUAR em neon (mesmo lugar).
+
+### O que ficou diferente do mock na tela feita (T-328, prints em `docs/capturas_t328/`)
+
+1. "1º LUGAR" vai na **fita do selo** (medalha), não numa placa gravada separada: a mesma informação não aparece 2 vezes.
+2. O letreiro NOVO RECORDE tem 2–3 linhas (título, tempo "antes", 2º destaque), como na T-312, para nada ser cortado.
+3. DANOS ficou na coluna da direita, embaixo do recibo, como janela escura (não etiqueta de papel): cabe na altura de
+   540 e respeita "um material por nível" (o recibo já é o papel).
+4. O carimbo PAGO / NÃO PAGO fica no alto do recibo, ao lado do título, e não perto do total: não cobre nenhum número.
+5. O subtítulo FINANCEIRO do recibo saiu (espaço); o título RECIBO DE FRETE já diz o que é.
+6. Botão GARAGEM não foi criado (navegação igual à de hoje; pergunta 4 da seção 12).
+7. Economia ainda não feita: o espaço das **estrelas do trecho** (no cabeçalho) e do **anúncio para recuperar a carga**
+   (embaixo do recibo, só na vitória com carga perdida) existe e fica escondido (`ResultScreen.economy_slots`).
 
 ### Garagem (próxima tarefa, só proposta)
 

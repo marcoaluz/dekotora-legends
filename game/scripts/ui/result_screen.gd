@@ -1,18 +1,22 @@
 class_name ResultScreen
 extends Control
-## Tela de resultado da corrida (P33, T-138; refeita na T-310 pelo roteiro do Marco, com a cerimonia da T-308).
-## A corrida continua ao fundo (camera "result" da RaceCinema com o caminhao do jogador a esquerda); por cima, uma
-## camada escura que so escurece o lado do painel, e o painel do resultado a direita na identidade do menu T-300
-## (azul-marinho, dourado metalico, vermelho, toque de rosa neon, padrao seigaiha discreto):
-##   cabecalho = VITORIA (dourado) / DERROTA ou TEMPO ESGOTADO (vermelho) + posicao, faixa NOVO RECORDE e o selo da
-##   NOTA (S/A/B/C); embaixo a frase curta do motivo; grupos A Desempenho, B Financeiro, C Condicao (barras), D Danos
-##   (icones), E Resumo (etiquetas); botao CONTINUAR (o mesmo de sempre, com um brilho).
+## Tela de resultado da corrida (P33, T-138; T-310 pelo roteiro do Marco, cerimonia da T-308; T-328 refeita com o kit
+## de UI, docs/DIRECAO_UI.md). A corrida continua ao fundo (camera "result" da RaceCinema, caminhao do jogador a
+## esquerda); por cima, uma camada que so escurece o lado do painel, a marca curta CD no canto e, a direita, a PLACA
+## DE ACO rebitada (MetalPlate) que cai e balanca:
+##   cabecalho (ResultHeader) = faixa laqueada com VITORIA em ouro / DERROTA ou TEMPO ESGOTADO em laca vermelha, o
+##   letreiro neon NOVO RECORDE, o selo animado (medalha + fita com a posicao) e a nota S/A/B/C na moldura dourada;
+##   a frase curta do motivo; Desempenho (vidro de LCD, numeros de painel que contam) e Condicao (barras de LED) a
+##   esquerda; o RECIBO DE FRETE de papel com o carimbo PAGO / NAO PAGO e os Danos (etiquetas de oficina) a direita;
+##   Resumo (plaquinhas com LED) e o CONTINUAR em neon embaixo.
 ## Todos os numeros vem do Dictionary de RaceRules.build_result (+ grade/highlights do GameState); nada e recalculado.
-## Nao existe empate no jogo (as posicoes sao sempre diferentes). Sem escrita japonesa (T-309).
-## Cerimonia (ResultCeremony): o primeiro toque/tecla/botao pula a animacao; o seguinte e o CONTINUAR.
-## Use num CanvasLayer SEM escala. Emite `continue_pressed`. Depuracao: `-- --result-at=S` congela em S segundos.
+## Sem escrita japonesa (T-309). Cerimonia (ResultCeremony): o primeiro toque/tecla/botao pula; o seguinte continua.
+## "Reduzir efeitos da interface" (Settings.fx_ui_reduce): sem quique, tremor, piscar nem brilho; so aparece em ordem.
+## Economia ainda nao feita (estrelas de nivel, anuncio de recuperar carga): espaco pronto, escondido por
+## `economy_slots` (falso). Use num CanvasLayer SEM escala. Emite `continue_pressed`. `-- --result-at=S` congela.
 
 signal continue_pressed
+signal recover_ad_pressed                       # economy slot (hidden): watch an ad to recover the lost cargo
 
 const PANEL_W: float = 600.0
 const SKIP_GUARD_S: float = 0.3              # depois de pular, o mesmo toque (mouse emulado/soltar) nao continua
@@ -22,20 +26,25 @@ const SFX_STAMP := "vs_taiko_hit"
 const SFX_RECORD := "record_sparkle"
 const SFX_DAMAGE := "menu_relay"
 const NAVY := Color("#0b1222")
-const RED := Color("#e03a3a")
+const RED := ResultHeader.RED
+
+## T-328: show the spaces of the economy that is not made yet (level stars, recover-cargo ad). Off in the game.
+static var economy_slots: bool = false
 
 var _res: Dictionary = {}
-var continue_button: Button
+var continue_button: NeonButton
 var ceremony: ResultCeremony
+var header: ResultHeader
 var plate: ResultGradePlate
 var highlight: ResultHighlight
+var seal: ResultSeal
+var brand: BrandMark
 var anim: Dictionary = {}
+var recover_slot: Control
 var _panel_holder: PopHolder
 var _title_holder: PopHolder
-var _pos_holder: PopHolder
 var _pay_label: Label
 var _fame_label: Label
-var _glint: ShineSweep
 var _frozen: bool = false
 var _guard: float = 0.0
 var quiet: bool = false                     # testes: sem sons nem vibracao
@@ -43,21 +52,27 @@ var quiet: bool = false                     # testes: sem sons nem vibracao
 
 func show_result(res: Dictionary) -> void:
 	_res = res
-	theme = UiTheme.make()
+	theme = KitPalette.theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	for c in get_children():
 		c.queue_free()
-	anim = {"rows": [], "bars": [], "damages": []}
+	anim = {"rows": [], "bars": [], "damages": [], "counters": []}
 	add_child(_shade())
 	var margin: MarginContainer = UiKit.screen_margin(14, 12)
 	add_child(margin)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(row)
-	row.add_child(UiKit.spacer())                     # o caminhao do jogador aparece aqui (camera "result")
-	var panel: PanelContainer = _panel(res)
-	_panel_holder = PopHolder.wrap(panel, "slide_r")
+	var corner := VBoxContainer.new()                   # o caminhao do jogador aparece aqui (camera "result")
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	corner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	brand = BrandMark.make(44.0)
+	brand.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	corner.add_child(brand)
+	row.add_child(corner)
+	var panel: MetalPlate = _panel(res)
+	_panel_holder = PopHolder.wrap(panel, "fade" if KitPalette.reduced_fx() else "drop")
 	_panel_holder.custom_minimum_size.x = PANEL_W
 	_panel_holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_child(_panel_holder)
@@ -76,9 +91,9 @@ func show_result(res: Dictionary) -> void:
 ## Camada escura: quase nada sobre o caminhao (esquerda), mais escura atras do painel (direita) e embaixo.
 func _shade() -> TextureRect:
 	var g := Gradient.new()
-	g.set_color(0, Color(0.01, 0.02, 0.05, 0.12))
-	g.set_color(1, Color(0.01, 0.02, 0.05, 0.62))
-	g.add_point(0.45, Color(0.01, 0.02, 0.05, 0.28))
+	g.set_color(0, Color(0.01, 0.02, 0.05, 0.1))
+	g.set_color(1, Color(0.01, 0.02, 0.05, 0.66))
+	g.add_point(0.45, Color(0.01, 0.02, 0.05, 0.26))
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
 	gt.width = 256
@@ -92,84 +107,68 @@ func _shade() -> TextureRect:
 	return tr
 
 
-func _panel(res: Dictionary) -> PanelContainer:
-	var won: bool = String(res.get("outcome", "win")) == "win"
-	var accent: Color = UiTheme.GOLD if won else RED
-	var p := PanelContainer.new()
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb: StyleBoxFlat = UiTheme.box(Color(NAVY, 0.9), Color(UiTheme.GOLD, 0.55), 2, 10, 12)
-	sb.shadow_color = Color(0, 0, 0, 0.5)
-	sb.shadow_size = 12
-	p.add_theme_stylebox_override("panel", sb)
-	p.add_child(JpPattern.rect(JpPattern.Kind.SEIGAIHA, Color(0, 0, 0, 0), Color(0.55, 0.65, 0.95, 0.045), UiTheme.GOLD, 46.0))
+func _panel(res: Dictionary) -> MetalPlate:
+	var p: MetalPlate = MetalPlate.make(KitPalette.STEEL_DARK, 8)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 5)
 	p.add_child(v)
-	var stripe := ColorRect.new()                       # faixa de cor no topo: dourado na vitoria, vermelho na derrota
-	stripe.color = accent
-	stripe.custom_minimum_size = Vector2(0, 3)
-	v.add_child(stripe)
-	v.add_child(_header(res, won, accent))
-	var why: Label = UiTheme.label(ResultText.lines(res)[0], 13, UiTheme.TEXT)
-	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	why.custom_minimum_size = Vector2(200, 0)
-	v.add_child(why)
+	header = ResultHeader.make(res, economy_slots)
+	plate = header.plate
+	highlight = header.highlight
+	seal = header.seal
+	_title_holder = header.title_holder
+	v.add_child(header)
 	var cols := HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 8)
+	cols.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cols.add_theme_constant_override("separation", 10)
 	v.add_child(cols)
 	var left := VBoxContainer.new()
+	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.size_flags_stretch_ratio = 0.92
 	left.add_theme_constant_override("separation", 6)
-	left.add_child(ResultCards.performance(res, anim))
-	left.add_child(ResultCards.finance(res, anim))
+	left.add_child(ResultKitCards.performance(res, anim))
+	left.add_child(ResultKitCards.condition(res, anim))
 	cols.add_child(left)
 	var right := VBoxContainer.new()
+	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 6)
-	right.add_child(ResultCards.condition(res, anim))
-	right.add_child(ResultCards.damage(res, anim))
-	right.add_child(ResultCards.summary(res))
+	right.add_child(ResultKitCards.finance(res, anim))
+	recover_slot = _recover_slot(res)
+	right.add_child(recover_slot)
+	right.add_child(ResultKitCards.damage(res, anim))
 	cols.add_child(right)
 	v.add_child(UiKit.spacer(true))
-	continue_button = UiKit.primary_button(Tr.t("result.continue"), "play", Vector2(240, 42))
-	continue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var bottom := HBoxContainer.new()
+	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bottom.add_theme_constant_override("separation", 10)
+	var chips: HFlowContainer = ResultKitCards.summary(res)
+	chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bottom.add_child(chips)
+	continue_button = NeonButton.make(Tr.t("result.continue"), Vector2(220, 50))
+	continue_button.name = "Continue"
+	continue_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	continue_button.pressed.connect(_on_continue)
-	_glint = ShineSweep.new()
-	_glint.every = 2.8
-	_glint.alpha = 0.22
-	continue_button.add_child(_glint)
-	continue_button.resized.connect(func() -> void: _glint.size = continue_button.size)
-	v.add_child(continue_button)
+	bottom.add_child(continue_button)
+	v.add_child(bottom)
 	return p
 
 
-func _header(res: Dictionary, won: bool, accent: Color) -> HBoxContainer:
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
-	var tv := VBoxContainer.new()
-	tv.add_theme_constant_override("separation", -6)
-	tv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var title: Label = UiKit.heading(ResultText.headline(res), 40 if won else 36, accent)
-	title.add_theme_font_override("font", UiTheme.heading_font(true, 0.18))
-	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
-	title.add_theme_constant_override("shadow_offset_y", 3)
-	_title_holder = PopHolder.wrap(title, "impact")
-	tv.add_child(_title_holder)
-	var pos: Label = UiKit.heading(ResultText.position_text(res), 20, UiTheme.TEXT)
-	_pos_holder = PopHolder.wrap(pos, "slide")
-	tv.add_child(_pos_holder)
-	head.add_child(tv)
-	var mid := CenterContainer.new()
-	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	highlight = ResultHighlight.new()
-	highlight.setup(res.get("highlights", []) as Array)
-	mid.add_child(highlight)
-	head.add_child(mid)
-	plate = ResultGradePlate.new()
-	plate.setup(int(res.get("grade", RaceGrade.of(res))))
-	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(plate)
-	return head
+## Economy slot (hidden): "recover the lost cargo with an ad", under the receipt, only when cargo was lost on a win.
+func _recover_slot(res: Dictionary) -> Control:
+	var holder := VBoxContainer.new()
+	holder.name = "RecoverCargoSlot"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var lost: bool = String(res.get("outcome", "win")) == "win" and int(res.get("cargo_loss_yen", 0)) > 0
+	holder.visible = economy_slots and lost
+	if holder.visible:                                   # a Button only when shown (the screen keeps one button)
+		var k: Keycap = Keycap.make(Tr.t("result.recover_cargo"), "cargo", Vector2(150, 40))
+		k.pressed.connect(func() -> void: recover_ad_pressed.emit())
+		holder.add_child(k)
+	return holder
 
 
 func _on_continue() -> void:
@@ -181,7 +180,7 @@ func _on_continue() -> void:
 	continue_pressed.emit()
 
 
-## Mostra tudo pronto (numeros finais, selo e faixa no lugar), sem sons.
+## Mostra tudo pronto (numeros finais, selo, carimbo e neon no lugar), sem sons.
 func skip() -> void:
 	if ceremony == null or ceremony.done():
 		return
@@ -220,7 +219,7 @@ func _process(delta: float) -> void:
 			if not quiet:
 				_play(evs)
 		else:
-			ceremony.t += delta                          # (o brilho do botao e da faixa continua depois do fim)
+			ceremony.t += delta                          # (os brilhos continuam depois do fim)
 	_apply_look()
 
 
@@ -235,10 +234,10 @@ func _play(evs: Array[String]) -> void:
 			"fame_done":
 				if bus != null:
 					bus.play_sfx(SFX_FAME, -6.0)
-			"stamp":
+			"stamp", "hanko":
 				if bus != null:
-					bus.play_sfx(SFX_STAMP, -2.0)
-				Haptics.pulse(35.0)
+					bus.play_sfx(SFX_STAMP, -2.0 if e == "stamp" else -5.0, 1.0 if e == "stamp" else 1.25)
+				Haptics.pulse(35.0 if e == "stamp" else 25.0)
 			"damage":
 				if bus != null:
 					bus.play_sfx(SFX_DAMAGE, -8.0, 0.8)
@@ -252,82 +251,43 @@ func _play(evs: Array[String]) -> void:
 func _apply_look() -> void:
 	if ceremony == null:
 		return
+	var reduced: bool = KitPalette.reduced_fx()
 	if _panel_holder != null:
 		_panel_holder.set_k(ceremony.panel())
 	if _title_holder != null:
 		_title_holder.set_k(ceremony.title())
-		_pos_holder.set_k(ceremony.title())
 	var rows: Array = anim.get("rows", [])
 	for i in rows.size():
 		(rows[i] as Control).modulate.a = ceremony.row(i)
+	var counters: Array = anim.get("counters", [])
+	for i in counters.size():
+		if counters[i] != _fame_label:
+			(counters[i] as CountUpLabel).set_k(ceremony.count_k(i))
 	for b in anim.get("bars", []):
-		(b as ResultBar).set_fill(ceremony.bars())
+		(b as LedBar).set_fill(ceremony.bars())
 	var dmg: Array = anim.get("damages", [])
 	for i in dmg.size():
-		(dmg[i] as ResultDamageRow).set_k(ceremony.damage(i), ceremony.damage_flash(i))
+		(dmg[i] as ResultDamageRow).set_k(ceremony.damage(i), 0.0 if reduced else ceremony.damage_flash(i))
 	if _pay_label != null and int(_res.get("pay", 0)) > 0:
 		_pay_label.text = Tr.yen(ceremony.pay_shown())
 	if _fame_label != null:
 		_fame_label.text = "+%d" % ceremony.fame_shown()
+	var hk: Hanko = anim.get("hanko") as Hanko
+	if hk != null:
+		hk.set_stamp(ceremony.hanko())
+	if seal != null:
+		seal.set_k(ceremony.seal())
+		seal.set_glint(ceremony.t - ResultCeremony.TITLE_AT - ResultCeremony.SEAL_S if ceremony.seal() >= 1.0 else -1.0)
 	if plate != null:
 		plate.set_stamp(ceremony.stamp())
 		plate.set_glint(ceremony.t - ResultCeremony.STAMP_AT - ResultCeremony.STAMP_S if ceremony.stamp() >= 1.0 else -1.0)
 	if highlight != null:
 		highlight.set_reveal(ceremony.highlight())
 		highlight.set_shine(ceremony.since_highlight())
-	if _glint != null:
-		_glint.set_time(ceremony.button_glint())
+	if continue_button != null:
+		continue_button.set_power(maxf(0.18, NeonButton.flicker(ceremony.neon(), reduced)))
 
 
-## Resultado de mentira para capturas/depuracao (`--demo=result|result_first|result_lose|result_timeout|result_zero|
-## result_wreck|result_long`). Nao toca no perfil.
+## Resultado de mentira para capturas/depuracao (ResultDemo). Nao toca no perfil.
 static func demo_result(kind: String) -> Dictionary:
-	var parts: Array = [{"id": "fb_wrap_chrome", "state": "dent", "dur": 30.0, "max": 60.0},
-			{"id": "rb_chrome", "state": "broken", "dur": 0.0, "max": 50.0},
-			{"id": "hub_chrome", "state": "ok", "dur": 40.0, "max": 40.0}]
-	var hl: Array = [{"kind": "record_time", "old": 191.12, "new": 184.37}, {"kind": "destaque", "old": 36, "new": 42}]
-	var res: Dictionary = {"position": 1, "time": 184.37, "outcome": "win", "deadline": 240.0, "time_left": 55.63,
-		"cargo": 0.85, "cargo_loss": 0.06, "cargo_loss_yen": 2880, "cargo_trait": "fragile", "cargo_hits": 2,
-		"cargo_touches": 3, "cargo_from_damage": 0.0, "destaque": 42, "freight": 48000, "position_bonus": 9600,
-		"fame": 118, "pay": 66520, "overtakes": 5, "parts": parts, "systems": {"engine": 92.0, "steering": 71.0, "cargo": 85.0},
-		"highlights": hl}
-	match kind:
-		"result_lose":
-			res.merge({"position": 2, "outcome": "lose_rival", "time_left": 40.0, "fame": 0, "pay": 0, "position_bonus": 0,
-				"cargo_trait": "normal", "highlights": []}, true)
-		"result_timeout":
-			res.merge({"position": 4, "outcome": "timeout", "time": 240.0, "time_left": 0.0, "fame": 0, "pay": 0,
-				"position_bonus": 0, "cargo_loss": 0.0, "cargo_hits": 0, "cargo_touches": 0, "parts": [], "highlights": []}, true)
-		"result_first":                          # T-308: primeira vitoria no trecho, carga inteira (nota S)
-			res.merge({"highlights": [{"kind": "first_win", "new": 184.37}], "cargo_loss": 0.0, "cargo_loss_yen": 0,
-				"cargo_hits": 0, "cargo_touches": 0, "parts": [], "overtakes": 6, "cargo_trait": "normal"}, true)
-		"result_zero":                           # T-310: tudo zerado (sem pecas, sem ultrapassagem, sem Fama)
-			res.merge({"position": 1, "fame": 0, "overtakes": 0, "destaque": 0, "freight": 0, "position_bonus": 0, "pay": 0,
-				"cargo_loss": 0.0, "cargo_loss_yen": 0, "cargo_hits": 0, "cargo_touches": 0, "parts": [], "highlights": [],
-				"time_left": 0.0, "systems": {"engine": 100.0, "steering": 100.0, "cargo": 100.0}}, true)
-		"result_wreck":                          # T-310: muitas pecas danificadas, sistemas baixos, nota B
-			var many: Array = []
-			for id in ["fb_wrap_chrome", "rb_chrome", "hub_chrome", "deck_painted_wings", "visor_v_chevron", "rocket_led"]:
-				many.append({"id": id, "state": "broken" if many.size() % 2 == 0 else "dent", "dur": 10.0 * many.size(), "max": 60.0})
-			res.merge({"parts": many, "cargo_loss": 0.22, "cargo_loss_yen": 26400, "cargo_hits": 7, "cargo_touches": 4,
-				"systems": {"engine": 43.0, "steering": 58.0, "cargo": 45.0}, "highlights": [], "time_left": 12.0,
-				"pay": 31200, "fame": 64, "overtakes": 2}, true)
-		"result_long":                           # T-312: os nomes de peca mais compridos + 2 destaques (nada cortado)
-			var long: Array = []
-			for id in ["boxlight_bulb_rear", "plate_bulbs_front", "boxlight_neon_rear", "rb_chrome"]:
-				long.append({"id": id, "state": "broken" if long.size() % 2 == 0 else "dent", "dur": 20.0, "max": 60.0})
-			res.merge({"parts": long, "highlights": [{"kind": "record_time", "old": 191.12, "new": 184.37},
-				{"kind": "destaque", "old": 136, "new": 142}]}, true)
-	return _demo_money(res)
-
-
-## T-328: the demo money follows the real rule (RaceRules), so the Financeiro lines add up like in a real race.
-static func _demo_money(res: Dictionary) -> Dictionary:
-	if String(res.get("outcome", "win")) != "win" or int(res.get("freight", 0)) <= 0:
-		return res
-	var freight: int = int(res["freight"])
-	var loss: float = float(res.get("cargo_loss", 0.0))
-	res["cargo_loss_yen"] = roundi(float(freight) * loss)
-	res["position_bonus"] = RaceRules.position_bonus(freight, int(res["position"]))
-	res["pay"] = RaceRules.payment(freight, 1.0 - loss / TruckSim.MAX_CARGO_LOSS, int(res["position"]), int(res["fame"]))
-	return res
+	return ResultDemo.make(kind)

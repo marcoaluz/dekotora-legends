@@ -371,6 +371,28 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-328 — UI com personalidade: Vitória/Derrota novas, kit e brasões (2026-11-06) — PRECISA APROVAR
+
+**Como ver**: termine uma corrida (Campanha ou Fretes) ou, sem correr,
+`godot --path game res://scenes/race/race3d.tscn -- --demo=result` (também `result_first`, `result_lose`,
+`result_timeout`, `result_wreck`, `result_long`; `--lang=en` em inglês; `--reduce-ui-fx` com efeitos reduzidos).
+Prints em `docs/capturas_t328/`: `pc_1920x1080_*`, `pc_1366x768_*`, `celular_2400x1080_*` (vitória, nota S, derrota,
+tempo esgotado, zerado, muitos danos, nomes longos, inglês, "reduzir efeitos" e a entrada em 6 instantes `anim_*`).
+
+**O que aprovar (nesta ordem)**:
+1. `docs/capturas_t328/folha_marcas.png`: os 16 brasões (roda, moeda, estrela, relógio, carga, chaves, velocímetro,
+   raio, onda, louro, anel rachado, estrada, engrenagem, livro, anel da marca, recibo), a marca curta "CD", o logo com
+   reflexo e os selos de vitória/derrota. Algum desenho trocar?
+2. A tela de **VITÓRIA** (`pc_1920x1080_vitoria.png`, `celular_2400x1080_vitoria.png`) e a de DERROTA. Gostou do
+   aço/papel/neon? Algo poluído demais? Dá para ler no celular?
+3. `docs/capturas_t328/folha_kit.png`: as peças do kit que vão para as outras telas (interruptor, teclas, carimbos...).
+4. A direção escrita `docs/DIRECAO_UI.md` (paleta, 3 fontes, materiais) e a pergunta da seção 12: quer um botão
+   GARAGEM na tela de resultado?
+
+Depois da sua aprovação: Garagem → Mercado de fretes → Diário → Opções, uma por vez.
+
+---
+
 ## T-310 — tela de resultado nova, pelo seu roteiro (2026-11-05) — A CONFERIR
 
 **Como ver**: termine uma corrida (Campanha ou Fretes). A câmera vai devagar para a frente do seu caminhão (à esquerda)

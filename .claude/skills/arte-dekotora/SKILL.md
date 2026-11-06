@@ -124,3 +124,11 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
   movimento na caixa (inclina / treme com clarão vermelho / sobe e para). Piloto desenhado: só sobrancelha e boca mudam.
 - Mapa: estilo nosso de relevo (terra verde→oliva→marrom, neve acima de 2,4 km, mar azul pela profundidade, água rasa
   clara, costa creme, granulado leve); placas azuis com borda branca como placa de rodovia, texto em romaji.
+
+## Interface com personalidade (T-328)
+
+- Regra: **cada tela é um objeto do mundo do caminhoneiro** (placa de aço rebitada, recibo de papel carimbado, painel de
+  LED, letreiro neon, faixa laqueada com ouro), nunca cartão liso de aplicativo. Detalhes em `docs/DIRECAO_UI.md`.
+- Um material por nível; 1 neon aceso por tela; 1 destaque quente (ouro OU neon) por grupo; ciano só em pontos.
+- Brasões (kamon) próprios em SVG, redondos e sem letras, para identidade; ícones de linha só para utilidade.
+- Toda entrada tem causa (cai, bate, imprime, acende) e é pulável; "Reduzir efeitos" tira quique, tremor e brilho.

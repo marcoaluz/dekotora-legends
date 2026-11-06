@@ -1361,3 +1361,25 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Sem tela (testes) a cabine só é montada quando usada (`CockpitGlue.ensure_view`; `view` pode ser null). Com tela ela é montada
   no carregamento (sem soluço no 1º F).
 - Prints `bash tools/capture_t325.sh`; testes `-- --only=cockpit`. Flags `--cockpit`/`--no-cockpit` não gravam.
+
+## Kit de UI e resultado novo (T-328)
+
+- Direção: `docs/DIRECAO_UI.md` (paleta, 3 fontes, materiais, mocks). Peças em `scripts/ui/kit/` (cada uma com
+  `make(...)` estático; desenho por `KitStyle`, um StyleBox sem imagem) e cenas em `scenes/ui/kit/`. Cores SÓ de
+  `KitPalette`; fontes `KitPalette.display()/text()/mono()`; tema `KitPalette.theme()` (`data/ui/theme.tres`, regerar com
+  `godot --headless --path game -s res://tools_dev/gen_kit_theme_t328.gd`).
+- **Armadilha (altura das linhas)**: fonte com o NotoSansJP de reserva pega a altura do Noto (Barlow 13 px virava linha
+  de 20). As fontes do kit não têm reserva. Saira tem linha de 1,6x o tamanho: título grande usa `GoldText.tight_font(px)`.
+- **Armadilha (brasão serrilhado)**: o filtro padrão do projeto é Nearest; `KamonIcon` usa LINEAR_WITH_MIPMAPS e os
+  `_l.svg` são importados a 2x (`svg/scale=2.0`, `mipmaps/generate=true` no `.import`).
+- "Reduzir efeitos da interface": `KitPalette.reduced_fx()` (lê `Settings.fx_ui_reduce`); peça nova com brilho/piscar/
+  quique precisa respeitar.
+- Resultado: `ResultScreen` (placa), `ResultHeader` (faixa, selo, nota, neon do recorde), `ResultKitCards` (grupos),
+  `ResultDemo` (demos), tempos em `ResultCeremony` (`seal()`, `count_k(i)`, `hanko()`, `neon()`). Espaços da economia
+  escondidos por `ResultScreen.economy_slots`. A tela tem UM Button (o teste conta).
+- Teste de "cabe na tela" sem quadros: os Labels quebrados e os holders (PopHolder, sobreposição do carimbo) só
+  atualizam o tamanho mínimo no quadro seguinte; nos testes chame `update_minimum_size()` + `minimum_size_changed.emit()`
+  em todos os Controls entre as passadas de layout (`_refresh_min` em `tests/test_result_t328.gd`).
+- Prints: `bash tools/capture_t328.sh [PASTA] [TAMANHOS]` (`GRUPO=anim` só a entrada); folhas do kit e das marcas:
+  `godot --path game --resolution 1920x1080 res://tools_dev/kit_sheet_t328.tscn -- --sheet=kit|marcas --out=ABS.png`
+  (base 1280x720 só na folha).

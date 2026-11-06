@@ -116,6 +116,7 @@ func _show(id: String) -> void:
 			_toggle(Tr.t("options.fx_reduce_shake"), _s.fx_reduce_shake, func(on: bool) -> void: _s.fx_reduce_shake = on)   # T-219
 			_toggle(Tr.t("options.combo_hud"), _s.combo_hud, func(on: bool) -> void: _s.combo_hud = on)   # T-321
 			_toggle(Tr.t("options.fx_drama"), _s.fx_drama, func(on: bool) -> void: _s.fx_drama = on)      # T-321
+			_toggle(Tr.t("options.fx_ui_reduce"), _s.fx_ui_reduce, func(on: bool) -> void: _s.fx_ui_reduce = on)   # T-328
 			if UltraLook.available():
 				_toggle(Tr.t("options.fx_motion_blur"), _s.fx_motion_blur, func(on: bool) -> void: _s.fx_motion_blur = on)
 			_hint(Tr.t("options.fx_hint"))
