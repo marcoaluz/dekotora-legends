@@ -27,6 +27,12 @@ var _head_t: float = 0.0
 var _head_light: int = -1
 var _signs: Dictionary = {}
 var _heads: Array[Vector3] = []
+## T-323: detailed freight booth (with the clerk) and shop front behind the map table; empty with --no-t323.
+var booth: Dictionary = {}
+var shop: Dictionary = {}
+var clerk: FreightClerk
+var _tube_light: OmniLight3D
+var _flicker_t: float = 6.0
 
 
 func _build_scene() -> void:
@@ -35,8 +41,16 @@ func _build_scene() -> void:
 	WorldEnv.create(self, false, tod)
 	ground.build(self, 260.0, UltraLook.active(q), q >= 1)
 	MenuStopBuild.markings(self)
-	_signs = MenuStopBuild.store(self)
-	MenuStopBuild.freight_office(self)
+	var t323: bool = MenuStopT323.enabled()
+	_signs = MenuStopBuild.store(self, t323)
+	if t323:
+		var mats: Dictionary = MenuStopT323.materials(q)
+		booth = MenuStopT323.booth(self, q, mats)
+		shop = MenuStopT323.store_front(self, q, mats)
+		clerk = booth["clerk"]
+		_tube_light = (booth["lights"] as Array)[0]
+	else:
+		MenuStopBuild.freight_office(self)
 	var ws: Dictionary = MenuStopBuild.workshop(self)
 	door = ws["door"]
 	_inside = ws["inside"]
@@ -73,6 +87,8 @@ func _ready() -> void:
 	super._ready()
 	life.setup(q, cam, tod)
 	life.add_insects(_heads, tod)
+	if clerk != null:
+		clerk.watch = cam
 	_after_truck()
 	for a in OS.get_cmdline_user_args():
 		if a == "--menu-train":                  # screenshots: the train passes now
@@ -89,6 +105,8 @@ func spot_frame(id: String) -> Dictionary:
 		"campaign":
 			return {"target": Vector3(MenuStopBuild.STORE_X + 2.3, 1.1, -6.5), "dist": 4.5, "az": 68.0, "el": 30.0, "shift": 0.13, "len_k": 0.0}
 		"freight":
+			if not booth.is_empty():                 # T-323: closer, the clerk in the window reads
+				return {"target": MenuStopT323.booth_point(Vector3(-0.3, 1.75, 0.4)), "dist": 8.6, "az": 15.0, "el": 5.0, "shift": 0.17, "len_k": 0.0}
 			return {"target": Vector3(-6.4, 2.0, MenuStopBuild.OFFICE_Z), "dist": 12.5, "az": 18.0, "el": 8.0, "shift": 0.18, "len_k": 0.0}
 		"garage":
 			return {"target": Vector3(MenuStopBuild.WORKSHOP_X + 2.0, 3.4, MenuStopBuild.DOOR_Z), "dist": 17.0, "az": -100.0, "el": 6.0, "shift": 0.17, "len_k": 0.0}
@@ -107,6 +125,11 @@ func spot_frame(id: String) -> Dictionary:
 
 func _spot_changed(id: String) -> void:
 	_door_goal = 1.0 if id == "garage" else 0.0
+	if clerk != null:                                # T-323: he looks at the camera and waves when it comes to him
+		if id == "freight":
+			clerk.greet()
+		else:
+			clerk.dismiss()
 	if id == "quick":
 		_light_up(3.0)
 
@@ -180,6 +203,12 @@ func _spawn_yard() -> void:
 		yard.append(t)
 
 
+## T-323: a screen opened over the scene ("market" = the freight market: the clerk bows).
+func on_screen(id: String) -> void:
+	if id == "market" and clerk != null:
+		clerk.bow()
+
+
 ## Horn: the player's horn plays, the headlights light up (and their glint in the puddles) for a few seconds.
 func honk() -> void:
 	super.honk()
@@ -212,8 +241,31 @@ func _animate(delta: float) -> void:
 		if _head_t <= 0.0 and truck != null:
 			truck.set_headlights(false)
 	ground.set_light(_head_light, 1.6 if _head_t > 0.0 else 0.0)
+	_animate_t323(delta)
 	door_open = move_toward(door_open, _door_goal, delta / DOOR_OPEN_S)
 	var k: float = door_open * door_open * (3.0 - 2.0 * door_open)
 	door.position.y = k * (MenuStopBuild.DOOR_H - 0.3)
 	door.scale.y = 1.0 - k * 0.9
 	_inside.light_energy = 0.15 + 1.6 * k
+
+
+## T-323: the old fluorescent tube of the booth flickers now and then; the pendant lamp over the map table swings.
+func _animate_t323(delta: float) -> void:
+	if not booth.is_empty():
+		_flicker_t -= delta
+		var k: float = 1.0
+		if _flicker_t < 0.45:
+			k = 0.25 if fmod(_t * 23.0, 1.0) < 0.45 else 1.0
+			if _flicker_t < 0.0:
+				_flicker_t = 7.0 + fmod(_t * 3.7, 5.0)
+		(booth["tube"] as StandardMaterial3D).albedo_color = Color(MenuStopT323.GLOW, MenuStopT323.GLOW, MenuStopT323.GLOW) * k
+		if _tube_light != null:
+			_tube_light.light_energy = MenuStopT323.INSIDE_E * (0.35 + 0.65 * k)
+	if not shop.is_empty():
+		var p: Node3D = shop["pendant"]
+		p.rotation_degrees = Vector3(sin(_t * 0.63 + 1.0) * 1.2, 0.0, sin(_t * 0.9) * 1.8)
+
+
+## T-323 (tests/prints): the tube light state, 0..1.
+func tube_level() -> float:
+	return (booth["tube"] as StandardMaterial3D).albedo_color.r / MenuStopT323.GLOW if not booth.is_empty() else 0.0

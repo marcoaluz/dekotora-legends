@@ -162,6 +162,7 @@ func _quick_race() -> void:
 func _show_market() -> void:
 	_clear_panel()
 	stage.focus_spot("freight")
+	stage.on_screen("market")                     # T-323: o atendente da casinha se curva
 	var fm := FreightMarket.new()
 	fm.back_pressed.connect(_back_to("freight"))
 	fm.contract_chosen.connect(func(c: Dictionary) -> void:

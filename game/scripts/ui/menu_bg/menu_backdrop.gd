@@ -137,6 +137,11 @@ func _spot_changed(_id: String) -> void:
 	pass
 
 
+## T-323: uma tela abriu por cima da cena ("market" = mercado de fretes); as subclasses reagem (o atendente se curva).
+func on_screen(_id: String) -> void:
+	pass
+
+
 ## T-300: buzina do caminhao do jogador (a escolhida na oficina) e farois acesos por alguns segundos.
 func honk() -> void:
 	var gs: Node = get_node_or_null("/root/GameState")

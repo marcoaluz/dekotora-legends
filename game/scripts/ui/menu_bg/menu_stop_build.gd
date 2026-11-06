@@ -68,17 +68,25 @@ static func text_sign(parent: Node3D, text: String, pos: Vector3, col: Color, px
 
 ## Drive-in store on the left: lit window, neon ドライブイン / 24H / 営業中, vending machines and the terrace with the
 ## route map table (Campaign spot). Returns {"open_sign": Label3D, "drivein": Label3D}.
-static func store(parent: Node3D) -> Dictionary:
-	box(parent, Vector3(8.0, 4.4, 26.0), Vector3(STORE_X - 4.0, 2.2, -7.0), Color(0.09, 0.09, 0.1))
-	box(parent, Vector3(0.12, 2.5, 16.0), Vector3(STORE_X + 0.05, 1.45, -2.0), Color(0.66, 0.58, 0.44), 0.12, 0.2)
-	for z in range(-10, 7, 4):
-		box(parent, Vector3(0.16, 2.6, 0.14), Vector3(STORE_X + 0.1, 1.45, float(z)), Color(0.15, 0.15, 0.16))
-	for k in 3:                                          # shelves seen through the glass, with coloured goods
-		box(parent, Vector3(0.04, 0.05, 15.6), Vector3(STORE_X + 0.13, 0.75 + k * 0.62, -2.0), Color(0.2, 0.18, 0.16))
-	var goods: Array[Color] = [Color("#ff5a6a"), Color("#ffd45a"), Color("#5ac8ff"), Color("#7dff8a"), Color("#ffffff")]
-	for i in 30:
-		var gz: float = -9.6 + i * 0.52
-		box(parent, Vector3(0.03, 0.2, 0.3), Vector3(STORE_X + 0.12, 0.88 + (i % 3) * 0.62, gz), goods[(i * 3) % goods.size()].darkened(0.25), 0.3, 0.4)
+## `t323` (T-323): the glass front, the shelves and the terrace table are the detailed MenuStopT323 pieces; the shop
+## body here leaves the room for its inside (4,4 m behind the glass, z -10..6).
+static func store(parent: Node3D, t323: bool = false) -> Dictionary:
+	if t323:
+		var dark := Color(0.09, 0.09, 0.1)
+		box(parent, Vector3(3.55, 4.4, 26.0), Vector3(STORE_X - 6.225, 2.2, -7.0), dark)
+		box(parent, Vector3(4.45, 4.4, 10.0), Vector3(STORE_X - 2.225, 2.2, -15.0), dark)
+		box(parent, Vector3(4.45, 1.44, 16.0), Vector3(STORE_X - 2.225, 3.68, -2.0), dark)
+	else:
+		box(parent, Vector3(8.0, 4.4, 26.0), Vector3(STORE_X - 4.0, 2.2, -7.0), Color(0.09, 0.09, 0.1))
+		box(parent, Vector3(0.12, 2.5, 16.0), Vector3(STORE_X + 0.05, 1.45, -2.0), Color(0.66, 0.58, 0.44), 0.12, 0.2)
+		for z in range(-10, 7, 4):
+			box(parent, Vector3(0.16, 2.6, 0.14), Vector3(STORE_X + 0.1, 1.45, float(z)), Color(0.15, 0.15, 0.16))
+		for k in 3:                                      # shelves seen through the glass, with coloured goods
+			box(parent, Vector3(0.04, 0.05, 15.6), Vector3(STORE_X + 0.13, 0.75 + k * 0.62, -2.0), Color(0.2, 0.18, 0.16))
+		var goods: Array[Color] = [Color("#ff5a6a"), Color("#ffd45a"), Color("#5ac8ff"), Color("#7dff8a"), Color("#ffffff")]
+		for i in 30:
+			var gz: float = -9.6 + i * 0.52
+			box(parent, Vector3(0.03, 0.2, 0.3), Vector3(STORE_X + 0.12, 0.88 + (i % 3) * 0.62, gz), goods[(i * 3) % goods.size()].darkened(0.25), 0.3, 0.4)
 	box(parent, Vector3(0.4, 0.8, 26.2), Vector3(STORE_X + 0.2, 4.0, -7.0), Color(0.16, 0.16, 0.2))
 	box(parent, Vector3(0.08, 0.08, 26.0), Vector3(STORE_X + 0.45, 3.55, -7.0), NEON_CYAN, 5.0)
 	MenuBackdrop.omni(parent, Vector3(STORE_X + 3.0, 2.6, -2.0), WARM, 1.0, 11.0)
@@ -96,6 +104,8 @@ static func store(parent: Node3D) -> Dictionary:
 	var tz: float = -6.5
 	box(parent, Vector3(3.4, 0.12, 6.0), Vector3(STORE_X + 1.7, 3.0, tz), Color(0.35, 0.08, 0.12))
 	box(parent, Vector3(0.05, 0.05, 6.0), Vector3(STORE_X + 3.38, 2.93, tz), NEON_GOLD, 1.4)
+	if t323:
+		return {"open_sign": open_sign, "drivein": drivein}
 	var tx: float = STORE_X + 2.6
 	box(parent, Vector3(1.0, 0.06, 1.7), Vector3(tx, 0.78, tz), Color(0.32, 0.2, 0.12), 0.0, 0.5)
 	box(parent, Vector3(0.08, 0.76, 0.08), Vector3(tx, 0.38, tz), Color(0.2, 0.2, 0.22))
