@@ -209,8 +209,10 @@ func test_presentation_without_audio_files_shows_subtitle() -> void:
 	var vp := VoicePlayer.new()
 	check(not vp.play("kozo_f18", "29"), "sem arquivo: nao toca e nao quebra")
 	vp.free()
-	check_eq(VoiceSubtitle.lines_for({"pt": "Tá com medo?", "romaji": "Bibitten no?", "ja": "ビビってんの？"}, 1).size(), 1, "legenda em portugues")
-	check_eq(VoiceSubtitle.lines_for({"pt": "a", "romaji": "b", "ja": "c"}, 3).size(), 3, "com kanji e romaji")
+	var tx: Dictionary = {"pt": "Tá com medo?", "en": "Scared?", "romaji": "Bibitten no?", "ja": "ビビってんの？"}
+	check_eq(VoiceSubtitle.lines_for(tx, 1), ["Tá com medo?"] as Array[String], "legenda em portugues (T-309: so a traducao)")
+	check_eq(VoiceSubtitle.lines_for(tx, 2), ["Scared?"] as Array[String], "legenda em ingles")
+	check_eq(VoiceSubtitle.lines_for({"pt": "a"}, 2), ["a"] as Array[String], "sem ingles cai no portugues")
 	check(VoiceSubtitle.lines_for({"pt": "a"}, 0).is_empty(), "legenda desligada")
 	check_eq(VoicePlayer.place_for(120.0, 70.0, 0.0, false), VoicePlayer.Place.RADIO, "rival longe = radio")
 	check_eq(VoicePlayer.place_for(10.0, 70.0, 1.0, false), VoicePlayer.Place.TUNNEL, "no tunel = eco")

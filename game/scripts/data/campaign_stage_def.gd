@@ -1,0 +1,61 @@
+class_name CampaignStageDef
+extends Resource
+## T-313: one stage of a campaign chapter: a race against a rival (or the chapter BOSS duel) on a route, at a given
+## time of day, with the win condition, the reward of the FIRST win (money, Fame, an exclusive part) and the Fame
+## needed to start it. The dialogue before and after (portrait + line) is data too. Read by CampaignProgress (pure)
+## and the CAMPANHA screen; the race only reads `route_id`, `rival_id` and `time_of_day` through GameState.pending_stage.
+
+@export var id: StringName
+@export var number: int = 1                         # 1, 2, 3... inside the chapter (the boss is the last one)
+@export var boss: bool = false                      # the chapter's boss duel
+@export var route_id: StringName                    # RouteDef id (data/routes/)
+@export var rival_id: StringName                    # RivalDef id (data/rivals/); "" = the route's rival
+@export var time_of_day: StringName = &""          # TimeOfDay id (night, dusk, day); "" = the route's own
+## Win condition: "first" = arrive first (the deadline of the race still applies, as in every race).
+@export var win: StringName = &"first"
+@export var fame_required: int = 0                  # Fame to START the stage (the previous one must be won too)
+@export var reward_money: int = 0                   # first win only (on top of the race pay)
+@export var reward_fame: int = 0                    # first win only (on top of the race Fame)
+@export var reward_part: String = ""                # PartDef id(s) given on the first win, comma separated ("" = none)
+
+## Map: the stop where the stage starts and the one where it ends (CampaignMap.CITY names).
+@export var from_city: String = ""
+@export var to_city: String = ""
+## Dialogue lines: [{who: "rival" | "player", expr: "taunt" | "angry" | "confident", key: i18n key, voice: "07"}].
+## `voice` = an existing voice line of the rival's voice (VoiceBank) played with the line ("" = silent).
+@export var intro: Array[Dictionary] = []
+@export var outro_win: Array[Dictionary] = []
+@export var outro_lose: Array[Dictionary] = []
+## Save migration (T-313): the old Campaign (T-301/T-304) counted `routes_done[route].won`; a profile that had won this
+## route there starts with this stage won (reward money/Fame not paid again; the exclusive part is given).
+@export var legacy_route: StringName = &""
+
+
+func route() -> RouteDef:
+	var p: String = "res://data/routes/%s.tres" % route_id
+	return load(p) as RouteDef if ResourceLoader.exists(p) else null
+
+
+## The rival of the stage (its own, or the route's).
+func rival() -> RivalDef:
+	var rid: String = String(rival_id)
+	if rid == "":
+		var r: RouteDef = route()
+		rid = String(r.rival_id) if r != null else ""
+	var p: String = "res://data/rivals/%s.tres" % rid
+	return load(p) as RivalDef if rid != "" and ResourceLoader.exists(p) else null
+
+
+## Time of day id of the race (the stage's or the route's).
+func time_id() -> StringName:
+	if time_of_day != &"":
+		return time_of_day
+	var r: RouteDef = route()
+	return r.time_of_day if r != null else &"night"
+
+
+func reward_parts() -> PackedStringArray:
+	var out := PackedStringArray()
+	for id in reward_part.split(",", false):
+		out.append(id.strip_edges())
+	return out

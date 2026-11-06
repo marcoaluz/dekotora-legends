@@ -1,0 +1,18 @@
+{
+ "rect": [
+  129.8,
+  32.6,
+  14.0,
+  8.0
+ ],
+ "size": [
+  1024,
+  723
+ ],
+ "lat_ref": 36.0,
+ "projection": "equirectangular",
+ "sources": [
+  "Natural Earth 1:10m land (public domain)",
+  "Terrain Tiles terrarium z7: SRTM/GMTED2010 (USGS/NASA, public domain), ETOPO1 (NOAA, public domain)"
+ ]
+}

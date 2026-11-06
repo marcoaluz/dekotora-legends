@@ -38,16 +38,20 @@ func test_items_texts_and_looks() -> void:
 		check(txt != String(it[1]) and txt.strip_edges() != "", "texto pt-BR de %s" % it[0])
 		check(MenuBannerLook.LOOKS.has(String(it[0])), "visual da faixa %s" % it[0])
 	check_eq(ids, ["campaign", "freight", "garage", "multiplayer", "quick", "settings", "diary", "quit"], "ordem das faixas")
-	check_eq(String(MenuHome.MAIN_ITEMS[0][2]), "全国制覇", "kanji da Campanha")
-	check_eq(String(MenuHome.SIDE_ITEMS[2][2]), "退出", "kanji de Sair")
+	for it in MenuHome.MAIN_ITEMS:                               # T-311: faixas grandes so com o nome
+		check_eq(String(it[2]), "", "faixa grande %s sem icone" % it[0])
+	for it in MenuHome.SIDE_ITEMS:                               # T-309: icone no lugar do kanji (so nas pequenas)
+		check(UiKit.icon(String(it[2])) != null, "icone da faixa %s (%s)" % [it[0], it[2]])
+	var h: MenuHome = _home()
+	for b in h.banners:
+		check_eq(b.has_icon(), b.small, "faixa %s: icone so se for pequena" % b.id)
+	_free(h)
 
 
-func test_brush_font_has_every_kanji() -> void:
+## T-309: a fonte de pincel ficou so para os letreiros do patio 3D (mundo do jogo), nao para a interface.
+func test_brush_font_has_every_world_sign_kanji() -> void:
 	var font: Font = MenuBanner.kanji_font()
-	var text: String = "所持金名声登録番号無線運送受付整備工場営業中食堂爆走"
-	for it in MenuHome.MAIN_ITEMS + MenuHome.SIDE_ITEMS:
-		text += String(it[2])
-	for ch in text:
+	for ch in "運送受付整備工場営業中食堂爆走":
 		check(font.has_char(ch.unicode_at(0)), "fonte de pincel sem o kanji %s" % ch)
 
 
@@ -187,7 +191,8 @@ func test_radio_and_diary_from_profile() -> void:
 	var msgs: PackedStringArray = MenuRadio.messages(gs)
 	check(msgs.size() >= 4, "radio com o resumo")
 	var total: int = FreightMarket.all_routes().size()
-	check_eq(msgs[0], Tr.t("menu.radio_campaign", [0, total]), "campanha 0 de N no perfil novo")
+	var stages: int = gs.campaign().all_stages().size()         # T-313: o radio conta as etapas da Campanha
+	check_eq(msgs[0], Tr.t("menu.radio_campaign", [0, stages]), "campanha 0 de N no perfil novo")
 	for m in msgs:
 		check(not m.contains("menu.") and m.strip_edges() != "", "mensagem com texto: %s" % m)
 	var rows: Array = DrivingDiary.rows(gs)
@@ -198,7 +203,9 @@ func test_radio_and_diary_from_profile() -> void:
 	rows = DrivingDiary.rows(gs)
 	check_eq(String(rows[0][2]), Tr.t("diary.position", [1]), "melhor posicao no diario")
 	check_eq(String(rows[0][3]), Tr.t("diary.status_won"), "trecho vencido")
-	check_eq(MenuRadio.messages(gs)[0], Tr.t("menu.radio_campaign", [1, total]), "radio conta o trecho vencido")
+	check_eq(MenuRadio.messages(gs)[0], Tr.t("menu.radio_campaign", [0, stages]), "frete vencido nao e etapa da Campanha (T-313)")
+	CampaignProgress.record(gs.profile, gs.campaign().all_stages()[0], {"outcome": "win", "position": 1, "time": 120.0})
+	check_eq(MenuRadio.messages(gs)[0], Tr.t("menu.radio_campaign", [1, stages]), "radio conta a etapa vencida")
 	gs.new_profile()
 
 

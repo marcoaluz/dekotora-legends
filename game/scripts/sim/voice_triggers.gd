@@ -18,19 +18,41 @@ const CRASH_MIN_DV: float = 1.5          # m/s: lighter touches say nothing
 const TRAFFIC_MIN_DV: float = 4.0
 const RIVAL_CRASH_M: float = 60.0
 const START_GRACE_S: float = 4.0         # side by side at the start: no state lines (leading, behind...) before this
+## T-308 etapa 2 (A2): the rival reacts to the player.
+const RETAKE_S: float = 30.0             # passing back someone who passed me within this = "retake" (not "overtake")
+const REACT_M: float = 60.0              # a rival this close (z) comments the player's close pass / scrape / combo
+const COMBO_REACT_EVERY: int = 10        # the rival reacts when the player's combo reaches x10, x20...
 
 var _prev_lane: Array[int] = []
 var _prev_passing: Array[bool] = []
 var _acc: float = 0.0
+var _passed_by: Dictionary = {}          # "bot:other" -> sim time `other` overtook `bot` (for "retake")
 
 
-## Requests from this tick's events (call once per tick with RaceSim.drain_events()).
+## Requests from this tick's events (call once per tick with RaceSim.drain_events(); online/offline the combo
+## events of StyleCombo may come in the same list: they only add the rival's reactions).
 func from_events(sim: RaceSim, evs: Array[Dictionary], out: Array[Dictionary]) -> void:
 	for e in evs:
 		match String(e.get("type", "")):
 			"overtake":
-				_add(sim, out, int(e["truck"]), "overtake", int(e["over"]))
-				_add(sim, out, int(e["over"]), "overtaken", int(e["truck"]))
+				var who: int = int(e["truck"])
+				var over: int = int(e["over"])
+				var key: String = "%d:%d" % [who, over]
+				var back: bool = _passed_by.has(key) and sim.time - float(_passed_by[key]) <= RETAKE_S
+				_passed_by.erase(key)
+				_add(sim, out, who, "retake" if back else "overtake", over)
+				_add(sim, out, over, "overtaken", who)
+				_passed_by["%d:%d" % [over, who]] = sim.time
+			"combo":
+				var p: int = int(e["truck"])
+				if String(e.get("why", "")) == "close":
+					_near_rivals(sim, out, p, "rival_close_pass")
+				var v: int = int(e["value"])
+				var before: int = v - int(e.get("gain", 0))
+				if v > 0 and v / COMBO_REACT_EVERY > before / COMBO_REACT_EVERY:
+					_near_rivals(sim, out, p, "rival_combo")
+			"event_scrape":
+				_near_rivals(sim, out, int(e["truck"]), "rival_scrape")
 			"truck":
 				if float(e["force"]) >= CRASH_MIN_DV:
 					_crash(sim, out, int(e["a"]), String(e["zone_a"]), e["broken_a"] as Array, int(e["b"]))
@@ -164,6 +186,15 @@ func _leading(sim: RaceSim, out: Array[Dictionary], k: int) -> void:
 		_add(sim, out, k, "lead_pressured", who)
 	elif nearest > LEAD_FAR_M:
 		_add(sim, out, k, "lead_comfortable", who)
+
+
+## Every bot within REACT_M of human truck `p` reacts to what `p` just did (A2).
+func _near_rivals(sim: RaceSim, out: Array[Dictionary], p: int, trigger: String) -> void:
+	if p < 0 or p >= sim.trucks.size() or sim.trucks[p].is_bot:
+		return
+	for k in sim.trucks.size():
+		if k != p and absf(sim.trucks[k].z - sim.trucks[p].z) < REACT_M:
+			_add(sim, out, k, trigger, p)
 
 
 ## Only bots ask to talk; humans use the voice button.

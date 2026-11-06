@@ -35,7 +35,10 @@ var perf_probe: bool = false            # T-289: medidor de desempenho (so na bu
 var dev_unlock: bool = false            # modo de teste: dinheiro/Fama infinitos e tudo liberado (GameState.set_dev_unlock)
 var voice_volume: float = 0.9           # T-276: volume das falas (barramento Voice)
 var voice_strong: bool = true           # T-276: "Falas fortes" (desligado = so as educadas, de respeito e confiantes)
-var voice_subs: int = 1                 # T-276: legenda das falas 0 desligada, 1 portugues, 2 + romaji, 3 + kanji e romaji
+var boss_difficulty: int = 1           # T-313: Campanha, chefes 0 facil, 1 normal, 2 dificil (BossTuning)
+var voice_subs: int = 1                 # T-309: legenda das falas 0 desligada, 1 portugues, 2 ingles (nunca japones na tela)
+## T-309: idiomas da interface (game/data/i18n/<id>.json). pt-BR e o padrao.
+const LANGUAGES: Array[String] = ["pt-BR", "en"]
 ## T-189: versao do arquivo de opcoes. Quem vinha de antes (sem a chave) e estava em Alta num PC com Forward+ sobe uma vez para Ultra.
 const GRAPHICS_VERSION: int = 2
 
@@ -68,7 +71,24 @@ func _ready() -> void:
 			fx_reduce_flash = true
 		elif a == "--reduce-shake":                   # T-219 depuracao: tremor reduzido (nao grava)
 			fx_reduce_shake = true
+		elif a.begins_with("--lang="):                # T-309 depuracao/capturas: --lang=pt-BR|en
+			set_language(a.substr(7))
 	quality = UltraLook.clamp_quality(quality)    # Ultra so com Forward+ (celular: Compatibility -> Alta no maximo)
+
+
+## Subtitle mode that matches a UI language (1 Portuguese, 2 English).
+static func sub_for(lang: String) -> int:
+	return 2 if lang == "en" else 1
+
+
+## T-309: switch the UI language; the voice subtitle follows it (unless it is off). Returns true if it changed.
+func set_language(lang: String, follow_subs: bool = true) -> bool:
+	if not lang in LANGUAGES or lang == language:
+		return false
+	language = lang
+	if follow_subs and voice_subs != 0:
+		voice_subs = sub_for(lang)
+	return true
 
 
 func load_settings(path: String = PATH) -> void:
@@ -83,8 +103,13 @@ func load_settings(path: String = PATH) -> void:
 	engine_sound = String(cfg.get_value("audio", "engine_sound", engine_sound))
 	voice_volume = float(cfg.get_value("audio", "voice_volume", voice_volume))
 	voice_strong = bool(cfg.get_value("audio", "voice_strong", voice_strong))
-	voice_subs = clampi(int(cfg.get_value("audio", "voice_subs", voice_subs)), 0, 3)
 	language = String(cfg.get_value("general", "language", language))
+	if not language in LANGUAGES:
+		language = LANGUAGES[0]
+	if cfg.has_section_key("audio", "voice_subtitles"):          # T-309: 0 desligada, 1 portugues, 2 ingles
+		voice_subs = clampi(int(cfg.get_value("audio", "voice_subtitles", voice_subs)), 0, 2)
+	else:                                                        # antes: 0 desligada, 1-3 portugues (+ romaji/kanji)
+		voice_subs = 0 if int(cfg.get_value("audio", "voice_subs", 1)) == 0 else sub_for(language)
 	player_name = String(cfg.get_value("net", "player_name", player_name))
 	server_address = String(cfg.get_value("net", "server_address", server_address))
 	quality = clampi(int(cfg.get_value("graphics", "quality", quality)), 0, 3)
@@ -110,6 +135,7 @@ func load_settings(path: String = PATH) -> void:
 	race_cam_routes = per_route if per_route is Dictionary else {}
 	mirror_mode = clampi(int(cfg.get_value("camera", "mirror_mode", mirror_mode)), 0, 2)
 	cam_letterbox = bool(cfg.get_value("camera", "letterbox", cam_letterbox))
+	boss_difficulty = clampi(int(cfg.get_value("game", "boss_difficulty", boss_difficulty)), 0, 2)
 
 
 func save_settings(path: String = PATH) -> void:
@@ -122,7 +148,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("audio", "engine_sound", engine_sound)
 	cfg.set_value("audio", "voice_volume", voice_volume)
 	cfg.set_value("audio", "voice_strong", voice_strong)
-	cfg.set_value("audio", "voice_subs", voice_subs)
+	cfg.set_value("audio", "voice_subtitles", voice_subs)
 	cfg.set_value("general", "language", language)
 	cfg.set_value("net", "player_name", player_name)
 	cfg.set_value("net", "server_address", server_address)
@@ -147,6 +173,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("camera", "race_cam_routes", race_cam_routes)
 	cfg.set_value("camera", "mirror_mode", mirror_mode)
 	cfg.set_value("camera", "letterbox", cam_letterbox)
+	cfg.set_value("game", "boss_difficulty", boss_difficulty)
 	cfg.save(path)
 
 

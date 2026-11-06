@@ -3,7 +3,7 @@ extends Control
 ## HUD of the race (T-202: Art Truck Battle feel, our own drawing). Layout in HUD units (480x270 on a 16:9 PC; the
 ## CanvasLayer scales 2x), decided by HudLayout:
 ##  - left edge: radar strip (RadarStrip); top left: POSITION + the camera icon (T-198);
-##  - top right: 走行時間 / 残り時間 clocks + route progress with numbered markers + destination (RouteClocks);
+##  - top right: run time / time left clocks + route progress with numbered markers + destination (RouteClocks);
 ##  - bottom right (phone: between the thumbs): analog gauge (SpeedGauge), green arrows + lamps (IndicatorStrip),
 ##    5 status segments with tap/mouse detail (DamageSegments);
 ##  - middle: countdown, banners, cargo notice before the start, curve warning; EventHud is placed by this layout.

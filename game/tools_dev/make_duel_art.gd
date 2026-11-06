@@ -2,11 +2,13 @@ extends SceneTree
 ## T-204: generates the art of the duel opening in assets/textures/duel/ (needs a window, does not run --headless):
 ##   godot --path game -s res://tools_dev/make_duel_art.gd [-- --only=raijin,fujin,title,aura,fog]
 ##   raijin.png / fujin.png  1024x1280 guardians (our drawing, duel_art_raijin.gd / duel_art_fujin.gd)
-##   title_taiketsu.png      1024x560 kanji 対決, red-orange gradient, ink + gold outline (Noto Sans JP Black, OFL)
+##   title_duelo.png / title_duel.png  1024x560 DUELO (pt-BR) / DUEL (en), red-orange gradient, ink + gold outline
+##                           (Noto Sans JP Black, OFL). T-309: the old title_taiketsu.png (kanji) is no longer made/used.
 ##   aura.png                512x512 white flame halo (tinted and added in the game)
 ##   fog_puff.png            256x256 white soft cloud puff (ground fog of the studio)
 ##   driver_base.png / driver_shirt.png  256x256 T-288 portrait of the duel bands (duel_art_driver.gd; the
 ##                           shirt layer is grey and gets the truck colour in the game)
+##   driver_base_taunt.png / driver_base_angry.png  T-313 faces of the Campaign dialogue (--only=driver_expr)
 ## Deterministic (fixed seeds). Shapes are drawn 2x bigger with 4x MSAA and reduced (smooth edges).
 
 const OUT_DIR := "res://assets/textures/duel"
@@ -36,7 +38,8 @@ func _run() -> void:
 	if _want("fujin"):
 		await _save(await _render(Vector2i(1024, 1280), FUJIN.paint), "fujin.png")
 	if _want("title"):
-		await _title()
+		await _title("DUELO", "title_duelo.png")
+		await _title("DUEL", "title_duel.png")
 	if _want("aura"):
 		_save(_aura(512), "aura.png")
 	if _want("fog"):
@@ -49,6 +52,15 @@ func _run() -> void:
 				painter.call(ci))
 			img.resize(256, 256, Image.INTERPOLATE_LANCZOS)
 			_save(img, layer[0])
+	if _want("driver_expr"):                                        # T-313: the faces of the Campaign dialogue
+		for e in ["taunt", "angry"]:
+			DRIVER.expr = e
+			var img2: Image = await _render(Vector2i(1024, 1024), func(ci: CanvasItem) -> void:
+				ci.draw_set_transform(-DRIVER.VIEW_ORIGIN * DRIVER.VIEW_ZOOM * SS, 0.0, Vector2.ONE * DRIVER.VIEW_ZOOM * SS)
+				DRIVER.paint_base(ci))
+			img2.resize(256, 256, Image.INTERPOLATE_LANCZOS)
+			_save(img2, "driver_base_%s.png" % e)
+		DRIVER.expr = ""
 	quit()
 
 
@@ -81,15 +93,17 @@ func _render(size: Vector2i, painter: Callable) -> Image:
 	return img
 
 
-# ---------------------------------------------------------------- title 対決
-func _title() -> void:
+# ---------------------------------------------------------------- title DUELO / DUEL
+func _title(text: String, file: String) -> void:
 	var font := FontVariation.new()
 	font.base_font = load("res://assets/fonts/NotoSansJP.ttf") as FontFile
 	font.variation_opentype = {2003265652: 900}
 	var size := Vector2i(1024, 560)
 	var px: int = 400
-	var text: String = "対決"
 	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	if w > size.x * 0.8:                                            # long words: shrink to fit with the glow
+		px = int(floor(px * size.x * 0.8 / w))
+		w = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var base := Vector2((size.x - w) * 0.5, size.y * 0.5 + (font.get_ascent(px) - font.get_descent(px)) * 0.5 - 6.0)
 	var masks: Array[Image] = []
 	for outline in [0, 46, 70, 112]:                                # fill, ink, gold ring, dark glow
@@ -124,7 +138,7 @@ func _title() -> void:
 			col = _over(col, Color(0.09, 0.02, 0.05, a_ink))                         # ink
 			col = _over(col, Color(grad.r * streak, grad.g * streak, grad.b * streak, a_fill))
 			out.set_pixel(x, y, col)
-	_save(out, "title_taiketsu.png")
+	_save(out, file)
 
 
 static func _over(dst: Color, src: Color) -> Color:

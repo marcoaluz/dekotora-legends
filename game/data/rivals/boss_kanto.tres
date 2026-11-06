@@ -5,16 +5,23 @@
 [resource]
 script = ExtResource("1_avwkx")
 id = &"boss_kanto"
-display_name = "Imperador da Estrada"
+display_name = "Ryū"
 difficulty = 2
-paint = Color(0.9607843, 0.8, 0.3529412, 1)
-part_ids = PackedStringArray("fb_wrap_deck_wide", "skirt_neon_arrows", "mirror_stay_grand", "ladder_neon", "rb_grand_panel", "deck_led_box", "rocket_frame", "boxlight_dash_r", "boxlight_dash_l", "boxlight_dash_top", "mural_ryu_kumo", "rearpaint_ryu", "roofpaint_05", "visor_neon_frame", "underglow_twin")
+paint = Color(0.047058824, 0.043137256, 0.05490196, 1)
+part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "mural_ryu_naniwa", "rearpaint_ryu_naniwa", "roofpaint_03", "underglow_tube")
 boss = true
 taunt_key = "rival.boss_kanto.taunt"
 min_fame = 60
 min_destaque = 140
 truck_key = "rival.boss_kanto.truck"
-crest = "王"
+crest = "R"
 refuse_key = "rival.boss_kanto.refuse"
-voice = "oyaji_m60"
+body = "base"
+voice = "aniki_m40"
 figure = "rival1"
+title_key = "rival.boss_kanto.title"
+part_style = {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+}

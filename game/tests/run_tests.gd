@@ -52,6 +52,8 @@ func _run_file(file: String, script: GDScript) -> void:
 	var settings: Node = root.get_node_or_null("Settings")
 	if settings != null:                        # T-271: o modo de teste do Marco (T-268, dinheiro infinito) nao vale nos testes
 		settings.set("dev_unlock", false)       # (so na memoria; o settings.cfg dele nao muda)
+		settings.set("language", "pt-BR")       # T-309: os testes conferem os textos em portugues (o Marco pode jogar em ingles)
+		settings.set("voice_subs", 1)
 	for method in script.get_script_method_list():
 		var name: String = method["name"]
 		if not name.begins_with("test_"):

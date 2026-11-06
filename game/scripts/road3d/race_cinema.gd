@@ -35,6 +35,7 @@ func start_cut(kind: String, length: float, side: float) -> void:
 	cut_t = length
 	_cut_len = length
 	_side = side
+	_result_t = 0.0
 
 
 func active() -> bool:
@@ -63,12 +64,53 @@ func update_flash(dt: float) -> void:
 		_flash_rect.color.a = 0.0
 
 
+## T-310: camera of the result screen: the player's truck seen from the front 3/4, low, with the panel side of the
+## screen (right) left free: the camera looks a little to the right of the truck, so it sits on the left third. It
+## glides there from wherever the race camera was (no cut) and then drifts slowly, following the truck as it stops.
+const RESULT_DIST: float = 21.0
+const RESULT_SIDE: float = 8.0
+const RESULT_UP: float = 3.6
+const RESULT_SHIFT: float = 4.6           # m to the screen-right of the truck = truck on the left of the frame
+const RESULT_FOV: float = 38.0
+
+var _result_t: float = 0.0
+var _look: Vector3 = Vector3.ZERO
+
+
+static func result_pose(truck_pos: Vector3, basis: Basis, side: float, t: float) -> Array[Vector3]:
+	var fwd: Vector3 = -basis.z                           # truck front (same as apply_cut)
+	var right: Vector3 = basis.x
+	var center: Vector3 = truck_pos + fwd * 5.0 + Vector3.UP * 1.6
+	var drift: float = sin(t * 0.25) * 1.2
+	var pos: Vector3 = center + fwd * (RESULT_DIST + drift) + right * (side * RESULT_SIDE) + Vector3.UP * RESULT_UP
+	var look_dir: Vector3 = (center - pos).normalized()
+	var screen_right: Vector3 = look_dir.cross(Vector3.UP).normalized()
+	return [pos, center + screen_right * RESULT_SHIFT]
+
+
+func _result_shot(dt: float, cam: Camera3D, truck: Node3D) -> bool:
+	_result_t += dt
+	if not (cam.is_inside_tree() and truck.is_inside_tree()):
+		return true
+	var p: Array[Vector3] = result_pose(truck.global_position, truck.global_transform.basis, _side, _result_t)
+	if _result_t <= dt:                                   # first frame: start from the race camera as it is
+		_look = cam.global_position - cam.global_basis.z * 20.0
+	var k: float = 1.0 - exp(-(2.2 if _result_t < 1.5 else 8.0) * dt)
+	cam.global_position = cam.global_position.lerp(p[0], k)
+	_look = _look.lerp(p[1], k)
+	cam.look_at(_look, Vector3.UP)
+	cam.fov = lerpf(cam.fov, RESULT_FOV, minf(3.0 * dt, 1.0))
+	return true
+
+
 ## Posiciona a camera do corte (lateral, olhando o centro do caminhao, deslizando devagar junto com ele).
 ## Devolve true enquanto o corte esta ativo.
 func apply_cut(dt: float, cam: Camera3D, truck: Node3D) -> bool:
 	if cut_t <= 0.0:
 		return false
 	cut_t = maxf(cut_t - dt, 0.0)
+	if _kind == "result":
+		return _result_shot(dt, cam, truck)
 	var prog: float = 1.0 - cut_t / _cut_len
 	var in_tree: bool = cam.is_inside_tree() and truck.is_inside_tree()      # (os testes rodam fora da arvore)
 	var basis: Basis = truck.global_transform.basis if in_tree else truck.basis

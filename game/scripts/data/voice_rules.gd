@@ -6,7 +6,8 @@ extends Resource
 ## Every trigger the simulation can raise (VoiceTriggers). Each must have at least one line (tests).
 const TRIGGERS: Array[String] = ["behind_close", "blocked_traffic", "cut_suffered", "front_braking", "crash_suffered",
 	"crash_side", "crash_given", "traffic_hit", "heavy_damage", "rival_crash", "overtake", "overtaken", "lead_pressured",
-	"lead_comfortable", "pressing", "target_slow", "given_way", "boost", "duel_start", "win", "lose", "provoked"]
+	"lead_comfortable", "pressing", "target_slow", "given_way", "boost", "duel_start", "win", "lose", "provoked",
+	"retake", "rival_close_pass", "rival_scrape", "rival_combo"]     # T-308 etapa 2 (A2: the rival reacts)
 ## Triggers that wait (up to `pending_s`) when the channel is busy instead of being dropped.
 const MUST: Array[String] = ["duel_start", "win", "lose"]
 

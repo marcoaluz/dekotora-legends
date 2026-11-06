@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Adds (or updates) keys in game/data/i18n/pt-BR.json without reformatting the file (T-308).
 
-Usage (project root):  python -I tools/i18n_add.py AFTER_KEY NEW_KEYS.json
+Usage (project root):  python -I tools/i18n_add.py AFTER_KEY NEW_KEYS.json [--lang en]
 NEW_KEYS.json = {"key": "text", ...} (UTF-8). New keys go right after AFTER_KEY, in the given order; a key that
 already exists has its text replaced in place. The result is checked with json.loads before writing.
 """
@@ -17,7 +17,9 @@ def line(k, v):
     return " %s: %s," % (json.dumps(k, ensure_ascii=False), json.dumps(v, ensure_ascii=False))
 
 
-def main(after, keys_path):
+def main(after, keys_path, lang="pt-BR"):
+    global PATH
+    PATH = os.path.join(ROOT, "game", "data", "i18n", lang + ".json")
     new = json.load(open(keys_path, encoding="utf-8"))
     with open(PATH, encoding="utf-8", newline="") as f:
         lines = f.read().split("\n")
@@ -50,4 +52,4 @@ def main(after, keys_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "pt-BR")

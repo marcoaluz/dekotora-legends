@@ -404,6 +404,8 @@ func _ready() -> void:
 ## Hora do dia: a da rota, ou --time=night|dusk|day (depuracao/capturas).
 func _resolve_time_of_day() -> TimeOfDay:
 	var tid: StringName = route.time_of_day if route != null else &"night"
+	if _stage() != null:                          # T-313: etapa da Campanha (o chefe de Kanto corre a noite)
+		tid = _stage().time_id()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--time="):
 			tid = StringName(a.substr(7))
@@ -417,7 +419,7 @@ func _setup_audio() -> void:
 	add_child(_audio)
 	var music: String = "race_night_synthwave"
 	if route != null:
-		var rv: RivalDef = load("res://data/rivals/%s.tres" % route.rival_id) as RivalDef
+		var rv: RivalDef = _route_rival()
 		if rv != null and rv.boss:
 			music = "boss_enka_rock"
 		elif not tod.headlights:
@@ -458,7 +460,7 @@ func _setup_voices() -> void:
 			vid = gs.player_voice()
 		elif k == 1 and rv != null:
 			vid = rv.voice if VoiceBank.is_valid(rv.voice) else vid
-			who = rv.display_name
+			who = RivalDef.shown_name(rv)
 		if k == player:
 			who = Tr.t("voice.you")
 		voices.append(vid if VoiceBank.is_valid(vid) else VoiceBank.PLAYER_DEFAULT)
@@ -579,11 +581,15 @@ func _spawn_field() -> void:
 			node.apply_decals(gs.profile.get("decals", []) as Array)
 		else:
 			var defs: Array[PartDef] = []
+			var styles: Dictionary = {}
 			var paint: Color = FIELD_COLORS[i]
 			var diff: int = clampi(base_diff + (i - 2), 0, 2)
 			if i == 1 and rival != null:
-				for pid in PartRules.fitting_ids(Array(rival.part_ids), node.body_kind, node.cab_kind):   # T-272 e3: so o que cabe
-					defs.append(gs.part(pid))
+				var fit: Array = PartRules.fitting_ids(Array(rival.part_ids), node.body_kind, node.cab_kind)   # T-272 e3: so o que cabe
+				for pid in fit:
+					if gs.part(pid) != null:
+						defs.append(gs.part(pid))
+				styles = rival.styles_for(PackedStringArray(fit))   # T-313: cores do chefe (preto/vermelho, neon vermelho)
 				paint = rival.paint
 				diff = rival.difficulty
 			else:
@@ -594,12 +600,15 @@ func _spawn_field() -> void:
 			for d in defs:
 				parts.append(d.to_sim_part())
 			t.set_loadout(parts)
-			node.apply_loadout(defs)
+			node.apply_loadout(defs, styles)
 			node.set_paint_color(paint)
 			_horns.resize(i + 1)
 			var ph: String = _horn_of(defs, "")
 			_horns[i] = ph if ph != "" else HornCatalog.rival_horn(_sound_seed(i))   # T-173: sem buzina na peca = sorteio
 			_bots.append(BotDriver.new(diff, 100 + i, g.y, i == 1 and rival != null))
+			if i == 1 and rival != null and rival.boss and _stage() != null:   # T-313: chefe da Campanha
+				var bp: Dictionary = BossSetup.apply(t, _bots[_bots.size() - 1], gs.truck_descriptor(), int(Settings.boss_difficulty))
+				print("CHEFE_T313 %s nivel=%d torque+%.0f%%" % [rival.id, int(Settings.boss_difficulty), float(bp["power_bonus"]) * 100.0])
 		node.set_headlights(tod.headlights)
 		node.set_light_pattern(String(gs.profile.get("light_pattern", "steady")) if i == 0 else LightPatterns.IDS[i % LightPatterns.IDS.size()])
 		_trucks.append(node)
@@ -668,6 +677,9 @@ func _pause_options() -> void:
 	op.back_pressed.connect(func() -> void:
 		op.queue_free()
 		_pause_first.grab_focus())
+	op.language_changed.connect(func() -> void:     # T-309: reabre no idioma novo
+		op.queue_free()
+		_pause_options.call_deferred())
 	_pause_root.add_child(op)
 
 
@@ -741,7 +753,7 @@ func _process(delta: float) -> void:
 			var left: float = float(Net.pending_setup["countdown_total"]) - _net_elapsed()   # mesmo relogio do servidor
 			_countdown = maxf(left, 0.0001) if left > -0.4 else 0.0     # espera o "largou" do servidor (ou 0,4 s a mais)
 		_intro_count_shots(before)
-		if before > RaceCinema.START_CUT_BEFORE and _countdown <= RaceCinema.START_CUT_BEFORE:
+		if before > RaceCinema.START_CUT_BEFORE and _countdown <= RaceCinema.START_CUT_BEFORE and not _result_shown:   # (T-310: --demo=result)
 			_cinema.start_cut("start", RaceCinema.START_CUT_S, _cut_side())      # corte lateral na largada
 		if before > 0.0 and _countdown <= 0.0:
 			_hud.show_banner(Tr.t("hud.go"), 1.3)
@@ -1126,12 +1138,15 @@ func _show_result() -> void:
 	print("RESULTADO: ", res)
 	_audio.finish_race(int(res["position"]) == 1)
 	gs.apply_race_result(res, String(route.id) if route != null else "", sim.trucks[player])
+	if _stage() != null:                          # T-313: progresso e premio da etapa; a Campanha mostra o dialogo de depois
+		print("CAMPANHA_T313 ", String(_stage().id), " ", gs.apply_campaign_result(res))
 	_open_result(res, "res://scenes/menu/main_menu.tscn")
 
 
 ## Tela de resultado numa camada propria SEM escala (layout por containers, T-138). `next_scene` = para onde o CONTINUAR leva.
 func _open_result(res: Dictionary, next_scene: String) -> void:
 	_hud_layer.visible = false                   # HUD e toque somem: a tela de resultado fica limpa
+	_cinema.start_cut("result", 1e6, -1.0)       # T-310: a corrida fica ao fundo, caminhao do jogador a esquerda do painel
 	var layer := CanvasLayer.new()
 	layer.layer = 20
 	add_child(layer)
@@ -1141,7 +1156,16 @@ func _open_result(res: Dictionary, next_scene: String) -> void:
 	screen.continue_pressed.connect(func() -> void: SceneFader.go(get_tree(), next_scene))
 
 
+## T-313: etapa da Campanha desta corrida (so offline; com --route= de outra rota a etapa nao vale).
+func _stage() -> CampaignStageDef:
+	if online or gs == null or gs.pending_stage == null or route == null:
+		return null
+	return gs.pending_stage if String(gs.pending_stage.route_id) == String(route.id) else null
+
+
 func _route_rival() -> RivalDef:
+	if _stage() != null:
+		return _stage().rival()
 	if route == null or String(route.rival_id) == "":
 		return null
 	return load("res://data/rivals/%s.tres" % route.rival_id) as RivalDef

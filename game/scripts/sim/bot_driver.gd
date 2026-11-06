@@ -67,6 +67,13 @@ var _react_t: float = 0.0
 var _seen_signal: int = 0
 var _was_off: bool = false
 var provoked_t: float = 0.0            # T-276: s left of bad mood (the player's voice line): opens the duel for sure
+## T-313: campaign BOSS (BossTuning.params): pairs up more, presses longer, cuts in front after passing, uses Passing.
+## Empty = a normal rival (nothing changes, not even the random sequence).
+var boss: Dictionary = {}
+var cut_in_count: int = 0              # times the boss cut into the player's lane in front of him (tests)
+var boost_count: int = 0               # ticks the boss held Passing to catch the player (tests)
+var _cut_check: float = 0.0
+var _prey_dz: float = INF              # last distance to the player (> 0: the player is ahead)
 
 
 ## `no_duel_`: o bot dirige um HUMANO (piloto automatico, cliente de teste) e nao deve duelar com outros humanos.
@@ -76,6 +83,16 @@ func _init(difficulty_: int = Difficulty.NORMAL, seed_: int = 1, preferred_x_: f
 	_rng.seed = seed_
 	preferred_lane = clampi(Lanes.nearest(preferred_x_), Lanes.FIRST, Lanes.LAST)
 	target_lane = preferred_lane
+
+
+## T-313: turns this rival into the chapter's boss (values from BossTuning.params; the sim never reads Settings).
+func set_boss(p: Dictionary) -> void:
+	boss = p.duplicate()
+	rival = true
+
+
+func _bp(key: String, normal: Variant) -> Variant:
+	return boss.get(key, normal) if not boss.is_empty() else normal
 
 
 func _safe_speed(curve: float, grip: float) -> float:
@@ -189,11 +206,11 @@ func _shoulder_escape(sim: RaceSim, me: TruckSim, index: int, horizon: float) ->
 
 
 ## Ninguem ao lado (caminhao ou carro sobreposto em z) na faixa `lane`: trocar para ela nao bate de lado.
-func _lane_side_clear(sim: RaceSim, me: TruckSim, index: int, lane: int) -> bool:
+func _lane_side_clear(sim: RaceSim, me: TruckSim, index: int, lane: int, ignore: int = -1) -> bool:
 	var lx: float = Lanes.X[lane]
 	var margin: float = 4.0
 	for j in sim.trucks.size():
-		if j != index:
+		if j != index and j != ignore:
 			var o: TruckSim = sim.trucks[j]
 			if absf(o.x - lx) < 0.45 and o.z < me.z + me.length + margin and o.z + o.length + margin > me.z:
 				return false
@@ -256,7 +273,7 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	var track: Track = sim.track
 	var speed: float = me.speed
 	var look: float = 30.0 + speed * 1.6
-	var vmax: float = EngineModel.MAX_SPEED * SPEED_FRACTION[difficulty]
+	var vmax: float = EngineModel.MAX_SPEED * float(_bp("speed_fraction", SPEED_FRACTION[difficulty]))
 	# velocidade segura para a curva mais forte a frente
 	var safe: float = vmax
 	var probe: float = 10.0
@@ -317,6 +334,9 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	# duelo com o jogador: emparelha, espelha a seta e empurra
 	if rival:
 		desired = _duel(sim, me, index, dt, desired, obstacle)
+		if not boss.is_empty() and _prey_dz > 4.0 and _prey_dz < float(boss.get("boost_gap_m", 45.0)) and me.passing_charge > 0.05 				and sim.time >= float(boss.get("start_grace", DUEL_START_GRACE)):
+			passing = true                        # T-313: the boss boosts to catch the player just ahead
+			boost_count += 1
 		if target_lane != me.lane and not _open(sim, me, target_lane):
 			target_lane = me.lane if _open(sim, me, me.lane) else target_lane   # never duels into a closed lane
 	# fora da pista (acostamento): volta para a faixa mais proxima
@@ -341,13 +361,15 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 ## Logica do duelo. Devolve a velocidade desejada (so o duelo pode reduzi-la para ficar ao lado; nunca passa de `desired`).
 func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, obstacle: Dictionary) -> float:
 	var pi: int = _find_prey(sim, me, index)
+	_prey_dz = INF
 	if pi < 0:
 		_duel_t = 0.0
 		_seen_signal = 0
 		return desired
 	var prey: TruckSim = sim.trucks[pi]
 	var dz: float = prey.z - me.z                    # > 0: o jogador esta a frente
-	if sim.time < DUEL_START_GRACE or not Lanes.is_road_lane(prey.lane):   # T-156: largada limpa; acostamento: deixa voltar
+	_prey_dz = dz
+	if sim.time < float(_bp("start_grace", DUEL_START_GRACE)) or not Lanes.is_road_lane(prey.lane):   # T-156: largada limpa; acostamento: deixa voltar
 		_duel_t = 0.0
 		_pressing_t = 0.0
 		_closing_lane = -1
@@ -356,7 +378,7 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 	if prey.signal_dir != 0 and absf(dz) < DUEL_RANGE_M * 1.5:
 		if _seen_signal != prey.signal_dir:
 			_seen_signal = prey.signal_dir
-			_react_t = REACT_DELAY[difficulty]
+			_react_t = float(_bp("react_delay", REACT_DELAY[difficulty]))
 		_react_t -= dt
 		var wanted: int = prey.lane + prey.signal_dir
 		if _react_t <= 0.0 and Lanes.is_road_lane(wanted) and wanted != me.lane and absf(me.lane - wanted) <= 1 and _open(sim, me, wanted):
@@ -367,14 +389,28 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 			_react_t = 9.0                            # uma reacao por seta
 	else:
 		_seen_signal = 0
+	# T-313: the boss, just ahead of the player after passing him, cuts into his lane ("fecha")
+	if not boss.is_empty():
+		_cut_check -= dt
+		var gap: Vector2 = boss.get("cut_in_gap", Vector2(6.0, 34.0))
+		# (the player's own truck does not count as "beside": cutting in close in front of him IS the move; his nose
+		# must be behind the boss's tail)
+		if _cut_check <= 0.0 and -dz > gap.x and -dz < gap.y and prey.lane != me.lane and Lanes.is_road_lane(prey.lane) 				and prey.z + prey.length < me.z - 1.0:
+			_cut_check = 0.5
+			if _rng.randf() < float(boss.get("cut_in_chance", 0.6)) and _open(sim, me, prey.lane) 					and _lane_side_clear(sim, me, index, clampi(me.lane + signi(prey.lane - me.lane), Lanes.FIRST, Lanes.LAST), pi):
+				target_lane = clampi(me.lane + signi(prey.lane - me.lane), Lanes.FIRST, Lanes.LAST)
+				_closing_lane = target_lane
+				_lane_timer = 1.2
+				cut_in_count += 1
 	# 2) abre duelo quando esta ao lado
 	_duel_check -= dt
 	if _duel_t <= 0.0 and _duel_check <= 0.0 and absf(dz) < DUEL_RANGE_M:
 		_duel_check = 1.0
 		var roll: float = _rng.randf()                    # always rolled: the random sequence never depends on the mood
-		if roll < DUEL_CHANCE[difficulty] or provoked_t > 0.0:
+		if roll < float(_bp("duel_chance", DUEL_CHANCE[difficulty])) or provoked_t > 0.0:
+			var pe: Vector2 = _bp("press_every", PRESS_EVERY)
 			_duel_t = _rng.randf_range(DUEL_TIME.x, DUEL_TIME.y)
-			_press_t = _rng.randf_range(PRESS_EVERY.x, PRESS_EVERY.y)
+			_press_t = _rng.randf_range(pe.x, pe.y)
 			duel_count += 1
 	if _duel_t <= 0.0:
 		return desired
@@ -397,8 +433,9 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 	else:
 		_press_t -= dt
 		if _press_t <= 0.0 and (obstacle.is_empty() or float(obstacle["gap"]) > 12.0):
-			_press_t = _rng.randf_range(PRESS_EVERY.x, PRESS_EVERY.y)
-			_pressing_t = PRESS_TIME
+			var pe2: Vector2 = _bp("press_every", PRESS_EVERY)
+			_press_t = _rng.randf_range(pe2.x, pe2.y)
+			_pressing_t = float(_bp("press_time", PRESS_TIME))
 			press_count += 1
 		elif _lane_timer <= 0.0:
 			var side: int = 1 if me.x >= prey.x else -1

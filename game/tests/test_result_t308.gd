@@ -88,21 +88,23 @@ func test_ceremony_timeline_and_skip() -> void:
 			elif not e in evs:
 				evs.append(e)
 		steps += 1
-	check_eq(evs, ["pay_done", "fame_done", "stamp", "highlight", "done"], "ordem: dinheiro, fama, placa, faixa, fim")
+	check_eq(evs, ["title", "stamp", "fame_done", "pay_done", "highlight", "done"], "ordem (T-310): titulo, nota, fama, dinheiro, faixa, fim")
 	check(coins >= 14 and coins <= 20, "moedas enquanto o dinheiro sobe (%d)" % coins)
 	check_eq(c.pay_shown(), 66520, "valor final do pagamento")
 	check(c.end_at < 4.5, "cerimonia curta (%.2f s)" % c.end_at)
 	var mid := ResultCeremony.new(66520, 118, false)
-	mid.step(1.0)
+	mid.step(0.5)
+	check_eq(mid.pay_shown(), 0, "o dinheiro ainda nao comecou")
+	mid.step(0.9)
 	check(mid.pay_shown() > 0 and mid.pay_shown() < 66520, "no meio o dinheiro esta subindo")
-	check_eq(mid.fame_shown(), 0, "a Fama ainda nao comecou")
+	check(mid.fame_shown() > 0 and mid.fame_shown() < 118, "a Fama tambem")
 	mid.skip()
 	check(mid.done(), "pular termina")
 	check_eq(mid.pay_shown(), 66520, "pular mostra o valor final")
 	check_eq(mid.stamp(), 1.0, "pular poe a placa no lugar")
 	check(mid.step(0.1).is_empty(), "depois de pular nao toca nada")
 	var lose := ResultCeremony.new(0, 0, false)
-	check(lose.end_at < 1.5, "derrota: so a placa (%.2f s)" % lose.end_at)
+	check(lose.end_at < 2.5, "derrota: curta (%.2f s)" % lose.end_at)
 
 
 func test_screen_first_press_skips_then_continues() -> void:

@@ -30,6 +30,10 @@ var pending_contract: Dictionary = {}          # contrato aceito no Mercado (vaz
 var last_result: Dictionary = {}
 ## Last face-to-face opening shown ("route:rival", T-156): the same duel again = rematch = short version (memory only).
 var last_duel_key: String = ""
+## T-313: etapa da Campanha em andamento (null = corrida comum/frete) e o que a tela da Campanha mostra na volta
+## (dialogo de depois e premio): {stage, won, reward}. So memoria.
+var pending_stage: CampaignStageDef = null
+var campaign_outro: Dictionary = {}
 
 var _part_cache: Dictionary = {}
 
@@ -59,6 +63,7 @@ func new_profile() -> void:
 		"light_pattern": "steady",
 		"cab": CabCatalog.DEFAULT,                     # cabine do caminhao grande (CabCatalog.IDS)
 		"routes_done": {},                             # id -> {best_time, best_position}
+		"campaign": {"stages": {}, "rewarded": {}, "migrated": 1},   # T-313: CampaignProgress (nada a migrar)
 		"player_code": _make_player_code(),
 	}
 	for id in DEFAULT_PARTS:
@@ -115,6 +120,12 @@ func migrate_profile() -> bool:
 	if _retire_old_parts():                          # T-215: pecas antigas de teto sairam do jogo
 		changed = true
 	if _grant_factory_parts():                       # T-272: mural da gueixa para quem ja tinha o baú rosa
+		changed = true
+	if not (profile.get(CampaignProgress.KEY, null) is Dictionary and int((profile[CampaignProgress.KEY] as Dictionary).get("migrated", 0)) >= 1):
+		for pid in CampaignProgress.migrate(profile, CampaignDef.main()):   # T-313: Campanha antiga -> etapas
+			var pd: PartDef = part(pid)
+			if pd != null and not owns(pid):
+				add_owned(pd)
 		changed = true
 	var st: Variant = profile.get("contracts", null)
 	if st is Dictionary and (st as Dictionary).get("list", null) is Array:
@@ -359,6 +370,10 @@ func can_buy(d: PartDef) -> String:
 		return Tr.t("reason.retired")
 	if owns(String(d.id)):
 		return Tr.t("reason.owned")
+	if d.reward_of != "":                            # T-313: premio exclusivo da Campanha (vencer o chefe)
+		var rv_path: String = "res://data/rivals/%s.tres" % d.reward_of
+		var rv: RivalDef = load(rv_path) as RivalDef if ResourceLoader.exists(rv_path) else null
+		return Tr.t("reason.campaign_reward", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
 	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
 		return Tr.t("reason.factory_part", [Tr.t("body." + d.factory_of)])
 	var unfit: String = fit_reason(d)                # T-272 etapa 3: nao se compra peca que nao cabe no caminhao atual
@@ -1401,6 +1416,75 @@ func route_won(id: String) -> bool:
 	return bool(((profile["routes_done"] as Dictionary).get(id, {}) as Dictionary).get("won", false))
 
 
+# ---------------------------------------------------------------- T-313: campanha por capitulos e etapas
+
+func campaign() -> CampaignDef:
+	return CampaignDef.main()
+
+
+## Proxima etapa da campanha (a primeira nao vencida); null = tudo vencido.
+func campaign_next() -> CampaignStageDef:
+	return CampaignProgress.next_stage(profile, campaign())
+
+
+func campaign_status(stage: CampaignStageDef) -> String:
+	return CampaignProgress.status(profile, fame(), stage, campaign())
+
+
+## O rival da etapa aceita o desafio? (Fama e Destaque minimos do RivalDef, como nos fretes.) {ok, name, line, ...}
+func stage_refusal(stage: CampaignStageDef) -> Dictionary:
+	var rv: RivalDef = stage.rival() if stage != null else null
+	if rv == null:
+		return {"ok": true}
+	var ok: bool = Settings.dev_unlock or (fame() >= rv.min_fame and destaque() >= rv.min_destaque)
+	return {"ok": ok, "name": RivalDef.shown_name(rv), "min_fame": rv.min_fame, "min_destaque": rv.min_destaque,
+		"line": "" if ok else Tr.t(rv.refuse_key) if rv.refuse_key != "" else "..."}
+
+
+## Prepara a corrida da etapa: rota, rival e hora vem da etapa; o frete e o melhor contrato do trecho que cabe no bau.
+func start_stage(stage: CampaignStageDef) -> void:
+	pending_stage = stage
+	pending_route = stage.route()
+	pending_contract = {}
+	campaign_outro = {}
+	for c in contract_board():
+		if String(c["route"]) == String(stage.route_id) and contract_block_reason_for_stage(c) == "":
+			if pending_contract.is_empty() or int(c["reward"]) > int(pending_contract["reward"]):
+				pending_contract = (c as Dictionary).duplicate()
+
+
+## Como contract_block_reason, mas sem a recusa do rival da ROTA (na etapa o rival e o da etapa).
+func contract_block_reason_for_stage(c: Dictionary) -> String:
+	if Contracts.missing_body(c, String(profile.get("body", "base"))) != &"":
+		return "body"
+	if float(c["weight_t"]) > capacity_t():
+		return "weight"
+	return ""
+
+
+## Depois de apply_race_result numa etapa: grava o progresso e paga o premio da PRIMEIRA vitoria (dinheiro, Fama e
+## a peca exclusiva, que vai para a garagem sem instalar). Guarda `campaign_outro` para a tela da Campanha mostrar o
+## dialogo de depois e o premio. Devolve o premio ({first, money, fame, part, won}).
+func apply_campaign_result(res: Dictionary) -> Dictionary:
+	if pending_stage == null:
+		return {}
+	var stage: CampaignStageDef = pending_stage
+	var rw: Dictionary = CampaignProgress.record(profile, stage, res)
+	if bool(rw.get("first", false)):
+		var key: String = "money_real" if profile.has("money_real") else "money"   # modo de teste: o premio e real
+		profile[key] = int(profile.get(key, 0)) + int(rw["money"])
+		profile["fame"] = int(profile.get("fame", 0)) + int(rw["fame"])
+		for pid in String(rw["part"]).split(",", false):
+			var d: PartDef = part(pid.strip_edges())
+			if d != null and not owns(String(d.id)):
+				add_owned(d)
+	campaign_outro = {"stage": String(stage.id), "won": bool(rw.get("won", false)), "reward": rw}
+	pending_stage = null
+	save_profile()
+	profile_changed.emit()
+	return rw
+
+
 # ---------------------------------------------------------------- contratos (Mercado de fretes)
 
 ## Estado salvo dos contratos: {"seed", "list", "done"} (cria se o perfil e antigo).
@@ -1469,7 +1553,7 @@ func rival_refusal(route_id: String) -> Dictionary:
 	if rv == null:
 		return {"ok": true}
 	var ok: bool = Settings.dev_unlock or (fame() >= rv.min_fame and destaque() >= rv.min_destaque)
-	return {"ok": ok, "name": rv.display_name, "min_fame": rv.min_fame, "min_destaque": rv.min_destaque,
+	return {"ok": ok, "name": RivalDef.shown_name(rv), "min_fame": rv.min_fame, "min_destaque": rv.min_destaque,
 		"line": "" if ok else Tr.t(rv.refuse_key) if rv.refuse_key != "" else "..."}
 
 

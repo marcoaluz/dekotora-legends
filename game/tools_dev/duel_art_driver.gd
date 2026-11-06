@@ -38,6 +38,11 @@ const SH_LAPEL_SH := Color(0.28, 0.28, 0.3)
 const SH_FOLD := Color(0.6, 0.6, 0.62)
 
 
+## T-313: expression of the face ("" = the T-288 one = confident; "taunt" = one brow up and a wide smirk; "angry" =
+## brows down in a V and the mouth open, shouting). Only brows and mouth change (the glasses hide the eyes).
+static var expr: String = ""
+
+
 static func paint_base(ci: CanvasItem) -> void:
 	_neck(ci)
 	_tee(ci)
@@ -142,8 +147,16 @@ static func _ear(ci: CanvasItem) -> void:
 
 static func _features(ci: CanvasItem) -> void:
 	# brows (above the glasses)
-	K.brush(ci, _pts([Vector2(470, 312), Vector2(515, 298), Vector2(566, 306)]), 24.0, K.INK, 0.35, 0.6, 0.2)
-	K.brush(ci, _pts([Vector2(392, 320), Vector2(424, 308), Vector2(450, 312)]), 17.0, K.INK, 0.4, 0.5, 0.3)
+	if expr == "angry":                                             # V: the inner ends pulled down to the nose
+		K.brush(ci, _pts([Vector2(470, 330), Vector2(515, 304), Vector2(570, 292)]), 26.0, K.INK, 0.35, 0.6, 0.2)
+		K.brush(ci, _pts([Vector2(390, 306), Vector2(424, 314), Vector2(452, 330)]), 19.0, K.INK, 0.4, 0.5, 0.3)
+		K.brush(ci, _pts([Vector2(452, 318), Vector2(458, 336)]), 6.0, SKIN_SH, 0.5, 0.4, 0.3)        # frown crease
+	elif expr == "taunt":                                           # the near brow raised high, the far one flat
+		K.brush(ci, _pts([Vector2(470, 300), Vector2(515, 276), Vector2(566, 290)]), 24.0, K.INK, 0.35, 0.6, 0.2)
+		K.brush(ci, _pts([Vector2(392, 324), Vector2(424, 316), Vector2(450, 318)]), 17.0, K.INK, 0.4, 0.5, 0.3)
+	else:
+		K.brush(ci, _pts([Vector2(470, 312), Vector2(515, 298), Vector2(566, 306)]), 24.0, K.INK, 0.35, 0.6, 0.2)
+		K.brush(ci, _pts([Vector2(392, 320), Vector2(424, 308), Vector2(450, 312)]), 17.0, K.INK, 0.4, 0.5, 0.3)
 	# nose (3/4: the tip sticks out to the left), shade under it
 	var nose := _pts([Vector2(436, 380), Vector2(410, 410), Vector2(374, 430), Vector2(378, 446), Vector2(418, 450),
 		Vector2(440, 438)])
@@ -165,8 +178,21 @@ static func _features(ci: CanvasItem) -> void:
 	K.brush(ci, _pts([Vector2(564, 342), Vector2(596, 350), Vector2(616, 362)]), 9.0, K.INK, 0.5, 0.8, 0.5)
 	# thin moustache, firm mouth with a small smirk, lower lip shade
 	K.brush(ci, _pts([Vector2(380, 466), Vector2(414, 460), Vector2(452, 464), Vector2(472, 476)]), 15.0, HAIR, 0.45, 0.4, 0.3)
-	K.brush(ci, _pts([Vector2(394, 486), Vector2(428, 490), Vector2(462, 480)]), 9.0, LIP, 0.5, 0.4, 0.2)
-	K.brush(ci, _pts([Vector2(410, 502), Vector2(440, 504)]), 6.0, SKIN_SH, 0.5, 0.3, 0.3)
+	if expr == "angry":                                             # open, shouting: dark mouth with the teeth on top
+		var m: PackedVector2Array = K.union([K.ellipse(Vector2(428, 494), 36.0, 20.0, 0.05), K.ellipse(Vector2(438, 502), 26.0, 16.0)])
+		K.ink(ci, m, 6.0)
+		K.fill(ci, m, Color("#2a0b0c"))
+		for q in Geometry2D.intersect_polygons(m, K.ellipse(Vector2(430, 480), 40.0, 9.0)):
+			K.fill(ci, q, Color("#f4efe6"))
+		for q2 in Geometry2D.intersect_polygons(m, K.ellipse(Vector2(436, 512), 18.0, 7.0)):
+			K.fill(ci, q2, Color("#b8474a"))                           # tongue
+	elif expr == "taunt":                                           # wide one-sided smirk with a cheek line
+		K.brush(ci, _pts([Vector2(392, 490), Vector2(430, 492), Vector2(470, 472)]), 9.0, LIP, 0.5, 0.4, 0.2)
+		K.brush(ci, _pts([Vector2(474, 462), Vector2(484, 476), Vector2(480, 490)]), 6.0, SKIN_SH, 0.5, 0.4, 0.3)
+		K.brush(ci, _pts([Vector2(412, 504), Vector2(444, 504)]), 6.0, SKIN_SH, 0.5, 0.3, 0.3)
+	else:
+		K.brush(ci, _pts([Vector2(394, 486), Vector2(428, 490), Vector2(462, 480)]), 9.0, LIP, 0.5, 0.4, 0.2)
+		K.brush(ci, _pts([Vector2(410, 502), Vector2(440, 504)]), 6.0, SKIN_SH, 0.5, 0.3, 0.3)
 	# cheek and jaw line
 	K.brush(ci, _pts([Vector2(566, 420), Vector2(552, 470), Vector2(520, 506)]), 8.0, SKIN_SH, 0.5, 0.3, 0.2)
 

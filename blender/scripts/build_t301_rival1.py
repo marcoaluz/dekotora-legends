@@ -5,7 +5,7 @@ Uso (na raiz do projeto):
     blender -b --factory-startup -P blender/scripts/build_t301_rival1.py -- [--src PASTA] [--only glb,portrait,preview]
       --src      pasta com o .fbx (padrão docs/Referencias/chefe_01/Rival1; fora do Git)
       saídas:    game/assets/people/rival1/rival1.glb  (malha ~10 mil triângulos, 66 ossos, textura 1024, animação "idle")
-                 game/assets/ui/portraits/rival1.png   (retrato 512x640, fundo transparente)
+                 game/assets/ui/portraits/rival1.png   (retrato 512x640, fundo transparente; T-316: com o cigarro aceso)
                  blender/renders/t301/preview.png      (4 quadros da animação, de frente)
 Determinístico: mesma entrada, mesma saída. Sem Pillow (redução de imagem pelo próprio Blender).
 """
@@ -15,6 +15,9 @@ import sys
 
 import bpy
 from mathutils import Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import t316_cigarette as CIG  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TEX_BASE = 1024          # cor (era 4096)
@@ -127,9 +130,12 @@ def bounds(mesh):
     return lo, hi
 
 
-def render_portrait(mesh, act):
+def render_portrait(mesh, act, arm=None):
     scene = bpy.context.scene
     scene.frame_set(int(act.frame_range[0]))
+    head_pb = next((pb for pb in arm.pose.bones if pb.name.lower().endswith("head")), None) if arm is not None else None
+    if head_pb is not None:                   # T-316: the lit cigarette of the game, between the lips, with its smoke
+        CIG.smoke(CIG.add(arm, head_pb.name, CIG.DIR_PORTRAIT))
     lo, hi = bounds(mesh)
     h = hi.z - lo.z
     head = Vector(((lo.x + hi.x) * 0.5, (lo.y + hi.y) * 0.5, lo.z + h * 0.86))
@@ -176,7 +182,7 @@ def main():
     if "glb" in only:
         export_glb(mesh, arm)
     if "portrait" in only:
-        render_portrait(mesh, act)
+        render_portrait(mesh, act, arm)
     if "preview" in only:
         render_preview(mesh, act)
 

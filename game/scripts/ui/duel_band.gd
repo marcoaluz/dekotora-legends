@@ -1,19 +1,21 @@
 class_name DuelBand
 extends Control
 ## Overlay of the duel opening (T-156, redone in T-204), drawn in the HUD's 480x270 layout (parent CanvasLayer scale
-## 2): fade from black, TV letterbox, the title 対決 slamming in, the bands of both drivers at the bottom (portrait,
+## 2): fade from black, TV letterbox, the title DUELO / DUEL (T-309: was the kanji 対決) slamming in, the bands of both drivers at the bottom (portrait,
 ## driver, truck, destaque), the lightning bolt with its single flash (or the soft violet glow with "reduce flashes"),
 ## the "tap to skip" hint and, online after a skip, "the start is in N s". Only drawing: DuelIntro feeds the clock.
 
 const PINK := Color("#ff2e88")
 const GOLD := Color("#f5cc5a")
 const CYAN := Color("#21e6ff")
+const BOSS_RED := Color("#ff2a2a")                                   # T-313: the boss's band and tag
 const BAR_H: float = 16.0
 # T-288: drawn portrait (tools_dev/make_duel_art.gd --only=driver); before it, the T-186 bust of the scenery man
 # (people/bust_*.png) with the T-199 overlay looked like a shop mannequin.
 const BUST_BASE := "res://assets/textures/duel/driver_base.png"
 const BUST_SHIRT := "res://assets/textures/duel/driver_shirt.png"
-const TITLE_TEX := "res://assets/textures/duel/title_taiketsu.png"   # T-204 (tools_dev/make_duel_art.gd)
+## T-309: title art per UI language (tools_dev/make_duel_art.gd --only=title); the old title_taiketsu.png (kanji) is unused.
+const TITLE_TEX := {"pt-BR": "res://assets/textures/duel/title_duelo.png", "en": "res://assets/textures/duel/title_duel.png"}
 const NAME_SIZES: Array[int] = [16, 13, 11]                          # fixed sizes only (one glyph cache each)
 
 ## {driver, truck, crest, color, destaque, line}: [0] = player (left), [1] = rival (right).
@@ -37,6 +39,8 @@ var _photos: Dictionary = {}             # T-301: portrait path -> Texture2D
 var _title: Texture2D
 var _bolt: Array[PackedVector2Array] = []
 var _bolt_key: Vector4 = Vector4.ZERO
+## T-313: big photo of the BOSS standing next to his truck when there is no 3D figure (quality Baixa / no model).
+var boss_photo: Texture2D
 
 
 func _ready() -> void:
@@ -47,8 +51,9 @@ func _ready() -> void:
 	_hf = UiTheme.heading_font(true)
 	_bf = load(UiTheme.BODY_FONT) as Font
 	_jf = load("res://assets/fonts/NotoSansJP.ttf") as Font
-	if ResourceLoader.exists(TITLE_TEX):
-		_title = load(TITLE_TEX) as Texture2D
+	var tex: String = String(TITLE_TEX.get(Tr.language(), TITLE_TEX["pt-BR"]))
+	if ResourceLoader.exists(tex):
+		_title = load(tex) as Texture2D
 
 
 func _process(_delta: float) -> void:
@@ -77,6 +82,8 @@ func _draw() -> void:
 		_title_layer(w, h)
 		var slide: float = DuelPlan.bands_in(t_intro)
 		if slide > 0.0:
+			if boss_photo != null:
+				_boss_photo(slide, w, h)
 			_band(0, slide, w, h)
 			_band(1, slide, w, h)
 	if letterbox > 0.0:
@@ -110,7 +117,7 @@ func _shadowed(f: Font, p: Vector2, s: String, sz: int, col: Color, align: int =
 	draw_string(f, p, s, align, width, sz, col)
 
 
-# ---------------------------------------------------------------- title 対決
+# ---------------------------------------------------------------- title DUELO / DUEL
 
 func _title_layer(w: float, h: float) -> void:
 	var st: Vector2 = DuelPlan.title_state(t_intro)
@@ -159,7 +166,8 @@ func _band(i: int, slide: float, w: float, h: float) -> void:
 		return
 	var c: Dictionary = cards[i]
 	var right: bool = i == 1
-	var accent: Color = GOLD if right else PINK
+	var boss: bool = right and bool(c.get("boss", false))     # T-313: the chapter's boss: red band + CHEFE tag
+	var accent: Color = (BOSS_RED if boss else GOLD) if right else PINK
 	var bw: float = minf(190.0, w * 0.5 - 22.0)
 	var x0: float = (w - bw - 10.0) if right else 10.0
 	var off: float = (bw + 20.0) * (1.0 - slide)
@@ -182,6 +190,29 @@ func _band(i: int, slide: float, w: float, h: float) -> void:
 	_text(_jf, Vector2(tx, r.position.y + 27), String(c.get("truck", "")), 9, accent.lerp(Color.WHITE, 0.45), al, tw)
 	var dest: String = "%s %d" % [Tr.t("intro.destaque"), int(c.get("destaque", 0))]
 	_text(_bf, Vector2(tx, r.position.y + 37), dest, 8, CYAN, al, tw)
+	if boss:
+		var tag: String = Tr.t("intro.boss_tag")
+		var title: String = String(c.get("title", ""))
+		if title != "":
+			tag = "%s · %s" % [tag, title]
+		var tag_w: float = minf(_bf.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 14.0, bw)
+		var tr_ := Rect2(r.end.x - tag_w, r.position.y - 13.0, tag_w, 11.0)
+		draw_rect(tr_, Color(0.55, 0.02, 0.04, 0.92))
+		draw_rect(tr_, BOSS_RED, false, 1.0)
+		_text(_bf, Vector2(tr_.position.x, tr_.position.y + 8.5), tag, 8, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, tag_w)
+
+
+## T-313: the boss in 2D, big, standing at the right side above his band (fallback for the 3D figure).
+func _boss_photo(slide: float, w: float, h: float) -> void:
+	var ph: Texture2D = boss_photo
+	var ph_h: float = h * 0.64
+	var ph_w: float = ph_h * float(ph.get_width()) / float(ph.get_height())
+	var x: float = w - ph_w - 6.0 + (1.0 - slide) * 60.0
+	var y: float = h - BAR_H - 46.0 - ph_h + 6.0
+	var gc := Vector2(x + ph_w * 0.5, y + ph_h * 0.42)
+	for k in 4:                                                      # soft red neon glow behind him (round, no box)
+		draw_circle(gc, ph_w * (0.62 - k * 0.12), Color(1, 0.08, 0.06, 0.06 * slide))
+	draw_texture_rect(ph, Rect2(x, y, ph_w, ph_h), false, Color(1, 1, 1, slide))
 
 
 ## Biggest of the fixed name sizes that fits `width`.
@@ -193,8 +224,8 @@ func _name_size(s: String, width: float) -> int:
 
 
 ## Portrait square: the driver (T-288 drawing; base layer + happi coat layer in the truck's paint), facing the
-## other band, with the crest kanji as a small badge; without the art, the crest circle.
-func _crest(c: Vector2, r: float, col: Color, kanji: String, edge: Color, right: bool = false, portrait: String = "") -> void:
+## other band, with the crest letter as a small badge; without the art, the crest circle.
+func _crest(c: Vector2, r: float, col: Color, letter: String, edge: Color, right: bool = false, portrait: String = "") -> void:
 	var sq := Rect2(c - Vector2(r + 3, r + 3), Vector2(r + 3, r + 3) * 2.0)
 	draw_rect(sq, Color(0, 0, 0, 0.6))
 	if portrait != "":                                   # T-301: photo of the rival's 3D figure (face and chest)
@@ -221,12 +252,12 @@ func _crest(c: Vector2, r: float, col: Color, kanji: String, edge: Color, right:
 		var b := Vector2(sq.position.x + 6.0, sq.end.y - 6.0) if right else Vector2(sq.end.x - 6.0, sq.end.y - 6.0)
 		draw_circle(b, 6.0, col.darkened(0.15))
 		draw_arc(b, 6.0, 0.0, TAU, 20, Color(1, 1, 1, 0.8), 1.0)
-		if kanji != "":
-			_text(_jf, b + Vector2(-6.0, 3.5), kanji, 9, Color(0.08, 0.06, 0.1) if col.get_luminance() > 0.6 else Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 12.0)
+		if letter != "":
+			_text(_hf, b + Vector2(-6.0, 3.5), letter, 9, Color(0.08, 0.06, 0.1) if col.get_luminance() > 0.6 else Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 12.0)
 		return
 	draw_rect(sq, edge, false, 1.5)
 	draw_circle(c, r, col.darkened(0.15))
 	draw_arc(c, r, 0.0, TAU, 40, Color(1, 1, 1, 0.7), 1.2)
-	if kanji != "":
+	if letter != "":
 		var lum: float = col.get_luminance()
-		_text(_jf, c + Vector2(-r, 7.0), kanji, 20, Color(0.08, 0.06, 0.1) if lum > 0.6 else Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0)
+		_text(_hf, c + Vector2(-r, 7.0), letter, 20, Color(0.08, 0.06, 0.1) if lum > 0.6 else Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, r * 2.0)

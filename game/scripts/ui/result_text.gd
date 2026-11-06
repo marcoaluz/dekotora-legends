@@ -31,6 +31,76 @@ static func title(res: Dictionary) -> String:
 	return Tr.t("result.title_timeout")
 
 
+## T-310: big headline (VITÓRIA / DERROTA / TEMPO ESGOTADO). The game has no tie: positions are always distinct.
+static func headline(res: Dictionary) -> String:
+	match String(res.get("outcome", "win")):
+		"win":
+			return Tr.t("result.headline_win")
+		"lose_rival":
+			return Tr.t("result.headline_lose")
+	return Tr.t("result.headline_timeout")
+
+
+## T-310: position line under the headline ("1º LUGAR").
+static func position_text(res: Dictionary) -> String:
+	return Tr.t("result.position", [int(res.get("position", 1))])
+
+
+## T-310: short summary chips [icon, text, color] (cargo, parts, fame or why there is none; the spare time is in the
+## line under the title): the long phrases of lines() turned into a few words each, same data.
+static func chips(res: Dictionary) -> Array:
+	var out: Array = []
+	var won: bool = String(res.get("outcome", "win")) == "win"
+	var loss: float = float(res.get("cargo_loss", 0.0))
+	if loss <= 0.0005:
+		out.append(["package", Tr.t("result.chip_cargo_ok"), UiTheme.GOOD])
+	else:
+		var pct: int = maxi(roundi(loss / TruckSim.MAX_CARGO_LOSS * 100.0), 1)
+		var why: PackedStringArray = []
+		if int(res.get("cargo_hits", 0)) > 0:
+			why.append(count(int(res["cargo_hits"]), "result.hits"))
+		if int(res.get("cargo_touches", 0)) > 0:
+			why.append(count(int(res["cargo_touches"]), "result.touches"))
+		var t: String = Tr.t("result.chip_cargo_lost", [pct])
+		if not why.is_empty():
+			t += " (" + ", ".join(why) + ")"
+		out.append(["package", t, UiTheme.WARN])
+	var broken: int = 0
+	var dent: int = 0
+	for p in res.get("parts", []) as Array:
+		match String((p as Dictionary).get("state", "ok")):
+			"broken":
+				broken += 1
+			"dent":
+				dent += 1
+	if broken == 0 and dent == 0:
+		out.append(["shield", Tr.t("result.chip_parts_ok"), UiTheme.GOOD])
+	else:
+		var bits: PackedStringArray = []
+		if broken > 0:
+			bits.append(count(broken, "result.broken"))
+		if dent > 0:
+			bits.append(count(dent, "result.dented"))
+		out.append(["wrench", ", ".join(bits), UiTheme.BAD if broken > 0 else UiTheme.WARN])
+	if won:
+		out.append(["star", Tr.t("result.chip_fame", [int(res.get("fame", 0)), count(int(res.get("overtakes", 0)), "result.overtakes")]), UiTheme.CYAN])
+	else:
+		out.append(["star", Tr.t("result.chip_no_fame"), UiTheme.TEXT_DIM])
+	return out
+
+
+## T-310: why there was no payment ("" = there was).
+static func no_pay_reason(res: Dictionary) -> String:
+	if int(res.get("pay", 0)) > 0:
+		return ""
+	match String(res.get("outcome", "win")):
+		"lose_rival":
+			return Tr.t("result.no_pay_lose")
+		"timeout":
+			return Tr.t("result.no_pay_timeout")
+	return Tr.t("result.no_pay_zero")
+
+
 ## Frases em ordem: desfecho, carga, pecas, fama.
 static func lines(res: Dictionary) -> Array[String]:
 	var out: Array[String] = []

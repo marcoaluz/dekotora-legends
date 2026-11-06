@@ -1,19 +1,18 @@
 class_name ResultHighlight
 extends Control
-## T-308 (B4): "NOVO RECORDE" banner of the result screen: a lacquered plate with a pink border, a gold icon (trophy,
-## clock, star...; T-309: no Japanese script in the UI), the title and what improved ("3:02,10 (antes 3:05,40)"). A diagonal light sweeps over it every
-## SHINE_EVERY seconds and the plate breathes a little (brighter modulate). Up to 2 highlights (RaceHighlights).
+## T-308 (B4) / T-310: "NOVO RECORDE" banner of the result header: a navy plate with a pink neon edge, a gold icon
+## (trophy = first win, clock = record time, star = better grade, bolt = higher Destaque; no Japanese script, T-309),
+## the title and what improved ("3:02,10 (antes 3:05,40)"); a second highlight gets a third line (T-312). A light band
+## sweeps over it every few seconds and it breathes a little. Data = RaceHighlights (in the result).
 ## `set_reveal(k)` slides it in; `set_shine(s)` = seconds since it appeared (deterministic, from the ceremony clock).
 
-const SIZE := Vector2(232, 80)
-const SHINE_EVERY: float = 1.8
-const SHINE_S: float = 0.55
+const SIZE := Vector2(250, 46)
+const SIZE_TWO := Vector2(250, 58)                # T-312: two highlights = one more line
 const ICONS: Dictionary = {"first_win": "trophy", "record_time": "clock", "grade": "star", "destaque": "zap"}
 
 var items: Array = []
 var _plate: PanelContainer
-var _shine: Control
-var _shine_x: float = -1.0
+var _shine: ShineSweep
 var _k: float = 1.0
 
 
@@ -46,16 +45,16 @@ func setup(list: Array) -> void:
 	_plate = PanelContainer.new()
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_plate.clip_contents = true
-	var sb: StyleBoxFlat = UiTheme.box(MenuPlates.LACQUER, UiTheme.PINK, 2, 6, 6)
-	sb.shadow_color = Color(UiTheme.PINK, 0.45)
-	sb.shadow_size = 8
+	var sb: StyleBoxFlat = UiTheme.box(Color("#0b1222"), UiTheme.PINK, 2, 6, 5)
+	sb.shadow_color = Color(UiTheme.PINK, 0.4)
+	sb.shadow_size = 7
 	_plate.add_theme_stylebox_override("panel", sb)
 	add_child(_plate)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 6)
+	h.add_theme_constant_override("separation", 7)
 	_plate.add_child(h)
 	var first: Dictionary = items[0]
-	var ic: TextureRect = UiKit._icon_rect(String(ICONS.get(String(first.get("kind", "")), "star")), 26, UiTheme.GOLD)
+	var ic: TextureRect = UiKit._icon_rect(String(ICONS.get(String(first.get("kind", "")), "star")), 22, UiTheme.GOLD)
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(ic)
 	var v := VBoxContainer.new()
@@ -63,28 +62,27 @@ func setup(list: Array) -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_child(v)
-	var t: Label = UiTheme.label(title_of(first), 17, UiTheme.GOLD)
-	t.add_theme_font_override("font", UiTheme.heading_font(true))
-	v.add_child(_fit(t))
-	v.add_child(_fit(UiTheme.label(detail_of(first), 13, UiTheme.TEXT)))
-	if items.size() > 1:
-		var second: Dictionary = items[1]
-		v.add_child(_fit(UiTheme.label("+ %s %s" % [title_of(second), detail_of(second)], 11, Color("#ffd6ea"))))
-	_shine = Control.new()
-	_shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_shine.draw.connect(_draw_shine)
+	var t: Label = UiKit.heading(title_of(first), 16, UiTheme.GOLD)
+	v.add_child(_fit(t, 13))
+	v.add_child(_fit(UiTheme.label(detail_of(first), 12, UiTheme.TEXT), 10))
+	if items.size() > 1:                              # T-312: the second highlight gets its own line (was cut "destaque…")
+		custom_minimum_size = SIZE_TWO
+		var second: Label = UiKit.heading("%s  %s" % [title_of(items[1]), detail_of(items[1])], 11, Color(UiTheme.GOLD, 0.85), false)
+		second.name = "Second"
+		v.add_child(_fit(second, 9))
+	_shine = ShineSweep.new()
+	_shine.every = 1.8
+	_shine.sweep_s = 0.55
 	add_child(_shine)
 	resized.connect(_place)
 	_place()
 	set_reveal(_k)
 
 
-## A label never pushes the plate wider than SIZE (ellipsis instead).
-static func _fit(l: Label) -> Label:
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+## A label never pushes the plate wider than SIZE: it shrinks down to `min_px` to fit (T-312; ellipsis only after that).
+static func _fit(l: Label, min_px: int) -> Label:
 	l.custom_minimum_size = Vector2(10, 0)
-	return l
+	return LabelFit.attach(l, min_px)
 
 
 func _place() -> void:
@@ -97,37 +95,22 @@ func _place() -> void:
 	_shine.size = size
 
 
-## 0 = hidden, 1 = in place (slides from the left and widens).
+## 0 = hidden, 1 = in place (slides from the left and widens). This Control keeps its space either way.
 func set_reveal(k: float) -> void:
 	_k = clampf(k, 0.0, 1.0)
 	if _plate == null:
 		return
-	_plate.visible = _k > 0.0                        # (this Control stays: it keeps the title centered)
+	_plate.visible = _k > 0.0
+	_shine.visible = _k >= 1.0
 	var e: float = 1.0 - pow(1.0 - _k, 3.0)
 	_plate.scale = Vector2(lerpf(0.4, 1.0, e), 1.0)
 	_plate.modulate.a = e
 
 
-## `s` = seconds since it appeared: soft breathing glow + a light band crossing every SHINE_EVERY seconds.
+## `s` = seconds since it appeared: soft breathing glow + the light band.
 func set_shine(s: float) -> void:
 	if _plate == null or s < 0.0:
 		return
-	var breath: float = 1.0 + 0.18 * (0.5 + 0.5 * sin(s * TAU / 1.2))
+	var breath: float = 1.0 + 0.16 * (0.5 + 0.5 * sin(s * TAU / 1.2))
 	_plate.modulate = Color(breath, breath, breath, _plate.modulate.a)
-	var ph: float = fmod(s, SHINE_EVERY)
-	_shine_x = ph / SHINE_S if ph < SHINE_S else -1.0
-	_shine.queue_redraw()
-
-
-func _draw_shine() -> void:
-	if _shine_x < 0.0 or _k < 1.0:
-		return
-	var w: float = size.x
-	var x: float = lerpf(-60.0, w + 60.0, _shine_x)
-	var band := PackedVector2Array([Vector2(x - 18, size.y), Vector2(x + 6, size.y), Vector2(x + 40, 0), Vector2(x + 16, 0)])
-	var thin := PackedVector2Array([Vector2(x + 10, size.y), Vector2(x + 14, size.y), Vector2(x + 48, 0), Vector2(x + 44, 0)])
-	var rect := PackedVector2Array([Vector2(3, 3), Vector2(w - 3, 3), Vector2(w - 3, size.y - 3), Vector2(3, size.y - 3)])
-	for pair in [[band, Color(1.0, 0.95, 0.8, 0.28)], [thin, Color(1, 1, 1, 0.35)]]:
-		for poly in Geometry2D.intersect_polygons(pair[0], rect):       # only inside the plate
-			if poly.size() >= 3:
-				_shine.draw_colored_polygon(poly, pair[1])
+	_shine.set_time(s)

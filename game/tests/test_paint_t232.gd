@@ -5,7 +5,9 @@ extends TestCase
 ## tinta na porta: isenta so da zona das portas), guardada nas carrocerias abertas, peso 0, sem amassar.
 
 const OPEN_BODIES: Array[String] = ["graneleira", "tarp", "tanker", "dump"]
-const ROOF_PHRASES: Array[String] = ["一番星", "男花道", "爆走", "御意見無用", "唯我独尊", "義理人情", "浪漫街道", "天下御免", "夜明けまで"]
+## T-309: o nome na loja traz o significado em portugues (a frase em japones fica so na pintura, no caminhao).
+const ROOF_PHRASES: Array[String] = ["Estrela nº 1", "Caminho de honra", "Corrida louca", "Dispenso opinião", "Único no mundo",
+	"Dever e coração", "Estrada romântica", "Licença do mundo", "Até o amanhecer"]
 const PF := preload("res://tests/test_part_fit.gd")
 
 
@@ -18,7 +20,8 @@ static func paint_ids(slot: String = "", group: String = "") -> Array[String]:
 		if PaintFit.handles(e) and (group == "" or PaintFit.group_of(e) == group):
 			var d: PartDef = Engine.get_main_loop().root.get_node("GameState").part(String(e["id"]))
 			# T-272: pecas de fabrica de um modelo (gueixa do baú rosa) nao sao pinturas da loja: teste proprio
-			if d != null and d.factory_of == "" and (slot == "" or String(d.slot) == slot):
+			# T-313: exclusivas do chefe (premio da Campanha, fora da loja) tambem: teste proprio (test_campaign_t313)
+			if d != null and d.factory_of == "" and d.reward_of == "" and (slot == "" or String(d.slot) == slot):
 				out.append(String(e["id"]))
 	return out
 
@@ -157,5 +160,5 @@ func test_bots_and_rivals_paint() -> void:
 	for slot in ["mural", "rear_paint", "roof_paint"]:
 		check(paint_ids(slot).any(func(i: String) -> bool: return seen.has(i)), "bots sorteiam %s" % slot)
 	var boss: RivalDef = load("res://data/rivals/boss_kanto.tres") as RivalDef
-	check("mural_ryu_kumo" in boss.part_ids, "chefe com mural de dragao")
+	check("mural_ryu_kumo" in boss.part_ids or "mural_ryu_naniwa" in boss.part_ids, "chefe com mural de dragao (T-313: o Dragao de Naniwa)")
 	check(Protocol.VERSION >= 17, "protocolo 17 (T-232: pinturas no descritor)")

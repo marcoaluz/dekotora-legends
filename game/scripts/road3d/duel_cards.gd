@@ -2,11 +2,11 @@ class_name DuelCards
 extends RefCounted
 ## Data of the bands of the face-to-face opening (T-156), all real: driver and truck names, crest, paint,
 ## destaque (decoration score of the parts actually on the truck) and a short taunt (pt-BR, i18n).
-## No portrait art exists yet: the band shows a crest (circle in the paint colour + one kanji).
+## No portrait art exists yet: the band shows a crest (circle in the paint colour + one letter; T-309: no kanji in the UI).
 
-const PLAYER_CREST: String = "銀"          # from the player's andon (銀河丸)
+const PLAYER_CREST: String = "G"          # Ginga-maru, the player's truck
 const PLAYER_LINES: int = 4                # intro.player_line.1..4
-const HUMAN_CRESTS: Array[String] = ["銀", "嵐", "星", "龍"]
+const HUMAN_CRESTS: Array[String] = ["G", "A", "H", "R"]   # Ginga, Arashi, Hoshi, Ryu
 
 
 ## Card of the player (offline): name from the options, truck name, paint, destaque of the garage.
@@ -21,10 +21,11 @@ static func player(gs: Node, line_seed: int) -> Dictionary:
 
 ## Card of the route rival: its RivalDef (name, truck, crest, paint, taunt) and the destaque of its parts in the sim.
 static func rival(rv: RivalDef, truck: TruckSim) -> Dictionary:
-	return {"driver": rv.display_name, "truck": Tr.t(rv.truck_key) if rv.truck_key != "" else "", "crest": rv.crest,
+	return {"driver": RivalDef.shown_name(rv), "truck": Tr.t(rv.truck_key) if rv.truck_key != "" else "", "crest": rv.crest,
 		"color": rv.paint, "destaque": roundi(RaceRules.intact_fame(truck)),
 		"line": Tr.t(rv.taunt_key) if rv.taunt_key != "" else "",
-		"portrait": RivalFigure.portrait_path(rv.figure)}     # T-301: photo of the 3D figure ("" = drawn driver)
+		"portrait": RivalFigure.portrait_path(rv.figure),     # T-301: photo of the 3D figure ("" = drawn driver)
+		"boss": rv.boss, "title": Tr.t(rv.title_key) if rv.title_key != "" else ""}   # T-313: CHEFE tag on the band
 
 
 ## Card of a grid entry online (humans and bots): name, paint and the destaque of the truck in the sim.

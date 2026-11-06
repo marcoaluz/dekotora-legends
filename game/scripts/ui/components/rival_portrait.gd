@@ -1,7 +1,7 @@
 class_name RivalPortrait
 extends PanelContainer
 ## T-301: the rival's "photo" in the style of the T-300 menu: lacquered plate with a gold frame, a wine seigaiha behind
-## the picture, the crest kanji in brush and the name / truck underneath. With a 3D figure (RivalDef.figure, e.g. the
+## the picture, the crest (a gold letter, T-309: no kanji in the UI) and the name / truck underneath. With a 3D figure (RivalDef.figure, e.g. the
 ## Marco's Rival1) it shows the portrait rendered from that model; without it, the drawn driver of the duel bands
 ## (T-288: base layer + happi coat tinted with the rival's paint).
 
@@ -100,14 +100,14 @@ func _ready() -> void:
 	if rival.crest != "":
 		var k := Label.new()
 		k.text = rival.crest
-		k.add_theme_font_override("font", MenuBanner.kanji_font() if MenuBanner.kanji_font().has_char(rival.crest.unicode_at(0)) else load(UiTheme.BODY_FONT) as Font)
+		k.add_theme_font_override("font", UiTheme.heading_font(true))
 		k.add_theme_font_size_override("font_size", 18)
 		k.add_theme_color_override("font_color", UiTheme.GOLD)
 		row.add_child(k)
 	var names := VBoxContainer.new()
 	names.add_theme_constant_override("separation", -4)
 	row.add_child(names)
-	var n: Label = UiTheme.label(rival.display_name, 14, UiTheme.TEXT)
+	var n: Label = UiTheme.label(RivalDef.shown_name(rival), 14, UiTheme.TEXT)
 	n.add_theme_font_override("font", UiTheme.heading_font(true))
 	names.add_child(n)
 	if rival.truck_key != "":

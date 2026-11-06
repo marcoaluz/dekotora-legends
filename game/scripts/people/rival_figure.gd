@@ -8,11 +8,27 @@ extends Node3D
 const MODELS: Dictionary = {"rival1": "res://assets/people/rival1/rival1.glb"}
 const PORTRAITS: Dictionary = {"rival1": "res://assets/ui/portraits/rival1.png"}
 const IDLE: String = "idle"
+## T-313: 3 expressions of the portrait (dialogue box of the Campaign), rendered from the same 3D model with the head
+## posed and lit for each mood (blender/scripts/build_t313_boss_portraits.py). Missing file = the normal portrait.
+const EXPRESSIONS: Dictionary = {"rival1": {"taunt": "res://assets/ui/portraits/rival1_taunt.png",
+	"angry": "res://assets/ui/portraits/rival1_angry.png", "confident": "res://assets/ui/portraits/rival1_confident.png"}}
+const EXPRESSION_IDS: Array[String] = ["taunt", "angry", "confident"]
+## T-316: the lit cigarette between the lips (LitCigarette), held by a BoneAttachment3D on the head bone so it follows
+## the idle. `pos` = filter end in head-bone space (x = his left, y = up, z = forward, metres of the model before the
+## figure scale; lips at y 0.02, their front at z ~0.105, corners at x ~0.022); `dir` = where it points (out of the mouth,
+## to his left and drooping). Same numbers in blender/scripts/lib/t316_cigarette.py (the portraits).
+const CIGARETTE: Dictionary = {"rival1": {"bone": "mixamorig_Head", "pos": Vector3(0.012, 0.02, 0.097),
+	"dir": Vector3(0.4, -0.22, 0.89)}}
 
 @export var figure_id: String = "rival1"
 var anim: AnimationPlayer
 var model: Node3D
 @export var with_lights: bool = true
+## Graphics quality for the props (smoke of the cigarette); -1 = Settings.quality.
+var quality: int = -1
+var cigarette: LitCigarette
+var cigarette_mount: BoneAttachment3D
+var skeleton: Skeleton3D
 
 
 ## Figure for `id` ("" or unknown = null). `lights` = rim/key lights of its own (studio).
@@ -36,6 +52,14 @@ static func portrait_path(id: String) -> String:
 	return ""
 
 
+## T-313: portrait of `id` with expression `expr` (taunt | angry | confident); the normal one when missing.
+static func expression_path(id: String, expr: String) -> String:
+	var e: Dictionary = EXPRESSIONS.get(id, {}) as Dictionary
+	if e.has(expr) and ResourceLoader.exists(String(e[expr])):
+		return String(e[expr])
+	return portrait_path(id)
+
+
 func _ready() -> void:
 	name = "RivalFigure_" + figure_id
 	var ps: PackedScene = load(String(MODELS[figure_id])) as PackedScene
@@ -43,6 +67,9 @@ func _ready() -> void:
 	add_child(model)
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	var sks: Array[Node] = model.find_children("*", "Skeleton3D", true, false)
+	skeleton = sks[0] as Skeleton3D if not sks.is_empty() else null
+	_attach_cigarette()
 	var found: Array[Node] = model.find_children("*", "AnimationPlayer", true, false)
 	if not found.is_empty():
 		anim = found[0] as AnimationPlayer
@@ -66,6 +93,36 @@ func _ready() -> void:
 		key.omni_range = 4.2
 		key.position = Vector3(0.8, 1.8, 1.5)
 		add_child(key)
+
+
+## T-316: the lit cigarette on the head bone (figures listed in CIGARETTE).
+func _attach_cigarette() -> void:
+	if skeleton == null or not CIGARETTE.has(figure_id):
+		return
+	var c: Dictionary = CIGARETTE[figure_id]
+	if skeleton.find_bone(String(c["bone"])) < 0:
+		return
+	if quality < 0:
+		var st: Node = Engine.get_main_loop().root.get_node_or_null("Settings") if Engine.get_main_loop() != null else null
+		quality = int(st.get("quality")) if st != null else 1
+	cigarette_mount = BoneAttachment3D.new()
+	cigarette_mount.name = "CigaretteMount"
+	skeleton.add_child(cigarette_mount)
+	cigarette_mount.bone_name = String(c["bone"])
+	cigarette = LitCigarette.create(quality)
+	var y: Vector3 = (c["dir"] as Vector3).normalized()
+	var x: Vector3 = Vector3.UP.cross(y).normalized()
+	cigarette.transform = Transform3D(Basis(x, y, x.cross(y)), c["pos"])
+	cigarette_mount.add_child(cigarette)
+
+
+## Point between the eyes and the mouth in world space (close-up cameras); the figure's origin + 1.6 m without a skeleton.
+func head_point() -> Vector3:
+	if skeleton != null:
+		var h: int = skeleton.find_bone("mixamorig_Head")
+		if h >= 0:
+			return skeleton.global_transform * (skeleton.get_bone_global_pose(h) * Vector3(0.0, 0.09, 0.05))
+	return global_transform * Vector3(0.0, 1.6, 0.0)
 
 
 ## Name of the idle clip in the imported model ("idle" from the Blender script; any clip as a fallback).

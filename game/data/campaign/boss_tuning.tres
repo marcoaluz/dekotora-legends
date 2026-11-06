@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BossTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_tuning.gd" id="1_bt"]
+
+[resource]
+script = ExtResource("1_bt")
+power_bonus = PackedFloat32Array(0.04, 0.1, 0.16)
+speed_fraction = PackedFloat32Array(0.95, 0.99, 1)
+duel_chance = PackedFloat32Array(0.7, 0.95, 1)
+press_every_min = PackedFloat32Array(2, 1.4, 1)
+press_every_max = PackedFloat32Array(3.4, 2.4, 1.8)
+press_time = PackedFloat32Array(1.4, 1.8, 2.2)
+react_delay = PackedFloat32Array(0.35, 0.2, 0.1)
+start_grace = PackedFloat32Array(8, 6, 5)
+cut_in_chance = PackedFloat32Array(0.35, 0.65, 0.9)
+boost_gap_m = 45.0
+cut_in_gap = Vector2(6, 34)

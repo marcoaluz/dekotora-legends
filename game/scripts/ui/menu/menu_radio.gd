@@ -18,16 +18,10 @@ var _led: ColorRect
 ## Radio lines built from the profile (all texts from pt-BR.json).
 static func messages(gs: Node) -> PackedStringArray:
 	var out := PackedStringArray()
-	var routes: Array = FreightMarket.all_routes()
-	var won: int = 0
-	var next: RouteDef = null
-	for r in routes:
-		if gs.route_won(String(r.id)):
-			won += 1
-		elif next == null and gs.route_unlocked(r):
-			next = r
-	out.append(Tr.t("menu.radio_campaign", [won, routes.size()]))
-	out.append(Tr.t("menu.next", [Tr.t("route." + String(next.id))]) if next != null else Tr.t("menu.all_done"))
+	var n: Vector2i = CampaignProgress.counts(gs.profile, gs.campaign())   # T-313: etapas da Campanha
+	var next: CampaignStageDef = gs.campaign_next()
+	out.append(Tr.t("menu.radio_campaign", [n.x, n.y]))
+	out.append(Tr.t("menu.next", [Tr.t("camp.%s.name" % next.id)]) if next != null else Tr.t("menu.all_done"))
 	var loads: int = 0
 	for c in gs.contract_board():
 		if gs.contract_block_reason(c) == "":
@@ -51,11 +45,8 @@ func build(gs: Node) -> void:
 	var side := VBoxContainer.new()
 	side.add_theme_constant_override("separation", -2)
 	h.add_child(side)
-	var k := Label.new()
-	k.text = "無線"
-	k.add_theme_font_override("font", MenuBanner.kanji_font())
-	k.add_theme_font_size_override("font_size", 13)
-	k.add_theme_color_override("font_color", AMBER)
+	var k: Label = UiTheme.label("CB", 13, AMBER)        # T-309: was the kanji 無線 (radio)
+	k.add_theme_font_override("font", UiTheme.heading_font(true))
 	side.add_child(k)
 	var ch := HBoxContainer.new()
 	ch.add_theme_constant_override("separation", 4)

@@ -34,6 +34,7 @@ var _cool_until_ms: int = 0              # online: local copy of the 4 s cooldow
 var _key_slot: int = -1
 var _log_print: bool = "--voice-log" in OS.get_cmdline_user_args()
 var _demo_wheel: bool = "--voice-wheel" in OS.get_cmdline_user_args()
+var _demo_sub: bool = "--voice-sub-demo" in OS.get_cmdline_user_args()   # T-309 prints: a subtitle always on screen
 
 
 ## Builds the voice system of a race. `hud_layer` = the CanvasLayer of the HUD (2x scale).
@@ -132,6 +133,8 @@ func cooldown_left() -> float:
 
 func _process(dt: float) -> void:
 	_intro_line()
+	if _demo_sub and subtitle != null and not subtitle.showing():
+		subtitle.show_line(names[1] if names.size() > 1 else "Rival", VoiceBank.text("anego_f30", "28"), 30.0)
 	if _demo_wheel and wheel != null and not wheel.open:       # --voice-wheel: wheel open (screenshots)
 		wheel.show_at(VoiceWheel.clamp_center(TouchControls.button_layout(touch.size, Settings.touch_scale)["voice"]["center"],
 				get_viewport().get_visible_rect().size / 2.0) if touch != null else _wheel_center(), _wheel_labels())

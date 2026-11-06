@@ -29,7 +29,7 @@ func _ready() -> void:
 			gs.new_profile()
 			gs.profile["fame"] = 500
 			gs.profile["body"] = a.substr(12)
-		elif a.begins_with("--campaign-demo="):            # T-304 capturas: novo|meio|recusa|chefe|fama|tudo (perfil de teste)
+		elif a.begins_with("--campaign-demo="):            # T-304/T-313 capturas (perfil de teste): ver _campaign_demo
 			_campaign_demo(a.substr(16))
 	DebugShot.force_window(self)
 	stage = MenuBackdrop.create()
@@ -61,7 +61,10 @@ func _ready() -> void:
 			_show_main()
 			_confirm_new_career()
 		_:
-			_show_main(focus)
+			if not get_node("/root/GameState").campaign_outro.is_empty():   # T-313: volta de uma etapa: dialogo de depois
+				_show_campaign()
+			else:
+				_show_main(focus)
 	if PerfProbe.enabled():                       # T-289 no menu: Opcoes > Avancado (build de teste) ou -- --perf
 		var probe := PerfProbe.new()
 		probe.route_id = "menu_principal"
@@ -77,18 +80,26 @@ func _ready() -> void:
 	DebugShot.arm(self)
 
 
-## T-304 (depuracao): perfil de teste em user://demo_profile.json no ponto pedido da campanha (nunca o perfil real).
+## T-304/T-313 (depuracao): perfil de teste em user://demo_profile.json no ponto pedido da campanha (nunca o perfil
+## real): novo | meio | recusa | fama | chefe | tudo; volta de uma etapa: venceu (o caminhao anda no mapa + dialogo de
+## depois), perdeu, chefe_vencido (premio com a peca exclusiva). `--campaign-dialog=intro` abre o dialogo de antes.
 func _campaign_demo(kind: String) -> void:
 	var gs: Node = get_node("/root/GameState")
 	gs.save_path = "user://demo_profile.json"
 	gs.new_profile()
 	get_node("/root/Settings").dev_unlock = false
-	var routes: Array[RouteDef] = FreightMarket.all_routes()
-	var won: int = {"novo": 0, "meio": 1, "recusa": 1, "chefe": 2, "fama": 2, "tudo": routes.size()}.get(kind, 0)
-	gs.profile["fame"] = {"novo": 0, "meio": 30, "recusa": 30, "chefe": 80, "fama": 35, "tudo": 120}.get(kind, 0)
-	get_node("/root/Settings").dev_unlock = kind in ["meio", "chefe"]   # o rival aceita (perfil de teste sem pecas)
+	var stages: Array[CampaignStageDef] = gs.campaign().all_stages()
+	var won: int = {"novo": 0, "meio": 1, "recusa": 1, "fama": 2, "chefe": 3, "venceu": 3, "perdeu": 3, "chefe_vencido": 4, "tudo": stages.size()}.get(kind, 0)
+	gs.profile["fame"] = {"novo": 0, "meio": 30, "recusa": 30, "fama": 35, "chefe": 80, "venceu": 80, "perdeu": 80, "chefe_vencido": 120, "tudo": 120}.get(kind, 0)
+	get_node("/root/Settings").dev_unlock = kind in ["meio", "chefe", "venceu", "perdeu"]   # o rival aceita (perfil sem pecas)
 	for i in won:
-		gs.profile["routes_done"][String(routes[i].id)] = {"won": true, "best_time": 130.0 + i * 11.5, "best_position": 1}
+		CampaignProgress.record(gs.profile, stages[i], {"outcome": "win", "position": 1, "time": 130.0 + i * 11.5})
+	if kind in ["venceu", "chefe_vencido"]:
+		var last: CampaignStageDef = stages[won - 1]
+		gs.campaign_outro = {"stage": String(last.id), "won": true, "reward": {"first": kind == "chefe_vencido",
+			"money": last.reward_money, "fame": last.reward_fame, "part": last.reward_part, "won": true}}
+	elif kind == "perdeu":
+		gs.campaign_outro = {"stage": String(stages[won].id), "won": false, "reward": {"first": false}}
 
 
 func _clear_panel() -> void:
@@ -99,15 +110,6 @@ func _clear_panel() -> void:
 	_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_panel)
-
-
-## Proximo frete: o primeiro liberado e ainda nao vencido; null se todos ja foram vencidos.
-func _next_route() -> RouteDef:
-	var gs: Node = get_node("/root/GameState")
-	for r in FreightMarket.all_routes():
-		if gs.route_unlocked(r) and not gs.route_won(String(r.id)):
-			return r
-	return null
 
 
 ## Menu de faixas. `focus` = faixa que comeca com foco E com a camera no lugar dela (capturas); "" = Campanha sem
@@ -149,23 +151,6 @@ func _choose(id: String) -> void:
 			get_tree().quit()
 
 
-func _continue() -> void:
-	var r: RouteDef = _next_route()
-	if r == null:                                 # tudo vencido: abre o mercado para escolher
-		_show_market()
-		return
-	var gs: Node = get_node("/root/GameState")
-	if not bool(gs.rival_refusal(String(r.id)).get("ok", true)):   # o rival recusa: o mercado mostra a fala e o que falta
-		_show_market()
-		return
-	gs.pending_route = r
-	for c in gs.contract_board():                 # usa o melhor contrato do trecho que cabe no bau
-		if String(c["route"]) == String(r.id) and gs.contract_block_reason(c) == "":
-			if gs.pending_contract.is_empty() or int(c["reward"]) > int(gs.pending_contract["reward"]):
-				gs.pending_contract = (c as Dictionary).duplicate()
-	SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn")
-
-
 func _quick_race() -> void:
 	var gs: Node = get_node("/root/GameState")
 	gs.pending_route = null
@@ -184,27 +169,28 @@ func _show_market() -> void:
 	_panel.add_child(fm)
 
 
-## T-304: trecho da Campanha = o primeiro ainda nao vencido, mesmo que falte Fama (a tela mostra o que falta);
-## null = todos vencidos. CORRER so aparece se ele esta liberado (e o _continue usa o mesmo trecho).
-func _campaign_route() -> RouteDef:
-	var gs: Node = get_node("/root/GameState")
-	for r in FreightMarket.all_routes():
-		if not gs.route_won(String(r.id)):
-			return r
-	return null
-
-
 ## T-301: tela da Campanha: o proximo trecho e o rival dele com a foto (o chefe = Rival1), CORRER ou o mercado.
 func _show_campaign() -> void:
 	_clear_panel()
 	stage.focus_spot("campaign")
 	var b := CampaignBriefing.new()
-	b.build(get_node("/root/GameState"), _campaign_route())
+	b.build(get_node("/root/GameState"))
 	b.back_pressed.connect(_back_to("campaign"))
-	b.race_pressed.connect(_continue)
+	b.race_pressed.connect(func() -> void: SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn"))   # T-313: start_stage ja feito
 	b.market_pressed.connect(_show_market)
 	_panel.add_child(b)
 	b.main_button.grab_focus.call_deferred()
+	for a in OS.get_cmdline_user_args():
+		if a == "--campaign-dialog=intro":            # T-313 capturas: o dialogo antes da etapa
+			b.press_race.call_deferred()
+		elif a == "--campaign-dialog=skip":           # T-313 capturas: fecha o dialogo de depois (mostra o premio)
+			b.debug_skip.call_deferred()
+		elif a.begins_with("--dialog-line="):           # T-313 capturas: vai para a fala N do dialogo aberto
+			b.debug_line.call_deferred(int(a.substr(14)))
+		elif a == "--campaign-map=japan":             # T-313 capturas: o mapa parado na vista do Japao
+			b.road_map.want_chapter = false
+		elif a == "--campaign-map=settle":
+			b.road_map.settle.call_deferred()
 
 
 func _show_diary() -> void:
@@ -271,6 +257,7 @@ func _show_options() -> void:
 		stage.refresh_truck()
 		_show_main())
 	op.menu_bg_changed.connect(_swap_backdrop)
+	op.language_changed.connect(func() -> void: _show_options.call_deferred())   # T-309: reabre no idioma novo
 	_panel.add_child(op)
 
 

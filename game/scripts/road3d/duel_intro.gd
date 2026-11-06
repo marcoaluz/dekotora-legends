@@ -4,7 +4,7 @@ extends Node
 ## Presentation only: the race simulation waits at the start line and begins at the end of the countdown, as before.
 ## FULL (8 s with the countdown, timeline in DuelPlan): black studio with purple ground fog (DuelStage); the two REAL
 ## race trucks (parts, paint, decals, light pattern, headlights and neon on) drive in from each side and stop side by
-## side facing the camera; Raijin and Fujin (our art) rise behind them in their auras; 対決 slams in with a taiko and
+## side facing the camera; Raijin and Fujin (our art) rise behind them in their auras; DUELO / DUEL slams in with a taiko and
 ## the driver bands slide in; a lightning bolt strikes between them (one 0.15 s flash, or a soft glow with "reduce
 ## flashes") with thunder; cut: they charge at the camera; then the countdown on the track (alignment shot).
 ## SHORT (rematch, 3-4 trucks): only the countdown with the alignment shot. Any tap/key/button skips to the countdown.
@@ -94,6 +94,9 @@ func setup(kind_: String, _tod: TimeOfDay, trucks_: Array[TruckNode], pair_: Arr
 				figure.rotation_degrees.y = FIGURE_YAW_DEG
 				figure.scale = Vector3.ONE * FIGURE_SCALE
 				stage.add_child(figure)
+		if figure == null and cards.size() > 1 and bool(cards[1].get("boss", false)):   # T-313: no 3D -> big 2D boss
+			var ph: String = String(cards[1].get("portrait", ""))
+			band.boss_photo = load(ph) as Texture2D if ph != "" else null
 		for k in pair:
 			if k >= 0 and k < trucks.size():
 				trucks[k].set_lights_on(true)

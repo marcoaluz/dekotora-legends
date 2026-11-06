@@ -1,6 +1,6 @@
 class_name DrivingDiary
 extends PanelContainer
-## T-300: "Diário de direção" (運転日誌), a small side screen of the main menu: the driver's summary (money, fame,
+## T-300: "Diário de direção", a small side screen of the main menu: the driver's summary (money, fame,
 ## stretches won) and the records of each route (best time, best position, status), read from the profile
 ## (`routes_done`); nothing new is saved. Also holds NOVA CARREIRA (with the confirmation of the main menu).
 
@@ -38,11 +38,8 @@ func build(gs: Node) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	root.add_child(head)
-	var k := Label.new()
-	k.text = "運転日誌"
-	k.add_theme_font_override("font", MenuBanner.kanji_font())
-	k.add_theme_font_size_override("font_size", 30)
-	k.add_theme_color_override("font_color", UiTheme.GOLD)
+	var k: TextureRect = UiKit._icon_rect("list", 28.0, UiTheme.GOLD)   # T-309: icon, no Japanese script
+	k.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(k)
 	head.add_child(UiKit.heading(Tr.t("menu.diary").to_upper(), 28))
 	var routes: Array = FreightMarket.all_routes()

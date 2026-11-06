@@ -10,7 +10,7 @@ extends RefCounted
 ##   enter  0.0-2.6  the two real race trucks drive in from each side at an angle and stop side by side (at ~2.1 s),
 ##                   facing the camera, headlights and neon on; a beat parked with the air brakes
 ##   guard  2.6-3.9  the guardians rise behind them inside their auras (Raijin over the player, Fujin over the rival)
-##   title  3.9-5.1  対決 slams in with a taiko hit and stays alone on screen to be read
+##   title  3.9-5.1  DUELO / DUEL slams in with a taiko hit and stays alone on screen to be read
 ##   bands  5.1-7.0  the band of each driver slides in at the bottom (portrait, name, truck, destaque): time to read
 ##   bolt   7.0-7.9  a lightning bolt strikes between them: ONE white flash of 0.15 s (soft violet glow instead with
 ##                   "reduce flashes" on) and thunder
@@ -126,7 +126,7 @@ static func black_alpha(t: float) -> float:
 	return maxf(a, clampf((t - (end_ - 0.1)) / 0.1, 0.0, 1.0))
 
 
-## Title 対決: [scale, alpha]. Slams in at the taiko (title start), stays through the bolt, fades in the launch.
+## Title DUELO / DUEL: [scale, alpha]. Slams in at the taiko (title start), stays through the bolt, fades in the launch.
 static func title_state(t: float) -> Vector2:
 	var t0: float = phase_start("title")
 	var d: float = t - t0

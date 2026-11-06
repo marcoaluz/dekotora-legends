@@ -1,26 +1,27 @@
 class_name MenuHome
 extends Control
-## T-300: the main menu screen over the living yard: the chrome logo, a column of painted banners (Campaign 全国制覇,
-## Freight 運送, Garage 車庫, Multiplayer 対戦, Quick race 即走), a row of three small banners (Settings 環境設定,
-## Driving diary 運転日誌, Quit 退出), the money / fame / code plates at the top right and the CB radio at the bottom
+## T-300: the main menu screen over the living yard: the chrome logo, a column of painted banners (Campaign, Freight,
+## Garage, Multiplayer, Quick race; T-311: the name alone, no icon), a row of three small banners (Settings, Driving
+## diary, Quit) with a gold icon over the name (T-309: no Japanese script in the UI), the money / fame / code plates at the top right and the CB radio at the bottom
 ## right. Behind the column a folding-screen panel painted with seigaiha (navy), a kumo band (wine) and gold edges.
 ## Signals: `spotlight(id)` when a banner gets focus, `chosen(id)` after its confirm animation.
 
 signal spotlight(id: String)
 signal chosen(id: String)
 
-## [id, i18n key, kanji]
+## [id, i18n key, icon (assets/ui/icons; "" = no icon), T-313: short line after the name ("" = none)].
+## T-311 (Marco): the big banners show only the name (no icon); T-313: Campanha / Fretes say what they are in text.
 const MAIN_ITEMS: Array = [
-	["campaign", "menu.campaign", "全国制覇"],
-	["freight", "menu.freight", "運送"],
-	["garage", "menu.garage", "車庫"],
-	["multiplayer", "menu.multiplayer", "対戦"],
-	["quick", "menu.race_quick", "即走"],
+	["campaign", "menu.campaign", "", "menu.campaign_sub"],
+	["freight", "menu.freight", "", "menu.freight_sub"],
+	["garage", "menu.garage", ""],
+	["multiplayer", "menu.multiplayer", ""],
+	["quick", "menu.race_quick", ""],
 ]
 const SIDE_ITEMS: Array = [
-	["settings", "menu.settings", "環境設定"],
-	["diary", "menu.diary_short", "運転日誌"],
-	["quit", "menu.quit", "退出"],
+	["settings", "menu.settings", "settings"],
+	["diary", "menu.diary_short", "list"],
+	["quit", "menu.quit", "log-out"],
 ]
 const COLUMN_W: float = 244.0
 
@@ -86,6 +87,8 @@ func build(gs: Node) -> void:
 func _banner(it: Array, small: bool) -> MenuBanner:
 	var id: String = String(it[0])
 	var b := MenuBanner.new(id, Tr.t(String(it[1])), String(it[2]), MenuBannerLook.look_of(id), small)
+	if it.size() > 3 and String(it[3]) != "":
+		b.sub_text = Tr.t(String(it[3]))
 	b.spotlight.connect(func(bid: String) -> void: spotlight.emit(bid))
 	b.confirmed.connect(func(bid: String) -> void: chosen.emit(bid))
 	banners.append(b)

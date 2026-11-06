@@ -112,3 +112,6 @@ func test_part_state_for_presentation() -> void:
 	p["dur"] = 0.0
 	p["broken"] = true
 	check_eq(DamageModel.part_state(p), "broken", "quebrada")
+	var mural: Dictionary = DamageModel.make_part("mural", ["left", "right"], 0.0, 0.0)
+	mural["broken"] = false
+	check_eq(DamageModel.part_state(mural), "ok", "pintura sem durabilidade nunca aparece amassada (T-312)")

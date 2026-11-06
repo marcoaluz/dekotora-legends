@@ -8,6 +8,7 @@ const LINES_DIR := "res://data/voices/lines/"
 const VOICES_DIR := "res://data/voices/voices/"
 const AUDIO_DIR := "res://assets/audio/voices/"
 const AUDIO_EXTS: Array[String] = [".ogg", ".mp3", ".wav"]
+const SUBS_EN := "res://data/voices/subtitles_en.json"     # T-309: English subtitles (lines + per-voice wording)
 const PLAYER_DEFAULT := "yankii_m35"
 ## Player's wheel (hold the voice button): slot -> wanted lines, first one in the voice's profile wins.
 ## Missing in the profile = the fallbacks after "|" (so every voice can fill every slot).
@@ -22,6 +23,7 @@ const WHEEL_FALLBACK: Dictionary = {
 static var _lines: Dictionary = {}       # id -> VoiceLineDef
 static var _voices: Dictionary = {}      # id -> VoiceDef
 static var _ids: Array[String] = []      # voice ids, sorted
+static var _en: Dictionary = {}          # T-309: {"lines": {id: text}, "voices": {voice: {id: text}}}
 
 
 static func _load() -> void:
@@ -41,6 +43,10 @@ static func _load() -> void:
 				_voices[v.id] = v
 				_ids.append(v.id)
 	_ids.sort()
+	if FileAccess.file_exists(SUBS_EN):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SUBS_EN))
+		if parsed is Dictionary:
+			_en = parsed
 
 
 static func line(id: String) -> VoiceLineDef:
@@ -71,13 +77,14 @@ static func is_valid(voice_id: String) -> bool:
 	return voice(voice_id) != null
 
 
-## Text of `line_id` said by `voice_id`: {ja, romaji, pt, duration} (override > gender register > base).
+## Text of `line_id` said by `voice_id`: {ja, romaji, pt, en, duration} (override > gender register > base).
+## `pt`/`en` are the subtitles (T-309: the UI shows one of them, never the Japanese).
 static func text(voice_id: String, line_id: String) -> Dictionary:
 	var l: VoiceLineDef = line(line_id)
 	if l == null:
-		return {"ja": "", "romaji": "", "pt": "", "duration": 1.0}
+		return {"ja": "", "romaji": "", "pt": "", "en": "", "duration": 1.0}
 	var v: VoiceDef = voice(voice_id)
-	var out: Dictionary = {"ja": l.ja, "romaji": l.romaji, "pt": l.pt, "duration": l.duration}
+	var out: Dictionary = {"ja": l.ja, "romaji": l.romaji, "pt": l.pt, "en": en_text(voice_id, line_id), "duration": l.duration}
 	if v != null and v.gender == "f" and l.ja_f != "":
 		out["ja"] = l.ja_f
 		out["romaji"] = l.romaji_f
@@ -91,6 +98,15 @@ static func text(voice_id: String, line_id: String) -> Dictionary:
 		if p.size() > 3 and p[3].is_valid_float():
 			out["duration"] = float(p[3])
 	return out
+
+
+## English subtitle (T-309): the voice's own wording when it has one, else the base line ("" = none).
+static func en_text(voice_id: String, line_id: String) -> String:
+	_load()
+	var own: Dictionary = (_en.get("voices", {}) as Dictionary).get(voice_id, {})
+	if own.has(line_id):
+		return String(own[line_id])
+	return String((_en.get("lines", {}) as Dictionary).get(line_id, ""))
 
 
 ## How long the line keeps the channel: the target duration, or the real length of the audio file when it is longer

@@ -1,8 +1,8 @@
 class_name VoiceSubtitle
 extends Control
-## T-276: subtitle of the voice line on air (race HUD, 480x270 units). Who talks + the Portuguese text; options
-## (Settings.voice_subs): 0 off, 1 Portuguese, 2 + romaji, 3 + kanji and romaji. It shows even when the audio file
-## does not exist yet. PC: centre, a bit below the middle; touch: higher (the eye/voice buttons and the gauge are low).
+## T-276: subtitle of the voice line on air (race HUD, 480x270 units). Who talks + the translation; options
+## (Settings.voice_subs, T-309): 0 off, 1 Portuguese, 2 English. The drivers speak Japanese, but the screen never shows
+## Japanese script (T-309: no kanji/kana/romaji in the UI). It shows even when the audio file does not exist yet. PC: centre, a bit below the middle; touch: higher (the eye/voice buttons and the gauge are low).
 
 const Y_FRAC: float = 0.60
 const Y_FRAC_TOUCH: float = 0.37
@@ -15,7 +15,7 @@ const FADE_S: float = 0.25
 var mode: int = 1
 var y_frac: float = Y_FRAC
 var _name: String = ""
-var _lines: Array[String] = []           # [pt, (romaji), (ja)]
+var _lines: Array[String] = []           # [subtitle] (one row: pt or en)
 var _left: float = 0.0
 var _total: float = 1.0
 var _own: bool = false
@@ -49,16 +49,13 @@ func showing() -> bool:
 	return _left > 0.0
 
 
-## Text rows for a subtitle mode (pure; tests).
+## Text rows for a subtitle mode (pure; tests): 1 = Portuguese, 2 = English (falls back to Portuguese).
 static func lines_for(text: Dictionary, mode_: int) -> Array[String]:
 	var out: Array[String] = []
 	if mode_ <= 0 or String(text.get("pt", "")) == "":
 		return out
-	out.append(String(text["pt"]))
-	if mode_ >= 3 and String(text.get("ja", "")) != "":
-		out.append(String(text["ja"]))
-	if mode_ >= 2 and String(text.get("romaji", "")) != "":
-		out.append(String(text["romaji"]))
+	var en: String = String(text.get("en", ""))
+	out.append(en if mode_ >= 2 and en != "" else String(text["pt"]))
 	return out
 
 

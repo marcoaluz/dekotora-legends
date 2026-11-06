@@ -75,40 +75,35 @@ func test_boss_uses_the_figure_others_the_drawn_driver() -> void:
 func test_campaign_screen() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
-	var first: RouteDef = FreightMarket.all_routes()[0]
-	var b := CampaignBriefing.new()
-	b.build(gs, first)
+	var first: CampaignStageDef = gs.campaign().all_stages()[0]
+	var b := CampaignBriefing.new()                         # T-313: the screen picks the current stage itself
+	b.quiet = true
+	b.build(gs)
 	_root().add_child(b)
-	check(b.rival != null and String(b.rival.id) == String(first.rival_id), "rival do proximo trecho")
-	check(not b.all_done and not b.refused, "perfil novo: pode correr o 1o trecho")
+	check(b.rival != null and b.rival == first.rival(), "rival da proxima etapa")
+	check(not b.all_done and not b.refused, "perfil novo: pode correr a 1a etapa")
 	check(b.main_button.text.to_upper().contains("CORRER"), "botao CORRER")
+	check(b.boss != null and b.boss.figure == "rival1", "o chefe (Ryu) com o Rival1 na placa")
 	var fired: Array[String] = []
 	b.race_pressed.connect(func() -> void: fired.append("race"))
-	b.main_button.pressed.emit()
-	check_eq(fired, ["race"] as Array[String], "CORRER inicia a corrida")
+	b.press_race()
+	if b.dialogue != null:
+		b.dialogue.finish()                                 # T-313: the dialogue comes before the race
+	check_eq(fired, ["race"] as Array[String], "CORRER inicia a corrida (depois do dialogo)")
 	_root().remove_child(b)
 	b.free()
+	gs.pending_stage = null
+	for s in gs.campaign().all_stages():
+		CampaignProgress.record(gs.profile, s, {"outcome": "win", "position": 1, "time": 150.0})
 	var done := CampaignBriefing.new()
-	done.build(gs, null)
+	done.quiet = true
+	done.build(gs)
 	_root().add_child(done)
-	check(done.all_done and done.rival != null and done.rival.boss, "tudo vencido: mostra o chefe")
+	check(done.all_done and done.rival != null and done.rival.boss, "tudo vencido: mostra o chefe (revanche)")
 	check_eq(done.rival.figure, "rival1", "o chefe com o Rival1")
 	_root().remove_child(done)
 	done.free()
-	var boss_route: RouteDef = null
-	for r in FreightMarket.all_routes():
-		if String(r.rival_id) == "boss_kanto":
-			boss_route = r
-	var refusal := CampaignBriefing.new()
-	refusal.build(gs, boss_route)
-	_root().add_child(refusal)
-	check(refusal.refused or refusal.locked, "perfil novo: o trecho do chefe fechado (Fama) ou o chefe recusa")
-	var to_market: Array[String] = []
-	refusal.market_pressed.connect(func() -> void: to_market.append("m"))
-	refusal.main_button.pressed.emit()
-	check_eq(to_market.size(), 1, "recusa: o botao abre os fretes")
-	_root().remove_child(refusal)
-	refusal.free()
+	gs.new_profile()
 
 
 func test_freight_screen_shows_the_boss() -> void:

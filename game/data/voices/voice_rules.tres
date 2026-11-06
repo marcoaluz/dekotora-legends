@@ -26,5 +26,9 @@ chances = {
 "duel_start": 1.0,
 "win": 1.0,
 "lose": 1.0,
-"provoked": 1.0
+"provoked": 1.0,
+"retake": 0.8,
+"rival_close_pass": 0.45,
+"rival_scrape": 0.5,
+"rival_combo": 0.7
 }

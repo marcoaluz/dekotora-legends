@@ -1,8 +1,9 @@
 extends TestCase
-## T-304: road map of the campaign on the CAMPANHA screen: state of each stretch (won / current / open / locked) from
-## the profile, the player's pin at the start of the current stretch (next to the boss when all is won), the boss's
-## face at the end of his road, every city of the routes on the map, the sea drawn as a simple polygon, and the screen
-## cases: new profile (CORRER), rival refuses (FRETES), stretch locked by Fame (FRETES), all won (FRETES).
+## T-304 (updated in T-313: stages instead of routes): the map of the CAMPANHA screen: every city and road of the
+## routes on the map, the state of each stage from the profile (won / current / fame / locked), the player's truck at
+## the start of the current stage (at the end of the last one when all is won), the boss's face at the end of his
+## road, and the screen cases: new profile (CORRER), rival refuses (FRETES), stage locked by Fame (FRETES), all won
+## (REVANCHE).
 
 const IN_TREE := true
 
@@ -15,8 +16,12 @@ func _gs() -> Node:
 	return _root().get_node("GameState")
 
 
-func _routes() -> Array[RouteDef]:
-	return FreightMarket.all_routes()
+func _stages() -> Array[CampaignStageDef]:
+	return _gs().campaign().all_stages()
+
+
+func _ch() -> CampaignChapterDef:
+	return _gs().campaign().chapters[0]
 
 
 func _won(n: int, fame: int) -> void:
@@ -24,63 +29,57 @@ func _won(n: int, fame: int) -> void:
 	gs.new_profile()
 	gs.profile["fame"] = fame
 	for i in n:
-		gs.profile["routes_done"][String(_routes()[i].id)] = {"won": true, "best_time": 120.0, "best_position": 1}
-
-
-func _first_unwon() -> RouteDef:
-	for r in _routes():
-		if not _gs().route_won(String(r.id)):
-			return r
-	return null
+		CampaignProgress.record(gs.profile, _stages()[i], {"outcome": "win", "position": 1, "time": 120.0})
 
 
 func test_every_city_and_road_is_on_the_map() -> void:
-	for r in _routes():
+	for r in FreightMarket.all_routes():
 		check(RoadMap.ROADS.has(String(r.id)), "estrada do %s no mapa" % r.id)
 		for c in r.places:
 			check(RoadMap.CITY.has(c), "cidade %s no mapa" % c)
-	var m := RoadMap.new()
-	m.size = Vector2(400, 300)
-	var sea := PackedVector2Array()
-	for p in RoadMap.SEA:
-		sea.append(m.to_px(p))
-	check(not Geometry2D.triangulate_polygon(sea).is_empty(), "mar = poligono simples (desenha no celular)")
-	m.free()
+	for f in _gs().campaign().future_plates:
+		var ll := Vector2(float(f["lon"]), float(f["lat"]))
+		check(RoadMap.JAPAN_RECT.has_point(ll), "placa %s dentro da vista do Japao" % f["key"])
+		check(Tr.t(String(f["key"])) != String(f["key"]), "placa %s com texto" % f["key"])
+	check(RoadMap.KANTO_RECT.encloses(_ch().map_view) or _ch().map_view == RoadMap.KANTO_RECT, "vista do capitulo dentro da textura de Kanto")
 
 
 func test_states_follow_the_profile() -> void:
 	_won(0, 0)
-	var st: Array[Dictionary] = RoadMap.states(_gs(), _first_unwon())
-	check_eq(st.size(), _routes().size(), "um trecho por rota")
-	check_eq(String(st[0]["state"]), "current", "perfil novo: trecho 1 atual")
-	check_eq(String(st[2]["state"]), "locked", "trecho do chefe fechado por Fama")
+	var st: Array[Dictionary] = RoadMap.states(_gs(), _ch())
+	check_eq(st.size(), _stages().size(), "uma parada por etapa")
+	check_eq(String(st[0]["state"]), "current", "perfil novo: etapa 1 atual")
+	check_eq(String(st[3]["state"]), "locked", "chefe fechado")
 	_won(1, 30)
-	st = RoadMap.states(_gs(), _first_unwon())
+	st = RoadMap.states(_gs(), _ch())
 	check_eq([String(st[0]["state"]), String(st[1]["state"]), String(st[2]["state"])], ["won", "current", "locked"], "meio da campanha")
-	_won(_routes().size(), 120)
-	st = RoadMap.states(_gs(), null)
-	for s in st:
+	_won(1, 0)
+	check_eq(String(RoadMap.states(_gs(), _ch())[1]["state"]), "fame", "etapa 2 sem Fama")
+	_won(_stages().size(), 120)
+	for s in RoadMap.states(_gs(), _ch()):
 		check_eq(String(s["state"]), "won", "tudo vencido")
 
 
-func test_player_pin_and_boss_face() -> void:
+func test_player_truck_and_boss_face() -> void:
 	_won(1, 30)
 	var m := RoadMap.new()
-	m.setup(_gs(), _first_unwon())
-	check_eq(m.player_at, RoadMap.CITY[RoadMap.ROADS["kanto_2_viaduct"][0]], "voce no inicio do trecho atual")
+	m.setup(_gs(), _ch())
+	check_eq(m.player_at, RoadMap.CITY[_stages()[1].from_city], "voce no inicio da etapa atual")
 	check_eq(m.boss_at, RoadMap.CITY["Kofu"], "o chefe no fim da estrada dele")
 	check(m.boss_face != null, "carinha do chefe (retrato do Rival1) no mapa")
+	check(m.drive_from == Vector2.INF, "sem acabar de vencer: o caminhao fica parado")
 	m.free()
-	_won(_routes().size(), 120)
+	_won(_stages().size(), 120)
 	var m2 := RoadMap.new()
-	m2.setup(_gs(), null)
+	m2.setup(_gs(), _ch())
 	check_eq(m2.player_at, m2.boss_at, "tudo vencido: voce chegou ao chefe")
 	m2.free()
 
 
-func _screen(next: RouteDef) -> CampaignBriefing:
+func _screen() -> CampaignBriefing:
 	var b := CampaignBriefing.new()
-	b.build(_gs(), next)
+	b.quiet = true
+	b.build(_gs())
 	_root().add_child(b)
 	return b
 
@@ -94,22 +93,22 @@ func test_screen_cases() -> void:
 	var st: Node = _root().get_node("Settings")
 	st.set("dev_unlock", false)
 	_won(0, 0)
-	var b: CampaignBriefing = _screen(_first_unwon())
+	var b: CampaignBriefing = _screen()
 	check(b.road_map != null and b.boss != null and b.boss.figure == "rival1", "mapa e carinha do chefe")
 	check(b.main_button.text.to_upper().contains("CORRER"), "perfil novo: CORRER")
 	_close(b)
-	_won(1, 30)                                      # rival do trecho 2 pede Destaque 40: recusa
-	b = _screen(_first_unwon())
+	_won(1, 30)                                      # rival da etapa 2 pede Destaque 40: recusa
+	b = _screen()
 	check(b.refused and not b.locked, "rival recusa")
 	check(not b.main_button.text.to_upper().contains("CORRER"), "recusa: botao FRETES")
 	_close(b)
-	_won(2, 35)                                      # trecho do chefe abre com Fama 60
-	b = _screen(_first_unwon())
-	check(b.locked, "trecho fechado por Fama")
+	_won(3, 35)                                      # o chefe abre com Fama 60
+	b = _screen()
+	check(b.locked and b.stage.boss, "chefe fechado por Fama")
 	check(not b.main_button.text.to_upper().contains("CORRER"), "fechado: botao FRETES")
 	_close(b)
-	_won(_routes().size(), 120)
-	b = _screen(null)
-	check(b.all_done and not b.main_button.text.to_upper().contains("CORRER"), "tudo vencido: FRETES")
+	_won(_stages().size(), 120)
+	b = _screen()
+	check(b.all_done and b.main_button.text.to_upper().contains(Tr.t("campaign.replay_boss").to_upper()), "tudo vencido: REVANCHE")
 	_close(b)
 	_gs().new_profile()

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CampaignDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/campaign_def.gd" id="1_cd"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_kanto.tres" id="2_ch"]
+[ext_resource type="Script" path="res://scripts/data/campaign_chapter_def.gd" id="3_cc"]
+
+[resource]
+script = ExtResource("1_cd")
+chapters = Array[ExtResource("3_cc")]([ExtResource("2_ch")])
+future_plates = Array[Dictionary]([{
+"key": "map.region.tohoku",
+"lat": 38.6,
+"lon": 140.9
+}, {
+"key": "map.region.kanetsu",
+"lat": 36.75,
+"lon": 139.0
+}, {
+"key": "map.region.chuo",
+"lat": 36.0,
+"lon": 137.95
+}, {
+"key": "map.region.tomei",
+"lat": 35.05,
+"lon": 137.35
+}, {
+"key": "map.region.kansai",
+"lat": 34.75,
+"lon": 135.5
+}])

@@ -1,7 +1,7 @@
 class_name RouteClocks
 extends Control
-## T-202: top right of the race HUD. Two clocks with kanji + pt-BR labels, like the original:
-## 走行時間 (TEMPO DE PERCURSO, counts up) and 残り時間 (TEMPO RESTANTE = delivery deadline, counts down; yellow under
+## T-202: top right of the race HUD. Two clocks with their labels (T-309: the kanji labels of the original were removed):
+## TEMPO DE PERCURSO (counts up) and TEMPO RESTANTE (= delivery deadline, counts down; yellow under
 ## 30 s, red blinking under 15 s). Under them the route progress bar with a numbered marker per truck (1-2 in a duel,
 ## 3-4 in a convoy: the number is the start slot; you = pink, the route rival = gold) and the finish flag; then the
 ## distance to the destination and the gap to the rival. Local size HudLayout.CLOCKS (shorter without a deadline).
@@ -34,7 +34,7 @@ func _draw() -> void:
 	HudStyle.panel(self, Rect2(0, 0, w, height()))
 	var run: float = sim.time if sim.deadline <= 0.0 else minf(sim.time, sim.deadline)
 	var y: float = 0.0
-	_clock_row(y, Tr.t("hud.clock.run_jp"), Tr.t("hud.clock.run"), HudStyle.clock(run), Color.WHITE)
+	_clock_row(y, Tr.t("hud.clock.run"), HudStyle.clock(run), Color.WHITE)
 	y += 19.0
 	if sim.deadline > 0.0:
 		var left: float = sim.time_left()
@@ -43,15 +43,14 @@ func _draw() -> void:
 			col = HudStyle.BAD_COL if int(Time.get_ticks_msec() / 250) % 2 == 0 else Color.WHITE
 		elif left < 30.0:
 			col = HudStyle.WARN_COL
-		_clock_row(y, Tr.t("hud.clock.left_jp"), Tr.t("hud.clock.left"), HudStyle.clock(left), col)
+		_clock_row(y, Tr.t("hud.clock.left"), HudStyle.clock(left), col)
 		y += 19.0
 	_progress(y + 12.0)
 	_footer(y + 30.0)
 
 
-func _clock_row(y: float, jp: String, pt: String, value: String, col: Color) -> void:
-	HudStyle.lbl(self, Vector2(6, y + 11.0), jp, 9, HudStyle.KANJI)
-	HudStyle.lbl(self, Vector2(6, y + 18.0), pt, 6, HudStyle.LABEL)
+func _clock_row(y: float, label: String, value: String, col: Color) -> void:
+	HudStyle.lbl(self, Vector2(6, y + 14.0), label, 7, HudStyle.KANJI)
 	HudStyle.num(self, Vector2(0, y + 16.5), value, 15, col, HORIZONTAL_ALIGNMENT_RIGHT, HudLayout.CLOCKS.x - 6.0)
 
 

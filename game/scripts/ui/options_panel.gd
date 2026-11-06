@@ -7,6 +7,7 @@ extends PanelContainer
 signal back_pressed
 signal profile_changed
 signal menu_bg_changed
+signal language_changed          # T-309: the menu rebuilds itself in the new language
 
 const CATEGORIES: Array = [["controls", "options.cat_controls", "gamepad-2"], ["graphics", "options.cat_graphics", "monitor"],
 		["audio", "options.cat_audio", "volume-2"], ["account", "options.cat_account", "circle-user"],
@@ -75,6 +76,15 @@ func _show(id: String) -> void:
 		(_tabs[k] as Button).add_theme_color_override("font_color", UiTheme.GOLD if k == id else UiTheme.TEXT)
 	match id:
 		"controls":
+			var langs: Array[String] = Settings.LANGUAGES                  # T-309: idioma da interface
+			_choice(Tr.t("options.language"), langs.map(func(k: String) -> String: return Tr.t("options.language_" + k.get_slice("-", 0))),
+					maxi(langs.find(String(_s.language)), 0), func(i: int) -> void:
+						if _s.set_language(langs[i]):
+							language_changed.emit())
+			_hint(Tr.t("options.language_hint"))
+			_choice(Tr.t("options.boss_difficulty"), [Tr.t("options.boss_diff.0"), Tr.t("options.boss_diff.1"), Tr.t("options.boss_diff.2")],
+					clampi(int(_s.boss_difficulty), 0, 2), func(i: int) -> void: _s.boss_difficulty = i)   # T-313
+			_hint(Tr.t("options.boss_difficulty_hint"))
 			_slider(Tr.t("options.touch_size"), _s.touch_scale, 0.7, 1.5, 0.05, func(v: float) -> void: _s.touch_scale = v, true)
 			_toggle(Tr.t("options.haptics"), _s.haptics, func(on: bool) -> void: _s.haptics = on)   # T-219
 			_hint(Tr.t("options.lane_hint"))
@@ -123,8 +133,8 @@ func _show(id: String) -> void:
 			_hint(Tr.t("options.engine_sound_hint"))
 			_slider(Tr.t("options.voices"), _s.voice_volume, 0.0, 1.0, 0.05, func(v: float) -> void: _s.voice_volume = v, true)   # T-276
 			_toggle(Tr.t("options.voice_strong"), _s.voice_strong, func(on: bool) -> void: _s.voice_strong = on)
-			_choice(Tr.t("options.voice_subs"), [Tr.t("options.voice_subs_0"), Tr.t("options.voice_subs_1"), Tr.t("options.voice_subs_2"),
-					Tr.t("options.voice_subs_3")], int(_s.voice_subs), func(i: int) -> void: _s.voice_subs = i)
+			_choice(Tr.t("options.voice_subs"), [Tr.t("options.voice_subs_0"), Tr.t("options.voice_subs_1"), Tr.t("options.voice_subs_2")],
+					clampi(int(_s.voice_subs), 0, 2), func(i: int) -> void: _s.voice_subs = i)
 			_hint(Tr.t("options.voice_hint"))
 		"account":
 			_account()

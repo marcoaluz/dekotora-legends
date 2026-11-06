@@ -18026,6 +18026,92 @@
         ],
         "task": "T-303"
       }
+    },
+    {
+      "id": "mural_ryu_naniwa",
+      "name": "Mural: Dragão de Naniwa (exclusivo)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 4,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (arte nossa feita por código, T-313; letreiro na fonte Yuji Syuku, OFL)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t313/mural/mural_ryu_naniwa_r.png",
+            "emit": "res://assets/vehicles/dekotora/paint_t313/mural/mural_ryu_naniwa_r_emit.png",
+            "aspect": 4.0,
+            "px": [
+              1536,
+              384
+            ]
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t313/mural/mural_ryu_naniwa_l.png",
+            "emit": "res://assets/vehicles/dekotora/paint_t313/mural/mural_ryu_naniwa_l_emit.png",
+            "aspect": 4.0,
+            "px": [
+              1536,
+              384
+            ]
+          }
+        ]
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "rearpaint_ryu_naniwa",
+      "name": "Traseira: Dragão de Naniwa (exclusiva)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "original (arte nossa feita por código, T-313; letreiro na fonte Yuji Syuku, OFL)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t313/rear/rearpaint_ryu_naniwa.png",
+            "emit": "res://assets/vehicles/dekotora/paint_t313/rear/rearpaint_ryu_naniwa_emit.png",
+            "aspect": 1.25,
+            "px": [
+              640,
+              512
+            ]
+          }
+        ]
+      }
     }
   ]
 }

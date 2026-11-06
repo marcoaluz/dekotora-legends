@@ -22,7 +22,7 @@ func test_timeline_full_is_8_9_s_plus_countdown_and_short_is_3_s() -> void:
 	check(DuelPlan.phase_len("enter") >= 2.4, "entrada dos caminhoes sem pressa")
 	check(DuelPlan.phase_len("enter") * (1.0 - DuelShots.STOP_AT) >= 0.4, "uma pausa com os caminhoes parados antes dos guardioes")
 	check(DuelPlan.phase_len("guard") >= DuelPlan.GUARD_RISE_S + 0.2, "guardioes sobem e ficam um instante sozinhos")
-	check(DuelPlan.phase_len("title") >= 1.0, "titulo 対決 sozinho por pelo menos 1 s")
+	check(DuelPlan.phase_len("title") >= 1.0, "titulo DUELO sozinho por pelo menos 1 s")
 	var read_bands: float = DuelPlan.phase_start("launch") - DuelPlan.phase_start("bands") - DuelPlan.BANDS_SLIDE_S
 	check(read_bands >= 2.2, "faixas dos pilotos paradas e legiveis por %.1f s" % read_bands)
 	var read_title: float = DuelPlan.phase_start("launch") - DuelPlan.phase_start("title")
@@ -160,7 +160,8 @@ func test_reduce_flash_option_saved_and_assets() -> void:
 	st.fx_reduce_flash = was
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	check(ResourceLoader.exists("res://assets/textures/duel/raijin.png") and ResourceLoader.exists("res://assets/textures/duel/fujin.png"), "arte dos guardioes")
-	check(ResourceLoader.exists("res://assets/textures/duel/title_taiketsu.png"), "titulo 対決")
+	for lang in DuelBand.TITLE_TEX:                     # T-309: DUELO (pt-BR) / DUEL (en), sem kanji
+		check(ResourceLoader.exists(String(DuelBand.TITLE_TEX[lang])), "titulo do duelo em %s" % lang)
 	check(RaceAudio.has_sound("duel_thunder") and RaceAudio.has_sound("vs_taiko_hit"), "trovao e taiko")
 	check(Protocol.VERSION >= 11, "protocolo 11 (T-208: abertura de 11,9 s e o servidor espera todos montarem a corrida)")
 

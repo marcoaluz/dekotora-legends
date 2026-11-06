@@ -59,6 +59,8 @@ static func _hurt_system(truck: TruckSim, system: String, points: float) -> void
 static func part_state(part: Dictionary) -> String:
 	if bool(part["broken"]):
 		return "broken"
+	if float(part["max"]) <= 0.0:
+		return "ok"              # T-312: no durability (paintings, murals) = never damaged, like apply_impact
 	var ratio: float = float(part["dur"]) / maxf(float(part["max"]), 0.001)
 	return "dent" if ratio < 0.6 else "ok"
 

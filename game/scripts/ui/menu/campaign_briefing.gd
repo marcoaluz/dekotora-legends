@@ -1,117 +1,94 @@
 class_name CampaignBriefing
 extends PanelContainer
-## T-301: CAMPANHA (全国制覇) screen between the menu banner and the race: the next stretch of the campaign and its
-## rival with his "photo" (RivalPortrait: the Rival1 portrait for the boss, the drawn driver for the others), the
-## record of the stretch and CORRER. T-304: the boss's face always on the left (plate of the menu) and the ROAD MAP of
-## the campaign in the middle (RoadMap: stretches won / current / open / locked, the player's pin, the boss's mark). When the rival refuses (Fame / Destaque too low) his line shows and the button
-## opens the freight market instead; with every stretch won it shows the region's boss and opens the market.
+## T-301 / T-304 / T-313: the CAMPANHA screen ("Choose the highway"): the chapter's boss face on the left (plate of the
+## menu), the map in the middle (RoadMap: Japan -> chapter zoom, the stage roads, padlocks, the player's truck) and,
+## on the right, the stages of the chapter and the CURRENT one (route, time of day, rival, record, prize of the first
+## win). CORRER plays the dialogue BEFORE the stage (DialogueBox) and then starts the race (GameState.start_stage).
+## Back from a stage race (GameState.campaign_outro) it plays the dialogue AFTER it (win or lose) and shows the prize.
+## When the rival refuses (Fame / Destaque) or the stage needs more Fame, the button opens FRETES (the career of
+## deliveries, where Fame is earned). With everything won: REVANCHE against the boss (no prize).
 
 signal back_pressed
 signal race_pressed
 signal market_pressed
 
-var route: RouteDef
+var stage: CampaignStageDef               # stage of the button (the current one, or the boss for a rematch)
+var chapter: CampaignChapterDef
 var rival: RivalDef
+var boss: RivalDef
 var refused: bool = false
-var locked: bool = false                # T-304: the next stretch still needs more Fame (route.fame_required)
+var locked: bool = false                  # the current stage still needs more Fame (stage.fame_required)
 var all_done: bool = false
 var main_button: Button
-var boss: RivalDef
 var road_map: RoadMap
+var dialogue: DialogueBox
+var quiet: bool = false                   # tests: no voices
+var _gs: Node
+var _reward_box: Control
 
 
-## Rival shown for `route` (or the boss of the region when everything is won): RivalDef or null.
-static func rival_for(route_def: RouteDef) -> RivalDef:
-	var id: String = String(route_def.rival_id) if route_def != null else ""
-	if id == "":
-		for r in FreightMarket.all_routes():
-			var rid: String = String(r.rival_id)
-			if rid != "" and ResourceLoader.exists("res://data/rivals/%s.tres" % rid):
-				var rv: RivalDef = load("res://data/rivals/%s.tres" % rid) as RivalDef
-				if rv.boss:
-					return rv
-		return null
-	return load("res://data/rivals/%s.tres" % id) as RivalDef if ResourceLoader.exists("res://data/rivals/%s.tres" % id) else null
+## Boss of the chapter of `route_def`'s region (or of the first chapter): RivalDef or null. (Kept for FRETES.)
+static func rival_for(_route_def: RouteDef) -> RivalDef:
+	var camp: CampaignDef = CampaignDef.main()
+	for c in camp.chapters:
+		var b: CampaignStageDef = c.boss_stage()
+		if b != null:
+			return b.rival()
+	return null
 
 
-func build(gs: Node, next_route: RouteDef) -> void:
+func build(gs: Node, _legacy: Variant = null) -> void:
 	name = "CampaignBriefing"
-	route = next_route
-	all_done = route == null
-	rival = rival_for(route)
-	boss = rival_for(null)
+	_gs = gs
+	var camp: CampaignDef = gs.campaign()
+	var nxt: CampaignStageDef = gs.campaign_next()
+	all_done = nxt == null
+	chapter = camp.chapter_of(String(nxt.id)) if nxt != null else (camp.chapters.back() if not camp.chapters.is_empty() else null)
+	stage = nxt if nxt != null else (chapter.boss_stage() if chapter != null else null)
+	rival = stage.rival() if stage != null else null
+	boss = chapter.boss_stage().rival() if chapter != null and chapter.boss_stage() != null else null
 	theme = UiTheme.make()
-	add_theme_stylebox_override("panel", UiTheme.box(Color(0.05, 0.06, 0.11, 0.92), Color(UiTheme.GOLD, 0.35), 1, 12, 18))
+	add_theme_stylebox_override("panel", UiTheme.box(Color(0.05, 0.06, 0.11, 0.92), Color(UiTheme.GOLD, 0.35), 1, 12, 16))
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	offset_left = 30.0
-	offset_top = 22.0
-	offset_right = -30.0
-	offset_bottom = -22.0
+	offset_left = 24.0
+	offset_top = 16.0
+	offset_right = -24.0
+	offset_bottom = -16.0
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 10)
+	root.add_theme_constant_override("separation", 8)
 	add_child(root)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	root.add_child(head)
-	var k := Label.new()
-	k.text = "全国制覇"
-	k.add_theme_font_override("font", MenuBanner.kanji_font())
-	k.add_theme_font_size_override("font_size", 28)
-	k.add_theme_color_override("font_color", UiTheme.GOLD)
+	var k: TextureRect = UiKit._icon_rect("flag", 26.0, UiTheme.GOLD)   # T-309: icon, no Japanese script
+	k.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(k)
-	head.add_child(UiKit.heading(Tr.t("menu.campaign"), 28))
+	head.add_child(UiKit.heading(Tr.t("menu.campaign"), 26))
+	var sub: Label = UiKit.heading(Tr.t("campaign.choose_highway"), 18, UiTheme.TEXT_DIM, false)
+	sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(sub)
+	head.add_child(UiKit.spacer())
+	if chapter != null:
+		var ch: Label = UiKit.heading(Tr.t(chapter.name_key), 18, UiTheme.GOLD)
+		ch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(ch)
 	var body := HBoxContainer.new()
-	body.add_theme_constant_override("separation", 18)
+	body.add_theme_constant_override("separation", 14)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(body)
-	if boss != null:                                    # T-304: the boss's face, always well visible
-		body.add_child(RivalPortrait.make(boss, Tr.t("briefing.boss"), 150.0))
+	if boss != null:                                     # T-304: the boss's face, always well visible
+		var bp: RivalPortrait = RivalPortrait.make(boss, Tr.t("briefing.boss"), 150.0)
+		bp.name = "BossPlate"
+		body.add_child(bp)
 	road_map = RoadMap.new()
 	road_map.name = "RoadMap"
-	road_map.setup(gs, route)
+	var moved: String = String(gs.campaign_outro.get("stage", "")) if bool(gs.campaign_outro.get("won", false)) else ""
+	if chapter != null:
+		road_map.setup(gs, chapter, moved)
 	road_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	road_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(road_map)
-	var info := VBoxContainer.new()
-	info.custom_minimum_size = Vector2(230, 0)
-	info.add_theme_constant_override("separation", 6)
-	body.add_child(info)
-	var won: int = 0
-	for s in road_map.stretches:
-		if s["state"] == "won":
-			won += 1
-	info.add_child(UiTheme.label(Tr.t("menu.radio_campaign", [won, road_map.stretches.size()]), 13, UiTheme.GOLD))
-	if rival != null and rival != boss and not all_done:   # rival of this stretch (not the boss): small plate
-		info.add_child(RivalPortrait.make(rival, Tr.t("briefing.rival"), 0.0, true))
-	if all_done:
-		var ad: Label = UiKit.heading(Tr.t("menu.all_done"), 16, UiTheme.GOOD)
-		ad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		info.add_child(ad)
-	else:
-		info.add_child(UiTheme.label(Tr.t("briefing.next").to_upper(), 12, UiTheme.GOLD))
-		var rt: Label = UiKit.heading(Tr.t("route." + String(route.id)), 20)
-		rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		info.add_child(rt)
-		info.add_child(UiTheme.label(Tr.t("scenery." + String(route.scenery)), 14, UiTheme.TEXT_DIM))
-		var rec: Dictionary = (gs.profile.get("routes_done", {}) as Dictionary).get(String(route.id), {})
-		if rec.has("best_time"):
-			info.add_child(UiTheme.label(Tr.t("briefing.record", [ResultText.clock(float(rec["best_time"]))]), 14, UiTheme.CYAN))
-		locked = not gs.route_unlocked(route)
-		if locked:
-			var ll: Label = UiTheme.label(Tr.t("briefing.locked", [route.fame_required, int(gs.fame())]), 14, UiTheme.WARN)
-			ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			info.add_child(ll)
-		var refusal: Dictionary = gs.rival_refusal(String(route.id))
-		refused = not locked and not bool(refusal.get("ok", true))
-		if rival != null and rival.taunt_key != "" and not refused and not locked:
-			var tl: Label = UiTheme.label("“%s”" % Tr.t(rival.taunt_key), 14, UiTheme.TEXT)
-			tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			info.add_child(tl)
-		if refused:
-			var rl: Label = UiTheme.label("%s: “%s”" % [String(refusal["name"]), String(refusal["line"])], 14, UiTheme.WARN)
-			rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			info.add_child(rl)
-			info.add_child(UiTheme.label(Tr.t("briefing.needs", [int(refusal["min_fame"]), int(refusal["min_destaque"])]), 13, UiTheme.TEXT_DIM))
+	body.add_child(_info(gs))
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 12)
 	root.add_child(foot)
@@ -119,10 +96,186 @@ func build(gs: Node, next_route: RouteDef) -> void:
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	foot.add_child(back)
 	foot.add_child(UiKit.spacer())
-	if all_done or refused or locked:
+	if refused or locked:
 		main_button = UiKit.primary_button(Tr.t("menu.freight"), "package", Vector2(220, 46))
 		main_button.pressed.connect(func() -> void: market_pressed.emit())
 	else:
-		main_button = UiKit.primary_button(Tr.t("briefing.race"), "flag", Vector2(220, 46))
-		main_button.pressed.connect(func() -> void: race_pressed.emit())
+		main_button = UiKit.primary_button(Tr.t("campaign.replay_boss") if all_done else Tr.t("briefing.race"), "flag", Vector2(220, 46))
+		main_button.pressed.connect(press_race)
 	foot.add_child(main_button)
+	if not gs.campaign_outro.is_empty():
+		_outro.call_deferred(gs.campaign_outro.duplicate(true))
+		gs.campaign_outro = {}
+
+
+## Right column: the stages of the chapter and the details of the current one.
+func _info(gs: Node) -> Control:
+	var info := VBoxContainer.new()
+	info.custom_minimum_size = Vector2(250, 0)
+	info.add_theme_constant_override("separation", 5)
+	if chapter == null or stage == null:
+		return info
+	var n: Vector2i = CampaignProgress.counts(gs.profile, gs.campaign())
+	info.add_child(UiTheme.label(Tr.t("menu.radio_campaign", [n.x, n.y]), 13, UiTheme.GOLD))
+	for s in chapter.stages:                              # list: number / rival / state
+		var st: String = gs.campaign_status(s)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		var tag: String = Tr.t("campaign.boss_stage") if s.boss else Tr.t("campaign.stage_n", [s.number])
+		var col: Color = {"won": UiTheme.GOOD, "current": UiTheme.PINK, "fame": UiTheme.WARN}.get(st, UiTheme.TEXT_DIM)
+		var mark: String = {"won": "✓", "current": "▶", "fame": "▶"}.get(st, "·")
+		row.add_child(UiTheme.label(mark, 13, col))
+		var rv: RivalDef = s.rival()
+		var l: Label = UiTheme.label("%s · %s" % [tag, RivalDef.shown_name(rv) if rv != null else "—"], 13, col if st != "locked" else UiTheme.TEXT_DIM)
+		l.clip_text = true
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(l)
+		info.add_child(row)
+	info.add_child(UiKit.divider())
+	if all_done:
+		var ad: Label = UiKit.heading(Tr.t("campaign.all_done"), 15, UiTheme.GOOD)
+		ad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info.add_child(ad)
+	var r: RouteDef = stage.route()
+	var tag2: String = Tr.t("campaign.boss_stage") if stage.boss else Tr.t("campaign.stage_n", [stage.number])
+	info.add_child(UiTheme.label(tag2.to_upper(), 12, Color("#ff2a2a") if stage.boss else UiTheme.GOLD))
+	var rt: Label = UiKit.heading(Tr.t("camp.%s.name" % stage.id), 18)
+	rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.add_child(rt)
+	info.add_child(UiTheme.label(Tr.t("campaign.at_time", [Tr.t("scenery." + String(r.scenery)) if r != null else "", Tr.t("time." + String(stage.time_id()))]), 13, UiTheme.TEXT_DIM))
+	if rival != null and rival != boss:
+		info.add_child(RivalPortrait.make(rival, Tr.t("briefing.rival"), 0.0, true))
+	var rec: Dictionary = CampaignProgress.stats(gs.profile, String(stage.id))
+	if rec.has("best_time"):
+		info.add_child(UiTheme.label(Tr.t("briefing.record", [ResultText.clock(float(rec["best_time"]))]), 13, UiTheme.CYAN))
+	if not all_done:
+		var prize: Label = UiTheme.label(Tr.t("campaign.reward", [_prize_text(stage)]), 12, UiTheme.GOLD.lerp(Color.WHITE, 0.3))
+		prize.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info.add_child(prize)
+		locked = gs.campaign_status(stage) == "fame"
+		if locked:
+			var ll: Label = UiTheme.label(Tr.t("briefing.locked", [stage.fame_required, int(gs.fame())]), 13, UiTheme.WARN)
+			ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			info.add_child(ll)
+		var refusal: Dictionary = gs.stage_refusal(stage)
+		refused = not locked and not bool(refusal.get("ok", true))
+		if refused:
+			var rl: Label = UiTheme.label("%s: “%s”" % [String(refusal["name"]), String(refusal["line"])], 13, UiTheme.WARN)
+			rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			info.add_child(rl)
+			info.add_child(UiTheme.label(Tr.t("briefing.needs", [int(refusal["min_fame"]), int(refusal["min_destaque"])]), 12, UiTheme.TEXT_DIM))
+		elif not locked and rival != null and rival.taunt_key != "":
+			var tl: Label = UiTheme.label("“%s”" % Tr.t(rival.taunt_key), 13, UiTheme.TEXT)
+			tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			info.add_child(tl)
+	return info
+
+
+static func _prize_text(s: CampaignStageDef) -> String:
+	var parts: PackedStringArray = [Tr.yen(s.reward_money), "+%d %s" % [s.reward_fame, Tr.t("result.fame")]]
+	if not s.reward_parts().is_empty():
+		parts.append(Tr.t("campaign.reward_parts", [s.reward_parts().size()]))
+	return " · ".join(parts)
+
+
+## Prints (main_menu --dialog-line=N / --campaign-dialog=skip): jump to line N of the open dialogue / close it.
+func debug_line(n: int) -> void:
+	if dialogue != null:
+		dialogue.index = n - 2
+		dialogue.next()
+
+
+func debug_skip() -> void:
+	if dialogue != null:
+		dialogue.finish()
+
+
+## CORRER / REVANCHE: the dialogue BEFORE the stage, then the race.
+func press_race() -> void:
+	if stage == null or dialogue != null:
+		return
+	_show_dialogue(stage.intro, func() -> void:
+		_gs.start_stage(stage)
+		race_pressed.emit())
+
+
+func _show_dialogue(lines: Array[Dictionary], done: Callable) -> void:
+	if lines.is_empty():
+		done.call()
+		return
+	dialogue = DialogueBox.make(stage.rival() if stage != null else rival, lines, Color(String(_gs.profile.get("paint", "#e9eef5"))))
+	dialogue.quiet = quiet
+	dialogue.finished.connect(func() -> void:
+		dialogue = null
+		done.call())
+	if get_parent() != null:
+		get_parent().add_child(dialogue)
+	else:
+		add_child(dialogue)
+
+
+## Back from a stage race: the dialogue AFTER it (win / lose) and the prize of the first win.
+func _outro(o: Dictionary) -> void:
+	var s: CampaignStageDef = _gs.campaign().stage(String(o.get("stage", "")))
+	if s == null:
+		return
+	var won: bool = bool(o.get("won", false))
+	var keep: CampaignStageDef = stage
+	stage = s                                             # the dialogue is with the rival of THAT stage
+	_show_dialogue(s.outro_win if won else s.outro_lose, func() -> void:
+		stage = keep
+		var rw: Dictionary = o.get("reward", {}) as Dictionary
+		if bool(rw.get("first", false)):
+			_show_reward(rw))
+
+
+func _show_reward(rw: Dictionary) -> void:
+	var shade := ColorRect.new()
+	shade.name = "CampaignReward"
+	shade.color = Color(0, 0, 0, 0.6)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
+	_reward_box = shade
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(center)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UiTheme.box(Color(0.08, 0.03, 0.04, 0.97), UiTheme.GOLD, 2, 10, 18))
+	p.custom_minimum_size = Vector2(420, 0)
+	center.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	var t: Label = UiKit.heading(Tr.t("campaign.won_reward"), 24, UiTheme.GOLD)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var money: Label = UiKit.heading("+ " + Tr.yen(int(rw.get("money", 0))), 22, UiTheme.TEXT)
+	money.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(money)
+	var fame: Label = UiKit.heading("+%d %s" % [int(rw.get("fame", 0)), Tr.t("result.fame")], 20, UiTheme.CYAN)
+	fame.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(fame)
+	for pid in String(rw.get("part", "")).split(",", false):
+		var pd: PartDef = _gs.part(pid.strip_edges())
+		if pd != null:
+			var row := HBoxContainer.new()
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
+			row.add_theme_constant_override("separation", 10)
+			var thumb: Control = PartThumbs.frame("parts", String(pd.id), "wrench", 54.0) if PartThumbs.has("parts", String(pd.id)) 				else UiKit.part_thumb(pd, Vector2(96, 54))       # T-271 miniature of the garage (the exclusive mural)
+			thumb.custom_minimum_size.x = 96.0
+			row.add_child(thumb)
+			var pl: Label = UiTheme.label(Tr.t("campaign.got_part", [Tr.t(pd.display_key)]), 15, UiTheme.GOLD)
+			pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			pl.custom_minimum_size = Vector2(260, 0)
+			row.add_child(pl)
+			v.add_child(row)
+	var ok: Button = UiKit.primary_button(Tr.t("campaign.collect"), "", Vector2(220, 44))
+	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ok.pressed.connect(func() -> void:
+		shade.queue_free()
+		_reward_box = null
+		main_button.grab_focus())
+	v.add_child(ok)
+	if not quiet and get_node_or_null("/root/AudioBus") != null:
+		AudioBus.play_sfx("record_sparkle")
+	ok.grab_focus.call_deferred()

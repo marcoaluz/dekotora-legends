@@ -60,5 +60,6 @@ static func preview(gs: Node, vid: String) -> String:
 			bus.add_child(_preview)
 		_preview.stream = load(path) as AudioStream
 		_preview.play()
-	var out: String = "\"%s\" — %s" % [String(text["pt"]), String(text["romaji"])]
+	var subs: Array[String] = VoiceSubtitle.lines_for(text, Settings.sub_for(String(Settings.language)))   # T-309
+	var out: String = "\"%s\"" % (subs[0] if not subs.is_empty() else String(text["pt"]))
 	return out if path != "" else out + "  " + Tr.t("garage.voice_no_audio")

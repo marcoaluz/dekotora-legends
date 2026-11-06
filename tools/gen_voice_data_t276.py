@@ -68,6 +68,12 @@ TRIGGERS = {
     "win": ["18", "16", "28"],
     "lose": ["24", "26", "25"],
     "provoked": ["15", "14", "07", "29", "10", "21"],
+    # T-308 etapa 2 (A2, rival reage): new triggers that reuse the existing lines (no new audio). Every voice
+    # profile has at least one of each list (tests); "Falas fortes" off keeps 17/15/28 (rival_scrape is only strong).
+    "retake": ["17", "12", "19"],                  # the rival passes the player back after being passed
+    "rival_close_pass": ["08", "22", "15"],        # the player squeezes past traffic right next to the rival
+    "rival_scrape": ["16", "21"],                  # the player scrapes the wall / guard rail near the rival
+    "rival_combo": ["15", "28", "22"],             # the player's style combo reaches x10, x20...
 }
 
 CHANCES = {
@@ -75,6 +81,7 @@ CHANCES = {
     "crash_side": 0.8, "crash_given": 0.6, "traffic_hit": 0.5, "heavy_damage": 0.9, "rival_crash": 0.5,
     "overtake": 0.7, "overtaken": 0.8, "lead_pressured": 0.35, "lead_comfortable": 0.3, "pressing": 0.35,
     "target_slow": 0.35, "given_way": 0.7, "boost": 0.6, "duel_start": 1.0, "win": 1.0, "lose": 1.0, "provoked": 1.0,
+    "retake": 0.8, "rival_close_pass": 0.45, "rival_scrape": 0.5, "rival_combo": 0.7,
 }
 
 # archetype -> the 24 lines of its profile (6 of the 30 do not fit the personality)
