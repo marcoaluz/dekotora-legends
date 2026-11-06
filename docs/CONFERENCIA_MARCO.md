@@ -370,3 +370,51 @@ Prints (PC 1920x1080 e celular 2400x1080): `docs/capturas_t308_e1/` (contando, p
 com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
+
+## T-310 — tela de resultado nova, pelo seu roteiro (2026-11-05) — A CONFERIR
+
+**Como ver**: termine uma corrida (Campanha ou Fretes). A câmera vai devagar para a frente do seu caminhão (à esquerda)
+e o painel entra pela direita: VITÓRIA/DERROTA, posição, selo da nota, NOVO RECORDE quando houver, os 5 grupos e o
+CONTINUAR. Toque na tela para pular a animação; toque em CONTINUAR para sair. Sem correr:
+`godot --path game res://scenes/race/race3d.tscn -- --demo=result` (também `result_first`, `result_lose`,
+`result_timeout`, `result_zero`, `result_wreck`; `--time=night --rain` para noite com chuva).
+Prints em `docs/capturas_t310/` (PC 1920x1080, 1600x900, 1366x768 e celular 2400x1080; vitória, derrota, nota S,
+tempo esgotado, tudo zerado, muitos danos, a animação em 0,4 s / 1,2 s / 2,1 s e noite com chuva).
+
+**O que olhar**: se o caminhão aparece bem à esquerda do painel; se dá para ler tudo no celular; se a animação está na
+medida (nem lenta, nem exagerada). Empate: o jogo não tem (posições sempre diferentes).
+
+---
+
+## T-313. Campanha nova: capítulos, diálogo, chefe Ryū e mapa (2026-11-05) — A CONFERIR
+
+Como ver: menu → **CAMPANHA**. Prints em `docs/capturas_t313/` (PC `pc_*`, celular `cel_*`, abertura do duelo em
+`duelo_pc/`, `duelo_cel/`, `duelo_baixa/`; arte do caminhão em `arte_chefe_ryu.png`).
+
+O que preciso que você decida ou confirme:
+
+1. **Nome do chefe**: "Ryū" com o apelido "O Homem de Naniwa" (troca em `tools/gen_t313_campaign.py`, chaves
+   `rival.boss_kanto.*`). O antigo "Imperador da Estrada" saiu (era o mesmo chefe, com o Rival1).
+2. **Peça exclusiva do prêmio** (proposta): mural + traseira "Dragão de Naniwa" (destaque 46 e 26; não estão na loja).
+   Outras opções: (a) só o mural; (b) uma peça 3D nova exagerada (precisa de modelagem); (c) uma cor de neon exclusiva.
+3. **Prêmios e Fama exigida por etapa** e a **força do chefe** por dificuldade: tabela em `docs/BALANCEAMENTO.md` (T-313).
+4. **Falas** do diálogo (escritas por mim, pt-BR e inglês) e as vozes que tocam junto (falas de voz que já existem).
+5. **Retratos**: o Ryū tem 3 expressões renderizadas do Rival1 (cabeça e luz mudam; o rosto do modelo não tem
+   expressão própria) com um cigarro aceso só no retrato. Faltam no modelo a **cicatriz**, a **calça cargo bordada** e as
+   **botas**: precisam de um modelo/ficha nova sua (a pasta `docs/Referencias/chefe_01/` só tem o Rival1). Os outros
+   rivais usam o piloto desenhado com 3 rostos.
+6. **Campanha separada dos Fretes**: vencer um frete não avança mais a Campanha (antes avançava). Quem já tinha vencido
+   trechos na Campanha antiga continua com eles vencidos.
+
+## T-316 — cigarro aceso do chefe Ryū (2026-11-05) — A CONFERIR
+
+Conferir o cigarro aceso do Ryū: prints em `docs/capturas_t316/` (`perto_pc_front.png`, `campanha_pc_chefe_furioso.png`, `duelo_pc_figura_3x.png`). Dizer se quer um plano de câmera mais perto do rosto dele na abertura do duelo (hoje o cigarro é um pontinho laranja ali).
+
+## T-315 — objetos do menu (2026-11-05) — A CONFERIR
+
+Conferir os objetos do menu (4 pacotes de terceiros, com licença a confirmar). Link: `docs/capturas_t315/folha_antes_depois_pc.png`.
+
+1. **Licença:** comprovante ou link da licença de cada um dos 4 pacotes (`docs/CREDITOS_MENU_OBJETOS.md`). No pacote Unity, print de "My Assets".
+2. **Tamanho:** opção A (leve, ~1 MB), B (média, ~3–4 MB, **recomendada**) ou C (ousada, ~7–9 MB).
+3. **.gitignore:** autoriza a linha nova `docs/Referencias/Menu - Objetos/`?
+4. **Aspecto:** manter sujo/enferrujado ou repintar nas cores da paleta?

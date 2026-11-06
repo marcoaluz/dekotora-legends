@@ -4,6 +4,7 @@ Mais recente no topo. Toda decisão que muda o design ou a stack entra aqui.
 
 | Data | Decisão | Motivo |
 | --- | --- | --- |
+| 2026-11-05 | **PROPOSTA PENDENTE (T-315): objetos de `docs/Referencias/Menu - Objetos` no fundo do menu.** Nada entrou no jogo. Recomendação: opção B (hangar, contêineres, prédio 49 reduzido, silos/chaminé, galpão com porta de enrolar no lugar da oficina e peças pequenas no balcão de fretes; ~3–4 MB no APK, +12–15 mil triângulos), em 2 etapas. Decisões do Marco: licença de cada pacote (`docs/CREDITOS_MENU_OBJETOS.md`, PENDENTE), opção A/B/C, linha `docs/Referencias/Menu - Objetos/` no `.gitignore`, manter o enferrujado ou repintar na paleta | Relatório `docs/ANALISE_MENU_OBJETOS_T315.md`, prints antes/depois em `docs/capturas_t315/` (protótipo fora do projeto). Regra de 2026-10-17: modelo de terceiros só entra com licença confirmada |
 | 2026-11-05 | **Mapa da estrada na tela de Campanha (T-304) — A CONFERIR PELO MARCO.** Respostas do Marco: o Rival1 é só do chefe; a tela de Campanha antes da corrida fica. A tela ganhou: à esquerda, a carinha do chefe (placa do menu, sempre visível); no meio, o **mapa de Kanto desenhado em 2D** (`ui/components/road_map.gd`, só `_draw`, sem 3D): mar e costa simplificados das baías de Sagami e de Tóquio e da península de Izu, o Fuji, as cidades de cada trecho e os 3 trechos como estradas (vencido = dourado com ✓, atual = neon rosa com luz correndo, aberto = creme, fechado por Fama = cinza tracejado com cadeado), o alfinete VOCÊ no início do trecho atual (ao lado do chefe quando tudo foi vencido) e a carinha do chefe no fim da estrada dele (Kofu); à direita, "Campanha: x de 3 trechos vencidos", a placa pequena do rival do trecho (quando não é o chefe), próximo trecho, recorde, provocação e CORRER. **Mudança de regra da tela**: o trecho mostrado é o primeiro ainda não vencido, mesmo que falte Fama — antes, com o trecho do chefe fechado por Fama, a tela dizia "todos concluídos" por engano; agora diz "Este trecho abre com Fama 60 (você tem 35)" e o botão vira FRETES. Recusa do rival e tudo vencido continuam como antes. Protocolo continua 30. | Pedido do Marco (T-304). Prints de 6 casos em `docs/capturas_t304/` |
 | 2026-11-05 | **Menu principal refeito (T-300, etapa B) — A CONFERIR PELO MARCO.** (1) **Faixas pintadas** no lugar da lista de botões: cada item é uma faixa feita no jogo por shader (noren de pano com vareta e fendas, placa de oficina de madeira laqueada ou aço com parafusos, andon de papel aceso), com padrão japonês próprio (seigaiha, asanoha, kumo, sakura, kikko; `JpPattern`), rótulo em pt-BR e kanji dourado em pincel (Yuji Syuku OFL, recorte de 58 KB só com os kanji do menu): CAMPANHA 全国制覇 (= o antigo Continuar), FRETES 運送 (mercado), GARAGEM 車庫, MULTIPLAYER 対戦, CORRIDA RÁPIDA 即走 e, menores, CONFIGURAÇÕES 環境設定, DIÁRIO 運転日誌 (tela nova "Diário de direção": recordes por trecho lidos do perfil + o NOVA CARREIRA, que saiu da lista principal) e SAIR 退出. Atrás da coluna, painel de biombo: seigaiha azul-escuro, faixas vinho com kumo/asanoha e filetes dourados. (2) **Cena viva** (`MenuBgTruckStop`, fundo padrão "a"; o posto da T-138 fica como `--menu-bg=a_old`): pátio de posto à noite com chuva fina, o caminhão REAL do jogador em marcha lenta (carroceria tremendo de leve, pisca-alerta, fumaça do escapamento — sai do topo dos escapamentos se houver —, motor baixinho), poças com reflexo de neon (abaixo do Ultra e no celular é reflexo falso por shader; no Ultra o SSR de verdade), vapor, mariposas nos postes, letreiros que piscam, carros na via expressa elevada, trem passando a cada 22–38 s, luzes de aviação. Câmera com respiração e parallax leve (mouse no PC; inclinação ou arrasto no celular). (3) **Interação**: focar/passar o mouse acende a faixa, ela dá um pulo, toca um estalo de relé (sintetizado por `tools/synth_menu_audio.py`, 0 créditos) e a câmera vai em movimento de grua ao lugar dela: Campanha = mesa com o mapa das rotas no terraço da loja, Fretes = balcão 運送受付 com paletes, Garagem = oficina 整備工場 (a porta de enrolar abre), Multiplayer = pátio com 2 rivais parados (1 no celular), Corrida rápida = frente do caminhão com faróis acesos, Configurações/Diário = cabine, Sair = plano aberto. Confirmar = taiko (o `vs_taiko_hit` que já existia) + 0,3 s de animação. O primeiro foco ao abrir não mexe a câmera; 9 s sem mexer, a câmera volta ao caminhão. **Buzina**: tocar/clicar no caminhão, tecla H ou botão X do controle (a buzina escolhida na oficina); acende os faróis por 6 s. (4) **Placas**: dinheiro 所持金 e fama 名声 em plaquinhas de madeira laqueada, o código do jogador como placa de registro japonesa (branca, letras verdes); o progresso vira mensagens do **rádio CB** do caminhão (campanha x/y, próximo frete, cargas no balcão, dica da buzina). (5) **Qualidade**: tudo por `Settings.quality`: Baixa sem chuva/insetos/rival/trem; Média (celular) 140 gotas, 10 insetos por poste, 1 rival, reflexo falso; Ultra (PC) SSR, névoa volumétrica, bloom, 2 rivais, 650 gotas. Perfil e rede **não mudam** (protocolo continua 30). | Pedido do Marco (T-300: "o menu parece gerado por IA"). Medido no PC (`docs/capturas_t300/medidas.txt`): Ultra 1920x1080 80 FPS médio (pior segundo 64); Média 327; simulação do celular (Compatibility, Média, 2400x1080) 356 FPS na GPU do PC e 318 chamadas de desenho — celular NÃO medido (nenhum aparelho conectado) |
 | 2026-11-05 | **Nome do jogo: "Chrome Dynasty: Truck Dekotora" (T-300, etapa A). "Kaidō Bakusō — Chrome Legends" foi só o NOME DE TRABALHO** (decisão de 2026-10-15, abaixo). Logo: CHROME DYNASTY grande em letras cromadas com brilho que passeia, TRUCK DEKOTORA menor em dourado e o kanji 爆走 em neon como selo (`ui/components/chrome_logo.gd` + `neon_seal.gd`, feito no jogo por shader, sem imagem). Trocado no que o jogador vê: título da janela (`config/name`), nome do .exe (`product_name`), rótulo do app Android **"Chrome Dynasty"** (o nome inteiro não cabe embaixo do ícone), splash novo (`assets/ui/splash.png`, gerado por `scenes/tools/make_splash_t300.tscn`), canto da tela de carregamento (SceneFader), i18n (`game.title`/`game.subtitle`/`game.full_name`), arte da loja, relatório de desempenho, créditos dos murais, README/GDD/LOJA/política/teste com amigos/servidor e skills. **NÃO mudam (identificadores internos)**: pasta e repositório `dekotora-legends`, package id `com.marco.kaidobakuso`, nome do serviço/regra de firewall do servidor (`kaido-server`, "Kaido Bakuso servidor"), nomes das vozes no ElevenLabs e **a pasta de dados** (`user://` continua em `.../app_userdata/Kaido Bakuso` por `config/use_custom_user_dir` + `custom_user_dir_name`: sem isso o Godot criaria uma pasta nova e o perfil, as opções e o cache de shaders do Marco "sumiriam"). | Pedido do Marco (T-300). Conferido: `OS.get_user_data_dir()` antes e depois = a mesma pasta no PC; no Android a pasta é a do pacote (não depende do nome); no servidor Linux fica `~/.local/share/godot/app_userdata/Kaido Bakuso` como antes |
@@ -2551,6 +2552,10 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 ## 2026-11-05 · Murais anime da T-242 aprovados (T-303)
 - O Marco mandou colocar no jogo os 5 murais anime soltos de `docs/Murais` (`laterado D.jpeg`, `lateral 2.png`, `lateral 3.png`, `lateral 4.jpeg`, `lateral esquerdo 2.jpeg`, `lateral esquerdo.jpeg`, `lateral.png`; ver `docs/capturas_t242/anime_proposta.png`), no grupo Wallpapers (+~4 MB). Aprovação dada ao ver a proposta.
 
+## 2026-11-05 · Respostas do Marco sobre o Rival1 (T-301/T-304)
+- O modelo Rival1 é só do chefe; o Marco vai fazer outros modelos novos depois para os outros rivais.
+- A tela de Campanha antes da corrida FICA (um toque a mais). Pedido novo: na tela de Campanha aparecer o MAPA da estrada (o trecho/rota) e a carinha do chefe.
+
 ## 2026-11-05 · T-303 · Murais anime da T-242 no jogo (grupo Wallpapers)
 
 - Os 7 arquivos soltos de `docs/Murais` viraram **12 peças Wallpapers**: 5 murais (os pares da proposta da T-242), 6
@@ -2566,6 +2571,10 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   direito (mesmo par da proposta, lados trocados).
 - `lateral 3.png` (faixas de 250 px de altura) não ganhou traseira: ficaria borrada na porta. Peso ETC2 4,31 MB.
 - Bots/rivais não usam: protocolo não muda (30). APK novo só quando o Marco pedir.
+
+## 2026-11-05 · Preços da T-303 e dopamina (T-307/T-308)
+- Preços dos murais anime (T-303) APROVADOS: mural ¥30.000/+22, traseira ¥14.000/+12, teto ¥12.000/+10 (12 peças).
+- `docs/PROPOSTA_DOPAMINA.md`: o Marco mandou fazer TUDO na ordem sugerida, até o final: (1) B1+B2+B4 cerimônia do fim da corrida; (2) A1–A4 combo, rival reagindo, pausa dramática, vibração; (3) C1+C2 álbum de pinturas e revelação de peça; (4) B3 carta do rival, C3 modo foto, D1/D2 frete do dia e sequência de dias (D3 baú grátis, nunca dinheiro real); (5) E1/E2 ranking entre amigos e vitrine no pátio multiplayer. Números de recompensa: proposta do Claude, dentro de `docs/BALANCEAMENTO.md`.
 
 ## 2026-11-05 · T-308 etapa 1 · Cerimônia do fim da corrida (B1 + B2 + B4)
 
@@ -2583,3 +2592,149 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Sons**: sintetizados no PC (sem ElevenLabs, 0 créditos): `tools/synth_t308_audio.py` grava `coin_tick` e
   `record_sparkle` (e os das próximas etapas); taiko, `fame_up` e fanfarra já existiam.
 - **Sem escrita japonesa na interface (T-309)**: a nota é a letra, a faixa usa ícones (troféu, relógio, estrela, raio).
+
+## 2026-11-05 · Sem escrita japonesa na interface (T-309)
+- O Marco decidiu: o jogo NÃO é japonês, o Japão é só referência. Tirar as letras japonesas (kanji/kana) de menus, telas, HUD, loja, garagem, notas e legendas. O texto da interface fica em português (pt-BR) com tradução em inglês (en). A escrita japonesa fica SÓ nas placas e letreiros dentro do mundo do jogo (cenário, caminhões, estrada, neon do posto etc.).
+- Vale também para o que a T-300/T-308 criaram: faixas do menu (全国制覇 etc.), nota S/A/B/C (usar letras, não 極/優/良/可), legenda de fala (pt/en no lugar de pt/romaji/kanji).
+
+- **Selo 爆走 do logo (T-309): MANTIDO** (decisão do Marco, 2026-11-05). É identidade do logo, não texto de interface.
+- **Feito (T-309)**, por inventário (grep de kanji/kana em `game/`), cada ocorrência classificada:
+  - INTERFACE (saiu): faixas do menu (全国制覇, 運送, 車庫, 対戦, 即走, 環境設定, 運転日誌, 退出) → **ícone dourado** no lugar do kanji
+    (bandeira, pacote, chave, pessoas, raio, engrenagem, lista, sair; mesma composição e o "carimbo" ao confirmar);
+    cabeçalhos da Campanha e do Diário → ícone; placas do menu 所持金/名声 → ícones moedas/estrela, 登録番号 saiu (fica
+    "CÓDIGO"); rádio 無線 → "CB"; HUD: relógios 走行時間/残り時間 → só TEMPO DE PERCURSO / TEMPO RESTANTE (chaves `_jp` apagadas);
+    abertura do duelo: título 対決 → arte nova **DUELO** (pt-BR) / **DUEL** (en) (`title_duelo.png`/`title_duel.png`, mesma
+    pintura; `title_taiketsu.png` fica no disco, sem uso); brasões das faixas e do retrato do rival → **letra** (jogador G,
+    humanos G/A/H/R, rivais S/T/G/K = inicial do caminhão); nomes da loja sem kanji (Andon 一番星 → "Andon Estrela nº 1",
+    9 tetos e 9 adesivos de frase → "Teto: Caminho de honra", "Frase: Corrida louca" etc., traseiras 鬼/鬼神 e 夏の海);
+    nomes dos caminhões só em romaji (Sakura-maru, Ginga-maru...); legenda das falas → Desligada / Português / English
+    (antes pt/romaji/kanji); prévia de voz da garagem sem romaji. Nota S/A/B/C e faixas da T-308 já vieram em letras/ícones.
+  - MUNDO (fica): pátio 3D do menu (torre 爆走, ドライブイン, 営業中, 食堂, 運送受付, 整備工場), estrada (pórticos com cidade em
+    kanji + romaji, placas azuis, túnel 湯坂隧道/トンネル, pedágio 料金所/ETC/一般, obras 工事中/車線減少/この先, 速度落とせ, 止まれ,
+    grafite das muretas, neon das lojas, 号棟 dos prédios, portal ゴール + CHEGADA), caminhões (placa japonesa de
+    matrícula, letreiro do andon, adesivos e pinturas com frase, murais), selo neon 爆走 do logo (decisão acima).
+  - Ferramentas de desenvolvedor (ficam com japonês para conferir o áudio): tela de teste de vozes (`scenes/tools`), visor de
+    acessórios; os dados das falas guardam `ja`/`romaji` (geração do áudio). Os pilotos continuam FALANDO japonês.
+- **Inglês (T-309)**: `game/data/i18n/en.json` com TODAS as chaves do pt-BR (traduções de jogo, não literais: Destaque =
+  Style, trecho = stage, Fama = Fame); chave sem tradução cai no português (`Tr._load`). Legendas das 24 falas × 13 vozes
+  em `game/data/voices/subtitles_en.json` (`VoiceBank.text()` devolve `en`). Nomes dos rivais por i18n
+  (`rival.<id>.name`, `RivalDef.shown_name`). Dinheiro em inglês = "¥12,345". Opções > Controles > **Idioma** (Português
+  (Brasil) padrão / English): troca na hora e a legenda das falas acompanha (se não estiver desligada). Opção antiga de
+  legenda (pt + romaji/kanji) abre como Português; chave nova `voice_subtitles` no `settings.cfg`.
+- **Regra para o que vier depois**: toda chave nova vai no pt-BR.json **e** no en.json (o teste `test_i18n_t309` acusa
+  chave faltando, `%d/%s` diferente e qualquer kanji/kana na interface). Japonês só em placa/letreiro do mundo.
+- **Fonte de pincel do menu** (`YujiSyuku-Menu.ttf`): continua no jogo porque os letreiros do pátio 3D (mundo) usam;
+  a interface não usa mais. Não foi recortada de novo (a T-308 mexia nela ao mesmo tempo); dá para tirar os kanji da
+  interface do recorte depois (alguns KB).
+- Rede/protocolo: não mudam (nomes e legendas são locais de cada aparelho).
+
+## 2026-11-05 · Tela de resultado: roteiro do Marco (T-310 = T-308 etapa 1 ampliada)
+- O Marco pediu a reestruturação completa da tela de resultado (cena da corrida ao fundo com o caminhão do jogador e o rival, camada escura translúcida, VITÓRIA dourada / DERROTA vermelha / empate, grupos Desempenho · Financeiro · Condição · Danos · Resumo, selo metálico de nota com a MESMA lógica de cálculo, animações curtas leves para Android, CONTINUAR e garagem preservados, sem textos em japonês, sem alterar economia/progressão/fretes/campanha). Substitui o escopo da etapa 1 da T-308 (B1+B2+B4). 'Kirameki' vira 'Fama' na interface.
+
+## 2026-11-05 · Ícones nas faixas do menu (T-311)
+- Nas faixas GRANDES do menu (Campanha, Fretes, Garagem, Multiplayer, Corrida rápida) NÃO colocar ícone na frente do nome. Ícone só nas faixas pequenas: Diário (log), Sair e Configurações.
+
+## 2026-11-05 · T-310 · Tela de resultado nova (roteiro do Marco; substitui a tela da T-308 etapa 1)
+
+- **Feito**: a corrida continua ao fundo com uma câmera própria ("result" em `RaceCinema`: o caminhão do jogador de
+  frente 3/4, baixo, à esquerda da tela; desliza da câmera da corrida, segue o caminhão até parar; mesma hora, clima,
+  chuva e danos; o rival aparece atrás quando está perto). Camada escura só do lado do painel (gradiente). Painel à
+  direita (600 px em 960 de base) na identidade do menu T-300: azul-marinho, borda dourada, faixa de cor no topo
+  (dourada na vitória, vermelha na derrota), padrão seigaiha bem discreto (`JpPattern`), rosa neon na faixa de recorde.
+- **Cabeçalho**: VITÓRIA (dourado) / DERROTA ou TEMPO ESGOTADO (vermelho) + posição; faixa NOVO RECORDE (ícone);
+  selo da NOTA (letra grande, moldura de metal pela nota: S ouro com brilho, A prata, B bronze, C aço). **Não existe
+  empate no jogo** (as posições são sempre diferentes): não há tela de empate.
+- **Grupos**: A Desempenho, B Financeiro (PAGAMENTO RECEBIDO ou SEM PAGAMENTO + o motivo), C Condição (3 barras que
+  enchem, verde ≥ 80%, âmbar ≥ 50%, vermelho), D Danos (ícone martelo = amassada, chave = quebrada, estado e barrinha
+  de integridade; até 3, o resto "na garagem (aba REPARO)"), E Resumo (etiquetas curtas). "Fama (Kirameki)" virou "Fama".
+- **Animação** (≈ 2,5–3 s, pula com toque/tecla/botão): painel entra pela direita, título com impacto, selo da nota
+  com escala e taiko, números em sequência com o dinheiro e a Fama contando, barras enchendo, danos piscando um a um
+  (estalo), faixa de recorde com brilho, brilho sutil no CONTINUAR.
+- **Sem mudança de regra**: todos os números vêm do resultado (`RaceRules.build_result` + `grade`/`highlights` do
+  `GameState`); a nota é a mesma `RaceGrade.of`; CONTINUAR é o único botão (a tela antiga não tinha atalho para a
+  garagem, então não criei: a navegação não mudou). Perda de carga zero aparece "0 ¥" (antes "-0 ¥").
+- **Escolha do Claude**: no demo `--demo=result` a câmera de largada não corta mais a câmera do resultado.
+
+## 2026-11-05 · T-312 · Testes da T-308 etapa 2, rival reage e textos inteiros no resultado
+
+- **Testes errados (não o código)**: o teste do observador do combo largava o bot ao lado, na mesma altura; o bot encosta
+  3 vezes no jogador (que vai reto) e o empurra para o acostamento, e cada toque zera a corrente (regra certa). Agora o bot
+  larga 40 m à frente e o teste também confere "corrida limpa". A pausa dramática dá 0,47 s de corrida em 1 s real (congela
+  0,2 s, lenta 0,35 s a 0,3, volta suave 0,2 s); o teste pedia 0,5–0,8 e esquecia que a volta também é lenta: agora compara
+  com a conta da própria linha do tempo. **Números da pausa não mudaram.**
+- **Rival reage (A2), escolha do Claude, com falas que já existem (0 créditos)**: `retake` = o rival passa de volta quem o
+  passou (até 30 s) → 17 "Foi mal, vou na frente", 12 "Você é lento!", 19 "A estrada é minha!" (chance 0,8);
+  `rival_close_pass` = o jogador passa rente perto do rival (até 60 m) → 08, 22, 15 (0,45); `rival_scrape` = o jogador raspa
+  → 16 "Haha, bem feito!", 21 "Já acabou?" (0,5; só falas fortes: com "Falas fortes" desligado o rival fica quieto);
+  `rival_combo` = combo x10, x20... → 15, 28, 22 (0,7). `retake` e `rival_scrape` já valem na corrida e online (o servidor
+  decide as falas; o formato do evento não muda, protocolo igual); os de combo esperam o combo ser ligado à corrida.
+- **Resultado**: o 2º destaque (ex.: DESTAQUE NOVO) ganhou uma linha própria na faixa de recorde (a placa fica 12 unidades
+  mais alta só nesse caso); nome de peça comprido em DANOS diminui até 11 px e, se ainda não couber, usa 2 linhas;
+  "+N na garagem (aba REPARO)" foi para a linha do título DANOS (à direita) para o painel caber em 540 de altura no pior caso.
+- **Correção**: pinturas/murais (durabilidade 0) apareciam como "amassada" em DANOS em toda corrida e tiravam pontos da nota
+  (`DamageModel.part_state` dividia 0 por 0,001). Agora são sempre "ok", como o dano já fazia (`apply_impact` as pula).
+
+## 2026-11-05 · T-313 · Campanha por capítulos, diálogo com retrato, chefe Ryū e mapa de dados públicos
+
+- **Pedido do Marco**: mapa "Escolha a rodovia" do Japão em relevo; capítulos por região com etapas e um CHEFE no fim;
+  diálogo com retrato (3 expressões) antes e depois de cada etapa; primeiro chefe "Ryū, o Homem de Naniwa" com caminhão
+  próprio, IA agressiva e intro especial; Campanha = história e chefes, Fretes = carreira de entregas; peça exclusiva.
+- **Reuso (não duplicado)**: a tela `CampaignBriefing` (T-301/T-304) e o `RoadMap` foram ESTENDIDOS (mesmos arquivos);
+  o duelo (DuelIntro/DuelBand/DuelCards), o `RivalFigure` (Rival1), as vozes e as falas existentes, a `RaceSim` e as
+  rotas são os mesmos. Só entraram arquivos novos onde não havia nada (dados da campanha, caixa de diálogo, ajuste do chefe).
+- **Escolhas do Claude (a conferir)**:
+  - O chefe `boss_kanto` (antes "Imperador da Estrada") **virou o Ryū** (mesmo id: perfis e testes seguem valendo). O
+    Rival1 da pasta `docs/Referencias/chefe_01` já tem jaqueta preta com estampa vermelha, cabelo preto arrepiado e
+    colar de placa: é o Ryū. Faltam no modelo a cicatriz e a calça cargo bordada/botas (só dá com um modelo novo do Marco);
+    o cigarro aceso foi posto só nos 3 retratos (malha simples nossa presa à cabeça). Voz: `aniki_m40` (a de kansai-ben;
+    antes `oyaji_m60`). Caminhão: baú preto, peças grandes já existentes em preto/vermelho com LED e neon vermelhos
+    (`RivalDef.part_style`), mural e traseira "Dragão de Naniwa" novos (arte nossa, letreiro 浪速/龍/浪速の男 no caminhão =
+    mundo, permitido pela T-309). As peças "exageradas" são as maiores da loja (foguete, deque triplo, para-choque torre,
+    para-choque traseiro de 2 andares, buzina de navio...), não peças 3D novas.
+  - Capítulo 1 = Costa (Trovão Rosa, fim de tarde) → Viaduto (Dragão de Aço, noite) → Montanha (Lua Cromada, dia — a
+    rival que não tinha trecho) → **Chefe na Montanha à noite**. Os FRETES não mudaram (a montanha nos fretes continua
+    com o chefe como rival).
+  - **Campanha separada dos Fretes**: vencer um frete não avança a Campanha. Migração do save: quem tinha vencido um
+    trecho na Campanha antiga começa com a etapa correspondente vencida (o trecho 3 contava como o chefe: etapa 3 e chefe
+    vencidos e as 2 peças exclusivas entregues; o dinheiro/Fama do prêmio não é pago de novo). Chave opcional
+    `profile.campaign` (`CampaignProgress`), `SAVE_VERSION` continua 1, perfil antigo continua válido.
+  - Prêmios (dinheiro/Fama por etapa), força do chefe por dificuldade e destaque/valor das peças exclusivas = PROPOSTA em
+    `docs/BALANCEAMENTO.md` (T-313). Peça exclusiva proposta = o mural + a traseira "Dragão de Naniwa".
+  - Diálogo: falas novas escritas por mim (pt-BR + en), tom yankii para o Ryū ("Vou lutar com um pirralho como você?!");
+    cada fala do rival toca uma fala de VOZ que já existe (japonês) parecida no tom (0 créditos). Retrato do Ryū em 3
+    expressões renderizadas do Rival1 (cabeça posada + luz: provocando, furioso com luz vermelha, confiante dourado);
+    rivais desenhados ganharam 2 rostos novos (sobrancelha/boca). Tela: retrato à esquerda, o jogador à direita.
+  - Intro do duelo do chefe: a de sempre (Rival1 3D ao lado do caminhão dele) + faixa vermelha com o selo
+    "CHEFE · O Homem de Naniwa"; na qualidade Baixa (sem 3D) o retrato grande do Ryū aparece em pé ao lado da faixa.
+  - IA do chefe (só offline, só na etapa da Campanha): copia o motor do jogador com torque a mais, emparelha mais, fecha
+    por mais tempo, **corta na frente** depois de passar e usa o Passing para alcançar; Opções > Controles >
+    "Dificuldade dos chefes" (Fácil/Normal/Difícil). Bots e rivais normais: nada muda (nem a sequência de sorteio).
+  - Mapa: textura nossa a partir de Natural Earth (costa) + SRTM/GMTED2010/ETOPO1 (relevo; Terrain Tiles da AWS), fontes
+    em `docs/CREDITOS_MAPA.md`. Duas vistas (Japão de Kyūshū a Tōhoku e Kantō), zoom animado do Japão para o capítulo,
+    placas azuis em romaji com cadeado nos capítulos futuros (Tōhoku, Kan-etsu, Chūō, Tōmei, Kansai), estrada atual em
+    pontilhado rosa neon andando, cadeados nas etapas fechadas, o caminhão do jogador andando da parada vencida até a
+    próxima. Toque no mapa alterna Japão/capítulo. Peso: mapa 0,99 MB + pinturas 1,11 MB + retratos/rostos ~1,3 MB.
+  - Menu: as faixas grandes CAMPANHA e FRETES ganharam uma linha de texto ("história e chefes" / "carreira de entregas"),
+    sem ícone (T-311).
+- **Rede/protocolo**: não mudam (Campanha é offline; o perfil viaja inteiro como antes).
+
+## 2026-11-05 · T-316 · Cigarro aceso do chefe Ryū na boca (3D e retratos)
+
+- **Pedido do Marco**: "ajustar o cigarro do chefe e colocar na boca dele e ele parecer que está aceso e saindo fumaça".
+- **Antes**: o cigarro só existia nos 3 retratos da T-313 e ficava enfiado na bochecha (canto da boca errado, apontando
+  para o lado da câmera); o modelo 3D não tinha cigarro e a brasa não aparecia.
+- **3D (abertura do duelo, Média ou acima)**: cigarro de malhas simples (filtro, papel, cinza, brasa; sem textura) preso
+  ao osso da cabeça por `BoneAttachment3D` (acompanha o idle), com a ponta do filtro entre os lábios (medido no modelo:
+  lábios em y 0,02 e frente em z ~0,105 no espaço do osso) e o corpo saindo para a frente, para a esquerda dele e um
+  pouco caído. Brasa = cor HDR sem sombra (faz glow no estúdio; **sem luz dinâmica**), pulsa devagar com uma tragada a
+  cada 4,6 s, e um halo aditivo pequeno. Fumaça = `CPUParticles3D` no mundo (sobe reto mesmo com a cabeça virando),
+  18 partículas na Média (22 Alta, 24 Ultra), vida 2,6 s, crescem e somem; só solta fumaça com o cigarro na tela. Na Baixa
+  não há figura 3D (a abertura usa o retrato) e o cigarro não teria fumaça.
+- **Retratos 2D (Campanha, Fretes, faixa do duelo, diálogo)**: os 4 re-renderizados com o mesmo cigarro (mesma boca, mesmo
+  lado), brasa laranja com halo e um fiapo de fumaça. **Escolha do Claude**: nos retratos o cigarro cai um pouco mais que
+  no 3D (`DIR_PORTRAIT`), porque a câmera dos retratos fica do lado esquerdo dele e veria o cigarro do jogo de ponta
+  (curtinho). Peso: +22 KB nos PNGs; nenhuma textura nova.
+- **Limite conhecido**: na abertura do duelo o Ryū ocupa ~170 px de altura; o cigarro vira um pontinho laranja com um fio
+  de fumaça (a cena mais perto dele é dos prints `perto_*`, que o jogo não mostra). Se o Marco quiser ver de perto no jogo,
+  precisaria de um plano novo de câmera no rosto dele na abertura (mudança de roteiro da abertura: perguntar).
+- Rede/protocolo: não mudam (só visual).

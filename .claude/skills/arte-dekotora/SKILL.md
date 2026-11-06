@@ -105,7 +105,22 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 
 ## Menu principal (T-300)
 
-- Identidade do menu: faixas pintadas (noren, placa de oficina, andon) com padrão japonês, rótulo em pt-BR + kanji dourado
-  em pincel; paleta azul-escuro, vinho, laca e dourado; nada de lista de botões com ícone sobre foto ("cara de IA").
+- Identidade do menu: faixas pintadas (noren, placa de oficina, andon) com padrão japonês, rótulo em pt-BR/en + ícone
+  dourado (T-309: o kanji dourado saiu); paleta azul-escuro, vinho, laca e dourado; nada de lista de botões com ícone
+  sobre foto ("cara de IA").
+- **Sem escrita japonesa na interface (T-309, decisão do Marco)**: o jogo não é japonês, o Japão é referência. Menus, HUD,
+  loja, garagem, notas, legendas e títulos: só português e inglês (ornamento, ícone ou letra no lugar do kanji; nota =
+  S/A/B/C; brasão = letra; título do duelo = DUELO/DUEL). Kanji/kana SÓ no mundo: placas da estrada, letreiros e neon,
+  caminhões (andon, placa de matrícula, adesivos, murais), pátio 3D do menu. Exceção: o selo neon 爆走 do logo (identidade).
 - A cena atrás é um lugar vivo (posto à noite com chuva) e cada item do menu tem um lugar nela; o caminhão é o do jogador
   de verdade. No celular: mesma composição com menos partículas e reflexo falso nas poças.
+
+## Campanha e chefes (T-313)
+
+- Chefe = identidade forte em 3 cores: o Ryū é preto + vermelho + dourado (baú preto, peças em `preto_vermelho`, LED e
+  neon vermelhos, mural/traseira "Dragão de Naniwa" com chamas). Letreiro japonês do chefe só no caminhão/arte (mundo).
+- Retrato com 3 expressões (provocando / furioso / confiante): sem rosto animado, a expressão vem da pose da cabeça
+  (queixo alto = provocando, cabeça baixa = furioso) e da LUZ (furioso = vermelha por baixo; confiante = dourada) + o
+  movimento na caixa (inclina / treme com clarão vermelho / sobe e para). Piloto desenhado: só sobrancelha e boca mudam.
+- Mapa: estilo nosso de relevo (terra verde→oliva→marrom, neve acima de 2,4 km, mar azul pela profundidade, água rasa
+  clara, costa creme, granulado leve); placas azuis com borda branca como placa de rodovia, texto em romaji.

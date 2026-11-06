@@ -112,7 +112,16 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Para 2400x1080 use `1200x540`: a janela não cabe no monitor, mas o layout é o mesmo (só muda a nitidez).
 - Gancho `--shot=` de qualquer tela: chame `DebugShot.arm(self)` no `_ready()` da tela (ex.: `scripts/ui/main_menu.gd`). Sem `--shot=` não faz nada.
 - Em Control criado já dentro da árvore, use `set_anchors_and_offsets_preset(PRESET_FULL_RECT)`, não `set_anchors_preset`.
-- Toda chave nova de texto precisa entrar em `game/data/i18n/pt-BR.json`. O teste `tests/test_i18n_keys.gd` acusa se faltar.
+- Toda chave nova de texto precisa entrar em `game/data/i18n/pt-BR.json` **e** em `game/data/i18n/en.json` (inglês, T-309).
+  `tests/test_i18n_keys.gd` acusa chave usada no código sem texto; `tests/test_i18n_t309.gd` acusa chave só num dos dois,
+  `%d/%s` diferente entre eles e qualquer kanji/kana na interface (pt, en, legendas, telas montadas nos dois idiomas,
+  literais em `scripts/ui/`; exceções do MUNDO em `WORLD_EXCEPTIONS`: `ui/menu_bg/` e o selo 爆走 do logo).
+- Idioma (T-309): `Settings.language` ("pt-BR" | "en", `Settings.set_language`), Opções > Controles > Idioma; capturas
+  `-- --lang=en`. `Tr.t` cai no português se faltar a chave em inglês; `Tr.yen` = "12.345 ¥" / "¥12,345". Legenda das falas
+  `Settings.voice_subs` 0/1 pt/2 en (`VoiceBank.text()["en"]`, de `data/voices/subtitles_en.json`); nome do rival na tela =
+  `RivalDef.shown_name(rv)` (i18n `rival.<id>.name`). Os testes rodam sempre em pt-BR (`run_tests.gd`).
+- Japonês SÓ no mundo do jogo (placas, letreiros, caminhões, pátio 3D do menu). Interface: ícone ou texto pt/en no lugar.
+  Prints das telas nos dois idiomas: `bash tools/capture_t309.sh [PASTA] [telas]`.
 
 ## Eventos de pista (T-139)
 
@@ -1210,6 +1219,15 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   desenhado da T-288). `CampaignBriefing` = tela da Campanha. `DuelIntro.rival_figure` + `FIGURE_MIN_QUALITY`/`FIGURE_POS`.
 - Depuração: `-- --rival-figure=rival1|none` na corrida (qualquer rota), `--screen=campaign` no menu.
 - **Armadilha**: não sobrescreva `name` no `_ready` de um Control que outra tela procura pelo nome (`BossPlate`).
+- **Cigarro aceso (T-316)**: `LitCigarette` (`scripts/people/lit_cigarette.gd`) num `BoneAttachment3D` filho do `Skeleton3D`
+  do modelo (`RivalFigure.CIGARETTE`: osso, ponta do filtro e direção no espaço do osso). Achar um ponto no rosto:
+  `tools_dev/rival_closeup_t316.gd -- --markers=x,y,z;...` (bolinhas coloridas no espaço do osso da cabeça, com janela).
+  Mesmos números no Blender: `blender/scripts/lib/t316_cigarette.py` (glTF do Rival1 sem correção de eixo dos ossos).
+- **Armadilha (brilho sem luz)**: material `UNSHADED` ignora `emission`; para brilhar use `albedo_color` HDR (> 1) e mantenha o
+  verde < 1, senão o laranja satura para amarelo (tonemap linear).
+- **Armadilha (CPUParticles3D)**: `direction` é no espaço do nó; num nó inclinado a fumaça sai de lado. Use `top_level = true`
+  e ponha o `global_transform` (base identidade) na ponta a cada quadro; com `preprocess`, chame `restart()` só depois que o
+  osso já está no lugar (2º quadro), senão a coluna pré-formada nasce em (0,0,0).
 
 ## Mapa da estrada na Campanha (T-304)
 
@@ -1234,3 +1252,54 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - i18n sem reformatar: `python -I tools/i18n_add.py CHAVE_ANTERIOR novas.json`.
 - **Armadilha (testes)**: tocar som num teste (`AudioBus.play_sfx`, botão com `pressed.emit()` toca `ui_select`) deixa
   "ObjectDB instances leaked" no fim: use `quiet = true` na tela e chame o handler direto.
+- **T-310 (tela de resultado nova)**: grupos em `ui/result_cards.gd` (A–E, empurram o que anima em `anim`), barras
+  `ui/result_bar.gd`, danos `ui/result_damage_row.gd`, `components/pop_holder.gd` (anima filho de Container: impact /
+  slide / slide_r / fade), `components/shine_sweep.gd` (brilho que passa). Câmera do resultado = corte "result" da
+  `RaceCinema` (`result_pose`; começa em `_open_result`; o corte de largada não sobrescreve se `_result_shown`).
+  Prints `bash tools/capture_t310.sh`. O "-- --demo=result*" abre a tela na largada (sem correr).
+- **Texto que precisa caber (T-312)**: `LabelFit.attach(label, min_px, wrap, max_lines)` (`ui/components/label_fit.gd`): diminui a
+  fonte até caber na largura dada pelo layout e, com `wrap`, quebra em linhas; `LabelFit.fits(l)` para testes. Caso de prints
+  `--demo=result_long` (nomes de peça de 44 letras + 2 destaques). Orçamento: o painel do resultado tem 540 unidades de altura em
+  qualquer tela 16:9/20:9; confira o pior caso no print, não só no teste.
+- **Armadilha (Godot)**: Label com `autowrap` E `clip_text`/`text_overrun_behavior` ligado informa altura mínima de 1 px: a linha
+  do container não cresce e aparece "…". Ao quebrar linha use `OVERRUN_NO_TRIMMING` + `max_lines_visible`.
+- **Armadilha (Godot)**: mudar a fonte/quebra de um Label DENTRO do `resized` (que roda durante a arrumação do pai) não rearruma o
+  pai (o `queue_sort` é ignorado enquanto ele arruma): chame `update_minimum_size.call_deferred()`.
+- **Armadilha (teste sem quadros)**: `update_minimum_size` é adiado; para medir layout num teste, rode
+  `notification(Container.NOTIFICATION_SORT_CHILDREN)` em todos os containers várias vezes (4–6 passadas).
+- Peça com durabilidade 0 (pinturas/murais) = sempre "ok" em `DamageModel.part_state` (igual ao `apply_impact`, que as pula).
+
+## Dopamina T-308 etapa 2 (combo, rival reage, pausa dramática) — peças prontas, AINDA NÃO ligadas na corrida
+
+- `sim/style_combo.gd` (observador puro: lê RaceSim + eventos, nunca muda a física), `road3d/dramatic_pause.gd` (escala do tempo
+  só offline; online = 1), `road3d/race_dopamine.gd` (cola; `RaceDopamine.attach(...)` ainda não é chamado), `ui/hud/combo_meter.gd`
+  (o `RaceHud` ainda não tem `combo`). Testes `-- --only=combo_t308`.
+- Gatilhos do rival (T-312) em `sim/voice_triggers.gd`: `retake` (passou de volta quem o passou em até 30 s; substitui o
+  `overtake`), `rival_close_pass` / `rival_combo` (eventos `combo` do StyleCombo no mesmo array de eventos; combo x10, x20...),
+  `rival_scrape` (evento `event_scrape` do jogador; rivais a menos de 60 m). Falas = as que existem, tabela `TRIGGERS` de
+  `tools/gen_voice_data_t276.py` → `python -I tools/gen_voice_data_t276.py` + `-s res://tools_dev/gen_voice_docs_t276.gd`.
+- **Armadilha (teste)**: bot ao lado na mesma altura encosta no jogador que vai reto (3 batidas em 18 s) e zera o combo; o teste
+  do observador larga o bot 40 m à frente.
+
+## Campanha por capítulos, diálogo e chefe (T-313)
+
+- Dados: `CampaignDef` (`data/campaign/campaign.tres`: capítulos + placas futuras do mapa) → `CampaignChapterDef`
+  (`ch1_kanto.tres`: etapas em ordem, `map_view`) → `CampaignStageDef` (rota, rival, hora, Fama, prêmio, `reward_part`
+  com vírgula, cidades do mapa, falas `intro/outro_win/outro_lose` = [{who, expr, key, voice}], `legacy_route`).
+  **Fonte = `python -I tools/gen_t313_campaign.py`** (regrava os .tres e as chaves pt/en pelo `i18n_add.py`). Arrays
+  tipados de Resource no .tres: `Array[ExtResource("id_do_script")]([...])`, não `Array[Resource]`.
+- Progresso puro: `CampaignProgress` sobre `profile.campaign` (`record`, `next_stage`, `status` = won/current/fame/locked,
+  `migrate` uma vez via `migrated`). `new_profile()` já cria com `migrated: 1` (senão um frete vencido depois "migraria").
+  GameState: `campaign()`, `campaign_next()`, `start_stage(stage)` (pending_stage/route/contrato), `apply_campaign_result`
+  (prêmio só na 1ª vitória; modo de teste paga em `money_real`), `campaign_outro` (a tela mostra o diálogo de depois).
+- Corrida: `RaceScene3D._stage()` (só offline e se a rota bate): rival, hora e o chefe (`BossSetup.apply`: motor do
+  jogador + torque, `BotDriver.set_boss`). O estilo do rival (`RivalDef.part_style` → `styles_for`) vale também nos fretes.
+- `BotDriver.boss` vazio = rival normal SEM mudar a sequência do RNG; cortar na frente ignora o próprio jogador no
+  `_lane_side_clear(..., ignore)`. Teste de IA: um "jogador" empurrado para o acostamento precisa voltar (senão o chefe
+  nunca corta: `prey.lane` fora da pista).
+- Tela: `CampaignBriefing.build(gs)` escolhe a etapa; `press_race()` → `DialogueBox` → `race_pressed`. `DialogueBox`
+  (`quiet` nos testes; `advance()`; `mood_motion` puro). Prints `bash tools/capture_t313.sh`; depuração
+  `--campaign-demo=...`, `--campaign-dialog=intro|skip`, `--dialog-line=N`, `--campaign-map=japan|settle`.
+- Mapa `RoadMap`: texturas `assets/ui/map/*_relief.png` (VRAM + mipmaps) com limites em `JAPAN_RECT`/`KANTO_RECT` = o
+  `.json` (o teste compara). `view()` interpola em escala log; `to_px` cobre o controle. Placas fora da vista colam na borda.
+- Sem cache `static var` de Resource (vaza "resources still in use"); `load()` já guarda.

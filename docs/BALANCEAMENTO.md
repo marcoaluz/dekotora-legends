@@ -729,3 +729,39 @@ Pontos (máximo 100), calculados do resultado da corrida:
 "Novo recorde" (faixa com brilho): primeira vitória no trecho, tempo melhor que o recorde do trecho, nota melhor que a
 melhor do trecho, Destaque maior que o maior com que você já terminou uma corrida. Perfil antigo: a primeira corrida só
 guarda a nota e o Destaque (sem faixa falsa).
+
+## Campanha por capítulos (T-313) — PROPOSTA
+
+Prêmio pago só na **primeira** vitória de cada etapa, em cima do pagamento normal da corrida (frete). Revanche e
+derrota não pagam prêmio. Dados em `game/data/campaign/*.tres` (fonte: `tools/gen_t313_campaign.py`).
+
+| Etapa | Rota · hora | Rival | Fama para correr | Prêmio da 1ª vitória |
+| --- | --- | --- | --- | --- |
+| 1 | Costa (kanto_1_coast) · fim de tarde | Trovão Rosa | 0 | 8.000 ¥ · +5 Fama |
+| 2 | Viaduto (kanto_2_viaduct) · noite | Dragão de Aço | 20 | 12.000 ¥ · +8 Fama |
+| 3 | Montanha (kanto_3_mountain) · dia | Lua Cromada | 40 | 16.000 ¥ · +10 Fama |
+| Chefe | Montanha · **noite** | **Ryū, o Homem de Naniwa** | 60 | 40.000 ¥ · +25 Fama · 2 peças exclusivas |
+
+O rival ainda pode recusar pela Fama/Destaque dele (`RivalDef.min_fame`/`min_destaque`, como antes: Ryū pede Fama 60 e
+Destaque 140).
+
+Peças exclusivas do chefe (não estão na loja; `PartDef.reward_of = "boss_kanto"`): Mural "Dragão de Naniwa"
+(destaque 46, valor 60.000 ¥ só para revenda/repintura) e Traseira "Dragão de Naniwa" (destaque 26, valor 30.000 ¥).
+
+### Chefe: força e dificuldade (`game/data/campaign/boss_tuning.tres`)
+
+O caminhão do chefe usa o **motor, turbo e escape do jogador** e ganha torque a mais (fica sempre um pouco acima).
+Opções > Controles > Dificuldade dos chefes.
+
+| | Fácil | Normal | Difícil |
+| --- | --- | --- | --- |
+| Torque a mais | +4% | +10% | +16% |
+| Velocidade máxima (fração) | 0,95 | 0,99 | 1,00 |
+| Chance de emparelhar (por segundo ao lado) | 0,70 | 0,95 | 1,00 |
+| Intervalo entre fechadas (s) | 2,0–3,4 | 1,4–2,4 | 1,0–1,8 |
+| Duração da fechada (s) | 1,4 | 1,8 | 2,2 |
+| Reação à seta do jogador (s) | 0,35 | 0,20 | 0,10 |
+| Largada sem duelo (s) | 8 | 6 | 5 |
+| Chance de cortar na frente (a cada 0,5 s, 6–34 m à frente) | 0,35 | 0,65 | 0,90 |
+
+Usa o Passing (buzina/empurrão) quando o jogador está até 45 m à frente.

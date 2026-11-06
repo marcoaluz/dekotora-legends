@@ -98,10 +98,30 @@ Pagamento = frete × integridade da carga + bônus de posição + bônus de Fama
 | Modo | Jogadores | Quando |
 | --- | --- | --- |
 | Corrida com amigos (sala por código) | 2–4 + bots; com 3–4 é o **comboio** (trânsito mais leve) | MVP |
-| Campanha de Kanto (3 trechos + chefe) | **sempre 1 contra 1** (jogador × rival da rota) | MVP |
+| Campanha de Kanto (capítulo 1: 3 etapas + chefe Ryū) | **sempre 1 contra 1** (jogador × rival da rota) | MVP |
 | Corrida rápida (sem rota) | 1 + 3 bots | MVP |
 | Garagem | 1 | MVP |
 | Corrida pública, Duelo de Rival, Frete Livre | — | Pós-MVP |
+
+### Campanha e Fretes (T-313)
+**Campanha = história e chefes. Fretes = carreira de entregas.** São dois progressos separados: vencer um frete
+não avança a Campanha (decisão de 2026-11-05, `DECISOES.md`, T-313).
+
+- **Capítulos por região.** Cada capítulo é uma região do Japão (dados em `game/data/campaign/`). O capítulo 1 é
+  Kanto, com 3 etapas e um chefe no fim. Outras regiões entram depois.
+- **Etapas contra rivais.** Cada etapa é um duelo 1 contra 1 numa rota, com o rival daquele trecho:
+  1. **Costa** (Yokohama → Atami, fim de tarde): rival Trovão Rosa.
+  2. **Viaduto** (Saitama → Chiba, noite): rival Dragão de Aço.
+  3. **Montanha** (Hakone → Kofu, dia): rival Lua Cromada.
+- **Chefe no fim do capítulo.** **Ryū, o Homem de Naniwa**, na **Montanha à noite** (mesma rota da etapa 3). Tem caminhão
+  próprio, IA agressiva e intro especial. A peça exclusiva proposta é o mural e a traseira "Dragão de Naniwa".
+- **Diálogo com retrato.** Antes e depois de cada etapa há uma conversa numa caixa na parte de baixo da tela: o rival
+  à esquerda, o jogador à direita, com 3 expressões (provocando, furioso, confiante). Cada fala do rival toca uma
+  voz já existente. A fala de intro é diferente da fala de vitória e da de derrota.
+- **Prêmios e exigências** (Fama exigida por etapa, dinheiro, Fama e força do chefe por dificuldade) são **proposta**;
+  os números estão em `BALANCEAMENTO.md` (Campanha por capítulos, T-313) e esperam aprovação do Marco.
+- **Fretes** continuam sendo a carreira de entregas do loop (aceitar frete → correr → entregar). A rota da montanha
+  nos fretes segue com o chefe como rival, sem mudança.
 
 **Abertura do duelo (T-156, refeita na T-204):** antes do duelo da campanha (e online com 2 jogadores), ~12 s ao todo (T-208: 8,9 s de cena + 3 s de contagem, com tempo para ler o título e as faixas; antes de começar, uma tela preta com neblina roxa enquanto o jogo prepara): num estúdio preto com neblina roxa rente ao chão, os dois caminhões entram pelos lados e param lado a lado de frente, faróis e neon acesos; atrás deles sobem os guardiões Raijin (jogador) e Fujin (rival), desenho nosso, cada um numa aura; 対決 entra com um taiko e o nome de cada piloto aparece embaixo; um raio cai entre os dois (um clarão curto; com "Reduzir clarões" só um brilho suave) com trovão; os dois arrancam para a câmera e a contagem 3-2-1 começa na pista com eles lado a lado no grid. Um toque pula. Revanche, corrida rápida e online com 3–4 jogadores: versão curta (só alinhamento e contagem, 3 s).
 

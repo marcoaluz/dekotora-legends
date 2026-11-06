@@ -79,6 +79,7 @@ game/
       engine_audio.gd       mistura de loops por RPM + turbo + freio-motor
       sfx_player.gd         efeitos pontuais
     ui/                     HUD, menus, garagem
+      components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)
     net/
       server_main.gd        entrada do servidor headless
       room.gd               uma sala: jogadores, regras, corrida
@@ -90,6 +91,8 @@ game/
     engines/*.tres          EngineDef / TurboDef / ExhaustDef
     routes/*.tres           RouteDef: segmentos, cenário, frete
     rivals/*.tres           RivalDef: nome, caminhão, estilo de IA
+    campaign/*.tres         CampaignDef → CampaignChapterDef → CampaignStageDef (etapas, rival, diálogos), BossTuning
+                            (chefe); gerados por tools/gen_t313_campaign.py (T-313)
     i18n/                   textos de interface
   assets/
     sprites/ backgrounds/ ui/ fonts/ audio/
