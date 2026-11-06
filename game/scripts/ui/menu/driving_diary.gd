@@ -16,7 +16,8 @@ static func rows(gs: Node) -> Array:
 	var done: Dictionary = gs.profile.get("routes_done", {})
 	for r in FreightMarket.all_routes():
 		var rec: Dictionary = done.get(String(r.id), {})
-		var t: String = ResultText.clock(float(rec["best_time"])) if rec.has("best_time") else Tr.t("diary.none")
+		# T-328: m:ss,cc like the result screen (it used to round to whole seconds) and no impossible debug times
+		var t: String = RaceRecord.shown(rec, String(r.id), Tr.t("diary.none"))
 		var pos: String = Tr.t("diary.position", [int(rec["best_position"])]) if rec.has("best_position") else Tr.t("diary.none")
 		var st: String = "diary.status_won" if gs.route_won(String(r.id)) else ("diary.status_open" if gs.route_unlocked(r) else "diary.status_locked")
 		out.append([Tr.t("route." + String(r.id)), t, pos, Tr.t(st)])

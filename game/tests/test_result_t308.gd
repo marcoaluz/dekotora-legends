@@ -69,7 +69,7 @@ func test_apply_race_result_pays_the_same_and_fills_result() -> void:
 	var res: Dictionary = _win()
 	var t := TruckSim.new()
 	gs.apply_race_result(res, "kanto_1_coast", t)
-	check_eq(int(gs.money()), money0 + 66520, "pagamento igual ao de antes")
+	check_eq(int(gs.money()), money0 + int(res["pay"]), "pagamento igual ao de antes (o do resultado)")
 	check_eq(int(gs.fame()), fame0 + 118, "Fama igual a de antes")
 	check_eq(int(res["grade"]), RaceGrade.A, "nota vai no resultado (o servidor manda ao cliente)")
 	check_eq(String((res["highlights"] as Array)[0]["kind"]), "first_win", "faixa vai no resultado")
@@ -116,10 +116,11 @@ func test_screen_first_press_skips_then_continues() -> void:
 	var continued: Array[int] = [0]
 	s.continue_pressed.connect(func() -> void: continued[0] += 1)
 	s._process(0.8)
-	check(s._pay_label.text != Tr.yen(66520), "contando no inicio")
+	var pay: int = int(ResultScreen.demo_result("result")["pay"])   # T-328: demo money follows RaceRules
+	check(s._pay_label.text != Tr.yen(pay), "contando no inicio")
 	s._on_continue()
 	check_eq(continued[0], 0, "1o aperto pula, nao continua")
-	check_eq(s._pay_label.text, Tr.yen(66520), "pagamento final na tela")
+	check_eq(s._pay_label.text, Tr.yen(pay), "pagamento final na tela")
 	check_eq(s._fame_label.text, "+118", "Fama final na tela")
 	check_eq(s.plate.letter_text(), "A", "placa com a nota A")
 	s._on_continue()

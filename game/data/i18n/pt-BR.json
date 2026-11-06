@@ -674,6 +674,7 @@
  "result.card_summary": "Resumo",
  "result.spare_short": "folga %s",
  "result.style_bonus": "Bônus de estilo (combo x%d)",
+ "result.fame_bonus": "Bônus de Fama (+%d)",
  "result.pay_received": "Pagamento recebido",
  "result.no_pay": "Sem pagamento",
  "result.no_pay_lose": "Sem vitória, o frete não é pago.",

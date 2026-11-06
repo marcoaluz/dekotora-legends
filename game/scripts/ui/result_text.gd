@@ -11,9 +11,41 @@ static func clock(t: float) -> String:
 	return "%d:%02d" % [s / 60, s % 60]
 
 
-## Tempo de prova m:ss,cc.
+## Tempo de prova m:ss,cc. T-328: rounded to hundredths FIRST (179.996 s used to print "2:60,00").
 static func race_clock(t: float) -> String:
-	return ("%d:%05.2f" % [int(t) / 60, fmod(t, 60.0)]).replace(".", ",")
+	var cs: int = maxi(roundi(t * 100.0), 0)
+	return "%d:%02d,%02d" % [cs / 6000, (cs / 100) % 60, cs % 100]
+
+
+## T-328: payment lines of the Financeiro group, built from the result so that they ADD UP to `pay` (the T-310 card
+## left out the Fame bonus, Fama x RaceRules.FAME_TO_YEN, so freight - loss + bonus never matched the payment).
+## Each line = [i18n key, signed yen, args]. The cargo line takes the rounding rest (at most 1 yen) so the sum is
+## exact; nothing is recalculated for the economy (pay itself comes from RaceRules.build_result). Loss/timeout: only
+## the freight that was NOT paid (the screen says SEM PAGAMENTO).
+static func pay_breakdown(res: Dictionary) -> Array:
+	var freight: int = int(res.get("freight", 0))
+	if String(res.get("outcome", "win")) != "win":
+		return [["result.freight", freight, []]]
+	var pos_b: int = int(res.get("position_bonus", 0))
+	var fame_b: int = int(res.get("fame", 0)) * RaceRules.FAME_TO_YEN
+	var style_b: int = int(res.get("style_bonus", 0))
+	var pay: int = int(res.get("pay", 0))
+	var loss: int = freight + pos_b + fame_b + style_b - pay
+	var out: Array = [["result.freight", freight, []], ["result.cargo_row", -loss, []],
+		["result.position_bonus", pos_b, []]]
+	if fame_b > 0:
+		out.append(["result.fame_bonus", fame_b, [int(res.get("fame", 0))]])
+	if style_b > 0:
+		out.append(["result.style_bonus", style_b, [int(res.get("style_best", 0))]])
+	return out
+
+
+## Sum of the payment lines (= pay on a win).
+static func breakdown_total(lines: Array) -> int:
+	var s: int = 0
+	for l in lines:
+		s += int((l as Array)[1])
+	return s
 
 
 ## "1 batida" / "3 batidas" (chave .one / .many no pt-BR.json).

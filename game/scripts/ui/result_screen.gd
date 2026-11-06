@@ -318,4 +318,16 @@ static func demo_result(kind: String) -> Dictionary:
 				long.append({"id": id, "state": "broken" if long.size() % 2 == 0 else "dent", "dur": 20.0, "max": 60.0})
 			res.merge({"parts": long, "highlights": [{"kind": "record_time", "old": 191.12, "new": 184.37},
 				{"kind": "destaque", "old": 136, "new": 142}]}, true)
+	return _demo_money(res)
+
+
+## T-328: the demo money follows the real rule (RaceRules), so the Financeiro lines add up like in a real race.
+static func _demo_money(res: Dictionary) -> Dictionary:
+	if String(res.get("outcome", "win")) != "win" or int(res.get("freight", 0)) <= 0:
+		return res
+	var freight: int = int(res["freight"])
+	var loss: float = float(res.get("cargo_loss", 0.0))
+	res["cargo_loss_yen"] = roundi(float(freight) * loss)
+	res["position_bonus"] = RaceRules.position_bonus(freight, int(res["position"]))
+	res["pay"] = RaceRules.payment(freight, 1.0 - loss / TruckSim.MAX_CARGO_LOSS, int(res["position"]), int(res["fame"]))
 	return res

@@ -56,7 +56,8 @@ func test_every_number_comes_from_the_result() -> void:
 		check(t.has(Tr.yen(int(res["freight"]))), "%s: frete" % kind)
 		check(t.has(Tr.yen(int(res["pay"]))), "%s: pagamento %s" % [kind, Tr.yen(int(res["pay"]))])
 		if won:
-			check(t.has("+" + Tr.yen(int(res["position_bonus"]))), "%s: bonus de posicao" % kind)
+			var pb: int = int(res["position_bonus"])                  # T-328: zero = "0 ¥" (no "+0 ¥")
+			check(t.has(("+" + Tr.yen(pb)) if pb > 0 else Tr.yen(0)), "%s: bonus de posicao" % kind)
 			if int(res["cargo_loss_yen"]) > 0:
 				check(t.has("-" + Tr.yen(int(res["cargo_loss_yen"]))), "%s: perda de carga" % kind)
 		var bars: Array = _bars(s, [])

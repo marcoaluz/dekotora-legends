@@ -674,6 +674,7 @@
  "result.card_summary": "Summary",
  "result.spare_short": "%s to spare",
  "result.style_bonus": "Style bonus (combo x%d)",
+ "result.fame_bonus": "Fame bonus (+%d)",
  "result.pay_received": "Payment received",
  "result.no_pay": "No payment",
  "result.no_pay_lose": "No win, the freight is not paid.",

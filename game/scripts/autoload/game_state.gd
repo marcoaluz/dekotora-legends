@@ -1383,11 +1383,11 @@ func apply_race_result(res: Dictionary, route_id: String, truck: TruckSim) -> vo
 		if d.durability <= 0.0:
 			var own2: Dictionary = profile["owned"][String(d.id)]
 			own2["scratch"] = minf(float(own2["scratch"]) + 0.1 * float(truck.side_hits), 1.0)
-	if route_id != "":
+	if route_id != "" and not bool(res.get("debug_start", false)):   # T-328: `--start=` runs are not records
 		var rec: Dictionary = (profile["routes_done"] as Dictionary).get(route_id, {})
 		var t: float = float(res["time"])
 		var won: bool = String(res.get("outcome", "win")) == "win"
-		if won and (rec.is_empty() or t < float(rec.get("best_time", 1e9))):
+		if won and RaceRecord.improves(rec, route_id, t):        # T-328: an impossible old "record" gets replaced
 			rec["best_time"] = t
 		rec["best_position"] = mini(int(rec.get("best_position", 9)), int(res["position"]))
 		if won:

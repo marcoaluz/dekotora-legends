@@ -34,6 +34,7 @@ var _lights_state: bool = true
 var _mural_glow_state: float = -1.0
 var _cinema := RaceCinema.new()         # cortes de camera da largada/chegada e clarao do tunel
 var _final_result: Dictionary = {}     # resultado fixado no instante em que a corrida acaba
+var _debug_start: bool = false         # T-328: corrida de depuracao com --start= (nao vira recorde)
 const END_SCREEN_DELAY: float = 2.6    # tempo do corte e do banner de chegada antes da tela de resultado
 var _hud_layer: CanvasLayer             # HUD + botoes de toque (some na pausa para o menu nao ficar por cima deles)
 var _demo: RaceDemo                    # capturas/depuracao (--demo=, --shots=)
@@ -346,6 +347,7 @@ func _ready() -> void:
 				sim.trucks[k].speed = v0
 				_prev[k] = Vector2(sim.trucks[k].z, sim.trucks[k].x)
 			_countdown = 0.0
+			_debug_start = true
 	var touch: bool = (DisplayServer.is_touchscreen_available() or "--touch" in args or gs.profile.get("force_touch", false)) \
 			and not "--no-touch" in args              # T-202: --no-touch = PC layout in screenshots
 	_hud.touch_layout = touch
@@ -1267,6 +1269,8 @@ func _show_result() -> void:
 	var res: Dictionary = _final_result if not _final_result.is_empty() else sim.result_for(player)
 	if _dopamine != null:
 		_dopamine.apply_result(res)                  # T-321 (nao soma duas vezes)
+	if _debug_start:
+		res["debug_start"] = true                    # T-328: tempo de depuracao nao e recorde do trecho
 	print("RESULTADO: ", res)
 	_audio.finish_race(int(res["position"]) == 1)
 	if not gs.rival_test.is_empty():               # T-314: teste rapido do editor de rivais (nada vai para o perfil)

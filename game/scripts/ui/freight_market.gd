@@ -215,9 +215,8 @@ func _row(list: VBoxContainer, r: RouteDef) -> Button:
 	var sub: String = "%s  ·  %s: %s" % [Tr.t("scenery." + String(r.scenery)), Tr.t("campaign.rival"), RivalDef.shown_name(rival) if rival else "—"]
 	info.add_child(UiTheme.label(sub, 15, UiTheme.TEXT_DIM))
 	var rec: Dictionary = (_gs.profile["routes_done"] as Dictionary).get(String(r.id), {})
-	if not rec.is_empty():
-		var t: float = float(rec["best_time"])
-		info.add_child(UiTheme.label("%s: %d:%05.2f" % [Tr.t("campaign.best"), int(t) / 60, fmod(t, 60.0)], 14, UiTheme.GOOD))
+	if RaceRecord.best_time(rec, String(r.id)) >= 0.0:   # T-328: a lost race leaves no best_time (used to crash)
+		info.add_child(UiTheme.label("%s: %s" % [Tr.t("campaign.best"), RaceRecord.shown(rec, String(r.id), "")], 14, UiTheme.GOOD))
 	h.add_child(info)
 	var money := VBoxContainer.new()
 	money.add_theme_constant_override("separation", -2)

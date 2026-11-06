@@ -20,14 +20,15 @@ static func apply(profile: Dictionary, res: Dictionary, route_id: String) -> Arr
 	var out: Array = []
 	var won: bool = String(res.get("outcome", "win")) == "win"
 	var g: int = RaceGrade.of(res)
-	if route_id != "" and won:
+	if route_id != "" and won and not bool(res.get("debug_start", false)):
 		var done: Dictionary = profile.get("routes_done", {}) as Dictionary
 		var rec: Dictionary = done.get(route_id, {}) as Dictionary
 		var t: float = float(res.get("time", 0.0))
+		var best: float = RaceRecord.best_time(rec, route_id)       # T-328: -1 = none or an impossible debug time
 		if not bool(rec.get("won", false)):
 			out.append({"kind": "first_win", "new": t})
-		elif rec.has("best_time") and t < float(rec["best_time"]) - 0.005:
-			out.append({"kind": "record_time", "old": float(rec["best_time"]), "new": t})
+		elif best >= 0.0 and RaceRecord.plausible(route_id, t) and t < best - 0.005:
+			out.append({"kind": "record_time", "old": best, "new": t})
 		if rec.has("best_grade"):
 			if g < int(rec["best_grade"]):
 				out.append({"kind": "grade", "old": int(rec["best_grade"]), "new": g})

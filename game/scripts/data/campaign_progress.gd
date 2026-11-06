@@ -57,7 +57,9 @@ static func record(profile: Dictionary, stage: CampaignStageDef, res: Dictionary
 	var out: Dictionary = {"first": false, "money": 0, "fame": 0, "part": "", "won": win}
 	if win:
 		var t: float = float(res.get("time", 0.0))
-		if not bool(st.get("won", false)) or t < float(st.get("best_time", 1e9)):
+		var rid: String = String(stage.route_id)
+		if not bool(res.get("debug_start", false)) and (not bool(st.get("won", false)) or RaceRecord.improves(st, rid, t)) \
+				and RaceRecord.plausible(rid, t):             # T-328: no impossible debug "records"
 			st["best_time"] = t
 		st["won"] = true
 		if not bool((d["rewarded"] as Dictionary).get(sid, false)):
@@ -88,7 +90,7 @@ static func migrate(profile: Dictionary, campaign: CampaignDef) -> Array[String]
 		st["won"] = true
 		st["legacy"] = true
 		var bt: Variant = (done[lr] as Dictionary).get("best_time", null)
-		if bt != null:
+		if bt != null and RaceRecord.plausible(String(s.route_id), float(bt)):   # T-328
 			st["best_time"] = float(bt)
 		(d["stages"] as Dictionary)[sid] = st
 		(d["rewarded"] as Dictionary)[sid] = true

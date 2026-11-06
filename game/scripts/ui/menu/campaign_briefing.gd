@@ -146,8 +146,8 @@ func _info(gs: Node) -> Control:
 	if rival != null and rival != boss:
 		info.add_child(RivalPortrait.make(rival, Tr.t("briefing.rival"), 0.0, true))
 	var rec: Dictionary = CampaignProgress.stats(gs.profile, String(stage.id))
-	if rec.has("best_time"):
-		info.add_child(UiTheme.label(Tr.t("briefing.record", [ResultText.clock(float(rec["best_time"]))]), 13, UiTheme.CYAN))
+	if RaceRecord.best_time(rec, String(stage.route_id)) >= 0.0:        # T-328: m:ss,cc, no impossible debug times
+		info.add_child(UiTheme.label(Tr.t("briefing.record", [RaceRecord.shown(rec, String(stage.route_id), "")]), 13, UiTheme.CYAN))
 	if not all_done:
 		var prize: Label = UiTheme.label(Tr.t("campaign.reward", [_prize_text(stage)]), 12, UiTheme.GOLD.lerp(Color.WHITE, 0.3))
 		prize.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

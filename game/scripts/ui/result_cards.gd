@@ -76,13 +76,15 @@ static func finance(res: Dictionary, anim: Dictionary) -> PanelContainer:
 	var c: Array = card("result.card_money", "coins")
 	var v: VBoxContainer = c[1]
 	var won: bool = String(res.get("outcome", "win")) == "win"
-	var rows: Array = [[Tr.t("result.freight"), Tr.yen(int(res.get("freight", 0))), UiTheme.TEXT if won else UiTheme.TEXT_DIM]]
-	if won:
-		var loss: int = int(res.get("cargo_loss_yen", 0))
-		rows.append([Tr.t("result.cargo_row"), ("-" + Tr.yen(loss)) if loss > 0 else Tr.yen(0), UiTheme.BAD if loss > 0 else UiTheme.TEXT_DIM])
-		rows.append([Tr.t("result.position_bonus"), "+" + Tr.yen(int(res.get("position_bonus", 0))), UiTheme.GOOD])
-		if int(res.get("style_bonus", 0)) > 0:
-			rows.append([Tr.t("result.style_bonus", [int(res.get("style_best", 0))]), "+" + Tr.yen(int(res["style_bonus"])), UiTheme.GOOD])
+	var rows: Array = []
+	for line in ResultText.pay_breakdown(res):        # T-328: the lines add up to the payment (Fame bonus included)
+		var key: String = String(line[0])
+		var yen: int = int(line[1])
+		var txt: String = Tr.yen(yen) if key == "result.freight" or yen == 0 else (("+" if yen > 0 else "-") + Tr.yen(absi(yen)))
+		var col: Color = UiTheme.TEXT if won else UiTheme.TEXT_DIM
+		if key != "result.freight":
+			col = UiTheme.GOOD if yen > 0 else (UiTheme.BAD if yen < 0 else UiTheme.TEXT_DIM)
+		rows.append([Tr.t(key, line[2] as Array), txt, col])
 	for r0 in rows:
 		var r: HBoxContainer = row(String(r0[0]), String(r0[1]), r0[2])
 		v.add_child(r)
