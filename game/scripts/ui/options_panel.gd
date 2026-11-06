@@ -128,6 +128,10 @@ func _show(id: String) -> void:
 					_s.mirror_mode, func(i: int) -> void: _s.mirror_mode = i)
 			_toggle(Tr.t("options.cam_letterbox"), _s.cam_letterbox, func(on: bool) -> void: _s.cam_letterbox = on)
 			_hint(Tr.t("options.cam_hint"))
+			_toggle(Tr.t("options.cockpit_view"), _s.cockpit_view, func(on: bool) -> void: _s.cockpit_view = on)   # T-325
+			_choice(Tr.t("options.cockpit_sway"), [Tr.t("options.cockpit_sway_0"), Tr.t("options.cockpit_sway_1"),
+					Tr.t("options.cockpit_sway_2")], clampi(int(_s.cockpit_sway), 0, 2), func(i: int) -> void: _s.cockpit_sway = i)
+			_hint(Tr.t("options.cockpit_hint"))
 		"audio":
 			_slider(Tr.t("options.music"), _s.music_volume, 0.0, 1.0, 0.05, func(v: float) -> void: _s.music_volume = v, true)
 			_slider(Tr.t("options.sfx"), _s.sfx_volume, 0.0, 1.0, 0.05, func(v: float) -> void: _s.sfx_volume = v, true)

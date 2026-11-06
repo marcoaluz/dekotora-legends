@@ -520,6 +520,32 @@ func shown_cab() -> String:
 	return String(FIXED_CAB.get(body_kind, CabCatalog.normalize(cab_kind)))
 
 
+## T-325: cab measurements of this model (sockets/<model>.json "measure" -> "cab"; {} without the file).
+func cab_measure() -> Dictionary:
+	return (_sockets.get("measure", {}) as Dictionary).get("cab", {}) as Dictionary
+
+
+## T-325: whole sockets file of this model (mirror boxes, sockets, measures).
+func sockets_data() -> Dictionary:
+	return _sockets
+
+
+## T-325: model transform without the body motion of RaceFeel (set_body_motion).
+func rest_model_xf() -> Transform3D:
+	if _model_rest != null:
+		return _model_rest as Transform3D
+	return model.transform if model != null else Transform3D.IDENTITY
+
+
+## T-325: nodes of an installed part (left and right copies); [] when it is not installed.
+func part_nodes(part_id: String) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for n in _acc_nodes.get(part_id, []):
+		if is_instance_valid(n):
+			out.append(n as Node3D)
+	return out
+
+
 ## T-246: de onde sai a fumaca do motor ferido (metros do caminhao): na grade, ABAIXO do para-brisa, um pouco para
 ## dentro do bico (a fumaca brota da frente da cabine). Antes era fixo em (0; 2,4; -11), que no bau curto ficava
 ## solto no ar 2,3 m na frente do para-brisa e, olhando de frente, virava um quadrado cinza em cima do vidro.

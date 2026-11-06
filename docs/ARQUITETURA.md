@@ -72,6 +72,10 @@ game/
       sprite_projector.gd   converte (x, z) em posição/escala na tela
     road3d/
       race_dopamine.gd      cola da T-308 etapa 2 / T-321: combo de estilo no HUD, pausa dramática e vibração; criada por race_scene_3d._setup_dopamine
+      cockpit/              T-325: câmera de dentro da cabine (só visual local): cockpit_glue (tecla F/botão, cortes),
+                            cockpit_view (monta e atualiza), cockpit_layout (medidas do vidro -> posições, puro),
+                            cockpit_motion (volante, ponteiros, cabeça, mão no câmbio, puro), cockpit_shell/driver/deco
+                            (malhas por código), cockpit_look (materiais), cockpit_dials (mostrador), cockpit_mirrors
     truck/
       truck_view.gd         monta o caminhão em camadas (base + peças + estado de dano)
       fx_view.gd            fumaça, faíscas, peças voando

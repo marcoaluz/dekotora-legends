@@ -1333,3 +1333,25 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - **Armadilha**: o `ResourceSaver` grava as chaves de Dictionary em ordem alfabética (a ordem de inserção some ao recarregar).
 - **Armadilha (layout)**: `ScrollContainer` com rolagem horizontal desligada tem a largura mínima do conteúdo: um caption/Label sem
   quebra ou um GridContainer de 4 colunas alarga a tela inteira. `--editor-sizes` lista os controles mais largos.
+
+## Câmera de dentro da cabine (T-325)
+
+- Código em `scripts/road3d/cockpit/` (só visual local; `scripts/sim/` e `scripts/net/` não podem citar "Cockpit", o teste
+  confere). Cola `CockpitGlue` (tecla F = ação `cockpit_view`, botão do volante no `RaceCamButton.cockpit_icon`), criada em
+  `race_scene_3d._setup_cockpit`; a corrida chama `apply` só no ramo da câmera da corrida (depois de demo, alinhamento,
+  cortes); `begin_frame`/`end_frame` escondem a cabine quando outro plano assumiu. Estado lido em `_cockpit_state`.
+- `CockpitView` é filho do **modelo** do caminhão (`TruckNode.model`): herda o balanço do RaceFeel e as pancadas.
+  Posições saem de `CockpitLayout.compute(TruckNode.cab_measure(), shown_cab())` (vidro medido; volante à DIREITA, +X).
+- **Armadilha (vidro)**: o vidro dos caminhões é opaco e escuro de propósito (esconde a cabine vazia): dentro, esconda os
+  materiais `glass`/`glass_wind` (`CockpitView.is_glass`; `glass_lens` são faróis, fica). **Armadilha (HAYATE)**: as
+  cabines HAYATE têm um plano escuro e painéis dos dois lados DENTRO da cabine (`plastic_black`, `paint_white_panel`):
+  `CockpitView.cull_mesh` tira os triângulos com centro dentro de `interior_box()` só enquanto se está dentro.
+  Achar o que tapa a vista: `--cockpit-debug` (lista) e `--cockpit-hide=nome,...` (esconde pelo nome do nó).
+- Malhas por código com `CockpitMesh` (tubo, caixa, elipsoide, perfil extrudado, cristal): a ordem dos vértices é
+  escolhida pela NORMAL (Godot: frente no sentido horário); passe normais certas e esqueça o sentido.
+- Mostrador = `CockpitDials` desenhado uma vez numa SubViewport (vazio sem tela); ponteiros e luzes no shader
+  `CockpitLook.CLUSTER_SHADER` (uniforms `ang_a/ang_b`, `lamps_a/lamps_b`): zero nó por ponteiro.
+- Espelhos: `CockpitMirrors` (2 SubViewports alternadas, ambiente leve como o `RearMirror`); seguem `RearMirror.enabled`.
+- Sem tela (testes) a cabine só é montada quando usada (`CockpitGlue.ensure_view`; `view` pode ser null). Com tela ela é montada
+  no carregamento (sem soluço no 1º F).
+- Prints `bash tools/capture_t325.sh`; testes `-- --only=cockpit`. Flags `--cockpit`/`--no-cockpit` não gravam.

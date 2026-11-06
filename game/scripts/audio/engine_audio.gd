@@ -82,6 +82,30 @@ func setup(engine_set_: String, turbo_id: String = "turbo_none", straight: bool 
 	setup_spec(s, jake)
 
 
+## T-325: camera inside the cab = the engine goes through the "EngineCab" bus (muffled, like inside), outside = back to
+## `bus`. Re-routes the players already playing (no restart, no click) and the procedural voice's send.
+func set_interior(on: bool) -> void:
+	if on == interior:
+		return
+	interior = on
+	if AudioServer.get_bus_index("EngineCab") < 0:
+		return
+	var to: String = "EngineCab" if on else bus
+	var from: String = bus if on else "EngineCab"
+	for c in get_children():
+		if c is AudioStreamPlayer and (c as AudioStreamPlayer).bus == from:
+			(c as AudioStreamPlayer).bus = to
+		elif c is AudioStreamPlayer3D and (c as AudioStreamPlayer3D).bus == from:
+			(c as AudioStreamPlayer3D).bus = to
+	if proc != null:
+		var syn: int = AudioServer.get_bus_index(proc.bus)
+		if syn >= 0:
+			AudioServer.set_bus_send(syn, to)
+		var hp: int = AudioServer.get_bus_index("EngineLoopsHP")
+		if hp >= 0:
+			AudioServer.set_bus_send(hp, to)
+
+
 ## Spec de EngineSounds.spec() (T-173).
 func setup_spec(s: Dictionary, jake: bool = false) -> void:
 	spec = s

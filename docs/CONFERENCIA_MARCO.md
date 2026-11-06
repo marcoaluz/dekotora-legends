@@ -411,6 +411,40 @@ O que preciso que você decida ou confirme:
 Conferir o cigarro aceso do Ryū: prints em `docs/capturas_t316/` (`perto_pc_front.png`, `campanha_pc_chefe_furioso.png`, `duelo_pc_figura_3x.png`). Dizer se quer um plano de câmera mais perto do rosto dele na abertura do duelo (hoje o cigarro é um pontinho laranja ali).
 **Atualizado pela T-324** (retrato estourado): os prints da Campanha da T-316 mostram a luz ANTIGA; confira os novos na T-324 abaixo.
 
+## T-325 — câmera de dentro da cabine (1ª pessoa) (2026-11-06) — A CONFERIR
+
+Pedido: "câmera dentro do caminhão, jogar em primeira pessoa, com TUDO: volante, mãos, painel, espelhos, para-brisa e
+balanço da cabine; alternável com a câmera atual".
+
+1. **PC**: comece qualquer corrida e aperte **F** (ou clique no botão do **volante**, ao lado do ícone de câmera no canto
+   de cima à esquerda). Você vai para o banco do motorista (volante à direita, como no Japão). Aperte F de novo, ou **C**,
+   para voltar para a câmera de fora. O jogo lembra a última escolha na próxima corrida.
+   - Troque de faixa (A/D): o volante gira e as mãos (luvas brancas) giram junto; nas curvas ele acompanha a estrada.
+   - Acelere: ao trocar de marcha a mão esquerda vai até o câmbio e volta.
+   - O painel: velocímetro e conta-giros de verdade, turbo, temperatura (sobe se o motor estiver batido), ar do freio
+     (cai nas freadas fortes), combustível (a simulação não tem combustível: ele desce conforme a rota avança), setas
+     piscando no ritmo do pisca, farol aceso à noite/túnel, luz do Passing.
+   - **Q** e **E** viram a cabeça para a janela e o espelho de cada lado; **X** olha para trás por fora; **R** liga e
+     desliga os espelhos (desligados mostram só um reflexo falso).
+   - Bata em alguém: a cabine treme; nas curvas e freadas a cabeça balança. Se enjoar: Opções > Gráficos > "Balanço da
+     cabine" = Suave ou Parado ("Reduzir tremor" também deixa no máximo Suave).
+2. **Decoração de dentro**: na Garagem > DECORAÇÃO > FRENTE > interior, instale **capitonê**, **cortina** ou **lustre**
+   (um por vez) e veja de dentro: estofado bordô com botões e neon rosa / cortina vermelha com franja dourada no alto do
+   para-brisa / lustre de cristal balançando. Sem peça = cabine de fábrica. Troque também a **cabine** (americana tem o
+   capô comprido na frente e relógios creme; HAYATE tem painel grafite).
+3. **Celular** (APK novo): o botão do volante fica ao lado do ícone de câmera; os botões de toque continuam por cima.
+   Teste em qualidade Média e Alta e diga se o FPS caiu (no PC ficou até mais leve que a câmera de fora).
+4. **Abertura do duelo e chegada**: com a câmera de dentro ligada, a abertura, o alinhamento, a contagem e o corte de
+   chegada continuam iguais (câmera de fora); a cabine entra quando a corrida começa.
+5. **Prints**: `docs/capturas_t325/` (PC 1920x1080 e celular 2400x1080): `pc_<cabine>_<interior>_<dia|noite>.png`,
+   `_dir`/`_esq` = olhando para o lado, `_curva` = volante virado na montanha, `_fora` = a câmera de fora para comparar,
+   `pc_chata_cortina_noite_abertura_1/2/3.png` = abertura do duelo / contagem / já dentro; `cel_*` = celular.
+6. **Decidir** (se quiser): luvas brancas e manga azul-marinho (dá para trocar de cor); manopla de cristal e emblema
+   dourado quando há peça de interior; o balanço "Normal" está forte demais ou fraco demais?
+7. **Decidir (celular)**: no celular o HUD (velocímetro grande, faixa de status, botões de toque) fica por cima do volante
+   e do painel (`docs/capturas_t325/folha_cel.png`). Proposta: dentro da cabine, no celular, esconder o velocímetro
+   grande do HUD (o do painel já mostra a velocidade) e baixar a faixa de status. Não fiz sem a sua palavra.
+
 ## T-324 — retrato do Ryū sem "luz na cara", cigarro aparecendo (2026-11-06) — A CONFERIR
 
 Pedido: "a imagem do personagem está muito estourada, parece que está com luz na cara dele, nem dá para ver o cigarro".

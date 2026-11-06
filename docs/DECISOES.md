@@ -2825,3 +2825,54 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   os dois caminhões em 3D lado a lado não foram feitos (proposta para depois, se o Marco quiser).
 - **Rede/servidor**: o servidor online não tem rivais da Campanha (só bots sorteados); nada mudou na rede, **protocolo
   continua 30**. A regra de aparição é pura e lê os mesmos arquivos se um dia o servidor tiver rivais.
+
+## 2026-11-06 · T-325 · Câmera de dentro da cabine (1ª pessoa)
+
+- **Muda uma decisão antiga** (GDD "Câmera só externa, primeira pessoa descartada"): o Marco PEDIU a câmera de dentro
+  (T-325). Agora existe, alternável com a de fora; a de fora continua sendo a padrão de um jogador novo.
+- **Só visual local**: nada na simulação, na rede nem no servidor (o teste confere que `scripts/sim/` e `scripts/net/`
+  não citam a cabine; protocolo continua 30). Código em `game/scripts/road3d/cockpit/`.
+- **Como liga**: tecla **F**, direcional para cima no controle, ou o botão do volante (ao lado do ícone de câmera, PC e
+  celular). Lembra a escolha (`Settings.cockpit_view`, seção `[camera]` do settings.cfg). Opções > Gráficos: "Começar a
+  corrida dentro da cabine" e "Balanço da cabine" (Normal / Suave / Parado). **Escolha do Claude**: "Reduzir tremor"
+  (acessibilidade que já existia) deixa o balanço no máximo Suave; "Parado" ignora até o balanço da carroceria.
+- **Teclas dentro**: Q/E viram a cabeça ~62° para as janelas e os espelhos (sem sair da cabine); X olha para trás por
+  fora (o olhar da T-241, não dá para ver nada atrás de dentro de um baú); C volta para a câmera de fora (a mesma de antes).
+- **Cortes respeitados**: a abertura do duelo, o alinhamento, os cortes de largada/chegada/resultado, a câmera livre e as
+  câmeras de demonstração continuam com o plano deles; a cabine só assume quando a câmera da corrida está no comando
+  (inclusive na contagem curta).
+- **Interior gerado por código** (zero arquivo novo no APK): o interior se monta pelas MEDIDAS do vidro de cada cabine
+  (`sockets/*.json` → `measure.cab`), então chata/JAC/curta/Canter (painel japonês cinza), americana (painel marrom,
+  relógios creme, capô comprido na frente) e HAYATE (painel grafite, relógios ciano) têm proporções e estilo próprios.
+  Volante à direita (Japão). **Escolha do Claude**: luvas brancas de algodão (motorista profissional japonês) e mangas
+  de jaqueta azul-marinho.
+- **Peça de interior (encaixe "interior", uma por vez) vira 3D por dentro**: capitonê = estofado bordô com botões em
+  painel/teto/portas/banco/aro do volante + linhas de neon rosa; cortina = bandô vermelho pregueado sobre o alto do
+  para-brisa com cordão e pingentes dourados + cortinas franzidas nos pilares com laço dourado; lustre = lustre de
+  cristal pendurado no meio da cabine que balança com curvas e freadas. Sem peça = cabine de fábrica. **Escolha do
+  Claude**: com qualquer peça de interior a manopla do câmbio vira cristal e o emblema do volante dourado. A arte da peça
+  colada no para-brisa (T-234) some só enquanto se está dentro (ela ficaria "dentro" da cabine 3D).
+- **Painel ligado ao estado real**: velocímetro (km/h), conta-giros (até o corte do motor + margem), turbo (pressão do
+  turbo da simulação), temperatura (saúde do motor: motor batido esquenta), ar do freio (cai nas freadas fortes) e
+  combustível. **Honesto**: a simulação NÃO tem combustível; o ponteiro desce com o quanto da rota já foi feito
+  (88% → 58%). Luzes: setas (no ritmo do pisca da T-170, pisca-alerta acende as duas), farol (noite/túnel), freio,
+  motor (saúde < 45%) e Passing. Hodômetro é desenho fixo.
+- **Volante e mãos**: o volante gira pela curva da pista, pela troca de faixa e pelo direcional na hora (até ~126°, as
+  duas mãos ficam no aro); em cada troca de marcha a mão esquerda vai ao câmbio e volta (só se não estiver virando forte).
+- **Espelhos**: os dois retrovisores laterais mostram a estrada de verdade (uma câmera pequena em cada espelho, imagens
+  alternadas, ~12 por segundo cada), na posição do espelho de fábrica medido do modelo. Seguem a regra do retrovisor do
+  HUD (R, toque, Opções; automático = desligado no celular abaixo da qualidade Alta): desligado, o vidro mostra um
+  reflexo falso (degradê céu/estrada), sem custo. O retrovisor do HUD some enquanto se está dentro.
+- **Balanço**: a câmera está presa à carroceria (balanço/inclinação/pancadas do RaceFeel e do ImpactFx) + inércia da
+  cabeça nas curvas/freadas/acelerações + vibração leve de estrada e de motor + tremor das batidas.
+- **Vidro do caminhão**: por fora o vidro é escuro de propósito (esconde a cabine vazia); por dentro ele some e entra uma
+  película leve (reflexo do painel embaixo). Planos de dentro de alguns modelos (fundo escuro das cabines HAYATE) são
+  cortados só enquanto se está dentro (`CockpitView.cull_mesh`).
+- **Som**: dentro, o motor passa pelo barramento "EngineCab" (abafado, já existia para a cena de teste).
+- **Custo medido** (PC, renderizador do celular, qualidade Média, noite, lustre, espelhos ligados): 554–577 chamadas de
+  desenho por quadro dentro × 658–668 com a câmera de fora (o baú e o cenário perto saem da vista); +0,5 MB de textura
+  (o mostrador é desenhado uma vez numa SubViewport), +2,8 MB de vídeo. Interior ≈ 15–25 mil triângulos, ~30 superfícies.
+  **Falta medir no celular de verdade.**
+- **No celular** o olhar fica 3,5° mais baixo (o HUD de toque cobre a parte de baixo da tela). Mesmo assim o velocímetro
+  grande e a faixa de status do HUD cobrem o volante e o painel: **PRECISA DECISÃO** do Marco (proposta: esconder o
+  velocímetro do HUD no celular enquanto se está dentro).

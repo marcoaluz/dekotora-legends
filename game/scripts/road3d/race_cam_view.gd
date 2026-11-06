@@ -21,6 +21,8 @@ var look_badge: RaceLookBadge
 var _base_xf: Transform3D                  # race camera pose before the look override (restored next frame)
 var _base_fov: float = 56.0
 var _restore: bool = false
+var cockpit: CockpitGlue                   # T-325: inside the cab, C leaves the cab (back to this camera)
+var in_cab: bool = false                   # T-325: cab camera this frame (HUD mirror and letterbox hidden)
 
 
 ## Mirror "automatic": on in the PC (medium and up), on in the phone only at high quality.
@@ -112,6 +114,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Next camera (C / icon). The blend starts from the current camera pose.
 func cycle() -> void:
+	if cockpit != null and cockpit.wanted:
+		cockpit.toggle()
+		return
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	var anchor: Vector3 = _anchor()
 	var xf: Transform3D = _base_xf if _restore else (cam.global_transform if cam != null else Transform3D())
@@ -153,7 +158,7 @@ func apply_free(dt: float, cam: Camera3D, me: Vector3, speed: float, rival: Vect
 ## Letterbox in and out (cinema only) and the mirror state. `racing` = race running (not intro, countdown, result).
 func update(dt: float, racing: bool, cut: bool, path: TrackPath, z: float, x: float, behind_gap: float,
 		is_rival: bool) -> void:
-	var want: float = 1.0 if racing and rig.mode == RaceCamRig.Mode.CINEMA and _bars_on else 0.0
+	var want: float = 1.0 if racing and rig.mode == RaceCamRig.Mode.CINEMA and _bars_on and not in_cab else 0.0
 	_bars_k = move_toward(_bars_k, want, dt * 2.5)
 	var vs: Vector2 = get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(960, 540)
 	var hgt: float = roundf(vs.y * LETTERBOX_FRAC * smoothstep(0.0, 1.0, _bars_k))
@@ -161,7 +166,7 @@ func update(dt: float, racing: bool, cut: bool, path: TrackPath, z: float, x: fl
 		_bars[i].visible = hgt > 0.0
 		_bars[i].size = Vector2(vs.x, hgt)
 		_bars[i].position = Vector2(0, 0.0 if i == 0 else vs.y - hgt)
-	mirror.set_allowed(racing and not cut and rig.mode != RaceCamRig.Mode.CINEMA and not look.looking())
+	mirror.set_allowed(racing and not cut and rig.mode != RaceCamRig.Mode.CINEMA and not look.looking() and not in_cab)
 	if look_badge != null and mirror != null:
 		look_badge.position.y = mirror.position.y
 	mirror.update(dt, path, z, x, behind_gap, is_rival)

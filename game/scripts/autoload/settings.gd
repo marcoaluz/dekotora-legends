@@ -31,6 +31,8 @@ var race_cam: String = "standard"       # T-198: camera da corrida (RaceCamRig.I
 var race_cam_routes: Dictionary = {}    # T-198: rota -> camera usada nela da ultima vez
 var mirror_mode: int = 0                # T-198: retrovisor 0 automatico (RaceCamView.mirror_auto_on), 1 ligado, 2 desligado
 var cam_letterbox: bool = true          # T-198: faixas pretas da camera cinema
+var cockpit_view: bool = false          # T-325: camera de dentro da cabine (1a pessoa); a ultima escolha (tecla F / botao)
+var cockpit_sway: int = 0               # T-325: balanco da cabine 0 normal, 1 suave, 2 parado (Reduzir tremor = no maximo suave)
 var perf_probe: bool = false            # T-289: medidor de desempenho (so na build de debug; PerfProbe)
 var dev_unlock: bool = false            # modo de teste: dinheiro/Fama infinitos e tudo liberado (GameState.set_dev_unlock)
 var creator_code_hash: String = ""      # T-314: hash do codigo do Modo Criador (CreatorGate; o codigo nunca e gravado)
@@ -141,6 +143,8 @@ func load_settings(path: String = PATH) -> void:
 	race_cam_routes = per_route if per_route is Dictionary else {}
 	mirror_mode = clampi(int(cfg.get_value("camera", "mirror_mode", mirror_mode)), 0, 2)
 	cam_letterbox = bool(cfg.get_value("camera", "letterbox", cam_letterbox))
+	cockpit_view = bool(cfg.get_value("camera", "cockpit_view", cockpit_view))
+	cockpit_sway = clampi(int(cfg.get_value("camera", "cockpit_sway", cockpit_sway)), 0, 2)
 	boss_difficulty = clampi(int(cfg.get_value("game", "boss_difficulty", boss_difficulty)), 0, 2)
 
 
@@ -183,6 +187,8 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("camera", "race_cam_routes", race_cam_routes)
 	cfg.set_value("camera", "mirror_mode", mirror_mode)
 	cfg.set_value("camera", "letterbox", cam_letterbox)
+	cfg.set_value("camera", "cockpit_view", cockpit_view)
+	cfg.set_value("camera", "cockpit_sway", cockpit_sway)
 	cfg.set_value("game", "boss_difficulty", boss_difficulty)
 	cfg.save(path)
 

@@ -97,6 +97,7 @@ var _world_env: Environment
 var _voice: VoiceRace                   # T-276: vozes dos rivais e botao de voz (V / botao VOZ)
 var _dopamine: RaceDopamine             # T-321: combo de estilo, pausa dramatica e vibracao (so apresentacao)
 var _fov_punch: float = 0.0             # T-321: graus tirados do FOV neste quadro (soco da pausa dramatica)
+var _cockpit: CockpitGlue               # T-325: camera de dentro da cabine (F / botao do volante); so apresentacao, local
 
 
 func _ready() -> void:
@@ -362,6 +363,7 @@ func _ready() -> void:
 	_camv.layout(get_viewport().get_visible_rect().size.x / 2.0)
 	RearMirror.hide_from_mirror(_cam)              # chuva, folhas e borrao presos na camera nao aparecem no espelho
 	get_viewport().size_changed.connect(func() -> void: _camv.layout(get_viewport().get_visible_rect().size.x / 2.0))
+	_setup_cockpit(q, world["env"])
 	_build_pause_menu()
 	_fps_log = "--fps-log" in args
 	if PerfProbe.enabled():                      # T-289: medidor de desempenho (APK de teste; so le o motor)
@@ -1033,11 +1035,18 @@ func _update_camera(dt: float) -> void:
 	_cam.fov += _fov_punch                           # T-321: tira o soco do quadro anterior (o lerp do FOV fica limpo)
 	_fov_punch = 0.0
 	_camv.restore_base(_cam)
+	if _cockpit != null:
+		_cockpit.begin_frame()
 	_update_camera_base(dt)
+	if _cockpit != null:
+		_cockpit.end_frame(_cam, 0.2)
 	var t: TruckSim = sim.trucks[player]
 	var allowed: bool = _countdown <= 0.0 and not _result_shown and _demo.cam_mode == "" and not _cinema.active()
 	var me: Vector2 = _drawn[player] if _drawn.size() > player else Vector2(_player_z(), _player_x())
-	_camv.apply_look(dt, _cam, input.look_dir() if input != null else RaceLook.Dir.NONE, allowed,
+	var look_dir: int = input.look_dir() if input != null else RaceLook.Dir.NONE
+	if _cockpit != null and _cockpit.used and _cockpit_look() in [RaceLook.Dir.LEFT, RaceLook.Dir.RIGHT]:
+		allowed = false                               # T-325: dentro da cabine Q/E viram a cabeca (CockpitMotion)
+	_camv.apply_look(dt, _cam, look_dir, allowed,
 			Vector3(me.x, me.y * Track.ROAD_HALF_WIDTH_M, t.length),
 			_shake * _feel.feel.impact_shake_m * _feel.shake_scale(), _feel.feel.cam_follow_rate)
 	if _dopamine != null and _countdown <= 0.0 and not _result_shown:
@@ -1056,6 +1065,13 @@ func _update_camera_base(dt: float) -> void:
 		return
 	if _cinema.apply_cut(dt, _cam, _trucks[player]):
 		_speed_fx.update(t.speed, dt)
+		return
+	if _cockpit != null and _cockpit.wanted and not ext:      # T-325: 1a pessoa (tambem na contagem curta)
+		_shake = maxf(_shake - dt * 2.5, 0.0)
+		_shake = maxf(_shake, _impact.take_shake())
+		_cockpit.apply(dt, _cam, _cockpit_state(t))
+		_speed_fx.update(t.speed, dt)
+		_scrape_sparks(t, dt)
 		return
 	var z: float = _player_z()
 	var me: Vector2 = _drawn[player] if _drawn.size() > player else Vector2(z, _player_x())
@@ -1088,6 +1104,45 @@ func _update_camera_base(dt: float) -> void:
 	_speed_fx.update(t.speed, dt)
 	_scrape_sparks(t, dt)
 	_feel.log_frame(dt, t, _cam.fov, _shake)
+
+
+## T-325: camera de dentro da cabine (so apresentacao). A cabine vem da cabine do jogador e da peca de interior.
+func _setup_cockpit(q: int, env: Environment) -> void:
+	if _trucks.size() <= player or _trucks[player].model == null:
+		return
+	_cockpit = CockpitGlue.new()
+	add_child(_cockpit)
+	var interior: String = gs.installed_id("interior") if gs != null and gs.has_method("installed_id") else ""
+	_cockpit.setup(_trucks[player], interior, q, env, sim.trucks[player].engine.redline_rpm, _camv.button)
+	_cockpit.set_pitch_add(CockpitView.TOUCH_PITCH_DEG if _hud.touch_layout else 0.0)
+	_camv.cockpit = _cockpit
+	_cockpit.changed.connect(func(inside: bool) -> void:
+		_camv.in_cab = inside
+		if _audio != null and _audio.player_engine != null:
+			_audio.player_engine.set_interior(inside))
+
+
+## T-325: para onde o jogador olha (--look= das capturas vale tambem dentro da cabine).
+func _cockpit_look() -> int:
+	if _camv != null and _camv.look.forced != RaceLook.Dir.NONE:
+		return _camv.look.forced
+	return input.look_dir() if input != null else RaceLook.Dir.NONE
+
+
+## T-325: o que a cabine mostra neste quadro (so leitura do estado da corrida).
+func _cockpit_state(t: TruckSim) -> Dictionary:
+	var z: float = _player_z()
+	var m: TruckMotion = _feel.motions[player] if _feel.motions.size() > player else null
+	var hz: bool = t.signal_dir == 0 and HudStatus.hazard(t, sim.time, _countdown <= 0.0)
+	return {"speed": t.speed, "rpm": t.rpm, "boost": t.boost, "engine": float(t.systems["engine"]),
+		"progress": z / maxf(sim.track.length_m, 1.0), "signal": 2 if hz else t.shown_signal(), "brake": t.brake_lamp,
+		"lights": _lights_state, "passing": t.passing_active, "lat_acc": m.lat_acc if m != null else 0.0,
+		"long_acc": m.long_acc if m != null else 0.0, "curv": _feel.curvature(z + t.length * 0.8), "lean": t.lean(),
+		"steer": _steer_smooth, "gear": t.gear, "hit": clampf(_shake, 0.0, 1.0) * _feel.shake_scale(),
+		"look": _cockpit_look(),
+		"sway": CockpitMotion.sway_scale(Settings.cockpit_sway, Settings.fx_reduce_shake),
+		"mirror": _camv.mirror != null and _camv.mirror.enabled,
+		"fov_extra": (_speed_fx.fov_extra(t.speed) * 0.35 + t.draft * 2.0) if Settings.fx_speed else 0.0}
 
 
 ## T-198: letterbox, retrovisor (com o caminhao mais perto atras) e estado das cameras.
