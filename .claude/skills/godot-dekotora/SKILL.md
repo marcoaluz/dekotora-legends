@@ -1213,6 +1213,12 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   + `ClerkLook` (SkeletonModifier3D: pescoço 40% / cabeça 60%, máx. 50°). `-- --no-t323` volta às caixas. Num teste sem
   quadros: `clerk._process(dt)` e `clerk.anim.advance(s)`; câmera assentada = `focus_spot(id)` + `_place_camera(1.0)` 3×.
   Prints `bash tools/capture_t323.sh` (o aceno aparece com `--shot-delay` ~2,3 s). Testes `-- --only=menu_t323`.
+- **T-329 (prédio grande + garagem nova)**: `MenuStopT329` (glb de `build_t329_menu.py`; materiais `t329_*` + os `t323_*`
+  da oficina por dentro, trocados pelo nome). Portas = nós `Gate_A/B` (origem na base): `MenuStopT329.roll(garage, k)`.
+  Sem a luz rebatida do Ultra (SDFGI) o interior fica escuro no Compatibility: ganho da luz por qualidade (`inside_gain`,
+  meta "gain" na OmniLight). `-- --no-t329` = menu da T-323 (`--no-t323` desliga as duas). Prints `bash tools/capture_t329.sh`,
+  testes `-- --only=menu_t329`. **Armadilha**: nas prévias do Blender (Eevee) as faces de trás aparecem (sem culling): o
+  que parece buraco/faixa escura na prévia pode não existir no Godot; confira sempre no print do jogo.
 
 ## Personagem 3D do rival (T-301)
 

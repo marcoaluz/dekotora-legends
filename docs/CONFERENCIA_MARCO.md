@@ -491,6 +491,33 @@ sobe para o lado, longe do rosto. O tom "confiante" do quadro de diálogo não c
    com a antiga sem estourar) | "forte" = mais contraste. Se preferir outra, é só dizer o nome.
 5. O 3D da abertura do duelo não mudou: lá o rosto não estourava (`docs/capturas_t324/depois/perto_pc_q34.png`).
 
+## T-329 — prédio grande e garagem nova no menu (2026-11-06) — A CONFERIR
+
+(Etapa 2 da T-323, pedido: "pode criar prédio grande e colocar a garagem nova".)
+
+**Como ver**: abra o jogo. Na tela inicial, atrás da casinha de Fretes, aparece o **prédio grande** da transportadora
+丸八運輸 com as faixas de janelas acesas (umas quentes, outras de luz fria, algumas com persiana, algumas apagadas) e o
+letreiro luminoso no telhado. Passe o foco para **GARAGEM**: a câmera vai até a **garagem nova** (o galpão de chapa com 2
+portas de enrolar); as duas portas sobem e aparece a oficina acesa: elevador amarelo, armários vermelhos, painel de
+ferramentas, estantes com caixas, pneus, compressor e, no fundo, um para-choque cromado e uma barra de luzes à venda e
+o quadro 安全第一. Saia do foco: as portas descem. Em FRETES o prédio aparece atrás da casinha.
+Prints: `docs/capturas_t329/antes/` × `docs/capturas_t329/depois/` (`pc_*`, `cel_*`, `baixa_*`; cenas `inicio`,
+`garagem`, `garagem_fechada`, `fretes`, `campanha`, `visao`).
+
+Passos de teste:
+1. PC: tela inicial (prédio ao fundo); GARAGEM (portas sobem, oficina acesa); voltar; FRETES (prédio atrás da casinha).
+2. Celular (qualidade Média): o mesmo; conferir se o menu continua leve.
+3. Opções > Gráficos > Baixa: o prédio só com as janelas (sem a luz da fachada), o resto igual.
+
+Decisões para o Marco (escolhas do Claude):
+1. **Lugar do prédio**: atrás da casinha de Fretes (o protótipo T-315 punha atrás do drive-in, mas lá as janelas ficavam
+   bem atrás do neon ドライブイン e apagavam o letreiro). Manter?
+2. **Nome no prédio**: 丸八運輸 (a mesma transportadora fictícia da casinha), letreiro branco com letra azul. Manter?
+3. **Garagem**: galpão limpo (versão "without dirt" do pacote) com a oficina por dentro e o letreiro 整備工場 dourado.
+   Quer o galpão mais sujo/enferrujado, ou um caminhão parado lá dentro (custa mais no celular)?
+
+---
+
 ## T-323 — casinha de Fretes e mesa do mapa (2026-11-06) — A CONFERIR
 
 (Resolve a T-315: licença dos 4 pacotes e a linha do `.gitignore` liberadas pelo Marco.)
@@ -509,7 +536,7 @@ Passos de teste:
 Decisões para o Marco (escolhas do Claude, seguindo a ★ da T-315):
 1. **Aspecto**: posto limpo e usado, nas cores da cena (não o enferrujado dos pacotes). Manter?
 2. **Atendente**: jaqueta azul de transportadora, boné escuro, aceno + reverência. Manter?
-3. **Galpão "Warehouse" e prédio "IBuilding49"**: não entraram (peso; 8K de textura). Querem numa etapa 2?
+3. **Galpão "Warehouse" e prédio "IBuilding49"**: não entraram (peso; 8K de textura). Querem numa etapa 2? → FEITO na T-329 (acima).
 
 ---
 

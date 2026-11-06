@@ -4,7 +4,7 @@ extends MenuBackdrop
 ## REAL truck (parts, paint, decals) idles in its bay: the body shivers a little, hazard lights blink, the exhaust
 ## puffs, the engine murmurs; puddles reflect the neon, steam rises, moths circle the lamps, cars run on the
 ## expressway and a train passes now and then. Each menu banner has a place here (`spot_frame`): Campaign = the map on
-## the terrace table, Freight = the freight counter, Garage = the workshop (its door rolls up), Multiplayer = the yard
+## the terrace table, Freight = the freight counter, Garage = the workshop (T-329 garage; doors roll up), Multiplayer = the yard
 ## with two parked rivals, plus the truck itself for Quick race / Settings / Diary. Pieces: MenuStopBuild (static
 ## props), MenuStopGround (wet ground), MenuStopLife (moving things). Quality: Settings.quality (phone = Media).
 
@@ -33,6 +33,9 @@ var shop: Dictionary = {}
 var clerk: FreightClerk
 var _tube_light: OmniLight3D
 var _flicker_t: float = 6.0
+## T-329: the big building in the background and the new garage (empty with --no-t329 / --no-t323).
+var bldg: Dictionary = {}
+var garage: Dictionary = {}
 
 
 func _build_scene() -> void:
@@ -43,17 +46,26 @@ func _build_scene() -> void:
 	MenuStopBuild.markings(self)
 	var t323: bool = MenuStopT323.enabled()
 	_signs = MenuStopBuild.store(self, t323)
+	var mats: Dictionary = MenuStopT323.materials(q) if t323 else {}
 	if t323:
-		var mats: Dictionary = MenuStopT323.materials(q)
 		booth = MenuStopT323.booth(self, q, mats)
 		shop = MenuStopT323.store_front(self, q, mats)
 		clerk = booth["clerk"]
 		_tube_light = (booth["lights"] as Array)[0]
 	else:
 		MenuStopBuild.freight_office(self)
-	var ws: Dictionary = MenuStopBuild.workshop(self)
-	door = ws["door"]
-	_inside = ws["inside"]
+	if MenuStopT329.enabled():
+		var m9: Dictionary = MenuStopT329.materials(q, mats)
+		bldg = MenuStopT329.building(self, q, m9)
+		garage = MenuStopT329.garage(self, q, m9)
+		_inside = garage["inside"]
+		for p in garage["lamps"]:
+			ground.add_light(p, MenuStopBuild.WARM, 0.9, 1.4)
+	else:
+		var ws: Dictionary = MenuStopBuild.workshop(self)
+		door = ws["door"]
+		_inside = ws["inside"]
+		ground.add_light(Vector3(MenuStopBuild.WORKSHOP_X - 0.25, 6.4, MenuStopBuild.DOOR_Z), MenuStopBuild.NEON_CYAN, 0.9, 2.5)
 	var tower: Label3D = MenuStopBuild.tower(self)
 	var posts: Array[Vector3] = [Vector3(6.2, 0, -2.0), Vector3(-6.2, 0, 5.0), Vector3(6.2, 0, -24.0), Vector3(-7.0, 0, -22.0)]
 	var heads: Array[Vector3] = MenuStopBuild.lamps(self, posts, 2 if q <= 1 else 3)
@@ -66,7 +78,6 @@ func _build_scene() -> void:
 	ground.add_light(Vector3(MenuStopBuild.STORE_X + 0.45, 5.2, -1.0), MenuStopBuild.NEON_PINK, 1.3, 2.2)
 	ground.add_light(Vector3(MenuStopBuild.STORE_X + 0.45, 5.2, -9.0), MenuStopBuild.NEON_CYAN, 1.0, 1.4)
 	ground.add_light(Vector3(-14.5, 9.6, 12.5), MenuStopBuild.NEON_GOLD, 1.2, 1.6)
-	ground.add_light(Vector3(MenuStopBuild.WORKSHOP_X - 0.25, 6.4, MenuStopBuild.DOOR_Z), MenuStopBuild.NEON_CYAN, 0.9, 2.5)
 	ground.add_light(Vector3(-8.5, 3.0, MenuStopBuild.OFFICE_Z), MenuStopBuild.NEON_GOLD, 0.8, 1.5)
 	ground.add_light(mast, Color(0.85, 0.9, 1.0), 0.9, 1.2)
 	for h in heads:
@@ -109,6 +120,8 @@ func spot_frame(id: String) -> Dictionary:
 				return {"target": MenuStopT323.booth_point(Vector3(-0.3, 1.75, 0.4)), "dist": 8.6, "az": 15.0, "el": 5.0, "shift": 0.17, "len_k": 0.0}
 			return {"target": Vector3(-6.4, 2.0, MenuStopBuild.OFFICE_Z), "dist": 12.5, "az": 18.0, "el": 8.0, "shift": 0.18, "len_k": 0.0}
 		"garage":
+			if not garage.is_empty():                # T-329: the whole front of the new garage, both doors
+				return {"target": MenuStopT329.garage_point(Vector3(-2.4, 2.9, -8.0)), "dist": 21.0, "az": -103.0, "el": 5.0, "shift": 0.16, "len_k": 0.0}
 			return {"target": Vector3(MenuStopBuild.WORKSHOP_X + 2.0, 3.4, MenuStopBuild.DOOR_Z), "dist": 17.0, "az": -100.0, "el": 6.0, "shift": 0.17, "len_k": 0.0}
 		"multiplayer":
 			return {"target": Vector3(10.5, 2.2, 10.0), "dist": 18.5, "az": -12.0, "el": 8.0, "shift": 0.16, "len_k": 0.0}
@@ -244,9 +257,12 @@ func _animate(delta: float) -> void:
 	_animate_t323(delta)
 	door_open = move_toward(door_open, _door_goal, delta / DOOR_OPEN_S)
 	var k: float = door_open * door_open * (3.0 - 2.0 * door_open)
-	door.position.y = k * (MenuStopBuild.DOOR_H - 0.3)
-	door.scale.y = 1.0 - k * 0.9
-	_inside.light_energy = 0.15 + 1.6 * k
+	if not garage.is_empty():
+		MenuStopT329.roll(garage, k)
+	else:
+		door.position.y = k * (MenuStopBuild.DOOR_H - 0.3)
+		door.scale.y = 1.0 - k * 0.9
+	_inside.light_energy = (0.15 + 1.6 * k) * float(_inside.get_meta("gain", 1.0))
 
 
 ## T-323: the old fluorescent tube of the booth flickers now and then; the pendant lamp over the map table swings.

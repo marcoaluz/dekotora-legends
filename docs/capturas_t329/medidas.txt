@@ -1,0 +1,26 @@
+T-329 - predio grande (IBuilding49, centro de distribuicao 丸八運輸) e garagem nova (galpao Warehouse) no menu principal
+Medido no PC do Marco em 2026-11-06 com o medidor T-289 (-- --perf), SEM vsync (--disable-vsync), percorrendo as 8
+faixas do menu (MenuTour sem gravar quadros, ~26 s cada execucao). "antes" = a mesma cena com -- --no-t329 (menu da
+T-323). PC: Intel i3-8100, Radeon RX 580. O "1% pior" inclui o carregamento das cenas de cada lugar.
+
+PC Ultra (Forward+, qualidade 3), 1920x1080:
+  depois  FPS medio 74,0 | pior segundo 59,2 | 700 chamadas por quadro | 331 mil triangulos | video 975 MB
+  antes   FPS medio 75,8 | pior segundo 61,2 | 649 chamadas por quadro | 294 mil triangulos | video 961 MB   (-2%)
+Simulacao do celular NO PC (Compatibility, qualidade Media, 2400x1080):
+  depois  FPS medio 315,4 | pior segundo 255,6 | 306 chamadas por quadro (pico 510) | 96 mil triangulos | video 122 MB
+  antes   FPS medio 335,7 | pior segundo 266,4 | 301 chamadas por quadro (pico 486) | 86 mil triangulos | video 116 MB
+  -> +5 chamadas de desenho, +10 mil triangulos, +6 MB de video (-6% de FPS, folga enorme no PC)
+Simulacao da Baixa NO PC (Compatibility, qualidade 0, 2400x1080):
+  depois  FPS medio 363,0 | pior segundo 286,5 | 226 chamadas por quadro | 65 mil triangulos | video 110 MB
+  antes   FPS medio 375,3 | pior segundo 288,8 | 223 chamadas por quadro | 56 mil triangulos | video 103 MB   (-3%)
+
+Isto e a GPU do PC, NAO e numero de celular. Nenhum aparelho conectado: no celular, medir com o APK de teste
+(Opcoes > Avancado > Medidor de desempenho) abrindo o menu; o relatorio sai em files/perf/.
+
+Geometria: predio 9,2 mil tri (4 malhas: parede, vidros acesos, luminarias, chapa), garagem 12,9 mil tri (galpao do
+pacote 4,7 mil + oficina por dentro; 8 malhas: galpao, 2 portas, e os materiais t323 da oficina).
+
+Peso no APK (ETC2 + cenas importadas, teste test_menu_t329::test_apk_weight_budget, limite 3,2 MB): 2,68 MB
+  garage.png (2048 x 1024) 1,40 MB | building.png (1024) 0,70 MB | windows.png (256) 0,04 MB |
+  garage.glb 0,34 MB | building.glb 0,20 MB
+  (T-323 continua 3,21 MB no teste dela; objetos do menu somados = 5,89 MB)

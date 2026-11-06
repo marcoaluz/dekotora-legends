@@ -1,19 +1,21 @@
-# Créditos e licença dos objetos do menu (T-315 / T-323) — APROVADO
+# Créditos e licença dos objetos do menu (T-315 / T-323 / T-329) — APROVADO
 
 **Estado: APROVADO pelo Marco em 2026-11-06** (T-323: "os 4 pacotes de Menu - Objetos são livres"). Os arquivos
 originais ficam só em `docs/Referencias/Menu - Objetos/`, que está no `.gitignore` (linha própria desde a T-323) e não
-vai para o Git nem para o APK. O jogo recebe só versões reduzidas geradas por `blender/scripts/build_t323_menu.py`.
+vai para o Git nem para o APK. O jogo recebe só versões reduzidas geradas por `blender/scripts/build_t323_menu.py` (T-323) e
+`blender/scripts/build_t329_menu.py` (T-329).
 
-## O que entrou no jogo (T-323)
+## O que entrou no jogo (T-323 e T-329)
 
 | Pacote | Objetos usados | Onde estão no jogo | Como foram reduzidos |
 | --- | --- | --- | --- |
 | `Industrial+Map/` | ar-condicionado, caixa elétrica, caçamba de lixo, paletes (pilha e solto), sacos no palete, tambores (azul e vermelho), caixotes de madeira (comprido e quadrado) | `game/assets/scenery/menu_t323/freight_booth.glb` (em volta da casinha de Fretes) | LOD mais leve do próprio pacote (`_LD2`/`_LD3`), malhas juntadas, só a cor das texturas `.tga` num atlas de 1024 px (`game/assets/textures/menu_t323/props.png`); sem normal/rugosidade |
 | `Storage_Solutions_FBX/` | estantes de metal e madeira (3 modelos), caixas de papelão, caixas plásticas | `game/assets/scenery/menu_t323/store_front.glb` (estantes da loja atrás da mesa do mapa) | malhas juntadas, cor no mesmo atlas `props.png` |
-| `Warehouse/` | nada (não coube na proposta B desta etapa) | — | — |
-| `IBuilding49.fbx` + `Textures/` | nada (texturas 8K pesadas demais para o celular) | — | — |
+| `Warehouse/` (T-329) | o galpão inteiro (versão "without durt") = a garagem nova do menu, com as 2 portas de enrolar separadas para subir | `game/assets/scenery/menu_t329/garage.glb` (+ oficina por dentro, nossa) | escala x 100 (o FBX vem em cm), esfera vazia apagada, 4,7 mil tri do pacote; as 7 texturas de cor x AO num atlas 2048 x 1024 (`game/assets/textures/menu_t329/garage.png`: parede 1024, telhado/piso/porta 512, frades/corrimão/pilares 256); sem normal/especular |
+| `IBuilding49.fbx` + `Textures/` (T-329) | o prédio (fachada, telhado, portas das pontas, calhas e canos da frente, respiros do telhado) = o centro de distribuição da 丸八運輸 ao fundo do menu | `game/assets/scenery/menu_t329/building.glb` | sem fios, alças, braçadeiras, parafusos, dobradiças, grelhas, luminárias miúdas e canos de trás (26 mil -> 9,2 mil tri); cor 8192 px x AO reduzida para 1024 px (`building.png`); os vidros viram janelas acesas com a nossa textura `windows.png` (256 px) |
 
-Sem marcas nem textos de empresa: os rótulos das caixas e cartazes são nossos (`t323_tex.py`, numpy). O personagem da
+Sem marcas nem textos de empresa: os letreiros do prédio (丸八運輸, transportadora fictícia), da garagem (整備工場) e
+o quadro 安全第一 são do jogo (Label3D, mundo 3D, regra T-309). Os rótulos das caixas e cartazes são nossos (`t323_tex.py`, numpy). O personagem da
 casinha é o "Homem" de `docs/Modelos/Homem` (licença em `game/assets/LICENCAS.md`).
 
 ## Análise original (T-315, antes da liberação)

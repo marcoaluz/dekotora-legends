@@ -96,6 +96,7 @@ game/
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)
       menu_bg/menu_stop_t323.gd    MenuStopT323: casinha de Fretes e loja do menu a partir dos .glb da T-323, materiais trocados pelo nome
       menu_bg/menu_stop_terrace.gd MenuStopTerrace: mapa de papel de Kantō, piso, luminária e fumaça do terraço da loja (T-323)
+      menu_bg/menu_stop_t329.gd    MenuStopT329: prédio grande (IBuilding49) e garagem nova (Warehouse, portas que sobem) do menu (T-329)
     people/
       freight_clerk.gd      FreightClerk: atendente da casinha de Fretes com idle, aceno e reverência (T-323)
       clerk_look.gd         ClerkLook: pescoço e cabeça que seguem a câmera do menu (T-323)
@@ -118,6 +119,20 @@ game/
   assets/
     sprites/ backgrounds/ ui/ fonts/ audio/
     ui/kamon/               brasões SVG do kit (T-328), gerados por tools/gen_kamon_t328.py
+    scenery/menu_t329/      prédio e garagem do menu (T-329): building.glb, garage.glb, layout.json
+    textures/menu_t329/     texturas do prédio e da garagem (T-329): building.png, garage.png, windows.png
+```
+
+Scripts do Blender (fora de `game/`):
+
+```
+blender/
+  scripts/
+    build_t329_menu.py      monta o prédio e a garagem do menu (T-329)
+    lib/
+      t329_tex.py
+      t329_building.py
+      t329_garage.py
 ```
 
 ## Recursos de dados (Resources)
