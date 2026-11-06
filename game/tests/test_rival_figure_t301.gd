@@ -16,7 +16,7 @@ func _gs() -> Node:
 
 
 func _rival(id: String) -> RivalDef:
-	return load("res://data/rivals/%s.tres" % id) as RivalDef
+	return RivalCatalog.find(String(id))
 
 
 func test_model_is_light_and_idles_in_a_loop() -> void:

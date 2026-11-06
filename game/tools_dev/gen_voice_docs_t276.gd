@@ -177,11 +177,9 @@ func _bank(md: PackedStringArray) -> void:
 
 func _users() -> Dictionary:
 	var out: Dictionary = {"yankii_m35": "jogador (padrão)"}
-	for f in DirAccess.get_files_at("res://data/rivals/"):
-		if f.ends_with(".tres"):
-			var r: RivalDef = load("res://data/rivals/" + f) as RivalDef
-			if r != null and r.voice != "":
-				out[r.voice] = (String(out[r.voice]) + ", " if out.has(r.voice) else "") + "rival %s" % r.display_name
+	for r in RivalCatalog.all():                        # T-314: one folder per rival
+		if r != null and r.voice != "":
+			out[r.voice] = (String(out[r.voice]) + ", " if out.has(r.voice) else "") + "rival %s" % r.display_name
 	return out
 
 

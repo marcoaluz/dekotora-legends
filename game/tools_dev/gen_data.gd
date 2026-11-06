@@ -198,7 +198,9 @@ func _gen_rivals_and_routes() -> void:
 		d.part_ids = PackedStringArray(r[4])
 		d.boss = bool(r[5])
 		d.taunt_key = "rival.%s.taunt" % r[0]
-		_save(d, "res://data/rivals/%s.tres" % r[0])
+		if not RivalCatalog.exists(String(r[0])):     # T-314: the rivals live in data/rivals/<id>/ (the editor owns them)
+			DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(RivalCatalog.DIR + String(r[0])))
+			_save(d, RivalCatalog.def_path(String(r[0])))
 	# Rotas de Kanto (3 trechos). Frete do BALANCEAMENTO: 20.000 / 30.000 / 45.000
 	var routes: Array = [
 		["kanto_1_coast", 20000, "coast", "rival_coast", 0, 0,

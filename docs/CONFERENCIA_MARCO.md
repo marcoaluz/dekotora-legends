@@ -442,3 +442,26 @@ Prints em `docs/capturas_t321/`: `pc_x5.png`, `pc_x10.png`, `pc_x10_en.png` (ing
 1. Aprovar os números da seção "Combo de estilo, pausa dramática e vibração" de `docs/BALANCEAMENTO.md` (pontos por ação,
    120 ¥ por ponto com teto de 6.000 ¥ só na vitória, duração da pausa e da vibração). Hoje são PROPOSTA.
 2. O estalo de madeira a cada ponto do combo cansa? (sim / não / diminuir / trocar o som).
+
+---
+
+## T-314 Editor de rivais (2026-11-06) — A CONFERIR
+
+**Como ver** (no PC, com o Godot):
+1. Abra o terminal na pasta do projeto e rode `godot --path game -- --creator`: abre a tela **RIVAIS**.
+2. Clique em **Ryū**, role até "Os 3 níveis", toque em **EDITAR NA GARAGEM** no Nível 2 e troque uma peça em
+   **DECORAÇÃO**: os números mudam. **FICHA** ou **Esc** volta.
+3. **Teste rápido**: escolha rota, hora e nível e toque em **TESTAR CORRIDA**; **CONTINUAR** volta ao editor.
+4. **Congelar rivais**: gera `docs/REPORT_RIVAIS.md`. Sem tela: `godot --headless --path game -s res://tools_dev/freeze_rivals_t314.gd`.
+
+Detalhes e o que cada botão faz: `docs/EDITOR_RIVAIS.md`.
+
+**Decisões pendentes**:
+1. **Código do Modo Criador**: o Marco define na 1ª vez; só o hash é guardado.
+2. **Encontro**: conta no fim da corrida (vitória ou derrota).
+3. **Encaixes obrigatórios no validador**: para-choque dianteiro e traseiro.
+4. **Grade do Ryū**: `grille_panel_neon` é de cabine plana, e ele usa cabine JAC; os níveis dele ficam "incompletos" até trocar a grade ou a cabine.
+5. **Agressividade**: gravada, mas a IA ainda usa só a dificuldade.
+6. **Comparação lado a lado**: só em números.
+7. **Pátio do menu e cor da faixa do duelo**: usam o caminhão antigo do RivalDef.
+8. **Níveis 2 e 3**: são cópias do 1; quem monta é o Marco.

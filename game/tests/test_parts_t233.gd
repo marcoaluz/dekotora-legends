@@ -144,12 +144,9 @@ func test_lights_at_night_and_broken_keeps_geometry() -> void:
 
 func test_bots_and_rivals_use_new_parts() -> void:
 	var ids: Array[String] = []
-	for f in DirAccess.get_files_at("res://data/rivals/"):
-		if not f.trim_suffix(".remap").ends_with(".tres"):
-			continue
-		var r: RivalDef = load("res://data/rivals/" + f.trim_suffix(".remap")) as RivalDef
+	for r in RivalCatalog.all():                        # T-314: the parts of the 3 levels
 		if r != null:
-			for p in r.part_ids:
+			for p in RivalCatalog.all_part_ids(r):
 				ids.append(String(p))
 	check(ids.any(func(i: String) -> bool: return i in FRONT), "algum rival usa para-choque da frente novo")
 	check(ids.any(func(i: String) -> bool: return i in SKIRTS or i in MIRRORS), "algum rival usa saia ou retrovisor novo")

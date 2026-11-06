@@ -24,6 +24,18 @@ extends Resource
 ## ({"color": DecoColorDef id, "led": DecoLightDef id, "neon": DecoLightDef id}; empty = factory colours).
 @export var title_key: String = ""
 @export var part_style: Dictionary = {}
+## T-314 (rival editor, data/rivals/<id>/rival.tres): the 3 trucks are nivel_1/2/3.tres (RivalLevelDef). The fields above
+## (part_ids, paint, part_style, body) stay as the LEGACY truck: used when the rival has no level files.
+## `kanji` = name on the truck sign (WORLD only, never in the UI, T-309). `portrait` = res:// image ("" = figure/drawn).
+@export var kanji: String = ""
+@export var portrait: String = ""
+@export var aggression: float = 0.5            # 0..1, base aggression (stored; the AI still uses `difficulty`)
+@export var slot: int = 0                      # position in the editor list (1..30; 0 = after the others)
+@export var boss_rank: int = 0                 # "truck of boss N" (0 = not a boss truck)
+@export var planned_stage: String = ""         # CampaignStageDef id where the creator plans to use the rival ("" = none)
+## Forced level per campaign stage: {stage_id: 1|2|3}; a stage not listed uses the encounter count (RivalAppearance).
+@export var stage_levels: Dictionary = {}
+@export var notes: String = ""
 
 
 ## Styles for TruckNode.apply_loadout: the same `part_style` on each part id.

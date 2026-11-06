@@ -128,10 +128,9 @@ func test_bots_rivals_and_protocol() -> void:
 			seen[p] = true
 	check(seen.keys().any(func(i: String) -> bool: return String(i) in WRAP), "bots sorteiam para-choque grande")
 	var ids: Array[String] = []
-	for f in DirAccess.get_files_at("res://data/rivals/"):
-		var r: RivalDef = load("res://data/rivals/" + f.trim_suffix(".remap")) as RivalDef if f.trim_suffix(".remap").ends_with(".tres") else null
+	for r in RivalCatalog.all():                        # T-314: the parts of the 3 levels
 		if r != null:
-			for p in r.part_ids:
+			for p in RivalCatalog.all_part_ids(r):
 				ids.append(String(p))
 	check(ids.any(func(i: String) -> bool: return i in WRAP), "algum rival usa para-choque grande")
 	check(Protocol.VERSION >= 23, "protocolo 23 (T-264: pecas novas no descritor e nos bots)")

@@ -42,8 +42,7 @@ func rival() -> RivalDef:
 	if rid == "":
 		var r: RouteDef = route()
 		rid = String(r.rival_id) if r != null else ""
-	var p: String = "res://data/rivals/%s.tres" % rid
-	return load(p) as RivalDef if rid != "" and ResourceLoader.exists(p) else null
+	return RivalCatalog.find(rid)                       # T-314: data/rivals/<id>/rival.tres
 
 
 ## Time of day id of the race (the stage's or the route's).

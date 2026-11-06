@@ -211,7 +211,7 @@ func _row(list: VBoxContainer, r: RouteDef) -> Button:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 0)
 	info.add_child(UiKit.heading(Tr.t("route." + String(r.id)), 22, UiTheme.TEXT if unlocked else UiTheme.TEXT_DIM))
-	var rival: RivalDef = load("res://data/rivals/%s.tres" % r.rival_id) as RivalDef
+	var rival: RivalDef = RivalCatalog.find(String(r.rival_id))
 	var sub: String = "%s  ·  %s: %s" % [Tr.t("scenery." + String(r.scenery)), Tr.t("campaign.rival"), RivalDef.shown_name(rival) if rival else "—"]
 	info.add_child(UiTheme.label(sub, 15, UiTheme.TEXT_DIM))
 	var rec: Dictionary = (_gs.profile["routes_done"] as Dictionary).get(String(r.id), {})

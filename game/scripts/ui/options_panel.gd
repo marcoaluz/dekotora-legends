@@ -67,6 +67,8 @@ func _ready() -> void:
 			first = a.substr(14)
 	_show(first)
 	(_tabs[first] as Button).grab_focus.call_deferred()
+	if "--options-scroll=end" in OS.get_cmdline_user_args():   # T-314 capturas: o fim da aba (Modo Criador)
+		get_tree().create_timer(0.5).timeout.connect(func() -> void: scroll.scroll_vertical = 100000)
 
 
 func _show(id: String) -> void:
@@ -159,6 +161,43 @@ func _show(id: String) -> void:
 			_toggle(Tr.t("options.explorer_mode"), _s.explorer_mode, func(on: bool) -> void: _s.explorer_mode = on)
 			_hint(Tr.t("options.explorer_hint"))
 			_hint(Tr.t("options.explorer_keys"))
+			if CreatorGate.menu_item_visible():         # T-314: Modo Criador (so build de debug com o editor dentro)
+				_creator()
+
+
+## T-314: Modo Criador. 1a vez: o Marco define o codigo (min. 4 caracteres; so o hash vai para o settings.cfg). Depois:
+## digitar o codigo libera o editor nesta sessao e abre a tela RIVAIS.
+func _creator() -> void:
+	_content.add_child(_row_label(Tr.t("options.creator")))
+	var has: bool = CreatorGate.has_code(String(_s.creator_code_hash))
+	_hint(Tr.t("options.creator_hint") if has else Tr.t("options.creator_define_hint"))
+	var row := HBoxContainer.new()
+	var edit := LineEdit.new()
+	edit.name = "CreatorCode"
+	edit.secret = true
+	edit.max_length = 32
+	edit.placeholder_text = Tr.t("options.creator_code")
+	edit.custom_minimum_size = Vector2(220, 46)
+	row.add_child(edit)
+	var go: Button = UiTheme.button(Tr.t("options.creator_open") if has else Tr.t("options.creator_define"), Vector2(220, 46))
+	go.name = "CreatorGo"
+	row.add_child(go)
+	_content.add_child(row)
+	var msg: Label = UiTheme.label("", 15, UiTheme.TEXT_DIM)
+	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_content.add_child(msg)
+	go.pressed.connect(func() -> void:
+		var code: String = edit.text.strip_edges()
+		if code.length() < CreatorGate.MIN_CODE:
+			msg.text = Tr.t("options.creator_short", [CreatorGate.MIN_CODE])
+			return
+		if not CreatorGate.has_code(String(_s.creator_code_hash)):
+			_s.creator_code_hash = CreatorGate.hash_code(code)
+			_s.save_settings()
+		if CreatorGate.try_unlock(code, String(_s.creator_code_hash)):
+			SceneFader.go(get_tree(), CreatorGate.EDITOR_SCENE)
+		else:
+			msg.text = Tr.t("options.creator_wrong"))
 
 
 func _row_label(text: String) -> Label:

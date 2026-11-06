@@ -160,7 +160,7 @@ func _spawn_yard() -> void:
 	var n: int = 0 if q <= 0 else (1 if q == 1 else 2)
 	var gs: Node = get_node("/root/GameState")
 	for i in n:
-		var r: RivalDef = load("res://data/rivals/%s.tres" % YARD_RIVALS[i]) as RivalDef
+		var r: RivalDef = RivalCatalog.find(String(YARD_RIVALS[i]))
 		var t := TruckNode.new()
 		t.body_kind = r.body if r.body != "" else "base"
 		t.cab_kind = BodyDef.default_cab(t.body_kind, CabCatalog.DEFAULT)

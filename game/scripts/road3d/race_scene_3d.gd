@@ -409,6 +409,8 @@ func _resolve_time_of_day() -> TimeOfDay:
 	var tid: StringName = route.time_of_day if route != null else &"night"
 	if _stage() != null:                          # T-313: etapa da Campanha (o chefe de Kanto corre a noite)
 		tid = _stage().time_id()
+	if not online and String(gs.rival_test.get("time", "")) != "":   # T-314: hora escolhida no teste rapido
+		tid = StringName(String(gs.rival_test["time"]))
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--time="):
 			tid = StringName(a.substr(7))
@@ -565,6 +567,7 @@ func _on_net_end(result: Dictionary) -> void:
 ## (decisao do Marco, T-156). Corrida rapida (sem rota) = jogador + 3 bots. Cada um com pecas e acessorios proprios.
 func _spawn_field() -> void:
 	var rival: RivalDef = _route_rival()
+	var rtruck: Dictionary = _rival_truck(rival)   # T-314: caminhao do nivel do rival (encontros no save)
 	var base_diff: int = rival.difficulty if rival != null else BotDriver.Difficulty.NORMAL
 	var n: int = StartGrid.CAMPAIGN_TRUCKS if rival != null else StartGrid.QUICK_TRUCKS
 	for i in n:
@@ -574,8 +577,12 @@ func _spawn_field() -> void:
 		t.is_bot = i != 0
 		var node := TruckNode.new()
 		node.body_kind = String(gs.profile.get("body", "base")) if i == 0 else _bot_body(i, rival)
+		if i == 1 and not rtruck.is_empty():
+			node.body_kind = String(rtruck["body"])
 		if i == 0:
 			node.cab_kind = CabCatalog.normalize(gs.profile.get("cab", ""))
+		elif i == 1 and not rtruck.is_empty():          # T-314: cabine do nivel do rival
+			node.cab_kind = String(rtruck["cab"])
 		else:                                           # T-240: homenagem = cabine de fabrica (Trovao Rosa etc.)
 			node.cab_kind = BodyDef.default_cab(node.body_kind, RIVAL_CABS[i % RIVAL_CABS.size()])
 		node.chrome_mode = "day" if tod.day_amount > 0.5 else "night"
@@ -594,13 +601,10 @@ func _spawn_field() -> void:
 			var styles: Dictionary = {}
 			var paint: Color = FIELD_COLORS[i]
 			var diff: int = clampi(base_diff + (i - 2), 0, 2)
-			if i == 1 and rival != null:
-				var fit: Array = PartRules.fitting_ids(Array(rival.part_ids), node.body_kind, node.cab_kind)   # T-272 e3: so o que cabe
-				for pid in fit:
-					if gs.part(pid) != null:
-						defs.append(gs.part(pid))
-				styles = rival.styles_for(PackedStringArray(fit))   # T-313: cores do chefe (preto/vermelho, neon vermelho)
-				paint = rival.paint
+			if i == 1 and not rtruck.is_empty():
+				defs = rtruck["defs"]                         # T-314: o que monta (mesmas regras da garagem)
+				styles = rtruck["styles"]                     # T-313: cores do chefe (preto/vermelho, neon vermelho)
+				paint = Color(String(rtruck["paint"]))
 				diff = rival.difficulty
 			else:
 				# T-231: para-choque traseiro/foguete da oficina; T-272: + peca de fabrica do modelo (gueixa do baú rosa)
@@ -609,20 +613,67 @@ func _spawn_field() -> void:
 			var parts: Array[Dictionary] = []
 			for d in defs:
 				parts.append(d.to_sim_part())
-			t.set_loadout(parts)
+			if i == 1 and not rtruck.is_empty() and bool(rtruck["custom_mech"]):
+				TruckConfig.apply(t, rtruck["descriptor"])    # T-314: motor/turbo/escape do nivel (e a massa do modelo)
+			else:
+				t.set_loadout(parts)
 			node.apply_loadout(defs, styles)
-			node.set_paint_color(paint)
+			if i == 1 and not rtruck.is_empty():
+				node.set_paint_colors(paint, Color(String(rtruck["cab_paint"])))   # T-314: carga e cabine
+				node.apply_decals(rtruck["decals"] as Array)
+			else:
+				node.set_paint_color(paint)
 			_horns.resize(i + 1)
 			var ph: String = _horn_of(defs, "")
+			if i == 1 and not rtruck.is_empty() and String(rtruck["horn"]) != "":
+				ph = String(rtruck["horn"])
 			_horns[i] = ph if ph != "" else HornCatalog.rival_horn(_sound_seed(i))   # T-173: sem buzina na peca = sorteio
 			_bots.append(BotDriver.new(diff, 100 + i, g.y, i == 1 and rival != null))
 			if i == 1 and rival != null and rival.boss and _stage() != null:   # T-313: chefe da Campanha
 				var bp: Dictionary = BossSetup.apply(t, _bots[_bots.size() - 1], gs.truck_descriptor(), int(Settings.boss_difficulty))
 				print("CHEFE_T313 %s nivel=%d torque+%.0f%%" % [rival.id, int(Settings.boss_difficulty), float(bp["power_bonus"]) * 100.0])
 		node.set_headlights(tod.headlights)
-		node.set_light_pattern(String(gs.profile.get("light_pattern", "steady")) if i == 0 else LightPatterns.IDS[i % LightPatterns.IDS.size()])
+		var pattern: String = LightPatterns.IDS[i % LightPatterns.IDS.size()]
+		if i == 0:
+			pattern = String(gs.profile.get("light_pattern", "steady"))
+		elif i == 1 and not rtruck.is_empty():
+			pattern = String(rtruck["light_pattern"])     # T-314
+		node.set_light_pattern(pattern)
 		_trucks.append(node)
 		_prev.append(Vector2(t.z, t.x))
+
+
+## T-314: caminhao do rival nesta corrida. Nivel pelo numero de ENCONTROS no save (1o = 1, 2o = 2, 3o em diante = 3) ou
+## o forcado pela etapa (RivalDef.stage_levels), pelo teste rapido do editor (GameState.rival_test) ou por
+## `--rival-level=N`; nivel vazio cai no de baixo; sem nenhum = o caminhao antigo do RivalDef. {} = sem rival.
+func _rival_truck(rival: RivalDef) -> Dictionary:
+	if rival == null:
+		return {}
+	var force: int = int(gs.rival_test.get("level", 0)) if not gs.rival_test.is_empty() else 0
+	var flag_body: String = ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--rival-level="):
+			force = int(a.substr(14))
+		elif a.begins_with("--rival-body="):
+			flag_body = a.substr(13)
+	var ch: Dictionary = RivalAppearance.choose(gs.profile, rival, String(_stage().id) if _stage() != null else "", force)
+	var lv: RivalLevelDef = ch["def"]
+	if lv == null:                                   # rival sem niveis: o caminhao de antes (modelo sorteado se nao tem)
+		lv = RivalLevelDef.from_legacy(rival, 1, flag_body if flag_body != "" else (rival.body if rival.body != "" else _bot_body(1, null)))
+	elif flag_body != "":                            # depuracao/capturas: --rival-body=ID troca so o modelo
+		lv = lv.duplicate(true) as RivalLevelDef
+		lv.body = flag_body
+		lv.cab = BodyDef.default_cab(flag_body, "jac")
+	var out: Dictionary = RivalTruck.build(lv)
+	var parts: Array[PartDef] = out["defs"]
+	parts.sort_custom(func(a: PartDef, b: PartDef) -> bool:   # da mais externa para a interna (TruckConfig.OUTER_ORDER)
+		var ia: int = TruckConfig.OUTER_ORDER.find(String(a.slot))
+		var ib: int = TruckConfig.OUTER_ORDER.find(String(b.slot))
+		return (ia if ia >= 0 else 99) < (ib if ib >= 0 else 99))
+	out["level"] = int(ch["level"])
+	print("RIVAL_T314 %s nivel=%d pedido=%d encontros=%d pecas=%d" % [rival.id, int(ch["level"]), int(ch["wanted"]),
+		RivalAppearance.encounters(gs.profile, String(rival.id)), parts.size()])
+	return out
 
 
 ## Modelo de um bot offline (T-218): o rival da rota usa o dele (RivalDef.body); sem caminhao fixo, sorteia na hora
@@ -1163,6 +1214,12 @@ func _show_result() -> void:
 		_dopamine.apply_result(res)                  # T-321 (nao soma duas vezes)
 	print("RESULTADO: ", res)
 	_audio.finish_race(int(res["position"]) == 1)
+	if not gs.rival_test.is_empty():               # T-314: teste rapido do editor de rivais (nada vai para o perfil)
+		_open_result(res, String(gs.rival_test.get("back", "res://scenes/menu/main_menu.tscn")))
+		return
+	var rv_enc: RivalDef = _route_rival()
+	if rv_enc != null:                             # T-314: mais um encontro com este rival (escolhe o nivel da proxima)
+		print("RIVAL_T314 encontro %s = %d" % [rv_enc.id, RivalAppearance.record(gs.profile, String(rv_enc.id))])
 	gs.apply_race_result(res, String(route.id) if route != null else "", sim.trucks[player])
 	if _stage() != null:                          # T-313: progresso e premio da etapa; a Campanha mostra o dialogo de depois
 		print("CAMPANHA_T313 ", String(_stage().id), " ", gs.apply_campaign_result(res))
@@ -1190,11 +1247,13 @@ func _stage() -> CampaignStageDef:
 
 
 func _route_rival() -> RivalDef:
+	if not online and not gs.rival_test.is_empty():   # T-314: teste rapido do editor (rival e nivel escolhidos)
+		return RivalCatalog.find(String(gs.rival_test.get("rival", "")))
 	if _stage() != null:
 		return _stage().rival()
 	if route == null or String(route.rival_id) == "":
 		return null
-	return load("res://data/rivals/%s.tres" % route.rival_id) as RivalDef
+	return RivalCatalog.find(String(route.rival_id))
 
 
 # ---------------------------------------------------------------- T-156: abertura "frente a frente"
@@ -1249,6 +1308,8 @@ func _setup_intro(args: PackedStringArray) -> void:
 			figure = "" if a.substr(15) == "none" else a.substr(15)
 	_intro.rival_figure = figure
 	_intro.finished.connect(_on_intro_finished)
+	if not online and bool(gs.rival_test.get("intro_only", false)):   # T-314: "Ver intro do duelo" volta ao editor
+		_intro.finished.connect(func() -> void: SceneFader.go(get_tree(), String(gs.rival_test.get("back", "res://scenes/menu/main_menu.tscn"))))
 	_intro.prepared.connect(func() -> void:          # T-208: abertura preparada (shaders aquecidos)
 		LoadClock.mark("abertura_preparada")
 		if online:

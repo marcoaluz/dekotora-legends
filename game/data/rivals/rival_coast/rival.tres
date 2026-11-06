@@ -1,19 +1,18 @@
 [gd_resource type="Resource" script_class="RivalDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_p25pa"]
+[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_it8cc"]
 
 [resource]
-script = ExtResource("1_p25pa")
+script = ExtResource("1_it8cc")
 id = &"rival_coast"
 display_name = "Trovão Rosa"
 difficulty = 0
 paint = Color(1, 0.43529412, 0.69411767, 1)
 part_ids = PackedStringArray("fb_fan_stripe", "skirt_neon_twin", "rb_neon_rows", "rocket_neon_dash", "rearpaint_bijin", "roofpaint_07", "mural_geisha_pinkbox", "visor_v_chevron", "deck_led_cyan", "boxlight_dash_top", "boxlight_dash_r", "boxlight_dash_l", "underglow_tube")
 taunt_key = "rival.rival_coast.taunt"
-min_fame = 0
-min_destaque = 0
 truck_key = "rival.rival_coast.truck"
 crest = "S"
 refuse_key = "rival.rival_coast.refuse"
 body = "pinkbox"
 voice = "anego_f30"
+slot = 1

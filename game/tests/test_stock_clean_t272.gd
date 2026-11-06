@@ -222,5 +222,5 @@ func test_bots_and_rival_keep_the_geisha() -> void:
 	check(TruckConfig.with_factory_parts(ids, "base") == ids, "outros modelos nao mudam")
 	var with_mural: Array[String] = ["fb_basic", "mural_koi"]
 	check(not GEISHA in TruckConfig.with_factory_parts(with_mural, "pinkbox"), "bot com mural sorteado fica com o dele")
-	var rc: RivalDef = load("res://data/rivals/rival_coast.tres") as RivalDef
+	var rc: RivalDef = RivalCatalog.find("rival_coast")
 	check(rc.body == "pinkbox" and GEISHA in rc.part_ids, "Trovao Rosa continua com a gueixa")

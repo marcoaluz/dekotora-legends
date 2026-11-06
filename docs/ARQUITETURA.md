@@ -47,6 +47,7 @@ game/
     garage/                 garagem
     race/race.tscn          corrida (estrada + HUD)
     lobby/                  salas multiplayer
+    creator/                editor de rivais (T-314), fora dos presets de lançamento
     results/                tela de resultado
   scripts/
     autoload/
@@ -88,11 +89,12 @@ game/
       snapshot.gd           empacota/desempacota RaceState
       client_sync.gd        predição e interpolação no cliente
       profile_store.gd      perfis no servidor (um JSON por jogador)
+    creator/                editor de rivais (T-314, scripts/creator/): fora dos presets de lançamento
   data/
     parts/*.tres            PartDef: slot, zona, peso, durabilidade, Fama, preço, sprites
     engines/*.tres          EngineDef / TurboDef / ExhaustDef
     routes/*.tres           RouteDef: segmentos, cenário, frete
-    rivals/*.tres           RivalDef: nome, caminhão, estilo de IA
+    rivals/<id>/            rival.tres + nivel_1..3.tres (RivalDef + RivalLevelDef, T-314; RivalCatalog)
     campaign/*.tres         CampaignDef → CampaignChapterDef → CampaignStageDef (etapas, rival, diálogos), BossTuning
                             (chefe); gerados por tools/gen_t313_campaign.py (T-313)
     i18n/                   textos de interface

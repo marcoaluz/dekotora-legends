@@ -68,18 +68,17 @@ func test_routes_build_tracks_and_rivals_exist() -> void:
 		freights.append(rd.freight)
 		var t: Track = rd.build_track()
 		check(t.length_m > 2500.0, "%s gera pista (%.0f m)" % [rd.id, t.length_m])
-		var rival: RivalDef = load("res://data/rivals/%s.tres" % rd.rival_id) as RivalDef
+		var rival: RivalDef = RivalCatalog.find(String(rd.rival_id))
 		check(rival != null, "%s: rival %s existe" % [rd.id, rd.rival_id])
 	freights.sort()
 	check_eq(freights, [20000, 30000, 45000], "fretes do BALANCEAMENTO")
-	var boss: RivalDef = load("res://data/rivals/boss_kanto.tres") as RivalDef
+	var boss: RivalDef = RivalCatalog.find("boss_kanto")
 	check(boss.boss, "rival do trecho 3 e o chefe")
 
 
 func test_rival_parts_exist() -> void:
-	for r in _load_all("res://data/rivals/"):
-		var rv: RivalDef = r as RivalDef
-		for pid in rv.part_ids:
+	for rv in RivalCatalog.all():                       # T-314: one folder per rival
+		for pid in RivalCatalog.all_part_ids(rv):
 			check(ResourceLoader.exists("res://data/parts/%s.tres" % pid), "%s: peca %s existe" % [rv.id, pid])
 
 

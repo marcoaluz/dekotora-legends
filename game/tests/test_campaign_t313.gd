@@ -222,7 +222,7 @@ func test_map_states_textures_and_truck() -> void:
 
 
 func test_boss_truck_and_ai() -> void:
-	var rv: RivalDef = load("res://data/rivals/boss_kanto.tres") as RivalDef
+	var rv: RivalDef = RivalCatalog.find("boss_kanto")
 	check_eq(RivalDef.shown_name(rv), "Ryū", "nome do chefe")
 	check(Tr.t(rv.title_key).contains("Naniwa"), "O Homem de Naniwa")
 	check(rv.paint.v < 0.1, "caminhao preto")

@@ -169,8 +169,7 @@ func test_rivals_and_bots_can_get_new_trucks() -> void:
 	for id in IDS:
 		check(BodyDef.BOT_POOL.has(id), "%s pode ser sorteado para bots/rival" % id)
 	var fixed: int = 0
-	for f in DirAccess.get_files_at("res://data/rivals/"):
-		var rv: RivalDef = load("res://data/rivals/" + f.trim_suffix(".remap")) as RivalDef
+	for rv in RivalCatalog.all():                       # T-314: one folder per rival
 		if rv != null and rv.body != "":
 			check(BodyDef.find(rv.body) != null, "rival %s com modelo valido (%s)" % [rv.id, rv.body])
 			fixed += 1

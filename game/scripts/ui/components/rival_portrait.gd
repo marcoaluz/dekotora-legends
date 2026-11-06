@@ -50,6 +50,8 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	frame.add_child(bg)
 	var path: String = RivalFigure.portrait_path(rival.figure) if rival != null else ""
+	if rival != null and rival.portrait != "" and ResourceLoader.exists(rival.portrait):   # T-314: retrato do editor de rivais
+		path = rival.portrait
 	uses_figure = path != ""
 	picture = TextureRect.new()
 	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

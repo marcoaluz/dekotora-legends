@@ -1314,3 +1314,22 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Mapa `RoadMap`: texturas `assets/ui/map/*_relief.png` (VRAM + mipmaps) com limites em `JAPAN_RECT`/`KANTO_RECT` = o
   `.json` (o teste compara). `view()` interpola em escala log; `to_px` cobre o controle. Placas fora da vista colam na borda.
 - Sem cache `static var` de Resource (vaza "resources still in use"); `load()` já guarda.
+
+## Editor de rivais / Modo Criador (T-314)
+
+- Rivais em `data/rivals/<id>/rival.tres` + `nivel_1..3.tres`: **sempre** por `RivalCatalog.find(id)` / `.level(id, n)` /
+  `.all()` / `.all_part_ids(rv)` (nunca `load("res://data/rivals/%s.tres")`; `DirAccess.get_files_at` não vê as pastas).
+  Testes que mexem nos rivais apontam `RivalCatalog.root` para `user://...` e DEVOLVEM `RivalCatalog.DIR` no fim (static var).
+- Caminhão do rival na corrida = `RivalAppearance.choose(profile, rv, stage_id, force)` + `RivalTruck.build(lv)` (GameState fora da
+  árvore com o nível como perfil). `--rival-level=N` força; linha `RIVAL_T314`. Encontro conta em `_show_result` (offline).
+- Editor (`scripts/creator/`, `scenes/creator/`): fora dos presets de lançamento (`exclude_filter`); código de lançamento NÃO pode
+  citar classes de lá (o teste confere main/options/race/game_state). Portão = `CreatorGate` (`scripts/ui/`). Abrir: `-- --creator`.
+- Garagem do editor = `extends "res://scripts/ui/garage_screen.gd"` + `RivalSandbox` (troca `gs.profile`/`save_path`/`_mute_actions`
+  e devolve no `_exit_tree`). Prints `bash tools/capture_t314.sh`; testes `-- --only=t314`; congelar sem tela
+  `-s res://tools_dev/freeze_rivals_t314.gd`.
+- **Armadilha**: `ResourceLoader.exists(path)` devolve true para arquivo APAGADO enquanto ele está no cache do `load()`: ao apagar,
+  `ResourceLoader.get_cached_ref(path).resource_path = ""` (`RivalStore._forget`). Ao gravar um objeto novo num caminho já
+  carregado, `res.take_over_path(path)` antes do `ResourceSaver.save`.
+- **Armadilha**: o `ResourceSaver` grava as chaves de Dictionary em ordem alfabética (a ordem de inserção some ao recarregar).
+- **Armadilha (layout)**: `ScrollContainer` com rolagem horizontal desligada tem a largura mínima do conteúdo: um caption/Label sem
+  quebra ou um GridContainer de 4 colunas alarga a tela inteira. `--editor-sizes` lista os controles mais largos.

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_poubt"]
+
+[resource]
+script = ExtResource("1_poubt")
+level = 3
+body = "pinkbox"
+cab = "flat_wide"
+installed = {
+"andon": "deck_led_cyan",
+"box_light_l": "boxlight_dash_l",
+"box_light_r": "boxlight_dash_r",
+"box_light_top": "boxlight_dash_top",
+"front_bumper": "fb_fan_stripe",
+"mural": "mural_geisha_pinkbox",
+"rear_bumper": "rb_neon_rows",
+"rear_paint": "rearpaint_bijin",
+"rocket": "rocket_neon_dash",
+"roof_paint": "roofpaint_07",
+"side_skirts": "skirt_neon_twin",
+"underglow": "underglow_tube",
+"visor": "visor_v_chevron"
+}
+paint = "#ff6fb1"
+cab_paint = "#ff6fb1"
+light_pattern = "sequential"

@@ -2768,3 +2768,40 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - **Sons**: `combo_tick` (estalo de madeira, 0,12 s, 10 KB) e `combo_milestone` (sino + estalo, 1,0 s, 86 KB),
   sintetizados por `python -P tools/synth_t308_audio.py --only combo_tick,combo_milestone` (0 créditos ElevenLabs), em
   `game/assets/audio/sfx/ui/`. O tom do estalo sobe com a corrente.
+
+## 2026-11-06 · T-314 · Editor de rivais (Modo Criador)
+
+- **Feito**: editor de rivais só do dono do jogo (`docs/EDITOR_RIVAIS.md`): tela RIVAIS (lista de até 30, 20 no
+  começo, semáforo dos 3 níveis), ficha, os 3 níveis do caminhão de cada rival editados NA PRÓPRIA GARAGEM, teste rápido,
+  validador, JSON, desfazer/refazer, salvar automático, backup diário e "Congelar rivais" (`docs/REPORT_RIVAIS.md`).
+- **Acesso** (pedido do Marco): `-- --creator`, ou numa build de debug Opções > Avançado > Modo Criador com código. As
+  exportações Android/Windows/Server excluem `scenes/creator/*` e `scripts/creator/*` (dados de `data/rivals/` ficam).
+  **Escolha do Claude (confirmar)**: o código é definido pelo próprio Marco na 1ª vez (mínimo 4 caracteres; só o hash
+  SHA-256 vai para `settings.cfg`, nunca o código; vale até fechar o jogo). Nenhum código fixo no repositório.
+- **Dados**: cada rival em `game/data/rivals/<id>/` = `rival.tres` (ficha, `RivalDef` com campos novos opcionais) +
+  `nivel_1.tres`, `nivel_2.tres`, `nivel_3.tres` (`RivalLevelDef`, o MESMO formato do caminhão do jogador no perfil, sem
+  custos). Migração feita uma vez (`tools_dev/migrate_rivals_t314.gd`): os 4 rivais com os 3 níveis IGUAIS ao caminhão
+  da T-313 (o teste confere peça por peça); `part_ids`/`paint`/`part_style`/`body` do `RivalDef` ficam como caminhão de
+  reserva (rival sem nível pronto). Arquivo solto antigo `data/rivals/<id>.tres` ainda carrega (`RivalCatalog`).
+- **Regra de aparição** (pedido do Marco): contador por rival no save (`profile.rival_encounters`, campo novo; SAVE_VERSION
+  continua 1). 1º encontro = Nível 1, 2º = Nível 2, 3º em diante = Nível 3; a etapa pode forçar um nível
+  (`RivalDef.stage_levels`). **Escolhas do Claude (confirmar)**: (1) o encontro conta quando a corrida TERMINA (tela de
+  resultado), vencendo ou perdendo; sair no meio não conta; (2) nível vazio cai no de baixo (3 → 2 → 1); nenhum pronto =
+  caminhão de reserva do `RivalDef`; (3) o nível forçado fica na ficha do rival (não nos `.tres` da Campanha, que são
+  regerados por `tools/gen_t313_campaign.py`).
+- **Mecânica do nível**: nível que nunca trocou motor/turbo/escape usa a mecânica padrão dos rivais de antes (física
+  igual à T-313). Trocar na MECÂNICA da garagem passa a usar `TruckConfig.apply` (motor escolhido + massa do modelo).
+  As peças do rival na simulação agora vão na ordem "de fora para dentro" (`TruckConfig.OUTER_ORDER`), como o jogador.
+- **Garagem do editor**: a garagem de verdade (`garage_screen.gd` estendida) com um perfil-sandbox no `GameState`
+  (tudo liberado, sem custo, sem limite de dinheiro/Fama/peso; gravado em `user://creator/sandbox_profile.json`, nada
+  para a rede). Os preços continuam aparecendo nos cartões (o dinheiro é infinito, nada é cobrado do jogador).
+- **Validador** (`RivalValidator`): encaixes obrigatórios = para-choque da frente e de trás (**escolha do Claude**: os
+  2 que todo caminhão do jogador já tem). Achado ao congelar: a grade do Ryū (`grille_panel_neon`) é das cabines planas
+  HAYATE e o Ryū usa a cabine JAC, então ela nunca apareceu na corrida (a T-313 já pulava o que não cabia); os 3 níveis
+  dele ficam "incompletos" até o Marco trocar a grade ou a cabine no editor.
+- **Agressividade**: campo novo na ficha, gravado; a IA continua usando só a dificuldade (ligar a agressividade no
+  `BotDriver` muda o equilíbrio: precisa do Marco).
+- **Comparar com o meu caminhão**: tabela lado a lado de números (modelo, cabine, peças, massa, torque, 0–100, destaque);
+  os dois caminhões em 3D lado a lado não foram feitos (proposta para depois, se o Marco quiser).
+- **Rede/servidor**: o servidor online não tem rivais da Campanha (só bots sorteados); nada mudou na rede, **protocolo
+  continua 30**. A regra de aparição é pura e lê os mesmos arquivos se um dia o servidor tiver rivais.

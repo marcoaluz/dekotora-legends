@@ -34,6 +34,9 @@ var last_duel_key: String = ""
 ## (dialogo de depois e premio): {stage, won, reward}. So memoria.
 var pending_stage: CampaignStageDef = null
 var campaign_outro: Dictionary = {}
+## T-314: teste rapido do editor de rivais {rival, level, time, intro_only, back}: a corrida usa esse rival/nivel, nao
+## conta encontro e nao mexe no perfil (dinheiro, dano, recordes). So memoria; vazio = corrida normal.
+var rival_test: Dictionary = {}
 
 var _part_cache: Dictionary = {}
 
@@ -371,8 +374,7 @@ func can_buy(d: PartDef) -> String:
 	if owns(String(d.id)):
 		return Tr.t("reason.owned")
 	if d.reward_of != "":                            # T-313: premio exclusivo da Campanha (vencer o chefe)
-		var rv_path: String = "res://data/rivals/%s.tres" % d.reward_of
-		var rv: RivalDef = load(rv_path) as RivalDef if ResourceLoader.exists(rv_path) else null
+		var rv: RivalDef = RivalCatalog.find(d.reward_of)
 		return Tr.t("reason.campaign_reward", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
 	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
 		return Tr.t("reason.factory_part", [Tr.t("body." + d.factory_of)])
@@ -1549,7 +1551,7 @@ func rival_refusal(route_id: String) -> Dictionary:
 	var rd: RouteDef = load("res://data/routes/%s.tres" % route_id) as RouteDef if ResourceLoader.exists("res://data/routes/%s.tres" % route_id) else null
 	if rd == null or String(rd.rival_id) == "":
 		return {"ok": true}
-	var rv: RivalDef = load("res://data/rivals/%s.tres" % rd.rival_id) as RivalDef
+	var rv: RivalDef = RivalCatalog.find(String(rd.rival_id))
 	if rv == null:
 		return {"ok": true}
 	var ok: bool = Settings.dev_unlock or (fame() >= rv.min_fame and destaque() >= rv.min_destaque)

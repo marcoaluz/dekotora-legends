@@ -38,7 +38,7 @@ func _initialize() -> void:
 		if only != "" and r != only:
 			continue
 		var route: RouteDef = load("res://data/routes/%s.tres" % r) as RouteDef
-		var rv: RivalDef = load("res://data/rivals/%s.tres" % route.rival_id) as RivalDef
+		var rv: RivalDef = RivalCatalog.find(String(route.rival_id))
 		for mode in modes:
 			var acc: Dictionary = {"p": 0.0, "r": 0.0, "win": 0, "late": 0, "touch": 0}
 			for s in seeds:

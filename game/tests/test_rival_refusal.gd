@@ -8,11 +8,11 @@ func _gs() -> Node:
 
 func test_every_rival_has_requirements_and_a_line() -> void:
 	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto"]:
-		var rv: RivalDef = load("res://data/rivals/%s.tres" % id) as RivalDef
+		var rv: RivalDef = RivalCatalog.find(String(id))
 		check(rv.refuse_key != "", id + " tem fala de recusa")
 		check(Tr.t(rv.refuse_key) != rv.refuse_key, id + ": a fala esta traduzida")
-	var boss: RivalDef = load("res://data/rivals/boss_kanto.tres") as RivalDef
-	var coast: RivalDef = load("res://data/rivals/rival_coast.tres") as RivalDef
+	var boss: RivalDef = RivalCatalog.find("boss_kanto")
+	var coast: RivalDef = RivalCatalog.find("rival_coast")
 	check(boss.min_fame > coast.min_fame and boss.min_destaque > coast.min_destaque, "o chefe exige mais que o primeiro rival")
 
 

@@ -53,7 +53,7 @@ func test_retired_parts_leave_shop_garage_bots_and_rivals() -> void:
 		for id in TruckConfig.bot_part_ids(s):
 			check(not RetiredParts.has(id), "bot %d sem peca retirada (%s)" % [s, id])
 	for r in ["boss_kanto", "rival_coast", "rival_mountain", "rival_urban"]:
-		var rv: RivalDef = load("res://data/rivals/%s.tres" % r) as RivalDef
+		var rv: RivalDef = RivalCatalog.find(String(r))
 		for id in rv.part_ids:
 			check(not RetiredParts.has(String(id)), "rival %s sem peca retirada (%s)" % [r, id])
 	gs.new_profile()
@@ -266,7 +266,7 @@ func test_bots_get_more_lit_parts_that_fit() -> void:
 func test_rivals_wear_more_parts_that_fit() -> void:
 	var cabs: Dictionary = {"rival_coast": "flat_wide", "rival_mountain": "flat_wide", "rival_urban": "flat_quad"}
 	for r in ["rival_coast", "rival_mountain", "rival_urban", "boss_kanto"]:
-		var rv: RivalDef = load("res://data/rivals/%s.tres" % r) as RivalDef
+		var rv: RivalDef = RivalCatalog.find(String(r))
 		var visor: bool = false
 		for id in rv.part_ids:
 			check(TruckConfig.part_def(String(id)) != null, "%s: peca %s existe" % [r, id])

@@ -147,8 +147,8 @@ func test_retired_roof_parts_refund_once() -> void:
 		check(not (s in gs.slots()), "encaixe %s fora da garagem" % s)
 	check(gs.can_buy(gs.part("andon_kanji")) != "", "fora de linha nao se compra")
 	for r in ["boss_kanto", "rival_urban"]:
-		var rd: Resource = load("res://data/rivals/%s.tres" % r)
-		for id in rd.get("part_ids"):
+		var rd: RivalDef = RivalCatalog.find(r)
+		for id in RivalCatalog.all_part_ids(rd):
 			check(not RetiredParts.has(String(id)), "rival %s sem peca antiga (%s)" % [r, id])
 	gs.new_profile()
 

@@ -77,7 +77,7 @@ func setup(gs: Node, ch: CampaignChapterDef, moved_from: String = "") -> void:
 			last_end = String(s["to"])
 		if bool(s["boss"]):
 			boss_at = _city(String(s["to"]))
-			var rv: RivalDef = load("res://data/rivals/%s.tres" % s["rival"]) as RivalDef if String(s["rival"]) != "" else null
+			var rv: RivalDef = RivalCatalog.find(String(s["rival"])) if String(s["rival"]) != "" else null
 			var p: String = RivalFigure.portrait_path(rv.figure) if rv != null else ""
 			if p != "":
 				boss_face = load(p) as Texture2D

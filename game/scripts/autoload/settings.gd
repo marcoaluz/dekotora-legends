@@ -33,6 +33,7 @@ var mirror_mode: int = 0                # T-198: retrovisor 0 automatico (RaceCa
 var cam_letterbox: bool = true          # T-198: faixas pretas da camera cinema
 var perf_probe: bool = false            # T-289: medidor de desempenho (so na build de debug; PerfProbe)
 var dev_unlock: bool = false            # modo de teste: dinheiro/Fama infinitos e tudo liberado (GameState.set_dev_unlock)
+var creator_code_hash: String = ""      # T-314: hash do codigo do Modo Criador (CreatorGate; o codigo nunca e gravado)
 var voice_volume: float = 0.9           # T-276: volume das falas (barramento Voice)
 var voice_strong: bool = true           # T-276: "Falas fortes" (desligado = so as educadas, de respeito e confiantes)
 var boss_difficulty: int = 1           # T-313: Campanha, chefes 0 facil, 1 normal, 2 dificil (BossTuning)
@@ -127,6 +128,7 @@ func load_settings(path: String = PATH) -> void:
 	explorer_mode = bool(cfg.get_value("advanced", "explorer_mode", explorer_mode))
 	dev_unlock = bool(cfg.get_value("advanced", "dev_unlock", dev_unlock))
 	perf_probe = bool(cfg.get_value("advanced", "perf_probe", perf_probe))
+	creator_code_hash = String(cfg.get_value("advanced", "creator_code_hash", creator_code_hash))
 	fx_life = bool(cfg.get_value("graphics", "fx_life", fx_life))
 	fx_motion_blur = bool(cfg.get_value("graphics", "fx_motion_blur", fx_motion_blur))
 	fx_reduce_flash = bool(cfg.get_value("graphics", "fx_reduce_flash", fx_reduce_flash))
@@ -167,6 +169,8 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("advanced", "explorer_mode", explorer_mode)
 	cfg.set_value("advanced", "perf_probe", perf_probe)
 	cfg.set_value("advanced", "dev_unlock", dev_unlock)
+	if creator_code_hash != "":
+		cfg.set_value("advanced", "creator_code_hash", creator_code_hash)
 	cfg.set_value("graphics", "fx_life", fx_life)
 	cfg.set_value("graphics", "fx_motion_blur", fx_motion_blur)
 	cfg.set_value("graphics", "fx_reduce_flash", fx_reduce_flash)

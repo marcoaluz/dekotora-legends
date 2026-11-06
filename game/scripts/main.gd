@@ -24,6 +24,10 @@ func _ready() -> void:
 		add_child(bot)
 		return
 	var target: String = "res://scenes/menu/main_menu.tscn"
+	if CreatorGate.allowed(args):             # T-314: -- --creator abre o editor de rivais (so com o editor nesta build)
+		target = CreatorGate.EDITOR_SCENE
+	elif CreatorGate.flag_on(args):
+		print("CREATOR_T314 editor de rivais fora desta build (feature tag 'creator' ou rodar pelo projeto)")
 	for a in args:
 		if a.begins_with("--goto="):          # depuracao de builds exportadas: --goto=res://scenes/race/race3d.tscn
 			target = a.substr(7)

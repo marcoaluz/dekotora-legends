@@ -120,10 +120,8 @@ func test_ui_scripts_have_no_japanese_literals() -> void:
 				if has_japanese(m.get_string()):
 					found.append("%s:%d" % [f.get_file(), n])
 	check(found.is_empty(), "texto japones em script de interface: %s" % ", ".join(found))
-	for f in DirAccess.get_files_at("res://data/rivals/"):
-		if f.ends_with(".tres"):
-			var rv: RivalDef = load("res://data/rivals/" + f) as RivalDef
-			check(rv.crest != "" and not has_japanese(rv.crest), "brasao do rival %s em letra" % rv.id)
+	for rv in RivalCatalog.all():                       # T-314: one folder per rival
+		check(rv.crest != "" and not has_japanese(rv.crest), "brasao do rival %s em letra" % rv.id)
 	for c in DuelCards.HUMAN_CRESTS + [DuelCards.PLAYER_CREST]:
 		check(not has_japanese(String(c)), "brasao %s sem kanji" % c)
 

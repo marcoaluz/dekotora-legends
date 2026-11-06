@@ -65,10 +65,8 @@ func test_data_families_have_text() -> void:
 			var r: RouteDef = load("res://data/routes/" + f) as RouteDef
 			check(_has(d, "route." + String(r.id)), "rota: route.%s" % r.id)
 			check(_has(d, "scenery." + String(r.scenery)), "cenario: scenery.%s" % r.scenery)
-	for f in DirAccess.get_files_at("res://data/rivals/"):
-		if f.ends_with(".tres"):
-			var rv: RivalDef = load("res://data/rivals/" + f) as RivalDef
-			check(rv.display_name.strip_edges() != "", "rival %s tem nome" % rv.id)
+	for rv in RivalCatalog.all():                       # T-314: one folder per rival
+		check(rv.display_name.strip_edges() != "", "rival %s tem nome" % rv.id)
 	for b in ["canter", "leve", "base", "longo", "graneleira"]:
 		check(_has(d, "body." + b), "modelo: body.%s" % b)
 		check(_has(d, "body.desc." + b), "modelo: body.desc.%s" % b)

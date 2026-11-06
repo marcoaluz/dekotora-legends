@@ -150,12 +150,9 @@ func test_box_only_parts_hidden_on_open_bodies() -> void:
 
 func test_bots_and_rivals_use_new_parts() -> void:
 	var ids: Array[String] = []
-	for f in DirAccess.get_files_at("res://data/rivals/"):
-		if not f.trim_suffix(".remap").ends_with(".tres"):
-			continue
-		var r: RivalDef = load("res://data/rivals/" + f.trim_suffix(".remap")) as RivalDef
+	for r in RivalCatalog.all():                        # T-314: the parts of the 3 levels
 		if r != null:
-			for p in r.part_ids:
+			for p in RivalCatalog.all_part_ids(r):
 				ids.append(String(p))
 	check(ids.any(func(i: String) -> bool: return i.begins_with("rb_") and i not in ["rb_basic", "rb_chrome"]), "algum rival usa para-choque traseiro novo")
 	check(ids.any(func(i: String) -> bool: return i.begins_with("rocket_")), "algum rival usa foguete")

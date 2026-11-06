@@ -159,6 +159,6 @@ func test_bots_and_rivals_paint() -> void:
 		check(TruckConfig.bot_part_ids(s) == TruckConfig.bot_part_ids(s), "sorteio do bot repete pela semente")
 	for slot in ["mural", "rear_paint", "roof_paint"]:
 		check(paint_ids(slot).any(func(i: String) -> bool: return seen.has(i)), "bots sorteiam %s" % slot)
-	var boss: RivalDef = load("res://data/rivals/boss_kanto.tres") as RivalDef
+	var boss: RivalDef = RivalCatalog.find("boss_kanto")
 	check("mural_ryu_kumo" in boss.part_ids or "mural_ryu_naniwa" in boss.part_ids, "chefe com mural de dragao (T-313: o Dragao de Naniwa)")
 	check(Protocol.VERSION >= 17, "protocolo 17 (T-232: pinturas no descritor)")
