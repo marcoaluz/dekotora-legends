@@ -1120,6 +1120,9 @@ func _setup_cockpit(q: int, env: Environment) -> void:
 	_camv.cockpit = _cockpit
 	_cockpit.changed.connect(func(inside: bool) -> void:
 		_camv.in_cab = inside
+		# Marco (2026-11-06): on the phone the big HUD speedometer covered the wheel/dash; the dash already shows speed
+		if _hud != null and _hud.touch_layout and _hud.gauge != null:
+			_hud.gauge.visible = not inside
 		if _audio != null and _audio.player_engine != null:
 			_audio.player_engine.set_interior(inside))
 
