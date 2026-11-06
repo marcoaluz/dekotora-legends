@@ -229,7 +229,20 @@ func _process(delta: float) -> void:
 	_portrait.rotation = mood.z * (-1.0 if right else 1.0)
 	var angry: bool = current_expression() == "angry" and not right
 	_flash.color.a = clampf(0.28 - _t_line * 0.6, 0.0, 0.28) if angry else 0.0
-	_pic.modulate = Color(1.0, 0.82, 0.8) if angry else (Color(1.08, 1.0, 0.86) if current_expression() == "confident" else Color.WHITE)
+	_pic.modulate = mood_tint(current_expression(), right)
+
+
+## Tint of the portrait for a mood. T-324: never above 1 (the confident one was 1.08 in red and pushed the already
+## bright face of the portrait over white); the light of each mood is in the portrait itself, this only warms it.
+static func mood_tint(expr: String, player: bool = false) -> Color:
+	if player:
+		return Color.WHITE
+	match expr:
+		"angry":
+			return Color(1.0, 0.82, 0.8)
+		"confident":
+			return Color(1.0, 0.95, 0.84)
+	return Color.WHITE
 
 
 ## Portrait motion of each mood at `t` s into the line: Vector3(dx, dy, rotation rad). Pure (tests).

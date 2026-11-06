@@ -2739,6 +2739,26 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   precisaria de um plano novo de câmera no rosto dele na abertura (mudança de roteiro da abertura: perguntar).
 - Rede/protocolo: não mudam (só visual).
 
+## 2026-11-06 · T-324 · Luz dos retratos do chefe Ryū ("estourado, luz na cara, não dá para ver o cigarro")
+
+- **Causa**: a luz principal dos retratos (T-301/T-313) vinha quase do lado da câmera, grande e forte (240–420 W a
+  ~2,7 m) + preenchimento de 50–70 W, sobre a pele clara da textura do Meshy em "Standard": medido na caixa do rosto,
+  75–82% dos pixels com o vermelho no teto e 3–5% branco puro; o cigarro branco e a brasa (que saía amarelo-branca, a luz
+  principal clareava a cor-base dela) sumiam no queixo claro. O tom "confiante" do diálogo (`Color(1.08, 1.0, 0.86)`)
+  clareava mais ainda.
+- **Feito (Escolha do Claude, mesma pose/expressões/cores)**: retrato "low key" como em fotografia de retrato dramático
+  (principal/preenchimento ~4:1, luz curta): principal pequena (0,6 m), alta e do lado de lá do rosto (direita dele),
+  70–112 W; preenchimento frio grande e fraco (10–18 W) perto da câmera; contraluz ciano atrás dos dois lados (a do lado
+  da câmera fraca, 60 W); luz pontual laranja minúscula (0,06 W) na brasa. Brasa só emissiva (laranja ~255/125/25),
+  halo menor, fumaça menos auto-iluminada e indo para o lado. Resultado no rosto: brilho médio 201–215 → 129–141,
+  vermelho no teto ~78% → 12–28%, branco < 1%. Tabela em `blender/scripts/lib/t324_portrait_light.py` (`LIGHTS`, por
+  expressão); os dois scripts (`build_t313_boss_portraits.py`, agora também com o `rival1.png` normal, e
+  `build_t301_rival1.py --only portrait`) usam a mesma.
+- **Diálogo**: `DialogueBox.mood_tint` nunca passa de 1 (confiante `Color(1.0, 0.95, 0.84)`, furioso igual ao de antes,
+  jogador sem tom).
+- **Variações guardadas** (`--variant ampla|forte|clara`) e mostradas em `docs/capturas_t324/variacoes_luz.png`, se o
+  Marco preferir outra. 3D do duelo sem mudança (o rosto não estourava). Rede/protocolo: não mudam.
+
 ## 2026-11-06 · T-321 · T-308 etapa 2 ligada na corrida (combo, rival reage, pausa dramática, vibração)
 
 - **Feito**: o combo de estilo, a pausa dramática e a vibração (peças da T-308 etapa 2/T-312) agora rodam na corrida

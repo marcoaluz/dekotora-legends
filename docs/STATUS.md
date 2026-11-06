@@ -304,6 +304,12 @@ snapshot e a interpolação do cliente estão cobertos pelo teste `test_wreck.gd
   `duelo_*_figura_3x.png`, Campanha `campanha_*`, `retratos_fundo_escuro.png`). Close-up avulso:
   `godot --path game --resolution 1920x1080 -s res://tools_dev/rival_closeup_t316.gd -- --out=PASTA_ABS`.
 - Teste: `-- --only=cigarette_t316` (osso da cabeça, posição entre os lábios, brasa HDR que pulsa, fumaça leve, nada na Baixa).
+- **T-324 (2026-11-06)**: luz nova dos 4 retratos (o rosto estourava e o cigarro sumia): "low key", principal do alto e do
+  lado de lá do rosto, contraluz ciano, luz da brasa; tabela `blender/scripts/lib/t324_portrait_light.py`. Gerar os 4:
+  `blender -b --factory-startup -P blender/scripts/build_t313_boss_portraits.py [-- --only normal,taunt,angry,confident]`
+  (`--out PASTA_ABS --variant ampla|forte|clara` para testar fora do jogo; `--compare PASTA` imprime a medida
+  `T324_FACE` dos antigos). Tom do diálogo: `DialogueBox.mood_tint` (nunca > 1). Prints `bash tools/capture_t324.sh PASTA
+  [menu] [retratos] [perto]` → `docs/capturas_t324/{antes,depois}`; teste `-- --only=portrait_light_t324`.
 
 ## O que existe (resumo por fase)
 

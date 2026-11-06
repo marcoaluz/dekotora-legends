@@ -487,3 +487,18 @@ um problema visual não puder ser entendido pelos renders.
 - T-303: opcionais por imagem `box` (só esse pedaço vai para a textura), `regions` (faixas com o seu rosto e
   `mural_aspect`), `out`/`group`/`task`/`origin`; coordenadas sempre em frações da imagem ORIGINAL inteira.
 - Cor em JPG q92 (Git 5x menor que PNG; o APK leva o ETC2 de qualquer jeito); emissão PNG em 1/4.
+
+## Retratos renderizados do chefe (T-324)
+
+- Luz dos retratos do Rival1 = tabela `blender/scripts/lib/t324_portrait_light.py` (`LIGHTS` por expressão, `VARIANTS`,
+  `ember_light`); gerar os 4: `blender -b --factory-startup -P blender/scripts/build_t313_boss_portraits.py -- [--only
+  normal,taunt,angry,confident] [--out PASTA_ABS --variant ampla|forte|clara] [--compare PASTA_ANTIGOS]` (linhas
+  `T324_FACE`: % branco, % vermelho no teto e brilho médio na caixa do rosto, projetada pela câmera do retrato).
+- **Armadilha (pele estourada)**: em "Standard" a pele clara da textura do Meshy estoura o VERMELHO bem antes do branco;
+  medir só "branco" engana (o rosto antigo tinha 3–5% branco mas ~78% com R = 255). Luz principal pequena e do lado de lá
+  do rosto, ~70 W a ~2 m, e preenchimento ~1/4 dela.
+- **Armadilha (brasa amarela)**: brasa com cor-base clara + emissão fica amarelo-branca sob a luz principal. Cor-base preta
+  e emissão (1, 0,08, 0,005) × 2,6 = laranja (~255/125/25). Objetos da brasa/fumaça com `visible_shadow = False` (senão a
+  luz pontual da brasa fica presa dentro da malha).
+- `build_t301_rival1.py --only portrait` usa a mesma luz, mas reduz a textura para 1024 (o `build_t313` usa 2048, mais
+  nítida): o `rival1.png` oficial sai do `build_t313 -- --only normal`.

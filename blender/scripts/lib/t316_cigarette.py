@@ -87,10 +87,15 @@ def add(arm, head_name, direction=DIR):
     y0 += PAPER_LEN
     _cyl("CigAsh", ASH_LEN, RADIUS * 0.97, y0, _mat("cig_ash", (0.42, 0.4, 0.38), 0.95), root)
     y0 += ASH_LEN
+    # T-324: brasa só emissiva (cor-base preta: a luz principal não a clareia para amarelo); vermelho estoura em 1 e o
+    # verde fica ~0,2 -> laranja vivo (255, ~125, ~25) no PNG "Standard"
     _cyl("CigEmber", EMBER_LEN, RADIUS * 0.92, y0,
-         _mat("cig_ember", (0.6, 0.08, 0.01), 0.5, (1.0, 0.14, 0.01), 2.5), root)   # orange (strong = clips to yellow)
-    _sphere("CigHalo", 0.0105, (0.0, TOTAL - EMBER_LEN * 0.3, 0.0),
-            _mat("cig_halo", (0.5, 0.1, 0.02), 1.0, (1.0, 0.16, 0.02), 1.5, alpha=0.3), root)
+         _mat("cig_ember", (0.0, 0.0, 0.0), 0.9, (1.0, 0.08, 0.005), 2.6), root)
+    _sphere("CigHalo", 0.0088, (0.0, TOTAL - EMBER_LEN * 0.3, 0.0),
+            _mat("cig_halo", (0.0, 0.0, 0.0), 1.0, (1.0, 0.1, 0.01), 1.3, alpha=0.32), root)
+    for o in root.children:                   # the cigarette does not shade the face (nor its own ember light)
+        if o.name.startswith(("CigEmber", "CigHalo", "CigAsh")) and hasattr(o, "visible_shadow"):
+            o.visible_shadow = False
     bpy.context.view_layer.update()
     root.parent = arm
     root.parent_type = "BONE"
@@ -99,12 +104,13 @@ def add(arm, head_name, direction=DIR):
     return root
 
 
-def tip_world(root):
+def tip_world(root, ahead=0.0):
+    """Ponta acesa no mundo; `ahead` m além dela, ao longo do cigarro (lugar da luz da brasa, fora da malha)."""
     bpy.context.view_layer.update()
-    return root.matrix_world @ Vector((0.0, TOTAL, 0.0))
+    return root.matrix_world @ Vector((0.0, TOTAL + ahead, 0.0))
 
 
-def _puff_mat(name, alpha):
+def _puff_mat(name, alpha, glow=1.1):
     """Disco macio (gradiente esférico -> transparente), auto-iluminado cinza-azulado: fumaça sem textura."""
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
@@ -122,7 +128,7 @@ def _puff_mat(name, alpha):
     amt.inputs[1].default_value = alpha
     emit = nt.nodes.new("ShaderNodeEmission")
     emit.inputs["Color"].default_value = (0.8, 0.82, 0.88, 1.0)
-    emit.inputs["Strength"].default_value = 1.1
+    emit.inputs["Strength"].default_value = glow
     clear = nt.nodes.new("ShaderNodeBsdfTransparent")
     mix = nt.nodes.new("ShaderNodeMixShader")
     nt.links.new(coord.outputs["Object"], grad.inputs["Vector"])
@@ -139,10 +145,11 @@ def _puff_mat(name, alpha):
     return m
 
 
-def smoke(root, drift=(1.0, 0.0)):
+def smoke(root, drift=(1.0, 0.0), alpha=0.5, glow=1.1, curl=0.06):
     """Fiapo de fumaça subindo da brasa (mundo, +Z para cima), discos macios virados para a frente (-Y, a câmera dos
     retratos) que crescem e somem; `drift` = para onde a fumaça é levada (x, y do mundo; padrão: para a esquerda dele,
-    longe do rosto). Apaga o anterior. Determinístico."""
+    longe do rosto); `alpha` = densidade no começo do fiapo, `glow` = auto-iluminação, `curl` = quanto o fiapo se
+    afasta (m, no alto). Apaga o anterior. Determinístico."""
     for o in [o for o in bpy.data.objects if o.name.startswith("CigSmoke")]:
         bpy.data.objects.remove(o)
     tip = tip_world(root)
@@ -150,10 +157,12 @@ def smoke(root, drift=(1.0, 0.0)):
     for i in range(n):
         u = i / (n - 1)
         r = 0.007 + 0.03 * u
-        side = 0.06 * u * u + 0.008 * math.sin(u * 7.0)
+        side = curl * u ** 1.4 + 0.008 * math.sin(u * 7.0)
         p = tip + Vector((drift[0] * side, drift[1] * side - 0.01, 0.006 + 0.2 * u))
         bpy.ops.mesh.primitive_plane_add(size=2.0, location=p, rotation=(math.pi * 0.5, 0.0, u * 2.3))
         o = bpy.context.active_object
         o.name = "CigSmoke%02d" % i
         o.scale = (r, r, r)
-        o.data.materials.append(_puff_mat("cig_smoke_%02d" % i, 0.5 * (1.0 - u) ** 1.2 + 0.05))
+        if hasattr(o, "visible_shadow"):
+            o.visible_shadow = False
+        o.data.materials.append(_puff_mat("cig_smoke_%02d" % i, alpha * (1.0 - u) ** 1.2 + 0.05, glow))

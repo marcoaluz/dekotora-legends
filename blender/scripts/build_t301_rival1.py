@@ -5,7 +5,9 @@ Uso (na raiz do projeto):
     blender -b --factory-startup -P blender/scripts/build_t301_rival1.py -- [--src PASTA] [--only glb,portrait,preview]
       --src      pasta com o .fbx (padrão docs/Referencias/chefe_01/Rival1; fora do Git)
       saídas:    game/assets/people/rival1/rival1.glb  (malha ~10 mil triângulos, 66 ossos, textura 1024, animação "idle")
-                 game/assets/ui/portraits/rival1.png   (retrato 512x640, fundo transparente; T-316: com o cigarro aceso)
+                 game/assets/ui/portraits/rival1.png   (retrato 512x640, fundo transparente; T-316: com o cigarro aceso;
+                                                        T-324: luz de lib/t324_portrait_light.py, igual ao
+                                                        build_t313_boss_portraits.py --only normal)
                  blender/renders/t301/preview.png      (4 quadros da animação, de frente)
 Determinístico: mesma entrada, mesma saída. Sem Pillow (redução de imagem pelo próprio Blender).
 """
@@ -18,6 +20,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import t316_cigarette as CIG  # noqa: E402
+from lib import t324_portrait_light as PL  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TEX_BASE = 1024          # cor (era 4096)
@@ -134,13 +137,15 @@ def render_portrait(mesh, act, arm=None):
     scene = bpy.context.scene
     scene.frame_set(int(act.frame_range[0]))
     head_pb = next((pb for pb in arm.pose.bones if pb.name.lower().endswith("head")), None) if arm is not None else None
-    if head_pb is not None:                   # T-316: the lit cigarette of the game, between the lips, with its smoke
-        CIG.smoke(CIG.add(arm, head_pb.name, CIG.DIR_PORTRAIT))
+    cig = CIG.add(arm, head_pb.name, CIG.DIR_PORTRAIT) if head_pb is not None else None   # T-316: lit cigarette
     lo, hi = bounds(mesh)
     h = hi.z - lo.z
     head = Vector(((lo.x + hi.x) * 0.5, (lo.y + hi.y) * 0.5, lo.z + h * 0.86))
     set_engine(scene)
-    studio(scene, head, head.z)
+    PL.studio(scene, head, "normal")          # T-324: low-key light (the old studio() blew the face out)
+    if cig is not None:
+        CIG.smoke(cig, PL.SMOKE_DRIFT, PL.SMOKE_ALPHA, PL.SMOKE_GLOW, PL.SMOKE_CURL)
+        PL.ember_light(scene, CIG.tip_world(cig, ahead=0.004))
     # front is -Y in Blender after the FBX import (Mixamo characters face the viewer); slight 3/4 from the right
     camera(scene, (head.x + 0.55, head.y - 1.55, head.z + 0.02), head + Vector((0, 0, -0.08)), 70.0)
     scene.render.resolution_x = 512

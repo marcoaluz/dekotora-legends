@@ -409,6 +409,31 @@ O que preciso que você decida ou confirme:
 ## T-316 — cigarro aceso do chefe Ryū (2026-11-05) — A CONFERIR
 
 Conferir o cigarro aceso do Ryū: prints em `docs/capturas_t316/` (`perto_pc_front.png`, `campanha_pc_chefe_furioso.png`, `duelo_pc_figura_3x.png`). Dizer se quer um plano de câmera mais perto do rosto dele na abertura do duelo (hoje o cigarro é um pontinho laranja ali).
+**Atualizado pela T-324** (retrato estourado): os prints da Campanha da T-316 mostram a luz ANTIGA; confira os novos na T-324 abaixo.
+
+## T-324 — retrato do Ryū sem "luz na cara", cigarro aparecendo (2026-11-06) — A CONFERIR
+
+Pedido: "a imagem do personagem está muito estourada, parece que está com luz na cara dele, nem dá para ver o cigarro".
+O que mudou: só a LUZ dos 4 retratos (mesma pose, mesmas 3 expressões, mesmo cigarro, mesmas cores: quente /
+vermelha por baixo / dourada + a contraluz ciano). A luz principal agora vem do alto e do outro lado do rosto (luz de
+retrato de cinema), mais fraca; o lado do rosto perto da câmera fica na meia-sombra, então o cigarro branco e a brasa
+laranja aparecem. A brasa ficou laranja de verdade (antes saía amarelo-branca), ilumina de leve os lábios, e a fumaça
+sobe para o lado, longe do rosto. O tom "confiante" do quadro de diálogo não clareia mais o retrato.
+
+1. **PC**: menu → **CAMPANHA**: a foto "CHEFE DA REGIÃO" à esquerda e a carinha dele no mapa já usam a luz nova. O
+   diálogo do Ryū só aparece na etapa do chefe (depois das 3 etapas). Para ver direto, sem jogar as 3, rode no Git Bash,
+   na pasta do projeto:
+   `/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/menu/main_menu.tscn -- --screen=campaign --campaign-demo=chefe --campaign-dialog=intro`
+   (abre a Campanha já no chefe com o diálogo; clique para passar as falas: provocando → furioso → confiante; não mexe
+   no seu perfil). Tem que dar para ver o cigarro na boca, a brasa laranja e a fumaça subindo.
+2. **Celular** (APK novo): menu → CAMPANHA, a foto e a carinha do chefe; o diálogo dele quando chegar na etapa do chefe.
+3. **Antes × depois**: `docs/capturas_t324/rosto_pc_provocando_antes_depois.png`, `rosto_pc_furioso_antes_depois.png`,
+   `rosto_pc_confiante_antes_depois.png` e os mesmos `rosto_cel_*` do celular (esquerda = antes, direita = agora); telas inteiras em `docs/capturas_t324/antes/`
+   e `docs/capturas_t324/depois/` (`campanha_pc_*`, `campanha_cel_*`), folha dos 4 retratos `depois/retratos_fundo_escuro.png`.
+4. **Variações** (se quiser outra luz): `docs/capturas_t324/variacoes_luz.png`: 4 quadros do "confiante" e depois 4 do
+   "provocando", sempre na ordem antes | **escolhida (no jogo)** | "ampla" = luz do lado da câmera (mais clara, parecida
+   com a antiga sem estourar) | "forte" = mais contraste. Se preferir outra, é só dizer o nome.
+5. O 3D da abertura do duelo não mudou: lá o rosto não estourava (`docs/capturas_t324/depois/perto_pc_q34.png`).
 
 ## T-315 — objetos do menu (2026-11-05) — A CONFERIR
 
