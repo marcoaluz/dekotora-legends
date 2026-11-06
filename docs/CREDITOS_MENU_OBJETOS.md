@@ -1,8 +1,22 @@
-# Créditos e licença dos objetos do menu (T-315) — PENDENTE
+# Créditos e licença dos objetos do menu (T-315 / T-323) — APROVADO
 
-**Estado: PENDENTE. Nenhum destes arquivos está no jogo.** Eles ficam só em `docs/Referencias/Menu - Objetos/`, que é
-local e não vai para o Git. Um modelo só entra no jogo quando o Marco confirmar a origem e a licença (regra de
-2026-10-17 em `docs/DECISOES.md`: link, tipo de licença e marcas apagadas).
+**Estado: APROVADO pelo Marco em 2026-11-06** (T-323: "os 4 pacotes de Menu - Objetos são livres"). Os arquivos
+originais ficam só em `docs/Referencias/Menu - Objetos/`, que está no `.gitignore` (linha própria desde a T-323) e não
+vai para o Git nem para o APK. O jogo recebe só versões reduzidas geradas por `blender/scripts/build_t323_menu.py`.
+
+## O que entrou no jogo (T-323)
+
+| Pacote | Objetos usados | Onde estão no jogo | Como foram reduzidos |
+| --- | --- | --- | --- |
+| `Industrial+Map/` | ar-condicionado, caixa elétrica, caçamba de lixo, paletes (pilha e solto), sacos no palete, tambores (azul e vermelho), caixotes de madeira (comprido e quadrado) | `game/assets/scenery/menu_t323/freight_booth.glb` (em volta da casinha de Fretes) | LOD mais leve do próprio pacote (`_LD2`/`_LD3`), malhas juntadas, só a cor das texturas `.tga` num atlas de 1024 px (`game/assets/textures/menu_t323/props.png`); sem normal/rugosidade |
+| `Storage_Solutions_FBX/` | estantes de metal e madeira (3 modelos), caixas de papelão, caixas plásticas | `game/assets/scenery/menu_t323/store_front.glb` (estantes da loja atrás da mesa do mapa) | malhas juntadas, cor no mesmo atlas `props.png` |
+| `Warehouse/` | nada (não coube na proposta B desta etapa) | — | — |
+| `IBuilding49.fbx` + `Textures/` | nada (texturas 8K pesadas demais para o celular) | — | — |
+
+Sem marcas nem textos de empresa: os rótulos das caixas e cartazes são nossos (`t323_tex.py`, numpy). O personagem da
+casinha é o "Homem" de `docs/Modelos/Homem` (licença em `game/assets/LICENCAS.md`).
+
+## Análise original (T-315, antes da liberação)
 
 Nenhum dos pacotes tem arquivo de licença, LEIA-ME ou link. A origem abaixo foi deduzida dos metadados dos próprios
 arquivos (cabeçalho do FBX, `.meta` do Unity, datas). Isto **não é** prova de licença.

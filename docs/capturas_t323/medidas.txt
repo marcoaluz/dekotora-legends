@@ -1,0 +1,21 @@
+T-323 - casinha de Fretes com o atendente e loja com estantes atras da mesa do mapa (menu principal)
+Medido no PC do Marco em 2026-11-06 com o medidor T-289 (-- --perf), sem vsync, percorrendo as 8 faixas do menu
+(MenuTour sem gravar quadros, ~26 s cada execucao). "antes" = a mesma cena com -- --no-t323 (caixas antigas).
+PC: Intel i3-8100, Radeon RX 580. O "1% pior" inclui o carregamento das cenas de cada lugar, nao e engasgo continuo.
+
+PC Ultra (Forward+, qualidade 3), 1920x1080:
+  depois  FPS medio 70,3 | pior segundo 56,3
+  antes   FPS medio 73,5 | pior segundo 59,2            (-4%)
+Simulacao do celular NO PC (Compatibility, qualidade Media, 2400x1080):
+  depois  FPS medio 306,6 | pior segundo 240,9 | 303 chamadas por quadro (pico 492) | 86 mil triangulos | video 133 MB
+  antes   FPS medio 323,0 | pior segundo 262,9 | 321 chamadas por quadro (pico 516) | 67 mil triangulos | video 108 MB
+  -> menos chamadas de desenho (as pecas novas sao poucas malhas juntadas), +19 mil triangulos, +25 MB de video.
+Simulacao da Baixa NO PC (Compatibility, qualidade 0, 2400x1080):
+  depois  FPS medio 347,9 | pior segundo 269,7 | 224 chamadas por quadro (pico 306) | 56 mil triangulos | video 103 MB
+
+Isto e a GPU do PC, NAO e numero de celular. Nenhum aparelho conectado: no celular, medir com o APK de teste
+(Opcoes > Avancado > Medidor de desempenho) abrindo o menu; o relatorio sai em files/perf/.
+
+Peso no APK (ETC2 + cenas importadas, teste test_menu_t323::test_apk_weight_budget, limite 4 MB): 3,21 MB
+  atendente 0,28 MB + textura 0,70 MB | casinha 0,13 MB | loja 0,35 MB | atlas dos objetos 0,70 MB |
+  decalques 0,70 MB | chapa 0,17 MB | madeira 0,17 MB

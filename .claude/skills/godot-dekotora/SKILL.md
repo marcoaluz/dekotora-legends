@@ -1207,6 +1207,12 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   containers e converta a posição com `root.get_final_transform() * pos` antes de `push_input` (base 960x540 -> janela).
 - **Armadilha (índice do git compartilhado)**: outro agente commitando ao mesmo tempo usa o MESMO índice; prepare os seus
   blobs só imediatamente antes do seu commit.
+- **T-323 (casinha de Fretes e loja da Campanha)**: `MenuStopT323` (glb de `build_t323_menu.py`, sem imagem dentro:
+  materiais trocados pelo NOME da superfície em `materials(q)`), `MenuStopTerrace` (mapa de papel, piso, luminária,
+  fumaça), `FreightClerk` (idle/greet/bow; `greet()` espera 0,9 s a câmera chegar; `bow()` pelo `stage.on_screen("market")`)
+  + `ClerkLook` (SkeletonModifier3D: pescoço 40% / cabeça 60%, máx. 50°). `-- --no-t323` volta às caixas. Num teste sem
+  quadros: `clerk._process(dt)` e `clerk.anim.advance(s)`; câmera assentada = `focus_spot(id)` + `_place_camera(1.0)` 3×.
+  Prints `bash tools/capture_t323.sh` (o aceno aparece com `--shot-delay` ~2,3 s). Testes `-- --only=menu_t323`.
 
 ## Personagem 3D do rival (T-301)
 

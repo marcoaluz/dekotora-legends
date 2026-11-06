@@ -469,14 +469,25 @@ sobe para o lado, longe do rosto. O tom "confiante" do quadro de diálogo não c
    com a antiga sem estourar) | "forte" = mais contraste. Se preferir outra, é só dizer o nome.
 5. O 3D da abertura do duelo não mudou: lá o rosto não estourava (`docs/capturas_t324/depois/perto_pc_q34.png`).
 
-## T-315 — objetos do menu (2026-11-05) — A CONFERIR
+## T-323 — casinha de Fretes e mesa do mapa (2026-11-06) — A CONFERIR
 
-Conferir os objetos do menu (4 pacotes de terceiros, com licença a confirmar). Link: `docs/capturas_t315/folha_antes_depois_pc.png`.
+(Resolve a T-315: licença dos 4 pacotes e a linha do `.gitignore` liberadas pelo Marco.)
 
-1. **Licença:** comprovante ou link da licença de cada um dos 4 pacotes (`docs/CREDITOS_MENU_OBJETOS.md`). No pacote Unity, print de "My Assets".
-2. **Tamanho:** opção A (leve, ~1 MB), B (média, ~3–4 MB, **recomendada**) ou C (ousada, ~7–9 MB).
-3. **.gitignore:** autoriza a linha nova `docs/Referencias/Menu - Objetos/`?
-4. **Aspecto:** manter sujo/enferrujado ou repintar nas cores da paleta?
+**Como ver**: abra o jogo. No menu, passe o foco (setas, mouse ou toque) para **FRETES**: a câmera vai até a casinha
+de chapa com o letreiro 運送受付 aceso; o atendente vira a cabeça para você e acena. Entre em FRETES: ele faz uma
+reverência atrás do mercado. Passe o foco para **CAMPANHA**: a câmera vai para a mesa do terraço com o mapa de papel de
+Kantō (estradas da Campanha a caneta vermelha, a do chefe em azul), cinzeiro com fumaça e, atrás do vidro, as estantes
+da loja cheias de caixas. Prints: `docs/capturas_t323/antes/` × `docs/capturas_t323/depois/` (`pc_*`, `cel_*`, `baixa_*`).
+
+Passos de teste:
+1. PC: FRETES, esperar 2 s (aceno); CAMPANHA (mesa e estantes); voltar para o caminhão.
+2. Celular (qualidade Média): o mesmo; conferir se o atendente aparece bem na janela e se nada pesa.
+3. Opções > Gráficos > Baixa: sem fumaça do cigarro, o resto igual.
+
+Decisões para o Marco (escolhas do Claude, seguindo a ★ da T-315):
+1. **Aspecto**: posto limpo e usado, nas cores da cena (não o enferrujado dos pacotes). Manter?
+2. **Atendente**: jaqueta azul de transportadora, boné escuro, aceno + reverência. Manter?
+3. **Galpão "Warehouse" e prédio "IBuilding49"**: não entraram (peso; 8K de textura). Querem numa etapa 2?
 
 ---
 

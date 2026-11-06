@@ -25,6 +25,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 | O quê | Comando (na raiz do projeto) |
 | --- | --- |
+| Casinha de Fretes com atendente e mesa do mapa com estantes (T-323) | menu: faixa FRETES = câmera no balcão da casinha (o atendente olha e acena; abrir o mercado = reverência); faixa CAMPANHA = mesa do mapa no terraço com as estantes da loja atrás; comparar com as caixas antigas `-- --no-t323`; prints `bash tools/capture_t323.sh PASTA [pc] [cel] [baixa]` (`ONLY="fretes campanha"` = só essas); regerar os modelos `blender -b --factory-startup -P blender/scripts/build_t323_menu.py -- [--only clerk,scenery] [--preview PASTA_ABS]` (precisa de `docs/Referencias/Menu - Objetos/` e `docs/Modelos/Homem/`, que ficam fora do Git); FPS `-- --perf --menu-tour=PASTA --tour-no-frames` (medidas em `docs/capturas_t323/medidas.txt`); testes `-- --only=menu_t323` |
 | Editor de rivais (T-314) | `godot --path game -- --creator` (abre a tela RIVAIS); Opções > Avançado > Modo Criador (build de debug); prints `bash tools/capture_t314.sh`; congelar sem tela `godot --headless --path game -s res://tools_dev/freeze_rivals_t314.gd`; testes `-- --only=t314`; detalhes em `docs/EDITOR_RIVAIS.md` |
 | Campanha por capítulos, diálogo, chefe Ryū e mapa (T-313) | menu → CAMPANHA: mapa abre no Japão e aproxima em Kantō (toque no mapa alterna), etapas à direita, CORRER = diálogo antes (toque avança, PULAR) e a corrida; na volta, diálogo de depois e o prêmio da 1ª vitória; Opções > Controles > Dificuldade dos chefes; prints `bash tools/capture_t313.sh [PASTA] [1920x1080 2400x1080]` (depuração no menu `-- --screen=campaign --campaign-demo=novo\|meio\|recusa\|fama\|chefe\|venceu\|perdeu\|chefe_vencido\|tudo [--campaign-dialog=intro\|skip] [--dialog-line=N] [--campaign-map=japan]`); console da corrida `CHEFE_T313`/`CAMPANHA_T313`; dados `python -I tools/gen_t313_campaign.py`; mapa `python -I tools/fetch_map_t313.py` + `blender -b --factory-startup -P blender/scripts/build_t313_map.py`; retratos `... build_t313_boss_portraits.py`; pinturas `... build_t313_boss_paint.py -- --sheet PASTA` + `python -I tools/gen_t313_boss_parts.py`; testes `-- --only=campaign_t313` (e `campaign_map_t304`, `rival_figure_t301`) |
 | Medidor de desempenho no celular (T-289) | APK de teste: Opções > Avançado > Medidor de desempenho (teste) → na corrida aparece a linha amarela embaixo do retrovisor; ao sair da corrida o relatório é gravado e copiado (colar numa mensagem); botão Copiar relatórios de desempenho; roteiro completo `docs/MEDICAO_CELULAR.md`; PC `godot --path game res://scenes/race/race3d.tscn -- --perf` (relatório em `%APPDATA%/Godot/app_userdata/Kaido Bakuso/perf/`); celular `adb shell run-as com.marco.kaidobakuso cat files/perf/resumo.txt` e `adb logcat -s godot` (linhas `PERF_T289`); APK `bash tools/export_apk_clean.sh`; testes `-- --only=perf_probe` |
@@ -271,6 +272,24 @@ Antes/depois: `docs/capturas_t183/` (folhas e `trace_antes.txt` / `trace_depois.
 Não validado: o caso online com um carro acidentado de verdade (nas corridas do `net_test` ninguém arremessou carro; o
 snapshot e a interpolação do cliente estão cobertos pelo teste `test_wreck.gd`) e o custo no celular.
 
+## Casinha de Fretes e mesa do mapa (T-323, 2026-11-06)
+
+- O que o Marco vê no menu: em FRETES a câmera chega à casinha de chapa com o letreiro aceso 運送受付 (letreiro do mundo,
+  regra T-309), janela de atendimento com balcão, pastas, monitor, prancheta e o **atendente** (boné e jaqueta de
+  transportadora) que vira a cabeça para a câmera e acena; abrir o mercado de fretes = reverência. O tubo fluorescente
+  pisca de vez em quando. Em volta: paletes, caixotes, tambores, caçamba, ar-condicionado (pacote "Industrial Map").
+  Em CAMPANHA: mesa de madeira com o mapa de papel de Kantō (as estradas da Campanha a caneta), cinzeiro com fumaça,
+  lata de café, banquetas, luminária pendurada balançando, piso de lajotas do terraço e, atrás do vidro, as estantes
+  da loja cheias de mercadoria (pacote "Storage Solutions") com cartazes.
+- Código: `ui/menu_bg/menu_stop_t323.gd` (casinha, loja, materiais por nome), `ui/menu_bg/menu_stop_terrace.gd` (mapa,
+  piso, luminária, fumaça), `people/freight_clerk.gd` + `people/clerk_look.gd` (atendente e cabeça que segue a câmera);
+  ganchos em `menu_bg_truck_stop.gd` (`_spot_changed`, `on_screen("market")`, `_animate_t323`). `-- --no-t323` = cena antiga.
+- Arte: `blender/scripts/build_t323_menu.py` + `lib/t323_{booth,store,clerk,kit,tex}.py` → `game/assets/scenery/menu_t323/`,
+  `game/assets/textures/menu_t323/`, `game/assets/people/clerk/`. Os pacotes brutos NÃO vão para o Git (`.gitignore`).
+- Peso no APK 3,21 MB (teste < 4 MB). FPS no PC (medidas.txt): Ultra 70 (antes 74); renderizador do celular, Média,
+  307 (antes 323) com MENOS chamadas de desenho (303 × 321). Falta medir no celular de verdade.
+- Testes: `-- --only=menu_t323` (8) e `main_menu_t300` (10).
+
 ## Câmera de dentro da cabine (T-325, 2026-11-06)
 
 - O que o Marco vê: tecla **F** (ou botão do volante ao lado do ícone de câmera, ou direcional para cima) = banco do
@@ -441,7 +460,7 @@ Ordem sugerida: T-131 (T-132, T-133 e T-138 já resolvidas).
 
 ## PENDENTE — precisa do Marco
 
-- **T-315: objetos do menu** (`docs/ANALISE_MENU_OBJETOS_T315.md`): confirmar a licença dos 4 pacotes (`docs/CREDITOS_MENU_OBJETOS.md`), escolher a opção A/B/C (recomendada B), autorizar a linha `docs/Referencias/Menu - Objetos/` no .gitignore, decidir entre manter o aspecto enferrujado ou repintar na paleta; prints em `docs/capturas_t315/`.
+- **T-323 (era T-315): casinha de Fretes e mesa do mapa** — conferir no menu (FRETES e CAMPANHA) e os prints em `docs/capturas_t323/` (antes × depois, PC, celular e Baixa); confirmar o atendente (jaqueta azul de transportadora, boné, aceno e reverência) e o letreiro 運送受付 (mundo). Licença e `.gitignore`: resolvidos (Marco, 2026-11-06).
 
 - **T-214/T-215 (2026-10-24): refino do deque e da viseira + deque de 2 níveis.** Olhar `docs/capturas_t214/`
   (`folha_pilhas.png`: as 5 cabines com caixa em cima de canhões de noite, canhões em cima de caixa de dia e de lado;
