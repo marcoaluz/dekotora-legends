@@ -564,10 +564,7 @@ Ordem sugerida: T-131 (T-132, T-133 e T-138 já resolvidas).
 
 ## PENDENTE — precisa do Marco
 
-- **T-329: prédio grande e garagem nova no menu** — conferir na tela inicial (prédio atrás da casinha) e em GARAGEM
-  (portas sobem, oficina acesa); prints `docs/capturas_t329/` (antes × depois, PC, celular e Baixa); 3 escolhas na
-  CONFERENCIA_MARCO (lugar do prédio, nome 丸八運輸, galpão limpo).
-- **T-323 (era T-315): casinha de Fretes e mesa do mapa** — conferir no menu (FRETES e CAMPANHA) e os prints em `docs/capturas_t323/` (antes × depois, PC, celular e Baixa); confirmar o atendente (jaqueta azul de transportadora, boné, aceno e reverência) e o letreiro 運送受付 (mundo). Licença e `.gitignore`: resolvidos (Marco, 2026-11-06).
+- **Aprovado pelo Marco em 2026-11-07 ("aprovo tudo"):** T-328 fase 1 (brasões e Vitória), fase 2 (Garagem T-333, Mercado T-334, Diário T-335, Opções T-336), T-329 (prédio e garagem do menu), T-323 (casinha de Fretes e mesa), T-324 e T-325 no visual. Falta só testar tudo no celular de verdade (gerar o APK) e medir FPS/peso.
 
 - **T-214/T-215 (2026-10-24): refino do deque e da viseira + deque de 2 níveis.** Olhar `docs/capturas_t214/`
   (`folha_pilhas.png`: as 5 cabines com caixa em cima de canhões de noite, canhões em cima de caixa de dia e de lado;
