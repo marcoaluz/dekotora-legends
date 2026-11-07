@@ -21,7 +21,7 @@ static func make_tappable(card: Control, on_tap: Callable, on_accept: Callable) 
 	card.focus_mode = Control.FOCUS_ALL
 	card.mouse_filter = Control.MOUSE_FILTER_STOP              # o TouchScroll troca para PASS (rolagem continua)
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	card.add_theme_stylebox_override("focus", UiTheme.box(Color(0, 0, 0, 0), PREVIEW_COLOR, 2, 10, 10))
+	card.add_theme_stylebox_override("focus", GarageStyle.box(Color(0, 0, 0, 0), PREVIEW_COLOR, 2, 10, 10))
 	var st: Dictionary = {"down": false, "pos": Vector2.ZERO, "ptr": false}
 	card.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
@@ -71,7 +71,7 @@ static func mark_card(card: PanelContainer, on: bool, installed: bool) -> void:
 
 ## Etiqueta "PREVIA" (escondida ate o cartao entrar em previa).
 static func preview_tag() -> Label:
-	var l: Label = UiKit.heading("◉ " + Tr.t("garage.preview_tag"), 13, PREVIEW_COLOR)
+	var l: Label = GarageStyle.heading(Tr.t("garage.preview_tag"), 13, PREVIEW_COLOR)
 	l.name = "PreviewTag"
 	l.visible = false
 	return l
@@ -88,4 +88,4 @@ static func update_tag(tag: Label, gs: Node, pv: GaragePreview) -> void:
 			nm = Tr.t("paint." + String(pp["id"]))
 	if nm.length() > 30:                                       # T-271: a etiqueta tem a largura do texto (nao corta)
 		nm = nm.substr(0, 29) + "…"
-	tag.text = "◉ %s · %s" % [Tr.t("garage.preview_tag"), nm]
+	tag.text = "%s · %s" % [Tr.t("garage.preview_tag"), nm]     # T-333: a lampada ciana fica no canto da etiqueta

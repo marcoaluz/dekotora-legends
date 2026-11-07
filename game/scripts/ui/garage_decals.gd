@@ -19,7 +19,7 @@ const DECAL_VIEW: Dictionary = {"side_l": "side", "side_r": "side", "rear": "rea
 
 ## Secao ADESIVOS da aba DECORACAO: um cartao por lugar (esq., dir., traseira, cabine) com adesivo, posicao, tamanho e cor.
 func build(box: VBoxContainer) -> void:
-	box.add_child(UiKit.heading(Tr.t("garage.decals").to_upper(), 18, UiTheme.PINK))
+	box.add_child(GarageKit.engraved(Tr.t("garage.decals"), "star", 12))
 	box.add_child(GarageShop.wl(Tr.t("garage.decals_hint") % [StyleCatalog.DECAL_POINTS], 12, UiTheme.TEXT_DIM))
 	var options: Array[String] = [""]
 	options.append_array(DecalCatalog.ids())
@@ -45,14 +45,25 @@ func _decal_card(box: VBoxContainer, slot: String, options: Array[String]) -> vo
 	var idx: int = DecalCatalog.find(decals, slot)
 	var cur: Dictionary = decals[idx] if idx >= 0 else {}
 	var cur_id: String = String(cur.get("id", ""))
-	var cv: Array = GarageShop.card(UiTheme.PINK if idx >= 0 else Color(1, 1, 1, 0.1))
+	var cv: Array = GarageShop.card(KitPalette.GOLD if idx >= 0 else Color(1, 1, 1, 0.1))
 	var v: VBoxContainer = cv[1]
-	v.add_child(GarageShop.wl("%s: %s" % [Tr.t("decal.slot." + slot), decal_name(cur_id) if cur_id != "" else "— " + Tr.t("garage.empty")], 16, UiTheme.GOLD if idx >= 0 else UiTheme.TEXT))
+	var head := HBoxContainer.new()                 # lugar (gravado) e o adesivo escolhido (letras do kit)
+	head.add_theme_constant_override("separation", 6)
+	v.add_child(head)
+	head.add_child(EngravedTag.make(Tr.t("decal.slot." + slot), 10, KitPalette.STEEL))
+	var nm: Label = GarageShop.wl(decal_name(cur_id) if cur_id != "" else Tr.t("garage.empty"), 15, KitPalette.GOLD if idx >= 0 else KitPalette.TEXT_DIM, 40.0)
+	nm.add_theme_font_override("font", KitPalette.display())
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(nm)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	v.add_child(row)
 	for dir in [-1, 1]:
-		var b: Button = GarageShop.small_button("◀" if dir < 0 else "▶", 60)
+		var b: Button = GarageKeys.key("", "chevron-left" if dir < 0 else "chevron_right", false, 32, 13, false)
+		b.custom_minimum_size.x = 60
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.name = "DecalPrev" if dir < 0 else "DecalNext"
 		b.pressed.connect(func() -> void:
 			var n: int = options.size()
 			var pick: String = options[(options.find(cur_id) + dir + n) % n]
@@ -96,11 +107,8 @@ func _decal_card(box: VBoxContainer, slot: String, options: Array[String]) -> vo
 	colors.add_theme_constant_override("v_separation", 5)
 	v.add_child(colors)
 	for hex in DecalCatalog.COLORS:
-		var cb := Button.new()
-		cb.custom_minimum_size = Vector2(28, 28)
 		var on: bool = String(cur.get("color", "#ffffff")).to_lower() == String(hex)
-		cb.add_theme_stylebox_override("normal", UiTheme.box(Color(String(hex)), UiTheme.GOLD if on else Color(1, 1, 1, 0.3), 3 if on else 1, 6, 0))
-		cb.add_theme_stylebox_override("hover", UiTheme.box(Color(String(hex)).lightened(0.2), UiTheme.PINK, 2, 6, 0))
+		var cb: Button = GarageKeys.swatch(Color(String(hex)), on, Vector2(30, 30))
 		cb.pressed.connect(func() -> void:
 			var list: Array = (gs.profile.get("decals", []) as Array).duplicate(true)
 			var i4: int = DecalCatalog.find(list, slot)

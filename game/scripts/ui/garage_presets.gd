@@ -41,8 +41,9 @@ static func build(fixed: VBoxContainer, box: VBoxContainer, scr: Node, sel: Stri
 	for k in ProfileBuilds.KINDS:
 		var kk: String = String(k)
 		var n: int = gs.presets(kk).size()
-		var b: Button = GarageStyle.chip_button("%s %d/%d" % [Tr.t("garage.presets.kind." + kk), n, ProfileBuilds.MAX_PRESETS],
-				"car_front" if kk == ProfileBuilds.CAB else "package", kk == kind, 30)
+		var b: Button = GarageStyle.chip_button("%s %d/%d" % [Tr.t("garage.presets.kind." + kk).to_upper(), n, ProfileBuilds.MAX_PRESETS],
+				"car_front" if kk == ProfileBuilds.CAB else "package", kk == kind, 32)
+		GarageKeys.fit(b, 12, 9)
 		b.name = "Kind_" + kk
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
@@ -70,13 +71,10 @@ static func build(fixed: VBoxContainer, box: VBoxContainer, scr: Node, sel: Stri
 	ed.text = String(drafts.get(kind, ""))
 	ed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ed.custom_minimum_size = Vector2(60, 30)
-	ed.add_theme_font_size_override("font_size", 13)
-	ed.add_theme_stylebox_override("normal", GarageStyle.box(Color(GarageStyle.BG, 0.9), GarageStyle.EDGE, 1, 7, 6))
-	ed.add_theme_stylebox_override("focus", GarageStyle.box(Color(GarageStyle.BG, 0.9), GarageStyle.CYAN, 1, 7, 6))
+	ed.add_theme_font_size_override("font_size", 14)              # visor de vidro (tema da garagem, T-333)
 	save_row.add_child(ed)
-	var sb: Button = GarageStyle.chip_button(Tr.t("garage.presets.save"), "save", true, 30)
+	var sb: Button = GarageKeys.key(Tr.t("garage.presets.save"), "save", false, 32, 13, false)
 	sb.name = "SavePreset"
-	sb.clip_text = false
 	save_row.add_child(sb)
 	var hint: Label = GarageStyle.text("", 11, GarageStyle.DIM)
 	hint.name = "SaveHint"
@@ -139,7 +137,7 @@ static func sheet(box: VBoxContainer, scr: Node, sel: String) -> void:
 	var gs: Node = scr.gs
 	var sp: PackedStringArray = ProfileBuilds.split_arg(sel)
 	if sel == "" or not ProfileBuilds.is_kind(sp[0]) or ProfileBuilds.find_preset(gs.profile, sp[0], sp[1]) < 0:
-		box.add_child(UiKit.heading(Tr.t("garage.presets.title").to_upper(), 18, GarageStyle.TEXT))
+		box.add_child(GarageKit.engraved(Tr.t("garage.presets.title"), "book", 12))
 		box.add_child(GarageStyle.text(Tr.t("garage.presets.help"), 12, GarageStyle.DIM))
 		box.add_child(GarageStyle.text(Tr.t("garage.presets.help2"), 12, GarageStyle.DIM))
 		return
@@ -186,23 +184,19 @@ static func sheet(box: VBoxContainer, scr: Node, sel: String) -> void:
 		for m in missing:
 			var mid: String = String((m as Dictionary).get("id", ""))
 			var why: String = String((m as Dictionary).get("why", ""))
-			var ml: Label = GarageStyle.text("✕ %s — %s" % [_item_name(gs, mid), Tr.t("garage.presets.why." + why)], 12, GarageStyle.BAD)
+			var ml: Label = GarageKit.lamp_text(box, "%s — %s" % [_item_name(gs, mid), Tr.t("garage.presets.why." + why)],
+					KitPalette.LED_RED, 13, KitPalette.LED_RED.lightened(0.3))
 			ml.name = "Missing"
-			box.add_child(ml)
 	GarageSheet.section(box, "garage.presets.what")
 	var inst: Dictionary = pl.get("install", {}) as Dictionary
 	for slot in inst:
 		var id: String = String(inst[slot])
-		box.add_child(GarageStyle.text("✓ " + (Tr.t("part." + id) if gs.part(id) != null else id), 12, GarageStyle.TEXT))
+		GarageKit.lamp_text(box, Tr.t("part." + id) if gs.part(id) != null else id, KitPalette.LED_GREEN, 13)
 	if inst.is_empty():
 		box.add_child(GarageStyle.text(Tr.t("garage.presets.no_parts"), 11, GarageStyle.DIM))
 	var hex: String = String(pl.get("paint", ""))
 	if hex != "":
-		var sw := ColorRect.new()
-		sw.name = "PresetSwatch"
-		sw.color = Color(hex)
-		sw.custom_minimum_size = Vector2(0, 14)
-		box.add_child(sw)
+		box.add_child(GarageSheet.paint_chip("PresetSwatch", Color(hex), 16.0))
 		GarageSheet.stat(box, "paintbrush", Tr.t("garage.presets.paint"), _paint_name(hex))
 	var dec: Array = pl.get("decals", []) as Array
 	if not dec.is_empty():

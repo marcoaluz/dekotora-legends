@@ -17,13 +17,13 @@ static func build(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	var deck_acc: String = gs.part(deck_id).accessory_id if deck_id != "" and gs.part(deck_id) != null else ""
 	var can_top: bool = deck_acc == "" or RoofBox.top_ok(data, deck_acc, d.accessory_id)
 	var can_under: bool = deck_acc == "" or RoofBox.under_ok(data, deck_acc, d.accessory_id)
-	box.add_child(GarageStyle.text(Tr.t("garage.roof_pos"), 13, GarageStyle.GOLD))
+	box.add_child(GarageKit.engraved(Tr.t("garage.roof_pos"), "", 11))
 	var row := HBoxContainer.new()
 	row.name = "RoofPos"
 	row.add_theme_constant_override("separation", 4)
 	box.add_child(row)
 	for key in RoofBox.POSITIONS:
-		var b: Button = GarageShop.small_button(Tr.t("garage.roof_pos." + key) + (" ✔" if key == cur else ""), 100)
+		var b: Button = GarageKeys.choice(Tr.t("garage.roof_pos." + key), key == cur, 80)
 		b.name = "Pos_" + key
 		b.disabled = key == cur or (key == RoofBox.POS_TOP and not can_top) or (key == RoofBox.POS_UNDER and not can_under)
 		b.pressed.connect(func() -> void: pick(scr, id, key))

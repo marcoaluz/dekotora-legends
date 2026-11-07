@@ -11,7 +11,7 @@ static func build(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	var id: String = String(d.id)
 	var slot: String = String(d.slot)
 	var body: String = String(gs.profile.get("body", "base"))
-	box.add_child(GarageStyle.text(Tr.t("garage.gate_img"), 13, GarageStyle.GOLD))
+	box.add_child(GarageKit.engraved(Tr.t("garage.gate_img"), "", 11))
 	if not gs.owns(id):
 		box.add_child(GarageStyle.text(Tr.t("garage.gate_img.get_first"), 11, GarageStyle.DIM))
 		return
@@ -33,7 +33,7 @@ static func build(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	box.add_child(grid)
 	for o in opts:
 		var key: String = String(o[0])
-		var b: Button = GarageShop.small_button(String(o[1]) + (" ✔" if key == cur else ""), 120)
+		var b: Button = GarageKeys.choice(String(o[1]), key == cur, 100)
 		b.name = "Img_" + key
 		b.clip_text = true
 		b.disabled = key == cur

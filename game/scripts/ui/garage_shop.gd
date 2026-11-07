@@ -30,9 +30,13 @@ static func wl(text: String, size: int = 18, color: Color = UiTheme.TEXT, width:
 	return l
 
 
+## Grupo da lista (adesivo de um lugar, peca do 2o nivel): vidro escuro do kit; `highlight` forte = anel dourado.
 static func card(highlight: Color = Color(1, 1, 1, 0.1)) -> Array:
 	var c := PanelContainer.new()
-	c.add_theme_stylebox_override("panel", UiTheme.box(Color(1, 1, 1, 0.04), highlight, 1, 10, 10))
+	var st: GarageKitStyle = GarageKit.glass_box(KitPalette.NAVY)
+	if highlight.a > 0.5:
+		st.ring = KitPalette.GOLD
+	c.add_theme_stylebox_override("panel", st.pad(9, 7, 9, 7))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	c.add_child(v)
@@ -50,9 +54,11 @@ func delta_text(after: Dictionary, before: Dictionary) -> String:
 	return "%+d kg   %s %+.1f s   %s %+d" % [int(d["mass"]), Tr.t("garage.effect"), float(d["zero100"]), Tr.t("garage.destaque"), int(d["rating"])]
 
 
+## Tecla de painel pequena (T-333). Texto que nao cabe encolhe (nunca alarga a ficha).
 static func small_button(text: String, w: float = 0.0) -> Button:
-	var b: Button = UiTheme.button(text, Vector2(w, 32))
-	b.add_theme_font_size_override("font_size", 14)
+	var b: Button = GarageKeys.key(text, "", false, 32, 13, false)
+	b.custom_minimum_size.x = w
+	GarageKeys.fit(b, 13, 10)
 	return b
 
 
@@ -147,15 +153,19 @@ func build_paint(box: VBoxContainer) -> void:
 	box.add_child(parts)
 	for k in ["body", "cab"]:
 		var pk: String = String(k)
-		var pb: Button = GarageStyle.chip_button(Tr.t("garage.paint_part." + pk), "package" if pk == "body" else "car_front", pk == paint_part, 30)
+		var pb: Button = GarageKeys.key(Tr.t("garage.paint_part." + pk).to_upper(), "package" if pk == "body" else "car_front", pk == paint_part, 32, 13, false)
 		pb.name = "PaintPart_" + pk
 		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var sw := ColorRect.new()                   # cor atual da parte, ao lado do nome
-		sw.color = Color(gs.paint_of(pk))
-		sw.custom_minimum_size = Vector2(12, 12)
-		sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sw.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-		sw.position.x -= 8
+		pb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var sw: Panel = GarageSheet.paint_chip("Swatch", Color(gs.paint_of(pk)), 14.0)   # cor atual da parte, ao lado do nome
+		sw.anchor_left = 1.0                         # presa ao canto direito da face da tecla
+		sw.anchor_right = 1.0
+		sw.anchor_top = 0.5
+		sw.anchor_bottom = 0.5
+		sw.offset_left = -30.0
+		sw.offset_right = -12.0
+		sw.offset_top = -10.0
+		sw.offset_bottom = 4.0
 		pb.add_child(sw)
 		pb.pressed.connect(func() -> void:
 			if paint_part != pk:
@@ -175,18 +185,15 @@ func build_paint(box: VBoxContainer) -> void:
 		var hex: String = String(p["hex"])
 		var locked: bool = gs.fame() < int(p["fame_required"])
 		var sel: bool = hex.to_lower() == cur_hex or hex.to_lower() == previewing
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(44, 40)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.text = ("✔" if hex.to_lower() == cur_hex else "+%d" % int(p["points"])) if not locked else "F%d" % int(p["fame_required"])
-		b.tooltip_text = "%s · %s +%d" % [Tr.t("paint." + String(p["id"])), Tr.t("garage.destaque"), int(p["points"])]
-		b.add_theme_font_size_override("font_size", 13)
 		var col: Color = Color(hex)
 		if locked:
 			col = col.darkened(0.7)
-		b.add_theme_stylebox_override("normal", UiTheme.box(col, GarageStyle.CYAN if sel else Color(1, 1, 1, 0.25), 3 if sel else 1, 8, 4))
-		b.add_theme_stylebox_override("hover", UiTheme.box(col.lightened(0.15), GarageStyle.PINK, 2, 8, 4))
-		b.add_theme_color_override("font_color", Color.BLACK if col.get_luminance() > 0.5 else Color.WHITE)
+		var b: Button = GarageKeys.swatch(col, sel, Vector2(40, 38))   # amostra de laca; escolhida = anel dourado + visto
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.text = ("" if hex.to_lower() == cur_hex else "+%d" % int(p["points"])) if not locked else "F%d" % int(p["fame_required"])
+		if locked:
+			b.icon = UiKit.icon("lock")
+		b.tooltip_text = "%s · %s +%d" % [Tr.t("paint." + String(p["id"])), Tr.t("garage.destaque"), int(p["points"])]
 		b.disabled = locked and not on_preview_paint.is_valid()   # travada: so ver no caminhao (T-171)
 		b.pressed.connect(func() -> void:
 			if locked:
@@ -210,8 +217,9 @@ func build_lights(box: VBoxContainer) -> void:
 	box.add_child(row)
 	for id in LightPatterns.IDS:
 		var on: bool = id == cur_pat
-		var pb: Button = GarageStyle.chip_button(("✔ " if on else "") + Tr.t(LightPatterns.label_key(id)), "lightbulb" if on else "", on, 34)
-		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var pb: Button = GarageKeys.choice(Tr.t(LightPatterns.label_key(id)).to_upper(), on, 0.0, 34)   # lampada acesa = padrao atual
+		pb.name = "Pattern_" + id
+		pb.icon = UiKit.icon("lightbulb")
 		pb.pressed.connect(func() -> void:
 			AudioBus.play_ui("ui_select")
 			gs.set_light_pattern(id))                  # T-273: acao de rede (o servidor guarda tambem)
@@ -249,7 +257,8 @@ func _group_bar(slot: String, plist: Array[PartDef], list: VBoxContainer, sel: S
 	for g in ["all"] + Array(PaintFit.GROUPS):
 		var key: String = String(g)
 		var n: int = filter_paints(plist, key).size()
-		var b: Button = GarageStyle.chip_button("%s (%d)" % [Tr.t("garage.paint_group." + key), n], "", key == paint_filter, 26)
+		var b: Button = GarageStyle.chip_button("%s (%d)" % [Tr.t("garage.paint_group." + key).to_upper(), n], "", key == paint_filter, 28)
+		GarageKeys.fit(b, 12, 9)
 		b.name = "Group_" + key
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.toggle_mode = true

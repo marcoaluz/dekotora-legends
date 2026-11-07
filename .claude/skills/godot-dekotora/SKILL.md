@@ -1346,6 +1346,28 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - **Armadilha (layout)**: `ScrollContainer` com rolagem horizontal desligada tem a largura mínima do conteúdo: um caption/Label sem
   quebra ou um GridContainer de 4 colunas alarga a tela inteira. `--editor-sizes` lista os controles mais largos.
 
+## Garagem no kit de UI (T-333)
+
+- Visual da garagem: `GarageKit` (tema com as fontes do kit, placa, vidro, sulco, título gravado, linha de LCD,
+  lâmpadas), `GarageKitStyle` (KitStyle + lâmpada no canto, anel, amostra de laca/lente, clipe), `GarageKeys` (teclas,
+  neon da ação principal, amostras), `GarageKitBars` (título, placas de madeira, faixas de vidro, entrada, etiqueta com
+  preço e carimbo). `GarageStyle` manteve a API antiga (cores = KitPalette; `chip_button` = tecla). Tecla escolhida =
+  `GarageKeys.style(b, true)` (afundada + dourada + lâmpada; meta `kit_on`).
+- **Armadilha (fontes sem reserva)**: Saira/Barlow/Share Tech Mono NÃO têm ✔ ✓ ✕ ◉ ◀ ▶ ☀ ☾ ← → (viram quadradinho).
+  Use lâmpada (`GarageKit.lamp_text`) ou ícone. `tests/test_garage_t333.gd` percorre a garagem nas 2 línguas e acusa.
+- **Armadilha (ícone em cima no Button)**: com `vertical_icon_alignment = TOP` o Button pede a altura da textura
+  ORIGINAL (o brasão `_s.svg` tem 48 px) mesmo com `icon_max_width`: a aba pedia ~60 de altura. As abas desenham o
+  brasão como filho (`KamonIcon` com âncora no topo) e a tecla tem meta `kit_top` (espaço em cima do texto).
+- **Armadilha (texto que alarga o painel)**: botão com texto longo e `clip_text = false` alarga a coluna. Use
+  `GarageKeys.fit(b, max, min, wrap)`: encolhe a fonte até caber; `wrap` quebra em 2 linhas (nomes dos encaixes).
+- **Armadilha (animação de posição em container)**: a entrada tween-a `position`; se a janela muda de tamanho no meio
+  (print com `--shot-size`, celular girando, o editor que acrescenta a barra do rival), a peça fica no lugar velho.
+  No fim do tween chame `queue_sort()` no container pai (`GarageKitBars.intro`).
+- **Armadilha (lista que empurra a tela)**: a lista de encaixes fica no `left_fixed` (fora da rolagem): ela tem rolagem
+  própria e altura = o que a TELA deixa (`viewport - barras - margens`), recalculada em `size_changed` da viewport
+  (`GarageSlotPicker._fit_list`). Não use o tamanho atual da placa (realimenta e nunca encolhe).
+- Prints: `bash tools/capture_t333.sh [PASTA] [TAMANHOS]` (`CASES=...`, `GAME=` para o "antes" numa cópia).
+
 ## Câmera de dentro da cabine (T-325)
 
 - Código em `scripts/road3d/cockpit/` (só visual local; `scripts/sim/` e `scripts/net/` não podem citar "Cockpit", o teste

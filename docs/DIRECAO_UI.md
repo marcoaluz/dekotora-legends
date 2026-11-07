@@ -176,12 +176,35 @@ motivo ("Sem vitória, o frete não é pago"), sem Fama; LEDs âmbar/vermelho; C
 7. Economia ainda não feita: o espaço das **estrelas do trecho** (no cabeçalho) e do **anúncio para recuperar a carga**
    (embaixo do recibo, só na vitória com carga perdida) existe e fica escondido (`ResultScreen.economy_slots`).
 
-### Garagem (próxima tarefa, só proposta)
+### Garagem (proposta da T-328; FEITA na T-333, ver "Garagem feita" logo abaixo)
 
 Caminhão 3D no centro (como hoje). À esquerda, as categorias viram **teclas de painel** (`Keycap`) numa régua de aço
 com o brasão de cada uma (roda, teto, lateral...). À direita, a ficha da peça é uma **etiqueta de loja** (`PaperSlip`)
 presa por um clipe numa placa de aço, com o preço em número de painel e o Destaque em LED; COMPRAR/INSTALAR = botão
 neon; cores/LED = `MetalSwitch` e amostras de tinta. Dinheiro/Fama no topo = as placas de madeira laqueada do menu.
+
+### Garagem feita (T-333: `scripts/ui/garage_kit.gd`, `garage_kit_style.gd`, `garage_keys.gd`, `garage_kit_bars.gd`)
+
+```
++--------------------------------------------------------------------------------------------------------+
+| [CD] [faixa: (roda) GARAGEM em ouro]                     [madeira: DINHEIRO] [FAMA] [DESTAQUE] numeros |
+| +-- placa de aco (rebites) --+                                 +-- placa de aco (rebites) --+          |
+| | [MODELO][DECORACAO][MEC][REP] teclas c/ brasao + lampada |     | [vitrine de vidro: miniatura]|          |
+| | [FRENTE][TETO][LATERAL]...  teclas (escolhida afundada)  |     |   clipe                      |          |
+| | ----- sulco -----                                         |     | [etiqueta de papel: nome     |          |
+| | [<] [Para-choque frontal (1/7) v] [>]                     |     |   encaixe . lugar ---------- |          |
+| | [vidro: miniatura, nome, preco LED] x 2 colunas           |     |   PRECO        48.000 ¥ ]   |          |
+| |                                          caminhao 3D       |     | (lampada) so para ver...     |          |
+| |                                                            |     | (chaves) ACOES               |          |
+| |                                                            |     | [ COMPRAR E INSTALAR ] neon  |          |
+| |                                                            |     | [SO COMPRAR] [VOLTAR] teclas |          |
+| +---------------------------+                                 | (velocimetro) DADOS [LCD]   |          |
+| [< VOLTAR]   [vidro: CAMERA FRENTE* LADO TRASEIRA TETO RODAS] [CONTROLE GIRAR VER EM MOV. (LIGA)NOITE] |
++--------------------------------------------------------------------------------------------------------+
+```
+Diferenças do mock acima: só as 4 abas têm brasão (subcategorias com ícone de linha); o Destaque da peça fica no LCD
+de Dados (a etiqueta tem nome e preço); opções de LED/posição são teclas com lâmpada (só NOITE é interruptor);
+INSTALADA / NÃO CABE são carimbo na etiqueta. Prints em `docs/capturas_t333/antes|depois/`.
 
 ### Mercado de fretes (próxima tarefa, só proposta)
 

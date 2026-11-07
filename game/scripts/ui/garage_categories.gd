@@ -12,6 +12,9 @@ extends RefCounted
 ## [id, chave do texto, icone]
 const TABS: Array = [["model", "garage.tab_model", "truck"], ["parts", "garage.deco", "paintbrush"],
 		["mech", "garage.mechanics", "cog"], ["repair", "garage.repair", "hammer"]]
+## T-333: brasao (kamon) de cada aba na tecla: caixa = modelo/carroceria, estrela = decoracao (Destaque),
+## velocimetro = mecanica (desempenho), chaves cruzadas = reparo. As subcategorias ficam com icone de linha (utilidade).
+const TAB_KAMON: Dictionary = {"model": "cargo", "parts": "star", "mech": "gauge", "repair": "wrench"}
 ## Subcategorias de cada aba: [id, chave do texto, icone]. A primeira e a padrao.
 const SUBS: Dictionary = {
 	"model": [["body", "garage.cat.body", "package"], ["cab", "garage.cat.cab", "car_front"], ["saved", "garage.cat.saved", "save"]],   # T-273: modelos salvos
@@ -66,26 +69,24 @@ static func build_tabs(row: HBoxContainer, current: String, on_pick: Callable, b
 	for t in TABS:
 		var id: String = String(t[0])
 		var on: bool = id == current
-		var b: Button = UiTheme.button(Tr.t(String(t[1])), Vector2(0, 46))
+		var b: Button = GarageKeys.key(Tr.t(String(t[1])), "", false, 44, 12)
 		b.name = "Tab_" + id
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.icon = UiKit.icon(String(t[2]))
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		b.clip_text = true
-		b.add_theme_font_size_override("font_size", 10)
-		b.add_theme_constant_override("icon_max_width", 18)
-		var n: StyleBoxFlat = GarageStyle.box(Color(GarageStyle.PINK, 0.16) if on else Color(GarageStyle.PANEL2, 0.9),
-				GarageStyle.PINK if on else GarageStyle.EDGE, 1, 8, 2)
-		n.content_margin_top = 5
-		if on:
-			n.border_width_bottom = 3
-		var h: StyleBoxFlat = GarageStyle.box(Color(GarageStyle.PANEL2.lightened(0.08), 1.0), GarageStyle.CYAN, 1, 8, 2)
-		h.content_margin_top = 5
-		b.add_theme_stylebox_override("normal", n)
-		b.add_theme_stylebox_override("hover", h)
-		b.add_theme_color_override("font_color", GarageStyle.PINK.lightened(0.3) if on else GarageStyle.TEXT)
-		b.add_theme_color_override("icon_normal_color", GarageStyle.PINK if on else Color(GarageStyle.DIM, 1.0))
+		b.set_meta("kit_top", 18.0)                    # espaco do brasao em cima do texto (dentro da face da tecla)
+		GarageKeys.style(b, on)
+		GarageKeys.fit(b, 12, 9)
+		# O brasao fica por cima da face (filho desenhado), nao como icone do Button: o icone em cima fazia a tecla
+		# pedir ~60 de altura (o Button soma o tamanho original da textura) e a coluna nao cabia em 540.
+		var k: KamonIcon = KamonIcon.make(String(TAB_KAMON.get(id, "wheel")), 17.0, KitPalette.GOLD if on else KitPalette.STEEL.lightened(0.25))
+		k.name = "Kamon"
+		k.anchor_left = 0.5
+		k.anchor_right = 0.5
+		k.offset_left = -8.5
+		k.offset_right = 8.5
+		k.offset_top = 5.0 + (KitStyle.KEY_DEPTH - 1.0 if on else 0.0)   # afunda junto com a face da tecla escolhida
+		k.offset_bottom = k.offset_top + 17.0
+		b.add_child(k)
+		b.tooltip_text = Tr.t(String(t[1]))
 		b.pressed.connect(func() -> void: on_pick.call(id))
 		row.add_child(b)
 		buttons[id] = b
@@ -101,14 +102,16 @@ static func build_subs(grid: GridContainer, tab: String, current: String, on_pic
 	grid.visible = subs.size() > 1
 	for s in subs:
 		var id: String = String(s[0])
-		var label: String = Tr.t(String(s[1]))
+		var label: String = Tr.t(String(s[1])).to_upper()
 		if bool(badge.get(id, false)):
 			label = "• " + label
-		var b: Button = GarageStyle.chip_button(label, String(s[2]), id == current, 28)
+		var b: Button = GarageKeys.key(label, String(s[2]), id == current, 26, 11, false)
 		b.name = "Sub_" + id
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", 11)
+		b.add_theme_constant_override("h_separation", 4)
+		b.add_theme_constant_override("icon_max_width", 13)
+		GarageKeys.fit(b, 11, 9)
 		b.tooltip_text = Tr.t(String(s[1]))
 		b.pressed.connect(func() -> void: on_pick.call(id))
 		grid.add_child(b)

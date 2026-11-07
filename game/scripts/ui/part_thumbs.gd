@@ -33,12 +33,7 @@ static func has(kind: String, id: String) -> bool:
 static func frame(kind: String, id: String, fallback: String, min_h: float = 62.0, dim: bool = false) -> PanelContainer:
 	var f := PanelContainer.new()
 	f.name = "Thumb"
-	var sb: StyleBoxFlat = GarageStyle.box(Color(GarageStyle.BG, 0.85), Color(1, 1, 1, 0.05), 1, 6, 0)
-	sb.content_margin_left = 2
-	sb.content_margin_right = 2
-	sb.content_margin_top = 2
-	sb.content_margin_bottom = 2
-	f.add_theme_stylebox_override("panel", sb)
+	f.add_theme_stylebox_override("panel", GarageKit.glass_box(KitPalette.NIGHT).pad(2, 2, 2, 2))   # T-333: vitrine de vidro
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tr := TextureRect.new()
 	tr.name = "Image"

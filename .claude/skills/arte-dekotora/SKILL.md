@@ -132,3 +132,6 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - Um material por nível; 1 neon aceso por tela; 1 destaque quente (ouro OU neon) por grupo; ciano só em pontos.
 - Brasões (kamon) próprios em SVG, redondos e sem letras, para identidade; ícones de linha só para utilidade.
 - Toda entrada tem causa (cai, bate, imprime, acende) e é pulável; "Reduzir efeitos" tira quique, tremor e brilho.
+- Garagem (T-333): placa de aço nos 2 painéis; dentro só vidro (cartões, LCD) ou papel (etiqueta de loja com clipe,
+  ficha técnica impressa); "escolhido" = tecla afundada + letras douradas + lâmpada verde (nunca só cor); carimbo
+  INSTALADA na etiqueta; neon só na ação principal da ficha (apagado quando não dá); amostras de laca para cores.

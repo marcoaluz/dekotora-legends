@@ -7,74 +7,84 @@ extends RefCounted
 ## Modelo, cabine, mecanica e reparo: GarageSheetMore.
 
 
-## Cabecalho: miniatura grande, nome, linha da categoria e raridade.
+## Item mostrado agora (o neon acende de novo so quando muda).
+static var _item: String = ""
+## Brasao de cada secao da ficha (gravada como no resultado: DESEMPENHO, CONDICAO...).
+const SECTION_KAMON: Dictionary = {"garage.sheet_actions": "wrench", "garage.sheet_data": "gauge",
+	"garage.sheet_compare": "bolt", "garage.sheet_summary": "cargo", "garage.presets.missing_title": "cracked",
+	"garage.presets.what": "cargo"}
+
+
+## Cabecalho (T-333): a miniatura numa vitrine de vidro (com a plaquinha da raridade) e a ETIQUETA DE LOJA de papel
+## presa por um clipe, com o nome (SheetName) e a linha da categoria. O preco/estado entra na etiqueta (`price`).
 static func header(box: VBoxContainer, kind: String, thumb: String, fallback: String, title: String, sub: String,
 		rarity: Variant = null, dim: bool = false) -> void:
-	box.add_child(PartThumbs.frame(kind, thumb, fallback, 88.0 if PartThumbs.has(kind, thumb) else 52.0, dim))
-	var nm: Label = UiKit.heading(title, 18, GarageStyle.TEXT)
-	nm.name = "SheetName"
-	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	nm.custom_minimum_size = Vector2(60, 0)
-	box.add_child(nm)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	box.add_child(row)
-	var cat: Label = GarageStyle.text(sub, 11, GarageStyle.DIM)
-	cat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(cat)
+	_item = kind + ":" + thumb + ":" + title
+	var th: PanelContainer = PartThumbs.frame(kind, thumb, fallback, 88.0 if PartThumbs.has(kind, thumb) else 52.0, dim)
+	th.name = "Showcase"
+	box.add_child(th)
 	if rarity != null:
-		var rt: Label = GarageStyle.rarity_tag(String(rarity), 10)
-		rt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(rt)
+		var over := HBoxContainer.new()
+		over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		over.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		over.add_child(GarageStyle.rarity_tag(String(rarity), 10))
+		th.add_child(over)
+	box.add_child(GarageKitBars.tag(title, sub))
 
 
-static func stat(box: Control, icon_name: String, label: String, value: String, col: Color = GarageStyle.TEXT) -> HBoxContainer:
-	var h: HBoxContainer = UiKit.stat_line(icon_name, label, value, col)
-	box.add_child(h)
-	return h
+## Linha de preco/estado na etiqueta do cabecalho (ou a linha de estado comum, sem etiqueta logo acima).
+static func price(box: VBoxContainer, st: int, value: int, fame: int, custom: String = "") -> void:
+	var last: Node = box.get_child(box.get_child_count() - 1) if box.get_child_count() > 0 else null
+	if last is PaperSlip and last.has_meta("kit_tag"):
+		GarageKitBars.price_line(last as PaperSlip, _item, st, value, fame, custom)
+	else:
+		box.add_child(GarageCards.status_line(st, value, fame, custom))
+
+
+## Linha de numero no vidro do painel (LCD): agrupa as linhas seguidas numa janela so. `icon_name` ficou so na
+## assinatura (o painel de LED nao tem icone por linha; o brasao vai no titulo da secao).
+static func stat(box: Control, _icon_name: String, label: String, value: String, col: Color = GarageStyle.TEXT) -> BoxContainer:
+	var row: BoxContainer = GarageKit.lcd_row(label, value, GarageKit.led_colour(col))
+	GarageKit.well_box(box).add_child(row)
+	return row
 
 
 static func section(box: VBoxContainer, key: String) -> void:
-	box.add_child(UiKit.divider())
-	box.add_child(GarageStyle.caption(Tr.t(key), GarageStyle.DIM, 10))
+	box.add_child(GarageKit.engraved(Tr.t(key), String(SECTION_KAMON.get(key, "wheel"))))
 
 
-static func primary(box: Control, text: String, icon_name: String = "") -> Button:
-	var b: Button = UiKit.primary_button(text, icon_name, Vector2(0, 36))
-	b.name = "Primary"
-	b.add_theme_font_size_override("font_size", 14)
-	b.add_theme_stylebox_override("normal", GarageStyle.box(GarageStyle.PINK.darkened(0.12), Color(0, 0, 0, 0), 0, 8, 10))
-	b.add_theme_stylebox_override("hover", GarageStyle.box(GarageStyle.PINK, Color(1, 1, 1, 0.5), 1, 8, 10))
-	b.clip_text = true
-	box.add_child(b)
-	return b
+## Acao principal da ficha: o neon da tela (desligado = tubo apagado).
+static func primary(box: Control, text: String, _icon_name: String = "") -> Button:
+	return GarageKeys.neon(box, text, _item)
 
 
+## Acao secundaria: tecla de painel com icone de utilidade.
 static func secondary(box: Control, text: String, icon_name: String = "") -> Button:
-	var b: Button = GarageShop.small_button(text)
+	var b: Button = GarageKeys.key(text, icon_name, false, 34, 14, false)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.clip_text = true
-	b.add_theme_font_size_override("font_size", 13)
-	if icon_name != "":
-		b.icon = UiKit.icon(icon_name)
-		b.add_theme_constant_override("icon_max_width", 14)
-	b.add_theme_stylebox_override("normal", GarageStyle.box(Color(GarageStyle.PANEL2, 1.0), GarageStyle.EDGE, 1, 8, 8))
+	GarageKeys.fit(b, 14, 10)
 	box.add_child(b)
 	return b
 
 
+## Motivo de nao poder (sem saldo, falta Fama...): lampada vermelha e o texto. O Label se chama "Reason".
 static func reason(box: Control, text: String) -> void:
 	if text != "":
-		var l: Label = GarageStyle.text(text, 12, GarageStyle.BAD)
+		var l: Label = GarageKit.lamp_text(box, text, KitPalette.LED_RED, 13, KitPalette.LED_RED.lightened(0.25))
 		l.name = "Reason"
-		box.add_child(l)
+
+
+## Nota (aviso que nao impede): lampada da cor e o texto. Devolve o Label (o nome fica com quem chama).
+static func note(box: Control, text: String, col: Color = KitPalette.TEXT_DIM) -> Label:
+	return GarageKit.lamp_text(box, text, col if col != KitPalette.TEXT_DIM else KitPalette.STEEL, 12,
+			KitPalette.TEXT if col != KitPalette.TEXT_DIM else KitPalette.TEXT_DIM)
 
 
 ## Linha de diferenca (+/-) com cor: `good_when_negative` = menor e melhor (0-100 km/h).
 static func delta_line(box: Control, icon_name: String, label: String, v: float, fmt: String, good_when_negative: bool) -> void:
 	var col: Color = GarageStyle.DIM
 	if absf(v) > 0.0001:
-		col = UiTheme.GOOD if (v < 0.0) == good_when_negative else GarageStyle.BAD
+		col = KitPalette.LED_GREEN if (v < 0.0) == good_when_negative else KitPalette.LED_RED
 	stat(box, icon_name, label, fmt % v, col)
 
 
@@ -88,11 +98,10 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	var area: String = GarageCategories.sub_of_slot(slot)
 	header(box, "parts", id, area, Tr.t("part." + id), "%s · %s" % [Tr.t("slot." + slot), Tr.t("garage.cat." + area)],
 			String(d.rarity), st == GarageCards.State.LOCKED or st == GarageCards.State.UNFIT)
-	box.add_child(GarageCards.status_line(st, d.price, d.fame_required))
+	price(box, st, d.price, d.fame_required)
 	if scr.preview.part_id == id:
-		var pv: Label = GarageStyle.text("◉ " + Tr.t("garage.preview_hint"), 12, GaragePreviewUi.PREVIEW_COLOR)
+		var pv: Label = note(box, Tr.t("garage.preview_hint"), GaragePreviewUi.PREVIEW_COLOR)
 		pv.name = "PreviewNote"
-		box.add_child(pv)
 	section(box, "garage.sheet_actions")
 	_part_actions(box, scr, d, st)
 	if slot == RoofBox.SLOT:                                # T-282: POR CIMA / POR BAIXO do deque (ve antes de comprar)
@@ -129,7 +138,7 @@ static func _zones(d: PartDef) -> String:
 static func _compare(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	var cur: String = scr.gs.installed_id(String(d.slot))
 	section(box, "garage.sheet_compare")
-	box.add_child(GarageStyle.text(Tr.t("garage.compare_with", [Tr.t("part." + cur) if cur != "" else Tr.t("garage.empty")]), 11, GarageStyle.DIM))
+	box.add_child(GarageStyle.text(Tr.t("garage.compare_with", [Tr.t("part." + cur) if cur != "" else Tr.t("garage.empty")]), 12, GarageStyle.DIM))
 	var dd: Dictionary = GarageShop.delta(scr.stats({"install": String(d.id)}), scr.stats({}))
 	delta_line(box, "weight", Tr.t("garage.mass"), float(dd["mass"]), "%+.0f kg", true)
 	delta_line(box, "gauge", Tr.t("garage.zero100"), float(dd["zero100"]), "%+.1f s", true)
@@ -142,9 +151,9 @@ static func _notes(box: VBoxContainer, gs: Node, d: PartDef, slot: String) -> vo
 				gs.profile["installed"] as Dictionary)
 		reason(box, Tr.t("garage.no_horn_spot" if slot == "horn" else "garage.box_only" if key == "reason.unfit_box" else "garage.unfit_kept"))
 	if not PartRules.conflicts_of(slot).is_empty():        # T-272 etapa 3 (P9): grade x frisos frontais
-		box.add_child(GarageStyle.text(Tr.t("garage.exclusive_" + slot), 11, GarageStyle.DIM))
+		note(box, Tr.t("garage.exclusive_" + slot))
 	if slot == "mural":                                    # T-232: cada mural tem um desenho em cada lado
-		box.add_child(GarageStyle.text(Tr.t("garage.paint_both_sides"), 11, GarageStyle.DIM))
+		note(box, Tr.t("garage.paint_both_sides"))
 
 
 static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
@@ -169,16 +178,14 @@ static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) ->
 	if st != GarageCards.State.INSTALLED:                   # T-272 etapa 3 (P9): avisa o que sai ao instalar (grade x frisos)
 		for s in PartRules.conflicts_of(String(d.slot)):
 			if gs.installed_id(String(s)) != "":
-				var sw: Label = GarageStyle.text(Tr.t("garage.exclusive_swap", [Tr.t("part." + gs.installed_id(String(s)))]), 11, GarageStyle.CYAN)
+				var sw: Label = note(box, Tr.t("garage.exclusive_swap", [Tr.t("part." + gs.installed_id(String(s)))]), KitPalette.LED_AMBER)
 				sw.name = "ExclusiveSwap"
-				box.add_child(sw)
 		if String(d.slot) in ["front_bumper", "front_lip"] and gs.installed_id("aux_lights") != "":   # T-272 e4a (P14); T-281: extensao
 			var inst: Dictionary = (gs.profile["installed"] as Dictionary).duplicate()
 			inst[String(d.slot)] = id
 			if not PartRules.drop_dependents(inst, String(gs.profile.get("body", "base")), String(gs.profile.get("cab", ""))).is_empty():
-				var ad: Label = GarageStyle.text(Tr.t("garage.aux_drop"), 11, GarageStyle.CYAN)
+				var ad: Label = note(box, Tr.t("garage.aux_drop"), KitPalette.LED_AMBER)
 				ad.name = "AuxDrop"
-				box.add_child(ad)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	box.add_child(row)
@@ -213,7 +220,7 @@ static func empty_slot(box: VBoxContainer, scr: Node, slot: String) -> void:
 	var area: String = GarageCategories.sub_of_slot(slot)
 	header(box, "parts", "", area, Tr.t("slot." + slot), Tr.t("garage.cat." + area))
 	box.add_child(GarageStyle.text(Tr.t("garage.compare_with", [Tr.t("garage.empty")]), 12, GarageStyle.DIM))
-	box.add_child(GarageStyle.text(Tr.t("garage.preview_tap_hint"), 12, GaragePreviewUi.PREVIEW_COLOR))
+	note(box, Tr.t("garage.preview_tap_hint"), GaragePreviewUi.PREVIEW_COLOR)
 	deco_summary(box, scr)
 
 
@@ -239,11 +246,7 @@ static func current_style(box: VBoxContainer, scr: Node, sub: String) -> void:
 				for pp in StyleCatalog.PAINTS:
 					if String(pp["hex"]).to_lower() == hex:
 						nm = Tr.t("paint." + String(pp["id"]))
-				var sw := ColorRect.new()
-				sw.name = "Swatch_" + String(k)
-				sw.color = Color(hex)
-				sw.custom_minimum_size = Vector2(0, 20)
-				box.add_child(sw)
+				box.add_child(paint_chip("Swatch_" + String(k), Color(hex), 20.0))
 				stat(box, "package" if k == "body" else "car_front", Tr.t("garage.paint_part." + String(k)), nm)
 			stat(box, "trophy", Tr.t("garage.destaque"), "+%d" % StyleCatalog.paint_points(gs.paint_of("body")), GarageStyle.PINK.lightened(0.3))
 		"lights":
@@ -262,13 +265,22 @@ static func paint_preview(box: VBoxContainer, scr: Node) -> void:
 		if String(pp["hex"]).to_lower() == scr.preview.paint_hex:
 			pid = String(pp["id"])
 			need = int(pp["fame_required"])
-	box.add_child(GarageStyle.caption("◉ " + Tr.t("garage.preview_tag"), GaragePreviewUi.PREVIEW_COLOR, 12))
-	var sw := ColorRect.new()
-	sw.color = Color(scr.preview.paint_hex)
-	sw.custom_minimum_size = Vector2(0, 40)
-	box.add_child(sw)
-	box.add_child(UiKit.heading(Tr.t("paint." + pid) if pid != "" else scr.preview.paint_hex, 18))
+	note(box, Tr.t("garage.preview_tag"), GaragePreviewUi.PREVIEW_COLOR)
+	box.add_child(paint_chip("PreviewSwatch", Color(scr.preview.paint_hex), 40.0))
+	box.add_child(GarageStyle.heading(Tr.t("paint." + pid) if pid != "" else scr.preview.paint_hex, 18))
 	reason(box, Tr.t("garage.preview_paint_locked", [need]))
 	var back: Button = secondary(box, Tr.t("garage.preview_back"), "rotate-ccw")
 	back.name = "PreviewBack"
 	back.pressed.connect(func() -> void: scr.end_preview())
+
+
+## Amostra de tinta (lacre) com o nome do no (`Swatch_body`, `Swatch_cab`...): a cor de verdade, com brilho e bisel.
+static func paint_chip(node_name: String, col: Color, h: float) -> Panel:
+	var p := Panel.new()
+	p.name = node_name
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.custom_minimum_size = Vector2(0, h)
+	var s: GarageKitStyle = GarageKit.glass_box()
+	s.paint = col
+	p.add_theme_stylebox_override("panel", s)
+	return p

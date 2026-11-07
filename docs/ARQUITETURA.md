@@ -91,6 +91,13 @@ game/
                             EngravedTag, StatusLed, LedBar, MetalSwitch, Keycap, PaperSlip, GoldFrame, TitleBand,
                             RibbonBanner, Hanko, GoldText, CountUpLabel, KamonIcon, NeonButton, BrandMark, ResultSeal
       result_header.gd      ResultHeader: topo do resultado no kit (faixa de título, selo e nota) (T-328)
+      garage_kit.gd         GarageKit: tema da garagem (fontes do kit), placa de aço, vidro LCD, sulco, título gravado,
+                            linha de LCD, lâmpadas (T-333)
+      garage_kit_style.gd   GarageKitStyle: KitStyle + lâmpada no canto, anel dourado, amostra de laca/lente, clipe (T-333)
+      garage_keys.gd        GarageKeys: teclas de painel (escolhida afundada + lâmpada), neon da ação principal,
+                            amostras de cor, texto que encolhe/quebra sem alargar o painel (T-333)
+      garage_kit_bars.gd    GarageKitBars: título CD + faixa, placas de madeira (dinheiro/Fama/Destaque), faixas de
+                            vidro da barra de baixo, entrada animada, etiqueta de papel com preço e carimbo (T-333)
       result_demo.gd        ResultDemo: resultados de demonstração para print e depuração; não toca no perfil (T-328)
       result_kit_cards.gd   ResultKitCards: grupos do resultado montados com o kit (T-328)
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)

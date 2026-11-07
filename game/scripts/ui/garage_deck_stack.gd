@@ -9,7 +9,7 @@ static func build(box: VBoxContainer, gs: Node, flash: Callable) -> void:
 	var low: String = gs.installed_id(DeckStack.LOWER_SLOT)
 	if low == "" or gs.part(low) == null:
 		return
-	box.add_child(UiKit.heading(Tr.t("garage.stack_title"), 18, UiTheme.PINK))
+	box.add_child(GarageKit.engraved(Tr.t("garage.stack_title"), "cargo", 11))
 	if not DeckStack.accepts_top(gs.part(low).accessory_id):
 		box.add_child(GarageShop.wl(Tr.t("garage.stack_no_base"), 13, UiTheme.TEXT_DIM))
 		return
@@ -25,9 +25,12 @@ static func build(box: VBoxContainer, gs: Node, flash: Callable) -> void:
 	for d in cands:
 		var id: String = String(d.id)
 		var on: bool = id == top
-		var cv: Array = GarageShop.card(UiTheme.PINK if on else Color(1, 1, 1, 0.1))
+		var cv: Array = GarageShop.card(KitPalette.GOLD if on else Color(1, 1, 1, 0.1))
 		var v: VBoxContainer = cv[1]
-		v.add_child(GarageShop.wl(Tr.t("part." + id) + ("  ✔" if on else ""), 16, UiTheme.GOLD if on else UiTheme.TEXT))
+		if on:                                       # em cima agora: lampada verde + nome dourado
+			GarageKit.lamp_text(v, Tr.t("part." + id), KitPalette.LED_GREEN, 15, KitPalette.GOLD)
+		else:
+			v.add_child(GarageShop.wl(Tr.t("part." + id), 15, UiTheme.TEXT))
 		var row := HBoxContainer.new()
 		v.add_child(row)
 		if not gs.owns(id):

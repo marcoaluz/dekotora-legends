@@ -371,6 +371,40 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-333 — GARAGEM refeita com o kit (T-328 fase 2, tela 1 de 4) (2026-11-06) — A CONFERIR
+
+**Como ver**: menu → GARAGEM. Sem mexer no seu perfil:
+`godot --path game res://scenes/garage/garage.tscn -- --demo` (perfil de demonstração; também `--tab=model`,
+`--preview=fb_wrap_lamps`, `--deco=paint`, `--tab=mech --cat=horn`, `--tab=repair --damage`, `--lang=en`,
+`--reduce-ui-fx`). Prints em `docs/capturas_t333/antes/` e `docs/capturas_t333/depois/` (`pc_1920x1080_*`,
+`pc_1366x768_*`, `celular_2400x1080_*`) e a garagem do editor de rivais em `docs/capturas_t333/depois/editor/`.
+
+**O que mudou (só o visual; preços, peças, encaixes e botões são os mesmos)**:
+- Topo: a marca "CD" e a faixa laqueada com **GARAGEM** em ouro; Dinheiro, Fama e Destaque em placas de madeira com os
+  números de painel.
+- Os 2 painéis são **placas de aço rebitadas**. Abas = teclas grossas com o brasão (caixa, estrela, velocímetro,
+  chaves); a escolhida fica **afundada, com letras douradas e a lâmpada verde acesa**.
+- Cartões das peças em vidro escuro: preço em número de painel; instalada = lâmpada verde no canto + "INSTALADA".
+- Ficha da direita: a miniatura numa vitrine e uma **etiqueta de loja de papel presa por um clipe** com o nome e o
+  PREÇO. Ao comprar e instalar, o **carimbo INSTALADA** bate na etiqueta. Dados e comparação num visor de LCD.
+- **COMPRAR E INSTALAR** (e as outras ações principais) é o **neon** da tela: acende piscando ao escolher uma peça;
+  fica apagado quando falta dinheiro ou Fama (o motivo aparece embaixo com a lâmpada vermelha).
+- Pintura: amostras de laca de verdade (a escolhida com anel dourado e o visto); cores das luzes = lentes acesas.
+- Barra de baixo: teclas em faixas de vidro, a vista atual com a lâmpada acesa; **NOITE é um interruptor de metal**.
+- A tela entra com as placas deslizando dos lados (Opções > Gráficos > "Reduzir efeitos da interface": só aparecem).
+
+**Para o Marco decidir**:
+1. Aprovar a garagem nova (os prints `depois/` lado a lado com os `antes/`). Algo poluído demais? Dá para ler no celular?
+2. **Brasões das subcategorias**: hoje só as 4 abas têm brasão; Frente, Teto, Lateral, Traseira, Rodas, Interior,
+   Pintura, Luzes, Adesivos, Motor, Turbo, Escape, Extras e Buzina usam ícone de linha. Quer brasões próprios para
+   elas (uns 12 desenhos novos no estilo da folha de brasões)?
+3. Confirmar as escolhas da seção "Garagem refeita com o kit de UI (T-333)" do `docs/DECISOES.md` (brasão de cada aba,
+   lâmpada verde = escolhido, carimbo INSTALADA, NOITE como interruptor).
+
+Depois: Mercado de fretes → Diário → Opções, uma por vez.
+
+---
+
 ## T-328 — UI com personalidade: Vitória/Derrota novas, kit e brasões (2026-11-06) — PRECISA APROVAR
 
 **Como ver**: termine uma corrida (Campanha ou Fretes) ou, sem correr,

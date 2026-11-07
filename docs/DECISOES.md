@@ -2903,3 +2903,37 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   pergunta 4 da seção 12 da DIRECAO_UI).
 - **Parada para aprovação** (pedido do Marco): Garagem, Mercado de fretes, Diário e Opções só depois de o Marco aprovar
   a tela de VITÓRIA e a folha de brasões (`docs/capturas_t328/folha_marcas.png`).
+
+## 2026-11-06 · Garagem refeita com o kit de UI (T-333 = T-328 fase 2, tela 1 de 4)
+- O Marco aprovou a Vitória e os brasões da T-328 fase 1. A GARAGEM foi refeita só na camada visual (lógica, preços,
+  peças, encaixes, prévia, modelos salvos e o editor de rivais iguais): placas de aço rebitadas nos 2 painéis, vidro de
+  LCD nos grupos, etiqueta de papel com clipe na ficha, teclas de painel, brasões nas abas, neon só na ação principal,
+  placas de madeira laqueada com o dinheiro/Fama/Destaque, as 3 fontes do kit, nada de japonês.
+- Decisões tomadas sem o Marco (confirmar):
+  1. Brasões das abas: MODELO = caixa (carga), DECORAÇÃO = estrela, MECÂNICA = velocímetro, REPARO = chaves cruzadas;
+     título GARAGEM = roda; Destaque (placa de cima) = louro com roda. As subcategorias (Frente, Teto, Motor...)
+     continuam com ícone de linha: não existe brasão para elas (ver pergunta no CONFERENCIA_MARCO).
+  2. "Escolhido" = tecla afundada + letras douradas + lâmpada verde acesa no canto (abas, vista da câmera, padrão das
+     luzes, buzina, voz, opções de cor/LED/posição). Subcategorias e seletor do encaixe sem lâmpada (só afundada e
+     dourada), por espaço na coluna.
+  3. Ficha: miniatura numa vitrine de vidro + ETIQUETA DE LOJA de papel presa por clipe com o nome e o PREÇO em número
+     de painel (vermelho sem saldo; "Fama necessária" quando falta Fama); INSTALADA / NÃO CABE viram carimbo na
+     etiqueta (o carimbo bate na hora em que a peça é instalada). A ficha técnica do caminhão atual é um documento
+     impresso. Números das seções (Dados, Comparado ao atual, Resumo) em LCD âmbar/verde/vermelho.
+  4. Neon = só a ação principal da ficha (COMPRAR E INSTALAR, INSTALAR, USAR, REPARAR TUDO, CARREGAR MODELO,
+     PERSONALIZAR): um neon por tela; tubo apagado quando não dá (sem saldo/Fama); acende piscando ao escolher um item
+     novo (com "Reduzir efeitos" só acende em rampa).
+  5. Dia/Noite virou o interruptor de metal NOITE (alavanca em cima = noite); "Ver em movimento" é tecla com lâmpada.
+  6. Lista de encaixes (toque no nome do encaixe) rola sozinha quando não cabe e nomes longos quebram em 2 linhas:
+     a barra de baixo nunca sai da tela (PC 16:9, 1366x768 e celular 20:9).
+  7. Os símbolos ✔ ✓ ✕ ◉ ◀ ▶ ☀ ☾ ← → saíram da garagem (as fontes do kit não têm esses desenhos e não têm fonte
+     reserva): lâmpadas e ícones no lugar. Textos sem símbolo: `garage.decal_x` ("Posição (esquerda / direita)"),
+     `garage.preview_day/night`, `garage.see_day/night`. O teste `test_garage_t333` acusa caractere sem desenho.
+  8. Entrada da tela: as 2 placas entram pelos lados e assentam, o topo desce e a barra de baixo sobe (~0,5 s);
+     "Reduzir efeitos": só aparecem. Sem brilho de seleção com "Reduzir efeitos".
+  9. A garagem do editor de rivais (T-314) usa o mesmo visual (título em ouro, placas de madeira com os números do
+     nível). `GarageStyle.box` agora desenha vidro do kit: a lista de rivais do editor também ficou com esse vidro.
+- Diferenças do mock da seção 10 da `docs/DIRECAO_UI.md`: (a) só as 4 abas têm brasão (não há brasão de teto,
+  lateral...); (b) o Destaque da peça fica no LCD de "Dados", não na etiqueta (a etiqueta fica com nome e preço);
+  (c) cores = amostras de laca (sim), mas as opções de LED/posição são teclas com lâmpada, não `MetalSwitch` (o
+  interruptor tem ~180 de largura e não cabe 2 por linha na ficha); só NOITE é interruptor.

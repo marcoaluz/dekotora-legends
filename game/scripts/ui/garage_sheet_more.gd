@@ -13,14 +13,16 @@ static func body(box: VBoxContainer, scr: Node, kind: String) -> void:
 	var st: int = GarageLists.body_state(gs, kind)
 	var bd: BodyDef = BodyDef.find(kind)
 	if st == GarageCards.State.INSTALLED:          # o atual: miniatura + ficha tecnica completa (o nome vem nela)
-		box.add_child(PartThumbs.frame("bodies", kind, "bodies", 88.0))
+		var th: PanelContainer = PartThumbs.frame("bodies", kind, "bodies", 88.0)
+		th.name = "Showcase"
+		box.add_child(th)
 		GarageInfoPanel.build(box, gs, scr.stats({}), func() -> void: scr.set_tab("parts"))
 		box.add_child(GarageStyle.text(Tr.t("body.desc." + kind), 11, GarageStyle.DIM))
 		return
 	GarageSheet.header(box, "bodies", kind, "bodies", Tr.t("body." + kind), Tr.t("garage.cat.body"), null,
 			st == GarageCards.State.LOCKED)
 	box.add_child(GarageStyle.text(Tr.t("body.desc." + kind), 12, GarageStyle.DIM))
-	box.add_child(GarageCards.status_line(st, bd.price if bd != null else 0, bd.fame_required if bd != null else 0))
+	GarageSheet.price(box, st, bd.price if bd != null else 0, bd.fame_required if bd != null else 0)
 	GarageSheet.section(box, "garage.sheet_data")
 	GarageSheet.stat(box, "package", Tr.t("garage.capacity"), "%d t" % roundi(Contracts.capacity_t(kind)))
 	GarageSheet.stat(box, "truck", Tr.t("garage.carries"), Tr.t("garage.carries." + String(Contracts.body_kind(kind))))
@@ -47,8 +49,8 @@ static func cab(box: VBoxContainer, scr: Node, kind: String) -> void:
 	var desc: String = Tr.t("cab.desc." + kind)
 	if desc != "cab.desc." + kind:
 		box.add_child(GarageStyle.text(desc, 12, GarageStyle.DIM))
-	box.add_child(GarageCards.status_line(GarageCards.State.INSTALLED if kind == cur else GarageCards.State.OWNED, 0, 0,
-			Tr.t("garage.in_use") if kind == cur else Tr.t("garage.free")))
+	GarageSheet.price(box, GarageCards.State.INSTALLED if kind == cur else GarageCards.State.OWNED, 0, 0,
+			Tr.t("garage.in_use") if kind == cur else Tr.t("garage.free"))
 	GarageSheet.section(box, "garage.sheet_actions")
 	var b: Button = GarageSheet.primary(box, Tr.t("garage.use_cab"), "check")
 	b.disabled = kind == cur
@@ -67,7 +69,7 @@ static func mech(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 		status = Tr.t("garage.on")
 	elif kind == "upgrade" and st == GarageCards.State.OWNED:
 		status = Tr.t("garage.off")
-	box.add_child(GarageCards.status_line(st, int(def.get("price")), 0, status))
+	GarageSheet.price(box, st, int(def.get("price")), 0, status)
 	GarageSheet.section(box, "garage.sheet_actions")
 	if not gs.owns_mech(id):
 		var why: String = gs.can_buy_mech(id)
@@ -129,8 +131,13 @@ static func mech(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 static func repair_summary(box: VBoxContainer, scr: Node) -> void:
 	var gs: Node = scr.gs
 	var total: int = gs.total_repair_cost()
-	box.add_child(UiKit.heading(Tr.t("garage.repair").to_upper(), 18, GarageStyle.TEXT))
-	box.add_child(UiKit.heading(Tr.t("garage.repair_total", [Tr.yen(total)]), 16, UiTheme.WARN if total > 0 else GarageStyle.DIM, false))
+	box.add_child(GarageKit.engraved(Tr.t("garage.repair"), "wrench", 13))
+	var w: VBoxContainer = GarageKit.well_box(box)
+	var tl: Label = KitPalette.label(Tr.t("garage.repair_total", [Tr.yen(total)]), KitPalette.mono(), 16,
+			KitPalette.LED_AMBER if total > 0 else GarageStyle.DIM)
+	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tl.custom_minimum_size = Vector2(40, 0)
+	w.add_child(tl)
 	var all: Button = GarageSheet.primary(box, Tr.t("garage.repair_all"), "wrench")
 	all.disabled = total <= 0 or gs.money() < 1
 	all.pressed.connect(func() -> void:

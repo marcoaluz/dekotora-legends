@@ -7,12 +7,12 @@ static var _preview: AudioStreamPlayer
 
 
 static func build(box: VBoxContainer, gs: Node) -> void:
-	box.add_child(UiKit.heading(Tr.t("garage.voice_title").to_upper(), 18, UiTheme.PINK))
+	box.add_child(GarageKit.engraved(Tr.t("garage.voice_title"), "bolt", 12))
 	box.add_child(GarageShop.wl(Tr.t("garage.voice_hint"), 12, UiTheme.TEXT_DIM))
 	var cur: String = gs.player_voice()
-	var said := GarageShop.wl("", 12, UiTheme.CYAN)
+	var said := GarageShop.wl("", 13, KitPalette.LED_AMBER)
 	for gender in ["m", "f"]:
-		box.add_child(GarageShop.wl(Tr.t("garage.voice_" + gender), 13, UiTheme.GOLD))
+		box.add_child(GarageStyle.caption(Tr.t("garage.voice_" + gender), KitPalette.GOLD, 12))
 		var grid := GridContainer.new()
 		grid.columns = 2
 		grid.add_theme_constant_override("h_separation", 6)
@@ -23,11 +23,8 @@ static func build(box: VBoxContainer, gs: Node) -> void:
 			if v.gender != gender:
 				continue
 			var on: bool = vid == cur
-			var b: Button = UiTheme.button(label(v) + ("  ✔" if on else ""), Vector2(0, 38))
-			b.add_theme_font_size_override("font_size", 14)
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var b: Button = GarageKeys.choice(label(v), on, 0.0, 36)
 			b.tooltip_text = v.timbre_pt
-			b.add_theme_stylebox_override("normal", UiTheme.box(Color(1, 0.18, 0.53, 0.2) if on else Color(1, 1, 1, 0.04), UiTheme.PINK if on else Color(1, 1, 1, 0.12), 1, 8, 8))
 			b.pressed.connect(func() -> void:
 				if not on:
 					gs.set_voice(vid)

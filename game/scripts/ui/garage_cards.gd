@@ -46,22 +46,24 @@ static func card(info: Dictionary, on_tap: Callable, on_accept: Callable) -> Pan
 	if info.has("rarity"):
 		over.add_child(GarageStyle.rarity_tag(String(info["rarity"]), 9))
 	over.add_child(UiKit.spacer())
-	var badge: String = {State.INSTALLED: "circle-check", State.LOCKED: "lock", State.UNFIT: "info"}.get(st, "")
+	var badge: String = {State.LOCKED: "lock", State.UNFIT: "info"}.get(st, "")   # instalada = lampada verde do cartao
 	if badge != "":
-		var col: Color = GarageStyle.PINK if st == State.INSTALLED else GarageStyle.DIM
-		over.add_child(UiKit._icon_rect(badge, 15, col))
-	var nm: Label = GarageStyle.text(String(info.get("name", id)), 11, GarageStyle.TEXT)
+		var bi: TextureRect = UiKit._icon_rect(badge, 14, GarageStyle.DIM)
+		bi.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		over.add_child(bi)
+	var nm: Label = GarageStyle.text(String(info.get("name", id)), 12, GarageStyle.TEXT)
 	nm.name = "Name"
 	nm.max_lines_visible = 2
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nm.custom_minimum_size = Vector2(40, 27)
+	nm.add_theme_constant_override("line_spacing", -3)
+	nm.custom_minimum_size = Vector2(40, 28)
 	nm.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	v.add_child(nm)
 	v.add_child(status_line(st, int(info.get("price", 0)), int(info.get("fame", 0)), String(info.get("status", "")),
 			info.get("status_color", Color(0, 0, 0, 0))))
 	apply_style(c, bool(info.get("selected", false)))
 	GaragePreviewUi.make_tappable(c, func() -> void: on_tap.call(id), on_accept)
-	c.add_theme_stylebox_override("focus", GarageStyle.box(Color(0, 0, 0, 0), GarageStyle.CYAN, 2, 9, 6))
+	c.add_theme_stylebox_override("focus", _focus_ring())
 	return c
 
 
@@ -73,32 +75,41 @@ static func status_line(st: int, price: int, fame: int, custom: String = "", cus
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var icon_name: String = "coins"
 	var txt: String = Tr.yen(price) if price > 0 else Tr.t("garage.free")
-	var col: Color = GarageStyle.GOLD
+	var col: Color = KitPalette.LED_AMBER
+	var digits: bool = price > 0                    # preco = numero de painel; estados = letras do kit
 	match st:
 		State.INSTALLED:
 			icon_name = "check"
 			txt = Tr.t("garage.installed")
-			col = GarageStyle.PINK.lightened(0.25)
+			col = KitPalette.LED_GREEN
+			digits = false
 		State.OWNED:
 			icon_name = "package"
 			txt = Tr.t("garage.owned")
 			col = GarageStyle.TEXT
+			digits = false
 		State.LOCKED:
 			icon_name = "lock"
 			txt = Tr.t("garage.fame_short", [fame])
 			col = GarageStyle.DIM
+			digits = false
 		State.UNFIT:
 			icon_name = "info"
 			txt = Tr.t("garage.unfit")
 			col = GarageStyle.DIM
+			digits = false
 		State.NO_MONEY:
-			col = GarageStyle.BAD
+			col = KitPalette.LED_RED
 	if custom != "":
 		txt = custom
+		digits = false
 	if custom_col.a > 0.0:
-		col = custom_col
-	h.add_child(UiKit._icon_rect(icon_name, 13, col))
-	var l: Label = UiKit.heading(txt, 13, col, false)
+		col = GarageKit.led_colour(custom_col)
+	var ic: TextureRect = UiKit._icon_rect(icon_name, 13, col)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(ic)
+	var l: Label = KitPalette.label(txt, KitPalette.mono() if digits else KitPalette.display(), 14 if digits else 13, col)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.clip_text = true
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -106,13 +117,31 @@ static func status_line(st: int, price: int, fame: int, custom: String = "", cus
 	return h
 
 
-## Fundo/borda do cartao: selecionado = ciano (2 px), instalado = rosa fino, resto = grafite.
+## Fundo do cartao (T-333): vidro escuro do kit; escolhido = anel dourado e vidro mais claro; instalado = lampada
+## verde acesa no canto (alem do texto INSTALADA embaixo: nunca so a cor).
 static func apply_style(c: PanelContainer, selected: bool) -> void:
 	var st: int = int(c.get_meta("state", State.BUY))
-	var edge: Color = GarageStyle.CYAN if selected else (Color(GarageStyle.PINK, 0.7) if st == State.INSTALLED else GarageStyle.EDGE)
-	var bg: Color = Color(GarageStyle.CYAN, 0.10) if selected else Color(GarageStyle.PANEL2, 0.95)
-	c.add_theme_stylebox_override("panel", GarageStyle.box(bg, edge, 2 if selected else 1, 9, 6))
+	var s: GarageKitStyle = GarageKit.glass_box(KitPalette.NAVY.lightened(0.06) if selected else KitPalette.NAVY)
+	if selected:
+		s.ring = KitPalette.GOLD
+	if st == State.INSTALLED:
+		s.led = KitPalette.LED_GREEN
+		s.led_on = true
+	c.add_theme_stylebox_override("panel", s.pad(5, 5, 5, 4))
 	c.set_meta("selected", selected)
+
+
+static func _focus_ring() -> StyleBoxFlat:
+	var r := StyleBoxFlat.new()
+	r.draw_center = false
+	r.border_color = GarageKit.FOCUS
+	r.set_border_width_all(2)
+	r.set_corner_radius_all(4)
+	r.expand_margin_left = 2
+	r.expand_margin_right = 2
+	r.expand_margin_top = 2
+	r.expand_margin_bottom = 2
+	return r
 
 
 ## Marca o cartao `id` como selecionado (e desmarca os outros) sem redesenhar a grade (foco e rolagem ficam).

@@ -25,7 +25,7 @@ static func with_listen(main: Button, on_listen: Callable) -> Control:
 
 ## HORN section: one button per horn; pressing it picks the horn and plays it.
 static func build(box: VBoxContainer, gs: Node) -> void:
-	box.add_child(UiKit.heading(Tr.t("garage.horn_title").to_upper(), 18, UiTheme.PINK))
+	box.add_child(GarageKit.engraved(Tr.t("garage.horn_title"), "bolt", 12))
 	box.add_child(GarageShop.wl(Tr.t("garage.horn_hint"), 12, UiTheme.TEXT_DIM))
 	var cur: String = String(gs.profile.get("horn", HornCatalog.AUTO))
 	if not HornCatalog.is_valid(cur):
@@ -39,10 +39,8 @@ static func build(box: VBoxContainer, gs: Node) -> void:
 	ids.append_array(HornCatalog.IDS)
 	for id in ids:
 		var on: bool = id == cur
-		var b: Button = UiTheme.button(Tr.t(HornCatalog.label_key(id)) + ("  ✔" if on else ""), Vector2(0, 38))
-		b.add_theme_font_size_override("font_size", 15)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_stylebox_override("normal", UiTheme.box(Color(1, 0.18, 0.53, 0.2) if on else Color(1, 1, 1, 0.04), UiTheme.PINK if on else Color(1, 1, 1, 0.12), 1, 8, 8))
+		var b: Button = GarageKeys.choice(Tr.t(HornCatalog.label_key(id)), on, 0.0, 36)   # lampada acesa = a buzina atual
+		b.name = "Horn_" + id
 		b.pressed.connect(func() -> void:
 			if not on:
 				gs.set_horn(id)

@@ -6,31 +6,27 @@ extends RefCounted
 ## (16:9 e 20:9); antes a ultima linha visivel aparecia cortada ao meio (a rolagem continua de reserva).
 
 
+## T-333: a ficha tecnica e um DOCUMENTO impresso (papel do kit, preso pelo clipe): nome do modelo, FICHA TECNICA,
+## a cabine e as linhas em numeros de impressora; PERSONALIZAR e o neon da tela (acao principal desta ficha).
 static func build(parent: VBoxContainer, gs: Node, pv: Dictionary, on_customize: Callable) -> void:
-	var box := VBoxContainer.new()                     # espacamento proprio, menor que o da coluna (8)
-	box.add_theme_constant_override("separation", 4)
-	parent.add_child(box)
 	var body: String = String(gs.profile.get("body", "base"))
 	var cab: String = CabCatalog.normalize(gs.profile.get("cab", ""))
-	var head := HBoxContainer.new()                    # nome do modelo e "FICHA TECNICA" na mesma linha
-	var title: Label = UiKit.heading(Tr.t("body." + body).to_upper(), 24)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(title)
-	var tag: Label = UiTheme.label(Tr.t("garage.spec_title"), 12, UiTheme.TEXT_DIM)
-	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tag.mouse_filter = Control.MOUSE_FILTER_PASS
-	tag.tooltip_text = Tr.t("garage.not_impl")          # "potencia e tanque nao existem": dica, nao cabe na tela
-	title.tooltip_text = tag.tooltip_text
-	title.mouse_filter = Control.MOUSE_FILTER_PASS
-	head.add_child(tag)
-	box.add_child(head)
 	if TruckNode.FIXED_CAB.has(body):
 		cab = "curta" if body == "canter" else String(TruckNode.FIXED_CAB[body])     # T-218: cabine de homenagem
-	box.add_child(UiTheme.label("%s %s" % [Tr.t("garage.cab"), Tr.t("cab." + cab)], 15, UiTheme.CYAN))
-	box.add_child(UiKit.divider())
-	var rows := VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 1)
-	box.add_child(rows)
+	var doc: PaperSlip = GarageKitBars.tag(Tr.t("body." + body).to_upper(), "")
+	doc.name = "SpecSheet"
+	parent.add_child(doc)
+	var tag: Label = KitPalette.label(Tr.t("garage.spec_title"), KitPalette.display(), 13, GarageKitBars.TAG_INK_DIM)
+	tag.mouse_filter = Control.MOUSE_FILTER_PASS
+	tag.tooltip_text = Tr.t("garage.not_impl")          # "potencia e tanque nao existem": dica, nao cabe na tela
+	doc.box.add_child(tag)
+	doc.box.move_child(tag, 0)
+	var name_l: Label = doc.find_child("SheetName", false, false) as Label
+	if name_l != null:
+		name_l.tooltip_text = tag.tooltip_text
+		name_l.mouse_filter = Control.MOUSE_FILTER_PASS
+	_line(doc, Tr.t("garage.cab"), Tr.t("cab." + cab))
+	doc.add_rule()
 	var eng: EngineDef = gs.mech_def(String(gs.profile["engine"])) as EngineDef
 	var turbo: TurboDef = gs.mech_def(String(gs.profile["turbo"])) as TurboDef
 	var exh: ExhaustDef = gs.mech_def(String(gs.profile["exhaust"])) as ExhaustDef
@@ -39,25 +35,40 @@ static func build(parent: VBoxContainer, gs: Node, pv: Dictionary, on_customize:
 	var tq_mult: float = bdef.torque_mult if bdef != null else 1.0      # Canter: motor menor
 	var torque: String = "%s N·m" % _thousands(roundi(eng.max_torque_nm * tq_mult)) if eng else "—"
 	if gain > 0.0:
-		torque += "  (+%d%%)" % roundi(gain * 100.0)
-	rows.add_child(UiKit.stat_line("zap", Tr.t("garage.torque"), torque))
+		torque += " (+%d%%)" % roundi(gain * 100.0)
+	_line(doc, Tr.t("garage.torque"), torque)
 	var engine_name: String = Tr.t("engine.canter_note") if body == "canter" else Tr.t("engine." + String(gs.profile["engine"]))
-	rows.add_child(UiKit.stat_line("cog", Tr.t("garage.engine"), engine_name))
-	rows.add_child(UiKit.stat_line("gauge", Tr.t("garage.redline"), "%s rpm" % _thousands(roundi(eng.redline_rpm) if eng else 0)))
-	rows.add_child(UiKit.stat_line("package", Tr.t("garage.capacity"), "%d t" % roundi(Contracts.capacity_t(body))))
-	rows.add_child(UiKit.stat_line("truck", Tr.t("garage.carries"), Tr.t("garage.carries." + String(Contracts.body_kind(body)))))
-	rows.add_child(UiKit.stat_line("weight", Tr.t("garage.mass"), "%s kg" % _thousands(roundi(float(pv["mass"])))))
-	rows.add_child(UiKit.stat_line("gauge", Tr.t("garage.zero100"), "%.1f s" % float(pv["zero100"])))
-	rows.add_child(UiKit.stat_line("star", Tr.t("garage.rating"), "%d" % int(pv["rating"]), UiTheme.GOLD))
+	_line(doc, Tr.t("garage.engine"), engine_name)
+	_line(doc, Tr.t("garage.redline"), "%s rpm" % _thousands(roundi(eng.redline_rpm) if eng else 0))
+	_line(doc, Tr.t("garage.capacity"), "%d t" % roundi(Contracts.capacity_t(body)))
+	_line(doc, Tr.t("garage.carries"), Tr.t("garage.carries." + String(Contracts.body_kind(body))))
+	_line(doc, Tr.t("garage.mass"), "%s kg" % _thousands(roundi(float(pv["mass"]))))
+	_line(doc, Tr.t("garage.zero100"), "%.1f s" % float(pv["zero100"]))
+	_line(doc, Tr.t("garage.rating"), "%d" % int(pv["rating"]))
 	var sys: Dictionary = gs.profile["systems"]
 	var health: String = "%d%% / %d%%" % [roundi(float(sys["engine"])), roundi(float(sys["steering"]))]
-	var hcol: Color = UiTheme.GOOD if minf(float(sys["engine"]), float(sys["steering"])) > 66.0 else UiTheme.WARN
-	rows.add_child(UiKit.stat_line("shield", Tr.t("garage.state"), health, hcol))
+	var bad: bool = minf(float(sys["engine"]), float(sys["steering"])) <= 66.0
+	_line(doc, Tr.t("garage.state"), health, KitPalette.STAMP if bad else KitPalette.INK)
 	var rep: int = gs.total_repair_cost()
-	rows.add_child(UiKit.stat_line("hammer", Tr.t("garage.repairs_pending"), Tr.yen(rep) if rep > 0 else "—", UiTheme.WARN if rep > 0 else UiTheme.TEXT))
-	var b: Button = UiKit.primary_button(Tr.t("garage.customize"), "paintbrush", Vector2(0, 38))
+	_line(doc, Tr.t("garage.repairs_pending"), Tr.yen(rep) if rep > 0 else "—", KitPalette.STAMP if rep > 0 else KitPalette.INK)
+	var b: Button = GarageKeys.neon(parent, Tr.t("garage.customize"), "spec:" + body)
 	b.pressed.connect(on_customize)
-	box.add_child(b)
+
+
+## Linha impressa: nome e valor na mesma linha; valor comprido (nome do motor, o que leva) na linha de baixo.
+static func _line(doc: PaperSlip, label: String, value: String, col: Color = KitPalette.INK) -> void:
+	if label.length() + value.length() <= 21:          # ~23 letras da impressora cabem na largura da ficha
+		doc.add_line(label, value, col, 13)
+		return
+	var l: Label = KitPalette.label(label, KitPalette.mono(), 13, KitPalette.INK)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(30, 0)
+	doc.box.add_child(l)
+	var v: Label = KitPalette.label(value, KitPalette.mono(), 13, col)
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.custom_minimum_size = Vector2(30, 0)
+	doc.box.add_child(v)
 
 
 ## 12220 -> "12.220" (separador de milhar brasileiro).

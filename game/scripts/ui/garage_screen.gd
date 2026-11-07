@@ -218,7 +218,7 @@ func _build_left() -> void:
 			if _sub == "horn":
 				GarageHorns.build(_left, gs)
 			else:
-				_left.add_child(GarageStyle.text(Tr.t("garage.mech_hint"), 11, GarageStyle.DIM))
+				_left.add_child(GarageStyle.text(Tr.t("garage.mech_hint"), 12, GarageStyle.DIM))
 				GarageLists.build_mech(_left, gs, _sub, _sel, _select, _focus_primary, _cards)
 		"repair":
 			GarageLists.build_repair(_left, gs, _sel, _select, _focus_primary, _cards)
@@ -250,12 +250,12 @@ func _build_sheet() -> void:
 				else:
 					GarageSheet.deco_summary(_right, self)
 			else:
-				_right.add_child(UiKit.heading(Tr.t("garage.cat." + _sub).to_upper(), 18))
+				_right.add_child(GarageKit.engraved(Tr.t("garage.cat." + _sub), "star", 12))
 				GarageSheet.current_style(_right, self, _sub)
 				GarageSheet.deco_summary(_right, self)
 		"mech":
 			if _sub == "horn":
-				_right.add_child(UiKit.heading(Tr.t("garage.horn_title").to_upper(), 18))
+				_right.add_child(GarageKit.engraved(Tr.t("garage.horn_title"), "bolt", 12))
 				_right.add_child(GarageStyle.text(Tr.t("garage.horn_hint"), 12, GarageStyle.DIM))
 			else:
 				GarageSheetMore.mech(_right, self, _sub, _sel)

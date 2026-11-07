@@ -120,7 +120,7 @@ func test_race() -> void:
 func _build_rival_bar() -> void:
 	var chips: HBoxContainer = _ui["chips"]
 	var top: Control = chips.get_parent()
-	var title: Label = top.get_child(0).get_child(1) as Label
+	var title: Label = _ui.get("title") as Label         # T-333: o titulo e a GoldText da faixa (GarageKitBars.title)
 	if title != null:
 		title.text = Tr.t("creator.garage_title")
 	var vb: Node = top.get_parent()
@@ -133,15 +133,16 @@ func _build_rival_bar() -> void:
 	_rbar.name = "RivalBar"
 	_rbar.add_theme_constant_override("separation", 6)
 	panel.add_child(_rbar)
-	var name: Label = UiKit.heading(RivalDef.shown_name(_rv).to_upper() if _rv != null else "?", 16, GarageStyle.PINK)
+	var name: Label = GarageStyle.heading(RivalDef.shown_name(_rv).to_upper() if _rv != null else "?", 17, KitPalette.GOLD)
 	name.name = "RivalName"
 	_rbar.add_child(name)
 	if _rv != null and _rv.boss:
-		_rbar.add_child(UiKit.heading(Tr.t("creator.boss_tag", [maxi(_rv.boss_rank, 1)]), 12, GarageStyle.GOLD))
+		_rbar.add_child(EngravedTag.make(Tr.t("creator.boss_tag", [maxi(_rv.boss_rank, 1)]), 11))
 	for n in range(1, RivalCatalog.LEVELS + 1):
-		var b: Button = GarageStyle.chip_button("N%d" % n, "", false, 26)
+		var b: Button = GarageStyle.chip_button("N%d" % n, "", false, 28)
 		b.name = "Lv%d" % n
 		b.clip_text = false
+		b.custom_minimum_size.x = 46
 		var k: int = n
 		b.pressed.connect(func() -> void: switch_level(k))
 		_rbar.add_child(b)
@@ -152,7 +153,7 @@ func _build_rival_bar() -> void:
 	_rbar.add_child(_warn)
 	for it in [["creator.btn.undo", "rotate-ccw", undo, "Undo"], ["creator.btn.redo", "chevron_right", redo, "Redo"],
 			["creator.btn.test_race", "flag", test_race, "TestRace"]]:
-		var b2: Button = GarageStyle.chip_button(Tr.t(String(it[0])), String(it[1]), false, 26)
+		var b2: Button = GarageKeys.key(Tr.t(String(it[0])), String(it[1]), false, 28, 12, false)
 		b2.name = String(it[3])
 		b2.clip_text = false
 		b2.pressed.connect(it[2])
@@ -192,18 +193,18 @@ func _fill_stat_chips(cur: Dictionary) -> void:
 			["trophy", "creator.cmp.destaque", "destaque"]]:
 		var p := PanelContainer.new()
 		p.name = "Stat_" + String(it[2])
-		p.add_theme_stylebox_override("panel", GarageStyle.box(Color(GarageStyle.PANEL, 0.88), GarageStyle.EDGE, 1, 12, 8))
+		p.add_theme_stylebox_override("panel", GarageKitStyle.of(KitStyle.Kind.LACQUER, KitPalette.LACQUER).pad(8, 3, 9, 4))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 5)
 		p.add_child(h)
-		var ic: TextureRect = UiKit._icon_rect(String(it[0]), 14, GarageStyle.CYAN)
+		var ic: TextureRect = UiKit._icon_rect(String(it[0]), 14, KitPalette.GOLD)
 		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(ic)
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", -2)
 		h.add_child(v)
 		v.add_child(GarageStyle.caption(Tr.t(String(it[1])), GarageStyle.DIM, 9))
-		var val: Label = UiKit.heading(RivalLevelsView.stat_text(String(it[2]), cur), 14, GarageStyle.TEXT, false)
+		var val: Label = KitPalette.label(RivalLevelsView.stat_text(String(it[2]), cur), KitPalette.mono(), 14, KitPalette.CHROME)
 		val.name = "Value"
 		v.add_child(val)
 		v.add_child(GarageStyle.caption(Tr.t("creator.you", [RivalLevelsView.stat_text(String(it[2]), _mine)]), GarageStyle.DIM, 9))
