@@ -90,7 +90,7 @@ game/
       kit/                  peças do kit de UI (T-328, docs/DIRECAO_UI.md): KitPalette, KitStyle, KitTheme, MetalPlate,
                             EngravedTag, StatusLed, LedBar, MetalSwitch, Keycap, PaperSlip, GoldFrame, TitleBand,
                             RibbonBanner, Hanko, GoldText, CountUpLabel, KamonIcon, NeonButton, BrandMark, ResultSeal,
-                            SafetyKey (T-335)
+                            SafetyKey (T-335), LedSlider, LevelSelector (T-336)
       result_header.gd      ResultHeader: topo do resultado no kit (faixa de título, selo e nota) (T-328)
       garage_kit.gd         GarageKit: tema da garagem (fontes do kit), placa de aço, vidro LCD, sulco, título gravado,
                             linha de LCD, lâmpadas (T-333)
@@ -110,6 +110,13 @@ game/
       menu/career_confirm.gd CareerConfirm: confirmação de NOVA CARREIRA no kit (placa de aço, CANCELAR com foco) (T-335)
       menu/diary_debug.gd   DiaryDebug: --diary-demo=records|all|career (perfil de demonstração) (T-335)
       kit/safety_key.gd     SafetyKey: tecla vermelha com tampa de segurança que abre ao apertar (T-335)
+      options_panel.gd      OptionsPanel: Opções (menu e pausa) no kit: placa das abas em teclas + placa do conteúdo
+                            rolável por toque, VOLTAR; escurece a corrida na pausa (T-336)
+      options_pages.gd      OptionsPages: o conteúdo de cada aba (mesmas opções e chaves do Settings) em grupos (T-336)
+      options_kit.gd        OptionsKit: linhas das opções (grupo gravado + vidro, interruptor, LED com - / +, blocos de
+                            nível, teclas, campo, dica); `save_path` só para testes (T-336)
+      kit/led_slider.gd     LedSlider: HSlider desenhado como barra de LED com botão cromado (T-336)
+      kit/level_selector.gd LevelSelector: blocos de LED acesos até o nível escolhido (qualidade, dificuldade) (T-336)
       result_demo.gd        ResultDemo: resultados de demonstração para print e depuração; não toca no perfil (T-328)
       result_kit_cards.gd   ResultKitCards: grupos do resultado montados com o kit (T-328)
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)

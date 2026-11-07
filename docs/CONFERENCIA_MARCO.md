@@ -371,6 +371,49 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-336 — OPÇÕES refeitas com o kit (T-328 fase 2, tela 4 de 4, a última) (2026-11-07) — A CONFERIR
+
+**Como ver**: menu → CONFIGURAÇÕES (ou, na corrida, pausa → CONFIGURAÇÕES). Sem mexer no seu perfil:
+`godot --path game res://scenes/menu/main_menu.tscn -- --screen=options --demo-body=base --options-tab=graphics`
+(abas `controls`, `graphics`, `audio`, `account`, `advanced`; `--options-scroll=end` = rolado até o fim; `--lang=en`;
+`--reduce-ui-fx`). As opções mostradas são as do seu PC; só abrir não grava nada. Prints em `docs/capturas_t336/antes/`
+e `docs/capturas_t336/depois/` (`pc_1920x1080_*`, `pc_1366x768_*`, `celular_2400x1080_*`; `pausa` = dentro da corrida).
+
+**O que mudou (só o visual; as opções, os valores padrão e o que cada uma faz são os mesmos)**:
+- Topo: marca "CD" e a faixa laqueada **OPÇÕES** em ouro com o brasão da engrenagem.
+- Esquerda: placa de aço com as 5 abas em **teclas** (a escolhida afundada, letras douradas, lâmpada verde).
+- Direita: placa de aço com o nome da aba gravado e as opções em **grupos** (plaquinha de latão gravada + vidro escuro):
+  Controles = Geral / Toque e vibração / Teclado e controle; Gráficos = Tela / Efeitos da corrida / Conforto / Câmera /
+  Cabine; Áudio = Volume / Motor / Vozes dos rivais; Conta = Código do jogador / Perfil; Avançado = Testes / Explorador /
+  Modo Criador (só na versão de teste).
+- Liga/desliga = **interruptor de metal** (alavanca + LED verde; tocar no texto também vira). Volumes e tamanho dos botões
+  = **barra de LED** que se arrasta, com teclas **-** e **+** (um passo de 5%) e o número no painel. Qualidade gráfica e
+  dificuldade dos chefes = **blocos de LED** acesos até o nível escolhido (dificuldade em verde/âmbar/vermelho). As outras
+  escolhas (idioma, fundo do menu, câmera, retrovisor, balanço, som do motor, legenda) = **teclas** lado a lado (a
+  escolhida afundada com a lâmpada); antes eram listas que abriam.
+- APAGAR PERFIL = a tecla vermelha com **tampa** do Diário: o 1º toque levanta a tampa e pede confirmação, o 2º apaga
+  (os mesmos 2 toques de antes).
+- Na pausa da corrida a pista fica escurecida atrás das placas (antes os botões da pausa apareciam por trás).
+- "Reduzir efeitos da interface" está em Gráficos > Conforto e vale aqui também (as placas só aparecem; alavanca sem animação).
+
+**Para o Marco decidir**:
+1. Aprovar as Opções novas (prints `depois/` lado a lado com os `antes/`). Dá para ler e tocar no celular?
+2. As **abas usam ícones de linha** (controle, monitor, alto-falante, pessoa, chave), porque a folha de brasões não tem
+   brasão de controle, tela ou som. Quer brasões próprios para as 5 abas (desenhos novos no estilo da folha)?
+3. Os nomes dos grupos (Geral, Conforto, Efeitos da corrida...) são novos. Algum nome trocar?
+
+### Fase 2 inteira (T-333 a T-336): as 4 telas refeitas com o kit
+- **Garagem** (T-333), **Mercado de fretes** (T-334), **Diário** (T-335) e **Opções** (T-336) agora falam a mesma língua da
+  Vitória/Derrota: placas de aço rebitadas, faixa laqueada com o título em ouro, placas de madeira com dinheiro/Fama,
+  vidro escuro, papel com carimbo, teclas com lâmpada, LED e no máximo um neon por tela; sem japonês na interface.
+- Nada de regra, preço, save ou opção mudou nas 4. O que mudou no jeito de usar: aceitar frete em 2 toques no celular
+  (T-334) e as listas que abriam nas Opções viraram teclas (T-336).
+- Perguntas ainda abertas das 4 telas: brasões das subcategorias da garagem (T-333), 1 ou 2 toques para aceitar frete e
+  brasões de cidade/montanha (T-334), tampa da NOVA CARREIRA com 1 ou 2 apertos e pautas vazias (T-335), brasões das
+  abas e nomes dos grupos (T-336).
+
+---
+
 ## T-335 — DIÁRIO DE DIREÇÃO refeito com o kit (T-328 fase 2, tela 3 de 4) (2026-11-07) — A CONFERIR
 
 **Como ver**: menu → DIÁRIO. Sem mexer no seu perfil:
@@ -398,7 +441,7 @@ com S, derrota, tempo esgotado).
 3. A página com 3 trechos fica com muitas pautas vazias embaixo (o caderno "ainda sendo preenchido"). Está bom, ou
    prefere a placa mais baixa e o caminhão do menu aparecendo embaixo?
 
-Depois: Opções (a última tela da fase 2).
+Depois: Opções (a última tela da fase 2) → FEITA na T-336 (acima).
 
 ---
 

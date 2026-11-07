@@ -276,11 +276,37 @@ neon: nenhuma ação aqui é a que a tela convida (NOVA CARREIRA apaga o perfil)
 também passou para o kit (placa de aço, aviso em vidro com lâmpada vermelha, CANCELAR com foco, SIM, RECOMEÇAR em
 tecla vinho). Prints em `docs/capturas_t335/antes|depois/`.
 
-### Opções (próxima tarefa, só proposta)
+### Opções (proposta da T-328; FEITA na T-336, ver "Opções feitas" logo abaixo)
 
 O **painel elétrico da cabine**: cada aba é uma tecla (`Keycap`), cada liga/desliga é um `MetalSwitch` com placa
 ON/OFF gravada e LED, os volumes são `LedBar` com botões − / +, a qualidade gráfica é uma chave giratória de 4
 posições. "Reduzir efeitos da interface" fica em Gráficos.
+
+### Opções feitas (T-336: `scripts/ui/options_panel.gd`, `options_pages.gd`, `options_kit.gd`, `kit/led_slider.gd`, `kit/level_selector.gd`)
+
+```
++--------------------------------------------------------------------------------------------------------+
+| [CD] [faixa: (engrenagem) OPCOES em ouro]                                                              |
+| +-- placa de aco --+  +-- placa de aco: [GRAFICOS] (gravado) ------------------------------------+ |
+| | [CONTROLES]   (o) |  | [TELA] (latao gravado)                                                 | |
+| | [GRAFICOS]*   (o) |  | [vidro: Fundo da tela inicial    [Posto a noite]* [Rodovia a noite]   | |
+| | [AUDIO]       (o) |  |         Qualidade grafica        [=BAIXA][=MEDIA][=ALTA][=ULTRA]_     | |
+| | [CONTA]       (o) |  |         dica...                                                        | |
+| | [AVANCADO]    (o) |  |         [LIGA/DESL|alavanca](o) Mostrar FPS na corrida ]               | |
+| |                   |  | [EFEITOS DA CORRIDA]                                                   | |
+| |                   |  | [vidro: (alavanca) Efeitos de velocidade   (alavanca) Reflexo...     ]| |
+| |                   |  | [VOLUME] [vidro: Volume da musica  [-] [LED|||||||    ] [+]  80%     ]| |
+| +-------------------+  +------------------------------------------------------------- rola ------+ |
+| [< VOLTAR]                                                                                             |
++--------------------------------------------------------------------------------------------------------+
+```
+Diferenças da proposta acima: (a) a qualidade gráfica é uma fila de **blocos de LED** (`LevelSelector`), não uma chave
+giratória: cabe no celular e mostra o nome de cada nível; a dificuldade dos chefes usa a mesma peça (verde/âmbar/
+vermelho); (b) os volumes são uma barra de LED que se arrasta (`LedSlider`, um HSlider por baixo) **e** as teclas
+- / +; (c) as abas usam ícone de linha (não há brasão de controle, tela, som ou pessoa); (d) as escolhas que eram listas
+viraram teclas lado a lado; (e) as opções ficam em grupos com nome (plaquinha de latão sobre vidro: um material por
+nível); (f) APAGAR PERFIL usa a `SafetyKey` do Diário; (g) sem neon; na pausa a corrida fica escurecida atrás.
+Prints em `docs/capturas_t336/antes|depois/`.
 
 ## 11. Kit (`game/scenes/ui/kit/` + `game/scripts/ui/kit/`)
 
@@ -304,6 +330,8 @@ posições. "Reduzir efeitos da interface" fica em Gráficos.
 | `BrandMark` | Marca curta "CD" animada |
 | `ResultSeal` | Selo animado de vitória/derrota |
 | `SafetyKey` | Tecla com tampa de segurança (ação que apaga algo: NOVA CARREIRA) (T-335) |
+| `LedSlider` | Volume / tamanho como barra de LED que se arrasta (T-336) |
+| `LevelSelector` | Nível (qualidade, dificuldade) em blocos de LED (T-336) |
 
 Reaproveitados do menu (não duplicados): `ChromeLogo` (agora com reflexo), `NeonSeal`, `JpPattern`, `ShineSweep`,
 `PopHolder`, `LabelFit`, placas `MenuPlates`, `RivalPortrait`.

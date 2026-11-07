@@ -141,3 +141,6 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - Diário (T-335): página pautada de caderno de bordo (lombada de laca com pesponto dourado, margem vermelha) na placa de
   aço; situação = carimbo (VENCIDO vermelho, ABERTO tinta escura) ou cadeado + Fama em tinta vermelha; ação que apaga
   algo (NOVA CARREIRA) = tecla vinho com tampa de segurança (`SafetyKey`), nunca neon.
+- Opções (T-336): painel elétrico da cabine: abas em teclas numa placa de aço, grupos com plaquinha de latão sobre vidro,
+  interruptor de metal para liga/desliga, barra de LED com - / + para volume, blocos de LED para nível, teclas para as
+  outras escolhas; LED só como luz (o bloco é vidro escuro, só a lente acende); sem neon.

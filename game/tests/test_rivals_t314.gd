@@ -264,7 +264,7 @@ func test_creator_gate_and_release_build() -> void:
 				check("scenes/creator/*" in ex and "scripts/creator/*" in ex, "%s sem o editor" % name)
 				check(not "data/rivals" in ex, "%s com os dados dos rivais" % name)
 	check(ResourceLoader.exists(CreatorGate.EDITOR_SCENE) and ResourceLoader.exists(CreatorGate.GARAGE_SCENE), "cenas do editor")
-	for f in ["res://scripts/main.gd", "res://scripts/ui/options_panel.gd", "res://scripts/road3d/race_scene_3d.gd", "res://scripts/autoload/game_state.gd"]:
+	for f in ["res://scripts/main.gd", "res://scripts/ui/options_panel.gd", "res://scripts/ui/options_pages.gd", "res://scripts/ui/options_kit.gd", "res://scripts/road3d/race_scene_3d.gd", "res://scripts/autoload/game_state.gd"]:
 		var src: String = FileAccess.get_file_as_string(f)
 		for cls in ["RivalStore", "RivalSandbox", "RivalJson", "RivalReport", "RivalSession", "RivalListView", "RivalSheetView", "RivalLevelsView"]:
 			check(not cls in src, "%s (vai no build) nao usa %s (so no editor)" % [f.get_file(), cls])

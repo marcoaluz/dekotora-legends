@@ -383,6 +383,8 @@ func _ready() -> void:
 		_print_surface_budget()
 	if "--paused" in args:                       # depuracao: abre ja na tela de pausa (capturas)
 		_toggle_pause.call_deferred()
+		if "--pause-options" in args:            # T-336 capturas: as opcoes abertas na pausa
+			_pause_options.call_deferred()
 	if _demo.mode.begins_with("result"):         # --demo=result|result_lose|result_timeout: so a tela (nao grava no perfil)
 		_result_shown = true
 		_open_result.call_deferred(ResultScreen.demo_result(_demo.mode), "res://scenes/menu/main_menu.tscn")

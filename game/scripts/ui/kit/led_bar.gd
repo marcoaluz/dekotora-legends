@@ -81,17 +81,20 @@ func _refresh() -> void:
 
 
 func _draw_segments() -> void:
-	var w: float = _seg.size.x
-	var h: float = _seg.size.y
-	_seg.draw_rect(Rect2(0, 0, w, h), Color(0.02, 0.03, 0.05))
+	paint(_seg, Rect2(Vector2.ZERO, _seg.size), segments, _lit, colour())
+
+
+## The segments drawn on any CanvasItem (T-336: the volume sliders of the options use the same glass and LEDs):
+## dark glass over `rect`, `lit` of `segs` segments in `col`, the others as unlit dark lenses.
+static func paint(ci: CanvasItem, rect: Rect2, segs: int, lit: int, col: Color) -> void:
+	ci.draw_rect(rect, Color(0.02, 0.03, 0.05))
 	var gap: float = 2.0
-	var sw: float = (w - gap * float(segments + 1)) / float(segments)
-	var col: Color = colour()
-	for i in segments:
-		var r := Rect2(gap + float(i) * (sw + gap), 2.0, sw, h - 4.0)
-		if i < _lit:
-			_seg.draw_rect(r.grow(1.0), Color(col, 0.18))
-			_seg.draw_rect(r, col)
-			_seg.draw_rect(Rect2(r.position, Vector2(r.size.x, 1.5)), Color(1, 1, 1, 0.35))
+	var sw: float = (rect.size.x - gap * float(segs + 1)) / float(segs)
+	for i in segs:
+		var r := Rect2(rect.position + Vector2(gap + float(i) * (sw + gap), 2.0), Vector2(sw, rect.size.y - 4.0))
+		if i < lit:
+			ci.draw_rect(r.grow(1.0), Color(col, 0.18))
+			ci.draw_rect(r, col)
+			ci.draw_rect(Rect2(r.position, Vector2(r.size.x, 1.5)), Color(1, 1, 1, 0.35))
 		else:
-			_seg.draw_rect(r, Color(col.darkened(0.8), 0.9))
+			ci.draw_rect(r, Color(col.darkened(0.8), 0.9))

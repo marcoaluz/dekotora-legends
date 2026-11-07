@@ -3008,3 +3008,29 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
      "escritas" uma a uma e cada VENCIDO bate na página com um taiko leve (~1 s). O primeiro toque/tecla mostra tudo
      pronto (pulável). "Reduzir efeitos": só aparecem em ordem, sem pancada nem som do carimbo; a tampa só abre/fecha.
 - Textos novos (pt/en): `diary.won_plate`, `diary.board`, `diary.count`, `diary.stamp_locked`.
+
+## 2026-11-07 · Opções refeitas com o kit de UI (T-336 = T-328 fase 2, tela 4 de 4)
+- Só a camada visual: as opções, a ordem dentro de cada assunto, os valores padrão (`settings.gd` não mudou), as chaves
+  do `settings.cfg` e o que cada opção faz são os de antes; cada mudança continua gravando na hora. O teste
+  `test_options_t336` confere cada interruptor/tecla/LED contra a propriedade do Settings e que só abrir não muda nada.
+  Reaproveita `GarageKit`, `GarageKeys`, `GarageKitBars` (título, entrada) e a `SafetyKey` do Diário.
+- Decisões tomadas sem o Marco (confirmar):
+  1. Abas numa placa de aço à esquerda, em teclas com **ícone de linha** (não há brasão de controle/tela/som na folha);
+     a escolhida afundada, dourada, lâmpada verde. Brasão só no título (engrenagem).
+  2. Conteúdo em **grupos com nome** (plaquinha de latão gravada + vidro): textos novos `options.grp.*` (15, pt/en).
+     Dentro dos grupos a ordem das opções é a de antes, com 3 trocas de lugar para juntar por assunto: "Mostrar FPS"
+     foi para Tela; os 3 "Reduzir..." (clarões, tremor, efeitos da interface) para Conforto; "Volume das vozes" para
+     Volume, junto com música e efeitos.
+  3. Liga/desliga = `MetalSwitch` com o texto ao lado (tocar no texto também vira); os efeitos da corrida em 2 colunas.
+  4. Volumes e tamanho dos botões = `LedSlider` (peça nova: o mesmo HSlider por baixo, arrastar e setas funcionam) +
+     teclas - / + de um passo + o % no painel.
+  5. Qualidade e dificuldade dos chefes = `LevelSelector` (peça nova: blocos de LED acesos até o nível; dificuldade em
+     verde/âmbar/vermelho; o escolhido com a barra dourada). A "chave giratória de 4 posições" da proposta não foi
+     feita: os blocos cabem melhor no celular e mostram o nome de cada nível.
+  6. As outras escolhas (eram listas que abriam: OptionButton) viraram **teclas lado a lado** (até 3 por linha; som do
+     motor e câmera em 2 linhas de 3). Mesmos valores, um toque a menos, nada de lista por cima da tela.
+  7. APAGAR PERFIL = `SafetyKey` (tampa): 1º toque levanta a tampa e troca o texto para "TOQUE DE NOVO PARA CONFIRMAR",
+     2º toque apaga (2 toques, igual antes).
+  8. Sem neon (nenhuma ação é "a" da tela). Na pausa da corrida a pista fica escurecida (NIGHT 72%) atrás das placas;
+     no menu o cenário 3D aparece como nas outras telas.
+- Para as capturas: `--pause-options` (com `--paused`) abre as Opções na pausa (`race_scene_3d.gd`).

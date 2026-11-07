@@ -1392,6 +1392,22 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Share Tech Mono não tem ō/ū (nomes de rival): linha com nome de rival usa `KitPalette.text()`.
 - Prints `bash tools/capture_t335.sh` (`--screen=diary` + `--campaign-demo=`/`--demo-body=` + `--diary-demo=`).
 
+## Opções no kit (T-336)
+
+- `OptionsPanel` (tela, abas, `_show(id)`, `ui`) + `OptionsPages` (conteúdo; opção nova entra aqui, no grupo do assunto)
+  + `OptionsKit` (linhas: `group`, `toggle`, `slider`, `choice`, `level`, `field`, `hint`). Peças `LedSlider` (HSlider
+  com estilos vazios e textura transparente do tamanho do botão: o HSlider usa o tamanho do "grabber" para mapear o
+  mouse) e `LevelSelector`. Opção nova precisa de linha em `TOGGLES`/`CHOICES`/`SLIDERS` de `tests/test_options_t336.gd`.
+- **Armadilha (settings.cfg nos testes)**: o executor não roda o `_ready` do Settings (valores padrão na memória); gravar
+  nos testes apagaria as opções do PC. `OptionsKit.save_path` aponta para um arquivo de teste (`_open` do teste).
+- **Armadilha (PlaceholderTexture2D)**: como ícone de um controle desenha um ponto magenta; use `ImageTexture` vazia.
+- **Armadilha (HSlider)**: não tem `is_hovered()` (só BaseButton): guarde o hover em `mouse_entered/exited`.
+- Linha clicável com um Button dentro, num TouchScroll: o TouchScroll põe tudo em PASS, então o clique no Button sobe
+  para a linha também; a linha ignora o clique que caiu no retângulo do Button (senão vira 2 vezes).
+- Botão com som num teste: chame o último `pressed.get_connections()` (o do jogo; o 1º é o som do `UiTheme.button`).
+- Prints `bash tools/capture_t336.sh` (`--screen=options --options-tab=... --options-scroll=end`; `pausa` =
+  `race3d.tscn -- --paused --pause-options --decorated`); testes `-- --only=options_t336`.
+
 ## Câmera de dentro da cabine (T-325)
 
 - Código em `scripts/road3d/cockpit/` (só visual local; `scripts/sim/` e `scripts/net/` não podem citar "Cockpit", o teste
