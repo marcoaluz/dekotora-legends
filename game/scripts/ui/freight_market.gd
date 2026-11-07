@@ -4,6 +4,12 @@ extends Control
 ## tipo e peso da carga, distancia da corrida (soma das secoes da pista), valor e estado (disponivel, bau
 ## pequeno ou trecho bloqueado por Fama). ACEITAR grava o contrato no GameState e inicia a corrida.
 ## ATUALIZAR sorteia um quadro novo; o quadro tambem muda sozinho ao concluir um frete.
+## T-334 (kit de UI, docs/DIRECAO_UI.md): marca CD + faixa MERCADO DE FRETES, placas de madeira (caminhao, dinheiro,
+## Fama); placa de aco da esquerda = QUADRO DE FRETES (cada contrato e uma etiqueta de carga presa com tachinhas,
+## FreightKit; trechos bloqueados em vidro escuro com cadeado); placa da direita = FOLHA DE FRETE do contrato escolhido
+## (FreightSheet) com ACEITAR em neon (o unico neon da tela). Tocar/clicar numa etiqueta escolhe; Enter/A numa etiqueta
+## (foco do teclado/controle ja escolhe) aceita direto, como o ACEITAR da linha antiga; o neon aceita a escolhida.
+## Barra de baixo: VOLTAR e ATUALIZAR em teclas, a placa do chefe (T-301) e o ultimo frete entregue num visor.
 
 signal back_pressed
 signal contract_chosen(contract: Dictionary)
@@ -11,71 +17,149 @@ signal contract_chosen(contract: Dictionary)
 const SCENERY_ICON: Dictionary = {"coast": "waves", "city": "building-2", "mountain": "mountain"}
 
 var _gs: Node
+## Pieces of the screen (tests, entrance, debug): root, left_panel, right_panel, chips, back, refresh, list, scroll,
+## sheet, accept.
+var ui: Dictionary = {}
+## Contract shown on the sheet (a dictionary of the board) and its printed info (FreightKit.info).
+var selected: Dictionary = {}
+var _sel_info: Dictionary = {}
+var _sel_row: HBoxContainer
+var _rows: Array[HBoxContainer] = []
 
 
 func _ready() -> void:
 	_gs = get_node("/root/GameState")
+	FreightDebug.before(_gs)                           # --market-demo=... (so no perfil de demonstracao)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var panel: PanelContainer = UiKit.glass_panel(0.9)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel.offset_left = 36.0
-	panel.offset_top = 24.0
-	panel.offset_right = -36.0
-	panel.offset_bottom = -24.0
-	add_child(panel)
+	theme = GarageKit.theme()                          # fontes do kit (sem reserva japonesa, T-309)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in [["margin_left", 18], ["margin_right", 18], ["margin_top", 12], ["margin_bottom", 12]]:
+		margin.add_theme_constant_override(String(side[0]), int(side[1]))
+	add_child(margin)
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 12)
-	panel.add_child(root)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_theme_constant_override("separation", 8)
+	margin.add_child(root)
+	ui = {"root": self}
+	root.add_child(_header())
+	var body := HBoxContainer.new()
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 12)
+	root.add_child(body)
+	body.add_child(_board_plate())
+	body.add_child(_sheet_plate())
+	root.add_child(_footer())
+	_fill_board(false)
+	GarageKitBars.intro.call_deferred(ui)
+	FreightDebug.after(self)                           # --market-scroll=end
+
+
+func _header() -> HBoxContainer:
 	var head := HBoxContainer.new()
-	head.add_child(UiKit.screen_title(Tr.t("market.title"), "package"))
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(spacer)
-	head.add_child(UiKit.chip("truck", "%s · %s %d t" % [Tr.t("body." + String(_gs.profile.get("body", "base"))), Tr.t("market.capacity"), roundi(_gs.capacity_t())]))
-	head.add_child(UiKit.chip("coins", Tr.yen(_gs.money()), UiTheme.GOLD))
-	head.add_child(UiKit.chip("star", "%s %d" % [Tr.t("hud.fame"), _gs.fame()]))
-	root.add_child(head)
-	var scroll := TouchScroll.new()           # rola arrastando sobre os cartoes (T-165)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(GarageKitBars.title(Tr.t("market.title").to_upper(), "coin"))
+	head.add_child(UiKit.spacer())
+	var chips := HBoxContainer.new()
+	chips.name = "Chips"
+	chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chips.add_theme_constant_override("separation", 6)
+	chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var body: String = Tr.t("body." + String(_gs.profile.get("body", "base")))
+	chips.add_child(GarageKitBars.plate("truck", "cargo", Tr.t("market.truck"), "%s · %s %d t" % [body, Tr.t("market.capacity"), roundi(_gs.capacity_t())], KitPalette.CHROME))
+	chips.add_child(GarageKitBars.plate("money", "coin", Tr.t("garage.money"), Tr.yen(_gs.money()), KitPalette.GOLD))
+	chips.add_child(GarageKitBars.plate("fame", "star", Tr.t("garage.fame"), str(_gs.fame()), KitPalette.CHROME))
+	head.add_child(chips)
+	ui["chips"] = chips
+	return head
+
+
+## Left steel plate: QUADRO DE FRETES (engraved) + count, a groove, the labels in a touch list.
+func _board_plate() -> PanelContainer:
+	var plate: PanelContainer = GarageKit.plate(8)
+	plate.name = "Board"
+	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plate.size_flags_stretch_ratio = 1.9
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	plate.add_child(v)
+	var top := HBoxContainer.new()
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(GarageKit.engraved(Tr.t("market.board"), "cargo"))
+	top.add_child(UiKit.spacer())
+	var count: Label = KitPalette.label("", KitPalette.mono(), 12, KitPalette.TEXT_DIM)
+	count.name = "Count"
+	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(count)
+	v.add_child(top)
+	v.add_child(GarageKit.groove())
+	var scroll := TouchScroll.new()                    # rola arrastando sobre as etiquetas (T-165/T-177)
+	scroll.name = "BoardScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	root.add_child(scroll)
+	v.add_child(scroll)
 	var list := VBoxContainer.new()
+	list.name = "BoardList"
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 8)
+	list.add_theme_constant_override("separation", 9)
 	scroll.add_child(list)
-	var first_btn: Button = null
-	for c in _gs.contract_board():
-		var b: Button = _contract_row(list, c)
-		if first_btn == null and not b.disabled:
-			first_btn = b
-	for r in all_routes():                            # trechos ainda bloqueados aparecem no fim
-		if not _gs.route_unlocked(r):
-			_row(list, r)
+	ui.merge({"left_panel": plate, "list": list, "scroll": scroll, "count": count})
+	return plate
+
+
+## Right steel plate: the freight sheet of the chosen contract (filled by FreightSheet on every choice).
+func _sheet_plate() -> PanelContainer:
+	var plate: PanelContainer = GarageKit.plate(8)
+	plate.name = "SheetPlate"
+	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plate.size_flags_stretch_ratio = 1.0
+	plate.custom_minimum_size = Vector2(286, 0)
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 8)
+	plate.add_child(outer)
+	var scroll := TouchScroll.new()                    # a long rival line scrolls here instead of pushing the screen
+	scroll.name = "SheetScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.add_child(scroll)
+	var v := VBoxContainer.new()
+	v.name = "SheetBox"
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 7)
+	scroll.add_child(v)
+	var foot := VBoxContainer.new()                    # ACEITAR at the bottom, where the thumb is
+	foot.name = "SheetFoot"
+	outer.add_child(foot)
+	ui.merge({"right_panel": plate, "sheet": v, "sheet_scroll": scroll, "sheet_foot": foot})
+	return plate
+
+
+func _footer() -> HBoxContainer:
 	var foot := HBoxContainer.new()
-	var back: Button = UiKit.back_button()
+	foot.name = "Footer"
+	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foot.add_theme_constant_override("separation", 10)
+	var back: Button = GarageKeys.key(Tr.t("menu.back"), "chevron-left", false, 46.0, 17, false)
+	back.name = "Back"
+	back.custom_minimum_size.x = 132
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	foot.add_child(back)
 	_boss_board(foot)                         # T-301: a foto do chefe da regiao (Rival1) e se ele aceita o desafio
-	var sp2 := Control.new()
-	sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	foot.add_child(sp2)
 	var done: Array = _gs.contracts_state()["done"]
 	if not done.is_empty():
-		var last: Dictionary = done[0]
-		var ll: Label = UiTheme.label(Tr.t("market.last", [String(last["origin"]), String(last["destination"]), Tr.yen(int(last["paid"]))]), 12, UiTheme.GOOD)
-		ll.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		ll.custom_minimum_size = Vector2(170, 0)
-		ll.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		foot.add_child(ll)
-	var refresh: Button = UiTheme.button(Tr.t("market.refresh"), Vector2(170, 44))
-	refresh.icon = UiKit.icon("rotate-ccw")
+		FreightKit.last_strip(foot, done[0])
+	foot.add_child(UiKit.spacer())
+	var refresh: Button = GarageKeys.key(Tr.t("market.refresh"), "rotate-ccw", false, 46.0, 17, false)
+	refresh.name = "Refresh"
+	refresh.custom_minimum_size.x = 150
 	refresh.pressed.connect(func() -> void:
 		_gs.refresh_contracts()
 		_rebuild())
 	foot.add_child(refresh)
-	root.add_child(foot)
-	if first_btn != null:
-		first_btn.grab_focus.call_deferred()
+	ui.merge({"back": back, "refresh": refresh})
+	return foot
 
 
 ## T-301: o chefe da regiao em "foto" (placa do menu novo) e se ele aceita o desafio ou o que falta.
@@ -93,74 +177,90 @@ func _boss_board(parent: Control) -> void:
 	parent.add_child(plate)
 
 
-## Redesenha a tela inteira (depois de ATUALIZAR).
+## Depois de ATUALIZAR: so o quadro muda (as etiquetas novas sao presas uma a uma); o foco fica no ATUALIZAR.
 func _rebuild() -> void:
-	for c in get_children():
+	_fill_board(true)
+
+
+## (Re)builds the board: the contracts (labels) and then the routes still locked. Chooses the first contract that
+## can be taken (or the first one) and gives it the keyboard focus on the first build.
+func _fill_board(refreshed: bool) -> void:
+	var list: VBoxContainer = ui["list"]
+	for c in list.get_children():
+		list.remove_child(c)
 		c.queue_free()
-	_ready()
+	_rows.clear()
+	selected = {}
+	_sel_row = null
+	var first: HBoxContainer = null
+	var first_ok: HBoxContainer = null
+	for c in _gs.contract_board():
+		var row: HBoxContainer = _contract_row(list, c)
+		if first == null:
+			first = row
+		if first_ok == null and String((row.get_meta("info") as Dictionary)["reason"]) == "":
+			first_ok = row
+	var locked: Array[RouteDef] = []
+	for r in all_routes():                            # trechos ainda bloqueados aparecem no fim
+		if not _gs.route_unlocked(r):
+			locked.append(r)
+	if not locked.is_empty():
+		var cap: HBoxContainer = GarageKit.engraved(Tr.t("market.locked_routes"), "road")
+		cap.name = "LockedCaption"
+		list.add_child(cap)
+		for r in locked:
+			_row(list, r)
+	(ui["count"] as Label).text = Tr.t("market.count", [_rows.size()])
+	var pick: HBoxContainer = first_ok if first_ok != null else first
+	if pick != null:
+		_select(pick, false)
+		if not refreshed:
+			_focus.call_deferred(pick.get_meta("slip"))
+	if refreshed and DisplayServer.get_name() != "headless":
+		for i in list.get_child_count():               # the new labels are pinned one by one (a short fade)
+			var n: Control = list.get_child(i) as Control
+			n.modulate.a = 0.0
+			n.create_tween().tween_property(n, "modulate:a", 1.0, 0.14).set_delay(0.04 * float(i))
 
 
-func _contract_row(list: VBoxContainer, c: Dictionary) -> Button:
-	var r: RouteDef = load("res://data/routes/%s.tres" % c["route"]) as RouteDef
-	var cargo: CargoDef = load("res://data/cargo/%s.tres" % c["cargo"]) as CargoDef
-	var reason: String = _gs.contract_block_reason(c)
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiTheme.box(Color(1, 1, 1, 0.035 if reason == "" else 0.015), Color(1, 1, 1, 0.08), 1, 10, 12))
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 14)
-	card.add_child(h)
-	var ic := TextureRect.new()
-	ic.texture = UiKit.icon(cargo.icon if cargo else "package")
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(36, 36)
-	ic.modulate = UiTheme.CYAN if reason == "" else UiTheme.TEXT_DIM
-	h.add_child(ic)
-	var info := VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_constant_override("separation", 0)
-	var title := HBoxContainer.new()
-	title.add_child(UiKit.heading("%s · %s t" % [Tr.t("cargo." + String(c["cargo"])), _num(float(c["weight_t"]))], 21, UiTheme.TEXT if reason == "" else UiTheme.TEXT_DIM))
-	var trait_kind: String = String(c.get("trait", "normal"))
-	if trait_kind in ["fragile", "heavy", "perishable"]:
-		title.add_child(UiKit.heading("  " + Tr.t("market." + trait_kind), 15, UiTheme.WARN))
-	elif float(c.get("fragility", 1.0)) >= 1.5:
-		title.add_child(UiKit.heading("  " + Tr.t("market.fragile"), 15, UiTheme.WARN))
-	var need: StringName = Contracts.needs_of(c)                 # T-145: so bau / so graneleira
-	if need != &"any":
-		title.add_child(UiKit.heading("  " + Tr.t("market.needs." + String(need)), 15, UiTheme.CYAN))
-	info.add_child(title)
-	info.add_child(UiTheme.label("%s  →  %s" % [String(c["origin"]), String(c["destination"])], 16, UiTheme.TEXT))
-	info.add_child(UiTheme.label("%s  ·  %s" % [Tr.t("route." + String(c["route"])), Tr.t("scenery." + String(r.scenery))], 13, UiTheme.TEXT_DIM))
-	var refusal: Dictionary = _gs.rival_refusal(String(c["route"]))
-	if not bool(refusal.get("ok", true)):
-		var rl: Label = UiTheme.label("%s: “%s”" % [String(refusal["name"]), String(refusal["line"])], 14, UiTheme.WARN)
-		rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		rl.custom_minimum_size = Vector2(420, 0)
-		info.add_child(rl)
-		info.add_child(UiTheme.label(Tr.t("market.rival_needs", [int(refusal["min_fame"]), int(refusal["min_destaque"]), _gs.fame(), _gs.destaque()]), 12, UiTheme.TEXT_DIM))
-	h.add_child(info)
-	var money := VBoxContainer.new()
-	money.add_theme_constant_override("separation", -2)
-	var val: Label = UiKit.heading(Tr.yen(int(c["reward"])), 24, UiTheme.GOLD)
-	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	money.add_child(val)
-	var dl: int = int(float(c.get("deadline_s", r.deadline())))
-	var km: Label = UiTheme.label("%s km  ·  %d:%02d" % [_km(r), dl / 60, dl % 60], 15, UiTheme.TEXT_DIM)
-	km.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	money.add_child(km)
-	h.add_child(money)
-	var b: Button
-	if reason == "":
-		b = UiKit.primary_button(Tr.t("market.accept"), "", Vector2(150, 46))
-		b.pressed.connect(func() -> void: contract_chosen.emit(c))
-	else:
-		b = UiTheme.button(reason, Vector2(150, 46))
-		b.add_theme_font_size_override("font_size", 15)
-		b.disabled = true
-	h.add_child(b)
-	list.add_child(card)
-	return b
+func _contract_row(list: VBoxContainer, c: Dictionary) -> HBoxContainer:
+	var row: HBoxContainer = FreightKit.slip_row(FreightKit.info(_gs, c))
+	row.set_meta("contract", c)
+	var slip: Control = row.get_meta("slip")
+	# tappable BEFORE entering the list: the TouchScroll turns the STOP into PASS when the label enters (drag scrolls)
+	FreightKit.tappable(slip, func() -> void: _select(row, true), func() -> void: _accept(c))
+	list.add_child(row)
+	_rows.append(row)
+	return row
+
+
+## Keyboard/controller focus on the first label (the board may have been redrawn before this runs).
+func _focus(slip: Object) -> void:
+	if is_instance_valid(slip) and (slip as Control).is_inside_tree():
+		(slip as Control).grab_focus()
+
+
+## Shows contract `row` on the sheet (lamp lit, label pulled out). `animate` = the player chose it.
+func _select(row: HBoxContainer, animate: bool) -> void:
+	if not is_instance_valid(row):
+		return
+	if row == _sel_row and is_instance_valid(ui.get("accept")):
+		return
+	_sel_row = row
+	selected = row.get_meta("contract")
+	_sel_info = row.get_meta("info")
+	for r in _rows:
+		FreightKit.mark(r, r == row)
+	var neon: NeonButton = FreightSheet.build(ui["sheet"], ui["sheet_foot"], _sel_info, animate)
+	neon.pressed.connect(func() -> void: _accept(selected))
+	ui["accept"] = neon
+
+
+## Aceita o contrato (so se puder: o neon apagado e as etiquetas bloqueadas nao fazem nada).
+func _accept(c: Dictionary) -> void:
+	if c.is_empty() or _gs.contract_block_reason(c) != "":
+		return
+	contract_chosen.emit(c)
 
 
 ## 9.5 -> "9,5"; 12.0 -> "12".
@@ -192,49 +292,8 @@ static func route_km(r: RouteDef) -> float:
 	return m / 1000.0
 
 
-func _row(list: VBoxContainer, r: RouteDef) -> Button:
-	var unlocked: bool = _gs.route_unlocked(r)
-	var won: bool = _gs.route_won(String(r.id))
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiTheme.box(Color(1, 1, 1, 0.035 if unlocked else 0.015), Color(1, 1, 1, 0.08), 1, 10, 12))
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 16)
-	card.add_child(h)
-	var ic := TextureRect.new()                       # cenario
-	ic.texture = UiKit.icon(String(SCENERY_ICON.get(String(r.scenery), "route")))
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(40, 40)
-	ic.modulate = UiTheme.CYAN if unlocked else UiTheme.TEXT_DIM
-	h.add_child(ic)
-	var info := VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_constant_override("separation", 0)
-	info.add_child(UiKit.heading(Tr.t("route." + String(r.id)), 22, UiTheme.TEXT if unlocked else UiTheme.TEXT_DIM))
-	var rival: RivalDef = RivalCatalog.find(String(r.rival_id))
-	var sub: String = "%s  ·  %s: %s" % [Tr.t("scenery." + String(r.scenery)), Tr.t("campaign.rival"), RivalDef.shown_name(rival) if rival else "—"]
-	info.add_child(UiTheme.label(sub, 15, UiTheme.TEXT_DIM))
-	var rec: Dictionary = (_gs.profile["routes_done"] as Dictionary).get(String(r.id), {})
-	if RaceRecord.best_time(rec, String(r.id)) >= 0.0:   # T-328: a lost race leaves no best_time (used to crash)
-		info.add_child(UiTheme.label("%s: %s" % [Tr.t("campaign.best"), RaceRecord.shown(rec, String(r.id), "")], 14, UiTheme.GOOD))
-	h.add_child(info)
-	var money := VBoxContainer.new()
-	money.add_theme_constant_override("separation", -2)
-	var val: Label = UiKit.heading(Tr.yen(r.freight), 24, UiTheme.GOLD)
-	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	money.add_child(val)
-	var km: Label = UiTheme.label("%s km" % _km(r), 15, UiTheme.TEXT_DIM)
-	km.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	money.add_child(km)
-	h.add_child(money)
-	var b: Button
-	if unlocked:                                     # (trechos liberados aparecem como contratos)
-		b = UiKit.primary_button(Tr.t("market.accept"), "", Vector2(150, 46))
-	else:
-		b = UiTheme.button(Tr.t("market.locked", [r.fame_required]), Vector2(150, 46))
-		b.icon = UiKit.icon("lock")
-		b.add_theme_font_size_override("font_size", 16)
-		b.disabled = true
-	h.add_child(b)
-	list.add_child(card)
-	return b
+## Trecho ainda bloqueado por Fama (vidro escuro com cadeado; nao e botao).
+func _row(list: VBoxContainer, r: RouteDef) -> Control:
+	var p: PanelContainer = FreightKit.locked_row(_gs, r)
+	list.add_child(p)
+	return p

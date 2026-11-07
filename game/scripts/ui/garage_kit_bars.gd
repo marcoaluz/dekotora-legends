@@ -12,7 +12,8 @@ static var _stamp_seen: Dictionary = {}
 
 
 ## Title of the screen: [CD] [band: crest + GARAGEM]. Returns the box; the GoldText is in meta "title".
-static func title(text: String) -> HBoxContainer:
+## `kamon` = crest of the screen (T-334: the freight market uses the coin).
+static func title(text: String, kamon: String = "wheel") -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.name = "Title"
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -27,7 +28,7 @@ static func title(text: String) -> HBoxContainer:
 	band.style.content_margin_top = 3
 	band.style.content_margin_bottom = 5
 	band.row.add_theme_constant_override("separation", 7)
-	band.row.add_child(KamonIcon.make("wheel", 24.0, KitPalette.GOLD))
+	band.row.add_child(KamonIcon.make(kamon, 24.0, KitPalette.GOLD))
 	var g: GoldText = GoldText.make(text, 24, GoldText.Metal.GOLD)
 	g.name = "TitleText"
 	g.size_flags_vertical = Control.SIZE_SHRINK_CENTER

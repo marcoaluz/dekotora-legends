@@ -98,6 +98,10 @@ game/
                             amostras de cor, texto que encolhe/quebra sem alargar o painel (T-333)
       garage_kit_bars.gd    GarageKitBars: título CD + faixa, placas de madeira (dinheiro/Fama/Destaque), faixas de
                             vidro da barra de baixo, entrada animada, etiqueta de papel com preço e carimbo (T-333)
+      freight_market.gd     FreightMarket: mercado de fretes no kit (quadro de etiquetas + folha + neon ACEITAR) (T-334)
+      freight_kit.gd        FreightKit: etiqueta de carga de papel, vidro do trecho bloqueado, seta, visor do rodapé (T-334)
+      freight_sheet.gd      FreightSheet: folha de frete com clipe do contrato escolhido + ACEITAR em neon (T-334)
+      freight_debug.gd      FreightDebug: --market-demo=done / --market-scroll=end (perfil de demonstração) (T-334)
       result_demo.gd        ResultDemo: resultados de demonstração para print e depuração; não toca no perfil (T-328)
       result_kit_cards.gd   ResultKitCards: grupos do resultado montados com o kit (T-328)
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)

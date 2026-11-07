@@ -371,6 +371,41 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-334 — MERCADO DE FRETES refeito com o kit (T-328 fase 2, tela 2 de 4) (2026-11-07) — A CONFERIR
+
+**Como ver**: menu → FRETES (a casinha) → o mercado abre. Sem mexer no seu perfil:
+`godot --path game res://scenes/menu/main_menu.tscn -- --screen=market --demo-body=base` (perfil de demonstração;
+também `--campaign-demo=novo` = perfil novo com trechos de cadeado, `--campaign-demo=recusa` = o rival recusa,
+`--demo-body=graneleira`, `--market-demo=done` = com um frete entregue no rodapé, `--lang=en`, `--reduce-ui-fx`).
+Prints em `docs/capturas_t334/antes/` e `docs/capturas_t334/depois/` (`pc_1920x1080_*`, `pc_1366x768_*`,
+`celular_2400x1080_*`).
+
+**O que mudou (só o visual; contratos, sorteio, carga, peso, capacidade e regras são os mesmos)**:
+- Topo: marca "CD" e a faixa laqueada **MERCADO DE FRETES** em ouro; placas de madeira com o caminhão (modelo e
+  capacidade), o dinheiro e a Fama.
+- Esquerda: placa de aço **QUADRO DE FRETES**. Cada contrato é uma **etiqueta de carga de papel** presa com tachinhas:
+  desenho da carga, carga e peso, cidade › cidade, valor em número de painel, distância e prazo e o **carimbo vermelho**
+  FRÁGIL / PESADA / PERECÍVEL. O que não dá para aceitar fica mais apagado com o motivo em tinta vermelha (BAÚ PEQUENO,
+  RIVAL RECUSA...). Trechos com cadeado no fim, em vidro escuro, com a Fama que falta em LED vermelho.
+- Direita: placa de aço com a **FOLHA DE FRETE** do contrato escolhido (papel com clipe, um pouco torto, carimbo, brasão
+  do cenário, ORIGEM › DESTINO, distância, prazo, peso, VALOR) e o **ACEITAR em neon** (o único neon da tela; apagado
+  quando não dá). Embaixo da folha: o que o tipo de carga faz na corrida, ou a fala do rival que recusa.
+- Barra de baixo: VOLTAR e ATUALIZAR em teclas, a foto do chefe (igual) e o visor ÚLTIMO ENTREGUE.
+
+**Mudança no jeito de aceitar (confirmar)**: antes cada linha tinha o seu ACEITAR rosa (1 toque). Agora **tocar numa
+etiqueta escolhe** (a lâmpada verde acende e a folha muda) e o **ACEITAR** da folha aceita: 2 toques no celular/mouse.
+No teclado/controle continua 1 tecla: as setas escolhem e Enter/A aceita direto.
+
+**Para o Marco decidir**:
+1. Aprovar o mercado novo (prints `depois/` lado a lado com os `antes/`). Dá para ler no celular?
+2. Aceitar em 2 toques (etiqueta + ACEITAR neon) está bom, ou prefere 1 toque (um botão pequeno em cada etiqueta,
+   aí a tela teria vários botões acesos)?
+3. Brasões de **cidade** e **montanha**: hoje o litoral usa a onda e os outros dois usam a estrada. Quer 2 brasões novos?
+
+Depois: Diário → Opções, uma por vez.
+
+---
+
 ## T-333 — GARAGEM refeita com o kit (T-328 fase 2, tela 1 de 4) (2026-11-06) — A CONFERIR
 
 **Como ver**: menu → GARAGEM. Sem mexer no seu perfil:

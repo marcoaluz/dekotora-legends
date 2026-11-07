@@ -135,3 +135,6 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - Garagem (T-333): placa de aço nos 2 painéis; dentro só vidro (cartões, LCD) ou papel (etiqueta de loja com clipe,
   ficha técnica impressa); "escolhido" = tecla afundada + letras douradas + lâmpada verde (nunca só cor); carimbo
   INSTALADA na etiqueta; neon só na ação principal da ficha (apagado quando não dá); amostras de laca para cores.
+- Mercado de fretes (T-334): contrato = etiqueta de carga de papel com tachinhas na placa de aço (pictograma impresso,
+  carimbo vermelho do tipo de carga, motivo em tinta vermelha quando não dá); escolhido = sai da fila + mais claro +
+  lâmpada verde; a ficha completa é a folha com clipe girada 1,2°; um neon (ACEITAR) na folha.

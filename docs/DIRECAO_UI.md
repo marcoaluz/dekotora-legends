@@ -2,8 +2,8 @@
 
 Status: **PROPOSTA para o Marco aprovar.** Escrita a partir do menu da T-300 (faixas pintadas, placas de dinheiro e
 fama, rádio CB, logo cromado com o selo neon), da tela de resultado da T-310 e dos materiais que já existem no jogo.
-Vale para todas as telas fora da corrida: Vitória/Derrota (primeira, T-328), depois Garagem, Mercado de fretes,
-Diário e Opções (uma por tarefa).
+Vale para todas as telas fora da corrida: Vitória/Derrota (primeira, T-328), depois Garagem (T-333), Mercado de
+fretes (T-334), Diário e Opções (uma por tarefa).
 
 ## 1. A ideia em uma frase
 
@@ -206,11 +206,39 @@ Diferenças do mock acima: só as 4 abas têm brasão (subcategorias com ícone 
 de Dados (a etiqueta tem nome e preço); opções de LED/posição são teclas com lâmpada (só NOITE é interruptor);
 INSTALADA / NÃO CABE são carimbo na etiqueta. Prints em `docs/capturas_t333/antes|depois/`.
 
-### Mercado de fretes (próxima tarefa, só proposta)
+### Mercado de fretes (proposta da T-328; FEITO na T-334, ver "Mercado de fretes feito" logo abaixo)
 
 O balcão da casinha de Fretes (T-323): cada contrato é uma **folha de frete** (`PaperSlip`) presa num quadro de
 madeira laqueada, com o carimbo do tipo de carga (frágil, pesada...), o valor em número de painel e o brasão do
 trecho; o escolhido fica por cima, levemente girado; ACEITAR = neon. O chefe na placa com retrato (como hoje).
+
+### Mercado de fretes feito (T-334: `scripts/ui/freight_market.gd`, `freight_kit.gd`, `freight_sheet.gd`)
+
+```
++--------------------------------------------------------------------------------------------------------+
+| [CD] [faixa: (moeda) MERCADO DE FRETES em ouro]      [madeira: CAMINHAO Bau medio . ate 12 t][DINHEIRO][FAMA] |
+| +-- placa de aco: (caixa) QUADRO DE FRETES ---- 4 contratos --+  +-- placa de aco (folha de frete) ---+ |
+| | (o) [etiqueta: (pict) Madeira . 12 t      [PESADA]  19.800 ¥ ]| |        clipe                        | |
+| |     [ Chigasaki -> Atami                          3,0 km . 2:13]| | [papel girado 1,2 graus:           | |
+| |     [ Trecho 1 . Rodovia costeira . Litoral                   ]| |  Madeira . 12 t          [PESADA]  | |
+| | ( ) [etiqueta mais apagada ...              BAU PEQUENO (tinta)]| |  (onda) Trecho 1 . Rodovia . Litoral| |
+| | ( ) [etiqueta ...                           RIVAL RECUSA       ]| |  ORIGEM Chigasaki -> DESTINO Atami | |
+| | (estrada) TRECHOS BLOQUEADOS (gravado)                          | |  Distancia 3,0 km / Prazo / Peso   | |
+| | [vidro: (brasao) Trecho 2 . Viaduto  30.000 ¥   (cadeado) 20 FAMA]| |  VALOR            19.800 ¥ ]      | |
+| +---------------------------------------------------------------+ | (lampada) PESADA: acelera menos     | |
+|                                                                    | [        ACEITAR        ] neon     | |
+|                                                                    +------------------------------------+ |
+| [< VOLTAR]  [foto do chefe]  [vidro: ULTIMO ENTREGUE (o) Chigasaki -> Atami  pago 18.700 ¥]  [ATUALIZAR] |
++--------------------------------------------------------------------------------------------------------+
+```
+Diferenças da proposta acima: (a) as etiquetas ficam presas na **placa de aço** (tachinhas de latão), não num quadro
+de madeira: "um material por nível" (dentro do aço só papel e vidro) e a mesma cara da garagem; (b) "o escolhido por
+cima, girado" virou duas coisas: a etiqueta escolhida sai da fila, fica mais clara e acende a lâmpada verde, e a
+**folha da direita** (a ficha completa dele) é que fica girada 1,2°; (c) o brasão do trecho é o do **cenário** (onda
+no litoral, estrada na cidade e na montanha: não existe brasão de cidade/montanha); (d) ACEITAR = neon só na folha
+(um por tela): tocar numa etiqueta escolhe, Enter/A numa etiqueta aceita direto; (e) a foto do chefe continua a peça
+da T-301 (madeira laqueada; letras ainda na fonte antiga); (f) a placa da direita não tem placa gravada em cima (o
+espaço vai para a fala do rival); se a fala não couber, ela rola dentro da placa e o ACEITAR fica sempre embaixo. Prints em `docs/capturas_t334/antes|depois/`.
 
 ### Diário de direção (próxima tarefa, só proposta)
 

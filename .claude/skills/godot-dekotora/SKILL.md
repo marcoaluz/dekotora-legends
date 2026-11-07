@@ -1368,6 +1368,19 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   (`GarageSlotPicker._fit_list`). Não use o tamanho atual da placa (realimenta e nunca encolhe).
 - Prints: `bash tools/capture_t333.sh [PASTA] [TAMANHOS]` (`CASES=...`, `GAME=` para o "antes" numa cópia).
 
+## Mercado de fretes no kit (T-334)
+
+- `FreightMarket` (tela, escolha, sinais) + `FreightKit` (etiqueta de carga, vidro do trecho bloqueado, `Arrow`) +
+  `FreightSheet` (folha + neon) + `FreightDebug`. Reaproveita `GarageKit`/`GarageKeys`/`GarageKitBars` e
+  `GaragePreviewUi.make_tappable` (toque escolhe; Enter/A aceita; foco do teclado escolhe). `fm.ui` tem as peças.
+- **Armadilha (TouchScroll)**: chame `make_tappable` (que põe STOP) ANTES de pôr o cartão na lista; o TouchScroll só
+  troca STOP por PASS quando o nó entra (se for depois, o cartão segura o arraste e a lista não rola por toque).
+- **Armadilha (nome repetido)**: irmãos com o mesmo `name` viram `@PanelContainer@N` ao entrar; teste por meta
+  (`locked_route`), não por `find_children("Locked")`.
+- **Armadilha (seta)**: Barlow e Share Tech Mono não têm "→" (a Saira tem); use `FreightKit.arrow(cor)`.
+- Prints `bash tools/capture_t334.sh` (menu com `--screen=market` + `--demo-body=`/`--campaign-demo=`, nunca o perfil
+  do Marco); testes `-- --only=freight_t334`.
+
 ## Câmera de dentro da cabine (T-325)
 
 - Código em `scripts/road3d/cockpit/` (só visual local; `scripts/sim/` e `scripts/net/` não podem citar "Cockpit", o teste

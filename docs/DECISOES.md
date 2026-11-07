@@ -2937,3 +2937,43 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   lateral...); (b) o Destaque da peça fica no LCD de "Dados", não na etiqueta (a etiqueta fica com nome e preço);
   (c) cores = amostras de laca (sim), mas as opções de LED/posição são teclas com lâmpada, não `MetalSwitch` (o
   interruptor tem ~180 de largura e não cabe 2 por linha na ficha); só NOITE é interruptor.
+
+## 2026-11-07 · Mercado de fretes refeito com o kit de UI (T-334 = T-328 fase 2, tela 2 de 4)
+- Só a camada visual: contratos, sorteio do quadro, carga, peso, capacidade, motivos (baú pequeno, precisa de baú,
+  rival recusa), trechos bloqueados por Fama, ATUALIZAR, ACEITAR e o caminho até a corrida continuam os mesmos
+  (`GameState`/`Contracts` não mudaram). Mesmo idioma da Vitória e da Garagem (T-333), reaproveitando `GarageKit`,
+  `GarageKeys`, `GarageKitBars` e `GaragePreviewUi.make_tappable` (nada copiado).
+- Decisões tomadas sem o Marco (confirmar):
+  1. Duas placas de aço como na garagem: à esquerda o **QUADRO DE FRETES** (lista com rolagem por toque), à direita a
+     **FOLHA DE FRETE** do contrato escolhido. Cada contrato é uma **etiqueta de carga de papel presa com 2 tachinhas
+     de latão** (pictograma impresso da carga, carga · peso, origem › destino, trecho · cenário · SÓ BAÚ, valor em
+     número de painel, km · prazo, carimbo vermelho FRÁGIL / PESADA / PERECÍVEL).
+  2. **Um neon por tela**: antes cada linha tinha o seu ACEITAR rosa; agora só a folha da direita tem ACEITAR (neon).
+     Para não perder o "um clique": tocar/clicar numa etiqueta **escolhe** (a folha muda); **Enter/A na etiqueta aceita
+     direto** (o foco do teclado/controle já escolhe, igual ao ACEITAR da linha antiga); o neon aceita a escolhida. No
+     celular/mouse aceitar passou a ser 2 toques (etiqueta + ACEITAR). Se o Marco preferir 1 toque, dá para pôr um
+     botão pequeno em cada etiqueta (mas aí deixa de ser "um neon por tela").
+  3. "Escolhida" = a etiqueta sai um pouco da fila (para a direita), fica mais clara (por cima das outras) e a lâmpada
+     verde ao lado dela, na placa, acende (nunca só cor). Começa escolhida a primeira que pode ser aceita.
+  4. Contrato que não pode ser aceito: etiqueta mais apagada, o motivo impresso em tinta vermelha (BAÚ PEQUENO,
+     PRECISA DE TANQUE, RIVAL RECUSA) e o neon apagado na folha; a fala do rival e o que ele exige (Fama/destaque)
+     aparecem embaixo da folha com lâmpada âmbar (antes ficavam dentro da linha, deixando-a alta).
+  5. Folha de frete = papel com o clipe de aço da etiqueta da garagem, girado 1,2° (como uma folha posta no balcão):
+     título, carimbo do tipo de carga, brasão do cenário (onda = litoral; estrada = cidade e montanha, porque não há
+     brasão de cidade/montanha), ORIGEM › DESTINO, Distância, Prazo, Peso (vermelho se passar da capacidade) e VALOR.
+     Embaixo, com lâmpada âmbar, o que o tipo de carga faz na corrida (texto que já existia, `cargo.trait.*`) ou, se
+     o rival recusa, a fala dele e o que exige. A folha fica numa rolagem própria (se um texto longo não couber, rola
+     ali dentro) e o ACEITAR fica fixo embaixo: a barra de baixo nunca sai da tela (960x540 e celular 20:9).
+  6. Trechos ainda bloqueados por Fama: janela de vidro escuro (não é botão) com o brasão do cenário, nome, rival,
+     melhor tempo em LED verde, valor apagado e o cadeado + "20 FAMA" em LED vermelho, sob a placa gravada TRECHOS
+     BLOQUEADOS.
+  7. Topo: marca CD + faixa MERCADO DE FRETES em ouro com o brasão da moeda; placas de madeira CAMINHÃO (modelo ·
+     até N t), DINHEIRO e FAMA. Barra de baixo: VOLTAR e ATUALIZAR em teclas, a foto do chefe (T-301, igual) e o visor
+     ÚLTIMO ENTREGUE (lâmpada verde, origem › destino, "pago 18.700 ¥").
+  8. Entrada igual à da garagem (placas pelos lados, topo desce, barra sobe); trocar de contrato = a folha aparece
+     rápido e o carimbo bate; ATUALIZAR = as etiquetas novas aparecem uma a uma. "Reduzir efeitos": só aparecem.
+  9. A seta "→" das cidades virou uma seta desenhada (as fontes do kit não têm "→"); o texto `market.last` (com "→")
+     deixou de ser usado. Faltava o texto `market.needs.tank` (aparecia "market.needs.tank" na etiqueta do diesel):
+     agora "SÓ TANQUE" / "TANK ONLY".
+- A foto do chefe (`RivalPortrait`, T-301) não foi mexida: é a mesma peça do menu e da Campanha e já é madeira
+  laqueada com moldura dourada; as letras dela ainda são da fonte antiga (Rajdhani).
