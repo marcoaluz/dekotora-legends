@@ -371,6 +371,37 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-335 — DIÁRIO DE DIREÇÃO refeito com o kit (T-328 fase 2, tela 3 de 4) (2026-11-07) — A CONFERIR
+
+**Como ver**: menu → DIÁRIO. Sem mexer no seu perfil:
+`godot --path game res://scenes/menu/main_menu.tscn -- --screen=diary --campaign-demo=recusa --diary-demo=records`
+(perfil de demonstração com o trecho 1 vencido e o trecho 2 perdido; também `--campaign-demo=novo` = perfil novo,
+`--demo-body=base --diary-demo=all` = tudo vencido, `--diary-demo=career` = a confirmação de NOVA CARREIRA aberta,
+`--lang=en`, `--reduce-ui-fx`). Prints em `docs/capturas_t335/antes/` e `docs/capturas_t335/depois/`
+(`pc_1920x1080_*`, `pc_1366x768_*`, `celular_2400x1080_*`).
+
+**O que mudou (só o visual; recordes, tempos, posições e o save são os mesmos)**:
+- Topo: marca "CD" e a faixa laqueada **DIÁRIO DE DIREÇÃO** em ouro com o brasão do livro; placas de madeira com
+  TRECHOS VENCIDOS (1/3), DINHEIRO e FAMA.
+- Meio: placa de aço **REGISTRO DE TRECHOS** com a **página de um caderno de bordo** (papel pautado, margem vermelha,
+  lombada de laca com pesponto dourado). Cada trecho é uma entrada: brasão do cenário na margem, nome e uma linha
+  pequena (cenário · km · rival), melhor tempo (m:ss,cc) e melhor posição em número de painel e a situação como
+  **carimbo**: VENCIDO (vermelho) ou ABERTO (tinta escura); o bloqueado mostra o cadeado e a Fama que pede.
+- Barra de baixo: VOLTAR (tecla) e **NOVA CARREIRA** como tecla vermelha com **tampa de segurança**: ao apertar, a
+  tampa levanta e a confirmação aparece (a confirmação também ficou com a cara nova; CANCELAR começa com o foco).
+- Entrada: as entradas aparecem uma a uma e o carimbo VENCIDO bate na página (o primeiro toque pula a animação).
+
+**Para o Marco decidir**:
+1. Aprovar o Diário novo (prints `depois/` lado a lado com os `antes/`). Dá para ler no celular?
+2. A tampa da NOVA CARREIRA: hoje um aperto já levanta a tampa e abre a confirmação (como antes: 2 toques no total).
+   Prefere que o 1º toque só levante a tampa e o 2º peça a confirmação (3 toques, mais difícil de apertar sem querer)?
+3. A página com 3 trechos fica com muitas pautas vazias embaixo (o caderno "ainda sendo preenchido"). Está bom, ou
+   prefere a placa mais baixa e o caminhão do menu aparecendo embaixo?
+
+Depois: Opções (a última tela da fase 2).
+
+---
+
 ## T-334 — MERCADO DE FRETES refeito com o kit (T-328 fase 2, tela 2 de 4) (2026-11-07) — A CONFERIR
 
 **Como ver**: menu → FRETES (a casinha) → o mercado abre. Sem mexer no seu perfil:

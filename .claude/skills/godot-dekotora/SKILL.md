@@ -1381,6 +1381,17 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Prints `bash tools/capture_t334.sh` (menu com `--screen=market` + `--demo-body=`/`--campaign-demo=`, nunca o perfil
   do Marco); testes `-- --only=freight_t334`.
 
+## Diário no kit (T-335)
+
+- `DrivingDiary` (tela; `rows()` = textos, testes antigos; `entries()` = o que a página imprime) + `DiaryKit` (página
+  pautada `PageStyle`, entradas de 2 pautas, `intro` pulável) + `CareerConfirm` + `SafetyKey` (kit) + `DiaryDebug`.
+- **Armadilha (call_deferred com objeto que morre)**: `X.call_deferred(self)` de um nó que os testes libertam no mesmo
+  quadro dá "Cannot convert argument 1 from Object to Object". Só agende quando precisa (`DiaryDebug.arg() == "career"`).
+- **Armadilha (som nos testes)**: tecla que toca `AudioBus.play_ui` num teste deixa o MP3 tocando no fim ("2 ObjectDB
+  instances leaked"); a `SafetyKey` não toca som sem janela.
+- Share Tech Mono não tem ō/ū (nomes de rival): linha com nome de rival usa `KitPalette.text()`.
+- Prints `bash tools/capture_t335.sh` (`--screen=diary` + `--campaign-demo=`/`--demo-body=` + `--diary-demo=`).
+
 ## Câmera de dentro da cabine (T-325)
 
 - Código em `scripts/road3d/cockpit/` (só visual local; `scripts/sim/` e `scripts/net/` não podem citar "Cockpit", o teste

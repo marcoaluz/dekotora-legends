@@ -201,7 +201,7 @@ func _show_diary() -> void:
 	var d := DrivingDiary.new()
 	d.build(get_node("/root/GameState"))
 	d.back_pressed.connect(_back_to("diary"))
-	d.new_career_pressed.connect(_confirm_new_career)
+	d.new_career_pressed.connect(func() -> void: _confirm_new_career(d.career_closed))
 	_panel.add_child(d)
 	d.first_button.grab_focus.call_deferred()
 
@@ -215,39 +215,19 @@ func _back_to(id: String) -> Callable:
 			home.banner(id).grab_focus.call_deferred()
 
 
-func _confirm_new_career() -> void:
-	var shade := ColorRect.new()                  # modal: escurece o fundo e bloqueia cliques
-	shade.color = Color(0, 0, 0, 0.6)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_panel.add_child(shade)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.add_child(center)
-	var p: PanelContainer = UiKit.glass_panel(0.96)
-	p.custom_minimum_size = Vector2(460, 0)
-	center.add_child(p)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	p.add_child(v)
-	v.add_child(UiKit.screen_title(Tr.t("menu.new_career_q"), "rotate-ccw"))
-	var warn: Label = UiTheme.label(Tr.t("menu.new_career_warn"), 17, UiTheme.TEXT_DIM)
-	warn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	warn.custom_minimum_size = Vector2(430, 0)
-	v.add_child(warn)
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_END
-	var cancel: Button = UiTheme.button(Tr.t("menu.cancel"), Vector2(150, 46))
-	cancel.pressed.connect(shade.queue_free)
-	row.add_child(cancel)
-	var ok: Button = UiKit.primary_button(Tr.t("menu.confirm"), "", Vector2(200, 46))
-	ok.pressed.connect(func() -> void:
+## NOVA CARREIRA: confirmacao (T-335: no kit, CareerConfirm). `on_cancel` = o Diario fecha a tampa da tecla.
+func _confirm_new_career(on_cancel: Callable = Callable()) -> void:
+	var dlg := CareerConfirm.make()
+	_panel.add_child(dlg)
+	dlg.cancelled.connect(func() -> void:
+		dlg.queue_free()
+		if on_cancel.is_valid():
+			on_cancel.call())
+	dlg.confirmed.connect(func() -> void:
 		var gs: Node = get_node("/root/GameState")
 		gs.new_profile()
 		stage.set_body(String(gs.profile.get("body", "base")))
 		_show_main())
-	row.add_child(ok)
-	v.add_child(row)
-	cancel.grab_focus.call_deferred()             # o foco comeca no botao seguro
 
 
 func _show_options() -> void:

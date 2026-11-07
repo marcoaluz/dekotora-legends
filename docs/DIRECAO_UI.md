@@ -3,7 +3,7 @@
 Status: **PROPOSTA para o Marco aprovar.** Escrita a partir do menu da T-300 (faixas pintadas, placas de dinheiro e
 fama, rádio CB, logo cromado com o selo neon), da tela de resultado da T-310 e dos materiais que já existem no jogo.
 Vale para todas as telas fora da corrida: Vitória/Derrota (primeira, T-328), depois Garagem (T-333), Mercado de
-fretes (T-334), Diário e Opções (uma por tarefa).
+fretes (T-334), Diário (T-335) e Opções (uma por tarefa).
 
 ## 1. A ideia em uma frase
 
@@ -240,11 +240,41 @@ no litoral, estrada na cidade e na montanha: não existe brasão de cidade/monta
 da T-301 (madeira laqueada; letras ainda na fonte antiga); (f) a placa da direita não tem placa gravada em cima (o
 espaço vai para a fala do rival); se a fala não couber, ela rola dentro da placa e o ACEITAR fica sempre embaixo. Prints em `docs/capturas_t334/antes|depois/`.
 
-### Diário de direção (próxima tarefa, só proposta)
+### Diário de direção (proposta da T-328; FEITO na T-335, ver "Diário feito" logo abaixo)
 
 Um **caderno de bordo** de capa de couro/laca: cada trecho é uma linha de tabela impressa com o recorde em m:ss,cc,
 a melhor posição e um carimbo "VENCIDO" / "ABERTO" / cadeado; o resumo do motorista no alto numa placa gravada;
 NOVA CARREIRA = tecla com tampa de segurança (`MetalSwitch` vermelho), para não apertar sem querer.
+
+### Diário feito (T-335: `scripts/ui/menu/driving_diary.gd`, `diary_kit.gd`, `career_confirm.gd`, `kit/safety_key.gd`)
+
+```
++--------------------------------------------------------------------------------------------------------+
+| [CD] [faixa: (livro) DIARIO DE DIRECAO em ouro]      [madeira: TRECHOS VENCIDOS 1/3] [DINHEIRO] [FAMA]   |
+| +-- placa de aco: (livro) REGISTRO DE TRECHOS ------------------------------------- 3 trechos --+       |
+| | +lombada de laca+ pagina pautada (papel creme, margem vermelha dupla) ----------------------+ |       |
+| | |  :  |      TRECHO                      MELHOR TEMPO   MELHOR POSICAO   SITUACAO           | |       |
+| | |  :  |(onda) Trecho 1 . Rodovia costeira   3:04,37        1o         [VENCIDO] (carimbo)   | |       |
+| | |  :  |       Litoral . 3,0 km . Rival: ...                                                    | |       |
+| | |  :  |(estr) Trecho 2 . Viaduto urbano       -            3o         [ABERTO] (tinta)      | |       |
+| | |  :  |(estr) Trecho 3 . Montanha (chefe)     -            -          (cadeado) BLOQUEADO   | |       |
+| | |  :  |                                                                        60 FAMA      | |       |
+| | |  :  |  ...pautas vazias ate o fim da pagina...                                             | |       |
+| +---------------------------------------------------------------------------------------------+       |
+| [< VOLTAR]                                                   [tampa vermelha sobre NOVA CARREIRA]     |
++--------------------------------------------------------------------------------------------------------+
+```
+Diferenças da proposta acima: (a) a capa de laca virou a **lombada de laca com pesponto dourado** à esquerda da
+página (a página de papel fica na placa de aço: "um material por nível" e a mesma cara da Garagem e dos Fretes);
+(b) o resumo do motorista vai nas **placas de madeira do topo** (TRECHOS VENCIDOS, DINHEIRO, FAMA), como nas outras
+telas, e não numa placa gravada (a placa gravada REGISTRO DE TRECHOS fica no título da página); (c) cada entrada
+ocupa 2 pautas: o nome e, embaixo, uma linha pequena com cenário · km · rival (dados que já existem no trecho); o
+bloqueado mostra cadeado + BLOQUEADO + a Fama pedida (antes: "Bloqueado (falta Fama)"); (d) a tecla com tampa é uma
+peça nova do kit (`SafetyKey`, tecla vinho com tampa de plástico vermelho e alça zebrada), não um `MetalSwitch`: um
+aperto levanta a tampa e já abre a confirmação (mesmo número de toques de antes); cancelar fecha a tampa; (e) sem
+neon: nenhuma ação aqui é a que a tela convida (NOVA CARREIRA apaga o perfil); (f) a confirmação de NOVA CARREIRA
+também passou para o kit (placa de aço, aviso em vidro com lâmpada vermelha, CANCELAR com foco, SIM, RECOMEÇAR em
+tecla vinho). Prints em `docs/capturas_t335/antes|depois/`.
 
 ### Opções (próxima tarefa, só proposta)
 
@@ -273,6 +303,7 @@ posições. "Reduzir efeitos da interface" fica em Gráficos.
 | `NeonButton` | Ação principal em neon |
 | `BrandMark` | Marca curta "CD" animada |
 | `ResultSeal` | Selo animado de vitória/derrota |
+| `SafetyKey` | Tecla com tampa de segurança (ação que apaga algo: NOVA CARREIRA) (T-335) |
 
 Reaproveitados do menu (não duplicados): `ChromeLogo` (agora com reflexo), `NeonSeal`, `JpPattern`, `ShineSweep`,
 `PopHolder`, `LabelFit`, placas `MenuPlates`, `RivalPortrait`.

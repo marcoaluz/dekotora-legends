@@ -89,7 +89,8 @@ game/
     ui/                     HUD, menus, garagem
       kit/                  peças do kit de UI (T-328, docs/DIRECAO_UI.md): KitPalette, KitStyle, KitTheme, MetalPlate,
                             EngravedTag, StatusLed, LedBar, MetalSwitch, Keycap, PaperSlip, GoldFrame, TitleBand,
-                            RibbonBanner, Hanko, GoldText, CountUpLabel, KamonIcon, NeonButton, BrandMark, ResultSeal
+                            RibbonBanner, Hanko, GoldText, CountUpLabel, KamonIcon, NeonButton, BrandMark, ResultSeal,
+                            SafetyKey (T-335)
       result_header.gd      ResultHeader: topo do resultado no kit (faixa de título, selo e nota) (T-328)
       garage_kit.gd         GarageKit: tema da garagem (fontes do kit), placa de aço, vidro LCD, sulco, título gravado,
                             linha de LCD, lâmpadas (T-333)
@@ -102,6 +103,13 @@ game/
       freight_kit.gd        FreightKit: etiqueta de carga de papel, vidro do trecho bloqueado, seta, visor do rodapé (T-334)
       freight_sheet.gd      FreightSheet: folha de frete com clipe do contrato escolhido + ACEITAR em neon (T-334)
       freight_debug.gd      FreightDebug: --market-demo=done / --market-scroll=end (perfil de demonstração) (T-334)
+      menu/driving_diary.gd DrivingDiary: Diário de direção no kit (placa de aço + página pautada do caderno, tecla com
+                            tampa NOVA CARREIRA; `rows()` dos textos igual) (T-335)
+      menu/diary_kit.gd     DiaryKit: página do caderno de bordo (lombada de laca, margem vermelha, pautas), entradas
+                            com carimbo VENCIDO/ABERTO ou cadeado, entrada animada (T-335)
+      menu/career_confirm.gd CareerConfirm: confirmação de NOVA CARREIRA no kit (placa de aço, CANCELAR com foco) (T-335)
+      menu/diary_debug.gd   DiaryDebug: --diary-demo=records|all|career (perfil de demonstração) (T-335)
+      kit/safety_key.gd     SafetyKey: tecla vermelha com tampa de segurança que abre ao apertar (T-335)
       result_demo.gd        ResultDemo: resultados de demonstração para print e depuração; não toca no perfil (T-328)
       result_kit_cards.gd   ResultKitCards: grupos do resultado montados com o kit (T-328)
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)

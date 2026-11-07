@@ -2977,3 +2977,34 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
      agora "SÓ TANQUE" / "TANK ONLY".
 - A foto do chefe (`RivalPortrait`, T-301) não foi mexida: é a mesma peça do menu e da Campanha e já é madeira
   laqueada com moldura dourada; as letras dela ainda são da fonte antiga (Rajdhani).
+
+## 2026-11-07 · Diário de direção refeito com o kit de UI (T-335 = T-328 fase 2, tela 3 de 4)
+- Só a camada visual: o que o Diário mostra vem de `DrivingDiary.rows()` (igual: nome, melhor tempo m:ss,cc da T-328,
+  melhor posição, situação) e do perfil (`routes_done`, Fama, dinheiro), que só é lido; o save não muda (o teste
+  `test_diary_t335` compara o perfil antes/depois). Mesmo idioma da Vitória, Garagem e Fretes, reaproveitando
+  `GarageKit`, `GarageKeys`, `GarageKitBars` (a entrada animada aceita tela com uma placa só) e `FreightKit`.
+- Decisões tomadas sem o Marco (confirmar):
+  1. Uma placa de aço só (a tela tem uma lista): REGISTRO DE TRECHOS = a **página pautada de um caderno de bordo**
+     (papel creme, margem vermelha dupla, pautas a cada 26 px, lombada de laca com pesponto dourado à esquerda; a
+     capa de laca da proposta virou a lombada, porque dentro do aço só vai papel ou vidro). Pautas vazias completam a
+     página (com 3 trechos a página fica quase vazia; é o caderno ainda sendo preenchido).
+  2. Cada trecho = uma entrada de 2 pautas: brasão do cenário na margem (onda = litoral, estrada = cidade/montanha,
+     como nos Fretes), nome, e embaixo uma linha pequena **cenário · km · rival** (dados que já existiam no trecho e
+     no mercado), melhor tempo e melhor posição em número de painel, e a situação como **carimbo**: VENCIDO em tinta
+     vermelha, ABERTO em tinta escura; o bloqueado é cadeado + BLOQUEADO + a Fama pedida ("60 FAMA") em tinta
+     vermelha (antes: "Bloqueado (falta Fama)").
+  3. Resumo do motorista nas **placas de madeira do topo** (TRECHOS VENCIDOS 1/3, DINHEIRO, FAMA), como nas outras
+     telas; a frase "1 de 3 trechos vencidos · Fama · Saldo" saiu (a chave `diary.summary` ficou sem uso).
+  4. **Sem neon** no Diário: nenhuma ação é a que a tela convida (VOLTAR é tecla; NOVA CARREIRA apaga o perfil).
+  5. NOVA CARREIRA = peça nova do kit `SafetyKey`: tecla vinho com **tampa de plástico vermelho** e alça zebrada
+     (amarelo/preto). Um aperto levanta a tampa (lâmpada vermelha acende) e já abre a confirmação: o número de toques
+     é o mesmo de antes (tecla + confirmar). Cancelar fecha a tampa e o foco volta para a tecla (antes o foco se
+     perdia). Alternativa não feita: 1º toque só abre a tampa, 2º toque pede a confirmação (3 toques no total).
+  6. A **confirmação de NOVA CARREIRA** também foi para o kit (`CareerConfirm`): placa de aço, pergunta em letra
+     condensada, aviso em vidro com lâmpada vermelha, CANCELAR com o foco (a tecla segura) e SIM, RECOMEÇAR em tecla
+     vinho com lâmpada vermelha, sem neon. A lógica (novo perfil, caminhão do menu, volta ao menu) continua no
+     `main_menu.gd`, igual.
+  7. Entrada: a placa entra pela esquerda (a mesma da garagem), o topo desce, a barra sobe; depois as entradas são
+     "escritas" uma a uma e cada VENCIDO bate na página com um taiko leve (~1 s). O primeiro toque/tecla mostra tudo
+     pronto (pulável). "Reduzir efeitos": só aparecem em ordem, sem pancada nem som do carimbo; a tampa só abre/fecha.
+- Textos novos (pt/en): `diary.won_plate`, `diary.board`, `diary.count`, `diary.stamp_locked`.

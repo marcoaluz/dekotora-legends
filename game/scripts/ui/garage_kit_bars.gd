@@ -80,7 +80,8 @@ static func strip(row: HBoxContainer, caption: String) -> HBoxContainer:
 	return h
 
 
-## Entrance of the screen (cause and effect, ~0.45 s): the two steel plates slide in from their sides and settle, the
+## Entrance of the screen (cause and effect, ~0.45 s): the two steel plates slide in from their sides and settle (no
+## "right_panel" = only the left one slides), the
 ## title and the plates of money drop in, the bottom bar rises. "Reduzir efeitos": everything only fades in, in order.
 ## Not in headless runs (tests measure the final layout). Called deferred, after the first layout.
 static func intro(ui: Dictionary) -> void:
@@ -89,8 +90,9 @@ static func intro(ui: Dictionary) -> void:
 	var root: Control = ui["root"] as Control
 	if not root.is_inside_tree():
 		return
-	var items: Array = [[ui["left_panel"], Vector2(-46, 0), 0.0], [ui["right_panel"], Vector2(46, 0), 0.06],
+	var items: Array = [[ui["left_panel"], Vector2(-46, 0), 0.0], [ui.get("right_panel"), Vector2(46, 0), 0.06],
 		[(ui["chips"] as Control).get_parent(), Vector2(0, -26), 0.1], [(ui["back"] as Control).get_parent(), Vector2(0, 26), 0.16]]
+	items = items.filter(func(it: Array) -> bool: return it[0] != null)   # T-335: the diary has one plate only
 	for it in items:                                     # hidden before the first frame is drawn (no flash)
 		(it[0] as Control).modulate.a = 0.0
 	for i in 2:                                          # nested containers sort over the next frames

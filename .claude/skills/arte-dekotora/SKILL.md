@@ -138,3 +138,6 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - Mercado de fretes (T-334): contrato = etiqueta de carga de papel com tachinhas na placa de aço (pictograma impresso,
   carimbo vermelho do tipo de carga, motivo em tinta vermelha quando não dá); escolhido = sai da fila + mais claro +
   lâmpada verde; a ficha completa é a folha com clipe girada 1,2°; um neon (ACEITAR) na folha.
+- Diário (T-335): página pautada de caderno de bordo (lombada de laca com pesponto dourado, margem vermelha) na placa de
+  aço; situação = carimbo (VENCIDO vermelho, ABERTO tinta escura) ou cadeado + Fama em tinta vermelha; ação que apaga
+  algo (NOVA CARREIRA) = tecla vinho com tampa de segurança (`SafetyKey`), nunca neon.
