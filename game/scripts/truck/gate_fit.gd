@@ -6,7 +6,8 @@ extends RefCounted
 ##  - "color" = cor lisa (a cor L/R da peca, DecoStyle);
 ##  - "factory" = o mural de fabrica da graneleira (sol, montanha e ondas; peca de fabrica gratis e removivel, como a gueixa);
 ##  - id de um mural (tampas dos lados: a arte daquele lado) ou de uma pintura da traseira (tampa de tras) que o jogador TEM;
-##  - sem escolha = o mural de fabrica na graneleira, cor lisa na lona.
+##  - sem escolha = cor lisa (T-339, Marco: "as imagens da carroceria nao estao vazias como padrao"; antes era o mural de
+##    fabrica na graneleira, que continua escolhivel na ficha).
 ## A cobertura de lona nao muda. Pecas montadas aqui (nao pelo AccessoryCatalog.attach: dependem do estilo).
 
 const FIT := "gate"
@@ -28,7 +29,7 @@ static func image_of(style: Dictionary, body: String) -> String:
 		return "color"
 	if img != "":
 		return img
-	return "factory" if FACTORY_ART.has(body) else "color"
+	return "color"                                  # T-339: padrao limpo (o mural de fabrica so se o jogador escolher)
 
 
 ## A imagem `img` serve para a tampa `slot`? (`owns` = Callable(id) -> bool)

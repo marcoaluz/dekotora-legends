@@ -145,7 +145,7 @@ catálogo; orçamento 6.000 triângulos por peça.
 | --- | --- | --- | --- | --- | --- |
 | `andon_ichiban_dx` | Andon de cabine 一番星 (caixa de luz alta no teto da cabine; texto trocável `SIGN_TEXT`) | `andon` | `MOUNT_ROOF` | 5.304 | 6 |
 | `marker_crown_dx` | Coroa de 9 lanternas de ônibus âmbar (piscam com o padrão de luzes) | `roof_lights` | `MOUNT_ROOF_LIGHTS` | 4.180 | 3 |
-| `underglow_neon_dx` | Neon de chão: tubo em canaleta + brilho no asfalto | `underglow` (novo) | `MOUNT_SIDE_R/L` | 958 | 4 |
+| `underglow_neon_dx` | Neon de chão: tubo em canaleta + brilho no asfalto. T-340: cor da luz trocável (grade de 11 cores) e modo das luzes na ficha | `underglow` (novo) | `MOUNT_SIDE_R/L` | 958 | 4 |
 | `side_bumper_dx` | Estrutura lateral cromada (サイドバンパー): trilhos, painel "uroko", 10 lâmpadas + 6 lanternas | `side_skirts` | `MOUNT_SIDE_R/L` | 3.292 | 4 |
 | `step_lit_dx` | Estribo cromado de 2 degraus, piso xadrez, LED e luz de cortesia no chão | `steps` | `MOUNT_STEP_R/L` | 634 | 6 |
 | `rear_tail_bar_dx` | Barra traseira de 16 lanternas (âmbar em cima pisca, vermelha embaixo) | `rear_lamps` | `MOUNT_REAR_LAMPS` | 5.196 | 3 |
@@ -181,3 +181,19 @@ catálogo; orçamento 6.000 triângulos por peça.
   (o `--compare` junta a captura e a nossa no mesmo ângulo; **fica fora do Git**, em `docs/Referencias/oficina/comparacao/`).
   Encaixes: `blender/scripts/build_sockets.py -- [--preview PASTA]`. Dados: `python tools/gen_t211_data.py`.
 - Orçamento: 136–2.234 triângulos por peça, 2–6 materiais. Teste: `tests/test_part_fit.gd`; relatório `docs/REPORT_ENCAIXE.md`.
+
+## Placas do teto da carga (T-339)
+
+| id | Nome no jogo (pt-BR) | Preço (PROPOSTA) |
+| --- | --- | --- |
+| `csign_classic` | Andon clássico | 16.000 ¥ |
+| `csign_neon` | Placa neon | 22.000 ¥ |
+| `csign_marquee` | Letreiro de lâmpadas | 28.000 ¥ |
+| `csign_triple` | Placa tripla com artes | 34.000 ¥ |
+| `csign_arch` | Andon em arco | 38.000 ¥ |
+
+- Encaixe `cargo_sign` (`SOCKET_cargo_sign` no `truck/sockets/<modelo>.json`): fica no teto do baú fechado, na frente,
+  atrás ou nas duas pontas (estilo `pos`: `front`, `rear`, `both`). Só baú fechado.
+- Modelos: `blender -b --factory-startup -P blender/scripts/build_t339_parts.py -- [--only id1,id2] [--no-preview]`
+  (saem em `assets/vehicles/dekotora/accessories/cargo_sign_t339/`). Encaixe: `blender/scripts/build_sockets.py`
+  (chama `lib/t339_cargo_sign.py`) ou `python -I tools/gen_t339_sockets.py`.

@@ -49,6 +49,8 @@ echo "--- segunda parte do teto (T-282, protocolo 28)"; grep -h "T282_PERFIL" "$
 if grep -q "T282_PERFIL: teto=roofbox_led posicao=under deque=deck_led_box" "$LOGDIR/beto.log"; then echo "T282_REDE: OK (o servidor guardou o bau de teto POR BAIXO do deque)"; else echo "T282_REDE: FALHOU"; SOM_OK=1; fi
 echo "--- neon de chao entre as rodas (T-291, protocolo 29)"; grep -h "T291_PERFIL" "$LOGDIR/beto.log"
 if grep -q "T291_PERFIL: neon_chao=underglow_twin luz=rosa" "$LOGDIR/beto.log"; then echo "T291_REDE: OK (o servidor guardou o neon de chao de 2 linhas com a luz rosa)"; else echo "T291_REDE: FALHOU"; SOM_OK=1; fi
+echo "--- modo das luzes por peca (T-340, protocolo 32)"; grep -h "T340_PERFIL" "$LOGDIR/beto.log"
+if grep -q "T340_PERFIL: neon_chao=underglow_twin modo=sequential" "$LOGDIR/beto.log"; then echo "T340_REDE: OK (o servidor guardou o neon de chao de 2 linhas no modo sequencial)"; else echo "T340_REDE: FALHOU"; SOM_OK=1; fi
 echo "--- vozes (T-276, protocolo 27: so (evento, fala, voz) no s_events; o Beto usa a voz anego_f30)"; grep -h "VOZES_REDE" "$LOGDIR/ana.log" "$LOGDIR/beto.log"; grep -h "VOZ:" "$LOGDIR/ana.log" | head -4
 if grep -q "VOZ:.*voz=anego_f30" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/beto.log"; then echo "T276_REDE: OK (o servidor decidiu as falas, os dois receberam as do proprio botao e a Ana ouviu a voz do Beto)"; else echo "T276_REDE: FALHOU"; SOM_OK=1; fi
 echo "--- combo de estilo (T-321: o servidor conta e manda eventos combo/combo_break no s_events; campo novo, protocolo igual)"; grep -h "COMBO_REDE" "$LOGDIR/ana.log" "$LOGDIR/beto.log"

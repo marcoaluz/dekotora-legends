@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"csign_marquee"
+display_key = "part.csign_marquee"
+slot = &"cargo_sign"
+zones = PackedStringArray("roof")
+weight_kg = 70.0
+durability = 40.0
+fame = 24
+price = 28000
+fame_required = 0
+accessory_id = "csign_marquee"
+rarity = &"rara"
+fame_min = 60

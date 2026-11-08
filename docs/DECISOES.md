@@ -3034,3 +3034,116 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   8. Sem neon (nenhuma ação é "a" da tela). Na pausa da corrida a pista fica escurecida (NIGHT 72%) atrás das placas;
      no menu o cenário 3D aparece como nas outras telas.
 - Para as capturas: `--pause-options` (com `--paused`) abre as Opções na pausa (`race_scene_3d.gd`).
+
+## 2026-11-08 · T-337 · Pinturas exclusivas do Chefe 1 (as 4 imagens do Marco para o caminhão do Ryū)
+
+- As 4 imagens de `docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão` viraram **3 peças** (o encaixe Mural é UMA
+  peça com um desenho em cada lado, como todos os murais desde a T-232): `mural_ryu_t337` (esquerdo = `Esquerdo.png`,
+  direito = `Direito.png`), `rearpaint_ryu_t337` (`Traseiro.png`, olho do dragão) e `roofpaint_ryu_t337` (`CIma.png`).
+- **Trava** = o mecanismo da T-313: `PartDef.reward_of = "boss_kanto"` + as 3 no `reward_part` da etapa `ch1_boss_ryu`
+  (fonte `tools/gen_t313_campaign.py`). Não se compram; vêm de graça na 1ª vitória contra o Ryū. Na garagem o cartão
+  agora mostra cadeado + "Vença Ryū" (antes mostrava o preço e só a ficha dizia o motivo; vale também para as 2 do
+  Dragão de Naniwa). Quem já tinha vencido o chefe ganha as 3 uma vez ao abrir o jogo (`CampaignProgress.ADDED_REWARDS`
+  + `given` no perfil: vendida não volta). O **modo de teste** do Marco (T-268) agora libera as peças de chefe (antes
+  ficavam travadas mesmo nele). No Modo Criador (T-314) a garagem do rival já tem todas as peças: dá para pôr as 3 no
+  caminhão do chefe.
+- **Escolha do Claude (encaixe das laterais)**: as imagens são 3:2 e o baú é 3,5–4:1; um recorte simples cortaria o kanji
+  ao meio. Esquerdo: faixa de cima (cabeça, lua, pagode) **espelhada** para o dragão olhar para a frente do caminhão
+  (no lado esquerdo a frente fica à esquerda da imagem; como desenhado ele olharia para trás) e o kanji 龍 recortado e
+  colado **sem espelho**, menor, na ponta da frente. Direito: faixa do kanji 決意 alargada só nas bordas. Assim o lado
+  de cada imagem é o que o Marco deu, o dragão olha para a frente e nenhum kanji fica espelhado. Para voltar ao "como
+  desenhado" (dragão olhando para trás): `mirror: False` e `paste.x` em `COMPOSE["ryu_left"]`.
+- Teto: a imagem já é 1:3 e fica **em pé** (sem o giro da T-299): cabeça na frente, 力 atrás (opção `roof_upright`).
+- Preço/Destaque = PROPOSTA (`docs/BALANCEAMENTO.md`, T-337): mural 60.000/+46, traseira 30.000/+26, teto 24.000/+20.
+- O caminhão do chefe **não mudou** (continua com o Dragão de Naniwa); ver pergunta ao Marco.
+- Ferramenta: `import_murais_t299.py` passou a só escrever o nome pt-BR que FALTA (antes revertia os 4 nomes de traseira
+  oni que a T-309 limpou de kanji). Peso ETC2 +1,29 MB. Bots/rivais não usam: protocolo igual. APK novo para ver no celular.
+
+## 2026-11-08 · T-338 · O 2º nível do deque (deque em cima do deque) passou para a Segunda parte do teto
+
+- **Pedido do Marco**: "na decoração teto, em Deque frontal, pegar todas as opções do nível dois e colocar junto com a
+  segunda parte do teto, e retirar esta compra do nível dois no Deque frontal".
+- **Leitura adotada (a mais simples para o jogador)**: a lista de compra "2º NÍVEL" (outro deque em cima do deque instalado)
+  saiu da ficha do Deque frontal e virou uma **seção da lista do encaixe Segunda parte do teto**, logo abaixo dos 4 baús/
+  cilindros, com o título "2º NÍVEL: DEQUE EM CIMA DO DEQUE" (cada opção com miniatura, COMPRAR / PÔR EM CIMA / TIRAR DE
+  CIMA; o que está em cima agora vem primeiro, com anel dourado). Assim tudo o que disputa o 2º nível fica num lugar só.
+  Alternativa descartada: transformar cada deque em mais um cartão do encaixe roof_box; isso mudaria o encaixe da peça
+  (`andon` → `roof_box`), o save e a rede, e a ficha/prévia de deque teria que aprender um "modo 2º nível".
+- **Nada muda por baixo**: mesma conta de encaixe (`GameState.stack_candidates`, `StackFit`/`stack_fit.json`, `stack_max_y`,
+  caixa sobre canhões e vice-versa), mesmo lugar no perfil (`andon_top`), mesma ação de rede (`install_top`), mesmos
+  preços/Fama, mesma regra da T-282 (o 2º nível é um só: pôr um deque em cima tira o baú/cilindro e vice-versa; os dois
+  continuam comprados). Save antigo com deque no 2º nível continua valendo (aparece aceso na lista nova). **Protocolo
+  não muda** (continua 30).
+- Avisos novos: na ficha do Deque frontal instalado (que aceita peça em cima), uma linha "2º nível ...: TETO > Segunda
+  parte do teto"; na ficha vazia da Segunda parte do teto, "No 2º nível agora: <deque>"; na ficha de um baú/cilindro não
+  instalado, "Instalar tira do 2º nível o deque <nome>"; sem deque instalado, a seção diz para instalar um deque frontal.
+- Prints `bash tools/capture_t338.sh [PASTA] [1600x900 1200x540]` → `docs/capturas_t338/` (flags novas da garagem
+  `--left-scroll=end|N` e `--right-scroll=end|N`). Testes `-- --only=roofbox_t338` (e `deck_stack`).
+
+## 2026-11-08 · T-339 · Placas no início e no fim do teto da carga + caminhão de fábrica com imagens vazias
+
+- **Pedido do Marco**: "Andon Painel tá errado; teria que ter uma opção onde você pode colocar as placas na carroceria em
+  cima, como tinha antes, no início e fim da carroceria, só que em cima; criar algumas placas diferentes, com neon, cores e
+  até luz; e as imagens ilustradas da carroceria não estão vazias como padrão".
+- **Lugar novo "Placas do teto da carga"** (`cargo_sign`, DECORAÇÃO > TETO, vai com a CARGA): placa/andon em pé sobre o teto
+  do baú, logo atrás da borda da frente e logo antes da borda de trás (onde ficavam os andons de fábrica 銀河丸/街道爆走 que a
+  T-272 tirou do padrão). Encaixe medido por caminhão a partir do teto já medido por raios (`roof_paint`), entre os
+  foguetes e depois das faixas do contorno do teto (`blender/scripts/lib/t339_cargo_sign.py`, chamado pelo
+  `build_sockets.py`; nos JSON atuais aplicado por `python -I tools/gen_t339_sockets.py`, só acrescentou a chave nova em 32
+  arquivos). Só **baú fechado** (baús, Canter, alumínio, baú rosa); graneleira, Lona verde, caçamba e tanque não têm teto:
+  a loja diz "só para baú fechado", como foguete e contorno do teto.
+- **Escolha adotada (a mais simples)**: UMA peça por caminhão, e a ficha escolhe onde ela aparece: **FRENTE**, **TRÁS** ou
+  **AS DUAS** (padrão, como os andons antigos), grátis, com prévia antes de comprar (mesmo mecanismo do POR CIMA/POR BAIXO
+  da T-282: estilo `pos`, ação `set_part_pos`). As placas têm as duas faces iguais (o letreiro lê certo de frente e de
+  trás; a de trás gira 180°). Alternativa se o Marco quiser placas DIFERENTES na frente e atrás: dois lugares ("frente" e
+  "trás") com cada placa comprada para cada um (o dobro de peças na loja).
+- **5 placas novas** (desenho nosso, `blender/scripts/build_t339_parts.py`): Andon clássico (lâmpadas no topo), Placa
+  neon (moldura e barras de neon), Letreiro de lâmpadas (moldura de cinema), Placa tripla com artes (ondas e cerejeiras),
+  Andon em arco (neon no arco e asas). Letreiro trocável (atlas dos deques), cor L/R e cor do LED/neon pela ficha, como nos
+  deques; quebrada fica torta e apagada. Japonês só no letreiro (arte do mundo); textos da interface em pt/en.
+  Preço/peso/Destaque = PROPOSTA (`docs/BALANCEAMENTO.md`, T-339).
+- **"Andon painel grande" saiu** (`andon_big_panel`, RetiredParts): estava na lista do Deque frontal mas montava no painel
+  de trás do baú. Quem tinha recebe o preço cheio (42.000 ¥) de volta, como na T-215/T-272 (P1 a). A buzina musical 2 que ela
+  trazia continua escolhível na seção BUZINA.
+- **Imagens da carroceria vazias no padrão**: (1) as miniaturas de MODELO > Carga e Cabine eram de 29/10 (antes da T-272
+  etapa 2) e mostravam mural sol/montanha, andons, luzinhas, neon e placa: refeitas com o caminhão de fábrica limpo; (2) a
+  graneleira vinha com o mural de fábrica (sol, montanha, ondas) nas 3 tampas: **sem escolha agora = cor lisa**; o mural de
+  fábrica continua como opção na ficha de cada tampa (quem escolheu fica com ele). Conferido no jogo: baús, Canter, alumínio,
+  Lona verde, tanque, caçamba e graneleira de fábrica sem nenhum desenho no mural (só a cor da pintura).
+- **Pergunta ao Marco (não mudado)**: o baú rosa ainda vem com a **gueixa** como peça de fábrica (decisão P5 da T-272: é a
+  identidade desse caminhão de homenagem). Manter, ou vender o baú rosa limpo (a gueixa grátis na loja para quem quiser)?
+- **Rede: protocolo 31** (lugar e peças novas no descritor e na massa; estilo `pos` com front/rear/both; peça retirada;
+  tampa sem escolha = cor lisa). Bots/rivais: sem as placas novas.
+- Prints `bash tools/capture_t339.sh [PASTA] [1600x900 1200x540]` → `docs/capturas_t339/`; testes `-- --only=cargo_sign`.
+
+## 2026-11-08 · T-340 · Modo das luzes (fixas/sequencial) na ficha de cada peça + cor e modo no neon de chão
+
+- **Pedido do Marco**: "sobre as luzes dos neon se elas são sequências ou mesmo fixa, quando for instalar a peça a opção da
+  luz ficar lá e não em um contexto da decoração, é uma função dos itens instalados; e os Neon de Chão ter a opção de mudar
+  as cores e também se eles vão ser luz fixa ou sequencial".
+- **O modo das luzes agora é de CADA PEÇA**: toda peça com luz (as 128 da oficina com LED/neon, as clássicas com
+  lâmpadas coloridas e o retrovisor com o LED ligado) ganhou na ficha, logo abaixo da cor dos LEDs/neon, a linha **"Modo das
+  luzes"** com 4 teclas: FIXAS, SEQUENCIAL, ALTERNADO, RESPIRANDO. **De graça**, vale só para aquela peça, muda na hora no
+  caminhão do palco. Fica no estilo da peça (`part_style[id].pattern`; fixas = sem a chave). Peça sem luz não mostra nada.
+- **A seção DECORAÇÃO > LUZES saiu** (era um padrão só para o caminhão inteiro). O `profile.light_pattern` continua
+  existindo só como "padrão do caminhão" para quem não escolhe por peça: luzes que sobraram no modelo de fábrica, rivais e
+  bots (cada rival/bot continua com um padrão, como antes). A ação de rede antiga `set_light_pattern` continua aceita.
+- **Save antigo** (migração no carregar e no servidor, idempotente; `SAVE_VERSION` igual): se o perfil tinha um padrão
+  diferente de "fixas", toda peça do jogador que tem luz e ainda não tinha modo próprio fica com ele (instalada ou guardada)
+  e o padrão do caminhão volta a "fixas" (peça comprada depois começa fixa). O perfil do Marco estava em "Respirando": as
+  peças dele com luz abrem em RESPIRANDO, cada uma trocável na ficha.
+- **Neon de chão (as 5 peças)**: cor e modo na ficha. As 4 da T-291 já trocavam de cor (são da oficina); o **neon de chão
+  original** (`underglow_neon_dx`, peça clássica que só tinha ciano) ganhou a **mesma grade de 11 cores de luz, com o mesmo
+  preço** das outras peças de neon (voltar ao ciano é de graça). Lista em `PartLights.RECOLOR` (só ele; as outras clássicas
+  têm várias cores de lâmpada e não entraram).
+- **Sequencial de verdade no neon de chão, sem pesar**: a conta do padrão virou uma função só (`LightPatterns.PATTERN_FN`),
+  usada pelas lâmpadas e também pela **mancha de luz no asfalto** (`AccessoryGlow`): no sequencial uma onda de luz corre ao
+  longo do caminhão no tubo E no chão, alinhadas; alternado e respirando também valem para o chão; freando tudo fica fixo e
+  vermelho (como antes). Funciona em todos os desenhos, inclusive no **tubo contínuo** (a conta é por pixel, pela posição ao
+  longo da peça: não precisa de lâmpadas separadas). Custo: um material por cor × modo usado no caminhão (nada de luz real
+  nem script por lâmpada). Pequena melhora junto: o sequencial também abre do centro para as pontas (|x|), então numa peça
+  larga (deque, viseira) a luz corre de lado em vez de piscar toda junta.
+- **Rede: protocolo 32** (estilo `pattern` no descritor: os outros jogadores veem o modo de cada peça, o que antes não
+  acontecia com o padrão geral; ação nova `set_part_pattern`; `set_part_light` aceita o neon original). Bots: sem mudança.
+- Prints `bash tools/capture_t340.sh [PASTA] [1600x900 1200x540]` → `docs/capturas_t340/` (flags novas da garagem
+  `--part-mode=id:modo`, `--part-light=id:papel:luz`, `--shot-seq=N:ms`). Testes `-- --only=light_modes_t340`.

@@ -371,6 +371,84 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-340 — modo das luzes por peça e neon de chão com cor e modo (2026-11-08) — A CONFERIR
+
+**Como ver**: menu → Garagem → DECORAÇÃO → escolha uma peça com luz → na **ficha** da peça aparece **Modo das luzes**
+(Fixas, Sequencial, Alternado, Respirando). A seção LUZES da DECORAÇÃO saiu. O **neon de chão original** agora troca de
+cor (grade de 11 cores) e tem o mesmo modo na ficha.
+
+**O que conferir**:
+- A ficha de peça com luz mostra o Modo das luzes (Fixas, Sequencial, Alternado, Respirando).
+- A DECORAÇÃO não tem mais a seção LUZES.
+- O neon de chão original troca de cor.
+- O sequencial corre no chão (a onda passa pelo neon).
+
+**Prints** em `docs/capturas_t340/`:
+- `folha_neon_cores_modos.png`: cores e modos do neon de chão.
+- `1600x900_neon_original_ciano_sequencial_1.png`, `1600x900_neon_tubo_rosa_sequencial_1.png`: sequencial correndo.
+- `1600x900_ficha_neon_chao_original.png`, `1600x900_decoracao_sem_luzes.png`: ficha e decoração sem LUZES.
+
+---
+
+## T-339 — placas do teto da carga e caminhão de fábrica limpo (2026-11-08) — A CONFERIR
+
+**Como ver**: menu → Garagem → DECORAÇÃO → **TETO** → **Placas do teto da carga**. As 5 placas ficam no início e no
+fim do baú fechado (não cabem na caçamba, graneleira nem Lona verde). Na ficha, escolha **FRENTE**, **TRÁS** ou
+**AS DUAS**. O caminhão de fábrica também ficou limpo nas miniaturas.
+
+**As 5 placas** (nomes pt-BR do jogo; preços e peso = PROPOSTA, em `docs/BALANCEAMENTO.md`):
+- Andon clássico: 16.000 ¥
+- Placa neon: 22.000 ¥
+- Letreiro de lâmpadas: 28.000 ¥
+- Placa tripla com artes: 34.000 ¥
+- Andon em arco: 38.000 ¥
+
+**Prints** em `docs/capturas_t339/` (em 1600x900 e 1200x540):
+- `placas_bau_medio_classico`, `placas_bau_leve_neon`, `placas_aluminio_tripla`, `placas_bau_medio_lado`,
+  `placas_canter_arco`, `placas_longo_lampadas`: placas nas cargas.
+- `corrida_placa_de_tras.png`: câmera de trás da corrida.
+- `previa_so_frente.png`: prévia antes de comprar.
+- `graneleira_nao_cabe.png`: graneleira com aviso de que não cabe.
+- `padrao_limpo_bau_medio`, `padrao_limpo_canter`, `padrao_limpo_graneleira`: caminhão de fábrica limpo.
+
+**Para o Marco decidir**:
+1. Gueixa do baú rosa: manter (recomendado, decisão T-272 P5) ou vender o baú limpo com a gueixa grátis na loja?
+2. Placas iguais na frente e atrás (como está) ou dois lugares com placas diferentes?
+3. Aprovar os preços PROPOSTA de 16.000 a 38.000 ¥ (peso 55–80 kg, tabela em `docs/BALANCEAMENTO.md`)?
+
+---
+
+## T-337 — pinturas exclusivas do Chefe 1 (Ryū): mural, traseira e teto (2026-11-08) — A CONFERIR
+
+**Como ver**: menu → Garagem → DECORAÇÃO → LATERAL → **Mural**; depois **TRASEIRA** e **TETO**. Antes de vencer o
+chefe, cada peça aparece num cartão com cadeado e o texto "Vença Ryū". Para destravar: vença o chefe Ryū na Campanha
+ou use Opções > Avançado > Modo de teste.
+
+**As 3 peças** (nomes pt-BR do jogo; valores propostos por mim, para você aceitar ou mudar):
+- **Mural: Dragão Ryū e Determinação (exclusivo)**: 60.000 ¥, Fama +46.
+- **Traseira: Olho do Dragão Ryū (exclusiva)**: 30.000 ¥, Fama +26.
+- **Teto: Dragão Ryū e a Força (exclusivo)**: 24.000 ¥, Fama +20.
+- Estas peças só contam para revenda a 50%.
+
+**O que mudou**:
+- Laterais: o mural agora é composto para os dois lados. Esquerda: faixa de cima espelhada com o kanji 龍 sem
+  espelho. Direita: faixa do kanji 決意 alargada.
+- Traseira e teto: pinturas novas do Ryū, com texturas de dia e de noite.
+
+**Prints** em `docs/capturas_t337/`:
+- `laterais.png`: as duas laterais do mural.
+- `traseira_teto.png`: traseira e teto.
+- `garagem_travada.png`, `garagem_travada_mural.png`: cartões com cadeado.
+- `garagem_destravada.png`, `garagem_destravada_mural.png`, `garagem_destravada_teto.png`: depois de destravar.
+- `texturas_dia_noite.jpg`: texturas de dia e de noite.
+
+**Para o Marco decidir**:
+1. Aprova o visual das laterais compostas (esquerda: faixa de cima espelhada com o kanji 龍 sem espelho; direita:
+   faixa do kanji 決意 alargada) e os 3 valores (Mural 60.000 ¥ / +46, Traseira 30.000 ¥ / +26, Teto 24.000 ¥ / +20)?
+2. O caminhão do chefe deve passar a usar as pinturas novas nos níveis 1 a 3, no lugar do Dragão de Naniwa?
+
+---
+
 ## T-336 — OPÇÕES refeitas com o kit (T-328 fase 2, tela 4 de 4, a última) (2026-11-07) — A CONFERIR
 
 **Como ver**: menu → CONFIGURAÇÕES (ou, na corrida, pausa → CONFIGURAÇÕES). Sem mexer no seu perfil:

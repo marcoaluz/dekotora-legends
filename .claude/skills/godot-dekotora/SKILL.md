@@ -857,6 +857,18 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Armadilha: outro agente pode commitar `pt-BR.json` inteiro com os seus nomes dentro; confira `git show HEAD:...` antes
   de montar o blob.
 
+## Pinturas exclusivas do Chefe 1 (T-337)
+
+- Mesma ferramenta da T-299 (bloco T-337 em `lib/t299_murais.py`): opcionais novos por imagem `base` (pasta fora de
+  docs/Murais), `max` (tamanho da textura), `roof_upright` (teto 1:3 sem giro) e `compose` (lateral composta, pixels em
+  `lib/t337_compose.py`, geometria em `COMPOSE`); por peça `price`/`fame`/`reward_of`/`rarity`/`fame_min`.
+- Peça de chefe = `reward_of` + id no `reward_part` da etapa (`tools/gen_t313_campaign.py`). Peça ACRESCENTADA a um prêmio
+  já lançado: põe também em `CampaignProgress.ADDED_REWARDS` (quem já venceu ganha uma vez, `given` no perfil).
+- Garagem: `GarageShop.boss_locked(d)` = cadeado + "Vença <chefe>" no cartão; modo de teste libera (`can_buy` também).
+  Print destravado: `--demo --boss-won` (garagem). Prints `bash tools/capture_t337.sh`; testes `-- --only=paint_t337`.
+- Armadilha: a ferramenta só grava nome pt-BR que FALTA (a T-309 limpou kanji de nomes; antes ela revertia). O en.json é
+  à mão (`tools/i18n_add.py ... --lang en`).
+
 ## Modo de teste do Marco (T-268)
 
 - Opções > Avançado > "Modo de teste (dinheiro infinito, tudo liberado)". Guardado em `user://settings.cfg`, seção `[advanced]`,
@@ -1451,3 +1463,38 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Prints: `bash tools/capture_t328.sh [PASTA] [TAMANHOS]` (`GRUPO=anim` só a entrada); folhas do kit e das marcas:
   `godot --path game --resolution 1920x1080 res://tools_dev/kit_sheet_t328.tscn -- --sheet=kit|marcas --out=ABS.png`
   (base 1280x720 só na folha).
+
+## Garagem: 2º nível do deque na Segunda parte do teto (T-338)
+
+- O 2º nível do deque (`andon_top`) é comprado/posto na lista do encaixe `roof_box` ("Segunda parte do teto"): `GarageSlotPicker` chama `GarageDeckStack.build` quando o encaixe é `roof_box`. A ficha do Deque frontal só tem a nota `StackMoved`.
+- Prints com rolagem: flags da garagem `--left-scroll=end|N` / `--right-scroll=end|N` (`garage_debug.gd`; rola a lista da esquerda ou a ficha da direita antes do print).
+
+## Placas do teto da carga (T-339)
+
+- Lugar `cargo_sign` ("Placas do teto da carga", vai com a CARGA): `CargoSign` (`scripts/truck/cargo_sign.gd`), encaixe
+  `fit` = `cargo_sign`. Só baú fechado (`BOX_ONLY_PREFIX` em `part_rules.gd`; cargas abertas e tanque não têm).
+- Estilo `pos`: `both` (as duas pontas), `front` ou `rear`. Trocado na garagem com `GameState.set_part_pos` (ficha
+  FRENTE/TRÁS/AS DUAS em `scripts/ui/garage_cargo_sign.gd`, de graça). Lados `"F"` / `"B"` no
+  `AccessoryCatalog.attach(truck, id, side)`.
+- Encaixe `SOCKET_cargo_sign` derivado do `roof_paint` em `blender/scripts/lib/t339_cargo_sign.py` (chamado pelo
+  `build_sockets.py`). Se mudar o foguete, o contorno do teto ou o teto, rode `python -I tools/gen_t339_sockets.py`
+  (`--check` só confere).
+- Modelos: `blender -b --factory-startup -P blender/scripts/build_t339_parts.py [-- --only id1,id2]`; dados
+  `python -I tools/gen_t339_data.py`.
+- Garagem: `--preview=csign_neon --preview-pos=front` (`garage_debug.gd`).
+- Testes: `-- --only=cargo_sign` (`tests/test_cargo_sign_t339.gd`); prints `bash tools/capture_t339.sh`.
+- Protocolo 31.
+- Armadilha: tampas da graneleira (`gate_fit`) sem `img` no estilo agora ficam em cor lisa (`GateFit.image_of`).
+  Não é bug: é o padrão limpo da T-339.
+
+## Modo das luzes por peça e neon de chão (T-340)
+
+- Modo (fixas/sequencial/alternado/respirando) = estilo `pattern` da PEÇA (`PartLights`, `GameState.set_part_pattern`, ação
+  `set_part_pattern`, protocolo 32); a ficha mostra `GarageDecoStyle.mode_row` em toda peça com `PartLights.has_lights`. A seção
+  DECORAÇÃO > LUZES saiu; `profile.light_pattern` = só o padrão do caminhão (modelo, peça sem modo, rivais/bots).
+- `TruckNode._apply_light_materials(n, modo)`: material por "cor#modo" (peça com modo) ou "cor" (segue `set_light_pattern`).
+  Teste/consulta: `TruckNode.part_light_mode(id)`, `AccessoryGlow.floor_mode(no)`. A conta do padrão é uma só
+  (`LightPatterns.PATTERN_FN`), usada pelas lâmpadas e pela mancha do chão (onda alinhada; use `shader_code()`/`floor_code()`).
+- Cor da luz de peça CLÁSSICA: `PartLights.RECOLOR` (hoje só `underglow_neon_dx`), mesma grade/preço (`set_part_light`).
+- Prints: flags da garagem `--part-mode=id:modo,...`, `--part-light=id:papel:luz,...` (com `--demo`) e `--shot-seq=N:ms`
+  (N quadros espaçados: a onda andando). `bash tools/capture_t340.sh`; testes `-- --only=light_modes_t340`.

@@ -91,7 +91,7 @@ func test_paint_leds_and_cover_mount_on_the_dump() -> void:
 func test_gates_image_color_and_factory() -> void:
 	var t: TruckNode = _truck("graneleira", "chata", ["gate_paint_r", "gate_paint_l", "gate_paint_rear"],
 			{"gate_paint_l": {"img": "mural_ryu_kumo"}, "gate_paint_rear": {"img": "color"}})
-	check_eq(String(_node(t, "gate_paint_r").get_meta("gate_img", "")), "factory", "sem escolha: mural de fabrica na graneleira")
+	check_eq(String(_node(t, "gate_paint_r").get_meta("gate_img", "")), "color", "sem escolha: cor lisa (T-339: padrao limpo)")
 	check_eq(String(_node(t, "gate_paint_l").get_meta("gate_img", "")), "mural_ryu_kumo", "tampa esquerda com o mural escolhido")
 	check_eq(String(_node(t, "gate_paint_rear").get_meta("gate_img", "")), "color", "tampa de tras com cor lisa")
 	t.free()

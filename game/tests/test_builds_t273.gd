@@ -61,9 +61,17 @@ func test_old_profile_fixture_migrates_without_losing_anything() -> void:
 	check_eq(String(p.get("player_code", "")), "FIXT2730", "perfil antigo carregou (nao virou perfil novo)")
 	check_eq(int(p["version"]), GameState.SAVE_VERSION, "SAVE_VERSION nao mudou")
 	check_eq(int(p["rev"]), 425, "migrar nao muda rev (sincronizacao)")
-	for k in ["fame", "installed", "part_style", "owned_bodies", "owned_mech", "routes_done", "decals",
-			"paint", "light_pattern", "engine", "turbo", "exhaust", "horn", "body", "cab"]:
+	for k in ["fame", "installed", "owned_bodies", "owned_mech", "routes_done", "decals",
+			"paint", "engine", "turbo", "exhaust", "horn", "body", "cab"]:
 		check_eq(JSON.stringify(p[k]), JSON.stringify(old[k]), "campo %s intacto" % k)
+	# T-340: o padrao geral das luzes ("breathing") passou para cada peca com luz; o resto do estilo fica igual
+	check_eq(String(p["light_pattern"]), "steady", "padrao do caminhao volta a fixas (T-340)")
+	for pid in (old["part_style"] as Dictionary):
+		var want: Dictionary = (old["part_style"][pid] as Dictionary).duplicate()
+		var got: Dictionary = (p["part_style"] as Dictionary).get(pid, {}).duplicate()
+		check_eq(String(got.get("pattern", "")), "breathing", "%s (com luz) ficou respirando (T-340)" % pid)
+		got.erase("pattern")
+		check_eq(JSON.stringify(got), JSON.stringify(want), "estilo de %s intacto (fora o modo)" % pid)
 	# T-272 etapa 3: caixa de ferramentas e frisos laterais sairam do jogo (reembolso do preco cheio; test_retired_t272)
 	var kept: Dictionary = (old["owned"] as Dictionary).duplicate(true)
 	var refund: int = 0

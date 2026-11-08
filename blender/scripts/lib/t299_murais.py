@@ -30,6 +30,7 @@ DIM = 0.2                       # a arte inteira a noite (luzinhas do bau), como
 PRICE = {"mural": (30000, 22), "rear": (14000, 12), "roof": (12000, 10)}     # PROPOSTA (faixa da T-266)
 # variantes por tipo: (proporcao da arte como aparece, keep)
 VARIANTS = {"mural": [(3.0, 0.45), (20.0, 0.6)], "rear": [(1.17, None), (2.2, None), (5.0, 0.7)], "roof": [(3.0, 0.45)]}
+UPRIGHT_ROOF = [(1.0 / 3.0, 0.45)]    # T-337: teto de imagem ja em pe (sem giro)
 
 YEL = (1.0, 0.82, 0.25)         # olhos amarelos
 WARM = (1.0, 0.62, 0.18)        # lanternas
@@ -273,11 +274,81 @@ PIECES += [
 ]
 
 
+# ------------------------------------------------------------------------------------------------ T-337
+# Pinturas EXCLUSIVAS do Chefe 1 (Ryu, boss_kanto): as 4 imagens que o Marco fez para o caminhao dele
+# (docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão). Premio da 1a vitoria contra o chefe (`reward_of`), como as
+# da T-313. As laterais sao 3:2 e o bau e 3,5-4:1: um recorte simples cortaria o kanji ao meio. Por isso as duas
+# laterais sao COMPOSTAS (`compose`, pixels em lib/t337_compose.py; geometria em COMPOSE abaixo):
+#   esquerda = faixa de cima do Esquerdo.png (cabeca do dragao, lua, pagode), ESPELHADA para o dragao olhar para a
+#              frente do caminhao (no lado esquerdo a frente e a esquerda da imagem), com o kanji 龍 recortado da
+#              original e colado SEM espelho na ponta da frente, menor, para caber inteiro em todo bau;
+#   direita  = faixa do kanji 決意 do Direito.png alargada so nas bordas (arvore e torii esticam, o kanji quase nao).
+# `focus`/`glow` das compostas sao fracoes da imagem COMPOSTA (como a galeria da T-299). Traseira e teto = a imagem
+# inteira (o olho do dragao serve como porta; o teto ja e 1:3 e fica EM PE: cabeca na frente, kanji 力 atras).
+SRC_T337 = "docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão"
+OUT_T337 = "game/assets/vehicles/dekotora/paint_t337"
+ORIGIN_T337 = ("arte do Marco (imagens do caminhão do Chefe 1, docs/Referencias/chefe_01), uso por decisão dele "
+               "(peças exclusivas do chefe Ryū, T-337; ver docs/CREDITOS_MURAIS.md)")
+EYE_RED = (1.0, 0.25, 0.12)
+LAVA = (1.0, 0.5, 0.1)
+KGOLD = (0.98, 0.78, 0.3)
+COMPOSE = {
+    # band = (x0, y0, x1, y1) da original; erase = onde apagar o topo do kanji original que entra na faixa;
+    # paste = kanji (caixa da original) colado com altura `h` (fracao da faixa), canto esquerdo em `x`, centro em `cy`
+    "ryu_left": {"band": (0.0, 0.0, 1.0, 0.5), "mirror": True, "erase": (0.66, 0.42, 1.0, 0.5),
+                 "paste": {"box": (0.68, 0.42, 0.995, 0.915), "h": 0.62, "x": 0.012, "cy": 0.5}},
+    # widen = proporcao final; keep = trecho da original (x0, x1) que estica so `center` vezes (o resto vai para as bordas)
+    "ryu_right": {"band": (0.0, 0.13, 1.0, 0.72), "widen": 3.4, "keep": (0.22, 0.82), "center": 1.12},
+}
+_K = {"group": "Chefe1", "task": "T-337", "out": OUT_T337, "origin": ORIGIN_T337, "base": SRC_T337}
+SOURCES.update({
+    "ryu_mural_l": dict(_K, src="Esquerdo.png", text=True, compose="ryu_left", focus=(0.41, 0.5), mural_fy=0.5,
+                        glow=[(0.41, 0.56, 0.035, 0.03, EYE_RED, 0.38, 1.4), (0.2, 0.36, 0.46, 0.46, None, None, 0.35),
+                              (0.115, 0.5, 0.14, 0.3, KGOLD, 0.34, 1.2), (0.5, 0.95, 1.6, 0.12, LAVA, 0.3, 0.6)]),
+    "ryu_mural_r": dict(_K, src="Direito.png", text=True, compose="ryu_right", focus=(0.5, 0.47), mural_fy=0.5,
+                        glow=[(0.5, 0.47, 0.8, 0.5, KGOLD, 0.34, 1.1), (0.5, 0.5, 1.0, 0.7, (0.75, 0.12, 0.08), 0.28, 0.45)]),
+    "ryu_rear": dict(_K, src="Traseiro.png", text=False, max=(768, 640), focus=(0.575, 0.47),
+                     glow=[(0.575, 0.48, 0.27, 0.29, LAVA, 0.4, 1.2), (0.575, 0.48, 0.27, 0.29, (1.0, 0.85, 0.35), 0.3, 1.0),
+                           (0.6, 0.95, 0.9, 0.1, LAVA, 0.3, 0.6)]),
+    "ryu_roof": dict(_K, src="CIma.png", text=True, max=(320, 960), roof_upright=True, focus=(0.55, 0.55),
+                     glow=[(0.72, 0.215, 0.012, 0.01, EYE_RED, 0.38, 1.4), (0.6, 0.11, 0.1, 0.1, None, None, 0.35),
+                           (0.5, 0.82, 0.16, 0.11, KGOLD, 0.34, 1.2)]),
+})
+# reward_of/price/fame/rarity/fame_min: PROPOSTA (docs/BALANCEAMENTO.md, T-337), no padrao das pecas do chefe da T-313
+_R = {"group": "pinturas", "task": "T-337", "reward_of": "boss_kanto", "rarity": "lendaria", "fame_min": 60}
+PIECES += [
+    dict(_R, id="mural_ryu_t337", kind="mural", name="Mural: Dragão Ryū e Determinação (exclusivo)",
+         R=("ryu_mural_r", False), L=("ryu_mural_l", False), price=60000, fame=46),
+    dict(_R, id="rearpaint_ryu_t337", kind="rear", name="Traseira: Olho do Dragão Ryū (exclusiva)", src="ryu_rear",
+         price=30000, fame=26),
+    dict(_R, id="roofpaint_ryu_t337", kind="roof", name="Teto: Dragão Ryū e a Força (exclusivo)", src="ryu_roof",
+         price=24000, fame=20),
+]   # nomes em ingles: game/data/i18n/en.json (a ferramenta so confere o pt-BR)
+
+
 # ------------------------------------------------------------------------------------------------ contas (sem bpy)
-def tex_size(w: int, h: int) -> tuple:
-    """Tamanho da textura de uma imagem w x h: cabe em MAX_W x MAX_H sem ampliar, multiplo de 4 (blocos do ETC2)."""
-    k = min(1.0, MAX_W / w, MAX_H / h)
+def src_rel(stem: str) -> str:
+    """Caminho da imagem original relativo a raiz do projeto (T-337: `base` = outra pasta que nao docs/Murais)."""
+    spec = SOURCES[stem]
+    return spec.get("base", SRC_DIR) + "/" + spec["src"]
+
+
+def tex_size(w: int, h: int, mx=None) -> tuple:
+    """Tamanho da textura de uma imagem w x h: cabe em MAX_W x MAX_H (T-337: ou no `max` da imagem) sem ampliar,
+    multiplo de 4 (blocos do ETC2)."""
+    mw, mh = mx if mx else (MAX_W, MAX_H)
+    k = min(1.0, mw / w, mh / h)
     return max(4, int(round(w * k / 4.0)) * 4), max(4, int(round(h * k / 4.0)) * 4)
+
+
+def compose_size(spec: dict, src_w: int, src_h: int) -> tuple:
+    """T-337: tamanho da imagem composta (antes de reduzir)."""
+    c = COMPOSE[spec["compose"]]
+    x0, y0, x1, y1 = c["band"]
+    bw, bh = src_w * (x1 - x0), src_h * (y1 - y0)
+    if "widen" in c:
+        bw = bh * c["widen"]
+    return int(round(bw)), int(round(bh))
 
 
 def gallery_size(src_w: int, src_h: int, spec: dict) -> tuple:
@@ -316,6 +387,8 @@ def layout_size(stem: str, src_w: int, src_h: int) -> tuple:
     spec = SOURCES[stem]
     if "layout" in spec:
         return gallery_size(src_w, src_h, spec)
+    if "compose" in spec:                           # T-337: lateral composta (faixa + kanji colado / alargada)
+        return compose_size(spec, src_w, src_h)
     if "box" in spec:                               # T-303: so o pedaco `box` (x0, y0, x1, y1) vai para a textura
         b = spec["box"]
         return int(round(src_w * (b[2] - b[0]))), int(round(src_h * (b[3] - b[1])))
@@ -351,7 +424,7 @@ def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: s
     spec = SOURCES[stem]
     if flip and spec["text"]:
         raise ValueError("%s tem texto/kanji: nao pode espelhar" % stem)
-    img_w, img_h = tex_size(*layout_size(stem, src_w, src_h))
+    img_w, img_h = tex_size(*layout_size(stem, src_w, src_h), spec.get("max"))
     lw, lh = layout_size(stem, src_w, src_h)
     ia = lw / lh                                    # proporcao real (a textura arredonda para multiplo de 4)
     region = (0.0, 0.0, 1.0, 1.0)
@@ -369,8 +442,11 @@ def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: s
         region = cell_region(spec, spec["cells"][cell], src_w, src_h)
         fx, fy = region[0] + region[2] * 0.5, region[1] + region[3] * 0.5
         mfy = fy
+    if "compose" in spec and not mural_aspect:      # T-337: a composta ja tem a proporcao do mural (recorte = ela toda)
+        mural_aspect = ia
+    upright = piece_kind == "roof" and bool(spec.get("roof_upright", False))
     out = []
-    for aspect, keep in VARIANTS[piece_kind]:
+    for aspect, keep in (UPRIGHT_ROOF if upright else VARIANTS[piece_kind]):
         if piece_kind == "mural" and aspect < 10 and mural_aspect:
             aspect = mural_aspect                   # T-303: imagem larga (4:1, 6:1) usa a propria proporcao
         if piece_kind == "mural":
@@ -379,6 +455,8 @@ def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: s
         elif piece_kind == "rear":
             f = rfocus if (rfocus and aspect < 2 and not cell) else (fx, fy)
             x, y, w, h = box(aspect, f, ia, region)
+        elif upright:                               # T-337: imagem em pe (1:3), sem giro: o alto da imagem vai na frente
+            x, y, w, h = box(aspect, (fx, fy), ia, region)
         else:                                       # teto: recorte 3:1 da imagem, girado (1:3 como aparece)
             x, y, w, h = box(aspect, (fx, mfy), ia, region)
         # foco como aparece (fracoes do recorte; espelho/giro aplicados)
@@ -388,7 +466,7 @@ def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: s
             u = 1.0 - u
         a = {"aspect": round(w * lw / (h * lh), 4), "px": [img_w, img_h],
              "crop": [round(x, 5), round(y, 5), round(w, 5), round(h, 5)], "focus": [round(u, 3), round(v, 3)]}
-        if piece_kind == "roof":
+        if piece_kind == "roof" and not upright:
             a["aspect"] = round(1.0 / a["aspect"], 4)
             a["rot"] = True
             a["focus"] = [round(v, 3), round(1.0 - u, 3)]   # giro anti-horario: (u, v) -> (v, 1 - u)

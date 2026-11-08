@@ -3,11 +3,14 @@ extends RefCounted
 ## Argumentos de depuracao da garagem (capturas): --demo (monta um caminhao cheio de pecas; --noparts = sem pecas;
 ## --cab=<estilo>; --body=<modelo>; --parts=a,b), --damage, --decals, --lights=<padrao>, --hideui, --day,
 ## --top=<peca> (T-215: 2o nivel do deque), --view=<vista>, --spin (rodas em movimento), --zoom=<z>, --tab=model|parts|mech|repair, --slot=<slot>,
-## --deco=parts|paint|lights|decals (secao da DECORACAO, T-177), --paint-filter=all|pinturas|wallpapers (T-266),
+## --deco=parts|paint|decals (secao da DECORACAO, T-177; T-340: lights saiu), --paint-filter=all|pinturas|wallpapers (T-266),
 ## --shot=ARQUIVO.png (depois de 6 s; --shot-pair = mais um quadro seguido), --preview=<peca> e
 ## --preview-paint=<#hex> (T-171: previa antes de comprar), --cat=<subcategoria> (T-271: body|cab|engine|turbo|...),
 ## --shot-size=WxH (T-271: janela sem borda exatamente desse tamanho, para o print sair com a resolucao certa),
-## --t273=<passo> (T-273: GarageDebugT273, troca de cabine/carga e modelos salvos).
+## --t273=<passo> (T-273: GarageDebugT273, troca de cabine/carga e modelos salvos), --left-scroll=end|N e
+## --right-scroll=end|N (T-338: rola a lista da esquerda / a ficha da direita antes do print), --part-mode=id:modo,...
+## e --part-light=id:led|neon:luz,... (T-340: modo/cor das luzes de pecas do perfil de teste; so com --demo) e
+## --shot-seq=N:ms (T-340: N prints com ms entre eles, ARQ_1.png ... ARQ_N.png: a onda do sequencial).
 ## O --demo grava em user://demo_profile.json, NUNCA no perfil real do jogador.
 
 ## T-272 etapa 3: sem as pecas que sairam do jogo (asa dourada, ornamentos, mural raios, lanternas, para-barro).
@@ -31,6 +34,12 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 				var d: PartDef = gs.part(id)
 				if d != null and gs.buy(d):
 					gs.install(id)
+	if "--boss-won" in args and "--demo" in args:      # T-337: perfil de teste que ja venceu o Chefe 1 (premios na garagem)
+		for s in CampaignDef.main().all_stages():
+			if s.boss and String(s.rival_id) == "boss_kanto":
+				gs.pending_stage = s
+				gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
+				gs.campaign_outro = {}
 	if "--retired-demo" in args and "--demo" in args:   # T-272 e3: perfil de teste com pecas que sairam (aviso do reembolso)
 		for id in ["fb_gold_wing", "rear_lamp_cluster", "side_box_decor"]:
 			gs.add_owned(gs.part(id))
@@ -85,6 +94,14 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 				if pd != null and (gs.owns(pid) or gs.buy(pd)):
 					gs.install(pid)
 			stage.refresh_truck()
+		elif (a.begins_with("--part-mode=") or a.begins_with("--part-light=")) and "--demo" in args:   # T-340
+			for item in a.get_slice("=", 1).split(","):
+				var q: PackedStringArray = item.split(":")
+				if a.begins_with("--part-mode=") and q.size() == 2:
+					gs.set_part_pattern(q[0], q[1])
+				elif q.size() == 3:
+					gs.set_part_light(q[0], q[1], q[2])
+			stage.refresh_truck()
 		elif a.begins_with("--top=") and "--demo" in args:    # T-215: --top=deck_led_box compra e poe no 2o nivel do deque
 			var td: PartDef = gs.part(a.substr(6))
 			if td != null and (gs.owns(String(td.id)) or gs.buy(td)):
@@ -105,7 +122,12 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 		elif a.begins_with("--preview-pos=") and screen.has_method("preview_part"):   # T-282: POR CIMA/POR BAIXO em previa
 			var pid: String = screen.preview.part_id
 			if pid != "":
-				screen.get_tree().create_timer(0.5).timeout.connect(func() -> void: GarageRoofBox.pick(screen, pid, a.substr(14)))
+				var pv: String = a.substr(14)
+				screen.get_tree().create_timer(0.5).timeout.connect(func() -> void:
+					if pv in CargoSign.POSITIONS:              # T-339: placa do teto da carga (frente/tras/as duas)
+						GarageCargoSign.pick(screen, pid, pv)
+					else:
+						GarageRoofBox.pick(screen, pid, pv))
 		elif a.begins_with("--preview-paint=") and screen.has_method("preview_paint"):   # cor travada so para ver
 			out["tab"] = "parts"
 			screen.preview_paint(a.substr(16))
@@ -113,6 +135,14 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			out["cat"] = a.substr(6)
 		elif a == "--slot-list":                            # T-272 e3: lista de encaixes do lugar aberta (capturas)
 			out["slot_list"] = true
+		elif a.begins_with("--left-scroll=") or a.begins_with("--right-scroll="):   # T-338: rola a lista/ficha antes do print
+			var side: String = "_left" if a.begins_with("--left") else "_right"
+			var val: String = a.get_slice("=", 1)
+			var px: int = 100000 if val == "end" else int(val)
+			screen.get_tree().create_timer(4.0).timeout.connect(func() -> void:
+				var sc: ScrollContainer = (screen.get(side) as Control).get_parent() as ScrollContainer
+				if sc != null:
+					sc.scroll_vertical = px)
 		elif a.begins_with("--shot-size="):                 # T-271: janela sem borda do tamanho exato do print
 			var wh: PackedStringArray = a.substr(12).split("x")
 			var win: Window = screen.get_window()
@@ -143,6 +173,15 @@ static func _take_shot(screen: Node, path: String) -> void:
 	await RenderingServer.frame_post_draw
 	screen.get_viewport().get_texture().get_image().save_png(path)
 	print("CAPTURA: ", path)
+	for a in OS.get_cmdline_user_args():                # T-340: sequencia de prints espacados (onda do sequencial)
+		if a.begins_with("--shot-seq="):
+			var nm: PackedStringArray = a.substr(11).split(":")
+			for k in range(1, int(nm[0]) + 1):
+				var pk: String = "%s_%d.png" % [path.get_basename(), k]
+				screen.get_viewport().get_texture().get_image().save_png(pk)
+				print("CAPTURA: ", pk)
+				await screen.get_tree().create_timer(float(nm[1]) / 1000.0).timeout
+				await RenderingServer.frame_post_draw
 	if "--shot-pair" in OS.get_cmdline_user_args():     # T-133: mais um quadro seguido (rodas girando)
 		await RenderingServer.frame_post_draw
 		var p2: String = path.get_basename() + "_2.png"

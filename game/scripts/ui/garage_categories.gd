@@ -3,8 +3,8 @@ extends RefCounted
 ## Categorias do painel esquerdo da garagem (T-271). So o que existe nos dados do jogo (nada inventado):
 ##  MODELO    > Carroceria (BodyDef), Cabine (CabCatalog), Salvos (T-273: modelos salvos de cabine e de carga). "Chassi"
 ##              nao e escolha separada no jogo (vem com o modelo).
-##  DECORACAO > Frente, Teto, Lateral, Traseira, Rodas, Interior (encaixes de GarageDecoNav.AREAS) + Pintura, Luzes,
-##              Adesivos (as secoes de antes).
+##  DECORACAO > Frente, Teto, Lateral, Traseira, Rodas, Interior (encaixes de GarageDecoNav.AREAS) + Pintura e
+##              Adesivos (as secoes de antes). T-340: Luzes saiu: o modo das luzes e de cada peca (ficha da peca).
 ##  MECANICA  > Motor, Turbo, Escapamento, Extras (freio-motor, pneus esportivos), Buzina. Nao ha cambio nem suspensao.
 ##  REPARO    > Tudo (pecas danificadas + motor/direcao).
 ## Tocar numa categoria troca as subcategorias e a lista na hora (sem janela).
@@ -20,7 +20,7 @@ const SUBS: Dictionary = {
 	"model": [["body", "garage.cat.body", "package"], ["cab", "garage.cat.cab", "car_front"], ["saved", "garage.cat.saved", "save"]],   # T-273: modelos salvos
 	"parts": [["front", "garage.cat.front", "car_front"], ["roof", "garage.cat.roof", "roof"], ["side", "garage.cat.side", "side"],
 		["rear", "garage.cat.rear", "rear"], ["wheels", "garage.cat.wheels", "wheel"], ["interior", "garage.cat.interior", "seat"],
-		["paint", "garage.cat.paint", "paintbrush"], ["lights", "garage.cat.lights", "lightbulb"], ["decals", "garage.cat.decals", "sticker"]],
+		["paint", "garage.cat.paint", "paintbrush"], ["decals", "garage.cat.decals", "sticker"]],   # T-340: LUZES saiu (modo na ficha da peca)
 	"mech": [["engine", "garage.cat.engine", "cog"], ["turbo", "garage.cat.turbo", "zap"], ["exhaust", "garage.cat.exhaust", "waves"],
 		["upgrade", "garage.cat.upgrade", "wrench"], ["horn", "garage.cat.horn", "horn"]],
 	"repair": [["all", "garage.cat.repair_all", "hammer"]],

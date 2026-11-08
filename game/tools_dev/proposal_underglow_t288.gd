@@ -4,7 +4,7 @@ extends "res://tools_dev/shot_t231.gd"
 ## colocar... nao ficar sobre pneu"; plano da etapa 6, item que ficou de fora). Monta, por cima do caminhao do
 ## shot_t231, os modelos propostos nos trechos livres medidos da saia (`side_skirts_r/l.runs`: tanque, bateria e
 ## degraus de fabrica ja ficam de fora; os arcos das rodas tambem), por baixo da lateral, perto do chao, com a mancha
-## de luz no asfalto (o mesmo shader aditivo do neon de chao antigo, AccessoryGlow.FLOOR_SHADER).
+## de luz no asfalto (o mesmo shader aditivo do neon de chao antigo, AccessoryGlow.floor_code()).
 ## Uso (janela): godot --path game --resolution 960x540 -s res://tools_dev/proposal_underglow_t288.gd --
 ##   --batch=ABS.txt  (cada linha: os argumentos do shot_t231 + --ug=MODELO:cor_html; MODELO = tube|dash|twin|led|old)
 ## `old` = a peca de hoje (underglow_neon_dx, ponto fixo de 4,8 m que passa por fora dos pneus) para comparar.
@@ -144,7 +144,7 @@ func _segment(h: Node3D, model: String, p: Vector3, ln: float, sx: float, col: C
 	glow.position = Vector3(p.x + sx * 0.25, 0.012, p.z + ln * 0.5)
 	var sm := ShaderMaterial.new()
 	var sh := Shader.new()
-	sh.code = AccessoryGlow.FLOOR_SHADER
+	sh.code = AccessoryGlow.floor_code()
 	sm.shader = sh
 	sm.set_shader_parameter("color", col)
 	sm.set_shader_parameter("level", 1.0 if night else 0.35 * AccessoryGlow.FLOOR_DAY_CUT * 2.0)

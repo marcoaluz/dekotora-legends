@@ -18,6 +18,7 @@ import numpy as np  # noqa: E402
 from lib import paint2d as p  # noqa: E402
 from lib import t242_photo as PH  # noqa: E402
 from lib import t299_murais as T  # noqa: E402
+from lib import t337_compose as K  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 TONE = {"paper": 0.0, "sat": 1.0, "gamma": 1.03, "lo": 0.05, "hi": 99.95, "gain": 0.97}   # ja vem saturada e contrastada
@@ -110,9 +111,12 @@ def gallery(img, spec):
 
 def build_source(stem):
     spec = T.SOURCES[stem]
-    path = os.path.join(ROOT, T.SRC_DIR, spec["src"])
+    path = os.path.join(ROOT, T.src_rel(stem))
     img = PH.load(path)
-    if "layout" in spec:
+    if "compose" in spec:                                   # T-337: lateral composta (geometria em T.COMPOSE)
+        spots = T.local_glow(spec)
+        base = K.compose(img, spec)
+    elif "layout" in spec:
         lay, panels = gallery(img, spec)
         # brilho por painel na imagem rearrumada (fracoes do painel)
         gw, gh = lay.shape[1], lay.shape[0]
@@ -132,7 +136,7 @@ def build_source(stem):
             H, W = img.shape[:2]
             base = PH.resample(img, (b[0] * W, b[1] * H, b[2] * W, b[3] * H),
                                int(round(W * (b[2] - b[0]))), int(round(H * (b[3] - b[1]))))
-    tw, th = T.tex_size(base.shape[1], base.shape[0])
+    tw, th = T.tex_size(base.shape[1], base.shape[0], spec.get("max"))
     col = PH.tone(PH.resample(base, (0, 0, base.shape[1], base.shape[0]), tw, th), **TONE)
     glow = color_glow(col, spots)
     em = np.clip(p.downsample(col * T.DIM + glow, T.EMIT_SCALE), 0, 1)
@@ -212,7 +216,7 @@ def main():
     rows = {}
     for stem in stems:
         col, em = build_source(stem)
-        src = os.path.join(ROOT, T.SRC_DIR, T.SOURCES[stem]["src"])
+        src = os.path.join(ROOT, T.src_rel(stem))
         wh = png_size(src)
         g = T.SOURCES[stem]["group"]
         rows.setdefault(g, []).append(sheet_rows(stem, col, em, wh))

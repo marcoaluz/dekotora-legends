@@ -12,7 +12,7 @@ OUT="${1:-docs/capturas_t333/depois}"
 shift 2>/dev/null
 SIZES="${*:-1920x1080 1366x768 2400x1080}"
 GAME="${GAME:-game}"
-ALL="modelo encaixes previa sem_dinheiro pintura luzes adesivos mecanica buzina reparo salvos cabine ingles reduzir"
+ALL="modelo encaixes previa sem_dinheiro pintura adesivos mecanica buzina reparo salvos cabine ingles reduzir"
 SMALL="modelo encaixes previa pintura mecanica ingles"
 mkdir -p "$OUT"
 ABS="$(cd "$OUT" && pwd -W 2>/dev/null || pwd)"
@@ -37,7 +37,7 @@ for size in $SIZES; do
 			previa) shot "$tag" "$c" "$size" --preview=fb_wrap_lamps ;;
 			sem_dinheiro) shot "$tag" "$c" "$size" --preview=visor_gold_lights --fame=0 --noparts ;;
 			pintura) shot "$tag" "$c" "$size" --deco=paint --day ;;
-			luzes) shot "$tag" "$c" "$size" --deco=lights ;;
+			# T-340: secao LUZES saiu
 			adesivos) shot "$tag" "$c" "$size" --deco=decals --decals --day ;;
 			mecanica) shot "$tag" "$c" "$size" --tab=mech ;;
 			buzina) shot "$tag" "$c" "$size" --tab=mech --cat=horn ;;

@@ -128,8 +128,12 @@ func test_old_profile_fixture_migrates_with_refund() -> void:
 	check_eq(int(p["money"]), int(old["money"]) + refund, "caixa de ferramentas + frisos laterais devolvidos (%d)" % refund)
 	check_eq((p["owned"] as Dictionary).size(), (old["owned"] as Dictionary).size() - 2, "so as 2 retiradas sairam")
 	check_eq(JSON.stringify(p["installed"]), JSON.stringify(old["installed"]), "montagem igual (nenhuma retirada estava instalada)")
-	for k in ["fame", "routes_done", "owned_bodies", "owned_mech", "part_style", "decals", "body", "cab", "engine", "turbo"]:
+	for k in ["fame", "routes_done", "owned_bodies", "owned_mech", "decals", "body", "cab", "engine", "turbo"]:
 		check_eq(JSON.stringify(p[k]), JSON.stringify(old[k]), "campo %s intacto" % k)
+	for pid in (old["part_style"] as Dictionary):          # T-340: so ganha o modo das luzes (padrao antigo "breathing")
+		var got: Dictionary = ((p["part_style"] as Dictionary).get(pid, {}) as Dictionary).duplicate()
+		got.erase("pattern")
+		check_eq(JSON.stringify(got), JSON.stringify(old["part_style"][pid]), "estilo de %s intacto (fora o modo)" % pid)
 	gs.free()
 	var gs2: Node = _new_state(path)
 	gs2.load_profile()

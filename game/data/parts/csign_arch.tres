@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"csign_arch"
+display_key = "part.csign_arch"
+slot = &"cargo_sign"
+zones = PackedStringArray("roof")
+weight_kg = 75.0
+durability = 40.0
+fame = 30
+price = 38000
+fame_required = 0
+accessory_id = "csign_arch"
+rarity = &"rara"
+fame_min = 60

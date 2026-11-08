@@ -63,7 +63,7 @@ func _apply_debug(dbg: Dictionary) -> void:
 	_tab = String(dbg.get("tab", _tab))
 	_sub = GarageCategories.default_sub(_tab)
 	var deco: String = String(dbg.get("deco", ""))
-	if deco in ["paint", "lights", "decals"]:
+	if deco in ["paint", "decals"]:                  # T-340: "lights" saiu (modo das luzes na ficha da peca)
 		_sub = deco
 	if dbg.has("cat") and GarageCategories.has_sub(_tab, String(dbg["cat"])):
 		_sub = String(dbg["cat"])
@@ -208,8 +208,6 @@ func _build_left() -> void:
 			match _sub:
 				"paint":
 					shop.build_paint(_left)
-				"lights":
-					shop.build_lights(_left)
 				"decals":
 					shop.build_decals(_left)
 				_:

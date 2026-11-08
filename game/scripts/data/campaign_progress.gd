@@ -2,7 +2,8 @@ class_name CampaignProgress
 extends RefCounted
 ## T-313: campaign progress inside the profile (pure: only the profile Dictionary, the Fame and CampaignDef; tests and
 ## the server can call it). Optional key, an old profile stays valid:
-##   profile["campaign"] = {"stages": {stage_id: {won, best_time, tries}}, "rewarded": {stage_id: true}, "migrated": 1}
+##   profile["campaign"] = {"stages": {stage_id: {won, best_time, tries}}, "rewarded": {stage_id: true}, "migrated": 1,
+##                          "given": {part_id: true} (T-337: exclusive parts already given)}
 ## A stage is played in order: the first one not won is the CURRENT one (or waits for Fame); the ones after it are
 ## locked; won ones stay won. The reward (money, Fame, exclusive part) is paid once, on the first win.
 
@@ -65,7 +66,41 @@ static func record(profile: Dictionary, stage: CampaignStageDef, res: Dictionary
 		if not bool((d["rewarded"] as Dictionary).get(sid, false)):
 			(d["rewarded"] as Dictionary)[sid] = true
 			out = {"first": true, "money": stage.reward_money, "fame": stage.reward_fame, "part": stage.reward_part, "won": true}
+			for pid in stage.reward_parts():              # T-337: given now (the late grant must not give it again)
+				_given(d)[pid] = true
 	(d["stages"] as Dictionary)[sid] = st
+	return out
+
+
+## T-337: exclusive parts ADDED to a stage reward after the game shipped (stage id -> part ids). A profile that had
+## already been rewarded for the stage gets them once (late_rewards); `given` remembers them, so a part the player
+## sold never comes back. Stages/parts that ship together with the reward do NOT need to be listed here.
+const ADDED_REWARDS: Dictionary = {
+	"ch1_boss_ryu": ["mural_ryu_t337", "rearpaint_ryu_t337", "roofpaint_ryu_t337"],
+}
+
+
+static func _given(d: Dictionary) -> Dictionary:
+	if not (d.get("given", null) is Dictionary):
+		d["given"] = {}
+	return d["given"]
+
+
+## T-337: parts of ADDED_REWARDS whose stage was already rewarded and that were never given. Marks them as given
+## (the caller adds them to the garage). Idempotent: a second call returns nothing.
+static func late_rewards(profile: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	if not (profile.get(KEY, null) is Dictionary):
+		return out
+	var d: Dictionary = data(profile)
+	var given: Dictionary = _given(d)
+	for sid in ADDED_REWARDS:
+		if not bool((d["rewarded"] as Dictionary).get(sid, false)):
+			continue
+		for pid in ADDED_REWARDS[sid]:
+			if not given.has(pid):
+				given[pid] = true
+				out.append(String(pid))
 	return out
 
 
@@ -96,6 +131,7 @@ static func migrate(profile: Dictionary, campaign: CampaignDef) -> Array[String]
 		(d["rewarded"] as Dictionary)[sid] = true
 		for pid in s.reward_parts():
 			parts.append(pid)
+			_given(d)[pid] = true                      # T-337: given here
 	return parts
 
 

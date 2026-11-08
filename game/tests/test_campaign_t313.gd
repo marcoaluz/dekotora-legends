@@ -36,7 +36,8 @@ func test_chapter_one_data() -> void:
 	check_eq(String(b.route_id), "kanto_3_mountain", "duelo do chefe na montanha")
 	check_eq(String(b.time_id()), "night", "a noite")
 	check(b.rival() != null and b.rival().boss and String(b.rival().id) == "boss_kanto", "o chefe e o boss_kanto")
-	check_eq(Array(b.reward_parts()), ["mural_ryu_naniwa", "rearpaint_ryu_naniwa"], "premio: as pecas exclusivas")
+	check_eq(Array(b.reward_parts()), ["mural_ryu_naniwa", "rearpaint_ryu_naniwa", "mural_ryu_t337", "rearpaint_ryu_t337",
+		"roofpaint_ryu_t337"], "premio: as pecas exclusivas (T-337: + as 3 pinturas do Marco)")
 	for s in ch.stages:
 		check(s.route() != null and s.rival() != null, "%s: rota e rival existem" % s.id)
 		check(RoadMap.CITY.has(s.from_city) and RoadMap.CITY.has(s.to_city), "%s: paradas no mapa" % s.id)

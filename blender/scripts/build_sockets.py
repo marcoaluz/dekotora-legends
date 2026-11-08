@@ -24,6 +24,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import paint_measure as PM, socket_rules as R, t234_measure as T234, t272b_measure as T4B, t272e6_measure as T6, truck_measure as TM  # noqa: E402
 from lib import t283_measure as T283  # noqa: E402
+from lib import t339_cargo_sign as T339  # noqa: E402
 
 TRUCK_DIR = "game/assets/vehicles/dekotora/truck"
 OUT_DIR = TRUCK_DIR + "/sockets"
@@ -142,6 +143,7 @@ def build_one(path: str) -> dict:
     R.lot5(sk, zones, m, T234.measure(m))                       # T-234: grade, buzina e interior (raios)
     R.clear_mirror(sk, zones)                                   # T-263: de novo (a buzina entrou depois)
     R.t272(sk, zones, m, data)                                  # T-272 e4a: grade HAYATE, frisos, extensão, faróis aux.
+    T339.add(sk)                                                # T-339: placas em pé no teto da carga (frente e trás)
     probs = R.check(sk, zones)
     probs += [f"{k}: {v['problem']}" for k, v in sk.items() if "problem" in v]
     out = {

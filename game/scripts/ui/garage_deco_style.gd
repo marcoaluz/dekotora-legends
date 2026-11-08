@@ -31,10 +31,19 @@ static func day_night_button(box: VBoxContainer, is_day: bool, toggle: Callable)
 
 
 ## Cores L/R (grade com preco) e letreiro (lista pronta) de uma peca da oficina que o jogador tem.
+## T-340: + o MODO das luzes da peca (fixas/sequencial/alternado/respirando, de graca) em toda peca com luz, logo abaixo
+## da cor dos LEDs/neon; e a cor da luz do neon de chao original (peca classica, PartLights.recolor_role).
 static func build(v: VBoxContainer, gs: Node, d: PartDef, flash: Callable) -> void:
 	var id: String = String(d.id)
 	var entry: Dictionary = AccessoryCatalog.get_instance().entry(d.accessory_id)
-	if not DecoStyle.is_deco(entry) or not gs.owns(id):
+	if not gs.owns(id):
+		return
+	if not DecoStyle.is_deco(entry):
+		var role: String = PartLights.recolor_role(entry)
+		if role != "":
+			_light_grid(v, gs, id, role, flash)
+		if PartLights.has_lights(entry, gs.part_style(id)):
+			mode_row(v, gs, id)
 		return
 	var cur: String = gs.part_color(id)
 	v.add_child(GarageKit.engraved("%s: %s" % [Tr.t("garage.color_lr"), Tr.t("deco_color." + cur)], "", 11))
@@ -65,6 +74,8 @@ static func build(v: VBoxContainer, gs: Node, d: PartDef, flash: Callable) -> vo
 	for role in DecoLightDef.ROLES:                   # T-214: cor das luzes separada da estrutura
 		if "deco_" + role in used or (role == "led" and MirrorLed.is_on(gs.part_style(id)) and MirrorLed.has_option(entry)):
 			_light_grid(v, gs, id, role, flash)
+	if PartLights.has_lights(entry, gs.part_style(id)):
+		mode_row(v, gs, id)
 	_lot5_options(v, gs, id, entry)
 	if not bool(entry.get("has_sign", false)):
 		return
@@ -113,6 +124,31 @@ static func _light_grid(v: VBoxContainer, gs: Node, id: String, role: String, fl
 			else:
 				AudioBus.play_ui("ui_error"))
 		grid.add_child(b)
+
+
+## T-340: "Modo das luzes" da peca: 4 teclas (lampada acesa = o modo atual), de graca; vale so para esta peca.
+static func mode_row(v: VBoxContainer, gs: Node, id: String) -> void:
+	var cur: String = gs.part_light_mode(id)
+	var title: Control = GarageKit.engraved("%s: %s" % [Tr.t("garage.light_mode"), Tr.t(LightPatterns.label_key(cur))], "", 11)
+	title.name = "LightModeTitle"
+	v.add_child(title)
+	var grid := GridContainer.new()
+	grid.name = "LightMode_" + id
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	v.add_child(grid)
+	for pid in LightPatterns.IDS:
+		var key: String = String(pid)
+		var b: Button = GarageKeys.choice(Tr.t(LightPatterns.label_key(key)).to_upper(), key == cur, 0.0, 32)
+		b.name = "Mode_" + key
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.disabled = key == cur
+		b.pressed.connect(func() -> void:
+			if gs.set_part_pattern(id, key):             # acao de rede (o servidor guarda tambem)
+				AudioBus.play_ui("ui_select"))
+		grid.add_child(b)
+	v.add_child(GarageShop.wl(Tr.t("garage.light_mode_hint"), 11, GarageStyle.DIM))
 
 
 ## T-256: opcoes de graca do lote 5: disposicao das cornetas (buzina) e arte na lata da cabine (grade).

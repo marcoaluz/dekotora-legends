@@ -1,6 +1,7 @@
 class_name GarageShop
 extends RefCounted
-## Loja de pecas da garagem: cartoes (GarageCards) dos encaixes, PINTURA, LUZES e ADESIVOS, e as acoes de comprar,
+## Loja de pecas da garagem: cartoes (GarageCards) dos encaixes, PINTURA e ADESIVOS (T-340: LUZES saiu, o modo das luzes
+## e de cada peca: GarageDecoStyle.mode_row), e as acoes de comprar,
 ## instalar, vender e remover. Toda acao passa pelo GameState (que salva o perfil e avisa `profile_changed`; a tela se
 ## redesenha). T-271: o cartao so mostra miniatura, nome, raridade e preco/estado; os numeros e os botoes ficam na ficha
 ## unica do painel direito (GarageSheet). Precos, regras e formulas sao os mesmos de antes.
@@ -73,6 +74,8 @@ func part_state(d: PartDef) -> int:
 		return GarageCards.State.UNFIT
 	if gs.owns(id):
 		return GarageCards.State.OWNED
+	if boss_locked(d):                              # T-337: premio do chefe, travado ate vence-lo
+		return GarageCards.State.LOCKED
 	if gs.fame() < d.fame_required:
 		return GarageCards.State.LOCKED
 	if gs.money() < d.price:
@@ -80,10 +83,19 @@ func part_state(d: PartDef) -> int:
 	return GarageCards.State.BUY
 
 
+## T-313/T-337: peca exclusiva do chefe que o jogador ainda nao ganhou (o modo de teste do Marco libera).
+func boss_locked(d: PartDef) -> bool:
+	return d.reward_of != "" and not gs.owns(String(d.id)) and not Settings.dev_unlock
+
+
 func part_info(d: PartDef, sel: String) -> Dictionary:
-	return {"id": String(d.id), "name": Tr.t("part." + String(d.id)), "kind": "parts", "thumb": String(d.id),
+	var info: Dictionary = {"id": String(d.id), "name": Tr.t("part." + String(d.id)), "kind": "parts", "thumb": String(d.id),
 		"fallback": GarageCategories.sub_of_slot(String(d.slot)), "rarity": String(d.rarity), "state": part_state(d),
 		"price": d.price, "fame": d.fame_required, "selected": String(d.id) == sel}
+	if boss_locked(d):                              # cadeado + "Venca Ryu" no lugar do preco
+		var rv: RivalDef = RivalCatalog.find(d.reward_of)
+		info["status"] = Tr.t("garage.boss_reward_short", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
+	return info
 
 
 ## Cartoes do encaixe `slot` (com o filtro Todos/Pinturas/Wallpapers nos encaixes de pintura, T-258).
@@ -139,7 +151,7 @@ func buy_only(d: PartDef) -> bool:
 	return false
 
 
-# ---------------------------------------------------------------- decoracao (resumo, pintura, luzes, adesivos)
+# ---------------------------------------------------------------- decoracao (resumo, pintura, adesivos)
 
 ## T-273: parte que a PINTURA pinta agora ("body" = carga | "cab" = cabine). Vale ate trocar de novo.
 static var paint_part: String = "body"
@@ -205,25 +217,6 @@ func build_paint(box: VBoxContainer) -> void:
 		grid.add_child(b)
 	box.add_child(wl(Tr.t("garage.paint_hint"), 12, GarageStyle.DIM))
 	box.add_child(wl(Tr.t("garage.paint_part_hint"), 11, GarageStyle.DIM))
-
-
-## Secao LUZES (padrao de pisca das luzes do caminhao).
-func build_lights(box: VBoxContainer) -> void:
-	var cur_pat: String = String(gs.profile.get("light_pattern", "steady"))
-	var row := GridContainer.new()
-	row.columns = 2
-	row.add_theme_constant_override("h_separation", 6)
-	row.add_theme_constant_override("v_separation", 6)
-	box.add_child(row)
-	for id in LightPatterns.IDS:
-		var on: bool = id == cur_pat
-		var pb: Button = GarageKeys.choice(Tr.t(LightPatterns.label_key(id)).to_upper(), on, 0.0, 34)   # lampada acesa = padrao atual
-		pb.name = "Pattern_" + id
-		pb.icon = UiKit.icon("lightbulb")
-		pb.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_select")
-			gs.set_light_pattern(id))                  # T-273: acao de rede (o servidor guarda tambem)
-		row.add_child(pb)
 
 
 ## Secao ADESIVOS (GarageDecals, arquivo proprio). O objeto fica guardado: os botoes chamam metodos dele.

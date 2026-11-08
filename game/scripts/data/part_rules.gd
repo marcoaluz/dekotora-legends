@@ -16,7 +16,7 @@ const EXCLUSIVE: Dictionary = {"grille": ["front_trim"], "front_trim": ["grille"
 const KEEP_ON_CONFLICT: Array[String] = ["grille"]
 
 ## Encaixes medidos que so existem em bau fechado (motivo "so para bau fechado").
-const BOX_ONLY_PREFIX: Array[String] = ["box_light_", "mural_", "rear_paint", "rocket_", "roof_paint"]
+const BOX_ONLY_PREFIX: Array[String] = ["box_light_", "mural_", "rear_paint", "rocket_", "roof_paint", "cargo_sign"]   # T-339: placas do teto da carga
 
 
 ## Cabine usada para a regra (o Canter tem cabine fixa: "canter").

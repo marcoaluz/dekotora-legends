@@ -86,6 +86,9 @@ static func build(scr: Node) -> void:
 		holder.name = "SlotCards"
 		left.add_child(holder)
 		scr.shop.build_slot_cards(holder, cur, scr._sel, scr._select, scr._focus_primary)
+		if cur == RoofBox.SLOT:                            # T-338: o 2o nivel do deque (outro deque em cima) mora aqui
+			holder.add_child(GarageKit.groove())
+			GarageDeckStack.build(holder, gs, scr.flash)
 
 
 ## Altura da lista de encaixes: a da grade, mas nunca mais que o espaco que sobra na placa da esquerda (o resto da

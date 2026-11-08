@@ -76,7 +76,7 @@ STAGES = [
     },
     {
         "id": "ch1_boss_ryu", "number": 4, "boss": True, "route": "kanto_3_mountain", "rival": "boss_kanto", "time": "night",
-        "fame": 60, "money": 40000, "fame_rw": 25, "part": "mural_ryu_naniwa,rearpaint_ryu_naniwa", "from": "Hakone", "to": "Kofu",
+        "fame": 60, "money": 40000, "fame_rw": 25, "part": "mural_ryu_naniwa,rearpaint_ryu_naniwa,mural_ryu_t337,rearpaint_ryu_t337,roofpaint_ryu_t337", "from": "Hakone", "to": "Kofu",
         "legacy": "kanto_3_mountain",
         "intro": [
             ("rival", "taunt", "07", "Hã? Vou lutar com um pirralho como você?!", "Huh? You want ME to race a brat like you?!"),

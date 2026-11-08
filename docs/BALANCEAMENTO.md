@@ -168,7 +168,7 @@ Constantes em `game/scripts/sim/curve_grip.gd` (razão r = velocidade ÷ velocid
 
 ## Luzes com padrões de pisca (ATB-2, T-109)
 
-- As luzinhas de marcação do modelo e das peças (âmbar, amarelo, rosa, ciano) usam um material de shader (`LightPatterns`): **fixas**, **sequencial** (onda correndo pelo comprimento), **alternado** (dois grupos trocando) e **respirando**. Lanterna vermelha e farol branco ficam fixos. Escolha na garagem (aba Decoração > Luzes), gravada em `profile.light_pattern`; os rivais usam um padrão cada.
+- As luzinhas de marcação do modelo e das peças (âmbar, amarelo, rosa, ciano) usam um material de shader (`LightPatterns`): **fixas**, **sequencial** (onda correndo pelo comprimento), **alternado** (dois grupos trocando) e **respirando**. Lanterna vermelha e farol branco ficam fixos. Escolha na garagem: **T-340 = na ficha de cada peça com luz** ("Modo das luzes", grátis, estilo `pattern` da peça; a seção Decoração > Luzes saiu); `profile.light_pattern` ficou só como padrão do caminhão (luzes do modelo e peças sem modo próprio); os rivais usam um padrão cada. No neon de chão a mancha no asfalto segue o modo da peça (a onda do sequencial corre no chão junto com o tubo).
 - Acendem à noite e no fim de tarde (`tod.headlights`) e dentro dos túneis (`Tunnel3D.amount`); de dia ficam fracas (12%); a prévia de dia da garagem mostra 40%.
 - **Custo medido** (modo médio, rota 1, 75 FPS): 404–409 chamadas de desenho e ~255 mil triângulos, contra 410 e ~257 mil antes. Nenhum custo extra (um material por cor, sem luz real nem script por lâmpada).
 
@@ -177,7 +177,7 @@ Constantes em `game/scripts/sim/curve_grip.gd` (razão r = velocidade ÷ velocid
 - **Adesivos** (`DecalCatalog`, `DecalPlacer`): PNG branco/transparente pintado pela cor escolhida; 4 lugares (lateral esq., lateral dir., traseira, cabine = as duas portas); posição X/Y, tamanho e cor ajustáveis na garagem (Decoração > Adesivos). +6 destaque cada. O renderizador Compatibility (celular) não tem o nó Decal, então cada adesivo é um quad colado na superfície (no máx. 5 quads, uma superfície cada).
 - 6 provisórios em `game/assets/decals/` (kanji 爆走, kanji 魂, ondas, raio, estrela, sol; gerados por `python tools/gen_decals.py`). Arte própria: coloque o PNG em `game/assets/decals/` ou em `user://decals/` (guia em `LEIA-ME.md` na pasta).
 - **Calotas** (aba Decoração, slot Calotas): cromadas 8 (já existia), aço com luz ciano 10, cromadas com luz rosa 12 (Fama 10), douradas 16 (Fama 30).
-- Os adesivos e as luzes valem só no aparelho do jogador; no multiplayer os outros jogadores ainda não os veem (falta mandar `decals`/`light_pattern` no descritor da rede).
+- Os adesivos e as luzes valem só no aparelho do jogador; no multiplayer os outros jogadores ainda não os veem (falta mandar `decals` no descritor da rede). T-340: o modo das luzes de cada peça já vai no descritor (protocolo 32).
 
 ## Rivais que recusam (ATB-2, T-111)
 
@@ -643,6 +643,24 @@ cada batida lateral **risca**: −10% do destaque até repintar, repintar = 30% 
 | `roofpaint_08` | Pintura do teto | Teto | Teto: 天下御免 (licença do mundo) | 15 | 19.000 | 20 | Incomum |
 | `roofpaint_09` | Pintura do teto | Teto | Teto: 夜明けまで (até o amanhecer) | 16 | 20.000 | 20 | Incomum |
 
+## Placas do teto da carga (T-339) — PROPOSTA
+
+Lugar novo "Placas do teto da carga" (`cargo_sign`, DECORAÇÃO > TETO, vai com a CARGA, só baú fechado). Faixa dos deques
+mais simples (deque de 9.000 a 56.000 ¥, 35 a 120 kg). Uma compra vale para as DUAS pontas (frente, trás ou as duas,
+escolha grátis): peso e Destaque são da peça, não dobram com "as duas". Fama sugerida só informativa (não trava, como os
+deques). Dados em `game/data/parts/csign_*.tres` (`python -I tools/gen_t339_data.py`).
+
+| Peça | Nome | Peso kg | Durab. | Destaque | Preço ¥ | Fama sugerida | Raridade |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `csign_classic` | Andon clássico | 60 | 35 | 14 | 16.000 | 20 | Incomum |
+| `csign_neon` | Placa neon | 55 | 35 | 18 | 22.000 | 20 | Incomum |
+| `csign_marquee` | Letreiro de lâmpadas | 70 | 40 | 24 | 28.000 | 60 | Rara |
+| `csign_triple` | Placa tripla com artes | 80 | 40 | 28 | 34.000 | 60 | Rara |
+| `csign_arch` | Andon em arco | 75 | 40 | 30 | 38.000 | 60 | Rara |
+
+- Letreiro, cor L/R e cor do LED/neon trocáveis como nos deques (mesmos preços de troca). Bots e rivais não usam (ainda).
+- "Andon painel grande" (`andon_big_panel`, 42.000 ¥) saiu do jogo: quem tinha recebe o preço cheio de volta.
+
 ## Peças da oficina, lote 4: para-choque da frente, retrovisor, escada e saias (T-233) — PROPOSTA
 
 Números do catálogo (`docs/REFERENCIA_PECAS.md`, seções 3, 5, 8 e 9), sem mudança; dados em `game/data/parts/*.tres`
@@ -776,6 +794,22 @@ Destaque 140).
 
 Peças exclusivas do chefe (não estão na loja; `PartDef.reward_of = "boss_kanto"`): Mural "Dragão de Naniwa"
 (destaque 46, valor 60.000 ¥ só para revenda/repintura) e Traseira "Dragão de Naniwa" (destaque 26, valor 30.000 ¥).
+
+### Pinturas do Marco para o caminhão do chefe Ryū (T-337) — PROPOSTA
+
+Mais 3 peças exclusivas do chefe (`PartDef.reward_of = "boss_kanto"`, raridade lendária), no prêmio da 1ª vitória
+contra ele, junto com as 2 do Dragão de Naniwa. Não estão na loja; o "valor" só conta para revenda (50%) e repintura.
+Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque das pinturas da loja.
+
+| Peça | Valor ¥ | Destaque | Na loja (referência) |
+| --- | --- | --- | --- |
+| Mural: Dragão Ryū e Determinação (os 2 lados) | 60.000 | +46 | mural 30.000 / +22 |
+| Traseira: Olho do Dragão Ryū | 30.000 | +26 | traseira 14.000 / +12 |
+| Teto: Dragão Ryū e a Força | 24.000 | +20 | teto 12.000 / +10 |
+
+- Quem já tinha vencido o chefe antes da T-337 ganha as 3 uma vez ao abrir o jogo (`CampaignProgress.ADDED_REWARDS`);
+  se vender, não voltam.
+- Modo de teste do Marco (Opções > Avançado) libera as peças de chefe sem vencer (só para testar).
 
 ### Chefe: força e dificuldade (`game/data/campaign/boss_tuning.tres`)
 

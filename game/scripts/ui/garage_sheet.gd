@@ -106,6 +106,8 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	_part_actions(box, scr, d, st)
 	if slot == RoofBox.SLOT:                                # T-282: POR CIMA / POR BAIXO do deque (ve antes de comprar)
 		GarageRoofBox.build(box, scr, d)
+	if slot == CargoSign.SLOT:                              # T-339: placa na frente, atras ou nas duas pontas do teto da carga
+		GarageCargoSign.build(box, scr, d)
 	if GateFit.SLOTS.has(slot):                             # T-283: imagem/cor de cada tampa da graneleira/lona
 		GarageGate.build(box, scr, d)
 	section(box, "garage.sheet_data")
@@ -120,8 +122,6 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	if st != GarageCards.State.INSTALLED:
 		_compare(box, scr, d)
 	_notes(box, gs, d, slot)
-	if slot == DeckStack.LOWER_SLOT and st == GarageCards.State.INSTALLED:   # T-215: deque de 2 niveis
-		GarageDeckStack.build(box, gs, scr.flash)
 	GarageDecoStyle.build(box, gs, d, scr.flash)            # T-211: cor L/R, luzes e letreiro (peca comprada)
 
 
@@ -154,6 +154,11 @@ static func _notes(box: VBoxContainer, gs: Node, d: PartDef, slot: String) -> vo
 		note(box, Tr.t("garage.exclusive_" + slot))
 	if slot == "mural":                                    # T-232: cada mural tem um desenho em cada lado
 		note(box, Tr.t("garage.paint_both_sides"))
+	var installed: bool = gs.installed_id(slot) == String(d.id)
+	if slot == DeckStack.LOWER_SLOT and installed and DeckStack.accepts_top(d.accessory_id):   # T-338: 2o nivel mudou de lugar
+		note(box, Tr.t("garage.stack_moved")).name = "StackMoved"
+	if slot == RoofBox.SLOT and not installed and gs.stack_ok():   # T-338: o deque de cima sai (2o nivel e um so)
+		note(box, Tr.t("garage.stack_swap_box", [Tr.t("part." + gs.top_id())]), KitPalette.LED_AMBER).name = "StackSwap"
 
 
 static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
@@ -220,6 +225,8 @@ static func empty_slot(box: VBoxContainer, scr: Node, slot: String) -> void:
 	var area: String = GarageCategories.sub_of_slot(slot)
 	header(box, "parts", "", area, Tr.t("slot." + slot), Tr.t("garage.cat." + area))
 	box.add_child(GarageStyle.text(Tr.t("garage.compare_with", [Tr.t("garage.empty")]), 12, GarageStyle.DIM))
+	if slot == RoofBox.SLOT and scr.gs.stack_ok():        # T-338: o 2o nivel esta com um deque (lista abaixo dos baus)
+		note(box, Tr.t("garage.stack_now", [Tr.t("part." + scr.gs.top_id())]), KitPalette.LED_GREEN).name = "StackNow"
 	note(box, Tr.t("garage.preview_tap_hint"), GaragePreviewUi.PREVIEW_COLOR)
 	deco_summary(box, scr)
 
@@ -235,7 +242,7 @@ static func deco_summary(box: VBoxContainer, scr: Node) -> void:
 		stat(box, "shield", "%s · %s" % [Tr.t("garage.protection"), Tr.t("zone." + z)], str(roundi(float(prot[z][0]))), GarageStyle.CYAN)
 
 
-## PINTURA / LUZES / ADESIVOS: o que esta no caminhao agora (cor, padrao das luzes, quantos adesivos).
+## PINTURA / ADESIVOS: o que esta no caminhao agora (cor, quantos adesivos). T-340: LUZES saiu (modo na ficha da peca).
 static func current_style(box: VBoxContainer, scr: Node, sub: String) -> void:
 	var gs: Node = scr.gs
 	match sub:
@@ -249,8 +256,6 @@ static func current_style(box: VBoxContainer, scr: Node, sub: String) -> void:
 				box.add_child(paint_chip("Swatch_" + String(k), Color(hex), 20.0))
 				stat(box, "package" if k == "body" else "car_front", Tr.t("garage.paint_part." + String(k)), nm)
 			stat(box, "trophy", Tr.t("garage.destaque"), "+%d" % StyleCatalog.paint_points(gs.paint_of("body")), GarageStyle.PINK.lightened(0.3))
-		"lights":
-			stat(box, "lightbulb", Tr.t("garage.current"), Tr.t(LightPatterns.label_key(String(gs.profile.get("light_pattern", "steady")))))
 		"decals":
 			var list: Array = gs.profile.get("decals", []) as Array
 			stat(box, "sticker", Tr.t("garage.decals"), str(list.size()))

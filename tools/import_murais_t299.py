@@ -83,6 +83,8 @@ def md5(path):
 def spec_hash(stem):
     """Muda quando a tabela daquela imagem muda (rosto, brilho, layout): a textura e regerada."""
     s = json.dumps(T.SOURCES[stem], sort_keys=True, ensure_ascii=True, default=str)
+    if "compose" in T.SOURCES[stem]:                # T-337: a geometria da composicao tambem regera
+        s += json.dumps(T.COMPOSE[T.SOURCES[stem]["compose"]], sort_keys=True)
     return hashlib.md5((s + json.dumps([T.MAX_W, T.MAX_H, T.EMIT_SCALE, T.DIM])).encode()).hexdigest()[:12]
 
 
@@ -92,7 +94,7 @@ def scan():
     by_src = {v["src"]: k for k, v in T.SOURCES.items()}
     known_md5 = {}
     for stem, v in T.SOURCES.items():
-        f = os.path.join(base, v["src"])
+        f = os.path.join(ROOT, T.src_rel(stem))
         if os.path.exists(f):
             known_md5[md5(f)] = stem
     rep = {"tabela": [], "duplicada": [], "outra": [], "nova": [], "faltando": []}
@@ -119,8 +121,8 @@ def scan():
                     else "traseira" if a >= 0.8 else "teto (vertical)")
             rep["nova"].append((rel, "%dx%d (%.2f:1) -> sugestão: %s" % (w, hh, a, hint)))
     for stem, v in T.SOURCES.items():
-        if not os.path.exists(os.path.join(base, v["src"])):
-            rep["faltando"].append((v["src"], stem))
+        if not os.path.exists(os.path.join(ROOT, T.src_rel(stem))):
+            rep["faltando"].append((T.src_rel(stem), stem))
     return rep
 
 
@@ -152,7 +154,7 @@ def _load(fp):
 def pending(force):
     out = []
     for stem, v in T.SOURCES.items():
-        src = os.path.join(ROOT, T.SRC_DIR, v["src"])
+        src = os.path.join(ROOT, T.src_rel(stem))
         if not os.path.exists(src):
             continue
         rec = _load(fontes_of(stem)).get(stem, {})
@@ -181,7 +183,7 @@ def build(stems, sheet):
         old = _load(fp)
         for stem in stems:
             if fontes_of(stem) == fp:
-                src = os.path.join(ROOT, T.SRC_DIR, T.SOURCES[stem]["src"])
+                src = os.path.join(ROOT, T.src_rel(stem))
                 old[stem] = {"src": T.SOURCES[stem]["src"], "md5": md5(src), "spec": spec_hash(stem)}
         with open(fp, "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict(sorted(old.items())), f, ensure_ascii=False, indent=1)
@@ -189,7 +191,9 @@ def build(stems, sheet):
 
 
 # ------------------------------------------------------------------------------------------------ 3. dados
-def tres(pid, slot, zone, fame, price):
+def tres(pid, slot, zone, fame, price, pc=None):
+    pc = pc or {}
+    extra = ('reward_of = "%s"\n' % pc["reward_of"]) if pc.get("reward_of") else ""   # T-337: premio do chefe
     return f'''[gd_resource type="Resource" script_class="PartDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
@@ -205,16 +209,16 @@ durability = 0.0
 fame = {fame}
 price = {price}
 accessory_id = "{pid}"
-rarity = &"incomum"
-fame_min = 20
-'''
+rarity = &"{pc.get("rarity", "incomum")}"
+fame_min = {pc.get("fame_min", 20)}
+{extra}'''
 
 
 def entry(pc):
     slot, sock, sock_l, mp, mp_l, _zone = SLOT[pc["kind"]]
     paint = {}
     for side, (stem, flip, cell) in T.sides(pc).items():
-        src = os.path.join(ROOT, T.SRC_DIR, T.SOURCES[stem]["src"])
+        src = os.path.join(ROOT, T.src_rel(stem))
         w, h = image_size(src)
         res = "res://" + T.out_dir(stem)[len("game/"):] + "/" + stem
         paint[side] = [dict({"tex": res + ".jpg", "emit": res + "_emit.png"}, **a)
@@ -250,8 +254,9 @@ def gen_data():
             new.append(pc["id"])
         slot, _s, _sl, _mp, _mpl, zone = SLOT[pc["kind"]]
         price, fame = T.PRICE[pc["kind"]]
-        write_if_changed(os.path.join(PARTS, pc["id"] + ".tres"), tres(pc["id"], slot, zone, fame, price))
-        if tr.get("part." + pc["id"]) != pc["name"]:
+        price, fame = pc.get("price", price), pc.get("fame", fame)     # T-337: pecas do chefe com valor proprio
+        write_if_changed(os.path.join(PARTS, pc["id"] + ".tres"), tres(pc["id"], slot, zone, fame, price, pc))
+        if ("part." + pc["id"]) not in tr:          # T-337: so se faltar (a T-309 tirou os kanji de 4 nomes; nao desfazer)
             tr["part." + pc["id"]] = pc["name"]
             tr_changed = True
     if write_if_changed(CATALOG, json.dumps(cat, ensure_ascii=False, indent=2)):

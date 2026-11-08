@@ -2,9 +2,31 @@ class_name LightPatterns
 extends RefCounted
 ## Padroes de pisca das luzinhas de marcacao (fileiras do bau, cabine, andon, pecas). Um unico ShaderMaterial por cor
 ## (sem luz real, sem script por lampada): o padrao e calculado no shader pela posicao da lampada no modelo, entao o
-## custo e o mesmo de um material comum. Escolha na garagem: GameState.profile["light_pattern"].
+## custo e o mesmo de um material comum. T-340: o modo e de CADA PECA (ficha da peca na garagem, estilo `pattern`,
+## PartLights); `profile["light_pattern"]` ficou so como padrao do caminhao (luzes do modelo e peca sem modo proprio;
+## rivais/bots usam um por caminhao).
 
 const IDS: Array[String] = ["steady", "sequential", "alternate", "breathing"]
+## T-340: o calculo do padrao (0..1 de brilho), igual nas lampadas e na mancha do neon de chao (AccessoryGlow), para a
+## onda do chao correr junto com a do tubo. `lp` = posicao no espaco da malha (m). Sequencial: onda correndo ao longo do
+## comprimento (z) que tambem abre do centro para as pontas (|x|): numa peca larga (deque, viseira) a luz "corre" de lado.
+## Alternado: blocos de 0,45 m ao longo de z, trocando tambem de um lado para o outro (x > 0,25 m: o meio de 50 cm fica
+## com a esquerda, para um tubo fino nao ser cortado ao meio).
+const PATTERN_FN := """
+float pattern_k(int pattern, vec3 lp, float t) {
+	if (pattern == 1) {
+		float ph = fract((lp.z + abs(lp.x)) * 0.55 - t * 0.7);
+		return 0.1 + 0.9 * smoothstep(0.0, 0.12, ph) * (1.0 - smoothstep(0.12, 0.42, ph));
+	} else if (pattern == 2) {
+		float grp = mod(floor(lp.z * 2.2) + (lp.x > 0.25 ? 1.0 : 0.0), 2.0);
+		float phase = step(0.5, fract(t * 0.9));
+		return mix(0.1, 1.0, 1.0 - abs(grp - phase));
+	} else if (pattern == 3) {
+		return 0.18 + 0.82 * (0.5 + 0.5 * sin(t * 2.2));
+	}
+	return 1.0;
+}
+"""
 ## Materiais de luz que piscam; lamp_red (lanterna/freio) e lamp_white (farol) ficam fixos.
 const ANIMATED: Array[String] = ["lamp_amber", "lamp_yellow", "lamp_pink", "lamp_cyan", "lamp_green", "lamp_blue", "lamp_violet",
 	"lamp_orange", "lamp_ice", "lamp_lime", "lamp_ruby"]
@@ -19,9 +41,11 @@ const BRAKE_COLOR := Color(1.0, 0.07, 0.04)
 const BRAKE_LEVEL: float = 0.75
 const BRAKE_GAIN_TAIL: float = 1.5
 
-const SHADER := """
+const SHADER_HEAD := """
 shader_type spatial;
 render_mode unshaded;
+"""
+const SHADER_BODY := """
 uniform vec4 base_color : source_color = vec4(1.0, 0.7, 0.2, 1.0);
 uniform float energy = 1.5;
 uniform int pattern = 0;          // 0 fixas, 1 sequencial, 2 alternado, 3 respirando
@@ -40,21 +64,8 @@ void vertex() {
 }
 
 void fragment() {
-	float t = TIME * speed;
-	float k = 1.0;
-	if (pattern == 1) {
-		// sequencial: uma onda de luz corre da traseira para a frente (e volta pelo outro lado)
-		float ph = fract(lp.z * 0.55 - t * 0.7);
-		k = 0.1 + 0.9 * smoothstep(0.0, 0.12, ph) * (1.0 - smoothstep(0.12, 0.42, ph));
-	} else if (pattern == 2) {
-		// alternado: lampadas em dois grupos (vai e vem em z, esquerda/direita) que trocam de lugar
-		float grp = mod(floor(lp.z * 2.2) + (lp.x > 0.0 ? 1.0 : 0.0), 2.0);
-		float phase = step(0.5, fract(t * 0.9));
-		k = mix(0.1, 1.0, 1.0 - abs(grp - phase));
-	} else if (pattern == 3) {
-		// respirando: tudo sobe e desce junto, devagar
-		k = 0.18 + 0.82 * (0.5 + 0.5 * sin(t * 2.2));
-	}
+	// 0 fixas; 1 sequencial (onda correndo); 2 alternado (dois grupos trocando); 3 respirando (tudo junto, devagar)
+	float k = pattern_k(pattern, lp, TIME * speed);
 	if (lens > 0.5) {
 		float d = length(UV - vec2(0.5));
 		k *= mix(1.3, 0.42, smoothstep(0.10, 0.52, d));
@@ -69,10 +80,20 @@ void fragment() {
 static var _shader: Shader
 
 
+## Codigo do shader das lampadas (cabecalho + funcao do padrao + corpo).
+static func shader_code() -> String:
+	return SHADER_HEAD + PATTERN_FN + SHADER_BODY
+
+
+## Indice do padrao no shader (0 fixas ... 3 respirando); id desconhecido = 0.
+static func index_of(id: String) -> int:
+	return maxi(IDS.find(id), 0)
+
+
 static func make_material(src: Material) -> ShaderMaterial:
 	if _shader == null:
 		_shader = Shader.new()
-		_shader.code = SHADER
+		_shader.code = shader_code()
 	var col := Color(1.0, 0.7, 0.2)
 	if src is BaseMaterial3D:
 		var b: BaseMaterial3D = src as BaseMaterial3D

@@ -120,6 +120,12 @@ func test_garage_lists_only_fitting_tops() -> void:
 	GarageDeckStack.build(v2, gs, func(_t: String) -> void: pass)
 	check(v2.find_child("StackCandidates", true, false) == null, "deque que nao aguenta peca em cima: sem lista")
 	v2.free()
+	gs.uninstall("andon")                           # T-338: a secao fica na Segunda parte do teto, mesmo sem deque
+	var v3 := VBoxContainer.new()
+	GarageDeckStack.build(v3, gs, func(_t: String) -> void: pass)
+	check(v3.find_child("DeckStackSection", true, false) != null, "sem deque: a secao aparece com a dica")
+	check(v3.find_child("StackCandidates", true, false) == null, "sem deque: sem lista")
+	v3.free()
 	gs.new_profile()
 
 

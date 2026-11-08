@@ -196,6 +196,7 @@ func _on_welcome(profile: Dictionary) -> void:
 		if gs.owns("underglow_twin") or gs.buy(gs.part("underglow_twin")):
 			gs.install("underglow_twin")
 			gs.set_part_light("underglow_twin", "neon", "rosa")
+			gs.set_part_pattern("underglow_twin", "sequential")   # T-340: modo das luzes da peca (acao set_part_pattern)
 	var loadout: Dictionary = gs.truck_descriptor()
 	if host_mode:
 		var rules: Dictionary = Protocol.default_rules()
@@ -301,6 +302,7 @@ func _on_end(result: Dictionary) -> void:
 		String(gs.part_style("gate_paint_r").get("img", "")), str(gs.owns("boxlight_neon_rear"))])
 	print("[botclient %s] T291_PERFIL: neon_chao=%s luz=%s" % [_name, gs.installed_id("underglow"),
 		String(gs.part_style("underglow_twin").get("neon", ""))])
+	print("[botclient %s] T340_PERFIL: neon_chao=%s modo=%s" % [_name, gs.installed_id("underglow"), gs.part_light_mode("underglow_twin")])
 	print("[botclient %s] T282_PERFIL: teto=%s posicao=%s deque=%s" % [_name, gs.installed_id("roof_box"),
 		String(gs.part_style("roofbox_led").get("pos", "top")), gs.installed_id("andon")])
 	print("[botclient %s] T272E6_PERFIL: placa_frente=%s placa_tras=%s contorno_porta_comprado=%s" % [_name,

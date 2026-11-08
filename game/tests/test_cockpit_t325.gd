@@ -293,7 +293,7 @@ func test_simulation_and_network_never_see_the_cab() -> void:
 				continue
 			var txt: String = FileAccess.get_file_as_string(dir + f)
 			check(not txt.contains("Cockpit"), "%s%s nao conhece a cabine (so visual local)" % [dir, f])
-	check_eq(Protocol.VERSION, 30, "protocolo de rede igual (nada novo vai para o servidor)")
+	check_eq(Protocol.VERSION, 32, "protocolo de rede igual (nada novo vai para o servidor; 32 = T-340)")
 	check(InputMap.has_action("cockpit_view"), "acao cockpit_view (F / direcional para cima)")
 
 

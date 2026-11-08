@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"roofpaint_ryu_t337"
+display_key = "part.roofpaint_ryu_t337"
+slot = &"roof_paint"
+zones = PackedStringArray("roof")
+weight_kg = 0.0
+durability = 0.0
+fame = 20
+price = 24000
+accessory_id = "roofpaint_ryu_t337"
+rarity = &"lendaria"
+fame_min = 60
+reward_of = "boss_kanto"

@@ -261,3 +261,20 @@ imagem que precisava (nenhuma tem texto, menos a do carro com placa, que não é
 - Na proposta da T-242 o lado direito do "cyber" era a `lateral 2.png`; aqui ela foi para a esquerda (o rosto está à
   esquerda e a placa do carro impede espelhar) e a faixa 2 da `lateral 3.png` foi para a direita, espelhada. Mesmo par.
 - **Peso medido**: ETC2 **4,31 MB** (7 texturas + 7 emissões) para as 12 peças; Git 3,1 MB. Teste `test_paint_t303` < 5 MB.
+
+## T-337 — pinturas exclusivas do Chefe 1 (Ryū), `docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão`
+
+Origem: **arte do Marco** (as 4 imagens que ele fez para o caminhão do chefe 1), uso por decisão dele. Originais em
+`docs/Referencias/chefe_01/` **não alterados, não movidos, não apagados**. Mesma ferramenta da T-299/T-303
+(`python -I tools/import_murais_t299.py`, tabela `blender/scripts/lib/t299_murais.py`, bloco T-337; composição das
+laterais em `blender/scripts/lib/t337_compose.py`), texturas em `game/assets/vehicles/dekotora/paint_t337/` (cor JPG q92 +
+emissão PNG em 1/4). São prêmio da 1ª vitória contra o chefe (não estão na loja).
+
+| arquivo | tamanho | o que entra na textura | uso no jogo |
+| --- | --- | --- | --- |
+| `Esquerdo.png` | 1085 x 724 | faixa de cima (cabeça do dragão, lua, pagode) **espelhada** para o dragão olhar para a frente do caminhão; o kanji 龍 recortado da original e colado **sem espelho** na ponta da frente, menor; o topo do kanji original que entrava na faixa foi apagado. Textura 1084 x 360 | `mural_ryu_t337`, lado esquerdo |
+| `Direito.png` | 1081 x 724 | faixa 13–72% da altura (kanji 決意 inteiro), alargada só nas bordas (árvore e torii esticam; o kanji fica 1,12x). Textura 1452 x 428 | `mural_ryu_t337`, lado direito |
+| `Traseiro.png` | 1374 x 1145 | inteira (olho do dragão), reduzida para 768 x 640 | `rearpaint_ryu_t337` |
+| `CIma.png` | 724 x 2172 | inteira, em pé (cabeça na frente do caminhão, kanji 力 atrás), reduzida para 320 x 960 | `roofpaint_ryu_t337` |
+
+- **Peso medido**: ETC2 **1,29 MB** (4 texturas + 4 emissões) para as 3 peças. Teste `test_paint_t337` segura < 1,5 MB.

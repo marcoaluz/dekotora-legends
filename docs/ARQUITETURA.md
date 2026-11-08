@@ -80,6 +80,8 @@ game/
     truck/
       truck_view.gd         monta o caminhão em camadas (base + peças + estado de dano)
       fx_view.gd            fumaça, faíscas, peças voando
+      cargo_sign.gd        CargoSign: placas do teto da carga, frente/trás/as duas (T-339)
+      part_lights.gd       PartLights: modo das luzes por peça (estilo `pattern`) e cor da luz de peça clássica (neon de chão, T-340)
     input/
       local_input.gd        touch, teclado e controle → Commands
       touch_controls.tscn   botões na tela
@@ -117,6 +119,7 @@ game/
                             nível, teclas, campo, dica); `save_path` só para testes (T-336)
       kit/led_slider.gd     LedSlider: HSlider desenhado como barra de LED com botão cromado (T-336)
       kit/level_selector.gd LevelSelector: blocos de LED acesos até o nível escolhido (qualidade, dificuldade) (T-336)
+      garage_cargo_sign.gd GarageCargoSign: ficha das placas do teto da carga (FRENTE/TRÁS/AS DUAS) (T-339)
       result_demo.gd        ResultDemo: resultados de demonstração para print e depuração; não toca no perfil (T-328)
       result_kit_cards.gd   ResultKitCards: grupos do resultado montados com o kit (T-328)
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)
@@ -142,11 +145,14 @@ game/
                             (chefe); gerados por tools/gen_t313_campaign.py (T-313)
     i18n/                   textos de interface
     ui/theme.tres           tema do kit de UI (T-328), gerado por tools_dev/gen_kit_theme_t328.gd
+  tests/                  testes automáticos; test_paint_t337.gd: pinturas do Chefe 1 (T-337)
   assets/
     sprites/ backgrounds/ ui/ fonts/ audio/
     ui/kamon/               brasões SVG do kit (T-328), gerados por tools/gen_kamon_t328.py
     scenery/menu_t329/      prédio e garagem do menu (T-329): building.glb, garage.glb, layout.json
     textures/menu_t329/     texturas do prédio e da garagem (T-329): building.png, garage.png, windows.png
+    vehicles/dekotora/paint_t337/ texturas das pinturas exclusivas do Chefe 1 (T-337)
+    vehicles/dekotora/accessories/cargo_sign_t339/ modelos das placas do teto da carga (T-339), csign_*.glb
 ```
 
 Scripts do Blender (fora de `game/`):
@@ -155,10 +161,20 @@ Scripts do Blender (fora de `game/`):
 blender/
   scripts/
     build_t329_menu.py      monta o prédio e a garagem do menu (T-329)
+    build_t339_parts.py     monta as placas do teto da carga (T-339)
     lib/
       t329_tex.py
       t329_building.py
       t329_garage.py
+      t337_compose.py         laterais compostas das pinturas do chefe Ryū (T-337)
+      t339_cargo_sign.py      encaixe `cargo_sign`, chamado pelo build_sockets (T-339)
+```
+
+Ferramentas de linha de comando (fora de `game/`):
+
+```
+tools/
+  capture_t337.sh           prints das pinturas do Chefe 1 e folhas da garagem (T-337)
 ```
 
 ## Recursos de dados (Resources)

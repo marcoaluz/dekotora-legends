@@ -216,6 +216,17 @@ static func check_part(model: Node3D, data: Dictionary, catalog: AccessoryCatalo
 				fnode.get_parent().remove_child(fnode)
 				fnode.free()
 		return fo
+	if CargoSign.handles(e):                         # T-339: placa do teto da carga, na frente e atras
+		var co: Array[String] = []
+		for side in ["F", "B"]:
+			var cn: Node3D = catalog.attach(model, id, side)
+			if cn == null:
+				co.append("nao montou (sem SOCKET_cargo_sign)")
+				continue
+			co.append_array(CargoSign.problems(model, data, cn, side))
+			cn.get_parent().remove_child(cn)
+			cn.free()
+		return co
 	if Lot5Fit.is_wheel(e):                          # T-234: calota em cada roda de fora
 		return Lot5Fit.wheel_problems(model, data, catalog, id)
 	if Lot5Fit.handles(e):                           # T-234: grade, escapamento (2 lados) e buzina

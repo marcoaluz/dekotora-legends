@@ -122,6 +122,8 @@ func migrate_profile() -> bool:
 		changed = true
 	if _retire_old_parts():                          # T-215: pecas antigas de teto sairam do jogo
 		changed = true
+	if _migrate_light_modes():                       # T-340: o padrao das luzes passou a ser de cada peca
+		changed = true
 	if _grant_factory_parts():                       # T-272: mural da gueixa para quem ja tinha o baú rosa
 		changed = true
 	if not (profile.get(CampaignProgress.KEY, null) is Dictionary and int((profile[CampaignProgress.KEY] as Dictionary).get("migrated", 0)) >= 1):
@@ -130,6 +132,11 @@ func migrate_profile() -> bool:
 			if pd != null and not owns(pid):
 				add_owned(pd)
 		changed = true
+	for pid in CampaignProgress.late_rewards(profile):   # T-337: pinturas novas do chefe para quem ja o tinha vencido
+		var ld: PartDef = part(pid)
+		if ld != null and not owns(pid):
+			add_owned(ld)
+		changed = true
 	var st: Variant = profile.get("contracts", null)
 	if st is Dictionary and (st as Dictionary).get("list", null) is Array:
 		for c in (st as Dictionary)["list"]:
@@ -137,6 +144,24 @@ func migrate_profile() -> bool:
 				(c as Dictionary)["needs"] = String(Contracts.needs_of(c))
 				changed = true
 	return changed
+
+
+## T-340: o padrao das luzes era UM para o caminhao todo (`light_pattern`, secao LUZES da decoracao); agora e um modo de
+## cada peca (estilo `pattern`, ficha da peca). Perfil com padrao diferente de "fixas": toda peca do jogador que tem luz
+## e ainda nao tem modo proprio fica com o padrao antigo (o caminhao continua igual) e o padrao do caminhao volta a
+## "steady" (peca comprada depois comeca fixa). Idempotente (depois da 1a vez o padrao ja e "steady"). Devolve true se mudou.
+func _migrate_light_modes() -> bool:
+	var old: String = String(profile.get("light_pattern", "steady"))
+	if old == "steady":
+		return false
+	if old in LightPatterns.IDS:
+		var cat: AccessoryCatalog = AccessoryCatalog.get_instance()
+		for id in (profile.get("owned", {}) as Dictionary).keys():
+			var e: Dictionary = cat.entry(_acc_id(String(id)))
+			if not e.is_empty() and PartLights.has_lights(e, part_style(String(id))) and not part_style(String(id)).has(PartLights.KEY):
+				_style_of(String(id))[PartLights.KEY] = old
+	profile["light_pattern"] = "steady"
+	return true
 
 
 ## T-215 (+ T-272 etapa 3): tira do perfil as pecas que sairam do jogo (RetiredParts) e devolve o preco CHEIO de cada
@@ -340,7 +365,7 @@ func parts_for_slot(slot: String) -> Array[PartDef]:
 
 
 const SLOT_ORDER: Array[String] = ["front_bumper", "front_lip", "grille", "front_trim", "front_ornament", "aux_lights", "plate_front", "mirror_stay", "interior", "visor",
-	"roof_lights", "roof_frame", "roof_ornament", "roof_wing", "andon", "rocket", "box_light_top", "roof_paint", "horn", "body_ornament", "exhaust_stacks", "ladder", "side_skirts", "underglow", "fenders", "steps", "side_trim",
+	"roof_lights", "roof_frame", "roof_ornament", "roof_wing", "andon", "rocket", "box_light_top", "roof_paint", "cargo_sign", "horn", "body_ornament", "exhaust_stacks", "ladder", "side_skirts", "underglow", "fenders", "steps", "side_trim",
 	"side_box", "side_ornament", "mural", "box_light_r", "box_light_l", "hubcaps", "rear_bumper", "rear_lamps", "plate", "box_light_rear", "mudflaps",
 	"rear_ornament", "rear_paint"]
 
@@ -373,7 +398,7 @@ func can_buy(d: PartDef) -> String:
 		return Tr.t("reason.retired")
 	if owns(String(d.id)):
 		return Tr.t("reason.owned")
-	if d.reward_of != "":                            # T-313: premio exclusivo da Campanha (vencer o chefe)
+	if d.reward_of != "" and not Settings.dev_unlock:   # T-313: premio exclusivo da Campanha (T-337: modo de teste libera)
 		var rv: RivalDef = RivalCatalog.find(d.reward_of)
 		return Tr.t("reason.campaign_reward", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
 	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
@@ -653,11 +678,19 @@ func set_part_side(id: String, side: String) -> bool:
 
 
 ## T-282: segunda parte do teto POR CIMA ("top", padrao) ou POR BAIXO ("under") do deque, de graca.
+## T-339: placa do teto da carga na FRENTE, ATRAS ou nas DUAS pontas ("both", padrao), de graca.
 func set_part_pos(id: String, pos: String) -> bool:
 	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
-	if not owns(id) or not RoofBox.is_roofbox(e) or not pos in RoofBox.POSITIONS:
+	if not owns(id):
 		return false
-	if pos == RoofBox.POS_TOP:
+	var dflt: String = ""
+	if RoofBox.is_roofbox(e) and pos in RoofBox.POSITIONS:
+		dflt = RoofBox.POS_TOP
+	elif CargoSign.handles(e) and pos in CargoSign.POSITIONS:
+		dflt = CargoSign.POS_BOTH
+	else:
+		return false
+	if pos == dflt:
 		_style_of(id).erase("pos")
 	else:
 		_style_of(id)["pos"] = pos
@@ -725,31 +758,61 @@ func set_part_ledopt(id: String, on: bool) -> bool:
 ## Luz atual de um papel ("led" | "neon") da peca (id de DecoLightDef): a escolhida ou a de fabrica da cor (T-214).
 func part_light(id: String, role: String) -> String:
 	var l: String = String(part_style(id).get(role, ""))
-	return l if l != "" else DecoStyle.default_light(part_color(id), role)
+	return l if l != "" else _factory_light(id, role)
+
+
+## Luz de fabrica de um papel: a da cor da peca da oficina, ou a lampada da peca classica que troca de cor (T-340).
+func _factory_light(id: String, role: String) -> String:
+	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
+	if not DecoStyle.is_deco(e) and PartLights.recolor_role(e) == role:
+		return PartLights.factory_light(e)
+	return DecoStyle.default_light(part_color(id), role)
 
 
 ## Preco para trocar a luz `role` da peca para `light` (0 = e a atual ou a de fabrica da cor da peca).
 func light_price(id: String, role: String, light: String) -> int:
 	var ld: DecoLightDef = DecoLightDef.find(light)
-	if ld == null or light == part_light(id, role) or light == DecoStyle.default_light(part_color(id), role):
+	if ld == null or light == part_light(id, role) or light == _factory_light(id, role):
 		return 0
 	return ld.price
 
 
-## Troca a cor dos LEDs ou do neon de uma peca da oficina (T-214), separada da cor da estrutura.
+## Troca a cor dos LEDs ou do neon de uma peca da oficina (T-214), separada da cor da estrutura. T-340: tambem o neon
+## de chao original (peca classica com PartLights.recolor_role).
 func set_part_light(id: String, role: String, light: String) -> bool:
-	if not owns(id) or not role in DecoLightDef.ROLES or DecoLightDef.find(light) == null 			or not DecoStyle.is_deco(AccessoryCatalog.get_instance().entry(_acc_id(id))):
+	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
+	if not owns(id) or not role in DecoLightDef.ROLES or DecoLightDef.find(light) == null 			or not (DecoStyle.is_deco(e) or PartLights.recolor_role(e) == role):
 		return false
 	var cost: int = light_price(id, role, light)
 	if money() < cost:
 		return false
 	profile["money"] = money() - cost
-	if light == DecoStyle.default_light(part_color(id), role):
+	if light == _factory_light(id, role):
 		_style_of(id).erase(role)                   # de volta a luz de fabrica da cor
 	else:
 		_style_of(id)[role] = light
 	save_profile()
 	_act("set_part_light", "%s:%s:%s" % [id, role, light])
+	profile_changed.emit()
+	return true
+
+
+## T-340: modo das luzes de uma peca que tem luz ("steady" | "sequential" | "alternate" | "breathing"), de graca.
+## "steady" (o padrao) tira a chave do estilo.
+func part_light_mode(id: String) -> String:
+	return PartLights.mode_of(part_style(id))
+
+
+func set_part_pattern(id: String, pattern: String) -> bool:
+	var e: Dictionary = AccessoryCatalog.get_instance().entry(_acc_id(id))
+	if not owns(id) or not pattern in LightPatterns.IDS or e.is_empty() or not PartLights.has_lights(e, part_style(id)):
+		return false
+	if pattern == "steady":
+		_style_of(id).erase(PartLights.KEY)
+	else:
+		_style_of(id)[PartLights.KEY] = pattern
+	save_profile()
+	_act("set_part_pattern", "%s:%s" % [id, pattern])
 	profile_changed.emit()
 	return true
 
@@ -1335,6 +1398,9 @@ func apply_action(action: String, arg: String) -> bool:
 		"set_part_ledopt":                            # T-272 e4a: "id:1|0" (LED do retrovisor)
 			var lo: PackedStringArray = arg.split(":")
 			return lo.size() == 2 and lo[1] in ["0", "1"] and set_part_ledopt(lo[0], lo[1] == "1")
+		"set_part_pattern":                           # T-340: "id:steady|sequential|alternate|breathing" (modo das luzes)
+			var pm: PackedStringArray = arg.split(":")
+			return pm.size() == 2 and set_part_pattern(pm[0], pm[1])
 		"set_part_sign":                              # T-211: "id:celula"
 			var ps: PackedStringArray = arg.split(":")
 			return ps.size() == 2 and ps[1].is_valid_int() and set_part_sign(ps[0], int(ps[1]))

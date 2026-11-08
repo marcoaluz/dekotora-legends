@@ -18112,6 +18112,557 @@
           }
         ]
       }
+    },
+    {
+      "id": "mural_ryu_t337",
+      "name": "Mural: Dragão Ryū e Determinação (exclusivo)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagens do caminhão do Chefe 1, docs/Referencias/chefe_01), uso por decisão dele (peças exclusivas do chefe Ryū, T-337; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_r_emit.png",
+            "aspect": 3.4005,
+            "px": [
+              1452,
+              428
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.47
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_r_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1452,
+              428
+            ],
+            "crop": [
+              0.0,
+              0.38499,
+              1.0,
+              0.17002
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_l_emit.png",
+            "aspect": 2.9972,
+            "px": [
+              1084,
+              360
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.41,
+              0.5
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_mural_l_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1084,
+              360
+            ],
+            "crop": [
+              0.0,
+              0.42507,
+              1.0,
+              0.14986
+            ],
+            "focus": [
+              0.41,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Direito.png",
+          "Esquerdo.png"
+        ],
+        "task": "T-337"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "rearpaint_ryu_t337",
+      "name": "Traseira: Olho do Dragão Ryū (exclusiva)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagens do caminhão do Chefe 1, docs/Referencias/chefe_01), uso por decisão dele (peças exclusivas do chefe Ryū, T-337; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_rear_emit.png",
+            "aspect": 1.17,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.025,
+              0.0,
+              0.975,
+              1.0
+            ],
+            "focus": [
+              0.564,
+              0.47
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_rear_emit.png",
+            "aspect": 2.2,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.19727,
+              1.0,
+              0.54545
+            ],
+            "focus": [
+              0.575,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_rear_emit.png",
+            "aspect": 5.0,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.35,
+              1.0,
+              0.24
+            ],
+            "focus": [
+              0.575,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Traseiro.png"
+        ],
+        "task": "T-337"
+      }
+    },
+    {
+      "id": "roofpaint_ryu_t337",
+      "name": "Teto: Dragão Ryū e a Força (exclusivo)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (imagens do caminhão do Chefe 1, docs/Referencias/chefe_01), uso por decisão dele (peças exclusivas do chefe Ryū, T-337; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "pinturas",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t337/ryu_roof.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t337/ryu_roof_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              320,
+              960
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.55,
+              0.55
+            ],
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "CIma.png"
+        ],
+        "task": "T-337"
+      }
+    },
+    {
+      "id": "csign_classic",
+      "name": "Andon clássico",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/cargo_sign_t339/csign_classic.glb",
+      "mount_point": "SOCKET_cargo_sign",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 1.128,
+        "y": 0.552,
+        "z": 0.34
+      },
+      "bounds_godot": [
+        [
+          -0.564,
+          0.0,
+          -0.17
+        ],
+        [
+          0.564,
+          0.552,
+          0.17
+        ]
+      ],
+      "triangles": 892,
+      "compatibility": [
+        "baú fechado (teto da carga, frente e trás: truck/sockets/*.json cargo_sign)"
+      ],
+      "materials_used": [
+        "acrylic_sign",
+        "chrome",
+        "deco_body",
+        "deco_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t339_csign_classic_day.png",
+      "license": "original (gerado por script; desenho nosso, T-339)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "cargo_sign",
+      "fit": "cargo_sign",
+      "nominal_w": 1.128,
+      "default_color": "vermelho_amarelo",
+      "has_sign": true,
+      "sign_cell": 0,
+      "captures": "pedido do Marco (T-339, 2026-11-08): placas no início e no fim do teto da carga, como os andons de fábrica antigos",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "id": "csign_neon",
+      "name": "Placa neon",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/cargo_sign_t339/csign_neon.glb",
+      "mount_point": "SOCKET_cargo_sign",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 1.528,
+        "y": 0.54,
+        "z": 0.34
+      },
+      "bounds_godot": [
+        [
+          -0.764,
+          0.0,
+          -0.17
+        ],
+        [
+          0.764,
+          0.54,
+          0.17
+        ]
+      ],
+      "triangles": 680,
+      "compatibility": [
+        "baú fechado (teto da carga, frente e trás: truck/sockets/*.json cargo_sign)"
+      ],
+      "materials_used": [
+        "acrylic_sign",
+        "chrome",
+        "deco_body",
+        "deco_neon"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t339_csign_neon_day.png",
+      "license": "original (gerado por script; desenho nosso, T-339)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "cargo_sign",
+      "fit": "cargo_sign",
+      "nominal_w": 1.528,
+      "default_color": "preto_rosa",
+      "has_sign": true,
+      "sign_cell": 2,
+      "captures": "pedido do Marco (T-339, 2026-11-08): placas no início e no fim do teto da carga, como os andons de fábrica antigos",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "id": "csign_marquee",
+      "name": "Letreiro de lâmpadas",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/cargo_sign_t339/csign_marquee.glb",
+      "mount_point": "SOCKET_cargo_sign",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 1.428,
+        "y": 0.58,
+        "z": 0.34
+      },
+      "bounds_godot": [
+        [
+          -0.714,
+          0.0,
+          -0.17
+        ],
+        [
+          0.714,
+          0.58,
+          0.17
+        ]
+      ],
+      "triangles": 2872,
+      "compatibility": [
+        "baú fechado (teto da carga, frente e trás: truck/sockets/*.json cargo_sign)"
+      ],
+      "materials_used": [
+        "acrylic_sign",
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t339_csign_marquee_day.png",
+      "license": "original (gerado por script; desenho nosso, T-339)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "cargo_sign",
+      "fit": "cargo_sign",
+      "nominal_w": 1.428,
+      "default_color": "dourado_ambar",
+      "has_sign": true,
+      "sign_cell": 5,
+      "captures": "pedido do Marco (T-339, 2026-11-08): placas no início e no fim do teto da carga, como os andons de fábrica antigos",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "id": "csign_triple",
+      "name": "Placa tripla com artes",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/cargo_sign_t339/csign_triple.glb",
+      "mount_point": "SOCKET_cargo_sign",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 1.648,
+        "y": 0.524,
+        "z": 0.34
+      },
+      "bounds_godot": [
+        [
+          -0.824,
+          0.0,
+          -0.17
+        ],
+        [
+          0.824,
+          0.524,
+          0.17
+        ]
+      ],
+      "triangles": 1432,
+      "compatibility": [
+        "baú fechado (teto da carga, frente e trás: truck/sockets/*.json cargo_sign)"
+      ],
+      "materials_used": [
+        "acrylic_art",
+        "acrylic_sign",
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t339_csign_triple_day.png",
+      "license": "original (gerado por script; desenho nosso, T-339)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "cargo_sign",
+      "fit": "cargo_sign",
+      "nominal_w": 1.648,
+      "default_color": "azul_cromo",
+      "has_sign": true,
+      "sign_cell": 3,
+      "captures": "pedido do Marco (T-339, 2026-11-08): placas no início e no fim do teto da carga, como os andons de fábrica antigos",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "id": "csign_arch",
+      "name": "Andon em arco",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/cargo_sign_t339/csign_arch.glb",
+      "mount_point": "SOCKET_cargo_sign",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 1.6,
+        "y": 0.62,
+        "z": 0.34
+      },
+      "bounds_godot": [
+        [
+          -0.8,
+          0.0,
+          -0.17
+        ],
+        [
+          0.8,
+          0.62,
+          0.17
+        ]
+      ],
+      "triangles": 1932,
+      "compatibility": [
+        "baú fechado (teto da carga, frente e trás: truck/sockets/*.json cargo_sign)"
+      ],
+      "materials_used": [
+        "acrylic_sign",
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t339_csign_arch_day.png",
+      "license": "original (gerado por script; desenho nosso, T-339)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "cargo_sign",
+      "fit": "cargo_sign",
+      "nominal_w": 1.6,
+      "default_color": "roxo_rosa",
+      "has_sign": true,
+      "sign_cell": 9,
+      "captures": "pedido do Marco (T-339, 2026-11-08): placas no início e no fim do teto da carga, como os andons de fábrica antigos",
+      "pods": 0,
+      "stack": null,
+      "broken_tilt": [
+        0.0,
+        6.0
+      ]
     }
   ]
 }

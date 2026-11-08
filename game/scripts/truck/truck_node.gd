@@ -79,7 +79,9 @@ var _mural_mat: StandardMaterial3D
 var _mural_glow: float = 0.0           # T-155: forca da luz falsa no mural (MuralGlow)
 var _decal_nodes: Array[Node3D] = []
 const LIGHTS_OFF_LEVEL: float = 0.12
-var _lamp_mats: Dictionary = {}              # nome do material de luz -> ShaderMaterial animado (um por caminhao)
+const MODE_SEP := "#"                        # T-340: chave do material de luz de uma peca com modo proprio
+var _lamp_mats: Dictionary = {}              # nome do material de luz -> ShaderMaterial animado (um por caminhao);
+											# T-340: "nome#modo" = peca com modo proprio (PartLights), fora do padrao do caminhao
 var _lights_level: float = 1.0
 var _pattern: String = "steady"
 var signals: TruckSignals = TruckSignals.new()   # T-239: setas em cima das lampadas (0 FE, 1 FD, 2 TE, 3 TD)
@@ -206,18 +208,36 @@ func mural_glow() -> float:
 	return _mural_glow
 
 
-## Padrao de pisca: "steady" (fixas), "sequential" (onda correndo), "alternate" (grupos alternando) ou "breathing".
+## Padrao de pisca DO CAMINHAO: "steady" (fixas), "sequential" (onda correndo), "alternate" (grupos alternando) ou
+## "breathing". T-340: vale para as luzes do modelo e as pecas SEM modo proprio (estilo `pattern`, PartLights).
 func set_light_pattern(pattern: String) -> void:
 	_pattern = pattern if pattern in LightPatterns.IDS else "steady"
 	for k in _lamp_mats:
-		if not LightPatterns.is_steady_lit(String(k)):   # T-231: lanterna (lamp_tail) acende mas nao pisca
+		if not LightPatterns.is_steady_lit(String(k)) and not String(k).contains(MODE_SEP):   # T-231: lanterna nao pisca
 			(_lamp_mats[k] as ShaderMaterial).set_shader_parameter("pattern", LightPatterns.IDS.find(_pattern))
+	glow.set_pattern(LightPatterns.IDS.find(_pattern))
+
+
+## T-340: modo (indice do shader) das lampadas de uma peca montada; -1 = sem lampada que pisca. Testes e capturas.
+func part_light_mode(part_id: String) -> int:
+	for n in _acc_nodes.get(part_id, []):
+		if not is_instance_valid(n):
+			continue
+		for mi in (n as Node).find_children("*", "MeshInstance3D", true, false):
+			var m: MeshInstance3D = mi as MeshInstance3D
+			for s in (m.mesh.get_surface_count() if m.mesh != null else 0):
+				var mat: Material = m.get_surface_override_material(s)
+				var key: Variant = _lamp_mats.find_key(mat) if mat is ShaderMaterial else null
+				if key != null and not LightPatterns.is_steady_lit(String(key).get_slice(MODE_SEP, 0)):
+					return int((mat as ShaderMaterial).get_shader_parameter("pattern"))
+	return -1
 
 
 ## Troca os materiais das luzinhas (lamp_amber/yellow/pink/cyan) de `root` pelo material animado do padrao.
 ## Branco (farol) fica fixo; vermelho (lanterna de fabrica) ganha uma copia por caminhao que brilha mais no freio (T-239).
-## Chame de novo depois de montar pecas novas.
-func _apply_light_materials(root: Node) -> void:
+## Chame de novo depois de montar pecas novas. `mode` (T-340) = indice do modo proprio da peca (-1 = o do caminhao):
+## cada (cor, modo) tem o seu material, entao o custo continua um material por cor e modo usado no caminhao.
+func _apply_light_materials(root: Node, mode: int = -1) -> void:
 	for mi in root.find_children("*", "MeshInstance3D", true, false):
 		var m: MeshInstance3D = mi as MeshInstance3D
 		if m.mesh == null:
@@ -229,11 +249,12 @@ func _apply_light_materials(root: Node) -> void:
 				continue
 			if cur == null or not cur.resource_name.begins_with("lamp_") or not (LightPatterns.is_animated(cur.resource_name) 					or LightPatterns.is_steady_lit(cur.resource_name)):
 				continue
-			var key: String = cur.resource_name
+			var steady: bool = LightPatterns.is_steady_lit(cur.resource_name)
+			var key: String = cur.resource_name if mode < 0 or steady else "%s%s%d" % [cur.resource_name, MODE_SEP, mode]
 			if not _lamp_mats.has(key):
 				var sm: ShaderMaterial = LightPatterns.make_material(cur)
 				sm.set_shader_parameter("level", _lights_level)
-				sm.set_shader_parameter("pattern", 0 if LightPatterns.is_steady_lit(key) else LightPatterns.IDS.find(_pattern))
+				sm.set_shader_parameter("pattern", 0 if steady else (mode if mode >= 0 else LightPatterns.IDS.find(_pattern)))
 				sm.set_shader_parameter("brake", _brake)
 				_lamp_mats[key] = sm
 			m.set_surface_override_material(s, _lamp_mats[key])
@@ -646,6 +667,8 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 			var sides: Array = ["R", "L"] if bool(entry.get("mirror_for_left", false)) else ["R"]
 			if String(entry.get("fit", "")) == "horn":        # T-256: cornetas na esquerda, na direita ou nos dois lados
 				sides = Lot5Fit.horn_sides(styles.get(String(d.id), {}))
+			elif CargoSign.handles(entry):                    # T-339: placa na frente, atras ou nas duas pontas do teto da carga
+				sides = CargoSign.sides(styles.get(String(d.id), {}))
 			for side in sides:
 				made.append(catalog.attach(model, d.accessory_id, side))
 		for n in made:
@@ -728,14 +751,17 @@ func _finish_part(n: Node3D, d: PartDef, entry: Dictionary, styles: Dictionary) 
 		MuralGlow.set_level(n.get_meta("paint_mat") as StandardMaterial3D, _mural_glow)
 		return
 	catalog.apply_variant(n, d.accessory_id, d.variant)
+	var st: Dictionary = styles.get(String(d.id), {})
 	if DecoStyle.is_deco(entry):             # T-211: cor L/R e letreiro (antes do brilho e do cromo); T-214: luzes
-		var st: Dictionary = styles.get(String(d.id), {})
 		DecoStyle.apply(n, entry, String(st.get("color", "")), int(st.get("sign", -1)), String(st.get("led", "")),
 				String(st.get("neon", "")))
-	glow.apply(n)                            # antes das luzinhas (que tiram o nome dos materiais lamp_*)
+	else:
+		PartLights.recolor(n, entry, st)     # T-340: cor do neon de chao original (peca classica)
+	var mode: int = PartLights.mode_index(st)    # T-340: modo das luzes da propria peca (-1 = o do caminhao)
+	glow.apply(n, mode)                      # antes das luzinhas (que tiram o nome dos materiais lamp_*)
 	if chrome_mode != "":
 		ChromeMatcap.apply(n, chrome_mode)
-	_apply_light_materials(n)
+	_apply_light_materials(n, mode)
 	Lot5Fit.apply_style(n, entry, styles.get(String(d.id), {}))     # T-256: arte na lata da cabine (grade)
 	if n.has_meta("cab_art"):
 		MuralGlow.set_level(n.get_meta("cab_art") as StandardMaterial3D, _mural_glow)
