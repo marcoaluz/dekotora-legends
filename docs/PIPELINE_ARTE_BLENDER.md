@@ -138,6 +138,19 @@ Os modelos de terceiros de `docs/Novas Melhorias/` (fora do Git) viram peças re
 Comando: `blender -b --factory-startup -P blender/scripts/build_roadside_kit.py -- --src "<pasta>/docs/Modelos/Novas Melhorias" [--preview]`.
 Depois `godot --headless --path game --import`. Ver `.claude/skills/blender-pixelart/SKILL.md` (seção T-146).
 
+## Interior da cabine (T-348)
+
+| Script | Saída |
+| --- | --- |
+| `build_t348_interior.py` | `game/assets/vehicles/dekotora/interior/interior_kit_t348.glb` (um nó `M_<peça>` por peça) e textura de detalhe |
+| `build_t348_hands.py` | `hand_t348.glb` (mão do `hand.fbx` do Marco) |
+| `build_t348_wheel.py` | `wheel_t348.glb` (volante do Tripo, reduzido) |
+
+Fontes (fora do Git): `docs/Referencias/Cabine_interior_mao/`. Comandos: `blender -b --factory-startup -P blender/scripts/<script>.py`.
+Depois de regerar: `godot --headless --path game --import`; conferir `compress/mode=2` nas PNG e `generate_lods=false`
+nos .glb (arquivos `.import`). Atlas: `godot --path game -s res://tools_dev/make_interior_atlas_t348.gd` (janela).
+Detalhes e armadilhas: `.claude/skills/godot-dekotora/SKILL.md`, seção "Interior detalhado da cabine (T-348)".
+
 ## Paleta
 
 `blender/palettes/dekotora.json`: 40 cores iniciais (noite, neon, cromo, dourado, pinturas). Pode ser trocada

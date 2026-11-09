@@ -441,7 +441,9 @@ func _setup_audio() -> void:
 			if not online:
 				_rival_idx.append(k)
 			# T-173: online = motor/turbo/escape do descritor do outro jogador; offline = sorteio so de som
-			var lo: Dictionary = _sound_loadouts.get(k, EngineSounds.rival_loadout(_sound_seed(k)))
+			# T-347: offline, o escapamento alto que o rival mostra (pecas montadas no caminhao) tambem e o que se ouve
+			var lo: Dictionary = _sound_loadouts.get(k, EngineSounds.with_visible_outlet(EngineSounds.rival_loadout(_sound_seed(k)),
+				_trucks[k]._acc_nodes.keys()))
 			_rival_audio.append(_audio.make_rival_engine(_trucks[k], EngineSounds.from_descriptor(lo), not online))
 		var sfx := TruckSfx.new()
 		var horn: String = gs.installed_horn() if k == player and not online else (_horns[k] if k < _horns.size() else "")
@@ -921,6 +923,8 @@ func _player_x() -> float:
 func _update_audio(dt: float) -> void:
 	var t: TruckSim = sim.trucks[player]
 	_audio.update(dt, t, _countdown)
+	if route != null:                                 # T-347: eco do tunel no escape do jogador
+		_audio.set_tunnel(RoadMesh.in_tunnel(t.z + t.length * 0.5, route.tunnels))
 	_audio.update_events(sim.track.events, t.z + t.length * 0.5)
 	for k in _truck_sfx.size():
 		_truck_sfx[k].update(sim.trucks[k], dt)

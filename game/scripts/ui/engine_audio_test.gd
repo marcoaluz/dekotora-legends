@@ -7,6 +7,8 @@ extends Control
 ## Linha de comando: -- --cycle-profiles | --sweep | --ramp [--mode=old|rec|loops|synth|mix] [--synth-light]
 ##   --cfg=MOTOR:TURBO:ESCAPE:CARROCERIA:jake|nojake:new|old:out|cab [--quit-at-end]. Com --write-movie X.png o
 ##   Godot grava o som exato em X.wav (tools/render_t197_audio.sh, tools/render_t220_audio.sh).
+## T-347: linha "Escapamento alto (peça)" (som proprio de cada peça do encaixe exhaust_stacks, somado ao escape) e
+##   "Dentro de um túnel" (eco). --cfg aceita 2 campos a mais: ...:out|cab:PECA|-[:tunnel] (tools/render_t347_audio.sh).
 
 ## T-298: a cena abre no modo padrao do jogo (data/audio/engine_audio.tres; hoje "loops").
 const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops (padrão)"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
@@ -28,6 +30,8 @@ var _health: float = 1.0
 var _engine_id: String = "eng_i6_std"
 var _turbo: String = "turbo_none"
 var _exhaust: String = "exh_std"
+var _outlet: String = ""               # T-347: escapamento alto (peca do encaixe exhaust_stacks), "" = nenhum
+var _tunnel: bool = false
 var _jake: bool = false
 var _auto: bool = false
 var _auto_t: float = 0.0
@@ -96,11 +100,15 @@ func _build_left(v: VBoxContainer) -> void:
 		_body = "canter" if id == "canter" else ""
 		_engine_id = "eng_i6_std" if id == "canter" else id)
 	_row(v, "Escapamento", [["exh_std", "Padrão"], ["exh_straight", "Reto"], ["exh_stack", "Chaminés"], ["exh_chrome_cut", "Cromado"]], func(id: String) -> void: _exhaust = id)
+	var outs: Array = [["", "Nenhum"]]                # T-347: cada peca soa diferente (data/audio/exhsnd_*.tres)
+	for oid in ExhaustSound.outlet_ids():
+		outs.append([oid, Tr.t("part." + oid)])
+	_row(v, "Escapamento alto (peça, soma ao escape)", outs, func(id: String) -> void: _outlet = id)
 	_row(v, "Turbina", [["turbo_none", "Sem turbo"], ["turbo_single", "Simples"], ["turbo_twin", "Duplo"]], func(id: String) -> void: _turbo = id)
 	_row(v, "Som (T-220/T-298: compare)", MODES, func(id: String) -> void:
 		_mode = id
 		_legacy = id == "old")
-	for opt in [["Freio-motor", "_jake"], ["Dentro da cabine", "_interior"]]:
+	for opt in [["Freio-motor", "_jake"], ["Dentro da cabine", "_interior"], ["Dentro de um túnel (eco)", "_tunnel"]]:
 		var cb := CheckButton.new()
 		cb.text = String(opt[0])
 		var key: String = String(opt[1])
@@ -186,7 +194,8 @@ func _apply_tune() -> void:
 	_audio.proc.voice = _voice_tune
 	_audio.proc.synth.voice = _voice_tune
 	var cfg: EngineAudioConfig = EngineSoundMode.config()
-	_audio.proc.setup_bus(_voice_tune, _audio.proc.light, "EngineCab" if _interior else "Engine", cfg.crossover_hz if _audio.sound_mode == "mix" else 0.0)
+	var send: String = _audio.exhaust_bus() if _audio.exhaust_bus() != "" else ("EngineCab" if _interior else "Engine")   # T-347
+	_audio.proc.setup_bus(_voice_tune, _audio.proc.light, send, cfg.crossover_hz if _audio.sound_mode == "mix" else 0.0)
 
 
 func _read_cmdline() -> void:
@@ -202,6 +211,10 @@ func _read_cmdline() -> void:
 				_legacy = f[5] == "old"
 				_mode = "old" if _legacy else _mode
 				_interior = f[6] == "cab"
+			if f.size() >= 8:
+				_outlet = "" if f[7] == "-" else f[7]
+			if f.size() >= 9:
+				_tunnel = f[8] == "tunnel"
 		elif a.begins_with("--mode="):
 			_mode = a.substr(7)
 			_legacy = _mode == "old"
@@ -234,6 +247,7 @@ func _drive_step(dt: float) -> void:
 	_throttle = 0.0 if e.shifting > 0.0 else _drive.throttle
 	_boost = e.boost
 	if _drive.gear_changed != 0:
+		_audio.on_shift(_drive.gear_changed, e.boost)     # T-347: corte, estalo, pssh e blip da troca
 		AudioBus.play_sfx("gear_shift_%d" % (1 + e.gear % 2), -6.0)
 		if _drive.gear_changed > 0:
 			AudioBus.play_sfx("gear_air_pfft", -14.0)
@@ -247,6 +261,8 @@ func _drive_step(dt: float) -> void:
 	_set_loop("wind_speed_loop", v01 * 0.55, -8.0, 0.85 + 0.3 * v01)
 	_set_loop("tyre_road_loop", clampf(_drive.speed / 6.0, 0.0, 1.0) * (0.25 + 0.5 * v01), -9.0, 0.75 + 0.55 * v01)
 	if _drive.t >= AudioDriveDemo.DURATION:
+		if "--synth-log" in OS.get_cmdline_user_args():      # T-347: conferencia das gravacoes
+			print("EXH_EVENTOS estalos=%d pssh_na_troca=%d" % [_audio.pops_fired, _audio.shift_blowoffs])
 		_drive = null
 		for n in _loops:
 			(_loops[n] as AudioStreamPlayer).stop()
@@ -318,8 +334,9 @@ func _rebuild() -> void:
 	_audio.interior = _interior
 	_audio.mode_override = "" if _legacy else _mode
 	add_child(_audio)
-	var s: Dictionary = EngineSounds.spec(_engine_id, _turbo, _exhaust, true, _body, _legacy)
+	var s: Dictionary = EngineSounds.spec(_engine_id, _turbo, _exhaust, true, _body, _legacy, _outlet)
 	_audio.setup_spec(s, _jake)
+	_audio.set_tunnel(_tunnel)
 	if _audio.proc != null and _voice_tune != null and String(s.get("voice", "")) == "i6":
 		_apply_tune.call_deferred()
 	var mode_txt: String = "antigo (ElevenLabs)" if _legacy else _audio.sound_mode
@@ -327,26 +344,41 @@ func _rebuild() -> void:
 		mode_txt += " (sintetizador ainda não feito para este motor: só o 6 cil. padrão, até o Marco aprovar)"
 	if not _legacy and _mode == "rec" and _audio.loop_source() != "rec":
 		mode_txt += " (sem gravação real para este motor: loops sintetizados)"
-	_info.text = "Som: %s  |  arquivos: %s  |  loops: %s" % [mode_txt, String(s["set"]), _audio.loop_source()]
+	_info.text = "Som: %s  |  arquivos: %s  |  loops: %s  |  escape: %s%s" % [mode_txt, String(s["set"]), _audio.loop_source(),
+		_exhaust, (" + " + _outlet) if _outlet != "" else ""]
 	_spec_view.cylinders = 8 if _engine_id == "eng_v8" else (4 if _body == "canter" else 6)
 
 
 ## --cycle-profiles: monta os 4 escapamentos x 3 turbos e imprime as camadas (conferencia sem tela).
 func _cycle_check() -> void:
 	var bad: int = 0
+	var combos: Array = []
 	for ex in EngineSounds.EXHAUST_IDS:
 		for tb in EngineSounds.TURBO_IDS:
-			_exhaust = ex
-			_turbo = tb
-			_rebuild()
-			var n: int = _audio.layer_names().size()
-			var want: int = (3 if EngineSounds.exhaust_profile(ex) != "" else 4) + (1 if tb != "turbo_none" else 0) + 1
-			if not _legacy:          # T-197: 5 pontos x ON/OFF + escape aberto (3) + estalos (2)
-				want = (10 if _audio.sound_mode != "synth" else 0) + (3 if float(EngineSounds.SYN_EXHAUST[ex]["open_db"]) > -60.0 else 0) \
-					+ (2 if bool(EngineSounds.SYN_EXHAUST[ex]["pops"]) else 0) + (1 if tb != "turbo_none" else 0) + 1 + (3 if _jake else 0)
-			print("ENGINE_TEST %s %s %s -> %s (%d camadas)" % [_audio.sound_mode, ex, tb, ", ".join(_audio.layer_names()), n])
-			if n != want:
-				bad += 1
+			combos.append([ex, tb, ""])
+	for oid in ExhaustSound.outlet_ids():             # T-347: cada escapamento alto sobre o escape padrao
+		combos.append(["exh_std", "turbo_none", oid])
+	for c in combos:
+		_exhaust = String(c[0])
+		_turbo = String(c[1])
+		_outlet = String(c[2])
+		var ex: String = _exhaust
+		var tb: String = _turbo
+		_rebuild()
+		var n: int = _audio.layer_names().size()
+		var want: int = (3 if EngineSounds.exhaust_profile(ex) != "" else 4) + (1 if tb != "turbo_none" else 0) + 1
+		if not _legacy:          # T-197: 5 pontos x ON/OFF + escape aberto (3) + estalos (familia do escape, T-347)
+			var sp: Dictionary = _audio.spec
+			var fx: Dictionary = sp.get("exh_fx", {})
+			var pops: int = 0
+			if bool(sp.get("pops", false)) or float(fx.get("shift_pop", 0.0)) > 0.0:
+				pops = ExhaustSound.pop_samples(String(fx.get("pop_kind", "pop"))).size()
+			var opened: int = 3 if float(sp.get("open_db", -80.0)) > -60.0 else 0
+			want = (10 if _audio.sound_mode != "synth" else 0) + opened + pops + (1 if tb != "turbo_none" else 0) + 1 + (3 if _jake else 0)
+		print("ENGINE_TEST %s %s+%s %s -> %s (%d camadas, barramento %s)" % [_audio.sound_mode, ex, _outlet, tb,
+			", ".join(_audio.layer_names()), n, _audio.exhaust_bus()])
+		if n != want:
+			bad += 1
 	print("ENGINE_TEST_DONE erros=%d" % bad)
 	get_tree().quit(1 if bad > 0 else 0)
 

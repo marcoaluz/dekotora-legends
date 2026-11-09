@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ExhaustSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/exhaust_sound_def.gd" id="1_esd"]
+
+[resource]
+script = ExtResource("1_esd")
+id = &"stack"
+kind = "base"
+applies_to = PackedStringArray("exh_stack")
+boom_db = 4.0
+body_db = 2.5
+bark_db = -2.0
+air_db = -3.0
+lp_closed_hz = 2200.0
+lp_open_hz = 7000.0
+lp_res = 0.8
+drive = 0.08
+open_db = -6.0
+gain_db = 3.7
+turbo_db = 0.0
+tip_in_db = 2.5
+pop_rate = 2.0
+pop_time = 0.8
+pop_db = -3.0
+pop_pitch = 0.9
+pop_kind = "bwap"
+shift_pop = 0.1

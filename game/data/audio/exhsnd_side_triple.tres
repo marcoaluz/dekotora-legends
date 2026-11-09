@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ExhaustSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/exhaust_sound_def.gd" id="1_esd"]
+
+[resource]
+script = ExtResource("1_esd")
+id = &"side_triple"
+kind = "outlet"
+applies_to = PackedStringArray("stack_side_triple")
+boom_db = -2.0
+body_db = -0.5
+bark_db = 3.5
+air_db = 2.5
+lp_mul = 1.25
+lp_res = 0.5
+drive = 0.12
+open_db = 1.0
+gain_db = 2.0
+tip_in_db = 1.0
+pop_rate = 3.0
+pop_time = 0.6
+pop_db = -3.0
+pop_pitch = 1.12
+pop_kind = "crack"
+shift_pop = 0.3

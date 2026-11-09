@@ -22,6 +22,10 @@ var active: bool = false
 var truck: TruckNode
 var shell: MeshInstance3D
 var chandelier: Node3D
+var charm: Node3D                          # T-348: amulet hanging from the interior mirror (swings)
+var kit: CockpitKit
+var placed: Array = []                     # kit modules placed (CockpitProps)
+var lamp_pos: Vector3 = Vector3.ZERO
 var tris: int = 0
 var surfaces: int = 0
 var redline: float = 2400.0
@@ -32,6 +36,8 @@ var pitch_add_deg: float = 0.0             # phones (touch HUD covers the bottom
 const TOUCH_PITCH_DEG: float = -3.5
 var _ch_ang := Vector2.ZERO                # chandelier swing (x = sideways, y = fore/aft), rad
 var _ch_vel := Vector2.ZERO
+var _am_ang := Vector2.ZERO                # amulet swing
+var _am_vel := Vector2.ZERO
 var _lights: int = -1
 var _lamps := PackedFloat32Array([0, 0, 0, 0, 0, 0])
 var _hidden_parts: Array[Node3D] = []
@@ -51,10 +57,14 @@ func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redli
 	redline = redline_
 	name = "Cockpit"
 	lay = CockpitLayout.compute(truck.cab_measure(), truck.shown_cab())
-	look = CockpitLook.new(String(lay["family"]), interior == "interior_tufted")
+	look = CockpitLook.new(String(lay["family"]), interior, q)
 	var skin: Dictionary = CockpitDeco.skin(interior)
+	kit = CockpitKit.load_kit()
 	var mb := CockpitMesh.new()
-	CockpitShell.build(mb, lay, skin, q)
+	CockpitShell.build(mb, lay, skin, q, kit != null)
+	var props: Dictionary = CockpitProps.build(mb, kit, lay, interior, q)
+	placed = props["placed"]
+	lamp_pos = props["lamp"]
 	CockpitDeco.build(mb, lay, interior, q)
 	var glass: Dictionary = CockpitLayout.mirror_glass(truck.sockets_data())
 	for side in ["l", "r"]:
@@ -83,6 +93,10 @@ func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redli
 		add_child(chandelier)
 		tris += int(chandelier.get_meta("tris", 0))
 		surfaces += 4
+	if props["charm"] != null:
+		charm = _charm(props["charm"])
+		add_child(charm)
+	look.set_cab(lay)
 	var cm: ShaderMaterial = look.mat("cluster") as ShaderMaterial
 	var sl: Dictionary = CockpitDials.shader_layout()
 	for k in sl:
@@ -97,6 +111,26 @@ func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redli
 	_rest_xf = truck.rest_model_xf()
 	visible = false
 	truck.model.add_child(self)
+
+
+## Amulet on its own pivot (it swings like the chandelier, shorter pendulum).
+func _charm(at: Transform3D) -> Node3D:
+	var mb := CockpitMesh.new()
+	kit.place(mb, "charm", Transform3D.IDENTITY)
+	var res: Array = mb.commit()
+	var pivot := Node3D.new()
+	pivot.name = "Amulet"
+	pivot.transform = at
+	var mi := MeshInstance3D.new()
+	mi.mesh = res[0]
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var keys: Array = res[1]
+	for s in keys.size():
+		mi.set_surface_override_material(s, look.mat(String(keys[s])))
+	pivot.add_child(mi)
+	tris += mb.tris
+	surfaces += keys.size()
+	return pivot
 
 
 func _mirror_quad(mb: CockpitMesh, side: String, g: Array) -> void:
@@ -225,7 +259,9 @@ func update(dt: float, d: Dictionary) -> void:
 	var li: int = 1 if bool(d.get("lights", false)) else 0
 	if li != _lights:
 		_lights = li
-		look.set_fill(0.09 if li == 1 else 0.0, li == 1)
+		look.set_fill(0.09 if li == 1 else 0.0, li == 1, lamp_pos)
+	if is_inside_tree():
+		look.set_cab_xf(global_transform)
 	_swing_chandelier(dt, d.get("lat_acc", 0.0), d.get("long_acc", 0.0))
 	if mirrors != null:
 		if mirrors.enabled != bool(d.get("mirror", false)):
@@ -234,15 +270,33 @@ func update(dt: float, d: Dictionary) -> void:
 
 
 func _swing_chandelier(dt: float, lat: float, lon: float) -> void:
-	if chandelier == null or dt <= 0.0:
+	if dt <= 0.0:
 		return
-	var w2: float = 9.8 / CHAND_LEN_M
-	var force := Vector2(-lat, lon) / CHAND_LEN_M * 0.8
-	var acc: Vector2 = -_ch_ang * w2 - _ch_vel * 1.6 + force
-	_ch_vel += acc * dt
-	_ch_ang += _ch_vel * dt
-	_ch_ang = _ch_ang.limit_length(0.5)
-	chandelier.basis = Basis(Vector3(0, 0, 1), -_ch_ang.x) * Basis(Vector3(1, 0, 0), _ch_ang.y)
+	if chandelier != null:
+		var r: Array = pendulum(_ch_ang, _ch_vel, dt, lat, lon, CHAND_LEN_M)
+		_ch_ang = r[0]
+		_ch_vel = r[1]
+		chandelier.basis = Basis(Vector3(0, 0, 1), -_ch_ang.x) * Basis(Vector3(1, 0, 0), _ch_ang.y)
+	if charm != null:
+		var r2: Array = pendulum(_am_ang, _am_vel, dt, lat, lon, 0.11)
+		_am_ang = r2[0]
+		_am_vel = r2[1]
+		var b0: Basis = Basis.IDENTITY
+		charm.basis = b0 * Basis(Vector3(0, 0, 1), -_am_ang.x) * Basis(Vector3(1, 0, 0), _am_ang.y)
+
+
+## One step of a damped pendulum pushed by the truck's accelerations. Returns [angle, velocity].
+static func pendulum(ang: Vector2, vel: Vector2, dt: float, lat: float, lon: float, length: float) -> Array:
+	var w2: float = 9.8 / length
+	var force := Vector2(-lat, lon) / length * 0.8
+	var acc: Vector2 = -ang * w2 - vel * 1.6 + force
+	vel += acc * dt
+	ang += vel * dt
+	return [ang.limit_length(0.5), vel]
+
+
+func amulet_angle() -> Vector2:
+	return _am_ang
 
 
 func chandelier_angle() -> Vector2:

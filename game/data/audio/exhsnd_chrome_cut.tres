@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ExhaustSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/exhaust_sound_def.gd" id="1_esd"]
+
+[resource]
+script = ExtResource("1_esd")
+id = &"chrome_cut"
+kind = "base"
+applies_to = PackedStringArray("exh_chrome_cut")
+bark_db = 3.0
+air_db = 3.0
+lp_closed_hz = 3200.0
+lp_open_hz = 16000.0
+lp_res = 0.7
+drive = 0.18
+open_db = -4.0
+gain_db = 2.7
+tip_in_db = 2.0
+pop_rate = 7.0
+pop_time = 0.9
+pop_db = -3.0
+pop_pitch = 1.0
+pop_kind = "pop"
+shift_pop = 0.6

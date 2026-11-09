@@ -70,6 +70,9 @@ func ensure_view() -> CockpitView:
 
 
 func set_pitch_add(deg: float) -> void:
+	for a in OS.get_cmdline_user_args():                 # T-348 prints: --cockpit-pitch=N adds N degrees (debug)
+		if a.begins_with("--cockpit-pitch="):
+			deg += float(a.substr(16))
 	pitch_add_deg = deg
 	if view != null:
 		view.pitch_add_deg = deg

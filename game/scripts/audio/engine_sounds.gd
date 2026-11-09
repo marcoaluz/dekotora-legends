@@ -10,6 +10,9 @@ extends RefCounted
 ##   straight : true = add exhaust_straight_layer (old behaviour, only when the profile files are missing)
 ##   gains    : {layer name: extra dB} to even out loud/quiet generated files
 ## Exhaust -> profile comes from ExhaustDef.sound_profile (data/engines/exh_*.tres); "" = the engine's own loops.
+## T-347: synthesized diesel specs carry "exh_fx" (ExhaustSound.for_ids: the mechanical exhaust + the visible exhaust part
+## of slot exhaust_stacks, data/audio/exhsnd_*.tres) and "outlet" (that part id, "" = none). The descriptor already lists
+## the parts, so the other players hear it too (no protocol change).
 
 const ENGINE_SETS: Dictionary = {"eng_i6_std": "i6_std", "eng_i6_tuned": "i6_tuned", "eng_v8": "v8"}
 ## Engine character on top of an exhaust profile (the profile replaces the engine loops).
@@ -31,6 +34,8 @@ const AUDIO_ROOT: String = "res://assets/audio/engines/"
 const SYN_VOICE: Dictionary = {"eng_i6_std": "i6", "eng_i6_tuned": "i6t", "eng_v8": "v8"}
 const LIGHT_BODIES: Array[String] = ["canter"]
 ## Exhaust in the synthesized mode: open-pipe rasp layer (dB; -80 = none), overrun pops, overall gain.
+## T-347: the numbers now come from data/audio/exhsnd_*.tres (same values); this table is only the fallback when the
+## profile file is missing.
 ## T-298 (Marco's favourites, docs/audio_t298/analise.txt): the stock exhaust gets a little open rasp under load (the
 ## favourite 6 cyl. runs had it: chrome cut -4 dB, stacks -6 dB; the plain stock one, without it, was rejected 3 times),
 ## only on the player's truck (`open_near_only`: rivals far away would not hear it, and it saves 2 voices each); the
@@ -99,11 +104,12 @@ static func redline_of(engine_id: String) -> float:
 
 ## Spec for an engine/turbo/exhaust combination. `check_files` = false skips the file fallback (pure tests).
 ## T-197: synthesized diesel by default; `legacy` = the ElevenLabs loops (also used when the synth files are missing).
+## T-347: `outlet` = part id of the visible exhaust (slot exhaust_stacks; "" = none): adds its own sound on top.
 static func spec(engine_id: String, turbo_id: String, exhaust_id: String, check_files: bool = true, body: String = "",
-		legacy: bool = legacy_default) -> Dictionary:
+		legacy: bool = legacy_default, outlet: String = "") -> Dictionary:
 	var voice: String = voice_for(engine_id, body)
 	if use_synth(voice, check_files, legacy):
-		return synth_spec(engine_id, turbo_id, exhaust_id, voice)
+		return synth_spec(engine_id, turbo_id, exhaust_id, voice, outlet)
 	var profile: String = exhaust_profile(exhaust_id)
 	var use_profile: bool = profile != "" and (not check_files or has_engine_file(profile + "_idle"))
 	var out: Dictionary = {"set": String(ENGINE_SETS.get(engine_id, "i6_std")), "bands": BANDS_4, "pitch": 1.0,
@@ -135,31 +141,64 @@ static func use_synth(voice: String, check_files: bool = true, legacy: bool = le
 
 
 ## T-197 spec: "voice" set = synthesized diesel (EngineAudio reads voice/redline/open_db/pops/gain_db).
-static func synth_spec(engine_id: String, turbo_id: String, exhaust_id: String, voice: String) -> Dictionary:
-	var ex: Dictionary = SYN_EXHAUST.get(exhaust_id, SYN_EXHAUST["exh_std"])
+static func synth_spec(engine_id: String, turbo_id: String, exhaust_id: String, voice: String, outlet: String = "") -> Dictionary:
+	var fx: Dictionary = exhaust_fx(exhaust_id, outlet)
 	var out: Dictionary = {"set": "syn_" + voice, "voice": voice, "bands": [], "pitch": 1.0, "turbo": "",
 		"turbo_pitch": 1.0, "turbo_db": 0.0, "blowoffs": ["turbo_blowoff_1", "turbo_blowoff_2"], "straight": false,
 		"gains": {}, "profile": exhaust_profile(exhaust_id), "exhaust": exhaust_id, "redline": redline_of(engine_id),
-		"open_db": float(ex["open_db"]), "pops": bool(ex["pops"]),
-		"gain_db": float(ex["gain_db"]) + float(SYN_VOICE_DB.get(voice, 0.0)),
-		"open_near_only": bool(ex.get("open_near_only", false))}
+		"open_db": float(fx["open_db"]), "pops": float(fx["pop_rate"]) > 0.0,
+		"gain_db": float(fx["gain_db"]) + float(SYN_VOICE_DB.get(voice, 0.0)),
+		"open_near_only": bool(fx["open_near_only"]), "exh_fx": fx, "outlet": outlet if String(fx["outlet"]) != "" else ""}
 	if turbo_id == "turbo_single" or turbo_id == "turbo_twin":
 		out["turbo"] = "turbo_twin_whine" if turbo_id == "turbo_twin" else "turbo_single_whine"
 		out["turbo_pitch"] = 1.0
-		out["turbo_db"] = float(SYN_TURBO_DB.get(turbo_id, 0.0))
+		out["turbo_db"] = float(SYN_TURBO_DB.get(turbo_id, 0.0)) + float(fx["turbo_db"])
 	return out
 
 
+## T-347: exhaust sound numbers (data/audio/exhsnd_*.tres); missing profile = the old SYN_EXHAUST values.
+static func exhaust_fx(exhaust_id: String, outlet: String = "") -> Dictionary:
+	var fx: Dictionary = ExhaustSound.for_ids(exhaust_id, outlet)
+	if String(fx["id"]) == "":
+		var ex: Dictionary = SYN_EXHAUST.get(exhaust_id, SYN_EXHAUST["exh_std"])
+		fx["open_db"] = float(ex["open_db"])
+		fx["gain_db"] = float(ex["gain_db"]) + float(fx["gain_db"])
+		fx["open_near_only"] = bool(ex.get("open_near_only", false))
+		if bool(ex["pops"]) and float(fx["pop_rate"]) <= 0.0:
+			fx["pop_rate"] = 7.0
+	return fx
+
+
 ## Spec from a truck descriptor (GameState.truck_descriptor / online loadout).
+## T-347: the visible exhaust part in desc["parts"] (slot exhaust_stacks) adds its own sound.
 static func from_descriptor(desc: Dictionary, legacy: bool = legacy_default) -> Dictionary:
 	return spec(String(desc.get("engine", "eng_i6_std")), String(desc.get("turbo", "turbo_none")),
-		String(desc.get("exhaust", "exh_std")), true, String(desc.get("body", "")), legacy)
+		String(desc.get("exhaust", "exh_std")), true, String(desc.get("body", "")), legacy,
+		ExhaustSound.outlet_in_parts(desc.get("parts", []) as Array))
 
 
 ## Sound-only draw for an offline rival (the simulation is not changed): engine, turbo and exhaust by seed.
+## T-347: + a visible exhaust part for the sound 40% of the time (drawn after the others: their draw is unchanged);
+## with_visible_outlet() replaces it by the part the rival really shows.
 static func rival_loadout(seed: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
-	return {"engine": ENGINE_IDS[rng.randi_range(0, ENGINE_IDS.size() - 1)],
+	var lo: Dictionary = {"engine": ENGINE_IDS[rng.randi_range(0, ENGINE_IDS.size() - 1)],
 		"turbo": TURBO_IDS[rng.randi_range(0, TURBO_IDS.size() - 1)],
 		"exhaust": EXHAUST_IDS[rng.randi_range(0, EXHAUST_IDS.size() - 1)]}
+	var outs: Array[String] = ExhaustSound.outlet_ids()
+	var roll: float = rng.randf()
+	var pick: int = rng.randi_range(0, maxi(outs.size() - 1, 0))
+	if roll < 0.4 and not outs.is_empty():
+		lo["parts"] = [{"id": outs[pick]}]
+	return lo
+
+
+## T-347: offline rival = the exhaust part it really shows (accessory ids on its truck), if any, wins over the draw.
+static func with_visible_outlet(lo: Dictionary, part_ids: Array) -> Dictionary:
+	var vis: String = ExhaustSound.outlet_in_parts(part_ids)
+	if vis == "":
+		return lo
+	var out: Dictionary = lo.duplicate()
+	out["parts"] = [{"id": vis}]
+	return out

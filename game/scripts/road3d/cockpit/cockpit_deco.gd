@@ -11,11 +11,10 @@ extends RefCounted
 const PARTS: Array[String] = ["interior_tufted", "interior_curtain", "interior_chandelier"]
 
 
-## Surface -> material remap for CockpitShell.
+## Flags for CockpitShell. T-348: the colours / finishes of the regions come from CockpitTrim.PARTS (tufted velvet on
+## the dash top, headliner, door inserts, seats, bunk; gold trim...), not from here.
 static func skin(interior: String) -> Dictionary:
 	match interior:
-		"interior_tufted":
-			return {"dash_top": "tufted", "liner": "tufted", "door": "tufted", "seat": "tufted"}
 		"interior_curtain":
 			return {"curtain": true}
 	return {}

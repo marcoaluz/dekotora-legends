@@ -37,6 +37,8 @@ var dir: String = DIR                  # tests write somewhere else
 static func enabled() -> bool:
 	if "--perf" in OS.get_cmdline_user_args():
 		return true
+	if "--no-perf" in OS.get_cmdline_user_args():      # T-348: prints without the meter line
+		return false
 	return OS.is_debug_build() and Settings.perf_probe
 
 

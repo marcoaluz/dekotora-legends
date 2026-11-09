@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ExhaustSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/exhaust_sound_def.gd" id="1_esd"]
+
+[resource]
+script = ExtResource("1_esd")
+id = &"j_amber"
+kind = "outlet"
+applies_to = PackedStringArray("stack_j_amber")
+boom_db = 1.5
+body_db = 2.5
+bark_db = -2.0
+air_db = -2.5
+lp_mul = 0.72
+lp_res = 0.78
+gain_db = 0.5
+tip_in_db = 0.5
+pop_rate = 2.2
+pop_time = 1.0
+pop_db = -3.0
+pop_pitch = 0.85
+pop_kind = "bwap"

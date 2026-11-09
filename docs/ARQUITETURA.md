@@ -77,6 +77,8 @@ game/
                             cockpit_view (monta e atualiza), cockpit_layout (medidas do vidro -> posições, puro),
                             cockpit_motion (volante, ponteiros, cabeça, mão no câmbio, puro), cockpit_shell/driver/deco
                             (malhas por código), cockpit_look (materiais), cockpit_dials (mostrador), cockpit_mirrors
+                            T-348: cockpit_trim (regiões e acabamentos), cockpit_shaders (shaders), cockpit_kit (carrega
+                            o kit do Blender), cockpit_props (encaixa as peças pelas medidas), cockpit_atlas (células do atlas)
     truck/
       truck_view.gd         monta o caminhão em camadas (base + peças + estado de dano)
       fx_view.gd            fumaça, faíscas, peças voando
@@ -88,6 +90,9 @@ game/
     audio/
       engine_audio.gd       mistura de loops por RPM + turbo + freio-motor
       sfx_player.gd         efeitos pontuais
+      exhaust_sound.gd      ExhaustSound: perfil do escape (busca, soma base + alto, EQ/abafador; puro) (T-347)
+      exhaust_fx.gd         ExhaustFx: barramento `EngineExh` do escape do jogador e dos rivais (T-347)
+      engine_events.gd      EngineEvents: vruum, estalos ao soltar, troca de marcha (corte, estalo, pssh, blip), lenta, chegada; puro (T-347)
     ui/                     HUD, menus, garagem
       kit/                  peças do kit de UI (T-328, docs/DIRECAO_UI.md): KitPalette, KitStyle, KitTheme, MetalPlate,
                             EngravedTag, StatusLed, LedBar, MetalSwitch, Keycap, PaperSlip, GoldFrame, TitleBand,
@@ -129,6 +134,9 @@ game/
     people/
       freight_clerk.gd      FreightClerk: atendente da casinha de Fretes com idle, aceno e reverência (T-323)
       clerk_look.gd         ClerkLook: pescoço e cabeça que seguem a câmera do menu (T-323)
+    data/
+      exhaust_sound_def.gd  ExhaustSoundDef: um perfil de escapamento (T-347)
+      exhaust_sound_set.gd  ExhaustSoundSet: índice dos perfis (lista, sem varrer pasta; `ExhaustSound.def_for()` lê) (T-347)
     net/
       server_main.gd        entrada do servidor headless
       room.gd               uma sala: jogadores, regras, corrida, conta o combo de estilo (StyleCombo) e aplica o bônus no resultado
@@ -143,6 +151,7 @@ game/
     rivals/<id>/            rival.tres + nivel_1..3.tres (RivalDef + RivalLevelDef, T-314; RivalCatalog)
     campaign/*.tres         CampaignDef → CampaignChapterDef → CampaignStageDef (etapas, rival, diálogos), BossTuning
                             (chefe); gerados por tools/gen_t313_campaign.py (T-313)
+    audio/exhsnd_*.tres     perfis de som do escapamento (T-347), um por escape; audio/exhaust_sounds.tres = a lista deles
     i18n/                   textos de interface
     ui/theme.tres           tema do kit de UI (T-328), gerado por tools_dev/gen_kit_theme_t328.gd
   tests/                  testes automáticos; test_paint_t337.gd: pinturas do Chefe 1 (T-337)

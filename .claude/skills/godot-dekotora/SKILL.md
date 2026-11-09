@@ -1498,3 +1498,46 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Cor da luz de peça CLÁSSICA: `PartLights.RECOLOR` (hoje só `underglow_neon_dx`), mesma grade/preço (`set_part_light`).
 - Prints: flags da garagem `--part-mode=id:modo,...`, `--part-light=id:papel:luz,...` (com `--demo`) e `--shot-seq=N:ms`
   (N quadros espaçados: a onda andando). `bash tools/capture_t340.sh`; testes `-- --only=light_modes_t340`.
+
+## Som próprio de cada escapamento e motor mais real (T-347)
+
+- Perfil = `ExhaustSoundDef` em `data/audio/exhsnd_*.tres`, listado em `data/audio/exhaust_sounds.tres` (`ExhaustSoundSet`; sem
+  varrer pasta: funciona exportado). `kind` base = escape da oficina (`exh_*`), outlet = peça do encaixe `exhaust_stacks`
+  (SOMA ao escape: `ExhaustSound.resolve`). Spec do diesel leva `exh_fx` + `outlet`; `from_descriptor` acha a peça em `parts`
+  (online sem mudar protocolo). Peça nova de escapamento alto = um `.tres` + uma linha no índice.
+- Barramento do escape: jogador `EngineExh` (EQ + passa-baixa que abre com acelerador/giro a cada quadro + distorção + eco do
+  túnel desligado fora do túnel), outros `EngineExhR_<combo>` fixo e compartilhado (`ExhaustFx`). Turbina e chacoalho ficam
+  FORA do escape. Cabine = muda só o envio do `EngineExh` (`set_interior`). Túnel: `RaceAudio.set_tunnel` (race_scene).
+- Momentos (puro, testável): `EngineEvents` (vruum, estalos ao soltar, troca: corte/estalo/pssh/queda do assobio, blip na
+  redução, lenta viva, assentar na chegada). Troca explícita: `EngineAudio.on_shift(dir, boost)` ANTES do `update` do quadro
+  (RaceAudio e cena de teste); a detecção pelo giro continua para os rivais (guarda de 0,6 s evita evento duplo).
+- **Armadilha (medida)**: o EQ do Godot é soma de filtros de banda: com tudo em 0 dB o EQ10 dá **+3,26 dB** plano e o EQ6
+  +0,9..+2,6 dB. `ExhaustFx.EQ10_OFFSET_DB`/`EQ6_OFFSET_DB` compensam; perfil sem tom não leva EQ. Medir efeitos sem ouvir:
+  `godot --headless --path game -s res://tools_dev/measure_fx_t347.gd -- --chain=eq10|eq6|lp|dist|full:exh_x[+peca]` (o
+  driver Dummy do headless MIXA: `AudioEffectCapture` funciona sem janela).
+- **Armadilha**: distorção ATAN do Godot perde volume em drive baixo (0,3 = −9 dB): `ExhaustFx.drive_makeup_db` + pre_gain.
+- Amostras novas `syn_exh_crack_*`/`syn_exh_bwap_*`: `python -P tools/synth_t347_sfx.py`. Gravar antes × depois:
+  `bash tools/render_t347_audio.sh antes|depois` (grave o antes ANTES de mexer em game/); medir `python -P tools/audio_t347_compare.py`;
+  CPU `powershell -File tools/bench_t347_fx.ps1 [-Light] [-Tunnel]`. Testes `-- --only=t347`; cena de teste com a linha
+  "Escapamento alto" e "Dentro de um túnel", `--cfg=...:out|cab:PECA|-[:tunnel]`.
+
+## Interior da cabine detalhado (T-348)
+
+- Kit do Blender `assets/vehicles/dekotora/interior/interior_kit_t348.glb` (um nó `M_<peça>` por peça, material = região
+  ou chave fixa, sombra ambiente na cor do vértice) colocado por `CockpitProps` nas medidas de `CockpitLayout` e juntado
+  na malha da casca por material (`CockpitKit.place` → `CockpitMesh.add_arrays`, que respeita espelho/escala).
+- Regiões e acabamentos: `CockpitTrim` (fábrica sóbria por família jp/us/hayate; peças de interior repintam regiões;
+  `resolve(fam, interior, overrides)` para o futuro editor). Materiais: `CockpitLook` (um ShaderMaterial por região, todos
+  com o MESMO `CockpitShaders.INTERIOR`: sol pelas janelas no `light()`, AO da cabine, luz rebatida, luz do painel/teto).
+  O shader trabalha no espaço da cabine: `look.set_cab(lay)` uma vez e `look.set_cab_xf(view.global_transform)` por quadro.
+- Mão (`hand_t348.glb`, modelo do Marco) e volante (`wheel_t348.glb`, modelo de IA reduzido): `CockpitDriver` usa se
+  existirem; sem os arquivos volta à mão/volante por código da T-325.
+- **Armadilha (glTF)**: nó com sufixo `_wheel` vira `VehicleWheel3D` na importação (o nome do MeshInstance some). Use
+  outro nome (`M_steer`). **Armadilha (Blender)**: as paredes de um corte booleano herdam o material do cortador
+  (`t348_geo.cut` devolve o material do objeto).
+- Regerar: `blender -b --factory-startup -P blender/scripts/build_t348_interior.py` (kit + textura de detalhe),
+  `build_t348_hands.py`, `build_t348_wheel.py` (originais em `docs/Referencias/Cabine_interior_mao/`, fora do Git) e
+  `godot --path game -s res://tools_dev/make_interior_atlas_t348.gd` (atlas; precisa de janela); depois `--import` e
+  conferir `compress/mode=2` nas PNG e `generate_lods=false` nos .glb.
+- Prints `bash tools/capture_t348.sh [PASTA] [casos]` (`_baixo` = `--cockpit-pitch=-12`); testes `-- --only=interior_t348`
+  e `cockpit`; sondas `tools_dev/probe_t348_layout.gd`, `probe_t348_glb.gd`; `--no-perf` tira o medidor dos prints.

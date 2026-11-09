@@ -371,6 +371,31 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-348 — interior detalhado das cabines (2026-11-08) — A CONFERIR
+
+**Como ver**: dentro da cabine (tecla F na corrida), nas 7 cabines; prints e folhas em `docs/capturas_t348/`
+(`folha_pc_dia.png`, `folha_pc_noite.png`, `folha_pc_pecas_e_olhar.png`, `folha_celular.png`).
+
+**Decidir**:
+- (a) em qual plano do Tripo você gerou o volante? Plano gratuito costuma exigir crédito CC BY; plano pago dá uso
+  comercial. Se não quiser depender disso, apague `game/assets/vehicles/dekotora/interior/wheel_t348.glb` e o volante
+  por código volta sozinho.
+- (b) olhar da câmera de dentro: −7° (mais painel, volante e mãos) ou voltar a −4° da T-325 (mais estrada; trocar
+  `PITCH_DEG` em `game/scripts/road3d/cockpit/cockpit_layout.gd`).
+
+---
+
+## T-347 — som próprio de cada escapamento e motor mais real (2026-11-08) — A CONFERIR
+
+**Como ouvir**: `docs/audio_t347/README.md` (antes × depois de cada escapamento, com fone).
+
+**Decidir**:
+- (a) escapamento alto soma ao escape (atual) ou substitui;
+- (b) manter o "pssh" da turbina nas trocas;
+- (c) se quer ir além com gravações reais CC0 de escapes.
+
+---
+
 ## T-340 — modo das luzes por peça e neon de chão com cor e modo (2026-11-08) — A CONFERIR
 
 **Como ver**: menu → Garagem → DECORAÇÃO → escolha uma peça com luz → na **ficha** da peça aparece **Modo das luzes**

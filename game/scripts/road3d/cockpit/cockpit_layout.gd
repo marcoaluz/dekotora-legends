@@ -22,7 +22,7 @@ const BACK_CLEAR_M: float = 0.36    # ... but never closer than this to the back
 const SEATED_EYE_M: float = 1.15    # floor = eye - this
 const WHEEL_R: float = 0.235        # big truck steering wheel (47 cm)
 const WALL_IN_M: float = 0.07       # interior walls this much inside the measured glass
-const PITCH_DEG: float = -4.0       # the driver looks a little down at the road
+const PITCH_DEG: float = -7.0       # T-348: -4 -> -7, the wheel hub, hands and dash read like a real cab view
 
 
 static func family(cab: String) -> String:

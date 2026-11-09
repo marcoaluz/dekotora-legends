@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_jvip8"]
+
+[resource]
+script = ExtResource("1_jvip8")
+level = 2

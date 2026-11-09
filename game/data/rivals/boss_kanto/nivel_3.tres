@@ -14,19 +14,26 @@ installed = {
 "box_light_r": "boxlight_neon_r",
 "box_light_rear": "boxlight_neon_rear",
 "box_light_top": "boxlight_neon_top",
+"cargo_sign": "csign_neon",
+"exhaust_stacks": "stack_neon_twin",
 "fenders": "fender_neon_line",
 "front_bumper": "fb_wrap_tower",
-"grille": "grille_panel_neon",
+"front_lip": "lip_led_wing",
+"front_trim": "trim_led_band",
 "horn": "horn_ship",
 "hubcaps": "hub_neon_spinner",
+"interior": "interior_curtain",
 "ladder": "ladder_neon",
 "mirror_stay": "mirror_stay_grand",
-"mural": "mural_ryu_naniwa",
+"mural": "mural_ryu_t337",
+"plate_front": "plate_wing_front",
 "rear_bumper": "rb_double_deck",
-"rear_paint": "rearpaint_ryu_naniwa",
+"rear_paint": "rearpaint_ryu_t337",
 "rocket": "rocket_frame",
-"roof_paint": "roofpaint_03",
+"roof_box": "roofbox_led",
+"roof_paint": "roofpaint_ryu_t337",
 "side_skirts": "skirt_neon_arrows",
+"steps": "step_metal_led",
 "underglow": "underglow_tube",
 "visor": "visor_neon_frame"
 }
@@ -56,6 +63,12 @@ part_style = {
 "led": "vermelho",
 "neon": "vermelho"
 },
+"csign_neon": {
+"color": "preto_vermelho",
+"pattern": "sequential",
+"pos": "rear",
+"sign": 2
+},
 "deck_triple_sign": {
 "color": "preto_vermelho",
 "led": "vermelho",
@@ -67,11 +80,6 @@ part_style = {
 "neon": "vermelho"
 },
 "fender_neon_line": {
-"color": "preto_vermelho",
-"led": "vermelho",
-"neon": "vermelho"
-},
-"grille_panel_neon": {
 "color": "preto_vermelho",
 "led": "vermelho",
 "neon": "vermelho"
@@ -91,22 +99,20 @@ part_style = {
 "led": "vermelho",
 "neon": "vermelho"
 },
+"lip_led_wing": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
 "mirror_stay_grand": {
 "color": "preto_vermelho",
 "led": "vermelho",
 "neon": "vermelho"
 },
-"mural_ryu_naniwa": {
+"plate_wing_front": {
 "color": "preto_vermelho",
-"led": "vermelho",
-"neon": "vermelho"
+"pattern": "sequential"
 },
 "rb_double_deck": {
-"color": "preto_vermelho",
-"led": "vermelho",
-"neon": "vermelho"
-},
-"rearpaint_ryu_naniwa": {
 "color": "preto_vermelho",
 "led": "vermelho",
 "neon": "vermelho"
@@ -116,15 +122,27 @@ part_style = {
 "led": "vermelho",
 "neon": "vermelho"
 },
-"roofpaint_03": {
+"roofbox_led": {
 "color": "preto_vermelho",
 "led": "vermelho",
-"neon": "vermelho"
+"pattern": "sequential"
 },
 "skirt_neon_arrows": {
 "color": "preto_vermelho",
 "led": "vermelho",
 "neon": "vermelho"
+},
+"stack_neon_twin": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"step_metal_led": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"trim_led_band": {
+"color": "preto_vermelho",
+"pattern": "sequential"
 },
 "underglow_tube": {
 "color": "preto_vermelho",

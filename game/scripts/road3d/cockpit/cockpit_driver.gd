@@ -8,7 +8,15 @@ extends Node3D
 const RIM_R: float = 0.019
 const GRIP_DEG: float = 62.0              # clock angle of each hand from 12 o'clock (ten-to-two)
 ## Wrist point in the grip frame (t towards 12 o'clock, a radial out, b towards the driver), metres.
-const WRIST := Vector3(0.0, -0.05, 0.07)
+const WRIST_CODE := Vector3(0.0, -0.05, 0.07)
+## T-348: hand from Marco's model (blender/scripts/build_t348_hands.py) and wheel from the AI model he supplied
+## (build_t348_wheel.py). Without the files the T-325 code hand / wheel are used.
+const HAND_GLB := "res://assets/vehicles/dekotora/interior/hand_t348.glb"
+const WHEEL_GLB := "res://assets/vehicles/dekotora/interior/wheel_t348.glb"
+const WHEEL_STITCH_U: float = 0.149        # rim UV (metres around the tube) of the stitch line, inner side
+var WRIST: Vector3 = WRIST_CODE
+var model_hand: bool = false
+var model_wheel: bool = false
 
 var lay: Dictionary
 var deco: Dictionary = {}
@@ -39,7 +47,16 @@ func build(lay_: Dictionary, look_: CockpitLook, deco_: Dictionary, quality: int
 	add_child(wheel)
 	var sides: int = 10 if quality >= 1 else 7
 	var mb := CockpitMesh.new()
-	_build_wheel(mb, sides)
+	var wsurf: Array = CockpitKit.load_single(WHEEL_GLB)
+	if not wsurf.is_empty():
+		model_wheel = true
+		CockpitKit.place_single(mb, wsurf, Transform3D.IDENTITY)
+		var tufted_w: bool = String(deco.get("interior", "")) == "interior_tufted"
+		(look.mat("wheel") as ShaderMaterial).set_shader_parameter("stitch_u", -1.0 if tufted_w else WHEEL_STITCH_U)
+		if String(deco.get("interior", "")) != "":               # decorated cab: gold emblem on the horn pad
+			mb.ellipsoid("gold", Vector3(0, 0.0, 0.03), Vector3(0.02, 0.02, 0.006), 4, 10)
+	else:
+		_build_wheel(mb, sides)
 	_add_mesh(wheel, mb, "WheelMesh")
 	# column (fixed) from the hub down into the dash
 	var col := CockpitMesh.new()
@@ -51,6 +68,12 @@ func build(lay_: Dictionary, look_: CockpitLook, deco_: Dictionary, quality: int
 	_lever(col, sides)
 	_add_mesh(self, col, "ColumnMesh")
 	# hands, forearms, upper arms
+	var hsurf: Array = CockpitKit.load_single(HAND_GLB)
+	if not hsurf.is_empty():
+		model_hand = true
+		var hi: Dictionary = CockpitKit.info_of(HAND_GLB)
+		var wr: Array = hi.get("wrist", [0.0, -0.05, 0.07])
+		WRIST = Vector3(float(wr[0]), float(wr[1]), float(wr[2]))
 	for i in 2:
 		var phi: float = deg_to_rad(GRIP_DEG) * (-1.0 if i == 0 else 1.0)
 		var rad := Vector3(sin(phi), cos(phi), 0.0)
@@ -58,8 +81,11 @@ func build(lay_: Dictionary, look_: CockpitLook, deco_: Dictionary, quality: int
 		var g := Transform3D(Basis(e1, rad, Vector3(0, 0, 1)), rad * float(lay["wheel_r"]))
 		_grip_local.append(g)
 		var hb := CockpitMesh.new()
-		hb.xf = Transform3D(Basis.from_scale(Vector3(1.0 if i == 0 else -1.0, 1.0, 1.0)), Vector3.ZERO)
-		_build_hand(hb, sides)
+		if model_hand:                                           # a right hand: mirrored for the left
+			CockpitKit.place_single(hb, hsurf, Transform3D(Basis.from_scale(Vector3(-1.0 if i == 0 else 1.0, 1.0, 1.0)), Vector3.ZERO))
+		else:
+			hb.xf = Transform3D(Basis.from_scale(Vector3(1.0 if i == 0 else -1.0, 1.0, 1.0)), Vector3.ZERO)
+			_build_hand(hb, sides)
 		var h: MeshInstance3D = _add_mesh(self, hb, "Hand%d" % i)
 		hands.append(h)
 		var fa := CockpitMesh.new()
@@ -100,23 +126,37 @@ func _build_wheel(mb: CockpitMesh, sides: int) -> void:
 		var a: float = TAU * i / 48.0
 		rim.append(Vector3(sin(a), cos(a), 0.0) * r)
 	var tufted: bool = String(deco.get("interior", "")) == "interior_tufted"
-	mb.tube("tufted" if tufted else "rubber", rim, PackedFloat32Array([RIM_R * (1.25 if tufted else 1.0)]), sides, true,
+	mb.tube("wheel", rim, PackedFloat32Array([RIM_R * (1.25 if tufted else 1.0)]), sides, true,
 			false, 1.0, Vector3(0, 0, 1))
-	# two spokes a little below horizontal (Japanese truck wheel) + the lower one
-	for a in [deg_to_rad(100.0), deg_to_rad(-100.0), PI]:
-		var tip := Vector3(sin(a), cos(a), 0.0) * (r - 0.01)
-		var mid: Vector3 = tip * 0.45 + Vector3(0, 0, -0.03)
-		mb.tube("rubber", PackedVector3Array([Vector3(0, 0, -0.04), mid, tip]), PackedFloat32Array([0.022, 0.016, 0.014]),
-				6, false, false, 0.45, Vector3(0, 0, 1))
-	# hub / horn pad with chrome ring and emblem
-	mb.ellipsoid("rubber", Vector3(0, -0.01, -0.035), Vector3(0.085, 0.07, 0.035), 6, 14)
+	(look.mat("wheel") as ShaderMaterial).set_shader_parameter("stitch_u", -1.0 if tufted else RIM_R * 0.9)
+	# T-348 (reference cabs): two wide button bars at a quarter to three, a slim lower spoke, a big padded hub
+	for sd in [-1.0, 1.0]:
+		var a: float = deg_to_rad(97.0) * sd
+		var tip := Vector3(sin(a), cos(a), 0.0) * (r - 0.012)
+		var root := Vector3(sd * 0.075, -0.014, -0.028)
+		var dvec: Vector3 = tip - root
+		var dn: Vector3 = dvec.normalized()
+		var old: Transform3D = mb.xf
+		mb.xf = old * Transform3D(Basis(dn, Vector3(0, 0, 1).cross(dn), Vector3(0, 0, 1)), (root + tip) * 0.5)
+		mb.box("dash", Vector3.ZERO, Vector3(dvec.length(), 0.056, 0.022))
+		mb.xf = old
+		var bc: Vector3 = root.lerp(tip, 0.42) + Vector3(0, 0, 0.0115)
+		var uv: Array = CockpitAtlas.uv("wheel_btn_l" if sd < 0.0 else "wheel_btn_r")
+		var h: float = 0.021
+		mb.quad("atlas", bc + Vector3(-h, -h, 0), bc + Vector3(h, -h, 0), bc + Vector3(h, h, 0), bc + Vector3(-h, h, 0),
+				PackedVector2Array([uv[0], uv[1], uv[2], uv[3]]))
+	var low := Vector3(0.0, -1.0, 0.0) * (r - 0.01)
+	mb.tube("rubber", PackedVector3Array([Vector3(0, -0.05, -0.04), low * 0.6 + Vector3(0, 0, -0.03), low]),
+			PackedFloat32Array([0.02, 0.015, 0.013]), 6, false, false, 0.45, Vector3(0, 0, 1))
+	# hub / horn pad (airbag-sized) with a ring and emblem
+	mb.ellipsoid("rubber", Vector3(0, -0.012, -0.03), Vector3(0.095, 0.08, 0.042), 7, 16)
 	var ring := PackedVector3Array()
 	for i in 24:
-		var a: float = TAU * i / 24.0
-		ring.append(Vector3(cos(a) * 0.05, sin(a) * 0.042 - 0.01, 0.0))
-	mb.tube("chrome", ring, PackedFloat32Array([0.004]), 5, true, false, 1.0, Vector3(0, 0, 1))
+		var aa: float = TAU * i / 24.0
+		ring.append(Vector3(cos(aa) * 0.05, sin(aa) * 0.042 - 0.01, 0.006))
+	mb.tube("trim", ring, PackedFloat32Array([0.004]), 5, true, false, 1.0, Vector3(0, 0, 1))
 	mb.ellipsoid("gold" if not deco.is_empty() and String(deco.get("interior", "")) != "" else "chrome",
-			Vector3(0, -0.01, 0.002), Vector3(0.022, 0.022, 0.006), 4, 10)
+			Vector3(0, -0.01, 0.009), Vector3(0.022, 0.022, 0.006), 4, 10)
 
 
 ## Gloved hand in the grip frame: x = along the rim towards 12 o'clock, y = out from the wheel centre,

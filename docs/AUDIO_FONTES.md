@@ -101,6 +101,15 @@ Os 4 mp3 de `docs/som caminhão/` (SFX Jar) são do **BigSoundBank (Joseph Sardi
 
 (`-P` em vez de `-I`: o `-I` esconde o numpy instalado no usuário.)
 
+## 6. Som próprio de cada escapamento (T-347) — só código, nenhuma gravação nova
+
+- **Licença**: tudo gerado pelo nosso código (numpy), sem gravação de terceiros e sem ElevenLabs: os 5 estalos novos
+  `game/assets/audio/engines/syn_exh_crack_1..3.wav` (estalo seco de cano reto/cortado) e `syn_exh_bwap_1..2.wav`
+  ("bwap" grave de chaminé alta ou cano em J). Gerador: `python -P tools/synth_t347_sfx.py` (usa os filtros de
+  `tools/synth_truck_audio.py`, sementes fixas; mesma entrada = mesmos arquivos).
+- O resto do som de cada escape é feito no jogo com efeitos do próprio Godot (EQ, filtro, distorção, reverb/eco) em cima
+  dos loops que já existiam (T-197/T-260): perfis em `game/data/audio/exhsnd_*.tres`.
+
 ## Vozes da biblioteca do ElevenLabs (T-294/T-295) — NO JOGO desde a T-295 (aprovadas pelo Marco em 2026-11-04)
 
 Origem: **Voice Library** (vozes compartilhadas) do ElevenLabs, consultada pela API (`GET /v1/shared-voices?language=ja`)

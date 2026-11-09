@@ -3147,3 +3147,92 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   acontecia com o padrão geral; ação nova `set_part_pattern`; `set_part_light` aceita o neon original). Bots: sem mudança.
 - Prints `bash tools/capture_t340.sh [PASTA] [1600x900 1200x540]` → `docs/capturas_t340/` (flags novas da garagem
   `--part-mode=id:modo`, `--part-light=id:papel:luz`, `--shot-seq=N:ms`). Testes `-- --only=light_modes_t340`.
+
+## 2026-11-08 · T-347 · Som próprio de cada escapamento + motor mais real (pedido do Marco) — A CONFERIR PELO MARCO
+
+- **Pedido**: "queria sons únicos por escapamento colocado, não apenas estética, mas ter um som diferente ... teria algo a
+  mais que poderia ter o som mais real, quando acelera, troca de marcha, quando chega".
+- **Medido antes de mexer** (`tools/audio_t347_compare.py`, mesmo caminhão e roteiro): os 4 escapes da oficina diferiam
+  entre si só **0,36 dB** em média (bandas + brilho) — quase o mesmo som; os 4 escapamentos altos não mudavam nada.
+- **Escolha do Claude (A CONFIRMAR)**: o escapamento alto (DECORAÇÃO, encaixe `exhaust_stacks`) agora TEM SOM e **soma** ao
+  escape da oficina (MECÂNICA): o da oficina é a "base", o alto muda o timbre por cima. 4 × 5 = 20 sons diferentes. Sem
+  mudar preço, torque nem Fama das peças (só som). Alternativa se o Marco preferir: o escapamento alto substituir o som do
+  escape da oficina (um ou outro).
+- **Como**: perfil por escapamento em `game/data/audio/exhsnd_*.tres` (`ExhaustSoundDef`, índice `exhaust_sounds.tres`):
+  tom (grave/corpo/rouco/ar), abafador (passa-baixa fechado na lenta e aberto no pé no fundo, com ressonância), aspereza,
+  nível do ronco aberto, volume, turbina, "vruum" da pisada e estalos (quantos, quanto tempo, família: estalo
+  "pop" / seco "crack" / grave "bwap", chance de estalar na troca). Aplicado com efeitos do próprio Godot num barramento do
+  escape (`EngineExh`) por onde passam os loops do diesel; turbina e chacoalho ficam fora. Nenhuma gravação nova: 5
+  estalos sintetizados por código (`tools/synth_t347_sfx.py`, licença: nossa).
+- **Valores**: escape padrão quase igual ao aprovado (sem EQ, abafador quase aberto, sem estalos); reto = rouco com
+  aspereza, estalo seco, turbina +1,5 dB; chaminés = +4 dB de grave, abafador fechado na lenta que abre ao pisar, "bwap";
+  cromado cortado = os mesmos estalos "pop" que o Marco gostou (T-197) + brilho + estalo na troca. Altos: cromados (grave
+  e encorpado, bwap leve), J âmbar (abafa agudos, "buzina" nos médios, borbulha), dupla neon (mais corpo e volume),
+  lateral tripla (rasgado, estalo seco). Os da T-298 mantidos: padrão −10 dB de ronco aberto só no jogador, turbina
+  simples −3 dB, V8 de turbina dupla igual.
+- **Realismo** (`EngineEvents`, puro e testado; vale para todos os escapes): "vruum" ao pisar (abafador abre mais e a
+  carga sobe por ~0,45 s); o ronco abre com acelerador e giro; ao tirar o pé, primeiro estalo logo em seguida e depois
+  espaçados (só nos escapes que estalam); troca de marcha = corte de torque + chance de estalo + assobio da turbina cai e
+  volta + "pssh" baixo (−14 dB) se a turbina estava cheia (só no jogador); redução = blip (acerta o giro); lenta "viva"
+  (±0,6% de tom, devagar); ao parar depois de andar a lenta cai 3% e assenta; cabine = o escape vai abafado e os
+  estalos 5 dB mais baixos; **túnel** = eco do concreto ligado ao entrar (reverb no PC, 2 ecos curtos no celular),
+  desligado fora (sem custo).
+- **Rede**: o descritor já leva as peças; os outros jogadores ouvem o escapamento alto de cada um. **Protocolo igual (32).**
+  Rivais offline: o escapamento alto que o rival mostra é o que se ouve; sem nenhum, 40% sorteiam um só no som.
+- **Modos**: vale em Loops (padrão), Gravação real, Sintetizador e Mistura. **Antigo (ElevenLabs) exatamente igual.**
+- **Armadilha medida**: o EQ do Godot com tudo em 0 dB **não é neutro** (EQ10 +3,26 dB plano, EQ6 +0,9..+2,6 dB);
+  compensado (`ExhaustFx.EQ10_OFFSET_DB`/`EQ6_OFFSET_DB`) e o escape sem tom não leva EQ. Primeira gravação saiu 2,5 dB
+  mais alta por isso (refeita). Além disso o **tom não muda o volume**: o EQ desconta o quanto o grave/rouco somaria
+  (`ExhaustSound.eq_loudness_db`, pesos da energia do diesel medidos) e a diferença de volume entre escapes vem só do
+  `gain_db` do perfil, ajustado para ficar perto do nível de antes: reto +2,8, chaminés +3,7, cromado +2,7 dB sobre o
+  padrão; altos: cromados +1,5, J âmbar +0,5, dupla neon +3,5, lateral tripla +2,0 (somam ao escape).
+- **Custo (medido no PC do Marco; `tools/bench_t347_fx.ps1`, 24 cadeias × 2 rodadas, tempo de CPU do
+  processo)**: os efeitos rodam na linha de áudio do Godot (C++), não no quadro do jogo. PC (EQ10 + abafador + aspereza):
+  0,094 ms por quadro; no túnel +0,05 (reverb). **Celular (versão leve): sem a aspereza** (era 3/4 do custo: 0,079 ms;
+  o rouco vem de mais "bark" no EQ, `ExhaustSound.without_drive`) = EQ6 0,023 + abafador 0,004 = **0,027 ms** por quadro no
+  PC (~1/3 do sintetizador leve da T-220, 0,09 ms); no túnel +0,008 (2 ecos). Estimativa no celular 4–6× = 0,11–0,16 ms
+  na linha de áudio. Rivais: 1 barramento fixo por combinação de escape perto (EQ6 + abafador, sem aspereza); escape
+  padrão sem barramento. Lógica por quadro em GDScript (`EngineEvents` + abafador): 0,006 ms no PC
+  (`tools_dev/bench_engine_events_t347.gd`). Barramento sem som não custa (o AudioServer pula).
+- **Resultado medido** (`docs/audio_t347/analise.txt`): diferença entre os 4 escapes da oficina 0,36 → **1,41 dB**; altos
+  0 → 0,81 dB; o som abre mais com o acelerador (brilho acelerando/lenta 1,2–1,3 → 1,45–1,7); volume de cada escape ±0,6 dB
+  do de antes. Para ouvir: `docs/audio_t347/README.md` (antes × depois, mesmo caminhão e roteiro; cena de teste com a linha
+  "Escapamento alto" e "Dentro de um túnel"; na garagem, OUVIR também na ficha dos escapamentos altos).
+- **Pendente do Marco**: (a) escapamento alto SOMA ao escape (feito) ou SUBSTITUI; (b) "pssh" da turbina em cada troca
+  (feito, −14 dB; caminhão diesel de verdade quase não tem válvula de alívio: dá para tirar); (c) ainda mais real só com
+  gravações de verdade de escapes diferentes (CC0, o Marco baixa ou autoriza baixar; ver `docs/AUDIO_FONTES.md`).
+
+## 2026-11-08 · T-348 · Interior da cabine mais real (linha Euro Truck) + mãos e volante dos modelos do Marco
+
+- **Decisão do Marco (2026-11-08)**: quer OS DOIS jeitos de interior, sóbrio (Euro Truck) e enfeitado (dekotora), porque
+  no futuro vai customizar o interior por dentro. Feito: **base sóbria = padrão de fábrica**; o estilo dekotora vem das
+  3 peças de interior que já existiam (capitonê, cortina, lustre), que agora repintam **regiões** (`CockpitTrim`:
+  painel, topo do painel, moldura, forro, porta, encosto da porta, banco, lateral do banco, piso, volante, beliche).
+  Cada região tem material próprio e a função já aceita trocas por região (`overrides`), sem a tela de customização ainda.
+- **Uma base só para as 7 cabines**: kit de peças feito no Blender (`build_t348_interior.py`, sombra ambiente gravada nos
+  vértices) colocado por código nas medidas de cada cabine (`CockpitProps`). Todas as 7 ficaram no nível novo.
+- **Composição das referências** (`Interior_caminhão_*.jpg`, só referência, nada copiado): relógios em tubos fundos com
+  aro cromado, console erguido ao lado dos relógios virado para o motorista (tela, rádio, 2 fileiras de teclas, ar
+  condicionado, saídas de ar), volante com barra de botões, painel em dois tons (escuro do lado do motorista, claro do
+  passageiro), moldura imitando madeira (japonesas e americana; alumínio escovado nas HAYATE), costura em losango nos
+  bancos (americana e HAYATE; tecido nas japonesas), porta com encosto de tecido, apoio de braço, puxador, bolsa e
+  alto-falante, para-sol, retrovisor interno com amuleto 交通安全 (só no mundo), celular com mapa, papéis do frete,
+  lenços, café em lata, CB, alça na coluna, adesivos no para-brisa, palhetas, luz de teto, beliche com cortina nas
+  cabines-leito. **Ficou de fora** (não aparece da posição do motorista e custa no celular): porta-objetos do teto,
+  pedais, console entre os bancos e o banco do motorista.
+- **Luz**: um shader só para o interior inteiro (sem soluço de compilação por material): sol só entra pelas janelas
+  (mancha de sol no painel, assoalho na sombra; a sombra real continua desligada dentro), sombra ambiente da cabine,
+  luz rebatida de dia, luz do painel e luz de teto fraca à noite (luzes falsas, sem nó de luz), para-brisa com poeira
+  fora do arco das palhetas e reflexo do painel, vidro sobre os relógios.
+- **Câmera**: olhar 3° mais baixo (−4° → −7°) para o miolo do volante, as mãos e o painel aparecerem (pedido "parecer
+  mais real"). **Escolha do Claude**; se o Marco preferir a estrada como antes, é um número (`CockpitLayout.PITCH_DEG`).
+- **Mãos**: do modelo `hand.fbx` do Marco (declarado livre por ele), dedos fechados no aro pelos ossos, 1.600 triângulos,
+  luva branca nossa (escolha da T-325 mantida), espelhada para a mão esquerda; mesma pose no câmbio. Torso/braço do
+  modelo não foi usado (só a manga aparece na 1ª pessoa).
+- **Modelos de IA (Tripo) do Marco**: o **volante** serviu de base (1,44 milhão → 3.200 triângulos, girado para a barra
+  ficar de 3 a 9 horas como na referência, textura 4096 → 512 px; o ARO é pintado pelo jogo, região "volante",
+  customizável). O **painel** NÃO serviu (malha derretida de uma van, volante à esquerda, 402 pedaços, 17.755 bordas
+  abertas; prints em `docs/capturas_t348/tripo/`): só referência. Origem e pendência de licença em
+  `docs/CREDITOS_INTERIOR_T348.md`.
+- **Celular**: Baixa mais simples (sem textura de detalhe, só cowl, porta, banco, para-sol e retrovisor). Orçamento e peso
+  medidos no LOG da T-348. Só visual local: nada na simulação, na rede ou no servidor (protocolo continua 32).

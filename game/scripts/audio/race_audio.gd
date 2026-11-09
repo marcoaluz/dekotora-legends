@@ -62,6 +62,8 @@ func update(dt: float, t: TruckSim, countdown: float) -> void:
 	var rpm01: float = clampf((t.rpm - EngineModel.IDLE_RPM) / (t.engine.redline_rpm - EngineModel.IDLE_RPM), 0.0, 1.0)
 	# T-197: na troca de marcha o motor perde a carga (queda e retomada do ronco); so leitura do estado da sim
 	var thr: float = 0.0 if t.engine.shifting > 0.0 else t.engine.throttle_now
+	if t.gear != _last_gear:                         # T-347: antes do update (corte, estalo, pssh e blip da troca)
+		player_engine.on_shift(signi(t.gear - _last_gear), t.boost)
 	player_engine.update(dt, rpm01, thr, t.boost, float(t.systems["engine"]) / 100.0, t.speed)
 	if t.engine.blowoff:
 		player_engine.blowoff()
@@ -88,6 +90,12 @@ func update(dt: float, t: TruckSim, countdown: float) -> void:
 	elif _countdown_last != 0:
 		_countdown_last = 0
 		get_node("/root/AudioBus").play_sfx("countdown_go")
+
+
+## T-347: the player's truck inside a tunnel (echo of the concrete on its exhaust bus).
+func set_tunnel(on: bool) -> void:
+	if player_engine != null:
+		player_engine.set_tunnel(on)
 
 
 ## Face-to-face opening (T-156): the parked player's engine revving (rpm 0..1 given by DuelIntro), no road noise.

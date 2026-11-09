@@ -155,14 +155,14 @@ func test_interior_parts_become_3d_and_stay_light() -> void:
 		var v := CockpitView.new()
 		v.setup(t, it, 1, null, 2400.0)
 		check(v.get_parent() == t.model, "%s: a cabine e filha do modelo (balanca junto)" % it)
-		check(v.tris < 40000, "%s: triangulos no orcamento (%d)" % [it, v.tris])
-		check(v.surfaces <= 34, "%s: chamadas de desenho no orcamento (%d)" % [it, v.surfaces])
+		check(v.tris < 60000, "%s: triangulos no orcamento (%d; T-348 interior detalhado)" % [it, v.tris])
+		check(v.surfaces <= 52, "%s: chamadas de desenho no orcamento (%d; T-348)" % [it, v.surfaces])
 		var keys: Array = []
 		for s in v.shell.mesh.get_surface_count():
 			keys.append(v.shell.get_surface_override_material(s))
 		match it:
 			"interior_tufted":
-				check(keys.has(v.look.mat("tufted")), "capitone: estofado no painel/teto/portas")
+				check(v.look.finish_of("dash_top") == "tufted" and keys.has(v.look.mat("dash_top")), "capitone: estofado no painel/teto/portas (T-348: por regiao)")
 				check(keys.has(v.look.mat("neon")), "capitone: linhas de neon")
 			"interior_curtain":
 				check(keys.has(v.look.mat("curtain")), "cortina pregueada no para-brisa")
@@ -170,7 +170,7 @@ func test_interior_parts_become_3d_and_stay_light() -> void:
 			"interior_chandelier":
 				check(v.chandelier != null, "lustre pendurado")
 			"":
-				check(not keys.has(v.look.mat("tufted")) and v.chandelier == null, "de fabrica: sem decoracao")
+				check(v.look.finish_of("dash_top") != "tufted" and v.chandelier == null, "de fabrica: sem decoracao")
 		check(v.mirrors != null and v.mirrors.glass.has("l") and v.mirrors.glass.has("r"), "%s: dois espelhos" % it)
 		t.free()
 

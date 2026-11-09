@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExhaustSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/exhaust_sound_def.gd" id="1_esd"]
+
+[resource]
+script = ExtResource("1_esd")
+id = &"std"
+kind = "base"
+applies_to = PackedStringArray("exh_std")
+lp_closed_hz = 7000.0
+lp_open_hz = 16000.0
+lp_res = 0.5
+open_db = -10.0
+open_near_only = true
+tip_in_db = 1.5

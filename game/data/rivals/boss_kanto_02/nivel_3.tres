@@ -1,0 +1,160 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_nyfxf"]
+
+[resource]
+script = ExtResource("1_nyfxf")
+level = 3
+body = "base"
+cab = "jac"
+installed = {
+"andon": "deck_triple_sign",
+"aux_lights": "aux_cannon",
+"box_light_l": "boxlight_neon_l",
+"box_light_r": "boxlight_neon_r",
+"box_light_rear": "boxlight_neon_rear",
+"box_light_top": "boxlight_neon_top",
+"cargo_sign": "csign_neon",
+"exhaust_stacks": "stack_neon_twin",
+"fenders": "fender_neon_line",
+"front_bumper": "fb_wrap_tower",
+"front_lip": "lip_led_wing",
+"front_trim": "trim_led_band",
+"horn": "horn_ship",
+"hubcaps": "hub_neon_spinner",
+"interior": "interior_curtain",
+"ladder": "ladder_neon",
+"mirror_stay": "mirror_stay_grand",
+"mural": "mural_ryu_t337",
+"plate_front": "plate_wing_front",
+"rear_bumper": "rb_double_deck",
+"rear_paint": "rearpaint_ryu_t337",
+"rocket": "rocket_frame",
+"roof_box": "roofbox_led",
+"roof_paint": "roofpaint_ryu_t337",
+"side_skirts": "skirt_neon_arrows",
+"steps": "step_metal_led",
+"underglow": "underglow_tube",
+"visor": "visor_neon_frame"
+}
+part_style = {
+"aux_cannon": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"boxlight_neon_l": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"boxlight_neon_r": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"boxlight_neon_rear": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"boxlight_neon_top": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"csign_neon": {
+"color": "preto_vermelho",
+"pattern": "sequential",
+"pos": "rear",
+"sign": 2
+},
+"deck_triple_sign": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"fb_wrap_tower": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"fender_neon_line": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"horn_ship": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"hub_neon_spinner": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"ladder_neon": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"lip_led_wing": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"mirror_stay_grand": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"plate_wing_front": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"rb_double_deck": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"rocket_frame": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"roofbox_led": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"pattern": "sequential"
+},
+"skirt_neon_arrows": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"stack_neon_twin": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"step_metal_led": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"trim_led_band": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"underglow_tube": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+},
+"visor_neon_frame": {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+}
+}
+paint = "#0c0b0e"
+cab_paint = "#0c0b0e"
+light_pattern = "sequential"

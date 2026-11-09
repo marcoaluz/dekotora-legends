@@ -104,6 +104,10 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 		pv.name = "PreviewNote"
 	section(box, "garage.sheet_actions")
 	_part_actions(box, scr, d, st)
+	if ExhaustSound.def_for(id) != null:                    # T-347: escapamento alto com som proprio: OUVIR com esta peca
+		var lb: Button = secondary(box, Tr.t("garage.listen"), "volume-2")
+		lb.name = "Listen"
+		lb.pressed.connect(func() -> void: GarageHorns.preview_engine(gs, {"parts": [{"id": id}]}))
 	if slot == RoofBox.SLOT:                                # T-282: POR CIMA / POR BAIXO do deque (ve antes de comprar)
 		GarageRoofBox.build(box, scr, d)
 	if slot == CargoSign.SLOT:                              # T-339: placa na frente, atras ou nas duas pontas do teto da carga

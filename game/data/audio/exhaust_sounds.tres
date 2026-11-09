@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExhaustSoundSet" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/exhaust_sound_set.gd" id="1_set"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_std.tres" id="2_std"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_straight.tres" id="3_straight"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_stack.tres" id="4_stack"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_chrome_cut.tres" id="5_chrome_cut"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_tall_chrome.tres" id="6_tall_chrome"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_j_amber.tres" id="7_j_amber"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_neon_twin.tres" id="8_neon_twin"]
+[ext_resource type="Resource" path="res://data/audio/exhsnd_side_triple.tres" id="9_side_triple"]
+
+[resource]
+script = ExtResource("1_set")
+profiles = [ExtResource("2_std"), ExtResource("3_straight"), ExtResource("4_stack"), ExtResource("5_chrome_cut"), ExtResource("6_tall_chrome"), ExtResource("7_j_amber"), ExtResource("8_neon_twin"), ExtResource("9_side_triple")]

@@ -25,5 +25,6 @@ part_style = {
 "led": "vermelho",
 "neon": "vermelho"
 }
-slot = 4
+slot = 1
 boss_rank = 1
+planned_stage = "ch1_s1_coast"

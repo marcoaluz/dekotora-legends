@@ -7,8 +7,13 @@ extends RefCounted
 
 var _st: Dictionary = {}                 # key -> SurfaceTool
 var _order: Array[String] = []
-var xf: Transform3D = Transform3D.IDENTITY   # applied to every vertex added from now on
+var xf: Transform3D = Transform3D.IDENTITY:  # applied to every vertex added from now on
+	set(v):
+		xf = v
+		_nb = v.basis.inverse().transposed()
+var _nb: Basis = Basis.IDENTITY          # normal matrix of `xf` (mirrored / scaled transforms)
 var tris: int = 0
+var color: Color = Color.WHITE           # T-348: vertex colour (R = baked ambient occlusion; white = none)
 
 
 func _tool(key: String) -> SurfaceTool:
@@ -28,26 +33,64 @@ func has_key(key: String) -> bool:
 	return _st.has(key)
 
 
-func _vtx(st: SurfaceTool, p: Vector3, n: Vector3, uv: Vector2) -> void:
-	st.set_normal((xf.basis * n).normalized())
+func _vtx(st: SurfaceTool, p: Vector3, n: Vector3, uv: Vector2, c: Color) -> void:
+	st.set_color(c)
+	st.set_normal((_nb * n).normalized())
 	st.set_uv(uv)
 	st.add_vertex(xf * p)
 
 
 func tri(key: String, a: Vector3, b: Vector3, c: Vector3, na: Vector3, nb: Vector3, nc: Vector3,
-		ua: Vector2 = Vector2.ZERO, ub: Vector2 = Vector2.ZERO, uc: Vector2 = Vector2.ZERO) -> void:
+		ua: Vector2 = Vector2.ZERO, ub: Vector2 = Vector2.ZERO, uc: Vector2 = Vector2.ZERO,
+		ca: Color = Color(0, 0, 0, 0), cb: Color = Color(0, 0, 0, 0), cc: Color = Color(0, 0, 0, 0)) -> void:
 	var st: SurfaceTool = _tool(key)
-	# Godot front faces are clockwise seen from the front. The winding is picked from the normals, so callers only
-	# need correct normals (FRONT_FACING / back-face culling then agree with the lighting).
-	if (b - a).cross(c - a).dot(na + nb + nc) > 0.0:
-		_vtx(st, a, na, ua)
-		_vtx(st, c, nc, uc)
-		_vtx(st, b, nb, ub)
+	if ca.a == 0.0:
+		ca = color
+		cb = color
+		cc = color
+	# Godot front faces are clockwise seen from the front. The winding is picked from the normals (after `xf`, so a
+	# mirrored transform still works), so callers only need correct normals.
+	var wa: Vector3 = xf * a
+	var nn: Vector3 = _nb * (na + nb + nc)
+	if (xf * b - wa).cross(xf * c - wa).dot(nn) > 0.0:
+		_vtx(st, a, na, ua, ca)
+		_vtx(st, c, nc, uc, cc)
+		_vtx(st, b, nb, ub, cb)
 	else:
-		_vtx(st, a, na, ua)
-		_vtx(st, b, nb, ub)
-		_vtx(st, c, nc, uc)
+		_vtx(st, a, na, ua, ca)
+		_vtx(st, b, nb, ub, cb)
+		_vtx(st, c, nc, uc, cc)
 	tris += 1
+
+
+## T-348: adds a surface of an imported mesh (arrays of Mesh.surface_get_arrays) under `key`, through `xf` (after the
+## builder's own `xf`). Keeps the UVs and the vertex colour (the kit's baked AO).
+func add_arrays(key: String, arr: Array, at: Transform3D) -> void:
+	var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var uvs: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV] if arr[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+	var cols: PackedColorArray = arr[Mesh.ARRAY_COLOR] if arr[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+	if idx.is_empty():
+		idx.resize(verts.size())
+		for i in verts.size():
+			idx[i] = i
+	var old: Transform3D = xf
+	xf = old * at
+	var has_uv: bool = uvs.size() == verts.size()
+	var has_c: bool = cols.size() == verts.size()
+	for t in range(0, idx.size() - 2, 3):
+		var i0: int = idx[t]
+		var i1: int = idx[t + 1]
+		var i2: int = idx[t + 2]
+		tri(key, verts[i0], verts[i1], verts[i2], nrm[i0], nrm[i1], nrm[i2],
+				uvs[i0] if has_uv else Vector2.ZERO, uvs[i1] if has_uv else Vector2.ZERO, uvs[i2] if has_uv else Vector2.ZERO,
+				_opaque(cols[i0]) if has_c else color, _opaque(cols[i1]) if has_c else color, _opaque(cols[i2]) if has_c else color)
+	xf = old
+
+
+static func _opaque(c: Color) -> Color:
+	return Color(c.r, c.g, c.b, 1.0)
 
 
 ## Quad a-b-c-d counter-clockwise seen from where the normal points. UV = metres (or `uv0..uv3`).
