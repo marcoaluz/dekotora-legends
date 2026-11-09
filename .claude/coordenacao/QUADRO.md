@@ -7,6 +7,10 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T-341 | Docs da T-337: 4 linhas em ARQUITETURA.md e seção "T-337" em CONFERENCIA_MARCO.md (só doc, sem commit) | delegada pela T-337 | fácil | ajudante-rapido | concluída | 2026-11-08 | 2026-11-08 |
 | T-342 | Docs da T-338: STATUS.md, ROADMAP.md, skill godot-dekotora, ARQUITETURA.md (só doc, sem commit) | delegada pela T-338 | fácil | ajudante-rapido | concluída | 2026-11-08 | 2026-11-08 |
+| T-354 | 3 pistas x 4 climas = 12 variações (noite, noite com chuva, dia, entardecer); durações: 1ª Montanha 3:30, 2ª Praia 4:00, 3ª Cidade/túnel 5:00 | Marco (2026-11-09) | difícil | especialista | em andamento | 2026-11-09 | |
+| T-353 | Fim da corrida: caminhão parado ainda com motor acelerando e rodas girando; deve parar o som/rodas e ficar em marcha lenta/parado | Marco (2026-11-09) | difícil | especialista | em andamento | 2026-11-09 | |
+| T-352 | Garagem: deques do 2º nível ficam como itens normais da lista 'Segunda parte do teto' (mesmos cartões), sem subcategoria 'nível 2' | Marco (2026-11-09) | difícil | especialista | em andamento | 2026-11-09 | |
+| T-351 | Arrumar a mão do motorista (câmera de dentro) | Marco (2026-11-09) | difícil | especialista | em andamento | 2026-11-09 | |
 | T-350 | Docs da T-348: STATUS, ROADMAP, ARQUITETURA, CONFERENCIA_MARCO, PIPELINE_ARTE_BLENDER (só doc, sem commit) | delegada pela T-348 | fácil | ajudante-rapido | concluída | 2026-11-08 | 2026-11-08 |
 | T-349 | Docs da T-347: STATUS, ROADMAP, ARQUITETURA, CONFERENCIA_MARCO (só doc, sem commit) | delegada pela T-347 | fácil | ajudante-rapido | concluída | 2026-11-08 | 2026-11-08 |
 | T-348 | Interior das cabines mais bonito e realista (referência Euro Truck Simulator: painel, bancos, volante, detalhes, materiais, luz), sem o nível de resolução do ETS, com orçamento de celular | Marco (2026-11-08) | difícil | especialista | precisa Marco (pronto, suíte 982/982; Marco decide: plano do Tripo para o volante e olhar da câmera -7° ou -4°; prints em docs/capturas_t348) | 2026-11-08 | |
