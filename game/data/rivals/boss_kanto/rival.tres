@@ -13,8 +13,8 @@ boss = true
 taunt_key = "rival.boss_kanto.taunt"
 truck_key = "rival.boss_kanto.truck"
 crest = "R"
-min_fame = 60
-min_destaque = 140
+min_fame = 0
+min_destaque = 0
 refuse_key = "rival.boss_kanto.refuse"
 body = "base"
 voice = "aniki_m40"
@@ -27,4 +27,4 @@ part_style = {
 }
 slot = 1
 boss_rank = 1
-planned_stage = "ch1_s1_coast"
+planned_stage = "ch1_boss_ryu"

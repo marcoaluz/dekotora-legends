@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StageDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stage_def.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"ch1_boss_oyabun"
+name_key = "camp.ch1_boss_oyabun.name"
+kanji = "箱根の頂"
+order = 7
+route_id = &"kanto_3_mountain"
+time_of_day = &"night"
+music = "res://assets/audio/music/fase_prov_5min.wav"
+character_id = "shishido"
+boss = true
+extra_length_m = 2045.6000000000001
+calibrated_duration = 300.0
+calibrated_time_s = 289.47
+calibrated_length_m = 6445.6

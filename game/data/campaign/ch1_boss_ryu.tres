@@ -5,14 +5,14 @@
 [resource]
 script = ExtResource("1_st")
 id = &"ch1_boss_ryu"
-number = 4
+number = 1
 boss = true
 route_id = &"kanto_3_mountain"
 rival_id = &"boss_kanto"
 time_of_day = &"night"
-fame_required = 60
-reward_money = 60000
-reward_fame = 25
+fame_required = 0
+reward_money = 30000
+reward_fame = 15
 reward_part = "mural_ryu_naniwa,rearpaint_ryu_naniwa,mural_ryu_t337,rearpaint_ryu_t337,roofpaint_ryu_t337"
 from_city = "Hakone"
 to_city = "Kofu"
@@ -22,40 +22,57 @@ intro = Array[Dictionary]([{
 "voice": "07",
 "who": "rival"
 }, {
-"expr": "confident",
+"expr": "talk",
 "key": "camp.ch1_boss_ryu.intro.2",
 "voice": "",
 "who": "player"
 }, {
 "expr": "angry",
 "key": "camp.ch1_boss_ryu.intro.3",
-"voice": "11",
+"voice": "19",
 "who": "rival"
 }, {
 "expr": "confident",
 "key": "camp.ch1_boss_ryu.intro.4",
-"voice": "19",
+"voice": "20",
+"who": "rival"
+}])
+reaction_win = Array[Dictionary]([{
+"expr": "angry",
+"key": "camp.ch1_boss_ryu.react_win.1",
+"voice": "25",
+"who": "rival"
+}, {
+"expr": "confident",
+"key": "camp.ch1_boss_ryu.react_win.2",
+"voice": "",
 "who": "rival"
 }])
 outro_win = Array[Dictionary]([{
-"expr": "angry",
+"expr": "confident",
 "key": "camp.ch1_boss_ryu.win.1",
-"voice": "23",
+"voice": "",
 "who": "rival"
 }, {
-"expr": "confident",
+"expr": "talk",
 "key": "camp.ch1_boss_ryu.win.2",
-"voice": "26",
+"voice": "",
+"who": "player"
+}, {
+"expr": "confident",
+"key": "camp.ch1_boss_ryu.win.3",
+"voice": "",
+"who": "rival"
+}])
+reaction_lose = Array[Dictionary]([{
+"expr": "taunt",
+"key": "camp.ch1_boss_ryu.react_lose.1",
+"voice": "16",
 "who": "rival"
 }])
 outro_lose = Array[Dictionary]([{
-"expr": "taunt",
-"key": "camp.ch1_boss_ryu.lose.1",
-"voice": "16",
-"who": "rival"
-}, {
 "expr": "confident",
-"key": "camp.ch1_boss_ryu.lose.2",
+"key": "camp.ch1_boss_ryu.lose.1",
 "voice": "19",
 "who": "rival"
 }])

@@ -20,6 +20,8 @@ const RED := Color("#ff2a2a")
 var rival: RivalDef
 var lines: Array[Dictionary] = []
 var player_paint: Color = Color("#e9eef5")
+## T-369: the protagonist the player chose (CharacterPortrait id); "" = the drawn driver of the bands. Default: the profile's.
+var protagonist: String = ""
 var index: int = -1
 var quiet: bool = false                  # tests: no sound
 var _t_line: float = 0.0
@@ -47,6 +49,9 @@ static func make(rv: RivalDef, dialogue: Array[Dictionary], paint: Color = Color
 
 
 func _ready() -> void:
+	if protagonist == "":
+		var gs: Node = get_node_or_null("/root/GameState")
+		protagonist = String(gs.call("protagonist")) if gs != null and gs.has_method("protagonist") else ""
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()                       # the screen behind gets darker at the bottom
@@ -153,7 +158,7 @@ func next() -> void:
 	var ln: Dictionary = lines[index]
 	var player: bool = String(ln.get("who", "rival")) == "player"
 	var expr: String = String(ln.get("expr", "confident"))
-	_name.text = Tr.t("dialog.you") if player else RivalDef.shown_name(rival)
+	_name.text = (Tr.t("character.%s.name" % protagonist) if protagonist != "" else Tr.t("dialog.you")) if player else RivalDef.shown_name(rival)
 	_name.add_theme_color_override("font_color", UiTheme.CYAN if player else (RED if rival != null and rival.boss else UiTheme.GOLD))
 	_title.text = "" if player or rival == null or rival.title_key == "" else Tr.t(rival.title_key)
 	_text.text = Tr.t(String(ln.get("key", "")))
@@ -168,6 +173,9 @@ func next() -> void:
 func _set_picture(player: bool, expr: String) -> void:
 	_shirt.texture = null
 	_pic.flip_h = false
+	if player and protagonist != "" and CharacterPortrait.has(protagonist):       # T-369: his/her face (talk / win / lose / angry)
+		_pic.texture = load(CharacterPortrait.expression_path(protagonist, expr)) as Texture2D
+		return
 	var fig: String = rival.figure if rival != null and not player else ""
 	if fig != "" and RivalFigure.portrait_path(fig) != "":
 		_pic.texture = load(RivalFigure.expression_path(fig, expr)) as Texture2D

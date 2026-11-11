@@ -127,6 +127,7 @@ func _toolbar() -> HBoxContainer:
 	_tool(h, "creator.btn.import", "folder-open", import_json, "Import")
 	_tool(h, "creator.btn.export", "save", export_json, "Export")
 	_tool(h, "creator.btn.freeze", "lock", freeze, "Freeze")
+	_tool(h, "creator.tab.stages", "flag", func() -> void: SceneFader.go(get_tree(), "res://scenes/creator/stage_editor.tscn"), "Stages")   # T-370
 	_tool(h, "creator.btn.menu", "house", func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"), "Menu")
 	return h
 

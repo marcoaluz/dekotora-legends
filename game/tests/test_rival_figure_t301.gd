@@ -100,7 +100,7 @@ func test_campaign_screen() -> void:
 	done.build(gs)
 	_root().add_child(done)
 	check(done.all_done and done.rival != null and done.rival.boss, "tudo vencido: mostra o chefe (revanche)")
-	check_eq(done.rival.figure, "rival1", "o chefe com o Rival1")
+	check_eq(done.rival.figure, "boss_yakuza", "tudo vencido: revanche com o ULTIMO chefe (T-369: o Oyabun)")
 	_root().remove_child(done)
 	done.free()
 	gs.new_profile()

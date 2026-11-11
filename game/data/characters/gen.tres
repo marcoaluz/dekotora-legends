@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+id = &"gen"
+display_name = "Gen"
+kanji = "源"
+role = &"boss"
+model = ""
+portrait = "res://assets/ui/portraits/boss_veteran.png"
+voice_id = "oyaji_m60"
+extra_anims = PackedStringArray()
+scale = 1.0
+offset = Vector3(0, 0, 0)
+tri_budget = 0
+rival_id = "boss_veteran"
+notes = "Chefe 3 (veterano)."

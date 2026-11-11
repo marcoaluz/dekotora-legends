@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RivalDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_rv"]
+
+[resource]
+script = ExtResource("1_rv")
+id = &"boss_suit"
+display_name = "Tōdō"
+difficulty = 2
+paint = Color(0.16, 0.18, 0.24, 1)
+part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "underglow_tube", "mural_tigre_branco", "rearpaint_dragao_lua_dourada", "roofpaint_03")
+boss = true
+taunt_key = "rival.boss_suit.taunt"
+truck_key = "rival.boss_suit.truck"
+crest = "D"
+min_fame = 130
+min_destaque = 140
+refuse_key = "rival.boss_suit.refuse"
+body = "alubox"
+voice = "leader_m35"
+figure = "boss_suit"
+title_key = "rival.boss_suit.title"
+part_style = {
+"color": "preto_ciano",
+"led": "branco",
+"neon": "ciano"
+}
+slot = 10
+boss_rank = 6
+planned_stage = "ch1_boss_suit"

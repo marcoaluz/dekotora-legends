@@ -59,7 +59,7 @@ func test_rivals_live_in_folders() -> void:
 		check(ResourceLoader.exists(RivalCatalog.def_path(id)), "%s/rival.tres" % id)
 		check(RivalCatalog.has_levels(id), "%s com nivel_1..3.tres" % id)
 		check(not FileAccess.file_exists(RivalCatalog.DIR + id + ".tres"), "arquivo solto antigo de %s saiu" % id)
-	check_eq(ids.slice(0, 4), ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto"], "ordem da lista = ordem da Campanha")
+	check_eq(ids.slice(0, 4), ["boss_kanto", "rival_coast", "rival_urban", "rival_mountain"], "ordem da lista (slot): Ryu primeiro, depois os rivais comuns")
 	for st in CampaignDef.main().all_stages():
 		check(st.rival() != null, "etapa %s acha o rival" % st.id)
 	var boss: RivalDef = RivalCatalog.find("boss_kanto")
@@ -70,6 +70,8 @@ func test_rivals_live_in_folders() -> void:
 func test_migrated_levels_keep_the_t313_truck() -> void:
 	RivalCatalog.root = RivalCatalog.DIR
 	for rv in RivalCatalog.all():
+		if rv.boss:
+			continue                                   # T-369: os chefes tem caminhao proprio, editado no Criador
 		var cab: String = BodyDef.default_cab(rv.body, "jac")
 		var old: Array[String] = PartRules.fitting_ids(Array(rv.part_ids), rv.body, cab)
 		for n in range(1, 4):
@@ -112,19 +114,19 @@ func test_encounter_rule_picks_the_level() -> void:
 
 func test_stage_forces_a_level_and_empty_falls_back() -> void:
 	_sandbox_root()
-	var rv: RivalDef = RivalCatalog.find("boss_kanto")
+	var rv: RivalDef = RivalCatalog.find("rival_coast")
 	rv.stage_levels = {"ch1_boss_ryu": 3}
 	check_eq(RivalAppearance.choose({}, rv, "ch1_boss_ryu")["wanted"], 3, "chefe 1 sempre nivel 3 no duelo final")
 	check_eq(RivalAppearance.choose({}, rv, "outra_etapa")["wanted"], 1, "outra etapa: pelos encontros")
 	var empty := RivalLevelDef.new()
 	empty.level = 3
-	RivalStore.save_level("boss_kanto", empty)
+	RivalStore.save_level("rival_coast", empty)
 	var ch: Dictionary = RivalAppearance.choose({}, rv, "ch1_boss_ryu")
 	check_eq(int(ch["level"]), 2, "nivel 3 vazio cai no 2")
 	for n in [1, 2]:
 		var e := RivalLevelDef.new()
 		e.level = n
-		RivalStore.save_level("boss_kanto", e)
+		RivalStore.save_level("rival_coast", e)
 	check(RivalAppearance.choose({}, rv, "ch1_boss_ryu")["def"] == null, "nenhum nivel pronto = caminhao antigo do RivalDef")
 	var legacy: RivalLevelDef = RivalLevelDef.from_legacy(rv)
 	check_eq(legacy.installed.size(), rv.part_ids.size(), "caminhao antigo com todas as pecas")
@@ -170,7 +172,7 @@ func _any_of_slot(slot: String) -> String:
 
 func test_profile_round_trip_and_copy_from_my_truck() -> void:
 	RivalCatalog.root = RivalCatalog.DIR
-	var lv: RivalLevelDef = RivalCatalog.level("boss_kanto", 1)
+	var lv: RivalLevelDef = RivalCatalog.level("rival_coast", 1)
 	var back := RivalLevelDef.new()
 	back.level = 1
 	back.capture_from(lv.to_profile(), true)

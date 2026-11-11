@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" path="res://scripts/data/campaign_chapter_def.gd" id="1_ch"]
 [ext_resource type="Script" path="res://scripts/data/campaign_stage_def.gd" id="1_st"]
-[ext_resource type="Resource" path="res://data/campaign/ch1_s1_coast.tres" id="2_s"]
-[ext_resource type="Resource" path="res://data/campaign/ch1_s2_viaduct.tres" id="3_s"]
-[ext_resource type="Resource" path="res://data/campaign/ch1_s3_mountain.tres" id="4_s"]
-[ext_resource type="Resource" path="res://data/campaign/ch1_boss_ryu.tres" id="5_s"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_boss_ryu.tres" id="2_s"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_boss_punk.tres" id="3_s"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_boss_veteran.tres" id="4_s"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_boss_drift.tres" id="5_s"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_boss_geisha.tres" id="6_s"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_boss_suit.tres" id="7_s"]
+[ext_resource type="Resource" path="res://data/campaign/ch1_boss_oyabun.tres" id="8_s"]
 
 [resource]
 script = ExtResource("1_ch")
@@ -13,6 +16,6 @@ id = &"ch1_kanto"
 number = 1
 name_key = "campaign.chapter.ch1_kanto"
 region_key = "map.region.kanto"
-stages = Array[ExtResource("1_st")]([ExtResource("2_s"), ExtResource("3_s"), ExtResource("4_s"), ExtResource("5_s")])
+stages = Array[ExtResource("1_st")]([ExtResource("2_s"), ExtResource("3_s"), ExtResource("4_s"), ExtResource("5_s"), ExtResource("6_s"), ExtResource("7_s"), ExtResource("8_s")])
 map_view = Rect2(138.25, 34.85, 2.1, 1.2)
 plate_at = Vector2(139.72, 35.86)

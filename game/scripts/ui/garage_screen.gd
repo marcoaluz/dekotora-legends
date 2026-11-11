@@ -26,6 +26,9 @@ var _stats_cache: Dictionary = {}
 var _last_wheel_part: String = "?"        # roda/calota instalada no ultimo redesenho (instalar uma nova liga o giro)
 var _flash_n: int = 0
 var _slot_list: bool = false              # lista de encaixes aberta (DECORACAO, lugar do caminhao)
+var _talk: MechanicTalkBox                # T-368: Oyassan fala (foto dele + texto); o 3D dele anda no palco
+var _told_tabs: Dictionary = {}
+var _last_line_ms: int = -100000
 
 
 func _ready() -> void:
@@ -46,6 +49,7 @@ func _ready() -> void:
 	_tag = _ui["tag"]
 	_msg = _ui["msg"]
 	_wire_bottom()
+	_setup_mechanic()
 	(_ui["center"] as Control).resized.connect(_frame_truck)
 	stage.wheel_spin_changed.connect(func(_on: bool) -> void: _update_controls())
 	stage.view_changed.connect(func(_v: String) -> void: _update_controls())
@@ -98,6 +102,63 @@ func _update_controls() -> void:
 func set_tab(t: String) -> void:
 	_tab = t
 	_set_sub(GarageCategories.default_sub(t), false)
+	if not _told_tabs.has(t):                          # T-368: Oyassan comenta cada aba na primeira vez
+		_told_tabs[t] = true
+		mechanic_say("tab_" + t)
+
+
+## T-368: Oyassan na garagem. A foto dele (imagem, nao o 3D) aparece falando no centro, embaixo; no palco o 3D dele para,
+## vira e fala junto (gesto antes, quando a fala tem). Reage a peca instalada, pintura, compra e remocao; puxa assunto de vez em quando.
+func _setup_mechanic() -> void:
+	if not CharacterPortrait.has("mechanic") or OS.get_cmdline_user_args().has("--no-mechanic-talk"):
+		return
+	_talk = MechanicTalkBox.new()
+	var center: Control = _ui["center"]
+	center.add_child(_talk)
+	center.move_child(_talk, (_ui["msg"] as Control).get_index())
+	_talk.line_started.connect(_on_mech_line_started)
+	_talk.line_ended.connect(func() -> void:
+		if stage.mechanic != null:
+			stage.mechanic.stop_speaking())
+	gs.action_performed.connect(_on_mech_action)
+	var chat := Timer.new()
+	chat.wait_time = 34.0
+	chat.timeout.connect(func() -> void: mechanic_say("chat"))
+	add_child(chat)
+	chat.start()
+	var first: String = "enter"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--mech-say="):
+			first = a.substr(11)
+	get_tree().create_timer(1.4).timeout.connect(func() -> void: mechanic_say(first, true))
+
+
+## Diz a proxima fala do contexto (sem atropelar a que esta na tela; pausa de 2,5 s entre falas, exceto `force`).
+func mechanic_say(ctx: String, force: bool = false) -> void:
+	if _talk == null:
+		return
+	var now: int = Time.get_ticks_msec()
+	if not force and (_talk.busy() or now - _last_line_ms < 2500):
+		return
+	if _talk.say(ctx, force) != "":
+		_last_line_ms = now
+
+
+func _on_mech_line_started(duration: float, ctx: String) -> void:
+	if stage.mechanic != null:
+		stage.mechanic.speak(duration, String(MechanicLines.GESTURE.get(ctx, "")), MechanicLines.ABOUT_TRUCK.has(ctx))
+
+
+func _on_mech_action(action: String, _arg: String) -> void:
+	match action:
+		"install", "install_top", "select_body", "select_cab":
+			mechanic_say("install")
+		"set_paint", "set_part_color":
+			mechanic_say("paint")
+		"uninstall":
+			mechanic_say("remove")
+		"buy_mech", "buy_new", "buy_body":
+			mechanic_say("buy")
 
 
 ## Compatibilidade (testes e chamadas antigas).

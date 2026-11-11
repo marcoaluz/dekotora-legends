@@ -11,7 +11,7 @@ func test_every_rival_has_requirements_and_a_line() -> void:
 		var rv: RivalDef = RivalCatalog.find(String(id))
 		check(rv.refuse_key != "", id + " tem fala de recusa")
 		check(Tr.t(rv.refuse_key) != rv.refuse_key, id + ": a fala esta traduzida")
-	var boss: RivalDef = RivalCatalog.find("boss_kanto")
+	var boss: RivalDef = RivalCatalog.find("boss_oyabun")      # T-369: Ryu e o 1o chefe (sem exigencia); o ultimo exige mais
 	var coast: RivalDef = RivalCatalog.find("rival_coast")
 	check(boss.min_fame > coast.min_fame and boss.min_destaque > coast.min_destaque, "o chefe exige mais que o primeiro rival")
 
@@ -25,11 +25,11 @@ func test_first_rival_always_accepts_a_new_player() -> void:
 func test_rival_refuses_without_fame_or_destaque_then_accepts() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
-	var r: Dictionary = gs.rival_refusal("kanto_3_mountain")
-	check(not bool(r["ok"]), "o chefe recusa o novato")
+	var r: Dictionary = gs.rival_refusal("kanto_2_viaduct")      # T-369: rival_urban exige Fama 20 / destaque 40 (Ryu, do litoral, aceita todos)
+	check(not bool(r["ok"]), "o rival recusa o novato")
 	check(String(r["line"]) != "" and String(r["name"]) != "", "mostra nome e fala curta (%s)" % String(r["line"]))
 	gs.profile["fame"] = 200
-	check(not bool(gs.rival_refusal("kanto_3_mountain")["ok"]), "so Fama nao basta: falta destaque")
+	check(not bool(gs.rival_refusal("kanto_2_viaduct")["ok"]), "so Fama nao basta: falta destaque")
 	gs.profile["paint"] = "#f0b83a"
 	gs.profile["decals"] = [DecalCatalog.make("raio", "rear"), DecalCatalog.make("sol", "cab"), DecalCatalog.make("estrela", "side_l"), DecalCatalog.make("ondas", "side_r")]
 	var need: int = int(r["min_destaque"])
@@ -41,7 +41,7 @@ func test_rival_refuses_without_fame_or_destaque_then_accepts() -> void:
 			gs.add_owned(d)
 			gs.profile["installed"][String(d.slot)] = id
 	check(gs.destaque() >= need, "montagem decorada passa do minimo (%d >= %d)" % [gs.destaque(), need])
-	check(bool(gs.rival_refusal("kanto_3_mountain")["ok"]), "com Fama e destaque o chefe aceita")
+	check(bool(gs.rival_refusal("kanto_2_viaduct")["ok"]), "com Fama e destaque o rival aceita")
 	gs.new_profile()
 
 
@@ -49,8 +49,8 @@ func test_refusal_blocks_the_contract() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
 	gs.profile["fame"] = 100                       # libera o trecho (Fama) mas o destaque ainda e baixo
-	var c: Dictionary = {"route": "kanto_3_mountain", "weight_t": 1.0}
-	check_eq(gs.contract_block_reason(c), "RIVAL RECUSA", "contrato do trecho do chefe fica bloqueado")
+	var c: Dictionary = {"route": "kanto_2_viaduct", "weight_t": 1.0}
+	check_eq(gs.contract_block_reason(c), "RIVAL RECUSA", "contrato do trecho do rival exigente fica bloqueado")
 	c["route"] = "kanto_1_coast"
 	check_eq(gs.contract_block_reason(c), "", "o primeiro trecho continua livre")
 	gs.new_profile()

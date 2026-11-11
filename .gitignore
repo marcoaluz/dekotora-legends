@@ -70,3 +70,13 @@ audio_src/
 docs/capturas_t321/raw/
 # Quadros brutos das capturas da T-325 (so as finais e a folha vao para o Git)
 docs/capturas_t325/raw/
+
+# Meshy: arquivos brutos baixados (muito pesados, expiram em 3 dias na Meshy; os finais ficam em game/assets/characters/<id>/)
+game/assets/characters/*/_raw/
+game/assets/characters/*/source_textures/
+game/assets/characters/*/remesh_textures/
+game/assets/characters/*/source.glb
+game/assets/characters/*/remesh.glb
+
+# Imagens de conceito dos personagens (originais pesados da Meshy; os retratos do jogo ficam em game/assets/ui/portraits/)
+docs/Personagens/

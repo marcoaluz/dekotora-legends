@@ -28,6 +28,7 @@ var _hud: RaceHud
 var _fx: Fx3D
 var _autoplay: bool = false
 var _countdown: float = 3.0
+var _stage_def: StageDef = null                  # T-370: a fase (musica, duracao, pista calibrada); null fora da campanha
 var _steer_smooth: float = 0.0
 var _cargo_notice: Array[String] = []
 var _lights_state: bool = true
@@ -121,6 +122,9 @@ func _ready() -> void:
 		sim = sync.sim
 		player = Net.pending_truck
 	else:
+		_stage_def = _load_stage_def()                  # T-370: campanha = pista calibrada para a musica da fase
+		if _stage_def != null:
+			route = RouteStretch.extended(route, _stage_def.extra_length_m, _stage_def.time_limit())
 		var track: Track = route.build_track() if route != null else Track.make_test_track()
 		if "--no-sections" in OS.get_cmdline_user_args():  # T-153 depuracao: pista sem os trechos de 2 faixas (medir custo)
 			track.set_lane_sections([])
@@ -452,7 +456,8 @@ func _setup_audio() -> void:
 			music = "boss_enka_rock"
 		elif not tod.headlights:
 			music = "race_day_rock"
-	_audio.setup(sim.trucks[player], EngineSounds.from_descriptor(gs.truck_descriptor(), EngineSounds.player_legacy()), music)   # T-298: "old" = ElevenLabs
+	_audio.setup(sim.trucks[player], EngineSounds.from_descriptor(gs.truck_descriptor(), EngineSounds.player_legacy()), music,
+		_stage_def.stream() if _stage_def != null else null)   # T-298: "old" = ElevenLabs; T-370: musica da fase = relogio da corrida
 	for k in range(_trucks.size()):
 		if k != player:
 			if not online:
@@ -675,6 +680,8 @@ func _rival_truck(rival: RivalDef) -> Dictionary:
 	if rival == null:
 		return {}
 	var force: int = int(gs.rival_test.get("level", 0)) if not gs.rival_test.is_empty() else 0
+	if force == 0 and _stage_def != null and _stage_def.rival_level > 0:
+		force = _stage_def.rival_level               # T-370: nivel do caminhao escolhido na fase (0 = automatico por encontro)
 	var flag_body: String = ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--rival-level="):
@@ -1310,13 +1317,14 @@ func _show_result() -> void:
 	if rv_enc != null:                             # T-314: mais um encontro com este rival (escolhe o nivel da proxima)
 		print("RIVAL_T314 encontro %s = %d" % [rv_enc.id, RivalAppearance.record(gs.profile, String(rv_enc.id))])
 	gs.apply_race_result(res, String(route.id) if route != null and not _quick() else "", sim.trucks[player])   # T-354: rapida nao grava recorde
-	if _stage() != null:                          # T-313: progresso e premio da etapa; a Campanha mostra o dialogo de depois
-		print("CAMPANHA_T313 ", String(_stage().id), " ", gs.apply_campaign_result(res))
-	_open_result(res, "res://scenes/menu/main_menu.tscn")
+	var stage: CampaignStageDef = _stage()
+	if stage != null:                             # T-313: progresso e premio da etapa; a Campanha mostra o dialogo de depois
+		print("CAMPANHA_T313 ", String(stage.id), " ", gs.apply_campaign_result(res))
+	_open_result(res, "res://scenes/menu/main_menu.tscn", stage)
 
 
 ## Tela de resultado numa camada propria SEM escala (layout por containers, T-138). `next_scene` = para onde o CONTINUAR leva.
-func _open_result(res: Dictionary, next_scene: String) -> void:
+func _open_result(res: Dictionary, next_scene: String, stage: CampaignStageDef = null) -> void:
 	_hud_layer.visible = false                   # HUD e toque somem: a tela de resultado fica limpa
 	_cinema.start_cut("result", 1e6, -1.0)       # T-310: a corrida fica ao fundo, caminhao do jogador a esquerda do painel
 	var layer := CanvasLayer.new()
@@ -1325,6 +1333,8 @@ func _open_result(res: Dictionary, next_scene: String) -> void:
 	var screen := ResultScreen.new()
 	layer.add_child(screen)
 	screen.show_result(res)
+	if stage != null:                            # T-369: o chefe reage (bravo e serio / debochando) no canto da tela
+		screen.add_reaction(stage, String(res.get("outcome", "win")) == "win" and int(res.get("position", 1)) == 1)
 	screen.continue_pressed.connect(func() -> void: SceneFader.go(get_tree(), next_scene))
 
 
@@ -1339,6 +1349,17 @@ func _stage() -> CampaignStageDef:
 	if online or gs == null or gs.pending_stage == null or route == null:
 		return null
 	return gs.pending_stage if String(gs.pending_stage.route_id) == String(route.id) else null
+
+
+## T-370: StageDef da etapa da Campanha desta corrida (so offline, sem teste rapido do editor, e so se tiver musica).
+func _load_stage_def() -> StageDef:
+	if not StageDef.ACTIVE_IN_RACE or online or gs == null or gs.pending_stage == null or route == null or not gs.rival_test.is_empty():
+		return null
+	var cs: CampaignStageDef = gs.pending_stage
+	if String(cs.route_id) != String(route.id):
+		return null
+	var sd: StageDef = cs.stage_def()
+	return sd if sd != null and sd.has_music() else null
 
 
 func _route_rival() -> RivalDef:

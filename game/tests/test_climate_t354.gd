@@ -52,8 +52,9 @@ func test_campaign_order_and_times_unchanged() -> void:
 	var ids: Array[String] = []
 	for s in st:
 		ids.append("%s@%s" % [s.route_id, s.time_id()])
-	check_eq(ids, ["kanto_1_coast@dusk", "kanto_2_viaduct@night", "kanto_3_mountain@day", "kanto_3_mountain@night"],
-		"Campanha: Costa, Viaduto, Montanha e o chefe Ryu na Montanha a noite")
+	check_eq(ids, ["kanto_3_mountain@night", "kanto_2_viaduct@night", "kanto_1_coast@day", "kanto_3_mountain@night",
+		"kanto_1_coast@dusk", "kanto_2_viaduct@night", "kanto_3_mountain@night"],
+		"Campanha (T-369, 7 chefes): Ryu na Montanha a noite, punk no Viaduto, veterano na Costa de dia, jovem na Montanha, gueixa na Costa ao entardecer, terno no Viaduto, Oyabun na Montanha")
 
 
 func test_lengths_follow_the_durations() -> void:

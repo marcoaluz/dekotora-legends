@@ -44,9 +44,9 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 	var nxt: CampaignStageDef = gs.campaign_next()
 	all_done = nxt == null
 	chapter = camp.chapter_of(String(nxt.id)) if nxt != null else (camp.chapters.back() if not camp.chapters.is_empty() else null)
-	stage = nxt if nxt != null else (chapter.boss_stage() if chapter != null else null)
+	stage = nxt if nxt != null else (chapter.stages.back() if chapter != null and not chapter.stages.is_empty() else null)   # T-369: all won = rematch with the LAST boss
 	rival = stage.rival() if stage != null else null
-	boss = chapter.boss_stage().rival() if chapter != null and chapter.boss_stage() != null else null
+	boss = rival                                          # T-369: the plate shows the CURRENT boss (7 bosses, no spoiler of the last one)
 	theme = UiTheme.make()
 	add_theme_stylebox_override("panel", UiTheme.box(Color(0.05, 0.06, 0.11, 0.92), Color(UiTheme.GOLD, 0.35), 1, 12, 16))
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -106,6 +106,25 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 	if not gs.campaign_outro.is_empty():
 		_outro.call_deferred(gs.campaign_outro.duplicate(true))
 		gs.campaign_outro = {}
+	elif not quiet:
+		_ask_protagonist.call_deferred()
+
+
+## T-369: the first time the Campaign opens the player chooses the protagonist (Kaito or Aiko); `-- --protagonist=male|female`
+## chooses by flag (prints, tests).
+func _ask_protagonist() -> void:
+	if _gs == null or String(_gs.call("protagonist")) != "":
+		return
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--protagonist="):
+			_gs.call("set_protagonist", "%s_protagonist" % a.substr(14))
+			return
+	var picker: ProtagonistPicker = ProtagonistPicker.make()
+	picker.chosen.connect(func(id: String) -> void: _gs.call("set_protagonist", id))
+	if get_parent() != null:
+		get_parent().add_child(picker)
+	else:
+		add_child(picker)
 
 
 ## Right column: the stages of the chapter and the details of the current one.
@@ -121,7 +140,7 @@ func _info(gs: Node) -> Control:
 		var st: String = gs.campaign_status(s)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
-		var tag: String = Tr.t("campaign.boss_stage") if s.boss else Tr.t("campaign.stage_n", [s.number])
+		var tag: String = Tr.t("campaign.boss_n", [s.number]) if s.boss else Tr.t("campaign.stage_n", [s.number])
 		var col: Color = {"won": UiTheme.GOOD, "current": UiTheme.PINK, "fame": UiTheme.WARN}.get(st, UiTheme.TEXT_DIM)
 		var mark: String = {"won": "✓", "current": "▶", "fame": "▶"}.get(st, "·")
 		row.add_child(UiTheme.label(mark, 13, col))
@@ -130,6 +149,9 @@ func _info(gs: Node) -> Control:
 		l.clip_text = true
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)
+		var sdef: StageDef = s.stage_def()                  # T-370: duration of the stage (= its music) on a small plate
+		if StageDef.ACTIVE_IN_RACE and sdef != null and sdef.has_music():
+			row.add_child(StagePlate.make(sdef, false))
 		info.add_child(row)
 	info.add_child(UiKit.divider())
 	if all_done:
@@ -137,12 +159,19 @@ func _info(gs: Node) -> Control:
 		ad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info.add_child(ad)
 	var r: RouteDef = stage.route()
-	var tag2: String = Tr.t("campaign.boss_stage") if stage.boss else Tr.t("campaign.stage_n", [stage.number])
+	var tag2: String = Tr.t("campaign.boss_n", [stage.number]) if stage.boss else Tr.t("campaign.stage_n", [stage.number])
 	info.add_child(UiTheme.label(tag2.to_upper(), 12, Color("#ff2a2a") if stage.boss else UiTheme.GOLD))
 	var rt: Label = UiKit.heading(Tr.t("camp.%s.name" % stage.id), 18)
 	rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(rt)
 	info.add_child(UiTheme.label(Tr.t("campaign.at_time", [Tr.t("scenery." + String(r.scenery)) if r != null else "", Tr.t("time." + String(stage.time_id()))]), 13, UiTheme.TEXT_DIM))
+	var cur: StageDef = stage.stage_def()                 # T-370: the big metal plate: how long the stage lasts
+	if StageDef.ACTIVE_IN_RACE and cur != null and cur.has_music():
+		var dr := HBoxContainer.new()
+		dr.add_theme_constant_override("separation", 8)
+		dr.add_child(UiTheme.label(Tr.t("stage.duration"), 12, UiTheme.TEXT_DIM))
+		dr.add_child(StagePlate.make(cur, true))
+		info.add_child(dr)
 	if rival != null and rival != boss:
 		info.add_child(RivalPortrait.make(rival, Tr.t("briefing.rival"), 0.0, true))
 	var rec: Dictionary = CampaignProgress.stats(gs.profile, String(stage.id))

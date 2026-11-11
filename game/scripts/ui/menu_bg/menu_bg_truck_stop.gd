@@ -31,6 +31,10 @@ var _heads: Array[Vector3] = []
 var booth: Dictionary = {}
 var shop: Dictionary = {}
 var clerk: FreightClerk
+## T-368: the mechanic (Oyassan) at the map table of the Campaign; empty with --no-mechanic or without the model.
+var mechanic: MechanicActor
+const MECHANIC_CYCLE: Array = [["map", 9.0], ["eat", 8.0], ["map", 9.0], ["idle", 3.0]]
+const MECHANIC_STAND_DX: float = 0.66      # how far west of the table centre he stands (m)
 var _tube_light: OmniLight3D
 var _flicker_t: float = 6.0
 ## T-329: the big building in the background and the new garage (empty with --no-t329 / --no-t323).
@@ -52,6 +56,7 @@ func _build_scene() -> void:
 		shop = MenuStopT323.store_front(self, q, mats)
 		clerk = booth["clerk"]
 		_tube_light = (booth["lights"] as Array)[0]
+		_spawn_mechanic()
 	else:
 		MenuStopBuild.freight_office(self)
 	if MenuStopT329.enabled():
@@ -100,6 +105,9 @@ func _ready() -> void:
 	life.add_insects(_heads, tod)
 	if clerk != null:
 		clerk.watch = cam
+	if mechanic != null:
+		mechanic.watch = cam
+		mechanic.start_cycle(MECHANIC_CYCLE)
 	_after_truck()
 	for a in OS.get_cmdline_user_args():
 		if a == "--menu-train":                  # screenshots: the train passes now
@@ -138,6 +146,11 @@ func spot_frame(id: String) -> Dictionary:
 
 func _spot_changed(id: String) -> void:
 	_door_goal = 1.0 if id == "garage" else 0.0
+	if mechanic != null:                             # T-368: he looks up from the map, waves, and goes back to it
+		if id == "campaign":
+			mechanic.interrupt("wave", 2.8)
+		else:
+			mechanic.look_at_watch(false)
 	if clerk != null:                                # T-323: he looks at the camera and waves when it comes to him
 		if id == "freight":
 			clerk.greet()
@@ -145,6 +158,17 @@ func _spot_changed(id: String) -> void:
 			clerk.dismiss()
 	if id == "quick":
 		_light_up(3.0)
+
+
+## T-368: Oyassan stands on the shop side of the map table (west), facing the Campaign camera (east), leaning over the map.
+func _spawn_mechanic() -> void:
+	if not MechanicActor.available() or OS.get_cmdline_user_args().has("--no-mechanic") or shop.is_empty():
+		return
+	var t: Array = MenuStopT323.layout().get("table", [2.6, 0.79, -4.5]) as Array
+	mechanic = MechanicActor.new()
+	mechanic.position = (shop["node"] as Node3D).position + Vector3(float(t[0]) - MECHANIC_STAND_DX, MenuStopTerrace.DECK_SIZE.y, float(t[2]))
+	mechanic.rotation_degrees.y = 90.0                # the model faces +Z; the camera is east (+X)
+	add_child(mechanic)
 
 
 func spawn_truck() -> void:

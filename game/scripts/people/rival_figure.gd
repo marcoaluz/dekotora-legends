@@ -45,19 +45,22 @@ static func has_model(id: String) -> bool:
 	return MODELS.has(id) and ResourceLoader.exists(String(MODELS[id]))
 
 
-## Portrait PNG of the figure (rendered from the same 3D model), "" if none.
+## Portrait PNG of the figure (rendered from the same 3D model, or the concept image for the T-366 characters), "" if none.
 static func portrait_path(id: String) -> String:
 	if PORTRAITS.has(id) and ResourceLoader.exists(String(PORTRAITS[id])):
 		return String(PORTRAITS[id])
-	return ""
+	return CharacterPortrait.path(id)   # T-366: concept image of the character (Meshy) as the portrait
 
 
-## T-313: portrait of `id` with expression `expr` (taunt | angry | confident); the normal one when missing.
+## T-313: portrait of `id` with expression `expr` (taunt | angry | confident; T-367: also talk | win | lose for the
+## characters with concept images); the normal one when missing.
 static func expression_path(id: String, expr: String) -> String:
 	var e: Dictionary = EXPRESSIONS.get(id, {}) as Dictionary
 	if e.has(expr) and ResourceLoader.exists(String(e[expr])):
 		return String(e[expr])
-	return portrait_path(id)
+	if PORTRAITS.has(id):
+		return portrait_path(id)
+	return CharacterPortrait.expression_path(id, expr)   # T-367: concept-image faces (talk / win / lose / angry)
 
 
 func _ready() -> void:

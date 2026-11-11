@@ -97,6 +97,56 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 | Montanhas visíveis (T-179) | capturas com a câmera do jogo, hora da própria rota e modo médio: `GODOT=... bash tools/capture_t179.sh PASTA [filtro]` (corrida rápida, litoral, viaduto, montanha); folhas antes/depois `bash tools/sheet_t179.sh ANTES DEPOIS` (em `docs/capturas_t179/`); `--view-far=900` volta à câmera antiga; testes `-- --only=scenery_t179` |
 | Build Windows | `godot --headless --path game --export-release "Windows" ../builds/dekotora.exe` (testado: roda a corrida 3D com áudio) |
 
+## Fase = duração da música (T-370, 2026-11-11)
+
+- **Dados**: `game/data/stages/<id>.tres` (StageDef, 1 por etapa da campanha, mesmo id) e `game/data/characters/<id>.tres` (CharacterDef: 7 chefes, 3 rivais, mecânico, 2 protagonistas). Gerados por `python -I tools/gen_t370_data.py`; a fase guarda o **personagem**, o nível do rival, a margem (12 s) e o limite (referência × 1,25).
+- **Músicas**: `tools/musicas.csv` (fase → arquivo, nome livre) + silêncios provisórios `fase_prov_3/4/5min.wav` (`python -I tools/gen_musicas_silencio.py`). A duração vem de `AudioStream.get_length()`. Provisório: Ryū 3:00 · Reika 5:00 · Gen/Yuma/Kikuno 4:00 · Tōdō/Shishido 5:00.
+- **Trocou uma música?** salve o arquivo em `game/assets/audio/music/`, mude a linha em `tools/musicas.csv` e rode `bash tools/recalibrar_tudo.sh` (aviso "Música trocada" no editor enquanto não recalibrar).
+- **Calibração**: `RouteStretch` acrescenta/corta trecho **no fim** da rota (túneis, eventos e cenário não mudam de lugar), `ReferenceBot` + `StageCalibrator`; `tools_dev/calibrar_pista.gd` grava `extra_length_m` na fase e escreve `docs/CALIBRACAO_PISTAS.md` (inclui a música mínima de cada rota: música mais curta que isso não fecha em ±3%).
+- **Na corrida** (só campanha, offline): rota calibrada, prazo da fase, música começa no verde, segue o relógio; ao fim só o ambiente (já baixo por baixo e sobe em 6 s); chegando antes, crossfade para a vitória. Online não mudou.
+- **Editor** (PC, Modo Criador): botão **Fases** na barra do editor de rivais → `scenes/creator/stage_editor.tscn`. **Exportar mapa** grava `docs/MAPA_FASES_PERSONAGENS.md`.
+- Testes: `tests/test_stage_t370.gd`.
+
+## Campanha de 7 chefes com história e protagonista (T-369, 2026-11-11)
+
+- **História**: `docs/CAMPANHA_HISTORIA.md` (todas as falas e o enredo; fonte `tools/campaign_story_t369.py`, chefes em `tools/gen_t369_rivals.py`).
+  Regerar tudo: `python -I tools/gen_t369_rivals.py` e depois `python -I tools/gen_t313_campaign.py`, e `godot --headless --path game --import`.
+  Ordem: Ryū, Reika (punk), Gen (veterano), Yuma (jovem), Kikuno (gueixa), Tōdō (terno), Shishido (Yakuza, o último). As 3 etapas antigas foram removidas.
+- **Protagonista**: `ProtagonistPicker` (primeira vez na Campanha; `-- --protagonist=male|female` escolhe por flag), `GameState.protagonist()/set_protagonist()`,
+  `profile.protagonist`; `DialogueBox` mostra o rosto/nome dele(a). Nomes: Kaito e Aiko (`character.<id>.name` em pt-BR/en, troque lá).
+- **Reação do chefe ao fim da corrida**: `ReactionBox` (canto inferior esquerdo da tela de resultado), campos novos `reaction_win` / `reaction_lose` no `CampaignStageDef`;
+  `ResultScreen.add_reaction`; flag de print `-- --result-boss=ID_DA_ETAPA[:lose]` (com `--demo=result`).
+- **Rostos**: 9 personagens × 5 expressões (o terno foi gerado nesta tarefa). `RivalFigure.expression_path` entende talk / win / lose / taunt / angry / confident.
+- **Tela da Campanha**: a placa da esquerda mostra o chefe ATUAL; etapas viram "CHEFE 1..7"; com tudo vencido a revanche é contra o último (Shishido).
+- **Testes**: `-- --only=story_t369` (10, inclui montar a corrida das 7 etapas), `campaign_t313` e `climate` atualizados para os 7 chefes.
+- **Pendente**: vozes dos chefes só onde existe fala de voz equivalente (o resto só texto), prêmios exclusivos dos chefes 2 a 7 (só o Ryū tem peças exclusivas),
+  caminhões dos chefes 2 a 7 refinados no Modo Criador, balanceamento de Fama/Destaque/prêmios, mapa da Campanha com 7 paradas (usa as 3 estradas), mais capítulos.
+
+## Mecânico Oyassan em 3D, retratos e expressões (T-363 a T-368, 2026-11-11)
+
+- **Quem é**: o "Garage Master" da conta da Meshy. Modelo `game/assets/characters/oyassan/oyassan.glb` (15 mil triângulos, 24 ossos `meshyrig`,
+  15 clipes, ~3 MB). Só ele tem 3D animado; os chefes e os outros personagens mostram o rosto por imagem (decisão T-367, `docs/DECISOES.md`).
+- **Retratos**: 8 personagens × 5 expressões (neutro, `talk`, `win`, `lose`, `angry`) em `game/assets/ui/portraits/<id>[_expr].png`
+  (`CharacterPortrait.expression_path`; `RivalFigure.portrait_path/expression_path` usam). Originais em `docs/Personagens/` (fora do Git).
+  Regerar: `godot --headless --path game -s res://tools_dev/make_portraits_t366.gd [-- --sheet=ABS.png]`.
+- **Campanha (menu)**: ele fica do lado da loja, debruçado sobre o mapa da mesa (ciclo: mapa → comendo → mapa → parado) e,
+  quando a câmera chega ao ponto da Campanha, levanta, olha para a câmera e acena (`MenuBgTruckStop._spawn_mechanic`, `MechanicActor`).
+  `-- --no-mechanic` tira ele do menu e da garagem. Capturas: `bash tools/capture_t323.sh PASTA` (cena `campanha`).
+- **Garagem**: a foto dele (expressão `talk`/`win`) aparece falando no centro, embaixo (`MechanicTalkBox`; toque pula); as falas ficam em
+  `mechanic.*` nos textos (pt-BR e en) e em `MechanicLines` (`docs/AUDIO_MECANICO.md` lista as 22 falas para você gravar a voz;
+  sem arquivo de voz a fala só aparece escrita). No palco 3D (`GarageMechanic`) ele anda numa elipse em volta do caminhão (acompanha o
+  comprimento do modelo), para para comer ou pensar, olha para o caminhão e faz um gesto quando você instala peça, pinta, remove ou compra,
+  e sai do caminho quando você gira a câmera para o lado dele. Com "Reduzir efeitos da interface" ligado ou qualidade Baixa ele não anda
+  (só parado e comendo) e some enquanto a câmera está do lado dele. Depuração: `-- --mech-debug` (posição e estado a cada 1 s),
+  `--mech-say=<contexto>` (enter, tab_parts, install, paint, remove, buy, chat) e `--no-mechanic-talk` (sem a caixa de conversa).
+- **Animações e arquivos**: `docs/MESHY_BIBLIOTECA_ANIMACOES.md`. Montar de novo: `bash tools/meshy/build_oyassan.sh`. Os arquivos brutos da
+  Meshy (`.../oyassan/_raw/`, ~900 MB, fora do Git e do Godot) expiram lá em 3 dias.
+- **Créditos da Meshy**: `docs/MESHY_ORCAMENTO.md` e `tools/meshy/gastos.md` (mecânico 112 + expressões 240 = 352; saldo 1.151 em 2026-11-11).
+- **Testes**: `-- --only=mechanic_t368` (10), `portrait_t366` (5). Cena de teste de personagens: `scenes/tools/character_test.tscn`
+  (`-- --chars=res://...glb --only=comer --snack=0|1 --yaw=90 --cam=x,y,z --shots=PASTA_ABS --shot-every=0.5`).
+- **Pendente**: registro `game/data/characters/<id>.tres`, padronização do esqueleto para os outros personagens (só se algum ganhar 3D),
+  licenças (`docs/LICENCAS.md`), ligar os rostos `win`/`lose`/`talk` na tela de resultado e nos diálogos da campanha, vozes do mecânico.
+
 ## Climas e durações (T-354)
 
 - Pedido de captura: `godot --path game ... -- --climate=night|night_rain|day|dusk`.

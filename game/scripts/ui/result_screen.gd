@@ -48,6 +48,9 @@ var _fame_label: Label
 var _frozen: bool = false
 var _guard: float = 0.0
 var quiet: bool = false                     # testes: sem sons nem vibracao
+var reaction: ReactionBox                    # T-369: o rosto do chefe reagindo (so em etapa da Campanha)
+const REACTION_DELAY_S: float = 1.4          # depois que a placa assenta
+const REACTION_W: float = 400.0
 
 
 func show_result(res: Dictionary) -> void:
@@ -86,6 +89,38 @@ func show_result(res: Dictionary) -> void:
 			ceremony.step(float(a.substr(12)))
 	_apply_look()
 	visible = true
+	for a in OS.get_cmdline_user_args():           # prints: --result-boss=ID_DA_ETAPA[:lose] mostra a reacao do chefe
+		if a.begins_with("--result-boss="):
+			var spec: PackedStringArray = a.substr(14).split(":")
+			var st: CampaignStageDef = load("res://data/campaign/%s.tres" % spec[0]) as CampaignStageDef
+			add_reaction(st, not (spec.size() > 1 and spec[1] == "lose"), 0.3)
+
+
+## T-369: o chefe da etapa reage ao fim da corrida (embaixo, a esquerda): ganhou = BRAVO e depois SERIO ("nos vemos de novo");
+## perdeu = ele debocha. `lines` = CampaignStageDef.reaction_win / reaction_lose.
+func add_reaction(stage: CampaignStageDef, won: bool, delay: float = REACTION_DELAY_S) -> void:
+	if stage == null:
+		return
+	var rv: RivalDef = stage.rival()
+	var lines: Array[Dictionary] = stage.reaction_win if won else stage.reaction_lose
+	if rv == null or lines.is_empty():
+		return
+	reaction = ReactionBox.make(rv, lines)
+	reaction.quiet = quiet
+	reaction.anchor_left = 0.0
+	reaction.anchor_right = 0.0
+	reaction.anchor_top = 1.0
+	reaction.anchor_bottom = 1.0
+	reaction.offset_left = 28.0
+	reaction.offset_right = 28.0 + REACTION_W                  # largura fixa: o texto quebra em linhas e o painel nunca invade a placa
+	reaction.offset_bottom = -28.0
+	reaction.offset_top = -28.0
+	reaction.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	add_child(reaction)
+	if is_inside_tree():
+		get_tree().create_timer(delay).timeout.connect(reaction.start)
+	else:
+		reaction.start()
 
 
 ## Camada escura: quase nada sobre o caminhao (esquerda), mais escura atras do painel (direita) e embaixo.

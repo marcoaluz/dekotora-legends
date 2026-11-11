@@ -21,11 +21,15 @@ extends Resource
 ## Map: the stop where the stage starts and the one where it ends (CampaignMap.CITY names).
 @export var from_city: String = ""
 @export var to_city: String = ""
-## Dialogue lines: [{who: "rival" | "player", expr: "taunt" | "angry" | "confident", key: i18n key, voice: "07"}].
+## Dialogue lines: [{who: "rival" | "player", expr: "taunt" | "angry" | "confident" | "talk" | "win" | "lose", key: i18n key, voice: "07"}].
 ## `voice` = an existing voice line of the rival's voice (VoiceBank) played with the line ("" = silent).
 @export var intro: Array[Dictionary] = []
 @export var outro_win: Array[Dictionary] = []
 @export var outro_lose: Array[Dictionary] = []
+## T-369: the rival's REACTION when the race ends, shown on the result screen (ReactionBox): winning = he is ANGRY and then
+## SERIOUS ("we'll meet again"); losing = he smirks. The story that follows is in outro_win / outro_lose (the Campaign screen).
+@export var reaction_win: Array[Dictionary] = []
+@export var reaction_lose: Array[Dictionary] = []
 ## Save migration (T-313): the old Campaign (T-301/T-304) counted `routes_done[route].won`; a profile that had won this
 ## route there starts with this stage won (reward money/Fame not paid again; the exclusive part is given).
 @export var legacy_route: StringName = &""
@@ -36,8 +40,18 @@ func route() -> RouteDef:
 	return load(p) as RouteDef if ResourceLoader.exists(p) else null
 
 
-## The rival of the stage (its own, or the route's).
+## T-370: the race side of this stage (data/stages/<id>.tres: music, duration, character), null if it has none.
+func stage_def() -> StageDef:
+	return StageCatalog.find(String(id))
+
+
+## The rival of the stage: the character chosen in the stage (T-370, editor "Fases"), else its own, else the route's.
 func rival() -> RivalDef:
+	var sd: StageDef = stage_def()
+	if sd != null and sd.character_id != "":
+		var cr: RivalDef = CharacterRegistry.rival_of(sd.character_id)
+		if cr != null:
+			return cr
 	var rid: String = String(rival_id)
 	if rid == "":
 		var r: RouteDef = route()

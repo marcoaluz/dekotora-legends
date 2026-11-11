@@ -93,6 +93,9 @@ var preview: GaragePreview
 ## Altura (m) do que o caminhao pisa: topo da plataforma giratoria do galpao (0 sem galpao). T-171: antes o
 ## caminhao nascia em y = 0 (piso) e os pneus afundavam 10 cm dentro da plataforma.
 var floor_y: float = 0.0
+## T-368: Oyassan walking around the hall (null with --no-mechanic or without the model) and the point he looks at (the truck).
+var mechanic: GarageMechanic
+var truck_look: Node3D
 static var _wheel_bottom_cache: Dictionary = {}     # caminho do .glb -> ponto mais baixo dos pneus (m)
 
 
@@ -114,6 +117,7 @@ func _ready() -> void:
 	cam.make_current()
 	_apply_goal(true)
 	refresh_truck()
+	_spawn_mechanic()
 
 
 ## Luz de estudio: principal branca de cima/frente (com sombra quando a qualidade permite), recorte rosa atras
@@ -144,6 +148,21 @@ func _studio_lights() -> void:
 	fill.light_color = Color("#fff1e2")              # antes ciano (#9fd8ff): deixava o cromo azulado
 	add_child(fill)
 	_fill = fill
+
+
+## T-368: Oyassan on a ring around the turntable; the head looks at a point over the middle of the truck.
+func _spawn_mechanic() -> void:
+	if not MechanicActor.available() or OS.get_cmdline_user_args().has("--no-mechanic"):
+		return
+	truck_look = Node3D.new()
+	truck_look.name = "TruckLook"
+	truck_look.position = Vector3(0.0, 1.7, -6.0)
+	add_child(truck_look)
+	mechanic = GarageMechanic.new()
+	mechanic.camera = cam
+	mechanic.truck = truck_look
+	add_child(mechanic)
+	mechanic.watch = truck_look
 
 
 func _spawn_truck() -> void:
@@ -362,6 +381,9 @@ func _process(delta: float) -> void:
 	_frame_k = lerpf(_frame_k, _frame_k_goal, k)
 	# modelos mais longos/curtos: recua a camera e acompanha o centro (partes da frente andam junto com o comprimento)
 	var len_d: float = float(TruckNode.LENGTH_DELTA.get(truck.body_kind, 0.0))
+	if mechanic != null:                              # T-368: his path follows the truck's length
+		mechanic.set_length_delta(len_d)
+		truck_look.position.z = GarageMechanic.TRUCK_MID_Z - len_d * 0.5
 	var tg: Vector3 = _target
 	tg.z -= len_d * clampf(-_target.z / 11.5, 0.0, 1.0)
 	var vs: Vector2 = get_viewport().get_visible_rect().size

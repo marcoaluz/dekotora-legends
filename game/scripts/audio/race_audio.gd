@@ -13,6 +13,18 @@ var _crash_idx: int = 0
 var _countdown_last: int = 4
 var _scrape: AudioStreamPlayer
 var _works_loop: AudioStreamPlayer     # T-139: ruido das obras (so se o arquivo existir)
+## T-370: musica da FASE (campanha). Toca uma vez, junto com o semaforo verde, seguindo o relogio da corrida; quando acaba
+## nao repete e nao pune: so fica o som ambiente (vento, estrada), que ja vem baixo por baixo da musica e sobe devagar.
+var _stage_player: AudioStreamPlayer
+var _stage_len: float = 0.0
+var _music_clock: float = 0.0
+var _music_started: bool = false
+var _music_over: bool = false
+var _ambient_up: float = 0.0           # 0 = por baixo da musica, 1 = ambiente sozinho
+const AMBIENT_UNDER_DB: float = -7.0   # ambiente por baixo da musica
+const AMBIENT_RISE_S: float = 6.0      # tempo para o ambiente assumir depois do fim da musica
+const AMBIENT_BED: float = 0.22        # peso minimo do vento/estrada depois do verde (sempre um "leito" de som)
+const MUSIC_DB: float = -4.0
 var sim: RaceSim                       # T-141: para o volume das batidas dos outros pela distancia (null = so as do jogador)
 const CRASH_HEAR_M: float = 150.0      # m: batida de outro caminhao mais longe que isto nao se ouve
 ## T-139: sons dos eventos de pista. Os nomes novos (docs/AUDIO_ELEVENLABS.md) entram quando o arquivo existir;
@@ -28,7 +40,7 @@ const AUDIO_DIRS: Array[String] = ["res://assets/audio/sfx/crash/", "res://asset
 
 
 ## `engine_spec` = EngineSounds.spec()/from_descriptor() (T-173: perfil do escapamento + turbo dele).
-func setup(truck: TruckSim, engine_spec: Dictionary, music_name: String) -> void:
+func setup(truck: TruckSim, engine_spec: Dictionary, music_name: String, stage_stream: AudioStream = null) -> void:
 	var audio: Node = get_node("/root/AudioBus")
 	player_engine = EngineAudio.new()
 	add_child(player_engine)
@@ -43,7 +55,20 @@ func setup(truck: TruckSim, engine_spec: Dictionary, music_name: String) -> void
 			p.play()
 		_loops[n] = p
 	_last_gear = truck.gear
-	audio.play_music(music_name)
+	if stage_stream != null:                         # T-370: a musica da fase so comeca no verde
+		if stage_stream is AudioStreamMP3:
+			(stage_stream as AudioStreamMP3).loop = false
+		elif stage_stream is AudioStreamOggVorbis:
+			(stage_stream as AudioStreamOggVorbis).loop = false
+		_stage_player = AudioStreamPlayer.new()
+		_stage_player.bus = "Music"
+		_stage_player.stream = stage_stream
+		_stage_player.volume_db = MUSIC_DB
+		add_child(_stage_player)
+		_stage_len = stage_stream.get_length()
+		audio.stop_music(0.6)
+	else:
+		audio.play_music(music_name)
 
 
 ## Motor de um rival: volume e tom proprios, posicional (cai com a distancia). `engine_spec` = EngineSounds.spec();
@@ -73,9 +98,12 @@ func update(dt: float, t: TruckSim, countdown: float) -> void:
 		if t.gear > _last_gear:
 			get_node("/root/AudioBus").play_sfx("gear_air_pfft", -14.0, randf_range(0.95, 1.05))   # cambio a ar
 		_last_gear = t.gear
+	_update_stage_music(dt, countdown)
 	var v01: float = clampf(t.speed / 38.9, 0.0, 1.0)
-	_set_loop("wind_speed_loop", v01 * 0.55, -8.0 + TruckFeel.current().wind_gain_db, 0.85 + 0.3 * v01)   # T-219: ganho no feel
-	_set_loop("tyre_road_loop", clampf(t.speed / 6.0, 0.0, 1.0) * (0.25 + 0.5 * v01), -9.0, 0.75 + 0.55 * v01)   # T-197: rodagem dos pneus
+	var amb_db: float = ambient_db()
+	var bed: float = AMBIENT_BED if _music_started else 0.0     # T-370: leito de ambiente (a transicao nao vira silencio)
+	_set_loop("wind_speed_loop", maxf(v01 * 0.55, bed), -8.0 + TruckFeel.current().wind_gain_db + amb_db, 0.85 + 0.3 * v01)   # T-219: ganho no feel
+	_set_loop("tyre_road_loop", maxf(clampf(t.speed / 6.0, 0.0, 1.0) * (0.25 + 0.5 * v01), bed * 0.7), -9.0 + amb_db, 0.75 + 0.55 * v01)   # T-197: rodagem dos pneus
 	# pneu cantando: so quando passa da velocidade segura da curva (TruckSim.skid); escapando, no maximo
 	_set_loop("tire_screech_loop", 1.0 if t.escaping else t.skid * 0.85, -6.0)
 	_set_loop("tire_gravel_loop", (clampf(t.speed / 20.0, 0.0, 1.0) * 0.8) if t.offroad else 0.0, -4.0)
@@ -90,6 +118,51 @@ func update(dt: float, t: TruckSim, countdown: float) -> void:
 	elif _countdown_last != 0:
 		_countdown_last = 0
 		get_node("/root/AudioBus").play_sfx("countdown_go")
+
+
+## T-370: starts at the green light, follows the race clock, ends once (no repeat, no punishment).
+func _update_stage_music(dt: float, countdown: float) -> void:
+	if _stage_player == null:
+		return
+	var paused: bool = get_tree().paused
+	_stage_player.stream_paused = paused
+	if not _music_started:
+		if countdown <= 0.0 and not _music_over:
+			_music_started = true
+			_music_clock = 0.0
+			_stage_player.volume_db = MUSIC_DB
+			_stage_player.play()
+		return
+	if _music_over:
+		_ambient_up = minf(_ambient_up + dt / AMBIENT_RISE_S, 1.0)
+		return
+	if paused:
+		return
+	_music_clock += dt
+	if _music_clock >= _stage_len or not _stage_player.playing:
+		_music_over = true                           # acabou: fica so o ambiente
+		return
+	if absf(_stage_player.get_playback_position() - _music_clock) > 0.5:
+		_stage_player.seek(_music_clock)             # o relogio da corrida manda
+
+
+## Ambient gain offset (dB): under the music while it plays, rising to 0 dB after it ends.
+func ambient_db() -> float:
+	if _stage_player == null:
+		return 0.0
+	return lerpf(AMBIENT_UNDER_DB, 0.0, _ambient_up) if _music_started else AMBIENT_UNDER_DB
+
+
+func stage_music_on() -> bool:
+	return _stage_player != null and _music_started and not _music_over
+
+
+func music_over() -> bool:
+	return _music_over
+
+
+func music_clock() -> float:
+	return _music_clock
 
 
 ## T-347: the player's truck inside a tunnel (echo of the concrete on its exhaust bus).
@@ -259,6 +332,12 @@ func passing_pressed(horn: String) -> void:
 
 
 func finish_race(won: bool) -> void:
+	if _stage_player != null and _stage_player.playing:       # T-370: chegou antes da musica acabar: crossfade para a vitoria
+		var tw := create_tween()
+		tw.tween_property(_stage_player, "volume_db", -40.0, 1.4)
+		tw.tween_callback(_stage_player.stop)
+	_music_over = true
+	_ambient_up = maxf(_ambient_up, 0.0)
 	var audio: Node = get_node("/root/AudioBus")
 	audio.play_jingle("results_win" if won else "results_lose")
 	for p in _loops.values():

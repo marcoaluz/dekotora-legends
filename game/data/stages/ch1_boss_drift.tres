@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StageDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stage_def.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"ch1_boss_drift"
+name_key = "camp.ch1_boss_drift.name"
+kanji = "峠の下り"
+order = 4
+route_id = &"kanto_3_mountain"
+time_of_day = &"night"
+music = "res://assets/audio/music/fase_prov_4min.wav"
+character_id = "yuma"
+boss = true
+extra_length_m = 702.7
+calibrated_duration = 240.0
+calibrated_time_s = 230.07
+calibrated_length_m = 5102.700000000001

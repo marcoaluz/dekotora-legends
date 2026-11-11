@@ -1,0 +1,94 @@
+extends SceneTree
+## T-366 / T-367: cuts the portraits of the characters (docs/Personagens/*.png, concept images made in Meshy) into what the
+## game shows (assets/ui/portraits/<id>.png and <id>_<expr>.png, 512x640). The portrait is the IMAGE, never a render of the 3D model.
+## godot --headless --path game -s res://tools_dev/make_portraits_t366.gd [-- --only=id1,id2] [--sheet=ABS.png]
+## Expressions (T-367): neutral (= <id>.png), talk, win, lose, angry. Sources: docs/Personagens/<id>_<expr>.png (3:4 bust made
+## by Meshy image-to-image from the concept image, same face). The image is cut to 4:5 from the TOP (full width).
+## No `_neutral` source? Falls back to the old manual bust crop of docs/Personagens/<id>.png (`RECTS`: x, y, width in px).
+
+const SRC_DIR: String = "res://../docs/Personagens/"
+const OUT_DIR: String = "res://assets/ui/portraits/"
+const OUT_W: int = 512
+const OUT_H: int = 640
+const IDS: Array[String] = ["mechanic", "male_protagonist", "female_protagonist", "boss_kimono", "boss_yakuza",
+	"boss_night_drift", "boss_veteran", "boss_punk_goth", "boss_suit"]
+const EXPRESSIONS: Array[String] = ["talk", "win", "lose", "angry"]
+const RECTS: Dictionary = {
+	"mechanic": [186, 0, 480],
+	"male_protagonist": [271, 0, 560],
+	"female_protagonist": [268, 0, 560],
+	"boss_kimono": [253, 0, 600],
+	"boss_yakuza": [207, 0, 620],
+	"boss_night_drift": [296, 0, 600],
+	"boss_veteran": [260, 0, 640],
+	"boss_punk_goth": [285, 0, 560],
+	"boss_suit": [260, 0, 620],
+}
+
+
+func _cut(src_path: String, rect: Array, dst: String) -> Image:
+	var img: Image = Image.load_from_file(src_path)
+	if img == null:
+		push_error("portrait: cannot open " + src_path)
+		return null
+	var w: int
+	var x: int = 0
+	var y: int = 0
+	if rect.is_empty():
+		w = img.get_width()
+	else:
+		w = int(rect[2])
+		x = int(rect[0])
+		y = int(rect[1])
+	var h: int = int(round(float(w) * 1.25))
+	x = clampi(x, 0, maxi(img.get_width() - w, 0))
+	y = clampi(y, 0, maxi(img.get_height() - h, 0))
+	var crop: Image = img.get_region(Rect2i(x, y, mini(w, img.get_width() - x), mini(h, img.get_height() - y)))
+	crop.resize(OUT_W, OUT_H, Image.INTERPOLATE_LANCZOS)
+	crop.save_png(ProjectSettings.globalize_path(OUT_DIR + dst))
+	print("PORTRAIT ", dst, " <- ", src_path.get_file())
+	return crop
+
+
+func _initialize() -> void:
+	var only: PackedStringArray = PackedStringArray()
+	var sheet: String = ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--only="):
+			only = a.substr(7).split(",")
+		elif a.begins_with("--sheet="):
+			sheet = a.substr(8)
+	var rows: Array = []   # each: Array[Image] (neutral + expressions)
+	for id in IDS:
+		if not only.is_empty() and not only.has(id):
+			continue
+		var row: Array[Image] = []
+		var base: String = ProjectSettings.globalize_path(SRC_DIR + id + "_neutral.png")
+		var neutral: Image
+		if FileAccess.file_exists(base):
+			neutral = _cut(base, [], id + ".png")
+		else:
+			neutral = _cut(ProjectSettings.globalize_path(SRC_DIR + id + ".png"), RECTS[id] as Array, id + ".png")
+		if neutral != null:
+			row.append(neutral)
+		for ex in EXPRESSIONS:
+			var p: String = ProjectSettings.globalize_path(SRC_DIR + id + "_" + ex + ".png")
+			if FileAccess.file_exists(p):
+				var im: Image = _cut(p, [], id + "_" + ex + ".png")
+				if im != null:
+					row.append(im)
+		rows.append(row)
+	if sheet != "" and not rows.is_empty():
+		var cw: int = 200
+		var ch: int = 250
+		var cols: int = 5
+		var sh := Image.create(cols * cw, rows.size() * ch, false, Image.FORMAT_RGBA8)
+		for r in rows.size():
+			for c in (rows[r] as Array).size():
+				var t: Image = ((rows[r] as Array)[c] as Image).duplicate()
+				t.convert(Image.FORMAT_RGBA8)
+				t.resize(cw, ch, Image.INTERPOLATE_LANCZOS)
+				sh.blit_rect(t, Rect2i(0, 0, cw, ch), Vector2i(c * cw, r * ch))
+		sh.save_png(sheet)
+		print("SHEET ", sheet)
+	quit(0)

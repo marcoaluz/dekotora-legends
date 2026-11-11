@@ -1322,3 +1322,9 @@ Formato em `docs/AGENTES.md`.
 - Feito: docs da T-354 etapa 2: GDD (modo corrida rápida, clima fora), STATUS e skill godot-dekotora (captura --screen=quick, pending_quick, best_len/old_best, armadilha LEN_KEY), CONFERENCIA_MARCO T-354 com respostas e passo a passo; 3 decisões removidas de STATUS.
 - Arquivos: docs/GDD.md, docs/STATUS.md, docs/CONFERENCIA_MARCO.md, .claude/skills/godot-dekotora/SKILL.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
 - Observação: só texto; sem Godot, sem commit. Nomes conferidos por grep (quick_race_picker.gd, race_scene_3d._quick, RaceRecord.LEN_KEY/best_len/old_best); o valor `--screen=quick` não foi conferido em main_menu.gd.
+
+## 2026-11-11 · T-370 · coordenador · CONCLUÍDA
+- Feito: StageDef/CharacterDef + catálogos, 7 fases com 3 músicas-silêncio, RouteStretch + ReferenceBot + StageCalibrator (calibrar_pista.gd, recalibrar_tudo.sh), música no relógio da corrida com ambiente depois, StagePlate na seleção de fase, tela Fases no editor.
+- Arquivos: game/scripts/{data,sim,audio,creator,ui}/..., game/data/{stages,characters}, tools/*, docs/CALIBRACAO_PISTAS.md
+- Observação: calibração 7/7 dentro de ±3%; testes tests/test_stage_t370.gd (7).
+

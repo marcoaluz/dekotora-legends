@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RivalDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_rv"]
+
+[resource]
+script = ExtResource("1_rv")
+id = &"boss_punk"
+display_name = "Reika"
+difficulty = 1
+paint = Color(0.09, 0.05, 0.12, 1)
+part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "underglow_tube", "mural_mascara_hannya", "rearpaint_hannya", "roofpaint_07")
+boss = true
+taunt_key = "rival.boss_punk.taunt"
+truck_key = "rival.boss_punk.truck"
+crest = "H"
+min_fame = 15
+min_destaque = 25
+refuse_key = "rival.boss_punk.refuse"
+body = "base"
+voice = "yankii_f22"
+figure = "boss_punk_goth"
+title_key = "rival.boss_punk.title"
+part_style = {
+"color": "preto_rosa",
+"led": "rosa",
+"neon": "rosa"
+}
+slot = 6
+boss_rank = 2
+planned_stage = "ch1_boss_punk"

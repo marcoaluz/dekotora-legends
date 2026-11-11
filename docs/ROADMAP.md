@@ -176,6 +176,9 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 - [x] [T-192b] Copas ralas das Gleditsias adultas (d/e/f: 44 tufos maiores + pé do tronco que faltava no LOD0) e retrato do duelo desenhado no estilo dos guardiões no lugar do boneco-manequim (T-288, 2026-11-04, `docs/capturas_t288/`). **Falta**: Marco aprovar o visual
 - [ ] [V8] Medir no celular — PRECISA MARCO. T-289 (2026-11-04): APK de teste protocolo 29 em `builds/kaido-bakuso-debug.apk`, medidor de desempenho no APK de teste (Opções > Avançado) e roteiro `docs/MEDICAO_CELULAR.md`. **Falta**: o Marco correr as 6 corridas no celular e mandar os relatórios
 
+- [x] **T-370** Cada fase dura o mesmo que a sua música: `game/data/stages/` (7 fases), registro de personagens `game/data/characters/`, duração lida do áudio, pista calibrada por bot de referência (±3%, `docs/CALIBRACAO_PISTAS.md`, `bash tools/recalibrar_tudo.sh`), música no relógio da corrida (depois só ambiente), placa de duração na seleção de fase, aba Fases no editor (personagem, nível, ▶, avisos, exportar mapa).
+- [ ] T-370b: músicas reais do Marco (trocar a linha em `tools/musicas.csv` e rodar `recalibrar_tudo.sh`); vozes dos personagens (a rever, ver DECISOES).
+
 ## Fase 8 — Publicação (opcional)
 - [x] [P80] (guia docs/RELEASE_ANDROID.md; chave e AAB PRECISAM MARCO) Builds de release (AAB assinado, .exe)
 - [x] [P81] (docs/LOJA.md, docs/store/, docs/POLITICA_PRIVACIDADE.md) Ficha da Play Store / itch.io

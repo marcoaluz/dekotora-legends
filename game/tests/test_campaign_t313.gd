@@ -24,34 +24,59 @@ func _stages() -> Array[CampaignStageDef]:
 	return _camp().all_stages()
 
 
+const EXPRS: Array[String] = ["taunt", "angry", "confident", "talk", "win", "lose"]
+const BOSSES: Array[String] = ["boss_kanto", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]
+
+
 func test_chapter_one_data() -> void:
 	var c: CampaignDef = _camp()
 	check_eq(c.chapters.size(), 1, "1 capitulo jogavel")
 	var ch: CampaignChapterDef = c.chapters[0]
-	check_eq(ch.stages.size(), 4, "3 etapas + chefe")
-	check_eq([String(ch.stages[0].route_id), String(ch.stages[1].route_id), String(ch.stages[2].route_id)],
-		["kanto_1_coast", "kanto_2_viaduct", "kanto_3_mountain"], "as 3 rotas de Kanto em ordem")
+	check_eq(ch.stages.size(), 7, "T-369: 7 chefes em sequencia")
+	var rids: Array[String] = []
+	for s in ch.stages:
+		rids.append(String(s.rival_id))
+		check(s.boss, "%s: e chefe" % s.id)
+	check_eq(rids, BOSSES, "ordem dos chefes: Ryu, punk, veterano, jovem, gueixa, terno, yakuza")
 	var b: CampaignStageDef = ch.boss_stage()
-	check(b != null and b == ch.stages.back(), "o chefe e a ultima etapa")
-	check_eq(String(b.route_id), "kanto_3_mountain", "duelo do chefe na montanha")
+	check(b != null and b == ch.stages[0], "o 1o chefe e o Ryu")
+	check_eq(String(b.route_id), "kanto_3_mountain", "duelo do Ryu na montanha")
 	check_eq(String(b.time_id()), "night", "a noite")
 	check(b.rival() != null and b.rival().boss and String(b.rival().id) == "boss_kanto", "o chefe e o boss_kanto")
+	check(ch.final_stage() == ch.stages.back() and String(ch.final_stage().rival_id) == "boss_oyabun", "o ultimo e o Oyabun")
 	check_eq(Array(b.reward_parts()), ["mural_ryu_naniwa", "rearpaint_ryu_naniwa", "mural_ryu_t337", "rearpaint_ryu_t337",
 		"roofpaint_ryu_t337"], "premio: as pecas exclusivas (T-337: + as 3 pinturas do Marco)")
+	var fame_prev: int = -1
+	var money_prev: int = 0
 	for s in ch.stages:
 		check(s.route() != null and s.rival() != null, "%s: rota e rival existem" % s.id)
 		check(RoadMap.CITY.has(s.from_city) and RoadMap.CITY.has(s.to_city), "%s: paradas no mapa" % s.id)
 		check(Tr.t("camp.%s.name" % s.id) != "camp.%s.name" % s.id, "%s: nome" % s.id)
-		for lines in [s.intro, s.outro_win, s.outro_lose]:
+		check(s.fame_required > fame_prev, "%s: Fama exigida cresce" % s.id)
+		check_eq(s.fame_required, s.rival().min_fame, "%s: Fama da etapa = Fama que o chefe exige" % s.id)
+		check(s.reward_money > money_prev, "%s: premio cresce" % s.id)
+		fame_prev = s.fame_required
+		money_prev = s.reward_money
+		for lines in [s.intro, s.outro_win, s.outro_lose, s.reaction_win, s.reaction_lose]:
 			check(not lines.is_empty(), "%s: dialogo" % s.id)
 			for ln in lines:
 				var key: String = String(ln.get("key", ""))
 				check(Tr.t(key) != key, "texto %s" % key)
-				check(String(ln.get("expr", "")) in RivalFigure.EXPRESSION_IDS, "%s: expressao valida" % key)
+				check(String(ln.get("expr", "")) in EXPRS, "%s: expressao valida" % key)
 				var v: String = String(ln.get("voice", ""))
 				if v != "":
 					check(VoiceBank.line(v) != null, "%s: fala de voz %s existe" % [key, v])
-	check(ch.stages[0].fame_required <= ch.stages[1].fame_required and ch.stages[2].fame_required <= b.fame_required, "Fama exigida cresce")
+		# T-369: ao ganhar o chefe fica BRAVO e depois SERIO; ao perder ele debocha
+		check(s.reaction_win.size() >= 2 and String(s.reaction_win[0]["expr"]) == "angry" and String(s.reaction_win[1]["expr"]) == "confident",
+			"%s: ganhou = chefe bravo e depois serio" % s.id)
+		for ln in s.reaction_win:
+			check(String(ln["who"]) == "rival", "%s: so o chefe fala na reacao" % s.id)
+		check(String(s.reaction_lose[0]["expr"]) == "taunt", "%s: perdeu = chefe debocha" % s.id)
+		check(s.intro.size() >= 4, "%s: abertura com pelo menos 4 falas" % s.id)
+		# o chefe tem rosto de imagem (retrato com expressoes) e voz
+		var rv: RivalDef = s.rival()
+		check(rv.figure != "" and RivalFigure.portrait_path(rv.figure) != "", "%s: retrato do chefe" % s.id)
+		check(VoiceBank.is_valid(rv.voice), "%s: voz do chefe" % s.id)
 
 
 func test_progress_order_and_prize_once() -> void:
@@ -106,23 +131,22 @@ func test_migration_from_the_old_campaign() -> void:
 	gs.profile["routes_done"] = {"kanto_1_coast": {"won": true, "best_time": 131.0}, "kanto_3_mountain": {"won": true, "best_time": 160.0}}
 	gs.migrate_profile()
 	var st: Array[CampaignStageDef] = _stages()
-	check(CampaignProgress.won(gs.profile, String(st[0].id)), "trecho 1 vencido -> etapa 1")
-	check(not CampaignProgress.won(gs.profile, String(st[1].id)), "trecho 2 nao vencido")
-	check(CampaignProgress.won(gs.profile, String(st.back().id)), "montanha vencida (era o chefe) -> chefe vencido")
+	check(CampaignProgress.won(gs.profile, String(st[0].id)), "montanha vencida (era o chefe Ryu, T-369: chefe 1) -> chefe 1 vencido")
+	check(not CampaignProgress.won(gs.profile, String(st[1].id)), "os outros chefes sao novos: nao vencidos")
 	check(gs.owns("mural_ryu_naniwa"), "quem ja venceu o chefe ganha a peca exclusiva")
-	check_eq(gs.campaign_next(), st[1], "segue na etapa 2")
+	check_eq(gs.campaign_next(), st[1], "segue no chefe 2")
 	var before: String = JSON.stringify(gs.profile["campaign"])
 	gs.migrate_profile()
 	check_eq(JSON.stringify(gs.profile["campaign"]), before, "migrar de novo nao muda nada")
 	gs.new_profile()
-	gs.profile["routes_done"] = {"kanto_1_coast": {"won": true}}   # won in FRETES after T-313: not campaign progress
+	gs.profile["routes_done"] = {"kanto_3_mountain": {"won": true}}   # won in FRETES after T-313: not campaign progress
 	gs.migrate_profile()
 	check(not CampaignProgress.won(gs.profile, String(st[0].id)), "frete vencido nao conta como etapa (perfil novo)")
 	gs.new_profile()
 
 
 func test_dialogue_box_lines_and_expressions() -> void:
-	var boss: CampaignStageDef = _stages().back()
+	var boss: CampaignStageDef = _stages()[0]          # T-369: o chefe 1 e o Ryu (figura 3D, retratos "foto do 3D")
 	var d := DialogueBox.make(boss.rival(), boss.intro)
 	d.quiet = true
 	var done: Array[int] = []
@@ -146,7 +170,7 @@ func test_dialogue_box_lines_and_expressions() -> void:
 	for n in 10:
 		d.advance()
 	check_eq(done.size(), 1, "terminou uma vez")
-	var r := DialogueBox.make(_stages()[0].rival(), _stages()[0].intro)
+	var r := DialogueBox.make(RivalCatalog.find("rival_urban"), _stages()[0].intro)      # rival sem figura = piloto desenhado
 	r.quiet = true
 	_root().add_child(r)
 	check(r._pic.texture.resource_path.ends_with("driver_base_taunt.png"), "rival desenhado tambem tem expressao")
@@ -200,12 +224,12 @@ func test_map_states_textures_and_truck() -> void:
 		CampaignProgress.record(gs.profile, st[i], {"outcome": "win", "position": 1, "time": 150.0})
 	var m := RoadMap.new()
 	m.setup(gs, _camp().chapters[0], String(st[2].id))
-	check_eq(m.stops.size(), 4, "4 paradas")
+	check_eq(m.stops.size(), 7, "7 paradas (T-369)")
 	check_eq([String(m.stops[0]["state"]), String(m.stops[3]["state"])], ["won", "current"], "vencida / chefe atual")
 	check_eq(m.boss_at, RoadMap.CITY["Kofu"], "o chefe no fim da estrada dele")
 	check(m.boss_face != null, "carinha do chefe")
 	check_eq(m.player_at, RoadMap.CITY["Hakone"], "voce no inicio da etapa do chefe")
-	check_eq(m.drive_from, RoadMap.CITY["Kofu"], "venceu a etapa 3: anda de Kofu ate Hakone")
+	check_eq(m.drive_from, RoadMap.CITY["Atami"], "venceu o chefe 3 (costa): anda de Atami ate Hakone")
 	m.size = Vector2(600, 420)
 	m.zoom = 1.0
 	var p: Vector2 = m.to_px(RoadMap.CITY["Yokohama"])

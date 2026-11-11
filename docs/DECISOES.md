@@ -3278,3 +3278,50 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
 - Alternativa descartada: só empurrar a mão para fora do aro no jogo (não resolve mão trocada nem a faixa achatada).
 
 - T-353 (2026-11-11): quando a simulação para no fim da corrida (chegada, tempo esgotado ou resultado online), todos os caminhões ficam estacionados com `RaceSim.park_all()` (velocidade 0, motor na lenta, sem acelerador/turbo; posição e marcha mantidas). A parada continua seca; frear suave até parar seria outra tarefa.
+
+- T-364/T-365/T-366 (2026-11-11), personagens 3D da Meshy:
+  - **Retrato = imagem, nunca o 3D.** Sempre que o jogo mostrar um retrato de personagem (diálogo, duelo, mapa, lista), usa a
+    imagem de conceito gerada na Meshy (mais detalhe), recortada em busto 4:5, 512×640, em `game/assets/ui/portraits/<id>.png`
+    (`CharacterPortrait`, ferramenta `game/tools_dev/make_portraits_t366.gd`, originais em `docs/Personagens/`). O 3D só aparece
+    no mundo (garagem, campanha, cena de teste). O retrato do Rival 1 (foto do 3D, T-301) fica como está.
+  - **Gerar personagem para rig sempre com os braços afastados** (A-pose ou T-pose, mãos fora do bolso, `pose_mode: "t-pose"`,
+    topologia limpa `meshy-t2.5` ~15 mil triângulos + textura `meshy-n1`). O primeiro mecânico foi gerado com a mão no bolso
+    e saiu fundido ao corpo: a roupa rasgava em todo clipe, e refazer os pesos no Blender piorou. Solução: mesma imagem em
+    A-pose e 3D novo (59 créditos).
+  - Esqueleto da Meshy em centímetros (Skeleton3D com escala 0,01): props presos com `BoneAttachment3D` precisam compensar a escala
+    (`CharacterProp` já faz; deslocamentos em metros).
+  - Animação "comer" feita por script (IK de 2 ossos em Python, `tools/meshy/make_eat_clip.py`): o "comer" por texto e o "beber"
+    da biblioteca da Meshy não levavam a mão à boca.
+
+- T-367 (2026-11-11): **chefes e demais personagens não ganham animações 3D**: o rosto muda por imagem. Cada um tem 5 retratos
+  (neutro, falando, ganhou, perdeu, bravo; imagem para imagem na Meshy a partir da imagem de conceito, busto 3:4 → 4:5, 512×640,
+  `game/assets/ui/portraits/<id>[_expressão].png`). `CharacterPortrait.expression_path(id, expr)` escolhe; `taunt` mostra o rosto de
+  "ganhou" e `confident`/`neutral` o rosto calmo (nomes do diálogo da T-313); `for_result(id, won)` para o fim da corrida.
+  Só o mecânico tem 3D (garagem/campanha). Originais em `docs/Personagens/` ficam fora do Git (77 MB); regerar com
+  `tools_dev/make_portraits_t366.gd`.
+
+- T-368 (2026-11-11), mecânico no jogo: **campanha** = ele debruçado sobre o mapa da mesa (ciclo mapa/comer/parado, aceno e olhar para a câmera
+  quando ela chega); **garagem** = foto dele falando (imagem, nunca o 3D) com falas por contexto, mais o 3D andando numa elipse em volta do
+  caminhão. Regras: nunca fica entre a câmera e o caminhão; só anda com a interface completa (qualidade Baixa ou "Reduzir efeitos da interface":
+  só parado/comendo); voz é opcional (arquivo `mechanic_<id>.ogg`; sem ele a fala só aparece escrita). Clipes que a biblioteca da Meshy não tem
+  (comer, olhar o mapa, acenar na altura do ombro) são feitos por script (IK de 2 ossos), 0 créditos. O "beber" da biblioteca levava a mão à testa e
+  foi descartado; o "comer" agora leva a mão à boca (punho 1,455 m, dedos na altura da boca).
+
+- T-369 (2026-11-11), Campanha com história: o capítulo 1 (Kantō) passa a ter **7 chefes em sequência**, "a Dinastia Cromada": 1 Ryū (o que já
+  existia), 2 Reika (punk), 3 Gen (veterano gordinho), 4 Yuma (jovem da madrugada), 5 Kikuno (gueixa), 6 Tōdō (terno), 7 Shishido (o Oyabun, Yakuza,
+  o último). As 3 etapas com rivais comuns saíram da Campanha (os rivais `rival_coast/urban/mountain` continuam nos fretes e na corrida rápida).
+  O mecânico Oyassan é o fio da história (foi um dos Sete). Detalhes e todas as falas: `docs/CAMPANHA_HISTORIA.md`.
+  - **Ao fim da corrida** (tela de resultado, canto inferior esquerdo, `ReactionBox`): ganhou = o chefe fica **bravo** e depois **sério**, dizendo que
+    "nos vemos de novo"; perdeu = ele debocha (rosto de quem ganhou). A história continua depois, na tela da Campanha (`outro_win` / `outro_lose`).
+  - **O protagonista é escolhido pelo jogador** (Kaito ou Aiko) na 1ª vez que abre a Campanha (`ProtagonistPicker`, salvo em `profile.protagonist`);
+    as falas dele(a) mostram o rosto escolhido (talk / win / lose) e não têm palavra de gênero.
+  - A Fama e o Destaque que cada chefe exige crescem (0/0, 15/25, 35/50, 60/80, 90/110, 130/140, 180/180): **proposta**, ajuste em
+    `tools/gen_t369_rivals.py`. O Ryū não exige nada (a Campanha abre jogável); quem recusa manda o jogador aos fretes ganhar Fama.
+  - Quem tinha progresso nas etapas antigas: só o Ryū (`ch1_boss_ryu`, mesmo id) conserva a vitória; os outros chefes são novos.
+  - Os chefes 2 a 7 usam caminhões "legados" (peças e cores no `rival.tres`); o Modo Criador pode refiná-los depois.
+
+- T-370 (2026-11-11), VOZES dos personagens: **a rever depois**. O Marco vai escolher na biblioteca do ElevenLabs a voz de cada personagem e aí os personagens
+  passam a falar as falas deles (campanha, garagem, resultado). Até lá: chefes só com as falas de voz genéricas que já existem (onde o sentido bate) e o
+  mecânico só com texto (`docs/AUDIO_MECANICO.md`). Nada a fazer no código quando as vozes chegarem além de gerar os arquivos e ligar os ids.
+- T-370 (2026-11-11), FASE = DURAÇÃO DA MÚSICA: (1) a duração nunca é digitada, vem do arquivo de áudio; (2) a pista é calibrada acrescentando ou cortando trecho **no fim** da rota (repetindo trechos simples dela), nunca esticando tudo, para não desalinhar túneis, eventos e cenário; (3) tempo de referência = duração − 12 s (configurável), limite da corrida = referência × 1,25 (config da fase, sem ligar à economia); (4) **regra do Marco**: acabou a música e o jogador não chegou = a música termina, não repete, não pune; fica só o ambiente (que já toca baixo por baixo); (5) a fase aponta UM personagem do registro (`characters/`), escolhido no editor, e vale na corrida, no briefing e na tela de resultado; (6) só a campanha offline usa a pista calibrada, o online continua como era; (7) música mais curta que o mínimo de uma rota não fecha em ±3% (o editor/ferramenta avisam); (8) "últimos 20% da pista = trecho final da música" vem da calibração (o bot de referência chega 12 s antes do fim); a música não é esticada para acompanhar o jogador.
+- T-371 (2026-11-11), **PAUSA da pista = música**: até o Marco dizer qual música toca em qual fase, a corrida usa a pista natural e o prazo da própria rota, sem música de fase e sem placa de duração (`StageDef.ACTIVE_IN_RACE = false`). Dados, calibração, editor Fases e personagem por fase continuam funcionando. Para voltar: pôr `true`, trocar as músicas em `tools/musicas.csv` e rodar `bash tools/recalibrar_tudo.sh`.

@@ -1499,6 +1499,20 @@ func route_won(id: String) -> bool:
 
 # ---------------------------------------------------------------- T-313: campanha por capitulos e etapas
 
+## T-369: the protagonist the player chose for the Campaign ("male_protagonist" | "female_protagonist"; "" = not chosen yet).
+func protagonist() -> String:
+	var id: String = String(profile.get("protagonist", ""))
+	return id if CharacterPortrait.PROTAGONISTS.has(id) else ""
+
+
+func set_protagonist(id: String) -> void:
+	if not CharacterPortrait.PROTAGONISTS.has(id):
+		return
+	profile["protagonist"] = id
+	save_profile()
+	profile_changed.emit()
+
+
 func campaign() -> CampaignDef:
 	return CampaignDef.main()
 
