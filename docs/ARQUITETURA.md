@@ -79,6 +79,7 @@ game/
                             (malhas por código), cockpit_look (materiais), cockpit_dials (mostrador), cockpit_mirrors
                             T-348: cockpit_trim (regiões e acabamentos), cockpit_shaders (shaders), cockpit_kit (carrega
                             o kit do Blender), cockpit_props (encaixa as peças pelas medidas), cockpit_atlas (células do atlas)
+                            cockpit_driver_code.gd (T-351): mão e volante feitos por código, usados só se faltarem os .glb
     truck/
       truck_view.gd         monta o caminhão em camadas (base + peças + estado de dano)
       fx_view.gd            fumaça, faíscas, peças voando
@@ -184,6 +185,15 @@ Ferramentas de linha de comando (fora de `game/`):
 ```
 tools/
   capture_t337.sh           prints das pinturas do Chefe 1 e folhas da garagem (T-337)
+```
+
+Sondas e folhas do Godot (dentro de `game/`):
+
+```
+game/tools_dev/
+  probe_t351_hands.gd       sonda da mão do motorista (T-351)
+  probe_t351_wheel.gd       sonda do volante (T-351)
+  sheet_t351.gd             folha antes × depois das mãos (T-351)
 ```
 
 ## Recursos de dados (Resources)

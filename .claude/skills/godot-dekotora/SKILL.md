@@ -1466,7 +1466,13 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 
 ## Garagem: 2º nível do deque na Segunda parte do teto (T-338)
 
-- O 2º nível do deque (`andon_top`) é comprado/posto na lista do encaixe `roof_box` ("Segunda parte do teto"): `GarageSlotPicker` chama `GarageDeckStack.build` quando o encaixe é `roof_box`. A ficha do Deque frontal só tem a nota `StackMoved`.
+- O 2º nível do deque (`andon_top`) é comprado/posto na lista do encaixe `roof_box` ("Segunda parte do teto"). A ficha do Deque frontal só tem a nota `StackMoved`.
+- **T-352**: os deques que cabem em cima (`GarageDeckStack.candidates(gs)` = `stack_candidates`) entram como CARTÕES NORMAIS
+  na grade da `roof_box` (`GarageShop.build_slot_cards`, `shop.slot_open`). O mesmo PartDef (encaixe `andon`) muda de papel
+  pelo encaixe aberto: `GarageDeckStack.is_top_item(scr._slot, d)` → estado INSTALLED = `on_top`, ficha com as ações
+  normais (`Primary`, `BuyOnly`, `PreviewShow`, `Remove`, `Sell`) que chamam `install_top`/`uninstall(DeckStack.SLOT)`,
+  prévia com `GaragePreview.top` (deque em cima, sem o baú) e comparação `gs.preview({"install_top": id})`. Sem seção nem
+  botões próprios (`DeckStackSection`, `Put_`/`TakeOff_` não existem mais). Testes `-- --only=roofbox_t352`.
 - Prints com rolagem: flags da garagem `--left-scroll=end|N` / `--right-scroll=end|N` (`garage_debug.gd`; rola a lista da esquerda ou a ficha da direita antes do print).
 
 ## Placas do teto da carga (T-339)
@@ -1541,3 +1547,36 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   conferir `compress/mode=2` nas PNG e `generate_lods=false` nos .glb.
 - Prints `bash tools/capture_t348.sh [PASTA] [casos]` (`_baixo` = `--cockpit-pitch=-12`); testes `-- --only=interior_t348`
   e `cockpit`; sondas `tools_dev/probe_t348_layout.gd`, `probe_t348_glb.gd`; `--no-perf` tira o medidor dos prints.
+
+## Mãos do motorista (T-351)
+
+- `hand_t348.glb` é uma mão DIREITA na pegada de força: o aro cruza a palma na diagonal (`DIAG_DEG` 30°), cada falange
+  gira até encostar no tubo de `wheel_t348.json` "tube_r" e o que sobra dentro é empurrado para a superfície (toro de
+  verdade). O .json traz `wrist`, `fore_dir` (punho → cotovelo), `cuff`/`cuff_r` (corte da luva), `hand: "right"`.
+- `CockpitDriver`: gira a mão em volta do aro (≤ 30°, `ELBOW_AIM`) para o antebraço apontar para um cotovelo natural;
+  manga sai do punho da própria luva (`SLEEVE_IN_M`); cotovelo por alcance de 2 ossos (`ik_elbow`, antebraço 0,28 m).
+  O aro do volante do modelo (faixa achatada 6,6 × 1,5 cm) foi trocado por um tubo redondo do jogo; o miolo continua.
+- **Armadilha (FBX)**: o `hand.fbx` chega com OUTRA pose gravada nos ossos (não a de repouso): zere `matrix_basis` de
+  todos os ossos antes de posar, senão a malha e os ossos não batem. **Armadilha**: o `hand.fbx` é mão ESQUERDA
+  (polegar do lado de `normal × dedos`); o build espelha (e inverte as faces) para virar direita.
+- Sondas: `godot --path game -s res://tools_dev/probe_t351_hands.gd -- --out=PASTA [--cabs=..] [--angle=..] [--shift=1]`
+  (closes de cada mão + distância de cada vértice ao aro), `probe_t351_wheel.gd` (seção do aro do modelo); folha antes ×
+  depois `godot --headless --path game -s res://tools_dev/sheet_t351.gd -- --antes=D --depois=D --out=X.jpg --each=D`;
+  testes `-- --only=hands_t351`.
+
+## Climas e durações (T-354)
+
+- Pedido de captura: `godot --path game ... -- --climate=night|night_rain|day|dusk`.
+- `RaceClimate` em `scripts/data/race_climate.gd` (4 climas: noite, noite com chuva, dia, entardecer).
+- Precedência do clima: etapa da Campanha > sala online > `GameState.pending_climate` > teste rápido do Criador > `--time=` / `--climate=`.
+- `--no-rain` desliga a chuva.
+- Medidores em `tools_dev/`: `measure_section_times.gd` (`-- --seeds=3`), `measure_route_load_t354.gd` (`[-- --only=ROTA]`), `probe_lane_t354.gd`.
+- Armadilha: curva de 1,0 ou mais logo depois de reta longa faz o caminhão com acelerador no fundo sair da faixa (o teste `lane_following` acusa).
+- Os maciços dissolvem entre 6,9 e 7,9 km (`MassifLook.FADE_FAR`).
+- Captura da tela de escolha da corrida rápida: `godot --path game ... -- --screen=quick [--quick-route=test|kanto_1_coast|kanto_2_viaduct|kanto_3_mountain] [--quick-climate=night_rain]`.
+- `GameState.pending_quick` marca a corrida rápida. Regra: corrida rápida não grava recorde, não conta encontro e não tem prazo (`race_scene_3d._quick()`).
+- Recordes: `RaceRecord.store` grava o tempo junto com o comprimento do trecho (`best_len`, em metros). Recorde sem `best_len` fica escondido e o antigo vai para `old_best` quando um novo o substitui (nada é apagado).
+- Armadilha: recorde montado à mão em teste precisa de `RaceRecord.LEN_KEY: RaceRecord.route_length(id)`; sem isso ele aparece como "sem recorde".
+
+## Fim da corrida parado (T-353)
+Sem ticks depois do fim (offline: corrida acabou e o atraso da tela passou; online: resultado mostrado), a cena chama sim.park_all() a cada quadro: rodas e som do motor leem o estado e param junto. Teste: -- --only=finish_stop_t353 (cena real race3d.tscn).

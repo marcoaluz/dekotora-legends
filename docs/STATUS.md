@@ -28,7 +28,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 | Interior detalhado das cabines (T-348) | câmera de dentro da cabine (tecla F): interior sóbrio de fábrica com as peças enfeitadas por cima, mãos do Marco e volante novo; prints `bash tools/capture_t348.sh [PASTA] [casos]` (`_baixo` = olhar −12°); folhas `bash tools/sheet_t348.sh`; testes `-- --only=interior_t348` |
 | Modo das luzes por peça + neon de chão (T-340) | garagem → DECORAÇÃO > escolha uma peça com luz > ficha: **Modo das luzes** (Fixas/Sequencial/Alternado/Respirando); a seção LUZES saiu; neon de chão (`underglow_neon_dx`) troca de cor e tem modo; prints `bash tools/capture_t340.sh [PASTA] [1600x900 1200x540]`; testes `-- --only=light_modes_t340` |
 | Placas do teto da carga (T-339) | `-- --only=cargo_sign`; prints `bash tools/capture_t339.sh [PASTA] [1600x900 1200x540]`; encaixe `python -I tools/gen_t339_sockets.py [--check]`; dados `python -I tools/gen_t339_data.py`; modelos `blender -b --factory-startup -P blender/scripts/build_t339_parts.py` |
-| 2º nível do deque na Segunda parte do teto (T-338) | garagem → DECORAÇÃO > TETO > Segunda parte do teto, lista abaixo dos baús/cilindros (seção 2º NÍVEL: DEQUE EM CIMA DO DEQUE); Deque frontal sem a seção; prints `bash tools/capture_t338.sh [PASTA] [1600x900 1200x540]` → `docs/capturas_t338/`; testes `-- --only=roofbox_t338` e `deck_stack` |
+| 2º nível do deque na Segunda parte do teto (T-338; T-352: cartões normais) | garagem → DECORAÇÃO > TETO > Segunda parte do teto (com um deque de caixa ou de canhões instalado): os deques que cabem em cima aparecem como cartões normais depois dos baús/cilindros, sem seção própria; tocar = ver em cima do deque; ficha COMPRAR E INSTALAR / INSTALAR / REMOVER (tira de cima) / VENDER; prints antigos `docs/capturas_t338/` (seção que saiu); testes `-- --only=roofbox_t352`, `roofbox_t338` e `deck_stack` |
 | Mercado de fretes refeito com o kit de UI (T-334) | menu → FRETES (ou `godot --path game res://scenes/menu/main_menu.tscn -- --screen=market --demo-body=base`, perfil de demonstração; `--campaign-demo=novo|recusa`, `--market-demo=done`, `--market-scroll=end`, `--lang=en`, `--reduce-ui-fx`); prints `bash tools/capture_t334.sh [PASTA] [1920x1080 1366x768 2400x1080]` (`CASES="padrao ingles"`); testes `-- --only=freight_t334` |
 | Garagem refeita com o kit de UI (T-333) | menu → GARAGEM (ou `godot --path game res://scenes/garage/garage.tscn -- --demo`, perfil de demonstração; `--preview=fb_wrap_lamps`, `--deco=paint`, `--tab=model`, `--lang=en`, `--reduce-ui-fx`); prints `bash tools/capture_t333.sh [PASTA] [1920x1080 1366x768 2400x1080]` (`CASES="modelo previa"`); testes `-- --only=garage` (inclui `test_garage_t333.gd`) e `-- --only=t314` |
 | Prédio grande e garagem nova do menu (T-329) | menu: tela inicial = prédio 丸八運輸 com janelas acesas atrás da casinha; faixa GARAGEM = câmera na fachada do galpão, as 2 portas sobem e a oficina acende; comparar `-- --no-t329` (menu da T-323) e `-- --no-t323` (caixas); prints `bash tools/capture_t329.sh PASTA [pc] [cel] [baixa] [-- extras]` (`ONLY="inicio garagem"`); regerar `blender -b --factory-startup -P blender/scripts/build_t329_menu.py -- [--only building,garage] [--preview PASTA_ABS]` (precisa de `docs/Referencias/Menu - Objetos/`, fora do Git) e depois `godot --headless --path game --import`; medidas `docs/capturas_t329/medidas.txt`; testes `-- --only=menu_t329` |
@@ -96,6 +96,24 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 | Cenário novo T-169 (+T-163/T-164) | gerar: `blender -b --factory-startup -P blender/scripts/build_backdrop_kit.py -- --snow-src "<pasta principal>/docs/Modelos/Fundo Montanha Gelo/sNOWlaNDSCAPE.fbx" --water-src "<...>/docs/Modelos/Agua/Water_Pack_Ozero.blend" [--preview]`, `build_tree_kit.py -- --src "<...>/docs/Modelos/Arvore"`, `build_road_pontes_kit.py -- --src "<...>/docs/Modelos/Road_pontes" --pole-src "<...>/docs/Modelos/poste/Utility_pole.blend"`; capturas `GODOT=... bash tools/capture_t169.sh PASTA [filtro] [--no-backdrop --no-pontes-kit --no-lane-signals]`; custo `bash tools/measure_t169.sh [quadros] [day\|night]`; corrida: viaduto `-- --route=kanto_2_viaduct --start=1950` ou `--route=kanto_3_mountain --start=2480`; semáforo com X `--route=kanto_2_viaduct --start=975 --event=works:3@1180+170`; desligar: `--no-backdrop`, `--no-pontes-kit`, `--no-overpass`, `--no-poles`, `--no-lane-signals`; testes `-- --only=scenery_t169`; onde cabe viaduto `-s res://tools_dev/find_overpass_spots.gd` |
 | Montanhas visíveis (T-179) | capturas com a câmera do jogo, hora da própria rota e modo médio: `GODOT=... bash tools/capture_t179.sh PASTA [filtro]` (corrida rápida, litoral, viaduto, montanha); folhas antes/depois `bash tools/sheet_t179.sh ANTES DEPOIS` (em `docs/capturas_t179/`); `--view-far=900` volta à câmera antiga; testes `-- --only=scenery_t179` |
 | Build Windows | `godot --headless --path game --export-release "Windows" ../builds/dekotora.exe` (testado: roda a corrida 3D com áudio) |
+
+## Climas e durações (T-354)
+
+- Pedido de captura: `godot --path game ... -- --climate=night|night_rain|day|dusk`.
+- `RaceClimate` em `game/scripts/data/race_climate.gd` (4 climas: noite, noite com chuva, dia, entardecer).
+- Precedência do clima: etapa da Campanha > sala online > `GameState.pending_climate` > teste rápido do Criador > `--time=` / `--climate=`.
+- `--no-rain` desliga a chuva.
+- Medidores (em `game/tools_dev/`):
+  - `measure_section_times.gd` (`-- --seeds=3`);
+  - `measure_route_load_t354.gd` (`[-- --only=ROTA]`);
+  - `probe_lane_t354.gd`.
+- Armadilha: curva de 1,0 ou mais logo depois de reta longa faz o caminhão com acelerador no fundo sair da faixa (o teste `lane_following` acusa).
+- Os maciços dissolvem entre 6,9 e 7,9 km (`MassifLook.FADE_FAR`).
+- Captura da tela de escolha da corrida rápida: `godot --path game ... -- --screen=quick [--quick-route=test|kanto_1_coast|kanto_2_viaduct|kanto_3_mountain] [--quick-climate=night_rain]`.
+- `GameState.pending_quick` marca a corrida rápida. Regra: corrida rápida não grava recorde, não conta encontro e não tem prazo (`race_scene_3d._quick()`).
+- Recordes: `RaceRecord.store` grava o tempo junto com o comprimento do trecho (`best_len`, em metros). Recorde sem `best_len` fica escondido e o antigo vai para `old_best` quando um novo o substitui (nada é apagado).
+- Armadilha: recorde montado à mão em teste precisa de `RaceRecord.LEN_KEY: RaceRecord.route_length(id)`; sem isso ele aparece como "sem recorde".
+- Estado: etapas 1 e 2 prontas. As 3 decisões do Marco já foram tomadas (T-354b): Corrida rápida com escolha de trecho e clima; recordes antigos escondidos sem apagar; frete e prêmio de etapa +50% só em dinheiro, Fama igual. Conferência: `docs/CONFERENCIA_MARCO.md`, T-354.
 
 ## Câmera livre de exploração (T-181)
 
@@ -431,6 +449,7 @@ snapshot e a interpolação do cliente estão cobertos pelo teste `test_wreck.gd
 - **Falta do Marco**: (a) em qual plano do Tripo gerou o volante (licença, ver `docs/CONFERENCIA_MARCO.md`); (b) olhar
   da câmera de dentro: −7° (atual) ou −4° da T-325.
 - Prints: `bash tools/capture_t348.sh`, folhas `bash tools/sheet_t348.sh` (em `docs/capturas_t348/`); testes `-- --only=interior_t348`.
+- T-351 (2026-11-11), mãos refeitas: mão direita espelhada para a esquerda, pegada no aro redondo de 4,2 cm, manga presa ao punho; prints em `docs/capturas_t351/`; testes `-- --only=hands_t351`.
 
 ## Combo de estilo na corrida (T-321, 2026-11-06)
 

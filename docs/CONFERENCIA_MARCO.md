@@ -371,6 +371,33 @@ com S, derrota, tempo esgotado).
 
 **Para aprovar**: a regra da nota (tabela em `docs/BALANCEAMENTO.md`, "Nota da corrida"). A nota não muda dinheiro.
 
+## T-351 — mãos do motorista e aro do volante refeitos (2026-11-11) — A CONFERIR
+
+**Como ver**: corrida com qualquer cabine, tecla F (câmera de dentro). Luvas brancas em 10 e 2 horas, dedos por cima
+do aro, polegares ao longo, mãos acompanham o volante.
+
+**Prints**: `docs/capturas_t351/folha_antes_depois_7_cabines.jpg` (as 7 cabines, antes × depois) e
+`docs/capturas_t351/folha_antes_depois_olhar_normal_noite_celular.jpg` (olhar normal, noite, celular).
+
+**Decidir**: o aro ficou redondo e mais fino (4,2 cm) no lugar da faixa larga: aprova?
+
+## T-352 — deques do 2º nível como cartões normais na garagem (2026-11-09) — A CONFERIR
+
+**Como ver** (no celular ou no PC, pela garagem):
+1. Menu → **GARAGEM** → **DECORAÇÃO** → **TETO**.
+2. Em "Deque frontal", instale um deque de canhões ou de caixa.
+3. Vá para **"Segunda parte do teto"** e role: depois dos baús/cilindros aparecem os deques como cartões comuns
+   (sem título "2º NÍVEL", sem botões próprios).
+4. Toque num deque: o caminhão mostra ele em cima do deque da frente. Use **COMPRAR E INSTALAR**: o cartão passa a
+   dizer **INSTALADA** e um baú que estivesse ali sai, mas continua comprado.
+5. **REMOVER** tira o deque de cima e ele continua comprado.
+
+Prints (1600x900) em `docs/capturas_t352/`: `1600x900_sem_deque.png` (sem deque, com a dica),
+`1600x900_deque_em_cima.png` (deque em cima, INSTALADA e REMOVER), `1600x900_deque_em_cima_fim_da_lista.png` (o
+deque no fim da lista) e `1600x900_bau_instalado_opcoes.png` (baú de teto instalado, com as opções).
+
+**Decidir**: nada. Se quiser misturar os deques com os baús por preço, é uma linha de mudança; avise.
+
 ## T-348 — interior detalhado das cabines (2026-11-08) — A CONFERIR
 
 **Como ver**: dentro da cabine (tecla F na corrida), nas 7 cabines; prints e folhas em `docs/capturas_t348/`
@@ -471,6 +498,29 @@ ou use Opções > Avançado > Modo de teste.
 1. Aprova o visual das laterais compostas (esquerda: faixa de cima espelhada com o kanji 龍 sem espelho; direita:
    faixa do kanji 決意 alargada) e os 3 valores (Mural 60.000 ¥ / +46, Traseira 30.000 ¥ / +26, Teto 24.000 ¥ / +20)?
 2. O caminhão do chefe deve passar a usar as pinturas novas nos níveis 1 a 3, no lugar do Dragão de Naniwa?
+
+---
+
+## T-354 — A DECIDIR/CONFERIR (2026-11-11)
+
+Etapas 1 e 2 prontas: 3 pistas com 4 climas (noite, noite com chuva, dia, entardecer), durações novas e Corrida rápida com escolha de trecho e clima.
+
+1. **Conferir no celular:** a montagem da corrida passou de ~3-4 s para ~4-5,5 s e ganhou +110 a +179 MB de memória. A Cidade com túnel é a mais pesada.
+2. **APK antigo não entra em sala nova** (protocolo 33): quem tiver APK antigo precisa atualizar para entrar em sala nova.
+3. **Pedaço novo das pistas** é cenário gerado, sem atrações únicas.
+
+Respostas do Marco (2026-11-11), já aplicadas:
+- (1) Corrida rápida com escolha de trecho e clima (sem recorde, sem encontro, sem prazo).
+- (2) Esconder recordes antigos dos trechos curtos (nada apagado; o antigo vai para `old_best`).
+- (3) +50% de frete e prêmio de etapa; Fama igual.
+
+Passo a passo (celular ou PC):
+1. Menu → CORRIDA RÁPIDA abre a tela de escolha (captura: `docs/capturas_t354/quick_picker.png`).
+2. Escolher Litoral e "Noite com chuva" e apertar CORRER: deve ter chuva, 4 caminhões e sem prazo.
+3. Ao terminar, o Diário não muda.
+4. No Diário, os tempos antigos dos trechos aparecem como "sem recorde". Ao vencer uma etapa ou um frete, o tempo novo aparece.
+5. Conferir os valores novos de frete e prêmio no Mercado e na Campanha.
+6. Outras capturas em `docs/capturas_t354/`: `kanto_1_coast_day_4100.png`, `kanto_2_viaduct_night_rain_4300.png`, `kanto_3_mountain_dusk_3600.png`, `kanto_3_mountain_night_1000.png`.
 
 ---
 

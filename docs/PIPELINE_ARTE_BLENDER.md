@@ -147,6 +147,8 @@ Depois `godot --headless --path game --import`. Ver `.claude/skills/blender-pixe
 | `build_t348_wheel.py` | `wheel_t348.glb` (volante do Tripo, reduzido) |
 
 Fontes (fora do Git): `docs/Referencias/Cabine_interior_mao/`. Comandos: `blender -b --factory-startup -P blender/scripts/<script>.py`.
+Armadilhas da mão (T-351): o `hand.fbx` chega com outra pose gravada nos ossos, então zerar `matrix_basis` antes de posar;
+e é uma mão **esquerda** (o build espelha para a direita).
 Depois de regerar: `godot --headless --path game --import`; conferir `compress/mode=2` nas PNG e `generate_lods=false`
 nos .glb (arquivos `.import`). Atlas: `godot --path game -s res://tools_dev/make_interior_atlas_t348.gd` (janela).
 Detalhes e armadilhas: `.claude/skills/godot-dekotora/SKILL.md`, seção "Interior detalhado da cabine (T-348)".

@@ -94,7 +94,8 @@ Murais não têm durabilidade: cada batida lateral **risca** (−10% de Fama do 
 | Item | Valor inicial |
 | --- | --- |
 | Dinheiro inicial | 50.000 ¥ |
-| Frete Kanto trecho 1 / 2 / 3 | 20.000 / 30.000 / 45.000 ¥ |
+| Frete Kanto trecho 1 / 2 / 3 | 30.000 / 45.000 / 67.500 ¥ (T-354: +50%, trechos 1,6–2,6× mais longos; antes 20.000 / 30.000 / 45.000) |
+| Corrida rápida (com ou sem trecho) | Frete fixo 25.000 ¥, sem prazo, sem recorde (T-354) |
 | Bônus de posição | 1º +50%, 2º +20%, 3º +5%, 4º 0% |
 | Corrida com amigos (Dano Real) | Frete fixo 25.000 ¥ × integridade da carga + bônus |
 
@@ -124,7 +125,7 @@ Meta: nenhum dos três vence mais de ~60% das corridas contra os outros dois.
 
 ## Prazo de entrega e vitória (ATB-1, T-101)
 
-- Prazo = comprimento do trecho ÷ 27 m/s (≈ 97 km/h) × 1,2, arredondado (kanto_1 = 133 s). Um trecho pode fixar `deadline_s` no `.tres`: kanto_2 = 130 s e kanto_3 = 150 s (um bot DIFÍCIL leva ~112 s e ~129 s); o contrato do Mercado leva o prazo em `deadline_s`.
+- Prazo = comprimento do trecho ÷ 27 m/s (≈ 97 km/h) × 1,2, arredondado. Um trecho pode fixar `deadline_s` no `.tres`: Litoral 248 s, Viaduto 303 s, Montanha 228 s (T-354: trechos de 6.250 / 7.150 / 4.400 m; bots DIFÍCEIS ~3:55 / 4:52 / 3:27); o contrato do Mercado leva o prazo em `deadline_s`. O contrato antigo usa o maior entre o prazo guardado e o do trecho (`Contracts.deadline_of`).
 - Vitória = chegar em 1º **e** dentro do prazo. Chegar depois do rival = derrota; prazo esgotado = derrota ("tempo esgotado").
 - Derrota paga **0 ¥** e **0 Fama** (suposição a revisar: ver QUADRO T-101). O dano às peças continua, e o contrato volta a ficar disponível.
 - Curvas (controle por faixas): velocidade segura `sqrt(0,5 × aderência ÷ (|curva| × 7,9e-4))` (curva 1,0 = 90 km/h; curva 0,6 = 117 km/h). Acima dela, ver "Curvas: segue a faixa (T-132)".
@@ -538,7 +539,7 @@ lote 1: raridade e Fama sugerida só nos dados (não travam), cor L/R e cor das 
 ## Caminhões de homenagem (T-218) — PROPOSTA
 
 Dados em `game/data/bodies/<id>.tres`. Todos com 12 m na pista (chassi do baú médio) e motor normal (torque ×1,0).
-Referência: começa-se com 50.000 ¥ e um frete de Kanto paga 20–45 mil ¥ (2 a 6 corridas por caminhão).
+Referência: começa-se com 50.000 ¥ e um frete de Kanto paga 30–67,5 mil ¥ (T-354; antes 20–45 mil). Como as corridas ficaram 1,6–2,4× mais longas, o dinheiro por minuto de jogo CAIU 10–37%: a loja não fica mais fácil.
 
 | Modelo | Preço | Fama | Massa vazia | Capacidade | Carga sem contrato | Agilidade | Leva | Cor de fábrica |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -784,10 +785,12 @@ derrota não pagam prêmio. Dados em `game/data/campaign/*.tres` (fonte: `tools/
 
 | Etapa | Rota · hora | Rival | Fama para correr | Prêmio da 1ª vitória |
 | --- | --- | --- | --- | --- |
-| 1 | Costa (kanto_1_coast) · fim de tarde | Trovão Rosa | 0 | 8.000 ¥ · +5 Fama |
-| 2 | Viaduto (kanto_2_viaduct) · noite | Dragão de Aço | 20 | 12.000 ¥ · +8 Fama |
-| 3 | Montanha (kanto_3_mountain) · dia | Lua Cromada | 40 | 16.000 ¥ · +10 Fama |
-| Chefe | Montanha · **noite** | **Ryū, o Homem de Naniwa** | 60 | 40.000 ¥ · +25 Fama · 2 peças exclusivas |
+| 1 | Costa (kanto_1_coast) · fim de tarde | Trovão Rosa | 0 | 12.000 ¥ · +5 Fama (T-354: antes 8.000) |
+| 2 | Viaduto (kanto_2_viaduct) · noite | Dragão de Aço | 20 | 18.000 ¥ · +8 Fama (T-354: antes 12.000) |
+| 3 | Montanha (kanto_3_mountain) · dia | Lua Cromada | 40 | 24.000 ¥ · +10 Fama (T-354: antes 16.000) |
+| Chefe | Montanha · **noite** | **Ryū, o Homem de Naniwa** | 60 | 60.000 ¥ · +25 Fama · 2 peças exclusivas (T-354: antes 40.000) |
+
+T-354: só o dinheiro subiu 50%; a Fama ficou igual (é ela que libera trechos e rivais, o ritmo de desbloqueio não muda).
 
 O rival ainda pode recusar pela Fama/Destaque dele (`RivalDef.min_fame`/`min_destaque`, como antes: Ryū pede Fama 60 e
 Destaque 140).

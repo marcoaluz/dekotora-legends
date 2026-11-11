@@ -103,7 +103,7 @@ Pagamento = frete × integridade da carga + bônus de posição + bônus de Fama
 | --- | --- | --- |
 | Corrida com amigos (sala por código) | 2–4 + bots; com 3–4 é o **comboio** (trânsito mais leve) | MVP |
 | Campanha de Kanto (capítulo 1: 3 etapas + chefe Ryū) | **sempre 1 contra 1** (jogador × rival da rota) | MVP |
-| Corrida rápida (sem rota) | 1 + 3 bots | MVP |
+| Corrida rápida (Treino ou trecho liberado, clima à escolha; sem prazo, sem recorde) | 1 + 3 bots | MVP |
 | Garagem | 1 | MVP |
 | Corrida pública, Duelo de Rival, Frete Livre | — | Pós-MVP |
 
@@ -160,7 +160,7 @@ Detalhes: `ARQUITETURA.md`, `MULTIPLAYER.md`.
 
 ## 9. MVP e roadmap
 MVP: Kanto, bots e amigos online, garagem com dano e reparo, Android e PC.
-Fora: outras regiões, clima, câmbio manual, ranking, compras no app.
+Fora: outras regiões, câmbio manual, ranking, compras no app. Clima: 4 climas por trecho (T-354).
 Fases 0 a 8 em `ROADMAP.md`. O visual Blender é testado primeiro (Fase 1); a rede entra com a corrida pronta (Fase 6).
 
 ### Decisões abertas

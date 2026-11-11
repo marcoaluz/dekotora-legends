@@ -35,7 +35,8 @@ Cliente A            Servidor                   Cliente B
 **Início da corrida** (protocolo versão 2, T-139): o `race_setup` leva também `events`, a lista de eventos de pista
 (acidente, obras, estreitamento) que o **servidor** sorteou (fixos da rota + sorteio pela semente). O cliente monta a
 mesma pista com essa lista; nada mais é enviado durante a corrida por causa deles (o dano vai na atualização normal).
-Regra da sala `events: false` = pista livre.
+Regra da sala `events: false` = pista livre. Regra da sala `climate` (T-354): `""` = horário da rota; `night`, `night_rain`, `day`, `dusk`.
+**Protocolo versão 33** (T-354): regra de sala `climate` (night, night_rain, day, dusk; `""` = a hora da rota) e trechos mais longos (Montanha 3:30, Praia 4:00, Cidade 5:00). APK antigo não entra em sala nova.
 **Protocolo versão 5** (T-153): o `race_setup` leva também `lane_sections`, os trechos de 2 faixas da pista
 (`{start, end, lanes, taper, look}`, os da rota). O cliente usa a lista do servidor no lugar da rota dele; os trechos não
 vão em `events` e continuam com `events: false` (são a pista, não um evento).
