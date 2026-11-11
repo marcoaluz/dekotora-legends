@@ -37,7 +37,7 @@ func test_highlights_first_win_then_record_then_nothing() -> void:
 	var h1: Array = RaceHighlights.apply(p, _win({"time": 190.0}), "kanto_1_coast")
 	check_eq(String(h1[0]["kind"]), "first_win", "1a vitoria no trecho")
 	check(p.has("best_destaque"), "guarda o maior Destaque")
-	(p["routes_done"]["kanto_1_coast"] as Dictionary).merge({"won": true, "best_time": 190.0})   # (apply_race_result)
+	(p["routes_done"]["kanto_1_coast"] as Dictionary).merge({"won": true, "best_time": 190.0, RaceRecord.LEN_KEY: RaceRecord.route_length("kanto_1_coast")})   # (apply_race_result; T-354: + comprimento)
 	var h2: Array = RaceHighlights.apply(p, _win({"time": 185.0}), "kanto_1_coast")
 	check_eq(h2.map(func(h: Dictionary) -> String: return String(h["kind"])), ["record_time"], "tempo melhor = recorde (nota igual)")
 	check_near(float(h2[0]["old"]), 190.0, 0.001, "recorde antigo")

@@ -108,6 +108,19 @@ static func generate(seed_: int, routes: Array[RouteDef], unlocked: Callable, bo
 
 
 ## Descritor extra para a simulacao (TruckConfig.apply): massa e fragilidade da carga do contrato.
+## T-354: prazo de um contrato do quadro. Um contrato guardado no perfil ANTES dos trechos ficarem mais longos traz o
+## prazo do trecho curto (impossivel de cumprir): vale o maior entre o guardado e o do trecho de hoje. So leitura (o
+## perfil nao muda); contrato sem trecho conhecido = o guardado.
+static func deadline_of(c: Dictionary) -> float:
+	var stored: float = float(c.get("deadline_s", 0.0))
+	var p: String = "res://data/routes/%s.tres" % String(c.get("route", ""))
+	if String(c.get("route", "")) == "" or not ResourceLoader.exists(p):
+		return stored
+	var r: RouteDef = load(p) as RouteDef
+	var k: float = PERISHABLE_DEADLINE if String(c.get("trait", "")) == "perishable" else 1.0
+	return maxf(stored, roundf(r.deadline() * k))
+
+
 static func sim_fields(contract: Dictionary) -> Dictionary:
 	if contract.is_empty():
 		return {}

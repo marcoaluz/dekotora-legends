@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, "game", "data", "campaign")
 STAGES = [
     {
         "id": "ch1_s1_coast", "number": 1, "route": "kanto_1_coast", "rival": "rival_coast", "time": "dusk",
-        "fame": 0, "money": 8000, "fame_rw": 5, "part": "", "from": "Yokohama", "to": "Atami",
+        "fame": 0, "money": 12000, "fame_rw": 5, "part": "", "from": "Yokohama", "to": "Atami",
         "legacy": "kanto_1_coast",
         "intro": [
             ("rival", "taunt", "29", "Olha só, um novato na costa de Shōnan com esse caminhão pelado. Que fofo.",
@@ -39,7 +39,7 @@ STAGES = [
     },
     {
         "id": "ch1_s2_viaduct", "number": 2, "route": "kanto_2_viaduct", "rival": "rival_urban", "time": "night",
-        "fame": 20, "money": 12000, "fame_rw": 8, "part": "", "from": "Saitama", "to": "Chiba",
+        "fame": 20, "money": 18000, "fame_rw": 8, "part": "", "from": "Saitama", "to": "Chiba",
         "legacy": "kanto_2_viaduct",
         "intro": [
             ("rival", "angry", "19", "Ei! Esse viaduto é meu território, moleque!", "Hey! This viaduct is my turf, kid!"),
@@ -57,7 +57,7 @@ STAGES = [
     },
     {
         "id": "ch1_s3_mountain", "number": 3, "route": "kanto_3_mountain", "rival": "rival_mountain", "time": "day",
-        "fame": 40, "money": 16000, "fame_rw": 10, "part": "", "from": "Hakone", "to": "Kofu",
+        "fame": 40, "money": 24000, "fame_rw": 10, "part": "", "from": "Hakone", "to": "Kofu",
         "legacy": "kanto_3_mountain",
         "intro": [
             ("rival", "confident", "04", "Boa tarde. A serra de Hakone não perdoa quem freia tarde.",
@@ -76,7 +76,7 @@ STAGES = [
     },
     {
         "id": "ch1_boss_ryu", "number": 4, "boss": True, "route": "kanto_3_mountain", "rival": "boss_kanto", "time": "night",
-        "fame": 60, "money": 40000, "fame_rw": 25, "part": "mural_ryu_naniwa,rearpaint_ryu_naniwa,mural_ryu_t337,rearpaint_ryu_t337,roofpaint_ryu_t337", "from": "Hakone", "to": "Kofu",
+        "fame": 60, "money": 60000, "fame_rw": 25, "part": "mural_ryu_naniwa,rearpaint_ryu_naniwa,mural_ryu_t337,rearpaint_ryu_t337,roofpaint_ryu_t337", "from": "Hakone", "to": "Kofu",
         "legacy": "kanto_3_mountain",
         "intro": [
             ("rival", "taunt", "07", "Hã? Vou lutar com um pirralho como você?!", "Huh? You want ME to race a brat like you?!"),

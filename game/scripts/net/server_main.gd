@@ -85,6 +85,7 @@ func on_create_room(peer: int, rules: Dictionary, loadout: Dictionary) -> void:
 		for k in rules:
 			if room.rules.has(k):
 				room.rules[k] = rules[k]
+		room.rules["climate"] = RaceClimate.sanitize(room.rules.get("climate", ""))   # T-354
 	var pl: Dictionary = peer_player[peer]
 	var err: String = room.add_member(peer, String(pl["name"]), String(pl["code"]), _sanitize_loadout(String(pl["code"]), loadout))
 	if err != "":

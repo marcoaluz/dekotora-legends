@@ -25,11 +25,12 @@ static func before(gs: Node) -> void:
 	var done: Dictionary = gs.profile["routes_done"]
 	var routes: Array[RouteDef] = FreightMarket.all_routes()
 	if kind == "records" and routes.size() >= 2:
-		done[String(routes[0].id)] = {"won": true, "best_time": 184.37, "best_position": 1}
+		done[String(routes[0].id)] = {"won": true, "best_time": 184.37, "best_position": 1, RaceRecord.LEN_KEY: RaceRecord.route_length(String(routes[0].id))}   # T-354
 		done[String(routes[1].id)] = {"best_position": 3}
 	elif kind == "all":
 		for i in routes.size():
-			done[String(routes[i].id)] = {"won": true, "best_time": 184.37 + 41.6 * float(i), "best_position": [1, 2, 1][i % 3]}
+			done[String(routes[i].id)] = {"won": true, "best_time": 184.37 + 41.6 * float(i), "best_position": [1, 2, 1][i % 3],
+				RaceRecord.LEN_KEY: RaceRecord.route_length(String(routes[i].id))}   # T-354
 
 
 ## Depois de montar a tela: --diary-demo=career aperta a tecla NOVA CARREIRA (a tampa abre e a confirmacao aparece).

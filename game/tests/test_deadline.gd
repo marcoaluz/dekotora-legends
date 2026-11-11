@@ -16,7 +16,9 @@ func _drive(sim: RaceSim, seconds: float, throttles: Array) -> void:
 
 
 func test_route_deadline_comes_from_length() -> void:
-	var r: RouteDef = load("res://data/routes/kanto_1_coast.tres") as RouteDef
+	var r := RouteDef.new()                    # T-354: os 3 trechos fixam o prazo (deadline_s); a conta vale para trecho novo
+	var secs: Array[Dictionary] = [{"length": 1800.0, "curve": 0.0}, {"length": 1200.0, "curve": 0.5}]
+	r.sections = secs
 	check_near(r.length_m(), 3000.0, 0.1, "comprimento do trecho")
 	check_near(r.deadline(), roundf(3000.0 / RouteDef.DEADLINE_REF_SPEED * RouteDef.DEADLINE_SLACK), 0.1, "prazo calculado")
 	r.deadline_s = 99.0

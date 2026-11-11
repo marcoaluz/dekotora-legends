@@ -27,6 +27,12 @@ var save_path: String = SAVE_PATH               # o servidor usa user://profiles
 # Preenchido pelo menu antes de iniciar uma corrida
 var pending_route: RouteDef = null
 var pending_contract: Dictionary = {}          # contrato aceito no Mercado (vazio = corrida sem contrato)
+## T-354: clima escolhido na corrida rapida (RaceClimate: night, night_rain, day, dusk); "" = o da rota. So memoria;
+## a Campanha e o Mercado nao usam (limpam ao preparar a corrida).
+var pending_climate: String = ""
+## T-354: a proxima corrida e a CORRIDA RAPIDA (trecho opcional em pending_route): 1 + 3 bots, sem rival, sem prazo,
+## frete fixo, nao grava recorde nem encontro. So memoria.
+var pending_quick: bool = false
 var last_result: Dictionary = {}
 ## Last face-to-face opening shown ("route:rival", T-156): the same duel again = rematch = short version (memory only).
 var last_duel_key: String = ""
@@ -1023,7 +1029,7 @@ func install_mech(id: String) -> bool:
 
 
 ## Estatisticas de uma montagem hipotetica sem alterar o perfil. changes: {"install": part_id,
-## "uninstall": slot, "engine": id, "turbo": id, "exhaust": id, "jake_brake": bool}.
+## "install_top": part_id (deque no 2o nivel, T-352), "uninstall": slot, "engine": id, "turbo": id, "exhaust": id, "jake_brake": bool}.
 func preview(changes: Dictionary) -> Dictionary:
 	var backup: Dictionary = profile
 	profile = backup.duplicate(true)
@@ -1034,6 +1040,13 @@ func preview(changes: Dictionary) -> Dictionary:
 				add_owned(d)
 			PartRules.drop_conflicts(profile["installed"] as Dictionary, String(d.slot))   # P9: grade tira os frisos
 			(profile["installed"] as Dictionary)[String(d.slot)] = String(d.id)
+	if changes.has("install_top"):                   # T-352: deque posto no 2o nivel (o bau/cilindro do teto sai)
+		var td: PartDef = part(String(changes["install_top"]))
+		if td != null:
+			if not owns(String(td.id)):
+				add_owned(td)
+			(profile["installed"] as Dictionary).erase(RoofBox.SLOT)
+			(profile["installed"] as Dictionary)[DeckStack.SLOT] = String(td.id)
 	if changes.has("uninstall"):
 		(profile["installed"] as Dictionary).erase(String(changes["uninstall"]))
 	_drop_dependents()
@@ -1454,7 +1467,7 @@ func apply_race_result(res: Dictionary, route_id: String, truck: TruckSim) -> vo
 		var t: float = float(res["time"])
 		var won: bool = String(res.get("outcome", "win")) == "win"
 		if won and RaceRecord.improves(rec, route_id, t):        # T-328: an impossible old "record" gets replaced
-			rec["best_time"] = t
+			RaceRecord.store(rec, route_id, t)                    # T-354: + comprimento do trecho (o antigo fica em old_best)
 		rec["best_position"] = mini(int(rec.get("best_position", 9)), int(res["position"]))
 		if won:
 			rec["won"] = true
@@ -1512,6 +1525,8 @@ func stage_refusal(stage: CampaignStageDef) -> Dictionary:
 ## Prepara a corrida da etapa: rota, rival e hora vem da etapa; o frete e o melhor contrato do trecho que cabe no bau.
 func start_stage(stage: CampaignStageDef) -> void:
 	pending_stage = stage
+	pending_climate = ""                          # T-354: a etapa manda na hora
+	pending_quick = false
 	pending_route = stage.route()
 	pending_contract = {}
 	campaign_outro = {}
@@ -1627,5 +1642,7 @@ func rival_refusal(route_id: String) -> Dictionary:
 
 ## Aceita o contrato: a proxima corrida usa o trecho, o valor e a carga dele.
 func accept_contract(c: Dictionary) -> void:
+	pending_climate = ""                          # T-354: frete corre no horario do trecho
+	pending_quick = false
 	pending_contract = c.duplicate()
 	pending_route = load("res://data/routes/%s.tres" % c["route"]) as RouteDef

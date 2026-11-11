@@ -4,7 +4,7 @@ extends Node3D
 ## Corrida rapida e as pequenas Configuracoes, Diario de direcao (recordes, nova carreira) e Sair. Focar uma faixa
 ## leva a camera ao lugar dela na cena; confirmar toca o taiko e espera 0,3 s. Tocar no caminhao (ou H / botao X do
 ## controle) buzina e acende os farois. Dinheiro, fama e codigo nas placas do canto; progresso no radio do caminhao.
-## Depuracao: --screen=options|market|campaign|newcareer|diary, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
+## Depuracao: --screen=options|market|campaign|newcareer|diary|quick, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
 ## --menu-train, --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
 
 ## Seconds without input before the camera goes back to the truck (attract mode).
@@ -58,6 +58,8 @@ func _ready() -> void:
 			_show_campaign()
 		"diary":
 			_show_diary()
+		"quick":                                      # T-354: escolha de trecho e clima da corrida rapida
+			_quick_race()
 		"newcareer":
 			_show_main()
 			_confirm_new_career()
@@ -152,11 +154,14 @@ func _choose(id: String) -> void:
 			get_tree().quit()
 
 
+## T-354: CORRIDA RAPIDA abre a escolha de trecho e clima (QuickRacePicker); CORRER prepara o GameState e vai.
 func _quick_race() -> void:
-	var gs: Node = get_node("/root/GameState")
-	gs.pending_route = null
-	gs.pending_contract = {}
-	SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn")
+	_clear_panel()
+	stage.focus_spot("quick")
+	var qp := QuickRacePicker.new()
+	qp.back_pressed.connect(_back_to("quick"))
+	qp.race_pressed.connect(func() -> void: SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn"))
+	_panel.add_child(qp)
 
 
 func _show_market() -> void:

@@ -8,7 +8,7 @@ extends RefCounted
 
 const TIERS: Array[String] = ["creator.tier.1", "creator.tier.2", "creator.tier.3"]
 const ROUTES: Array[String] = ["kanto_1_coast", "kanto_2_viaduct", "kanto_3_mountain"]
-const TIMES: Array[String] = ["day", "dusk", "night", "dawn"]
+const TIMES: Array[String] = ["day", "dusk", "night", "dawn", "night_rain"]   # T-354: + noite com chuva (RaceClimate)
 
 static var test_route: int = 2
 static var test_time: int = 2
@@ -207,6 +207,7 @@ static func prepare_test(gs: Node, intro_only: bool) -> bool:
 	gs.pending_route = route
 	gs.pending_stage = null
 	gs.pending_contract = {}
+	gs.pending_quick = false                      # T-354
 	gs.last_duel_key = ""                         # always the full opening (not a rematch)
 	return true
 

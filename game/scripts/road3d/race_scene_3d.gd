@@ -65,6 +65,9 @@ var _rival_idx: Array[int] = []
 var _cmd_acc: float = 0.0
 var _auto_driver: BotDriver
 var tod: TimeOfDay
+const QUICK_FREIGHT: int = 25000           # T-354: frete da corrida rapida (o de sempre, com ou sem trecho)
+var climate: String = ""                # T-354: RaceClimate desta corrida (night, night_rain, day, dusk)
+var rain: bool = false                  # T-354: chuva nesta corrida (clima "noite com chuva" ou a opcao Chuva)
 var _tunnel: Tunnel3D
 var _speed_fx: SpeedFx
 var _scrape_t: float = 0.0
@@ -129,12 +132,12 @@ func _ready() -> void:
 		if not fake.is_empty():
 			gs.pending_contract = fake
 		sim = RaceSim.new(track, density)
-		sim.freight = route.freight if route != null else 25000
+		sim.freight = route.freight if route != null and not _quick() else QUICK_FREIGHT   # T-354: corrida rapida paga como antes
 		if not gs.pending_contract.is_empty():         # contrato do Mercado: o valor dele e o frete da corrida
 			sim.freight = int(gs.pending_contract["reward"])
-		sim.deadline = float(gs.pending_contract.get("deadline_s", 0.0))
+		sim.deadline = Contracts.deadline_of(gs.pending_contract) if not gs.pending_contract.is_empty() else 0.0   # T-354
 		_cargo_notice = _build_cargo_notice(gs.pending_contract)
-		if sim.deadline <= 0.0 and route != null:
+		if sim.deadline <= 0.0 and route != null and not _quick():   # T-354: corrida rapida continua sem prazo
 			sim.deadline = route.deadline()
 		if sim.deadline > 0.0:
 			sim.deadline += track.events.time_allowance()     # T-139: o prazo estica com os eventos de pista
@@ -296,13 +299,14 @@ func _ready() -> void:
 	_speed_blur = SpeedBlur.attach(_cam, q, Settings.fx_motion_blur)
 	if _life != null:
 		_life.attach_camera(_cam)
-	if Settings.fx_rain:
+	if rain:                                       # T-354: chuva do clima (ou da opcao Chuva)
 		_rain_fx = RainFx.new()
 		add_child(_rain_fx)
 		_rain_fx.setup(_trucks, _cam, tod, q)
 	_speed_fx = SpeedFx.new()
 	add_child(_speed_fx)
 	var streaks := LightStreaks.new()
+	streaks.rain_on = rain                       # T-354: gotas do clima
 	add_child(streaks)
 	streaks.setup(path, tod, _trucks, player, _traffic3d, func(i: int) -> float: return sim.trucks[i].speed, _cam)
 	var layer := CanvasLayer.new()
@@ -410,18 +414,31 @@ func _ready() -> void:
 			Net.race_loaded(), CONNECT_ONE_SHOT)    # T-208: sem a abertura cheia, pronto no 1o quadro desenhado
 
 
-## Hora do dia: a da rota, ou --time=night|dusk|day (depuracao/capturas).
+## Hora do dia e chuva (T-354: o "clima"): a da rota; a etapa da Campanha manda na hora (sem mudar nada); fora da
+## Campanha vale o clima escolhido (corrida rapida, sala online, teste rapido do rival). --climate= / --time= depuram.
 func _resolve_time_of_day() -> TimeOfDay:
-	var tid: StringName = route.time_of_day if route != null else &"night"
+	var cl: String = RaceClimate.of_route(route)
 	if _stage() != null:                          # T-313: etapa da Campanha (o chefe de Kanto corre a noite)
-		tid = _stage().time_id()
+		cl = String(_stage().time_id())
+	elif online:
+		var oc: String = RaceClimate.sanitize((Net.pending_setup.get("rules", {}) as Dictionary).get("climate", ""))
+		if oc != "":
+			cl = oc                                   # T-354: clima da sala (o mesmo para todos)
+	elif String(gs.pending_climate) != "":
+		cl = String(gs.pending_climate)           # T-354: clima escolhido na corrida rapida
 	if not online and String(gs.rival_test.get("time", "")) != "":   # T-314: hora escolhida no teste rapido
-		tid = StringName(String(gs.rival_test["time"]))
+		cl = String(gs.rival_test["time"])
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--time="):
-			tid = StringName(a.substr(7))
-	var t: TimeOfDay = AtmosTune.tune(TimeOfDay.by_id(tid))       # T-188: perspectiva aerea, luar, ceu novo (copia do preset)
-	return UltraLook.tune_tod(t, int(Settings.quality), Settings.fx_rain)   # T-189: pista molhada
+			cl = a.substr(7)
+		elif a.begins_with("--climate="):
+			cl = a.substr(10)
+	rain = RaceClimate.rain(cl) or Settings.fx_rain   # a opcao antiga "Chuva" continua valendo em toda corrida
+	if "--no-rain" in OS.get_cmdline_user_args():
+		rain = false
+	climate = cl
+	var t: TimeOfDay = AtmosTune.tune(TimeOfDay.by_id(RaceClimate.time_id(cl)))   # T-188: perspectiva aerea, luar, ceu novo
+	return UltraLook.tune_tod(t, int(Settings.quality), rain)   # T-189: pista molhada
 
 
 func _setup_audio() -> void:
@@ -857,6 +874,8 @@ func _process(delta: float) -> void:
 			evs.append_array(_voice.after_step(evs))      # T-276: quem fala (offline; online e o servidor)
 			_handle_events(evs)
 			_acc -= RaceSim.FIXED_DT
+	elif _countdown <= 0.0 and sim.is_over():
+		sim.park_all()                               # T-353: no more ticks: wheels stop and engines idle with the trucks
 	var alpha: float = clampf(_acc / RaceSim.FIXED_DT, 0.0, 1.0)
 	_update_visuals(alpha, dt)
 	_update_camera(dt)
@@ -899,6 +918,8 @@ func _process_online(dt: float) -> void:
 			var tk: int = sync.local_step(cmd)
 			Net.send_commands(tk, cmd)
 		sync.interpolate(Time.get_ticks_msec(), dt)
+	else:
+		sim.park_all()                               # T-353: result shown: late snapshots don't spin wheels / rev engines
 	_update_visuals(1.0, dt)
 	if not _feel.consume_hitstop(dt):                # T-219: online o congelamento da batida e so da camera
 		_update_camera(dt)
@@ -1288,7 +1309,7 @@ func _show_result() -> void:
 	var rv_enc: RivalDef = _route_rival()
 	if rv_enc != null:                             # T-314: mais um encontro com este rival (escolhe o nivel da proxima)
 		print("RIVAL_T314 encontro %s = %d" % [rv_enc.id, RivalAppearance.record(gs.profile, String(rv_enc.id))])
-	gs.apply_race_result(res, String(route.id) if route != null else "", sim.trucks[player])
+	gs.apply_race_result(res, String(route.id) if route != null and not _quick() else "", sim.trucks[player])   # T-354: rapida nao grava recorde
 	if _stage() != null:                          # T-313: progresso e premio da etapa; a Campanha mostra o dialogo de depois
 		print("CAMPANHA_T313 ", String(_stage().id), " ", gs.apply_campaign_result(res))
 	_open_result(res, "res://scenes/menu/main_menu.tscn")
@@ -1307,6 +1328,12 @@ func _open_result(res: Dictionary, next_scene: String) -> void:
 	screen.continue_pressed.connect(func() -> void: SceneFader.go(get_tree(), next_scene))
 
 
+## T-354: corrida rapida (menu CORRIDA RAPIDA, trecho e clima escolhidos): sem rival, sem prazo, frete fixo de antes,
+## nao grava recorde nem encontro. So offline e fora da Campanha/teste do rival.
+func _quick() -> bool:
+	return not online and gs != null and bool(gs.pending_quick) and gs.pending_stage == null and gs.rival_test.is_empty()
+
+
 ## T-313: etapa da Campanha desta corrida (so offline; com --route= de outra rota a etapa nao vale).
 func _stage() -> CampaignStageDef:
 	if online or gs == null or gs.pending_stage == null or route == null:
@@ -1317,6 +1344,8 @@ func _stage() -> CampaignStageDef:
 func _route_rival() -> RivalDef:
 	if not online and not gs.rival_test.is_empty():   # T-314: teste rapido do editor (rival e nivel escolhidos)
 		return RivalCatalog.find(String(gs.rival_test.get("rival", "")))
+	if _quick():
+		return null                                   # T-354: corrida rapida num trecho = 1 + 3 bots, sem rival nem encontro
 	if _stage() != null:
 		return _stage().rival()
 	if route == null or String(route.rival_id) == "":

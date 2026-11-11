@@ -59,7 +59,7 @@ static func info(gs: Node, c: Dictionary) -> Dictionary:
 	elif not trait_kind in ["fragile", "heavy", "perishable"]:
 		trait_kind = "normal"
 	var need: StringName = Contracts.needs_of(c)                 # T-145: so bau / so graneleira
-	var dl: int = int(float(c.get("deadline_s", r.deadline())))
+	var dl: int = int(Contracts.deadline_of(c) if c.has("deadline_s") else r.deadline())   # T-354: contrato antigo
 	return {
 		"key": "%s|%s|%s|%s" % [c["route"], c["cargo"], str(c["weight_t"]), str(c["reward"])],
 		"cargo": Tr.t("cargo." + String(c["cargo"])), "weight": FreightMarket._num(float(c["weight_t"])),

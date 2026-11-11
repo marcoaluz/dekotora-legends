@@ -8,7 +8,7 @@ id = &"kanto_1_coast"
 time_of_day = &"dusk"
 display_key = "route.kanto_1_coast"
 places = PackedStringArray("Yokohama", "Fujisawa", "Chigasaki", "Odawara", "Atami")
-freight = 20000
+freight = 30000
 sections = Array[Dictionary]([{
 "curve": 0.0,
 "length": 500.0
@@ -43,9 +43,50 @@ sections = Array[Dictionary]([{
 }, {
 "curve": 0.0,
 "length": 200.0
+}, {
+"curve": 0.0,
+"length": 300.0
+}, {
+"curve": 0.5,
+"length": 350.0
+}, {
+"curve": 0.0,
+"hill": 0.03,
+"length": 250.0
+}, {
+"curve": -0.6,
+"length": 350.0
+}, {
+"curve": -0.3,
+"hill": -0.03,
+"length": 300.0
+}, {
+"curve": 0.0,
+"length": 300.0
+}, {
+"curve": 0.4,
+"length": 300.0
+}, {
+"curve": 0.0,
+"hill": 0.02,
+"length": 250.0
+}, {
+"curve": -0.3,
+"hill": -0.02,
+"length": 200.0
+}, {
+"curve": 0.3,
+"length": 250.0
+}, {
+"curve": -0.2,
+"length": 200.0
+}, {
+"curve": 0.0,
+"length": 200.0
 }])
 rival_id = &"rival_coast"
 traffic = 0
-events = Array[Dictionary]([{"kind": "narrow", "z": 1650.0, "length": 420.0, "lanes": [3]}])
+deadline_s = 248.0
+events = Array[Dictionary]([{"kind": "narrow", "z": 1650.0, "length": 420.0, "lanes": [3]}, {"kind": "accident", "z": 4600.0, "length": 110.0, "lanes": [1]}])
 lane_sections = Array[Dictionary]([{"start": 2400.0, "end": 2760.0, "lanes": 2, "taper": 130.0, "look": "bridge"}])
 bridges = Array[Vector2]([Vector2(2440, 305)])

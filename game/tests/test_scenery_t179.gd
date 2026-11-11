@@ -63,6 +63,8 @@ func test_snow_is_visible_on_every_route() -> void:
 
 func test_massifs_are_placed_far_but_inside_the_camera_view() -> void:
 	check(BackdropKit.CAMERA_FAR > 900.0, "camera ve alem dos 900 m antigos")
+	check(MassifLook.FADE_FAR <= BackdropKit.CAMERA_FAR - 100.0, "T-354: macico dissolvido antes do corte da camera")
+	check(MassifLook.FADE_FAR - MassifLook.FADE_LEN >= 6500.0, "T-354: perto (ate 6,5 km) o macico nao desbota")
 	var tracks: Array = []
 	for rid in ROUTES:
 		var route: RouteDef = load("res://data/routes/%s.tres" % rid) as RouteDef
@@ -88,5 +90,8 @@ func test_massifs_are_placed_far_but_inside_the_camera_view() -> void:
 				far = maxf(far, d + w * 0.72)          # canto da pegada quadrada (meia diagonal)
 				z += 50.0
 			check(foot >= 600.0, "%s: pe do macico longe da pista (%.0f m)" % [t[0], foot])
-			check(far < BackdropKit.CAMERA_FAR - 100.0, "%s: macico inteiro dentro da vista (%.0f m)" % [t[0], far])
+			# T-354: nos trechos longos o macico do fim fica alem da camera vista do comeco; ali o shader o dissolve na
+			# cor do horizonte antes do plano de corte (MassifLook.FADE_FAR). Pista curta: inteiro dentro da vista.
+			if path.track.length_m <= 3500.0:
+				check(far < BackdropKit.CAMERA_FAR - 100.0, "%s: macico inteiro dentro da vista (%.0f m)" % [t[0], far])
 		city.free()

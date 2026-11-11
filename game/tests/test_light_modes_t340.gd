@@ -99,7 +99,7 @@ func test_mode_rules_and_network_action() -> void:
 		if String(p["id"]) == "deck_led_box":
 			found = String((p.get("style", {}) as Dictionary).get("pattern", "")) == "breathing"
 	check(found, "o modo vai no descritor (os outros jogadores veem)")
-	check_eq(Protocol.VERSION, 32, "protocolo 32 = T-340")
+	check(Protocol.VERSION >= 32, "protocolo 32 = T-340 (33 = T-354)")
 	gs.new_profile()
 
 

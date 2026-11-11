@@ -201,18 +201,19 @@ func _gen_rivals_and_routes() -> void:
 		if not RivalCatalog.exists(String(r[0])):     # T-314: the rivals live in data/rivals/<id>/ (the editor owns them)
 			DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(RivalCatalog.DIR + String(r[0])))
 			_save(d, RivalCatalog.def_path(String(r[0])))
-	# Rotas de Kanto (3 trechos). Frete do BALANCEAMENTO: 20.000 / 30.000 / 45.000
+	# Rotas de Kanto (3 trechos). Frete do BALANCEAMENTO (T-354: +50%): 30.000 / 45.000 / 67.500
+	# ATENCAO (T-153/T-354): as secoes abaixo sao as ANTIGAS (curtas); os .tres de data/routes/ sao a fonte (use --only)
 	var routes: Array = [
-		["kanto_1_coast", 20000, "coast", "rival_coast", 0, 0,
+		["kanto_1_coast", 30000, "coast", "rival_coast", 0, 0,
 			[{"length": 500.0, "curve": 0.0}, {"length": 350.0, "curve": -0.5}, {"length": 400.0, "curve": 0.0},
 			 {"length": 350.0, "curve": 0.6}, {"length": 300.0, "curve": 0.0, "hill": 0.03}, {"length": 300.0, "curve": 0.0, "hill": -0.03},
 			 {"length": 200.0, "curve": -0.4}, {"length": 200.0, "curve": -0.4, "hill": 0.03},   # T-153: ponte em 2440-2745 m
 			 {"length": 200.0, "curve": 0.0, "hill": -0.03}, {"length": 200.0, "curve": 0.0}]],
-		["kanto_2_viaduct", 30000, "city", "rival_urban", 1, 20,
+		["kanto_2_viaduct", 45000, "city", "rival_urban", 1, 20,
 			[{"length": 400.0, "curve": 0.0}, {"length": 300.0, "curve": 0.9}, {"length": 250.0, "curve": -0.9},
 			 {"length": 400.0, "curve": 0.0, "hill": 0.04}, {"length": 300.0, "curve": 1.0}, {"length": 300.0, "curve": -1.1},
 			 {"length": 300.0, "curve": 0.0, "hill": -0.04}, {"length": 500.0, "curve": 0.3}]],
-		["kanto_3_mountain", 45000, "mountain", "boss_kanto", 1, 60,
+		["kanto_3_mountain", 67500, "mountain", "boss_kanto", 1, 60,
 			[{"length": 350.0, "curve": 0.0, "hill": 0.03}, {"length": 300.0, "curve": 1.2, "hill": 0.05}, {"length": 250.0, "curve": -1.3, "hill": 0.04},
 			 {"length": 300.0, "curve": 1.4}, {"length": 250.0, "curve": -1.0, "hill": -0.05}, {"length": 300.0, "curve": 1.2, "hill": -0.04},
 			 {"length": 300.0, "curve": -1.5}, {"length": 350.0, "curve": 0.5, "hill": 0.02}, {"length": 400.0, "curve": 0.0}]],

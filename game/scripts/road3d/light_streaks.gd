@@ -30,6 +30,8 @@ var _speeds: Callable                    # func(i: int) -> float (velocidade do 
 var _reflect: bool = false
 var _trails: bool = false
 var _rain: CPUParticles3D
+## T-354: chuva desta corrida (clima ou opcao); null = segue a opcao Chuva (Settings.fx_rain) como antes.
+var rain_on: Variant = null
 
 
 func setup(path_: TrackPath, tod: TimeOfDay, trucks: Array[TruckNode], player: int, traffic: Traffic3D,
@@ -51,7 +53,7 @@ func setup(path_: TrackPath, tod: TimeOfDay, trucks: Array[TruckNode], player: i
 		_dyn = _make_mm(maxi((trucks.size() + traffic.car_count()) * 4, 1))
 	if _reflect and tod.lamps_on:
 		_static_lamps(tod)
-	if bool(s.fx_rain):
+	if (bool(s.fx_rain) if rain_on == null else bool(rain_on)):
 		_make_rain(cam)
 
 

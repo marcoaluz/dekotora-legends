@@ -19,6 +19,11 @@ uniform vec3 haze_col : source_color = vec3(0.7, 0.78, 0.86);
 uniform float haze_density = 0.00035;
 uniform float haze_max = 0.7;
 uniform float snow_glow = 0.0;
+// T-354: the last metres before the camera far plane melt into the horizon colour (long routes: the far plane would
+// slice through a massif at the end of the route seen from the start)
+uniform vec3 fade_col : source_color = vec3(0.1, 0.12, 0.2);
+uniform float fade_far = 7900.0;
+uniform float fade_len = 1000.0;
 varying float dist;
 varying float hgt;
 varying vec3 wpos;
@@ -51,10 +56,16 @@ void fragment() {
 	float h = min(haze_max, 1.0 - exp(-dist * haze_density));
 	ALBEDO = c * (1.0 - h);
 	EMISSION = haze_col * h + snow_col * s * snow_glow * (1.0 - h);
+	float fo = smoothstep(fade_far - fade_len, fade_far, length(VERTEX));
+	ALBEDO *= 1.0 - fo;
+	EMISSION = mix(EMISSION, fade_col, fo);
 	ROUGHNESS = mix(1.0, 0.75, s);
-	SPECULAR = 0.2;
+	SPECULAR = 0.2 * (1.0 - fo);
 }
 """
+## T-354: fade to the horizon colour ends here (before BackdropKit.CAMERA_FAR, 8 km) and starts FADE_LEN m earlier.
+const FADE_FAR: float = 7900.0
+const FADE_LEN: float = 1000.0
 const HAZE_MAX := {&"day": 0.62, &"dusk": 0.6, &"night": 0.5}
 
 static var _cache: Dictionary = {}
@@ -81,6 +92,9 @@ static func material(tod: TimeOfDay, kind: StringName) -> ShaderMaterial:
 	m.set_shader_parameter("snow_amount", 1.0 if kind == &"mountain" else 0.5)   # litoral/cidade: so os picos (ver a floresta)
 	m.set_shader_parameter("haze_max", float(HAZE_MAX.get(tid, 0.6)))
 	m.set_shader_parameter("snow_glow", 0.55 * (1.0 - day))
+	m.set_shader_parameter("fade_col", horizon)                 # T-354
+	m.set_shader_parameter("fade_far", FADE_FAR)
+	m.set_shader_parameter("fade_len", FADE_LEN)
 	_cache[k] = m
 	return m
 

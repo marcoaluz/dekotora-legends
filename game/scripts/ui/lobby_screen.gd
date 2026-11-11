@@ -270,6 +270,13 @@ func _build_rules(rules: Dictionary, editable: bool) -> void:
 	for r in routes:
 		names.append(Tr.t("route." + r))
 	_option(names, maxi(routes.find(String(rules["route"])), 0), editable, func(i: int) -> void: _send_rules({"route": routes[i]}))
+	var climates: Array[String] = [""]                     # T-354: "" = hora da propria rota, depois os 4 climas
+	climates.append_array(RaceClimate.IDS)
+	var cnames: Array = []
+	for c in climates:
+		cnames.append(Tr.t(RaceClimate.key(c)))
+	_option(cnames, maxi(climates.find(String(rules.get("climate", ""))), 0), editable,
+			func(i: int) -> void: _send_rules({"climate": climates[i]}))
 	_option([Tr.t("lobby.damage_real"), Tr.t("lobby.damage_race")], int(rules["damage"]), editable, func(i: int) -> void: _send_rules({"damage": i}))
 	_option([Tr.t("lobby.traffic_light"), Tr.t("lobby.traffic_normal"), Tr.t("lobby.traffic_heavy")], int(rules["traffic"]), editable,
 			func(i: int) -> void: _send_rules({"traffic": i}))

@@ -101,7 +101,7 @@ func test_records_ignore_impossible_debug_times() -> void:
 	check(RaceRecord.plausible(coast, 131.0), "2:11 vale")
 	check_eq(RaceRecord.best_time({"best_position": 2}, coast), -1.0, "derrota nao tem tempo")
 	check_eq(RaceRecord.shown({"best_time": 11.47, "won": true}, coast, "-"), "-", "debug nao aparece")
-	check_eq(RaceRecord.shown({"best_time": 131.25, "won": true}, coast, "-"), "2:11,25", "m:ss,cc no diario")
+	check_eq(RaceRecord.shown({"best_time": 131.25, "won": true, RaceRecord.LEN_KEY: RaceRecord.route_length(coast)}, coast, "-"), "2:11,25", "m:ss,cc no diario")   # T-354: + comprimento
 
 
 func test_diary_and_apply_race_result_use_real_records() -> void:

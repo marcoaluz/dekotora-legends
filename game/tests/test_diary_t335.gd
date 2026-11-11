@@ -38,7 +38,7 @@ func _open(fame: int = 30, records: bool = true, screen: Vector2 = Vector2(960, 
 	gs.profile["fame"] = fame
 	if records:
 		var routes: Array[RouteDef] = FreightMarket.all_routes()
-		gs.profile["routes_done"][String(routes[0].id)] = {"won": true, "best_time": 184.37, "best_position": 1}
+		gs.profile["routes_done"][String(routes[0].id)] = {"won": true, "best_time": 184.37, "best_position": 1, RaceRecord.LEN_KEY: RaceRecord.route_length(String(routes[0].id))}   # T-354
 		gs.profile["routes_done"][String(routes[1].id)] = {"best_position": 3}
 	var holder := Control.new()                          # a tela base do jogo (a janela sem tela dos testes e 960x960)
 	holder.size = screen
@@ -109,7 +109,7 @@ func test_profile_untouched() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
 	gs.profile["fame"] = 30
-	gs.profile["routes_done"][String(FreightMarket.all_routes()[0].id)] = {"won": true, "best_time": 184.37, "best_position": 1}
+	gs.profile["routes_done"][String(FreightMarket.all_routes()[0].id)] = {"won": true, "best_time": 184.37, "best_position": 1, RaceRecord.LEN_KEY: RaceRecord.route_length(String(FreightMarket.all_routes()[0].id))}   # T-354
 	var before: String = JSON.stringify(gs.profile, "", true)
 	var holder := Control.new()
 	holder.size = Vector2(960, 540)

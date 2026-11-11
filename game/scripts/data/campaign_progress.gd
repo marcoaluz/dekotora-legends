@@ -61,7 +61,7 @@ static func record(profile: Dictionary, stage: CampaignStageDef, res: Dictionary
 		var rid: String = String(stage.route_id)
 		if not bool(res.get("debug_start", false)) and (not bool(st.get("won", false)) or RaceRecord.improves(st, rid, t)) \
 				and RaceRecord.plausible(rid, t):             # T-328: no impossible debug "records"
-			st["best_time"] = t
+			RaceRecord.store(st, rid, t)                  # T-354: + comprimento do trecho
 		st["won"] = true
 		if not bool((d["rewarded"] as Dictionary).get(sid, false)):
 			(d["rewarded"] as Dictionary)[sid] = true
@@ -127,6 +127,8 @@ static func migrate(profile: Dictionary, campaign: CampaignDef) -> Array[String]
 		var bt: Variant = (done[lr] as Dictionary).get("best_time", null)
 		if bt != null and RaceRecord.plausible(String(s.route_id), float(bt)):   # T-328
 			st["best_time"] = float(bt)
+			if (done[lr] as Dictionary).has(RaceRecord.LEN_KEY):   # T-354: o comprimento vai junto (sem ele = trecho antigo)
+				st[RaceRecord.LEN_KEY] = float((done[lr] as Dictionary)[RaceRecord.LEN_KEY])
 		(d["stages"] as Dictionary)[sid] = st
 		(d["rewarded"] as Dictionary)[sid] = true
 		for pid in s.reward_parts():

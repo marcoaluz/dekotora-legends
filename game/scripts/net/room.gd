@@ -114,6 +114,7 @@ func set_rules(peer: int, new_rules: Dictionary) -> bool:
 			rules[k] = new_rules[k]
 	rules["bots"] = clampi(int(rules["bots"]), 0, 3)
 	rules["traffic"] = clampi(int(rules["traffic"]), 0, 2)
+	rules["climate"] = RaceClimate.sanitize(rules.get("climate", ""))   # T-354
 	for m in members.values():
 		(m as Member).ready = false
 	return true
