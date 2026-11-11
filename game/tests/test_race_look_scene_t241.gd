@@ -18,11 +18,14 @@ func test_look_moves_only_the_camera_in_every_mode() -> void:
 	gs.last_duel_key = ""
 	gs.pending_route = load("res://data/routes/kanto_1_coast.tres") as RouteDef
 	gs.pending_contract = {}
+	var saved_cockpit: bool = Settings.cockpit_view       # T-351: the player's last choice (F) must not leak in
+	Settings.cockpit_view = false
 	var race: Node = (load("res://scenes/race/race3d.tscn") as PackedScene).instantiate()
 	Engine.get_main_loop().root.add_child(race)
 	var camv: RaceCamView = race._camv
 	check(camv != null and camv.look_badge != null, "olhar montado")
 	if camv == null or race.sim == null:
+		Settings.cockpit_view = saved_cockpit
 		race.free()
 		return
 	camv._save = false
@@ -82,6 +85,7 @@ func test_look_moves_only_the_camera_in_every_mode() -> void:
 			bad += 1
 	check_eq(bad, 0, "todas as cameras: pose valida olhando e depois de soltar")
 	check_eq(_snapshot(sim), before, "olhar nao muda a simulacao")
+	Settings.cockpit_view = saved_cockpit
 	race.free()
 	gs.last_duel_key = ""
 	gs.pending_route = null

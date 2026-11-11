@@ -9,14 +9,23 @@ const RIM_R: float = 0.019
 const GRIP_DEG: float = 62.0              # clock angle of each hand from 12 o'clock (ten-to-two)
 ## Wrist point in the grip frame (t towards 12 o'clock, a radial out, b towards the driver), metres.
 const WRIST_CODE := Vector3(0.0, -0.05, 0.07)
+## T-351: arm. The forearm leaves the glove along the glove's own forearm (sleeve end over the cut cuff of the model)
+## and the elbow comes from a two-bone reach from the shoulder (it bends and follows the wheel, never stretches off).
+const FORE_LEN_M: float = 0.28            # elbow to wrist
+const SLEEVE_IN_M: float = 0.015          # the sleeve starts this far up the glove cuff from the wrist (cuff shows)
+const ROLL_MAX_DEG: float = 30.0          # the hand turns about the rim at most this much towards the arm (more and
+                                          # the back of the hand stops facing the driver)
+const ELBOW_AIM := Vector3(-0.05, -0.24, -0.30)   # natural elbow from the shoulder (right side; x mirrored): low, in
 ## T-348: hand from Marco's model (blender/scripts/build_t348_hands.py) and wheel from the AI model he supplied
 ## (build_t348_wheel.py). Without the files the T-325 code hand / wheel are used.
 const HAND_GLB := "res://assets/vehicles/dekotora/interior/hand_t348.glb"
 const WHEEL_GLB := "res://assets/vehicles/dekotora/interior/wheel_t348.glb"
-const WHEEL_STITCH_U: float = 0.149        # rim UV (metres around the tube) of the stitch line, inner side
 var WRIST: Vector3 = WRIST_CODE
+var FORE_DIR: Vector3 = Vector3(0.0, -0.58, 0.81)   # wrist -> elbow in the grip frame (of the right hand)
+var cuff_r: float = 0.03
 var model_hand: bool = false
 var model_wheel: bool = false
+var rim_tube: float = RIM_R               # radius of the rim tube the hands hold (round)
 
 var lay: Dictionary
 var deco: Dictionary = {}
@@ -27,8 +36,9 @@ var forearms: Array[MeshInstance3D] = []
 var uppers: Array[MeshInstance3D] = []
 var _wheel_base: Basis
 var _grip_local: Array[Transform3D] = []  # hand pose in wheel space
-var _elbow_rest: Array[Vector3] = []
-var _wrist_rest: Array[Vector3] = []
+var _upper_len: Array[float] = []        # shoulder to elbow, per hand (from the rest pose)
+var _pole: Array[Vector3] = []            # where the elbow points (model space), per hand
+var roll_deg: Array[float] = []           # T-351: hand turn about the rim towards the arm (0 left, 1 right)
 var knob_xf: Transform3D
 var tris: int = 0
 
@@ -50,13 +60,26 @@ func build(lay_: Dictionary, look_: CockpitLook, deco_: Dictionary, quality: int
 	var wsurf: Array = CockpitKit.load_single(WHEEL_GLB)
 	if not wsurf.is_empty():
 		model_wheel = true
-		CockpitKit.place_single(mb, wsurf, Transform3D.IDENTITY)
+		# T-351: the model's own rim came out as a flat band (6.6 x 1.5 cm, tilted) and the gloves could not hold it
+		# (fingers through it, hand floating over it): its centre (hub, bar, buttons) stays and the rim is a round
+		# tube of the size the hands are made for (wheel_t348.json "tube_r"), same "wheel" region / material.
+		var centre: Array = []
+		for sf in wsurf:
+			if String(sf[0]) != "wheel":
+				centre.append(sf)
+		CockpitKit.place_single(mb, centre, Transform3D.IDENTITY)
+		rim_tube = float(CockpitKit.info_of(WHEEL_GLB).get("tube_r", 0.021))
+		var ring := PackedVector3Array()
+		for k in 64:
+			var a: float = TAU * k / 64.0
+			ring.append(Vector3(sin(a), cos(a), 0.0) * float(lay["wheel_r"]))
+		mb.tube("wheel", ring, PackedFloat32Array([rim_tube]), sides + 2, true, false, 1.0, Vector3(0, 0, 1))
 		var tufted_w: bool = String(deco.get("interior", "")) == "interior_tufted"
-		(look.mat("wheel") as ShaderMaterial).set_shader_parameter("stitch_u", -1.0 if tufted_w else WHEEL_STITCH_U)
+		(look.mat("wheel") as ShaderMaterial).set_shader_parameter("stitch_u", -1.0 if tufted_w else rim_tube * 0.9)
 		if String(deco.get("interior", "")) != "":               # decorated cab: gold emblem on the horn pad
 			mb.ellipsoid("gold", Vector3(0, 0.0, 0.03), Vector3(0.02, 0.02, 0.006), 4, 10)
 	else:
-		_build_wheel(mb, sides)
+		CockpitDriverCode.wheel(mb, lay, deco, look, sides)
 	_add_mesh(wheel, mb, "WheelMesh")
 	# column (fixed) from the hub down into the dash
 	var col := CockpitMesh.new()
@@ -72,37 +95,91 @@ func build(lay_: Dictionary, look_: CockpitLook, deco_: Dictionary, quality: int
 	if not hsurf.is_empty():
 		model_hand = true
 		var hi: Dictionary = CockpitKit.info_of(HAND_GLB)
-		var wr: Array = hi.get("wrist", [0.0, -0.05, 0.07])
-		WRIST = Vector3(float(wr[0]), float(wr[1]), float(wr[2]))
+		WRIST = _v3(hi.get("wrist", [0.0, -0.05, 0.07]))
+		FORE_DIR = _v3(hi.get("fore_dir", [0.0, -0.58, 0.81])).normalized()
+		cuff_r = float(hi.get("cuff_r", 0.03))
 	for i in 2:
-		var phi: float = deg_to_rad(GRIP_DEG) * (-1.0 if i == 0 else 1.0)
+		var s: float = -1.0 if i == 0 else 1.0
+		var mir := Vector3(s, 1.0, 1.0)                          # the left hand is the right one mirrored
+		var phi: float = deg_to_rad(GRIP_DEG) * s
 		var rad := Vector3(sin(phi), cos(phi), 0.0)
 		var e1: Vector3 = rad.cross(Vector3(0, 0, 1))
 		var g := Transform3D(Basis(e1, rad, Vector3(0, 0, 1)), rad * float(lay["wheel_r"]))
+		var shoulder: Vector3 = lay["shoulder_l" if i == 0 else "shoulder_r"]
+		var roll: float = grip_roll(wheel.transform * g, shoulder + ELBOW_AIM * mir, FORE_DIR * mir)
+		roll_deg.append(rad_to_deg(roll))
+		g = g * Transform3D(Basis(Vector3.RIGHT, roll), Vector3.ZERO)
 		_grip_local.append(g)
 		var hb := CockpitMesh.new()
 		if model_hand:                                           # a right hand: mirrored for the left
-			CockpitKit.place_single(hb, hsurf, Transform3D(Basis.from_scale(Vector3(-1.0 if i == 0 else 1.0, 1.0, 1.0)), Vector3.ZERO))
+			CockpitKit.place_single(hb, hsurf, Transform3D(Basis.from_scale(mir), Vector3.ZERO))
 		else:
-			hb.xf = Transform3D(Basis.from_scale(Vector3(1.0 if i == 0 else -1.0, 1.0, 1.0)), Vector3.ZERO)
-			_build_hand(hb, sides)
+			hb.xf = Transform3D(Basis.from_scale(Vector3(-s, 1.0, 1.0)), Vector3.ZERO)
+			CockpitDriverCode.hand(hb, sides, WRIST)
 		var h: MeshInstance3D = _add_mesh(self, hb, "Hand%d" % i)
 		hands.append(h)
+		var end_r: float = maxf(0.038, cuff_r + 0.009)             # covers the open cut of the glove cuff
 		var fa := CockpitMesh.new()
 		fa.tube("sleeve", PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, 0.55), Vector3(0, 0, 1.0)]),
-				PackedFloat32Array([0.05, 0.045, 0.038]), sides)
-		fa.tube("glove", PackedVector3Array([Vector3(0, 0, 0.97), Vector3(0, 0, 1.06)]), PackedFloat32Array([0.04, 0.036]), sides)
+				PackedFloat32Array([0.05, 0.045, end_r]), sides)
+		if not model_hand:                                       # the code hand has no cuff of its own
+			fa.tube("glove", PackedVector3Array([Vector3(0, 0, 0.97), Vector3(0, 0, 1.06)]), PackedFloat32Array([0.04, 0.036]), sides)
 		forearms.append(_add_mesh(self, fa, "Forearm%d" % i))
 		var ua := CockpitMesh.new()
 		ua.tube("sleeve", PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, 1.0)]), PackedFloat32Array([0.065, 0.055]), sides)
 		uppers.append(_add_mesh(self, ua, "Upper%d" % i))
-		var eye: Vector3 = lay["eye"]
-		var s: float = -1.0 if i == 0 else 1.0
-		_elbow_rest.append(Vector3(float((lay["wheel_c"] as Vector3).x) + s * 0.30, eye.y - 0.66, eye.z - 0.16))
-		_wrist_rest.append(Vector3.ZERO)
+		# rest arm: elbow straight up the glove's forearm; the upper arm takes whatever length reaches it
+		var gm: Transform3D = wheel.transform * g
+		var dir0: Vector3 = (gm.basis * (FORE_DIR * mir)).normalized()
+		var elbow0: Vector3 = gm * (WRIST * mir) + dir0 * FORE_LEN_M
+		_upper_len.append(clampf(shoulder.distance_to(elbow0), 0.22, 0.42))
+		_pole.append(elbow0 - shoulder)
+	knob_xf = _knob_grip(knob_xf.origin)
 	update_pose(0.0, 0.0)
-	for i in 2:
-		_wrist_rest[i] = wrist_point(i)
+
+
+## T-351: left hand on the gear knob: resting on top of it, back of the hand up, forearm towards a natural elbow
+## (the wrist hardly bends while changing gear).
+func _knob_grip(at: Vector3) -> Transform3D:
+	var mir := Vector3(-1.0, 1.0, 1.0)
+	var a: Vector3 = (FORE_DIR * mir).normalized()
+	var kb := Vector3(0.0, cos(deg_to_rad(55.0)), sin(deg_to_rad(55.0)))     # knuckles / back of the hand
+	kb = (kb - a * kb.dot(a)).normalized()
+	var to_elbow: Vector3 = ((lay["shoulder_l"] as Vector3) + ELBOW_AIM * mir - at).normalized()
+	var up: Vector3 = (Vector3.UP - to_elbow * Vector3.UP.dot(to_elbow)).normalized()
+	var src := Basis(a, kb, a.cross(kb))
+	var dst := Basis(to_elbow, up, to_elbow.cross(up))
+	return Transform3D(dst * src.inverse(), at)
+
+
+static func _v3(a: Variant) -> Vector3:
+	var arr: Array = a as Array
+	return Vector3(float(arr[0]), float(arr[1]), float(arr[2]))
+
+
+## T-351: turn (rad) of the hand about the rim (grip x) that points its forearm (`fore`, grip frame) at `target`
+## (model space) as much as a turn about the rim can; `g` = grip frame in model space.
+static func grip_roll(g: Transform3D, target: Vector3, fore: Vector3) -> float:
+	var t: Vector3 = g.basis.inverse() * (target - g.origin)
+	var r: float = wrapf(atan2(t.z, t.y) - atan2(fore.z, fore.y), -PI, PI)
+	return clampf(r, -deg_to_rad(ROLL_MAX_DEG), deg_to_rad(ROLL_MAX_DEG))
+
+
+## Elbow of a two-bone arm (upper `a`, forearm `b`) from shoulder `s` to wrist `w`, bending towards `pole`.
+static func ik_elbow(s: Vector3, w: Vector3, a: float, b: float, pole: Vector3) -> Vector3:
+	var d: Vector3 = w - s
+	var l: float = d.length()
+	if l < 0.001:
+		return s + pole.normalized() * a
+	var u: Vector3 = d / l
+	if l >= a + b:                                # out of reach (the body would lean): the forearm keeps its length,
+		return w - u * b                          # the upper arm (out of sight) takes the rest
+	var lc: float = maxf(l, absf(a - b) + 0.001)
+	var x: float = (a * a - b * b + lc * lc) / (2.0 * lc)
+	var p: Vector3 = pole - u * pole.dot(u)
+	if p.length() < 0.0001:
+		p = Vector3.DOWN - u * u.y
+	return s + u * x + p.normalized() * sqrt(maxf(a * a - x * x, 0.0))
 
 
 func _add_mesh(parent: Node3D, mb: CockpitMesh, nm: String) -> MeshInstance3D:
@@ -117,80 +194,6 @@ func _add_mesh(parent: Node3D, mb: CockpitMesh, nm: String) -> MeshInstance3D:
 	parent.add_child(mi)
 	tris += mb.tris
 	return mi
-
-
-func _build_wheel(mb: CockpitMesh, sides: int) -> void:
-	var r: float = lay["wheel_r"]
-	var rim := PackedVector3Array()
-	for i in 48:
-		var a: float = TAU * i / 48.0
-		rim.append(Vector3(sin(a), cos(a), 0.0) * r)
-	var tufted: bool = String(deco.get("interior", "")) == "interior_tufted"
-	mb.tube("wheel", rim, PackedFloat32Array([RIM_R * (1.25 if tufted else 1.0)]), sides, true,
-			false, 1.0, Vector3(0, 0, 1))
-	(look.mat("wheel") as ShaderMaterial).set_shader_parameter("stitch_u", -1.0 if tufted else RIM_R * 0.9)
-	# T-348 (reference cabs): two wide button bars at a quarter to three, a slim lower spoke, a big padded hub
-	for sd in [-1.0, 1.0]:
-		var a: float = deg_to_rad(97.0) * sd
-		var tip := Vector3(sin(a), cos(a), 0.0) * (r - 0.012)
-		var root := Vector3(sd * 0.075, -0.014, -0.028)
-		var dvec: Vector3 = tip - root
-		var dn: Vector3 = dvec.normalized()
-		var old: Transform3D = mb.xf
-		mb.xf = old * Transform3D(Basis(dn, Vector3(0, 0, 1).cross(dn), Vector3(0, 0, 1)), (root + tip) * 0.5)
-		mb.box("dash", Vector3.ZERO, Vector3(dvec.length(), 0.056, 0.022))
-		mb.xf = old
-		var bc: Vector3 = root.lerp(tip, 0.42) + Vector3(0, 0, 0.0115)
-		var uv: Array = CockpitAtlas.uv("wheel_btn_l" if sd < 0.0 else "wheel_btn_r")
-		var h: float = 0.021
-		mb.quad("atlas", bc + Vector3(-h, -h, 0), bc + Vector3(h, -h, 0), bc + Vector3(h, h, 0), bc + Vector3(-h, h, 0),
-				PackedVector2Array([uv[0], uv[1], uv[2], uv[3]]))
-	var low := Vector3(0.0, -1.0, 0.0) * (r - 0.01)
-	mb.tube("rubber", PackedVector3Array([Vector3(0, -0.05, -0.04), low * 0.6 + Vector3(0, 0, -0.03), low]),
-			PackedFloat32Array([0.02, 0.015, 0.013]), 6, false, false, 0.45, Vector3(0, 0, 1))
-	# hub / horn pad (airbag-sized) with a ring and emblem
-	mb.ellipsoid("rubber", Vector3(0, -0.012, -0.03), Vector3(0.095, 0.08, 0.042), 7, 16)
-	var ring := PackedVector3Array()
-	for i in 24:
-		var aa: float = TAU * i / 24.0
-		ring.append(Vector3(cos(aa) * 0.05, sin(aa) * 0.042 - 0.01, 0.006))
-	mb.tube("trim", ring, PackedFloat32Array([0.004]), 5, true, false, 1.0, Vector3(0, 0, 1))
-	mb.ellipsoid("gold" if not deco.is_empty() and String(deco.get("interior", "")) != "" else "chrome",
-			Vector3(0, -0.01, 0.009), Vector3(0.022, 0.022, 0.006), 4, 10)
-
-
-## Gloved hand in the grip frame: x = along the rim towards 12 o'clock, y = out from the wheel centre,
-## z = towards the driver. Fingers wrap around the rim from the outside to the inside.
-func _build_hand(mb: CockpitMesh, sides: int) -> void:
-	var R: float = RIM_R + 0.0115
-	var fs: int = maxi(sides - 3, 5)
-	var fingers: Array = [[0.026, 0.0088, -150.0], [0.009, 0.0092, -160.0], [-0.009, 0.0088, -150.0], [-0.026, 0.0076, -125.0]]
-	for f in fingers:
-		var t: float = f[0]
-		var fr: float = f[1]
-		var end: float = f[2]
-		var pts := PackedVector3Array()
-		var rr := PackedFloat32Array()
-		for deg in [52.0, 18.0, -30.0, -80.0, end]:
-			var a: float = deg_to_rad(deg)
-			pts.append(Vector3(t, cos(a) * R, sin(a) * R))
-			rr.append(fr * (1.0 if deg > -60.0 else 0.88))
-		mb.tube("glove", pts, rr, fs, false, true, 1.0, Vector3.RIGHT)
-	# back of the hand (from the wrist to the knuckles): broad and flat
-	var k := Vector3(0.0, cos(deg_to_rad(55.0)) * (R + 0.004), sin(deg_to_rad(55.0)) * (R + 0.004))
-	mb.tube("glove", PackedVector3Array([WRIST, WRIST.lerp(k, 0.55) + Vector3(0, 0.004, 0.004), k]),
-			PackedFloat32Array([0.029, 0.037, 0.036]), sides, false, true, 0.42, Vector3.RIGHT)
-	# palm under it (inner side of the rim)
-	mb.ellipsoid("glove", Vector3(0.0, -0.012, 0.035), Vector3(0.038, 0.022, 0.03), 5, 10)
-	# thumb along the near face of the rim, towards 12 o'clock and around to the inside
-	mb.tube("glove", PackedVector3Array([Vector3(0.03, -0.035, 0.06), Vector3(0.045, -0.012, 0.035),
-			Vector3(0.052, -0.022, 0.016), Vector3(0.05, -0.03, -0.002)]),
-			PackedFloat32Array([0.012, 0.0105, 0.0095, 0.0085]), fs, false, true)
-	# knuckles: a soft bump at the base of each finger (reads as a hand, not a mitten)
-	for f in fingers:
-		var a: float = deg_to_rad(50.0)
-		mb.ellipsoid("glove", Vector3(float(f[0]), cos(a) * (R + 0.006), sin(a) * (R + 0.006)),
-				Vector3(0.0105, 0.009, 0.0095), 4, 8)
 
 
 func _lever(mb: CockpitMesh, sides: int) -> void:
@@ -222,18 +225,17 @@ func update_pose(angle: float, shift: float) -> void:
 			var mid: Vector3 = g.origin.lerp(k.origin, e) + Vector3(0, 0.06 * sin(PI * e), 0)
 			g = Transform3D(Basis(q), mid)
 		hands[i].transform = g
-		var wr: Vector3 = g * WRIST
-		var elbow: Vector3 = _elbow_rest[i]
-		if _wrist_rest.size() > i and _wrist_rest[i] != Vector3.ZERO:
-			elbow += (wr - _wrist_rest[i]) * 0.35
-		_segment(forearms[i], elbow, wr)
-		var s: float = -1.0 if i == 0 else 1.0
+		var mir := Vector3(-1.0 if i == 0 else 1.0, 1.0, 1.0)
+		var wr: Vector3 = g * (WRIST * mir)
+		var sleeve_end: Vector3 = wr + (g.basis * (FORE_DIR * mir)).normalized() * SLEEVE_IN_M
 		var shoulder: Vector3 = lay["shoulder_l" if i == 0 else "shoulder_r"]
-		_segment(uppers[i], shoulder + Vector3(s * 0.02, 0, 0), elbow)
+		var elbow: Vector3 = ik_elbow(shoulder, wr, _upper_len[i], FORE_LEN_M, _pole[i])
+		_segment(forearms[i], elbow, sleeve_end)
+		_segment(uppers[i], shoulder + Vector3(mir.x * 0.02, 0, 0), elbow)
 
 
 func wrist_point(i: int) -> Vector3:
-	return hands[i].transform * WRIST
+	return hands[i].transform * (WRIST * Vector3(-1.0 if i == 0 else 1.0, 1.0, 1.0))
 
 
 ## Places a unit tube (0..1 on +Z) from a to b.
