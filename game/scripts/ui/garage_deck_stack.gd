@@ -1,87 +1,124 @@
 class_name GarageDeckStack
 extends RefCounted
-## Garagem: secao "2o NIVEL: DEQUE EM CIMA DO DEQUE" (T-215). T-338 (pedido do Marco): saiu da ficha do Deque frontal e
-## fica na lista do encaixe "Segunda parte do teto" (roof_box), logo abaixo dos baus/cilindros, porque os dois disputam o
-## mesmo 2o nivel (T-282). So lista os deques que CABEM em cima do deque instalado neste caminhao
-## (GameState.stack_candidates, mesma conta do teste de encaixe). Comprar, por em cima e tirar de cima. A peca de cima
-## continua no encaixe extra `andon_top` do perfil (save e rede iguais).
+## Garagem: deques do 2o nivel (outro deque em cima do deque instalado, T-215). T-352 (pedido do Marco): sao itens
+## NORMAIS da lista do encaixe "Segunda parte do teto" (roof_box), com os mesmos cartoes e a mesma ficha das outras
+## pecas (COMPRAR E INSTALAR / SO COMPRAR / INSTALAR / VER NO CAMINHAO / REMOVER / VENDER), sem titulo nem botoes a
+## parte (desfaz a secao da T-338). So entram os deques que CABEM em cima do deque instalado neste caminhao
+## (GameState.stack_candidates, mesma conta do teste de encaixe). Por baixo nada muda: a peca de cima continua no
+## encaixe extra `andon_top` do perfil, com a acao de rede `install_top` (save, rede e protocolo iguais).
 
 
-static func build(box: VBoxContainer, gs: Node, flash: Callable) -> void:
-	var sec := VBoxContainer.new()
-	sec.name = "DeckStackSection"
-	sec.add_theme_constant_override("separation", 4)
-	box.add_child(sec)
-	sec.add_child(GarageKit.engraved(Tr.t("garage.stack_title"), "cargo", 11))
+## Deques que aparecem como cartoes na lista da Segunda parte do teto (vazio sem deque que aguente outro em cima).
+static func candidates(gs: Node) -> Array[PartDef]:
+	var none: Array[PartDef] = []
 	var low: String = gs.installed_id(DeckStack.LOWER_SLOT)
-	if low == "" or gs.part(low) == null:
-		sec.add_child(GarageShop.wl(Tr.t("garage.stack_need_deck"), 13, UiTheme.TEXT_DIM))
-		return
-	if not DeckStack.accepts_top(gs.part(low).accessory_id):
-		sec.add_child(GarageShop.wl(Tr.t("garage.stack_no_base"), 13, UiTheme.TEXT_DIM))
-		return
-	var cands: Array[PartDef] = gs.stack_candidates()
-	if cands.is_empty():
-		sec.add_child(GarageShop.wl(Tr.t("garage.stack_none"), 13, UiTheme.TEXT_DIM))
-		return
-	sec.add_child(GarageShop.wl(Tr.t("garage.stack_hint"), 13, UiTheme.TEXT_DIM))
-	var top: String = gs.top_id() if gs.stack_ok() else ""
-	for i in cands.size():                           # o que esta em cima agora vem primeiro (a lista e longa)
-		if String(cands[i].id) == top and i > 0:
-			cands.push_front(cands.pop_at(i))
-			break
-	var list := VBoxContainer.new()
-	list.name = "StackCandidates"
-	sec.add_child(list)
-	for d in cands:
-		var id: String = String(d.id)
-		var on: bool = id == top
-		var cv: Array = GarageShop.card(KitPalette.GOLD if on else Color(1, 1, 1, 0.1))
-		(cv[0] as Control).name = "Stack_" + id
-		var line := HBoxContainer.new()               # miniatura a esquerda (como os cartoes da garagem) e o nome;
-		line.add_theme_constant_override("separation", 8)   # o botao vai embaixo, na largura toda (nao alarga a lista)
-		(cv[1] as VBoxContainer).add_child(line)
-		var th: PanelContainer = PartThumbs.frame("parts", id, "roof", 50.0)
-		th.custom_minimum_size = Vector2(72, 0)
-		th.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(th)
-		var nm := VBoxContainer.new()
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nm.alignment = BoxContainer.ALIGNMENT_CENTER
-		line.add_child(nm)
-		if on:                                       # em cima agora: lampada verde + nome dourado
-			GarageKit.lamp_text(nm, Tr.t("part." + id), KitPalette.LED_GREEN, 14, KitPalette.GOLD)
-		else:
-			nm.add_child(GarageShop.wl(Tr.t("part." + id), 14, UiTheme.TEXT, 80.0))
-		var row := HBoxContainer.new()
-		(cv[1] as VBoxContainer).add_child(row)
-		if not gs.owns(id):
-			var b: Button = GarageShop.small_button("%s  %s" % [Tr.t("garage.buy"), Tr.yen(d.price)], 150)
-			b.name = "Buy_" + id
-			b.disabled = gs.can_buy(d) != ""
-			b.pressed.connect(func() -> void:
-				if gs.buy(d):
-					AudioBus.play_ui("ui_buy")
-					flash.call(Tr.t("garage.bought", [Tr.t("part." + id)]))
-				else:
-					AudioBus.play_ui("ui_error"))
-			row.add_child(b)
-		elif on:
-			var rm: Button = GarageShop.small_button(Tr.t("garage.stack_remove"), 150)
-			rm.name = "TakeOff_" + id
-			rm.pressed.connect(func() -> void:
+	if low == "" or gs.part(low) == null or not DeckStack.accepts_top(gs.part(low).accessory_id):
+		return none
+	return gs.stack_candidates()
+
+
+## O deque `d` aparece aqui como peca do 2o nivel (lista do encaixe roof_box aberta)?
+static func is_top_item(slot_open: String, d: PartDef) -> bool:
+	return slot_open == RoofBox.SLOT and d != null and String(d.slot) == DeckStack.LOWER_SLOT
+
+
+## O deque `id` esta no 2o nivel agora (e cabe neste caminhao)?
+static func on_top(gs: Node, id: String) -> bool:
+	return id != "" and gs.top_id() == id and gs.stack_ok()
+
+
+## O que ocupa o 2o nivel agora ("" = nada): o deque de cima ou a peca da Segunda parte do teto.
+static func level2_now(gs: Node) -> String:
+	if gs.stack_ok():
+		return gs.top_id()
+	return gs.installed_id(RoofBox.SLOT)
+
+
+## COMPRAR E INSTALAR de um deque do 2o nivel: paga e ja poe em cima do deque instalado.
+static func buy_install(scr: Node, d: PartDef) -> bool:
+	var gs: Node = scr.gs
+	if d != null and gs.buy(d) and gs.install_top(String(d.id)):
+		AudioBus.play_ui("ui_buy")
+		scr.flash(Tr.t("garage.bought", [Tr.t("part." + String(d.id))]))
+		return true
+	AudioBus.play_ui("ui_error")
+	return false
+
+
+## Acoes da ficha (os mesmos botoes e nomes de no das outras pecas: Primary, BuyOnly, PreviewShow, PreviewBack,
+## Remove, Sell), so que instalar = por em cima do deque e remover = tirar de cima (o deque continua comprado).
+static func actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
+	var gs: Node = scr.gs
+	var id: String = String(d.id)
+	var installed: bool = st == GarageCards.State.INSTALLED
+	if not gs.owns(id):
+		var why: String = gs.can_buy(d)
+		var b: Button = GarageSheet.primary(box, Tr.t("garage.buy_install"), "check")
+		b.disabled = why != ""
+		b.pressed.connect(func() -> void: scr.buy_install(id))
+		GarageSheet.reason(box, why)
+		var only: Button = GarageSheet.secondary(box, Tr.t("garage.buy_only"), "package")
+		only.name = "BuyOnly"
+		only.disabled = why != ""
+		only.pressed.connect(func() -> void: scr.shop.buy_only(d))
+	elif not installed:
+		var bi: Button = GarageSheet.primary(box, Tr.t("garage.install"), "check")
+		bi.disabled = not gs.stack_ok(id)                    # mesma regra do GameState/servidor (install_top)
+		bi.pressed.connect(func() -> void:
+			if gs.install_top(id):
 				AudioBus.play_ui("ui_select")
-				gs.uninstall(DeckStack.SLOT))
-			row.add_child(rm)
-		else:
-			var put: Button = GarageShop.small_button(Tr.t("garage.stack_put"), 150)
-			put.name = "Put_" + id
-			put.pressed.connect(func() -> void:
-				if gs.install_top(id):
-					AudioBus.play_ui("ui_select")
-				else:
-					AudioBus.play_ui("ui_error"))
-			row.add_child(put)
-		for k in row.get_children():
-			(k as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		list.add_child(cv[0])
+			else:
+				AudioBus.play_ui("ui_error"))
+	if not installed:                                       # o 2o nivel e um so: avisa o que sai (continua comprado)
+		var now: String = level2_now(gs)
+		if now != "" and now != id:
+			var sw: Label = GarageSheet.note(box, Tr.t("garage.exclusive_swap", [Tr.t("part." + now)]), KitPalette.LED_AMBER)
+			sw.name = "ExclusiveSwap"
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	box.add_child(row)
+	if scr.preview.part_id == id:
+		var back: Button = GarageSheet.secondary(row, Tr.t("garage.preview_back"), "rotate-ccw")
+		back.name = "PreviewBack"
+		back.pressed.connect(func() -> void:
+			AudioBus.play_ui("ui_select")
+			scr.end_preview())
+	elif not installed:
+		var see: Button = GarageSheet.secondary(row, Tr.t("garage.preview_show"), "eye")
+		see.name = "PreviewShow"
+		see.pressed.connect(func() -> void: scr.preview_part(id))
+	if installed:
+		var rm: Button = GarageSheet.secondary(row, Tr.t("garage.remove"), "rotate-ccw")
+		rm.name = "Remove"
+		rm.pressed.connect(func() -> void:
+			AudioBus.play_ui("ui_select")
+			gs.uninstall(DeckStack.SLOT))
+	if gs.owns(id):
+		var sell: Button = GarageSheet.secondary(box, "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(int(float(d.price) * 0.5))], "coins")
+		sell.name = "Sell"
+		sell.pressed.connect(func() -> void:
+			AudioBus.play_ui("ui_buy")
+			gs.sell(id))
+
+
+## Comparacao com o que esta no 2o nivel agora (deque de cima, bau/cilindro ou vazio).
+static func compare(box: VBoxContainer, scr: Node, d: PartDef) -> void:
+	var now: String = level2_now(scr.gs)
+	GarageSheet.section(box, "garage.sheet_compare")
+	box.add_child(GarageStyle.text(Tr.t("garage.compare_with", [Tr.t("part." + now) if now != "" else Tr.t("garage.empty")]), 12, GarageStyle.DIM))
+	var dd: Dictionary = GarageShop.delta(scr.stats({"install_top": String(d.id)}), scr.stats({}))
+	GarageSheet.delta_line(box, "weight", Tr.t("garage.mass"), float(dd["mass"]), "%+.0f kg", true)
+	GarageSheet.delta_line(box, "gauge", Tr.t("garage.zero100"), float(dd["zero100"]), "%+.1f s", true)
+	GarageSheet.delta_line(box, "trophy", Tr.t("garage.destaque"), float(dd["rating"]), "%+.0f", false)
+
+
+## Ficha vazia da Segunda parte do teto: por que os deques do 2o nivel nao estao na lista (sem deque, deque que nao
+## aguenta outro em cima, nenhum cabe). Com deques na lista, nada a dizer.
+static func empty_note(box: VBoxContainer, gs: Node) -> void:
+	if not candidates(gs).is_empty():
+		return
+	var low: String = gs.installed_id(DeckStack.LOWER_SLOT)
+	var key: String = "garage.stack_need_deck"
+	if low != "" and gs.part(low) != null:
+		key = "garage.stack_none" if DeckStack.accepts_top(gs.part(low).accessory_id) else "garage.stack_no_base"
+	GarageSheet.note(box, Tr.t(key)).name = "StackHint"

@@ -15,6 +15,8 @@ var on_preview_paint: Callable  # func(hex: String) -> void: cor travada por Fam
 var previewing: String = ""     # peca ou cor (hex) em previa agora
 ## Cartoes da lista atual (id -> PanelContainer), para marcar a selecao sem redesenhar.
 var cards: Dictionary = {}
+## T-352: encaixe da lista aberta ("" = nenhum). Na Segunda parte do teto os deques do 2o nivel sao cartoes normais.
+var slot_open: String = ""
 var _decals: GarageDecals
 
 
@@ -68,7 +70,10 @@ static func small_button(text: String, w: float = 0.0) -> Button:
 ## Estado da peca para o cartao e a ficha (GarageCards.State).
 func part_state(d: PartDef) -> int:
 	var id: String = String(d.id)
-	if gs.installed_id(String(d.slot)) == id:
+	if GarageDeckStack.is_top_item(slot_open, d):     # T-352: deque do 2o nivel, instalado = posto em cima do deque
+		if GarageDeckStack.on_top(gs, id):
+			return GarageCards.State.INSTALLED
+	elif gs.installed_id(String(d.slot)) == id:
 		return GarageCards.State.INSTALLED
 	if not gs.part_fits_truck(d):
 		return GarageCards.State.UNFIT
@@ -101,7 +106,10 @@ func part_info(d: PartDef, sel: String) -> Dictionary:
 ## Cartoes do encaixe `slot` (com o filtro Todos/Pinturas/Wallpapers nos encaixes de pintura, T-258).
 func build_slot_cards(box: VBoxContainer, slot: String, sel: String, on_tap: Callable, on_accept: Callable) -> void:
 	cards.clear()
+	slot_open = slot
 	var plist: Array[PartDef] = gs.parts_for_slot(slot)
+	if slot == RoofBox.SLOT:                         # T-352: os deques que cabem em cima do deque, como pecas normais
+		plist.append_array(GarageDeckStack.candidates(gs))
 	if slot in PaintFit.GROUP_SLOTS:
 		var holder := VBoxContainer.new()
 		holder.name = "PaintList"

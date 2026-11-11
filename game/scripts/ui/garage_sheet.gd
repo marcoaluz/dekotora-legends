@@ -95,15 +95,20 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	var id: String = String(d.id)
 	var st: int = scr.shop.part_state(d)
 	var slot: String = String(d.slot)
-	var area: String = GarageCategories.sub_of_slot(slot)
-	header(box, "parts", id, area, Tr.t("part." + id), "%s · %s" % [Tr.t("slot." + slot), Tr.t("garage.cat." + area)],
+	var top: bool = GarageDeckStack.is_top_item(String(scr._slot), d)   # T-352: deque do 2o nivel (Segunda parte do teto)
+	var shown_slot: String = RoofBox.SLOT if top else slot
+	var area: String = GarageCategories.sub_of_slot(shown_slot)
+	header(box, "parts", id, area, Tr.t("part." + id), "%s · %s" % [Tr.t("slot." + shown_slot), Tr.t("garage.cat." + area)],
 			String(d.rarity), st == GarageCards.State.LOCKED or st == GarageCards.State.UNFIT)
 	price(box, st, d.price, d.fame_required)
 	if scr.preview.part_id == id:
 		var pv: Label = note(box, Tr.t("garage.preview_hint"), GaragePreviewUi.PREVIEW_COLOR)
 		pv.name = "PreviewNote"
 	section(box, "garage.sheet_actions")
-	_part_actions(box, scr, d, st)
+	if top:
+		GarageDeckStack.actions(box, scr, d, st)
+	else:
+		_part_actions(box, scr, d, st)
 	if ExhaustSound.def_for(id) != null:                    # T-347: escapamento alto com som proprio: OUVIR com esta peca
 		var lb: Button = secondary(box, Tr.t("garage.listen"), "volume-2")
 		lb.name = "Listen"
@@ -124,8 +129,14 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	if d.fame_min > 0:
 		stat(box, "star", Tr.t("garage.fame_suggested"), str(d.fame_min), GarageStyle.DIM)
 	if st != GarageCards.State.INSTALLED:
-		_compare(box, scr, d)
-	_notes(box, gs, d, slot)
+		if top:
+			GarageDeckStack.compare(box, scr, d)
+		else:
+			_compare(box, scr, d)
+	if top:
+		note(box, Tr.t("garage.stack_hint")).name = "StackHint"
+	else:
+		_notes(box, gs, d, slot)
 	GarageDecoStyle.build(box, gs, d, scr.flash)            # T-211: cor L/R, luzes e letreiro (peca comprada)
 
 
@@ -229,8 +240,8 @@ static func empty_slot(box: VBoxContainer, scr: Node, slot: String) -> void:
 	var area: String = GarageCategories.sub_of_slot(slot)
 	header(box, "parts", "", area, Tr.t("slot." + slot), Tr.t("garage.cat." + area))
 	box.add_child(GarageStyle.text(Tr.t("garage.compare_with", [Tr.t("garage.empty")]), 12, GarageStyle.DIM))
-	if slot == RoofBox.SLOT and scr.gs.stack_ok():        # T-338: o 2o nivel esta com um deque (lista abaixo dos baus)
-		note(box, Tr.t("garage.stack_now", [Tr.t("part." + scr.gs.top_id())]), KitPalette.LED_GREEN).name = "StackNow"
+	if slot == RoofBox.SLOT:                              # T-352: por que nao ha deques do 2o nivel na lista (se nao ha)
+		GarageDeckStack.empty_note(box, scr.gs)
 	note(box, Tr.t("garage.preview_tap_hint"), GaragePreviewUi.PREVIEW_COLOR)
 	deco_summary(box, scr)
 

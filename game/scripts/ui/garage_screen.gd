@@ -189,6 +189,8 @@ func _default_sel() -> String:
 				return ""
 			return String(gs.profile.get("body", "base")) if _sub == "body" else CabCatalog.normalize(gs.profile.get("cab", ""))
 		"parts":
+			if _slot == RoofBox.SLOT and gs.installed_id(_slot) == "" and gs.stack_ok():   # T-352: deque no 2o nivel
+				return gs.top_id()
 			return gs.installed_id(_slot) if _slot != "" else ""
 		"mech":
 			return GarageLists.installed_mech(gs, _sub) if _sub != "horn" else ""
@@ -270,7 +272,7 @@ func _build_sheet() -> void:
 func _select(id: String) -> void:
 	if _tab == "parts":
 		var d: PartDef = gs.part(id)
-		if d != null and gs.installed_id(String(d.slot)) != id:
+		if d != null and not _shown_installed(d):
 			preview_part(id)
 			return
 		if preview.active():
@@ -283,6 +285,13 @@ func _select(id: String) -> void:
 	_sel = id
 	GarageCards.select(_cards if _tab != "parts" else shop.cards, id)
 	_build_sheet()
+
+
+## A peca esta no caminhao do jeito que a lista aberta a mostra? (T-352: deque do 2o nivel = posto em cima do deque.)
+func _shown_installed(d: PartDef) -> bool:
+	if GarageDeckStack.is_top_item(_slot, d):
+		return GarageDeckStack.on_top(gs, String(d.id))
+	return gs.installed_id(String(d.slot)) == String(d.id)
 
 
 ## Rola a lista ate o cartao escolhido (ex.: a peca instalada fica la embaixo da lista do encaixe).
@@ -337,10 +346,11 @@ func preview_part(id: String) -> void:
 	var d: PartDef = gs.part(id)
 	if d == null:
 		return
-	if preview.part_id != id:
+	var top: bool = GarageDeckStack.is_top_item(_slot, d)   # T-352: deque do 2o nivel aparece EM CIMA do deque
+	if preview.part_id != id or preview.top != top:
 		AudioBus.play_ui("ui_select")
-		preview.set_part(id)
-		var slot: String = String(d.slot)
+		preview.set_part(id, top)
+		var slot: String = RoofBox.SLOT if top else String(d.slot)
 		stage.focus_slot(slot)
 		if slot == "hubcaps":
 			stage.set_wheel_spin(true)
@@ -378,6 +388,12 @@ func _show_preview() -> void:
 ## COMPRAR E INSTALAR a peca `id` (a da previa, se nada for passado).
 func buy_install(id: String = "") -> void:
 	var d: PartDef = gs.part(id if id != "" else preview.part_id)
+	if GarageDeckStack.is_top_item(_slot, d):            # T-352: deque do 2o nivel: compra e poe em cima do deque
+		if GarageDeckStack.buy_install(self, d):
+			GarageStyle.pulse(_right, 0.35, 0.4)
+			var tc: Control = shop.cards.get(String(d.id))
+			GarageStyle.pulse(tc, 0.6, 0.45)
+		return
 	var pos: String = preview.pos_override if d != null and preview.part_id == String(d.id) else ""   # T-282: o que viu
 	if shop.buy_install(d):
 		if pos != "" and gs.owns(String(d.id)):

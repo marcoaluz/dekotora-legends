@@ -22,15 +22,15 @@ shot() {   # shot TAMANHO NOME args...
 }
 
 for s in "${SIZES[@]}"; do
-  # Deque frontal: so a ficha do deque (sem a secao de compra do 2o nivel; aviso de onde ela foi)
+  # Deque frontal: so a ficha do deque (os deques do 2o nivel nao ficam aqui desde a T-352; sao cartoes da lista Segunda parte do teto)
   shot "$s" deque_frontal --parts=deck_pods_round --top=deck_led_box --slot=andon
   shot "$s" deque_frontal_fim_da_ficha --parts=deck_pods_round --top=deck_led_box --slot=andon --right-scroll=300
-  # Segunda parte do teto: baus/cilindros + 2o nivel com um deque posto em cima (aceso) e os outros
+  # Segunda parte do teto: baus/cilindros + os deques como cartoes normais da lista (um deque em cima, aceso, e os outros)
   shot "$s" segunda_parte_com_deque_em_cima --parts=deck_pods_round --top=deck_led_box --slot=roof_box
   shot "$s" segunda_parte_com_deque_em_cima_lista --parts=deck_pods_round --top=deck_led_box --slot=roof_box --left-scroll=235
   # so o deque de canhoes: as opcoes para comprar
   shot "$s" segunda_parte_opcoes --parts=deck_pods_round --slot=roof_box --left-scroll=235
-  # bau de teto instalado: o 2o nivel mostra PÔR EM CIMA (tira o bau)
+  # bau de teto instalado: o deque aparece como cartao normal da lista; instalar o deque tira o bau (botoes PÔR EM CIMA / TIRAR DE CIMA nao existem mais desde a T-352)
   shot "$s" segunda_parte_bau_instalado --parts=deck_pods_round,roofbox_led --slot=roof_box --left-scroll=235
   # sem deque: dica para instalar um deque frontal
   shot "$s" segunda_parte_sem_deque --noparts --slot=roof_box --left-scroll=end
