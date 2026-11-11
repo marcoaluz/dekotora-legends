@@ -119,6 +119,17 @@ func step(dt: float, throttle: float, speed: float, speed_bonus: float = 0.0) ->
 	return 0.0
 
 
+## T-353: engine at idle with the truck stopped (race over): no throttle, no boost, no shift in progress.
+## The gear stays (changing it would play a gear-change sound on the presentation side).
+func idle() -> void:
+	rpm = IDLE_RPM
+	throttle_now = 0.0
+	_prev_throttle = 0.0
+	boost = 0.0
+	blowoff = false
+	shifting = 0.0
+
+
 ## Compatibilidade com a P20/P21 (so apresentacao): marcha e rpm atuais.
 func gear_and_rpm(_speed: float) -> Vector2:
 	return Vector2(float(gear), rpm)

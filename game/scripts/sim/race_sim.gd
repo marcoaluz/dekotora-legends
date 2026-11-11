@@ -214,6 +214,12 @@ func result_for(index: int) -> Dictionary:
 	return RaceRules.build_result(t, pos, freight, t.finish_time, deadline)
 
 
+## T-353: race over and no more ticks: every truck stopped with the engine at idle (TruckSim.park).
+func park_all() -> void:
+	for t in trucks:
+		t.park()
+
+
 func drain_events() -> Array[Dictionary]:
 	var out: Array[Dictionary] = events.duplicate()
 	events.clear()

@@ -247,6 +247,30 @@ func jolted() -> bool:
 	return jolt_t > 0.001
 
 
+## T-353: the race is over and the simulation no longer steps: the truck is stopped where it is (z, x, gear kept),
+## engine at idle, no skid / hard brake / horn. Everything the presentation reads (wheel spin, engine sound, tyre
+## smoke, wind) then matches a truck standing still.
+func park() -> void:
+	speed = 0.0
+	lateral_vel = 0.0
+	lane_change_time = 0.0
+	engine.idle()
+	rpm = engine.rpm
+	boost = 0.0
+	draft = 0.0
+	curve_ratio = 0.0
+	skid = 0.0
+	escaping = false
+	horn = false
+	passing_active = false
+	hard_braking = false
+	brake_intensity = 0.0
+	hard_brake_started = false
+	hard_brake_ended = false
+	shove_t = 0.0
+	jolt_t = 0.0
+
+
 func step(dt: float, cmd: Commands, track: Track) -> void:
 	var speed_before: float = speed
 	horn = cmd.horn
