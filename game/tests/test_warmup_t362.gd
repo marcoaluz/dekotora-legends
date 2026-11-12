@@ -139,3 +139,31 @@ func test_back_presses_the_back_button_on_top() -> void:
 	var b: Button = BackNav.target(tree)
 	check(b != null and op.is_ancestor_of(b), "o VOLTAR das Opcoes esta no grupo")
 	op.free()
+
+
+func test_esc_pauses_once_and_back_resumes() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var gs: Node = _root().get_node("GameState")
+	gs.new_profile()
+	gs.last_duel_key = ""
+	gs.pending_route = load("res://data/routes/kanto_1_coast.tres") as RouteDef
+	gs.pending_contract = {}
+	var race: Node = (load("res://scenes/race/race3d.tscn") as PackedScene).instantiate()
+	_root().add_child(race)
+	var old_scene: Node = tree.current_scene
+	tree.current_scene = race
+	var esc := InputEventAction.new()
+	esc.action = "pause"
+	esc.pressed = true
+	race._unhandled_input(esc)
+	check(tree.paused, "Esc pausa a corrida")
+	check(race.get_viewport().is_input_handled(), "e o evento para ali (o BackNav nao despausa no mesmo aperto)")
+	check_eq(BackNav.go_back(tree, false), "pause", "na pausa, Esc de novo (ou o Voltar) volta para a pista")
+	check(not tree.paused, "despausou")
+	check_eq(BackNav.go_back(tree, true), "pause", "correndo, o Voltar do Android pausa")
+	check(tree.paused, "pausou")
+	tree.paused = false
+	tree.current_scene = old_scene
+	race.free()
+	gs.pending_route = null
+	gs.new_profile()

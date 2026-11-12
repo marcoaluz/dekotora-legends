@@ -122,6 +122,9 @@ func _process(dt: float) -> void:
 
 
 func _exit_tree() -> void:
+	for path in _warming.keys():                     # T-362: loads still running: wait (nothing left behind in the loader)
+		ResourceLoader.load_threaded_get(String(path))
+	_warming.clear()
 	var bus: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("AudioBus")
 	if bus != null:
 		bus.set_duck(0.0)

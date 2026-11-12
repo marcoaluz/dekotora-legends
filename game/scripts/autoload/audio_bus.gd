@@ -170,6 +170,13 @@ func warm(folders: Array[String]) -> int:
 	return n
 
 
+## T-362: closing the game with loads still running: wait for them (nothing is left behind in the loader).
+func _exit_tree() -> void:
+	for name in _warming.keys():
+		ResourceLoader.load_threaded_get(String(_warming[name]))
+	_warming.clear()
+
+
 ## T-362: keeps the sounds that finished loading in the background (so nothing is left pending when the game closes).
 func _process(_delta: float) -> void:
 	if _warming.is_empty():

@@ -834,7 +834,10 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		var was: bool = get_tree().paused
 		_toggle_pause()
+		if get_tree().paused != was:                 # T-362: Esc tambem e "cancelar": sem isto o BackNav despausava na hora
+			get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
