@@ -108,6 +108,8 @@ func _apply_layout() -> void:
 	gauge.fancy = not touch_layout or Settings.quality >= 2
 	if cam_button != null:
 		_place(cam_button, layout.cam_at, layout.s)
+		if cam_button is RaceCamButton:
+			(cam_button as RaceCamButton).compact = touch_layout
 	if mirror != null:
 		mirror.position.y = layout.mirror_top
 	if event_hud != null:
@@ -191,7 +193,10 @@ func _draw() -> void:
 		HudStyle.lbl(self, fp, "FPS %d" % Engine.get_frames_per_second(), 8, Color(1, 1, 1, 0.6))
 	if countdown > 0.0:
 		HudStyle.num(self, Vector2(0, size.y * 0.47), "%d" % int(ceil(countdown)), 56, HudStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER, w)
-		HudStyle.num(self, Vector2(0, size.y * 0.57), Tr.t("hud.lane_hint"), 11, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_CENTER, w)
+		var hint: String = Tr.t("hud.lane_hint")       # T-362: on dark glass (it was unreadable over a painted truck)
+		var hw: float = HudStyle.text_width(hint, 11) + 16.0
+		HudStyle.panel(self, Rect2(w * 0.5 - hw * 0.5, size.y * 0.57 - 11.5, hw, 16.0))
+		HudStyle.num(self, Vector2(0, size.y * 0.57), hint, 11, Color(1, 1, 1, 0.9), HORIZONTAL_ALIGNMENT_CENTER, w)
 		_draw_cargo_notice(w)
 	elif banner_time > 0.0:
 		HudStyle.num(self, Vector2(0, size.y * 0.36), banner, 26, HudStyle.PINK, HORIZONTAL_ALIGNMENT_CENTER, w)

@@ -210,7 +210,7 @@ func test_pc_layout_fits_and_does_not_overlap() -> void:
 	check(not l.clocks_rect().intersects(l.mirror_rect()), "relogios fora do retrovisor")
 	check(l.gauge_rect().position.x > l.size.x * 0.6, "velocimetro embaixo a direita")
 	check(l.radar.position.x < 20.0 and l.radar.size.y > 120.0, "radar alto na borda esquerda")
-	check_near(l.s, 1.0, 0.0001, "PC escala 1")
+	check_near(l.s, HudLayout.TOP_K_PC, 0.0001, "PC: paineis de cima na escala base (T-362: 0,9)")
 
 
 func test_phone_layout_respects_buttons_and_safe_area() -> void:
