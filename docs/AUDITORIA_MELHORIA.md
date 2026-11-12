@@ -148,7 +148,7 @@ Cada item só entra se o par ANTES/DEPOIS no mesmo ponto (câmera livre) mostrar
 | B2 | **Diário com 0:11 / 0:12 / 0:07**: eram "recordes" gravados por corridas de depuração que começavam perto da chegada (`--start=`). Corrigido na T-328 (tempo impossível é ignorado e nunca gravado) e na T-354 (recorde do trecho antigo fica escondido). **Falta só**: conferir o perfil real do Marco | A | P |
 | B3 | Travadinha de 120–150 ms aos ~11 s de corrida à noite (seção 1): achar o que aparece e pré-aquecer | A | M |
 | B4 | Carregamento da corrida: 31 s (PC Ultra) / 15 s (modo celular) | M | G |
-| B5 | Texturas 3D sem compressão de vídeo (ASTC/ETC2): **484 em `vehicles/dekotora`, 50 em `vehicles/traffic`**, asfalto e concreto de 1024 px (`textures/cc0`). No celular cada uma ocupa 4–5× mais memória de vídeo | M | M |
+| B5 | Texturas 3D sem compressão de vídeo (ASTC/ETC2): 484 em `vehicles/dekotora`, 50 em `vehicles/traffic`, asfalto e concreto de 1024 px (`textures/cc0`). **Conferido na fase 6: alarme falso para as 484** (são texturas de 1–2 KB de dentro dos modelos, 495 KB no total; as grandes já são comprimidas). Sobram as 3 de asfalto/concreto (~12 MB de vídeo): decisão do Marco | B | P |
 | B6 | Esc / Voltar não volta de nenhuma tela (só o botão VOLTAR desenhado) | M | P |
 | B7 | Falhas que já existiam na suíte antes desta rodada | — | ver seção 6 |
 | B8 | Temperatura e bateria em corrida longa: **não dá para medir sem o aparelho** (fica para o Marco) | M | — |
@@ -181,3 +181,22 @@ Saída completa em `docs/capturas/fase0/testes_base.txt`.
 | Shaders com aviso | Nenhum aviso de shader no console (40 scripts criam shader por código + 1 arquivo `.gdshader`) |
 
 Regra para as fases seguintes: a suíte tem de terminar com **as mesmas 5 falhas e nenhuma nova**.
+
+## 7. O que foi feito de cada item (resumo; detalhes em `docs/RELATORIO_MELHORIA.md`)
+
+| Itens | Situação |
+| --- | --- |
+| C1 a C8 (controles) | Feitos na fase 1 |
+| D1, D2 (dica, pausa no kit) | Feitos na fase 2 |
+| H1 a H5 (HUD) | Feitos na fase 3 |
+| T1 a T6 (textos) | Feitos na fase 4 (67 valores) |
+| V1, V2 (poças de luz, estrelas) | Feitos na fase 5 |
+| V3 (dia chapado no celular) | Testado e descartado (sem ganho visível); o mar pálido ficou como pendência |
+| V4, V5, V6 | Conferidos: já existiam e estão bons |
+| B1, B2 (pagamento, diário) | Já estavam corrigidos; conferidos |
+| B3 (travadinhas) | Feito na fase 6 (0 quadros acima de 33 ms à noite); sobram 3 na 1ª corrida depois de instalar |
+| B4 (carregamento) | Não feito (mudança grande) |
+| B5 (texturas) | Alarme falso para as 484; 3 de asfalto ficam para o Marco |
+| B6 (Voltar / Esc) | Feito na fase 6 |
+| B7 (5 testes dos rivais) | Não mexido: dados do Marco |
+| B8 (temperatura, bateria) | Não dá sem o aparelho |

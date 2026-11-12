@@ -25,6 +25,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 | O quê | Comando (na raiz do projeto) |
 | --- | --- |
+| Rodada de melhoria (T-362; **branch `melhoria-fable-2026-11`**) | testes `-- --only=t362` (touch, hint, hud, text_tone, warmup); suíte em partes `bash tools/run_tests_parts.sh [SAIDA.txt]`; capturas `bash tools/capture_melhoria.sh faseN [casos]` (`SO=pc\|cel\|c16\|tab`); medidas `bash tools/measure_melhoria.sh SAIDA.md [QUADROS] [pc cel]`; corrida no modo celular com os pedais: `godot --path game --rendering-method gl_compatibility res://scenes/race/race3d.tscn -- --touch --quality=1`; dica: `-- --hint=touch` |
 | Interior detalhado das cabines (T-348) | câmera de dentro da cabine (tecla F): interior sóbrio de fábrica com as peças enfeitadas por cima, mãos do Marco e volante novo; prints `bash tools/capture_t348.sh [PASTA] [casos]` (`_baixo` = olhar −12°); folhas `bash tools/sheet_t348.sh`; testes `-- --only=interior_t348` |
 | Modo das luzes por peça + neon de chão (T-340) | garagem → DECORAÇÃO > escolha uma peça com luz > ficha: **Modo das luzes** (Fixas/Sequencial/Alternado/Respirando); a seção LUZES saiu; neon de chão (`underglow_neon_dx`) troca de cor e tem modo; prints `bash tools/capture_t340.sh [PASTA] [1600x900 1200x540]`; testes `-- --only=light_modes_t340` |
 | Placas do teto da carga (T-339) | `-- --only=cargo_sign`; prints `bash tools/capture_t339.sh [PASTA] [1600x900 1200x540]`; encaixe `python -I tools/gen_t339_sockets.py [--check]`; dados `python -I tools/gen_t339_data.py`; modelos `blender -b --factory-startup -P blender/scripts/build_t339_parts.py` |
@@ -96,6 +97,34 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 | Cenário novo T-169 (+T-163/T-164) | gerar: `blender -b --factory-startup -P blender/scripts/build_backdrop_kit.py -- --snow-src "<pasta principal>/docs/Modelos/Fundo Montanha Gelo/sNOWlaNDSCAPE.fbx" --water-src "<...>/docs/Modelos/Agua/Water_Pack_Ozero.blend" [--preview]`, `build_tree_kit.py -- --src "<...>/docs/Modelos/Arvore"`, `build_road_pontes_kit.py -- --src "<...>/docs/Modelos/Road_pontes" --pole-src "<...>/docs/Modelos/poste/Utility_pole.blend"`; capturas `GODOT=... bash tools/capture_t169.sh PASTA [filtro] [--no-backdrop --no-pontes-kit --no-lane-signals]`; custo `bash tools/measure_t169.sh [quadros] [day\|night]`; corrida: viaduto `-- --route=kanto_2_viaduct --start=1950` ou `--route=kanto_3_mountain --start=2480`; semáforo com X `--route=kanto_2_viaduct --start=975 --event=works:3@1180+170`; desligar: `--no-backdrop`, `--no-pontes-kit`, `--no-overpass`, `--no-poles`, `--no-lane-signals`; testes `-- --only=scenery_t169`; onde cabe viaduto `-s res://tools_dev/find_overpass_spots.gd` |
 | Montanhas visíveis (T-179) | capturas com a câmera do jogo, hora da própria rota e modo médio: `GODOT=... bash tools/capture_t179.sh PASTA [filtro]` (corrida rápida, litoral, viaduto, montanha); folhas antes/depois `bash tools/sheet_t179.sh ANTES DEPOIS` (em `docs/capturas_t179/`); `--view-far=900` volta à câmera antiga; testes `-- --only=scenery_t179` |
 | Build Windows | `godot --headless --path game --export-release "Windows" ../builds/dekotora.exe` (testado: roda a corrida 3D com áudio) |
+
+## Rodada de melhoria (T-362, 2026-11-12) — **na branch `melhoria-fable-2026-11`, ainda não está na `main`**
+
+Relatório: `docs/RELATORIO_MELHORIA.md` · auditoria: `docs/AUDITORIA_MELHORIA.md` · textos: `docs/GLOSSARIO_TEXTOS.md`.
+A rodada trabalhou num worktree (`.claude/worktrees/melhoria-fable`) porque outra sessão usava a pasta principal.
+
+- **Controles na tela** (`scripts/input/`): `TouchLayout` (onde fica cada controle, puro), `TouchDraw` (pedais e ícones
+  por código), `TouchControls` (dedos; sinais `tapped`/`held`), `InputDevice` (último dispositivo: os controles só
+  aparecem com toque), `SafeArea`, `BackNav` (Esc / Voltar do Android = botão VOLTAR do grupo `back_nav`).
+  Opções novas no `settings.cfg` `[controls]`: `touch_overlay` 0 auto/1 sempre/2 nunca, `touch_lefty`, `touch_safe`,
+  `touch_click`, `throttle_progressive`, `hint_races`; `use_tilt` voltou a funcionar (`LocalInput.tilt_dir`).
+- **Dica de controles**: `ui/hud/controls_hint.gd` (`ControlsHint.for_race` na contagem, `open_review` na pausa e nas
+  Opções). **Pausa** no kit: `ui/pause_menu.gd` (`keys`, sinal `controls_pressed`).
+- **HUD**: escalas base em `HudLayout` (`TOP_K_*`, `CLUSTER_K_*`), conjunto do celular em pé ao lado dos pedais,
+  `RaceCamButton.compact` no celular.
+- **Pré-aquecimento**: `road3d/shader_warmup.gd` (cópia de cada tipo de malha desenhada na abertura/contagem),
+  `AudioBus.warm(pastas)` e `VoicePlayer.warm(vozes)` (leitura em segundo plano).
+- **Flags novas** (não gravam): `--touch-scale=`, `--touch-held=a,b`, `--hint=keyboard|gamepad|touch`, `--no-hint`,
+  `--pause-review=`, `--no-warmup`, `--opt=nome=valor` (qualquer opção do Settings por uma execução).
+- **Armadilhas**: (1) o projeto emula toque pelo mouse: `DisplayServer.is_touchscreen_available()` é sempre verdadeiro
+  no PC; para saber se é toque de verdade use `InputDevice` (o toque emulado vem com `device == DEVICE_ID_EMULATION`).
+  (2) Botão de HUD que recebe clique de mouse emulado só enxerga o 1º dedo: controle que precisa funcionar com o
+  acelerador apertado tem de ser do `TouchControls`. (3) Cópia encolhida (escala 0,001) não faz o shader ser
+  construído: o pré-aquecimento desenha em tamanho real, 400 m abaixo da câmera. (4) `load()` de som no 1º uso trava o
+  quadro (~130 ms): peça antes com `warm`. (5) A pasta temporária do Claude pode ser apagada por outra sessão: guarde
+  rascunhos dentro do projeto (`.claude/worktrees/_rodada_tmp`).
+- **Pendências** (lista inteira no relatório): medir no celular de verdade; carregamento de ~31 s; 5 testes dos rivais
+  (dados do Modo Criador); juntar a branch com o trabalho da T-363…T-371.
 
 ## Climas e durações (T-354)
 
