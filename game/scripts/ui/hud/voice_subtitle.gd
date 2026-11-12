@@ -4,7 +4,7 @@ extends Control
 ## (Settings.voice_subs, T-309): 0 off, 1 Portuguese, 2 English. The drivers speak Japanese, but the screen never shows
 ## Japanese script (T-309: no kanji/kana/romaji in the UI). It shows even when the audio file does not exist yet. PC: centre, a bit below the middle; touch: higher (the eye/voice buttons and the gauge are low).
 
-const Y_FRAC: float = 0.60
+const Y_FRAC: float = 0.76              # T-362: was 0.60, on top of the player's truck
 const Y_FRAC_TOUCH: float = 0.37
 const PT_PX: int = 11
 const SMALL_PX: int = 8

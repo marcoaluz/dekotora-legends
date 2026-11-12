@@ -193,7 +193,7 @@ func test_meter_has_its_own_place_on_pc_and_phone() -> void:
 	pc.size = Vector2(480, 270)
 	pc.compute()
 	_check_combo_place(pc, Rect2(Vector2.ZERO, pc.size), "PC")
-	check_near(pc.combo_s, 1.0, 0.001, "PC escala 1")
+	check_near(pc.combo_s, HudLayout.TOP_K_PC, 0.001, "PC: escala base dos paineis de cima (T-362: 0,9)")
 	for ts in [0.7, 1.0, 1.5]:
 		var l := HudLayout.new()
 		l.size = Vector2(600, 270)                     # 2400x1080

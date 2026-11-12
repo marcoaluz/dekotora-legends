@@ -84,6 +84,7 @@ func _ready() -> void:
 	back.name = "Back"
 	back.custom_minimum_size.x = 132
 	back.pressed.connect(func() -> void: back_pressed.emit())
+	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	foot.add_child(back)
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -16,6 +16,9 @@ var touch_voice: bool = false           # T-276: voice button held (VoiceRace re
 var touch_voice_offset := Vector2.ZERO  # T-276: finger offset from the voice button (wheel slot)
 var voice_cooldown: float = 0.0         # T-276: 0..1 left of the voice button recharge (TouchControls draws the ring)
 const MIN_HOLD_MS: int = 70             # um toque curto dura ao menos 2 passos da simulacao (30/s)
+const TILT_ON: float = 0.5              # T-362: inclinacao que vale um toque de lado (~12 graus) ...
+const TILT_OFF: float = 0.3             # ... e ate onde ele continua valendo (histerese)
+var _tilt: int = 0
 var _latch_dir: int = 0
 var _latch_until: int = 0
 
@@ -25,6 +28,11 @@ func poll() -> Commands:
 	if absf(touch_steer) > absf(steer):
 		steer = touch_steer
 	steer = 0.0 if absf(steer) < 0.5 else signf(steer)
+	var st: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Settings")
+	if st != null and bool(st.get("use_tilt")):          # T-362: inclinar o celular = toque para aquele lado
+		_tilt = tilt_dir(float(st.call("tilt_steer")), _tilt)
+		if steer == 0.0:
+			steer = float(_tilt)
 	var now: int = Time.get_ticks_msec()
 	if steer != 0.0:
 		if int(steer) != _latch_dir or now >= _latch_until:
@@ -39,6 +47,15 @@ func poll() -> Commands:
 	var passing: bool = Input.is_action_pressed("passing") or touch_passing
 	var horn: bool = touch_horn or (InputMap.has_action("horn") and Input.is_action_pressed("horn"))
 	return Commands.make(steer, throttle, brake, passing, horn)
+
+
+## T-362: lean -1..+1 -> side held (-1 / 0 / +1). Engages at TILT_ON, lets go under TILT_OFF (pure, tested).
+static func tilt_dir(v: float, prev: int) -> int:
+	if absf(v) >= TILT_ON:
+		return int(signf(v))
+	if prev != 0 and absf(v) >= TILT_OFF and int(signf(v)) == prev:
+		return prev
+	return 0
 
 
 ## T-241: where the player wants to look (RaceLook.Dir). Not part of Commands: only the local camera uses it.

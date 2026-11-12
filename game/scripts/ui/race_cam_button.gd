@@ -14,6 +14,11 @@ const GOLD := Color("#f5cc5a")
 var label: String = ""
 var cockpit_icon: bool = false            # T-325: show the steering-wheel icon
 var cockpit_on: bool = false              # T-325: icon lit while inside the cab
+var compact: bool = false:                # T-362: phone = no icon boxes, only the camera name for a moment
+	set(v):
+		compact = v
+		mouse_filter = Control.MOUSE_FILTER_IGNORE if v else Control.MOUSE_FILTER_STOP
+		queue_redraw()
 const COCKPIT_X: float = 30.0
 var _toast: float = 0.0
 var _font: Font
@@ -38,6 +43,8 @@ func _process(delta: float) -> void:
 
 
 func _has_point(p: Vector2) -> bool:
+	if compact:
+		return false
 	if cockpit_icon and _cockpit_rect().grow(5.0).has_point(p):
 		return true
 	return Rect2(Vector2.ZERO, ICON_SIZE).grow(5.0).has_point(p)
@@ -63,6 +70,9 @@ func set_cockpit(on: bool) -> void:
 
 
 func _draw() -> void:
+	if compact:
+		_draw_toast(0.0)
+		return
 	var r := Rect2(Vector2.ZERO, ICON_SIZE)
 	draw_rect(r, Color(0.03, 0.04, 0.09, 0.5))
 	draw_rect(r, Color(1, 1, 1, 0.35), false, 1.0)
@@ -83,6 +93,10 @@ func _draw() -> void:
 		draw_line(ctr + Vector2(-5.5, 1), ctr + Vector2(5.5, 1), wc, 1.2)
 		draw_line(ctr, ctr + Vector2(0, 5.5), wc, 1.2)
 		tx = cr.end.x + 3
+	_draw_toast(tx)
+
+
+func _draw_toast(tx: float) -> void:
 	if _toast > 0.0 and label != "":
 		var a: float = clampf(_toast / 0.4, 0.0, 1.0)
 		var fs: int = 9

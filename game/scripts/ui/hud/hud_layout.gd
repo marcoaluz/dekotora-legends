@@ -13,7 +13,7 @@ extends RefCounted
 const GAUGE: float = 84.0                  # gauge diameter with the bezel (local units)
 const STRIP := Vector2(100, 24)            # arrows + lamps + lane dots
 const SEG := Vector2(116, 17)              # 5 status segments + labels
-const CLOCKS := Vector2(152, 72)
+const CLOCKS := Vector2(124, 72)           # T-362: narrower (short labels VIAGEM / PRAZO)
 const POS := Vector2(74, 36)
 const CAM := Vector2(26, 17)               # RaceCamButton.ICON_SIZE
 const RADAR_W: float = 16.0
@@ -25,7 +25,16 @@ const M: float = 6.0                       # margin from the screen / safe-area 
 const GAP: float = 3.0
 const TRUCK_HALF_W: float = 32.0           # the player's truck on screen (standard camera): centre column ...
 const TRUCK_BOTTOM: float = 0.74           # ... down to this fraction of the height
+const LANES_HALF_W: float = 60.0             # T-362: the lanes right in front of the truck (bottom of the screen) ...
+const LANES_TOP: float = 0.55               # ... from this fraction of the height down: the phone cluster stays out
 const MIN_SCALE: float = 0.55
+## T-362: nothing big over the road. `want_scale` is still the legibility factor of the screen (1 on a PC,
+## up to 1,25 on a small phone); these are the base sizes it multiplies. Before: every piece at 1,0 x want_scale
+## (phone: gauge 39% of the height, clocks 32% x 33% of the screen).
+const TOP_K_PC: float = 0.9                # position, clocks, radar, combo
+const TOP_K_TOUCH: float = 0.88
+const CLUSTER_K_PC: float = 0.85           # gauge + arrows/lamps + status segments
+const CLUSTER_K_TOUCH: float = 0.72
 
 var size := Vector2(480, 270)
 var inset_l: float = 0.0
@@ -35,6 +44,7 @@ var inset_b: float = 0.0
 var touch: bool = false
 var want_scale: float = 1.0
 var buttons: Dictionary = {}               # TouchControls.button_layout(...) (touch only)
+var lefty: bool = false                    # T-362: pedals on the left (the cluster goes beside them)
 
 # results
 var s: float = 1.0                         # top panels and radar
@@ -69,9 +79,11 @@ static func scale_for(touch_: bool, px_h: float, dpi: float) -> float:
 func compute() -> HudLayout:
 	var w: float = size.x
 	var h: float = size.y
-	s = clampf(want_scale, MIN_SCALE, 1.6)
+	s = clampf(want_scale * (TOP_K_TOUCH if touch else TOP_K_PC), MIN_SCALE, 1.6)
 	pos_at = Vector2(inset_l + M, inset_t + M)
-	cam_at = Vector2(pos_at.x, pos_at.y + POS.y * s + 4.0)
+	if buttons.has("pause"):                        # T-362: PAUSE owns the corner; POSITION sits right of it
+		pos_at.x = maxf(pos_at.x, (buttons["pause"]["hit"] as Rect2).end.x + 3.0)
+	cam_at = Vector2(inset_l + M, pos_at.y + POS.y * s + 4.0)
 	mirror_top = inset_t + M
 	_place_clocks(w)
 	if touch:
@@ -79,6 +91,11 @@ func compute() -> HudLayout:
 	else:
 		_place_cluster_pc(w, h)
 	var r_top: float = cam_at.y + CAM.y * s + 6.0
+	if touch:                                        # T-362: no camera icons on the phone (CAMERA is a touch button)
+		r_top = pos_at.y + POS.y * s + 6.0
+		if buttons.has("pause"):
+			r_top = maxf(r_top, (buttons["pause"]["hit"] as Rect2).end.y + 4.0)
+		cam_at = Vector2(pos_at.x, pos_at.y + POS.y * s + 3.0)      # only the camera-name toast, under POSITION
 	var r_bottom: float = h - inset_b - 10.0
 	if not touch:
 		r_bottom = minf(r_bottom, h - inset_b - M)
@@ -183,7 +200,7 @@ func _hits_cluster(r: Rect2) -> bool:
 
 
 func _place_cluster_pc(w: float, h: float) -> void:
-	cluster_s = s
+	cluster_s = clampf(want_scale * CLUSTER_K_PC, MIN_SCALE, 1.6)
 	var cs: float = cluster_s
 	var right: float = w - inset_r - M
 	var bottom: float = h - inset_b - M
@@ -197,15 +214,16 @@ func _place_cluster_pc(w: float, h: float) -> void:
 ## buttons; the gauge stays right of the truck and the column under it. Shrinks until it fits.
 func _place_cluster_touch(w: float, h: float) -> void:
 	var strict: bool = true
-	cluster_s = s
+	var base: float = clampf(want_scale * CLUSTER_K_TOUCH, MIN_SCALE, 1.6)
+	cluster_s = base
 	while true:
 		_arrange_touch(w, h, cluster_s)
 		if _touch_ok(w, h, strict):
 			return
 		cluster_s -= 0.05
-		if cluster_s < 0.7 and strict:
+		if cluster_s < 0.6 and strict:
 			strict = false                                # narrow screen: may cover the truck a little
-			cluster_s = s
+			cluster_s = base
 		elif cluster_s < MIN_SCALE:
 			cluster_s = MIN_SCALE
 			_arrange_touch(w, h, cluster_s)
@@ -213,28 +231,37 @@ func _place_cluster_touch(w: float, h: float) -> void:
 
 
 func _arrange_touch(w: float, h: float, cs: float) -> void:
-	var right: float = w - inset_r - M
-	for name in ["brake", "throttle"]:
-		if buttons.has(name):
-			var b: Dictionary = buttons[name]
-			var c: Vector2 = b["center"]
-			right = minf(right, c.x - float(b["radius"]) * TouchControls.HIT_MUL - 4.0)
+	# T-362 fase 3: the same vertical stack of the PC (arrows/lamps, gauge, segments), standing beside the pedals:
+	# over the verge of the road, not over the lanes (before: gauge + a column on its left, 163 units wide)
 	var bottom: float = h - inset_b - 4.0
-	gauge_at = Vector2(right - GAUGE * cs, bottom - GAUGE * cs)
-	var col_right: float = gauge_at.x - 4.0 * cs
-	seg_at = Vector2(col_right - SEG.x * cs, bottom - SEG.y * cs)
-	strip_at = Vector2(col_right - STRIP.x * cs, seg_at.y - GAP * cs - STRIP.y * cs)
+	var bw: float = maxf(STRIP.x, SEG.x) * cs
+	var x0: float
+	if lefty:                                             # pedals bottom-left: the cluster mirrors
+		x0 = inset_l + M
+		for name in TouchLayout.PEDALS:
+			if buttons.has(name):
+				x0 = maxf(x0, (buttons[name]["hit"] as Rect2).end.x + 4.0)
+	else:
+		var right: float = w - inset_r - M
+		for name in TouchLayout.PEDALS:
+			if buttons.has(name):
+				right = minf(right, (buttons[name]["hit"] as Rect2).position.x - 4.0)
+		x0 = right - bw
+	seg_at = Vector2(x0 + (bw - SEG.x * cs) * 0.5, bottom - SEG.y * cs)
+	gauge_at = Vector2(x0 + (bw - GAUGE * cs) * 0.5, seg_at.y - GAP * cs - GAUGE * cs)
+	strip_at = Vector2(x0 + (bw - STRIP.x * cs) * 0.5, gauge_at.y - GAP * cs - STRIP.y * cs)
 
 
 func _touch_ok(w: float, h: float, strict: bool) -> bool:
 	for r in cluster_rects():
-		if not _clear(r) or r.position.x < inset_l + M:
+		if not _clear(r) or r.position.x < inset_l + M or r.end.x > w - inset_r - M:
 			return false
 	if not strict:
 		return true
 	var truck := Rect2(w * 0.5 - TRUCK_HALF_W, 0.0, TRUCK_HALF_W * 2.0, h * TRUCK_BOTTOM)
+	var lanes := Rect2(w * 0.5 - LANES_HALF_W, h * LANES_TOP, LANES_HALF_W * 2.0, h * (1.0 - LANES_TOP))   # T-362
 	for r in cluster_rects():
-		if r.intersects(truck):
+		if r.intersects(truck) or r.intersects(lanes):
 			return false
 	return true
 
@@ -242,8 +269,7 @@ func _touch_ok(w: float, h: float, strict: bool) -> bool:
 ## True if `r` touches no touch button (hit circles).
 func _clear(r: Rect2) -> bool:
 	for name in buttons:
-		var b: Dictionary = buttons[name]
-		if _circle_hits_rect(b["center"], float(b["radius"]) * TouchControls.HIT_MUL, r):
+		if TouchLayout.blocks(buttons[name], r):
 			return false
 	return true
 
@@ -253,6 +279,11 @@ func _free_bottom(x0: float, x1: float, top: float, bottom: float) -> float:
 	var out: float = bottom
 	for name in buttons:
 		var b: Dictionary = buttons[name]
+		if String(b.get("shape", "round")) == "pedal":       # T-362: pedals are rectangles
+			var hr: Rect2 = b["hit"]
+			if hr.position.x < x1 and hr.end.x > x0 and hr.position.y > top:
+				out = minf(out, hr.position.y - 6.0)
+			continue
 		var c: Vector2 = b["center"]
 		var rr: float = float(b["radius"]) * TouchControls.HIT_MUL
 		var dx: float = 0.0 if c.x >= x0 and c.x <= x1 else minf(absf(c.x - x0), absf(c.x - x1))

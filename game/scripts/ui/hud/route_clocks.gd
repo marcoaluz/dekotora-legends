@@ -7,7 +7,7 @@ extends Control
 ## distance to the destination and the gap to the rival. Local size HudLayout.CLOCKS (shorter without a deadline).
 
 const BAR_X0: float = 8.0
-const BAR_X1: float = 136.0
+const BAR_X1: float = HudLayout.CLOCKS.x - 16.0
 
 var sim: RaceSim
 var player: int = 0

@@ -93,8 +93,10 @@ void sky() {
 	}
 	if (!AT_CUBEMAP_PASS) {
 		if (stars > 0.0 && y > 0.0) {
-			float fade = smoothstep(0.03, 0.3, y);
-			vec3 s = star_layer(d, 220.0, 0.9, 0.22, 2.4) + star_layer(d, 520.0, 0.8, 0.28, 0.9);
+			// T-362: half the stars, fainter small layer, none in the glow near the horizon (city lights):
+			// with 10% + 20% of the cells lit the night sky read as falling snow
+			float fade = smoothstep(0.07, 0.46, y);
+			vec3 s = star_layer(d, 220.0, 0.955, 0.22, 2.3) + star_layer(d, 520.0, 0.9, 0.28, 0.6);
 			vec3 band_n = normalize(vec3(0.35, 0.55, 0.76));
 			float band = exp(-pow(dot(d, band_n) / 0.2, 2.0)) * fbm(vec2(atan(d.x, d.z), y) * 6.0);
 			c += (s + vec3(0.55, 0.6, 0.8) * band * 0.06) * fade * stars;

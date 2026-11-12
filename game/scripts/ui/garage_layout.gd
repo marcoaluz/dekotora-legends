@@ -158,6 +158,7 @@ static func _bottom(vb: VBoxContainer, ui: Dictionary) -> void:
 	vb.add_child(row)
 	var back: Button = GarageKeys.key(Tr.t("menu.back"), "chevron-left", false, 34, 15, false)
 	back.name = "Back"
+	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	back.custom_minimum_size.x = 96
 	row.add_child(back)
 	row.add_child(UiKit.spacer())

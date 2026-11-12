@@ -1,0 +1,56 @@
+== test_a*: 29 testes, 0 falharam
+== test_b*: 18 testes, 0 falharam
+== test_c*: 123 testes, 0 falharam
+== test_d*: 55 testes, 0 falharam
+== test_e*: 18 testes, 0 falharam
+== test_f*: 28 testes, 0 falharam
+== test_g*: 49 testes, 0 falharam
+== test_h*: 25 testes, 0 falharam
+== test_i*: 32 testes, 0 falharam
+== test_k*: 8 testes, 0 falharam
+== test_l*: 49 testes, 0 falharam
+== test_m*: 34 testes, 0 falharam
+== test_n*: 10 testes, 0 falharam
+== test_o*: 15 testes, 0 falharam
+== test_p*: 108 testes, 0 falharam
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+WARNING: 1 RID of type "CanvasItem" was leaked.
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+== test_q*: 8 testes, 0 falharam
+== test_r*: 142 testes, 5 falharam
+        - 4 rivais na lista (esperado 4, veio 5)
+        - aparece na lista (esperado 5, veio 6)
+      2         - boss_kanto cabine (esperado jac, veio chata)
+      2         - boss_kanto cor (esperado 0c0b0e, veio e9eef5)
+      2         - boss_kanto luzes como antes (esperado sequential, veio steady)
+        - boss_kanto nivel 1: mesmas pecas da T-313 (esperado ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "ladder_neon", "mirror_stay_grand", "mural_ryu_naniwa", "rb_double_deck", "rearpaint_ryu_naniwa", "rocket_frame", "roofpaint_03", "skirt_neon_arrows", "underglow_tube", "visor_neon_frame"], veio [])
+        - boss_kanto nivel 2: mesmas pecas da T-313 (esperado ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "ladder_neon", "mirror_stay_grand", "mural_ryu_naniwa", "rb_double_deck", "rearpaint_ryu_naniwa", "rocket_frame", "roofpaint_03", "skirt_neon_arrows", "underglow_tube", "visor_neon_frame"], veio [])
+        - boss_kanto nivel 3: mesmas pecas da T-313 (esperado ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "ladder_neon", "mirror_stay_grand", "mural_ryu_naniwa", "rb_double_deck", "rearpaint_ryu_naniwa", "rocket_frame", "roofpaint_03", "skirt_neon_arrows", "underglow_tube", "visor_neon_frame"], veio ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "csign_neon", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "interior_curtain", "ladder_neon", "lip_led_wing", "mirror_stay_grand", "mural_ryu_t337", "plate_wing_front", "rb_double_deck", "rearpaint_ryu_t337", "rocket_frame", "roofbox_led", "roofpaint_ryu_t337", "skirt_neon_arrows", "stack_neon_twin", "step_metal_led", "trim_led_band", "underglow_tube", "visor_neon_frame"])
+      2         - boss_kanto_02 cabine (esperado jac, veio chata)
+      2         - boss_kanto_02 cor (esperado 0c0b0e, veio e9eef5)
+      2         - boss_kanto_02 luzes como antes (esperado sequential, veio steady)
+        - boss_kanto_02 nivel 1: mesmas pecas da T-313 (esperado ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "ladder_neon", "mirror_stay_grand", "mural_ryu_naniwa", "rb_double_deck", "rearpaint_ryu_naniwa", "rocket_frame", "roofpaint_03", "skirt_neon_arrows", "underglow_tube", "visor_neon_frame"], veio [])
+        - boss_kanto_02 nivel 2: mesmas pecas da T-313 (esperado ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "ladder_neon", "mirror_stay_grand", "mural_ryu_naniwa", "rb_double_deck", "rearpaint_ryu_naniwa", "rocket_frame", "roofpaint_03", "skirt_neon_arrows", "underglow_tube", "visor_neon_frame"], veio [])
+        - boss_kanto_02 nivel 3: mesmas pecas da T-313 (esperado ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "ladder_neon", "mirror_stay_grand", "mural_ryu_naniwa", "rb_double_deck", "rearpaint_ryu_naniwa", "rocket_frame", "roofpaint_03", "skirt_neon_arrows", "underglow_tube", "visor_neon_frame"], veio ["aux_cannon", "boxlight_neon_l", "boxlight_neon_r", "boxlight_neon_rear", "boxlight_neon_top", "csign_neon", "deck_triple_sign", "fb_wrap_tower", "fender_neon_line", "horn_ship", "hub_neon_spinner", "interior_curtain", "ladder_neon", "lip_led_wing", "mirror_stay_grand", "mural_ryu_t337", "plate_wing_front", "rb_double_deck", "rearpaint_ryu_t337", "rocket_frame", "roofbox_led", "roofpaint_ryu_t337", "skirt_neon_arrows", "stack_neon_twin", "step_metal_led", "trim_led_band", "underglow_tube", "visor_neon_frame"])
+        - busca (esperado 1, veio 2)
+      6         - chefe preto e vermelho (esperado preto_vermelho, veio )
+        - comeca com 20 espacos (4 + 16 livres) (esperado 16, veio 15)
+        - nivel -> perfil da garagem -> nivel sem perder nada
+        - nivel 3 vazio cai no 2 (esperado 2, veio 0)
+        - nivel 3 vazio: corrida usa o 2 (esperado 2, veio 0)
+        - ordem da lista = ordem da Campanha (esperado ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto"], veio ["boss_kanto", "rival_coast", "rival_urban", "rival_mountain"])
+        - semaforo amarelo (grade que nao cabe)
+  FALHA test_rival_editor_t314.gd :: test_list_sheet_and_actions
+  FALHA test_rivals_t314.gd :: test_migrated_levels_keep_the_t313_truck
+  FALHA test_rivals_t314.gd :: test_profile_round_trip_and_copy_from_my_truck
+  FALHA test_rivals_t314.gd :: test_rivals_live_in_folders
+  FALHA test_rivals_t314.gd :: test_stage_forces_a_level_and_empty_falls_back
+== test_s*: 75 testes, 0 falharam
+== test_t*: 127 testes, 0 falharam
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+WARNING: 25 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+== test_u*: 14 testes, 0 falharam
+== test_v*: 23 testes, 0 falharam
+== test_w*: 19 testes, 0 falharam
+TOTAL: 1009 testes, 5 falharam

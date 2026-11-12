@@ -11,7 +11,9 @@ const TEST_CFG := "user://test_settings_t336.cfg"
 
 ## Liga/desliga de cada aba: texto (chave i18n) -> propriedade do Settings.
 const TOGGLES: Dictionary = {
-	"controls": {"options.haptics": "haptics"},
+	"controls": {"options.haptics": "haptics", "options.touch_lefty": "touch_lefty", "options.touch_safe": "touch_safe",
+		"options.throttle_progressive": "throttle_progressive", "options.tilt": "use_tilt", "options.tilt_invert": "tilt_invert",
+		"options.touch_click": "touch_click"},
 	"graphics": {"options.show_fps": "show_fps", "options.fx_speed": "fx_speed", "options.fx_reflections": "fx_reflections",
 		"options.fx_trails": "fx_trails", "options.fx_rain": "fx_rain", "options.fx_impact": "fx_impact", "options.fx_life": "fx_life",
 		"options.combo_hud": "combo_hud", "options.fx_drama": "fx_drama", "options.fx_reduce_flash": "fx_reduce_flash",
@@ -22,6 +24,7 @@ const TOGGLES: Dictionary = {
 }
 ## Escolhas em teclas: texto -> [propriedade, valores na ordem das teclas].
 const CHOICES: Dictionary = {
+	"controls": {"options.touch_overlay": ["touch_overlay", [0, 1, 2]]},
 	"graphics": {"options.menu_bg": ["menu_bg", ["a", "b"]], "options.race_cam": ["race_cam", ["near", "standard", "far", "cinema", "orbit"]],
 		"options.mirror": ["mirror_mode", [0, 1, 2]], "options.cockpit_sway": ["cockpit_sway", [0, 1, 2]]},
 	"audio": {"options.engine_sound": ["engine_sound", ["", "loops", "rec", "synth", "mix", "old"]], "options.voice_subs": ["voice_subs", [0, 1, 2]]},

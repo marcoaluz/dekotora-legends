@@ -145,6 +145,7 @@ func _footer() -> HBoxContainer:
 	back.name = "Back"
 	back.custom_minimum_size.x = 132
 	back.pressed.connect(func() -> void: back_pressed.emit())
+	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	foot.add_child(back)
 	_boss_board(foot)                         # T-301: a foto do chefe da regiao (Rival1) e se ele aceita o desafio
 	var done: Array = _gs.contracts_state()["done"]

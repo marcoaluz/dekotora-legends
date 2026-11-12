@@ -84,7 +84,7 @@ func _process(delta: float) -> void:
 func _apply_layout() -> void:
 	var ins: Rect2 = _insets()
 	var sc: float = _wanted_scale()
-	var key: String = "%s|%s|%s|%.2f|%.2f" % [size, ins, touch_layout, sc, Settings.touch_scale]
+	var key: String = "%s|%s|%s|%.2f|%s" % [size, ins, touch_layout, sc, TouchControls.layout_key()]
 	if key == _layout_key:
 		return
 	_layout_key = key
@@ -95,7 +95,8 @@ func _apply_layout() -> void:
 	layout.inset_b = ins.size.y
 	layout.touch = touch_layout
 	layout.want_scale = sc
-	layout.buttons = TouchControls.button_layout(size, Settings.touch_scale) if touch_layout else {}
+	layout.buttons = TouchControls.live_layout(size) if touch_layout else {}
+	layout.lefty = touch_layout and bool(Settings.touch_lefty)
 	layout.compute()
 	_place(clocks, layout.clocks_at, layout.clocks_s)
 	_place(gauge, layout.gauge_at, layout.cluster_s)
@@ -107,6 +108,8 @@ func _apply_layout() -> void:
 	gauge.fancy = not touch_layout or Settings.quality >= 2
 	if cam_button != null:
 		_place(cam_button, layout.cam_at, layout.s)
+		if cam_button is RaceCamButton:
+			(cam_button as RaceCamButton).compact = touch_layout
 	if mirror != null:
 		mirror.position.y = layout.mirror_top
 	if event_hud != null:
@@ -132,15 +135,7 @@ func _wanted_scale() -> float:
 func _insets() -> Rect2:
 	if _safe_override.position.x >= 0.0:
 		return _safe_override
-	if not OS.has_feature("mobile"):
-		return Rect2()
-	var safe: Rect2i = DisplayServer.get_display_safe_area()
-	var scr: Vector2i = DisplayServer.window_get_size()
-	if safe.size.x <= 0 or scr.x <= 0:
-		return Rect2()
-	var k: float = size.x / float(scr.x)
-	return Rect2(maxf(safe.position.x, 0) * k, maxf(safe.position.y, 0) * k,
-			maxf(scr.x - safe.end.x, 0) * k, maxf(scr.y - safe.end.y, 0) * k)
+	return SafeArea.insets(size)
 
 
 ## Copies the truck state into the components (they only draw).
@@ -198,7 +193,10 @@ func _draw() -> void:
 		HudStyle.lbl(self, fp, "FPS %d" % Engine.get_frames_per_second(), 8, Color(1, 1, 1, 0.6))
 	if countdown > 0.0:
 		HudStyle.num(self, Vector2(0, size.y * 0.47), "%d" % int(ceil(countdown)), 56, HudStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER, w)
-		HudStyle.num(self, Vector2(0, size.y * 0.57), Tr.t("hud.lane_hint"), 11, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_CENTER, w)
+		var hint: String = Tr.t("hud.lane_hint")       # T-362: on dark glass (it was unreadable over a painted truck)
+		var hw: float = HudStyle.text_width(hint, 11) + 16.0
+		HudStyle.panel(self, Rect2(w * 0.5 - hw * 0.5, size.y * 0.57 - 11.5, hw, 16.0))
+		HudStyle.num(self, Vector2(0, size.y * 0.57), hint, 11, Color(1, 1, 1, 0.9), HORIZONTAL_ALIGNMENT_CENTER, w)
 		_draw_cargo_notice(w)
 	elif banner_time > 0.0:
 		HudStyle.num(self, Vector2(0, size.y * 0.36), banner, 26, HudStyle.PINK, HORIZONTAL_ALIGNMENT_CENTER, w)

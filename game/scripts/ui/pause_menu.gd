@@ -1,70 +1,69 @@
 class_name PauseMenu
 extends Control
-## Tela de pausa da corrida SEM escurecer a pista (ATB-1): icone, titulo e 3 blocos (continuar, revanche,
-## desistir) + Configuracoes. Centralizada por containers (T-138; antes ficava presa em x = 150 da tela de 960).
+## Pause of the race WITHOUT darkening the road (ATB-1), centred (T-138). T-362: redone with the UI kit (it was the
+## last screen with the flat rounded cards): a small riveted steel plate, the title on a lacquer band, CONTINUAR as
+## the one neon of the screen, the other actions as panel keys (REVANCHE / DESISTIR, CONFIGURAÇÕES / REVER CONTROLES,
+## CÂMERA LIVRE when allowed). Same signals and the same order of the first three actions as before.
 
 signal resume_pressed
 signal rematch_pressed
 signal giveup_pressed
 signal options_pressed
-signal freecam_pressed            # T-181: camera livre (so aparece se `freecam_enabled`)
+signal controls_pressed           # T-362: "Rever controles" (the race opens the ControlsHint)
+signal freecam_pressed            # T-181: free camera (only with `freecam_enabled`)
+
+const PLATE_W: float = 348.0
 
 var first_button: Button
-var freecam_enabled: bool = false  # defina ANTES de entrar na arvore (o _ready monta os botoes)
+var freecam_enabled: bool = false  # set BEFORE entering the tree (_ready builds the buttons)
+var keys: Dictionary = {}          # id -> Button (tests)
 
 
 func _ready() -> void:
-	theme = UiTheme.make()
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)      # offsets tambem: so a ancora deixava a caixa com 480 px
+	theme = KitPalette.theme()
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
+	var plate: MetalPlate = MetalPlate.make(Color(KitPalette.STEEL_DARK, 0.94), 4)
+	plate.name = "Plate"
+	plate.custom_minimum_size.x = PLATE_W
+	center.add_child(plate)
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 18)
-	center.add_child(col)
-	var ic := TextureRect.new()
-	ic.texture = UiKit.icon("pause")
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(0, 40)
-	col.add_child(ic)
-	var title: Label = UiKit.heading(Tr.t("race.paused"), 36)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	title.add_theme_constant_override("outline_size", 8)
-	col.add_child(title)
+	col.add_theme_constant_override("separation", 10)
+	plate.add_child(col)
+	var band: TitleBand = TitleBand.make(KitPalette.NAVY_LIGHT, KitPalette.GOLD)
+	band.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	band.row.add_child(KamonIcon.make("road", 22.0, KitPalette.GOLD))
+	var title: GoldText = GoldText.make(Tr.t("race.paused"), 24, GoldText.Metal.GOLD)
+	title.name = "Title"
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	band.row.add_child(title)
+	col.add_child(band)
+	var go: NeonButton = NeonButton.make(Tr.t("race.resume"), Vector2(0, 48))
+	go.pressed.connect(func() -> void: resume_pressed.emit())
+	col.add_child(go)
+	first_button = go
+	keys["resume"] = go
+	_row(col, [["rematch", Tr.t("race.rematch"), rematch_pressed], ["giveup", Tr.t("race.giveup"), giveup_pressed]])
+	_row(col, [["options", Tr.t("menu.settings"), options_pressed], ["controls", Tr.t("race.review_controls"), controls_pressed]])
+	if freecam_enabled:                            # T-181: way into the free camera on the phone (PC: also F1)
+		_row(col, [["freecam", Tr.t("race.freecam"), freecam_pressed]])
+
+
+func _row(col: VBoxContainer, items: Array) -> void:
 	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 8)
 	col.add_child(row)
-	var tiles: Array = [
-		[Tr.t("race.resume"), "play", resume_pressed],
-		[Tr.t("race.rematch"), "rotate-ccw", rematch_pressed],
-		[Tr.t("race.giveup"), "flag", giveup_pressed],
-	]
-	for t in tiles:
-		var b: Button = UiTheme.button(String(t[0]), Vector2(150, 120))
-		b.icon = UiKit.icon(String(t[1]))
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		b.add_theme_constant_override("icon_max_width", 40)
-		b.add_theme_font_size_override("font_size", 17)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var sig: Signal = t[2]
-		b.pressed.connect(func() -> void: sig.emit())
-		row.add_child(b)
-		if first_button == null:
-			first_button = b
-			b.add_theme_stylebox_override("normal", UiTheme.box(Color(1, 0.18, 0.53, 0.22), UiTheme.PINK, 1, 10, 10))
-	var opt: Button = UiTheme.button(Tr.t("menu.settings"), Vector2(220, 40))
-	opt.pressed.connect(func() -> void: options_pressed.emit())
-	opt.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	col.add_child(opt)
-	if freecam_enabled:                            # T-181: entrada da camera livre no celular (no PC tambem e F1)
-		var fc: Button = UiTheme.button(Tr.t("race.freecam"), Vector2(220, 40))
-		fc.icon = UiKit.icon("camera")
-		fc.pressed.connect(func() -> void: freecam_pressed.emit())
-		fc.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		col.add_child(fc)
+	for it in items:
+		var k: Keycap = Keycap.make(String(it[1]), "", Vector2(0, 42))
+		k.name = "Key_" + String(it[0])
+		k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		k.add_theme_font_size_override("font_size", 17)
+		k.clip_text = false
+		var sig: Signal = it[2]
+		k.pressed.connect(func() -> void: sig.emit())
+		row.add_child(k)
+		keys[String(it[0])] = k

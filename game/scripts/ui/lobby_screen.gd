@@ -147,6 +147,7 @@ func _show_connect() -> void:
 	v.add_child(go)
 	var back: Button = UiKit.back_button()
 	back.pressed.connect(func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"))
+	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	v.add_child(back)
 	go.grab_focus.call_deferred()
 

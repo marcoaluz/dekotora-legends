@@ -57,6 +57,9 @@ var _fps_n: int = 0
 var _fps_max_calls: int = 0           # --fps-log: maior numero de chamadas de desenho no periodo (batidas, T-141)
 var _fps_age: float = 0.0              # s desde o 1o quadro (--fps-log: picos so depois de carregar)
 var _pause_first: Button
+var _touch: TouchControls            # T-362: controles na tela (pedais); visiveis conforme o ultimo dispositivo
+var _hint: ControlsHint              # T-362: dica de controles na contagem (3 primeiras corridas)
+var _warm: ShaderWarmup              # T-362: pre-aquecimento dos shaders na abertura/contagem (sem travadinha na corrida)
 var _audio: RaceAudio
 var _rival_audio: Array[EngineAudio] = []
 var _prev_passing: bool = false
@@ -356,13 +359,17 @@ func _ready() -> void:
 				_prev[k] = Vector2(sim.trucks[k].z, sim.trucks[k].x)
 			_countdown = 0.0
 			_debug_start = true
-	var touch: bool = (DisplayServer.is_touchscreen_available() or "--touch" in args or gs.profile.get("force_touch", false)) \
-			and not "--no-touch" in args              # T-202: --no-touch = PC layout in screenshots
+	_touch = TouchControls.new()                     # T-362: sempre existe; so aparece se o ultimo dispositivo foi toque
+	_touch.target = input
+	if "--no-touch" in args:                          # T-202: --no-touch = PC layout in screenshots
+		_touch.force = InputDevice.Overlay.NEVER
+	elif "--touch" in args or gs.profile.get("force_touch", false):
+		_touch.force = InputDevice.Overlay.ALWAYS
+	layer.add_child(_touch)
+	_touch.tapped.connect(_on_touch_tap)
+	_touch.held.connect(_on_touch_hold)
+	var touch: bool = _touch.active
 	_hud.touch_layout = touch
-	if touch:
-		var tc := TouchControls.new()
-		tc.target = input
-		layer.add_child(tc)
 	_camv = RaceCamView.new()
 	add_child(_camv)
 	_camv.anchor_node = _trucks[player]
@@ -375,6 +382,8 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(func() -> void: _camv.layout(get_viewport().get_visible_rect().size.x / 2.0))
 	_setup_cockpit(q, world["env"])
 	_build_pause_menu()
+	_hint = ControlsHint.for_race(layer, _touch, _debug_start or _demo.active() or "--autoplay" in args)
+	_warm = ShaderWarmup.start(self)
 	_fps_log = "--fps-log" in args
 	if PerfProbe.enabled():                      # T-289: medidor de desempenho (APK de teste; so le o motor)
 		var probe := PerfProbe.new()
@@ -393,6 +402,12 @@ func _ready() -> void:
 		_toggle_pause.call_deferred()
 		if "--pause-options" in args:            # T-336 capturas: as opcoes abertas na pausa
 			_pause_options.call_deferred()
+		for a in args:                           # T-362 capturas: --pause-review=keyboard|gamepad|touch (Rever controles)
+			if a.begins_with("--pause-review="):
+				var kind: int = InputDevice.IDS.find(a.substr(15))
+				(func() -> void:
+					var h: ControlsHint = ControlsHint.open_review(_pause_root)
+					h.kind = maxi(kind, 0)).call_deferred()
 	if _demo.mode.begins_with("result"):         # --demo=result|result_lose|result_timeout: so a tela (nao grava no perfil)
 		_result_shown = true
 		_open_result.call_deferred(ResultScreen.demo_result(_demo.mode), "res://scenes/menu/main_menu.tscn")
@@ -446,6 +461,8 @@ func _resolve_time_of_day() -> TimeOfDay:
 
 
 func _setup_audio() -> void:
+	if not "--no-warmup" in OS.get_cmdline_user_args():      # T-362: sons da corrida lidos em segundo plano (sem travadinha na 1a troca de marcha)
+		get_node("/root/AudioBus").warm(["sfx/truck/", "sfx/crash/", "sfx/ui/", "sfx/ambient/", "sfx/net/"] as Array[String])
 	_audio = RaceAudio.new()
 	_audio.sim = sim                             # T-141: volume das batidas dos outros pela distancia
 	add_child(_audio)
@@ -748,6 +765,11 @@ func _build_pause_menu() -> void:
 	menu.rematch_pressed.connect(_rematch)
 	menu.giveup_pressed.connect(_give_up)
 	menu.options_pressed.connect(_pause_options)
+	menu.controls_pressed.connect(func() -> void:      # T-362: Rever controles
+		var h: ControlsHint = ControlsHint.open_review(_pause_root)
+		h.closed.connect(func() -> void:
+			if _pause_first != null and _pause_layer.visible:
+				_pause_first.grab_focus()))
 	_pause_first = menu.first_button
 	_pause_root = menu
 
@@ -788,6 +810,22 @@ func _toggle_pause() -> void:
 		get_tree().create_timer(0.8, true).timeout.connect(func() -> void: _demo.snap(get_viewport(), "pausa"))
 
 
+## T-362: botoes de um toque dos controles na tela (cada um com o seu dedo: funcionam com o acelerador apertado).
+func _on_touch_tap(id: String) -> void:
+	match id:
+		"camera":
+			if _camv != null and _camv.button != null:
+				_camv.button.pressed.emit()
+		"pause":
+			_toggle_pause()
+
+
+## Segurar a CAMERA = visao de dentro da cabine (o mesmo que o icone do volante / tecla F).
+func _on_touch_hold(id: String) -> void:
+	if id == "camera" and _camv != null and _camv.button != null and _camv.button.cockpit_icon:
+		_camv.button.cockpit_pressed.emit()
+
+
 ## T-217: adaptacao do olho na entrada/saida dos tuneis (so no PC com Forward+).
 func _adapt_exposure(dt: float) -> void:
 	if _exposure == null:
@@ -803,7 +841,10 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		var was: bool = get_tree().paused
 		_toggle_pause()
+		if get_tree().paused != was:                 # T-362: Esc tambem e "cancelar": sem isto o BackNav despausava na hora
+			get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -814,7 +855,8 @@ func _process(delta: float) -> void:
 		_fps_n += 1
 		_fps_age += delta
 		if delta > 0.05 and _fps_age > 1.5:
-			print("PICO: quadro de %.0f ms (t=%.1f s)" % [delta * 1000.0, sim.time])
+			print("PICO: quadro de %.0f ms (t=%.1f s, %d km/h, z=%d m)" % [delta * 1000.0, sim.time, int(sim.trucks[player].speed * 3.6),
+					int(sim.trucks[player].z)])
 		_fps_max_calls = maxi(_fps_max_calls, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 		var in_intro: bool = _intro != null and _intro.running()      # T-156: periodos de 2 s durante a abertura
 		if _fps_t >= (2.0 if in_intro else 5.0):
@@ -841,7 +883,8 @@ func _process(delta: float) -> void:
 			return
 	if _countdown > 0.0:
 		var before: float = _countdown
-		_countdown -= dt
+		if online or _warm == null or not is_instance_valid(_warm) or not _warm.holding():
+			_countdown -= dt                         # T-362: offline a contagem espera o pre-aquecimento (ate 6 s, 1a vez)
 		if online and float(Net.pending_setup.get("countdown_total", 0.0)) > 0.0 and not _net_racing:
 			var left: float = float(Net.pending_setup["countdown_total"]) - _net_elapsed()   # mesmo relogio do servidor
 			_countdown = maxf(left, 0.0001) if left > -0.4 else 0.0     # espera o "largou" do servidor (ou 0,4 s a mais)
@@ -1228,6 +1271,10 @@ func _scrape_sparks(t: TruckSim, dt: float) -> void:
 
 func _update_hud() -> void:
 	_update_truck_lights()
+	if _touch != null:
+		_hud.touch_layout = _touch.active        # T-362: o HUD acompanha os controles na tela
+	if _hint != null and is_instance_valid(_hint):
+		_hint.tick(_countdown, _hud_layer.visible)
 	_hud.countdown = _countdown
 	_hud.rival_idx = _rival_idx[0] if not _rival_idx.is_empty() else -1
 	_hud.cargo_notice = _cargo_notice
