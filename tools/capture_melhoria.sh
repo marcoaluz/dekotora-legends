@@ -5,7 +5,8 @@
 # Uso (raiz do projeto, Git Bash): bash tools/capture_melhoria.sh FASE [casos...] [-- flags extras da corrida]
 #   grava docs/capturas/FASE/<pc|cel>_<caso>.png
 #   casos: menu garagem opcoes opcoes_controles corrida_dia corrida_noite contagem duelo pausa vitoria derrota
-#   SO=pc ou SO=cel roda um lado so.   TAB=1 acrescenta o tablet 4:3 (tab_<caso>.png, 1440x1080, so corrida).
+#   SO=pc ou SO=cel roda um lado so (tambem SO=tab = tablet 4:3 1440x1080 e SO=c16 = celular 16:9 1920x1080,
+#   os dois so nas telas de corrida).   TAB=1 acrescenta o tablet aos lados padrao.
 source "$(dirname "$0")/env.sh"
 FASE="${1:?fase (ex.: fase0)}"
 shift
@@ -23,8 +24,9 @@ run() {   # lado, caso, cena, atraso, flags...
   local side="$1" name="$2" scene="$3" delay="$4"
   shift 4
   local pre=() size=1920x1080 q=3 touch="--no-touch"
-  if [ "$side" = cel ]; then pre=(--rendering-method gl_compatibility); size=2400x1080; q=1; touch="--touch --hud-scale=1.25 --safe-area=22,0,0,0"; fi
-  if [ "$side" = tab ]; then pre=(--rendering-method gl_compatibility); size=1440x1080; q=1; touch="--touch --hud-scale=1.0"; fi
+  if [ "$side" = cel ]; then pre=(--rendering-method gl_compatibility); size=2400x1080; q=1; touch="--touch --touch-scale=1.0 --hud-scale=1.25 --safe-area=22,0,0,0"; fi
+  if [ "$side" = tab ]; then pre=(--rendering-method gl_compatibility); size=1440x1080; q=1; touch="--touch --touch-scale=0.6 --hud-scale=1.0"; fi
+  if [ "$side" = c16 ]; then pre=(--rendering-method gl_compatibility); size=1920x1080; q=1; touch="--touch --touch-scale=1.0 --hud-scale=1.25"; fi
   local f="$ABS/${side}_${name}.png"
   rm -f "$f"
   for TRY in 1 2; do
@@ -39,7 +41,7 @@ MENU=res://scenes/menu/main_menu.tscn
 RACE_SCN=res://scenes/race/race3d.tscn
 for side in $SIDES; do
   for c in "${CASES[@]}"; do
-    if [ "$side" = tab ]; then case "$c" in corrida_*|contagem|pausa) ;; *) continue ;; esac; fi
+    if [ "$side" = tab ] || [ "$side" = c16 ]; then case "$c" in corrida_*|contagem|pausa) ;; *) continue ;; esac; fi
     case "$c" in
       menu) run $side $c $MENU 4 --no-perf --no-prefetch --demo-body=base --lang=pt-BR ;;
       garagem) run $side $c res://scenes/garage/garage.tscn 3 --demo --lang=pt-BR --shot-size=$([ $side = cel ] && echo 2400x1080 || echo 1920x1080) ;;

@@ -111,6 +111,7 @@ func test_touch_eye_button_hold_and_slide() -> void:
 	var tc := TouchControls.new()
 	var input := LocalInput.new()
 	tc.target = input
+	tc.force = InputDevice.Overlay.ALWAYS
 	Engine.get_main_loop().root.add_child(tc)
 	var b: Dictionary = tc._buttons
 	var c: Vector2 = b["look"]["center"]

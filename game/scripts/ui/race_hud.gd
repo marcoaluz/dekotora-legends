@@ -84,7 +84,7 @@ func _process(delta: float) -> void:
 func _apply_layout() -> void:
 	var ins: Rect2 = _insets()
 	var sc: float = _wanted_scale()
-	var key: String = "%s|%s|%s|%.2f|%.2f" % [size, ins, touch_layout, sc, Settings.touch_scale]
+	var key: String = "%s|%s|%s|%.2f|%s" % [size, ins, touch_layout, sc, TouchControls.layout_key()]
 	if key == _layout_key:
 		return
 	_layout_key = key
@@ -95,7 +95,8 @@ func _apply_layout() -> void:
 	layout.inset_b = ins.size.y
 	layout.touch = touch_layout
 	layout.want_scale = sc
-	layout.buttons = TouchControls.button_layout(size, Settings.touch_scale) if touch_layout else {}
+	layout.buttons = TouchControls.live_layout(size) if touch_layout else {}
+	layout.lefty = touch_layout and bool(Settings.touch_lefty)
 	layout.compute()
 	_place(clocks, layout.clocks_at, layout.clocks_s)
 	_place(gauge, layout.gauge_at, layout.cluster_s)
@@ -132,15 +133,7 @@ func _wanted_scale() -> float:
 func _insets() -> Rect2:
 	if _safe_override.position.x >= 0.0:
 		return _safe_override
-	if not OS.has_feature("mobile"):
-		return Rect2()
-	var safe: Rect2i = DisplayServer.get_display_safe_area()
-	var scr: Vector2i = DisplayServer.window_get_size()
-	if safe.size.x <= 0 or scr.x <= 0:
-		return Rect2()
-	var k: float = size.x / float(scr.x)
-	return Rect2(maxf(safe.position.x, 0) * k, maxf(safe.position.y, 0) * k,
-			maxf(scr.x - safe.end.x, 0) * k, maxf(scr.y - safe.end.y, 0) * k)
+	return SafeArea.insets(size)
 
 
 ## Copies the truck state into the components (they only draw).

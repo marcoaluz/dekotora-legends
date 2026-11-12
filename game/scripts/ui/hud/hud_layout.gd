@@ -35,6 +35,7 @@ var inset_b: float = 0.0
 var touch: bool = false
 var want_scale: float = 1.0
 var buttons: Dictionary = {}               # TouchControls.button_layout(...) (touch only)
+var lefty: bool = false                    # T-362: pedals on the left (the cluster goes beside them)
 
 # results
 var s: float = 1.0                         # top panels and radar
@@ -71,7 +72,9 @@ func compute() -> HudLayout:
 	var h: float = size.y
 	s = clampf(want_scale, MIN_SCALE, 1.6)
 	pos_at = Vector2(inset_l + M, inset_t + M)
-	cam_at = Vector2(pos_at.x, pos_at.y + POS.y * s + 4.0)
+	if buttons.has("pause"):                        # T-362: PAUSE owns the corner; POSITION sits right of it
+		pos_at.x = maxf(pos_at.x, (buttons["pause"]["hit"] as Rect2).end.x + 3.0)
+	cam_at = Vector2(inset_l + M, pos_at.y + POS.y * s + 4.0)
 	mirror_top = inset_t + M
 	_place_clocks(w)
 	if touch:
@@ -213,13 +216,21 @@ func _place_cluster_touch(w: float, h: float) -> void:
 
 
 func _arrange_touch(w: float, h: float, cs: float) -> void:
-	var right: float = w - inset_r - M
-	for name in ["brake", "throttle"]:
-		if buttons.has(name):
-			var b: Dictionary = buttons[name]
-			var c: Vector2 = b["center"]
-			right = minf(right, c.x - float(b["radius"]) * TouchControls.HIT_MUL - 4.0)
 	var bottom: float = h - inset_b - 4.0
+	if lefty:                                             # T-362: pedals bottom-left: the cluster mirrors
+		var left: float = inset_l + M
+		for name in TouchLayout.PEDALS:
+			if buttons.has(name):
+				left = maxf(left, (buttons[name]["hit"] as Rect2).end.x + 4.0)
+		gauge_at = Vector2(left, bottom - GAUGE * cs)
+		var col_left: float = gauge_at.x + GAUGE * cs + 4.0 * cs
+		seg_at = Vector2(col_left, bottom - SEG.y * cs)
+		strip_at = Vector2(col_left, seg_at.y - GAP * cs - STRIP.y * cs)
+		return
+	var right: float = w - inset_r - M
+	for name in TouchLayout.PEDALS:
+		if buttons.has(name):
+			right = minf(right, (buttons[name]["hit"] as Rect2).position.x - 4.0)
 	gauge_at = Vector2(right - GAUGE * cs, bottom - GAUGE * cs)
 	var col_right: float = gauge_at.x - 4.0 * cs
 	seg_at = Vector2(col_right - SEG.x * cs, bottom - SEG.y * cs)
@@ -228,7 +239,7 @@ func _arrange_touch(w: float, h: float, cs: float) -> void:
 
 func _touch_ok(w: float, h: float, strict: bool) -> bool:
 	for r in cluster_rects():
-		if not _clear(r) or r.position.x < inset_l + M:
+		if not _clear(r) or r.position.x < inset_l + M or r.end.x > w - inset_r - M:
 			return false
 	if not strict:
 		return true
@@ -242,8 +253,7 @@ func _touch_ok(w: float, h: float, strict: bool) -> bool:
 ## True if `r` touches no touch button (hit circles).
 func _clear(r: Rect2) -> bool:
 	for name in buttons:
-		var b: Dictionary = buttons[name]
-		if _circle_hits_rect(b["center"], float(b["radius"]) * TouchControls.HIT_MUL, r):
+		if TouchLayout.blocks(buttons[name], r):
 			return false
 	return true
 
@@ -253,6 +263,11 @@ func _free_bottom(x0: float, x1: float, top: float, bottom: float) -> float:
 	var out: float = bottom
 	for name in buttons:
 		var b: Dictionary = buttons[name]
+		if String(b.get("shape", "round")) == "pedal":       # T-362: pedals are rectangles
+			var hr: Rect2 = b["hit"]
+			if hr.position.x < x1 and hr.end.x > x0 and hr.position.y > top:
+				out = minf(out, hr.position.y - 6.0)
+			continue
 		var c: Vector2 = b["center"]
 		var rr: float = float(b["radius"]) * TouchControls.HIT_MUL
 		var dx: float = 0.0 if c.x >= x0 and c.x <= x1 else minf(absf(c.x - x0), absf(c.x - x1))

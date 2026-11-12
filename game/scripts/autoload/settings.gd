@@ -3,7 +3,12 @@ extends Node
 
 const PATH := "user://settings.cfg"
 
-var touch_scale: float = 1.0        # tamanho dos botoes de toque (0.7 .. 1.5)
+var touch_scale: float = 1.0        # tamanho dos controles na tela (0.7 .. 1.3)
+var touch_overlay: int = 0          # T-362: controles na tela 0 auto (so quando o ultimo dispositivo foi toque), 1 sempre, 2 nunca
+var touch_lefty: bool = false       # T-362: canhoto (pedais na esquerda, setas na direita)
+var touch_safe: bool = true         # T-362: controles respeitam a area segura (entalhe)
+var touch_click: bool = false       # T-362: vibracao curta (15 ms) ao apertar um controle
+var throttle_progressive: bool = false   # T-362: a altura do dedo no pedal da 50-100% do acelerador
 var use_tilt: bool = false          # direcao por inclinacao (acelerometro)
 var tilt_invert: bool = false
 var music_volume: float = 0.8
@@ -50,6 +55,7 @@ const GRAPHICS_VERSION: int = 2
 
 
 func _ready() -> void:
+	InputDevice.start(OS.has_feature("mobile"))
 	if OS.has_feature("mobile"):
 		quality = 1
 		fx_life = false                          # T-189: celular fica igual a antes; o jogador pode ligar
@@ -84,6 +90,11 @@ func _ready() -> void:
 	quality = UltraLook.clamp_quality(quality)    # Ultra so com Forward+ (celular: Compatibility -> Alta no maximo)
 
 
+## T-362: the last device used (keyboard/mouse, gamepad, touch) is known in every screen.
+func _input(event: InputEvent) -> void:
+	InputDevice.note(event)
+
+
 ## Subtitle mode that matches a UI language (1 Portuguese, 2 English).
 static func sub_for(lang: String) -> int:
 	return 2 if lang == "en" else 1
@@ -103,7 +114,12 @@ func load_settings(path: String = PATH) -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(path) != OK:
 		return
-	touch_scale = clampf(float(cfg.get_value("controls", "touch_scale", touch_scale)), 0.7, 1.5)
+	touch_scale = clampf(float(cfg.get_value("controls", "touch_scale", touch_scale)), 0.7, 1.3)
+	touch_overlay = clampi(int(cfg.get_value("controls", "touch_overlay", touch_overlay)), 0, 2)
+	touch_lefty = bool(cfg.get_value("controls", "touch_lefty", touch_lefty))
+	touch_safe = bool(cfg.get_value("controls", "touch_safe", touch_safe))
+	touch_click = bool(cfg.get_value("controls", "touch_click", touch_click))
+	throttle_progressive = bool(cfg.get_value("controls", "throttle_progressive", throttle_progressive))
 	use_tilt = bool(cfg.get_value("controls", "use_tilt", use_tilt))
 	tilt_invert = bool(cfg.get_value("controls", "tilt_invert", tilt_invert))
 	music_volume = float(cfg.get_value("audio", "music_volume", music_volume))
@@ -157,6 +173,11 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("controls", "touch_scale", touch_scale)
 	cfg.set_value("controls", "use_tilt", use_tilt)
 	cfg.set_value("controls", "tilt_invert", tilt_invert)
+	cfg.set_value("controls", "touch_overlay", touch_overlay)
+	cfg.set_value("controls", "touch_lefty", touch_lefty)
+	cfg.set_value("controls", "touch_safe", touch_safe)
+	cfg.set_value("controls", "touch_click", touch_click)
+	cfg.set_value("controls", "throttle_progressive", throttle_progressive)
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
 	cfg.set_value("audio", "engine_sound", engine_sound)

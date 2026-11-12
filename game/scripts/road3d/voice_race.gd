@@ -64,7 +64,8 @@ static func attach(parent: Node, sim_: RaceSim, player_: int, online_: bool, voi
 		for c in hud_layer.get_children():
 			if c is TouchControls:
 				v.touch = c
-				v.subtitle.y_frac = VoiceSubtitle.Y_FRAC_TOUCH
+				if (c as TouchControls).active:
+					v.subtitle.y_frac = VoiceSubtitle.Y_FRAC_TOUCH
 	return v
 
 
@@ -136,8 +137,8 @@ func _process(dt: float) -> void:
 	if _demo_sub and subtitle != null and not subtitle.showing():
 		subtitle.show_line(names[1] if names.size() > 1 else "Rival", VoiceBank.text("anego_f30", "28"), 30.0)
 	if _demo_wheel and wheel != null and not wheel.open:       # --voice-wheel: wheel open (screenshots)
-		wheel.show_at(VoiceWheel.clamp_center(TouchControls.button_layout(touch.size, Settings.touch_scale)["voice"]["center"],
-				get_viewport().get_visible_rect().size / 2.0) if touch != null else _wheel_center(), _wheel_labels())
+		wheel.show_at(VoiceWheel.clamp_center(touch.buttons()["voice"]["center"],
+				get_viewport().get_visible_rect().size / 2.0) if touch != null and touch.active else _wheel_center(), _wheel_labels())
 		wheel.selected = 0
 		return
 	if input != null:
@@ -184,7 +185,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _wheel_center() -> Vector2:
 	var hud: Vector2 = get_viewport().get_visible_rect().size / 2.0
 	if input != null and input.touch_voice and touch != null:
-		var b: Dictionary = TouchControls.button_layout(touch.size, Settings.touch_scale)
+		var b: Dictionary = touch.buttons()
 		return VoiceWheel.clamp_center(b["voice"]["center"], hud)
 	return Vector2(hud.x * 0.5, hud.y * 0.42)
 

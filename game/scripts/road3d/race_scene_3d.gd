@@ -56,6 +56,7 @@ var _fps_n: int = 0
 var _fps_max_calls: int = 0           # --fps-log: maior numero de chamadas de desenho no periodo (batidas, T-141)
 var _fps_age: float = 0.0              # s desde o 1o quadro (--fps-log: picos so depois de carregar)
 var _pause_first: Button
+var _touch: TouchControls            # T-362: controles na tela (pedais); visiveis conforme o ultimo dispositivo
 var _audio: RaceAudio
 var _rival_audio: Array[EngineAudio] = []
 var _prev_passing: bool = false
@@ -352,13 +353,17 @@ func _ready() -> void:
 				_prev[k] = Vector2(sim.trucks[k].z, sim.trucks[k].x)
 			_countdown = 0.0
 			_debug_start = true
-	var touch: bool = (DisplayServer.is_touchscreen_available() or "--touch" in args or gs.profile.get("force_touch", false)) \
-			and not "--no-touch" in args              # T-202: --no-touch = PC layout in screenshots
+	_touch = TouchControls.new()                     # T-362: sempre existe; so aparece se o ultimo dispositivo foi toque
+	_touch.target = input
+	if "--no-touch" in args:                          # T-202: --no-touch = PC layout in screenshots
+		_touch.force = InputDevice.Overlay.NEVER
+	elif "--touch" in args or gs.profile.get("force_touch", false):
+		_touch.force = InputDevice.Overlay.ALWAYS
+	layer.add_child(_touch)
+	_touch.tapped.connect(_on_touch_tap)
+	_touch.held.connect(_on_touch_hold)
+	var touch: bool = _touch.active
 	_hud.touch_layout = touch
-	if touch:
-		var tc := TouchControls.new()
-		tc.target = input
-		layer.add_child(tc)
 	_camv = RaceCamView.new()
 	add_child(_camv)
 	_camv.anchor_node = _trucks[player]
@@ -779,6 +784,22 @@ func _toggle_pause() -> void:
 		_pause_first.grab_focus()
 	if _pause_layer.visible and _demo.shot_dir != "":
 		get_tree().create_timer(0.8, true).timeout.connect(func() -> void: _demo.snap(get_viewport(), "pausa"))
+
+
+## T-362: botoes de um toque dos controles na tela (cada um com o seu dedo: funcionam com o acelerador apertado).
+func _on_touch_tap(id: String) -> void:
+	match id:
+		"camera":
+			if _camv != null and _camv.button != null:
+				_camv.button.pressed.emit()
+		"pause":
+			_toggle_pause()
+
+
+## Segurar a CAMERA = visao de dentro da cabine (o mesmo que o icone do volante / tecla F).
+func _on_touch_hold(id: String) -> void:
+	if id == "camera" and _camv != null and _camv.button != null and _camv.button.cockpit_icon:
+		_camv.button.cockpit_pressed.emit()
 
 
 ## T-217: adaptacao do olho na entrada/saida dos tuneis (so no PC com Forward+).
@@ -1221,6 +1242,8 @@ func _scrape_sparks(t: TruckSim, dt: float) -> void:
 
 func _update_hud() -> void:
 	_update_truck_lights()
+	if _touch != null:
+		_hud.touch_layout = _touch.active        # T-362: o HUD acompanha os controles na tela
 	_hud.countdown = _countdown
 	_hud.rival_idx = _rival_idx[0] if not _rival_idx.is_empty() else -1
 	_hud.cargo_notice = _cargo_notice

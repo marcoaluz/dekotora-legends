@@ -214,7 +214,7 @@ func test_pc_layout_fits_and_does_not_overlap() -> void:
 
 
 func test_phone_layout_respects_buttons_and_safe_area() -> void:
-	for ts in [0.7, 1.0, 1.5]:
+	for ts in [0.7, 1.0, 1.3]:
 		var l := HudLayout.new()
 		l.size = Vector2(600, 270)                     # 2400x1080 (20:9)
 		l.touch = true

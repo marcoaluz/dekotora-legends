@@ -40,7 +40,18 @@ static func _controls(p: OptionsPanel, box: VBoxContainer) -> void:
 			clampi(int(s.boss_difficulty), 0, 2), set_diff, diff_cols)
 	OptionsKit.hint(g, Tr.t("options.boss_difficulty_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.touch"))
-	OptionsKit.slider(g, Tr.t("options.touch_size"), s.touch_scale, 0.7, 1.5, 0.05, func(v: float) -> void: s.touch_scale = v, true)
+	OptionsKit.choice(g, Tr.t("options.touch_overlay"), [Tr.t("options.touch_overlay_0"), Tr.t("options.touch_overlay_1"),
+			Tr.t("options.touch_overlay_2")], clampi(int(s.touch_overlay), 0, 2), func(i: int) -> void: s.touch_overlay = i)   # T-362
+	OptionsKit.hint(g, Tr.t("options.touch_overlay_hint"))
+	OptionsKit.slider(g, Tr.t("options.touch_size"), s.touch_scale, 0.7, 1.3, 0.05, func(v: float) -> void: s.touch_scale = v, true)
+	var tg: GridContainer = OptionsKit.grid(g)
+	OptionsKit.toggle(tg, Tr.t("options.touch_lefty"), s.touch_lefty, func(on: bool) -> void: s.touch_lefty = on)
+	OptionsKit.toggle(tg, Tr.t("options.touch_safe"), s.touch_safe, func(on: bool) -> void: s.touch_safe = on)
+	OptionsKit.toggle(tg, Tr.t("options.throttle_progressive"), s.throttle_progressive, func(on: bool) -> void: s.throttle_progressive = on)
+	OptionsKit.toggle(tg, Tr.t("options.tilt"), s.use_tilt, func(on: bool) -> void: s.use_tilt = on)
+	OptionsKit.toggle(tg, Tr.t("options.tilt_invert"), s.tilt_invert, func(on: bool) -> void: s.tilt_invert = on)
+	OptionsKit.toggle(tg, Tr.t("options.touch_click"), s.touch_click, func(on: bool) -> void: s.touch_click = on)
+	OptionsKit.hint(g, Tr.t("options.throttle_progressive_hint"))
 	OptionsKit.toggle(g, Tr.t("options.haptics"), s.haptics, func(on: bool) -> void: s.haptics = on)   # T-219
 	OptionsKit.hint(g, Tr.t("options.lane_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.keys"))
