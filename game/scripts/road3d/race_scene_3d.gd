@@ -57,6 +57,7 @@ var _fps_max_calls: int = 0           # --fps-log: maior numero de chamadas de d
 var _fps_age: float = 0.0              # s desde o 1o quadro (--fps-log: picos so depois de carregar)
 var _pause_first: Button
 var _touch: TouchControls            # T-362: controles na tela (pedais); visiveis conforme o ultimo dispositivo
+var _hint: ControlsHint              # T-362: dica de controles na contagem (3 primeiras corridas)
 var _audio: RaceAudio
 var _rival_audio: Array[EngineAudio] = []
 var _prev_passing: bool = false
@@ -376,6 +377,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(func() -> void: _camv.layout(get_viewport().get_visible_rect().size.x / 2.0))
 	_setup_cockpit(q, world["env"])
 	_build_pause_menu()
+	_hint = ControlsHint.for_race(layer, _touch, _debug_start or _demo.active() or "--autoplay" in args)
 	_fps_log = "--fps-log" in args
 	if PerfProbe.enabled():                      # T-289: medidor de desempenho (APK de teste; so le o motor)
 		var probe := PerfProbe.new()
@@ -394,6 +396,12 @@ func _ready() -> void:
 		_toggle_pause.call_deferred()
 		if "--pause-options" in args:            # T-336 capturas: as opcoes abertas na pausa
 			_pause_options.call_deferred()
+		for a in args:                           # T-362 capturas: --pause-review=keyboard|gamepad|touch (Rever controles)
+			if a.begins_with("--pause-review="):
+				var kind: int = InputDevice.IDS.find(a.substr(15))
+				(func() -> void:
+					var h: ControlsHint = ControlsHint.open_review(_pause_root)
+					h.kind = maxi(kind, 0)).call_deferred()
 	if _demo.mode.begins_with("result"):         # --demo=result|result_lose|result_timeout: so a tela (nao grava no perfil)
 		_result_shown = true
 		_open_result.call_deferred(ResultScreen.demo_result(_demo.mode), "res://scenes/menu/main_menu.tscn")
@@ -746,6 +754,11 @@ func _build_pause_menu() -> void:
 	menu.rematch_pressed.connect(_rematch)
 	menu.giveup_pressed.connect(_give_up)
 	menu.options_pressed.connect(_pause_options)
+	menu.controls_pressed.connect(func() -> void:      # T-362: Rever controles
+		var h: ControlsHint = ControlsHint.open_review(_pause_root)
+		h.closed.connect(func() -> void:
+			if _pause_first != null and _pause_layer.visible:
+				_pause_first.grab_focus()))
 	_pause_first = menu.first_button
 	_pause_root = menu
 
@@ -1244,6 +1257,8 @@ func _update_hud() -> void:
 	_update_truck_lights()
 	if _touch != null:
 		_hud.touch_layout = _touch.active        # T-362: o HUD acompanha os controles na tela
+	if _hint != null and is_instance_valid(_hint):
+		_hint.tick(_countdown, _hud_layer.visible)
 	_hud.countdown = _countdown
 	_hud.rival_idx = _rival_idx[0] if not _rival_idx.is_empty() else -1
 	_hud.cargo_notice = _cargo_notice

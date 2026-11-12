@@ -5,6 +5,7 @@
 # Uso (raiz do projeto, Git Bash): bash tools/capture_melhoria.sh FASE [casos...] [-- flags extras da corrida]
 #   grava docs/capturas/FASE/<pc|cel>_<caso>.png
 #   casos: menu garagem opcoes opcoes_controles corrida_dia corrida_noite contagem duelo pausa vitoria derrota
+#          (fora do padrao) dica dica_controle rever
 #   SO=pc ou SO=cel roda um lado so (tambem SO=tab = tablet 4:3 1440x1080 e SO=c16 = celular 16:9 1920x1080,
 #   os dois so nas telas de corrida).   TAB=1 acrescenta o tablet aos lados padrao.
 source "$(dirname "$0")/env.sh"
@@ -41,7 +42,7 @@ MENU=res://scenes/menu/main_menu.tscn
 RACE_SCN=res://scenes/race/race3d.tscn
 for side in $SIDES; do
   for c in "${CASES[@]}"; do
-    if [ "$side" = tab ] || [ "$side" = c16 ]; then case "$c" in corrida_*|contagem|pausa) ;; *) continue ;; esac; fi
+    if [ "$side" = tab ] || [ "$side" = c16 ]; then case "$c" in corrida_*|contagem|pausa|dica*|rever) ;; *) continue ;; esac; fi
     case "$c" in
       menu) run $side $c $MENU 4 --no-perf --no-prefetch --demo-body=base --lang=pt-BR ;;
       garagem) run $side $c res://scenes/garage/garage.tscn 3 --demo --lang=pt-BR --shot-size=$([ $side = cel ] && echo 2400x1080 || echo 1920x1080) ;;
@@ -52,6 +53,9 @@ for side in $SIDES; do
       contagem) run $side $c $RACE_SCN 2.2 $RACE --route=kanto_1_coast --time=day --intro=short "$@" ;;
       duelo) run $side $c $RACE_SCN 6.5 $RACE --route=kanto_3_mountain --time=night --intro=full "$@" ;;
       pausa) run $side $c $RACE_SCN 6 $RACE --route=kanto_1_coast --time=day --no-intro --paused "$@" ;;
+      dica) run $side $c $RACE_SCN 2.0 $RACE --route=kanto_1_coast --time=day --intro=short --hint=$([ $side = pc ] && echo keyboard || echo touch) "$@" ;;
+      dica_controle) run $side $c $RACE_SCN 2.0 $RACE --route=kanto_1_coast --time=day --intro=short --hint=gamepad "$@" ;;
+      rever) run $side $c $RACE_SCN 6 $RACE --route=kanto_1_coast --time=day --no-intro --paused --pause-review=$([ $side = pc ] && echo keyboard || echo touch) "$@" ;;
       vitoria) run $side $c $RACE_SCN 9 $RACE --route=kanto_1_coast --demo=result --contract=ceramica "$@" ;;
       derrota) run $side $c $RACE_SCN 9 $RACE --route=kanto_1_coast --demo=result_lose "$@" ;;
       *) echo "caso desconhecido: $c" ;;

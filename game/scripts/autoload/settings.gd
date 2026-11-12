@@ -9,6 +9,7 @@ var touch_lefty: bool = false       # T-362: canhoto (pedais na esquerda, setas 
 var touch_safe: bool = true         # T-362: controles respeitam a area segura (entalhe)
 var touch_click: bool = false       # T-362: vibracao curta (15 ms) ao apertar um controle
 var throttle_progressive: bool = false   # T-362: a altura do dedo no pedal da 50-100% do acelerador
+var hint_races: int = 0             # T-362: em quantas corridas a dica de controles ja apareceu (ControlsHint.SHOW_RACES)
 var use_tilt: bool = false          # direcao por inclinacao (acelerometro)
 var tilt_invert: bool = false
 var music_volume: float = 0.8
@@ -120,6 +121,7 @@ func load_settings(path: String = PATH) -> void:
 	touch_safe = bool(cfg.get_value("controls", "touch_safe", touch_safe))
 	touch_click = bool(cfg.get_value("controls", "touch_click", touch_click))
 	throttle_progressive = bool(cfg.get_value("controls", "throttle_progressive", throttle_progressive))
+	hint_races = maxi(int(cfg.get_value("controls", "hint_races", hint_races)), 0)
 	use_tilt = bool(cfg.get_value("controls", "use_tilt", use_tilt))
 	tilt_invert = bool(cfg.get_value("controls", "tilt_invert", tilt_invert))
 	music_volume = float(cfg.get_value("audio", "music_volume", music_volume))
@@ -178,6 +180,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("controls", "touch_safe", touch_safe)
 	cfg.set_value("controls", "touch_click", touch_click)
 	cfg.set_value("controls", "throttle_progressive", throttle_progressive)
+	cfg.set_value("controls", "hint_races", hint_races)
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
 	cfg.set_value("audio", "engine_sound", engine_sound)
@@ -216,6 +219,15 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("camera", "cockpit_view", cockpit_view)
 	cfg.set_value("camera", "cockpit_sway", cockpit_sway)
 	cfg.set_value("game", "boss_difficulty", boss_difficulty)
+	cfg.save(path)
+
+
+## T-362: grava UMA chave no arquivo de opcoes sem tocar nas outras (contador da dica de controles: as demais
+## opcoes na memoria podem estar com valores de depuracao, --quality= etc., e nao devem ir para o arquivo).
+func save_value(section: String, key: String, value: Variant, path: String = PATH) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(path)
+	cfg.set_value(section, key, value)
 	cfg.save(path)
 
 

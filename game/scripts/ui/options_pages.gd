@@ -56,6 +56,12 @@ static func _controls(p: OptionsPanel, box: VBoxContainer) -> void:
 	OptionsKit.hint(g, Tr.t("options.lane_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.keys"))
 	OptionsKit.hint(g, Tr.t("options.keys_hint"))
+	var rv: Button = GarageKeys.key(Tr.t("race.review_controls"), "", false, OptionsKit.ROW_H, 15, false)   # T-362
+	rv.name = "ReviewControls"
+	rv.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	rv.custom_minimum_size.x = 260
+	g.add_child(rv)
+	rv.pressed.connect(func() -> void: ControlsHint.open_review(p))
 
 
 static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:
