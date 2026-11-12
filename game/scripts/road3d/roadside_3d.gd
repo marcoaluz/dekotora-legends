@@ -11,6 +11,7 @@ const DIR := "res://assets/scenery/"
 const CHUNK_M: float = 150.0      # um MultiMesh por modelo e por trecho: o corte por distancia (visibility_range)
                                   # usa o centro do bloco; um bloco do tamanho da pista inteira sumia de vez
 const POOL := "pool"              # chave dos grupos das pocas de luz
+const POOL_ULTRA_K: float = 0.6   # T-362: forca das pocas de luz no Ultra (o glow e a luz rebatida somam por cima)
 
 var path: TrackPath
 var tod: TimeOfDay
@@ -327,9 +328,12 @@ func _pool() -> PlaneMesh:
 
 ## Gradiente radial laranja (sodio) somado ao asfalto; a forca vem do preset de hora do dia.
 func _pool_material() -> StandardMaterial3D:
+	# T-362: bell-shaped falloff (it was a straight ramp: the edge of the pool drew a line on the asphalt) and less
+	# energy on the Ultra, where bloom and bounce light add on top (the whole road turned orange)
 	var g := Gradient.new()
-	g.set_color(0, Color(1.0, 0.62, 0.25, 1.0))
-	g.set_color(1, Color(1.0, 0.5, 0.15, 0.0))
+	g.offsets = PackedFloat32Array([0.0, 0.18, 0.4, 0.66, 1.0])
+	g.colors = PackedColorArray([Color(1.0, 0.66, 0.3, 0.9), Color(1.0, 0.63, 0.27, 0.6), Color(1.0, 0.58, 0.22, 0.26),
+			Color(1.0, 0.52, 0.17, 0.07), Color(1.0, 0.5, 0.15, 0.0)])
 	var t := GradientTexture2D.new()
 	t.gradient = g
 	t.fill = GradientTexture2D.FILL_RADIAL
@@ -337,7 +341,7 @@ func _pool_material() -> StandardMaterial3D:
 	t.fill_to = Vector2(1.0, 0.5)
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = t
-	m.albedo_color = Color(1, 1, 1, tod.pool_energy)
+	m.albedo_color = Color(1, 1, 1, tod.pool_energy * (POOL_ULTRA_K if UltraLook.active(int(Settings.quality)) else 1.0))
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
