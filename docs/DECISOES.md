@@ -3325,3 +3325,38 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   mecânico só com texto (`docs/AUDIO_MECANICO.md`). Nada a fazer no código quando as vozes chegarem além de gerar os arquivos e ligar os ids.
 - T-370 (2026-11-11), FASE = DURAÇÃO DA MÚSICA: (1) a duração nunca é digitada, vem do arquivo de áudio; (2) a pista é calibrada acrescentando ou cortando trecho **no fim** da rota (repetindo trechos simples dela), nunca esticando tudo, para não desalinhar túneis, eventos e cenário; (3) tempo de referência = duração − 12 s (configurável), limite da corrida = referência × 1,25 (config da fase, sem ligar à economia); (4) **regra do Marco**: acabou a música e o jogador não chegou = a música termina, não repete, não pune; fica só o ambiente (que já toca baixo por baixo); (5) a fase aponta UM personagem do registro (`characters/`), escolhido no editor, e vale na corrida, no briefing e na tela de resultado; (6) só a campanha offline usa a pista calibrada, o online continua como era; (7) música mais curta que o mínimo de uma rota não fecha em ±3% (o editor/ferramenta avisam); (8) "últimos 20% da pista = trecho final da música" vem da calibração (o bot de referência chega 12 s antes do fim); a música não é esticada para acompanhar o jogador.
 - T-371 (2026-11-11), **PAUSA da pista = música**: até o Marco dizer qual música toca em qual fase, a corrida usa a pista natural e o prazo da própria rota, sem música de fase e sem placa de duração (`StageDef.ACTIVE_IN_RACE = false`). Dados, calibração, editor Fases e personagem por fase continuam funcionando. Para voltar: pôr `true`, trocar as músicas em `tools/musicas.csv` e rodar `bash tools/recalibrar_tudo.sh`.
+
+## 2026-11-11 — Vozes: as 5 atuais são do jogador (T-376)
+- As 5 vozes/arquétipos que já existem continuam e passam a ser as que quem joga escolhe para o próprio personagem.
+- Vozes de chefes e rivais: o Marco ajusta os áudios e informa qual voz é de quem; só então escrevemos as frases novas.
+- Enquanto isso, o mapeamento voz → personagem e as vozes novas ficam como provisórios.
+
+## 2026-11-12 — Rivais com 2 níveis e banco de vozes de chefe/rival (T-375)
+- **Rivais com 2 caminhões (ajuste do Marco ao prompt 21)**: Nível 1 (inicial) e Nível 2 (final, o "ultra"). 1º encontro = Nível 1;
+  do 2º em diante = Nível 2; o chefe pode ser forçado ao Nível 2 no duelo final (nível forçado por etapa ou o nível da aba Fases).
+  `RivalCatalog.LEVELS = 2`; fichas `rival.tres` + `nivel_1.tres` + `nivel_2.tres`; o contador de encontros do save não mudou
+  (`profile.rival_encounters`), só a regra. O texto original do prompt 21 não está no repositório: a referência atualizada é
+  `docs/EDITOR_RIVAIS.md` (seção 11).
+- **Migração 3 → 2** (`tools_dev/migrate_rivals_t375.gd`, uma vez): novo N1 = antigo N1; novo N2 = antigo N3 se estava pronto, senão o
+  antigo N2. **Proteção acrescentada** (não estava no pedido): se o antigo N2 estava vazio e o N3 tinha peças, fica o N3 mesmo incompleto,
+  para nunca jogar fora trabalho do Marco por um detalhe do validador. Backup completo antes (`user://backups/rivais_3para2_<data>/`:
+  JSON com os 3 níveis + cópia dos `.tres`); o descartado está em `docs/REPORT_RIVAIS.md` (seção "Migração 3 → 2 níveis"). Nível forçado
+  3 vira 2. JSON exportado antes (3 níveis) importa pela mesma regra.
+- **Vozes: papel de cada voz** (`VoiceDef.uso`): as 17 vozes de hoje (5 arquétipos) são as vozes de **jogador** (o jogador escolhe na
+  garagem para Kaito/Aiko), com falas e áudios intactos (`data/voices/voices/`). Vozes novas: 7 de **chefe** (uma exclusiva por chefe) e
+  10 de **rival comum** (podem repartir), em `data/voices/<voz>/voz.tres`, todas **PROVISÓRIAS, "aguardando o Marco"**: o Marco ajusta os
+  áudios e diz qual voz é de quem; só então as falas próprias (e as 3 exclusivas de chefe: entrada, derrota, vitória) serão escritas.
+  Nenhuma frase nova foi escrita; o perfil das vozes novas usa o texto base do banco de 30 falas.
+- **Mapeamento voz → personagem continua o da T-370 (vozes de jogador) e é PROVISÓRIO**: nenhum chefe recebeu voz nova automaticamente; o
+  editor avisa ("voz de jogador, provisório"; "chefe sem voz") e deixa trocar na ficha (grava o rival e o personagem ligado). Bots
+  sorteados e o jogador só usam vozes de jogador (`VoiceBank.voice_ids()` = só as de jogador; `all_ids()` = todas; o servidor e a garagem
+  aceitam só voz de jogador para humanos). Protocolo de rede igual.
+- **Pós-processamento por voz** (`fx_pitch` = AudioEffectPitchShift, `fx_speed` = velocidade), travado em ±10% no código. Usado no editor
+  (barramento `EditorVoice`); na corrida fica para quando as vozes novas tiverem áudio.
+- **Legenda "japonês · romaji · português" no EDITOR**: exceção do Modo Criador à regra da T-309 (sem escrita japonesa na interface). O
+  japonês mostrado é o DADO da fala (vem de `data/voices`), nunca texto de UI: os arquivos de i18n e as telas do jogo continuam sem
+  japonês (o teste `test_i18n_t309` não olha `scripts/creator/`, que nem vai para os builds de lançamento).
+- **Dialetos**: tudo que é dialeto (hoje `aniki_m40` em kansai-ben; nas provisórias: Kansai, Kyoto, Hiroshima, Tōhoku, Hakata, Nagoya)
+  fica marcado em `docs/REVISAO_JAPONES.md` para a revisão de nativo. O dialeto de Hiroshima no rascunho do Oyabun é só sugestão.
+- **Volume do editor**: barramento próprio `EditorVoice` (manda direto para o Master, fora das opções de volume do jogo), valor em
+  `user://creator/editor_audio.cfg`.

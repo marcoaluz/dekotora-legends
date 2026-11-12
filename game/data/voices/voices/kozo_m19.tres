@@ -17,3 +17,7 @@ timbre_pt = "Homem de 19 anos. Tenor LEVE e agudo, RI o tempo todo, fala cantada
 design_prompt = "A 19-year-old Japanese guy, light high tenor, laughs constantly, teasing sing-song mocking tone, cheeky brat. Native Japanese."
 overrides = {}
 audio_durations = {}
+uso = "jogador"
+pitch = "agudo"
+rhythm = "rapido"
+dialect = "padrao"

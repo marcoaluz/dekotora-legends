@@ -1580,3 +1580,23 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 
 ## Fim da corrida parado (T-353)
 Sem ticks depois do fim (offline: corrida acabou e o atraso da tela passou; online: resultado mostrado), a cena chama sim.park_all() a cada quadro: rodas e som do motor leem o estado e param junto. Teste: -- --only=finish_stop_t353 (cena real race3d.tscn).
+
+## Auditoria das peças (T-373)
+
+Só medição: nada de peça, preço ou regra muda. Resultado completo em `docs/AUDITORIA_PECAS.md` (seção 7 tem os comandos).
+Rodar sempre na raiz do projeto, em Git Bash, com `source tools/env.sh` (define `$GODOT`).
+
+- Medir tudo (sem tela, ~30 min): `"$GODOT" --headless --path game -s res://tools_dev/audit_parts_t373.gd`
+- Só uma fase ou poucas peças: `... -- --phase=static,matrix,random,mounted,bodies --only=id1,id2 --limit=N`
+  (fase que não roda fica com o resultado anterior do JSON). `bodies` foi parada por falta de memória: rodar com o PC livre.
+- Tabelas: `PYTHONIOENCODING=utf-8 python -I tools/report_t373.py`
+- Imagens (janela, ~15 min): `GODOT=$GODOT PYTHONIOENCODING=utf-8 python -I tools/capture_t373.py --problems`
+  (`--cats=frente,teto,laterais,traseira,pinturas`, `--sheets-only`)
+- Teste da medida: `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=part_overlap`
+- Saídas: `docs/capturas/pecas/medidas_t373.json` (dados), `medidas_t373.md` (tabelas geradas, não editar à mão).
+
+Armadilhas:
+- (a) `TriangleMesh.intersect_ray` devolve a normal sempre virada CONTRA o raio, então não diz de que lado o raio bateu.
+  Para saber o lado, use o sentido do triângulo pelo `face_index`: `PartOverlap.Solid.normals[face_index]`.
+- (b) `MeshAudit.tris` aceita `Mesh`, mas `BoxMesh` é um `PrimitiveMesh` e não tem `surface_get_primitive_type` (só `ArrayMesh` tem).
+  Hoje a função protege com `mesh is ArrayMesh`; se mudar essa checagem, ela precisa aceitar `PrimitiveMesh` sem chamar esse método.

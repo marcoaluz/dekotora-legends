@@ -2,6 +2,8 @@ extends Control
 ## T-370: tela FASES do editor (Modo Criador, so PC). Uma linha por fase (data/stages/): nome, placa de duracao (lida da
 ## musica), botao Ouvir, personagem (menu com retrato), nivel do caminhao do rival e avisos (chefe sem personagem, sem
 ## musica, duracao fora de 2:30..6:00, musica trocada sem recalibrar). Cada mudanca grava na hora (StageCatalog).
+## T-375: botao VOZ em cada fase (toca a voz do personagem escolhido: a entrada do chefe quando existir, senao uma fala
+## de inicio de duelo; legenda japones · romaji · portugues na barra de baixo), Banco de vozes e o volume do editor.
 ## Botao "Exportar mapa" -> docs/MAPA_FASES_PERSONAGENS.md. Depuracao: -- --creator --shot=ABS.png --window=1920x1080.
 
 const MAP_DOC := "res://../docs/MAPA_FASES_PERSONAGENS.md"
@@ -15,7 +17,7 @@ var quiet: bool = false                        # tests: no sounds
 
 
 func _ready() -> void:
-	theme = UiTheme.make()
+	theme = load("res://scripts/creator/rival_editor.gd").dense_theme()   # T-375: same dense theme as RIVAIS (the rows overflowed the window)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = UiTheme.NIGHT
@@ -57,6 +59,8 @@ func _toolbar() -> HBoxContainer:
 	h.add_child(UiKit._icon_rect("flag", 16, UiTheme.PINK))
 	h.add_child(UiKit.heading(Tr.t("creator.stage.title"), 17))
 	h.add_child(UiKit.spacer())
+	RivalVoiceView.volume_slider(h)                           # T-375: the editor's own volume
+	_tool(h, "creator.voice.bank", "volume-2", func() -> void: SceneFader.go(get_tree(), RivalVoiceView.BANK_SCENE), "Voices").tooltip_text = Tr.t("creator.voice.bank")
 	_tool(h, "creator.stage.export", "save", export_map, "Export")
 	_tool(h, "creator.tab.rivals", "users", func() -> void: SceneFader.go(get_tree(), CreatorGate.EDITOR_SCENE), "Rivals")
 	_tool(h, "creator.btn.menu", "house", func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"), "Menu")
@@ -114,11 +118,17 @@ func _row(s: StageDef) -> PanelContainer:
 	h.add_child(UiKit.spacer())
 	h.add_child(UiTheme.label(Tr.t("creator.stage.character"), 12, UiTheme.TEXT_DIM))
 	h.add_child(_character_menu(s))
-	h.add_child(UiTheme.label(Tr.t("creator.stage.level"), 12, UiTheme.TEXT_DIM))
-	h.add_child(_level_menu(s))
 	var info := HBoxContainer.new()
 	info.add_theme_constant_override("separation", 12)
 	v.add_child(info)
+	var voice: Button = GarageStyle.chip_button(Tr.t("creator.stage.voice"), "", false, 24)   # T-375 (2nd row: the 1st is full)
+	voice.name = "Voice"
+	voice.clip_text = false
+	voice.custom_minimum_size.x = 80.0
+	voice.pressed.connect(func() -> void: play_voice(String(s.id)))
+	info.add_child(voice)
+	info.add_child(UiTheme.label(Tr.t("creator.stage.level"), 12, UiTheme.TEXT_DIM))   # T-375: moved to the 2nd row (the 1st
+	info.add_child(_level_menu(s))                                                     # overflowed the window with the toolbar)
 	if s.has_music():
 		info.add_child(UiTheme.label(Tr.t("creator.stage.time", [s.duration_text(), StageDef.mmss(s.ref_time()), StageDef.mmss(s.time_limit())]), 12, UiTheme.CYAN))
 		info.add_child(UiTheme.label(Tr.t("creator.stage.length", ["%.2f" % (s.calibrated_length_m / 1000.0), int(s.extra_length_m)]), 12, UiTheme.TEXT_DIM))
@@ -197,6 +207,29 @@ func set_level(stage_id: String, level: int) -> bool:
 	return StageCatalog.save(s) == OK
 
 
+## T-375: the voice of the character of the stage, in context (EditorVoice bus). Returns the play result ({} = no voice).
+func play_voice(stage_id: String) -> Dictionary:
+	var s: StageDef = StageCatalog.find(stage_id)
+	var c: CharacterDef = s.character() if s != null else null
+	if c == null:
+		return {}
+	var rv: RivalDef = c.rival()
+	var vid: String = rv.voice if rv != null and rv.voice != "" else c.voice_id      # the race uses the rival's voice
+	if VoiceBank.voice(vid) == null:
+		say(Tr.t("creator.stage.voice_none", [c.display_name]))
+		return {}
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var lid: String = EditorVoice.context_line(vid, rng)
+	if lid == "":
+		say(Tr.t("creator.voice.sample_none"))
+		return {}
+	var r: Dictionary = EditorVoice.of(self).play(vid, lid)
+	var t: String = "%s: %s" % [c.display_name, EditorVoice.caption(r["text"] as Dictionary)]
+	say(t if bool(r["ok"]) else "%s   (%s)" % [t, Tr.t("creator.voice.no_audio")])
+	return r
+
+
 func toggle_play(stage_id: String) -> void:
 	if _playing_id == stage_id:
 		_player.stop()
@@ -223,6 +256,8 @@ static func map_markdown() -> String:
 	for s in StageCatalog.all():
 		var c: CharacterDef = s.character()
 		var voice: String = (c.voice_id if c.voice_id != "" else "(a escolher)") if c != null else "—"
+		if c != null and VoiceBank.voice(c.voice_id) != null and VoiceBank.voice(c.voice_id).uso == "jogador":
+			voice += " (provisória: voz de jogador)"           # T-375
 		var lv: String = "automático" if s.rival_level == 0 else "nível %d" % s.rival_level
 		L.append("| %s %s | %s | %s | %s | %s | %s |" % ["**%s**" % s.id if s.boss else String(s.id), "(chefe)" if s.boss else "",
 			s.duration_text() if s.has_music() else "—", s.music.get_file() if s.music != "" else "—",

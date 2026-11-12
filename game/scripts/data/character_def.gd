@@ -12,7 +12,8 @@ extends Resource
 @export var role: StringName = &"npc"
 @export var model: String = ""                 # res:// .glb of the 3D model ("" = none: the character only has portraits)
 @export var portrait: String = ""              # res:// base portrait (expressions: <id>_<expr>.png next to it)
-@export var voice_id: String = ""              # VoiceDef id (data/voices/voices/); "" = voice still to choose (docs/DECISOES.md, T-370)
+@export var voice_id: String = ""              # VoiceDef id (VoiceBank.voice); "" = to choose. T-375: today PROVISIONAL (player voices)
+                                               # until Marco says which voice is whose; edited in the rival sheet (VoiceCast warns)
 @export var extra_anims: PackedStringArray = []
 @export var scale: float = 1.0
 @export var offset: Vector3 = Vector3.ZERO

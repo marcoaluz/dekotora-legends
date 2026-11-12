@@ -210,5 +210,7 @@ func _intro_line() -> void:
 	rng.seed = hash("intro:%d" % seed_value)
 	var vid: String = voices[intro_rival] if intro_rival < voices.size() else VoiceBank.PLAYER_DEFAULT
 	var lid: String = VoiceBank.pick(vid, "duel_start", bool(Settings.voice_strong), rng)
+	if VoiceBank.has_text(vid, "boss_intro"):          # T-375: a boss voice with its entrance line written says it
+		lid = "boss_intro"
 	if lid != "":
 		say(intro_rival, vid, lid, "duel_start")

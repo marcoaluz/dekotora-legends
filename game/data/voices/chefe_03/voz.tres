@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "chefe_03"
+gender = "m"
+age = 66
+age_band = "old"
+archetype = "veterano"
+wave = 4
+lines = PackedStringArray("01", "02", "04", "05", "06", "07", "10", "11", "12", "14", "15", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "30")
+default_taunt = "15"
+chatty = 0.7
+timbre_pt = "Velho de 66 anos, grave e áspero, fala devagar com pausas, teimoso e bem-humorado."
+design_prompt = "A 66-year-old Japanese man, low weathered raspy voice of an old coastal truck driver, slow speech with pauses, stubborn and good-humoured, quiet chuckle, old-man speech style. Native Japanese."
+overrides = {}
+audio_durations = {}
+uso = "chefe"
+status = "aguardando"
+display_name = "Chefe 3 (rascunho)"
+design_pt = "Homem japonês de 66 anos, voz grave e áspera de velho caminhoneiro do litoral, fala devagar com pausas, teimoso e bem-humorado, ri baixo; fala de velho (washi, -ja)."
+pitch = "grave"
+rhythm = "lento"
+dialect = "padrao"
+fx_pitch = 0.97
+fx_speed = 0.94
+exclusive_lines = {
+"boss_intro": "",
+"boss_defeat": "",
+"boss_win": ""
+}
+suggested_for = "gen"
+direction_pt = "pausado, autoridade tranquila, frases que terminam caindo, risada curta e seca"

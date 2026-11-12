@@ -445,6 +445,21 @@ VOICES = [
 ]
 
 
+# T-375: these 17 voices are the PLAYER voices (uso = "jogador": the player picks one for Kaito/Aiko in the garage).
+# Traits for the matrix "quem é diferente de quem" (pitch relative to the gender): id -> (pitch, rhythm, dialect).
+TRAITS = {
+    "yankii_m35": ("grave", "medio", "padrao"), "yankii_m20": ("agudo", "rapido", "padrao"),
+    "yankii_f22": ("grave", "medio", "padrao"), "reigi_m30": ("medio", "medio", "padrao"),
+    "reigi_f32": ("medio", "medio", "padrao"), "kozo_m19": ("agudo", "rapido", "padrao"),
+    "kozo_f18": ("agudo", "rapido", "padrao"), "oyaji_m60": ("grave", "lento", "padrao"),
+    "oyaji_f60": ("grave", "lento", "padrao"), "anego_f30": ("medio", "medio", "padrao"),
+    "aniki_m40": ("grave", "medio", "kansai"), "boss_m50": ("grave", "lento", "padrao"),
+    "leader_m35": ("grave", "lento", "padrao"), "rookie_m18": ("medio", "rapido", "padrao"),
+    "cool_f30": ("grave", "lento", "padrao"), "fierce_f20": ("medio", "rapido", "padrao"),
+    "gentle_f18": ("medio", "lento", "padrao"),
+}
+
+
 def q(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -494,7 +509,9 @@ def main():
             "id = %s" % q(vid), "gender = %s" % q(g), "age = %d" % age, "age_band = %s" % q(band),
             "archetype = %s" % q(arch), "wave = %d" % wave, "lines = %s" % psa(PROFILES[arch]),
             "default_taunt = %s" % q(taunt), "chatty = %s" % chatty, "timbre_pt = %s" % q(timbre),
-            "design_prompt = %s" % q(prompt), "overrides = %s" % ov_txt, "audio_durations = %s" % rd_txt])
+            "design_prompt = %s" % q(prompt), "overrides = %s" % ov_txt, "audio_durations = %s" % rd_txt,
+            'uso = "jogador"', "pitch = %s" % q(TRAITS[vid][0]), "rhythm = %s" % q(TRAITS[vid][1]),
+            "dialect = %s" % q(TRAITS[vid][2])])
     ch = "{\n" + ",\n".join("%s: %s" % (q(k), v) for k, v in CHANCES.items()) + "\n}"
     write(os.path.join(ROOT, "voice_rules.tres"), "VoiceRules", "voice_rules.gd", ["chances = %s" % ch])
     print("T276_DATA lines=%d voices=%d audio_durations=%d" % (len(LINES), len(VOICES),

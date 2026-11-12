@@ -17,3 +17,7 @@ timbre_pt = "Homem de 20 anos. Tenor RASGADO e meio anasalado, fica AGUDO quando
 design_prompt = "A 20-year-old Japanese man, raspy nasal tenor that cracks high when he yells, hot-headed young delinquent street racer. Native Japanese."
 overrides = {}
 audio_durations = {}
+uso = "jogador"
+pitch = "agudo"
+rhythm = "rapido"
+dialect = "padrao"

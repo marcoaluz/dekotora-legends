@@ -85,6 +85,8 @@ game/
       fx_view.gd            fumaça, faíscas, peças voando
       cargo_sign.gd        CargoSign: placas do teto da carga, frente/trás/as duas (T-339)
       part_lights.gd       PartLights: modo das luzes por peça (estilo `pattern`) e cor da luz de peça clássica (neon de chão, T-340)
+      part_overlap.gd      PartOverlap: interpenetração pura (peça dentro da lataria, distância, solta no ar) (T-373)
+      mesh_audit.gd        MeshAudit: normais invertidas, z-fighting (faces no mesmo plano) e materiais (T-373)
     input/
       local_input.gd        touch, teclado e controle → Commands
       touch_controls.tscn   botões na tela
@@ -194,6 +196,8 @@ game/tools_dev/
   probe_t351_hands.gd       sonda da mão do motorista (T-351)
   probe_t351_wheel.gd       sonda do volante (T-351)
   sheet_t351.gd             folha antes × depois das mãos (T-351)
+  audit_parts_t373.gd       auditoria das peças, sem tela; grava docs/capturas/pecas/medidas_t373.json (T-373)
+  audit_parts_t373_static.gd  parte estática da auditoria das peças (T-373)
 ```
 
 ## Recursos de dados (Resources)

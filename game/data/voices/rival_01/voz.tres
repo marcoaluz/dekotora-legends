@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "rival_01"
+gender = "m"
+age = 24
+age_band = "young"
+archetype = "yankii"
+wave = 4
+lines = PackedStringArray("01", "02", "03", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "19", "20", "22", "23", "24", "25", "27", "28", "30")
+default_taunt = "15"
+chatty = 1.1
+timbre_pt = "Yankii de 24 anos do subúrbio, voz média e rasgada, fala embolada."
+design_prompt = "A 24-year-old Japanese young man from the Saitama suburbs, mid-range ragged voice, slurred fast delinquent slang, hot-headed. Native Japanese."
+overrides = {}
+audio_durations = {}
+uso = "rival"
+status = "aguardando"
+display_name = "Rival 1 (rascunho)"
+design_pt = "Rapaz japonês de 24 anos do subúrbio de Saitama, voz média rasgada, fala embolada e rápida, esquentado."
+pitch = "medio"
+rhythm = "rapido"
+dialect = "padrao"
+fx_pitch = 1.02
+fx_speed = 1.05
+exclusive_lines = {}
+suggested_for = ""
+direction_pt = "rápido e embolado, grito curto, sem polidez"

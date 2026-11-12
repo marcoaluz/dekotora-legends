@@ -589,11 +589,11 @@ func set_horn(id: String) -> void:
 ## T-276: voz do jogador (botao de voz; VoiceBank, data/voices/voices/). Perfil "voice"; sem campo = a padrao.
 func player_voice() -> String:
 	var v: String = String(profile.get("voice", VoiceBank.PLAYER_DEFAULT))
-	return v if VoiceBank.is_valid(v) else VoiceBank.PLAYER_DEFAULT
+	return v if VoiceBank.is_player_voice(v) else VoiceBank.PLAYER_DEFAULT
 
 
 func set_voice(id: String) -> bool:
-	if not VoiceBank.is_valid(id):
+	if not VoiceBank.is_player_voice(id):
 		return false
 	profile["voice"] = id
 	save_profile()

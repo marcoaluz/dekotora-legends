@@ -880,3 +880,53 @@ Detalhes e o que cada botão faz: `docs/EDITOR_RIVAIS.md`.
 6. **Comparação lado a lado**: só em números.
 7. **Pátio do menu e cor da faixa do duelo**: usam o caminhão antigo do RivalDef.
 8. **Níveis 2 e 3**: são cópias do 1; quem monta é o Marco.
+
+---
+
+## T-375: rivais com 2 níveis e vozes (2026-11-12) — A CONFERIR
+
+**Como ver** (no PC, com o Godot):
+1. **Voz de um rival**: rode `godot --path game -- --creator`, clique em **Trovão Rosa**, role até a voz, clique em **Ouvir** e veja a legenda. Abra **"Falas desta voz"** e clique em **▶**. Mexa no **"Volume do editor"**.
+2. **Banco de vozes**: clique no ícone de alto-falante (**Banco de vozes**). O bloco amarelo lista os chefes com voz provisória. As vozes de chefe aparecem em cinza, com "provisória, aguardando o Marco". Clique em **Ouvir** nelas: deve mostrar "sem áudio ainda".
+3. **Fases**: abra a aba **Fases** e clique em **Voz** na fase 1.1: toca o **Ryū**.
+4. **Níveis do caminhão**: na ficha do **Ryū**, veja "Os 2 níveis do caminhão": o **Nível 1** está vazio e o **Nível 2** está pronto.
+
+Prints em `docs/capturas_t375/`: `banco_de_vozes.png`, `fases_voz.png`, `ficha_niveis.png`, `ficha_rival_voz.png`, `ficha_voz_ouvir.png`, `voz_tocando_legenda.png`.
+
+Detalhes: `docs/EDITOR_RIVAIS.md`, `docs/AUDIO_VOZES.md` e `docs/REPORT_RIVAIS.md`.
+
+---
+
+## T-373 — A DECIDIR/CONFERIR (auditoria das peças, 2026-11-12)
+
+Eu medi as 297 peças do jogo nas 7 cabines e não mexi em nada. Três perguntas precisam da sua resposta.
+Detalhes: `docs/AUDITORIA_PECAS.md` (seção 6).
+
+**Decisão 1 — peças clássicas (23).** São as peças antigas que usam um ponto fixo do modelo e têm tamanho de uma cabine só.
+Entre elas estão o para-choque de fábrica (`fb_basic`) e o para-choque traseiro de fábrica (`rb_basic`), que vêm em todo caminhão novo.
+Escolha uma:
+- **(a)** Tirar da loja as que já têm substituta melhor (saias, degraus, viseiras, escapamento e neon antigos). Quem já comprou
+  recebe o dinheiro de volta. Troca a peça de fábrica por uma da oficina. É rápido e limpo, mas mexe na economia do jogador.
+- **(b)** Refazer cada uma como peça da oficina, com o encaixe medido em cada cabine, mantendo os nomes (ids). Quem comprou continua com ela.
+  Não mexe no que o jogador tem, mas são cerca de 17 modelos para refazer.
+
+**Decisão 2 — neon de chão (T-291).** O tubo de neon embaixo do caminhão fica solto, 8 a 12 cm abaixo do chassi, sem suporte.
+Só aparece com a câmera baixa. Escolha uma:
+- **(a)** Aceitar: é luz, parece que flutua.
+- **(b)** Subir até o chassi.
+
+**Decisão 3 — canhões do deque e placa `csign_classic`.** Os canhões do deque são pequenos (menos da metade da largura da cabine),
+e a placa `csign_classic` é menor que as outras placas do teto. Escolha uma:
+- **(a)** De propósito, pode ficar assim.
+- **(b)** Aumentar.
+
+**Como ver os dois problemas principais (no PC, pela pasta de imagens):**
+
+1. Abra o Explorer e vá para a pasta `D:\DEV\dekotora-legends\dekotora-legends\docs\capturas\pecas\`.
+2. Dê dois cliques em **`problemas_dia_4.png`**. Você deve ver a caminhonete **HAYATE** (a larga, de lado) com os
+   **para-choques baixos soltos**: eles ficam no ar, à frente e embaixo do para-choque de fábrica, com uma folga maior que 4 cm.
+3. Dê dois cliques em **`problemas_dia_7.png`**. Você deve ver a **cabine americana** com a **viseira clássica no ar**
+   (`visor_basic` e `visor_gold_lights`): uma barra solta acima do para-brisa, com folga maior que 4 cm e mais larga que a cabine.
+4. Para ler o nome de cada peça de uma imagem, abra `docs/capturas/pecas/LEGENDA.md` e procure o nome do arquivo (ex.: `## problemas_dia_4.png`).
+
+O que pode dar errado: se a imagem abrir pequena demais, use o zoom do visualizador. Não apague nenhuma imagem desta pasta.

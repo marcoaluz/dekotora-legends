@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "rival_07"
+gender = "f"
+age = 42
+age_band = "adult"
+archetype = "veterano"
+wave = 4
+lines = PackedStringArray("01", "02", "04", "05", "06", "07", "10", "11", "12", "14", "15", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "30")
+default_taunt = "15"
+chatty = 0.8
+timbre_pt = "Mulher de 42 anos, voz média e cansada, experiente e paciente."
+design_prompt = "A 42-year-old Japanese woman, mid-range slightly tired voice, experienced and patient, unhurried. Native Japanese."
+overrides = {}
+audio_durations = {}
+uso = "rival"
+status = "aguardando"
+display_name = "Rival 7 (rascunho)"
+design_pt = "Mulher japonesa de 42 anos, voz média, um pouco cansada, experiente e paciente, fala pausada."
+pitch = "medio"
+rhythm = "lento"
+dialect = "padrao"
+fx_pitch = 0.99
+fx_speed = 0.95
+exclusive_lines = {}
+suggested_for = ""
+direction_pt = "pausada, autoridade sem gritar"

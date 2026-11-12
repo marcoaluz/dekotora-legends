@@ -1,11 +1,11 @@
 extends Control
 ## T-314: tela RIVAIS do editor de rivais (Modo Criador, so PC com mouse). Esquerda: lista com ate 30 espacos (comeca
-## com 20) e semaforo dos 3 niveis; direita: ficha do rival escolhido, os 3 niveis (editar na garagem, copiar) e o
+## com 20) e semaforo dos 2 niveis (T-375); direita: ficha do rival escolhido, os 2 niveis (editar na garagem, copiar) e o
 ## teste rapido. Barra de cima: novo, duplicar, excluir, ordenar, buscar, desfazer/refazer, JSON, congelar, menu.
 ## Cada alteracao grava na hora (RivalStore); backup do dia em user://backups/. Atalhos: Ctrl+N novo, Ctrl+D duplicar,
-## Del excluir, Ctrl+F buscar, Ctrl+Z / Ctrl+Y desfazer/refazer, Ctrl+E / Ctrl+I exportar/importar, Ctrl+1..3 editar o
+## Del excluir, Ctrl+F buscar, Ctrl+Z / Ctrl+Y desfazer/refazer, Ctrl+E / Ctrl+I exportar/importar, Ctrl+1..2 editar o
 ## nivel na garagem, F5 testar corrida, Esc volta ao menu. Depuracao/prints: -- --creator --editor-select=ID
-## --editor-view=list|sheet|levels|compare --shot=ABS.png --window=1920x1080.
+## --editor-view=list|sheet|levels|compare|voice --shot=ABS.png --window=1920x1080.
 
 var gs: Node
 var _list_box: VBoxContainer
@@ -128,6 +128,7 @@ func _toolbar() -> HBoxContainer:
 	_tool(h, "creator.btn.export", "save", export_json, "Export")
 	_tool(h, "creator.btn.freeze", "lock", freeze, "Freeze")
 	_tool(h, "creator.tab.stages", "flag", func() -> void: SceneFader.go(get_tree(), "res://scenes/creator/stage_editor.tscn"), "Stages")   # T-370
+	_tool(h, "creator.voice.bank", "volume-2", func() -> void: SceneFader.go(get_tree(), RivalVoiceView.BANK_SCENE), "Voices").tooltip_text = Tr.t("creator.voice.bank")   # T-375
 	_tool(h, "creator.btn.menu", "house", func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"), "Menu")
 	return h
 
@@ -223,10 +224,10 @@ func _build_sheet() -> void:
 		return
 	RivalSheetView.build(_sheet_box, self, rv)
 	RivalLevelsView.build(_sheet_box, self, rv, _view == "compare")
-	if _view in ["levels", "compare"]:
-		var target: Node = _sheet_box.find_child("CompareTable" if _view == "compare" else "Levels", true, false)
+	if _view in ["levels", "compare", "voice"]:                 # T-375: --editor-view=voice (block of the voice)
+		var target: Node = _sheet_box.find_child({"compare": "CompareTable", "voice": "VoiceBlock"}.get(_view, "Levels"), true, false)
 		_scroll_to.call_deferred(target)
-		_view = "" if _view == "levels" else _view
+		_view = "" if _view != "compare" else _view
 
 
 func _scroll_to(target: Node) -> void:
@@ -437,7 +438,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			KEY_Y: redo()
 			KEY_E: export_json()
 			KEY_I: import_json()
-			KEY_1, KEY_2, KEY_3: edit_level(int(k.keycode - KEY_0))
+			KEY_1, KEY_2: edit_level(int(k.keycode - KEY_0))         # T-375: 2 levels
 			_: handled = false
 	else:
 		match k.keycode:

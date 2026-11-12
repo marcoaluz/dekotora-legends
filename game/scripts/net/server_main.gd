@@ -145,7 +145,7 @@ func _sanitize_loadout(player_code: String, requested: Dictionary) -> Dictionary
 		desc["cab"] = CabCatalog.normalize(requested["cab"])
 	if requested.has("horn") and HornCatalog.is_valid(String(requested["horn"])):   # buzina e so som (T-173)
 		desc["horn"] = String(requested["horn"])
-	if requested.has("voice") and VoiceBank.is_valid(String(requested["voice"])):   # T-276: voz e so som
+	if requested.has("voice") and VoiceBank.is_player_voice(String(requested["voice"])):   # T-276: voz e so som
 		desc["voice"] = String(requested["voice"])
 	return desc
 

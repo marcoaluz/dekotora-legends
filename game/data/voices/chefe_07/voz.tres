@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "chefe_07"
+gender = "m"
+age = 62
+age_band = "old"
+archetype = "veterano"
+wave = 4
+lines = PackedStringArray("01", "02", "04", "05", "06", "07", "10", "11", "12", "14", "15", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "30")
+default_taunt = "15"
+chatty = 0.6
+timbre_pt = "Patriarca de 62 anos, o mais grave de todos, fala muito lenta e pesada; sugestão de dialeto de Hiroshima."
+design_prompt = "A 62-year-old Japanese man, the deepest and heaviest voice of the cast, very slow deliberate speech, every line sounds like a verdict, the patriarch of a trucking clan, Hiroshima dialect. Native Japanese."
+overrides = {}
+audio_durations = {}
+uso = "chefe"
+status = "aguardando"
+display_name = "Chefe 7 (rascunho)"
+design_pt = "Homem japonês de 62 anos, a voz mais grave e pesada do jogo, fala muito lenta, cada frase é uma sentença; patriarca (oyabun) da Dinastia Cromada. Sugestão: dialeto de Hiroshima (-jaken, -ken), a confirmar com o Marco."
+pitch = "grave"
+rhythm = "lento"
+dialect = "hiroshima"
+fx_pitch = 0.95
+fx_speed = 0.92
+exclusive_lines = {
+"boss_intro": "",
+"boss_defeat": "",
+"boss_win": ""
+}
+suggested_for = "shishido"
+direction_pt = "lentíssimo, quase sussurra a ameaça, nunca ri alto; dialeto de Hiroshima só se o Marco aprovar"

@@ -17,3 +17,7 @@ timbre_pt = "Mulher de 22 anos. Contralto ROUCO de garota yankii (sukeban), fala
 design_prompt = "A 22-year-old Japanese woman, husky low raspy voice of a tough delinquent girl (sukeban), drawling and rough, piercing when she shouts. Native Japanese."
 overrides = {}
 audio_durations = {}
+uso = "jogador"
+pitch = "grave"
+rhythm = "medio"
+dialect = "padrao"

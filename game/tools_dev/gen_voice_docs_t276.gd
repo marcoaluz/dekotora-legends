@@ -3,6 +3,7 @@ extends SceneTree
 ## texts to paste into ElevenLabs are always the ones the game shows. Headless:
 ##   godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd
 
+const VoiceDocsT375 = preload("res://tools_dev/voice_docs_t375.gd")   # T-375: boss/rival voices, matrix, dialects
 const TAG := {"G": "[shouting]", "G/F": "[angry]", "F": "[coldly]", "E": "[politely]", "D": "[mockingly]",
 	"D/G": "[mockingly]", "D/F": "[sarcastic]", "R": "[sighs]", "R/G": "[frustrated]", "C": "[confident]", "G/C": "[excited]"}
 const DIRECTION := {
@@ -73,7 +74,6 @@ func _initialize() -> void:
 	var root: String = ProjectSettings.globalize_path("res://").path_join("..")
 	var md: PackedStringArray = []
 	var csv: PackedStringArray = ["id_fala,voz,genero,idade,arquetipo,onda,texto_elevenlabs,japones,romaji,legenda_pt,tom,duracao_alvo_s,arquivo"]
-	var users: Dictionary = _users()
 	md.append("# AUDIO_VOZES — vozes dos rivais e do jogador (T-276)\n")
 	md.append("> Gerado por `godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd` a partir de `game/data/voices/`")
 	md.append("> (textos em `tools/gen_voice_data_t276.py`). Não edite à mão: mude o gerador e rode os dois de novo. Planilha: `docs/audio_vozes.csv`.\n")
@@ -85,6 +85,11 @@ func _initialize() -> void:
 	md.append("- Arquivo: `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg` (ex.: `yankii_m35/yankii_m35_01.ogg`). `.mp3` e `.wav` com o mesmo nome também funcionam. Mono, 44,1 ou 48 kHz, pico em −1 dBFS, volume parecido entre as falas.")
 	md.append("- O jogo funciona sem os arquivos: a legenda aparece e nada toca. Arquivo novo vale depois de abrir o editor uma vez (ou `godot --headless --path game --import`).")
 	md.append("- Sem ofensa a raça, etnia, religião ou grupo; nada de palavrão extremo. Na Google Play, declarar linguagem agressiva.\n")
+	md.append("## Papéis das vozes (T-375)\n")
+	md.append("- **Vozes de JOGADOR** (`uso = jogador`): as %d vozes abaixo (T-276 a T-295), com as falas e os áudios de hoje, intactos. São as vozes que o jogador escolhe para o próprio personagem (Kaito/Aiko) na garagem. Ficam em `game/data/voices/voices/<id>.tres` (fonte: `tools/gen_voice_data_t276.py`)." % VoiceBank.voice_ids().size())
+	md.append("- **Vozes de CHEFE** (`uso = chefe`, %d, uma exclusiva por chefe) e **de RIVAL comum** (`uso = rival`, %d, podem ser repartidas): **PROVISÓRIAS, aguardando o Marco** (seções marcadas ⏳ no fim deste arquivo). O Marco vai ajustar os áudios e dizer qual voz é de quem; só então as falas próprias de cada voz serão escritas. Ficam em `game/data/voices/<id>/voz.tres` (fonte: `tools/gen_voices_t375.py`)." % [VoiceBank.ids_of("chefe").size(), VoiceBank.ids_of("rival").size()])
+	md.append("- Hoje os personagens ainda apontam para vozes de jogador (escolha da T-370): isso é **provisório**. O editor (Modo Criador > ficha do rival > Voz, e a tela Banco de vozes) mostra o aviso e deixa trocar. Nenhum chefe recebeu voz nova automaticamente.")
+	md.append("- Pós-processamento por voz (`fx_pitch` = AudioEffectPitchShift, `fx_speed` = velocidade): no máximo ±10%% para não soar artificial. Matriz \"quem é diferente de quem\" no fim do arquivo. Dialetos: `docs/REVISAO_JAPONES.md`.\n")
 	md.append("## Vozes\n")
 	md.append("| Voz (id) | Gênero | Idade | Arquétipo | Leva | Quem usa |")
 	md.append("| --- | --- | --- | --- | --- | --- |")
@@ -95,15 +100,22 @@ func _initialize() -> void:
 		return [va.wave, a] < [vb.wave, b])
 	for vid in ids:
 		var v: VoiceDef = VoiceBank.voice(vid)
+		var who: String = VoiceCast.users_text(vid)
 		md.append("| `%s` | %s | %d (%s) | %s | %s | %s |" % [vid, "masculina" if v.gender == "m" else "feminina", v.age, BAND[v.age_band],
-			v.archetype, "**1 (gerar primeiro)**" if v.wave == 1 else str(v.wave), users.get(vid, "jogador (garagem), bots por sorteio")])
+			v.archetype, "**1 (gerar primeiro)**" if v.wave == 1 else str(v.wave),
+			"jogador (garagem), bots por sorteio" + (" · hoje também (provisório): " + who if who != "" else "")])
 	md.append("\nLeva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos dados (legenda) e entram quando forem geradas. Leva 3 (T-292) = 6 vozes originais de tom dramático (vilão, líder, novato, serena, brava, tímida), cada uma com o próprio jeito de falar as mesmas falas; por enquanto só 3 amostras por voz.\n")
 	for vid in ids:
 		_voice_section(vid, md, csv)
 	_bank(md)
+	var csv2: PackedStringArray = ["voz,uso,status,genero,idade,tom,ritmo,dialeto,id_fala,japones,romaji,legenda_pt,duracao_alvo_s,arquivo,provisorio"]
+	VoiceDocsT375.sections(md, csv2)
 	_write(root.path_join("docs/AUDIO_VOZES.md"), "\n".join(md) + "\n")
 	_write(root.path_join("docs/audio_vozes.csv"), "\n".join(csv) + "\n")
-	print("T276_DOCS vozes=%d linhas_csv=%d" % [ids.size(), csv.size() - 1])
+	_write(root.path_join("docs/audio_vozes_t375.csv"), "\n".join(csv2) + "\n")
+	_write(root.path_join("docs/REVISAO_JAPONES.md"), VoiceDocsT375.review_doc())
+	print("T276_DOCS vozes=%d linhas_csv=%d t375_vozes=%d t375_csv=%d" % [ids.size(), csv.size() - 1,
+		VoiceBank.all_ids().size() - ids.size(), csv2.size() - 1])
 	quit(0)
 
 

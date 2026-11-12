@@ -1328,3 +1328,35 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: game/scripts/{data,sim,audio,creator,ui}/..., game/data/{stages,characters}, tools/*, docs/CALIBRACAO_PISTAS.md
 - Observação: calibração 7/7 dentro de ±3%; testes tests/test_stage_t370.gd (7).
 
+
+## 2026-11-11 · T-362 fase 0 · coordenador (Fable 5) · CONCLUÍDA
+- Feito: auditoria sem mexer em código de jogo: 10 corridas medidas (PC Ultra 50–58 FPS, 31 s para carregar; celular emulado 118–136 FPS com travadinha de 120–150 ms à noite na 1ª corrida), 22 capturas, suíte 1.009 testes / 5 falhas antigas (rivais do Criador), lista priorizada por fase. Os 2 bugs dos prints (pagamento 66.520 e diário 0:11) já estavam corrigidos na T-328/T-354.
+- Arquivos: docs/AUDITORIA_MELHORIA.md, docs/capturas/fase0/, tools/{measure,capture}_melhoria.sh, tools/run_tests_parts.sh (commit 02729ba0 na branch melhoria-fable-2026-11).
+- Observação: outra sessão (T-363…T-371) trabalhava na mesma pasta sem commit; para não misturar, a rodada passou para o worktree `.claude/worktrees/melhoria-fable` e a pasta principal voltou para a `main` com o trabalho dela intacto. QUADRO e LOG continuam sendo os da pasta principal.
+
+## 2026-11-11 · T-362 fases 1 a 4 · coordenador (Fable 5) · CONCLUÍDAS
+- Feito: (1) controles na tela novos: pedais de metal desenhados, setas de 64 dp, botões pequenos com ícones, cada dedo com o seu controle (4 toques ao mesmo tempo), só aparecem quando o último dispositivo foi toque, opções Auto/Sempre/Nunca, canhoto, área segura, progressivo, inclinação; (2) dica de controles na contagem (teclas, controle ou etiquetas nos pedais), 3 primeiras corridas, REVER CONTROLES na pausa e nas Opções, pausa refeita no kit; (3) HUD menor e fora das faixas em PC, celular 16:9/20:9, tablet e canhoto; (4) 67 textos reescritos (pt e en) + docs/GLOSSARIO_TEXTOS.md e docs/REVISAO_JAPONES.md.
+- Arquivos: game/scripts/input/*, ui/hud/{controls_hint,hud_layout}.gd, ui/pause_menu.gd, data/i18n, 4 testes novos (touch, hint, hud, text_tone); commits 32f5bcd4, 82193c9b, c53f6339, 089df58a na branch melhoria-fable-2026-11 (worktree .claude/worktrees/melhoria-fable).
+- Validação: testes de cada fase verdes; suíte inteira no commit da fase 1 = só as 5 falhas antigas dos rivais; suíte inteira no commit da fase 4 rodando. Capturas em docs/capturas/fase1..fase4 (na branch).
+
+## 2026-11-12 00:55 · T-375 · especialista · CONCLUÍDA
+- Feito: rivais com 2 níveis (regra 1º encontro = N1, do 2º em diante = N2; migração 3→2 com backup em user://backups/rivais_3para2_2026-11-12/, 5 rivais migrados, nada descartado; Ryū N2 = antigo N3 que o Marco montou). Vozes: 17 atuais = uso "jogador" (intactas); 7 de chefe + 10 de rival comum PROVISÓRIAS ("aguardando", sem frase nova, sem atribuição: personagens seguem nas vozes de jogador da T-370, o editor avisa). Editor: Ouvir/Falas desta voz/volume próprio na ficha, tela Banco de vozes, botão Voz na aba Fases (aba Fases com tema denso: a linha passava da janela), intro do duelo usa a entrada do chefe quando existir.
+- Arquivos: scripts/creator/{rival_migration,editor_voice,rival_voice_view,voice_bank_screen}.gd, scenes/creator/voice_bank.tscn, scripts/data/voice_cast.gd, voice_def.gd, sim/voice_bank.gd, tools_dev/{migrate_rivals_t375,voice_docs_t375,shot_voice_t375}.gd, tools/gen_voices_t375.py, data/voices/<chefe_0N|rival_NN>/voz.tres, rivals/*/nivel_3.tres (saíram), tests/test_t375_voices_rivals.gd, docs AUDIO_VOZES/REVISAO_JAPONES/REPORT_RIVAIS/EDITOR_RIVAIS/DECISOES/ROADMAP/STATUS.
+- Validação: test_t375 9/9; suíte completa morta por falta de memória do PC depois de 984 ok e 0 falhas; os 9 arquivos que faltaram rodados um a um (70 testes, 0 falhas). Total 1054/1054. Base antes da tarefa: test_story_t369 derruba o Godot (signal 11) só na suíte inteira (sozinho passa 10/10): pré-existente.
+- Decisão pendente: nenhuma (o mapeamento voz→personagem e as falas novas esperam o Marco, já combinado).
+
+## 2026-11-12 01:09 · T-377 · ajudante-rapido · CONCLUÍDA
+- Feito: tooltip "Banco de vozes" nos botões Voices (stage_editor e rival_editor); mensagem do migrate_rivals_t375 trocada; seção T-375 em CONFERENCIA_MARCO.md. Testes t375 9/9 e i18n 11/11.
+- Arquivos: game/scripts/creator/stage_editor.gd, game/scripts/creator/rival_editor.gd, game/tools_dev/migrate_rivals_t375.gd, docs/CONFERENCIA_MARCO.md, .claude/coordenacao/LOG.md
+- Observação: nada commitado. Passos da conferência não foram vistos na tela (só texto e prints já existentes em docs/capturas_t375/).
+
+## 2026-11-12 · T-373 (parte 1: auditoria) · especialista · PRECISA DECISÃO
+- Feito: auditoria das 297 peças sem mexer em peça/preço/modelo. 272 à venda montadas pelo código do jogo (TruckNode.apply_loadout) nas 7 cabines (1.904 montagens) + 200 montagens aleatórias (semente 373, PartRules) + conferência dos arquivos (nomes, slot × encaixe, normais, z-fighting, materiais, triângulos, pivô, duplicadas) e da peça já montada. Resultado: oficina 186/249 certas; problemas em 4 grupos (11 para-choques T-233 soltos nas HAYATE, para-lamas enterrados em 8 de 10 cargas, buzinas e escapamentos `stack_*` soltos na curta/JAC/Canter, neon de chão T-291 solto); 13 das 23 clássicas graves (incl. `fb_basic`, peça de fábrica); normais invertidas em `fb_basic`/`rb_basic`; z-fighting sistemático em para-choques traseiros, deques, contornos "bloco" e escadas.
+- Arquivos: game/scripts/truck/part_overlap.gd e mesh_audit.gd (novos, puros), game/tests/test_part_overlap_t373.gd (novo), game/tools_dev/audit_parts_t373.gd e audit_parts_t373_static.gd (novos), tools/report_t373.py e tools/capture_t373.py (novos), docs/AUDITORIA_PECAS.md, docs/capturas/pecas/ (medidas_t373.json/.md, LEGENDA.md, 39 folhas). Prints brutos em builds/capturas_t373_raw (fora do Git).
+- Validação: --import ok; part_overlap 8/8 e `--only=part_` 17/17; --quit-after 30 sem erro; auditoria completa sem SCRIPT ERROR (1.658 s); capturas conferidas no olho (soltos nas HAYATE e viseira clássica confirmados). Fase `bodies` (peças da carga × 10 cargas) parada pelo sistema por falta de memória; não reiniciada.
+- Decisão pendente: (1) 23 peças clássicas: retirar com reembolso (RetiredParts) ou refazer como peça da oficina; `fb_basic`/`rb_basic` vêm em todo caminhão novo; (2) neon de chão T-291 solto 8–12 cm: aceitar ou subir; (3) canhões do deque e `csign_classic` menores que a família: de propósito?
+
+## 2026-11-12 01:13 · T-378 · ajudante-rapido · CONCLUÍDA
+- Feito: docs da auditoria T-373 (ARQUITETURA, SKILL com armadilhas, STATUS, CONFERENCIA_MARCO com 3 decisões e passo a passo das 2 imagens). Sem commit, sem código.
+- Arquivos: docs/ARQUITETURA.md, .claude/skills/godot-dekotora/SKILL.md, docs/STATUS.md, docs/CONFERENCIA_MARCO.md, .claude/coordenacao/LOG.md
+- Observação: armadilha (b) do MeshAudit.tris: a versão atual já protege com `mesh is ArrayMesh` (linha 22); documentada como risco se essa checagem mudar.

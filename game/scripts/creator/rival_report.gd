@@ -65,17 +65,22 @@ static func markdown(r: Dictionary, date: String) -> String:
 	var md: PackedStringArray = []
 	md.append("# REPORT_RIVAIS — rivais congelados (T-314)")
 	md.append("")
-	md.append("Gerado pelo editor de rivais (\"Congelar rivais\") em %s. Fonte: `game/data/rivals/<id>/` (rival.tres + nivel_1..3.tres)." % date)
-	md.append("Regra de aparição: 1º encontro = Nível 1, 2º = Nível 2, 3º em diante = Nível 3 (a etapa pode forçar um nível).")
+	md.append("Gerado pelo editor de rivais (\"Congelar rivais\") em %s. Fonte: `game/data/rivals/<id>/` (rival.tres + nivel_1.tres + nivel_2.tres)." % date)
+	md.append("Regra de aparição (T-375): 1º encontro = Nível 1; do 2º em diante = Nível 2 (a etapa pode forçar um nível: o chefe pode usar o Nível 2 no duelo final).")
 	md.append("")
-	md.append("- Rivais: **%d** · com os 3 níveis prontos: **%d** · níveis prontos: **%d de %d**" % [int(r["total"]), int(r["ready_rivals"]),
+	md.append("- Rivais: **%d** · com os %d níveis prontos: **%d** · níveis prontos: **%d de %d**" % [int(r["total"]), RivalCatalog.LEVELS, int(r["ready_rivals"]),
 		int(r["levels_ready"]), int(r["total"]) * RivalCatalog.LEVELS])
 	md.append("- Problemas: **%d**" % (r["problems"] as Array).size())
 	md.append("")
 	md.append("## Rivais")
 	md.append("")
-	md.append("| Pos. | Rival | Id | Chefe | Dificuldade | Voz | Campanha | N1 | N2 | N3 |")
-	md.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+	var ncols: PackedStringArray = []
+	var nsep: PackedStringArray = []
+	for n in range(1, RivalCatalog.LEVELS + 1):
+		ncols.append("N%d" % n)
+		nsep.append("---")
+	md.append("| Pos. | Rival | Id | Chefe | Dificuldade | Voz | Campanha | %s |" % " | ".join(ncols))
+	md.append("| --- | --- | --- | --- | --- | --- | --- | %s |" % " | ".join(nsep))
 	for row in r["rows"]:
 		var rv: RivalDef = row["rival"]
 		var where: PackedStringArray = []
@@ -90,9 +95,12 @@ static func markdown(r: Dictionary, date: String) -> String:
 		var st: PackedStringArray = []
 		for lv in row["levels"]:
 			st.append(_status_word(String(lv["status"])))
-		md.append("| %d | %s | `%s` | %s | %s | %s | %s | %s | %s | %s |" % [rv.slot, RivalDef.shown_name(rv), String(rv.id),
+		var vtxt: String = rv.voice if rv.voice != "" else "sorteio"
+		if VoiceBank.voice(rv.voice) != null and VoiceBank.voice(rv.voice).uso == "jogador" and rv.voice != "":
+			vtxt += " (provisória)"                    # T-375: player voice until Marco says which voice is whose
+		md.append("| %d | %s | `%s` | %s | %s | %s | %s | %s |" % [rv.slot, RivalDef.shown_name(rv), String(rv.id),
 			("sim (chefe %d)" % rv.boss_rank) if rv.boss else "não", ["fácil", "normal", "difícil"][clampi(rv.difficulty, 0, 2)],
-			rv.voice if rv.voice != "" else "sorteio", camp, st[0], st[1], st[2]])
+			vtxt, camp, " | ".join(st)])
 	md.append("")
 	md.append("## Poder de cada nível")
 	md.append("")
@@ -107,6 +115,7 @@ static func markdown(r: Dictionary, date: String) -> String:
 			md.append("| %s | %d | %s | %s | %d | %s | %s | %s | %d |" % [RivalDef.shown_name(rv2), int(lv["n"]), _status_word(String(lv["status"])), model,
 				int(s2["parts"]), _num(float(s2["mass"]) / 1000.0, 1), _num(float(s2["torque"]), 0), _num(float(s2["zero100"]), 1), int(s2["destaque"])])
 	md.append("")
+	md.append_array(RivalMigration.report_lines())     # T-375: what the 3 -> 2 migration left out
 	md.append("## Problemas e avisos")
 	md.append("")
 	if (r["problems"] as Array).is_empty():

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "chefe_02"
+gender = "f"
+age = 26
+age_band = "young"
+archetype = "yankii"
+wave = 4
+lines = PackedStringArray("01", "02", "03", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "19", "20", "22", "23", "24", "25", "27", "28", "30")
+default_taunt = "29"
+chatty = 1.2
+timbre_pt = "Voz média brilhante com um rouco de fumaça, sarcástica e teatral, gíria de Tóquio."
+design_prompt = "A 26-year-old Japanese woman, bright sharp mid-range voice with a slight smoky rasp, sarcastic and theatrical, fast confident Tokyo street slang, a gang queen who treats the elevated highway as her stage. Native Japanese, not breathy, not childish."
+overrides = {}
+audio_durations = {}
+uso = "chefe"
+status = "aguardando"
+display_name = "Chefe 2 (rascunho)"
+design_pt = "Mulher japonesa de 26 anos, voz média e brilhante com um leve rouco, sarcástica e teatral, gíria de rua de Tóquio rápida e segura; rainha de gangue que trata o viaduto como o palco dela."
+pitch = "medio"
+rhythm = "rapido"
+dialect = "padrao"
+fx_pitch = 1.03
+fx_speed = 1.05
+exclusive_lines = {
+"boss_intro": "",
+"boss_defeat": "",
+"boss_win": ""
+}
+suggested_for = "reika"
+direction_pt = "deboche teatral, sobe no fim das frases, ri curto pelo nariz, nunca grita de verdade: provoca"

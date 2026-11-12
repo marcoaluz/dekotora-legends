@@ -5,6 +5,13 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-379 | Unificar branch melhoria-fable-2026-11 (fases 0-6 do Fable) com a main (teste de merge em worktree separado; árvore suja da main preservada) | Marco (2026-11-12) | médio | coordenador | concluída (merge feito; suíte completa: 10 falhas só em execução completa, passam isoladas) | 2026-11-12 | 2026-11-12 |
+| T-376 | Decisão do Marco: vozes atuais (5) viram escolha do jogador; vozes de chefes/rivais e frases novas só depois que ele disser quem usa qual | Marco (2026-11-11) | fácil | coordenador | repassada à T-375 | 2026-11-11 | 2026-11-11 |
+| T-377 | 3 acertos finais da T-375 (seção em CONFERENCIA_MARCO.md, tooltip do botão Voices, mensagem da migração) | T-375 | fácil | ajudante-rapido | concluída (testes t375 9/9, i18n 11/11) | 2026-11-12 | 2026-11-12 |
+| T-375 | Rivais com 2 níveis (migração com backup) + banco de vozes (7 chefes + 10 comuns) + ouvir voz no editor | Marco (2026-11-11) | difícil | especialista | concluída (1054/1054 testes; vozes novas provisórias) | 2026-11-11 | 2026-11-12 |
+| T-374 | Aplicar modelos 3D do Marco (interior da cabine, props de garagem/cenário) + criar peças/objetos novos com os créditos Meshy que sobrarem | Marco (2026-11-11) | difícil | especialista | aguardando T-373 (mesmos arquivos do sistema de peças) | 2026-11-11 | |
+| T-378 | Docs da T-373 parte 1 (ARQUITETURA, skill godot-dekotora, STATUS, CONFERENCIA_MARCO) | T-373 | fácil | ajudante-rapido | em andamento | 2026-11-12 | |
+| T-373 | Polir todas as peças (auditoria, correções, teste de sobreposição) + 3 tetos raros (Torii, Leque, Pagode) com flag e exclusiva do rival | Marco (2026-11-11) | difícil | especialista | parte 1 concluída; partes 2 e 3 em andamento; 3 decisões com o Marco (peças clássicas, neon de chão, canhões/placa) | 2026-11-11 | |
 | T-372 | Commit do trabalho pronto (T-363 a T-371 + correção dos testes de rivais) | Marco (2026-11-11) | fácil | coordenador | concluída | 2026-11-11 | |
 | T-371 | Pausar pista calibrada/música/placas da T-370 até o Marco definir as músicas (StageDef.ACTIVE_IN_RACE=false) | Marco (2026-11-11) | fácil | coordenador | concluída | 2026-11-11 | |
 | T-370 | Fase = corrida com a duração da música: dados da fase (game/data/stages), 3 fases provisórias com música-silêncio, calibração headless da pista, música na corrida (depois ambiente), seleção de fase com duração, aba Fases no editor | Marco (2026-11-11) | difícil | coordenador | concluída | 2026-11-11 | 7 testes novos; calibração 7/7 dentro de ±3% |

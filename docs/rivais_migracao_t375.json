@@ -1,0 +1,61 @@
+{
+	"date": "2026-11-12",
+	"rule": "novo N1 = antigo N1; novo N2 = antigo N3 se pronto, senão antigo N2",
+	"rivals": [
+		{
+			"id": "boss_kanto",
+			"migrated": true,
+			"error": "",
+			"source": 3,
+			"discarded": 0,
+			"why": "o antigo Nível 3 estava pronto",
+			"s2": "empty",
+			"s3": "ready",
+			"backup": "C:/Users/Marco Aurelio Luz/AppData/Roaming/godot/app_userdata/Kaido Bakuso/backups/rivais_3para2_2026-11-12/boss_kanto.json"
+		},
+		{
+			"id": "boss_kanto_02",
+			"migrated": true,
+			"error": "",
+			"source": 3,
+			"discarded": 0,
+			"why": "o antigo Nível 3 estava pronto",
+			"s2": "empty",
+			"s3": "ready",
+			"backup": "C:/Users/Marco Aurelio Luz/AppData/Roaming/godot/app_userdata/Kaido Bakuso/backups/rivais_3para2_2026-11-12/boss_kanto_02.json"
+		},
+		{
+			"id": "rival_coast",
+			"migrated": true,
+			"error": "",
+			"source": 3,
+			"discarded": 0,
+			"why": "o antigo Nível 3 estava pronto",
+			"s2": "ready",
+			"s3": "ready",
+			"backup": "C:/Users/Marco Aurelio Luz/AppData/Roaming/godot/app_userdata/Kaido Bakuso/backups/rivais_3para2_2026-11-12/rival_coast.json"
+		},
+		{
+			"id": "rival_mountain",
+			"migrated": true,
+			"error": "",
+			"source": 3,
+			"discarded": 0,
+			"why": "o antigo Nível 3 estava pronto",
+			"s2": "ready",
+			"s3": "ready",
+			"backup": "C:/Users/Marco Aurelio Luz/AppData/Roaming/godot/app_userdata/Kaido Bakuso/backups/rivais_3para2_2026-11-12/rival_mountain.json"
+		},
+		{
+			"id": "rival_urban",
+			"migrated": true,
+			"error": "",
+			"source": 3,
+			"discarded": 0,
+			"why": "o antigo Nível 3 estava pronto",
+			"s2": "ready",
+			"s3": "ready",
+			"backup": "C:/Users/Marco Aurelio Luz/AppData/Roaming/godot/app_userdata/Kaido Bakuso/backups/rivais_3para2_2026-11-12/rival_urban.json"
+		}
+	]
+}

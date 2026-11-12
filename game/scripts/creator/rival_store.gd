@@ -76,7 +76,7 @@ static func free_slot() -> int:
 	return 0
 
 
-## New rival (sheet + 3 empty levels) at position `slot`. Returns the id ("" = list full / error).
+## New rival (sheet + empty levels) at position `slot`. Returns the id ("" = list full / error).
 static func create(display_name: String, slot: int = 0) -> String:
 	if RivalCatalog.ids().size() >= RivalCatalog.MAX_RIVALS:
 		return ""

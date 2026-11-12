@@ -67,3 +67,7 @@ audio_durations = {
 "29": 1.825,
 "30": 3.175
 }
+uso = "jogador"
+pitch = "medio"
+rhythm = "lento"
+dialect = "padrao"

@@ -1,13 +1,13 @@
 class_name RivalCatalog
 extends RefCounted
 ## T-314: where the rivals live. One folder per rival: data/rivals/<id>/rival.tres (RivalDef, the sheet) +
-## nivel_1.tres, nivel_2.tres, nivel_3.tres (RivalLevelDef, the 3 trucks). A loose data/rivals/<id>.tres (layout before
+## nivel_1.tres, nivel_2.tres (RivalLevelDef, the 2 trucks: T-375, before it there were 3). A loose data/rivals/<id>.tres (layout before
 ## T-314) still loads. Pure (no scene tree): the game, the server and the tests read the rivals through here.
 ## Exported builds: the files are "<name>.tres.remap" (T-229) and the folders still exist.
 
 const DIR := "res://data/rivals/"
 const DEF_FILE := "rival.tres"
-const LEVELS: int = 3
+const LEVELS: int = 2                            # T-375: Level 1 (starter) and Level 2 (final, the "ultra")
 const MAX_RIVALS: int = 30
 const START_SPACES: int = 20
 
@@ -41,7 +41,7 @@ static func find(id: String) -> RivalDef:
 	return null
 
 
-## Truck of level `n` (1..3); null = the rival has no file for it (legacy rival).
+## Truck of level `n` (1..LEVELS); null = the rival has no file for it (legacy rival).
 static func level(id: String, n: int) -> RivalLevelDef:
 	var p: String = level_path(id, clampi(n, 1, LEVELS))
 	return load(p) as RivalLevelDef if id != "" and ResourceLoader.exists(p) else null
@@ -97,7 +97,7 @@ static func all_part_ids(rv: RivalDef) -> PackedStringArray:
 	return out if any else rv.part_ids
 
 
-## The rival uses the folder layout (has its 3 level files)?
+## The rival uses the folder layout (has its level files)?
 static func has_levels(id: String) -> bool:
 	for n in range(1, LEVELS + 1):
 		if not ResourceLoader.exists(level_path(id, n)):

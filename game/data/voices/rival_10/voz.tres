@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "rival_10"
+gender = "m"
+age = 72
+age_band = "old"
+archetype = "veterano"
+wave = 4
+lines = PackedStringArray("01", "02", "04", "05", "06", "07", "10", "11", "12", "14", "15", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "30")
+default_taunt = "15"
+chatty = 0.6
+timbre_pt = "O mais velho da estrada, 72 anos, grave e trêmulo, fala muito devagar."
+design_prompt = "A 72-year-old Japanese man, the oldest driver on the road, low slightly trembling voice, very slow wise speech. Native Japanese."
+overrides = {}
+audio_durations = {}
+uso = "rival"
+status = "aguardando"
+display_name = "Rival 10 (rascunho)"
+design_pt = "Homem japonês de 72 anos, o mais velho da estrada, voz grave, levemente trêmula, fala muito devagar e sábia."
+pitch = "grave"
+rhythm = "lento"
+dialect = "padrao"
+fx_pitch = 0.96
+fx_speed = 0.92
+exclusive_lines = {}
+suggested_for = ""
+direction_pt = "lento e sábio, nunca grita"

@@ -3,9 +3,14 @@ extends RefCounted
 ## T-276: the voice bank (pure data access: no audio, no nodes; the server uses it too). Lines in
 ## data/voices/lines/, voices in data/voices/voices/. Picks lines for a voice and a trigger, the player's wheel,
 ## the "Falas fortes" substitution and the audio path. Every pick takes the caller's RNG (deterministic).
+## T-375: voice_ids() = the PLAYER voices only (uso "jogador": the garage, the bots, the online humans); the boss and
+## rival voices (data/voices/<id>/voz.tres, provisional) are reached by all_ids() / ids_of(uso) / voice(id).
 
 const LINES_DIR := "res://data/voices/lines/"
 const VOICES_DIR := "res://data/voices/voices/"
+const VOICE_ROOT := "res://data/voices/"                  # T-375: <id>/voz.tres (boss and rival voices)
+const VOICE_FILE := "voz.tres"
+const BOSS_LINES: Array[String] = ["boss_intro", "boss_defeat", "boss_win"]   # T-375: exclusive lines of a boss voice
 const AUDIO_DIR := "res://assets/audio/voices/"
 const AUDIO_EXTS: Array[String] = [".ogg", ".mp3", ".wav"]
 const SUBS_EN := "res://data/voices/subtitles_en.json"     # T-309: English subtitles (lines + per-voice wording)
@@ -22,7 +27,8 @@ const WHEEL_FALLBACK: Dictionary = {
 
 static var _lines: Dictionary = {}       # id -> VoiceLineDef
 static var _voices: Dictionary = {}      # id -> VoiceDef
-static var _ids: Array[String] = []      # voice ids, sorted
+static var _ids: Array[String] = []      # PLAYER voice ids, sorted
+static var _all: Array[String] = []      # T-375: every voice id, sorted
 static var _en: Dictionary = {}          # T-309: {"lines": {id: text}, "voices": {voice: {id: text}}}
 
 
@@ -41,8 +47,18 @@ static func _load() -> void:
 			var v: VoiceDef = load(path2) as VoiceDef
 			if v != null:
 				_voices[v.id] = v
-				_ids.append(v.id)
+	for sub in DirAccess.get_directories_at(VOICE_ROOT):          # T-375 (exported build: voz.tres.remap)
+		var path3: String = VOICE_ROOT + sub + "/" + VOICE_FILE
+		if ResourceLoader.exists(path3):
+			var v3: VoiceDef = load(path3) as VoiceDef
+			if v3 != null:
+				_voices[v3.id] = v3
+	for k in _voices:
+		_all.append(String(k))
+		if (_voices[k] as VoiceDef).uso == "jogador":
+			_ids.append(String(k))
 	_ids.sort()
+	_all.sort()
 	if FileAccess.file_exists(SUBS_EN):
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SUBS_EN))
 		if parsed is Dictionary:
@@ -64,6 +80,28 @@ static func voice_ids() -> Array[String]:
 	return _ids.duplicate()
 
 
+## T-375: every voice (player, boss and rival).
+static func all_ids() -> Array[String]:
+	_load()
+	return _all.duplicate()
+
+
+## T-375: the voices of one role ("jogador" | "chefe" | "rival").
+static func ids_of(uso: String) -> Array[String]:
+	_load()
+	var out: Array[String] = []
+	for id in _all:
+		if (_voices[id] as VoiceDef).uso == uso:
+			out.append(id)
+	return out
+
+
+## T-375: a voice the player can pick (garage, online humans).
+static func is_player_voice(voice_id: String) -> bool:
+	var v: VoiceDef = voice(voice_id)
+	return v != null and v.uso == "jogador"
+
+
 static func line_ids() -> Array[String]:
 	_load()
 	var out: Array[String] = []
@@ -81,9 +119,13 @@ static func is_valid(voice_id: String) -> bool:
 ## `pt`/`en` are the subtitles (T-309: the UI shows one of them, never the Japanese).
 static func text(voice_id: String, line_id: String) -> Dictionary:
 	var l: VoiceLineDef = line(line_id)
+	var v: VoiceDef = voice(voice_id)
+	if l == null and v != null and v.exclusive_lines.has(line_id):        # T-375: boss exclusive line ("" = to write)
+		var e: PackedStringArray = String(v.exclusive_lines[line_id]).split("|")
+		return {"ja": e[0] if e.size() > 0 else "", "romaji": e[1] if e.size() > 1 else "", "pt": e[2] if e.size() > 2 else "",
+			"en": e[3] if e.size() > 3 else "", "duration": float(e[4]) if e.size() > 4 and e[4].is_valid_float() else 2.5}
 	if l == null:
 		return {"ja": "", "romaji": "", "pt": "", "en": "", "duration": 1.0}
-	var v: VoiceDef = voice(voice_id)
 	var out: Dictionary = {"ja": l.ja, "romaji": l.romaji, "pt": l.pt, "en": en_text(voice_id, line_id), "duration": l.duration}
 	if v != null and v.gender == "f" and l.ja_f != "":
 		out["ja"] = l.ja_f
@@ -103,6 +145,8 @@ static func text(voice_id: String, line_id: String) -> Dictionary:
 ## English subtitle (T-309): the voice's own wording when it has one, else the base line ("" = none).
 static func en_text(voice_id: String, line_id: String) -> String:
 	_load()
+	if line_id in BOSS_LINES:
+		return String(text(voice_id, line_id)["en"])
 	var own: Dictionary = (_en.get("voices", {}) as Dictionary).get(voice_id, {})
 	if own.has(line_id):
 		return String(own[line_id])
@@ -196,12 +240,20 @@ static func substitute(voice_id: String, line_id: String, trigger: String, allow
 	return c[absi(hash(line_id)) % c.size()] if not c.is_empty() else ""
 
 
+## T-375: the line has text for this voice (a boss exclusive line still to write = false).
+static func has_text(voice_id: String, line_id: String) -> bool:
+	return voice(voice_id) != null and String(text(voice_id, line_id)["ja"]) != ""
+
+
 ## Audio file of a line ("" = not generated yet: the game shows the subtitle and plays nothing).
+## T-375: <voice>/<voice>_<line> or <voice>/<line> (both names work).
 static func audio_path(voice_id: String, line_id: String) -> String:
+	if voice_id == "" or line_id == "":
+		return ""
 	for ext in AUDIO_EXTS:
-		var p: String = "%s%s/%s_%s%s" % [AUDIO_DIR, voice_id, voice_id, line_id, ext]
-		if ResourceLoader.exists(p):
-			return p
+		for p in ["%s%s/%s_%s%s" % [AUDIO_DIR, voice_id, voice_id, line_id, ext], "%s%s/%s%s" % [AUDIO_DIR, voice_id, line_id, ext]]:
+			if ResourceLoader.exists(p):
+				return p
 	return ""
 
 

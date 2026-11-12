@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "chefe_06"
+gender = "m"
+age = 52
+age_band = "old"
+archetype = "educado"
+wave = 4
+lines = PackedStringArray("01", "03", "04", "05", "09", "10", "11", "12", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
+default_taunt = "29"
+chatty = 0.7
+timbre_pt = "Executivo de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso."
+design_prompt = "A 52-year-old Japanese man, crisp clipped mid-range voice, cold precise business keigo, short sentences, no wasted emotion, a transport company president. Native Japanese."
+overrides = {
+"01": "退いていただけますか。|Doite itadakemasu ka.|Poderia sair da frente?|1.4",
+"03": "死にたいんですか？|Shinitai n desu ka?|O senhor quer morrer?|1.3",
+"09": "くたばってください。|Kutabatte kudasai.|Morra, por favor.|1.3",
+"10": "消えてください。|Kiete kudasai.|Suma, por favor.|1.0",
+"11": "邪魔をするなら、潰しますよ。|Jama o suru nara, tsubushimasu yo.|Se atrapalhar, eu esmago.|2.0",
+"12": "遅いですね。|Osoi desu ne.|Que lento.|1.0",
+"14": "ぶつけましたね…お返ししますよ。|Butsukemashita ne… okaeshi shimasu yo.|Bateu em mim... vou devolver.|2.3",
+"15": "いいでしょう、どうぞかかってきなさい。|Ii deshō, dōzo kakatte kinasai.|Muito bem, pode vir.|2.2",
+"16": "ふふ、いい気味ですね。|Fufu, ii kimi desu ne.|Hehe, bem feito.|1.6",
+"17": "失礼、お先に。|Shitsurei, osaki ni.|Com licença, vou na frente.|1.2",
+"18": "遅すぎて話になりませんね。|Ososugite hanashi ni narimasen ne.|Tão lento que nem dá conversa.|2.1",
+"19": "ここは私の道です。邪魔しないでください。|Koko wa watashi no michi desu. Jama shinaide kudasai.|Esta estrada é minha. Não atrapalhe.|2.5",
+"20": "勝負しましょう。|Shōbu shimashō.|Vamos decidir isso.|1.1",
+"21": "おや、もう終わりですか？|Oya, mō owari desu ka?|Ora, já acabou?|1.4",
+"23": "しまった…やってしまいました。|Shimatta… yatte shimaimashita.|Droga... errei.|1.8",
+"24": "覚えておいてくださいね。|Oboete oite kudasai ne.|Guarde bem isso.|1.4",
+"25": "くっ…やられましたね。|Ku'… yararemashita ne.|Droga... me pegou.|1.4",
+"26": "見事です…今度は負けを認めます。|Migoto desu… kondo wa make o mitomemasu.|Admirável... dessa vez eu perdi.|2.5",
+"27": "少し通していただけますか、急いでいるので。|Sukoshi tōshite itadakemasu ka, isoide iru node.|Poderia me deixar passar? Estou com pressa.|2.5",
+"28": "道を空けなさい。デコトラの魂、お見せします。|Michi o akenasai. Dekotora no tamashii, omise shimasu.|Abra caminho. Vou mostrar a alma do Dekotora.|2.5",
+"29": "怖いんですか？|Kowai n desu ka?|Está com medo?|1.0",
+"30": "ありがとうございます、助かりました。|Arigatō gozaimasu, tasukarimashita.|Muito obrigado, ajudou.|2.0"
+}
+audio_durations = {}
+uso = "chefe"
+status = "aguardando"
+display_name = "Chefe 6 (rascunho)"
+design_pt = "Homem japonês de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso, frases curtas, nenhuma emoção sobrando; presidente de empresa de transporte."
+pitch = "medio"
+rhythm = "medio"
+dialect = "padrao"
+fx_pitch = 1.0
+fx_speed = 1.0
+exclusive_lines = {
+"boss_intro": "",
+"boss_defeat": "",
+"boss_win": ""
+}
+suggested_for = "todo"
+direction_pt = "seco e exato, cada sílaba no lugar, desprezo educado, nunca grita"

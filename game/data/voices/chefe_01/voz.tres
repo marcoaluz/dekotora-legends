@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "chefe_01"
+gender = "m"
+age = 34
+age_band = "adult"
+archetype = "durona"
+wave = 4
+lines = PackedStringArray("01", "02", "03", "04", "06", "07", "08", "09", "10", "12", "13", "15", "16", "17", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
+default_taunt = "15"
+chatty = 1.0
+timbre_pt = "Grave e rouco de fumante, fala rápida e alta em dialeto de Osaka, ri do peito."
+design_prompt = "A 34-year-old Japanese man from Osaka, deep gravelly smoker's baritone, loud and fast Kansai-ben delivery, cocky and mocking, laughs from the chest, a dekotora boss who came down from Naniwa to rule the mountain road. Native Kansai speaker, natural speaking voice."
+overrides = {}
+audio_durations = {}
+uso = "chefe"
+status = "aguardando"
+display_name = "Chefe 1 (rascunho)"
+design_pt = "Homem japonês de 34 anos de Osaka, barítono grave e rouco (fumante), fala kansai-ben alto e rápido, convencido e debochado, ri do peito; dono de dekotora que desceu de Naniwa para dominar a serra. Falante nativo de Kansai."
+pitch = "grave"
+rhythm = "rapido"
+dialect = "kansai"
+fx_pitch = 0.98
+fx_speed = 1.04
+exclusive_lines = {
+"boss_intro": "",
+"boss_defeat": "",
+"boss_win": ""
+}
+suggested_for = "ryu"
+direction_pt = "arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave"

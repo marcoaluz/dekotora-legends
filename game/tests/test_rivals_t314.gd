@@ -57,7 +57,7 @@ func test_rivals_live_in_folders() -> void:
 	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto"]:
 		check(id in ids, "rival %s no catalogo" % id)
 		check(ResourceLoader.exists(RivalCatalog.def_path(id)), "%s/rival.tres" % id)
-		check(RivalCatalog.has_levels(id), "%s com nivel_1..3.tres" % id)
+		check(RivalCatalog.has_levels(id), "%s com nivel_1..2.tres (T-375)" % id)
 		check(not FileAccess.file_exists(RivalCatalog.DIR + id + ".tres"), "arquivo solto antigo de %s saiu" % id)
 	check_eq(ids.slice(0, 4), ["boss_kanto", "rival_coast", "rival_urban", "rival_mountain"], "ordem da lista (slot): Ryu primeiro, depois os rivais comuns")
 	for st in CampaignDef.main().all_stages():
@@ -74,7 +74,7 @@ func test_migrated_levels_keep_the_t313_truck() -> void:
 			continue                                   # T-369: os chefes tem caminhao proprio, editado no Criador
 		var cab: String = BodyDef.default_cab(rv.body, "jac")
 		var old: Array[String] = PartRules.fitting_ids(Array(rv.part_ids), rv.body, cab)
-		for n in range(1, 4):
+		for n in range(1, RivalCatalog.LEVELS + 1):
 			var lv: RivalLevelDef = RivalCatalog.level(String(rv.id), n)
 			check(lv != null and lv.level == n, "%s nivel %d com o numero certo" % [rv.id, n])
 			var b: Dictionary = RivalTruck.build(lv)
@@ -94,7 +94,7 @@ func test_migrated_levels_keep_the_t313_truck() -> void:
 
 func test_encounter_rule_picks_the_level() -> void:
 	check_eq([RivalAppearance.level_for_count(0), RivalAppearance.level_for_count(1), RivalAppearance.level_for_count(2),
-		RivalAppearance.level_for_count(7)], [1, 2, 3, 3], "1o encontro = 1, 2o = 2, 3o em diante = 3")
+		RivalAppearance.level_for_count(7)], [1, 2, 2, 2], "T-375: 1o encontro = 1, do 2o em diante = 2")
 	RivalCatalog.root = RivalCatalog.DIR
 	var rv: RivalDef = RivalCatalog.find("rival_coast")
 	var p: Dictionary = {}
@@ -104,26 +104,26 @@ func test_encounter_rule_picks_the_level() -> void:
 		seen.append(int(ch["wanted"]))
 		check(ch["def"] != null and int(ch["level"]) == int(ch["wanted"]), "nivel %d existe" % int(ch["wanted"]))
 		RivalAppearance.record(p, "rival_coast")
-	check_eq(seen, [1, 2, 3, 3], "encontros no save escolhem o nivel")
+	check_eq(seen, [1, 2, 2, 2], "encontros no save escolhem o nivel")
 	check_eq(RivalAppearance.encounters(p, "rival_coast"), 4, "contador por rival no save")
 	check_eq(RivalAppearance.encounters(p, "boss_kanto"), 0, "outro rival nao conta")
 	var p2: Dictionary = {RivalAppearance.KEY: {"rival_coast": 1}}
 	check_eq(RivalAppearance.choose(p2, rv)["wanted"], 2, "mesmo save = mesmo nivel (deterministico)")
-	check_eq(RivalAppearance.choose(p2, rv, "", 3)["wanted"], 3, "nivel forcado (teste rapido)")
+	check_eq(RivalAppearance.choose(p2, rv, "", 1)["wanted"], 1, "nivel forcado (teste rapido)")
 
 
 func test_stage_forces_a_level_and_empty_falls_back() -> void:
 	_sandbox_root()
 	var rv: RivalDef = RivalCatalog.find("rival_coast")
-	rv.stage_levels = {"ch1_boss_ryu": 3}
-	check_eq(RivalAppearance.choose({}, rv, "ch1_boss_ryu")["wanted"], 3, "chefe 1 sempre nivel 3 no duelo final")
+	rv.stage_levels = {"ch1_boss_ryu": 2}
+	check_eq(RivalAppearance.choose({}, rv, "ch1_boss_ryu")["wanted"], 2, "chefe 1 sempre nivel 2 no duelo final")
 	check_eq(RivalAppearance.choose({}, rv, "outra_etapa")["wanted"], 1, "outra etapa: pelos encontros")
 	var empty := RivalLevelDef.new()
-	empty.level = 3
+	empty.level = 2
 	RivalStore.save_level("rival_coast", empty)
 	var ch: Dictionary = RivalAppearance.choose({}, rv, "ch1_boss_ryu")
-	check_eq(int(ch["level"]), 2, "nivel 3 vazio cai no 2")
-	for n in [1, 2]:
+	check_eq(int(ch["level"]), 1, "nivel 2 vazio cai no 1")
+	for n in [1]:
 		var e := RivalLevelDef.new()
 		e.level = n
 		RivalStore.save_level("rival_coast", e)
@@ -209,8 +209,8 @@ func test_json_store_undo_redo_backup() -> void:
 	check_eq(RivalJson.check({"format": "outro"}), "creator.json.format", "JSON de outra coisa recusado")
 	RivalStore.clear_history()
 	var id: String = RivalStore.create("Teste")
-	check(id != "" and RivalCatalog.exists(id) and RivalCatalog.has_levels(id), "novo rival com 3 niveis vazios")
-	check_eq(RivalValidator.statuses(id), ["empty", "empty", "empty"] as Array[String], "semaforo vazio")
+	check(id != "" and RivalCatalog.exists(id) and RivalCatalog.has_levels(id), "novo rival com 2 niveis vazios")
+	check_eq(RivalValidator.statuses(id), ["empty", "empty"] as Array[String], "semaforo vazio")
 	var before: Variant = RivalStore.snapshot(id)
 	var rv: RivalDef = RivalCatalog.find(id)
 	rv.display_name = "Mudou"

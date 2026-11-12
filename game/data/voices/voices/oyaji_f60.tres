@@ -17,3 +17,7 @@ timbre_pt = "Mulher de 60 anos. Contralto MADURO, levemente rouco, firme e calor
 design_prompt = "A 60-year-old Japanese woman, mature warm contralto, slightly husky, firm and steady, a veteran female truck driver who has seen it all. Native Japanese."
 overrides = {}
 audio_durations = {}
+uso = "jogador"
+pitch = "grave"
+rhythm = "lento"
+dialect = "padrao"

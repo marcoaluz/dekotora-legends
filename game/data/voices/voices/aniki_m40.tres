@@ -67,3 +67,7 @@ audio_durations = {
 "29": 1.35,
 "30": 2.885
 }
+uso = "jogador"
+pitch = "grave"
+rhythm = "medio"
+dialect = "kansai"

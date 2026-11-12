@@ -1,8 +1,9 @@
 class_name RivalJson
 extends RefCounted
-## T-314 (editor only): a whole rival (sheet + the 3 levels) as a plain Dictionary / JSON file. Used by "Exportar /
+## T-314 (editor only): a whole rival (sheet + the 2 levels, T-375) as a plain Dictionary / JSON file. Used by "Exportar /
 ## Importar JSON", the undo history (RivalStore) and the daily backup. The .tres files stay the source of the game.
-##   {"format": "chrome_dynasty_rival", "version": 1, "rival": {campos do RivalDef}, "levels": {"1": {...}, "2": ..., "3": ...}}
+##   {"format": "chrome_dynasty_rival", "version": 1, "rival": {campos do RivalDef}, "levels": {"1": {...}, "2": {...}}}
+## An older file with 3 levels is read with the T-375 rule (level 2 = old 3 when ready, else old 2: RivalMigration).
 
 const FORMAT := "chrome_dynasty_rival"
 const VERSION: int = 1
@@ -95,16 +96,23 @@ static func check(d: Variant) -> String:
 	return ""
 
 
-## Writes the rival of the dictionary (sheet + 3 levels) with id `id_override` (or its own). Returns the id ("" = error).
+## Writes the rival of the dictionary (sheet + levels) with id `id_override` (or its own). Returns the id ("" = error).
 static func write(d: Dictionary, id_override: String = "") -> String:
 	var rd: Dictionary = (d["rival"] as Dictionary).duplicate(true)
 	if id_override != "":
 		rd["id"] = id_override
 	var rv: RivalDef = rival_from_dict(rd)
 	var id: String = String(rv.id)
+	var lvs: Dictionary = (d["levels"] as Dictionary).duplicate(true)
+	if lvs.has("3") and RivalCatalog.LEVELS == 2:           # T-375: JSON exported when the rivals had 3 levels
+		var l2: Dictionary = lvs.get("2", {}) as Dictionary if lvs.get("2", {}) is Dictionary else {}
+		var l3: Dictionary = lvs.get("3", {}) as Dictionary if lvs.get("3", {}) is Dictionary else {}
+		if int(RivalMigration.choose(l2, l3)["source"]) == 3:
+			lvs["2"] = l3
+		lvs.erase("3")
+		rv.stage_levels = RivalMigration.remap_stage_levels(rv.stage_levels)
 	if RivalStore.save_rival(rv) != OK:
 		return ""
-	var lvs: Dictionary = d["levels"] as Dictionary
 	for n in range(1, RivalCatalog.LEVELS + 1):
 		var ld: Variant = lvs.get(str(n), {})
 		var lv: RivalLevelDef = RivalLevelDef.from_dict(ld as Dictionary if ld is Dictionary else {})

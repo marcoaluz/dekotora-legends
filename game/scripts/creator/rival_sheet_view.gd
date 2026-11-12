@@ -2,7 +2,7 @@ class_name RivalSheetView
 extends RefCounted
 ## T-314 (editor only): FICHA DO RIVAL. Nome (e o nome no letreiro, escrita japonesa SO no caminhao/mundo, T-309),
 ## brasao, retrato (importar de docs/Referencias/ ou de qualquer pasta; vai para assets/ui/portraits/rivals/), figura 3D,
-## voz/personalidade, dificuldade base e agressividade, chefe (e "caminhao do chefe N"), Fama/Destaque minimos para
+## voz/personalidade (T-375: com OUVIR e a lista das falas, RivalVoiceView), dificuldade base e agressividade, chefe (e "caminhao do chefe N"), Fama/Destaque minimos para
 ## aceitar o desafio, onde aparece na Campanha (com o nivel forcado por etapa), etapa planejada e notas. Cada campo
 ## grava ao confirmar (Enter, sair do campo ou escolher).
 
@@ -45,9 +45,7 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	var figs: Array = [""] + RivalFigure.MODELS.keys()
 	_choice(g, ed, "creator.f.figure", figs.map(func(f: Variant) -> String: return Tr.t("creator.figure_none") if String(f) == "" else String(f)),
 		maxi(figs.find(rv.figure), 0), func(r: RivalDef, i: int) -> void: r.figure = String(figs[i]))
-	var voices: Array = [""] + _voice_ids()
-	_choice(g, ed, "creator.f.voice", voices.map(func(v: Variant) -> String: return _voice_label(String(v))), maxi(voices.find(rv.voice), 0),
-		func(r: RivalDef, i: int) -> void: r.voice = String(voices[i]))
+	_voice_choice(g, ed, rv)                                  # T-375: boss, rival and player voices; Ouvir below
 	_choice(g, ed, "creator.f.difficulty", [Tr.t("options.boss_diff.0"), Tr.t("options.boss_diff.1"), Tr.t("options.boss_diff.2")],
 		clampi(rv.difficulty, 0, 2), func(r: RivalDef, i: int) -> void: r.difficulty = i)
 	_number(g, ed, "creator.f.aggression", roundi(rv.aggression * 100.0), 0, 100, func(r: RivalDef, v: int) -> void: r.aggression = float(v) / 100.0)
@@ -63,6 +61,7 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 		stages.append(String(st.id))
 	_choice(g, ed, "creator.f.planned", stages.map(func(s: Variant) -> String: return Tr.t("creator.none") if String(s) == "" else String(s)),
 		maxi(stages.find(rv.planned_stage), 0), func(r: RivalDef, i: int) -> void: r.planned_stage = String(stages[i]))
+	RivalVoiceView.build(box, ed, rv)                         # T-375: OUVIR, falas da voz, Banco de vozes, volume do editor
 	_appears(box, ed, rv)
 	var notes := LineEdit.new()
 	notes.name = "Notes"
@@ -84,7 +83,9 @@ static func _appears(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	if st.is_empty():
 		box.add_child(GarageStyle.text(Tr.t("creator.appears_none"), 11, GarageStyle.DIM))
 		return
-	var opts: Array = [Tr.t("creator.by_encounters"), Tr.t("creator.level_n", [1]), Tr.t("creator.level_n", [2]), Tr.t("creator.level_n", [3])]
+	var opts: Array = [Tr.t("creator.by_encounters")]
+	for n in range(1, RivalCatalog.LEVELS + 1):                  # T-375: 2 levels
+		opts.append(Tr.t("creator.level_n", [n]))
 	for s in st:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
@@ -100,7 +101,7 @@ static func _appears(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 		ob.name = "StageLevel_" + sid
 		for o in opts:
 			ob.add_item(String(o))
-		ob.selected = clampi(int(rv.stage_levels.get(sid, 0)), 0, 3)
+		ob.selected = clampi(int(rv.stage_levels.get(sid, 0)), 0, RivalCatalog.LEVELS)
 		ob.item_selected.connect(func(i: int) -> void: ed.change_rival(func(r: RivalDef) -> void:
 			var d: Dictionary = r.stage_levels.duplicate()
 			if i == 0:
@@ -173,25 +174,28 @@ static func _check(g: GridContainer, ed: Node, key: String, on: bool, apply: Cal
 	g.add_child(cb)
 
 
-static func _voice_ids() -> Array:
-	var out: Array = []
-	for f in DirAccess.get_files_at("res://data/voices/voices/"):
-		var n: String = f.trim_suffix(".remap")
-		if n.ends_with(".tres"):
-			out.append(n.get_basename())
-	out.sort()
-	return out
-
-
-static func _voice_label(id: String) -> String:
-	if id == "":
-		return Tr.t("creator.voice_random")
-	var k: String = "voice.name." + id
-	var nm: String = Tr.t(k) if Tr.t(k) != k else id
-	var vd: Resource = load("res://data/voices/voices/%s.tres" % id)
-	var arch: String = String(vd.get("archetype")) if vd != null else ""
-	var ak: String = "creator.arch." + arch
-	return "%s · %s" % [nm, Tr.t(ak) if arch != "" and Tr.t(ak) != ak else arch]
+## T-375: the voice picker (boss voices, then rival voices, then player voices; the provisional ones say so). Choosing
+## saves the rival AND the voice_id of the character that races as this rival, and redraws the sheet (voice block).
+static func _voice_choice(g: GridContainer, ed: Node, rv: RivalDef) -> void:
+	_label(g, "creator.f.voice")
+	var voices: Array = [""] + RivalVoiceView.picker_ids()
+	if rv.voice != "" and not rv.voice in voices:
+		voices.append(rv.voice)                               # a missing id stays visible (the warning explains it)
+	var ob := OptionButton.new()
+	ob.name = "F_voice"
+	for v in voices:
+		ob.add_item(RivalVoiceView.voice_label(String(v)))
+	ob.selected = maxi(voices.find(rv.voice), 0)
+	ob.custom_minimum_size = Vector2(110, 26)
+	ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ob.item_selected.connect(func(i: int) -> void:
+		var vid: String = String(voices[i])
+		var c: CharacterDef = CharacterRegistry.of_rival(String(rv.id))
+		if c != null and c.voice_id != vid:
+			c.voice_id = vid
+			CharacterRegistry.save(c)
+		ed.change_rival(func(r: RivalDef) -> void: r.voice = vid, true))
+	g.add_child(ob)
 
 
 ## FileDialog on docs/Referencias/; the picture is copied to assets/ui/portraits/rivals/<id>.<ext>.

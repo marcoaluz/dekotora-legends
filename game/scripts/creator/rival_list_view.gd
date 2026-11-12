@@ -1,7 +1,7 @@
 class_name RivalListView
 extends RefCounted
 ## T-314 (editor only): the RIVAIS list. One row per rival (position, portrait, name, personality = voice archetype,
-## CHEFE badge, campaign chapter/stage, semaforo of the 3 levels: red = vazio, yellow = incompleto, green = pronto) and
+## CHEFE badge, campaign chapter/stage, semaforo of the 2 levels (T-375): red = vazio, yellow = incompleto, green = pronto) and
 ## the free spaces after them (20 at the start, up to 30). Click = choose (the sheet opens on the right).
 
 const DOT := {"empty": Color("#d1303f"), "incomplete": Color("#f5cc5a"), "ready": Color("#3fb26f")}
@@ -152,8 +152,8 @@ static func image_texture(path: String) -> Texture2D:
 static func personality(rv: RivalDef) -> String:
 	if rv.voice == "":
 		return Tr.t("creator.voice_random")
-	var vd: Resource = load("res://data/voices/voices/%s.tres" % rv.voice) if ResourceLoader.exists("res://data/voices/voices/%s.tres" % rv.voice) else null
-	var arch: String = String(vd.get("archetype")) if vd != null else ""
+	var vd: VoiceDef = VoiceBank.voice(rv.voice)                 # T-375: player, boss and rival voices
+	var arch: String = vd.archetype if vd != null else ""
 	var key: String = "creator.arch." + arch
 	return Tr.t(key) if arch != "" and Tr.t(key) != key else rv.voice
 

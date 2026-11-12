@@ -13,26 +13,33 @@
 - O jogo funciona sem os arquivos: a legenda aparece e nada toca. Arquivo novo vale depois de abrir o editor uma vez (ou `godot --headless --path game --import`).
 - Sem ofensa a raça, etnia, religião ou grupo; nada de palavrão extremo. Na Google Play, declarar linguagem agressiva.
 
+## Papéis das vozes (T-375)
+
+- **Vozes de JOGADOR** (`uso = jogador`): as 17 vozes abaixo (T-276 a T-295), com as falas e os áudios de hoje, intactos. São as vozes que o jogador escolhe para o próprio personagem (Kaito/Aiko) na garagem. Ficam em `game/data/voices/voices/<id>.tres` (fonte: `tools/gen_voice_data_t276.py`).
+- **Vozes de CHEFE** (`uso = chefe`, 7, uma exclusiva por chefe) e **de RIVAL comum** (`uso = rival`, 10, podem ser repartidas): **PROVISÓRIAS, aguardando o Marco** (seções marcadas ⏳ no fim deste arquivo). O Marco vai ajustar os áudios e dizer qual voz é de quem; só então as falas próprias de cada voz serão escritas. Ficam em `game/data/voices/<id>/voz.tres` (fonte: `tools/gen_voices_t375.py`).
+- Hoje os personagens ainda apontam para vozes de jogador (escolha da T-370): isso é **provisório**. O editor (Modo Criador > ficha do rival > Voz, e a tela Banco de vozes) mostra o aviso e deixa trocar. Nenhum chefe recebeu voz nova automaticamente.
+- Pós-processamento por voz (`fx_pitch` = AudioEffectPitchShift, `fx_speed` = velocidade): no máximo ±10%% para não soar artificial. Matriz "quem é diferente de quem" no fim do arquivo. Dialetos: `docs/REVISAO_JAPONES.md`.
+
 ## Vozes
 
 | Voz (id) | Gênero | Idade | Arquétipo | Leva | Quem usa |
 | --- | --- | --- | --- | --- | --- |
-| `anego_f30` | feminina | 30 (adulto(a)) | durona | **1 (gerar primeiro)** | rival Trovão Rosa |
-| `oyaji_m60` | masculina | 60 (veterano(a)) | veterano | **1 (gerar primeiro)** | rival Imperador da Estrada |
-| `yankii_m35` | masculina | 35 (adulto(a)) | yankii | **1 (gerar primeiro)** | jogador (padrão), rival Dragão de Aço |
-| `aniki_m40` | masculina | 40 (adulto(a)) | durona | 2 | jogador (garagem), bots por sorteio |
+| `anego_f30` | feminina | 30 (adulto(a)) | durona | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Trovão Rosa |
+| `oyaji_m60` | masculina | 60 (veterano(a)) | veterano | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Gen |
+| `yankii_m35` | masculina | 35 (adulto(a)) | yankii | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Dragão de Aço |
+| `aniki_m40` | masculina | 40 (adulto(a)) | durona | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Ryū, Ryū 2 |
 | `kozo_f18` | feminina | 18 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio |
-| `kozo_m19` | masculina | 19 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio |
+| `kozo_m19` | masculina | 19 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Yuma |
 | `oyaji_f60` | feminina | 60 (veterano(a)) | veterano | 2 | jogador (garagem), bots por sorteio |
-| `reigi_f32` | feminina | 32 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio |
-| `reigi_m30` | masculina | 30 (adulto(a)) | educado | 2 | rival Lua Cromada |
-| `yankii_f22` | feminina | 22 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio |
+| `reigi_f32` | feminina | 32 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Kikuno |
+| `reigi_m30` | masculina | 30 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Lua Cromada |
+| `yankii_f22` | feminina | 22 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Reika |
 | `yankii_m20` | masculina | 20 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio |
-| `boss_m50` | masculina | 50 (veterano(a)) | educado | 3 | jogador (garagem), bots por sorteio |
+| `boss_m50` | masculina | 50 (veterano(a)) | educado | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Shishido |
 | `cool_f30` | feminina | 30 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio |
 | `fierce_f20` | feminina | 20 (jovem) | durona | 3 | jogador (garagem), bots por sorteio |
 | `gentle_f18` | feminina | 18 (jovem) | educado | 3 | jogador (garagem), bots por sorteio |
-| `leader_m35` | masculina | 35 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio |
+| `leader_m35` | masculina | 35 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Tōdō |
 | `rookie_m18` | masculina | 18 (jovem) | yankii | 3 | jogador (garagem), bots por sorteio |
 
 Leva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos dados (legenda) e entram quando forem geradas. Leva 3 (T-292) = 6 vozes originais de tom dramático (vilão, líder, novato, serena, brava, tímida), cada uma com o próprio jeito de falar as mesmas falas; por enquanto só 3 amostras por voz.
@@ -637,3 +644,306 @@ Texto feminino = registro de mulher durona (atashi, imperativo -na, finais wa/yo
 | 30 | ありがとよ、助かったぜ。 (Arigatō yo, tasukatta ze.) | ありがとね、助かったわ。 (Arigato ne, tasukatta wa.) | Valeu, ajudou. | C | não | given_way | o outro abre passagem |
 
 Gatilhos (quando o rival fala): `behind_close` logo atrás na mesma faixa · `blocked_traffic` preso atrás de carro · `cut_suffered` levou fechada · `front_braking` o da frente freou forte · `crash_suffered` bateram na traseira dele · `crash_side` batida de lado · `crash_given` ele bateu de frente em alguém · `traffic_hit` bateu no trânsito · `heavy_damage` quebrou peça · `rival_crash` outro bateu perto · `overtake` ultrapassou · `overtaken` foi ultrapassado · `lead_pressured` lidera com alguém colado · `lead_comfortable` lidera folgado · `pressing` lado a lado · `target_slow` o outro perdeu velocidade · `given_way` o jogador abriu passagem · `boost` Passing · `duel_start` início do duelo · `win`/`lose` fim · `provoked` revide ao botão de voz do jogador.
+
+## ⏳ Vozes de chefe e de rival comum — PROVISÓRIO (aguardando o Marco)
+
+Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual voz é de quem (chefes e rivais); só então as falas próprias de cada voz serão escritas (com o registro e o dialeto dela). Até lá:
+- "Pensada para" é só o personagem que inspirou a descrição, **não** é atribuição. Quem decide é o seletor de voz da ficha (Modo Criador).
+- O perfil usa o **texto base** do banco de 30 falas (prompt 18; o arquétipo educado usa o keigo que já existia). Textos e arquivos de cada fala: `docs/audio_vozes_t375.csv`.
+- As 3 falas exclusivas de cada chefe (entrada, derrota, vitória) estão **a escrever**: o jogo mostra "fala a escrever" no editor e não toca nada.
+- Arquivo: `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg` (também vale `<voz>/<fala>.ogg`). Sem arquivo = legenda sem som, nunca erro.
+
+### Os 7 chefes (uma voz exclusiva cada)
+
+#### ⏳ `chefe_01` — PROVISÓRIO · voz de chefe · homem, 34 anos
+
+- **Estado:** aguardando o Marco. Pensada para: Ryū (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 34-year-old Japanese man from Osaka, deep gravelly smoker's baritone, loud and fast Kansai-ben delivery, cocky and mocking, laughs from the chest, a dekotora boss who came down from Naniwa to rule the mountain road. Native Kansai speaker, natural speaking voice.`
+- **Descrição em português:** Homem japonês de 34 anos de Osaka, barítono grave e rouco (fumante), fala kansai-ben alto e rápido, convencido e debochado, ri do peito; dono de dekotora que desceu de Naniwa para dominar a serra. Falante nativo de Kansai.
+- **Faixa:** idade 34 (adulto(a)) · tom grave · ritmo rápido · dialeto Kansai (Osaka) · arquétipo durona
+- **Pós-processamento no jogo:** pitch 0,98 · velocidade 1,04 (no máximo ±10%)
+- **Direção de interpretação:** arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
+| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
+| --- | --- | --- | --- | --- |
+| entrada (abertura do duelo) | `chefe_01/chefe_01_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
+| derrota (resultado: o jogador venceu) | `chefe_01/chefe_01_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
+| vitória (resultado: o jogador perdeu) | `chefe_01/chefe_01_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 04, 06, 07, 08, 09, 10, 12, 13, 15, 16, 17, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
+
+#### ⏳ `chefe_02` — PROVISÓRIO · voz de chefe · mulher, 26 anos
+
+- **Estado:** aguardando o Marco. Pensada para: Reika (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 26-year-old Japanese woman, bright sharp mid-range voice with a slight smoky rasp, sarcastic and theatrical, fast confident Tokyo street slang, a gang queen who treats the elevated highway as her stage. Native Japanese, not breathy, not childish.`
+- **Descrição em português:** Mulher japonesa de 26 anos, voz média e brilhante com um leve rouco, sarcástica e teatral, gíria de rua de Tóquio rápida e segura; rainha de gangue que trata o viaduto como o palco dela.
+- **Faixa:** idade 26 (jovem) · tom médio · ritmo rápido · dialeto padrão (Tóquio) · arquétipo yankii
+- **Pós-processamento no jogo:** pitch 1,03 · velocidade 1,05 (no máximo ±10%)
+- **Direção de interpretação:** deboche teatral, sobe no fim das frases, ri curto pelo nariz, nunca grita de verdade: provoca. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
+| --- | --- | --- | --- | --- |
+| entrada (abertura do duelo) | `chefe_02/chefe_02_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
+| derrota (resultado: o jogador venceu) | `chefe_02/chefe_02_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
+| vitória (resultado: o jogador perdeu) | `chefe_02/chefe_02_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 25, 27, 28, 30
+
+#### ⏳ `chefe_03` — PROVISÓRIO · voz de chefe · homem, 66 anos
+
+- **Estado:** aguardando o Marco. Pensada para: Gen (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 66-year-old Japanese man, low weathered raspy voice of an old coastal truck driver, slow speech with pauses, stubborn and good-humoured, quiet chuckle, old-man speech style. Native Japanese.`
+- **Descrição em português:** Homem japonês de 66 anos, voz grave e áspera de velho caminhoneiro do litoral, fala devagar com pausas, teimoso e bem-humorado, ri baixo; fala de velho (washi, -ja).
+- **Faixa:** idade 66 (veterano(a)) · tom grave · ritmo lento · dialeto padrão (Tóquio) · arquétipo veterano
+- **Pós-processamento no jogo:** pitch 0,97 · velocidade 0,94 (no máximo ±10%)
+- **Direção de interpretação:** pausado, autoridade tranquila, frases que terminam caindo, risada curta e seca. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
+| --- | --- | --- | --- | --- |
+| entrada (abertura do duelo) | `chefe_03/chefe_03_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
+| derrota (resultado: o jogador venceu) | `chefe_03/chefe_03_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
+| vitória (resultado: o jogador perdeu) | `chefe_03/chefe_03_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 05, 06, 07, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30
+
+#### ⏳ `chefe_04` — PROVISÓRIO · voz de chefe · homem, 21 anos
+
+- **Estado:** aguardando o Marco. Pensada para: Yuma (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 21-year-old Japanese young man, light airy tenor, laid-back and teasing, drawls then suddenly speeds up, laughs easily, a night-time drift racer who goes down the mountain sideways. Native Japanese.`
+- **Descrição em português:** Rapaz japonês de 21 anos, tenor leve e aéreo, relaxado e zombeteiro, arrasta as palavras e de repente acelera, ri fácil; piloto de drift que desce a serra de lado à noite.
+- **Faixa:** idade 21 (jovem) · tom agudo · ritmo rápido · dialeto padrão (Tóquio) · arquétipo debochado
+- **Pós-processamento no jogo:** pitch 1,04 · velocidade 1,06 (no máximo ±10%)
+- **Direção de interpretação:** leve e solto, risada fácil, provocação cantada, sem peso na voz. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
+| --- | --- | --- | --- | --- |
+| entrada (abertura do duelo) | `chefe_04/chefe_04_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
+| derrota (resultado: o jogador venceu) | `chefe_04/chefe_04_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
+| vitória (resultado: o jogador perdeu) | `chefe_04/chefe_04_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 06, 07, 08, 09, 10, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30
+
+#### ⏳ `chefe_05` — PROVISÓRIO · voz de chefe · mulher, 34 anos
+
+- **Estado:** aguardando o Marco. Pensada para: Kikuno (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 34-year-old Japanese woman, soft elegant unhurried voice, polite Kyoto dialect (kyo-kotoba), a smile in the voice but cold underneath, refined and composed. Native Kyoto speaker, natural, not breathy, not seductive.`
+- **Descrição em português:** Mulher japonesa de 34 anos, voz suave, elegante e sem pressa, fala educada no dialeto de Kyoto (kyō-kotoba: -dosu, -haru, -okureyasu), sorriso na voz mas fria por dentro; gueixa de ouro do litoral.
+- **Faixa:** idade 34 (adulto(a)) · tom médio · ritmo lento · dialeto Kyoto (kyō-kotoba) · arquétipo educado
+- **Pós-processamento no jogo:** pitch 0,99 · velocidade 0,93 (no máximo ±10%)
+- **Direção de interpretação:** devagar e cortês, nunca levanta a voz, a ameaça vem na doçura; kyō-kotoba revisado por nativo. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
+| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
+| --- | --- | --- | --- | --- |
+| entrada (abertura do duelo) | `chefe_05/chefe_05_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
+| derrota (resultado: o jogador venceu) | `chefe_05/chefe_05_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
+| vitória (resultado: o jogador perdeu) | `chefe_05/chefe_05_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 03, 04, 05, 09, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
+
+#### ⏳ `chefe_06` — PROVISÓRIO · voz de chefe · homem, 52 anos
+
+- **Estado:** aguardando o Marco. Pensada para: Tōdō (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 52-year-old Japanese man, crisp clipped mid-range voice, cold precise business keigo, short sentences, no wasted emotion, a transport company president. Native Japanese.`
+- **Descrição em português:** Homem japonês de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso, frases curtas, nenhuma emoção sobrando; presidente de empresa de transporte.
+- **Faixa:** idade 52 (veterano(a)) · tom médio · ritmo médio · dialeto padrão (Tóquio) · arquétipo educado
+- **Pós-processamento no jogo:** pitch 1,00 · velocidade 1,00 (no máximo ±10%)
+- **Direção de interpretação:** seco e exato, cada sílaba no lugar, desprezo educado, nunca grita. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
+| --- | --- | --- | --- | --- |
+| entrada (abertura do duelo) | `chefe_06/chefe_06_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
+| derrota (resultado: o jogador venceu) | `chefe_06/chefe_06_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
+| vitória (resultado: o jogador perdeu) | `chefe_06/chefe_06_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 03, 04, 05, 09, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
+
+#### ⏳ `chefe_07` — PROVISÓRIO · voz de chefe · homem, 62 anos
+
+- **Estado:** aguardando o Marco. Pensada para: Shishido (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 62-year-old Japanese man, the deepest and heaviest voice of the cast, very slow deliberate speech, every line sounds like a verdict, the patriarch of a trucking clan, Hiroshima dialect. Native Japanese.`
+- **Descrição em português:** Homem japonês de 62 anos, a voz mais grave e pesada do jogo, fala muito lenta, cada frase é uma sentença; patriarca (oyabun) da Dinastia Cromada. Sugestão: dialeto de Hiroshima (-jaken, -ken), a confirmar com o Marco.
+- **Faixa:** idade 62 (veterano(a)) · tom grave · ritmo lento · dialeto Hiroshima · arquétipo veterano
+- **Pós-processamento no jogo:** pitch 0,95 · velocidade 0,92 (no máximo ±10%)
+- **Direção de interpretação:** lentíssimo, quase sussurra a ameaça, nunca ri alto; dialeto de Hiroshima só se o Marco aprovar. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
+| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
+| --- | --- | --- | --- | --- |
+| entrada (abertura do duelo) | `chefe_07/chefe_07_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
+| derrota (resultado: o jogador venceu) | `chefe_07/chefe_07_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
+| vitória (resultado: o jogador perdeu) | `chefe_07/chefe_07_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 05, 06, 07, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30
+
+### Banco dos rivais comuns (podem repartir)
+
+#### ⏳ `rival_01` — PROVISÓRIO · voz de rival comum · homem, 24 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 24-year-old Japanese young man from the Saitama suburbs, mid-range ragged voice, slurred fast delinquent slang, hot-headed. Native Japanese.`
+- **Descrição em português:** Rapaz japonês de 24 anos do subúrbio de Saitama, voz média rasgada, fala embolada e rápida, esquentado.
+- **Faixa:** idade 24 (jovem) · tom médio · ritmo rápido · dialeto padrão (Tóquio) · arquétipo yankii
+- **Pós-processamento no jogo:** pitch 1,02 · velocidade 1,05 (no máximo ±10%)
+- **Direção de interpretação:** rápido e embolado, grito curto, sem polidez. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 25, 27, 28, 30
+
+#### ⏳ `rival_02` — PROVISÓRIO · voz de rival comum · mulher, 28 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 28-year-old Japanese woman, firm projecting contralto, a truck driver who runs the convoy radio, direct and self-assured. Native Japanese, natural speaking voice.`
+- **Descrição em português:** Mulher japonesa de 28 anos, contralto firme e projetado, caminhoneira que manda no rádio do comboio, segura e direta.
+- **Faixa:** idade 28 (adulto(a)) · tom grave · ritmo médio · dialeto padrão (Tóquio) · arquétipo durona
+- **Pós-processamento no jogo:** pitch 0,98 · velocidade 1,00 (no máximo ±10%)
+- **Direção de interpretação:** voz que manda, projeta, confiante. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 04, 06, 07, 08, 09, 10, 12, 13, 15, 16, 17, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
+
+#### ⏳ `rival_03` — PROVISÓRIO · voz de rival comum · homem, 45 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 45-year-old Japanese man from northern Japan, low calm voice, slow speech with a light Tohoku accent, a long-haul trucker. Native Tohoku speaker.`
+- **Descrição em português:** Homem japonês de 45 anos do norte do Japão, voz grave e calma, fala devagar com sotaque de Tōhoku (zūzū-ben leve), caminhoneiro de longa distância.
+- **Faixa:** idade 45 (adulto(a)) · tom grave · ritmo lento · dialeto Tōhoku · arquétipo veterano
+- **Pós-processamento no jogo:** pitch 0,97 · velocidade 0,95 (no máximo ±10%)
+- **Direção de interpretação:** calmo e firme, sotaque leve (revisão de nativo). Duração-alvo das falas do banco: 0,6 a 2,5 s.
+- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 05, 06, 07, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30
+
+#### ⏳ `rival_04` — PROVISÓRIO · voz de rival comum · mulher, 19 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 19-year-old Japanese girl, high quick voice, laughs at everything, sing-song teasing. Native Japanese, not childish.`
+- **Descrição em português:** Garota japonesa de 19 anos, voz aguda e rápida, ri de tudo, provoca cantando.
+- **Faixa:** idade 19 (jovem) · tom agudo · ritmo rápido · dialeto padrão (Tóquio) · arquétipo debochado
+- **Pós-processamento no jogo:** pitch 1,05 · velocidade 1,06 (no máximo ±10%)
+- **Direção de interpretação:** deboche cantado, risadinha. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 06, 07, 08, 09, 10, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30
+
+#### ⏳ `rival_05` — PROVISÓRIO · voz de rival comum · homem, 33 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 33-year-old Japanese man, former office worker turned truck driver, clean mid-range voice, cold ironic polite keigo. Native Japanese.`
+- **Descrição em português:** Homem japonês de 33 anos, ex-assalariado que virou caminhoneiro, voz média e limpa, keigo frio e irônico.
+- **Faixa:** idade 33 (adulto(a)) · tom médio · ritmo médio · dialeto padrão (Tóquio) · arquétipo educado
+- **Pós-processamento no jogo:** pitch 1,00 · velocidade 0,98 (no máximo ±10%)
+- **Direção de interpretação:** educado na superfície, ironia no tom. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 03, 04, 05, 09, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
+
+#### ⏳ `rival_06` — PROVISÓRIO · voz de rival comum · homem, 55 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 55-year-old Japanese man from Fukuoka, deep warm voice, laughs loudly, Hakata dialect. Native Kyushu speaker.`
+- **Descrição em português:** Homem japonês de 55 anos de Fukuoka, voz grave e calorosa, ri alto, dialeto de Hakata (-tai, -to, -bai).
+- **Faixa:** idade 55 (veterano(a)) · tom grave · ritmo médio · dialeto Hakata (Fukuoka) · arquétipo durona
+- **Pós-processamento no jogo:** pitch 0,97 · velocidade 1,00 (no máximo ±10%)
+- **Direção de interpretação:** caloroso e mandão, dialeto de Hakata (revisão de nativo). Duração-alvo das falas do banco: 0,6 a 2,5 s.
+- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 04, 06, 07, 08, 09, 10, 12, 13, 15, 16, 17, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
+
+#### ⏳ `rival_07` — PROVISÓRIO · voz de rival comum · mulher, 42 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 42-year-old Japanese woman, mid-range slightly tired voice, experienced and patient, unhurried. Native Japanese.`
+- **Descrição em português:** Mulher japonesa de 42 anos, voz média, um pouco cansada, experiente e paciente, fala pausada.
+- **Faixa:** idade 42 (adulto(a)) · tom médio · ritmo lento · dialeto padrão (Tóquio) · arquétipo veterano
+- **Pós-processamento no jogo:** pitch 0,99 · velocidade 0,95 (no máximo ±10%)
+- **Direção de interpretação:** pausada, autoridade sem gritar. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 05, 06, 07, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30
+
+#### ⏳ `rival_08` — PROVISÓRIO · voz de rival comum · homem, 20 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 20-year-old Japanese young man from Osaka, high voice, joker, very fast Kansai-ben, laughs at his own jokes. Native Kansai speaker.`
+- **Descrição em português:** Rapaz japonês de 20 anos de Osaka, voz aguda, piadista, fala kansai-ben muito rápido, ri das próprias piadas.
+- **Faixa:** idade 20 (jovem) · tom agudo · ritmo rápido · dialeto Kansai (Osaka) · arquétipo debochado
+- **Pós-processamento no jogo:** pitch 1,05 · velocidade 1,06 (no máximo ±10%)
+- **Direção de interpretação:** comediante rápido, kansai-ben (revisão de nativo). Duração-alvo das falas do banco: 0,6 a 2,5 s.
+- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 06, 07, 08, 09, 10, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30
+
+#### ⏳ `rival_09` — PROVISÓRIO · voz de rival comum · mulher, 23 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 23-year-old Japanese woman from Nagoya, mid-range rough voice, quarrelsome, Nagoya dialect. Native Japanese.`
+- **Descrição em português:** Mulher japonesa de 23 anos de Nagoya, voz média e áspera, briguenta, dialeto de Nagoya (-dagaya, -mya).
+- **Faixa:** idade 23 (jovem) · tom médio · ritmo rápido · dialeto Nagoya · arquétipo yankii
+- **Pós-processamento no jogo:** pitch 1,02 · velocidade 1,04 (no máximo ±10%)
+- **Direção de interpretação:** briguenta, dialeto de Nagoya (revisão de nativo). Duração-alvo das falas do banco: 0,6 a 2,5 s.
+- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 25, 27, 28, 30
+
+#### ⏳ `rival_10` — PROVISÓRIO · voz de rival comum · homem, 72 anos
+
+- **Estado:** aguardando o Marco. Quem usa hoje: ninguém.
+- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 72-year-old Japanese man, the oldest driver on the road, low slightly trembling voice, very slow wise speech. Native Japanese.`
+- **Descrição em português:** Homem japonês de 72 anos, o mais velho da estrada, voz grave, levemente trêmula, fala muito devagar e sábia.
+- **Faixa:** idade 72 (veterano(a)) · tom grave · ritmo lento · dialeto padrão (Tóquio) · arquétipo veterano
+- **Pós-processamento no jogo:** pitch 0,96 · velocidade 0,92 (no máximo ±10%)
+- **Direção de interpretação:** lento e sábio, nunca grita. Duração-alvo das falas do banco: 0,6 a 2,5 s.
+
+- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 05, 06, 07, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30
+
+## Matriz: quem é diferente de quem (todas as vozes)
+
+Tom = grave/médio/agudo **para o gênero**. "Parecidas" = mesmo gênero, mesmo arquétipo e mesma faixa de tom (a tela Banco de vozes destaca em amarelo; voz de chefe usada por mais de um aparece em vermelho). ⏳ = provisória.
+
+| Voz | Papel | Gênero | Idade | Faixa | Tom | Ritmo | Dialeto | Arquétipo | Parecidas | Quem usa |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `anego_f30` | jogador | F | 30 | adulto(a) | médio | médio | padrão (Tóquio) | durona | `fierce_f20` | Trovão Rosa |
+| `aniki_m40` | jogador | M | 40 | adulto(a) | grave | médio | Kansai (Osaka) | durona | `chefe_01`, `rival_06` | Ryū, Ryū 2 |
+| `boss_m50` | jogador | M | 50 | veterano(a) | grave | lento | padrão (Tóquio) | educado | — | Shishido |
+| ⏳ `chefe_01` | chefe | M | 34 | adulto(a) | grave | rápido | Kansai (Osaka) | durona | `aniki_m40`, `rival_06` | — |
+| ⏳ `chefe_02` | chefe | F | 26 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rival_09` | — |
+| ⏳ `chefe_03` | chefe | M | 66 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_03`, `rival_10` | — |
+| ⏳ `chefe_04` | chefe | M | 21 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `kozo_m19`, `rival_08` | — |
+| ⏳ `chefe_05` | chefe | F | 34 | adulto(a) | médio | lento | Kyoto (kyō-kotoba) | educado | `gentle_f18`, `reigi_f32` | — |
+| ⏳ `chefe_06` | chefe | M | 52 | veterano(a) | médio | médio | padrão (Tóquio) | educado | `reigi_m30`, `rival_05` | — |
+| ⏳ `chefe_07` | chefe | M | 62 | veterano(a) | grave | lento | Hiroshima | veterano | `chefe_03`, `leader_m35`, `oyaji_m60`, `rival_03`, `rival_10` | — |
+| `cool_f30` | jogador | F | 30 | adulto(a) | grave | lento | padrão (Tóquio) | veterano | `oyaji_f60` | — |
+| `fierce_f20` | jogador | F | 20 | jovem | médio | rápido | padrão (Tóquio) | durona | `anego_f30` | — |
+| `gentle_f18` | jogador | F | 18 | jovem | médio | lento | padrão (Tóquio) | educado | `chefe_05`, `reigi_f32` | — |
+| `kozo_f18` | jogador | F | 18 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `rival_04` | — |
+| `kozo_m19` | jogador | M | 19 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `chefe_04`, `rival_08` | Yuma |
+| `leader_m35` | jogador | M | 35 | adulto(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `oyaji_m60`, `rival_03`, `rival_10` | Tōdō |
+| `oyaji_f60` | jogador | F | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `cool_f30` | — |
+| `oyaji_m60` | jogador | M | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `rival_03`, `rival_10` | Gen |
+| `reigi_f32` | jogador | F | 32 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_05`, `gentle_f18` | Kikuno |
+| `reigi_m30` | jogador | M | 30 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_06`, `rival_05` | Lua Cromada |
+| ⏳ `rival_01` | rival comum | M | 24 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rookie_m18` | — |
+| ⏳ `rival_02` | rival comum | F | 28 | adulto(a) | grave | médio | padrão (Tóquio) | durona | — | — |
+| ⏳ `rival_03` | rival comum | M | 45 | adulto(a) | grave | lento | Tōhoku | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_10` | — |
+| ⏳ `rival_04` | rival comum | F | 19 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `kozo_f18` | — |
+| ⏳ `rival_05` | rival comum | M | 33 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_06`, `reigi_m30` | — |
+| ⏳ `rival_06` | rival comum | M | 55 | veterano(a) | grave | médio | Hakata (Fukuoka) | durona | `aniki_m40`, `chefe_01` | — |
+| ⏳ `rival_07` | rival comum | F | 42 | adulto(a) | médio | lento | padrão (Tóquio) | veterano | — | — |
+| ⏳ `rival_08` | rival comum | M | 20 | jovem | agudo | rápido | Kansai (Osaka) | debochado | `chefe_04`, `kozo_m19` | — |
+| ⏳ `rival_09` | rival comum | F | 23 | jovem | médio | rápido | Nagoya | yankii | `chefe_02` | — |
+| ⏳ `rival_10` | rival comum | M | 72 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_03` | — |
+| `rookie_m18` | jogador | M | 18 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rival_01` | — |
+| `yankii_f22` | jogador | F | 22 | jovem | grave | médio | padrão (Tóquio) | yankii | — | Reika |
+| `yankii_m20` | jogador | M | 20 | jovem | agudo | rápido | padrão (Tóquio) | yankii | — | — |
+| `yankii_m35` | jogador | M | 35 | adulto(a) | grave | médio | padrão (Tóquio) | yankii | — | Dragão de Aço |
+
+## Quem usa cada voz hoje: avisos do elenco (provisório)
+
+- chefe Gen usa a voz de jogador `oyaji_m60` (provisório até o Marco dizer qual voz é dele)
+- chefe Kikuno usa a voz de jogador `reigi_f32` (provisório até o Marco dizer qual voz é dele)
+- chefe Reika usa a voz de jogador `yankii_f22` (provisório até o Marco dizer qual voz é dele)
+- chefe Ryū usa a voz de jogador `aniki_m40` (provisório até o Marco dizer qual voz é dele)
+- chefe Shishido usa a voz de jogador `boss_m50` (provisório até o Marco dizer qual voz é dele)
+- chefe Tōdō usa a voz de jogador `leader_m35` (provisório até o Marco dizer qual voz é dele)
+- chefe Yuma usa a voz de jogador `kozo_m19` (provisório até o Marco dizer qual voz é dele)
+- rival Dragão de Aço usa a voz de jogador `yankii_m35` (permitido; provisório)
+- rival Lua Cromada usa a voz de jogador `reigi_m30` (permitido; provisório)
+- rival Trovão Rosa usa a voz de jogador `anego_f30` (permitido; provisório)
+

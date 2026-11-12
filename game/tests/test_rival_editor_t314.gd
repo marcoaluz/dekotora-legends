@@ -65,7 +65,8 @@ func test_list_sheet_and_actions() -> void:
 	var boss_row: Node = ed.find_child("Row_boss_kanto", true, false)
 	var coast_row: Node = ed.find_child("Row_rival_coast", true, false)
 	check(String(boss_row.find_child("Dot1", true, false).get_meta("status")) in ["incomplete", "empty"], "semaforo do nivel 1 do chefe nao esta verde (T-369: o Ryu esta sendo refeito no Criador)")
-	check(String(coast_row.find_child("Dot3", true, false).get_meta("status")) == "ready", "semaforo verde")
+	check(String(coast_row.find_child("Dot2", true, false).get_meta("status")) == "ready", "semaforo verde")
+	check(coast_row.find_child("Dot3", true, false) == null, "T-375: so 2 niveis no semaforo")
 	var name_edit: LineEdit = ed.find_child("F_name", true, false) as LineEdit
 	check(name_edit != null and name_edit.text == "Ryū", "ficha do rival escolhido")
 	for f in ["F_kanji", "F_crest", "F_figure", "F_voice", "F_difficulty", "F_aggression", "F_boss", "F_boss_rank", "F_planned", "StageLevel_ch1_boss_ryu"]:
@@ -95,18 +96,22 @@ func test_list_sheet_and_actions() -> void:
 	check_eq(_rows(ed).size(), with_boss, "busca")
 	RivalSession.search = ""
 	ed.select("boss_kanto")
-	_press(ed, "Clear3")
-	check(RivalCatalog.level("boss_kanto", 3).is_empty(), "limpar nivel 3")
-	var fall: int = int(RivalAppearance.choose({RivalAppearance.KEY: {"boss_kanto": 5}}, RivalCatalog.find("boss_kanto"))["level"])
-	check(fall == 2 or RivalCatalog.level("boss_kanto", 2).is_empty(), "nivel 3 vazio: corrida usa o 2 (se o 2 tiver pecas)")
-	_press(ed, "CopyPrev3")
-	check(RivalCatalog.level("boss_kanto", 3).same_as(RivalCatalog.level("boss_kanto", 2)), "copiar do nivel anterior")
-	check_eq(RivalCatalog.level("boss_kanto", 3).level, 3, "copia fica no nivel 3")
-	RivalLevelsView.test_level = 3
+	_press(ed, "CopyPrev2")                         # T-375: Ryu's level 1 is empty -> nothing copied
+	check(not RivalCatalog.level("boss_kanto", 2).is_empty() or RivalCatalog.level("boss_kanto", 1).is_empty(), "copiar de nivel vazio nao apaga o 2")
+	ed.select("rival_coast")
+	_press(ed, "Clear2")
+	check(RivalCatalog.level("rival_coast", 2).is_empty(), "limpar nivel 2")
+	var fall: int = int(RivalAppearance.choose({RivalAppearance.KEY: {"rival_coast": 5}}, RivalCatalog.find("rival_coast"))["level"])
+	check_eq(fall, 1, "nivel 2 vazio: corrida usa o 1")
+	_press(ed, "CopyPrev2")
+	check(RivalCatalog.level("rival_coast", 2).same_as(RivalCatalog.level("rival_coast", 1)), "copiar do nivel anterior")
+	check_eq(RivalCatalog.level("rival_coast", 2).level, 2, "copia fica no nivel 2")
+	ed.select("boss_kanto")
+	RivalLevelsView.test_level = 2
 	RivalLevelsView.test_time = 0
 	check(RivalLevelsView.prepare_test(ed.gs, true), "teste rapido prepara a corrida")
 	check_eq(String(ed.gs.rival_test["rival"]), "boss_kanto", "rival do teste")
-	check_eq([int(ed.gs.rival_test["level"]), String(ed.gs.rival_test["time"]), bool(ed.gs.rival_test["intro_only"])], [3, "day", true], "nivel, hora e so a abertura")
+	check_eq([int(ed.gs.rival_test["level"]), String(ed.gs.rival_test["time"]), bool(ed.gs.rival_test["intro_only"])], [2, "day", true], "nivel, hora e so a abertura")
 	check(ed.gs.pending_stage == null and ed.gs.last_duel_key == "", "sem etapa, abertura cheia")
 	ed.gs.rival_test = {}
 	check(ed.find_child("CompareTable", true, false) == null, "comparacao fechada")
@@ -143,8 +148,10 @@ func test_garage_edits_the_level_in_a_sandbox() -> void:
 	gar.undo()
 	check(not RivalCatalog.level("rival_coast", 2).installed.has("hubcaps"), "desfazer na garagem")
 	check(not (gs.profile["installed"] as Dictionary).has("hubcaps"), "palco volta junto")
+	gar.switch_level(1)
+	check_eq(RivalSandbox.level_n, 1, "troca de nivel sem sair")
 	gar.switch_level(3)
-	check_eq(RivalSandbox.level_n, 3, "troca de nivel sem sair")
+	check_eq(RivalSandbox.level_n, 1, "T-375: nao existe nivel 3")
 	tree.root.remove_child(gar)
 	gar.free()
 	check(is_same(gs.profile, real), "perfil do jogador de volta (o mesmo)")
@@ -175,7 +182,7 @@ func test_race_uses_the_level_of_the_encounter_and_the_quick_test() -> void:
 	check_eq(RivalAppearance.encounters(gs.profile, "rival_coast"), 2, "fim da corrida = mais um encontro")
 	race.free()                                      # now (queue_free would leave it in the tree for the next IN_TREE tests)
 	var money: int = gs.money()
-	gs.rival_test = {"rival": "boss_kanto", "level": 3, "time": "day", "intro_only": false, "back": CreatorGate.EDITOR_SCENE}
+	gs.rival_test = {"rival": "boss_kanto", "level": 2, "time": "day", "intro_only": false, "back": CreatorGate.EDITOR_SCENE}
 	var test: Node = _race(gs, "kanto_1_coast")
 	check_eq(test._trucks[1].body_kind, "base", "teste rapido: rival escolhido (Ryu)")
 	check(test.tod.day_amount > 0.5, "hora escolhida (dia)")

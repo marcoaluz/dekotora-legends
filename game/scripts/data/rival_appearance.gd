@@ -1,9 +1,9 @@
 class_name RivalAppearance
 extends RefCounted
-## T-314: which of the 3 trucks the rival brings. Rule (Marco): by the number of ENCOUNTERS already in the save:
-## 1st race against him = Level 1, 2nd = Level 2, 3rd onward = Level 3. A campaign stage can force a level
-## (RivalDef.stage_levels, e.g. boss 1 always Level 3 in the final duel). A level that is still empty falls back to
-## the one below (3 -> 2 -> 1); none at all = the legacy truck of the RivalDef. An encounter counts when the race
+## T-314/T-375: which of the 2 trucks the rival brings. Rule (Marco, T-375): by the number of ENCOUNTERS already in the
+## save: 1st race against him = Level 1, 2nd onward = Level 2. A campaign stage can force a level (RivalDef.stage_levels
+## or the stage editor, e.g. the boss always Level 2 in the final duel). A level that is still empty falls back to
+## the one below (2 -> 1); none at all = the legacy truck of the RivalDef. An encounter counts when the race
 ## ends (the result screen; leaving in the middle does not count). Pure and deterministic (same save + same files =
 ## same truck): the server can call it with the profile of the player.
 
@@ -15,7 +15,7 @@ static func encounters(profile: Dictionary, id: String) -> int:
 	return int((d as Dictionary).get(id, 0)) if d is Dictionary else 0
 
 
-## Level for the encounter number `done` (races already finished against him): 0 -> 1, 1 -> 2, 2+ -> 3.
+## Level for the encounter number `done` (races already finished against him): 0 -> 1, 1+ -> 2.
 static func level_for_count(done: int) -> int:
 	return clampi(done + 1, 1, RivalCatalog.LEVELS)
 

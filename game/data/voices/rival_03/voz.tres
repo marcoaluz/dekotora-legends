@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="VoiceDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_def.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "rival_03"
+gender = "m"
+age = 45
+age_band = "adult"
+archetype = "veterano"
+wave = 4
+lines = PackedStringArray("01", "02", "04", "05", "06", "07", "10", "11", "12", "14", "15", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "30")
+default_taunt = "15"
+chatty = 0.8
+timbre_pt = "Caminhoneiro de 45 anos do norte, grave e calmo, sotaque de Tōhoku."
+design_prompt = "A 45-year-old Japanese man from northern Japan, low calm voice, slow speech with a light Tohoku accent, a long-haul trucker. Native Tohoku speaker."
+overrides = {}
+audio_durations = {}
+uso = "rival"
+status = "aguardando"
+display_name = "Rival 3 (rascunho)"
+design_pt = "Homem japonês de 45 anos do norte do Japão, voz grave e calma, fala devagar com sotaque de Tōhoku (zūzū-ben leve), caminhoneiro de longa distância."
+pitch = "grave"
+rhythm = "lento"
+dialect = "tohoku"
+fx_pitch = 0.97
+fx_speed = 0.95
+exclusive_lines = {}
+suggested_for = ""
+direction_pt = "calmo e firme, sotaque leve (revisão de nativo)"

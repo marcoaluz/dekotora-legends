@@ -1,12 +1,12 @@
 class_name RivalLevelsView
 extends RefCounted
-## T-314 (editor only): OS 3 NIVEIS do rival (1 inicial, 2 medio, 3 ultra) e o TESTE RAPIDO. Cada nivel: semaforo,
+## T-314 (editor only): OS 2 NIVEIS do rival (T-375: 1 inicial, 2 final/ultra) e o TESTE RAPIDO. Cada nivel: semaforo,
 ## modelo, numeros (massa, torque, 0-100, destaque), os problemas do validador, EDITAR NA GARAGEM, copiar do nivel
-## anterior / do meu caminhao / de outro rival e limpar. Aviso quando um nivel fica mais fraco que o anterior.
+## anterior / do meu caminhao / de outro rival e limpar. Aviso quando o nivel 2 fica mais fraco que o 1.
 ## Teste rapido: duelo 1 contra 1 na rota e hora escolhidas (nada vai para o perfil), so a abertura do duelo, e a
 ## comparacao lado a lado com o caminhao do jogador.
 
-const TIERS: Array[String] = ["creator.tier.1", "creator.tier.2", "creator.tier.3"]
+const TIERS: Array[String] = ["creator.tier.1", "creator.tier.2"]         # T-375: inicial, final (ultra)
 const ROUTES: Array[String] = ["kanto_1_coast", "kanto_2_viaduct", "kanto_3_mountain"]
 const TIMES: Array[String] = ["day", "dusk", "night", "dawn", "night_rain"]   # T-354: + noite com chuva (RaceClimate)
 
@@ -151,8 +151,11 @@ static func _quick_test(box: VBoxContainer, ed: Node) -> void:
 	box.add_child(row)
 	_opt(row, "TestRoute", ROUTES.map(func(r: String) -> String: return Tr.t("route." + r)), test_route, func(i: int) -> void: test_route = i)
 	_opt(row, "TestTime", TIMES.map(func(t: String) -> String: return Tr.t("creator.time." + t)), test_time, func(i: int) -> void: test_time = i)
-	_opt(row, "TestLevel", [Tr.t("creator.level_n", [1]), Tr.t("creator.level_n", [2]), Tr.t("creator.level_n", [3])], test_level - 1,
-		func(i: int) -> void: test_level = i + 1)
+	var lv_names: Array = []
+	for n in range(1, RivalCatalog.LEVELS + 1):
+		lv_names.append(Tr.t("creator.level_n", [n]))
+	test_level = clampi(test_level, 1, RivalCatalog.LEVELS)
+	_opt(row, "TestLevel", lv_names, test_level - 1, func(i: int) -> void: test_level = i + 1)
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 6)
 	box.add_child(row2)
@@ -212,11 +215,11 @@ static func prepare_test(gs: Node, intro_only: bool) -> bool:
 	return true
 
 
-## "Comparar com o meu caminhao": my truck next to the 3 levels.
+## "Comparar com o meu caminhao": my truck next to the levels.
 static func compare_table(gs: Node, rv: RivalDef) -> GridContainer:
 	var g := GridContainer.new()
 	g.name = "CompareTable"
-	g.columns = 5
+	g.columns = 2 + RivalCatalog.LEVELS
 	g.add_theme_constant_override("h_separation", 12)
 	var mine: Dictionary = RivalTruck.stats_of_state(gs)
 	var cols: Array = [{"title": Tr.t("creator.my_truck"), "stats": mine, "body": String(RivalSandbox.real_profile(gs).get("body", "base")),

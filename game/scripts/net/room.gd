@@ -236,7 +236,7 @@ func _setup_voice() -> void:
 		var m: Member = members[p]
 		var v: String = String(m.loadout.get("voice", VoiceBank.PLAYER_DEFAULT))
 		if m.truck_idx >= 0:
-			voices[m.truck_idx] = v if VoiceBank.is_valid(v) else VoiceBank.PLAYER_DEFAULT
+			voices[m.truck_idx] = v if VoiceBank.is_player_voice(v) else VoiceBank.PLAYER_DEFAULT
 	voice = VoiceDirector.new()
 	voice.setup(voices, seed_value, true, intro == DuelPlan.FULL)     # clientes filtram "Falas fortes"
 	voice.drivers = drivers
