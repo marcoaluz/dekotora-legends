@@ -9,6 +9,7 @@ var touch_lefty: bool = false       # T-362: canhoto (pedais na esquerda, setas 
 var touch_safe: bool = true         # T-362: controles respeitam a area segura (entalhe)
 var touch_click: bool = false       # T-362: vibracao curta (15 ms) ao apertar um controle
 var throttle_progressive: bool = false   # T-362: a altura do dedo no pedal da 50-100% do acelerador
+var _android_back: bool = false     # T-362: o "cancelar" que esta chegando veio do Voltar do Android (BackNav)
 var hint_races: int = 0             # T-362: em quantas corridas a dica de controles ja apareceu (ControlsHint.SHOW_RACES)
 var use_tilt: bool = false          # direcao por inclinacao (acelerometro)
 var tilt_invert: bool = false
@@ -56,6 +57,7 @@ const GRAPHICS_VERSION: int = 2
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS          # T-362: Esc / Voltar funcionam tambem na pausa
 	InputDevice.start(OS.has_feature("mobile"))
 	if OS.has_feature("mobile"):
 		quality = 1
@@ -88,12 +90,45 @@ func _ready() -> void:
 			fx_ui_reduce = true
 		elif a.begins_with("--lang="):                # T-309 depuracao/capturas: --lang=pt-BR|en
 			set_language(a.substr(7))
+		elif a.begins_with("--opt="):                 # T-362 depuracao/medidas: --opt=fx_speed=false (qualquer opcao; nao grava)
+			var kv: PackedStringArray = a.substr(6).split("=")
+			if kv.size() == 2 and kv[0] in self:
+				var cur: Variant = get(kv[0])
+				if cur is bool:
+					set(kv[0], kv[1] == "true" or kv[1] == "1")
+				elif cur is int:
+					set(kv[0], int(kv[1]))
+				elif cur is float:
+					set(kv[0], float(kv[1]))
+				elif cur is String:
+					set(kv[0], kv[1])
 	quality = UltraLook.clamp_quality(quality)    # Ultra so com Forward+ (celular: Compatibility -> Alta no maximo)
 
 
 ## T-362: the last device used (keyboard/mouse, gamepad, touch) is known in every screen.
 func _input(event: InputEvent) -> void:
 	InputDevice.note(event)
+
+
+## T-362: Esc = the VOLTAR button of the screen on top (BackNav). Screens that use Esc themselves handle it first.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+		var android: bool = _android_back
+		_android_back = false
+		if BackNav.go_back(get_tree(), android) != "":
+			get_viewport().set_input_as_handled()
+
+
+## T-362: the Back button / gesture of Android (it no longer closes the game by itself). It goes in as a "cancel"
+## like Esc, so a screen that uses cancel itself (garage preview) answers first; what is left reaches BackNav.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_android_back = true
+		var ev := InputEventAction.new()
+		ev.action = "ui_cancel"
+		ev.pressed = true
+		Input.parse_input_event(ev)
+		get_tree().create_timer(0.25, true, false, true).timeout.connect(func() -> void: _android_back = false)
 
 
 ## Subtitle mode that matches a UI language (1 Portuguese, 2 English).

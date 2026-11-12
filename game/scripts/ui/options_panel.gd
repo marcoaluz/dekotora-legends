@@ -142,6 +142,7 @@ func _footer() -> HBoxContainer:
 	back.name = "Back"
 	back.custom_minimum_size.x = 132
 	back.pressed.connect(func() -> void: back_pressed.emit())
+	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	foot.add_child(back)
 	ui["back"] = back
 	return foot

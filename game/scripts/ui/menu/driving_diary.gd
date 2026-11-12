@@ -135,6 +135,7 @@ func _footer() -> HBoxContainer:
 	back.name = "Back"
 	back.custom_minimum_size.x = 132
 	back.pressed.connect(func() -> void: back_pressed.emit())
+	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	foot.add_child(back)
 	foot.add_child(UiKit.spacer())
 	var career: SafetyKey = SafetyKey.make(Tr.t("menu.new_career"), 46.0)

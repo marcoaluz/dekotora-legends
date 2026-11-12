@@ -8,6 +8,7 @@ const FOLDERS: Array[String] = ["engines/", "sfx/truck/", "sfx/crash/", "sfx/amb
 const LOOP_HINTS: Array[String] = ["_loop", "_idle", "_low", "_mid", "_high", "_whine", "_layer", "_rattle", "jake_brake", "engine_damaged"]
 
 var _streams: Dictionary = {}
+var _warming: Dictionary = {}       # T-362: name -> path being loaded in the background (see `warm`)
 var _music: AudioStreamPlayer
 var _music_name: String = ""
 var _sfx_pool: Array[AudioStreamPlayer] = []
@@ -148,11 +149,50 @@ func _set_bus(name: String, linear: float) -> void:
 
 
 ## Carrega um som pelo nome (sem extensao) em qualquer pasta de audio. Loops sao ligados pelo nome.
+## T-362: loads every sound of these folders (under ROOT) in the background. The race calls it while it is being
+## set up, so the first gear change / hit / horn does not read the disk in the middle of a frame (measured: a
+## 130-150 ms freeze for each sound played for the first time). Returns how many loads were started.
+func warm(folders: Array[String]) -> int:
+	var n: int = 0
+	for folder in folders:
+		for f in DirAccess.get_files_at(ROOT + folder):
+			var file: String = f.trim_suffix(".import").trim_suffix(".remap")
+			if not file.get_extension() in ["mp3", "ogg", "wav"]:
+				continue
+			var name: String = file.get_basename()
+			if _streams.has(name) or _warming.has(name):
+				continue
+			var path: String = ROOT + folder + file
+			if ResourceLoader.exists(path) and ResourceLoader.load_threaded_request(path) == OK:
+				_warming[name] = path
+				n += 1
+	set_process(n > 0 or not _warming.is_empty())
+	return n
+
+
+## T-362: keeps the sounds that finished loading in the background (so nothing is left pending when the game closes).
+func _process(_delta: float) -> void:
+	if _warming.is_empty():
+		set_process(false)
+		return
+	for name in _warming.keys():
+		var st: int = ResourceLoader.load_threaded_get_status(String(_warming[name]))
+		if st == ResourceLoader.THREAD_LOAD_LOADED:
+			stream(name)
+		elif st != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_warming.erase(name)
+
+
 func stream(name: String) -> AudioStream:
 	if _streams.has(name):
 		return _streams[name]
 	var found: AudioStream = null
+	if _warming.has(name):                          # T-362: asked for in the background by `warm`
+		found = ResourceLoader.load_threaded_get(String(_warming[name])) as AudioStream
+		_warming.erase(name)
 	for folder in FOLDERS:
+		if found != null:
+			break
 		for ext in [".mp3", ".ogg", ".wav"]:
 			var path: String = ROOT + folder + name + ext
 			if ResourceLoader.exists(path):

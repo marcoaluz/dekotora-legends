@@ -58,6 +58,7 @@ var _fps_age: float = 0.0              # s desde o 1o quadro (--fps-log: picos s
 var _pause_first: Button
 var _touch: TouchControls            # T-362: controles na tela (pedais); visiveis conforme o ultimo dispositivo
 var _hint: ControlsHint              # T-362: dica de controles na contagem (3 primeiras corridas)
+var _warm: ShaderWarmup              # T-362: pre-aquecimento dos shaders na abertura/contagem (sem travadinha na corrida)
 var _audio: RaceAudio
 var _rival_audio: Array[EngineAudio] = []
 var _prev_passing: bool = false
@@ -378,6 +379,7 @@ func _ready() -> void:
 	_setup_cockpit(q, world["env"])
 	_build_pause_menu()
 	_hint = ControlsHint.for_race(layer, _touch, _debug_start or _demo.active() or "--autoplay" in args)
+	_warm = ShaderWarmup.start(self)
 	_fps_log = "--fps-log" in args
 	if PerfProbe.enabled():                      # T-289: medidor de desempenho (APK de teste; so le o motor)
 		var probe := PerfProbe.new()
@@ -455,6 +457,8 @@ func _resolve_time_of_day() -> TimeOfDay:
 
 
 func _setup_audio() -> void:
+	if not "--no-warmup" in OS.get_cmdline_user_args():      # T-362: sons da corrida lidos em segundo plano (sem travadinha na 1a troca de marcha)
+		get_node("/root/AudioBus").warm(["sfx/truck/", "sfx/crash/", "sfx/ui/", "sfx/ambient/", "sfx/net/"] as Array[String])
 	_audio = RaceAudio.new()
 	_audio.sim = sim                             # T-141: volume das batidas dos outros pela distancia
 	add_child(_audio)
@@ -841,7 +845,8 @@ func _process(delta: float) -> void:
 		_fps_n += 1
 		_fps_age += delta
 		if delta > 0.05 and _fps_age > 1.5:
-			print("PICO: quadro de %.0f ms (t=%.1f s)" % [delta * 1000.0, sim.time])
+			print("PICO: quadro de %.0f ms (t=%.1f s, %d km/h, z=%d m)" % [delta * 1000.0, sim.time, int(sim.trucks[player].speed * 3.6),
+					int(sim.trucks[player].z)])
 		_fps_max_calls = maxi(_fps_max_calls, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 		var in_intro: bool = _intro != null and _intro.running()      # T-156: periodos de 2 s durante a abertura
 		if _fps_t >= (2.0 if in_intro else 5.0):
@@ -868,7 +873,8 @@ func _process(delta: float) -> void:
 			return
 	if _countdown > 0.0:
 		var before: float = _countdown
-		_countdown -= dt
+		if online or _warm == null or not is_instance_valid(_warm) or not _warm.holding():
+			_countdown -= dt                         # T-362: offline a contagem espera o pre-aquecimento (ate 6 s, 1a vez)
 		if online and float(Net.pending_setup.get("countdown_total", 0.0)) > 0.0 and not _net_racing:
 			var left: float = float(Net.pending_setup["countdown_total"]) - _net_elapsed()   # mesmo relogio do servidor
 			_countdown = maxf(left, 0.0001) if left > -0.4 else 0.0     # espera o "largou" do servidor (ou 0,4 s a mais)

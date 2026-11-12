@@ -94,6 +94,7 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 	root.add_child(foot)
 	var back: Button = UiKit.back_button()
 	back.pressed.connect(func() -> void: back_pressed.emit())
+	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	foot.add_child(back)
 	foot.add_child(UiKit.spacer())
 	if refused or locked:

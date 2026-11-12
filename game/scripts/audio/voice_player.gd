@@ -17,6 +17,7 @@ var _player: AudioStreamPlayer
 var _old: AudioStreamPlayer              # the line being cut (fading out)
 var _duck: float = 0.0
 var _cache: Dictionary = {}
+var _warming: Dictionary = {}             # T-362: path -> true (being loaded in the background)
 
 
 func _ready() -> void:
@@ -31,6 +32,25 @@ func _make() -> AudioStreamPlayer:
 	return p
 
 
+## T-362: loads every line of these voices in the background (race setup). Each line read from the disk when it was
+## first spoken froze the race for 130-150 ms (the rival talks at the start and every few seconds). Returns how many.
+func warm(voice_ids: Array[String]) -> int:
+	var n: int = 0
+	var done: Dictionary = {}
+	for vid in voice_ids:
+		if vid == "" or done.has(vid):
+			continue
+		done[vid] = true
+		for lid in VoiceBank.line_ids():
+			var path: String = VoiceBank.audio_path(vid, lid)
+			if path == "" or _cache.has(path) or _warming.has(path):
+				continue
+			if ResourceLoader.load_threaded_request(path) == OK:
+				_warming[path] = true
+				n += 1
+	return n
+
+
 ## Plays `line_id` with `voice_id` at `place` (Place). False = no file (the subtitle still shows).
 func play(voice_id: String, line_id: String, place: int = Place.CLEAN) -> bool:
 	var path: String = VoiceBank.audio_path(voice_id, line_id)
@@ -38,7 +58,11 @@ func play(voice_id: String, line_id: String, place: int = Place.CLEAN) -> bool:
 		return false
 	var s: AudioStream = _cache.get(path)
 	if s == null:
-		s = load(path) as AudioStream
+		if _warming.has(path):                      # T-362: asked for in the background by `warm`
+			_warming.erase(path)
+			s = ResourceLoader.load_threaded_get(path) as AudioStream
+		else:
+			s = load(path) as AudioStream
 		if s == null:
 			return false
 		if s is AudioStreamOggVorbis:
@@ -73,6 +97,20 @@ func speaking() -> bool:
 
 
 func _process(dt: float) -> void:
+	if not _warming.is_empty():                      # T-362: keep the lines that finished loading in the background
+		for path in _warming.keys():
+			var st: int = ResourceLoader.load_threaded_get_status(String(path))
+			if st == ResourceLoader.THREAD_LOAD_LOADED:
+				_warming.erase(path)
+				var s: AudioStream = ResourceLoader.load_threaded_get(String(path)) as AudioStream
+				if s is AudioStreamOggVorbis:
+					(s as AudioStreamOggVorbis).loop = false
+				elif s is AudioStreamMP3:
+					(s as AudioStreamMP3).loop = false
+				if s != null:
+					_cache[path] = s
+			elif st != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				_warming.erase(path)
 	var target: float = duck_db if speaking() else 0.0
 	var rate: float = absf(duck_db) / (DUCK_ATTACK if target < _duck else DUCK_RELEASE)
 	var before: float = _duck

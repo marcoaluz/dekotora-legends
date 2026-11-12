@@ -53,6 +53,8 @@ static func attach(parent: Node, sim_: RaceSim, player_: int, online_: bool, voi
 	v.process_mode = Node.PROCESS_MODE_PAUSABLE
 	parent.add_child(v)
 	v.vplayer = VoicePlayer.new()
+	if not "--no-warmup" in OS.get_cmdline_user_args():
+		v.vplayer.warm(voices_)                        # T-362: falas lidas em segundo plano (sem travar na 1a fala)
 	v.vplayer.duck_db = v.rules.duck_db
 	v.add_child(v.vplayer)
 	if hud_layer != null:
