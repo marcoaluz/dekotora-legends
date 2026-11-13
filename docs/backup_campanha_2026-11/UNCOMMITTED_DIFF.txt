@@ -1,0 +1,41 @@
+ game/data/rivals/boss_punk/rival.tres | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+diff --git a/game/data/rivals/boss_punk/rival.tres b/game/data/rivals/boss_punk/rival.tres
+index 08b8f8e2..6d1b31ef 100644
+--- a/game/data/rivals/boss_punk/rival.tres
++++ b/game/data/rivals/boss_punk/rival.tres
+@@ -5,8 +5,7 @@
+ [resource]
+ script = ExtResource("1_rv")
+ id = &"boss_punk"
+-display_name = "Reika"
+-difficulty = 1
++display_name = "Reika Nakamura"
+ paint = Color(0.09, 0.05, 0.12, 1)
+ part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "underglow_tube", "mural_mascara_hannya", "rearpaint_hannya", "roofpaint_07")
+ boss = true
+@@ -18,7 +17,6 @@ min_destaque = 25
+ refuse_key = "rival.boss_punk.refuse"
+ body = "base"
+ voice = "yankii_f22"
+-figure = "boss_punk_goth"
+ title_key = "rival.boss_punk.title"
+ part_style = {
+ "color": "preto_rosa",
+diff --git a/game/project.godot b/game/project.godot
+index 42578027..828e7f8a 100644
+--- a/game/project.godot
++++ b/game/project.godot
+@@ -15,11 +15,11 @@ config/description="Chrome Dynasty: Truck Dekotora (nome de trabalho antigo: Kai
+ run/main_scene="res://scenes/main.tscn"
+ config/use_custom_user_dir=true
+ config/custom_user_dir_name="godot/app_userdata/Kaido Bakuso"
++config/quit_on_go_back=false
+ config/features=PackedStringArray("4.7", "GL Compatibility")
+ boot_splash/bg_color=Color(0.0235, 0.0353, 0.0784, 1)
+ boot_splash/image="res://assets/ui/splash.png"
+ config/icon="res://assets/ui/icon.png"
+-config/quit_on_go_back=false
+ 
+ [autoload]
+ 

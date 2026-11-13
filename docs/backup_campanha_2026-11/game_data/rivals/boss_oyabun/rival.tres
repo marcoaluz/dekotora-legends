@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RivalDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_rv"]
+
+[resource]
+script = ExtResource("1_rv")
+id = &"boss_oyabun"
+display_name = "Shishido"
+difficulty = 2
+paint = Color(0.07, 0.06, 0.05, 1)
+part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "underglow_tube", "mural_oni_templo", "rearpaint_dragao_templos", "roofpaint_03")
+boss = true
+taunt_key = "rival.boss_oyabun.taunt"
+truck_key = "rival.boss_oyabun.truck"
+crest = "S"
+min_fame = 180
+min_destaque = 180
+refuse_key = "rival.boss_oyabun.refuse"
+body = "longo"
+voice = "boss_m50"
+figure = "boss_yakuza"
+title_key = "rival.boss_oyabun.title"
+part_style = {
+"color": "dourado_ambar",
+"led": "vermelho",
+"neon": "ambar"
+}
+slot = 11
+boss_rank = 7
+planned_stage = "ch1_boss_oyabun"

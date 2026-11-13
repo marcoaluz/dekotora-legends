@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RivalDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_rv"]
+
+[resource]
+script = ExtResource("1_rv")
+id = &"boss_veteran"
+display_name = "Gen"
+difficulty = 1
+paint = Color(0.12, 0.17, 0.3, 1)
+part_ids = PackedStringArray("fb_box_amber", "mirror_stay_box", "deck_cap_trio", "rb_torpedo", "visor_lamp_row", "underglow_dash")
+boss = true
+taunt_key = "rival.boss_veteran.taunt"
+truck_key = "rival.boss_veteran.truck"
+crest = "G"
+min_fame = 35
+min_destaque = 50
+refuse_key = "rival.boss_veteran.refuse"
+body = "dump"
+voice = "oyaji_m60"
+figure = "boss_veteran"
+title_key = "rival.boss_veteran.title"
+part_style = {
+"color": "prata_marinho",
+"led": "ambar",
+"neon": "ambar"
+}
+slot = 7
+boss_rank = 3
+planned_stage = "ch1_boss_veteran"

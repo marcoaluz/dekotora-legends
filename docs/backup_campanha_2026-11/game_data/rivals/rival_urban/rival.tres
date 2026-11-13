@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RivalDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_4qyxq"]
+
+[resource]
+script = ExtResource("1_4qyxq")
+id = &"rival_urban"
+display_name = "Dragão de Aço"
+paint = Color(0.22745098, 0.4509804, 0.8392157, 1)
+part_ids = PackedStringArray("fb_box_amber", "mirror_stay_box", "deck_cap_trio", "rb_torpedo", "visor_lamp_row", "underglow_dash")
+taunt_key = "rival.rival_urban.taunt"
+truck_key = "rival.rival_urban.truck"
+crest = "T"
+min_fame = 20
+min_destaque = 40
+refuse_key = "rival.rival_urban.refuse"
+body = "dump"
+voice = "yankii_m35"
+slot = 3

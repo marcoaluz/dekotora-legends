@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RivalDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_def.gd" id="1_16p1a"]
+
+[resource]
+script = ExtResource("1_16p1a")
+id = &"boss_kanto"
+display_name = "Ryū"
+difficulty = 2
+paint = Color(0.047058824, 0.043137256, 0.05490196, 1)
+part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "mural_ryu_naniwa", "rearpaint_ryu_naniwa", "roofpaint_03", "underglow_tube")
+boss = true
+taunt_key = "rival.boss_kanto.taunt"
+truck_key = "rival.boss_kanto.truck"
+crest = "R"
+min_fame = 0
+min_destaque = 0
+refuse_key = "rival.boss_kanto.refuse"
+body = "base"
+voice = "aniki_m40"
+figure = "rival1"
+title_key = "rival.boss_kanto.title"
+part_style = {
+"color": "preto_vermelho",
+"led": "vermelho",
+"neon": "vermelho"
+}
+slot = 1
+boss_rank = 1
+planned_stage = "ch1_boss_ryu"

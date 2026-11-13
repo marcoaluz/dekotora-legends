@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="CampaignStageDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/campaign_stage_def.gd" id="1_st"]
+
+[resource]
+script = ExtResource("1_st")
+id = &"ch1_boss_veteran"
+number = 3
+boss = true
+route_id = &"kanto_1_coast"
+rival_id = &"boss_veteran"
+time_of_day = &"day"
+fame_required = 35
+reward_money = 44000
+reward_fame = 20
+reward_part = ""
+from_city = "Yokohama"
+to_city = "Atami"
+intro = Array[Dictionary]([{
+"expr": "confident",
+"key": "camp.ch1_boss_veteran.intro.1",
+"voice": "",
+"who": "rival"
+}, {
+"expr": "talk",
+"key": "camp.ch1_boss_veteran.intro.2",
+"voice": "",
+"who": "player"
+}, {
+"expr": "taunt",
+"key": "camp.ch1_boss_veteran.intro.3",
+"voice": "",
+"who": "rival"
+}, {
+"expr": "confident",
+"key": "camp.ch1_boss_veteran.intro.4",
+"voice": "20",
+"who": "rival"
+}])
+reaction_win = Array[Dictionary]([{
+"expr": "angry",
+"key": "camp.ch1_boss_veteran.react_win.1",
+"voice": "23",
+"who": "rival"
+}, {
+"expr": "confident",
+"key": "camp.ch1_boss_veteran.react_win.2",
+"voice": "",
+"who": "rival"
+}])
+outro_win = Array[Dictionary]([{
+"expr": "confident",
+"key": "camp.ch1_boss_veteran.win.1",
+"voice": "26",
+"who": "rival"
+}, {
+"expr": "talk",
+"key": "camp.ch1_boss_veteran.win.2",
+"voice": "",
+"who": "player"
+}, {
+"expr": "confident",
+"key": "camp.ch1_boss_veteran.win.3",
+"voice": "",
+"who": "rival"
+}])
+reaction_lose = Array[Dictionary]([{
+"expr": "taunt",
+"key": "camp.ch1_boss_veteran.react_lose.1",
+"voice": "16",
+"who": "rival"
+}])
+outro_lose = Array[Dictionary]([{
+"expr": "confident",
+"key": "camp.ch1_boss_veteran.lose.1",
+"voice": "",
+"who": "rival"
+}])
+legacy_route = &""

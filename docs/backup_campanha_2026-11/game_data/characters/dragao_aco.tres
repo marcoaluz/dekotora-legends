@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+id = &"dragao_aco"
+display_name = "Dragão de Aço"
+kanji = "鉄竜"
+role = &"rival"
+model = ""
+portrait = ""
+voice_id = "yankii_m35"
+extra_anims = PackedStringArray()
+scale = 1.0
+offset = Vector3(0, 0, 0)
+tri_budget = 0
+rival_id = "rival_urban"
+notes = "Rival comum (fretes e corrida rápida)."
