@@ -1600,3 +1600,20 @@ Armadilhas:
   Para saber o lado, use o sentido do triângulo pelo `face_index`: `PartOverlap.Solid.normals[face_index]`.
 - (b) `MeshAudit.tris` aceita `Mesh`, mas `BoxMesh` é um `PrimitiveMesh` e não tem `surface_get_primitive_type` (só `ArrayMesh` tem).
   Hoje a função protege com `mesh is ArrayMesh`; se mudar essa checagem, ela precisa aceitar `PrimitiveMesh` sem chamar esse método.
+
+## Campanha oficial de 12 fases e chuva com raios (T-380)
+
+- Fonte única: `tools/campaign_story_t380.py` → `python -I tools/gen_t370_data.py` (personagens e fases; numa fase que já existe só troca as
+  linhas da música) e `python -I tools/gen_t313_campaign.py` (campanha + textos + `docs/CAMPANHA_HISTORIA.md`). `gen_t369_rivals.py` só troca
+  as linhas de identidade de um `rival.tres` que já existe (o Modo Criador mexe no resto).
+- Ids antigos → novos em `IdAliases` (`scripts/data/id_aliases.gd`); `CharacterRegistry`/`StageCatalog`/`CampaignDef.stage` aceitam o id antigo;
+  `CampaignProgress.upgrade_ids` renomeia as chaves do save uma vez (`campaign.ids = 2`). Em teste que monta save antigo à mão depois de
+  `data()`, apague `d["ids"]` para simular o save velho.
+- Trocar música: linha em `tools/musicas.csv` + `bash tools/recalibrar_tudo.sh`. Duração SEMPRE lida (`AudioStream.get_length()`).
+- `RouteStretch` corta a pista antes de um EVENTO fixo (some daquela fase), nunca antes de túnel/ponte/trecho de 2 faixas.
+- Climas só da Campanha: `day_rain`, `dusk_rain` (`RaceClimate.CAMPAIGN_IDS`); `RaceClimate.IDS` (lobby/corrida rápida) continua com 4.
+- **Armadilha (shader canvas_item)**: `return` dentro de `fragment()` é erro de compilação; o ColorRect com shader quebrado desenha
+  BRANCO na tela inteira. Use uma variável de saída e ponha `color = Color(1,1,1,0)` no ColorRect como proteção.
+- **Armadilha (prints de raio)**: o relógio da `RainStorm` começa alguns quadros depois do `--shot-delay`; para pegar o clarão use
+  `--strike-at` uns 0,15 s antes do instante do print e `--storm-log` (imprime `STORM raio t=...`).
+- Busca dos nomes antigos: `tests/test_old_names_t380.gd` (lista de exceções explícita; nome novo de arquivo/doc com nome antigo = falha).
