@@ -1,4 +1,4 @@
-"""T-313: pinturas do caminhão do chefe Ryū (mural "Dragão de Naniwa" R/L e a traseira), arte NOSSA por código
+"""T-313: pinturas do caminhão do chefe 1 (Daigo Tanaka) (mural "Dragão de Naniwa" R/L e a traseira), arte NOSSA por código
 (lib/t313_boss_art.py, kit da T-232; letreiro na fonte de pincel Yuji Syuku, OFL, conferido na tabela da fonte).
 
 Uso (raiz do projeto):

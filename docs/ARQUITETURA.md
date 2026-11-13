@@ -178,7 +178,7 @@ blender/
       t329_tex.py
       t329_building.py
       t329_garage.py
-      t337_compose.py         laterais compostas das pinturas do chefe Ryū (T-337)
+      t337_compose.py         laterais compostas das pinturas do chefe 1, Daigo Tanaka (T-337)
       t339_cargo_sign.py      encaixe `cargo_sign`, chamado pelo build_sockets (T-339)
 ```
 

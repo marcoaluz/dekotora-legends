@@ -42,9 +42,9 @@ Quando o Marco disser qual voz é de quem, as falas próprias destas vozes serã
 
 | Voz | Papel | Dialeto planejado | Pensada para | Observação |
 | --- | --- | --- | --- | --- |
-| `chefe_01` | chefe | Kansai (Osaka) | Ryū | arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave |
-| `chefe_05` | chefe | Kyoto (kyō-kotoba) | Kikuno | devagar e cortês, nunca levanta a voz, a ameaça vem na doçura; kyō-kotoba revisado por nativo |
-| `chefe_07` | chefe | Hiroshima | Shishido | lentíssimo, quase sussurra a ameaça, nunca ri alto; dialeto de Hiroshima só se o Marco aprovar |
+| `chefe_01` | chefe | Kansai (Osaka) | Daigo Tanaka | arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave |
+| `chefe_05` | chefe | Kyoto (kyō-kotoba) | Miyuki Kanzaki | devagar e cortês, nunca levanta a voz, a ameaça vem na doçura; kyō-kotoba revisado por nativo |
+| `chefe_07` | chefe | Hiroshima | Daichi Shirogane | lentíssimo, quase sussurra a ameaça, nunca ri alto; dialeto de Hiroshima só se o Marco aprovar |
 | `rival_03` | rival comum | Tōhoku | — | calmo e firme, sotaque leve (revisão de nativo) |
 | `rival_06` | rival comum | Hakata (Fukuoka) | — | caloroso e mandão, dialeto de Hakata (revisão de nativo) |
 | `rival_08` | rival comum | Kansai (Osaka) | — | comediante rápido, kansai-ben (revisão de nativo) |

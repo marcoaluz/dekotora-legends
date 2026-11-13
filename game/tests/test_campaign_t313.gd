@@ -38,7 +38,7 @@ func test_chapter_one_data() -> void:
 	for s in ch.stages:
 		rids.append(String(s.rival_id))
 		check(s.boss, "%s: e chefe" % s.id)
-	check_eq(rids, BOSSES, "ordem: Daigo, Reika, Takeshi, Ren, Miyuki, as 5 revanches, Renji, Daichi")
+	check_eq(rids, BOSSES, "ordem: Daigo, Nakamura, Takeshi, Ren, Miyuki, as 5 revanches, Renji, Daichi")
 	var b: CampaignStageDef = ch.boss_stage()
 	check(b != null and b == ch.stages[0], "o 1o chefe e o Daigo Tanaka")
 	check_eq(String(b.route_id), "kanto_3_mountain", "duelo do Daigo na montanha")

@@ -275,7 +275,7 @@ PIECES += [
 
 
 # ------------------------------------------------------------------------------------------------ T-337
-# Pinturas EXCLUSIVAS do Chefe 1 (Ryu, boss_kanto): as 4 imagens que o Marco fez para o caminhao dele
+# Pinturas EXCLUSIVAS do Chefe 1 (Daigo Tanaka, boss_kanto): as 4 imagens que o Marco fez para o caminhao dele
 # (docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão). Premio da 1a vitoria contra o chefe (`reward_of`), como as
 # da T-313. As laterais sao 3:2 e o bau e 3,5-4:1: um recorte simples cortaria o kanji ao meio. Por isso as duas
 # laterais sao COMPOSTAS (`compose`, pixels em lib/t337_compose.py; geometria em COMPOSE abaixo):
@@ -288,7 +288,7 @@ PIECES += [
 SRC_T337 = "docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão"
 OUT_T337 = "game/assets/vehicles/dekotora/paint_t337"
 ORIGIN_T337 = ("arte do Marco (imagens do caminhão do Chefe 1, docs/Referencias/chefe_01), uso por decisão dele "
-               "(peças exclusivas do chefe Ryū, T-337; ver docs/CREDITOS_MURAIS.md)")
+               "(peças exclusivas do chefe 1, Daigo Tanaka, T-337; ver docs/CREDITOS_MURAIS.md)")
 EYE_RED = (1.0, 0.25, 0.12)
 LAVA = (1.0, 0.5, 0.1)
 KGOLD = (0.98, 0.78, 0.3)
@@ -317,11 +317,11 @@ SOURCES.update({
 # reward_of/price/fame/rarity/fame_min: PROPOSTA (docs/BALANCEAMENTO.md, T-337), no padrao das pecas do chefe da T-313
 _R = {"group": "pinturas", "task": "T-337", "reward_of": "boss_kanto", "rarity": "lendaria", "fame_min": 60}
 PIECES += [
-    dict(_R, id="mural_ryu_t337", kind="mural", name="Mural: Dragão Ryū e Determinação (exclusivo)",
+    dict(_R, id="mural_ryu_t337", kind="mural", name="Mural: Dragão de Daigo e Determinação (exclusivo)",
          R=("ryu_mural_r", False), L=("ryu_mural_l", False), price=60000, fame=46),
-    dict(_R, id="rearpaint_ryu_t337", kind="rear", name="Traseira: Olho do Dragão Ryū (exclusiva)", src="ryu_rear",
+    dict(_R, id="rearpaint_ryu_t337", kind="rear", name="Traseira: Olho do Dragão de Daigo (exclusiva)", src="ryu_rear",
          price=30000, fame=26),
-    dict(_R, id="roofpaint_ryu_t337", kind="roof", name="Teto: Dragão Ryū e a Força (exclusivo)", src="ryu_roof",
+    dict(_R, id="roofpaint_ryu_t337", kind="roof", name="Teto: Dragão de Daigo e a Força (exclusivo)", src="ryu_roof",
          price=24000, fame=20),
 ]   # nomes em ingles: game/data/i18n/en.json (a ferramenta so confere o pt-BR)
 

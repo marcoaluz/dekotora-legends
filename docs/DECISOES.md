@@ -3360,3 +3360,28 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   fica marcado em `docs/REVISAO_JAPONES.md` para a revisão de nativo. O dialeto de Hiroshima no rascunho do Oyabun é só sugestão.
 - **Volume do editor**: barramento próprio `EditorVoice` (manda direto para o Master, fora das opções de volume do jogo), valor em
   `user://creator/editor_audio.cfg`.
+
+## T-380 — Campanha oficial de 12 fases, chefes renomeados, música por fase, chuva com raios (2026-11-13)
+
+Pedido do Marco. Decidido por ele: os 7 nomes novos; a tabela das 12 fases (rota, hora, clima, chefe, nível, música); fase =
+música + 5 s; fases 11 e 12 com caminhão de nível único e só depois de vencer 1 a 10; músicas do Suno (plano pago, direitos dele).
+Decidido pelo Claude (confirmar):
+- **Ids novos + aliases**: personagens `daigo_tanaka`, `reika_nakamura`, `takeshi_mori`, `ren_kurogane`, `miyuki_kanzaki`, `renji_kuroda`,
+  `daichi_shirogane`; fases `f01`..`f12`. Tabela `IdAliases` (`game/scripts/data/id_aliases.gd`) leva o save antigo (ch1_boss_* → fNN; o
+  antigo chefe 6 = f11, o 7 = f12; ryu → daigo_tanaka...) e `CampaignProgress.upgrade_ids` renomeia as chaves do save uma vez (`campaign.ids = 2`).
+  **Ids de rival (pastas `boss_kanto`, `boss_punk`...) e ids de peça com `ryu` (= "dragão": murais T-232/T-313/T-337) NÃO mudaram**:
+  são nomes de pasta/arte, mexer neles quebraria saves e modelos salvos. O teste de busca tem a lista de exceções.
+- **Margem somada**: tempo de referência = duração + 5 s (a T-370 usava duração − 12 s). Tolerância da calibração: ±2 s (era ±3%).
+- **Calibração por fase, no FIM da rota**: as retas e curvas acrescentadas são cópias das da própria rota (densidade igual), túneis,
+  pontes e trechos de 2 faixas não mudam de lugar. Para caber em música mais curta (viaduto, f02/f08), a pista pode terminar ANTES de um
+  evento fixo (obras no km 5,5): o evento sai daquela fase. O `RouteDef` compartilhado nunca muda (`extra_length_m` em cada `StageDef`).
+- **Revanches 6 a 10** com falas novas (tools/campaign_story_t380.py); a fala final da fase 5 passou a anunciar as revanches e a da
+  fase 10 leva ao Renji Kuroda. Fama exigida 100–120 e prêmios 76–90 mil (PROPOSTA, entre a 5 e a 11).
+- **Seleção de fase**: dá para escolher e correr de novo uma fase vencida (sem prêmio). Antes só existia a revanche do último chefe.
+- **Climas só da Campanha**: `day_rain` e `dusk_rain` (`RaceClimate.CAMPAIGN_IDS`); a corrida rápida e as salas online continuam com os 4.
+- **Rival de nível único**: campo `RivalDef.levels` (1 ou 2); editor "Níveis"; sem Nível 2 e sem aviso de "nível 2 mais fraco".
+- **Chuva**: raios, trovão, gotas e limpador são só apresentação (RNG local de cada cliente, nada na simulação nem na rede). Sons da chuva
+  sintetizados (não havia `amb_rain_loop`).
+- **Nomes de caminhão** trocados por conflito: Naniwa Ryū-maru → Naniwa Tatsu-maru; Kurogane-maru (Yakuza) → Shirogane-maru.
+- **Figura da Reika restaurada**: a alteração não commitada do Marco no `boss_punk/rival.tres` (nome "Reika Nakamura") tinha apagado
+  `figure = "boss_punk_goth"` (o menu Figura do editor só listava "rival1"); a figura voltou e o menu agora lista as figuras de retrato.

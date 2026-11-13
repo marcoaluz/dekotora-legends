@@ -2,7 +2,7 @@
 # T-313: prints da Campanha nova em PC 1920x1080 e celular 2400x1080: mapa "Escolha a rodovia" (vista do Japao e do
 # capitulo, meio da campanha e o chefe), dialogo com retrato (chefe provocando / furioso / confiante, rival desenhado,
 # o jogador), dialogo de depois com o caminhao andando no mapa, premio da peca exclusiva, abertura do duelo com o chefe
-# Ryu (caminhao preto, dragao vermelho, neon vermelho; Media com o Rival1 3D, Baixa com o retrato grande) e o menu.
+# Daigo Tanaka (caminhao preto, dragao vermelho, neon vermelho; Media com o Rival1 3D, Baixa com o retrato grande) e o menu.
 # Uso (raiz do projeto, Git Bash; precisa de janela): bash tools/capture_t313.sh [PASTA] [TAMANHOS...]
 source "$(dirname "$0")/env.sh"
 OUT="${1:-docs/capturas_t313}"
@@ -31,7 +31,7 @@ for size in $SIZES; do
 	menu "${tag}_premio_exclusivo" $size 2.5 --screen=campaign --campaign-demo=chefe_vencido --campaign-dialog=skip
 	menu "${tag}_menu" $size 3 --menu-focus=campaign
 done
-# abertura do duelo com o chefe (corrida da montanha a noite; o rival dela nos fretes tambem e o Ryu)
+# abertura do duelo com o chefe (corrida da montanha a noite; o rival dela nos fretes tambem e o chefe 1)
 COMMON="--intro=full --no-events --no-rain --no-motion-blur --decorated --route=kanto_3_mountain --time=night"
 COMPAT="--rendering-method gl_compatibility"
 for C in pc cel baixa; do

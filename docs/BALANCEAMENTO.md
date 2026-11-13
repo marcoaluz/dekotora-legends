@@ -788,17 +788,17 @@ derrota não pagam prêmio. Dados em `game/data/campaign/*.tres` (fonte: `tools/
 | 1 | Costa (kanto_1_coast) · fim de tarde | Trovão Rosa | 0 | 12.000 ¥ · +5 Fama (T-354: antes 8.000) |
 | 2 | Viaduto (kanto_2_viaduct) · noite | Dragão de Aço | 20 | 18.000 ¥ · +8 Fama (T-354: antes 12.000) |
 | 3 | Montanha (kanto_3_mountain) · dia | Lua Cromada | 40 | 24.000 ¥ · +10 Fama (T-354: antes 16.000) |
-| Chefe | Montanha · **noite** | **Ryū, o Homem de Naniwa** | 60 | 60.000 ¥ · +25 Fama · 2 peças exclusivas (T-354: antes 40.000) |
+| Chefe | Montanha · **noite** | **Daigo Tanaka, o Homem de Naniwa** (nome novo na T-380) | 60 | 60.000 ¥ · +25 Fama · 2 peças exclusivas (T-354: antes 40.000) |
 
 T-354: só o dinheiro subiu 50%; a Fama ficou igual (é ela que libera trechos e rivais, o ritmo de desbloqueio não muda).
 
-O rival ainda pode recusar pela Fama/Destaque dele (`RivalDef.min_fame`/`min_destaque`, como antes: Ryū pede Fama 60 e
+O rival ainda pode recusar pela Fama/Destaque dele (`RivalDef.min_fame`/`min_destaque`, como antes: o chefe 1 pede Fama 60 e
 Destaque 140).
 
 Peças exclusivas do chefe (não estão na loja; `PartDef.reward_of = "boss_kanto"`): Mural "Dragão de Naniwa"
 (destaque 46, valor 60.000 ¥ só para revenda/repintura) e Traseira "Dragão de Naniwa" (destaque 26, valor 30.000 ¥).
 
-### Pinturas do Marco para o caminhão do chefe Ryū (T-337) — PROPOSTA
+### Pinturas do Marco para o caminhão do chefe 1, Daigo Tanaka (T-337) — PROPOSTA
 
 Mais 3 peças exclusivas do chefe (`PartDef.reward_of = "boss_kanto"`, raridade lendária), no prêmio da 1ª vitória
 contra ele, junto com as 2 do Dragão de Naniwa. Não estão na loja; o "valor" só conta para revenda (50%) e repintura.
@@ -806,9 +806,9 @@ Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque
 
 | Peça | Valor ¥ | Destaque | Na loja (referência) |
 | --- | --- | --- | --- |
-| Mural: Dragão Ryū e Determinação (os 2 lados) | 60.000 | +46 | mural 30.000 / +22 |
-| Traseira: Olho do Dragão Ryū | 30.000 | +26 | traseira 14.000 / +12 |
-| Teto: Dragão Ryū e a Força | 24.000 | +20 | teto 12.000 / +10 |
+| Mural: Dragão de Daigo e Determinação (os 2 lados) | 60.000 | +46 | mural 30.000 / +22 |
+| Traseira: Olho do Dragão de Daigo | 30.000 | +26 | traseira 14.000 / +12 |
+| Teto: Dragão de Daigo e a Força | 24.000 | +20 | teto 12.000 / +10 |
 
 - Quem já tinha vencido o chefe antes da T-337 ganha as 3 uma vez ao abrir o jogo (`CampaignProgress.ADDED_REWARDS`);
   se vender, não voltam.

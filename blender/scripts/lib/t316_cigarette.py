@@ -1,4 +1,4 @@
-"""T-316: cigarro aceso entre os lábios do chefe Ryū (Rival1) nos retratos renderizados.
+"""T-316: cigarro aceso entre os lábios do chefe 1 (Daigo Tanaka) (Rival1) nos retratos renderizados.
 
 Mesmos números do jogo (game/scripts/people/rival_figure.gd `CIGARETTE` e lit_cigarette.gd): ponta do filtro no espaço
 do osso da cabeça (x = esquerda dele, y = ao longo do osso/para cima, z = para a frente; metros) e a direção do cigarro.

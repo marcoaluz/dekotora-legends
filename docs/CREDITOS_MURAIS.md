@@ -262,7 +262,7 @@ imagem que precisava (nenhuma tem texto, menos a do carro com placa, que não é
   esquerda e a placa do carro impede espelhar) e a faixa 2 da `lateral 3.png` foi para a direita, espelhada. Mesmo par.
 - **Peso medido**: ETC2 **4,31 MB** (7 texturas + 7 emissões) para as 12 peças; Git 3,1 MB. Teste `test_paint_t303` < 5 MB.
 
-## T-337 — pinturas exclusivas do Chefe 1 (Ryū), `docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão`
+## T-337 — pinturas exclusivas do Chefe 1 (Daigo Tanaka), `docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão`
 
 Origem: **arte do Marco** (as 4 imagens que ele fez para o caminhão do chefe 1), uso por decisão dele. Originais em
 `docs/Referencias/chefe_01/` **não alterados, não movidos, não apagados**. Mesma ferramenta da T-299/T-303

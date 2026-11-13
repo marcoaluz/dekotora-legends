@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T-324: prints da luz nova dos retratos do chefe Ryu (rosto sem estourar, cigarro e brasa visiveis) em PC 1920x1080
+# T-324: prints da luz nova dos retratos do chefe 1 (Daigo Tanaka) (rosto sem estourar, cigarro e brasa visiveis) em PC 1920x1080
 # e celular 2400x1080: o dialogo da Campanha nas 3 expressoes, o mapa com a carinha dele, a folha dos 4 retratos sobre
 # fundo escuro com o rosto ampliado e (grupo "perto") o close-up do Rival1 3D no estudio do duelo.
 # Uso (raiz do projeto, Git Bash; precisa de janela): bash tools/capture_t324.sh PASTA [menu] [retratos] [perto]

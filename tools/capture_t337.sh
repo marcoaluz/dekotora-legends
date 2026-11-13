@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T-337: prints das pinturas exclusivas do Chefe 1 (Ryū) no caminhão e na garagem (travada e destravada) + folhas.
+# T-337: prints das pinturas exclusivas do Chefe 1 (Daigo Tanaka) no caminhão e na garagem (travada e destravada) + folhas.
 # Uso (raiz do projeto, Git Bash):  bash tools/capture_t337.sh [prints|garagem|folhas|tudo]   (padrão: tudo)
 # Folhas em docs/capturas_t337/: laterais.png, traseira_teto.png, garagem_travada.png, garagem_destravada.png.
 # Prints crus em blender/renders/t337/shots (fora do Git).
@@ -39,7 +39,7 @@ gshot() {   # gshot ARQUIVO args...
 }
 
 garage() {
-  # travada: perfil sem a vitória sobre o chefe; o cartão mostra o cadeado e "Vença Ryū"; a prévia mostra no caminhão
+  # travada: perfil sem a vitória sobre o chefe; o cartão mostra o cadeado e "Vença Daigo Tanaka"; a prévia mostra no caminhão
   gshot gar_lock_mural.png --day --preview=$M --view=side_l
   gshot gar_lock_rear.png --preview=$R --view=rear
   # destravada: perfil de teste que já venceu o Chefe 1 (--boss-won), as 3 instaladas

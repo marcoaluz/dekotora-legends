@@ -37,6 +37,6 @@ T-365: baixei o prop `d9a9d444-0596-4abe-99a4-d2419fda57c4` (Snack Bag Prop 3D, 
 Night Drift, Veterano, Punk Goth) com 5 cada = **240 créditos**. Tarefas `01a1cba6-*` (mecânico), `01a1cba7-*` (protagonistas),
 `01a1cba9-*` (chefes). Nenhuma falhou. Imagens em `docs/Personagens/<id>_<expressão>.png` (fora do Git).
 
-## T-369: rostos do chefe de terno (Tōdō)
+## T-369: rostos do chefe de terno (Renji Kuroda, antes chamado de outro nome)
 
 5 imagens (neutro, falando, ganhou, perdeu, bravo), imagem para imagem, nano-banana-2, 6 cada = **30 créditos**. Tarefas `01a1cbd0-*`, fonte `91bc51ec-6598-431d-8cd8-bac88b752712` (a versão de terno formal do chefe final de roupa chique). Nenhuma falhou. **Saldo conferido: 1.121.** Total gasto até aqui: mecânico 112 + expressões 240 + terno 30 = **382**.

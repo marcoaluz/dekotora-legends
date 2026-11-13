@@ -1,4 +1,4 @@
-"""T-313: os 3 retratos do chefe Ryū (Rival1 do Marco, Meshy + Mixamo, licença confirmada) para o diálogo da Campanha:
+"""T-313: os 3 retratos do chefe 1 (Daigo Tanaka) (Rival1 do Marco, Meshy + Mixamo, licença confirmada) para o diálogo da Campanha:
 provocando (queixo alto, olhando de cima), furioso (cabeça baixa, luz vermelha por baixo, mais perto) e confiante
 (virado para a câmera, luz dourada). Mesma pose dos braços cruzados do quadro 1 do idle; só a cabeça/pescoço mudam e a
 luz. Cigarro aceso entre os lábios (T-316: `lib/t316_cigarette.py`, os mesmos números do cigarro 3D do jogo, preso ao

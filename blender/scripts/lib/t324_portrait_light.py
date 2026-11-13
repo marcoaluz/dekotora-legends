@@ -1,4 +1,4 @@
-"""T-324: luz dos retratos do chefe Ryū (Rival1) sem estourar o rosto, com o cigarro e a brasa legíveis.
+"""T-324: luz dos retratos do chefe 1 (Daigo Tanaka) (Rival1) sem estourar o rosto, com o cigarro e a brasa legíveis.
 
 Antes (T-301/T-313/T-316) a luz principal vinha quase do lado da câmera, grande e forte (240–420 W a ~2,7 m), mais um
 preenchimento de 50–70 W: o rosto ficava chapado e passava do branco (pele clara da textura do Meshy + "Standard"), e o

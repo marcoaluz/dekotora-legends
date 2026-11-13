@@ -146,6 +146,9 @@ static func review_doc() -> String:
 	for row in [["oyaji_m60", "fala de velho (washi, -ja, -nō, -wai)"], ["yankii_m35", "gíria yankii de Kantō (gorā, vogais arrastadas)"],
 			["rookie_m18", "calouro (-ssu, senpai)"], ["anego_f30", "irmã mais velha (anta, -kai, choito)"], ["boss_m50", "vilão arrogante (ore, kisama)"]]:
 		L.append("| `%s` | %s |" % row)
+	var extra: String = ProjectSettings.globalize_path("res://../tools/revisao_japones_extra.md")   # T-380: T-362 rules + kanji of the bosses
+	if FileAccess.file_exists(extra):
+		L.append("\n" + FileAccess.get_file_as_string(extra))
 	return "\n".join(L) + "\n"
 
 

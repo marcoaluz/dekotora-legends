@@ -1,4 +1,4 @@
-"""T-313: arte do caminhão do chefe Ryū, o Homem de Naniwa (arte NOSSA por código, no mesmo kit da T-232):
+"""T-313: arte do caminhão do chefe 1 (Daigo Tanaka), o Homem de Naniwa (arte NOSSA por código, no mesmo kit da T-232):
 mural "Dragão de Naniwa" (lado direito e esquerdo, o dragão vermelho olha para a frente do caminhão), sobre fundo preto
 com chamas e o letreiro 浪速 / 龍 (escrita japonesa só no MUNDO do jogo, T-309), e a traseira com o dragão enrolado no
 sol vermelho e 浪速の男. Paleta preto + vermelho + dourado (o neon vermelho do caminhão dele)."""

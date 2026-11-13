@@ -95,4 +95,4 @@ Se a sua arte vier em outro tamanho, eu ajusto; só preciso da imagem em boa res
 
 1. Salve as imagens junto da ficha, em `docs/Referencias/chefe_XX/`, com nomes simples (`mural_esq.png`, `retrato_provocando.png`).
 2. Me diga o número do chefe. Eu abro a tarefa (T-313b e seguintes), monto o caminhão, os retratos e os murais, e te mostro os prints para aprovar.
-3. Chefe 1 (Ryū) já existe; para ele você só precisa preencher o que quer **mudar** (cicatriz, calça cargo bordada, botas, mural próprio).
+3. Chefe 1 (Daigo Tanaka) já existe; para ele você só precisa preencher o que quer **mudar** (cicatriz, calça cargo bordada, botas, mural próprio).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T-316: prints do chefe Ryu com o cigarro aceso (brasa + fumaca) em PC 1920x1080 e celular 2400x1080:
+# T-316: prints do chefe 1 (Daigo Tanaka) com o cigarro aceso (brasa + fumaca) em PC 1920x1080 e celular 2400x1080:
 # close-up do Rival1 3D no estudio do duelo (frente, 3/4, perfil, corpo inteiro), a abertura do duelo real (Media,
 # Compatibility), um recorte ampliado da figura na abertura, a Campanha (dialogo do chefe nas 3 expressoes e o mapa
 # com a carinha dele) e a folha dos 4 retratos sobre fundo escuro com o rosto ampliado.

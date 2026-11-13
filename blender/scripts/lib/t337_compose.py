@@ -1,4 +1,4 @@
-"""T-337: laterais compostas das pinturas do Chefe 1 (Ryu). As imagens do Marco sao 3:2 e o bau e 3,5-4:1; um recorte
+"""T-337: laterais compostas das pinturas do Chefe 1 (Daigo Tanaka). As imagens do Marco sao 3:2 e o bau e 3,5-4:1; um recorte
 simples cortaria o kanji ao meio. Geometria em `t299_murais.COMPOSE`; aqui so os pixels (numpy, deterministico).
 
   compose(img, spec) -> imagem composta (h, w, 3) float32 0..1, linha 0 = topo; tamanho = t299_murais.compose_size.

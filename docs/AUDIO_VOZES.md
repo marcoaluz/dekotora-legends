@@ -25,21 +25,21 @@
 | Voz (id) | Gênero | Idade | Arquétipo | Leva | Quem usa |
 | --- | --- | --- | --- | --- | --- |
 | `anego_f30` | feminina | 30 (adulto(a)) | durona | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Trovão Rosa |
-| `oyaji_m60` | masculina | 60 (veterano(a)) | veterano | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Gen |
+| `oyaji_m60` | masculina | 60 (veterano(a)) | veterano | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Takeshi Mori |
 | `yankii_m35` | masculina | 35 (adulto(a)) | yankii | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Dragão de Aço |
-| `aniki_m40` | masculina | 40 (adulto(a)) | durona | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Ryū, Ryū 2 |
+| `aniki_m40` | masculina | 40 (adulto(a)) | durona | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Daigo Tanaka, Daigo Tanaka 2 |
 | `kozo_f18` | feminina | 18 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio |
-| `kozo_m19` | masculina | 19 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Yuma |
+| `kozo_m19` | masculina | 19 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Ren Kurogane |
 | `oyaji_f60` | feminina | 60 (veterano(a)) | veterano | 2 | jogador (garagem), bots por sorteio |
-| `reigi_f32` | feminina | 32 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Kikuno |
+| `reigi_f32` | feminina | 32 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Miyuki Kanzaki |
 | `reigi_m30` | masculina | 30 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Lua Cromada |
-| `yankii_f22` | feminina | 22 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Reika |
+| `yankii_f22` | feminina | 22 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Reika Nakamura |
 | `yankii_m20` | masculina | 20 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio |
-| `boss_m50` | masculina | 50 (veterano(a)) | educado | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Shishido |
+| `boss_m50` | masculina | 50 (veterano(a)) | educado | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Daichi Shirogane |
 | `cool_f30` | feminina | 30 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio |
 | `fierce_f20` | feminina | 20 (jovem) | durona | 3 | jogador (garagem), bots por sorteio |
 | `gentle_f18` | feminina | 18 (jovem) | educado | 3 | jogador (garagem), bots por sorteio |
-| `leader_m35` | masculina | 35 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Tōdō |
+| `leader_m35` | masculina | 35 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Renji Kuroda |
 | `rookie_m18` | masculina | 18 (jovem) | yankii | 3 | jogador (garagem), bots por sorteio |
 
 Leva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos dados (legenda) e entram quando forem geradas. Leva 3 (T-292) = 6 vozes originais de tom dramático (vilão, líder, novato, serena, brava, tímida), cada uma com o próprio jeito de falar as mesmas falas; por enquanto só 3 amostras por voz.
@@ -657,7 +657,7 @@ Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual vo
 
 #### ⏳ `chefe_01` — PROVISÓRIO · voz de chefe · homem, 34 anos
 
-- **Estado:** aguardando o Marco. Pensada para: Ryū (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Estado:** aguardando o Marco. Pensada para: Daigo Tanaka (sugestão, não é atribuição). Quem usa hoje: ninguém.
 - **Voice Design (colar no ElevenLabs, idioma japonês):** `A 34-year-old Japanese man from Osaka, deep gravelly smoker's baritone, loud and fast Kansai-ben delivery, cocky and mocking, laughs from the chest, a dekotora boss who came down from Naniwa to rule the mountain road. Native Kansai speaker, natural speaking voice.`
 - **Descrição em português:** Homem japonês de 34 anos de Osaka, barítono grave e rouco (fumante), fala kansai-ben alto e rápido, convencido e debochado, ri do peito; dono de dekotora que desceu de Naniwa para dominar a serra. Falante nativo de Kansai.
 - **Faixa:** idade 34 (adulto(a)) · tom grave · ritmo rápido · dialeto Kansai (Osaka) · arquétipo durona
@@ -675,7 +675,7 @@ Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual vo
 
 #### ⏳ `chefe_02` — PROVISÓRIO · voz de chefe · mulher, 26 anos
 
-- **Estado:** aguardando o Marco. Pensada para: Reika (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Estado:** aguardando o Marco. Pensada para: Reika Nakamura (sugestão, não é atribuição). Quem usa hoje: ninguém.
 - **Voice Design (colar no ElevenLabs, idioma japonês):** `A 26-year-old Japanese woman, bright sharp mid-range voice with a slight smoky rasp, sarcastic and theatrical, fast confident Tokyo street slang, a gang queen who treats the elevated highway as her stage. Native Japanese, not breathy, not childish.`
 - **Descrição em português:** Mulher japonesa de 26 anos, voz média e brilhante com um leve rouco, sarcástica e teatral, gíria de rua de Tóquio rápida e segura; rainha de gangue que trata o viaduto como o palco dela.
 - **Faixa:** idade 26 (jovem) · tom médio · ritmo rápido · dialeto padrão (Tóquio) · arquétipo yankii
@@ -692,7 +692,7 @@ Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual vo
 
 #### ⏳ `chefe_03` — PROVISÓRIO · voz de chefe · homem, 66 anos
 
-- **Estado:** aguardando o Marco. Pensada para: Gen (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Estado:** aguardando o Marco. Pensada para: Takeshi Mori (sugestão, não é atribuição). Quem usa hoje: ninguém.
 - **Voice Design (colar no ElevenLabs, idioma japonês):** `A 66-year-old Japanese man, low weathered raspy voice of an old coastal truck driver, slow speech with pauses, stubborn and good-humoured, quiet chuckle, old-man speech style. Native Japanese.`
 - **Descrição em português:** Homem japonês de 66 anos, voz grave e áspera de velho caminhoneiro do litoral, fala devagar com pausas, teimoso e bem-humorado, ri baixo; fala de velho (washi, -ja).
 - **Faixa:** idade 66 (veterano(a)) · tom grave · ritmo lento · dialeto padrão (Tóquio) · arquétipo veterano
@@ -709,7 +709,7 @@ Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual vo
 
 #### ⏳ `chefe_04` — PROVISÓRIO · voz de chefe · homem, 21 anos
 
-- **Estado:** aguardando o Marco. Pensada para: Yuma (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Estado:** aguardando o Marco. Pensada para: Ren Kurogane (sugestão, não é atribuição). Quem usa hoje: ninguém.
 - **Voice Design (colar no ElevenLabs, idioma japonês):** `A 21-year-old Japanese young man, light airy tenor, laid-back and teasing, drawls then suddenly speeds up, laughs easily, a night-time drift racer who goes down the mountain sideways. Native Japanese.`
 - **Descrição em português:** Rapaz japonês de 21 anos, tenor leve e aéreo, relaxado e zombeteiro, arrasta as palavras e de repente acelera, ri fácil; piloto de drift que desce a serra de lado à noite.
 - **Faixa:** idade 21 (jovem) · tom agudo · ritmo rápido · dialeto padrão (Tóquio) · arquétipo debochado
@@ -726,7 +726,7 @@ Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual vo
 
 #### ⏳ `chefe_05` — PROVISÓRIO · voz de chefe · mulher, 34 anos
 
-- **Estado:** aguardando o Marco. Pensada para: Kikuno (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Estado:** aguardando o Marco. Pensada para: Miyuki Kanzaki (sugestão, não é atribuição). Quem usa hoje: ninguém.
 - **Voice Design (colar no ElevenLabs, idioma japonês):** `A 34-year-old Japanese woman, soft elegant unhurried voice, polite Kyoto dialect (kyo-kotoba), a smile in the voice but cold underneath, refined and composed. Native Kyoto speaker, natural, not breathy, not seductive.`
 - **Descrição em português:** Mulher japonesa de 34 anos, voz suave, elegante e sem pressa, fala educada no dialeto de Kyoto (kyō-kotoba: -dosu, -haru, -okureyasu), sorriso na voz mas fria por dentro; gueixa de ouro do litoral.
 - **Faixa:** idade 34 (adulto(a)) · tom médio · ritmo lento · dialeto Kyoto (kyō-kotoba) · arquétipo educado
@@ -744,7 +744,7 @@ Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual vo
 
 #### ⏳ `chefe_06` — PROVISÓRIO · voz de chefe · homem, 52 anos
 
-- **Estado:** aguardando o Marco. Pensada para: Tōdō (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Estado:** aguardando o Marco. Pensada para: Renji Kuroda (sugestão, não é atribuição). Quem usa hoje: ninguém.
 - **Voice Design (colar no ElevenLabs, idioma japonês):** `A 52-year-old Japanese man, crisp clipped mid-range voice, cold precise business keigo, short sentences, no wasted emotion, a transport company president. Native Japanese.`
 - **Descrição em português:** Homem japonês de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso, frases curtas, nenhuma emoção sobrando; presidente de empresa de transporte.
 - **Faixa:** idade 52 (veterano(a)) · tom médio · ritmo médio · dialeto padrão (Tóquio) · arquétipo educado
@@ -761,7 +761,7 @@ Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual vo
 
 #### ⏳ `chefe_07` — PROVISÓRIO · voz de chefe · homem, 62 anos
 
-- **Estado:** aguardando o Marco. Pensada para: Shishido (sugestão, não é atribuição). Quem usa hoje: ninguém.
+- **Estado:** aguardando o Marco. Pensada para: Daichi Shirogane (sugestão, não é atribuição). Quem usa hoje: ninguém.
 - **Voice Design (colar no ElevenLabs, idioma japonês):** `A 62-year-old Japanese man, the deepest and heaviest voice of the cast, very slow deliberate speech, every line sounds like a verdict, the patriarch of a trucking clan, Hiroshima dialect. Native Japanese.`
 - **Descrição em português:** Homem japonês de 62 anos, a voz mais grave e pesada do jogo, fala muito lenta, cada frase é uma sentença; patriarca (oyabun) da Dinastia Cromada. Sugestão: dialeto de Hiroshima (-jaken, -ken), a confirmar com o Marco.
 - **Faixa:** idade 62 (veterano(a)) · tom grave · ritmo lento · dialeto Hiroshima · arquétipo veterano
@@ -900,8 +900,8 @@ Tom = grave/médio/agudo **para o gênero**. "Parecidas" = mesmo gênero, mesmo 
 | Voz | Papel | Gênero | Idade | Faixa | Tom | Ritmo | Dialeto | Arquétipo | Parecidas | Quem usa |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `anego_f30` | jogador | F | 30 | adulto(a) | médio | médio | padrão (Tóquio) | durona | `fierce_f20` | Trovão Rosa |
-| `aniki_m40` | jogador | M | 40 | adulto(a) | grave | médio | Kansai (Osaka) | durona | `chefe_01`, `rival_06` | Ryū, Ryū 2 |
-| `boss_m50` | jogador | M | 50 | veterano(a) | grave | lento | padrão (Tóquio) | educado | — | Shishido |
+| `aniki_m40` | jogador | M | 40 | adulto(a) | grave | médio | Kansai (Osaka) | durona | `chefe_01`, `rival_06` | Daigo Tanaka, Daigo Tanaka 2 |
+| `boss_m50` | jogador | M | 50 | veterano(a) | grave | lento | padrão (Tóquio) | educado | — | Daichi Shirogane |
 | ⏳ `chefe_01` | chefe | M | 34 | adulto(a) | grave | rápido | Kansai (Osaka) | durona | `aniki_m40`, `rival_06` | — |
 | ⏳ `chefe_02` | chefe | F | 26 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rival_09` | — |
 | ⏳ `chefe_03` | chefe | M | 66 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_03`, `rival_10` | — |
@@ -913,11 +913,11 @@ Tom = grave/médio/agudo **para o gênero**. "Parecidas" = mesmo gênero, mesmo 
 | `fierce_f20` | jogador | F | 20 | jovem | médio | rápido | padrão (Tóquio) | durona | `anego_f30` | — |
 | `gentle_f18` | jogador | F | 18 | jovem | médio | lento | padrão (Tóquio) | educado | `chefe_05`, `reigi_f32` | — |
 | `kozo_f18` | jogador | F | 18 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `rival_04` | — |
-| `kozo_m19` | jogador | M | 19 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `chefe_04`, `rival_08` | Yuma |
-| `leader_m35` | jogador | M | 35 | adulto(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `oyaji_m60`, `rival_03`, `rival_10` | Tōdō |
+| `kozo_m19` | jogador | M | 19 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `chefe_04`, `rival_08` | Ren Kurogane |
+| `leader_m35` | jogador | M | 35 | adulto(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `oyaji_m60`, `rival_03`, `rival_10` | Renji Kuroda |
 | `oyaji_f60` | jogador | F | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `cool_f30` | — |
-| `oyaji_m60` | jogador | M | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `rival_03`, `rival_10` | Gen |
-| `reigi_f32` | jogador | F | 32 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_05`, `gentle_f18` | Kikuno |
+| `oyaji_m60` | jogador | M | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `rival_03`, `rival_10` | Takeshi Mori |
+| `reigi_f32` | jogador | F | 32 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_05`, `gentle_f18` | Miyuki Kanzaki |
 | `reigi_m30` | jogador | M | 30 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_06`, `rival_05` | Lua Cromada |
 | ⏳ `rival_01` | rival comum | M | 24 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rookie_m18` | — |
 | ⏳ `rival_02` | rival comum | F | 28 | adulto(a) | grave | médio | padrão (Tóquio) | durona | — | — |
@@ -930,19 +930,19 @@ Tom = grave/médio/agudo **para o gênero**. "Parecidas" = mesmo gênero, mesmo 
 | ⏳ `rival_09` | rival comum | F | 23 | jovem | médio | rápido | Nagoya | yankii | `chefe_02` | — |
 | ⏳ `rival_10` | rival comum | M | 72 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_03` | — |
 | `rookie_m18` | jogador | M | 18 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rival_01` | — |
-| `yankii_f22` | jogador | F | 22 | jovem | grave | médio | padrão (Tóquio) | yankii | — | Reika |
+| `yankii_f22` | jogador | F | 22 | jovem | grave | médio | padrão (Tóquio) | yankii | — | Reika Nakamura |
 | `yankii_m20` | jogador | M | 20 | jovem | agudo | rápido | padrão (Tóquio) | yankii | — | — |
 | `yankii_m35` | jogador | M | 35 | adulto(a) | grave | médio | padrão (Tóquio) | yankii | — | Dragão de Aço |
 
 ## Quem usa cada voz hoje: avisos do elenco (provisório)
 
-- chefe Gen usa a voz de jogador `oyaji_m60` (provisório até o Marco dizer qual voz é dele)
-- chefe Kikuno usa a voz de jogador `reigi_f32` (provisório até o Marco dizer qual voz é dele)
-- chefe Reika usa a voz de jogador `yankii_f22` (provisório até o Marco dizer qual voz é dele)
-- chefe Ryū usa a voz de jogador `aniki_m40` (provisório até o Marco dizer qual voz é dele)
-- chefe Shishido usa a voz de jogador `boss_m50` (provisório até o Marco dizer qual voz é dele)
-- chefe Tōdō usa a voz de jogador `leader_m35` (provisório até o Marco dizer qual voz é dele)
-- chefe Yuma usa a voz de jogador `kozo_m19` (provisório até o Marco dizer qual voz é dele)
+- chefe Daichi Shirogane usa a voz de jogador `boss_m50` (provisório até o Marco dizer qual voz é dele)
+- chefe Daigo Tanaka usa a voz de jogador `aniki_m40` (provisório até o Marco dizer qual voz é dele)
+- chefe Miyuki Kanzaki usa a voz de jogador `reigi_f32` (provisório até o Marco dizer qual voz é dele)
+- chefe Reika Nakamura usa a voz de jogador `yankii_f22` (provisório até o Marco dizer qual voz é dele)
+- chefe Ren Kurogane usa a voz de jogador `kozo_m19` (provisório até o Marco dizer qual voz é dele)
+- chefe Renji Kuroda usa a voz de jogador `leader_m35` (provisório até o Marco dizer qual voz é dele)
+- chefe Takeshi Mori usa a voz de jogador `oyaji_m60` (provisório até o Marco dizer qual voz é dele)
 - rival Dragão de Aço usa a voz de jogador `yankii_m35` (permitido; provisório)
 - rival Lua Cromada usa a voz de jogador `reigi_m30` (permitido; provisório)
 - rival Trovão Rosa usa a voz de jogador `anego_f30` (permitido; provisório)

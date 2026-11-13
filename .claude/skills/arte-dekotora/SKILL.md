@@ -117,7 +117,7 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 
 ## Campanha e chefes (T-313)
 
-- Chefe = identidade forte em 3 cores: o Ryū é preto + vermelho + dourado (baú preto, peças em `preto_vermelho`, LED e
+- Chefe = identidade forte em 3 cores: o chefe 1 (Daigo Tanaka) é preto + vermelho + dourado (baú preto, peças em `preto_vermelho`, LED e
   neon vermelhos, mural/traseira "Dragão de Naniwa" com chamas). Letreiro japonês do chefe só no caminhão/arte (mundo).
 - Retrato com 3 expressões (provocando / furioso / confiante): sem rosto animado, a expressão vem da pose da cabeça
   (queixo alto = provocando, cabeça baixa = furioso) e da LUZ (furioso = vermelha por baixo; confiante = dourada) + o

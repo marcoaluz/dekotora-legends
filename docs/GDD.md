@@ -102,7 +102,7 @@ Pagamento = frete × integridade da carga + bônus de posição + bônus de Fama
 | Modo | Jogadores | Quando |
 | --- | --- | --- |
 | Corrida com amigos (sala por código) | 2–4 + bots; com 3–4 é o **comboio** (trânsito mais leve) | MVP |
-| Campanha de Kanto (capítulo 1: 3 etapas + chefe Ryū) | **sempre 1 contra 1** (jogador × rival da rota) | MVP |
+| Campanha de Kanto (capítulo 1, T-380: 12 fases, 7 chefes) | **sempre 1 contra 1** (jogador × rival da rota) | MVP |
 | Corrida rápida (Treino ou trecho liberado, clima à escolha; sem prazo, sem recorde) | 1 + 3 bots | MVP |
 | Garagem | 1 | MVP |
 | Corrida pública, Duelo de Rival, Frete Livre | — | Pós-MVP |
@@ -117,7 +117,7 @@ não avança a Campanha (decisão de 2026-11-05, `DECISOES.md`, T-313).
   1. **Costa** (Yokohama → Atami, fim de tarde): rival Trovão Rosa.
   2. **Viaduto** (Saitama → Chiba, noite): rival Dragão de Aço.
   3. **Montanha** (Hakone → Kofu, dia): rival Lua Cromada.
-- **Chefe no fim do capítulo.** **Ryū, o Homem de Naniwa**, na **Montanha à noite** (mesma rota da etapa 3). Tem caminhão
+- **Chefe no fim do capítulo.** **Daigo Tanaka, o Homem de Naniwa**, na **Montanha à noite** (mesma rota da etapa 3). Tem caminhão
   próprio, IA agressiva e intro especial. A peça exclusiva proposta é o mural e a traseira "Dragão de Naniwa".
 - **Diálogo com retrato.** Antes e depois de cada etapa há uma conversa numa caixa na parte de baixo da tela: o rival
   à esquerda, o jogador à direita, com 3 expressões (provocando, furioso, confiante). Cada fala do rival toca uma

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""T-313: peças EXCLUSIVAS do chefe Ryū (prêmio da Campanha): mural "Dragão de Naniwa" e a traseira dele.
+"""T-313: peças EXCLUSIVAS do chefe 1 (Daigo Tanaka) (prêmio da Campanha): mural "Dragão de Naniwa" e a traseira dele.
 Grava os .tres (PartDef com reward_of = "boss_kanto": não se compra; vem na 1ª vitória contra ele) e as entradas do
 catálogo (assets/vehicles/dekotora/catalog.json, fit "paint", mesmo formato da T-232).
 Arte: blender/scripts/build_t313_boss_paint.py. Números (destaque, valor) = PROPOSTA (docs/BALANCEAMENTO.md, T-313).
