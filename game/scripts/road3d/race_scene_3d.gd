@@ -86,6 +86,7 @@ var _rail: Railway3D                    # T-154: ferrovia e trens
 var _speed_blur: SpeedBlur               # T-189: borrao de velocidade (Ultra, opcional; null = desligado)
 var _life: RaceLife                      # T-189: vida do cenario (so visual; null = Settings.fx_life desligado)
 var _rain_fx: RainFx                     # T-189: spray atras dos caminhoes, respingos e som da chuva (null = sem chuva)
+var _storm: RainStorm                    # T-380: raios, trovao, gotas na lente/para-brisa e limpador (so apresentacao)
 var _intro: DuelIntro                   # T-156: abertura "frente a frente" (so apresentacao)
 var _sun: DirectionalLight3D            # T-204: a abertura apaga o sol/lua enquanto o estudio esta na tela
 var _nohud: bool = false
@@ -308,6 +309,7 @@ func _ready() -> void:
 		_life.attach_camera(_cam)
 	if rain:                                       # T-354: chuva do clima (ou da opcao Chuva)
 		_rain_fx = RainFx.new()
+		_rain_fx.with_sound = false                  # T-380: o som da chuva fica com a RainStorm
 		add_child(_rain_fx)
 		_rain_fx.setup(_trucks, _cam, tod, q)
 	_speed_fx = SpeedFx.new()
@@ -321,6 +323,16 @@ func _ready() -> void:
 	layer.scale = Vector2(2, 2)          # HUD e toque desenhados em 480x270
 	add_child(layer)
 	_hud_layer = layer
+	if rain:                                       # T-380: tempestade (raios, trovao, gotas, limpador) por baixo do HUD
+		var wet_layer := CanvasLayer.new()
+		wet_layer.name = "RainLayer"
+		wet_layer.layer = 4
+		add_child(wet_layer)
+		_storm = RainStorm.new()
+		add_child(_storm)
+		_storm.cockpit = func() -> bool: return _cockpit != null and _cockpit.used
+		_storm.speed_of = func() -> float: return sim.trucks[player].speed if sim != null else 0.0
+		_storm.setup(self, wet_layer, tod, q)
 	_cinema.build(self)
 	_hud = RaceHud.new()
 	_hud.bind(sim, player)
@@ -994,6 +1006,9 @@ func _player_x() -> float:
 func _update_audio(dt: float) -> void:
 	var t: TruckSim = sim.trucks[player]
 	_audio.update(dt, t, _countdown)
+	if _storm != null:
+		_storm.audio = _audio
+		_storm.update(dt, _audio.ambient_db(), _tunnel.amount)   # T-380: so apresentacao (relogio local, nao o da sim)
 	if route != null:                                 # T-347: eco do tunel no escape do jogador
 		_audio.set_tunnel(RoadMesh.in_tunnel(t.z + t.length * 0.5, route.tunnels))
 	_audio.update_events(sim.track.events, t.z + t.length * 0.5)
@@ -1395,7 +1410,7 @@ func _quick() -> bool:
 func _stage() -> CampaignStageDef:
 	if online or gs == null or gs.pending_stage == null or route == null:
 		return null
-	return gs.pending_stage if String(gs.pending_stage.route_id) == String(route.id) else null
+	return gs.pending_stage if String(gs.pending_stage.race_route_id()) == String(route.id) else null
 
 
 ## T-370: StageDef da etapa da Campanha desta corrida (so offline, sem teste rapido do editor, e so se tiver musica).
@@ -1403,7 +1418,7 @@ func _load_stage_def() -> StageDef:
 	if not StageDef.ACTIVE_IN_RACE or online or gs == null or gs.pending_stage == null or route == null or not gs.rival_test.is_empty():
 		return null
 	var cs: CampaignStageDef = gs.pending_stage
-	if String(cs.route_id) != String(route.id):
+	if String(cs.race_route_id()) != String(route.id):
 		return null
 	var sd: StageDef = cs.stage_def()
 	return sd if sd != null and sd.has_music() else null

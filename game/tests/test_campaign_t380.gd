@@ -199,3 +199,46 @@ func test_editor_has_route_climate_and_new_warnings() -> void:
 	for t in ["f12", "Daichi Shirogane", "PROVISÓRIA", "5:15", "nível único"]:
 		check(md.contains(t), "mapa exportado cita %s" % t)
 	ed.queue_free()
+
+
+## Raio: no maximo 3 clarões por segundo, nunca branco total, trovao depois (distancia / 343 m/s); "Reduzir clarões" = 1 brilho suave.
+func test_lightning_is_safe_and_thunder_follows() -> void:
+	var st := RainStorm.new()
+	_root().add_child(st)
+	st.reduce = false
+	for k in 20:
+		st.strike(686.0)                                # 686 m -> trovao 2 s depois
+		var times: Array[float] = st.pulse_times()
+		times.sort()
+		for i in range(1, times.size()):
+			check(times[i] - times[i - 1] >= 1.0 / 3.0, "pulsos separados >= 1/3 s")
+		check(times.size() <= 3, "no maximo 3 pulsos por raio")
+		var peak: float = 0.0
+		var t: float = st._clock
+		while t < st._clock + 1.0:
+			peak = maxf(peak, st.flash_at(t))
+			t += 0.01
+		check(peak <= 0.9, "nunca branco total (pico %.2f)" % peak)
+		st._clock += 30.0
+		st.flash_at(st._clock)
+	st._pending_thunder.clear()
+	st.strike(686.0)
+	check_near(float(st._pending_thunder.back()["at"]) - st._clock, 2.0, 0.01, "trovao 2 s depois de um raio a 686 m")
+	st.reduce = true
+	st._clock += 30.0
+	st.strike(1000.0)
+	var prev: float = 0.0
+	var rises: int = 0
+	var t2: float = st._clock
+	var going_up: bool = false
+	while t2 < st._clock + 6.0:
+		var f: float = st.flash_at(t2)
+		if f > prev + 0.0001 and not going_up:
+			rises += 1
+			going_up = true
+		elif f < prev - 0.0001:
+			going_up = false
+		prev = f
+		t2 += 0.02
+	check_eq(rises, 1, "reduzir clarões: um brilho suave so (sem estrobo)")
+	st.queue_free()

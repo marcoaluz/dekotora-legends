@@ -131,7 +131,8 @@ func _vehicle(n: int, xf: Transform3D, half_w: float, height: float, speed: floa
 
 func _make_rain(cam: Camera3D) -> void:
 	_rain = CPUParticles3D.new()
-	_rain.amount = 420
+	var qq: int = int(Settings.quality)            # T-380: density by quality profile (phone lighter), "reduce effects" halves it
+	_rain.amount = int(([220, 300, 420, 700][clampi(qq, 0, 3)]) * (0.5 if Settings.fx_ui_reduce else 1.0))
 	_rain.lifetime = 0.7
 	_rain.local_coords = false
 	_rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX

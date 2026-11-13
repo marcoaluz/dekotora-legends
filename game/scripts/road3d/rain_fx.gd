@@ -11,6 +11,7 @@ const SOUND := "amb_rain_loop"
 var _sprays: Array[CPUParticles3D] = []
 var _splash: CPUParticles3D
 var _sound: AudioStreamPlayer
+var with_sound: bool = true          # T-380: false = the RainStorm plays the rain (under the music, with the tyres on water)
 
 
 func setup(trucks: Array, cam: Camera3D, tod: TimeOfDay, q: int) -> void:
@@ -22,7 +23,7 @@ func setup(trucks: Array, cam: Camera3D, tod: TimeOfDay, q: int) -> void:
 	if cam != null:
 		_splash = _ground_splash(q)
 		cam.add_child(_splash)
-	if RaceAudio.has_sound(SOUND):
+	if with_sound and RaceAudio.has_sound(SOUND):
 		var bus: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("AudioBus")
 		_sound = AudioStreamPlayer.new()
 		_sound.stream = bus.call("stream", SOUND) if bus != null else null
