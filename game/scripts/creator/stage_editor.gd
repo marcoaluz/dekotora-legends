@@ -5,6 +5,9 @@ extends Control
 ## T-375: botao VOZ em cada fase (toca a voz do personagem escolhido: a entrada do chefe quando existir, senao uma fala
 ## de inicio de duelo; legenda japones · romaji · portugues na barra de baixo), Banco de vozes e o volume do editor.
 ## Botao "Exportar mapa" -> docs/MAPA_FASES_PERSONAGENS.md. Depuracao: -- --creator --shot=ABS.png --window=1920x1080.
+## T-380: as 12 fases da Campanha oficial; a placa mostra a duracao da fase (musica + 5 s); seletores de ROTA e de HORA/CLIMA
+## (dia, entardecer, noite, com ou sem chuva); nivel do caminhao com "nivel unico" (fases 11 e 12); avisos novos: musica
+## provisoria (f03) e rival sem o nivel pronto. O titulo original da musica (kanji) aparece na dica do nome do arquivo.
 
 const MAP_DOC := "res://../docs/MAPA_FASES_PERSONAGENS.md"
 const PORTRAIT_PX: int = 28
@@ -111,7 +114,10 @@ func _row(s: StageDef) -> PanelContainer:
 	play.disabled = not s.has_music()
 	play.pressed.connect(func() -> void: toggle_play(String(s.id)))
 	h.add_child(play)
-	var music: Label = UiTheme.label(s.music.get_file() if s.music != "" else "—", 12, UiTheme.TEXT_DIM)
+	var music: Label = UiTheme.label(s.music.get_file() if s.music != "" else "—", 12, UiTheme.WARN if s.music_provisional else UiTheme.TEXT_DIM)
+	music.name = "MusicFile"
+	music.mouse_filter = Control.MOUSE_FILTER_PASS
+	music.tooltip_text = "%s\n%s%s" % [s.music_title, s.music_source, ("\n" + s.music_note) if s.music_note != "" else ""]
 	music.custom_minimum_size = Vector2(150, 0)
 	music.clip_text = true
 	h.add_child(music)
@@ -129,6 +135,8 @@ func _row(s: StageDef) -> PanelContainer:
 	info.add_child(voice)
 	info.add_child(UiTheme.label(Tr.t("creator.stage.level"), 12, UiTheme.TEXT_DIM))   # T-375: moved to the 2nd row (the 1st
 	info.add_child(_level_menu(s))                                                     # overflowed the window with the toolbar)
+	info.add_child(_route_menu(s))                                                     # T-380
+	info.add_child(_climate_menu(s))
 	if s.has_music():
 		info.add_child(UiTheme.label(Tr.t("creator.stage.time", [s.duration_text(), StageDef.mmss(s.ref_time()), StageDef.mmss(s.time_limit())]), 12, UiTheme.CYAN))
 		info.add_child(UiTheme.label(Tr.t("creator.stage.length", ["%.2f" % (s.calibrated_length_m / 1000.0), int(s.extra_length_m)]), 12, UiTheme.TEXT_DIM))
@@ -162,11 +170,46 @@ func _character_menu(s: StageDef) -> OptionButton:
 func _level_menu(s: StageDef) -> OptionButton:
 	var ob := OptionButton.new()
 	ob.name = "Level"
-	ob.custom_minimum_size = Vector2(170, 0)
+	ob.custom_minimum_size = Vector2(150, 0)
+	var rv: RivalDef = CharacterRegistry.rival_of(s.character_id)
+	if rv != null and rv.single_level():                      # T-380: one truck only (stages 11 and 12)
+		ob.add_item(Tr.t("creator.stage.level_single"), 1)
+		ob.selected = 0
+		ob.disabled = true
+		return ob
 	for n in 3:
 		ob.add_item(Tr.t("creator.stage.level_%d" % n), n)
 	ob.selected = clampi(s.rival_level, 0, 2)
 	ob.item_selected.connect(func(idx: int) -> void: set_level(String(s.id), idx))
+	return ob
+
+
+const ROUTES: Array[String] = ["kanto_3_mountain", "kanto_2_viaduct", "kanto_1_coast"]
+
+
+func _route_menu(s: StageDef) -> OptionButton:
+	var ob := OptionButton.new()
+	ob.name = "Route"
+	ob.custom_minimum_size = Vector2(130, 0)
+	for i in ROUTES.size():
+		ob.add_item(Tr.t("route." + ROUTES[i]), i)
+	ob.selected = ROUTES.find(String(s.route_id))
+	ob.tooltip_text = Tr.t("creator.stage.route")
+	ob.item_selected.connect(func(idx: int) -> void: set_route(String(s.id), ROUTES[idx]))
+	return ob
+
+
+## Time of day + rain in one menu (RaceClimate.CAMPAIGN_IDS: night, night with rain, day, day with rain, dusk, dusk with rain).
+func _climate_menu(s: StageDef) -> OptionButton:
+	var ob := OptionButton.new()
+	ob.name = "Climate"
+	ob.custom_minimum_size = Vector2(150, 0)
+	var cur: String = s.climate if s.climate != "" else String(s.time_of_day)
+	for i in RaceClimate.CAMPAIGN_IDS.size():
+		ob.add_item(Tr.t(RaceClimate.key(RaceClimate.CAMPAIGN_IDS[i])), i)
+	ob.selected = RaceClimate.CAMPAIGN_IDS.find(cur)
+	ob.tooltip_text = Tr.t("creator.stage.climate")
+	ob.item_selected.connect(func(idx: int) -> void: set_climate(String(s.id), RaceClimate.CAMPAIGN_IDS[idx]))
 	return ob
 
 
@@ -197,6 +240,28 @@ func set_character(stage_id: String, char_id: String) -> bool:
 	var ok: bool = StageCatalog.save(s) == OK
 	say(("%s → %s" % [Tr.t(s.name_key), CharacterRegistry.find(char_id).display_name]) if ok else "?")
 	return ok
+
+
+## T-380: the route of a stage (saved; the stage keeps its own calibration: run "recalibrar tudo" after changing it).
+func set_route(stage_id: String, route_id: String) -> bool:
+	var s: StageDef = StageCatalog.find(stage_id)
+	if s == null or not ResourceLoader.exists("res://data/routes/%s.tres" % route_id):
+		return false
+	s.route_id = StringName(route_id)
+	s.calibrated_duration = 0.0                                # needs a new calibration (the editor warns "stale")
+	var ok: bool = StageCatalog.save(s) == OK
+	refresh()
+	return ok
+
+
+## T-380: time of day + rain of a stage ("day_rain" = day with rain...).
+func set_climate(stage_id: String, climate: String) -> bool:
+	var s: StageDef = StageCatalog.find(stage_id)
+	if s == null or not climate in RaceClimate.CAMPAIGN_IDS:
+		return false
+	s.time_of_day = RaceClimate.time_id(climate)
+	s.climate = climate if RaceClimate.rain(climate) else ""
+	return StageCatalog.save(s) == OK
 
 
 func set_level(stage_id: String, level: int) -> bool:
@@ -247,21 +312,30 @@ func toggle_play(stage_id: String) -> void:
 ## docs/MAPA_FASES_PERSONAGENS.md: stage -> duration -> music -> character -> level -> voice.
 static func map_markdown() -> String:
 	var L: PackedStringArray = PackedStringArray()
-	L.append("# Mapa de fases e personagens (T-370)")
+	L.append("# Mapa de fases e personagens (T-370, Campanha oficial da T-380)")
 	L.append("")
-	L.append("Gerado pelo editor (Modo Criador > Fases > Exportar mapa). Não edite à mão.")
+	L.append("Gerado pelo editor (Modo Criador > Fases > Exportar mapa). Não edite à mão. Duração da fase = música + 5 s.")
 	L.append("")
-	L.append("| Fase | Duração | Música | Personagem | Nível do caminhão | Voz |")
-	L.append("|---|---|---|---|---|---|")
+	L.append("| Fase | Nome | Duração da fase | Música (arquivo · título original) | Chefe | Nível do caminhão | Rota · hora/clima | Voz |")
+	L.append("|---|---|---|---|---|---|---|---|")
 	for s in StageCatalog.all():
 		var c: CharacterDef = s.character()
 		var voice: String = (c.voice_id if c.voice_id != "" else "(a escolher)") if c != null else "—"
 		if c != null and VoiceBank.voice(c.voice_id) != null and VoiceBank.voice(c.voice_id).uso == "jogador":
 			voice += " (provisória: voz de jogador)"           # T-375
+		var rv: RivalDef = c.rival() if c != null else null
 		var lv: String = "automático" if s.rival_level == 0 else "nível %d" % s.rival_level
-		L.append("| %s %s | %s | %s | %s | %s | %s |" % ["**%s**" % s.id if s.boss else String(s.id), "(chefe)" if s.boss else "",
-			s.duration_text() if s.has_music() else "—", s.music.get_file() if s.music != "" else "—",
-			c.display_name if c != null else "—", lv, voice])
+		if rv != null and rv.single_level():
+			lv = "nível único (final)"
+		elif rv != null and not RivalAppearance.level_ready(rv, s.rival_level):
+			lv += " (não montado: usa o que existir)"
+		var mus: String = ("%s · %s" % [s.music.get_file(), s.music_title]) if s.music != "" else "—"
+		if s.music_provisional:
+			mus += " **(PROVISÓRIA)**"
+		var cl: String = s.climate if s.climate != "" else String(s.time_of_day)
+		L.append("| %s | %s | %s (música %s) | %s | %s | %s | %s · %s | %s |" % ["**%s**" % s.id if s.boss else String(s.id), Tr.t(s.name_key),
+			s.stage_time_text() if s.has_music() else "—", s.duration_text() if s.has_music() else "—", mus,
+			c.display_name if c != null else "—", lv, Tr.t("route." + String(s.route_id)), Tr.t(RaceClimate.key(cl)), voice])
 	return "\n".join(L) + "\n"
 
 

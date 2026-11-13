@@ -152,3 +152,50 @@ func test_rain_does_not_touch_the_simulation() -> void:
 		var src: String = FileAccess.get_file_as_string("res://scripts/sim/" + f).to_lower()
 		var m: RegExMatch = re.search(src)
 		check(m == null, "sim/%s nao le clima/chuva (%s)" % [f, m.get_string() if m != null else ""])
+
+
+func test_stage_select_shows_the_twelve_with_duration_and_lock_reason() -> void:
+	var gs: Node = _root().get_node("GameState")
+	gs.new_profile()
+	gs.profile["fame"] = 999
+	var st: Array[CampaignStageDef] = gs.campaign().all_stages()
+	for i in 3:
+		CampaignProgress.record(gs.profile, st[i], {"outcome": "win", "position": 1, "time": 230.0})
+	var b := CampaignBriefing.new()
+	b.quiet = true
+	_root().add_child(b)
+	b.build(gs)
+	var cards: Array[Node] = b.find_children("StageCard_*", "PanelContainer", true, false)
+	check_eq(cards.size(), 12, "uma ficha por fase")
+	var c11: StageCard = b.find_child("StageCard_f11", true, false) as StageCard
+	check(c11 != null and c11.status == "locked" and c11.reason == "Vença as fases 1 a 10", "f11 fechada com o motivo")
+	check(c11.find_child("WeatherIcon", true, false) != null, "icone de hora/clima")
+	var c03: StageCard = b.find_child("StageCard_f03", true, false) as StageCard
+	var wi: WeatherIcon = c03.find_child("WeatherIcon", true, false) as WeatherIcon
+	check(wi != null and wi.rain and wi.time_id == "day", "f03: dia com chuva (gota e raio)")
+	var plate: StagePlate = c03.find_child("StagePlate", true, false) as StagePlate
+	check(plate != null and plate.duration_label.text == "3:55", "f03: duracao 3:55 (musica + 5 s)")
+	check(String((c03.find_child("Sub", true, false) as Label).text).contains("Melhor"), "f03 vencida: melhor tempo")
+	check_eq(String(b.stage.id), "f04", "a atual e a fase 4")
+	b.select_stage("f02")
+	check_eq(String(b.stage.id), "f02", "escolher uma fase vencida")
+	check_eq(b.main_button.text, Tr.t("campaign.replay"), "fase vencida: correr de novo")
+	b.select_stage("f12")
+	check_eq(String(b.stage.id), "f02", "fase fechada nao se escolhe")
+	b.queue_free()
+	gs.new_profile()
+
+
+func test_editor_has_route_climate_and_new_warnings() -> void:
+	var ed: Control = load("res://scenes/creator/stage_editor.tscn").instantiate()
+	ed.quiet = true
+	_root().add_child(ed)
+	var row3: Node = ed.find_child("Row_f03", true, false)
+	check(row3 != null and row3.find_child("Route", true, false) != null and row3.find_child("Climate", true, false) != null, "seletores de rota e clima")
+	check(row3.find_child("Warn_music_provisional", true, false) != null, "aviso de musica provisoria na f03")
+	var lv11: OptionButton = ed.find_child("Row_f11", true, false).find_child("Level", true, false) as OptionButton
+	check(lv11 != null and lv11.disabled and lv11.get_item_text(0) == Tr.t("creator.stage.level_single"), "f11: nivel unico")
+	var md: String = ed.map_markdown()
+	for t in ["f12", "Daichi Shirogane", "PROVISÓRIA", "5:15", "nível único"]:
+		check(md.contains(t), "mapa exportado cita %s" % t)
+	ed.queue_free()

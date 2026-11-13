@@ -1,0 +1,9 @@
+{"climate.day_rain": "Day with rain", "climate.dusk_rain": "Dusk with rain",
+ "campaign.level_n": "Truck level %s", "campaign.level_final": "Final truck (single level)", "campaign.best": "Best %s",
+ "campaign.replay": "RACE AGAIN",
+ "creator.f.levels": "Levels", "creator.levels_one": "1 (single level)", "creator.levels_two": "2 (Level 1 and Level 2)",
+ "creator.single_level_hint": "Single level: one truck only, already at full strength (the last bosses). There is no Level 2.",
+ "creator.stage.level_single": "Single level (final)", "creator.stage.route": "Stage route", "creator.stage.climate": "Stage time and weather",
+ "creator.stage.warn.music_provisional": "Provisional music (file repeated from another stage)",
+ "creator.stage.warn.level_not_ready": "Rival without the level built (uses the truck that exists)",
+ "stage.duration_tip": "How long the stage lasts: its music + 5 seconds"}

@@ -1545,7 +1545,7 @@ func start_stage(stage: CampaignStageDef) -> void:
 	pending_contract = {}
 	campaign_outro = {}
 	for c in contract_board():
-		if String(c["route"]) == String(stage.route_id) and contract_block_reason_for_stage(c) == "":
+		if String(c["route"]) == String(stage.race_route_id()) and contract_block_reason_for_stage(c) == "":
 			if pending_contract.is_empty() or int(c["reward"]) > int(pending_contract["reward"]):
 				pending_contract = (c as Dictionary).duplicate()
 

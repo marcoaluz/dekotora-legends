@@ -7,6 +7,9 @@ extends PanelContainer
 ## Back from a stage race (GameState.campaign_outro) it plays the dialogue AFTER it (win or lose) and shows the prize.
 ## When the rival refuses (Fame / Destaque) or the stage needs more Fame, the button opens FRETES (the career of
 ## deliveries, where Fame is earned). With everything won: REVANCHE against the boss (no prize).
+## T-380: the right column is the STAGE SELECT of the 12 stages (StageCard: name, duration = music + 5 s on a metal plate, boss
+## face, truck level 1/2/final, drawn time/weather icon, best time, padlock + reason). Won and current stages can be picked
+## (a won one is raced again without the prize).
 
 signal back_pressed
 signal race_pressed
@@ -25,6 +28,8 @@ var dialogue: DialogueBox
 var quiet: bool = false                   # tests: no voices
 var _gs: Node
 var _reward_box: Control
+var picked_id: String = ""                # T-380: stage chosen in the list ("" = the current one)
+var stage_list: VBoxContainer
 
 
 ## Boss of the chapter of `route_def`'s region (or of the first chapter): RivalDef or null. (Kept for FRETES.)
@@ -45,6 +50,9 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 	all_done = nxt == null
 	chapter = camp.chapter_of(String(nxt.id)) if nxt != null else (camp.chapters.back() if not camp.chapters.is_empty() else null)
 	stage = nxt if nxt != null else (chapter.stages.back() if chapter != null and not chapter.stages.is_empty() else null)   # T-369: all won = rematch with the LAST boss
+	var pk: CampaignStageDef = camp.stage(picked_id) if picked_id != "" else null
+	if pk != null and gs.campaign_status(pk) != "locked":
+		stage = pk                                        # T-380: chosen in the stage select
 	rival = stage.rival() if stage != null else null
 	boss = rival                                          # T-369: the plate shows the CURRENT boss (7 bosses, no spoiler of the last one)
 	theme = UiTheme.make()
@@ -101,13 +109,18 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 		main_button = UiKit.primary_button(Tr.t("menu.freight"), "package", Vector2(220, 46))
 		main_button.pressed.connect(func() -> void: market_pressed.emit())
 	else:
-		main_button = UiKit.primary_button(Tr.t("campaign.replay_boss") if all_done else Tr.t("briefing.race"), "flag", Vector2(220, 46))
+		var label: String = Tr.t("briefing.race")
+		if all_done and picked_id == "":
+			label = Tr.t("campaign.replay_boss")
+		elif gs.campaign_status(stage) == "won":
+			label = Tr.t("campaign.replay")                   # T-380: a won stage again (no prize)
+		main_button = UiKit.primary_button(label, "flag", Vector2(220, 46))
 		main_button.pressed.connect(press_race)
 	foot.add_child(main_button)
 	if not gs.campaign_outro.is_empty():
 		_outro.call_deferred(gs.campaign_outro.duplicate(true))
 		gs.campaign_outro = {}
-	elif not quiet:
+	elif not quiet and picked_id == "":
 		_ask_protagonist.call_deferred()
 
 
@@ -131,29 +144,32 @@ func _ask_protagonist() -> void:
 ## Right column: the stages of the chapter and the details of the current one.
 func _info(gs: Node) -> Control:
 	var info := VBoxContainer.new()
-	info.custom_minimum_size = Vector2(250, 0)
+	info.custom_minimum_size = Vector2(330, 0)               # T-380: room for the stage cards
 	info.add_theme_constant_override("separation", 5)
 	if chapter == null or stage == null:
 		return info
 	var n: Vector2i = CampaignProgress.counts(gs.profile, gs.campaign())
 	info.add_child(UiTheme.label(Tr.t("menu.radio_campaign", [n.x, n.y]), 13, UiTheme.GOLD))
-	for s in chapter.stages:                              # list: number / rival / state
-		var st: String = gs.campaign_status(s)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		var tag: String = Tr.t("campaign.boss_n", [s.number]) if s.boss else Tr.t("campaign.stage_n", [s.number])
-		var col: Color = {"won": UiTheme.GOOD, "current": UiTheme.PINK, "fame": UiTheme.WARN}.get(st, UiTheme.TEXT_DIM)
-		var mark: String = {"won": "✓", "current": "▶", "fame": "▶"}.get(st, "·")
-		row.add_child(UiTheme.label(mark, 13, col))
-		var rv: RivalDef = s.rival()
-		var l: Label = UiTheme.label("%s · %s" % [tag, RivalDef.shown_name(rv) if rv != null else "—"], 13, col if st != "locked" else UiTheme.TEXT_DIM)
-		l.clip_text = true
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(l)
-		var sdef: StageDef = s.stage_def()                  # T-370: duration of the stage (= its music) on a small plate
-		if StageDef.ACTIVE_IN_RACE and sdef != null and sdef.has_music():
-			row.add_child(StagePlate.make(sdef, false))
-		info.add_child(row)
+	var scroll := TouchScroll.new()                      # T-380: the 12 stages (StageCard); the list scrolls on the phone
+	scroll.name = "StageScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(0, 150)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	info.add_child(scroll)
+	stage_list = VBoxContainer.new()
+	stage_list.name = "StageList"
+	stage_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stage_list.add_theme_constant_override("separation", 3)
+	scroll.add_child(stage_list)
+	var sel_card: Control = null
+	for s in chapter.stages:
+		var card: StageCard = StageCard.make(gs, s, gs.campaign_status(s), s == stage)
+		card.picked.connect(select_stage)
+		stage_list.add_child(card)
+		if s == stage:
+			sel_card = card
+	if sel_card != null and scroll.is_inside_tree():
+		scroll.ensure_control_visible.call_deferred(sel_card)
 	info.add_child(UiKit.divider())
 	if all_done:
 		var ad: Label = UiKit.heading(Tr.t("campaign.all_done"), 15, UiTheme.GOOD)
@@ -165,7 +181,17 @@ func _info(gs: Node) -> Control:
 	var rt: Label = UiKit.heading(Tr.t("camp.%s.name" % stage.id), 18)
 	rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(rt)
-	info.add_child(UiTheme.label(Tr.t("campaign.at_time", [Tr.t("scenery." + String(r.scenery)) if r != null else "", Tr.t("time." + String(stage.time_id()))]), 13, UiTheme.TEXT_DIM))
+	var when := HBoxContainer.new()                       # T-380: scenery + time/weather (drawn icon, drop + bolt when it rains)
+	when.add_theme_constant_override("separation", 6)
+	when.add_child(WeatherIcon.of_climate(stage.climate_id(), 22.0))
+	when.add_child(UiTheme.label(Tr.t("campaign.at_time", [Tr.t("scenery." + String(r.scenery)) if r != null else "",
+		Tr.t(RaceClimate.key(stage.climate_id())).to_lower()]), 13, UiTheme.TEXT_DIM))
+	info.add_child(when)
+	var lvl: String = stage.rival_level_label()
+	if lvl != "":
+		var ll2: Label = UiTheme.label(" · " + (Tr.t("campaign.level_final") if lvl == "final" else Tr.t("campaign.level_n", [lvl])), 13, UiTheme.TEXT_DIM)
+		ll2.name = "TruckLevel"
+		when.add_child(ll2)
 	var cur: StageDef = stage.stage_def()                 # T-370: the big metal plate: how long the stage lasts
 	if StageDef.ACTIVE_IN_RACE and cur != null and cur.has_music():
 		var dr := HBoxContainer.new()
@@ -178,7 +204,7 @@ func _info(gs: Node) -> Control:
 	var rec: Dictionary = CampaignProgress.stats(gs.profile, String(stage.id))
 	if RaceRecord.best_time(rec, String(stage.route_id)) >= 0.0:        # T-328: m:ss,cc, no impossible debug times
 		info.add_child(UiTheme.label(Tr.t("briefing.record", [RaceRecord.shown(rec, String(stage.route_id), "")]), 13, UiTheme.CYAN))
-	if not all_done:
+	if gs.campaign_status(stage) != "won":
 		var prize: Label = UiTheme.label(Tr.t("campaign.reward", [_prize_text(stage)]), 12, UiTheme.GOLD.lerp(Color.WHITE, 0.3))
 		prize.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info.add_child(prize)
@@ -195,8 +221,9 @@ func _info(gs: Node) -> Control:
 			info.add_child(rl)
 			info.add_child(UiTheme.label(Tr.t("briefing.needs", [int(refusal["min_fame"]), int(refusal["min_destaque"])]), 12, UiTheme.TEXT_DIM))
 		elif not locked and rival != null and rival.taunt_key != "":
-			var tl: Label = UiTheme.label("“%s”" % Tr.t(rival.taunt_key), 13, UiTheme.TEXT)
+			var tl: Label = UiTheme.label("“%s”" % Tr.t(rival.taunt_key), 12, UiTheme.TEXT)
 			tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			tl.max_lines_visible = 2                      # T-380: the stage list needs the height
 			info.add_child(tl)
 	return info
 
@@ -218,6 +245,22 @@ func debug_line(n: int) -> void:
 func debug_skip() -> void:
 	if dialogue != null:
 		dialogue.finish()
+
+
+## T-380: a stage picked in the list (won or current): the screen is rebuilt around it.
+func select_stage(id: String) -> void:
+	var s: CampaignStageDef = _gs.campaign().stage(id) if _gs != null else null
+	if s == null or _gs.campaign_status(s) == "locked" or dialogue != null:
+		return
+	picked_id = id
+	for c in get_children():
+		remove_child(c)
+		c.queue_free()
+	refused = false
+	locked = false
+	build(_gs)
+	if main_button != null:
+		main_button.grab_focus.call_deferred()
 
 
 ## CORRER / REVANCHE: the dialogue BEFORE the stage, then the race.

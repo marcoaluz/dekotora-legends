@@ -1,0 +1,9 @@
+{"climate.day_rain": "Dia com chuva", "climate.dusk_rain": "Entardecer com chuva",
+ "campaign.level_n": "Caminhão nível %s", "campaign.level_final": "Caminhão final (nível único)", "campaign.best": "Melhor %s",
+ "campaign.replay": "CORRER DE NOVO",
+ "creator.f.levels": "Níveis", "creator.levels_one": "1 (nível único)", "creator.levels_two": "2 (Nível 1 e Nível 2)",
+ "creator.single_level_hint": "Nível único: um só caminhão, já na força final (os últimos chefes). Não existe Nível 2.",
+ "creator.stage.level_single": "Nível único (final)", "creator.stage.route": "Rota da fase", "creator.stage.climate": "Hora e clima da fase",
+ "creator.stage.warn.music_provisional": "Música provisória (arquivo repetido de outra fase)",
+ "creator.stage.warn.level_not_ready": "Rival sem o nível pronto (usa o caminhão que existir)",
+ "stage.duration_tip": "Quanto tempo a fase dura: a música dela + 5 segundos"}

@@ -39,8 +39,16 @@ extends Resource
 
 
 func route() -> RouteDef:
-	var p: String = "res://data/routes/%s.tres" % route_id
+	var p: String = "res://data/routes/%s.tres" % race_route_id()
 	return load(p) as RouteDef if ResourceLoader.exists(p) else null
+
+
+## T-380: the route of the race: the one chosen in the stage editor (StageDef.route_id), else this stage's own.
+func race_route_id() -> StringName:
+	var sd: StageDef = stage_def()
+	if sd != null and sd.route_id != &"" and ResourceLoader.exists("res://data/routes/%s.tres" % sd.route_id):
+		return sd.route_id
+	return route_id
 
 
 ## T-370: the race side of this stage (data/stages/<id>.tres: music, duration, character), null if it has none.
@@ -64,6 +72,9 @@ func rival() -> RivalDef:
 
 ## Time of day id of the race (the stage's or the route's).
 func time_id() -> StringName:
+	var sd: StageDef = stage_def()                     # T-380: the stage editor sets the time (and the climate)
+	if sd != null and sd.time_of_day != &"":
+		return sd.time_of_day
 	if time_of_day != &"":
 		return time_of_day
 	var r: RouteDef = route()
