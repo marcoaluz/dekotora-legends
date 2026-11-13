@@ -5,14 +5,14 @@
 [resource]
 script = ExtResource("1_rv")
 id = &"boss_suit"
-display_name = "Tōdō"
+display_name = "Renji Kuroda"
 difficulty = 2
 paint = Color(0.16, 0.18, 0.24, 1)
 part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "underglow_tube", "mural_tigre_branco", "rearpaint_dragao_lua_dourada", "roofpaint_03")
 boss = true
 taunt_key = "rival.boss_suit.taunt"
 truck_key = "rival.boss_suit.truck"
-crest = "D"
+crest = "K"
 min_fame = 130
 min_destaque = 140
 refuse_key = "rival.boss_suit.refuse"
@@ -27,4 +27,5 @@ part_style = {
 }
 slot = 10
 boss_rank = 6
-planned_stage = "ch1_boss_suit"
+planned_stage = "f11"
+levels = 1

@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="CampaignStageDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/campaign_stage_def.gd" id="1_st"]
+
+[resource]
+script = ExtResource("1_st")
+id = &"f04"
+number = 4
+boss = true
+route_id = &"kanto_3_mountain"
+rival_id = &"boss_drift"
+time_of_day = &"night"
+fame_required = 60
+reward_money = 56000
+reward_fame = 25
+reward_part = ""
+from_city = "Hakone"
+to_city = "Kofu"
+intro = Array[Dictionary]([{
+"expr": "taunt",
+"key": "camp.f04.intro.1",
+"voice": "",
+"who": "rival"
+}, {
+"expr": "talk",
+"key": "camp.f04.intro.2",
+"voice": "",
+"who": "player"
+}, {
+"expr": "taunt",
+"key": "camp.f04.intro.3",
+"voice": "29",
+"who": "rival"
+}, {
+"expr": "confident",
+"key": "camp.f04.intro.4",
+"voice": "20",
+"who": "rival"
+}])
+reaction_win = Array[Dictionary]([{
+"expr": "angry",
+"key": "camp.f04.react_win.1",
+"voice": "25",
+"who": "rival"
+}, {
+"expr": "confident",
+"key": "camp.f04.react_win.2",
+"voice": "",
+"who": "rival"
+}])
+outro_win = Array[Dictionary]([{
+"expr": "confident",
+"key": "camp.f04.win.1",
+"voice": "",
+"who": "rival"
+}, {
+"expr": "talk",
+"key": "camp.f04.win.2",
+"voice": "",
+"who": "player"
+}, {
+"expr": "confident",
+"key": "camp.f04.win.3",
+"voice": "",
+"who": "rival"
+}])
+reaction_lose = Array[Dictionary]([{
+"expr": "taunt",
+"key": "camp.f04.react_lose.1",
+"voice": "12",
+"who": "rival"
+}])
+outro_lose = Array[Dictionary]([{
+"expr": "taunt",
+"key": "camp.f04.lose.1",
+"voice": "16",
+"who": "rival"
+}])
+legacy_route = &""
+requires = PackedStringArray()

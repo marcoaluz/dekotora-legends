@@ -10,7 +10,7 @@ static var root: String = DIR
 
 
 static func path_of(id: String) -> String:
-	return root + id + ".tres"
+	return root + IdAliases.character(id) + ".tres"            # T-380: an old id (ryu, gen...) finds the renamed character
 
 
 static func exists(id: String) -> bool:

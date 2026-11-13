@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""T-313: dados da Campanha por capítulos (game/data/campaign/*.tres) e os textos dos diálogos (pt-BR e en).
+"""T-313 / T-380: dados da Campanha por capítulos (game/data/campaign/*.tres) e os textos dos diálogos (pt-BR e en).
 
 Uso (raiz do projeto, Python do sistema, só biblioteca padrão):  python -I tools/gen_t313_campaign.py
 Idempotente: regrava os mesmos arquivos; as chaves de texto entram/atualizam pelo tools/i18n_add.py (sem reformatar).
@@ -17,7 +17,11 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "game", "data", "campaign")
 
 sys.path.insert(0, HERE)
-from campaign_story_t369 import STAGES, STAGE_NAMES    # T-369: a história (7 chefes) mora em tools/campaign_story_t369.py
+from campaign_story_t380 import STAGES, STAGE_NAMES, CHARACTER_RIVAL, GATE_ALL   # T-380: as 12 fases moram em tools/campaign_story_t380.py
+
+OLD_STAGE_FILES = ["ch1_boss_ryu", "ch1_boss_punk", "ch1_boss_veteran", "ch1_boss_drift", "ch1_boss_geisha", "ch1_boss_suit",
+                   "ch1_boss_oyabun"]   # T-380: as 7 etapas antigas (cópia em docs/backup_campanha_2026-11/); saem do jogo
+OLD_KEY_PREFIXES = ["camp.ch1_"]   # textos das etapas antigas (as falas foram para camp.fNN.*)
 
 CHAPTER = {"id": "ch1_kanto", "number": 1, "map_view": (138.25, 34.85, 2.1, 1.2), "plate": (139.72, 35.86)}
 FUTURE = [  # placas do mapa do Japão (romaji, sem escrita japonesa na interface): capítulos que ainda não existem
@@ -68,14 +72,19 @@ TEXTS = {  # chave: (pt-BR, en)
     "options.boss_difficulty_hint": ("Só a Campanha: o caminhão do chefe é sempre um pouco mais forte que o seu.",
                                      "Campaign only: the boss's truck is always a little stronger than yours."),
     "intro.boss_tag": ("CHEFE", "BOSS"),
-    "rival.boss_kanto.name": ("Ryū", "Ryū"),
+    "rival.boss_kanto.name": ("Daigo Tanaka", "Daigo Tanaka"),
     "rival.boss_kanto.title": ("O Homem de Naniwa", "The Man from Naniwa"),
-    "rival.boss_kanto.truck": ("Naniwa Ryū-maru", "Naniwa Ryū-maru"),
+    "rival.boss_kanto.truck": ("Naniwa Tatsu-maru", "Naniwa Tatsu-maru"),
     "rival.boss_kanto.taunt": ("Vou lutar com um pirralho como você?!", "You want me to race a brat like you?!"),
     "rival.boss_kanto.refuse": ("Eu não perco tempo com pirralho sem nome. Volta quando for alguém.",
                                 "I don't waste time on nameless brats. Come back when you're somebody."),
     "part.mural_ryu_naniwa": ("Mural: Dragão de Naniwa (exclusivo)", "Mural: Naniwa Dragon (exclusive)"),
     "part.rearpaint_ryu_naniwa": ("Traseira: Dragão de Naniwa (exclusiva)", "Rear: Naniwa Dragon (exclusive)"),
+    "part.mural_ryu_t337": ("Mural: Dragão de Daigo e Determinação (exclusivo)", "Mural: Daigo's Dragon and Resolve (exclusive)"),
+    "part.rearpaint_ryu_t337": ("Traseira: Olho do Dragão de Daigo (exclusiva)", "Rear: Daigo's Dragon Eye (exclusive)"),
+    "part.roofpaint_ryu_t337": ("Teto: Dragão de Daigo e a Força (exclusivo)", "Roof: Daigo's Dragon and Strength (exclusive)"),
+    "campaign.stage_locked_all": ("Vença as fases 1 a 10", "Beat stages 1 to 10"),
+    "campaign.stage_locked_prev": ("Vença a fase %d", "Beat stage %d"),
 }
 
 
@@ -86,6 +95,11 @@ def _dlg(stage_id, part, lines):
         TEXTS[key] = (pt, en)
         items.append('{\n"expr": "%s",\n"key": "%s",\n"voice": "%s",\n"who": "%s"\n}' % (expr, key, voice, who))
     return "Array[Dictionary]([%s])" % ", ".join(items)
+
+
+def _requires(s):
+    req = GATE_ALL.get(s["id"], [])
+    return "PackedStringArray(%s)" % ", ".join('"%s"' % r for r in req)
 
 
 def stage_tres(s):
@@ -99,7 +113,7 @@ id = &"{s["id"]}"
 number = {s["number"]}
 boss = {"true" if s.get("boss") else "false"}
 route_id = &"{s["route"]}"
-rival_id = &"{s["rival"]}"
+rival_id = &"{CHARACTER_RIVAL[s["character"]]}"
 time_of_day = &"{s["time"]}"
 fame_required = {s["fame"]}
 reward_money = {s["money"]}
@@ -113,6 +127,7 @@ outro_win = {_dlg(s["id"], "win", s["win"])}
 reaction_lose = {_dlg(s["id"], "react_lose", s["react_lose"])}
 outro_lose = {_dlg(s["id"], "lose", s["lose"])}
 legacy_route = &"{s["legacy"]}"
+requires = {_requires(s)}
 '''
 
 
@@ -160,8 +175,36 @@ def _write(path, text):
     print("T313_DATA", os.path.relpath(path, ROOT))
 
 
+def _drop_old():
+    """T-380: tira as etapas antigas (ch1_boss_*) e os textos delas (sem reformatar o JSON)."""
+    for sid in OLD_STAGE_FILES:
+        p = os.path.join(OUT, sid + ".tres")
+        if os.path.exists(p):
+            os.remove(p)
+            print("T313_DATA removida (backup em docs/backup_campanha_2026-11):", os.path.relpath(p, ROOT))
+    for lang in ("pt-BR", "en"):
+        path = os.path.join(ROOT, "game", "data", "i18n", lang + ".json")
+        with open(path, encoding="utf-8", newline="") as f:
+            lines = f.read().split(chr(10))
+        keep = [l for l in lines if not any(l.strip().startswith('"%s' % pre) for pre in OLD_KEY_PREFIXES)]
+        for i in range(len(keep) - 1, 0, -1):          # a última chave antes do "}" não pode terminar em vírgula
+            if keep[i].strip() == "}":
+                j = i - 1
+                while j > 0 and keep[j].strip() == "":
+                    j -= 1
+                keep[j] = keep[j].rstrip().rstrip(",")
+                break
+        text = chr(10).join(keep)
+        json.loads(text)
+        if len(keep) != len(lines):
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(text)
+            print("T313_DATA %s: %d textos antigos removidos" % (lang, len(lines) - len(keep)))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    _drop_old()
     for sid, (pt, en) in STAGE_NAMES.items():
         TEXTS["camp.%s.name" % sid] = (pt, en)
     for s in STAGES:

@@ -1,11 +1,12 @@
 #!/usr/bin/env python
-"""T-370: o REGISTRO DE PERSONAGENS (game/data/characters/<id>.tres) e as FASES (game/data/stages/<id>.tres).
+"""T-370 / T-380: o REGISTRO DE PERSONAGENS (game/data/characters/<id>.tres) e as FASES (game/data/stages/<id>.tres).
 
 Uso (raiz do projeto, só biblioteca padrão):  python -I tools/gen_t370_data.py
-- Personagens: regrava sempre (esta tabela é a fonte).
-- Fases: cria as que faltam. Numa fase que já existe SÓ troca a linha `music` (lida de tools/musicas.csv): o personagem, o nível do rival,
-  a calibração e o resto que o Marco mexeu no editor continuam. A duração NÃO se digita: é lida do arquivo de áudio pelo jogo.
-- As 7 fases são as 7 etapas da Campanha (mesmo id), ver tools/campaign_story_t369.py.
+- Personagens: regrava sempre (esta tabela é a fonte). T-380: chefes renomeados (ids novos; os antigos ficam em
+  game/scripts/data/id_aliases.gd para o save antigo continuar carregando) e os arquivos antigos saem.
+- Fases: as 12 da Campanha oficial (tools/campaign_story_t380.py). Cria as que faltam. Numa fase que já existe SÓ troca as linhas
+  da música (`music`, `music_title`, `music_source`, `music_provisional`, `music_note`, lidas de tools/musicas.csv): o personagem,
+  o nível do rival, a calibração e o resto que o Marco mexeu no editor continuam. A duração NÃO se digita: o jogo lê do arquivo.
 """
 import csv
 import os
@@ -15,38 +16,47 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from campaign_story_t369 import STAGES  # noqa: E402
+from campaign_story_t380 import STAGES, STAGE_KANJI, MUSIC, MUSIC_NOTES  # noqa: E402
 
 CHARS_DIR = os.path.join(ROOT, "game", "data", "characters")
 STAGES_DIR = os.path.join(ROOT, "game", "data", "stages")
 PORT = "res://assets/ui/portraits/"
-MUSIC = "res://assets/audio/music/"
+MUSIC_DIR = "res://assets/audio/music/"
+CSV_PATH = os.path.join(HERE, "musicas.csv")
 
-# id, nome, kanji (só no mundo), papel, modelo, retrato, voz (VoiceDef; "" = a escolher), rival, notas
+# id, nome, apelido (pasta de docs/Personagens), kanji (só no mundo; chefes = PROPOSTA pendente de nativo), papel, modelo,
+# retrato, voz (VoiceDef; "" = a escolher), rival, notas
 CHARACTERS = [
-    ("ryu", "Ryū", "龍", "boss", "", PORT + "rival1.png", "aniki_m40", "boss_kanto", "Chefe 1. Retrato = foto do 3D (T-301)."),
-    ("reika", "Reika", "麗華", "boss", "", PORT + "boss_punk_goth.png", "yankii_f22", "boss_punk", "Chefe 2 (punk)."),
-    ("gen", "Gen", "源", "boss", "", PORT + "boss_veteran.png", "oyaji_m60", "boss_veteran", "Chefe 3 (veterano)."),
-    ("yuma", "Yuma", "月真", "boss", "", PORT + "boss_night_drift.png", "kozo_m19", "boss_drift", "Chefe 4 (jovem da madrugada)."),
-    ("kikuno", "Kikuno", "菊乃", "boss", "", PORT + "boss_kimono.png", "reigi_f32", "boss_geisha", "Chefe 5 (gueixa)."),
-    ("todo", "Tōdō", "藤堂", "boss", "", PORT + "boss_suit.png", "leader_m35", "boss_suit", "Chefe 6 (terno)."),
-    ("shishido", "Shishido", "宍戸", "boss", "", PORT + "boss_yakuza.png", "boss_m50", "boss_oyabun", "Chefe 7 (Yakuza, o último)."),
-    ("trovao_rosa", "Trovão Rosa", "桜", "rival", "", "", "anego_f30", "rival_coast", "Rival comum (fretes e corrida rápida)."),
-    ("dragao_aco", "Dragão de Aço", "鉄竜", "rival", "", "", "yankii_m35", "rival_urban", "Rival comum (fretes e corrida rápida)."),
-    ("lua_cromada", "Lua Cromada", "月光", "rival", "", "", "reigi_m30", "rival_mountain", "Rival comum (fretes e corrida rápida)."),
-    ("oyassan", "Oyassan", "親父さん", "mentor", "res://assets/characters/oyassan/oyassan.glb", PORT + "mechanic.png", "", "",
+    ("daigo_tanaka", "Daigo Tanaka", "Primeiro Chefe", "田中大悟", "boss", "", PORT + "rival1.png", "aniki_m40", "boss_kanto",
+     "Chefe das fases 1 e 6. Retrato = foto do 3D (T-301); docs/Personagens tem chefe1.png sem as expressões."),
+    ("reika_nakamura", "Reika Nakamura", "Gótica", "中村麗華", "boss", "", PORT + "boss_punk_goth.png", "yankii_f22", "boss_punk",
+     "Chefe das fases 2 e 8."),
+    ("takeshi_mori", "Takeshi Mori", "Gordinho", "森武", "boss", "", PORT + "boss_veteran.png", "oyaji_m60", "boss_veteran",
+     "Chefe das fases 3 e 7 (veterano)."),
+    ("ren_kurogane", "Ren Kurogane", "Jovem", "黒鉄蓮", "boss", "", PORT + "boss_night_drift.png", "kozo_m19", "boss_drift",
+     "Chefe das fases 4 e 9 (jovem da madrugada)."),
+    ("miyuki_kanzaki", "Miyuki Kanzaki", "Queixa", "神崎美雪", "boss", "", PORT + "boss_kimono.png", "reigi_f32", "boss_geisha",
+     "Chefe das fases 5 e 10. Apelido igual ao nome da pasta (\\\"Queixa\\\"; talvez \\\"Gueixa\\\": a confirmar com o Marco)."),
+    ("renji_kuroda", "Renji Kuroda", "Homem de terno", "黒田蓮司", "boss", "", PORT + "boss_suit.png", "leader_m35", "boss_suit",
+     "Último chefe (fase 11), nível único."),
+    ("daichi_shirogane", "Daichi Shirogane", "Yakuza", "白銀大地", "boss", "", PORT + "boss_yakuza.png", "boss_m50", "boss_oyabun",
+     "Último chefe (fase 12), nível único: o Oyabun."),
+    ("trovao_rosa", "Trovão Rosa", "", "桜", "rival", "", "", "anego_f30", "rival_coast", "Rival comum (fretes e corrida rápida)."),
+    ("dragao_aco", "Dragão de Aço", "", "鉄竜", "rival", "", "", "yankii_m35", "rival_urban", "Rival comum (fretes e corrida rápida)."),
+    ("lua_cromada", "Lua Cromada", "", "月光", "rival", "", "", "reigi_m30", "rival_mountain", "Rival comum (fretes e corrida rápida)."),
+    ("oyassan", "Oyassan", "Mecânico", "親父さん", "mentor", "res://assets/characters/oyassan/oyassan.glb", PORT + "mechanic.png", "", "",
      "Mecânico da garagem. 3D animado (15 clipes). Voz a escolher (docs/AUDIO_MECANICO.md)."),
-    ("kaito", "Kaito", "海斗", "protagonist", "", PORT + "male_protagonist.png", "", "", "Protagonista (escolha do jogador). Voz a escolher."),
-    ("aiko", "Aiko", "愛子", "protagonist", "", PORT + "female_protagonist.png", "", "", "Protagonista (escolha do jogador). Voz a escolher."),
+    ("kaito", "Kaito", "", "海斗", "protagonist", "", PORT + "male_protagonist.png", "", "", "Protagonista (escolha do jogador). Voz a escolher."),
+    ("aiko", "Aiko", "", "愛子", "protagonist", "", PORT + "female_protagonist.png", "", "", "Protagonista (escolha do jogador). Voz a escolher."),
 ]
-RIVAL_TO_CHAR = {c[7]: c[0] for c in CHARACTERS if c[7]}
-
-STAGE_KANJI = {"ch1_boss_ryu": "箱根の夜", "ch1_boss_punk": "首都高の夜", "ch1_boss_veteran": "湘南の昼", "ch1_boss_drift": "峠の下り",
-               "ch1_boss_geisha": "湘南の夕暮れ", "ch1_boss_suit": "都心高架", "ch1_boss_oyabun": "箱根の頂"}
+OLD_CHARACTER_FILES = ["ryu", "reika", "gen", "yuma", "kikuno", "todo", "shishido"]   # T-380: viraram os ids novos
+OLD_STAGE_FILES = ["ch1_boss_ryu", "ch1_boss_punk", "ch1_boss_veteran", "ch1_boss_drift", "ch1_boss_geisha", "ch1_boss_suit",
+                   "ch1_boss_oyabun"]
+CSV_FIELDS = ["fase", "pasta_origem", "arquivo_original", "arquivo_final", "duracao_s", "provisoria"]
 
 
 def char_tres(c):
-    cid, name, kanji, role, model, portrait, voice, rival, notes = c
+    cid, name, nick, kanji, role, model, portrait, voice, rival, notes = c
     tri = 16511 if model else 0
     anims = '"comer", "mapa", "acenar"' if model else ""
     return f'''[gd_resource type="Resource" script_class="CharacterDef" format=3]
@@ -57,6 +67,7 @@ def char_tres(c):
 script = ExtResource("1_cd")
 id = &"{cid}"
 display_name = "{name}"
+nickname = "{nick}"
 kanji = "{kanji}"
 role = &"{role}"
 model = "{model}"
@@ -71,10 +82,26 @@ notes = "{notes}"
 '''
 
 
-def stage_tres(s, music):
+def _q(s):
+    return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def music_lines(sid, row):
+    folder, original, final, title, prov = MUSIC[sid]
+    music = MUSIC_DIR + (row.get("arquivo_final") or final)
+    prov = (row.get("provisoria", "") or ("sim" if prov else "")).strip().lower() in ("sim", "1", "true", "yes")
+    src = "docs/Personagens/%s/%s" % (row.get("pasta_origem") or folder, row.get("arquivo_original") or original)
+    return {
+        "music": music,
+        "music_title": title,
+        "music_source": src,
+        "music_provisional": "true" if prov else "false",
+        "music_note": MUSIC_NOTES.get(sid, ""),
+    }
+
+
+def stage_tres(s, ml):
     sid = s["id"]
-    cid = RIVAL_TO_CHAR.get(s["rival"], "")
-    boss = "true" if s.get("boss") else "false"
     return f'''[gd_resource type="Resource" script_class="StageDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/stage_def.gd" id="1_sd"]
@@ -88,13 +115,17 @@ chapter = 1
 order = {s["number"]}
 route_id = &"{s["route"]}"
 time_of_day = &"{s["time"]}"
-climate = ""
-music = "{music}"
-margin_s = 12.0
+climate = "{s["climate"]}"
+music = "{ml["music"]}"
+music_title = "{_q(ml["music_title"])}"
+music_source = "{_q(ml["music_source"])}"
+music_provisional = {ml["music_provisional"]}
+music_note = "{_q(ml["music_note"])}"
+margin_s = 5.0
 time_limit_mult = 1.25
-character_id = "{cid}"
-boss = {boss}
-rival_level = 0
+character_id = "{s["character"]}"
+boss = {"true" if s.get("boss") else "false"}
+rival_level = {s["level"]}
 cargo = ""
 extra_length_m = 0.0
 calibrated_duration = 0.0
@@ -104,14 +135,27 @@ calibrated_length_m = 0.0
 
 
 def read_csv():
-    path = os.path.join(HERE, "musicas.csv")
+    """tools/musicas.csv (fase, pasta_origem, arquivo_original, arquivo_final, duracao_s, provisoria). Se não existir, nasce da
+    tabela MUSIC (a duração fica vazia até o Godot ler o arquivo: tools_dev/calibrar_pista.gd preenche)."""
     out = {}
-    with open(path, encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            sid = (row.get("stage_id") or "").strip()
-            fn = (row.get("file") or "").strip()
-            if sid and not sid.startswith("#"):
-                out[sid] = fn if fn.startswith("res://") else MUSIC + fn
+    if os.path.exists(CSV_PATH):
+        with open(CSV_PATH, encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        if rows and "fase" in rows[0]:
+            for row in rows:
+                sid = (row.get("fase") or "").strip()
+                if sid and not sid.startswith("#"):
+                    out[sid] = row
+    if not out:
+        for sid, (folder, original, final, _title, prov) in MUSIC.items():
+            out[sid] = {"fase": sid, "pasta_origem": folder, "arquivo_original": original, "arquivo_final": final, "duracao_s": "",
+                        "provisoria": "sim" if prov else ""}
+        with open(CSV_PATH, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=CSV_FIELDS, lineterminator="\n")
+            w.writeheader()
+            for sid in sorted(out):
+                w.writerow(out[sid])
+        print("T370_CSV criado:", os.path.relpath(CSV_PATH, ROOT))
     return out
 
 
@@ -122,22 +166,39 @@ def main():
         with open(os.path.join(CHARS_DIR, c[0] + ".tres"), "w", encoding="utf-8", newline="\n") as f:
             f.write(char_tres(c))
         print("T370_PERSONAGEM", c[0])
-    music = read_csv()
+    for old in OLD_CHARACTER_FILES:
+        p = os.path.join(CHARS_DIR, old + ".tres")
+        if os.path.exists(p):
+            os.remove(p)
+            print("T370_PERSONAGEM removido (id antigo, alias em id_aliases.gd):", old)
+    for old in OLD_STAGE_FILES:
+        p = os.path.join(STAGES_DIR, old + ".tres")
+        if os.path.exists(p):
+            os.remove(p)
+            print("T370_FASE removida (etapa antiga, backup em docs/backup_campanha_2026-11):", old)
+    rows = read_csv()
     for s in STAGES:
-        p = os.path.join(STAGES_DIR, s["id"] + ".tres")
-        m = music.get(s["id"], "")
+        sid = s["id"]
+        p = os.path.join(STAGES_DIR, sid + ".tres")
+        ml = music_lines(sid, rows.get(sid, {}))
         if os.path.exists(p):
             text = open(p, encoding="utf-8").read()
-            new = re.sub(r'^music = ".*"$', 'music = "%s"' % m, text, flags=re.M)
+            new = text
+            for k, v in ml.items():
+                val = v if k == "music_provisional" else '"%s"' % _q(v)
+                if re.search(r"^%s = .*$" % k, new, flags=re.M):
+                    new = re.sub(r"^%s = .*$" % k, lambda _m: "%s = %s" % (k, val), new, flags=re.M)
+                else:
+                    new = new.replace("\nmargin_s", "\n%s = %s\nmargin_s" % (k, val), 1)
             if new != text:
                 open(p, "w", encoding="utf-8", newline="\n").write(new)
-                print("T370_FASE música trocada:", s["id"], "->", m)
+                print("T370_FASE música atualizada:", sid, "->", ml["music"])
             else:
-                print("T370_FASE sem mudança:", s["id"])
+                print("T370_FASE sem mudança:", sid)
         else:
             with open(p, "w", encoding="utf-8", newline="\n") as f:
-                f.write(stage_tres(s, m))
-            print("T370_FASE criada:", s["id"], m)
+                f.write(stage_tres(s, ml))
+            print("T370_FASE criada:", sid, ml["music"])
 
 
 if __name__ == "__main__":

@@ -274,7 +274,7 @@ func _process(delta: float) -> void:
 	_overlay.refresh(v)
 
 
-## Ray from the centre of the screen (the crosshair) into the world.
+## A ray from the centre of the screen (the crosshair) into the world.
 func update_pick() -> void:
 	_pick_t = 0.0
 	_pick_xf = cam.global_transform

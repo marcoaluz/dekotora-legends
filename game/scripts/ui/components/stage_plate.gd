@@ -1,6 +1,6 @@
 class_name StagePlate
 extends PanelContainer
-## T-370: metal plate with the DURATION of a stage (m:ss, read from its music) and the music icon, in the visual language of
+## T-370: metal plate with the DURATION of a stage (m:ss; T-380: music + margin = the stage time, read from its music) and the music icon, in the visual language of
 ## the kit (docs/DIRECAO_UI.md: dark steel plate, gold edge, riveted corners). Used by the stage select and the editor.
 
 var duration_label: Label
@@ -10,7 +10,7 @@ var duration_label: Label
 static func make(stage: StageDef, big: bool = true) -> StagePlate:
 	var p := StagePlate.new()
 	p.name = "StagePlate"
-	var text: String = stage.duration_text() if stage != null and stage.has_music() else "–:––"
+	var text: String = stage.stage_time_text() if stage != null and stage.has_music() else "–:––"
 	var fs: int = 26 if big else 14
 	p.add_theme_stylebox_override("panel", _steel(big))
 	var h := HBoxContainer.new()

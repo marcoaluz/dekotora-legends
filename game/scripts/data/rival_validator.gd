@@ -84,10 +84,11 @@ static func status(lv: RivalLevelDef) -> String:
 	return READY if issues(lv).is_empty() else INCOMPLETE
 
 
-## Statuses of the levels of a rival ([s1, s2]).
+## Statuses of the levels of a rival ([s1, s2]; T-380: [s1] for a single-level rival).
 static func statuses(id: String) -> Array[String]:
 	var out: Array[String] = []
-	for n in range(1, RivalCatalog.LEVELS + 1):
+	var rv: RivalDef = RivalCatalog.find(id)
+	for n in range(1, (rv.level_count() if rv != null else RivalCatalog.LEVELS) + 1):
 		out.append(status(RivalCatalog.level(id, n)))
 	return out
 

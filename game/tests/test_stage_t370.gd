@@ -1,5 +1,5 @@
 extends TestCase
-## T-370: a fase dura o mesmo que a musica. Duracao lida do arquivo, pista calibrada (+-3%), a placa de duracao na tela de
+## T-370 / T-380: a fase dura a musica + 5 s. Duracao lida do arquivo, pista calibrada (+-2 s, test_campaign_t380), a placa na tela de
 ## selecao, o personagem escolhido no editor vale na corrida e, quando a musica acaba, a corrida segue so com o ambiente.
 
 const IN_TREE := true
@@ -12,7 +12,7 @@ func _root() -> Node:
 
 func test_duration_is_read_from_the_audio_file() -> void:
 	StageDef.clear_cache()
-	for pair in [["ch1_boss_ryu", 180.0], ["ch1_boss_veteran", 240.0], ["ch1_boss_suit", 300.0]]:
+	for pair in [["f01", 229.56], ["f07", 219.6], ["f12", 309.6]]:          # T-380: as musicas reais (inventario)
 		var s: StageDef = StageCatalog.find(String(pair[0]))
 		check(s != null, "fase %s existe" % pair[0])
 		if s == null:
@@ -20,8 +20,9 @@ func test_duration_is_read_from_the_audio_file() -> void:
 		var st: AudioStream = load(s.music) as AudioStream
 		check(st != null, "arquivo de musica de %s carrega" % pair[0])
 		check_near(s.duration(), st.get_length(), 0.001, "duracao = tamanho do arquivo (%s)" % pair[0])
-		check_near(s.duration(), float(pair[1]), 0.05, "fase provisoria de %d s" % int(pair[1]))
-		check_near(s.ref_time(), s.duration() - s.margin_s, 0.001, "referencia = duracao - margem")
+		check_near(s.duration(), float(pair[1]), 0.05, "musica de %.2f s (a mesma do MP3 original)" % float(pair[1]))
+		check_near(s.ref_time(), s.duration() + s.margin_s, 0.001, "referencia = duracao + margem (T-380)")
+		check_near(s.margin_s, 5.0, 0.001, "margem padrao 5 s")
 		check_near(s.time_limit(), roundf(s.ref_time() * 1.25), 0.5, "limite = referencia x 1,25")
 	check_eq(StageDef.mmss(240.0), "4:00", "placa 4:00")
 	check_eq(StageDef.mmss(185.4), "3:05", "placa m:ss")
@@ -35,21 +36,8 @@ func test_all_campaign_stages_have_a_stage_and_a_character() -> void:
 			continue
 		check(sd.has_music(), "%s tem musica" % cs.id)
 		check(CharacterRegistry.exists(sd.character_id), "%s aponta um personagem do registro" % cs.id)
-		check_eq(sd.warnings().size(), 0, "%s sem avisos do editor (%s)" % [cs.id, str(sd.warnings())])
-
-
-func test_calibration_within_three_percent_on_the_three_lengths() -> void:
-	var seen: Dictionary = {}
-	for s in StageCatalog.all():
-		var key: float = snappedf(s.duration(), 1.0)
-		if seen.has(key):
-			continue
-		seen[key] = true
-		var r: RouteDef = RouteStretch.extended(s.route(), s.extra_length_m)
-		var t: float = ReferenceBot.time_for(r)
-		check_near(t, s.ref_time(), s.ref_time() * StageCalibrator.TOLERANCE, "bot de referencia em %s (%d s)" % [s.id, int(key)])
-		check(not s.is_stale(), "%s calibrada para a musica atual" % s.id)
-	check_eq(seen.size(), 3, "as 3 duracoes provisorias (3:00, 4:00, 5:00)")
+		for w in sd.warnings():                         # T-380: so os avisos esperados (musica provisoria da f03, nivel nao montado)
+			check(w in ["music_provisional", "level_not_ready"], "%s: aviso inesperado %s" % [cs.id, w])
 
 
 func test_route_stretch_keeps_features_in_place() -> void:
@@ -66,10 +54,11 @@ func test_route_stretch_keeps_features_in_place() -> void:
 
 
 func test_stage_plate_shows_the_duration() -> void:
-	var s: StageDef = StageCatalog.find("ch1_boss_veteran")
+	var s: StageDef = StageCatalog.find("ch1_boss_veteran")    # T-380: o id antigo acha a fase nova (alias -> f03)
+	check(s != null and String(s.id) == "f03", "alias do id antigo")
 	var plate: StagePlate = StagePlate.make(s, true)
 	_root().add_child(plate)
-	check_eq(plate.duration_label.text, "4:00", "a placa mostra 4:00")
+	check_eq(plate.duration_label.text, "3:55", "a placa mostra musica + 5 s (3:50 + 0:05)")
 	plate.queue_free()
 	var gs: Node = _root().get_node("GameState")
 	gs.new_profile()
@@ -79,11 +68,11 @@ func test_stage_plate_shows_the_duration() -> void:
 	_root().add_child(b)
 	b.build(gs)
 	var found: Array[Node] = b.find_children("StagePlate", "PanelContainer", true, false)
-	check(found.size() >= 7, "uma placa por fase na lista + a grande (%d)" % found.size())
+	check(found.size() >= 12, "uma placa por fase na lista + a grande (%d)" % found.size())
 	var texts: PackedStringArray = []
 	for n in found:
 		texts.append((n as StagePlate).duration_label.text)
-	check("3:00" in texts and "4:00" in texts and "5:00" in texts, "as tres duracoes aparecem: %s" % str(texts))
+	check("3:55" in texts and "4:05" in texts and "5:15" in texts, "as duracoes (musica + 5 s) aparecem: %s" % str(texts))
 	b.queue_free()
 	StageDef.ACTIVE_IN_RACE = false
 	var b2 := CampaignBriefing.new()
@@ -92,15 +81,15 @@ func test_stage_plate_shows_the_duration() -> void:
 	b2.build(gs)
 	check(b2.find_children("StagePlate", "PanelContainer", true, false).is_empty(), "pausado (T-371): sem placas de duracao")
 	b2.queue_free()
-	check(not StageDef.ACTIVE_IN_RACE, "a corrida fica com a pista natural ate o Marco definir as musicas")
+	StageDef.ACTIVE_IN_RACE = true                       # T-380: as musicas reais entraram, a fase vale na corrida
 
 
 func test_character_chosen_in_the_editor_is_used_in_the_race() -> void:
 	DirAccess.make_dir_recursive_absolute(TMP)
 	var old_root: String = StageCatalog.root
-	var sid := "ch1_boss_punk"
+	var sid := "f02"
 	var s: StageDef = StageCatalog.find(sid)
-	check_eq(s.character_id, "reika", "comeca com a Reika")
+	check_eq(s.character_id, "reika_nakamura", "comeca com a Reika Nakamura")
 	var copy: StageDef = s.duplicate() as StageDef
 	StageCatalog.root = TMP
 	check_eq(StageCatalog.save(copy), OK, "grava a fase na pasta de teste")
@@ -108,17 +97,17 @@ func test_character_chosen_in_the_editor_is_used_in_the_race() -> void:
 	for c in CampaignDef.main().all_stages():
 		if String(c.id) == sid:
 			cs = c
-	check_eq(String(cs.rival().id), "boss_punk", "corrida usa o rival da Reika")
+	check_eq(String(cs.rival().id), "boss_punk", "corrida usa o rival da Reika Nakamura")
 	var ed: Control = load("res://scenes/creator/stage_editor.tscn").instantiate()
 	ed.quiet = true
 	_root().add_child(ed)
-	check(ed.set_character(sid, "gen"), "editor troca para o Gen")
-	check_eq(String(cs.rival().id), "boss_veteran", "a corrida passa a usar o rival do Gen")
+	check(ed.set_character(sid, "takeshi_mori"), "editor troca para o Takeshi Mori")
+	check_eq(String(cs.rival().id), "boss_veteran", "a corrida passa a usar o rival do Takeshi")
 	check(ed.set_level(sid, 2), "editor muda o nivel")
 	check_eq(StageCatalog.find(sid).rival_level, 2, "nivel gravado")
 	check(not ed.find_children("Row_" + sid, "PanelContainer", true, false).is_empty(), "linha da fase na tela")
 	var md: String = ed.map_markdown()
-	check(md.contains("Gen") and md.contains("nível 2"), "mapa exportado mostra personagem e nivel")
+	check(md.contains("Takeshi Mori") and md.contains("nível 2"), "mapa exportado mostra personagem e nivel")
 	ed.queue_free()
 	StageCatalog.root = old_root
 	DirAccess.remove_absolute(TMP + sid + ".tres")

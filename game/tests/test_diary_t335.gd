@@ -236,7 +236,7 @@ func test_fits_960x540_and_phone_both_languages() -> void:
 	var d2: DrivingDiary = _open()                       # nome bem longo: encolhe a letra e nunca alarga a pagina
 	var e: Dictionary = DrivingDiary.entries(_gs())[0].duplicate()
 	e["name"] = "Trecho 12 · Rodovia costeira de Chigasaki até Atami pelo litoral (noite de chuva)"
-	e["sub"] = "Litoral · 123,4 km · Rival: Naniwa Ryū-maru, o Dragão de Aço da Montanha"
+	e["sub"] = "Litoral · 123,4 km · Rival: Naniwa Tatsu-maru, o Dragão de Aço da Montanha"
 	var list: VBoxContainer = d2.ui["list"]
 	var long_row: HBoxContainer = DiaryKit.entry(e)
 	list.add_child(long_row)

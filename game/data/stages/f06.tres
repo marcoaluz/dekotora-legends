@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StageDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stage_def.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"f06"
+name_key = "camp.f06.name"
+kanji = "箱根再戦"
+chapter = 1
+order = 6
+route_id = &"kanto_3_mountain"
+time_of_day = &"dusk"
+climate = ""
+music = "res://assets/audio/music/f06_daigo_n2.ogg"
+music_title = "鋼の魂"
+music_source = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/2 - Lyrics — 鋼の魂.mp3"
+music_provisional = false
+music_note = ""
+margin_s = 5.0
+time_limit_mult = 1.25
+character_id = "daigo_tanaka"
+boss = true
+rival_level = 2
+cargo = ""
+extra_length_m = 0.0
+calibrated_duration = 0.0
+calibrated_time_s = 0.0
+calibrated_length_m = 0.0

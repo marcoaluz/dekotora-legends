@@ -70,9 +70,11 @@ func test_two_levels_and_the_encounter_rule() -> void:
 	check_eq(seen, [1, 2, 2], "contador de encontros no save escolhe o nivel")
 	var boss := RivalDef.new()
 	boss.id = &"x"
-	boss.stage_levels = {"ch1_boss_ryu": 2}
-	check_eq(RivalAppearance.choose({}, boss, "ch1_boss_ryu")["wanted"], 2, "o chefe pode ser forcado ao Nivel 2 no duelo final")
-	check_eq(RivalAppearance.forced_level(boss, "ch1_boss_ryu"), 2, "nivel forcado 2 vale")
+	boss.stage_levels = {"f01": 2}
+	check_eq(RivalAppearance.choose({}, boss, "f01")["wanted"], 2, "o chefe pode ser forcado ao Nivel 2 no duelo final")
+	check_eq(RivalAppearance.forced_level(boss, "f01"), 2, "nivel forcado 2 vale")
+	boss.stage_levels = {"ch1_boss_ryu": 2}                   # T-380: dado antigo (id antigo) continua valendo pelo alias
+	check_eq(RivalAppearance.forced_level(boss, "f01"), 2, "nivel forcado com o id antigo da etapa vale")
 
 
 func test_migration_from_three_to_two_levels_keeps_every_truck() -> void:
@@ -276,7 +278,7 @@ func test_voice_bank_screen_and_stage_voice() -> void:
 	var ed: Control = (load("res://scenes/creator/stage_editor.tscn") as PackedScene).instantiate()
 	ed.quiet = true
 	tree.root.add_child(ed)
-	var row: Node = ed.find_child("Row_ch1_boss_ryu", true, false)
+	var row: Node = ed.find_child("Row_f01", true, false)
 	var vb: Button = row.find_child("Voice", true, false) as Button if row != null else null
 	check(vb != null, "aba Fases: botao da voz do personagem")
 	if vb != null:

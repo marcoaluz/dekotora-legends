@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StageDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stage_def.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"f04"
+name_key = "camp.f04.name"
+kanji = "峠の下り"
+chapter = 1
+order = 4
+route_id = &"kanto_3_mountain"
+time_of_day = &"night"
+climate = ""
+music = "res://assets/audio/music/f04_ren_n1.ogg"
+music_title = "限界を超えてゆけ"
+music_source = "docs/Personagens/Ren Kurogane - Jovem/1 - 限界を超えてゆけ.mp3"
+music_provisional = false
+music_note = ""
+margin_s = 5.0
+time_limit_mult = 1.25
+character_id = "ren_kurogane"
+boss = true
+rival_level = 1
+cargo = ""
+extra_length_m = 0.0
+calibrated_duration = 0.0
+calibrated_time_s = 0.0
+calibrated_length_m = 0.0

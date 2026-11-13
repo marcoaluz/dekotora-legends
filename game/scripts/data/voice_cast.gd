@@ -23,7 +23,7 @@ static func users(voice_id: String) -> Array:
 	return out
 
 
-## "Ryū, Trovão Rosa" (or "" = nobody).
+## "Daigo Tanaka, Trovão Rosa" (or "" = nobody).
 static func users_text(voice_id: String) -> String:
 	var names: PackedStringArray = []
 	for u in users(voice_id):

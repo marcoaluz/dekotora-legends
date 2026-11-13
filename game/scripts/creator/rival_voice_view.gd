@@ -138,7 +138,7 @@ static func voice_label(vid: String) -> String:
 	return " · ".join(parts)
 
 
-## "mulher, 26 anos · tom médio · ritmo rápido · dialeto padrão · usada por: Reika".
+## "mulher, 26 anos · tom médio · ritmo rápido · dialeto padrão · usada por: Reika Nakamura".
 static func status_text(vid: String) -> String:
 	var v: VoiceDef = VoiceBank.voice(vid)
 	if v == null:

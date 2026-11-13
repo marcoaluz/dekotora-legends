@@ -7,6 +7,11 @@ extends Resource
 
 @export var id: StringName
 @export var display_name: String = ""
+## T-380: nickname from the folder of docs/Personagens/ ("Primeiro Chefe", "Gótica"...): data/editor/docs only, not a UI title
+## (the title under the name on screen is RivalDef.title_key).
+@export var nickname: String = ""
+## Kanji of the name: WORLD only (truck sign). T-380: the bosses' kanji are a PROPOSAL pending a native speaker
+## (docs/REVISAO_JAPONES.md).
 @export var kanji: String = ""
 ## "boss" | "rival" (common rival) | "protagonist" | "mentor" | "npc".
 @export var role: StringName = &"npc"

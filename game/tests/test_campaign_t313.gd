@@ -1,5 +1,5 @@
 extends TestCase
-## T-313: Campaign by chapters: data (chapter 1 = 3 stages + the boss Ryū at night on the mountain), progress in the
+## T-313: Campaign by chapters: data (chapter 1 = T-380: 12 stages, the first boss Daigo Tanaka at night on the mountain), progress in the
 ## profile (order, Fame, prize only on the first win, migration of the old Campaign), the dialogue with portrait
 ## (3 expressions), the boss (exclusive parts, black/red truck, stronger engine, aggressive AI, CHEFE band), the
 ## "Choose the highway" map (public-data textures, states, truck driving) and the APK weight.
@@ -25,22 +25,23 @@ func _stages() -> Array[CampaignStageDef]:
 
 
 const EXPRS: Array[String] = ["taunt", "angry", "confident", "talk", "win", "lose"]
-const BOSSES: Array[String] = ["boss_kanto", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]
+const BOSSES: Array[String] = ["boss_kanto", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_kanto", "boss_veteran",
+	"boss_punk", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]   # T-380: 5 chefes, as 5 revanches e os 2 ultimos
 
 
 func test_chapter_one_data() -> void:
 	var c: CampaignDef = _camp()
 	check_eq(c.chapters.size(), 1, "1 capitulo jogavel")
 	var ch: CampaignChapterDef = c.chapters[0]
-	check_eq(ch.stages.size(), 7, "T-369: 7 chefes em sequencia")
+	check_eq(ch.stages.size(), 12, "T-380: 12 fases em sequencia")
 	var rids: Array[String] = []
 	for s in ch.stages:
 		rids.append(String(s.rival_id))
 		check(s.boss, "%s: e chefe" % s.id)
-	check_eq(rids, BOSSES, "ordem dos chefes: Ryu, punk, veterano, jovem, gueixa, terno, yakuza")
+	check_eq(rids, BOSSES, "ordem: Daigo, Reika, Takeshi, Ren, Miyuki, as 5 revanches, Renji, Daichi")
 	var b: CampaignStageDef = ch.boss_stage()
-	check(b != null and b == ch.stages[0], "o 1o chefe e o Ryu")
-	check_eq(String(b.route_id), "kanto_3_mountain", "duelo do Ryu na montanha")
+	check(b != null and b == ch.stages[0], "o 1o chefe e o Daigo Tanaka")
+	check_eq(String(b.route_id), "kanto_3_mountain", "duelo do Daigo na montanha")
 	check_eq(String(b.time_id()), "night", "a noite")
 	check(b.rival() != null and b.rival().boss and String(b.rival().id) == "boss_kanto", "o chefe e o boss_kanto")
 	check(ch.final_stage() == ch.stages.back() and String(ch.final_stage().rival_id) == "boss_oyabun", "o ultimo e o Oyabun")
@@ -53,7 +54,8 @@ func test_chapter_one_data() -> void:
 		check(RoadMap.CITY.has(s.from_city) and RoadMap.CITY.has(s.to_city), "%s: paradas no mapa" % s.id)
 		check(Tr.t("camp.%s.name" % s.id) != "camp.%s.name" % s.id, "%s: nome" % s.id)
 		check(s.fame_required > fame_prev, "%s: Fama exigida cresce" % s.id)
-		check_eq(s.fame_required, s.rival().min_fame, "%s: Fama da etapa = Fama que o chefe exige" % s.id)
+		if s.number <= 5 or s.number >= 11:              # T-380: as revanches (6 a 10) pedem mais Fama que o 1o duelo do chefe
+			check_eq(s.fame_required, s.rival().min_fame, "%s: Fama da etapa = Fama que o chefe exige" % s.id)
 		check(s.reward_money > money_prev, "%s: premio cresce" % s.id)
 		fame_prev = s.fame_required
 		money_prev = s.reward_money
@@ -119,7 +121,7 @@ func test_boss_prize_gives_exclusive_parts() -> void:
 	gs.pending_stage = boss
 	gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
 	for pid in boss.reward_parts():
-		check(gs.owns(pid), "%s na garagem depois de vencer o Ryu" % pid)
+		check(gs.owns(pid), "%s na garagem depois de vencer o Daigo" % pid)
 	gs.campaign_outro = {}
 	gs.new_profile()
 
@@ -131,7 +133,7 @@ func test_migration_from_the_old_campaign() -> void:
 	gs.profile["routes_done"] = {"kanto_1_coast": {"won": true, "best_time": 131.0}, "kanto_3_mountain": {"won": true, "best_time": 160.0}}
 	gs.migrate_profile()
 	var st: Array[CampaignStageDef] = _stages()
-	check(CampaignProgress.won(gs.profile, String(st[0].id)), "montanha vencida (era o chefe Ryu, T-369: chefe 1) -> chefe 1 vencido")
+	check(CampaignProgress.won(gs.profile, String(st[0].id)), "montanha vencida (chefe 1, hoje Daigo Tanaka) -> fase 1 vencida")
 	check(not CampaignProgress.won(gs.profile, String(st[1].id)), "os outros chefes sao novos: nao vencidos")
 	check(gs.owns("mural_ryu_naniwa"), "quem ja venceu o chefe ganha a peca exclusiva")
 	check_eq(gs.campaign_next(), st[1], "segue no chefe 2")
@@ -146,7 +148,7 @@ func test_migration_from_the_old_campaign() -> void:
 
 
 func test_dialogue_box_lines_and_expressions() -> void:
-	var boss: CampaignStageDef = _stages()[0]          # T-369: o chefe 1 e o Ryu (figura 3D, retratos "foto do 3D")
+	var boss: CampaignStageDef = _stages()[0]          # T-369: o chefe 1 (Daigo Tanaka, figura 3D, retratos "foto do 3D")
 	var d := DialogueBox.make(boss.rival(), boss.intro)
 	d.quiet = true
 	var done: Array[int] = []
@@ -224,7 +226,7 @@ func test_map_states_textures_and_truck() -> void:
 		CampaignProgress.record(gs.profile, st[i], {"outcome": "win", "position": 1, "time": 150.0})
 	var m := RoadMap.new()
 	m.setup(gs, _camp().chapters[0], String(st[2].id))
-	check_eq(m.stops.size(), 7, "7 paradas (T-369)")
+	check_eq(m.stops.size(), 12, "12 paradas (T-380)")
 	check_eq([String(m.stops[0]["state"]), String(m.stops[3]["state"])], ["won", "current"], "vencida / chefe atual")
 	check_eq(m.boss_at, RoadMap.CITY["Kofu"], "o chefe no fim da estrada dele")
 	check(m.boss_face != null, "carinha do chefe")
@@ -248,7 +250,7 @@ func test_map_states_textures_and_truck() -> void:
 
 func test_boss_truck_and_ai() -> void:
 	var rv: RivalDef = RivalCatalog.find("boss_kanto")
-	check_eq(RivalDef.shown_name(rv), "Ryū", "nome do chefe")
+	check_eq(RivalDef.shown_name(rv), "Daigo Tanaka", "nome do chefe (T-380)")
 	check(Tr.t(rv.title_key).contains("Naniwa"), "O Homem de Naniwa")
 	check(rv.paint.v < 0.1, "caminhao preto")
 	check_eq(String(rv.part_style.get("neon", "")), "vermelho", "neon vermelho")

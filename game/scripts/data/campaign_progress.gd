@@ -8,6 +8,7 @@ extends RefCounted
 ## locked; won ones stay won. The reward (money, Fame, exclusive part) is paid once, on the first win.
 
 const KEY := "campaign"
+const IDS_VERSION: int = 2                         # T-380: stage ids renamed (IdAliases.STAGES); 0/1 = old ids
 
 
 static func data(profile: Dictionary) -> Dictionary:
@@ -17,12 +18,28 @@ static func data(profile: Dictionary) -> Dictionary:
 	for k in ["stages", "rewarded"]:
 		if not (d.get(k, null) is Dictionary):
 			d[k] = {}
+	upgrade_ids(profile)
 	return d
 
 
+## T-380: a save made before the 12 stages has the old stage ids (ch1_boss_*): they become the new ones (f01...). Runs once
+## (campaign.ids = 2); the profile file is rewritten the next time the game saves. Returns how many entries moved.
+static func upgrade_ids(profile: Dictionary) -> int:
+	var d: Variant = profile.get(KEY, null)
+	if not (d is Dictionary) or int((d as Dictionary).get("ids", 0)) >= IDS_VERSION:
+		return 0
+	var moved: int = 0
+	for k in ["stages", "rewarded"]:
+		if (d as Dictionary).get(k, null) is Dictionary:
+			moved += IdAliases.remap_keys((d as Dictionary)[k], IdAliases.STAGES)
+	(d as Dictionary)["ids"] = IDS_VERSION
+	return moved
+
+
 static func won(profile: Dictionary, stage_id: String) -> bool:
+	upgrade_ids(profile)
 	var st: Variant = (profile.get(KEY, {}) as Dictionary).get("stages", {})
-	return st is Dictionary and bool(((st as Dictionary).get(stage_id, {}) as Dictionary).get("won", false))
+	return st is Dictionary and bool(((st as Dictionary).get(IdAliases.stage(stage_id), {}) as Dictionary).get("won", false))
 
 
 ## First stage not won (null = the whole campaign is won).
@@ -33,18 +50,40 @@ static func next_stage(profile: Dictionary, campaign: CampaignDef) -> CampaignSt
 	return null
 
 
-## "won" | "current" (can race now) | "fame" (current, but needs more Fame) | "locked" (an earlier one is not won).
+## T-380: the stages in `stage.requires` that are not won yet ([] = none missing).
+static func missing_required(profile: Dictionary, stage: CampaignStageDef) -> Array[String]:
+	var out: Array[String] = []
+	for sid in stage.requires:
+		if not won(profile, sid):
+			out.append(String(sid))
+	return out
+
+
+## "won" | "current" (can race now) | "fame" (current, but needs more Fame) | "locked" (an earlier one is not won, or
+## T-380: one of `requires` is not won: stages 11 and 12 need ALL of 1 to 10).
 static func status(profile: Dictionary, fame: int, stage: CampaignStageDef, campaign: CampaignDef) -> String:
 	if won(profile, String(stage.id)):
 		return "won"
 	var nxt: CampaignStageDef = next_stage(profile, campaign)
-	if nxt != null and String(nxt.id) == String(stage.id):
+	if nxt != null and String(nxt.id) == String(stage.id) and missing_required(profile, stage).is_empty():
 		return "current" if fame >= stage.fame_required else "fame"
 	return "locked"
 
 
+## T-380: why a stage is locked, as {key, args} for the stage select ("" key = not locked).
+static func lock_reason(profile: Dictionary, fame: int, stage: CampaignStageDef, campaign: CampaignDef) -> Dictionary:
+	var st: String = status(profile, fame, stage, campaign)
+	if st == "fame":
+		return {"key": "briefing.locked", "args": [stage.fame_required, fame]}
+	if st != "locked":
+		return {"key": "", "args": []}
+	if not stage.requires.is_empty():
+		return {"key": "campaign.stage_locked_all", "args": []}
+	return {"key": "campaign.stage_locked_prev", "args": [maxi(stage.number - 1, 1)]}
+
+
 static func stats(profile: Dictionary, stage_id: String) -> Dictionary:
-	return ((data(profile)["stages"] as Dictionary).get(stage_id, {}) as Dictionary)
+	return ((data(profile)["stages"] as Dictionary).get(IdAliases.stage(stage_id), {}) as Dictionary)
 
 
 ## Stores the result of a stage race. Returns the reward of THIS race: {first: bool, money, fame, part} (zeros when it
@@ -76,7 +115,7 @@ static func record(profile: Dictionary, stage: CampaignStageDef, res: Dictionary
 ## already been rewarded for the stage gets them once (late_rewards); `given` remembers them, so a part the player
 ## sold never comes back. Stages/parts that ship together with the reward do NOT need to be listed here.
 const ADDED_REWARDS: Dictionary = {
-	"ch1_boss_ryu": ["mural_ryu_t337", "rearpaint_ryu_t337", "roofpaint_ryu_t337"],
+	"f01": ["mural_ryu_t337", "rearpaint_ryu_t337", "roofpaint_ryu_t337"],   # T-380: stage id of the old ch1_boss_ryu
 }
 
 

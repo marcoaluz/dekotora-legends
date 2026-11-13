@@ -87,7 +87,7 @@ static func all_part_ids(rv: RivalDef) -> PackedStringArray:
 	if rv == null:
 		return out
 	var any: bool = false
-	for n in range(1, LEVELS + 1):
+	for n in range(1, rv.level_count() + 1):
 		var lv: RivalLevelDef = level(String(rv.id), n)
 		if lv != null and not lv.is_empty():
 			any = true
@@ -97,9 +97,11 @@ static func all_part_ids(rv: RivalDef) -> PackedStringArray:
 	return out if any else rv.part_ids
 
 
-## The rival uses the folder layout (has its level files)?
+## The rival uses the folder layout (has its level files)? A single-level rival (T-380) only needs nivel_1.tres.
 static func has_levels(id: String) -> bool:
-	for n in range(1, LEVELS + 1):
+	var rv: RivalDef = find(id)
+	var count: int = rv.level_count() if rv != null else LEVELS
+	for n in range(1, count + 1):
 		if not ResourceLoader.exists(level_path(id, n)):
 			return false
 	return true

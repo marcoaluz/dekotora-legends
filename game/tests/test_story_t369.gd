@@ -1,5 +1,5 @@
 extends TestCase
-## T-369: a Campanha de 7 chefes com historia: protagonista escolhido (Kaito ou Aiko), o rosto dele(a) nas falas, o
+## T-369: a Campanha de 7 chefes (T-380: 12 fases) com historia: protagonista escolhido (Kaito ou Aiko), o rosto dele(a) nas falas, o
 ## escolhedor, a reacao do chefe ao fim da corrida (bravo e depois serio / debocha) na tela de resultado, textos em pt-BR e en
 ## sem escrita japonesa e os rostos de todos os chefes.
 
@@ -142,7 +142,7 @@ func test_reaction_box_angry_then_serious() -> void:
 	box.start()
 	check(box.visible and box.busy(), "comecou")
 	check_eq(box.current_expression(), "angry", "primeiro: bravo")
-	check(box._pic.texture.resource_path.ends_with("boss_punk_goth_angry.png"), "rosto bravo da Reika")
+	check(box._pic.texture.resource_path.ends_with("boss_punk_goth_angry.png"), "rosto bravo da Reika Nakamura")
 	box._process(30.0)
 	check_eq(box.current_expression(), "confident", "depois: serio")
 	check(box._pic.texture.resource_path.ends_with("boss_punk_goth.png"), "rosto serio (calmo)")
@@ -228,7 +228,7 @@ func test_story_mentions_oyassan_and_ends_with_the_oyabun() -> void:
 	check(String(pt.get(String(last_win.back()["key"]), "")) != "", "a ultima fala do final existe")
 
 
-## Cada uma das 7 etapas monta a corrida de verdade: rota, hora, rival chefe com o proprio caminhao e a voz dele.
+## Cada uma das 12 fases (T-380) monta a corrida de verdade: rota, hora, rival chefe com o proprio caminhao e a voz dele.
 func test_every_stage_builds_its_race() -> void:
 	var gs: Node = _root().get_node("GameState")
 	for s in _stages():

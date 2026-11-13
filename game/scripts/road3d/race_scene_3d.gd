@@ -438,7 +438,7 @@ func _ready() -> void:
 func _resolve_time_of_day() -> TimeOfDay:
 	var cl: String = RaceClimate.of_route(route)
 	if _stage() != null:                          # T-313: etapa da Campanha (o chefe de Kanto corre a noite)
-		cl = String(_stage().time_id())
+		cl = _stage().climate_id()                # T-380: hora + chuva da fase (f03 dia com chuva, f08, f10)
 	elif online:
 		var oc: String = RaceClimate.sanitize((Net.pending_setup.get("rules", {}) as Dictionary).get("climate", ""))
 		if oc != "":

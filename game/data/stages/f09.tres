@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StageDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stage_def.gd" id="1_sd"]
+
+[resource]
+script = ExtResource("1_sd")
+id = &"f09"
+name_key = "camp.f09.name"
+kanji = "峠再戦"
+chapter = 1
+order = 9
+route_id = &"kanto_3_mountain"
+time_of_day = &"night"
+climate = ""
+music = "res://assets/audio/music/f09_ren_n2.ogg"
+music_title = "風を追い越して — Kaze o Oikoshite"
+music_source = "docs/Personagens/Ren Kurogane - Jovem/2 - 風を追い越して — Kaze o Oikoshite.mp3"
+music_provisional = false
+music_note = ""
+margin_s = 5.0
+time_limit_mult = 1.25
+character_id = "ren_kurogane"
+boss = true
+rival_level = 2
+cargo = ""
+extra_length_m = 0.0
+calibrated_duration = 0.0
+calibrated_time_s = 0.0
+calibrated_length_m = 0.0

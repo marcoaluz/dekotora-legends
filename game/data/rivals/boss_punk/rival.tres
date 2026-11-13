@@ -5,8 +5,7 @@
 [resource]
 script = ExtResource("1_rv")
 id = &"boss_punk"
-display_name = "Reika"
-difficulty = 1
+display_name = "Reika Nakamura"
 paint = Color(0.09, 0.05, 0.12, 1)
 part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "underglow_tube", "mural_mascara_hannya", "rearpaint_hannya", "roofpaint_07")
 boss = true
@@ -27,4 +26,4 @@ part_style = {
 }
 slot = 6
 boss_rank = 2
-planned_stage = "ch1_boss_punk"
+planned_stage = "f02"

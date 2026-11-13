@@ -6,7 +6,7 @@ extends RefCounted
 
 const PLAYER_CREST: String = "G"          # Ginga-maru, the player's truck
 const PLAYER_LINES: int = 4                # intro.player_line.1..4
-const HUMAN_CRESTS: Array[String] = ["G", "A", "H", "R"]   # Ginga, Arashi, Hoshi, Ryu
+const HUMAN_CRESTS: Array[String] = ["G", "A", "H", "R"]   # Ginga, Arashi, Hoshi and the dragon (galaxy, storm, star, dragon)
 
 
 ## Card of the player (offline): name from the options, truck name, paint, destaque of the garage.

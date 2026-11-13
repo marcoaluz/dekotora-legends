@@ -37,7 +37,7 @@ static func check_all() -> Dictionary:
 		var levels: Array = []
 		var stats: Dictionary = {}
 		var all_ready: bool = true
-		for n in range(1, RivalCatalog.LEVELS + 1):
+		for n in range(1, rv.level_count() + 1):              # T-380: single level = only Level 1
 			var lv: RivalLevelDef = RivalCatalog.level(id, n)
 			var st: String = RivalValidator.status(lv)
 			var iss: Array = RivalValidator.issues(lv)
@@ -51,7 +51,7 @@ static func check_all() -> Dictionary:
 				problems.append("%s · %s %d: %s" % [RivalDef.shown_name(rv), Tr.t("creator.level"), n, RivalValidator.text(i)])
 			stats[n] = RivalTruck.stats(lv)
 			levels.append({"n": n, "status": st, "stats": stats[n], "issues": iss.size()})
-		var warns: Array = RivalTruck.ladder_warnings(stats)
+		var warns: Array = RivalTruck.ladder_warnings(stats) if rv.level_count() >= 2 else []
 		for w in warns:
 			problems.append(Tr.t("creator.warn." + String(w["what"]), [RivalDef.shown_name(rv), int(w["level"]), int(w["level"]) - 1]))
 		if all_ready:
@@ -95,6 +95,8 @@ static func markdown(r: Dictionary, date: String) -> String:
 		var st: PackedStringArray = []
 		for lv in row["levels"]:
 			st.append(_status_word(String(lv["status"])))
+		while st.size() < RivalCatalog.LEVELS:
+			st.append("nível único")                       # T-380: the rival has only one truck
 		var vtxt: String = rv.voice if rv.voice != "" else "sorteio"
 		if VoiceBank.voice(rv.voice) != null and VoiceBank.voice(rv.voice).uso == "jogador" and rv.voice != "":
 			vtxt += " (provisória)"                    # T-375: player voice until Marco says which voice is whose

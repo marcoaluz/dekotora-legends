@@ -5,14 +5,14 @@
 [resource]
 script = ExtResource("1_01wou")
 id = &"boss_kanto_02"
-display_name = "Ryū 2"
+display_name = "Daigo Tanaka 2"
 difficulty = 2
 paint = Color(0.047058824, 0.043137256, 0.05490196, 1)
 part_ids = PackedStringArray("fb_wrap_tower", "grille_panel_neon", "aux_cannon", "visor_neon_frame", "deck_triple_sign", "rocket_frame", "mirror_stay_grand", "ladder_neon", "skirt_neon_arrows", "fender_neon_line", "hub_neon_spinner", "horn_ship", "rb_double_deck", "boxlight_neon_r", "boxlight_neon_l", "boxlight_neon_top", "boxlight_neon_rear", "mural_ryu_naniwa", "rearpaint_ryu_naniwa", "roofpaint_03", "underglow_tube")
 boss = true
 taunt_key = "rival.boss_kanto.taunt"
 truck_key = "rival.boss_kanto.truck"
-crest = "R"
+crest = "D"
 min_fame = 60
 min_destaque = 140
 refuse_key = "rival.boss_kanto.refuse"

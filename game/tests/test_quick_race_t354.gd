@@ -57,7 +57,7 @@ func test_route_win_writes_the_length() -> void:
 
 func test_campaign_record_writes_the_length() -> void:
 	var p: Dictionary = {}
-	var st: CampaignStageDef = load("res://data/campaign/ch1_s3_mountain.tres") as CampaignStageDef
+	var st: CampaignStageDef = load("res://data/campaign/f01.tres") as CampaignStageDef
 	CampaignProgress.record(p, st, {"outcome": "win", "position": 1, "time": 212.0})
 	var rec: Dictionary = CampaignProgress.stats(p, String(st.id))
 	check_near(float(rec["best_time"]), 212.0, 0.001, "tempo da etapa")
@@ -76,10 +76,10 @@ func test_pay_up_fifty_percent() -> void:
 	var want: Dictionary = {"kanto_1_coast": 30000, "kanto_2_viaduct": 45000, "kanto_3_mountain": 67500}
 	for id in want:
 		check_eq((load("res://data/routes/%s.tres" % id) as RouteDef).freight, int(want[id]), "%s: frete +50%%" % id)
-	var stages: Dictionary = {"ch1_s1_coast": 12000, "ch1_s2_viaduct": 18000, "ch1_s3_mountain": 24000, "ch1_boss_ryu": 60000}
+	var stages: Dictionary = {"f01": 30000}          # T-380: as 3 etapas comuns sairam (T-369); a fase 1 = o antigo chefe 1
 	for id in stages:
 		check_eq((load("res://data/campaign/%s.tres" % id) as CampaignStageDef).reward_money, int(stages[id]), "%s: premio +50%%" % id)
-	var fame: Dictionary = {"ch1_s1_coast": 5, "ch1_s2_viaduct": 8, "ch1_s3_mountain": 10, "ch1_boss_ryu": 25}
+	var fame: Dictionary = {"f01": 15}
 	for id in fame:
 		check_eq((load("res://data/campaign/%s.tres" % id) as CampaignStageDef).reward_fame, int(fame[id]), "%s: Fama igual (desbloqueio no mesmo ritmo)" % id)
 

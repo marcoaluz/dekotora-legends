@@ -23,8 +23,9 @@ func all_stages() -> Array[CampaignStageDef]:
 
 
 func stage(id: String) -> CampaignStageDef:
+	var want: String = IdAliases.stage(id)                    # T-380: old ids (ch1_boss_*) still find their stage
 	for s in all_stages():
-		if String(s.id) == id:
+		if String(s.id) == want:
 			return s
 	return null
 

@@ -97,7 +97,7 @@ func part_info(d: PartDef, sel: String) -> Dictionary:
 	var info: Dictionary = {"id": String(d.id), "name": Tr.t("part." + String(d.id)), "kind": "parts", "thumb": String(d.id),
 		"fallback": GarageCategories.sub_of_slot(String(d.slot)), "rarity": String(d.rarity), "state": part_state(d),
 		"price": d.price, "fame": d.fame_required, "selected": String(d.id) == sel}
-	if boss_locked(d):                              # cadeado + "Venca Ryu" no lugar do preco
+	if boss_locked(d):                              # cadeado + "Venca <chefe>" no lugar do preco
 		var rv: RivalDef = RivalCatalog.find(d.reward_of)
 		info["status"] = Tr.t("garage.boss_reward_short", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
 	return info

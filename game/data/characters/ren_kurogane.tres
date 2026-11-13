@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+id = &"ren_kurogane"
+display_name = "Ren Kurogane"
+nickname = "Jovem"
+kanji = "黒鉄蓮"
+role = &"boss"
+model = ""
+portrait = "res://assets/ui/portraits/boss_night_drift.png"
+voice_id = "kozo_m19"
+extra_anims = PackedStringArray()
+scale = 1.0
+offset = Vector3(0, 0, 0)
+tri_budget = 0
+rival_id = "boss_drift"
+notes = "Chefe das fases 4 e 9 (jovem da madrugada)."

@@ -83,7 +83,7 @@ func test_campaign_screen() -> void:
 	check(b.rival != null and b.rival == first.rival(), "rival da proxima etapa")
 	check(not b.all_done and not b.refused, "perfil novo: pode correr a 1a etapa")
 	check(b.main_button.text.to_upper().contains("CORRER"), "botao CORRER")
-	check(b.boss != null and b.boss.figure == "rival1", "o chefe (Ryu) com o Rival1 na placa")
+	check(b.boss != null and b.boss.figure == "rival1", "o chefe 1 (Daigo Tanaka) com o Rival1 na placa")
 	var fired: Array[String] = []
 	b.race_pressed.connect(func() -> void: fired.append("race"))
 	b.press_race()

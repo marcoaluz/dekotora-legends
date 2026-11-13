@@ -43,6 +43,11 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	_text(g, ed, "creator.f.kanji", rv.kanji, func(r: RivalDef, v: String) -> void: r.kanji = v)
 	_text(g, ed, "creator.f.crest", rv.crest, func(r: RivalDef, v: String) -> void: r.crest = v.substr(0, 1).to_upper(), 1)
 	var figs: Array = [""] + RivalFigure.MODELS.keys()
+	for other in RivalCatalog.all():                          # T-380: also the portrait figures (T-366: boss_punk_goth...)
+		if other.figure != "" and not figs.has(other.figure):  # (before, only "rival1" was listed and saving a sheet
+			figs.append(other.figure)                          # could lose a portrait figure)
+	if rv.figure != "" and not figs.has(rv.figure):
+		figs.append(rv.figure)
 	_choice(g, ed, "creator.f.figure", figs.map(func(f: Variant) -> String: return Tr.t("creator.figure_none") if String(f) == "" else String(f)),
 		maxi(figs.find(rv.figure), 0), func(r: RivalDef, i: int) -> void: r.figure = String(figs[i]))
 	_voice_choice(g, ed, rv)                                  # T-375: boss, rival and player voices; Ouvir below
@@ -54,6 +59,8 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 		if on and r.boss_rank == 0:
 			r.boss_rank = 1)
 	_number(g, ed, "creator.f.boss_rank", rv.boss_rank, 0, 9, func(r: RivalDef, v: int) -> void: r.boss_rank = v)
+	_choice(g, ed, "creator.f.levels", [Tr.t("creator.levels_one"), Tr.t("creator.levels_two")], rv.level_count() - 1,
+		func(r: RivalDef, i: int) -> void: r.levels = i + 1)      # T-380: "níveis = 1" (nível único, os últimos chefes)
 	_number(g, ed, "creator.f.min_fame", rv.min_fame, 0, 99999, func(r: RivalDef, v: int) -> void: r.min_fame = v)
 	_number(g, ed, "creator.f.min_destaque", rv.min_destaque, 0, 99999, func(r: RivalDef, v: int) -> void: r.min_destaque = v)
 	var stages: Array = [""]
@@ -84,7 +91,7 @@ static func _appears(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 		box.add_child(GarageStyle.text(Tr.t("creator.appears_none"), 11, GarageStyle.DIM))
 		return
 	var opts: Array = [Tr.t("creator.by_encounters")]
-	for n in range(1, RivalCatalog.LEVELS + 1):                  # T-375: 2 levels
+	for n in range(1, rv.level_count() + 1):                     # T-375: 2 levels (T-380: 1 = single level)
 		opts.append(Tr.t("creator.level_n", [n]))
 	for s in st:
 		var row := HBoxContainer.new()
@@ -101,7 +108,7 @@ static func _appears(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 		ob.name = "StageLevel_" + sid
 		for o in opts:
 			ob.add_item(String(o))
-		ob.selected = clampi(int(rv.stage_levels.get(sid, 0)), 0, RivalCatalog.LEVELS)
+		ob.selected = clampi(int(rv.stage_levels.get(sid, 0)), 0, rv.level_count())
 		ob.item_selected.connect(func(i: int) -> void: ed.change_rival(func(r: RivalDef) -> void:
 			var d: Dictionary = r.stage_levels.duplicate()
 			if i == 0:

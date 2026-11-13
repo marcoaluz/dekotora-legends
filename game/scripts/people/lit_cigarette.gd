@@ -1,6 +1,6 @@
 class_name LitCigarette
 extends Node3D
-## T-316: the lit cigarette between the lips of a 3D figure (the boss Ryu, RivalFigure "rival1"). Built from primitive
+## T-316: the lit cigarette between the lips of a 3D figure (the boss Daigo Tanaka, RivalFigure "rival1"). Built from primitive
 ## meshes (no texture files): filter, paper, a short ash ring and the ember at the tip. The ember is emissive orange
 ## (it blooms with the studio glow, no dynamic light) and breathes slowly, with a stronger "drag" every few seconds;
 ## a tiny soft halo billboard sits on it. Thin smoke rises from the tip: CPUParticles3D (Compatibility renderer), a few

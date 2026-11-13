@@ -59,11 +59,11 @@ func test_rivals_live_in_folders() -> void:
 		check(ResourceLoader.exists(RivalCatalog.def_path(id)), "%s/rival.tres" % id)
 		check(RivalCatalog.has_levels(id), "%s com nivel_1..2.tres (T-375)" % id)
 		check(not FileAccess.file_exists(RivalCatalog.DIR + id + ".tres"), "arquivo solto antigo de %s saiu" % id)
-	check_eq(ids.slice(0, 4), ["boss_kanto", "rival_coast", "rival_urban", "rival_mountain"], "ordem da lista (slot): Ryu primeiro, depois os rivais comuns")
+	check_eq(ids.slice(0, 4), ["boss_kanto", "rival_coast", "rival_urban", "rival_mountain"], "ordem da lista (slot): o chefe 1 primeiro, depois os rivais comuns")
 	for st in CampaignDef.main().all_stages():
 		check(st.rival() != null, "etapa %s acha o rival" % st.id)
 	var boss: RivalDef = RivalCatalog.find("boss_kanto")
-	check(boss.boss and boss.boss_rank == 1, "Ryu = caminhao do chefe 1")
+	check(boss.boss and boss.boss_rank == 1, "boss_kanto = caminhao do chefe 1 (Daigo Tanaka)")
 
 
 ## The migrated levels bring the SAME truck the T-313 race built from RivalDef (parts that fit, colours, cab, lights).
@@ -115,19 +115,19 @@ func test_encounter_rule_picks_the_level() -> void:
 func test_stage_forces_a_level_and_empty_falls_back() -> void:
 	_sandbox_root()
 	var rv: RivalDef = RivalCatalog.find("rival_coast")
-	rv.stage_levels = {"ch1_boss_ryu": 2}
-	check_eq(RivalAppearance.choose({}, rv, "ch1_boss_ryu")["wanted"], 2, "chefe 1 sempre nivel 2 no duelo final")
+	rv.stage_levels = {"f01": 2}
+	check_eq(RivalAppearance.choose({}, rv, "f01")["wanted"], 2, "chefe 1 sempre nivel 2 no duelo final")
 	check_eq(RivalAppearance.choose({}, rv, "outra_etapa")["wanted"], 1, "outra etapa: pelos encontros")
 	var empty := RivalLevelDef.new()
 	empty.level = 2
 	RivalStore.save_level("rival_coast", empty)
-	var ch: Dictionary = RivalAppearance.choose({}, rv, "ch1_boss_ryu")
+	var ch: Dictionary = RivalAppearance.choose({}, rv, "f01")
 	check_eq(int(ch["level"]), 1, "nivel 2 vazio cai no 1")
 	for n in [1]:
 		var e := RivalLevelDef.new()
 		e.level = n
 		RivalStore.save_level("rival_coast", e)
-	check(RivalAppearance.choose({}, rv, "ch1_boss_ryu")["def"] == null, "nenhum nivel pronto = caminhao antigo do RivalDef")
+	check(RivalAppearance.choose({}, rv, "f01")["def"] == null, "nenhum nivel pronto = caminhao antigo do RivalDef")
 	var legacy: RivalLevelDef = RivalLevelDef.from_legacy(rv)
 	check_eq(legacy.installed.size(), rv.part_ids.size(), "caminhao antigo com todas as pecas")
 	rv.stage_levels = {}
@@ -238,7 +238,7 @@ func test_freeze_writes_the_report() -> void:
 	var out: Dictionary = RivalReport.freeze(TMP + "REPORT_RIVAIS.md")
 	check(bool(out["ok"]), "grava o relatorio")
 	var md: String = FileAccess.get_file_as_string(TMP + "REPORT_RIVAIS.md")
-	for t in ["Trovão Rosa", "Ryū", "Poder de cada nível", "cap. 1 etapa 4 chefe", "Problemas"]:
+	for t in ["Trovão Rosa", "Daigo Tanaka", "Poder de cada nível", "cap. 1 etapa 4 chefe", "Problemas"]:
 		check(t in md, "relatorio cita %s" % t)
 	check_eq(int(out["result"]["total"]), RivalCatalog.ids().size(), "todos os rivais")
 	_done()

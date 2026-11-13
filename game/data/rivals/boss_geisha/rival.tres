@@ -5,14 +5,14 @@
 [resource]
 script = ExtResource("1_rv")
 id = &"boss_geisha"
-display_name = "Kikuno"
+display_name = "Miyuki Kanzaki"
 difficulty = 2
 paint = Color(0.93, 0.84, 0.55, 1)
 part_ids = PackedStringArray("fb_fan_stripe", "skirt_neon_twin", "rb_neon_rows", "rocket_neon_dash", "rearpaint_bijin", "roofpaint_07", "mural_geisha_pinkbox", "visor_v_chevron", "deck_led_cyan", "boxlight_dash_top", "boxlight_dash_r", "boxlight_dash_l", "underglow_tube")
 boss = true
 taunt_key = "rival.boss_geisha.taunt"
 truck_key = "rival.boss_geisha.truck"
-crest = "K"
+crest = "M"
 min_fame = 90
 min_destaque = 110
 refuse_key = "rival.boss_geisha.refuse"
@@ -27,4 +27,4 @@ part_style = {
 }
 slot = 9
 boss_rank = 5
-planned_stage = "ch1_boss_geisha"
+planned_stage = "f05"

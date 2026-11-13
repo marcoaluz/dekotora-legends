@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+id = &"daigo_tanaka"
+display_name = "Daigo Tanaka"
+nickname = "Primeiro Chefe"
+kanji = "田中大悟"
+role = &"boss"
+model = ""
+portrait = "res://assets/ui/portraits/rival1.png"
+voice_id = "aniki_m40"
+extra_anims = PackedStringArray()
+scale = 1.0
+offset = Vector3(0, 0, 0)
+tri_budget = 0
+rival_id = "boss_kanto"
+notes = "Chefe das fases 1 e 6. Retrato = foto do 3D (T-301); docs/Personagens tem chefe1.png sem as expressões."

@@ -64,12 +64,12 @@ func test_list_sheet_and_actions() -> void:
 	check_eq(ed.find_children("Free_*", "", true, false).size(), maxi(RivalCatalog.START_SPACES, n0) - n0, "comeca com 20 espacos (ou mais)")
 	var boss_row: Node = ed.find_child("Row_boss_kanto", true, false)
 	var coast_row: Node = ed.find_child("Row_rival_coast", true, false)
-	check(String(boss_row.find_child("Dot1", true, false).get_meta("status")) in ["incomplete", "empty"], "semaforo do nivel 1 do chefe nao esta verde (T-369: o Ryu esta sendo refeito no Criador)")
+	check(String(boss_row.find_child("Dot1", true, false).get_meta("status")) in ["incomplete", "empty"], "semaforo do nivel 1 do chefe nao esta verde (T-369: o chefe 1 esta sendo refeito no Criador)")
 	check(String(coast_row.find_child("Dot2", true, false).get_meta("status")) == "ready", "semaforo verde")
 	check(coast_row.find_child("Dot3", true, false) == null, "T-375: so 2 niveis no semaforo")
 	var name_edit: LineEdit = ed.find_child("F_name", true, false) as LineEdit
-	check(name_edit != null and name_edit.text == "Ryū", "ficha do rival escolhido")
-	for f in ["F_kanji", "F_crest", "F_figure", "F_voice", "F_difficulty", "F_aggression", "F_boss", "F_boss_rank", "F_planned", "StageLevel_ch1_boss_ryu"]:
+	check(name_edit != null and name_edit.text == "Daigo Tanaka", "ficha do rival escolhido")
+	for f in ["F_kanji", "F_crest", "F_figure", "F_voice", "F_difficulty", "F_aggression", "F_boss", "F_boss_rank", "F_planned", "F_levels", "StageLevel_f01"]:
 		check(ed.find_child(f, true, false) != null, "campo %s" % f)
 	ed.new_rival()
 	var nid: String = RivalSession.current_id
@@ -96,7 +96,7 @@ func test_list_sheet_and_actions() -> void:
 	check_eq(_rows(ed).size(), with_boss, "busca")
 	RivalSession.search = ""
 	ed.select("boss_kanto")
-	_press(ed, "CopyPrev2")                         # T-375: Ryu's level 1 is empty -> nothing copied
+	_press(ed, "CopyPrev2")                         # T-375: boss 1's level 1 is empty -> nothing copied
 	check(not RivalCatalog.level("boss_kanto", 2).is_empty() or RivalCatalog.level("boss_kanto", 1).is_empty(), "copiar de nivel vazio nao apaga o 2")
 	ed.select("rival_coast")
 	_press(ed, "Clear2")
@@ -184,7 +184,7 @@ func test_race_uses_the_level_of_the_encounter_and_the_quick_test() -> void:
 	var money: int = gs.money()
 	gs.rival_test = {"rival": "boss_kanto", "level": 2, "time": "day", "intro_only": false, "back": CreatorGate.EDITOR_SCENE}
 	var test: Node = _race(gs, "kanto_1_coast")
-	check_eq(test._trucks[1].body_kind, "base", "teste rapido: rival escolhido (Ryu)")
+	check_eq(test._trucks[1].body_kind, "base", "teste rapido: rival escolhido (chefe 1)")
 	check(test.tod.day_amount > 0.5, "hora escolhida (dia)")
 	test._show_result()
 	check_eq(RivalAppearance.encounters(gs.profile, "boss_kanto"), 0, "teste nao conta encontro")

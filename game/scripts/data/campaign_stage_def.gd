@@ -33,6 +33,9 @@ extends Resource
 ## Save migration (T-313): the old Campaign (T-301/T-304) counted `routes_done[route].won`; a profile that had won this
 ## route there starts with this stage won (reward money/Fame not paid again; the exclusive part is given).
 @export var legacy_route: StringName = &""
+## T-380: stages that must ALL be won before this one opens (besides the previous one): the last two bosses (f11, f12)
+## open only after stages 1 to 10. Empty = only the previous stage (the linear order of the chapter).
+@export var requires: PackedStringArray = []
 
 
 func route() -> RouteDef:
@@ -65,6 +68,23 @@ func time_id() -> StringName:
 		return time_of_day
 	var r: RouteDef = route()
 	return r.time_of_day if r != null else &"night"
+
+
+## T-380: the RaceClimate id of the race (the StageDef climate: "day_rain" in stage 3...; "" there = the time of day, dry).
+func climate_id() -> String:
+	var sd: StageDef = stage_def()
+	if sd != null and sd.climate != "":
+		return sd.climate
+	return String(time_id())
+
+
+## T-380: the single-level stages (the last two bosses): the rival brings his only truck.
+func rival_level_label() -> String:
+	var sd: StageDef = stage_def()
+	var rv: RivalDef = rival()
+	if rv != null and rv.single_level():
+		return "final"
+	return str(sd.rival_level) if sd != null and sd.rival_level > 0 else ""
 
 
 func reward_parts() -> PackedStringArray:

@@ -6,6 +6,7 @@
 script = ExtResource("1_cd")
 id = &"lua_cromada"
 display_name = "Lua Cromada"
+nickname = ""
 kanji = "月光"
 role = &"rival"
 model = ""

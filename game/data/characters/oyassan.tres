@@ -6,6 +6,7 @@
 script = ExtResource("1_cd")
 id = &"oyassan"
 display_name = "Oyassan"
+nickname = "Mecânico"
 kanji = "親父さん"
 role = &"mentor"
 model = "res://assets/characters/oyassan/oyassan.glb"

@@ -9,7 +9,7 @@ static var root: String = DIR
 
 
 static func path_of(id: String) -> String:
-	return root + id + ".tres"
+	return root + IdAliases.stage(id) + ".tres"                # T-380: an old id (ch1_boss_*) finds the new stage
 
 
 static func exists(id: String) -> bool:

@@ -5,14 +5,14 @@
 [resource]
 script = ExtResource("1_rv")
 id = &"boss_drift"
-display_name = "Yuma"
+display_name = "Ren Kurogane"
 difficulty = 2
 paint = Color(0.36, 0.16, 0.78, 1)
 part_ids = PackedStringArray("fb_smooth_chrome", "skirt_chrome_rails", "mirror_stay_frame", "rb_target", "visor_twin_line", "deck_pods_round", "underglow_led")
 boss = true
 taunt_key = "rival.boss_drift.taunt"
 truck_key = "rival.boss_drift.truck"
-crest = "Y"
+crest = "R"
 min_fame = 60
 min_destaque = 80
 refuse_key = "rival.boss_drift.refuse"
@@ -27,4 +27,4 @@ part_style = {
 }
 slot = 8
 boss_rank = 4
-planned_stage = "ch1_boss_drift"
+planned_stage = "f04"

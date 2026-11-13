@@ -9,8 +9,12 @@ const NIGHT := "night"
 const NIGHT_RAIN := "night_rain"
 const DAY := "day"
 const DUSK := "dusk"
+## T-380: rain by day and at dusk exist only in the CAMPAIGN (stages 3 and 10); they are not choices of the lobby/quick race.
+const DAY_RAIN := "day_rain"
+const DUSK_RAIN := "dusk_rain"
 ## Order shown on the screens (lobby, quick race, rival tester).
 const IDS: Array[String] = [NIGHT, NIGHT_RAIN, DAY, DUSK]
+const CAMPAIGN_IDS: Array[String] = [NIGHT, NIGHT_RAIN, DAY, DAY_RAIN, DUSK, DUSK_RAIN]
 
 
 static func valid(c: String) -> bool:
@@ -19,13 +23,13 @@ static func valid(c: String) -> bool:
 
 ## TimeOfDay id (data/time/) of a climate. Unknown ids (e.g. an old "dawn" from --time=) pass through untouched.
 static func time_id(c: String) -> StringName:
-	if c == NIGHT_RAIN:
-		return &"night"
+	if c.ends_with("_rain"):
+		return StringName(c.trim_suffix("_rain"))
 	return StringName(c)
 
 
 static func rain(c: String) -> bool:
-	return c == NIGHT_RAIN
+	return c in [NIGHT_RAIN, DAY_RAIN, DUSK_RAIN]
 
 
 ## Climate of a stretch when nobody chose one (its own time of day, dry).
@@ -41,4 +45,4 @@ static func sanitize(c: Variant) -> String:
 
 ## i18n key of the climate name ("climate.night", ...).
 static func key(c: String) -> String:
-	return "climate." + (c if valid(c) else "route")
+	return "climate." + (c if c in CAMPAIGN_IDS else "route")

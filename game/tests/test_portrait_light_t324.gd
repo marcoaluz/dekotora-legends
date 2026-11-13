@@ -1,5 +1,5 @@
 extends TestCase
-## T-324: the portraits of the boss Ryu (rival1*.png, blender/scripts/build_t313_boss_portraits.py with the low-key
+## T-324: the portraits of the boss Daigo Tanaka (rival1*.png, blender/scripts/build_t313_boss_portraits.py with the low-key
 ## light of lib/t324_portrait_light.py) must not blow the face out again (Marco: "muito estourada, parece que esta
 ## com luz na cara dele, nem da para ver o cigarro"), the lit ember must read orange, and the dialogue box tint of a
 ## mood never brightens the portrait (the confident one was 1.08 in red).

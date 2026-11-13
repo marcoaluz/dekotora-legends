@@ -28,7 +28,7 @@ BOSS_LINES = ["boss_intro", "boss_defeat", "boss_win"]
 # direction (pt)
 VOICES = [
     # ---------------------------------------------------------------- 7 bosses (exclusive voices)
-    ("chefe_01", "chefe", "ryu", "m", 34, "adult", "durona", "grave", "rapido", "kansai", 0.98, 1.04, "15", 1.0,
+    ("chefe_01", "chefe", "daigo_tanaka", "m", 34, "adult", "durona", "grave", "rapido", "kansai", 0.98, 1.04, "15", 1.0,
      "Chefe 1 (rascunho)", "Grave e rouco de fumante, fala rápida e alta em dialeto de Osaka, ri do peito.",
      "Homem japonês de 34 anos de Osaka, barítono grave e rouco (fumante), fala kansai-ben alto e rápido, convencido e "
      "debochado, ri do peito; dono de dekotora que desceu de Naniwa para dominar a serra. Falante nativo de Kansai.",
@@ -36,7 +36,7 @@ VOICES = [
      "and mocking, laughs from the chest, a dekotora boss who came down from Naniwa to rule the mountain road. Native "
      "Kansai speaker, natural speaking voice.",
      "arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave"),
-    ("chefe_02", "chefe", "reika", "f", 26, "young", "yankii", "medio", "rapido", "padrao", 1.03, 1.05, "29", 1.2,
+    ("chefe_02", "chefe", "reika_nakamura", "f", 26, "young", "yankii", "medio", "rapido", "padrao", 1.03, 1.05, "29", 1.2,
      "Chefe 2 (rascunho)", "Voz média brilhante com um rouco de fumaça, sarcástica e teatral, gíria de Tóquio.",
      "Mulher japonesa de 26 anos, voz média e brilhante com um leve rouco, sarcástica e teatral, gíria de rua de Tóquio "
      "rápida e segura; rainha de gangue que trata o viaduto como o palco dela.",
@@ -44,35 +44,35 @@ VOICES = [
      "fast confident Tokyo street slang, a gang queen who treats the elevated highway as her stage. Native Japanese, "
      "not breathy, not childish.",
      "deboche teatral, sobe no fim das frases, ri curto pelo nariz, nunca grita de verdade: provoca"),
-    ("chefe_03", "chefe", "gen", "m", 66, "old", "veterano", "grave", "lento", "padrao", 0.97, 0.94, "15", 0.7,
+    ("chefe_03", "chefe", "takeshi_mori", "m", 66, "old", "veterano", "grave", "lento", "padrao", 0.97, 0.94, "15", 0.7,
      "Chefe 3 (rascunho)", "Velho de 66 anos, grave e áspero, fala devagar com pausas, teimoso e bem-humorado.",
      "Homem japonês de 66 anos, voz grave e áspera de velho caminhoneiro do litoral, fala devagar com pausas, teimoso e "
      "bem-humorado, ri baixo; fala de velho (washi, -ja).",
      "A 66-year-old Japanese man, low weathered raspy voice of an old coastal truck driver, slow speech with pauses, "
      "stubborn and good-humoured, quiet chuckle, old-man speech style. Native Japanese.",
      "pausado, autoridade tranquila, frases que terminam caindo, risada curta e seca"),
-    ("chefe_04", "chefe", "yuma", "m", 21, "young", "debochado", "agudo", "rapido", "padrao", 1.04, 1.06, "29", 1.3,
+    ("chefe_04", "chefe", "ren_kurogane", "m", 21, "young", "debochado", "agudo", "rapido", "padrao", 1.04, 1.06, "29", 1.3,
      "Chefe 4 (rascunho)", "Rapaz de 21 anos, tenor leve e aéreo, relaxado e zombeteiro, acelera quando provoca.",
      "Rapaz japonês de 21 anos, tenor leve e aéreo, relaxado e zombeteiro, arrasta as palavras e de repente acelera, "
      "ri fácil; piloto de drift que desce a serra de lado à noite.",
      "A 21-year-old Japanese young man, light airy tenor, laid-back and teasing, drawls then suddenly speeds up, laughs "
      "easily, a night-time drift racer who goes down the mountain sideways. Native Japanese.",
      "leve e solto, risada fácil, provocação cantada, sem peso na voz"),
-    ("chefe_05", "chefe", "kikuno", "f", 34, "adult", "educado", "medio", "lento", "kyoto", 0.99, 0.93, "29", 0.8,
+    ("chefe_05", "chefe", "miyuki_kanzaki", "f", 34, "adult", "educado", "medio", "lento", "kyoto", 0.99, 0.93, "29", 0.8,
      "Chefe 5 (rascunho)", "Mulher de 34 anos, suave e elegante, sem pressa, fala de Kyoto educada e fria por trás do sorriso.",
      "Mulher japonesa de 34 anos, voz suave, elegante e sem pressa, fala educada no dialeto de Kyoto (kyō-kotoba: "
      "-dosu, -haru, -okureyasu), sorriso na voz mas fria por dentro; gueixa de ouro do litoral.",
      "A 34-year-old Japanese woman, soft elegant unhurried voice, polite Kyoto dialect (kyo-kotoba), a smile in the "
      "voice but cold underneath, refined and composed. Native Kyoto speaker, natural, not breathy, not seductive.",
      "devagar e cortês, nunca levanta a voz, a ameaça vem na doçura; kyō-kotoba revisado por nativo"),
-    ("chefe_06", "chefe", "todo", "m", 52, "old", "educado", "medio", "medio", "padrao", 1.0, 1.0, "29", 0.7,
+    ("chefe_06", "chefe", "renji_kuroda", "m", 52, "old", "educado", "medio", "medio", "padrao", 1.0, 1.0, "29", 0.7,
      "Chefe 6 (rascunho)", "Executivo de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso.",
      "Homem japonês de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso, frases curtas, "
      "nenhuma emoção sobrando; presidente de empresa de transporte.",
      "A 52-year-old Japanese man, crisp clipped mid-range voice, cold precise business keigo, short sentences, no wasted "
      "emotion, a transport company president. Native Japanese.",
      "seco e exato, cada sílaba no lugar, desprezo educado, nunca grita"),
-    ("chefe_07", "chefe", "shishido", "m", 62, "old", "veterano", "grave", "lento", "hiroshima", 0.95, 0.92, "15", 0.6,
+    ("chefe_07", "chefe", "daichi_shirogane", "m", 62, "old", "veterano", "grave", "lento", "hiroshima", 0.95, 0.92, "15", 0.6,
      "Chefe 7 (rascunho)", "Patriarca de 62 anos, o mais grave de todos, fala muito lenta e pesada; sugestão de dialeto de Hiroshima.",
      "Homem japonês de 62 anos, a voz mais grave e pesada do jogo, fala muito lenta, cada frase é uma sentença; "
      "patriarca (oyabun) da Dinastia Cromada. Sugestão: dialeto de Hiroshima (-jaken, -ken), a confirmar com o Marco.",

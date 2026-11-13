@@ -1,5 +1,5 @@
 extends TestCase
-## T-316: the boss Ryu (RivalFigure "rival1") holds a LIT cigarette between the lips: a LitCigarette on a
+## T-316: the boss Daigo Tanaka (RivalFigure "rival1") holds a LIT cigarette between the lips: a LitCigarette on a
 ## BoneAttachment3D of the head bone (it follows the idle), with the glowing ember and the smoke particles
 ## (CPUParticles3D, few and short-lived; none on Baixa). Nothing of it in the simulation.
 

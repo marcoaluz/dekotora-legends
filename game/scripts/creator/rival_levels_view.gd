@@ -21,9 +21,14 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef, compare_open: bool
 	sec.name = "Levels"
 	box.add_child(sec)
 	var stats: Dictionary = {}
-	for n in range(1, RivalCatalog.LEVELS + 1):
+	var count: int = rv.level_count()                         # T-380: 1 = single level (no Level 2, no ladder warning)
+	for n in range(1, count + 1):
 		stats[n] = RivalTruck.stats(RivalCatalog.level(id, n))
-	var warns: Array = RivalTruck.ladder_warnings(stats)
+	var warns: Array = RivalTruck.ladder_warnings(stats) if count >= 2 else []
+	if count == 1:
+		var one: Label = GarageStyle.text(Tr.t("creator.single_level_hint"), 11, GarageStyle.DIM)
+		one.name = "SingleLevel"
+		box.add_child(one)
 	if not warns.is_empty():
 		var w: Label = GarageStyle.text("", 12, GarageStyle.GOLD)
 		w.name = "LadderWarnings"
@@ -35,7 +40,7 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef, compare_open: bool
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	box.add_child(row)
-	for n in range(1, RivalCatalog.LEVELS + 1):
+	for n in range(1, count + 1):
 		row.add_child(_card(ed, rv, n, stats[n]))
 	_other_copy(box, ed, rv)
 	_quick_test(box, ed)

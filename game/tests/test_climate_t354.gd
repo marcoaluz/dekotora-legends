@@ -51,10 +51,11 @@ func test_campaign_order_and_times_unchanged() -> void:
 	var st: Array[CampaignStageDef] = CampaignDef.main().all_stages()
 	var ids: Array[String] = []
 	for s in st:
-		ids.append("%s@%s" % [s.route_id, s.time_id()])
-	check_eq(ids, ["kanto_3_mountain@night", "kanto_2_viaduct@night", "kanto_1_coast@day", "kanto_3_mountain@night",
-		"kanto_1_coast@dusk", "kanto_2_viaduct@night", "kanto_3_mountain@night"],
-		"Campanha (T-369, 7 chefes): Ryu na Montanha a noite, punk no Viaduto, veterano na Costa de dia, jovem na Montanha, gueixa na Costa ao entardecer, terno no Viaduto, Oyabun na Montanha")
+		ids.append("%s@%s" % [s.route_id, s.climate_id()])
+	check_eq(ids, ["kanto_3_mountain@night", "kanto_2_viaduct@dusk", "kanto_1_coast@day_rain", "kanto_3_mountain@night",
+		"kanto_1_coast@dusk", "kanto_3_mountain@dusk", "kanto_1_coast@day", "kanto_2_viaduct@night_rain", "kanto_3_mountain@night",
+		"kanto_1_coast@dusk_rain", "kanto_2_viaduct@night", "kanto_3_mountain@night"],
+		"Campanha oficial (T-380, 12 fases): rota, hora e chuva de cada fase")
 
 
 func test_lengths_follow_the_durations() -> void:
@@ -150,10 +151,15 @@ func test_race_scene_uses_the_climate() -> void:
 	check_eq(race.climate, "day", "sem escolha = hora da rota (Montanha de dia)")
 	check(not race.rain and not _has_rain_fx(race), "sem chuva")
 	race.free()
-	var boss: CampaignStageDef = load("res://data/campaign/ch1_boss_ryu.tres") as CampaignStageDef
+	var boss: CampaignStageDef = load("res://data/campaign/f01.tres") as CampaignStageDef
 	race = _race("kanto_3_mountain", "day", boss)
-	check_eq(race.tod.id, &"night", "Campanha manda: o chefe Ryu corre a noite mesmo com clima escolhido")
+	check_eq(race.tod.id, &"night", "Campanha manda: a fase 1 (Daigo) corre a noite mesmo com clima escolhido")
 	check(not race.rain, "Campanha sem chuva")
+	race.free()
+	var wet: CampaignStageDef = load("res://data/campaign/f03.tres") as CampaignStageDef   # T-380: dia com chuva
+	race = _race("kanto_1_coast", "night", wet)
+	check_eq(race.tod.id, &"day", "fase 3 de dia")
+	check(race.rain and race.climate == "day_rain", "fase 3 com chuva (clima so da Campanha)")
 	race.free()
 	var gs: Node = Engine.get_main_loop().root.get_node("GameState")
 	gs.pending_stage = null

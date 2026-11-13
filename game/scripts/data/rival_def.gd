@@ -35,7 +35,18 @@ extends Resource
 @export var planned_stage: String = ""         # CampaignStageDef id where the creator plans to use the rival ("" = none)
 ## Forced level per campaign stage: {stage_id: 1|2}; a stage not listed uses the encounter count (RivalAppearance).
 @export var stage_levels: Dictionary = {}
+## T-380: how many trucks this rival has: 2 (Level 1 + Level 2, the default) or 1 = SINGLE LEVEL (the last bosses of the
+## campaign: one truck, already at the final strength; only nivel_1.tres is used and nothing asks for a Level 2).
+@export var levels: int = 2
 @export var notes: String = ""
+
+
+func level_count() -> int:
+	return clampi(levels, 1, RivalCatalog.LEVELS)
+
+
+func single_level() -> bool:
+	return level_count() == 1
 
 
 ## Styles for TruckNode.apply_loadout: the same `part_style` on each part id.
