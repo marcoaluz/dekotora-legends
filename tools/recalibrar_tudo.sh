@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# T-370: "recalibrar tudo". Rode depois de trocar as músicas das fases (arquivos em game/assets/audio/music/ + tools/musicas.csv).
-# 1) liga música -> fase (data/stages), 2) importa o áudio novo, 3) acha o comprimento de cada pista para durar a música,
-# 4) reescreve docs/CALIBRACAO_PISTAS.md. Uso (raiz do projeto, Git Bash):  bash tools/recalibrar_tudo.sh
+# T-370 / T-380: "recalibrar tudo". Rode depois de trocar a música de qualquer fase:
+#   1) mude a linha da fase em tools/musicas.csv (pasta_origem, arquivo_original, arquivo_final; provisoria = sim/vazio);
+#   2) rode este script (raiz do projeto, Git Bash):  bash tools/recalibrar_tudo.sh
+# Ele: converte as músicas novas de docs/Personagens/ para .ogg (Blender), liga música -> fase (data/stages), importa o áudio,
+# acha o comprimento de cada pista para o bot de referência levar "música + 5 s" (±2 s), reescreve docs/CALIBRACAO_PISTAS.md e a
+# coluna duracao_s do CSV (lida do arquivo pelo Godot).
 set -e
 cd "$(dirname "$0")/.."
 source tools/env.sh
+"$BLENDER" -b --factory-startup --python tools/converter_musicas_t380.py 2>&1 | grep -E "MUSICA" || true
 PYTHONIOENCODING=utf-8 python -I tools/gen_t370_data.py
 "$GODOT" --headless --path game --import > /dev/null 2>&1 || true
 "$GODOT" --headless --path game -s res://tools_dev/calibrar_pista.gd 2>&1 | grep -E "CALIBRA|SCRIPT" || true

@@ -14,8 +14,10 @@ const KEEP_AFTER_FEATURE_M: float = 250.0
 const MIN_ROUTE_M: float = 800.0
 
 
-## Intervals (start z, end z) of everything tied to meters.
-static func feature_intervals(route: RouteDef) -> Array[Vector2]:
+## Intervals (start z, end z) of everything tied to meters. T-380: `with_events` = false leaves out the fixed EVENTS (road works,
+## an accident): a stage shorter than its route may end before one of them (the event is simply dropped from that stage),
+## but never before a tunnel, a bridge or a 2-lane section (the structure of the stretch).
+static func feature_intervals(route: RouteDef, with_events: bool = true) -> Array[Vector2]:
 	var out: Array[Vector2] = []
 	for t in route.tunnels:
 		out.append(Vector2(t.x, t.x + t.y))
@@ -23,21 +25,23 @@ static func feature_intervals(route: RouteDef) -> Array[Vector2]:
 		out.append(Vector2(b.x, b.x + b.y))
 	for ls in route.lane_sections:
 		out.append(Vector2(float(ls.get("start", 0.0)), float(ls.get("end", 0.0))))
-	for e in route.events:
-		out.append(Vector2(float(e.get("z", 0.0)), float(e.get("z", 0.0)) + float(e.get("length", 0.0))))
+	if with_events:
+		for e in route.events:
+			out.append(Vector2(float(e.get("z", 0.0)), float(e.get("z", 0.0)) + float(e.get("length", 0.0))))
 	return out
 
 
-static func feature_end(route: RouteDef) -> float:
+static func feature_end(route: RouteDef, with_events: bool = false) -> float:
 	var m: float = 0.0
-	for iv in feature_intervals(route):
+	for iv in feature_intervals(route, with_events):
 		m = maxf(m, iv.y)
 	return m
 
 
-## The shortest length the route can be cut to (after its last feature, with a margin).
+## The shortest length the route can be cut to (after its last tunnel / bridge / 2-lane section, with a margin; T-380: the
+## fixed events past the cut are dropped from the shorter copy).
 static func min_length(route: RouteDef) -> float:
-	return maxf(feature_end(route) + KEEP_AFTER_FEATURE_M, MIN_ROUTE_M)
+	return maxf(feature_end(route, false) + KEEP_AFTER_FEATURE_M, MIN_ROUTE_M)
 
 
 ## Sections of the route that touch no feature (and are away from the start and the arrival): the pool that is repeated.
@@ -105,6 +109,13 @@ static func extended(route: RouteDef, extra_m: float, limit_s: float = 0.0) -> R
 				last["length"] = l2 - cut
 				cut = 0.0
 	r.sections = secs
+	if extra_m < -1.0:                                     # T-380: events past the new end (minus the arrival area) leave
+		var end_ok: float = r.length_m() - EDGE_END_M
+		var evs: Array[Dictionary] = []
+		for e in route.events:
+			if float(e.get("z", 0.0)) + float(e.get("length", 0.0)) <= end_ok:
+				evs.append((e as Dictionary).duplicate())
+		r.events = evs
 	if limit_s > 0.0:
 		r.deadline_s = limit_s
 	return r

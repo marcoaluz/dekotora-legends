@@ -1,15 +1,16 @@
 class_name StageCalibrator
 extends RefCounted
 ## T-370: finds how many meters to add to (or cut from) the end of a stage's route so the reference bot (ReferenceBot) takes
-## the stage's reference time (music duration - margin) within +-TOLERANCE. Secant-like iteration on the extra length.
+## the stage's reference time within +-TOLERANCE_S. T-380: reference = music duration + margin (5 s), tolerance +-2 s.
+## Secant-like iteration on the extra length.
 ## Pure (no scene tree): the headless tool (tools_dev/calibrar_pista.gd) and the tests call it.
 
-const TOLERANCE: float = 0.03            # +-3% of the reference time
-const GOAL: float = 0.012                # the search stops when it is this close
-const MAX_ITER: int = 10
+const TOLERANCE_S: float = StageDef.TOLERANCE_S   # T-380: +-2 s of the reference time
+const GOAL_S: float = 0.5                # the search stops when it is this close (s)
+const MAX_ITER: int = 12
 
 
-## Returns {extra_m, time_s, error (signed fraction), length_m, ref_s, base_time_s, base_length_m, iterations, ok (within the
+## Returns {extra_m, time_s, error (signed fraction), error_s (signed seconds), length_m, ref_s, base_time_s, base_length_m, iterations, ok (within the
 ## tolerance), clamped (the music is too short for the route: it was cut as much as it can be)}.
 static func calibrate(stage: StageDef) -> Dictionary:
 	var route: RouteDef = stage.route()
@@ -26,17 +27,17 @@ static func calibrate(stage: StageDef) -> Dictionary:
 	var extra: float = maxf((target - t0) * (base_len / maxf(t0, 1.0)), min_extra)
 	var best_extra: float = 0.0
 	var best_t: float = t0
-	var best_err: float = absf(t0 - target) / target
+	var best_err: float = absf(t0 - target)
 	for i in MAX_ITER:
 		var r: RouteDef = RouteStretch.extended(route, extra)
 		var t: float = ReferenceBot.time_for(r)
-		var err: float = (t - target) / target
+		var err: float = t - target
 		out["iterations"] = i + 1
 		if absf(err) < best_err:
 			best_err = absf(err)
 			best_extra = extra
 			best_t = t
-		if absf(err) <= GOAL:
+		if absf(err) <= GOAL_S:
 			break
 		var speed: float = r.length_m() / maxf(t, 1.0)                      # m/s of this attempt
 		var next: float = maxf(extra + (target - t) * speed, min_extra)
@@ -47,9 +48,10 @@ static func calibrate(stage: StageDef) -> Dictionary:
 	out["extra_m"] = best_extra
 	out["time_s"] = best_t
 	out["error"] = (best_t - target) / target
+	out["error_s"] = best_t - target
 	out["length_m"] = final_route.length_m()
-	out["ok"] = absf(float(out["error"])) <= TOLERANCE
-	out["clamped"] = best_extra <= min_extra + 1.0 and best_t > target * (1.0 + TOLERANCE)
+	out["ok"] = absf(best_t - target) <= TOLERANCE_S
+	out["clamped"] = best_extra <= min_extra + 1.0 and best_t > target + TOLERANCE_S
 	return out
 
 

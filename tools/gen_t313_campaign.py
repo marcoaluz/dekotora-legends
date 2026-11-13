@@ -225,3 +225,66 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- T-380: docs/CAMPANHA_HISTORIA.md (gerado, não editar à mão)
+
+CHAR_INFO = {  # personagem: (nome, título, caminhão, modelo, voz)
+    "daigo_tanaka": ("Daigo Tanaka", "O Homem de Naniwa", "Naniwa Tatsu-maru", "base", "aniki_m40"),
+    "reika_nakamura": ("Reika Nakamura", "A Rainha Rosa do Viaduto", "Kurobara-maru", "base", "yankii_f22"),
+    "takeshi_mori": ("Takeshi Mori", "O Dragão de Aço", "Tetsuryū-maru", "dump", "oyaji_m60"),
+    "ren_kurogane": ("Ren Kurogane", "A Lua Cromada", "Gekkō-maru", "tanker", "kozo_m19"),
+    "miyuki_kanzaki": ("Miyuki Kanzaki", "A Gueixa de Ouro", "Sakura-maru", "pinkbox", "reigi_f32"),
+    "renji_kuroda": ("Renji Kuroda", "O Presidente", "Shachō-maru", "alubox", "leader_m35"),
+    "daichi_shirogane": ("Daichi Shirogane", "O Oyabun", "Shirogane-maru", "longo", "boss_m50"),
+}
+ROUTE_PT = {"kanto_3_mountain": "Serra de Hakone", "kanto_2_viaduct": "Viaduto de Tóquio", "kanto_1_coast": "Costa de Shōnan"}
+CLIMATE_PT = {"night": "noite", "dusk": "entardecer", "day": "dia", "night_rain": "noite com chuva", "day_rain": "dia com chuva",
+              "dusk_rain": "entardecer com chuva"}
+EXPR_PT = {"taunt": "debochando/ganhou", "angry": "bravo", "confident": "sério", "talk": "falando", "win": "venceu", "lose": "perdeu"}
+PARTS = [("intro", "Antes da corrida (tela da Campanha)"), ("react_win", "Ao GANHAR, na tela de resultado (o chefe fica bravo e depois sério)"),
+         ("win", "Depois de ganhar (volta à Campanha: a história continua)"), ("react_lose", "Ao PERDER, na tela de resultado"),
+         ("lose", "Depois de perder")]
+
+
+def write_story_doc():
+    L = ["# A história da Campanha: a Dinastia Cromada (capítulo 1, Kantō, 12 fases)", "",
+         "Gerado por `python -I tools/gen_t313_campaign.py` a partir de **`tools/campaign_story_t380.py`** (a fonte das falas; T-380 "
+         "trocou os nomes dos chefes e montou as 12 fases). Não edite este arquivo à mão.", "",
+         "## Enredo", "",
+         "Sete reis dominam sete trechos da estrada de Kantō: a **Dinastia Cromada**. O mecânico **Oyassan** (o da garagem) foi um dos "
+         "Sete e saiu quando **Daichi Shirogane**, o Oyabun, transformou a família em negócio. O jogador, aprendiz do Oyassan, derruba os "
+         "cinco primeiros reis (fases 1 a 5), enfrenta a revanche de cada um com o caminhão mais forte (fases 6 a 10) e só então chega aos "
+         "dois do topo: **Renji Kuroda** (fase 11) e **Daichi Shirogane** (fase 12). As fases 11 e 12 só abrem com as fases 1 a 10 vencidas.", "",
+         "O protagonista é **escolhido pelo jogador**: **Kaito** (ele) ou **Aiko** (ela). As falas dele(a) não usam palavras de gênero.", "",
+         "| # | Chefe | Título | Trecho / hora | Nível do caminhão | Caminhão | Voz | Fama exigida | Prêmio |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for s in STAGES:
+        name, title, truck, body, voice = CHAR_INFO[s["character"]]
+        clim = CLIMATE_PT[s["climate"] or s["time"]]
+        lv = "único (final)" if s["number"] >= 11 else str(s["level"])
+        L.append("| %d | %s | %s | %s, %s | %s | %s (%s) | %s | %d | ¥%s + %d Fama |" % (
+            s["number"], name, title, ROUTE_PT[s["route"]], clim, lv, truck, body, voice, s["fame"],
+            "{:,}".format(s["money"]).replace(",", "."), s["fame_rw"]))
+    L += ["", "Fama exigida e prêmios são **proposta** (docs/BALANCEAMENTO.md); as fases 6 a 10 são novas (T-380).", ""]
+    for s in STAGES:
+        name, title = CHAR_INFO[s["character"]][:2]
+        L.append("## %d. %s: %s" % (s["number"], STAGE_NAMES[s["id"]][0], name))
+        L.append("")
+        for part, head in PARTS:
+            L.append("**%s**" % head)
+            L.append("")
+            for who, expr, voice, pt, _en in s[part]:
+                tag = ("chefe, rosto " + EXPR_PT.get(expr, expr)) if who == "rival" else ("VOCÊ (protagonista), rosto " + EXPR_PT.get(expr, expr))
+                if voice:
+                    tag += " · voz " + voice
+                L.append("- *%s:* %s" % (tag, pt))
+            L.append("")
+    path = os.path.join(ROOT, "docs", "CAMPANHA_HISTORIA.md")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(L))
+    print("T313_DATA", os.path.relpath(path, ROOT))
+
+
+if __name__ == "__main__":
+    write_story_doc()

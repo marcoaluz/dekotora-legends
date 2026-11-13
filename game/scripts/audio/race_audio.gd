@@ -25,6 +25,8 @@ const AMBIENT_UNDER_DB: float = -7.0   # ambiente por baixo da musica
 const AMBIENT_RISE_S: float = 6.0      # tempo para o ambiente assumir depois do fim da musica
 const AMBIENT_BED: float = 0.22        # peso minimo do vento/estrada depois do verde (sempre um "leito" de som)
 const MUSIC_DB: float = -4.0
+var _duck_db: float = 0.0              # T-380: light ducking of the stage music (thunder), back to 0 by itself
+const DUCK_BACK_DB_S: float = 6.0      # dB per second the duck recovers
 var sim: RaceSim                       # T-141: para o volume das batidas dos outros pela distancia (null = so as do jogador)
 const CRASH_HEAR_M: float = 150.0      # m: batida de outro caminhao mais longe que isto nao se ouve
 ## T-139: sons dos eventos de pista. Os nomes novos (docs/AUDIO_ELEVENLABS.md) entram quando o arquivo existir;
@@ -144,6 +146,17 @@ func _update_stage_music(dt: float, countdown: float) -> void:
 		return
 	if absf(_stage_player.get_playback_position() - _music_clock) > 0.5:
 		_stage_player.seek(_music_clock)             # o relogio da corrida manda
+	_duck_db = minf(_duck_db + DUCK_BACK_DB_S * dt, 0.0)
+	_stage_player.volume_db = MUSIC_DB + _duck_db
+
+
+## T-380: the thunder lowers the stage music a little (`db` < 0), which comes back by itself in about a second.
+func duck_music(db: float) -> void:
+	_duck_db = minf(_duck_db, db)
+
+
+func duck_db() -> float:
+	return _duck_db
 
 
 ## Ambient gain offset (dB): under the music while it plays, rising to 0 dB after it ends.
