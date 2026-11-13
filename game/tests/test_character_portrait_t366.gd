@@ -29,7 +29,7 @@ func test_source_images_exist_in_docs() -> void:
 	if not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path("res://../docs/Personagens")):
 		return
 	for id in CharacterPortrait.IDS:
-		var p: String = ProjectSettings.globalize_path("res://../docs/Personagens/" + id + ".png")
+		var p: String = load("res://tools_dev/make_portraits_t366.gd").src_of(id + ".png")   # T-380: also in the per-character folders
 		check(FileAccess.file_exists(p), "imagem de origem em docs/Personagens: " + id)
 
 

@@ -7,6 +7,20 @@ extends SceneTree
 ## No `_neutral` source? Falls back to the old manual bust crop of docs/Personagens/<id>.png (`RECTS`: x, y, width in px).
 
 const SRC_DIR: String = "res://../docs/Personagens/"
+
+
+## T-380: the Marco moved the images into one folder per character (docs/Personagens/<Nome - apelido>/): looks in the
+## folder itself and then in its subfolders. Returns the absolute path (the flat one if nowhere: the caller reports it).
+static func src_of(file: String) -> String:
+	var root: String = ProjectSettings.globalize_path(SRC_DIR)
+	if FileAccess.file_exists(root + file):
+		return root + file
+	for d in DirAccess.get_directories_at(root):
+		if FileAccess.file_exists(root + d + "/" + file):
+			return root + d + "/" + file
+	return root + file
+
+
 const OUT_DIR: String = "res://assets/ui/portraits/"
 const OUT_W: int = 512
 const OUT_H: int = 640
@@ -63,16 +77,16 @@ func _initialize() -> void:
 		if not only.is_empty() and not only.has(id):
 			continue
 		var row: Array[Image] = []
-		var base: String = ProjectSettings.globalize_path(SRC_DIR + id + "_neutral.png")
+		var base: String = src_of(id + "_neutral.png")
 		var neutral: Image
 		if FileAccess.file_exists(base):
 			neutral = _cut(base, [], id + ".png")
 		else:
-			neutral = _cut(ProjectSettings.globalize_path(SRC_DIR + id + ".png"), RECTS[id] as Array, id + ".png")
+			neutral = _cut(src_of(id + ".png"), RECTS[id] as Array, id + ".png")
 		if neutral != null:
 			row.append(neutral)
 		for ex in EXPRESSIONS:
-			var p: String = ProjectSettings.globalize_path(SRC_DIR + id + "_" + ex + ".png")
+			var p: String = src_of(id + "_" + ex + ".png")
 			if FileAccess.file_exists(p):
 				var im: Image = _cut(p, [], id + "_" + ex + ".png")
 				if im != null:
