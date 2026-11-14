@@ -272,7 +272,7 @@ def main():
                     if set_line(os.path.join(d, r, "rival.tres"), "voice", vid):
                         print("T394_LIGOU rival %s -> %s" % (r, vid))
     with open(CSV_OUT, "w", encoding="utf-8", newline="") as f:
-        csv.writer(f).writerows(rows_csv)
+        csv.writer(f, lineterminator="\n").writerows(rows_csv)
     print("T394_FALAS total=%d csv=%s" % (len(rows_csv) - 1, os.path.relpath(CSV_OUT, ROOT)))
     if over:
         print("T394_DURACAO_FORA (0,6 a 2,5 s): " + "; ".join(over))

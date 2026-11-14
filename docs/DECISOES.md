@@ -3476,3 +3476,35 @@ Resposta do Marco à decisão 1 da `docs/AUDITORIA_PECAS.md` (seção 6): opçã
 - Preço/Destaque da Reika = PROPOSTA (faixa das lendárias do Daigo): mural 60.000/+46, traseira 30.000/+26, teto
   24.000/+20 (`docs/BALANCEAMENTO.md`). O caminhão da Reika NÃO foi montado (o Marco monta no editor de rivais).
 - Bots e rivais aleatórios não usam (listas fixas em `TruckConfig`); protocolo de rede igual (33); só local (Campanha).
+
+## 2026-11-14 · T-394 · A voz de cada chefe, as falas novas e o editor ouvindo
+**Decidido pelo Marco (pedido da T-394):** cada chefe usa a voz que ele criou no ElevenLabs (amostra na pasta do
+personagem): Daigo Tanaka = `Homem_Jovem_adulto_ch1`, Reika Nakamura = `Mulher_jovem_animada`, Takeshi Mori =
+`Homem_Adulto_gord`, Ren Kurogane = `Homem_voz_energica_jovem`, Miyuki Kanzaki = `MUlher_voz_normal`, Renji Kuroda =
+`Homem_Jovem_boa`, Daichi Shirogane = `Homem_voz_forte_centrada` (os 7 nomes batem com os arquivos). As vozes ficam em
+`chefe_01`…`chefe_07` (status "escolhida" até chegar o áudio). Falas novas em japonês; o Marco cola o texto no
+ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelido>/voz/<id>.mp3` e roda o importador.
+**Decidido pelo Claude (confirmar):**
+- **Falas por chefe:** 16 de base (2 entrada, 3 provocação, 1 acelerada, 2 ao ultrapassar, 2 ao ser ultrapassado,
+  2 batida, 2 vitória, 2 derrota; a "acelerada" foi acrescentada para chegar às 16 pedidas) + 3 de revanche (Daigo,
+  Takeshi, Reika Nakamura, Ren, Miyuki) ou 2 de último chefe (Renji e Daichi) = 131 falas. Fonte única:
+  `tools/falas_chefes_t394.py` → `game/data/voices/chefe_0N/falas.tres` (`VoiceOwnLine`), `docs/AUDIO_VOZES.md`,
+  `docs/audio_falas_chefes_t394.csv`, `docs/REVISAO_JAPONES.md` seção 4 (todas pendentes de nativo).
+- **Na corrida o chefe fala só as falas dele** (`VoiceBank.candidates`); o perfil de 24 falas do banco fica de reserva.
+  Abertura do duelo: 1º encontro = entrada; caminhão nível 2 (2º encontro, fases 6 a 10) = revanche; rival de nível único
+  (fases 11 e 12) = último chefe (`RivalAppearance.duel_context`, `VoiceBank.opening_line`; vale também no "Testar
+  abertura" do editor e no botão Voz da aba Fases).
+- **Registro de fala:** Daigo kansai-ben (Homem de Naniwa); Reika Nakamura fala de Tóquio teatral (atashi); Takeshi fala de
+  velho (washi, -ja); Ren gíria jovem; Miyuki kyō-kotoba leve (-dosu, -e, ōkini); Renji keigo de negócios (cai quando
+  perde); Daichi fala de chefe yakuza (washi, -ja) **sem** marcar o dialeto de Hiroshima.
+- **Quem é diferente de quem** medido nas amostras (`tools/analisar_amostras_vozes_t394.py`: altura, melodia, sílabas/s).
+  Parecidas no original: Daigo × Ren e Takeshi × Daichi. O jogo separa com pós-processamento dentro de ±5% (Daigo altura
+  0,96; Ren 1,04 e vel. 1,02; Takeshi 1,03 e 0,98; Daichi 0,95 e 0,93; Renji vel. 1,04; Miyuki vel. 0,97). Regra de
+  "parecida": altura < 1,5 semitom, ritmo < 0,5 sílaba/s e melodia < 4 semitons (`VoiceCast.measured_close`).
+- **Editor:** botão "Amostra da voz" (ficha do rival e Banco de vozes) toca o mp3 do ElevenLabs direto da pasta do
+  personagem (só PC; não entra no jogo); lista das falas com a situação; "parecida no original" em cinza no Banco.
+- **Rival de nível único** também na garagem do editor (só o botão N1, Ctrl+2 não abre nível 2), na tabela de comparar,
+  no "copiar para o nível" e no teste rápido; o relatório conta 1 nível para eles ("8 de 20").
+- **Não tocado:** `game/data/rivals/boss_kanto/rival.tres` (alteração do Marco em andamento): o Daigo ainda corre com
+  `aniki_m40` até trocar a linha `voice` para `chefe_01` (o editor mostra o aviso "personagem e rival com vozes
+  diferentes"). Imagens do Daigo não geradas (a sessão não tinha a Meshy): prompts em `docs/IMAGENS_DAIGO.md`.
