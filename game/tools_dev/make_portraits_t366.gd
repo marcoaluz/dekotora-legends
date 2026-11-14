@@ -1,7 +1,7 @@
 extends SceneTree
 ## T-366 / T-367: cuts the portraits of the characters (docs/Personagens/*.png, concept images made in Meshy) into what the
 ## game shows (assets/ui/portraits/<id>.png and <id>_<expr>.png, 512x640). The portrait is the IMAGE, never a render of the 3D model.
-## godot --headless --path game -s res://tools_dev/make_portraits_t366.gd [-- --only=id1,id2] [--sheet=ABS.png]
+## godot --headless --path game -s res://tools_dev/make_portraits_t366.gd [-- --only=id1,id2] [--sheet=ABS.png] [--opaque]
 ## Expressions (T-367): neutral (= <id>.png), talk, win, lose, angry. Sources: docs/Personagens/<id>_<expr>.png (3:4 bust made
 ## by Meshy image-to-image from the concept image, same face). The image is cut to 4:5 from the TOP (full width).
 ## No `_neutral` source? Falls back to the old manual bust crop of docs/Personagens/<id>.png (`RECTS`: x, y, width in px).
@@ -19,6 +19,19 @@ static func src_of(file: String) -> String:
 		if FileAccess.file_exists(root + d + "/" + file):
 			return root + d + "/" + file
 	return root + file
+
+
+## T-393: prefer the version WITHOUT background (<name>_semfundo.png, made by blender/scripts/build_t393_semfundo.py next
+## to each original); `--opaque` uses the originals (with the grey background) as before.
+static var use_cutout: bool = true
+
+
+static func pick(file: String) -> String:
+	if use_cutout:
+		var cut: String = src_of(file.get_basename() + "_semfundo.png")
+		if FileAccess.file_exists(cut):
+			return cut
+	return src_of(file)
 
 
 const OUT_DIR: String = "res://assets/ui/portraits/"
@@ -57,6 +70,7 @@ func _cut(src_path: String, rect: Array, dst: String) -> Image:
 	var h: int = int(round(float(w) * 1.25))
 	x = clampi(x, 0, maxi(img.get_width() - w, 0))
 	y = clampi(y, 0, maxi(img.get_height() - h, 0))
+	img.convert(Image.FORMAT_RGBA8)
 	var crop: Image = img.get_region(Rect2i(x, y, mini(w, img.get_width() - x), mini(h, img.get_height() - y)))
 	crop.resize(OUT_W, OUT_H, Image.INTERPOLATE_LANCZOS)
 	crop.save_png(ProjectSettings.globalize_path(OUT_DIR + dst))
@@ -72,21 +86,23 @@ func _initialize() -> void:
 			only = a.substr(7).split(",")
 		elif a.begins_with("--sheet="):
 			sheet = a.substr(8)
+		elif a == "--opaque":
+			use_cutout = false
 	var rows: Array = []   # each: Array[Image] (neutral + expressions)
 	for id in IDS:
 		if not only.is_empty() and not only.has(id):
 			continue
 		var row: Array[Image] = []
-		var base: String = src_of(id + "_neutral.png")
+		var base: String = pick(id + "_neutral.png")
 		var neutral: Image
 		if FileAccess.file_exists(base):
 			neutral = _cut(base, [], id + ".png")
 		else:
-			neutral = _cut(src_of(id + ".png"), RECTS[id] as Array, id + ".png")
+			neutral = _cut(pick(id + ".png"), RECTS[id] as Array, id + ".png")
 		if neutral != null:
 			row.append(neutral)
 		for ex in EXPRESSIONS:
-			var p: String = src_of(id + "_" + ex + ".png")
+			var p: String = pick(id + "_" + ex + ".png")
 			if FileAccess.file_exists(p):
 				var im: Image = _cut(p, [], id + "_" + ex + ".png")
 				if im != null:
