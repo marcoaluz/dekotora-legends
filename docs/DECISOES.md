@@ -3385,3 +3385,20 @@ Decidido pelo Claude (confirmar):
 - **Nomes de caminhão** trocados por conflito: Naniwa Ryū-maru → Naniwa Tatsu-maru; Kurogane-maru (Yakuza) → Shirogane-maru.
 - **Figura da Reika restaurada**: a alteração não commitada do Marco no `boss_punk/rival.tres` (nome "Reika Nakamura") tinha apagado
   `figure = "boss_punk_goth"` (o menu Figura do editor só listava "rival1"); a figura voltou e o menu agora lista as figuras de retrato.
+
+## 2026-11-13 · T-386 · Neon de chão rente à carroceria; canhões do deque e `csign_classic` maiores (decisões 2 e 3 da auditoria)
+
+Respostas do Marco às decisões 2 e 3 da `docs/AUDITORIA_PECAS.md` (seção 6). A decisão 1 (peças clássicas) continua aberta.
+Nenhum modelo, preço, ganho ou forma de obter peça mudou. Detalhes e números: `docs/AUDITORIA_PECAS.md`, seção 9.
+- **Neon de chão T-291 sobe até encostar no fundo da carroceria** (3 mm abaixo do fundo medido por caminhão: 0,84 m nos
+  grandes, 0,95 no Canter; antes ficava 5–8 cm solto, com o topo abaixo do eixo). Cada desenho encosta pelo topo dele, então o
+  tubo/LED continua por baixo do canal (fio de luz visível de baixo) e a mancha no asfalto continua. Decidido pelo Claude
+  (confirmar): o que fica mais baixo que o fundo na linha (para-lama de fábrica, tanque, travessa) corta o neon ali, em vez de o
+  neon descer — **o neon ficou ~23% mais curto em média**; e a linha subida vai 8 cm mais para dentro (0,28 m da face da saia)
+  para não cruzar as saias clássicas.
+- **Canhões do deque: os canhões se afastam para os lados** até a fileira ter a largura dos deques de caixa (sem crescer cada
+  canhão). Decidido pelo Claude (confirmar): afastar em vez de engordar mantém altura, fundo, deque de 2 níveis e caixa do encaixe
+  iguais. Na americana fica em 0,64 da cabine, igual aos deques de caixa ali (teto curto, T-214).
+- **`csign_classic` cresce 1,25× na largura e na altura** (campo `sign_grow` no catálogo), a espessura fica. Decidido pelo Claude
+  (confirmar): 1,25× é o máximo sem passar da altura da caixa do encaixe (0,70 m) e sem esticar o desenho; fica 1,41 m de largura,
+  perto do `csign_marquee` (1,43), um pouco menor que a `csign_neon` (1,53).

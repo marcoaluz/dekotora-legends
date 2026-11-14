@@ -930,3 +930,30 @@ e a placa `csign_classic` é menor que as outras placas do teto. Escolha uma:
 4. Para ler o nome de cada peça de uma imagem, abra `docs/capturas/pecas/LEGENDA.md` e procure o nome do arquivo (ex.: `## problemas_dia_4.png`).
 
 O que pode dar errado: se a imagem abrir pequena demais, use o zoom do visualizador. Não apague nenhuma imagem desta pasta.
+
+## T-386 — A CONFERIR (neon de chão, canhões do deque e placa clássica; continuação da T-381, 2026-11-13)
+
+Suas respostas às decisões 2 e 3 da auditoria já estão no jogo. A decisão 1 (peças clássicas) **não foi mexida**.
+Detalhes e números: `docs/AUDITORIA_PECAS.md`, seção 9. Imagens antes/depois (PC): `docs/capturas/pecas/t386/`.
+
+**Ver as imagens (sem abrir o jogo):** abra no Explorer a pasta `D:\DEV\dekotora-legends\dekotora-legends\docs\capturas\pecas\t386\`
+e compare os pares `..._antes.png` e `..._depois.png`:
+- `neon_chata_perto` e `neon_chata_baixo`: o neon agora fica colado embaixo da carroceria (antes ficava na altura do meio da roda,
+  solto); a mancha de luz no chão continua.
+- `canhoes_chata_frente` e `canhoes_americana_frente`: os 2 canhões afastados, um em cada canto do teto.
+- `csign_classic_q34`: a placa clássica maior (compare com `csign_neon_q34_referencia.png`).
+
+**Conferir no jogo (Garagem → MODELO):**
+1. Cabine **chata**, carga **baú** → LATERAL → Neon de chão (qualquer um dos 4 novos, ex.: "Neon de chão contínuo") → câmera baixa, de lado: o neon fica colado
+   embaixo da carroceria, sem vão, e a luz aparece no chão. Repita no **Canter** (dos dois lados).
+2. LATERAL → saia **"Saia cromada"** (clássica) junto com o neon: o neon não pode atravessar a saia.
+3. TETO → Deque frontal → **"Par de canhões de luz redondos"** (ou quadrados, longos, "Bateria de 5 canhões"): os canhões ficam um em cada canto do
+   teto, mais afastados que antes. Na **americana** ficam mais juntos (o teto é curto: o mesmo tamanho dos outros deques ali).
+4. Canhões + uma caixa em cima (deque de 2 níveis): a caixa continua apoiada nos canhões.
+5. Carga **baú** → TETO → Placas do teto da carga → **"Andon clássico"**: a placa ficou maior, perto do tamanho das outras placas do teto.
+
+**O que mudou de propósito e pode estranhar:** o neon ficou mais curto perto das rodas (em média 23%; na carga **Leve** é onde mais
+encurta), porque ali o para-lama de fábrica desce e o neon para antes dele. Se preferir o neon comprido, a alternativa é deixá-lo
+mais baixo (volta a ficar solto embaixo); diga ao coordenador.
+
+O que pode dar errado: se o neon aparecer atravessando alguma peça (saia, degrau, escada), anote a cabine, a carga e a peça e mande.

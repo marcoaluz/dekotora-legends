@@ -191,3 +191,192 @@ virar teste que reprova: montar as peças (como `tools_dev/audit_parts_t373.gd` 
 **Não rodou até o fim**: a fase `bodies` (cada peça da carga/lateral/traseira em cada uma das 10 cargas, ~630 montagens) foi
 parada pelo sistema por falta de memória do PC. As montagens aleatórias cobriram as 10 cargas e foi delas que saiu o
 problema dos para-lamas; rodar `--phase=bodies` com o PC livre completa a tabela.
+
+## 9. Decisões 2 e 3 do Marco (T-386, 2026-11-13)
+
+O Marco respondeu as decisões 2 e 3 da seção 6 (a decisão 1, peças clássicas, **continua sem mudança**). Nenhum modelo .glb,
+preço, ganho ou forma de obter peça mudou. Dados: `docs/capturas/pecas/medidas_t386_depois.json` (mesma ferramenta da Parte 1,
+`--phase=matrix,bodies` nas 14 peças: 4 neons, 4 canhões, 5 placas do teto e `deck_led_box` de referência). Imagens:
+`docs/capturas/pecas/t386/` (só PC, mesma câmera antes e depois).
+
+### 9.1 Neon de chão T-291 (decisão 2: "subir até o chassi, se ficar bom")
+
+| | Antes | Depois |
+| --- | --- | --- |
+| Altura do topo da peça | 0,43 m (0,38 no Canter), topo 5 cm abaixo do eixo | **rente ao fundo da carroceria**: 0,837 m (0,947 no Canter), 3 mm abaixo dele |
+| Cabine × peça (7 cabines) | 28 **soltas** (folga 5–8 cm) | **28 ok** (folga 3 mm) |
+| Cargas (9 cargas, chata e Canter) | 36 soltas | **36 ok** |
+| Comprimento total do neon (55 caminhões, 2 lados) | 320 m | 245 m (77%): perto das rodas o para-lama de fábrica desce até 0,55–0,70 m e corta a ponta dos trechos |
+
+Como (`game/scripts/truck/underglow_fit.gd`, `underglow_check.gd`):
+- A medida (`tools_dev/measure_underglow_t291.gd`) agora grava também `ceil` por caminhão na tabela
+  `underglow_fit.json`: raios para cima ao longo da linha de antes; vale a altura que cobre a **maior parte** da linha (moda em
+  faixas de 1 cm, a mais baixa das 2 laterais). Medido: 0,840 m em todos os caminhões grandes (as 9 cargas × 6 cabines e a
+  carreta) e 0,950 no Canter. Embaixo da carroceria o chão é reto nessa faixa de x (sonda `tools_dev/probe_underglow_ceil_t386.gd`).
+- A linha sobe até o topo ficar 3 mm abaixo desse fundo (`TOP_GAP`). Cada desenho sobe até o **topo dele** encostar
+  (`KIND_TOP`), então o tubo de neon (contínuo, tracejado, 2 linhas) continua **por baixo do canal** e o LED do trilho para fora:
+  o fio de luz aparece de baixo e de lado, e a mancha de luz no asfalto continua igual.
+- O que fica mais baixo que esse fundo na linha (para-lama de fábrica, tanque, suporte, travessa da caçamba) sai pelos bloqueios,
+  medidos **já na altura nova**. A laje da medida passa só 1 mm acima do topo (`SLAB_TOP`), senão o fundo em que a peça encosta
+  bloquearia tudo.
+- Subida, a linha vai **8 cm mais para dentro** (`INSET_LIFTED` = 0,28 m, era 0,20): nessa altura as saias clássicas
+  (`skirt_chrome`, `skirt_light_bar`, `side_bumper_dx`) chegam até 1,08 m do centro e o LED sai 6,5 cm da linha. Assim nenhuma
+  peça vizinha à venda cruza o neon (teste `test_never_crosses_skirts_fenders_steps_ladders`, 8 caminhões).
+- Sem `ceil` na tabela (modelo novo ainda não medido), a linha fica onde era (LIFT/AXLE_GAP).
+
+Trade-off: o neon ficou ~23% mais curto em média (na `leve`, de 1,24 para 0,81 m por lado; no Canter do lado esquerdo ficou
+mais longo, 0,99 → 3,47 m, porque agora passa acima do tanque). Visto de lado ele aparece como uma linha de luz logo abaixo da
+borda da carroceria (antes ficava na altura do cubo da roda).
+
+### 9.2 Canhões do deque (decisão 3: aumentar)
+
+| Peça | Antes (largura ÷ cabine) | Depois |
+| --- | --- | --- |
+| `deck_pods_square`, `deck_pods_round`, `deck_pods_long` | 0,44–0,46 americana; 0,56–0,63 nas outras; 0,69–0,72 HAYATE | **0,64** americana; **0,80–0,86**; **0,98** HAYATE |
+| `deck_pods_five` | 0,59 americana; 0,74–0,91 | **0,64**; **0,80–0,98** |
+| (referência) deques de caixa | 0,64 americana; 0,78–0,96 | igual |
+
+Como (`game/scripts/truck/pod_spread.gd`, novo; chamado no `SocketSeat.seat`): os canhões (nós `POD*`) **se afastam para os
+lados** até a fileira ter a largura dos deques de caixa (2,14 m na escala da peça, `DECK_W`), no máximo a caixa do encaixe menos
+1 cm de cada lado. **Cada canhão continua do mesmo tamanho** (altura, fundo e diâmetro iguais): por isso a altura da pilha, a
+tabela do deque de 2 níveis (`stack_fit.json`, refeita e **idêntica**) e a caixa do encaixe não mudam. Em cima de uma caixa (2º
+nível) a fileira fica dentro da face de cima dela (`PodSpread.fit_on`).
+
+Na americana fica em 0,64, igual aos deques de caixa ali: o teto curto encolhe todo deque pelo fundo (T-214), e passar disso seria
+mais largo que os outros deques. A auditoria marca 0,64 como "fora da família" (mediana 0,79) do mesmo jeito que marca os deques
+de caixa na americana; está acima da metade da cabine.
+
+### 9.3 Placa `csign_classic` (decisão 3: aumentar)
+
+| | Antes | Depois |
+| --- | --- | --- |
+| Largura × altura × espessura | 1,128 × 0,552 × 0,34 m | **1,41 × 0,69 × 0,34 m** (largura e altura × 1,25; a espessura não muda) |
+| Largura ÷ carga | 0,43 (0,49 no Canter) | **0,54** (0,61 no Canter); as outras placas: 0,55–0,65 |
+
+Como: campo novo `sign_grow` (1,25) no catálogo (e no `blender/scripts/build_t339_parts.py`, para não sumir se o catálogo for
+gerado de novo); `CargoSign.scale_for` deixa a placa crescer até esse fator e `scale_vec` mantém a espessura (a caixa do encaixe
+tem 0,36 m de fundo e 0,70 m de altura: × 1,25 dá 0,69 de altura, 1 cm abaixo do limite). Não dá para chegar a 1,53 m (a
+`csign_neon`) sem esticar o desenho: × 1,355 passaria de 0,70 de altura.
+
+### 9.4 Conferência de vizinhas e testes
+
+- Pares (PartOverlap.pair, 6 caminhões, montados pelo jogo): `csign_classic` × buzinas/foguetes/contornos do teto/pinturas do
+  teto e `deck_pods_round`/`deck_pods_five` × viseiras/2ª parte do teto/retrovisores/buzinas/foguetes: **900 pares, nenhum
+  entra nem atravessa** (300 ok, 48 encostam, 552 longe).
+- `underglow_t291` 9/9 (teste novo: cada desenho encosta no fundo e a luz fica por baixo do canal; a regra "topo abaixo do eixo"
+  virou "topo rente ao fundo medido"), `part_overlap` 17/17 (o neon saiu da lista `KNOWN`: agora é medido como as outras peças),
+  `deck_stack` 7/7, `cargo_sign_t339` 7/7, `part_fit` 9/9, `roofbox` 13/13.
+- No teste de montagens aleatórias, o neon sorteia com um gerador próprio (semente 386): com o mesmo gerador as outras 20
+  montagens mudariam e apareceram 2 casos leves antigos de outras peças (`fb_box_steps` × `lip_neon_splitter` 2,0 cm na HAYATE
+  quad/`longo` e `leve`; `mural_mascara_azul` 2,2 cm na caçamba JAC). **Não são desta tarefa**: ficam para uma tarefa própria.
+
+### 9.5 Seção 6 depois da T-386
+
+1. Peças clássicas: **sem mudança** (o Marco ainda vai decidir).
+2. Neon de chão: **feito** (rente ao fundo da carroceria, seção 9.1).
+3. Canhões e `csign_classic`: **feito** (seções 9.2 e 9.3).
+
+## 10. Tetos raros (T-382, 2026-11-13)
+
+Três peças novas do **deque frontal** (encaixe `andon`, teto da cabine), com silhuetas próprias (nenhum deque existente é
+um portal, um disco ou uma torre). Modelos por script (`blender -b --factory-startup -P blender/scripts/build_t382_parts.py`,
+geometria em `blender/scripts/accessories/roof_t382.py`), assentados pelo jogo como os deques (escala pela largura do
+teto, inclinação, assento/saia no teto real; nas HAYATE a plataforma estica até o fim do teto, `DeckTail`). Peças da
+oficina (`style: deco`): cor L/R, brilho e **dano iguais aos outros deques** (amassada: cromo vira aço e inclina; quebrada:
+torta e com as luzes apagadas).
+
+| Peça (id) | Forma | Triângulos | Tamanho nominal (L × A × F, m) | Cor de fábrica | Luzes |
+| --- | --- | --- | --- | --- | --- |
+| Torii dourado com lanternas (`deck_torii`) | portal: 2 colunas, travessa curva com as pontas para cima, placa de letreiro, 7 lanternas de papel, corda trançada com papéis em zigue-zague | **3.742** | 2,14 × 1,19 × 0,93 | `dourado_ambar` | lanternas e neon da travessa **em onda** (de um lado ao outro) |
+| Leque gigante de ondas (`deck_sensu`) | leque aberto 168°, 9 painéis pregueados com pintura de ondas (seigaiha), 10 varetas, pino cromado, atrás na cabine | **1.796** | 2,10 × 1,15 × 0,41 | `preto_ciano` | borda de cada painel **em sequência** (acendem um a um, ficam acesos, apagam juntos) |
+| Pagode de três andares (`deck_pagoda`) | torre de 3 andons com telhadinhos curvos de quinas para cima e ponteira cromada | **2.848** | 2,10 × 1,18 × 0,93 | `vermelho_amarelo` | cada andar com a sua cor (ciano, âmbar, rosa) e a sua fase; neon dos beirais junto |
+
+Orçamento: ≤ 4.500 triângulos cada (o script falha acima disso). Comparação: os 17 deques à venda têm 404–3.766
+(média 2.016); a segunda parte do teto, 948–3.516. Geometria conferida no teste: 0 triângulos virados, 0 degenerados,
+0 pares de faces no mesmo plano com materiais diferentes (z-fighting).
+
+### 10.1 Encaixe por cabine (montadas pelo jogo; `tools_dev/measure_t382.gd`)
+
+"Topo até o limite" = folga entre o ponto mais alto da peça montada e o topo da caixa do encaixe. "Entra" = o quanto o
+assento entra no teto (o pé da peça; até 2 cm conta como **encosta**). Nenhuma zona protegida (farol, lanterna, seta,
+placa, para-brisa, porta, roda) é coberta em nenhuma cabine. Nas HAYATE, largura × fundo × altura incluem a plataforma que
+estica até o fim do teto e o assento.
+
+| Peça | Cabine | Escala | Largura × fundo × altura (m) | Topo até o limite da caixa (m) | Veredito | Folga / entra (m) | Zonas |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `deck_torii` | chata | 0,85 | 1,82 × 0,79 × 1,10 | 0,40 | encosta | entra 0,018 | nenhuma |
+| `deck_torii` | JAC | 0,92 | 1,96 × 0,85 × 1,15 | 0,40 | encosta | entra 0,012 | nenhuma |
+| `deck_torii` | curta | 0,89 | 1,91 × 0,83 × 1,14 | 0,42 | encosta | entra 0,016 | nenhuma |
+| `deck_torii` | americana | 0,70 | 1,50 × 0,64 × 1,26 | 0,64 | enterrada leve | entra 0,010 | nenhuma |
+| `deck_torii` | HAYATE larga | 1,13 | 2,42 × 2,70 × 1,54 | 0,14 | encosta | entra 0,018 | nenhuma |
+| `deck_torii` | HAYATE quad | 1,13 | 2,42 × 2,70 × 1,54 | 0,14 | encosta | entra 0,018 | nenhuma |
+| `deck_torii` | Canter | 0,85 | 1,82 × 0,79 × 1,17 | 0,47 | encosta | entra 0,014 | nenhuma |
+| `deck_sensu` | chata | 0,86 | 1,81 × 0,35 × 1,03 | 0,42 | encosta | entra 0,012 | nenhuma |
+| `deck_sensu` | JAC | 0,93 | 1,96 × 0,38 × 1,14 | 0,41 | encosta | entra 0,014 | nenhuma |
+| `deck_sensu` | curta | 0,91 | 1,91 × 0,37 × 1,12 | 0,44 | encosta | entra 0,016 | nenhuma |
+| `deck_sensu` | americana | 0,70 | 1,47 × 0,29 × 1,28 | 0,62 | enterrada leve | entra 0,048 | nenhuma |
+| `deck_sensu` | HAYATE larga | 1,15 | 2,42 × 2,13 × 1,40 | 0,16 | encosta | entra 0,011 | nenhuma |
+| `deck_sensu` | HAYATE quad | 1,15 | 2,42 × 2,13 × 1,40 | 0,16 | encosta | entra 0,011 | nenhuma |
+| `deck_sensu` | Canter | 0,85 | 1,78 × 0,35 × 1,10 | 0,51 | encosta | entra 0,014 | nenhuma |
+| `deck_pagoda` | chata | 0,86 | 1,81 × 0,80 × 1,10 | 0,38 | encosta | entra 0,013 | nenhuma |
+| `deck_pagoda` | JAC | 0,93 | 1,96 × 0,87 × 1,17 | 0,38 | encosta | entra 0,014 | nenhuma |
+| `deck_pagoda` | curta | 0,91 | 1,91 × 0,85 × 1,15 | 0,41 | encosta | entra 0,015 | nenhuma |
+| `deck_pagoda` | americana | 0,70 | 1,47 × 0,69 × 1,25 | 0,65 | enterrada leve | entra 0,033 | nenhuma |
+| `deck_pagoda` | HAYATE larga | 1,15 | 2,42 × 2,72 × 1,57 | 0,12 | encosta | entra 0,011 | nenhuma |
+| `deck_pagoda` | HAYATE quad | 1,15 | 2,42 × 2,72 × 1,57 | 0,12 | encosta | entra 0,011 | nenhuma |
+| `deck_pagoda` | Canter | 0,85 | 1,78 × 0,80 × 1,13 | 0,47 | encosta | entra 0,012 | nenhuma |
+
+- **Americana** (teto curto e inclinado): as três ficam em 0,70 da escala (fundo limitado por `max_depth`, como todos os
+  deques) e o pé do assento entra 1,0–4,8 cm no teto abaulado. É a **mesma regra que já vale para todos os deques**
+  (`SEAT_LEVE` = 5 cm por encaixe `andon`/`roof_box`, seção 8.2): **nenhuma exceção nova**. O leque é o que mais entra
+  (4,8 cm, perto do limite): a base dele é curta (0,29 m montada) e fica toda atrás, onde o teto da americana cai.
+- Encaixe medido do jogo (`PartFit.check_part`: dentro da caixa do encaixe, fora das zonas, assento por raios) nos 17
+  modelos (cabine × carga + Canter): sem problema.
+- Não empilham: sem 2º nível do deque e sem segunda parte do teto junto (`stack: null`; o jogo já não monta a segunda parte
+  do teto com um deque que não aceita peça em cima). Família própria no catálogo (`"rare": true`): `PartFit.socket_parts`
+  deixa as três fora das tabelas e lotes dos deques (`stack_fit.json`, `test_part_fit`, `test_deck_stack`).
+- `test_part_overlap_scene_t373`: o rodízio agora passa cada peça fora da loja (`shop_hidden`) nas **7 cabines**, sem mudar
+  a cabine sorteada das outras peças. As 20 montagens aleatórias (semente 373) ficam **iguais** (as peças fora da loja não
+  entram nesse sorteio); as três têm um sorteio próprio (`test_hidden_parts_in_random_loadouts`, semente 382: cada uma em 3
+  montagens com as outras peças sorteadas, peça × caminhão e peça × cada outra peça nunca enterrada).
+- Achado de passagem (NÃO é destas peças, não mexido): quando o sorteio de 373 mudava (primeira versão, com as três dentro
+  dele), apareceram 2 casos de outras peças: `horn_ship` × `visor_v_band` no Canter (entram 4,8 cm) e `wall_anime_neon` na
+  americana/longo (chapa cruzando 56 arestas, 1 mm). Ficam para a auditoria das peças.
+
+### 10.2 Loja, raridade e exclusividade (sem economia)
+
+- `PartDef`: `rarity = "rara"`, **preço 0, destaque (Fama que a peça dá) 0, Fama pedida 0**, sem `reward_of`/`factory_of`
+  (sem forma de obter). Campos novos: `shop_hidden = true`, `unlock_flag = "rare_roofs_t382"` e `rival_exclusive` (id do rival
+  dono; hoje vazio nas três). Peso/durabilidade parecidos com os deques (90/40, 70/30, 110/45 kg/pontos).
+- **Nunca na loja**: `GameState.all_parts()` só lista peça escondida com a flag dela ligada (`PartUnlocks`); `can_buy` recusa
+  sempre (também no modo de teste e no servidor, que roda o mesmo código). Quem liga a flag: só o **editor de rivais**
+  (`RivalSandbox.enter`; `leave` desliga). Lá as três aparecem no Deque frontal da garagem do rival, já "possuídas".
+- **Moldura neon** (rosa) no cartão da garagem para raridade `rara` (`GarageCards.NEON_RARITIES`, só visual). Atenção:
+  vale para TODA peça `rara`, inclusive as 37 que já estavam à venda (pendência para o Marco confirmar).
+- **Exclusiva do rival** (`RivalExclusive`): rótulo "Exclusiva de <rival>" no cartão e na ficha; avisos no editor (cartões
+  dos níveis e barra da garagem do rival) quando outro rival usa a peça, quando o mesmo rival tem duas exclusivas no mesmo
+  encaixe ou quando o dono não existe. Avisos não bloqueiam o nível (o validador não mudou); o salvamento do rival não mudou
+  (migração/backup da T-375).
+
+### 10.3 Animação das luzes
+
+Cada elemento (lanterna, painel, andar) leva a sua fase na UV.x do modelo; o shader das lâmpadas
+(`LightPatterns.SIGNATURE_FN`, índices 4–6, catálogo `light_anim`) lê a fase em vez da posição. Mesmo custo de um material
+comum: um material por cor e modo no caminhão, nada de script por lâmpada. A peça com animação própria não mostra a
+escolha de modo na ficha (`PartLights.has_lights` = falso); freio e dia/noite funcionam como nas outras luzes. O teste
+confere 7 / 9 / 3 fases diferentes e que cada fase acende num instante diferente (`LightPatterns.signature_k`, a mesma conta
+do shader em GDScript).
+
+### 10.4 Imagens
+
+Em `docs/capturas/pecas/t382/` (legenda em `t382/LEGENDA.md`): 4 ângulos dia e noite de cada peça, as 7 cabines, dano e
+quadros da animação. Prévia do modelo sozinho no Blender: `game/assets/vehicles/dekotora/previews/t382_sheet.png`.
+
+### 10.5 Como repetir
+
+| Para | Comando (raiz do projeto, Git Bash, `source tools/env.sh`) |
+| --- | --- |
+| Refazer os modelos e o catálogo | `"$BLENDER" -b --factory-startup -P blender/scripts/build_t382_parts.py [-- --only id --no-preview]` e depois `"$GODOT" --headless --path game --import` |
+| Medidas por cabine (tabela 10.1) | `"$GODOT" --headless --path game -s res://tools_dev/measure_t382.gd` |
+| Imagens (janela) | `GODOT=$GODOT PYTHONIOENCODING=utf-8 python -I tools/capture_t382.py [--sheets-only]` |
+| Testes | `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=rare_roofs_t382` e `-- --only=part_overlap` |
