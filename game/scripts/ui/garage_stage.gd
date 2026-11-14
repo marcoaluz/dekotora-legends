@@ -100,6 +100,8 @@ var floor_y: float = 0.0
 ## T-368: Oyassan walking around the hall (null with --no-mechanic or without the model) and the point he looks at (the truck).
 var mechanic: GarageMechanic
 var truck_look: Node3D
+## T-392: workshop props around the turntable (tool wall, bench, shelf, clock with the real time...). null with --no-props.
+var decor: PropDecor
 static var _wheel_bottom_cache: Dictionary = {}     # caminho do .glb -> ponto mais baixo dos pneus (m)
 
 
@@ -110,6 +112,7 @@ func _ready() -> void:
 		var h: Node3D = hall.instantiate() as Node3D
 		add_child(h)
 		floor_y = platform_top(h)
+		decor = PropDecor.make(self, "garage", int(get_node("/root/Settings").quality))   # T-392
 	for n in get_children():
 		if n is WorldEnvironment:
 			_env = (n as WorldEnvironment).environment
@@ -196,6 +199,8 @@ func set_daytime(on: bool) -> void:
 		_rim.light_energy = 0.8 if on else 1.5
 	if _fill != null:
 		_fill.light_energy = 1.8 if on else 1.1
+	if decor != null:
+		decor.set_daytime(on)
 	_respawn()
 
 
@@ -411,6 +416,8 @@ func _process(delta: float) -> void:
 	_fit = lerpf(_fit, float(VIEW_FIT.get(view, 1.0)) if _framed else 1.0, k)
 	var reach: float = _dist * _zoom * _frame_k * _fit * aspect_k * (1.0 + len_d * 0.04)
 	cam.global_position = tg + dir * reach
+	if decor != null:                                 # T-392: never inside a prop (low camera next to the tool wall)
+		cam.global_position.y = maxf(cam.global_position.y, decor.clear_height(cam.global_position))
 	cam.look_at(tg, Vector3.UP)
 	cam.global_position -= cam.global_transform.basis.x * (_shift * reach)
 

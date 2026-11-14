@@ -40,6 +40,8 @@ var _flicker_t: float = 6.0
 ## T-329: the big building in the background and the new garage (empty with --no-t329 / --no-t323).
 var bldg: Dictionary = {}
 var garage: Dictionary = {}
+## T-392: props of the Campaign "office" (wall clock with the real time, our Japan map on the glass, mug...); null without.
+var office: PropDecor
 
 
 func _build_scene() -> void:
@@ -54,6 +56,7 @@ func _build_scene() -> void:
 	if t323:
 		booth = MenuStopT323.booth(self, q, mats)
 		shop = MenuStopT323.store_front(self, q, mats)
+		office = PropDecor.make(shop["node"], "office", q)
 		clerk = booth["clerk"]
 		_tube_light = (booth["lights"] as Array)[0]
 		_spawn_mechanic()
@@ -238,6 +241,11 @@ func _spawn_yard() -> void:
 		t.set_headlights(false)
 		t.set_light_pattern(LightPatterns.IDS[(i + 2) % LightPatterns.IDS.size()])
 		yard.append(t)
+
+
+## T-392: the route map on the shop glass is clickable (opens the Campaign).
+func map_hit(screen_pos: Vector2) -> bool:
+	return office != null and office.map_hit(cam, screen_pos)
 
 
 ## T-323: a screen opened over the scene ("market" = the freight market: the clerk bows).

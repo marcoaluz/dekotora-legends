@@ -74,6 +74,7 @@ func _ready() -> void:
 		probe.time_id = "noite"
 		probe.phase_fn = func() -> String: return "corrida"   # a fase "corrida" e a que entra no resumo
 		add_child(probe)
+	_ui.add_child(MenuMapTip.make(func(p: Vector2) -> bool: return home != null and stage.map_hit(p)))   # T-392
 	if MenuTour.wanted():                         # depuracao: prints e video da camera por faixa (T-300)
 		var tour := MenuTour.new()
 		add_child(tour)
@@ -285,3 +286,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if pos != Vector2.INF and stage.truck_hit(pos):
 		stage.honk()
 		get_viewport().set_input_as_handled()
+	elif pos != Vector2.INF and stage.map_hit(pos):           # T-392: the route map on the shop glass opens the Campaign
+		get_viewport().set_input_as_handled()
+		_show_campaign()

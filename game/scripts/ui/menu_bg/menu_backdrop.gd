@@ -162,6 +162,11 @@ func truck_hit(screen_pos: Vector2) -> bool:
 	return box.intersects_ray(from, dir) != null
 
 
+## T-392: true when the screen point falls on a clickable map of the scene (opens the Campaign). None here.
+func map_hit(_screen_pos: Vector2) -> bool:
+	return false
+
+
 func _input(event: InputEvent) -> void:
 	var vs: Vector2 = get_viewport().get_visible_rect().size
 	if event is InputEventMouseMotion and not OS.has_feature("mobile"):
