@@ -1,9 +1,9 @@
 # REPORT_RIVAIS — rivais congelados (T-314)
 
-Gerado pelo editor de rivais ("Congelar rivais") em 2026-11-13 18:26:34. Fonte: `game/data/rivals/<id>/` (rival.tres + nivel_1.tres + nivel_2.tres).
-Regra de aparição (T-375): 1º encontro = Nível 1; do 2º em diante = Nível 2 (a etapa pode forçar um nível: o chefe pode usar o Nível 2 no duelo final).
+Gerado pelo editor de rivais ("Congelar rivais") em 2026-11-14 05:01:13. Fonte: `game/data/rivals/<id>/` (rival.tres + nivel_1.tres + nivel_2.tres).
+Regra de aparição (T-375): 1º encontro = Nível 1; do 2º em diante = Nível 2. A fase pode forçar o nível: fases 1 a 5 = Nível 1, 6 a 10 = Nível 2, 11 e 12 = nível único (Renji Kuroda e Daichi Shirogane têm 1 só caminhão, já no nível final; T-380). O contador de encontros fica no save (`rival_encounters`).
 
-- Rivais: **11** · com os 2 níveis prontos: **3** · níveis prontos: **8 de 22**
+- Rivais: **11** · com todos os níveis prontos: **3** · níveis prontos: **8 de 20** (rival de nível único conta 1)
 - Problemas: **12**
 
 ## Rivais
@@ -14,13 +14,13 @@ Regra de aparição (T-375): 1º encontro = Nível 1; do 2º em diante = Nível 
 | 2 | Trovão Rosa | `rival_coast` | não | fácil | anego_f30 (provisória) | — | pronto | pronto |
 | 3 | Dragão de Aço | `rival_urban` | não | normal | yankii_m35 (provisória) | — | pronto | pronto |
 | 4 | Lua Cromada | `rival_mountain` | não | normal | reigi_m30 (provisória) | — | pronto | pronto |
-| 5 | Daigo Tanaka 2 | `boss_kanto_02` | sim (chefe 1) | difícil | aniki_m40 (provisória) | — | vazio | pronto |
-| 6 | Reika Nakamura | `boss_punk` | sim (chefe 2) | normal | yankii_f22 (provisória) | cap. 1 etapa 2 chefe (`f02`), cap. 1 etapa 8 chefe (`f08`) | vazio | vazio |
-| 7 | Takeshi Mori | `boss_veteran` | sim (chefe 3) | normal | oyaji_m60 (provisória) | cap. 1 etapa 3 chefe (`f03`), cap. 1 etapa 7 chefe (`f07`) | vazio | vazio |
-| 8 | Ren Kurogane | `boss_drift` | sim (chefe 4) | difícil | kozo_m19 (provisória) | cap. 1 etapa 4 chefe (`f04`), cap. 1 etapa 9 chefe (`f09`) | vazio | vazio |
-| 9 | Miyuki Kanzaki | `boss_geisha` | sim (chefe 5) | difícil | reigi_f32 (provisória) | cap. 1 etapa 5 chefe (`f05`), cap. 1 etapa 10 chefe (`f10`) | vazio | vazio |
-| 10 | Renji Kuroda | `boss_suit` | sim (chefe 6) | difícil | leader_m35 (provisória) | cap. 1 etapa 11 chefe (`f11`) | vazio | nível único |
-| 11 | Daichi Shirogane | `boss_oyabun` | sim (chefe 7) | difícil | boss_m50 (provisória) | cap. 1 etapa 12 chefe (`f12`) | vazio | nível único |
+| 5 | Daigo Tanaka 2 | `boss_kanto_02` | sim (chefe 1) | difícil | chefe_01 | — | vazio | pronto |
+| 6 | Reika Nakamura | `boss_punk` | sim (chefe 2) | normal | chefe_02 | cap. 1 etapa 2 chefe (`f02`), cap. 1 etapa 8 chefe (`f08`) | vazio | vazio |
+| 7 | Takeshi Mori | `boss_veteran` | sim (chefe 3) | normal | chefe_03 | cap. 1 etapa 3 chefe (`f03`), cap. 1 etapa 7 chefe (`f07`) | vazio | vazio |
+| 8 | Ren Kurogane | `boss_drift` | sim (chefe 4) | difícil | chefe_04 | cap. 1 etapa 4 chefe (`f04`), cap. 1 etapa 9 chefe (`f09`) | vazio | vazio |
+| 9 | Miyuki Kanzaki | `boss_geisha` | sim (chefe 5) | difícil | chefe_05 | cap. 1 etapa 5 chefe (`f05`), cap. 1 etapa 10 chefe (`f10`) | vazio | vazio |
+| 10 | Renji Kuroda | `boss_suit` | sim (chefe 6) | difícil | chefe_06 | cap. 1 etapa 11 chefe (`f11`) | vazio | nível único |
+| 11 | Daichi Shirogane | `boss_oyabun` | sim (chefe 7) | difícil | chefe_07 | cap. 1 etapa 12 chefe (`f12`) | vazio | nível único |
 
 ## Poder de cada nível
 

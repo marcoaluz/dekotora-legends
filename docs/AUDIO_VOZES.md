@@ -16,8 +16,8 @@
 ## Papéis das vozes (T-375)
 
 - **Vozes de JOGADOR** (`uso = jogador`): as 17 vozes abaixo (T-276 a T-295), com as falas e os áudios de hoje, intactos. São as vozes que o jogador escolhe para o próprio personagem (Kaito/Aiko) na garagem. Ficam em `game/data/voices/voices/<id>.tres` (fonte: `tools/gen_voice_data_t276.py`).
-- **Vozes de CHEFE** (`uso = chefe`, 7, uma exclusiva por chefe) e **de RIVAL comum** (`uso = rival`, 10, podem ser repartidas): **PROVISÓRIAS, aguardando o Marco** (seções marcadas ⏳ no fim deste arquivo). O Marco vai ajustar os áudios e dizer qual voz é de quem; só então as falas próprias de cada voz serão escritas. Ficam em `game/data/voices/<id>/voz.tres` (fonte: `tools/gen_voices_t375.py`).
-- Hoje os personagens ainda apontam para vozes de jogador (escolha da T-370): isso é **provisório**. O editor (Modo Criador > ficha do rival > Voz, e a tela Banco de vozes) mostra o aviso e deixa trocar. Nenhum chefe recebeu voz nova automaticamente.
+- **Vozes de CHEFE** (`uso = chefe`, 7, uma exclusiva por chefe, T-394): a voz REAL que o Marco criou no ElevenLabs para cada chefe (amostra na pasta do personagem), cada uma com as suas **falas novas em japonês** (seção "As 7 vozes dos chefes" no fim deste arquivo; fonte: `tools/gen_vozes_chefes_t394.py` e `tools/falas_chefes_t394.py`). Na corrida o chefe fala só as falas dele. Ficam em `game/data/voices/<id>/voz.tres` + `falas.tres`.
+- **Vozes de RIVAL comum** (`uso = rival`, 10, podem ser repartidas): **PROVISÓRIAS, aguardando o Marco** (seções ⏳; fonte: `tools/gen_voices_t375.py`). Os 3 rivais comuns ainda usam vozes de jogador (permitido).
 - Pós-processamento por voz (`fx_pitch` = AudioEffectPitchShift, `fx_speed` = velocidade): no máximo ±10%% para não soar artificial. Matriz "quem é diferente de quem" no fim do arquivo. Dialetos: `docs/REVISAO_JAPONES.md`.
 
 ## Vozes
@@ -25,21 +25,21 @@
 | Voz (id) | Gênero | Idade | Arquétipo | Leva | Quem usa |
 | --- | --- | --- | --- | --- | --- |
 | `anego_f30` | feminina | 30 (adulto(a)) | durona | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Trovão Rosa |
-| `oyaji_m60` | masculina | 60 (veterano(a)) | veterano | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Takeshi Mori |
+| `oyaji_m60` | masculina | 60 (veterano(a)) | veterano | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio |
 | `yankii_m35` | masculina | 35 (adulto(a)) | yankii | **1 (gerar primeiro)** | jogador (garagem), bots por sorteio · hoje também (provisório): Dragão de Aço |
-| `aniki_m40` | masculina | 40 (adulto(a)) | durona | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Daigo Tanaka, Daigo Tanaka 2 |
+| `aniki_m40` | masculina | 40 (adulto(a)) | durona | 2 | jogador (garagem), bots por sorteio |
 | `kozo_f18` | feminina | 18 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio |
-| `kozo_m19` | masculina | 19 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Ren Kurogane |
+| `kozo_m19` | masculina | 19 (jovem) | debochado | 2 | jogador (garagem), bots por sorteio |
 | `oyaji_f60` | feminina | 60 (veterano(a)) | veterano | 2 | jogador (garagem), bots por sorteio |
-| `reigi_f32` | feminina | 32 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Miyuki Kanzaki |
+| `reigi_f32` | feminina | 32 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio |
 | `reigi_m30` | masculina | 30 (adulto(a)) | educado | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Lua Cromada |
-| `yankii_f22` | feminina | 22 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio · hoje também (provisório): Reika Nakamura |
+| `yankii_f22` | feminina | 22 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio |
 | `yankii_m20` | masculina | 20 (jovem) | yankii | 2 | jogador (garagem), bots por sorteio |
-| `boss_m50` | masculina | 50 (veterano(a)) | educado | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Daichi Shirogane |
+| `boss_m50` | masculina | 50 (veterano(a)) | educado | 3 | jogador (garagem), bots por sorteio |
 | `cool_f30` | feminina | 30 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio |
 | `fierce_f20` | feminina | 20 (jovem) | durona | 3 | jogador (garagem), bots por sorteio |
 | `gentle_f18` | feminina | 18 (jovem) | educado | 3 | jogador (garagem), bots por sorteio |
-| `leader_m35` | masculina | 35 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio · hoje também (provisório): Renji Kuroda |
+| `leader_m35` | masculina | 35 (adulto(a)) | veterano | 3 | jogador (garagem), bots por sorteio |
 | `rookie_m18` | masculina | 18 (jovem) | yankii | 3 | jogador (garagem), bots por sorteio |
 
 Leva 1 = 3 vozes × 24 falas = 72 arquivos. As outras vozes ficam prontas nos dados (legenda) e entram quando forem geradas. Leva 3 (T-292) = 6 vozes originais de tom dramático (vilão, líder, novato, serena, brava, tímida), cada uma com o próprio jeito de falar as mesmas falas; por enquanto só 3 amostras por voz.
@@ -645,137 +645,256 @@ Texto feminino = registro de mulher durona (atashi, imperativo -na, finais wa/yo
 
 Gatilhos (quando o rival fala): `behind_close` logo atrás na mesma faixa · `blocked_traffic` preso atrás de carro · `cut_suffered` levou fechada · `front_braking` o da frente freou forte · `crash_suffered` bateram na traseira dele · `crash_side` batida de lado · `crash_given` ele bateu de frente em alguém · `traffic_hit` bateu no trânsito · `heavy_damage` quebrou peça · `rival_crash` outro bateu perto · `overtake` ultrapassou · `overtaken` foi ultrapassado · `lead_pressured` lidera com alguém colado · `lead_comfortable` lidera folgado · `pressing` lado a lado · `target_slow` o outro perdeu velocidade · `given_way` o jogador abriu passagem · `boost` Passing · `duel_start` início do duelo · `win`/`lose` fim · `provoked` revide ao botão de voz do jogador.
 
-## ⏳ Vozes de chefe e de rival comum — PROVISÓRIO (aguardando o Marco)
+## As 7 vozes dos chefes e as falas novas (T-394)
 
-Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual voz é de quem (chefes e rivais); só então as falas próprias de cada voz serão escritas (com o registro e o dialeto dela). Até lá:
+Cada chefe tem **uma voz exclusiva**: a voz que o Marco criou no ElevenLabs (o mp3 de amostra está na pasta do personagem). As falas abaixo são **novas e só dele** (japonês, com romaji e legenda), escritas pela personalidade da pasta, pelo enredo da Campanha e pelos temas das músicas. Todo japonês está **pendente de revisão de nativo** (`docs/REVISAO_JAPONES.md`, seção 4). Planilha: `docs/audio_falas_chefes_t394.csv` (id, voz, texto, gatilho, arquivo).
+
+### Como gravar e colocar no jogo (o Marco)
+
+1. No ElevenLabs, escolha a voz do chefe pelo **nome exato** (coluna da tabela abaixo) e o modelo **Eleven v3**. Cole o **Texto para colar** de cada fala (a marcação entre colchetes é a interpretação; em modelo sem marcação cole só o japonês). Gere 2–3 vezes e fique com a melhor (0,6 a 2,5 s).
+2. Baixe o mp3 e salve com o **nome do arquivo** da tabela na pasta `voz/` do personagem: `docs/Personagens/<Nome - Apelido>/voz/<id>.mp3` (ex.: `docs/Personagens/Takeshi Mori - Gordinho/voz/intro_1.mp3`). Pode ter texto depois de um espaço: `intro_1 entrada.mp3`.
+3. Na raiz do projeto: `python -I tools/importar_vozes_personagem.py` (só mostra) e depois `python -I tools/importar_vozes_personagem.py --aplicar` (converte, grava as durações e marca a voz como pronta). Detalhes: `docs/VOZES_POR_PERSONAGEM.md`.
+4. Sem o arquivo nada quebra: a legenda aparece e não toca som (o editor mostra "sem áudio ainda" em cinza).
+
+Quando cada fala toca: **entrada** = abertura do duelo no 1º encontro; **revanche** = abertura do 2º encontro (fases 6 a 10, caminhão nível 2); **último chefe** = abertura das fases 11 e 12 (Renji Kuroda e Daichi Shirogane, nível único); as outras tocam durante a corrida pelos gatilhos da coluna *Gatilho* (mesmos gatilhos do banco de 30 falas, ver "Banco de falas" acima). Na corrida o chefe fala **só as falas dele** (o perfil de 24 falas do banco fica de reserva).
+
+### Quem é diferente de quem (as 7 vozes de chefe)
+
+Medido nas amostras do ElevenLabs por `tools/analisar_amostras_vozes_t394.py` (Blender + numpy): **altura** = mediana da frequência da voz (Hz); **melodia** = quanto a voz sobe e desce (semitons entre os 10% mais graves e os 10% mais agudos); **ritmo** = picos de energia por segundo de fala (≈ sílabas/s). Tom grave/médio/agudo é relativo ao gênero. **Pós** = pós-processamento do jogo (altura × velocidade, no máximo ±10%). Idade = aparente (pelo nome da voz e pelo timbre).
+
+| Voz | Chefe | Nome no ElevenLabs | Gênero | Idade | Tom | Ritmo | Energia | Altura (Hz) | Melodia (st) | Sílabas/s | Pós (altura × vel.) | Parecida no original | Parecida no jogo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `chefe_01` | Daigo Tanaka | `Homem_Jovem_adulto_ch1` | M | ~28 | agudo | rápido | alta | 193 | 13,3 | 7,42 | 0,96 × 1,00 | `chefe_04` | — |
+| `chefe_02` | Reika Nakamura | `Mulher_jovem_animada` | F | ~22 | agudo | médio | alta | 292 | 9,1 | 6,94 | 1,00 × 1,00 | — | — |
+| `chefe_03` | Takeshi Mori | `Homem_Adulto_gord` | M | ~45 | médio | médio | média | 130 | 11,5 | 6,95 | 1,03 × 0,98 | `chefe_07` | — |
+| `chefe_04` | Ren Kurogane | `Homem_voz_energica_jovem` | M | ~20 | agudo | rápido | alta | 204 | 12,5 | 7,26 | 1,04 × 1,02 | `chefe_01` | — |
+| `chefe_05` | Miyuki Kanzaki | `MUlher_voz_normal` | F | ~30 | médio | médio | média | 211 | 10,7 | 6,81 | 1,00 × 0,97 | — | — |
+| `chefe_06` | Renji Kuroda | `Homem_Jovem_boa` | M | ~32 | grave | lento | baixa | 117 | 6,9 | 6,46 | 1,00 × 1,04 | — | — |
+| `chefe_07` | Daichi Shirogane | `Homem_voz_forte_centrada` | M | ~50 | grave | lento | média | 127 | 13,7 | 6,54 | 0,95 × 0,93 | `chefe_03` | — |
+
+Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens jovens, agudos, rápidos e cheios de melodia) e **Takeshi e Daichi** quase têm a mesma altura. O jogo separa os pares com o pós-processamento (Daigo 4% mais grave, Ren 4% mais agudo; Takeshi 3% mais agudo, Daichi 5% mais grave e 7% mais lento) e com a interpretação (Daigo grita em kansai-ben, Ren ri e canta; Takeshi é bonachão, Daichi quase sussurra). **Renji e Daichi** têm altura parecida, mas o Renji é quase monótono (melodia 6,9 st) e o Daichi desce fundo no fim das frases (13,7 st). Se o Marco preferir a voz sem ajuste, é só pôr `fx_pitch`/`fx_speed` = 1,0 na tabela de `tools/gen_vozes_chefes_t394.py` e rodar de novo.
+
+### `chefe_01` — Daigo Tanaka (Primeiro Chefe) · voz `Homem_Jovem_adulto_ch1`
+
+- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Daigo Tanaka.
+- **Voz no ElevenLabs:** `Homem_Jovem_adulto_ch1` · amostra: `docs/Personagens/Daigo Tanaka - Primeiro Chefe/Homem_Jovem_adulto_ch1.mp3`.
+- **Descrição curta:** Homem jovem-adulto, voz alta e clara, rápida e cheia de energia, melodia larga (grita e ri do peito).
+- **Faixa:** idade aparente ~28 · tom agudo · ritmo rápido · energia alta · fala Kansai (Osaka).
+- **Direção geral:** kansai-ben rápido e orgulhoso (-ya, -nen, -de, -hen), grita do peito, ri alto; pitch do jogo 4% abaixo para não ficar igual ao Ren.
+- **Onde soltar os mp3:** `docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/` (um arquivo por fala, com o nome da coluna *Arquivo*).
+
+| Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `intro_1.mp3` | entrada | [shouting] 浪速の龍が相手したるわ！ | 浪速の龍が相手したるわ！ | Naniwa no ryū ga aite shitaru wa! | O dragão de Naniwa vai te encarar! | duel_start | 2 | não | 1,9 s | apresentação de peito estufado, kansai rápido, termina rindo |
+| `intro_2.mp3` | entrada | [excited] これが男の道や、ついてこいや！ | これが男の道や、ついてこいや！ | Kore ga otoko no michi ya, tsuite koi ya! | Este é o caminho do homem, vem atrás! | duel_start | 2 | não | 2,3 s | orgulho e desafio, a frase da música com força |
+| `taunt_1.mp3` | provocação | [mockingly] なんや、そのへっぴり腰は！ | なんや、そのへっぴり腰は！ | Nan ya, sono heppirigoshi wa! | Que é isso, dirigindo com medo?! | behind_close pressing provoked | 2 | sim | 1,8 s | deboche alto, como quem ri na cara |
+| `taunt_2.mp3` | provocação | [laughing] 鋼の魂、見せたろか！ | 鋼の魂、見せたろか！ | Hagane no tamashii, misetaro ka! | Quer ver uma alma de aço? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | sim | 2,2 s | rindo no começo, firme no fim |
+| `taunt_3.mp3` | provocação | [mockingly] ほんま、ぬるい走りやなぁ！ | ほんま、ぬるい走りやなぁ！ | Honma, nurui hashiri ya nā! | Sério, que corrida mole! | lead_pressured crash_given rival_close_pass provoked | 1 | sim | 1,8 s | arrasta o nā do fim, desdém |
+| `boost_1.mp3` | acelerada | [shouting] いくでぇ、龍の咆哮や！ | いくでぇ、龍の咆哮や！ | Iku dē, ryū no hōkō ya! | Lá vou eu! O rugido do dragão! | boost rival_combo | 3 | não | 1,8 s | grito de guerra, o mais alto dele |
+| `pass_1.mp3` | ultrapassou | [laughs] お先ぃ！ほな、さいならー！ | お先ぃ！ほな、さいならー！ | Osakii! Hona, sainarā! | Vou na frente! Tchauzinho! | overtake retake | 2 | não | 2,1 s | passando rindo, cantado no sainarā |
+| `pass_2.mp3` | ultrapassou | [confident] よう見とけ、龍の背中や！ | よう見とけ、龍の背中や！ | Yō mitoke, ryū no senaka ya! | Olha bem as costas do dragão! | overtake retake given_way | 2 | não | 1,8 s | convencido, sem gritar |
+| `passed_1.mp3` | foi ultrapassado | [shouting] なんでやねん！待たんかい！ | なんでやねん！待たんかい！ | Nande ya nen! Matan kai! | Como assim?! Volta aqui! | overtaken | 3 | não | 1,7 s | indignado de verdade, kansai explosivo |
+| `passed_2.mp3` | foi ultrapassado | [surprised] ちょ、ウソやろ！？ | ちょ、ウソやろ！？ | Cho, uso yaro!? | Ei, tá brincando?! | overtaken | 2 | não | 0,9 s | susto curto, sobe no fim |
+| `hit_1.mp3` | dano/batida | [shouting] いったぁ！どこ見とんねん！ | いったぁ！どこ見とんねん！ | Ittā! Doko miton nen! | Ai! Olha por onde anda! | crash_suffered crash_side cut_suffered | 3 | não | 1,7 s | dor e raiva juntas |
+| `hit_2.mp3` | dano/batida | [angry] オレの龍に傷つけたな！ | オレの龍に傷つけたな！ | Ore no ryū ni kizu tsuketa na! | Arranhou o meu dragão! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,6 s | raiva crescente, ameaça |
+| `win_1.mp3` | vitória dele | [laughs] がはは！これが浪速の走りや！ | がはは！これが浪速の走りや！ | Gahaha! Kore ga Naniwa no hashiri ya! | Hahaha! Isso é correr à moda de Naniwa! | win | 2 | não | 2,4 s | gargalhada do peito e orgulho |
+| `win_2.mp3` | vitória dele | [mockingly] 十年早いわ、出直してこい！ | 十年早いわ、出直してこい！ | Jūnen hayai wa, denaoshite koi! | Dez anos cedo demais, volta depois! | win | 2 | sim | 2,1 s | desdém de quem nem suou |
+| `lose_1.mp3` | derrota dele | [sighs] くっそぉ…やるやんけ。 | くっそぉ…やるやんけ。 | Kussō… yaru yanke. | Droga... você manda bem. | lose | 1 | não | 1,6 s | raiva que vira respeito, mais baixo no fim |
+| `lose_2.mp3` | derrota dele | [frustrated] 覚えとけよ、次は負けへんで！ | 覚えとけよ、次は負けへんで！ | Oboetoke yo, tsugi wa makehen de! | Guarda essa, da próxima eu não perco! | lose | 2 | não | 2,0 s | promessa teimosa, firme |
+| `rematch_1.mp3` | REVANCHE (abertura) | [excited] 待っとったで！リベンジの時間や！ | 待っとったで！リベンジの時間や！ | Mattotta de! Ribenji no jikan ya! | Tava te esperando! Hora da revanche! | abertura do duelo | 3 | não | 2,2 s | empolgado, quase pulando |
+| `rematch_2.mp3` | REVANCHE (abertura) | [confident] 新しい爪や、今度は逃がさへん！ | 新しい爪や、今度は逃がさへん！ | Atarashii tsume ya, kondo wa nigasahen! | Garras novas: desta vez não escapa! | abertura do duelo | 2 | não | 2,4 s | ameaça confiante, o dragão voltou mais forte |
+| `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 夕焼けのうちに決着つけたる！ | 夕焼けのうちに決着つけたる！ | Yūyake no uchi ni kecchaku tsuketaru! | Vamos acertar as contas antes do sol se pôr! | abertura do duelo | 2 | não | 2,1 s | sério, olhando o entardecer (fase 6) |
+
+### `chefe_02` — Reika Nakamura (Gótica) · voz `Mulher_jovem_animada`
+
+- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Reika Nakamura.
+- **Voz no ElevenLabs:** `Mulher_jovem_animada` · amostra: `docs/Personagens/Reika Nakamura - Gotica/Mulher_jovem_animada.mp3`.
+- **Descrição curta:** Mulher jovem, voz aguda e animada, ritmo médio, teatral.
+- **Faixa:** idade aparente ~22 · tom agudo · ritmo médio · energia alta · fala padrão (Tóquio).
+- **Direção geral:** teatral e debochada, sobe no fim das frases, ri curto pelo nariz; nunca grita de verdade, provoca.
+- **Onde soltar os mp3:** `docs/Personagens/Reika Nakamura - Gotica/voz/` (um arquivo por fala, com o nome da coluna *Arquivo*).
+
+| Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `intro_1.mp3` | entrada | [excited] ようこそ、あたしの舞台へ！ | ようこそ、あたしの舞台へ！ | Yōkoso, atashi no butai e! | Sobe no meu palco! | duel_start | 2 | não | 1,8 s | teatral, como quem abre a cortina |
+| `intro_2.mp3` | entrada | [mischievously] 鬼火みたいに燃やしてあげる！ | 鬼火みたいに燃やしてあげる！ | Onibi mitai ni moyashite ageru! | Vou te queimar como um fogo-fátuo! | duel_start | 2 | não | 1,9 s | sorriso perigoso, a palavra onibi bem marcada |
+| `taunt_1.mp3` | provocação | [laughs] ねえ、それで本気？ウケる！ | ねえ、それで本気？ウケる！ | Nē, sore de honki? Ukeru! | Ei, isso é sério? Que piada! | behind_close pressing provoked | 2 | sim | 2,1 s | risada pelo nariz, deboche cantado |
+| `taunt_2.mp3` | provocação | [mockingly] 黒薔薇のトゲ、痛いよ？ | 黒薔薇のトゲ、痛いよ？ | Kurobara no toge, itai yo? | Os espinhos da rosa negra doem, sabia? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 1,6 s | doce e venenosa, quase sussurrado |
+| `taunt_3.mp3` | provocação | [confident] 紅蓮の牙、見せてあげる！ | 紅蓮の牙、見せてあげる！ | Guren no kiba, misete ageru! | Vou te mostrar as presas carmesim! | lead_pressured crash_given rival_close_pass provoked | 2 | não | 1,8 s | ataque, sobe a energia |
+| `boost_1.mp3` | acelerada | [shouting] 燃えろ、鬼火！ | 燃えろ、鬼火！ | Moero, onibi! | Queima, fogo-fátuo! | boost rival_combo | 3 | não | 1,0 s | grito curto de show, cheio de fogo |
+| `pass_1.mp3` | ultrapassou | [laughs] バイバーイ！ネオンでも見てな！ | バイバーイ！ネオンでも見てな！ | Baibāi! Neon demo mitena! | Tchauzinho! Fica olhando o meu neon! | overtake retake | 2 | não | 2,3 s | passando e acenando, cantado |
+| `pass_2.mp3` | ultrapassou | [confident] 主役はあたし。わかった？ | 主役はあたし。わかった？ | Shuyaku wa atashi. Wakatta? | A estrela sou eu. Entendeu? | overtake retake given_way | 1 | não | 1,7 s | calma superior, pausa antes do wakatta |
+| `passed_1.mp3` | foi ultrapassado | [shouting] はぁ！？ちょっと、ふざけないで！ | はぁ！？ちょっと、ふざけないで！ | Hā!? Chotto, fuzakenaide! | Hã?! Ei, não brinca comigo! | overtaken | 3 | não | 2,0 s | indignação de diva |
+| `passed_2.mp3` | foi ultrapassado | [angry] あたしの前を走るなっての！ | あたしの前を走るなっての！ | Atashi no mae o hashiru natte no! | Não corre na minha frente! | overtaken | 2 | não | 1,9 s | irritada, entre os dentes |
+| `hit_1.mp3` | dano/batida | [annoyed] ちょっと！メイク崩れるじゃん！ | ちょっと！メイク崩れるじゃん！ | Chotto! Meiku kuzureru jan! | Ei! Vai borrar minha maquiagem! | crash_suffered crash_side cut_suffered | 2 | não | 1,8 s | bronca dramática, meio cômica |
+| `hit_2.mp3` | dano/batida | [angry] あたしの薔薇に触んないで！ | あたしの薔薇に触んないで！ | Atashi no bara ni sawannaide! | Não toca na minha rosa! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,8 s | raiva de verdade pelo caminhão |
+| `win_1.mp3` | vitória dele | [mockingly] アンコールはなし。じゃあね！ | アンコールはなし。じゃあね！ | Ankōru wa nashi. Jā ne! | Sem bis. Tchau! | win | 1 | não | 1,7 s | fecha a cortina com desdém |
+| `win_2.mp3` | vitória dele | [laughs] あはは！最高のショーだったでしょ？ | あはは！最高のショーだったでしょ？ | Ahaha! Saikō no shō datta desho? | Haha! Que show, hein? | win | 2 | não | 2,5 s | risada aberta, vaidosa |
+| `lose_1.mp3` | derrota dele | [quietly] うそ…あたしの舞台で…？ | うそ…あたしの舞台で…？ | Uso… atashi no butai de…? | Não... no meu palco...? | lose | 1 | não | 2,1 s | choque baixinho, voz quebra |
+| `lose_2.mp3` | derrota dele | [determined] …次はもっと派手に燃えてやる。 | …次はもっと派手に燃えてやる。 | …Tsugi wa motto hade ni moete yaru. | Da próxima eu queimo com mais estilo. | lose | 1 | não | 2,3 s | promessa fria depois do susto |
+| `rematch_1.mp3` | REVANCHE (abertura) | [dramatically] 雷が合図よ。第二幕！ | 雷が合図よ。第二幕！ | Kaminari ga aizu yo. Dainimaku! | O trovão é o sinal. Segundo ato! | abertura do duelo | 3 | não | 2,1 s | teatral ao máximo, fase 8 na tempestade |
+| `rematch_2.mp3` | REVANCHE (abertura) | [mischievously] 雨の夜はね、ネオンが映えるの。 | 雨の夜はね、ネオンが映えるの。 | Ame no yoru wa ne, neon ga haeru no. | Em noite de chuva, o neon brilha mais. | abertura do duelo | 1 | não | 2,1 s | sedutora e perigosa, devagar |
+| `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 今度は手加減なし。覚悟して！ | 今度は手加減なし。覚悟して！ | Kondo wa tekagen nashi. Kakugo shite! | Agora sem dó. Se prepara! | abertura do duelo | 2 | não | 2,2 s | séria, sem risada |
+
+### `chefe_03` — Takeshi Mori (Gordinho) · voz `Homem_Adulto_gord`
+
+- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Takeshi Mori.
+- **Voz no ElevenLabs:** `Homem_Adulto_gord` · amostra: `docs/Personagens/Takeshi Mori - Gordinho/Homem_Adulto_gord.mp3`.
+- **Descrição curta:** Homem adulto, voz média e redonda, ritmo médio, bem-humorado.
+- **Faixa:** idade aparente ~45 · tom médio · ritmo médio · energia média · fala padrão (Tóquio).
+- **Direção geral:** bonachão e teimoso, ri de si mesmo, frases que terminam caindo; pitch do jogo 3% acima para separar do Daichi.
+- **Onde soltar os mp3:** `docs/Personagens/Takeshi Mori - Gordinho/voz/` (um arquivo por fala, com o nome da coluna *Arquivo*).
+
+| Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `intro_1.mp3` | entrada | [warmly] 海風が呼んどる。行くぞ！ | 海風が呼んどる。行くぞ！ | Umikaze ga yondoru. Iku zo! | O vento do mar tá chamando. Vamos! | duel_start | 2 | não | 1,9 s | calmo no começo, decidido no iku zo |
+| `intro_2.mp3` | entrada | [confident] 鉄の龍は、まだ錆びとらんぞ！ | 鉄の龍は、まだ錆びとらんぞ！ | Tetsu no ryū wa, mada sabitoran zo! | O dragão de aço ainda não enferrujou! | duel_start | 2 | não | 2,1 s | orgulho de veterano |
+| `taunt_1.mp3` | provocação | [chuckles] 焦るな、道は逃げんわい。 | 焦るな、道は逃げんわい。 | Aseru na, michi wa nigen wai. | Calma, a estrada não foge. | behind_close pressing provoked | 1 | não | 2,1 s | risinho de avô, provocação mansa |
+| `taunt_2.mp3` | provocação | [laughs] この腹は経験の重さじゃ！ | この腹は経験の重さじゃ！ | Kono hara wa keiken no omosa ja! | Esta barriga é o peso da experiência! | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | não | 2,2 s | rindo de si mesmo, batendo na barriga |
+| `taunt_3.mp3` | provocação | [nostalgic] あの日のように、まだ走れるわい！ | あの日のように、まだ走れるわい！ | Ano hi no yō ni, mada hashireru wai! | Ainda corro como naquele dia! | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,2 s | saudade que vira força |
+| `boost_1.mp3` | acelerada | [shouting] 老いぼれの底力、見せたるわい！ | 老いぼれの底力、見せたるわい！ | Oibore no sokojikara, misetaru wai! | Vou mostrar a força escondida deste velho! | boost rival_combo | 3 | não | 2,3 s | grito rouco, esforço |
+| `pass_1.mp3` | ultrapassou | [chuckles] ほっほ、年寄りに抜かれたのう。 | ほっほ、年寄りに抜かれたのう。 | Hohho, toshiyori ni nukareta nō. | Ho-ho, um velho te passou, hein. | overtake retake | 1 | não | 2,4 s | risada curta e seca |
+| `pass_2.mp3` | ultrapassou | [calmly] お先に。潮風でも浴びとれ。 | お先に。潮風でも浴びとれ。 | Osaki ni. Shiokaze demo abitore. | Vou na frente. Aproveita a brisa do mar. | overtake retake given_way | 1 | não | 2,1 s | tranquilo, sem pressa |
+| `passed_1.mp3` | foi ultrapassado | [surprised] なんと！？こりゃ一本取られた！ | なんと！？こりゃ一本取られた！ | Nanto!? Korya ippon torareta! | O quê?! Essa foi boa! | overtaken | 2 | não | 2,2 s | surpresa sincera, quase admirado |
+| `passed_2.mp3` | foi ultrapassado | [firmly] 待たんかい、まだ終わっとらん！ | 待たんかい、まだ終わっとらん！ | Matan kai, mada owattoran! | Espera aí, ainda não acabou! | overtaken | 2 | não | 1,9 s | teimoso, firme |
+| `hit_1.mp3` | dano/batida | [grunts] おっとっと！腰にくるわい！ | おっとっと！腰にくるわい！ | Ottotto! Koshi ni kuru wai! | Opa! Essa doeu na coluna! | crash_suffered crash_side cut_suffered | 2 | não | 1,9 s | gemido cômico de velho |
+| `hit_2.mp3` | dano/batida | [angry] こら！鉄龍丸に何をする！ | こら！鉄龍丸に何をする！ | Kora! Tetsuryū-maru ni nani o suru! | Ei! Não mexe no Tetsuryū-maru! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 2,1 s | bronca de pai, alta |
+| `win_1.mp3` | vitória dele | [laughs] ほっほ！海はわしの味方じゃ！ | ほっほ！海はわしの味方じゃ！ | Hohho! Umi wa washi no mikata ja! | Ho-ho! O mar tá do meu lado! | win | 2 | não | 2,3 s | gargalhada farta |
+| `win_2.mp3` | vitória dele | [warmly] 修行が足らんのう。また来い。 | 修行が足らんのう。また来い。 | Shugyō ga taran nō. Mata koi. | Falta treino. Volta outra hora. | win | 1 | não | 2,0 s | conselho de mestre, sem desprezo |
+| `lose_1.mp3` | derrota dele | [sighs] まいった…いい走りじゃったわい。 | まいった…いい走りじゃったわい。 | Maitta… ii hashiri jatta wai. | Me rendo... que bela corrida. | lose | 1 | não | 2,3 s | suspiro, sorriso cansado |
+| `lose_2.mp3` | derrota dele | [softly] 月影の駅で、また会おうや。 | 月影の駅で、また会おうや。 | Tsukikage no eki de, mata aō ya. | A gente se vê na estação ao luar. | lose | 1 | não | 2,1 s | poético, bem baixo |
+| `rematch_1.mp3` | REVANCHE (abertura) | [confident] 新しい心臓じゃ。言い訳無用！ | 新しい心臓じゃ。言い訳無用！ | Atarashii shinzō ja. Iiwake muyō! | Coração novo. Sem desculpas! | abertura do duelo | 2 | não | 2,5 s | orgulho do motor novo (fase 7) |
+| `rematch_2.mp3` | REVANCHE (abertura) | [chuckles] 晴れじゃ。雨のせいにはできんぞ。 | 晴れじゃ。雨のせいにはできんぞ。 | Hare ja. Ame no sei ni wa dekin zo. | Tem sol. Não dá pra culpar a chuva. | abertura do duelo | 1 | não | 2,4 s | provocação mansa, risinho |
+| `rematch_3.mp3` | REVANCHE (abertura) | [laughs] 経験の分、重いぞ！ | 経験の分、重いぞ！ | Keiken no bun, omoi zo! | Tô mais pesado: é a experiência! | abertura do duelo | 2 | não | 2,0 s | piada com a própria barriga |
+
+### `chefe_04` — Ren Kurogane (Jovem) · voz `Homem_voz_energica_jovem`
+
+- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Ren Kurogane.
+- **Voz no ElevenLabs:** `Homem_voz_energica_jovem` · amostra: `docs/Personagens/Ren Kurogane - Jovem/Homem_voz_energica_jovem.mp3`.
+- **Descrição curta:** Rapaz jovem, voz aguda e enérgica, rápida, melodia larga.
+- **Faixa:** idade aparente ~20 · tom agudo · ritmo rápido · energia alta · fala padrão (Tóquio).
+- **Direção geral:** leve e convencido, risada fácil, acelera quando provoca; pitch do jogo 4% acima para não ficar igual ao Daigo.
+- **Onde soltar os mp3:** `docs/Personagens/Ren Kurogane - Jovem/voz/` (um arquivo por fala, com o nome da coluna *Arquivo*).
+
+| Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `intro_1.mp3` | entrada | [excited] 月が出たな。下りの時間だぜ！ | 月が出たな。下りの時間だぜ！ | Tsuki ga deta na. Kudari no jikan da ze! | A lua saiu. Hora da descida! | duel_start | 2 | não | 2,2 s | animado, arrasta o na e acelera no fim |
+| `intro_2.mp3` | entrada | [confident] 限界なんて、超えるためにあんだよ！ | 限界なんて、超えるためにあんだよ！ | Genkai nante, koeru tame ni an da yo! | Limite existe pra ser superado! | duel_start | 3 | não | 2,4 s | a frase da música, energia lá em cima |
+| `taunt_1.mp3` | provocação | [laughs] 遅っ！寝てんの？ | 遅っ！寝てんの？ | Osso! Neten no? | Que lerdeza! Tá dormindo? | behind_close pressing provoked | 2 | sim | 1,5 s | risada fácil, provoca cantando |
+| `taunt_2.mp3` | provocação | [mockingly] 横向きでも余裕で勝てるっしょ！ | 横向きでも余裕で勝てるっしょ！ | Yokomuki demo yoyū de kateru ssho! | Até de lado eu ganho fácil! | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | sim | 2,0 s | convencido, relaxado |
+| `taunt_3.mp3` | provocação | [excited] 風を追い越すぜ、ついてこれる？ | 風を追い越すぜ、ついてこれる？ | Kaze o oikosu ze, tsuite koreru? | Vou passar o vento. Consegue acompanhar? | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,0 s | a frase da música, rápido |
+| `boost_1.mp3` | acelerada | [shouting] 限界突破ァ！ | 限界突破ァ！ | Genkai toppaa! | Superando o limite! | boost rival_combo | 3 | não | 1,1 s | grito de anime, comprido no fim |
+| `pass_1.mp3` | ultrapassou | [laughs] はい、お疲れー！ | はい、お疲れー！ | Hai, otsukarē! | Pronto, valeu, falou! | overtake retake | 1 | não | 1,4 s | passando rindo, leve |
+| `pass_2.mp3` | ultrapassou | [confident] 見えた？今のが月光ドリフトだ！ | 見えた？今のが月光ドリフトだ！ | Mieta? Ima no ga gekkō dorifuto da! | Viu? Esse é o drift da lua! | overtake retake given_way | 2 | não | 2,3 s | exibido, orgulhoso |
+| `passed_1.mp3` | foi ultrapassado | [surprised] マジかよ！？今のアリ？ | マジかよ！？今のアリ？ | Maji ka yo!? Ima no ari? | Sério?! Isso vale? | overtaken | 2 | não | 1,6 s | incrédulo, agudo |
+| `passed_2.mp3` | foi ultrapassado | [frustrated] くっそ、次のコーナーで抜き返す！ | くっそ、次のコーナーで抜き返す！ | Kusso, tsugi no kōnā de nukikaesu! | Droga, eu passo de volta na próxima curva! | overtaken | 2 | não | 2,2 s | raiva rápida que vira plano |
+| `hit_1.mp3` | dano/batida | [shouting] うわっ！ボディ凹んだって！ | うわっ！ボディ凹んだって！ | Uwa! Bodi hekonda tte! | Uau! Amassou a lataria! | crash_suffered crash_side cut_suffered | 3 | não | 1,6 s | susto e reclamação |
+| `hit_2.mp3` | dano/batida | [angry] 痛ってぇ！今のわざとだろ！ | 痛ってぇ！今のわざとだろ！ | Ittē! Ima no wazato daro! | Ai! Isso foi de propósito! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,8 s | bravo, acusando |
+| `win_1.mp3` | vitória dele | [laughs] 余裕っしょ！月はオレの味方だ！ | 余裕っしょ！月はオレの味方だ！ | Yoyū ssho! Tsuki wa ore no mikata da! | Fácil! A lua tá do meu lado! | win | 2 | não | 2,5 s | risada solta, vitória fácil |
+| `win_2.mp3` | vitória dele | [mockingly] タイヤ替えてから出直しな！ | タイヤ替えてから出直しな！ | Taiya kaete kara denaoshi na! | Troca os pneus e volta depois! | win | 2 | sim | 1,7 s | deboche de garoto |
+| `lose_1.mp3` | derrota dele | [sighs] うわ、マジか…やるじゃん。 | うわ、マジか…やるじゃん。 | Uwa, maji ka… yaru jan. | Nossa, sério... você manda bem. | lose | 1 | não | 1,7 s | surpresa que vira respeito |
+| `lose_2.mp3` | derrota dele | [determined] 次は限界の先で待ってるぜ。 | 次は限界の先で待ってるぜ。 | Tsugi wa genkai no saki de matteru ze. | Da próxima te espero além do limite. | lose | 1 | não | 2,1 s | promessa calma, olhar longe |
+| `rematch_1.mp3` | REVANCHE (abertura) | [excited] 一か月、今夜のために走ってきた！ | 一か月、今夜のために走ってきた！ | Ikkagetsu, kon'ya no tame ni hashitte kita! | Treinei um mês inteiro só pra hoje! | abertura do duelo | 3 | não | 2,5 s | ansioso, quase sem fôlego (fase 9) |
+| `rematch_2.mp3` | REVANCHE (abertura) | [firmly] 今夜はコーナー一つも外さねえ！ | 今夜はコーナー一つも外さねえ！ | Kon'ya wa kōnā hitotsu mo hazusanee! | Hoje não erro nenhuma curva! | abertura do duelo | 2 | não | 2,2 s | sério pela primeira vez |
+| `rematch_3.mp3` | REVANCHE (abertura) | [confident] 今度は飛ぶぜ。見逃すなよ！ | 今度は飛ぶぜ。見逃すなよ！ | Kondo wa tobu ze. Minogasu na yo! | Agora eu voo. Não pisca! | abertura do duelo | 2 | não | 1,9 s | sorriso confiante |
+
+### `chefe_05` — Miyuki Kanzaki (Gueixa) · voz `MUlher_voz_normal`
+
+- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Miyuki Kanzaki.
+- **Voz no ElevenLabs:** `MUlher_voz_normal` · amostra: `docs/Personagens/Miyuki Kanzaki - Queixa/MUlher_voz_normal.mp3`.
+- **Descrição curta:** Mulher adulta, voz média e escura, calma, sem pressa.
+- **Faixa:** idade aparente ~30 · tom médio · ritmo médio · energia média · fala Kyoto (kyō-kotoba leve).
+- **Direção geral:** devagar e cortês, nunca levanta a voz (só no quimono sujo), a ameaça vem na doçura.
+- **Onde soltar os mp3:** `docs/Personagens/Miyuki Kanzaki - Queixa/voz/` (um arquivo por fala, com o nome da coluna *Arquivo*).
+
+| Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `intro_1.mp3` | entrada | [softly] ほな、一曲踊りまひょか。 | ほな、一曲踊りまひょか。 | Hona, ikkyoku odorimahyo ka. | Então, vamos dançar uma música? | duel_start | 1 | não | 1,8 s | devagar e cortês, sorriso na voz |
+| `intro_2.mp3` | entrada | [calmly] 夕陽が沈むまで、お相手しますえ。 | 夕陽が沈むまで、お相手しますえ。 | Yūhi ga shizumu made, oaite shimasu e. | Danço com você até o sol se pôr. | duel_start | 1 | não | 2,5 s | elegante, o e do fim bem suave |
+| `taunt_1.mp3` | provocação | [sweetly] あら、足元がお留守どすえ。 | あら、足元がお留守どすえ。 | Ara, ashimoto ga orusu dosu e. | Ara, olha onde pisa. | behind_close pressing provoked | 1 | não | 2,0 s | doçura que machuca |
+| `taunt_2.mp3` | provocação | [teasing] 紅の恋路、ついて来れます？ | 紅の恋路、ついて来れます？ | Kurenai no koiji, tsuite koremasu? | Consegue seguir o caminho do amor carmesim? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 2,2 s | a frase da música, provocação delicada |
+| `taunt_3.mp3` | provocação | [coldly] 扇の風で、飛ばしてしまいますえ。 | 扇の風で、飛ばしてしまいますえ。 | Ōgi no kaze de, tobashite shimaimasu e. | Vou te soprar longe com o vento do meu leque. | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,5 s | fria, sem levantar a voz |
+| `boost_1.mp3` | acelerada | [softly] 舞いますえ。 | 舞いますえ。 | Maimasu e. | Agora eu danço. | boost rival_combo | 2 | não | 0,8 s | curto e firme, como quem abre o leque |
+| `pass_1.mp3` | ultrapassou | [politely] お先に失礼しますえ。 | お先に失礼しますえ。 | Osaki ni shitsurei shimasu e. | Com licença, vou na frente. | overtake retake | 1 | não | 1,7 s | educadíssima, ironia escondida |
+| `pass_2.mp3` | ultrapassou | [softly] 花は、散り際が一番きれいどす。 | 花は、散り際が一番きれいどす。 | Hana wa, chirigiwa ga ichiban kirei dosu. | A flor é mais bonita quando cai. | overtake retake given_way | 1 | não | 2,5 s | poético e cruel, devagar |
+| `passed_1.mp3` | foi ultrapassado | [surprised] まあ…やらはりますなぁ。 | まあ…やらはりますなぁ。 | Mā… yaraharimasu nā. | Ora... que ousadia. | overtaken | 1 | não | 1,8 s | surpresa contida, admirada |
+| `passed_2.mp3` | foi ultrapassado | [calmly] 堪忍え、すぐ返してもらいます。 | 堪忍え、すぐ返してもらいます。 | Kannin e, sugu kaeshite moraimasu. | Perdão, mas eu pego de volta já. | overtaken | 2 | não | 2,3 s | gentil e decidida |
+| `hit_1.mp3` | dano/batida | [pained] 痛っ…乱暴なお人やこと。 | 痛っ…乱暴なお人やこと。 | Ita'… ranbō na ohito ya koto. | Ai... que pessoa grosseira. | crash_suffered crash_side cut_suffered | 2 | não | 2,2 s | dor curta, desprezo educado |
+| `hit_2.mp3` | dano/batida | [annoyed] 着物が汚れてしまいますやろ！ | 着物が汚れてしまいますやろ！ | Kimono ga yogorete shimaimasu yaro! | Vai sujar o meu quimono! | traffic_hit heavy_damage blocked_traffic crash_side | 2 | não | 2,1 s | a única vez que sobe o tom |
+| `win_1.mp3` | vitória dele | [warmly] おおきに。ええ踊りどした。 | おおきに。ええ踊りどした。 | Ōkini. Ee odori doshita. | Obrigada. Foi uma bela dança. | win | 1 | não | 1,9 s | agradecimento elegante e superior |
+| `win_2.mp3` | vitória dele | [calmly] 道の声、まだ聞こえまへんか？ | 道の声、まだ聞こえまへんか？ | Michi no koe, mada kikoemahen ka? | Ainda não ouve a voz da estrada? | win | 1 | não | 2,1 s | conselho frio, devagar |
+| `lose_1.mp3` | derrota dele | [sighs] …見事どす。うちの負けどすな。 | …見事どす。うちの負けどすな。 | …Migoto dosu. Uchi no make dosu na. | Admirável. Eu perdi. | lose | 1 | não | 2,4 s | respeito, voz baixa |
+| `lose_2.mp3` | derrota dele | [softly] 花よ、もう一度…咲きますえ。 | 花よ、もう一度…咲きますえ。 | Hana yo, mō ichido… sakimasu e. | Flor, mais uma vez... vou florescer. | lose | 1 | não | 2,3 s | a frase da música, promessa suave |
+| `rematch_1.mp3` | REVANCHE (abertura) | [softly] 雨の舞も、乙なもんどすえ。 | 雨の舞も、乙なもんどすえ。 | Ame no mai mo, otsu na mon dosu e. | Dançar na chuva também tem seu charme. | abertura do duelo | 1 | não | 2,1 s | serena, fase 10 na chuva |
+| `rematch_2.mp3` | REVANCHE (abertura) | [sweetly] 濡れた道、お気をつけやす。 | 濡れた道、お気をつけやす。 | Nureta michi, okiotsukeyasu. | Estrada molhada... tome cuidado. | abertura do duelo | 1 | não | 1,8 s | conselho doce com ameaça por baixo |
+| `rematch_3.mp3` | REVANCHE (abertura) | [coldly] 扇は二度、開きますえ。 | 扇は二度、開きますえ。 | Ōgi wa nido, hirakimasu e. | O leque se abre duas vezes. | abertura do duelo | 2 | não | 1,8 s | fria e lenta, a frase mais ameaçadora dela |
+
+### `chefe_06` — Renji Kuroda (Homem de terno) · voz `Homem_Jovem_boa`
+
+- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 18 falas novas · 0 com áudio no jogo. Quem usa: Renji Kuroda.
+- **Voz no ElevenLabs:** `Homem_Jovem_boa` · amostra: `docs/Personagens/Renji Kuroda - Homem com terno/Homem_Jovem_boa.mp3`.
+- **Descrição curta:** Homem adulto jovem, voz grave e escura, quase sem melodia, lenta e controlada.
+- **Faixa:** idade aparente ~32 · tom grave · ritmo lento · energia baixa · fala padrão (Tóquio).
+- **Direção geral:** seco e exato, desprezo educado, nunca grita; o keigo cai quando perde; velocidade do jogo 4% acima (executivo).
+- **Onde soltar os mp3:** `docs/Personagens/Renji Kuroda - Homem com terno/voz/` (um arquivo por fala, com o nome da coluna *Arquivo*).
+
+| Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `intro_1.mp3` | entrada | [calmly] 契約です。負けたら退場。 | 契約です。負けたら退場。 | Keiyaku desu. Maketara taijō. | É contrato: perdeu, tá fora. | duel_start | 1 | não | 2,0 s | seco, cada sílaba no lugar |
+| `intro_2.mp3` | entrada | [dryly] 時は金なり。手短に済ませましょう。 | 時は金なり。手短に済ませましょう。 | Toki wa kane nari. Temijika ni sumasemashō. | Tempo é dinheiro. Vamos ser breves. | duel_start | 1 | não | 2,5 s | olhando o relógio, entediado |
+| `taunt_1.mp3` | provocação | [dryly] その走り、赤字ですね。 | その走り、赤字ですね。 | Sono hashiri, akaji desu ne. | Essa corrida só dá prejuízo. | behind_close pressing provoked | 1 | sim | 1,6 s | desprezo educado |
+| `taunt_2.mp3` | provocação | [coldly] 無駄な動きが多すぎます。 | 無駄な動きが多すぎます。 | Muda na ugoki ga ōsugimasu. | Movimento desperdiçado demais. | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 1,7 s | crítica de auditor |
+| `taunt_3.mp3` | provocação | [calmly] このコースは、私の資産です。 | このコースは、私の資産です。 | Kono kōsu wa, watashi no shisan desu. | Esta pista é patrimônio meu. | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,1 s | posse tranquila, sem levantar a voz |
+| `boost_1.mp3` | acelerada | [firmly] 投資の時間です。 | 投資の時間です。 | Tōshi no jikan desu. | Hora de investir. | boost rival_combo | 2 | não | 1,2 s | decidido, frio |
+| `pass_1.mp3` | ultrapassou | [calmly] 計算どおりです。 | 計算どおりです。 | Keisan dōri desu. | Exatamente como calculei. | overtake retake | 1 | não | 1,2 s | sem emoção nenhuma |
+| `pass_2.mp3` | ultrapassou | [dryly] 追い越し車線は有料ですよ。 | 追い越し車線は有料ですよ。 | Oikoshi shasen wa yūryō desu yo. | A faixa de ultrapassagem é paga. | overtake retake given_way | 1 | não | 2,0 s | ironia de executivo |
+| `passed_1.mp3` | foi ultrapassado | [quietly] …想定外ですね。 | …想定外ですね。 | …Sōteigai desu ne. | ...Isso não estava previsto. | overtaken | 1 | não | 1,6 s | baixo, recalculando |
+| `passed_2.mp3` | foi ultrapassado | [firmly] 一時的な損失だ。取り返す。 | 一時的な損失だ。取り返す。 | Ichijiteki na sonshitsu da. Torikaesu. | Prejuízo temporário. Eu recupero já. | overtaken | 2 | não | 2,3 s | o keigo cai no fim: irritação escondida |
+| `hit_1.mp3` | dano/batida | [coldly] 修理費は、そちらに請求します。 | 修理費は、そちらに請求します。 | Shūrihi wa, sochira ni seikyū shimasu. | A conta do conserto vai pra você. | crash_suffered crash_side cut_suffered | 2 | não | 2,2 s | ameaça burocrática |
+| `hit_2.mp3` | dano/batida | [annoyed] スーツに埃が…不愉快ですね。 | スーツに埃が…不愉快ですね。 | Sūtsu ni hokori ga… fuyukai desu ne. | Poeira no meu terno... desagradável. | traffic_hit heavy_damage blocked_traffic crash_side | 2 | não | 2,3 s | nojo contido |
+| `win_1.mp3` | vitória dele | [dryly] 予定どおりの結果です。 | 予定どおりの結果です。 | Yotei dōri no kekka desu. | Resultado dentro do previsto. | win | 1 | não | 1,6 s | como quem fecha uma pasta |
+| `win_2.mp3` | vitória dele | [coldly] あなたの評価は、重要度なし。 | あなたの評価は、重要度なし。 | Anata no hyōka wa, jūyōdo nashi. | Sua avaliação: sem importância. | win | 2 | sim | 2,1 s | desprezo frio, devagar |
+| `lose_1.mp3` | derrota dele | [quietly] …これは予算外だ。 | …これは予算外だ。 | …Kore wa yosangai da. | ...Isso não estava no orçamento. | lose | 1 | não | 1,6 s | sem o keigo: a máscara cai |
+| `lose_2.mp3` | derrota dele | [softly] 過ぎた季節は戻らない、か。 | 過ぎた季節は戻らない、か。 | Sugita kisetsu wa modoranai, ka. | A estação que passou não volta, hein. | lose | 1 | não | 1,8 s | a frase da música, quase para si mesmo |
+| `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [coldly] あなたは、実に高くつく。 | あなたは、実に高くつく。 | Anata wa, jitsu ni takaku tsuku. | Você sai muito caro. | abertura do duelo | 2 | não | 1,7 s | último chefe: frio, avaliando o jogador |
+| `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [dryly] ここから先は、役員専用です。 | ここから先は、役員専用です。 | Koko kara saki wa, yakuin sen'yō desu. | Daqui pra frente, só a diretoria. | abertura do duelo | 2 | não | 2,3 s | último chefe: a porta do topo, ironia seca |
+
+### `chefe_07` — Daichi Shirogane (Yakuza) · voz `Homem_voz_forte_centrada`
+
+- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 18 falas novas · 0 com áudio no jogo. Quem usa: Daichi Shirogane.
+- **Voz no ElevenLabs:** `Homem_voz_forte_centrada` · amostra: `docs/Personagens/Daichi Shirogane - Yakuza/Homem_voz_forte_centrada.mp3`.
+- **Descrição curta:** Homem maduro, a voz mais grave e pesada, lenta, forte e centrada, desce muito no fim das frases.
+- **Faixa:** idade aparente ~50 · tom grave · ritmo lento · energia média · fala padrão (Tóquio).
+- **Direção geral:** lentíssimo, a ameaça quase sussurrada, um único grito curto; pitch e velocidade do jogo abaixo (o mais grave).
+- **Onde soltar os mp3:** `docs/Personagens/Daichi Shirogane - Yakuza/voz/` (um arquivo por fala, com o nome da coluna *Arquivo*).
+
+| Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `intro_1.mp3` | entrada | [slowly] ここが、ワシの頂じゃ。 | ここが、ワシの頂じゃ。 | Koko ga, washi no itadaki ja. | Aqui é o meu topo. | duel_start | 1 | não | 1,8 s | lentíssimo, voz que pesa |
+| `intro_2.mp3` | entrada | [firmly] 仁義を通すなら、走りで語れ。 | 仁義を通すなら、走りで語れ。 | Jingi o tōsu nara, hashiri de katare. | Se tem honra, fala correndo. | duel_start | 2 | não | 2,4 s | sentença, sem pressa |
+| `taunt_1.mp3` | provocação | [coldly] 軽いのう。覚悟の重さが足らん。 | 軽いのう。覚悟の重さが足らん。 | Karui nō. Kakugo no omosa ga taran. | Leve demais. Falta peso na coragem. | behind_close pressing provoked | 1 | sim | 2,5 s | desprezo baixo |
+| `taunt_2.mp3` | provocação | [firmly] このシロガネ丸、止められるか？ | このシロガネ丸、止められるか？ | Kono Shirogane-maru, tomerareru ka? | Consegue parar o Shirogane-maru? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | não | 2,1 s | desafio tranquilo |
+| `taunt_3.mp3` | provocação | [slowly] 黒い旅路に、終わりはないんじゃ。 | 黒い旅路に、終わりはないんじゃ。 | Kuroi tabiji ni, owari wa nai n ja. | A viagem negra não tem fim. | lead_pressured crash_given rival_close_pass provoked | 1 | não | 2,3 s | a frase da música, quase sussurrada |
+| `boost_1.mp3` | acelerada | [firmly] 退け。王の道じゃ！ | 退け。王の道じゃ！ | Doke. Ō no michi ja! | Sai. É a estrada do rei! | boost rival_combo | 3 | não | 1,4 s | o único grito dele, curto e grave |
+| `pass_1.mp3` | ultrapassou | [calmly] 道を譲るのも、礼儀じゃ。 | 道を譲るのも、礼儀じゃ。 | Michi o yuzuru no mo, reigi ja. | Dar passagem também é educação. | overtake retake | 1 | não | 1,9 s | calma de quem manda |
+| `pass_2.mp3` | ultrapassou | [coldly] ワシの背中が、お前の限界じゃ。 | ワシの背中が、お前の限界じゃ。 | Washi no senaka ga, omae no genkai ja. | As minhas costas são o seu limite. | overtake retake given_way | 2 | não | 2,4 s | frio, ameaçador |
+| `passed_1.mp3` | foi ultrapassado | [quietly] ほう…やるのう。 | ほう…やるのう。 | Hō… yaru nō. | Hmm... nada mal. | overtaken | 1 | não | 1,3 s | interesse genuíno, grave |
+| `passed_2.mp3` | foi ultrapassado | [threatening] 調子に乗るなよ、若いの。 | 調子に乗るなよ、若いの。 | Chōshi ni noru na yo, wakai no. | Não se empolga, jovem. | overtaken | 2 | não | 1,9 s | ameaça baixa, devagar |
+| `hit_1.mp3` | dano/batida | [coldly] ワシに当てたな…ケジメじゃ。 | ワシに当てたな…ケジメじゃ。 | Washi ni ateta na… kejime ja. | Bateu em mim... vai pagar por isso. | crash_suffered crash_side cut_suffered | 2 | não | 2,0 s | frio como gelo, sem gritar |
+| `hit_2.mp3` | dano/batida | [chuckles] 傷は勲章じゃ。効かんのう。 | 傷は勲章じゃ。効かんのう。 | Kizu wa kunshō ja. Kikan nō. | Cicatriz é medalha. Nem senti. | traffic_hit heavy_damage blocked_traffic crash_side | 1 | não | 2,4 s | risada curta e grave |
+| `win_1.mp3` | vitória dele | [slowly] これが王の走りじゃ。帰れ。 | これが王の走りじゃ。帰れ。 | Kore ga ō no hashiri ja. Kaere. | Isso é correr como rei. Vai embora. | win | 2 | não | 2,1 s | veredito, pausa antes do kaere |
+| `win_2.mp3` | vitória dele | [dryly] キツネに言え。まだ早いとな。 | キツネに言え。まだ早いとな。 | Kitsune ni ie. Mada hayai to na. | Diz pra raposa: ainda é cedo. | win | 1 | não | 2,1 s | recado ao Oyassan, desdém |
+| `lose_1.mp3` | derrota dele | [quietly] 道は、誰にでも教えるんじゃのう。 | 道は、誰にでも教えるんじゃのう。 | Michi wa, dare ni demo oshieru n ja nō. | A estrada ensina qualquer um, hein. | lose | 1 | não | 2,4 s | reflexivo, baixo |
+| `lose_2.mp3` | derrota dele | [softly] 借りは返したと、伝えい。 | 借りは返したと、伝えい。 | Kari wa kaeshita to, tsutaei. | Diz a ele que a dívida tá paga. | lose | 1 | não | 1,9 s | respeito, quase sorrindo |
+| `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [slowly] 最後の王じゃ。覚悟はええか。 | 最後の王じゃ。覚悟はええか。 | Saigo no ō ja. Kakugo wa ee ka. | Sou o último rei. Está pronto? | abertura do duelo | 2 | não | 2,2 s | último chefe: solene, cada palavra pesa |
+| `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [firmly] 王朝は、ワシそのものじゃ。 | 王朝は、ワシそのものじゃ。 | Ōchō wa, washi sono mono ja. | A Dinastia sou eu. | abertura do duelo | 3 | não | 1,9 s | último chefe: a frase mais forte do jogo, grave e lenta |
+
+## ⏳ Vozes de rival comum — PROVISÓRIO (aguardando o Marco)
+
+Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual voz é de quem; só então as falas próprias de cada voz serão escritas (com o registro e o dialeto dela). Até lá:
 - "Pensada para" é só o personagem que inspirou a descrição, **não** é atribuição. Quem decide é o seletor de voz da ficha (Modo Criador).
 - O perfil usa o **texto base** do banco de 30 falas (prompt 18; o arquétipo educado usa o keigo que já existia). Textos e arquivos de cada fala: `docs/audio_vozes_t375.csv`.
-- As 3 falas exclusivas de cada chefe (entrada, derrota, vitória) estão **a escrever**: o jogo mostra "fala a escrever" no editor e não toca nada.
 - Arquivo: `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg` (também vale `<voz>/<fala>.ogg`). Sem arquivo = legenda sem som, nunca erro.
-
-### Os 7 chefes (uma voz exclusiva cada)
-
-#### ⏳ `chefe_01` — PROVISÓRIO · voz de chefe · homem, 34 anos
-
-- **Estado:** aguardando o Marco. Pensada para: Daigo Tanaka (sugestão, não é atribuição). Quem usa hoje: ninguém.
-- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 34-year-old Japanese man from Osaka, deep gravelly smoker's baritone, loud and fast Kansai-ben delivery, cocky and mocking, laughs from the chest, a dekotora boss who came down from Naniwa to rule the mountain road. Native Kansai speaker, natural speaking voice.`
-- **Descrição em português:** Homem japonês de 34 anos de Osaka, barítono grave e rouco (fumante), fala kansai-ben alto e rápido, convencido e debochado, ri do peito; dono de dekotora que desceu de Naniwa para dominar a serra. Falante nativo de Kansai.
-- **Faixa:** idade 34 (adulto(a)) · tom grave · ritmo rápido · dialeto Kansai (Osaka) · arquétipo durona
-- **Pós-processamento no jogo:** pitch 0,98 · velocidade 1,04 (no máximo ±10%)
-- **Direção de interpretação:** arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave. Duração-alvo das falas do banco: 0,6 a 2,5 s.
-- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
-
-| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
-| --- | --- | --- | --- | --- |
-| entrada (abertura do duelo) | `chefe_01/chefe_01_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
-| derrota (resultado: o jogador venceu) | `chefe_01/chefe_01_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
-| vitória (resultado: o jogador perdeu) | `chefe_01/chefe_01_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
-
-- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 04, 06, 07, 08, 09, 10, 12, 13, 15, 16, 17, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
-
-#### ⏳ `chefe_02` — PROVISÓRIO · voz de chefe · mulher, 26 anos
-
-- **Estado:** aguardando o Marco. Pensada para: Reika Nakamura (sugestão, não é atribuição). Quem usa hoje: ninguém.
-- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 26-year-old Japanese woman, bright sharp mid-range voice with a slight smoky rasp, sarcastic and theatrical, fast confident Tokyo street slang, a gang queen who treats the elevated highway as her stage. Native Japanese, not breathy, not childish.`
-- **Descrição em português:** Mulher japonesa de 26 anos, voz média e brilhante com um leve rouco, sarcástica e teatral, gíria de rua de Tóquio rápida e segura; rainha de gangue que trata o viaduto como o palco dela.
-- **Faixa:** idade 26 (jovem) · tom médio · ritmo rápido · dialeto padrão (Tóquio) · arquétipo yankii
-- **Pós-processamento no jogo:** pitch 1,03 · velocidade 1,05 (no máximo ±10%)
-- **Direção de interpretação:** deboche teatral, sobe no fim das frases, ri curto pelo nariz, nunca grita de verdade: provoca. Duração-alvo das falas do banco: 0,6 a 2,5 s.
-
-| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
-| --- | --- | --- | --- | --- |
-| entrada (abertura do duelo) | `chefe_02/chefe_02_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
-| derrota (resultado: o jogador venceu) | `chefe_02/chefe_02_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
-| vitória (resultado: o jogador perdeu) | `chefe_02/chefe_02_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
-
-- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 03, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 25, 27, 28, 30
-
-#### ⏳ `chefe_03` — PROVISÓRIO · voz de chefe · homem, 66 anos
-
-- **Estado:** aguardando o Marco. Pensada para: Takeshi Mori (sugestão, não é atribuição). Quem usa hoje: ninguém.
-- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 66-year-old Japanese man, low weathered raspy voice of an old coastal truck driver, slow speech with pauses, stubborn and good-humoured, quiet chuckle, old-man speech style. Native Japanese.`
-- **Descrição em português:** Homem japonês de 66 anos, voz grave e áspera de velho caminhoneiro do litoral, fala devagar com pausas, teimoso e bem-humorado, ri baixo; fala de velho (washi, -ja).
-- **Faixa:** idade 66 (veterano(a)) · tom grave · ritmo lento · dialeto padrão (Tóquio) · arquétipo veterano
-- **Pós-processamento no jogo:** pitch 0,97 · velocidade 0,94 (no máximo ±10%)
-- **Direção de interpretação:** pausado, autoridade tranquila, frases que terminam caindo, risada curta e seca. Duração-alvo das falas do banco: 0,6 a 2,5 s.
-
-| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
-| --- | --- | --- | --- | --- |
-| entrada (abertura do duelo) | `chefe_03/chefe_03_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
-| derrota (resultado: o jogador venceu) | `chefe_03/chefe_03_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
-| vitória (resultado: o jogador perdeu) | `chefe_03/chefe_03_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
-
-- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 05, 06, 07, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30
-
-#### ⏳ `chefe_04` — PROVISÓRIO · voz de chefe · homem, 21 anos
-
-- **Estado:** aguardando o Marco. Pensada para: Ren Kurogane (sugestão, não é atribuição). Quem usa hoje: ninguém.
-- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 21-year-old Japanese young man, light airy tenor, laid-back and teasing, drawls then suddenly speeds up, laughs easily, a night-time drift racer who goes down the mountain sideways. Native Japanese.`
-- **Descrição em português:** Rapaz japonês de 21 anos, tenor leve e aéreo, relaxado e zombeteiro, arrasta as palavras e de repente acelera, ri fácil; piloto de drift que desce a serra de lado à noite.
-- **Faixa:** idade 21 (jovem) · tom agudo · ritmo rápido · dialeto padrão (Tóquio) · arquétipo debochado
-- **Pós-processamento no jogo:** pitch 1,04 · velocidade 1,06 (no máximo ±10%)
-- **Direção de interpretação:** leve e solto, risada fácil, provocação cantada, sem peso na voz. Duração-alvo das falas do banco: 0,6 a 2,5 s.
-
-| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
-| --- | --- | --- | --- | --- |
-| entrada (abertura do duelo) | `chefe_04/chefe_04_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
-| derrota (resultado: o jogador venceu) | `chefe_04/chefe_04_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
-| vitória (resultado: o jogador perdeu) | `chefe_04/chefe_04_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
-
-- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 06, 07, 08, 09, 10, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30
-
-#### ⏳ `chefe_05` — PROVISÓRIO · voz de chefe · mulher, 34 anos
-
-- **Estado:** aguardando o Marco. Pensada para: Miyuki Kanzaki (sugestão, não é atribuição). Quem usa hoje: ninguém.
-- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 34-year-old Japanese woman, soft elegant unhurried voice, polite Kyoto dialect (kyo-kotoba), a smile in the voice but cold underneath, refined and composed. Native Kyoto speaker, natural, not breathy, not seductive.`
-- **Descrição em português:** Mulher japonesa de 34 anos, voz suave, elegante e sem pressa, fala educada no dialeto de Kyoto (kyō-kotoba: -dosu, -haru, -okureyasu), sorriso na voz mas fria por dentro; gueixa de ouro do litoral.
-- **Faixa:** idade 34 (adulto(a)) · tom médio · ritmo lento · dialeto Kyoto (kyō-kotoba) · arquétipo educado
-- **Pós-processamento no jogo:** pitch 0,99 · velocidade 0,93 (no máximo ±10%)
-- **Direção de interpretação:** devagar e cortês, nunca levanta a voz, a ameaça vem na doçura; kyō-kotoba revisado por nativo. Duração-alvo das falas do banco: 0,6 a 2,5 s.
-- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
-
-| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
-| --- | --- | --- | --- | --- |
-| entrada (abertura do duelo) | `chefe_05/chefe_05_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
-| derrota (resultado: o jogador venceu) | `chefe_05/chefe_05_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
-| vitória (resultado: o jogador perdeu) | `chefe_05/chefe_05_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
-
-- **Perfil (24 falas do banco, texto base provisório):** 01, 03, 04, 05, 09, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
-
-#### ⏳ `chefe_06` — PROVISÓRIO · voz de chefe · homem, 52 anos
-
-- **Estado:** aguardando o Marco. Pensada para: Renji Kuroda (sugestão, não é atribuição). Quem usa hoje: ninguém.
-- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 52-year-old Japanese man, crisp clipped mid-range voice, cold precise business keigo, short sentences, no wasted emotion, a transport company president. Native Japanese.`
-- **Descrição em português:** Homem japonês de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso, frases curtas, nenhuma emoção sobrando; presidente de empresa de transporte.
-- **Faixa:** idade 52 (veterano(a)) · tom médio · ritmo médio · dialeto padrão (Tóquio) · arquétipo educado
-- **Pós-processamento no jogo:** pitch 1,00 · velocidade 1,00 (no máximo ±10%)
-- **Direção de interpretação:** seco e exato, cada sílaba no lugar, desprezo educado, nunca grita. Duração-alvo das falas do banco: 0,6 a 2,5 s.
-
-| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
-| --- | --- | --- | --- | --- |
-| entrada (abertura do duelo) | `chefe_06/chefe_06_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
-| derrota (resultado: o jogador venceu) | `chefe_06/chefe_06_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
-| vitória (resultado: o jogador perdeu) | `chefe_06/chefe_06_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
-
-- **Perfil (24 falas do banco, texto base provisório):** 01, 03, 04, 05, 09, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30
-
-#### ⏳ `chefe_07` — PROVISÓRIO · voz de chefe · homem, 62 anos
-
-- **Estado:** aguardando o Marco. Pensada para: Daichi Shirogane (sugestão, não é atribuição). Quem usa hoje: ninguém.
-- **Voice Design (colar no ElevenLabs, idioma japonês):** `A 62-year-old Japanese man, the deepest and heaviest voice of the cast, very slow deliberate speech, every line sounds like a verdict, the patriarch of a trucking clan, Hiroshima dialect. Native Japanese.`
-- **Descrição em português:** Homem japonês de 62 anos, a voz mais grave e pesada do jogo, fala muito lenta, cada frase é uma sentença; patriarca (oyabun) da Dinastia Cromada. Sugestão: dialeto de Hiroshima (-jaken, -ken), a confirmar com o Marco.
-- **Faixa:** idade 62 (veterano(a)) · tom grave · ritmo lento · dialeto Hiroshima · arquétipo veterano
-- **Pós-processamento no jogo:** pitch 0,95 · velocidade 0,92 (no máximo ±10%)
-- **Direção de interpretação:** lentíssimo, quase sussurra a ameaça, nunca ri alto; dialeto de Hiroshima só se o Marco aprovar. Duração-alvo das falas do banco: 0,6 a 2,5 s.
-- **Dialeto:** as falas próprias desta voz precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
-
-| Fala exclusiva | Arquivo | Texto (japonês · romaji · português) | Duração-alvo | Direção |
-| --- | --- | --- | --- | --- |
-| entrada (abertura do duelo) | `chefe_07/chefe_07_boss_intro.ogg` | *a escrever (aguardando o Marco)* | 2,0–3,5 s | apresenta-se e provoca; o tom da voz no máximo, sem gritar o tempo todo |
-| derrota (resultado: o jogador venceu) | `chefe_07/chefe_07_boss_defeat.ogg` | *a escrever (aguardando o Marco)* | 1,5–3,0 s | raiva que vira respeito; mais baixo no fim |
-| vitória (resultado: o jogador perdeu) | `chefe_07/chefe_07_boss_win.ogg` | *a escrever (aguardando o Marco)* | 1,0–2,5 s | deboche ou desprezo curto, no jeito da voz |
-
-- **Perfil (24 falas do banco, texto base provisório):** 01, 02, 04, 05, 06, 07, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30
 
 ### Banco dos rivais comuns (podem repartir)
 
@@ -900,49 +1019,43 @@ Tom = grave/médio/agudo **para o gênero**. "Parecidas" = mesmo gênero, mesmo 
 | Voz | Papel | Gênero | Idade | Faixa | Tom | Ritmo | Dialeto | Arquétipo | Parecidas | Quem usa |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `anego_f30` | jogador | F | 30 | adulto(a) | médio | médio | padrão (Tóquio) | durona | `fierce_f20` | Trovão Rosa |
-| `aniki_m40` | jogador | M | 40 | adulto(a) | grave | médio | Kansai (Osaka) | durona | `chefe_01`, `rival_06` | Daigo Tanaka, Daigo Tanaka 2 |
-| `boss_m50` | jogador | M | 50 | veterano(a) | grave | lento | padrão (Tóquio) | educado | — | Daichi Shirogane |
-| ⏳ `chefe_01` | chefe | M | 34 | adulto(a) | grave | rápido | Kansai (Osaka) | durona | `aniki_m40`, `rival_06` | — |
-| ⏳ `chefe_02` | chefe | F | 26 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rival_09` | — |
-| ⏳ `chefe_03` | chefe | M | 66 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_03`, `rival_10` | — |
-| ⏳ `chefe_04` | chefe | M | 21 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `kozo_m19`, `rival_08` | — |
-| ⏳ `chefe_05` | chefe | F | 34 | adulto(a) | médio | lento | Kyoto (kyō-kotoba) | educado | `gentle_f18`, `reigi_f32` | — |
-| ⏳ `chefe_06` | chefe | M | 52 | veterano(a) | médio | médio | padrão (Tóquio) | educado | `reigi_m30`, `rival_05` | — |
-| ⏳ `chefe_07` | chefe | M | 62 | veterano(a) | grave | lento | Hiroshima | veterano | `chefe_03`, `leader_m35`, `oyaji_m60`, `rival_03`, `rival_10` | — |
+| `aniki_m40` | jogador | M | 40 | adulto(a) | grave | médio | Kansai (Osaka) | durona | `rival_06` | — |
+| `boss_m50` | jogador | M | 50 | veterano(a) | grave | lento | padrão (Tóquio) | educado | — | — |
+| `chefe_01` | chefe | M | 28 | adulto(a) | agudo | rápido | Kansai (Osaka) | durona | — | Daigo Tanaka |
+| `chefe_02` | chefe | F | 22 | jovem | agudo | médio | padrão (Tóquio) | yankii | — | Reika Nakamura |
+| `chefe_03` | chefe | M | 45 | adulto(a) | médio | médio | padrão (Tóquio) | veterano | — | Takeshi Mori |
+| `chefe_04` | chefe | M | 20 | jovem | agudo | rápido | padrão (Tóquio) | debochado | — | Ren Kurogane |
+| `chefe_05` | chefe | F | 30 | adulto(a) | médio | médio | Kyoto (kyō-kotoba) | educado | — | Miyuki Kanzaki |
+| `chefe_06` | chefe | M | 32 | adulto(a) | grave | lento | padrão (Tóquio) | educado | — | Renji Kuroda |
+| `chefe_07` | chefe | M | 50 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | — | Daichi Shirogane |
 | `cool_f30` | jogador | F | 30 | adulto(a) | grave | lento | padrão (Tóquio) | veterano | `oyaji_f60` | — |
 | `fierce_f20` | jogador | F | 20 | jovem | médio | rápido | padrão (Tóquio) | durona | `anego_f30` | — |
-| `gentle_f18` | jogador | F | 18 | jovem | médio | lento | padrão (Tóquio) | educado | `chefe_05`, `reigi_f32` | — |
+| `gentle_f18` | jogador | F | 18 | jovem | médio | lento | padrão (Tóquio) | educado | `reigi_f32` | — |
 | `kozo_f18` | jogador | F | 18 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `rival_04` | — |
-| `kozo_m19` | jogador | M | 19 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `chefe_04`, `rival_08` | Ren Kurogane |
-| `leader_m35` | jogador | M | 35 | adulto(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `oyaji_m60`, `rival_03`, `rival_10` | Renji Kuroda |
+| `kozo_m19` | jogador | M | 19 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `rival_08` | — |
+| `leader_m35` | jogador | M | 35 | adulto(a) | grave | lento | padrão (Tóquio) | veterano | `oyaji_m60`, `rival_03`, `rival_10` | — |
 | `oyaji_f60` | jogador | F | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `cool_f30` | — |
-| `oyaji_m60` | jogador | M | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `rival_03`, `rival_10` | Takeshi Mori |
-| `reigi_f32` | jogador | F | 32 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_05`, `gentle_f18` | Miyuki Kanzaki |
-| `reigi_m30` | jogador | M | 30 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_06`, `rival_05` | Lua Cromada |
+| `oyaji_m60` | jogador | M | 60 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `leader_m35`, `rival_03`, `rival_10` | — |
+| `reigi_f32` | jogador | F | 32 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `gentle_f18` | — |
+| `reigi_m30` | jogador | M | 30 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `rival_05` | Lua Cromada |
 | ⏳ `rival_01` | rival comum | M | 24 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rookie_m18` | — |
 | ⏳ `rival_02` | rival comum | F | 28 | adulto(a) | grave | médio | padrão (Tóquio) | durona | — | — |
-| ⏳ `rival_03` | rival comum | M | 45 | adulto(a) | grave | lento | Tōhoku | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_10` | — |
+| ⏳ `rival_03` | rival comum | M | 45 | adulto(a) | grave | lento | Tōhoku | veterano | `leader_m35`, `oyaji_m60`, `rival_10` | — |
 | ⏳ `rival_04` | rival comum | F | 19 | jovem | agudo | rápido | padrão (Tóquio) | debochado | `kozo_f18` | — |
-| ⏳ `rival_05` | rival comum | M | 33 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `chefe_06`, `reigi_m30` | — |
-| ⏳ `rival_06` | rival comum | M | 55 | veterano(a) | grave | médio | Hakata (Fukuoka) | durona | `aniki_m40`, `chefe_01` | — |
+| ⏳ `rival_05` | rival comum | M | 33 | adulto(a) | médio | médio | padrão (Tóquio) | educado | `reigi_m30` | — |
+| ⏳ `rival_06` | rival comum | M | 55 | veterano(a) | grave | médio | Hakata (Fukuoka) | durona | `aniki_m40` | — |
 | ⏳ `rival_07` | rival comum | F | 42 | adulto(a) | médio | lento | padrão (Tóquio) | veterano | — | — |
-| ⏳ `rival_08` | rival comum | M | 20 | jovem | agudo | rápido | Kansai (Osaka) | debochado | `chefe_04`, `kozo_m19` | — |
-| ⏳ `rival_09` | rival comum | F | 23 | jovem | médio | rápido | Nagoya | yankii | `chefe_02` | — |
-| ⏳ `rival_10` | rival comum | M | 72 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `chefe_03`, `chefe_07`, `leader_m35`, `oyaji_m60`, `rival_03` | — |
+| ⏳ `rival_08` | rival comum | M | 20 | jovem | agudo | rápido | Kansai (Osaka) | debochado | `kozo_m19` | — |
+| ⏳ `rival_09` | rival comum | F | 23 | jovem | médio | rápido | Nagoya | yankii | — | — |
+| ⏳ `rival_10` | rival comum | M | 72 | veterano(a) | grave | lento | padrão (Tóquio) | veterano | `leader_m35`, `oyaji_m60`, `rival_03` | — |
 | `rookie_m18` | jogador | M | 18 | jovem | médio | rápido | padrão (Tóquio) | yankii | `rival_01` | — |
-| `yankii_f22` | jogador | F | 22 | jovem | grave | médio | padrão (Tóquio) | yankii | — | Reika Nakamura |
+| `yankii_f22` | jogador | F | 22 | jovem | grave | médio | padrão (Tóquio) | yankii | — | — |
 | `yankii_m20` | jogador | M | 20 | jovem | agudo | rápido | padrão (Tóquio) | yankii | — | — |
 | `yankii_m35` | jogador | M | 35 | adulto(a) | grave | médio | padrão (Tóquio) | yankii | — | Dragão de Aço |
 
 ## Quem usa cada voz hoje: avisos do elenco (provisório)
 
-- chefe Daichi Shirogane usa a voz de jogador `boss_m50` (provisório até o Marco dizer qual voz é dele)
-- chefe Daigo Tanaka usa a voz de jogador `aniki_m40` (provisório até o Marco dizer qual voz é dele)
-- chefe Miyuki Kanzaki usa a voz de jogador `reigi_f32` (provisório até o Marco dizer qual voz é dele)
-- chefe Reika Nakamura usa a voz de jogador `yankii_f22` (provisório até o Marco dizer qual voz é dele)
-- chefe Ren Kurogane usa a voz de jogador `kozo_m19` (provisório até o Marco dizer qual voz é dele)
-- chefe Renji Kuroda usa a voz de jogador `leader_m35` (provisório até o Marco dizer qual voz é dele)
-- chefe Takeshi Mori usa a voz de jogador `oyaji_m60` (provisório até o Marco dizer qual voz é dele)
+- Daigo Tanaka: o personagem e o rival estão com vozes diferentes (a corrida usa a do rival, `aniki_m40`)
 - rival Dragão de Aço usa a voz de jogador `yankii_m35` (permitido; provisório)
 - rival Lua Cromada usa a voz de jogador `reigi_m30` (permitido; provisório)
 - rival Trovão Rosa usa a voz de jogador `anego_f30` (permitido; provisório)

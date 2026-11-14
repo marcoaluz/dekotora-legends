@@ -3,6 +3,8 @@ extends RefCounted
 ## matrix "quem é diferente de quem", the cast warnings, docs/audio_vozes_t375.csv and docs/REVISAO_JAPONES.md.
 ## Called by tools_dev/gen_voice_docs_t276.gd (do not edit the docs by hand).
 
+const VoiceDocsT394 = preload("res://tools_dev/voice_docs_t394.gd")   # T-394: the 7 boss voices and their own lines
+
 const BAND := {"young": "jovem", "adult": "adulto(a)", "old": "veterano(a)"}
 const PITCH := {"grave": "grave", "medio": "médio", "agudo": "agudo"}
 const RHYTHM := {"lento": "lento", "medio": "médio", "rapido": "rápido"}
@@ -30,15 +32,18 @@ static func _g(v: VoiceDef) -> String:
 
 static func sections(md: PackedStringArray, csv: PackedStringArray) -> void:
 	md.append("")
-	md.append("## ⏳ Vozes de chefe e de rival comum — PROVISÓRIO (aguardando o Marco)\n")
-	md.append("Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual voz é de quem (chefes e rivais); só então as falas próprias de cada voz serão escritas (com o registro e o dialeto dela). Até lá:")
+	VoiceDocsT394.boss_section(md, csv)                       # T-394: the bosses are no longer drafts
+	md.append("## ⏳ Vozes de rival comum — PROVISÓRIO (aguardando o Marco)\n")
+	md.append("Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual voz é de quem; só então as falas próprias de cada voz serão escritas (com o registro e o dialeto dela). Até lá:")
 	md.append("- \"Pensada para\" é só o personagem que inspirou a descrição, **não** é atribuição. Quem decide é o seletor de voz da ficha (Modo Criador).")
 	md.append("- O perfil usa o **texto base** do banco de 30 falas (prompt 18; o arquétipo educado usa o keigo que já existia). Textos e arquivos de cada fala: `docs/audio_vozes_t375.csv`.")
-	md.append("- As 3 falas exclusivas de cada chefe (entrada, derrota, vitória) estão **a escrever**: o jogo mostra \"fala a escrever\" no editor e não toca nada.")
 	md.append("- Arquivo: `game/assets/audio/voices/<voz>/<voz>_<fala>.ogg` (também vale `<voz>/<fala>.ogg`). Sem arquivo = legenda sem som, nunca erro.\n")
 	for u in ["chefe", "rival"]:
-		md.append("### %s\n" % ("Os 7 chefes (uma voz exclusiva cada)" if u == "chefe" else "Banco dos rivais comuns (podem repartir)"))
-		for vid in VoiceBank.ids_of(u):
+		var ids: Array[String] = VoiceBank.ids_of(u).filter(func(x: String) -> bool: return not VoiceBank.has_own(x))
+		if ids.is_empty():
+			continue
+		md.append("### %s\n" % ("Chefes ainda sem voz escolhida" if u == "chefe" else "Banco dos rivais comuns (podem repartir)"))
+		for vid in ids:
 			_block(vid, md, csv)
 	_matrix(md)
 	_warnings(md)
@@ -117,7 +122,7 @@ static func review_doc() -> String:
 	var any: bool = false
 	for vid in VoiceBank.all_ids():
 		var v: VoiceDef = VoiceBank.voice(vid)
-		if v.dialect == "padrao" or v.waiting():
+		if v.dialect == "padrao" or v.waiting() or VoiceBank.has_own(vid):   # T-394: own lines are in section 4
 			continue
 		any = true
 		L.append("### `%s` — %s (voz de %s)\n" % [vid, DIALECT.get(v.dialect, v.dialect), USO[v.uso]])
@@ -146,6 +151,8 @@ static func review_doc() -> String:
 	for row in [["oyaji_m60", "fala de velho (washi, -ja, -nō, -wai)"], ["yankii_m35", "gíria yankii de Kantō (gorā, vogais arrastadas)"],
 			["rookie_m18", "calouro (-ssu, senpai)"], ["anego_f30", "irmã mais velha (anta, -kai, choito)"], ["boss_m50", "vilão arrogante (ore, kisama)"]]:
 		L.append("| `%s` | %s |" % row)
+	L.append("")
+	L.append(VoiceDocsT394.review_section())                 # T-394: the new lines of the 7 bosses (pending native review)
 	var extra: String = ProjectSettings.globalize_path("res://../tools/revisao_japones_extra.md")   # T-380: T-362 rules + kanji of the bosses
 	if FileAccess.file_exists(extra):
 		L.append("\n" + FileAccess.get_file_as_string(extra))

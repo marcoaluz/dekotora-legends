@@ -17,14 +17,17 @@ docs/Personagens/Takeshi Mori - Gordinho/
         boss_intro.mp3
 ```
 
-- **Nome do arquivo = código da fala.** Chefes: `01` a `30` (banco de 30 falas da T-375, texto em
-  `docs/audio_vozes_t375.csv` e `docs/AUDIO_VOZES.md`) e `boss_intro` (abertura do duelo), `boss_defeat` (o jogador
-  venceu), `boss_win` (o jogador perdeu). Mecânico: o id da fala (`enter_1`, `tab_model_1`, ... `chat_4`, lista em
+- **Nome do arquivo = código da fala.** Chefes (T-394): o id da **fala nova** do chefe: `intro_1`, `intro_2`,
+  `taunt_1`…`taunt_3`, `boost_1`, `pass_1`, `pass_2`, `passed_1`, `passed_2`, `hit_1`, `hit_2`, `win_1`, `win_2`,
+  `lose_1`, `lose_2`, `rematch_1`…`rematch_3` (chefes das fases 6 a 10) e `final_1`, `final_2` (Renji Kuroda e Daichi
+  Shirogane). O texto exato a colar no ElevenLabs de cada uma está em `docs/AUDIO_VOZES.md`, seção "As 7 vozes dos
+  chefes", e em `docs/audio_falas_chefes_t394.csv`. Os códigos antigos (`01` a `30`, `boss_intro`, `boss_defeat`,
+  `boss_win`) ainda são aceitos, mas ficam de reserva (o chefe não os fala na corrida). Mecânico: o id da fala (`enter_1`, `tab_model_1`, ... `chat_4`, lista em
   `docs/AUDIO_MECANICO.md`).
 - Também vale o nome completo que o jogo usa: `chefe_03_15.mp3`, `mechanic_enter_1.mp3`. `1.mp3` vira `01`.
 - Formatos aceitos: `.mp3` (o que o ElevenLabs baixa), `.wav`, `.ogg`, `.flac`, `.m4a`.
-- Cada chefe usa **24 das 30 falas** (o "perfil" da voz) + as 3 exclusivas. Fala fora do perfil é importada, mas o jogo
-  não sorteia (a ferramenta avisa). Os perfis estão em `docs/AUDIO_VOZES.md`, seção de cada `chefe_0N`.
+- Cada chefe fala **só as falas novas dele** (16 a 19 por chefe, T-394). Fala fora dessa lista é importada, mas o
+  jogo não sorteia (a ferramenta avisa).
 - Música da fase (arquivos que começam com número e traço, ex.: `1 - 男の道 — Otoko no Michi.mp3`) continua na raiz da
   pasta e não é voz.
 
@@ -51,31 +54,38 @@ O que o `--aplicar` faz:
 Opções: `--forcar` (refaz o que já está igual), `--sem-ligar` (só grava o áudio, não troca voz de ninguém),
 `--jogo PASTA` e `--personagens PASTA` (para testar numa cópia; foi assim que a ferramenta foi testada).
 
-**Cuidado:** `python -I tools/gen_voices_t375.py` reescreve os `voz.tres` dos chefes (volta para "aguardando" e apaga as
-durações). Se rodar esse gerador, rode o importador de novo com `--aplicar --forcar`.
+**Corrigido na T-394:** os `voz.tres` dos chefes agora são gravados por `python -I tools/gen_vozes_chefes_t394.py`, que
+**preserva** `status` "pronta" e `audio_durations`; `tools/gen_voices_t375.py` não mexe mais nos chefes e também preserva
+os dois nas vozes de rival.
 
-## Tabela por personagem (estado em 2026-11-14)
+## Tabela por personagem (estado em 2026-11-14, depois da T-394)
 
-"Voz hoje" = `voice_id` do personagem (`game/data/characters/`) e `voice` do rival (`game/data/rivals/`). "Voz de chefe
-reservada" = a voz exclusiva criada na T-375 para ele (`suggested_for`), ainda sem áudio ("aguardando"); é para ela que a
-ferramenta leva as falas novas.
+"Voz hoje" = `voice_id` do personagem (`game/data/characters/`) e `voice` do rival (`game/data/rivals/`). "Voz de chefe"
+= a voz exclusiva dele (T-394: ligada à voz do ElevenLabs da pasta, status "escolhida" até chegar o áudio); é para ela
+que a ferramenta leva as falas.
 
 | Personagem | Pasta em docs/Personagens | Amostra de voz que existe hoje | Voz hoje (personagem / rival) | Áudio da voz de hoje | Voz de chefe reservada | Falta |
 | --- | --- | --- | --- | --- | --- | --- |
-| Daigo Tanaka (chefe, fases 1 e 6) | `Daigo Tanaka - Primeiro Chefe` | `Homem_Jovem_adulto_ch1.mp3` (24 s) | `aniki_m40` / `boss_kanto`, `boss_kanto_02` = `aniki_m40` | 24 falas (voz de jogador) | `chefe_01` (kansai, 34 anos) | 24 falas do perfil + 3 exclusivas |
-| Reika Nakamura (chefe) | `Reika Nakamura - Gotica` | `Mulher_jovem_animada.mp3` (16 s) | `yankii_f22` / `boss_punk` = `yankii_f22` | **nenhum arquivo** (hoje ela só tem legenda) | `chefe_02` (26 anos) | 24 + 3 |
-| Takeshi Mori (chefe, fases 3 e 7) | `Takeshi Mori - Gordinho` | `Homem_Adulto_gord.mp3` (13 s) | `oyaji_m60` / `boss_veteran` = `oyaji_m60` | 24 falas (voz de jogador) | `chefe_03` (66 anos) | 24 + 3 |
-| Ren Kurogane (chefe) | `Ren Kurogane - Jovem` | `Homem_voz_energica_jovem.mp3` (14 s) | `kozo_m19` / `boss_drift` = `kozo_m19` | **nenhum arquivo** | `chefe_04` (21 anos) | 24 + 3 |
-| Miyuki Kanzaki (chefe) | `Miyuki Kanzaki - Queixa` (o apelido virou Gueixa na T-385; a ferramenta acha a pasta pelo nome, com qualquer apelido) | `MUlher_voz_normal.mp3` (14 s) | `reigi_f32` / `boss_geisha` = `reigi_f32` | 24 falas (voz de jogador) | `chefe_05` (kyoto, 34 anos) | 24 + 3 |
-| Renji Kuroda (chefe) | `Renji Kuroda - Homem com terno` | `Homem_Jovem_boa.mp3` (24 s) | `leader_m35` / `boss_suit` = `leader_m35` | 24 falas (voz de jogador) | `chefe_06` (52 anos) | 24 + 3 |
-| Daichi Shirogane (chefe) | `Daichi Shirogane - Yakuza` | `Homem_voz_forte_centrada.mp3` (20 s) | `boss_m50` / `boss_oyabun` = `boss_m50` | 24 falas (voz de jogador) | `chefe_07` (hiroshima, 62 anos) | 24 + 3 |
+| Daigo Tanaka (chefe, fases 1 e 6) | `Daigo Tanaka - Primeiro Chefe` | `Homem_Jovem_adulto_ch1.mp3` (24 s) | `chefe_01` / `boss_kanto` = `aniki_m40` (**pendente**: arquivo do rival em alteração pelo Marco), `boss_kanto_02` = `chefe_01` | nenhum arquivo ainda | `chefe_01` = `Homem_Jovem_adulto_ch1` | 19 falas novas |
+| Reika Nakamura (chefe) | `Reika Nakamura - Gotica` | `Mulher_jovem_animada.mp3` (16 s) | `chefe_02` / `boss_punk` = `chefe_02` | nenhum arquivo ainda | `chefe_02` = `Mulher_jovem_animada` | 19 falas novas |
+| Takeshi Mori (chefe, fases 3 e 7) | `Takeshi Mori - Gordinho` | `Homem_Adulto_gord.mp3` (13 s) | `chefe_03` / `boss_veteran` = `chefe_03` | nenhum arquivo ainda | `chefe_03` = `Homem_Adulto_gord` | 19 falas novas |
+| Ren Kurogane (chefe) | `Ren Kurogane - Jovem` | `Homem_voz_energica_jovem.mp3` (14 s) | `chefe_04` / `boss_drift` = `chefe_04` | nenhum arquivo ainda | `chefe_04` = `Homem_voz_energica_jovem` | 19 falas novas |
+| Miyuki Kanzaki (chefe) | `Miyuki Kanzaki - Queixa` (o apelido virou Gueixa na T-385; a ferramenta acha a pasta pelo nome, com qualquer apelido) | `MUlher_voz_normal.mp3` (14 s) | `chefe_05` / `boss_geisha` = `chefe_05` | nenhum arquivo ainda | `chefe_05` = `MUlher_voz_normal` | 19 falas novas |
+| Renji Kuroda (chefe) | `Renji Kuroda - Homem com terno` | `Homem_Jovem_boa.mp3` (24 s) | `chefe_06` / `boss_suit` = `chefe_06` | nenhum arquivo ainda | `chefe_06` = `Homem_Jovem_boa` | 18 falas novas |
+| Daichi Shirogane (chefe) | `Daichi Shirogane - Yakuza` | `Homem_voz_forte_centrada.mp3` (20 s) | `chefe_07` / `boss_oyabun` = `chefe_07` | nenhum arquivo ainda | `chefe_07` = `Homem_voz_forte_centrada` | 18 falas novas |
 | Oyassan, o Mecânico (garagem) | `Mecanico` | `Homem_jovem_serio.mp3` (19 s) | sem `voice_id` (as falas da garagem têm arquivo próprio) | **nenhum arquivo** (`game/assets/audio/voices/mechanic/` não existe; hoje só texto) | não usa o banco: `mechanic_<id>.ogg` | 22 falas em **português** (`docs/AUDIO_MECANICO.md`) |
 | Kaito e Aiko (protagonistas) | não têm pasta (as imagens ficam soltas na raiz de `docs/Personagens`) | — | `voice_id` vazio: o jogador escolhe uma das 17 vozes de jogador na garagem (Vozes) | 17 vozes de jogador (`game/assets/audio/voices/<voz>/`) | — | nada (fora desta convenção; ver decisão 4) |
 
 Duração das amostras: `docs/INVENTARIO_PERSONAGENS_2026-11.md`. Vozes antigas de rascunho (T-375) ficam em
 `game/data/voices/chefe_0N/` e `rival_NN/` (só texto e descrição, sem áudio).
 
-## Decisões pendentes (Marco)
+## Decisões (T-394)
+
+As decisões 1 a 3 abaixo foram respondidas pelo Marco no pedido da T-394: **(1a)** um arquivo por fala, gerado por ele no
+ElevenLabs colando o texto; **(2a)** as falas vão para as vozes `chefe_01`…`chefe_07`, uma por chefe; **(3)** chefes em
+japonês. A 4 (protagonistas) continua aberta; a 5 foi feita (as falas novas substituem as 3 exclusivas).
+
+## Decisões pendentes (Marco) — histórico da T-393
 
 1. **O que você vai entregar por personagem?**
    (a) **um arquivo por fala** (24 do perfil + 3 exclusivas por chefe; 22 do mecânico) — *recomendado*: é o que o jogo

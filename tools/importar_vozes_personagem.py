@@ -4,8 +4,9 @@
 
 Convenção (detalhes e tabela por personagem em docs/VOZES_POR_PERSONAGEM.md):
   docs/Personagens/<Nome - Apelido>/voz/<código>.mp3      (também .wav, .ogg, .flac, .m4a)
-  <código> = o código da fala do banco de vozes (T-375): 01 a 30, boss_intro, boss_defeat, boss_win (chefes) ou o id da
-  fala do mecânico (enter_1, tab_model_1, ...). Pode vir texto depois de um espaço: "15 venha.mp3" = fala 15.
+  <código> = T-394: o id da fala NOVA do chefe (intro_1, taunt_2, rematch_1, final_1 ...; lista em
+  game/data/voices/<voz>/falas.tres e docs/AUDIO_VOZES.md); também 01 a 30 e boss_intro/boss_defeat/boss_win (banco da
+  T-375, reserva) ou o id da fala do mecânico (enter_1, tab_model_1, ...). Pode vir texto depois de um espaço: "15 venha.mp3" = fala 15.
   Também aceita o nome completo do jogo: "chefe_03_15.mp3", "mechanic_enter_1.mp3".
   O mp3 solto na raiz da pasta (ex.: "Homem_Adulto_gord.mp3") é a AMOSTRA do timbre: só aparece no relatório.
 
@@ -88,6 +89,15 @@ def load_voices(game: str) -> dict:
     return out
 
 
+def own_line_ids(game: str, voice: str) -> list[str]:
+    """T-394: ids das falas próprias da voz (data/voices/<voz>/falas.tres), na ordem; [] = a voz não tem."""
+    p = os.path.join(game, "data", "voices", voice, "falas.tres")
+    if not voice or not os.path.isfile(p):
+        return []
+    with open(p, encoding="utf-8") as f:
+        return re.findall(r'^id = "([^"]+)"\s*$', f.read(), re.M)
+
+
 def bank_line_ids(game: str) -> list[str]:
     d = os.path.join(game, "data", "voices", "lines")
     ids = []
@@ -151,8 +161,14 @@ def build_plan(args: dict) -> dict:
             continue
         cid = character_of_folder(folder, chars)
         target = target_of(cid, chars, voices) if cid else ""
-        allowed = mech if target == MECHANIC else bank + list(BOSS_LINES)
-        profile = voices.get(target, {}).get("lines", []) + list(BOSS_LINES) if target != MECHANIC else mech
+        own = own_line_ids(game, target) if target != MECHANIC else []
+        allowed = mech if target == MECHANIC else own + bank + list(BOSS_LINES)
+        if target == MECHANIC:
+            profile = mech
+        elif own:                                  # T-394: o chefe fala só as falas novas dele na corrida
+            profile = own
+        else:
+            profile = voices.get(target, {}).get("lines", []) + list(BOSS_LINES)
         samples = [f for f in sorted(os.listdir(fpath))
                    if f.lower().endswith(AUDIO_EXTS) and not re.match(r"^\d+\s*-", f)]
         info = {"folder": folder, "character": cid, "target": target, "samples": samples, "files": [],

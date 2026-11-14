@@ -1,7 +1,7 @@
 extends TestCase
 ## T-375: rivais com 2 niveis (regra 1o encontro = N1, do 2o em diante = N2; migracao de 3 para 2 sem perder dados, com
-## backup e lista do que saiu) e o banco de vozes (vozes de JOGADOR intactas, vozes de chefe/rival PROVISORIAS
-## aguardando o Marco, toda voz referenciada existe, quem corre tem voz, o botao Ouvir nao quebra sem arquivo,
+## backup e lista do que saiu) e o banco de vozes (vozes de JOGADOR intactas, vozes de rival PROVISORIAS aguardando o
+## Marco, vozes de chefe escolhidas na T-394, toda voz referenciada existe, quem corre tem voz, o botao Ouvir nao quebra sem arquivo,
 ## Banco de vozes e aba Fases tocam a voz).
 
 const IN_TREE := true
@@ -169,17 +169,15 @@ func test_player_voices_stay_and_new_voices_are_provisional() -> void:
 		for vid in VoiceBank.ids_of(u):
 			var v2: VoiceDef = VoiceBank.voice(vid)
 			check(ResourceLoader.exists("res://data/voices/%s/voz.tres" % vid), "%s em data/voices/<voz>/voz.tres" % vid)
-			check(v2.waiting(), "%s marcada aguardando o Marco" % vid)
+			check(v2.waiting() if u == "rival" else v2.chosen(), "%s: rival aguardando o Marco; chefe escolhida (T-394)" % vid)
 			check(not VoiceBank.is_player_voice(vid), "%s fora da garagem do jogador" % vid)
 			check(absf(v2.speed() - 1.0) <= 0.1001 and absf(v2.pitch_scale() - 1.0) <= 0.1001, "%s pos-processamento no maximo 10%%" % vid)
 			check(v2.design_prompt != "" and v2.design_pt != "", "%s com descricao para o gerador em ingles e portugues" % vid)
 			check(v2.pitch in ["grave", "medio", "agudo"] and v2.rhythm in ["lento", "medio", "rapido"] and v2.dialect != "", "%s com tom, ritmo e dialeto" % vid)
 			check(not seen.has(vid), "id unico %s" % vid)
 			seen[vid] = true
-			if u == "chefe":
-				for k in VoiceBank.BOSS_LINES:
-					check(v2.exclusive_lines.has(k), "%s tem a fala exclusiva %s (a escrever)" % [vid, k])
-					check(not VoiceBank.has_text(vid, k), "%s: nenhuma fala nova inventada (%s vazia)" % [vid, k])
+			if u == "chefe":                         # T-394: as 3 vagas exclusivas viraram as falas proprias (falas.tres)
+				check(VoiceBank.has_own(vid), "%s tem as falas proprias do chefe (T-394)" % vid)
 	var big := VoiceDef.new()
 	big.fx_pitch = 1.5
 	big.fx_speed = 0.5
@@ -210,18 +208,19 @@ func test_every_referenced_voice_exists_and_racers_have_a_voice() -> void:
 	var iss: Array = VoiceCast.issues()
 	check(not iss.any(func(i: Dictionary) -> bool: return String(i["code"]) == "voice_missing"), "nenhuma voz inexistente")
 	var prov: int = iss.filter(func(i: Dictionary) -> bool: return String(i["code"]) == "boss_provisional").size()
-	check_eq(prov, CharacterRegistry.racers(true).size(), "todos os chefes marcados provisorios (voz de jogador) ate o Marco decidir")
+	check_eq(prov, 0, "T-394: nenhum chefe em voz de jogador (cada um com a sua voz de chefe)")
 	check(not VoiceCast.similar("kozo_f18").is_empty(), "parecidas: mesmo genero, arquetipo e tom aparecem")
 
 
 func test_texts_and_audio_without_files() -> void:
-	var t: Dictionary = VoiceBank.text("chefe_01", "boss_intro")
-	check_eq(String(t["ja"]), "", "fala exclusiva ainda sem texto")
+	var t: Dictionary = VoiceBank.text("rival_01", "boss_intro")
+	check_eq(String(t["ja"]), "", "voz de rival sem fala de chefe")
 	check_eq(VoiceBank.audio_path("chefe_01", "01"), "", "voz nova ainda sem audio")
 	check(String(VoiceBank.text("chefe_05", "04")["ja"]) != "", "voz educada usa o keigo que ja existia")
 	check_eq(VoiceBank.file_name("chefe_01", "boss_intro"), "chefe_01/chefe_01_boss_intro.ogg", "nome do arquivo")
 	var lines: Array[String] = EditorVoice.lines_of("chefe_01")
-	check(lines.slice(0, 3) == VoiceBank.BOSS_LINES and lines.size() == 27, "lista do editor: 3 exclusivas + 24 do perfil")
+	check(lines == VoiceBank.own_ids("chefe_01") and lines.size() >= 16, "T-394: lista do editor = as falas proprias do chefe")
+	check_eq(EditorVoice.lines_of("rival_01").size(), 24, "voz de rival: as 24 do perfil")
 
 
 # ---------------------------------------------------------------- parte 3: ouvir no editor
@@ -248,10 +247,11 @@ func test_listen_button_never_breaks_without_audio() -> void:
 	var cap: Label = box.find_child("VoiceCaption", true, false) as Label
 	check(cap.text.contains(Tr.t("creator.voice.no_audio")), "Ouvir sem arquivo: 'sem audio ainda'")
 	var rows: Array = box.find_child("VoiceLines", true, false).get_children()
-	check_eq(rows.size(), 27, "lista das falas da voz")
-	check(rows.all(func(n: Node) -> bool: return n.find_child("NoAudio", true, false) != null), "falas sem arquivo em cinza")
-	var intro: Node = box.find_child("Line_boss_intro", true, false)
-	check(intro != null and (intro.find_child("PlayLine", true, false) as Button).disabled, "fala a escrever: sem play")
+	check_eq(rows.size(), VoiceBank.own_ids("chefe_02").size(), "lista das falas da voz (as proprias do chefe, T-394)")
+	check(rows.all(func(n: Node) -> bool: return (n.find_child("NoAudio", true, false) != null) == (VoiceBank.audio_path("chefe_02", String(n.name).trim_prefix("Line_")) == "")),
+		"falas sem arquivo em cinza")
+	var intro: Node = box.find_child("Line_intro_1", true, false)
+	check(intro != null and not (intro.find_child("PlayLine", true, false) as Button).disabled, "fala escrita: com play mesmo sem audio")
 	(rows[5].find_child("PlayLine", true, false) as Button).pressed.emit()
 	check(cap.text != "", "play de uma fala mostra a legenda")
 	var vol: float = EditorVoice.volume()
@@ -270,7 +270,7 @@ func test_voice_bank_screen_and_stage_voice() -> void:
 	tree.root.add_child(bank)
 	var rows: Array = bank.find_children("Voice_*", "PanelContainer", true, false)
 	check_eq(rows.size(), VoiceBank.all_ids().size(), "uma linha por voz")
-	check(bank.find_children("Warn_boss_provisional_*", "", true, false).size() > 0, "avisos do elenco no topo")
+	check(bank.find_children("Warn_*", "", true, false).size() > 0, "avisos do elenco no topo")
 	check(rows.any(func(p: Node) -> bool: return p.has_meta("flag")), "destaque de vozes parecidas")
 	var r: Dictionary = bank.listen("chefe_04")
 	check(not r.is_empty() and not bool(r["ok"]), "Ouvir voz sem audio nao quebra")

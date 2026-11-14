@@ -42,9 +42,6 @@ Quando o Marco disser qual voz é de quem, as falas próprias destas vozes serã
 
 | Voz | Papel | Dialeto planejado | Pensada para | Observação |
 | --- | --- | --- | --- | --- |
-| `chefe_01` | chefe | Kansai (Osaka) | Daigo Tanaka | arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave |
-| `chefe_05` | chefe | Kyoto (kyō-kotoba) | Miyuki Kanzaki | devagar e cortês, nunca levanta a voz, a ameaça vem na doçura; kyō-kotoba revisado por nativo |
-| `chefe_07` | chefe | Hiroshima | Daichi Shirogane | lentíssimo, quase sussurra a ameaça, nunca ri alto; dialeto de Hiroshima só se o Marco aprovar |
 | `rival_03` | rival comum | Tōhoku | — | calmo e firme, sotaque leve (revisão de nativo) |
 | `rival_06` | rival comum | Hakata (Fukuoka) | — | caloroso e mandão, dialeto de Hakata (revisão de nativo) |
 | `rival_08` | rival comum | Kansai (Osaka) | — | comediante rápido, kansai-ben (revisão de nativo) |
@@ -59,6 +56,177 @@ Quando o Marco disser qual voz é de quem, as falas próprias destas vozes serã
 | `rookie_m18` | calouro (-ssu, senpai) |
 | `anego_f30` | irmã mais velha (anta, -kai, choito) |
 | `boss_m50` | vilão arrogante (ore, kisama) |
+
+## 4. Falas novas dos 7 chefes (T-394) — PENDENTE DE REVISÃO DE NATIVO
+
+Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fala de velho, keigo de negócios, yakuza), o kansai-ben do Daigo e o kyō-kotoba leve da Miyuki. Ao corrigir, mude `tools/falas_chefes_t394.py` e rode `python -I tools/gen_vozes_chefes_t394.py` e o gerador destes documentos.
+
+### `chefe_01` — Daigo Tanaka · Kansai (Osaka)
+
+| Fala | Japonês | Romaji | Português | OK |
+| --- | --- | --- | --- | --- |
+| intro_1 | 浪速の龍が相手したるわ！ | Naniwa no ryū ga aite shitaru wa! | O dragão de Naniwa vai te encarar! | [ ] |
+| intro_2 | これが男の道や、ついてこいや！ | Kore ga otoko no michi ya, tsuite koi ya! | Este é o caminho do homem, vem atrás! | [ ] |
+| taunt_1 | なんや、そのへっぴり腰は！ | Nan ya, sono heppirigoshi wa! | Que é isso, dirigindo com medo?! | [ ] |
+| taunt_2 | 鋼の魂、見せたろか！ | Hagane no tamashii, misetaro ka! | Quer ver uma alma de aço? | [ ] |
+| taunt_3 | ほんま、ぬるい走りやなぁ！ | Honma, nurui hashiri ya nā! | Sério, que corrida mole! | [ ] |
+| boost_1 | いくでぇ、龍の咆哮や！ | Iku dē, ryū no hōkō ya! | Lá vou eu! O rugido do dragão! | [ ] |
+| pass_1 | お先ぃ！ほな、さいならー！ | Osakii! Hona, sainarā! | Vou na frente! Tchauzinho! | [ ] |
+| pass_2 | よう見とけ、龍の背中や！ | Yō mitoke, ryū no senaka ya! | Olha bem as costas do dragão! | [ ] |
+| passed_1 | なんでやねん！待たんかい！ | Nande ya nen! Matan kai! | Como assim?! Volta aqui! | [ ] |
+| passed_2 | ちょ、ウソやろ！？ | Cho, uso yaro!? | Ei, tá brincando?! | [ ] |
+| hit_1 | いったぁ！どこ見とんねん！ | Ittā! Doko miton nen! | Ai! Olha por onde anda! | [ ] |
+| hit_2 | オレの龍に傷つけたな！ | Ore no ryū ni kizu tsuketa na! | Arranhou o meu dragão! | [ ] |
+| win_1 | がはは！これが浪速の走りや！ | Gahaha! Kore ga Naniwa no hashiri ya! | Hahaha! Isso é correr à moda de Naniwa! | [ ] |
+| win_2 | 十年早いわ、出直してこい！ | Jūnen hayai wa, denaoshite koi! | Dez anos cedo demais, volta depois! | [ ] |
+| lose_1 | くっそぉ…やるやんけ。 | Kussō… yaru yanke. | Droga... você manda bem. | [ ] |
+| lose_2 | 覚えとけよ、次は負けへんで！ | Oboetoke yo, tsugi wa makehen de! | Guarda essa, da próxima eu não perco! | [ ] |
+| rematch_1 | 待っとったで！リベンジの時間や！ | Mattotta de! Ribenji no jikan ya! | Tava te esperando! Hora da revanche! | [ ] |
+| rematch_2 | 新しい爪や、今度は逃がさへん！ | Atarashii tsume ya, kondo wa nigasahen! | Garras novas: desta vez não escapa! | [ ] |
+| rematch_3 | 夕焼けのうちに決着つけたる！ | Yūyake no uchi ni kecchaku tsuketaru! | Vamos acertar as contas antes do sol se pôr! | [ ] |
+
+### `chefe_02` — Reika Nakamura · padrão (Tóquio)
+
+| Fala | Japonês | Romaji | Português | OK |
+| --- | --- | --- | --- | --- |
+| intro_1 | ようこそ、あたしの舞台へ！ | Yōkoso, atashi no butai e! | Sobe no meu palco! | [ ] |
+| intro_2 | 鬼火みたいに燃やしてあげる！ | Onibi mitai ni moyashite ageru! | Vou te queimar como um fogo-fátuo! | [ ] |
+| taunt_1 | ねえ、それで本気？ウケる！ | Nē, sore de honki? Ukeru! | Ei, isso é sério? Que piada! | [ ] |
+| taunt_2 | 黒薔薇のトゲ、痛いよ？ | Kurobara no toge, itai yo? | Os espinhos da rosa negra doem, sabia? | [ ] |
+| taunt_3 | 紅蓮の牙、見せてあげる！ | Guren no kiba, misete ageru! | Vou te mostrar as presas carmesim! | [ ] |
+| boost_1 | 燃えろ、鬼火！ | Moero, onibi! | Queima, fogo-fátuo! | [ ] |
+| pass_1 | バイバーイ！ネオンでも見てな！ | Baibāi! Neon demo mitena! | Tchauzinho! Fica olhando o meu neon! | [ ] |
+| pass_2 | 主役はあたし。わかった？ | Shuyaku wa atashi. Wakatta? | A estrela sou eu. Entendeu? | [ ] |
+| passed_1 | はぁ！？ちょっと、ふざけないで！ | Hā!? Chotto, fuzakenaide! | Hã?! Ei, não brinca comigo! | [ ] |
+| passed_2 | あたしの前を走るなっての！ | Atashi no mae o hashiru natte no! | Não corre na minha frente! | [ ] |
+| hit_1 | ちょっと！メイク崩れるじゃん！ | Chotto! Meiku kuzureru jan! | Ei! Vai borrar minha maquiagem! | [ ] |
+| hit_2 | あたしの薔薇に触んないで！ | Atashi no bara ni sawannaide! | Não toca na minha rosa! | [ ] |
+| win_1 | アンコールはなし。じゃあね！ | Ankōru wa nashi. Jā ne! | Sem bis. Tchau! | [ ] |
+| win_2 | あはは！最高のショーだったでしょ？ | Ahaha! Saikō no shō datta desho? | Haha! Que show, hein? | [ ] |
+| lose_1 | うそ…あたしの舞台で…？ | Uso… atashi no butai de…? | Não... no meu palco...? | [ ] |
+| lose_2 | …次はもっと派手に燃えてやる。 | …Tsugi wa motto hade ni moete yaru. | Da próxima eu queimo com mais estilo. | [ ] |
+| rematch_1 | 雷が合図よ。第二幕！ | Kaminari ga aizu yo. Dainimaku! | O trovão é o sinal. Segundo ato! | [ ] |
+| rematch_2 | 雨の夜はね、ネオンが映えるの。 | Ame no yoru wa ne, neon ga haeru no. | Em noite de chuva, o neon brilha mais. | [ ] |
+| rematch_3 | 今度は手加減なし。覚悟して！ | Kondo wa tekagen nashi. Kakugo shite! | Agora sem dó. Se prepara! | [ ] |
+
+### `chefe_03` — Takeshi Mori · padrão (Tóquio)
+
+| Fala | Japonês | Romaji | Português | OK |
+| --- | --- | --- | --- | --- |
+| intro_1 | 海風が呼んどる。行くぞ！ | Umikaze ga yondoru. Iku zo! | O vento do mar tá chamando. Vamos! | [ ] |
+| intro_2 | 鉄の龍は、まだ錆びとらんぞ！ | Tetsu no ryū wa, mada sabitoran zo! | O dragão de aço ainda não enferrujou! | [ ] |
+| taunt_1 | 焦るな、道は逃げんわい。 | Aseru na, michi wa nigen wai. | Calma, a estrada não foge. | [ ] |
+| taunt_2 | この腹は経験の重さじゃ！ | Kono hara wa keiken no omosa ja! | Esta barriga é o peso da experiência! | [ ] |
+| taunt_3 | あの日のように、まだ走れるわい！ | Ano hi no yō ni, mada hashireru wai! | Ainda corro como naquele dia! | [ ] |
+| boost_1 | 老いぼれの底力、見せたるわい！ | Oibore no sokojikara, misetaru wai! | Vou mostrar a força escondida deste velho! | [ ] |
+| pass_1 | ほっほ、年寄りに抜かれたのう。 | Hohho, toshiyori ni nukareta nō. | Ho-ho, um velho te passou, hein. | [ ] |
+| pass_2 | お先に。潮風でも浴びとれ。 | Osaki ni. Shiokaze demo abitore. | Vou na frente. Aproveita a brisa do mar. | [ ] |
+| passed_1 | なんと！？こりゃ一本取られた！ | Nanto!? Korya ippon torareta! | O quê?! Essa foi boa! | [ ] |
+| passed_2 | 待たんかい、まだ終わっとらん！ | Matan kai, mada owattoran! | Espera aí, ainda não acabou! | [ ] |
+| hit_1 | おっとっと！腰にくるわい！ | Ottotto! Koshi ni kuru wai! | Opa! Essa doeu na coluna! | [ ] |
+| hit_2 | こら！鉄龍丸に何をする！ | Kora! Tetsuryū-maru ni nani o suru! | Ei! Não mexe no Tetsuryū-maru! | [ ] |
+| win_1 | ほっほ！海はわしの味方じゃ！ | Hohho! Umi wa washi no mikata ja! | Ho-ho! O mar tá do meu lado! | [ ] |
+| win_2 | 修行が足らんのう。また来い。 | Shugyō ga taran nō. Mata koi. | Falta treino. Volta outra hora. | [ ] |
+| lose_1 | まいった…いい走りじゃったわい。 | Maitta… ii hashiri jatta wai. | Me rendo... que bela corrida. | [ ] |
+| lose_2 | 月影の駅で、また会おうや。 | Tsukikage no eki de, mata aō ya. | A gente se vê na estação ao luar. | [ ] |
+| rematch_1 | 新しい心臓じゃ。言い訳無用！ | Atarashii shinzō ja. Iiwake muyō! | Coração novo. Sem desculpas! | [ ] |
+| rematch_2 | 晴れじゃ。雨のせいにはできんぞ。 | Hare ja. Ame no sei ni wa dekin zo. | Tem sol. Não dá pra culpar a chuva. | [ ] |
+| rematch_3 | 経験の分、重いぞ！ | Keiken no bun, omoi zo! | Tô mais pesado: é a experiência! | [ ] |
+
+### `chefe_04` — Ren Kurogane · padrão (Tóquio)
+
+| Fala | Japonês | Romaji | Português | OK |
+| --- | --- | --- | --- | --- |
+| intro_1 | 月が出たな。下りの時間だぜ！ | Tsuki ga deta na. Kudari no jikan da ze! | A lua saiu. Hora da descida! | [ ] |
+| intro_2 | 限界なんて、超えるためにあんだよ！ | Genkai nante, koeru tame ni an da yo! | Limite existe pra ser superado! | [ ] |
+| taunt_1 | 遅っ！寝てんの？ | Osso! Neten no? | Que lerdeza! Tá dormindo? | [ ] |
+| taunt_2 | 横向きでも余裕で勝てるっしょ！ | Yokomuki demo yoyū de kateru ssho! | Até de lado eu ganho fácil! | [ ] |
+| taunt_3 | 風を追い越すぜ、ついてこれる？ | Kaze o oikosu ze, tsuite koreru? | Vou passar o vento. Consegue acompanhar? | [ ] |
+| boost_1 | 限界突破ァ！ | Genkai toppaa! | Superando o limite! | [ ] |
+| pass_1 | はい、お疲れー！ | Hai, otsukarē! | Pronto, valeu, falou! | [ ] |
+| pass_2 | 見えた？今のが月光ドリフトだ！ | Mieta? Ima no ga gekkō dorifuto da! | Viu? Esse é o drift da lua! | [ ] |
+| passed_1 | マジかよ！？今のアリ？ | Maji ka yo!? Ima no ari? | Sério?! Isso vale? | [ ] |
+| passed_2 | くっそ、次のコーナーで抜き返す！ | Kusso, tsugi no kōnā de nukikaesu! | Droga, eu passo de volta na próxima curva! | [ ] |
+| hit_1 | うわっ！ボディ凹んだって！ | Uwa! Bodi hekonda tte! | Uau! Amassou a lataria! | [ ] |
+| hit_2 | 痛ってぇ！今のわざとだろ！ | Ittē! Ima no wazato daro! | Ai! Isso foi de propósito! | [ ] |
+| win_1 | 余裕っしょ！月はオレの味方だ！ | Yoyū ssho! Tsuki wa ore no mikata da! | Fácil! A lua tá do meu lado! | [ ] |
+| win_2 | タイヤ替えてから出直しな！ | Taiya kaete kara denaoshi na! | Troca os pneus e volta depois! | [ ] |
+| lose_1 | うわ、マジか…やるじゃん。 | Uwa, maji ka… yaru jan. | Nossa, sério... você manda bem. | [ ] |
+| lose_2 | 次は限界の先で待ってるぜ。 | Tsugi wa genkai no saki de matteru ze. | Da próxima te espero além do limite. | [ ] |
+| rematch_1 | 一か月、今夜のために走ってきた！ | Ikkagetsu, kon'ya no tame ni hashitte kita! | Treinei um mês inteiro só pra hoje! | [ ] |
+| rematch_2 | 今夜はコーナー一つも外さねえ！ | Kon'ya wa kōnā hitotsu mo hazusanee! | Hoje não erro nenhuma curva! | [ ] |
+| rematch_3 | 今度は飛ぶぜ。見逃すなよ！ | Kondo wa tobu ze. Minogasu na yo! | Agora eu voo. Não pisca! | [ ] |
+
+### `chefe_05` — Miyuki Kanzaki · Kyoto (kyō-kotoba leve)
+
+| Fala | Japonês | Romaji | Português | OK |
+| --- | --- | --- | --- | --- |
+| intro_1 | ほな、一曲踊りまひょか。 | Hona, ikkyoku odorimahyo ka. | Então, vamos dançar uma música? | [ ] |
+| intro_2 | 夕陽が沈むまで、お相手しますえ。 | Yūhi ga shizumu made, oaite shimasu e. | Danço com você até o sol se pôr. | [ ] |
+| taunt_1 | あら、足元がお留守どすえ。 | Ara, ashimoto ga orusu dosu e. | Ara, olha onde pisa. | [ ] |
+| taunt_2 | 紅の恋路、ついて来れます？ | Kurenai no koiji, tsuite koremasu? | Consegue seguir o caminho do amor carmesim? | [ ] |
+| taunt_3 | 扇の風で、飛ばしてしまいますえ。 | Ōgi no kaze de, tobashite shimaimasu e. | Vou te soprar longe com o vento do meu leque. | [ ] |
+| boost_1 | 舞いますえ。 | Maimasu e. | Agora eu danço. | [ ] |
+| pass_1 | お先に失礼しますえ。 | Osaki ni shitsurei shimasu e. | Com licença, vou na frente. | [ ] |
+| pass_2 | 花は、散り際が一番きれいどす。 | Hana wa, chirigiwa ga ichiban kirei dosu. | A flor é mais bonita quando cai. | [ ] |
+| passed_1 | まあ…やらはりますなぁ。 | Mā… yaraharimasu nā. | Ora... que ousadia. | [ ] |
+| passed_2 | 堪忍え、すぐ返してもらいます。 | Kannin e, sugu kaeshite moraimasu. | Perdão, mas eu pego de volta já. | [ ] |
+| hit_1 | 痛っ…乱暴なお人やこと。 | Ita'… ranbō na ohito ya koto. | Ai... que pessoa grosseira. | [ ] |
+| hit_2 | 着物が汚れてしまいますやろ！ | Kimono ga yogorete shimaimasu yaro! | Vai sujar o meu quimono! | [ ] |
+| win_1 | おおきに。ええ踊りどした。 | Ōkini. Ee odori doshita. | Obrigada. Foi uma bela dança. | [ ] |
+| win_2 | 道の声、まだ聞こえまへんか？ | Michi no koe, mada kikoemahen ka? | Ainda não ouve a voz da estrada? | [ ] |
+| lose_1 | …見事どす。うちの負けどすな。 | …Migoto dosu. Uchi no make dosu na. | Admirável. Eu perdi. | [ ] |
+| lose_2 | 花よ、もう一度…咲きますえ。 | Hana yo, mō ichido… sakimasu e. | Flor, mais uma vez... vou florescer. | [ ] |
+| rematch_1 | 雨の舞も、乙なもんどすえ。 | Ame no mai mo, otsu na mon dosu e. | Dançar na chuva também tem seu charme. | [ ] |
+| rematch_2 | 濡れた道、お気をつけやす。 | Nureta michi, okiotsukeyasu. | Estrada molhada... tome cuidado. | [ ] |
+| rematch_3 | 扇は二度、開きますえ。 | Ōgi wa nido, hirakimasu e. | O leque se abre duas vezes. | [ ] |
+
+### `chefe_06` — Renji Kuroda · padrão (Tóquio)
+
+| Fala | Japonês | Romaji | Português | OK |
+| --- | --- | --- | --- | --- |
+| intro_1 | 契約です。負けたら退場。 | Keiyaku desu. Maketara taijō. | É contrato: perdeu, tá fora. | [ ] |
+| intro_2 | 時は金なり。手短に済ませましょう。 | Toki wa kane nari. Temijika ni sumasemashō. | Tempo é dinheiro. Vamos ser breves. | [ ] |
+| taunt_1 | その走り、赤字ですね。 | Sono hashiri, akaji desu ne. | Essa corrida só dá prejuízo. | [ ] |
+| taunt_2 | 無駄な動きが多すぎます。 | Muda na ugoki ga ōsugimasu. | Movimento desperdiçado demais. | [ ] |
+| taunt_3 | このコースは、私の資産です。 | Kono kōsu wa, watashi no shisan desu. | Esta pista é patrimônio meu. | [ ] |
+| boost_1 | 投資の時間です。 | Tōshi no jikan desu. | Hora de investir. | [ ] |
+| pass_1 | 計算どおりです。 | Keisan dōri desu. | Exatamente como calculei. | [ ] |
+| pass_2 | 追い越し車線は有料ですよ。 | Oikoshi shasen wa yūryō desu yo. | A faixa de ultrapassagem é paga. | [ ] |
+| passed_1 | …想定外ですね。 | …Sōteigai desu ne. | ...Isso não estava previsto. | [ ] |
+| passed_2 | 一時的な損失だ。取り返す。 | Ichijiteki na sonshitsu da. Torikaesu. | Prejuízo temporário. Eu recupero já. | [ ] |
+| hit_1 | 修理費は、そちらに請求します。 | Shūrihi wa, sochira ni seikyū shimasu. | A conta do conserto vai pra você. | [ ] |
+| hit_2 | スーツに埃が…不愉快ですね。 | Sūtsu ni hokori ga… fuyukai desu ne. | Poeira no meu terno... desagradável. | [ ] |
+| win_1 | 予定どおりの結果です。 | Yotei dōri no kekka desu. | Resultado dentro do previsto. | [ ] |
+| win_2 | あなたの評価は、重要度なし。 | Anata no hyōka wa, jūyōdo nashi. | Sua avaliação: sem importância. | [ ] |
+| lose_1 | …これは予算外だ。 | …Kore wa yosangai da. | ...Isso não estava no orçamento. | [ ] |
+| lose_2 | 過ぎた季節は戻らない、か。 | Sugita kisetsu wa modoranai, ka. | A estação que passou não volta, hein. | [ ] |
+| final_1 | あなたは、実に高くつく。 | Anata wa, jitsu ni takaku tsuku. | Você sai muito caro. | [ ] |
+| final_2 | ここから先は、役員専用です。 | Koko kara saki wa, yakuin sen'yō desu. | Daqui pra frente, só a diretoria. | [ ] |
+
+### `chefe_07` — Daichi Shirogane · padrão (Tóquio)
+
+| Fala | Japonês | Romaji | Português | OK |
+| --- | --- | --- | --- | --- |
+| intro_1 | ここが、ワシの頂じゃ。 | Koko ga, washi no itadaki ja. | Aqui é o meu topo. | [ ] |
+| intro_2 | 仁義を通すなら、走りで語れ。 | Jingi o tōsu nara, hashiri de katare. | Se tem honra, fala correndo. | [ ] |
+| taunt_1 | 軽いのう。覚悟の重さが足らん。 | Karui nō. Kakugo no omosa ga taran. | Leve demais. Falta peso na coragem. | [ ] |
+| taunt_2 | このシロガネ丸、止められるか？ | Kono Shirogane-maru, tomerareru ka? | Consegue parar o Shirogane-maru? | [ ] |
+| taunt_3 | 黒い旅路に、終わりはないんじゃ。 | Kuroi tabiji ni, owari wa nai n ja. | A viagem negra não tem fim. | [ ] |
+| boost_1 | 退け。王の道じゃ！ | Doke. Ō no michi ja! | Sai. É a estrada do rei! | [ ] |
+| pass_1 | 道を譲るのも、礼儀じゃ。 | Michi o yuzuru no mo, reigi ja. | Dar passagem também é educação. | [ ] |
+| pass_2 | ワシの背中が、お前の限界じゃ。 | Washi no senaka ga, omae no genkai ja. | As minhas costas são o seu limite. | [ ] |
+| passed_1 | ほう…やるのう。 | Hō… yaru nō. | Hmm... nada mal. | [ ] |
+| passed_2 | 調子に乗るなよ、若いの。 | Chōshi ni noru na yo, wakai no. | Não se empolga, jovem. | [ ] |
+| hit_1 | ワシに当てたな…ケジメじゃ。 | Washi ni ateta na… kejime ja. | Bateu em mim... vai pagar por isso. | [ ] |
+| hit_2 | 傷は勲章じゃ。効かんのう。 | Kizu wa kunshō ja. Kikan nō. | Cicatriz é medalha. Nem senti. | [ ] |
+| win_1 | これが王の走りじゃ。帰れ。 | Kore ga ō no hashiri ja. Kaere. | Isso é correr como rei. Vai embora. | [ ] |
+| win_2 | キツネに言え。まだ早いとな。 | Kitsune ni ie. Mada hayai to na. | Diz pra raposa: ainda é cedo. | [ ] |
+| lose_1 | 道は、誰にでも教えるんじゃのう。 | Michi wa, dare ni demo oshieru n ja nō. | A estrada ensina qualquer um, hein. | [ ] |
+| lose_2 | 借りは返したと、伝えい。 | Kari wa kaeshita to, tsutaei. | Diz a ele que a dívida tá paga. | [ ] |
+| final_1 | 最後の王じゃ。覚悟はええか。 | Saigo no ō ja. Kakugo wa ee ka. | Sou o último rei. Está pronto? | [ ] |
+| final_2 | 王朝は、ワシそのものじゃ。 | Ōchō wa, washi sono mono ja. | A Dinastia sou eu. | [ ] |
+
 
 <!-- Fonte das seções extras de docs/REVISAO_JAPONES.md (o gerador tools_dev/gen_voice_docs_t276.gd cola este arquivo no fim). -->
 
