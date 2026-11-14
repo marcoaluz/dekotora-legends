@@ -3508,3 +3508,44 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
 - **Não tocado:** `game/data/rivals/boss_kanto/rival.tres` (alteração do Marco em andamento): o Daigo ainda corre com
   `aniki_m40` até trocar a linha `voice` para `chefe_01` (o editor mostra o aviso "personagem e rival com vozes
   diferentes"). Imagens do Daigo não geradas (a sessão não tinha a Meshy): prompts em `docs/IMAGENS_DAIGO.md`.
+
+## 2026-11-14 · T-398 · Pinturas do caminhão do Takeshi Mori + LONA ESTAMPADA nas cargas lonadas (pedido do Marco)
+
+- **Parte A (Takeshi Mori, `boss_veteran`)**: as 4 imagens JPEG de `docs/Personagens/Takeshi Mori - Gordinho/Pintura Caminhão/`
+  viraram 3 peças no mesmo sistema da T-397: `wall_mori_tigre` (lado esquerdo = `esquerdo.jpeg`, vale dos templos com o
+  Fuji; lado direito = `direito.jpeg`, tigre branco no penhasco), `wallrear_mori_tigre` (`atras.jpeg`, tigre na moldura de
+  sakura) e `wallroof_mori_tigre` (`topo.jpeg`, em pé: o alto da imagem na frente). Nomes "Mori · Tigre branco e o vale
+  dos templos (laterais)", "Mori · Tigre branco na moldura de sakura (traseira)", "Mori · Tigre branco entre as nuvens
+  (teto)" (en "Mori · White tiger ..."). Sem espelho e sem recorte nosso: o mural e o teto usam a proporção da própria
+  imagem (`mural_aspect` e o opcional novo `roof_own_aspect`). Grupo Wallpapers, **lendárias**, prêmio da 2ª vitória
+  (f03 + revanche f07) pelo mecanismo da T-397 sem mudar nada nele (`reward_of = "boss_veteran"`, `reward_wins` padrão 2).
+  Preço/Destaque = PROPOSTA (faixa lendária): mural 60.000/+46, traseira 30.000/+26, teto 24.000/+20.
+- Ferramenta: `import_murais_t299.py` aceita a pasta `Pintura Caminhão` (sem o "do") além de `Pintura do caminhão`
+  (`PERSON_PAINTS`); JPEG já era aceito. Texturas em `game/assets/vehicles/dekotora/paint_t398/`.
+- **Parte B (pergunta do Marco: dá para customizar a lona?)**: **sim**, e ficou com cara de lona. Escolha do Claude
+  (formato mais simples): **nas cargas lonadas as pinturas que já existem vão NA LONA**, sem peça nova nem ficha nova:
+  - **Lona verde e graneleira**: Mural = os dois lados da lona (cada lado com a sua arte), Pintura da traseira = traseira
+    da lona, Pintura do teto = teto da lona. Antes o mural era recusado nessas cargas ("a imagem vai nas Tampas"); as
+    Tampas (T-283) continuam como estavam, independentes.
+  - **Caçamba tapada**: Pintura do teto = em cima da lona preta. Precisa da "Lona da caçamba" instalada (motivo novo
+    `reason.needs_dump_tarp`; comprar pode); tirar a lona tira o teto (fica guardado). Mural e traseira da caçamba
+    continuam na chapa, como na T-283.
+  - Lona sem pintura = a de fábrica (verde / preta). A ficha da pintura nessas cargas mostra "Nesta carga a pintura vai
+    na lona ...".
+  - Formato descartado: "Imagem da lona" na ficha (como as Tampas) pediria peça grátis nova, ação de rede nova e
+    escolher 3 imagens numa ficha só; as fichas de pintura que já existem fazem o mesmo.
+- **Como parece lona (TarpSkin + TarpMeasure, feito no jogo)**: uma "pele" 6 mm por fora da lona de fábrica, medida por
+  raios só contra a malha da lona (uma vez por modelo, ~0,1 s no PC): segue as quinas arredondadas, as dobras e a barra
+  irregular da graneleira. Cordas, arcos, cintas e ferragens continuam POR CIMA da estampa. Material de tecido: fosco
+  (rugosidade 0,86, sem metal), brilho de borda leve, textura de detalhe de rugas e trama que repete (2 texturas 256×256
+  feitas por `python -I tools/gen_tarp_fabric_t398.py`), cristas de 1 cm onde os arcos levantam a Lona verde com o vão um
+  pouco mais escuro, barra dobrada com costura e ilhoses embaixo, costura nas quinas. A arte não é escurecida. À noite
+  acende como os murais (MuralGlow, a mesma emissão da arte).
+- Encaixe da arte na lona (mais comprida que o baú: 5:1 a 7:1 nos lados): estica até 1,2× e depois corta (centrado no
+  rosto/foco da arte, até sobrar 45%), sem deformar o tigre.
+- **Peso**: ETC2 das texturas do Takeshi + tecido conferido no teste (< 2,2 MB). Celular: até ~7 mil triângulos a mais
+  com as 4 faces estampadas (a carga inteira tem ~55 mil), +1 chamada de desenho por face.
+- **Bots não estampam a lona** (`TruckConfig.bot_part_ids` filtra; rivais do editor só se o Marco montar).
+- **Rede**: protocolo continua 33 (só a regra de encaixe mudou; cliente e servidor da mesma versão concordam). Se houver
+  servidor online antigo, ele não aceita pintura na lona: subir para 34 junto com o próximo APK (pendente com o
+  coordenador; 3 testes fixam 33).

@@ -1115,3 +1115,50 @@ tinha continua com elas. Renji e Daichi (um encontro só): 1 vitória, como voc�
 
 O que pode dar errado: se uma pintura não aparecer no editor de rivais, confira se a carga é baú fechado (caçamba e
 graneleira não têm teto). Para ver no celular é preciso um APK novo (+1,7 MB).
+
+## T-398 — A CONFERIR e A DECIDIR (pinturas do Takeshi Mori + lona estampada, 2026-11-14)
+
+**Sua pergunta: "dá para customizar a lona e parecer uma lona ainda?" Sim.** Nas cargas com lona, as pinturas que você
+já usa no baú agora vão **na própria lona**, com cara de tecido: fosca, com rugas finas, barra dobrada com costura e
+ilhoses embaixo, costura nas quinas e as cordas e os arcos passando **por cima** da imagem. À noite a imagem acende
+de leve, igual aos murais.
+
+- **Lona verde e graneleira**: Mural = os dois lados da lona; Pintura da traseira = atrás; Pintura do teto = em cima.
+- **Caçamba tapada**: Pintura do teto = em cima da lona preta (precisa da "Lona da caçamba" instalada).
+- Sem pintura, a lona continua a de fábrica. As Tampas (embaixo) continuam com a escolha delas.
+
+**As suas 4 imagens do Takeshi** viraram 3 peças lendárias (o Mural é uma peça com um desenho em cada lado):
+"Mori · Tigre branco e o vale dos templos (laterais)" (esquerdo = vale dos templos, direito = tigre no penhasco),
+"Mori · Tigre branco na moldura de sakura (traseira)" e "Mori · Tigre branco entre as nuvens (teto)". Sem espelhar e
+sem cortar. Elas ficam liberadas ao vencer o Takeshi **pela 2ª vez** (fase 7, a revanche), como as da Reika.
+
+**Conferir (prints em `docs/capturas_t398/`):**
+
+1. `folha_tarp_dia_noite.png` e `folha_graneleira_dia_noite.png`: em cima sem imagem, com as pinturas do Takeshi e à noite.
+2. `folha_tarp_faces.png` e `folha_graneleira_faces.png`: lado direito, lado esquerdo, traseira, teto e de perto.
+3. `tarp_de_perto.png` e `graneleira_de_perto.png`: veja as cordas por cima, a barra com ilhoses e as rugas.
+4. `folha_cacamba.png`: caçamba tapada com o tigre no teto da lona (o caminhão do Takeshi é uma caçamba).
+5. `folha_pinturas_antigas.png`: pinturas que já existiam (tigre branco, oni, dragão) na lona, outras cabines.
+6. `folha_garagem.png`: a ficha avisa "Nesta carga a pintura vai na lona".
+
+**Testar no jogo (PC):**
+
+1. Opções > Avançado > ligue o **Modo de teste** (libera as peças de chefe).
+2. Garagem > MODELO: escolha a **Lona verde** (ou a graneleira).
+3. DECORAÇÃO > PEÇAS > LATERAIS > **Mural** > filtro WALLPAPERS > "Mori · Tigre branco e o vale dos templos" > COMPRAR E
+   INSTALAR. Gire o caminhão: o tigre fica no lado direito, o vale dos templos no esquerdo.
+4. TRASEIRA > **Pintura da traseira** > "Mori · ... (traseira)"; TETO > **Pintura do teto** > "Mori · ... (teto)".
+5. Toque em NOITE para ver a imagem acesa de leve. REMOVER volta a lona de fábrica.
+
+**Decidir:**
+
+1. **Valores** das 3 do Takeshi (vêm de graça; contam para revenda e Destaque): mural ¥60.000 / +46, traseira ¥30.000 /
+   +26, teto ¥24.000 / +20 (iguais às lendárias da Reika e do Daigo). Confirma?
+2. **Teto**: o tigre da imagem desce para baixo; com o alto da imagem na frente do caminhão ele anda **para trás**
+   (como a Reika: lua na frente). Prefere virar a imagem para o tigre andar para a frente?
+3. **Lado direito**: o tigre olha para quem vê, o corpo apontando para a traseira (como desenhado). Ok assim?
+4. **Formato da lona**: usei as fichas de pintura que já existem (Mural/Traseira/Teto vão na lona). A outra opção era
+   uma escolha "Imagem da lona" na ficha, como as Tampas. Gostou assim?
+
+O que pode dar errado: na primeira vez que um caminhão com lona estampada aparece, o jogo mede a lona (um instante,
+uma vez por modelo). Para ver no celular é preciso um APK novo (+~2 MB de texturas).
