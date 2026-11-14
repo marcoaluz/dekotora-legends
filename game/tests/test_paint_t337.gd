@@ -1,8 +1,8 @@
 extends TestCase
 ## T-337: as 4 imagens que o Marco fez para o caminhao do Chefe 1 (docs/Referencias/chefe_01) viram 3 pecas de pintura
-## EXCLUSIVAS do chefe 1 (Daigo Tanaka) (mural com um desenho por lado, traseira e teto), pela ferramenta da T-299/T-303. Travadas ate
-## a 1a vitoria contra o chefe (PartDef.reward_of = "boss_kanto", premio da fase f01, antes ch1_boss_ryu); quem ja o tinha vencido
-## ganha as 3 uma vez (CampaignProgress.late_rewards). Kanji nunca espelhado; dragao olhando para a frente do caminhao.
+## EXCLUSIVAS do chefe 1 (Daigo Tanaka) (mural com um desenho por lado, traseira e teto), pela ferramenta da T-299/T-303.
+## T-397 (regra do Marco): pintura de chefe e lendaria e fica travada ate a 2a vitoria contra ele (f01 + revanche f06;
+## PartDef.reward_of = "boss_kanto", BossRewards); dada uma vez so. Kanji nunca espelhado; dragao olhando para a frente.
 
 const IN_TREE := true
 const MURAL := "mural_ryu_t337"
@@ -21,10 +21,19 @@ func _gs() -> Node:
 
 
 func _boss_stage() -> CampaignStageDef:
+	return _stage("f01")
+
+
+func _stage(id: String) -> CampaignStageDef:
 	for s in CampaignDef.main().all_stages():
-		if String(s.id) == "f01":
+		if String(s.id) == id:
 			return s
 	return null
+
+
+func _win(gs: Node, id: String) -> void:
+	gs.pending_stage = _stage(id)
+	gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
 
 
 func _stem(art: Dictionary) -> String:
@@ -48,11 +57,11 @@ func test_pieces_are_exclusive_boss_paints() -> void:
 		check(String(e.get("license", "")).begins_with("arte do Marco"), "%s: origem = arte do Marco" % id)
 		check(Tr.t(d.display_key) != d.display_key, "%s: nome pt-BR" % id)
 		check(ResourceLoader.exists("res://assets/ui/thumbs/parts/%s.png" % id), "%s: miniatura da garagem" % id)
-	var boss: CampaignStageDef = _boss_stage()
-	check(boss != null, "etapa do chefe existe")
+	var rematch: CampaignStageDef = _stage("f06")
+	check(rematch != null, "revanche do chefe existe")
 	for id in IDS:
-		check(id in Array(boss.reward_parts()), "%s no premio da etapa do chefe" % id)
-		check(id in (CampaignProgress.ADDED_REWARDS["f01"] as Array), "%s tambem para quem ja venceu" % id)
+		check(id in BossRewards.unlocked_by(rematch, CampaignDef.main()), "%s: vem na revanche (2a vitoria)" % id)
+		check(not (id in BossRewards.unlocked_by(_boss_stage(), CampaignDef.main())), "%s: nao vem na 1a vitoria" % id)
 
 
 func test_murals_face_forward_and_kanji_is_never_mirrored() -> void:
@@ -134,10 +143,13 @@ func test_locked_until_the_boss_is_beaten() -> void:
 		check(gs.can_buy(d) != "", "%s: nao se compra (premio do chefe)" % id)
 		check_eq(shop.part_state(d), GarageCards.State.LOCKED, "%s: cartao travado (cadeado)" % id)
 		check(String(shop.part_info(d, "").get("status", "")).begins_with("Vença"), "%s: cartao diz quem vencer" % id)
-	gs.pending_stage = _boss_stage()
-	gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
+	_win(gs, "f01")
 	for id in IDS:
-		check(gs.owns(id), "%s: na garagem depois de vencer o Daigo" % id)
+		check(not gs.owns(id), "%s: 1a vitoria contra o Daigo ainda nao da (T-397)" % id)
+		check(String(shop.part_info(gs.part(id), "").get("status", "")).contains("2ª vez"), "%s: cartao diz pela 2a vez" % id)
+	_win(gs, "f06")
+	for id in IDS:
+		check(gs.owns(id), "%s: na garagem depois de vencer o Daigo pela 2a vez" % id)
 		check_eq(shop.part_state(gs.part(id)), GarageCards.State.OWNED, "%s: cartao destravado" % id)
 		check(gs.can_install(id) == "", "%s: pode instalar" % id)
 	check(CampaignProgress.late_rewards(gs.profile).is_empty(), "vitoria nova: nada a dar de novo")
@@ -158,14 +170,19 @@ func test_marco_test_mode_unlocks_without_owning() -> void:
 	gs.new_profile()
 
 
+## T-397: perfil salvo que ja tinha vencido as 2 fases do Daigo ganha as 3 ao abrir o jogo, uma vez so (vendida nao volta);
+## quem so venceu a f01 nao ganha.
 func test_players_who_already_beat_boss1_get_them_once() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
-	var d: Dictionary = CampaignProgress.data(gs.profile)     # perfil salvo antes da T-337: chefe ja vencido e premiado
-	d.erase("ids")                                            # T-380: e com os ids antigos (o alias leva para f01)
-	(d["stages"] as Dictionary)["ch1_boss_ryu"] = {"won": true, "tries": 1}
-	(d["rewarded"] as Dictionary)["ch1_boss_ryu"] = true
-	gs.add_owned(gs.part("mural_ryu_naniwa"))
+	var d: Dictionary = CampaignProgress.data(gs.profile)
+	(d["stages"] as Dictionary)["f01"] = {"won": true, "tries": 1}
+	(d["rewarded"] as Dictionary)["f01"] = true
+	gs.migrate_profile()
+	for id in IDS:
+		check(not gs.owns(id), "%s: so a f01 vencida: ainda nao" % id)
+	(d["stages"] as Dictionary)["f06"] = {"won": true, "tries": 2}
+	(d["rewarded"] as Dictionary)["f06"] = true
 	gs.migrate_profile()
 	for id in IDS:
 		check(gs.owns(id), "%s: ganhou ao abrir o jogo" % id)
@@ -173,11 +190,4 @@ func test_players_who_already_beat_boss1_get_them_once() -> void:
 	check(not gs.owns(MURAL), "vendeu o mural")
 	gs.migrate_profile()
 	check(not gs.owns(MURAL), "peca vendida nao volta (dada uma vez so)")
-	gs.new_profile()
-	var d2: Dictionary = CampaignProgress.data(gs.profile)    # chefe ainda nao vencido: nada
-	d2.erase("ids")
-	(d2["stages"] as Dictionary)["ch1_boss_ryu"] = {"won": false, "tries": 3}
-	gs.migrate_profile()
-	for id in IDS:
-		check(not gs.owns(id), "%s: quem nao venceu nao ganha" % id)
 	gs.new_profile()

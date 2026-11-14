@@ -45,8 +45,10 @@ func test_chapter_one_data() -> void:
 	check_eq(String(b.time_id()), "night", "a noite")
 	check(b.rival() != null and b.rival().boss and String(b.rival().id) == "boss_kanto", "o chefe e o boss_kanto")
 	check(ch.final_stage() == ch.stages.back() and String(ch.final_stage().rival_id) == "boss_oyabun", "o ultimo e o Oyabun")
-	check_eq(Array(b.reward_parts()), ["mural_ryu_naniwa", "rearpaint_ryu_naniwa", "mural_ryu_t337", "rearpaint_ryu_t337",
-		"roofpaint_ryu_t337"], "premio: as pecas exclusivas (T-337: + as 3 pinturas do Marco)")
+	# T-397: as 5 pinturas do Daigo sairam do premio da f01: pintura de chefe so na 2a vitoria (f06, BossRewards)
+	check(b.reward_parts().is_empty(), "f01 sem pecas no premio (pinturas do chefe na revanche)")
+	check_eq(BossRewards.paints_of("boss_kanto"), ["mural_ryu_naniwa", "mural_ryu_t337", "rearpaint_ryu_naniwa", "rearpaint_ryu_t337",
+		"roofpaint_ryu_t337"], "as 5 pinturas do Daigo seguem a regra das pinturas de chefe")
 	var fame_prev: int = -1
 	var money_prev: int = 0
 	for s in ch.stages:
@@ -109,19 +111,24 @@ func test_progress_order_and_prize_once() -> void:
 	gs.new_profile()
 
 
+## T-397: as pinturas do Daigo vem na 2a vitoria contra ele (f01 + revanche f06), nao na 1a.
 func test_boss_prize_gives_exclusive_parts() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
 	var st: Array[CampaignStageDef] = _stages()
-	var boss: CampaignStageDef = st.back()
-	for pid in boss.reward_parts():
+	var paints: Array[String] = BossRewards.paints_of("boss_kanto")
+	for pid in paints:
 		var d: PartDef = gs.part(pid)
 		check(d != null and d.reward_of == "boss_kanto", "%s exclusiva do chefe" % pid)
 		check(gs.can_buy(d) != "", "%s nao se compra na loja" % pid)
-	gs.pending_stage = boss
+	gs.pending_stage = st[0]
 	gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
-	for pid in boss.reward_parts():
-		check(gs.owns(pid), "%s na garagem depois de vencer o Daigo" % pid)
+	for pid in paints:
+		check(not gs.owns(pid), "%s: 1a vitoria contra o Daigo ainda nao da" % pid)
+	gs.pending_stage = st[5]
+	gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
+	for pid in paints:
+		check(gs.owns(pid), "%s na garagem depois de vencer o Daigo pela 2a vez" % pid)
 	gs.campaign_outro = {}
 	gs.new_profile()
 
@@ -135,7 +142,7 @@ func test_migration_from_the_old_campaign() -> void:
 	var st: Array[CampaignStageDef] = _stages()
 	check(CampaignProgress.won(gs.profile, String(st[0].id)), "montanha vencida (chefe 1, hoje Daigo Tanaka) -> fase 1 vencida")
 	check(not CampaignProgress.won(gs.profile, String(st[1].id)), "os outros chefes sao novos: nao vencidos")
-	check(gs.owns("mural_ryu_naniwa"), "quem ja venceu o chefe ganha a peca exclusiva")
+	check(not gs.owns("mural_ryu_naniwa"), "T-397: 1 vitoria so contra o Daigo ainda nao da a pintura dele")
 	check_eq(gs.campaign_next(), st[1], "segue no chefe 2")
 	var before: String = JSON.stringify(gs.profile["campaign"])
 	gs.migrate_profile()
