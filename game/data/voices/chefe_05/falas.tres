@@ -1,0 +1,351 @@
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
+[ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
+
+[sub_resource type="Resource" id="ol_intro_1"]
+script = ExtResource("2_ol")
+id = "intro_1"
+ja = "ほな、一曲踊りまひょか。"
+romaji = "Hona, ikkyoku odorimahyo ka."
+pt = "Então, vamos dançar uma música?"
+tone = "E"
+triggers = PackedStringArray("duel_start")
+intensity = 1
+strong = false
+duration = 1.82
+when_pt = "entrada do duelo"
+en = "Well then, shall we dance a song?"
+situation = "intro"
+eleven_text = "[softly] ほな、一曲踊りまひょか。"
+direction_pt = "devagar e cortês, sorriso na voz"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/intro_1.mp3"
+
+[sub_resource type="Resource" id="ol_intro_2"]
+script = ExtResource("2_ol")
+id = "intro_2"
+ja = "夕陽が沈むまで、お相手しますえ。"
+romaji = "Yūhi ga shizumu made, oaite shimasu e."
+pt = "Danço com você até o sol se pôr."
+tone = "E"
+triggers = PackedStringArray("duel_start")
+intensity = 1
+strong = false
+duration = 2.46
+when_pt = "entrada do duelo"
+en = "I'll keep you company until the sun sets."
+situation = "intro"
+eleven_text = "[calmly] 夕陽が沈むまで、お相手しますえ。"
+direction_pt = "elegante, o e do fim bem suave"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/intro_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_1"]
+script = ExtResource("2_ol")
+id = "taunt_1"
+ja = "あら、足元がお留守どすえ。"
+romaji = "Ara, ashimoto ga orusu dosu e."
+pt = "Ara, olha onde pisa."
+tone = "E"
+triggers = PackedStringArray("behind_close", "pressing", "provoked")
+intensity = 1
+strong = false
+duration = 1.95
+when_pt = "provocação na corrida"
+en = "Oh my, mind your step."
+situation = "taunt"
+eleven_text = "[sweetly] あら、足元がお留守どすえ。"
+direction_pt = "doçura que machuca"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/taunt_1.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_2"]
+script = ExtResource("2_ol")
+id = "taunt_2"
+ja = "紅の恋路、ついて来れます？"
+romaji = "Kurenai no koiji, tsuite koremasu?"
+pt = "Consegue seguir o caminho do amor carmesim?"
+tone = "E"
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+intensity = 1
+strong = false
+duration = 2.2
+when_pt = "provocação na corrida"
+en = "Can you follow the crimson road of love?"
+situation = "taunt"
+eleven_text = "[teasing] 紅の恋路、ついて来れます？"
+direction_pt = "a frase da música, provocação delicada"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/taunt_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_3"]
+script = ExtResource("2_ol")
+id = "taunt_3"
+ja = "扇の風で、飛ばしてしまいますえ。"
+romaji = "Ōgi no kaze de, tobashite shimaimasu e."
+pt = "Vou te soprar longe com o vento do meu leque."
+tone = "F"
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+intensity = 2
+strong = false
+duration = 2.46
+when_pt = "provocação na corrida"
+en = "I'll blow you away with my fan."
+situation = "taunt"
+eleven_text = "[coldly] 扇の風で、飛ばしてしまいますえ。"
+direction_pt = "fria, sem levantar a voz"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/taunt_3.mp3"
+
+[sub_resource type="Resource" id="ol_boost_1"]
+script = ExtResource("2_ol")
+id = "boost_1"
+ja = "舞いますえ。"
+romaji = "Maimasu e."
+pt = "Agora eu danço."
+tone = "C"
+triggers = PackedStringArray("boost", "rival_combo")
+intensity = 2
+strong = false
+duration = 0.79
+when_pt = "acelerada (Passing)"
+en = "Now, I dance."
+situation = "boost"
+eleven_text = "[softly] 舞いますえ。"
+direction_pt = "curto e firme, como quem abre o leque"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/boost_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_1"]
+script = ExtResource("2_ol")
+id = "pass_1"
+ja = "お先に失礼しますえ。"
+romaji = "Osaki ni shitsurei shimasu e."
+pt = "Com licença, vou na frente."
+tone = "E"
+triggers = PackedStringArray("overtake", "retake")
+intensity = 1
+strong = false
+duration = 1.7
+when_pt = "ao ultrapassar"
+en = "Pardon me, I'll go ahead."
+situation = "pass"
+eleven_text = "[politely] お先に失礼しますえ。"
+direction_pt = "educadíssima, ironia escondida"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/pass_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_2"]
+script = ExtResource("2_ol")
+id = "pass_2"
+ja = "花は、散り際が一番きれいどす。"
+romaji = "Hana wa, chirigiwa ga ichiban kirei dosu."
+pt = "A flor é mais bonita quando cai."
+tone = "F"
+triggers = PackedStringArray("overtake", "retake", "given_way")
+intensity = 1
+strong = false
+duration = 2.46
+when_pt = "ao ultrapassar"
+en = "A flower is loveliest as it falls."
+situation = "pass"
+eleven_text = "[softly] 花は、散り際が一番きれいどす。"
+direction_pt = "poético e cruel, devagar"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/pass_2.mp3"
+
+[sub_resource type="Resource" id="ol_passed_1"]
+script = ExtResource("2_ol")
+id = "passed_1"
+ja = "まあ…やらはりますなぁ。"
+romaji = "Mā… yaraharimasu nā."
+pt = "Ora... que ousadia."
+tone = "R"
+triggers = PackedStringArray("overtaken")
+intensity = 1
+strong = false
+duration = 1.79
+when_pt = "ao ser ultrapassado"
+en = "My... aren't you bold."
+situation = "passed"
+eleven_text = "[surprised] まあ…やらはりますなぁ。"
+direction_pt = "surpresa contida, admirada"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/passed_1.mp3"
+
+[sub_resource type="Resource" id="ol_passed_2"]
+script = ExtResource("2_ol")
+id = "passed_2"
+ja = "堪忍え、すぐ返してもらいます。"
+romaji = "Kannin e, sugu kaeshite moraimasu."
+pt = "Perdão, mas eu pego de volta já."
+tone = "F"
+triggers = PackedStringArray("overtaken")
+intensity = 2
+strong = false
+duration = 2.33
+when_pt = "ao ser ultrapassado"
+en = "Forgive me, but I'll take it right back."
+situation = "passed"
+eleven_text = "[calmly] 堪忍え、すぐ返してもらいます。"
+direction_pt = "gentil e decidida"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/passed_2.mp3"
+
+[sub_resource type="Resource" id="ol_hit_1"]
+script = ExtResource("2_ol")
+id = "hit_1"
+ja = "痛っ…乱暴なお人やこと。"
+romaji = "Ita'… ranbō na ohito ya koto."
+pt = "Ai... que pessoa grosseira."
+tone = "F"
+triggers = PackedStringArray("crash_suffered", "crash_side", "cut_suffered")
+intensity = 2
+strong = false
+duration = 2.18
+when_pt = "dano ou batida"
+en = "Ow... what a rough one you are."
+situation = "hit"
+eleven_text = "[pained] 痛っ…乱暴なお人やこと。"
+direction_pt = "dor curta, desprezo educado"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/hit_1.mp3"
+
+[sub_resource type="Resource" id="ol_hit_2"]
+script = ExtResource("2_ol")
+id = "hit_2"
+ja = "着物が汚れてしまいますやろ！"
+romaji = "Kimono ga yogorete shimaimasu yaro!"
+pt = "Vai sujar o meu quimono!"
+tone = "G"
+triggers = PackedStringArray("traffic_hit", "heavy_damage", "blocked_traffic", "crash_side")
+intensity = 2
+strong = false
+duration = 2.08
+when_pt = "dano ou batida"
+en = "You'll soil my kimono!"
+situation = "hit"
+eleven_text = "[annoyed] 着物が汚れてしまいますやろ！"
+direction_pt = "a única vez que sobe o tom"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/hit_2.mp3"
+
+[sub_resource type="Resource" id="ol_win_1"]
+script = ExtResource("2_ol")
+id = "win_1"
+ja = "おおきに。ええ踊りどした。"
+romaji = "Ōkini. Ee odori doshita."
+pt = "Obrigada. Foi uma bela dança."
+tone = "E"
+triggers = PackedStringArray("win")
+intensity = 1
+strong = false
+duration = 1.88
+when_pt = "vitória do chefe"
+en = "Thank you. That was a lovely dance."
+situation = "win"
+eleven_text = "[warmly] おおきに。ええ踊りどした。"
+direction_pt = "agradecimento elegante e superior"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/win_1.mp3"
+
+[sub_resource type="Resource" id="ol_win_2"]
+script = ExtResource("2_ol")
+id = "win_2"
+ja = "道の声、まだ聞こえまへんか？"
+romaji = "Michi no koe, mada kikoemahen ka?"
+pt = "Ainda não ouve a voz da estrada?"
+tone = "F"
+triggers = PackedStringArray("win")
+intensity = 1
+strong = false
+duration = 2.07
+when_pt = "vitória do chefe"
+en = "Can't you hear the road's voice yet?"
+situation = "win"
+eleven_text = "[calmly] 道の声、まだ聞こえまへんか？"
+direction_pt = "conselho frio, devagar"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/win_2.mp3"
+
+[sub_resource type="Resource" id="ol_lose_1"]
+script = ExtResource("2_ol")
+id = "lose_1"
+ja = "…見事どす。うちの負けどすな。"
+romaji = "…Migoto dosu. Uchi no make dosu na."
+pt = "Admirável. Eu perdi."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.36
+when_pt = "derrota do chefe"
+en = "...Splendid. I've lost."
+situation = "lose"
+eleven_text = "[sighs] …見事どす。うちの負けどすな。"
+direction_pt = "respeito, voz baixa"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/lose_1.mp3"
+
+[sub_resource type="Resource" id="ol_lose_2"]
+script = ExtResource("2_ol")
+id = "lose_2"
+ja = "花よ、もう一度…咲きますえ。"
+romaji = "Hana yo, mō ichido… sakimasu e."
+pt = "Flor, mais uma vez... vou florescer."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.3
+when_pt = "derrota do chefe"
+en = "Flower, once more... I'll bloom again."
+situation = "lose"
+eleven_text = "[softly] 花よ、もう一度…咲きますえ。"
+direction_pt = "a frase da música, promessa suave"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/lose_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_1"]
+script = ExtResource("2_ol")
+id = "rematch_1"
+ja = "雨の舞も、乙なもんどすえ。"
+romaji = "Ame no mai mo, otsu na mon dosu e."
+pt = "Dançar na chuva também tem seu charme."
+tone = "E"
+triggers = PackedStringArray()
+intensity = 1
+strong = false
+duration = 2.07
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "A dance in the rain has its own charm."
+situation = "rematch"
+eleven_text = "[softly] 雨の舞も、乙なもんどすえ。"
+direction_pt = "serena, fase 10 na chuva"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/rematch_1.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_2"]
+script = ExtResource("2_ol")
+id = "rematch_2"
+ja = "濡れた道、お気をつけやす。"
+romaji = "Nureta michi, okiotsukeyasu."
+pt = "Estrada molhada... tome cuidado."
+tone = "E"
+triggers = PackedStringArray()
+intensity = 1
+strong = false
+duration = 1.82
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "Wet road... do take care."
+situation = "rematch"
+eleven_text = "[sweetly] 濡れた道、お気をつけやす。"
+direction_pt = "conselho doce com ameaça por baixo"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/rematch_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_3"]
+script = ExtResource("2_ol")
+id = "rematch_3"
+ja = "扇は二度、開きますえ。"
+romaji = "Ōgi wa nido, hirakimasu e."
+pt = "O leque se abre duas vezes."
+tone = "F"
+triggers = PackedStringArray()
+intensity = 2
+strong = false
+duration = 1.82
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "A fan opens twice."
+situation = "rematch"
+eleven_text = "[coldly] 扇は二度、開きますえ。"
+direction_pt = "fria e lenta, a frase mais ameaçadora dela"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/rematch_3.mp3"
+
+[resource]
+script = ExtResource("1_vl")
+voice_id = "chefe_05"
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]

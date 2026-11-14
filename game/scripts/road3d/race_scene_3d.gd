@@ -104,6 +104,7 @@ var _vis_t: float = 0.0                 # T-217: relogio do cenario vivo (para n
 var _exposure: ExposureAdapt            # T-217: adaptacao do olho na boca dos tuneis (PC Forward+; null = celular)
 var _world_env: Environment
 var _voice: VoiceRace                   # T-276: vozes dos rivais e botao de voz (V / botao VOZ)
+var _rival_wanted: int = 0              # T-394: nivel pedido do caminhao do rival (RivalAppearance.duel_context)
 var _dopamine: RaceDopamine             # T-321: combo de estilo, pausa dramatica e vibracao (so apresentacao)
 var _fov_punch: float = 0.0             # T-321: graus tirados do FOV neste quadro (soco da pausa dramatica)
 var _cockpit: CockpitGlue               # T-325: camera de dentro da cabine (F / botao do volante); so apresentacao, local
@@ -536,6 +537,9 @@ func _setup_voices() -> void:
 	if full:
 		_voice.intro = _intro
 		_voice.intro_rival = _intro.pair[1] if _intro.pair.size() > 1 else -1
+	if rv != null:                                   # T-394: revanche (nivel 2) ou ultimo chefe (nivel unico)
+		_voice.duel_context = RivalAppearance.duel_context(rv, _rival_wanted if _rival_wanted > 0
+			else RivalAppearance.wanted_level(gs.profile, rv, String(_stage().id) if _stage() != null else ""))
 	if not online:
 		var bots: Dictionary = {}
 		for b in _bots.size():
@@ -702,7 +706,7 @@ func _spawn_field() -> void:
 		_prev.append(Vector2(t.z, t.x))
 
 
-## T-314: caminhao do rival nesta corrida. Nivel pelo numero de ENCONTROS no save (1o = 1, 2o = 2, 3o em diante = 3) ou
+## T-314: caminhao do rival nesta corrida. Nivel pelo numero de ENCONTROS no save (1o = 1, 2o em diante = 2; T-375) ou
 ## o forcado pela etapa (RivalDef.stage_levels), pelo teste rapido do editor (GameState.rival_test) ou por
 ## `--rival-level=N`; nivel vazio cai no de baixo; sem nenhum = o caminhao antigo do RivalDef. {} = sem rival.
 func _rival_truck(rival: RivalDef) -> Dictionary:
@@ -732,6 +736,7 @@ func _rival_truck(rival: RivalDef) -> Dictionary:
 		var ib: int = TruckConfig.OUTER_ORDER.find(String(b.slot))
 		return (ia if ia >= 0 else 99) < (ib if ib >= 0 else 99))
 	out["level"] = int(ch["level"])
+	_rival_wanted = int(ch["wanted"])                 # T-394: o que o chefe diz na abertura (revanche / ultimo chefe)
 	print("RIVAL_T314 %s nivel=%d pedido=%d encontros=%d pecas=%d" % [rival.id, int(ch["level"]), int(ch["wanted"]),
 		RivalAppearance.encounters(gs.profile, String(rival.id)), parts.size()])
 	return out

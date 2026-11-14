@@ -12,8 +12,12 @@ belongs to whom; only then the own lines of each voice are written. So:
 The 17 voices of T-276..T-295 are the PLAYER voices (uso = "jogador", tools/gen_voice_data_t276.py) and stay as they are.
 
 Usage (project root):  python -I tools/gen_voices_t375.py
+T-394: the 7 BOSS voices are now written by tools/gen_vozes_chefes_t394.py (the real ElevenLabs voices chosen by Marco
++ their own lines): this script skips them. For the rival voices it keeps `status` and `audio_durations` of the file
+already on disk (the importer writes them), so running it again never erases imported audio data.
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -155,6 +159,16 @@ def main():
         check(v)
         (vid, uso, sug, g, age, band, arch, pitch, rhythm, dialect, fxp, fxs, taunt, chatty,
          name, timbre, design_pt, design_en, direction) = v
+        if uso == "chefe":                         # T-394: tools/gen_vozes_chefes_t394.py owns the boss voices
+            continue
+        status, durs = "aguardando", "{}"
+        old_path = os.path.join(ROOT, vid, "voz.tres")
+        if os.path.exists(old_path):               # T-394: keep what the importer wrote
+            old = open(old_path, encoding="utf-8").read()
+            m = re.search(r'^status = "([^"]*)"', old, re.M)
+            status = m.group(1) if m and m.group(1) == "pronta" else status
+            m = re.search(r"^audio_durations = (\{\}|\{.*?^\})\s*$", old, re.M | re.S)
+            durs = m.group(1) if m else durs
         ov = base.POLITE if arch == "educado" else {}
         ov_txt = "{}" if not ov else "{\n" + ",\n".join("%s: %s" % (base.q(k), base.q(t)) for k, t in sorted(ov.items())) + "\n}"
         excl = "{}" if uso != "chefe" else "{\n" + ",\n".join("%s: \"\"" % base.q(k) for k in BOSS_LINES) + "\n}"
@@ -163,8 +177,8 @@ def main():
             "id = %s" % base.q(vid), "gender = %s" % base.q(g), "age = %d" % age, "age_band = %s" % base.q(band),
             "archetype = %s" % base.q(arch), "wave = 4", "lines = %s" % base.psa(base.PROFILES[arch]),
             "default_taunt = %s" % base.q(taunt), "chatty = %s" % chatty, "timbre_pt = %s" % base.q(timbre),
-            "design_prompt = %s" % base.q(design_en), "overrides = %s" % ov_txt, "audio_durations = {}",
-            "uso = %s" % base.q(uso), "status = \"aguardando\"", "display_name = %s" % base.q(name),
+            "design_prompt = %s" % base.q(design_en), "overrides = %s" % ov_txt, "audio_durations = %s" % durs,
+            "uso = %s" % base.q(uso), "status = %s" % base.q(status), "display_name = %s" % base.q(name),
             "design_pt = %s" % base.q(design_pt), "pitch = %s" % base.q(pitch), "rhythm = %s" % base.q(rhythm),
             "dialect = %s" % base.q(dialect), "fx_pitch = %s" % fxp, "fx_speed = %s" % fxs,
             "exclusive_lines = %s" % excl, "suggested_for = %s" % base.q(sug), "direction_pt = %s" % base.q(direction)])

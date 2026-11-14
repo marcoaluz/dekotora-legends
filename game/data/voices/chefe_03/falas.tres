@@ -1,0 +1,351 @@
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
+[ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
+
+[sub_resource type="Resource" id="ol_intro_1"]
+script = ExtResource("2_ol")
+id = "intro_1"
+ja = "海風が呼んどる。行くぞ！"
+romaji = "Umikaze ga yondoru. Iku zo!"
+pt = "O vento do mar tá chamando. Vamos!"
+tone = "C"
+triggers = PackedStringArray("duel_start")
+intensity = 2
+strong = false
+duration = 1.86
+when_pt = "entrada do duelo"
+en = "The sea wind is calling. Let's go!"
+situation = "intro"
+eleven_text = "[warmly] 海風が呼んどる。行くぞ！"
+direction_pt = "calmo no começo, decidido no iku zo"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/intro_1.mp3"
+
+[sub_resource type="Resource" id="ol_intro_2"]
+script = ExtResource("2_ol")
+id = "intro_2"
+ja = "鉄の龍は、まだ錆びとらんぞ！"
+romaji = "Tetsu no ryū wa, mada sabitoran zo!"
+pt = "O dragão de aço ainda não enferrujou!"
+tone = "C"
+triggers = PackedStringArray("duel_start")
+intensity = 2
+strong = false
+duration = 2.06
+when_pt = "entrada do duelo"
+en = "This steel dragon hasn't rusted yet!"
+situation = "intro"
+eleven_text = "[confident] 鉄の龍は、まだ錆びとらんぞ！"
+direction_pt = "orgulho de veterano"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/intro_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_1"]
+script = ExtResource("2_ol")
+id = "taunt_1"
+ja = "焦るな、道は逃げんわい。"
+romaji = "Aseru na, michi wa nigen wai."
+pt = "Calma, a estrada não foge."
+tone = "E"
+triggers = PackedStringArray("behind_close", "pressing", "provoked")
+intensity = 1
+strong = false
+duration = 2.1
+when_pt = "provocação na corrida"
+en = "Easy. The road isn't going anywhere."
+situation = "taunt"
+eleven_text = "[chuckles] 焦るな、道は逃げんわい。"
+direction_pt = "risinho de avô, provocação mansa"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/taunt_1.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_2"]
+script = ExtResource("2_ol")
+id = "taunt_2"
+ja = "この腹は経験の重さじゃ！"
+romaji = "Kono hara wa keiken no omosa ja!"
+pt = "Esta barriga é o peso da experiência!"
+tone = "D"
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+intensity = 2
+strong = false
+duration = 2.24
+when_pt = "provocação na corrida"
+en = "This belly is the weight of experience!"
+situation = "taunt"
+eleven_text = "[laughs] この腹は経験の重さじゃ！"
+direction_pt = "rindo de si mesmo, batendo na barriga"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/taunt_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_3"]
+script = ExtResource("2_ol")
+id = "taunt_3"
+ja = "あの日のように、まだ走れるわい！"
+romaji = "Ano hi no yō ni, mada hashireru wai!"
+pt = "Ainda corro como naquele dia!"
+tone = "C"
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+intensity = 2
+strong = false
+duration = 2.18
+when_pt = "provocação na corrida"
+en = "I can still run like I did that day!"
+situation = "taunt"
+eleven_text = "[nostalgic] あの日のように、まだ走れるわい！"
+direction_pt = "saudade que vira força"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/taunt_3.mp3"
+
+[sub_resource type="Resource" id="ol_boost_1"]
+script = ExtResource("2_ol")
+id = "boost_1"
+ja = "老いぼれの底力、見せたるわい！"
+romaji = "Oibore no sokojikara, misetaru wai!"
+pt = "Vou mostrar a força escondida deste velho!"
+tone = "G"
+triggers = PackedStringArray("boost", "rival_combo")
+intensity = 3
+strong = false
+duration = 2.31
+when_pt = "acelerada (Passing)"
+en = "Behold this old man's hidden strength!"
+situation = "boost"
+eleven_text = "[shouting] 老いぼれの底力、見せたるわい！"
+direction_pt = "grito rouco, esforço"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/boost_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_1"]
+script = ExtResource("2_ol")
+id = "pass_1"
+ja = "ほっほ、年寄りに抜かれたのう。"
+romaji = "Hohho, toshiyori ni nukareta nō."
+pt = "Ho-ho, um velho te passou, hein."
+tone = "D"
+triggers = PackedStringArray("overtake", "retake")
+intensity = 1
+strong = false
+duration = 2.36
+when_pt = "ao ultrapassar"
+en = "Ho-ho, passed by an old man, eh?"
+situation = "pass"
+eleven_text = "[chuckles] ほっほ、年寄りに抜かれたのう。"
+direction_pt = "risada curta e seca"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/pass_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_2"]
+script = ExtResource("2_ol")
+id = "pass_2"
+ja = "お先に。潮風でも浴びとれ。"
+romaji = "Osaki ni. Shiokaze demo abitore."
+pt = "Vou na frente. Aproveita a brisa do mar."
+tone = "C"
+triggers = PackedStringArray("overtake", "retake", "given_way")
+intensity = 1
+strong = false
+duration = 2.12
+when_pt = "ao ultrapassar"
+en = "After me. Enjoy the sea breeze back there."
+situation = "pass"
+eleven_text = "[calmly] お先に。潮風でも浴びとれ。"
+direction_pt = "tranquilo, sem pressa"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/pass_2.mp3"
+
+[sub_resource type="Resource" id="ol_passed_1"]
+script = ExtResource("2_ol")
+id = "passed_1"
+ja = "なんと！？こりゃ一本取られた！"
+romaji = "Nanto!? Korya ippon torareta!"
+pt = "O quê?! Essa foi boa!"
+tone = "R"
+triggers = PackedStringArray("overtaken")
+intensity = 2
+strong = false
+duration = 2.17
+when_pt = "ao ser ultrapassado"
+en = "What?! You got me there!"
+situation = "passed"
+eleven_text = "[surprised] なんと！？こりゃ一本取られた！"
+direction_pt = "surpresa sincera, quase admirado"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/passed_1.mp3"
+
+[sub_resource type="Resource" id="ol_passed_2"]
+script = ExtResource("2_ol")
+id = "passed_2"
+ja = "待たんかい、まだ終わっとらん！"
+romaji = "Matan kai, mada owattoran!"
+pt = "Espera aí, ainda não acabou!"
+tone = "G"
+triggers = PackedStringArray("overtaken")
+intensity = 2
+strong = false
+duration = 1.93
+when_pt = "ao ser ultrapassado"
+en = "Hold on, it's not over yet!"
+situation = "passed"
+eleven_text = "[firmly] 待たんかい、まだ終わっとらん！"
+direction_pt = "teimoso, firme"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/passed_2.mp3"
+
+[sub_resource type="Resource" id="ol_hit_1"]
+script = ExtResource("2_ol")
+id = "hit_1"
+ja = "おっとっと！腰にくるわい！"
+romaji = "Ottotto! Koshi ni kuru wai!"
+pt = "Opa! Essa doeu na coluna!"
+tone = "G"
+triggers = PackedStringArray("crash_suffered", "crash_side", "cut_suffered")
+intensity = 2
+strong = false
+duration = 1.86
+when_pt = "dano ou batida"
+en = "Whoa! That one hit my back!"
+situation = "hit"
+eleven_text = "[grunts] おっとっと！腰にくるわい！"
+direction_pt = "gemido cômico de velho"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/hit_1.mp3"
+
+[sub_resource type="Resource" id="ol_hit_2"]
+script = ExtResource("2_ol")
+id = "hit_2"
+ja = "こら！鉄龍丸に何をする！"
+romaji = "Kora! Tetsuryū-maru ni nani o suru!"
+pt = "Ei! Não mexe no Tetsuryū-maru!"
+tone = "G"
+triggers = PackedStringArray("traffic_hit", "heavy_damage", "blocked_traffic", "crash_side")
+intensity = 3
+strong = false
+duration = 2.12
+when_pt = "dano ou batida"
+en = "Hey! Hands off my Tetsuryu-maru!"
+situation = "hit"
+eleven_text = "[angry] こら！鉄龍丸に何をする！"
+direction_pt = "bronca de pai, alta"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/hit_2.mp3"
+
+[sub_resource type="Resource" id="ol_win_1"]
+script = ExtResource("2_ol")
+id = "win_1"
+ja = "ほっほ！海はわしの味方じゃ！"
+romaji = "Hohho! Umi wa washi no mikata ja!"
+pt = "Ho-ho! O mar tá do meu lado!"
+tone = "D"
+triggers = PackedStringArray("win")
+intensity = 2
+strong = false
+duration = 2.29
+when_pt = "vitória do chefe"
+en = "Ho-ho! The sea is on my side!"
+situation = "win"
+eleven_text = "[laughs] ほっほ！海はわしの味方じゃ！"
+direction_pt = "gargalhada farta"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/win_1.mp3"
+
+[sub_resource type="Resource" id="ol_win_2"]
+script = ExtResource("2_ol")
+id = "win_2"
+ja = "修行が足らんのう。また来い。"
+romaji = "Shugyō ga taran nō. Mata koi."
+pt = "Falta treino. Volta outra hora."
+tone = "R"
+triggers = PackedStringArray("win")
+intensity = 1
+strong = false
+duration = 1.99
+when_pt = "vitória do chefe"
+en = "Not enough training. Come again."
+situation = "win"
+eleven_text = "[warmly] 修行が足らんのう。また来い。"
+direction_pt = "conselho de mestre, sem desprezo"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/win_2.mp3"
+
+[sub_resource type="Resource" id="ol_lose_1"]
+script = ExtResource("2_ol")
+id = "lose_1"
+ja = "まいった…いい走りじゃったわい。"
+romaji = "Maitta… ii hashiri jatta wai."
+pt = "Me rendo... que bela corrida."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.29
+when_pt = "derrota do chefe"
+en = "I give up... that was fine driving."
+situation = "lose"
+eleven_text = "[sighs] まいった…いい走りじゃったわい。"
+direction_pt = "suspiro, sorriso cansado"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/lose_1.mp3"
+
+[sub_resource type="Resource" id="ol_lose_2"]
+script = ExtResource("2_ol")
+id = "lose_2"
+ja = "月影の駅で、また会おうや。"
+romaji = "Tsukikage no eki de, mata aō ya."
+pt = "A gente se vê na estação ao luar."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.06
+when_pt = "derrota do chefe"
+en = "Let's meet again at the moonlit station."
+situation = "lose"
+eleven_text = "[softly] 月影の駅で、また会おうや。"
+direction_pt = "poético, bem baixo"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/lose_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_1"]
+script = ExtResource("2_ol")
+id = "rematch_1"
+ja = "新しい心臓じゃ。言い訳無用！"
+romaji = "Atarashii shinzō ja. Iiwake muyō!"
+pt = "Coração novo. Sem desculpas!"
+tone = "C"
+triggers = PackedStringArray()
+intensity = 2
+strong = false
+duration = 2.5
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "A brand-new heart. No excuses!"
+situation = "rematch"
+eleven_text = "[confident] 新しい心臓じゃ。言い訳無用！"
+direction_pt = "orgulho do motor novo (fase 7)"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/rematch_1.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_2"]
+script = ExtResource("2_ol")
+id = "rematch_2"
+ja = "晴れじゃ。雨のせいにはできんぞ。"
+romaji = "Hare ja. Ame no sei ni wa dekin zo."
+pt = "Tem sol. Não dá pra culpar a chuva."
+tone = "D"
+triggers = PackedStringArray()
+intensity = 1
+strong = false
+duration = 2.42
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "It's sunny today. You can't blame the rain."
+situation = "rematch"
+eleven_text = "[chuckles] 晴れじゃ。雨のせいにはできんぞ。"
+direction_pt = "provocação mansa, risinho"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/rematch_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_3"]
+script = ExtResource("2_ol")
+id = "rematch_3"
+ja = "経験の分、重いぞ！"
+romaji = "Keiken no bun, omoi zo!"
+pt = "Tô mais pesado: é a experiência!"
+tone = "D"
+triggers = PackedStringArray()
+intensity = 2
+strong = false
+duration = 1.97
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "Heavier now: that's experience!"
+situation = "rematch"
+eleven_text = "[laughs] 経験の分、重いぞ！"
+direction_pt = "piada com a própria barriga"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/rematch_3.mp3"
+
+[resource]
+script = ExtResource("1_vl")
+voice_id = "chefe_03"
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]

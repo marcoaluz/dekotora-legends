@@ -6,15 +6,15 @@
 script = ExtResource("1_s")
 id = "chefe_01"
 gender = "m"
-age = 34
+age = 28
 age_band = "adult"
 archetype = "durona"
 wave = 4
 lines = PackedStringArray("01", "02", "03", "04", "06", "07", "08", "09", "10", "12", "13", "15", "16", "17", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30")
-default_taunt = "15"
-chatty = 1.0
-timbre_pt = "Grave e rouco de fumante, fala rápida e alta em dialeto de Osaka, ri do peito."
-design_prompt = "A 34-year-old Japanese man from Osaka, deep gravelly smoker's baritone, loud and fast Kansai-ben delivery, cocky and mocking, laughs from the chest, a dekotora boss who came down from Naniwa to rule the mountain road. Native Kansai speaker, natural speaking voice."
+default_taunt = "taunt_1"
+chatty = 1.1
+timbre_pt = "Homem jovem-adulto, voz alta e clara, rápida e cheia de energia, melodia larga (grita e ri do peito)."
+design_prompt = "Young adult Japanese man (about 28), higher than average male pitch, clear projecting voice, fast and very expressive delivery; speaks Kansai-ben in the game."
 overrides = {}
 audio_durations = {}
 uso = "chefe"
@@ -31,5 +31,25 @@ exclusive_lines = {
 "boss_defeat": "",
 "boss_win": ""
 }
+uso = "chefe"
+status = "escolhida"
+display_name = "Homem_Jovem_adulto_ch1 · Daigo Tanaka"
+design_pt = "Homem japonês jovem-adulto (uns 28 anos), voz mais aguda que a média masculina, clara e projetada, fala rápida e expressiva, sobe e desce muito; no jogo fala kansai-ben (dialeto de Osaka) de quem desceu de Naniwa."
+pitch = "agudo"
+rhythm = "rapido"
+dialect = "kansai"
+fx_pitch = 0.96
+fx_speed = 1.0
+exclusive_lines = {}
 suggested_for = "daigo_tanaka"
-direction_pt = "arrogante e rápido, kansai-ben de verdade (-ya, -nen, -de), grito curto e rouco, risada grave"
+direction_pt = "kansai-ben rápido e orgulhoso (-ya, -nen, -de, -hen), grita do peito, ri alto; pitch do jogo 4% abaixo para não ficar igual ao Ren"
+elevenlabs_name = "Homem_Jovem_adulto_ch1"
+sample_path = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/Homem_Jovem_adulto_ch1.mp3"
+energy = "alta"
+used_by = PackedStringArray("daigo_tanaka")
+measured = {
+"f0_hz": 193.4,
+"f0_range_st": 13.3,
+"syll_s": 7.42,
+"bright_hz": 1661.0
+}

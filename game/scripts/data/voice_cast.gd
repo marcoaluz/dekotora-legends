@@ -18,9 +18,20 @@ static func users(voice_id: String) -> Array:
 		if c.voice_id == voice_id:
 			out.append({"kind": "character", "id": String(c.id), "name": c.display_name, "boss": c.is_boss()})
 	for rv in RivalCatalog.all():
-		if rv.voice == voice_id and CharacterRegistry.of_rival(String(rv.id)) == null:
+		if rv.voice == voice_id and character_of_rival(String(rv.id)) == null:
 			out.append({"kind": "rival", "id": String(rv.id), "name": RivalDef.shown_name(rv), "boss": rv.boss})
 	return out
+
+
+## T-394: the character a rival races as; a numbered copy ("boss_kanto_02" = Daigo Tanaka 2) belongs to the character of
+## "boss_kanto" (same rule as tools/importar_vozes_personagem.py), so it may share his boss voice.
+static func character_of_rival(rival_id: String) -> CharacterDef:
+	var c: CharacterDef = CharacterRegistry.of_rival(rival_id)
+	if c == null:
+		var m: RegExMatch = RegEx.create_from_string("^(.+)_[0-9]+$").search(rival_id)
+		if m != null:
+			c = CharacterRegistry.of_rival(m.get_string(1))
+	return c
 
 
 ## "Daigo Tanaka, Trovão Rosa" (or "" = nobody).
@@ -41,9 +52,51 @@ static func similar(voice_id: String) -> Array[String]:
 		if other == voice_id:
 			continue
 		var o: VoiceDef = VoiceBank.voice(other)
-		if o != null and o.gender == v.gender and o.archetype == v.archetype and o.pitch == v.pitch:
+		if o == null or o.gender != v.gender:
+			continue
+		if not v.measured.is_empty() and not o.measured.is_empty():
+			if measured_close(v, o):              # T-394: two real voices measured on their samples
+				out.append(other)
+		elif v.measured.is_empty() and o.measured.is_empty() and o.archetype == v.archetype and o.pitch == v.pitch:
 			out.append(other)
 	return out
+
+
+## T-394: measured voices that sound alike in the ORIGINAL sample (before the game's post-processing): the bank screen
+## shows them in grey ("parecida no original") so Marco knows the fx_pitch/fx_speed is what keeps them apart.
+static func similar_raw(voice_id: String) -> Array[String]:
+	var out: Array[String] = []
+	var v: VoiceDef = VoiceBank.voice(voice_id)
+	if v == null or v.measured.is_empty():
+		return out
+	for other in VoiceBank.all_ids():
+		var o: VoiceDef = VoiceBank.voice(other)
+		if other != voice_id and o != null and o.gender == v.gender and not o.measured.is_empty() and measured_close(v, o, false):
+			out.append(other)
+	return out
+
+
+## T-394: two measured voices sound alike when the median pitch is less than 1.5 semitone apart and the speed
+## (syllables/s) less than 0.5 apart and the melody (pitch spread) less than 4 semitones apart: a monotone voice and a
+## singing one never sound alike. The game's post-processing (fx_pitch / fx_speed) counts. Numbers: the samples measured
+## by tools/analisar_amostras_vozes_t394.py.
+const CLOSE_ST: float = 1.5
+const CLOSE_SYLL: float = 0.5
+const CLOSE_RANGE_ST: float = 4.0
+
+
+static func measured_close(a: VoiceDef, b: VoiceDef, with_fx: bool = true) -> bool:
+	var fa: float = float(a.measured.get("f0_hz", 0.0))
+	var fb: float = float(b.measured.get("f0_hz", 0.0))
+	if fa <= 0.0 or fb <= 0.0:
+		return false
+	var pa: float = a.pitch_scale() if with_fx else 1.0
+	var pb: float = b.pitch_scale() if with_fx else 1.0
+	var st: float = absf(12.0 * log(fa * pa / (fb * pb)) / log(2.0))
+	var sy: float = absf(float(a.measured.get("syll_s", 0.0)) * (a.speed() if with_fx else 1.0)
+		- float(b.measured.get("syll_s", 0.0)) * (b.speed() if with_fx else 1.0))
+	var rg: float = absf(float(a.measured.get("f0_range_st", 0.0)) - float(b.measured.get("f0_range_st", 0.0)))
+	return st < CLOSE_ST and sy < CLOSE_SYLL and rg < CLOSE_RANGE_ST
 
 
 ## Warnings of the cast: [{"code", "who" (id), "name" (shown), "voice"}]. Codes:

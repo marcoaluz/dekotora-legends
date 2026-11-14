@@ -41,7 +41,7 @@ func warm(voice_ids: Array[String]) -> int:
 		if vid == "" or done.has(vid):
 			continue
 		done[vid] = true
-		for lid in VoiceBank.line_ids():
+		for lid in VoiceBank.spoken_ids(vid):         # T-394: bank + the voice's own lines
 			var path: String = VoiceBank.audio_path(vid, lid)
 			if path == "" or _cache.has(path) or _warming.has(path):
 				continue

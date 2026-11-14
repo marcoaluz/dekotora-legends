@@ -19,6 +19,7 @@ var voices: Array[String] = []           # voice id of each truck
 var allow_strong: bool = true            # offline = Settings "Falas fortes"; the server always true (clients filter)
 var skip_start: bool = false             # the full face-to-face opening already played the start line (clients)
 var drivers: Dictionary = {}             # truck idx -> BotDriver (provoked = more aggressive driving)
+var duel_context: String = ""            # T-394: "rematch" | "final" | "" (RivalAppearance.duel_context): the boss's start line
 var spoken: int = 0                      # lines emitted (tests)
 var _rng := RandomNumberGenerator.new()
 var _triggers := VoiceTriggers.new()
@@ -158,9 +159,11 @@ func _best(sim: RaceSim, reqs: Array[Dictionary], now: float) -> Dictionary:
 			continue
 		var avoid: Array[String] = [String(_last_of.get(k, "")), _last_line]
 		var lid: String = VoiceBank.pick(_voice(k), trig, allow_strong, _rng, avoid, mood(k, now))
+		if trig == "duel_start" and duel_context != "" and VoiceBank.has_own(_voice(k)):   # T-394: rematch / final opening
+			lid = VoiceBank.opening_line(_voice(k), duel_context, allow_strong, _rng)
 		if lid == "":
 			continue
-		var score: float = float(VoiceBank.line(lid).intensity) + (10.0 if trig in VoiceRules.MUST else 0.0)
+		var score: float = float(VoiceBank.intensity(_voice(k), lid)) + (10.0 if trig in VoiceRules.MUST else 0.0)
 		if score > best_score:
 			best_score = score
 			best = {"truck": k, "trigger": trig, "line": lid}

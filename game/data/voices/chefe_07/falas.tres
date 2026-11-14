@@ -1,0 +1,333 @@
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
+[ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
+
+[sub_resource type="Resource" id="ol_intro_1"]
+script = ExtResource("2_ol")
+id = "intro_1"
+ja = "ここが、ワシの頂じゃ。"
+romaji = "Koko ga, washi no itadaki ja."
+pt = "Aqui é o meu topo."
+tone = "F"
+triggers = PackedStringArray("duel_start")
+intensity = 1
+strong = false
+duration = 1.75
+when_pt = "entrada do duelo"
+en = "This summit is mine."
+situation = "intro"
+eleven_text = "[slowly] ここが、ワシの頂じゃ。"
+direction_pt = "lentíssimo, voz que pesa"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/intro_1.mp3"
+
+[sub_resource type="Resource" id="ol_intro_2"]
+script = ExtResource("2_ol")
+id = "intro_2"
+ja = "仁義を通すなら、走りで語れ。"
+romaji = "Jingi o tōsu nara, hashiri de katare."
+pt = "Se tem honra, fala correndo."
+tone = "F"
+triggers = PackedStringArray("duel_start")
+intensity = 2
+strong = false
+duration = 2.42
+when_pt = "entrada do duelo"
+en = "If you have honor, let your driving speak."
+situation = "intro"
+eleven_text = "[firmly] 仁義を通すなら、走りで語れ。"
+direction_pt = "sentença, sem pressa"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/intro_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_1"]
+script = ExtResource("2_ol")
+id = "taunt_1"
+ja = "軽いのう。覚悟の重さが足らん。"
+romaji = "Karui nō. Kakugo no omosa ga taran."
+pt = "Leve demais. Falta peso na coragem."
+tone = "F"
+triggers = PackedStringArray("behind_close", "pressing", "provoked")
+intensity = 1
+strong = true
+duration = 2.48
+when_pt = "provocação na corrida"
+en = "Too light. You lack the weight of resolve."
+situation = "taunt"
+eleven_text = "[coldly] 軽いのう。覚悟の重さが足らん。"
+direction_pt = "desprezo baixo"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/taunt_1.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_2"]
+script = ExtResource("2_ol")
+id = "taunt_2"
+ja = "このシロガネ丸、止められるか？"
+romaji = "Kono Shirogane-maru, tomerareru ka?"
+pt = "Consegue parar o Shirogane-maru?"
+tone = "C"
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+intensity = 2
+strong = false
+duration = 2.15
+when_pt = "provocação na corrida"
+en = "Think you can stop the Shirogane-maru?"
+situation = "taunt"
+eleven_text = "[firmly] このシロガネ丸、止められるか？"
+direction_pt = "desafio tranquilo"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/taunt_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_3"]
+script = ExtResource("2_ol")
+id = "taunt_3"
+ja = "黒い旅路に、終わりはないんじゃ。"
+romaji = "Kuroi tabiji ni, owari wa nai n ja."
+pt = "A viagem negra não tem fim."
+tone = "F"
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+intensity = 1
+strong = false
+duration = 2.29
+when_pt = "provocação na corrida"
+en = "The black journey has no end."
+situation = "taunt"
+eleven_text = "[slowly] 黒い旅路に、終わりはないんじゃ。"
+direction_pt = "a frase da música, quase sussurrada"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/taunt_3.mp3"
+
+[sub_resource type="Resource" id="ol_boost_1"]
+script = ExtResource("2_ol")
+id = "boost_1"
+ja = "退け。王の道じゃ！"
+romaji = "Doke. Ō no michi ja!"
+pt = "Sai. É a estrada do rei!"
+tone = "G"
+triggers = PackedStringArray("boost", "rival_combo")
+intensity = 3
+strong = false
+duration = 1.41
+when_pt = "acelerada (Passing)"
+en = "Move. This is the king's road!"
+situation = "boost"
+eleven_text = "[firmly] 退け。王の道じゃ！"
+direction_pt = "o único grito dele, curto e grave"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/boost_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_1"]
+script = ExtResource("2_ol")
+id = "pass_1"
+ja = "道を譲るのも、礼儀じゃ。"
+romaji = "Michi o yuzuru no mo, reigi ja."
+pt = "Dar passagem também é educação."
+tone = "F"
+triggers = PackedStringArray("overtake", "retake")
+intensity = 1
+strong = false
+duration = 1.88
+when_pt = "ao ultrapassar"
+en = "Yielding the road is good manners too."
+situation = "pass"
+eleven_text = "[calmly] 道を譲るのも、礼儀じゃ。"
+direction_pt = "calma de quem manda"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/pass_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_2"]
+script = ExtResource("2_ol")
+id = "pass_2"
+ja = "ワシの背中が、お前の限界じゃ。"
+romaji = "Washi no senaka ga, omae no genkai ja."
+pt = "As minhas costas são o seu limite."
+tone = "F"
+triggers = PackedStringArray("overtake", "retake", "given_way")
+intensity = 2
+strong = false
+duration = 2.42
+when_pt = "ao ultrapassar"
+en = "My back is as far as you go."
+situation = "pass"
+eleven_text = "[coldly] ワシの背中が、お前の限界じゃ。"
+direction_pt = "frio, ameaçador"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/pass_2.mp3"
+
+[sub_resource type="Resource" id="ol_passed_1"]
+script = ExtResource("2_ol")
+id = "passed_1"
+ja = "ほう…やるのう。"
+romaji = "Hō… yaru nō."
+pt = "Hmm... nada mal."
+tone = "R"
+triggers = PackedStringArray("overtaken")
+intensity = 1
+strong = false
+duration = 1.31
+when_pt = "ao ser ultrapassado"
+en = "Oh... not bad."
+situation = "passed"
+eleven_text = "[quietly] ほう…やるのう。"
+direction_pt = "interesse genuíno, grave"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/passed_1.mp3"
+
+[sub_resource type="Resource" id="ol_passed_2"]
+script = ExtResource("2_ol")
+id = "passed_2"
+ja = "調子に乗るなよ、若いの。"
+romaji = "Chōshi ni noru na yo, wakai no."
+pt = "Não se empolga, jovem."
+tone = "F"
+triggers = PackedStringArray("overtaken")
+intensity = 2
+strong = false
+duration = 1.88
+when_pt = "ao ser ultrapassado"
+en = "Don't get cocky, youngster."
+situation = "passed"
+eleven_text = "[threatening] 調子に乗るなよ、若いの。"
+direction_pt = "ameaça baixa, devagar"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/passed_2.mp3"
+
+[sub_resource type="Resource" id="ol_hit_1"]
+script = ExtResource("2_ol")
+id = "hit_1"
+ja = "ワシに当てたな…ケジメじゃ。"
+romaji = "Washi ni ateta na… kejime ja."
+pt = "Bateu em mim... vai pagar por isso."
+tone = "F"
+triggers = PackedStringArray("crash_suffered", "crash_side", "cut_suffered")
+intensity = 2
+strong = false
+duration = 1.98
+when_pt = "dano ou batida"
+en = "You hit me... you'll answer for that."
+situation = "hit"
+eleven_text = "[coldly] ワシに当てたな…ケジメじゃ。"
+direction_pt = "frio como gelo, sem gritar"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/hit_1.mp3"
+
+[sub_resource type="Resource" id="ol_hit_2"]
+script = ExtResource("2_ol")
+id = "hit_2"
+ja = "傷は勲章じゃ。効かんのう。"
+romaji = "Kizu wa kunshō ja. Kikan nō."
+pt = "Cicatriz é medalha. Nem senti."
+tone = "C"
+triggers = PackedStringArray("traffic_hit", "heavy_damage", "blocked_traffic", "crash_side")
+intensity = 1
+strong = false
+duration = 2.38
+when_pt = "dano ou batida"
+en = "Scars are medals. Didn't feel a thing."
+situation = "hit"
+eleven_text = "[chuckles] 傷は勲章じゃ。効かんのう。"
+direction_pt = "risada curta e grave"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/hit_2.mp3"
+
+[sub_resource type="Resource" id="ol_win_1"]
+script = ExtResource("2_ol")
+id = "win_1"
+ja = "これが王の走りじゃ。帰れ。"
+romaji = "Kore ga ō no hashiri ja. Kaere."
+pt = "Isso é correr como rei. Vai embora."
+tone = "F"
+triggers = PackedStringArray("win")
+intensity = 2
+strong = false
+duration = 2.08
+when_pt = "vitória do chefe"
+en = "That's how a king drives. Go home."
+situation = "win"
+eleven_text = "[slowly] これが王の走りじゃ。帰れ。"
+direction_pt = "veredito, pausa antes do kaere"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/win_1.mp3"
+
+[sub_resource type="Resource" id="ol_win_2"]
+script = ExtResource("2_ol")
+id = "win_2"
+ja = "キツネに言え。まだ早いとな。"
+romaji = "Kitsune ni ie. Mada hayai to na."
+pt = "Diz pra raposa: ainda é cedo."
+tone = "D"
+triggers = PackedStringArray("win")
+intensity = 1
+strong = false
+duration = 2.08
+when_pt = "vitória do chefe"
+en = "Tell the fox: it's too early."
+situation = "win"
+eleven_text = "[dryly] キツネに言え。まだ早いとな。"
+direction_pt = "recado ao Oyassan, desdém"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/win_2.mp3"
+
+[sub_resource type="Resource" id="ol_lose_1"]
+script = ExtResource("2_ol")
+id = "lose_1"
+ja = "道は、誰にでも教えるんじゃのう。"
+romaji = "Michi wa, dare ni demo oshieru n ja nō."
+pt = "A estrada ensina qualquer um, hein."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.42
+when_pt = "derrota do chefe"
+en = "The road teaches anyone, huh."
+situation = "lose"
+eleven_text = "[quietly] 道は、誰にでも教えるんじゃのう。"
+direction_pt = "reflexivo, baixo"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/lose_1.mp3"
+
+[sub_resource type="Resource" id="ol_lose_2"]
+script = ExtResource("2_ol")
+id = "lose_2"
+ja = "借りは返したと、伝えい。"
+romaji = "Kari wa kaeshita to, tsutaei."
+pt = "Diz a ele que a dívida tá paga."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 1.88
+when_pt = "derrota do chefe"
+en = "Tell him the debt is paid."
+situation = "lose"
+eleven_text = "[softly] 借りは返したと、伝えい。"
+direction_pt = "respeito, quase sorrindo"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/lose_2.mp3"
+
+[sub_resource type="Resource" id="ol_final_1"]
+script = ExtResource("2_ol")
+id = "final_1"
+ja = "最後の王じゃ。覚悟はええか。"
+romaji = "Saigo no ō ja. Kakugo wa ee ka."
+pt = "Sou o último rei. Está pronto?"
+tone = "F"
+triggers = PackedStringArray()
+intensity = 2
+strong = false
+duration = 2.21
+when_pt = "último chefe (fases 11 e 12)"
+en = "I am the last king. Ready?"
+situation = "final"
+eleven_text = "[slowly] 最後の王じゃ。覚悟はええか。"
+direction_pt = "último chefe: solene, cada palavra pesa"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/final_1.mp3"
+
+[sub_resource type="Resource" id="ol_final_2"]
+script = ExtResource("2_ol")
+id = "final_2"
+ja = "王朝は、ワシそのものじゃ。"
+romaji = "Ōchō wa, washi sono mono ja."
+pt = "A Dinastia sou eu."
+tone = "F"
+triggers = PackedStringArray()
+intensity = 3
+strong = false
+duration = 1.88
+when_pt = "último chefe (fases 11 e 12)"
+en = "I am the Dynasty."
+situation = "final"
+eleven_text = "[firmly] 王朝は、ワシそのものじゃ。"
+direction_pt = "último chefe: a frase mais forte do jogo, grave e lenta"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/final_2.mp3"
+
+[resource]
+script = ExtResource("1_vl")
+voice_id = "chefe_07"
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_final_1"), SubResource("ol_final_2")]

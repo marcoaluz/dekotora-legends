@@ -1,0 +1,351 @@
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
+[ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
+
+[sub_resource type="Resource" id="ol_intro_1"]
+script = ExtResource("2_ol")
+id = "intro_1"
+ja = "ようこそ、あたしの舞台へ！"
+romaji = "Yōkoso, atashi no butai e!"
+pt = "Sobe no meu palco!"
+tone = "C"
+triggers = PackedStringArray("duel_start")
+intensity = 2
+strong = false
+duration = 1.77
+when_pt = "entrada do duelo"
+en = "Welcome to my stage!"
+situation = "intro"
+eleven_text = "[excited] ようこそ、あたしの舞台へ！"
+direction_pt = "teatral, como quem abre a cortina"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/intro_1.mp3"
+
+[sub_resource type="Resource" id="ol_intro_2"]
+script = ExtResource("2_ol")
+id = "intro_2"
+ja = "鬼火みたいに燃やしてあげる！"
+romaji = "Onibi mitai ni moyashite ageru!"
+pt = "Vou te queimar como um fogo-fátuo!"
+tone = "C"
+triggers = PackedStringArray("duel_start")
+intensity = 2
+strong = false
+duration = 1.9
+when_pt = "entrada do duelo"
+en = "I'll burn you up like a will-o'-wisp!"
+situation = "intro"
+eleven_text = "[mischievously] 鬼火みたいに燃やしてあげる！"
+direction_pt = "sorriso perigoso, a palavra onibi bem marcada"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/intro_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_1"]
+script = ExtResource("2_ol")
+id = "taunt_1"
+ja = "ねえ、それで本気？ウケる！"
+romaji = "Nē, sore de honki? Ukeru!"
+pt = "Ei, isso é sério? Que piada!"
+tone = "D"
+triggers = PackedStringArray("behind_close", "pressing", "provoked")
+intensity = 2
+strong = true
+duration = 2.12
+when_pt = "provocação na corrida"
+en = "Hey, is that your best? Hilarious!"
+situation = "taunt"
+eleven_text = "[laughs] ねえ、それで本気？ウケる！"
+direction_pt = "risada pelo nariz, deboche cantado"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/taunt_1.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_2"]
+script = ExtResource("2_ol")
+id = "taunt_2"
+ja = "黒薔薇のトゲ、痛いよ？"
+romaji = "Kurobara no toge, itai yo?"
+pt = "Os espinhos da rosa negra doem, sabia?"
+tone = "D"
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+intensity = 1
+strong = false
+duration = 1.65
+when_pt = "provocação na corrida"
+en = "Black rose thorns hurt, you know?"
+situation = "taunt"
+eleven_text = "[mockingly] 黒薔薇のトゲ、痛いよ？"
+direction_pt = "doce e venenosa, quase sussurrado"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/taunt_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_3"]
+script = ExtResource("2_ol")
+id = "taunt_3"
+ja = "紅蓮の牙、見せてあげる！"
+romaji = "Guren no kiba, misete ageru!"
+pt = "Vou te mostrar as presas carmesim!"
+tone = "C"
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+intensity = 2
+strong = false
+duration = 1.77
+when_pt = "provocação na corrida"
+en = "Let me show you my crimson fangs!"
+situation = "taunt"
+eleven_text = "[confident] 紅蓮の牙、見せてあげる！"
+direction_pt = "ataque, sobe a energia"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/taunt_3.mp3"
+
+[sub_resource type="Resource" id="ol_boost_1"]
+script = ExtResource("2_ol")
+id = "boost_1"
+ja = "燃えろ、鬼火！"
+romaji = "Moero, onibi!"
+pt = "Queima, fogo-fátuo!"
+tone = "G"
+triggers = PackedStringArray("boost", "rival_combo")
+intensity = 3
+strong = false
+duration = 1.02
+when_pt = "acelerada (Passing)"
+en = "Burn, will-o'-wisp!"
+situation = "boost"
+eleven_text = "[shouting] 燃えろ、鬼火！"
+direction_pt = "grito curto de show, cheio de fogo"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/boost_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_1"]
+script = ExtResource("2_ol")
+id = "pass_1"
+ja = "バイバーイ！ネオンでも見てな！"
+romaji = "Baibāi! Neon demo mitena!"
+pt = "Tchauzinho! Fica olhando o meu neon!"
+tone = "D"
+triggers = PackedStringArray("overtake", "retake")
+intensity = 2
+strong = false
+duration = 2.25
+when_pt = "ao ultrapassar"
+en = "Bye-bye! Enjoy my neon!"
+situation = "pass"
+eleven_text = "[laughs] バイバーイ！ネオンでも見てな！"
+direction_pt = "passando e acenando, cantado"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/pass_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_2"]
+script = ExtResource("2_ol")
+id = "pass_2"
+ja = "主役はあたし。わかった？"
+romaji = "Shuyaku wa atashi. Wakatta?"
+pt = "A estrela sou eu. Entendeu?"
+tone = "C"
+triggers = PackedStringArray("overtake", "retake", "given_way")
+intensity = 1
+strong = false
+duration = 1.7
+when_pt = "ao ultrapassar"
+en = "I'm the star. Got it?"
+situation = "pass"
+eleven_text = "[confident] 主役はあたし。わかった？"
+direction_pt = "calma superior, pausa antes do wakatta"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/pass_2.mp3"
+
+[sub_resource type="Resource" id="ol_passed_1"]
+script = ExtResource("2_ol")
+id = "passed_1"
+ja = "はぁ！？ちょっと、ふざけないで！"
+romaji = "Hā!? Chotto, fuzakenaide!"
+pt = "Hã?! Ei, não brinca comigo!"
+tone = "G"
+triggers = PackedStringArray("overtaken")
+intensity = 3
+strong = false
+duration = 2.0
+when_pt = "ao ser ultrapassado"
+en = "Huh?! Hey, don't mess with me!"
+situation = "passed"
+eleven_text = "[shouting] はぁ！？ちょっと、ふざけないで！"
+direction_pt = "indignação de diva"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/passed_1.mp3"
+
+[sub_resource type="Resource" id="ol_passed_2"]
+script = ExtResource("2_ol")
+id = "passed_2"
+ja = "あたしの前を走るなっての！"
+romaji = "Atashi no mae o hashiru natte no!"
+pt = "Não corre na minha frente!"
+tone = "G"
+triggers = PackedStringArray("overtaken")
+intensity = 2
+strong = false
+duration = 1.9
+when_pt = "ao ser ultrapassado"
+en = "Don't you dare drive ahead of me!"
+situation = "passed"
+eleven_text = "[angry] あたしの前を走るなっての！"
+direction_pt = "irritada, entre os dentes"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/passed_2.mp3"
+
+[sub_resource type="Resource" id="ol_hit_1"]
+script = ExtResource("2_ol")
+id = "hit_1"
+ja = "ちょっと！メイク崩れるじゃん！"
+romaji = "Chotto! Meiku kuzureru jan!"
+pt = "Ei! Vai borrar minha maquiagem!"
+tone = "G"
+triggers = PackedStringArray("crash_suffered", "crash_side", "cut_suffered")
+intensity = 2
+strong = false
+duration = 1.83
+when_pt = "dano ou batida"
+en = "Hey! You'll ruin my makeup!"
+situation = "hit"
+eleven_text = "[annoyed] ちょっと！メイク崩れるじゃん！"
+direction_pt = "bronca dramática, meio cômica"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/hit_1.mp3"
+
+[sub_resource type="Resource" id="ol_hit_2"]
+script = ExtResource("2_ol")
+id = "hit_2"
+ja = "あたしの薔薇に触んないで！"
+romaji = "Atashi no bara ni sawannaide!"
+pt = "Não toca na minha rosa!"
+tone = "G"
+triggers = PackedStringArray("traffic_hit", "heavy_damage", "blocked_traffic", "crash_side")
+intensity = 3
+strong = false
+duration = 1.77
+when_pt = "dano ou batida"
+en = "Hands off my rose!"
+situation = "hit"
+eleven_text = "[angry] あたしの薔薇に触んないで！"
+direction_pt = "raiva de verdade pelo caminhão"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/hit_2.mp3"
+
+[sub_resource type="Resource" id="ol_win_1"]
+script = ExtResource("2_ol")
+id = "win_1"
+ja = "アンコールはなし。じゃあね！"
+romaji = "Ankōru wa nashi. Jā ne!"
+pt = "Sem bis. Tchau!"
+tone = "D"
+triggers = PackedStringArray("win")
+intensity = 1
+strong = false
+duration = 1.7
+when_pt = "vitória do chefe"
+en = "No encore. Bye!"
+situation = "win"
+eleven_text = "[mockingly] アンコールはなし。じゃあね！"
+direction_pt = "fecha a cortina com desdém"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/win_1.mp3"
+
+[sub_resource type="Resource" id="ol_win_2"]
+script = ExtResource("2_ol")
+id = "win_2"
+ja = "あはは！最高のショーだったでしょ？"
+romaji = "Ahaha! Saikō no shō datta desho?"
+pt = "Haha! Que show, hein?"
+tone = "D"
+triggers = PackedStringArray("win")
+intensity = 2
+strong = false
+duration = 2.5
+when_pt = "vitória do chefe"
+en = "Haha! Best show ever, right?"
+situation = "win"
+eleven_text = "[laughs] あはは！最高のショーだったでしょ？"
+direction_pt = "risada aberta, vaidosa"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/win_2.mp3"
+
+[sub_resource type="Resource" id="ol_lose_1"]
+script = ExtResource("2_ol")
+id = "lose_1"
+ja = "うそ…あたしの舞台で…？"
+romaji = "Uso… atashi no butai de…?"
+pt = "Não... no meu palco...?"
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.1
+when_pt = "derrota do chefe"
+en = "No way... on my stage...?"
+situation = "lose"
+eleven_text = "[quietly] うそ…あたしの舞台で…？"
+direction_pt = "choque baixinho, voz quebra"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/lose_1.mp3"
+
+[sub_resource type="Resource" id="ol_lose_2"]
+script = ExtResource("2_ol")
+id = "lose_2"
+ja = "…次はもっと派手に燃えてやる。"
+romaji = "…Tsugi wa motto hade ni moete yaru."
+pt = "Da próxima eu queimo com mais estilo."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.25
+when_pt = "derrota do chefe"
+en = "...Next time I'll burn even brighter."
+situation = "lose"
+eleven_text = "[determined] …次はもっと派手に燃えてやる。"
+direction_pt = "promessa fria depois do susto"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/lose_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_1"]
+script = ExtResource("2_ol")
+id = "rematch_1"
+ja = "雷が合図よ。第二幕！"
+romaji = "Kaminari ga aizu yo. Dainimaku!"
+pt = "O trovão é o sinal. Segundo ato!"
+tone = "C"
+triggers = PackedStringArray()
+intensity = 3
+strong = false
+duration = 2.08
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "Thunder is the cue. Act two!"
+situation = "rematch"
+eleven_text = "[dramatically] 雷が合図よ。第二幕！"
+direction_pt = "teatral ao máximo, fase 8 na tempestade"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/rematch_1.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_2"]
+script = ExtResource("2_ol")
+id = "rematch_2"
+ja = "雨の夜はね、ネオンが映えるの。"
+romaji = "Ame no yoru wa ne, neon ga haeru no."
+pt = "Em noite de chuva, o neon brilha mais."
+tone = "C"
+triggers = PackedStringArray()
+intensity = 1
+strong = false
+duration = 2.15
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "Neon shines brighter on rainy nights."
+situation = "rematch"
+eleven_text = "[mischievously] 雨の夜はね、ネオンが映えるの。"
+direction_pt = "sedutora e perigosa, devagar"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/rematch_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_3"]
+script = ExtResource("2_ol")
+id = "rematch_3"
+ja = "今度は手加減なし。覚悟して！"
+romaji = "Kondo wa tekagen nashi. Kakugo shite!"
+pt = "Agora sem dó. Se prepara!"
+tone = "C"
+triggers = PackedStringArray()
+intensity = 2
+strong = false
+duration = 2.21
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "No mercy this time. Brace yourself!"
+situation = "rematch"
+eleven_text = "[firmly] 今度は手加減なし。覚悟して！"
+direction_pt = "séria, sem risada"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/rematch_3.mp3"
+
+[resource]
+script = ExtResource("1_vl")
+voice_id = "chefe_02"
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]

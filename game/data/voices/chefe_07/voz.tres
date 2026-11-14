@@ -6,15 +6,15 @@
 script = ExtResource("1_s")
 id = "chefe_07"
 gender = "m"
-age = 62
+age = 50
 age_band = "old"
 archetype = "veterano"
 wave = 4
 lines = PackedStringArray("01", "02", "04", "05", "06", "07", "10", "11", "12", "14", "15", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "30")
-default_taunt = "15"
+default_taunt = "taunt_1"
 chatty = 0.6
-timbre_pt = "Patriarca de 62 anos, o mais grave de todos, fala muito lenta e pesada; sugestão de dialeto de Hiroshima."
-design_prompt = "A 62-year-old Japanese man, the deepest and heaviest voice of the cast, very slow deliberate speech, every line sounds like a verdict, the patriarch of a trucking clan, Hiroshima dialect. Native Japanese."
+timbre_pt = "Homem maduro, a voz mais grave e pesada, lenta, forte e centrada, desce muito no fim das frases."
+design_prompt = "Mature Japanese man (about 50), the deepest and darkest voice of the cast, strong and centred, slow, deep falls at the end of sentences; yakuza patriarch."
 overrides = {}
 audio_durations = {}
 uso = "chefe"
@@ -31,5 +31,25 @@ exclusive_lines = {
 "boss_defeat": "",
 "boss_win": ""
 }
+uso = "chefe"
+status = "escolhida"
+display_name = "Homem_voz_forte_centrada · Daichi Shirogane"
+design_pt = "Homem japonês maduro (uns 50 anos), a voz mais grave e escura do elenco, forte e centrada, lenta, com quedas fundas no fim das frases; no jogo é o Oyabun (washi, -ja), cada frase é uma sentença."
+pitch = "grave"
+rhythm = "lento"
+dialect = "padrao"
+fx_pitch = 0.95
+fx_speed = 0.93
+exclusive_lines = {}
 suggested_for = "daichi_shirogane"
-direction_pt = "lentíssimo, quase sussurra a ameaça, nunca ri alto; dialeto de Hiroshima só se o Marco aprovar"
+direction_pt = "lentíssimo, a ameaça quase sussurrada, um único grito curto; pitch e velocidade do jogo abaixo (o mais grave)"
+elevenlabs_name = "Homem_voz_forte_centrada"
+sample_path = "docs/Personagens/Daichi Shirogane - Yakuza/Homem_voz_forte_centrada.mp3"
+energy = "media"
+used_by = PackedStringArray("daichi_shirogane")
+measured = {
+"f0_hz": 126.9,
+"f0_range_st": 13.7,
+"syll_s": 6.54,
+"bright_hz": 1051.0
+}

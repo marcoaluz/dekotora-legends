@@ -27,6 +27,7 @@ var wheel: VoiceWheel
 var log_lines: Array[Dictionary] = []    # what was said (test scene, tests)
 var intro: DuelIntro
 var intro_rival: int = -1
+var duel_context: String = ""           # T-394: "rematch" | "final" | "" (RivalAppearance.duel_context of the route rival)
 var _intro_said: bool = false
 var _held: bool = false
 var _hold_t: float = 0.0
@@ -76,6 +77,7 @@ func start_director(bots: Dictionary, skip_start: bool) -> void:
 	director = VoiceDirector.new()
 	director.setup(voices, seed_value, Settings.voice_strong, skip_start)
 	director.drivers = bots
+	director.duel_context = duel_context
 
 
 ## Offline: after each RaceSim.step, with its events. Returns the voice events to append (and hand to on_event).
@@ -209,8 +211,8 @@ func _intro_line() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("intro:%d" % seed_value)
 	var vid: String = voices[intro_rival] if intro_rival < voices.size() else VoiceBank.PLAYER_DEFAULT
-	var lid: String = VoiceBank.pick(vid, "duel_start", bool(Settings.voice_strong), rng)
-	if VoiceBank.has_text(vid, "boss_intro"):          # T-375: a boss voice with its entrance line written says it
-		lid = "boss_intro"
+	# T-394: a boss with own lines says his opening for this duel (rematch / last boss / first encounter); T-375: a voice
+	# with its boss_intro written says it; else a duel_start line of the bank.
+	var lid: String = VoiceBank.opening_line(vid, duel_context, bool(Settings.voice_strong), rng)
 	if lid != "":
 		say(intro_rival, vid, lid, "duel_start")

@@ -76,6 +76,16 @@ static func level_ready(rv: RivalDef, n: int) -> bool:
 	return true
 
 
+## T-394: what the boss says at the duel opening: "final" = a single-level boss (the last two, stages 11 and 12),
+## "rematch" = a boss bringing his Level 2 (2nd encounter onward, stages 6-10 force it), "" = first encounter / not a boss.
+static func duel_context(rv: RivalDef, level: int) -> String:
+	if rv == null or not rv.boss:
+		return ""
+	if rv.single_level():
+		return "final"
+	return "rematch" if level >= 2 else ""
+
+
 ## One more encounter with the rival (call once per finished race). Returns the new count. Does not save.
 static func record(profile: Dictionary, id: String) -> int:
 	if id == "":

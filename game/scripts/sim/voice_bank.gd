@@ -30,6 +30,7 @@ static var _voices: Dictionary = {}      # id -> VoiceDef
 static var _ids: Array[String] = []      # PLAYER voice ids, sorted
 static var _all: Array[String] = []      # T-375: every voice id, sorted
 static var _en: Dictionary = {}          # T-309: {"lines": {id: text}, "voices": {voice: {id: text}}}
+static var _own: Dictionary = {}         # T-394: voice id -> VoiceLinesDef (data/voices/<id>/falas.tres)
 
 
 static func _load() -> void:
@@ -53,6 +54,11 @@ static func _load() -> void:
 			var v3: VoiceDef = load(path3) as VoiceDef
 			if v3 != null:
 				_voices[v3.id] = v3
+		var path4: String = VOICE_ROOT + sub + "/" + VoiceDef.OWN_LINES_FILE      # T-394: the voice's own lines
+		if ResourceLoader.exists(path4):
+			var o: VoiceLinesDef = load(path4) as VoiceLinesDef
+			if o != null and o.voice_id != "":
+				_own[o.voice_id] = o
 	for k in _voices:
 		_all.append(String(k))
 		if (_voices[k] as VoiceDef).uso == "jogador":
@@ -68,6 +74,49 @@ static func _load() -> void:
 static func line(id: String) -> VoiceLineDef:
 	_load()
 	return _lines.get(id)
+
+
+## T-394: the own lines of a voice (null = it speaks the bank lines of its profile).
+static func own(voice_id: String) -> VoiceLinesDef:
+	_load()
+	return _own.get(voice_id)
+
+
+static func has_own(voice_id: String) -> bool:
+	var o: VoiceLinesDef = own(voice_id)
+	return o != null and not o.lines.is_empty()
+
+
+## T-394: ids of the own lines of a voice, in display order ([] = none).
+static func own_ids(voice_id: String) -> Array[String]:
+	var out: Array[String] = []
+	var o: VoiceLinesDef = own(voice_id)
+	if o != null:
+		for l in o.lines:
+			out.append((l as VoiceOwnLine).id)
+	return out
+
+
+## T-394: the line `id` as said by `voice_id`: its own line when it has one, else the bank line (null = neither).
+static func line_of(voice_id: String, id: String) -> VoiceLineDef:
+	var o: VoiceLinesDef = own(voice_id)
+	if o != null:
+		var l: VoiceOwnLine = o.by_id(id)
+		if l != null:
+			return l
+	return line(id)
+
+
+static func intensity(voice_id: String, id: String) -> int:
+	var l: VoiceLineDef = line_of(voice_id, id)
+	return l.intensity if l != null else 1
+
+
+## T-394: every line id this voice may say (bank + own): what the race warms up and the docs list.
+static func spoken_ids(voice_id: String) -> Array[String]:
+	var out: Array[String] = line_ids()
+	out.append_array(own_ids(voice_id))
+	return out
 
 
 static func voice(id: String) -> VoiceDef:
@@ -118,8 +167,12 @@ static func is_valid(voice_id: String) -> bool:
 ## Text of `line_id` said by `voice_id`: {ja, romaji, pt, en, duration} (override > gender register > base).
 ## `pt`/`en` are the subtitles (T-309: the UI shows one of them, never the Japanese).
 static func text(voice_id: String, line_id: String) -> Dictionary:
-	var l: VoiceLineDef = line(line_id)
 	var v: VoiceDef = voice(voice_id)
+	var o: VoiceLinesDef = own(voice_id)                                   # T-394: own line of the voice
+	if o != null and o.by_id(line_id) != null:
+		var ol: VoiceOwnLine = o.by_id(line_id)
+		return {"ja": ol.ja, "romaji": ol.romaji, "pt": ol.pt, "en": ol.en, "duration": ol.duration}
+	var l: VoiceLineDef = line(line_id)
 	if l == null and v != null and v.exclusive_lines.has(line_id):        # T-375: boss exclusive line ("" = to write)
 		var e: PackedStringArray = String(v.exclusive_lines[line_id]).split("|")
 		return {"ja": e[0] if e.size() > 0 else "", "romaji": e[1] if e.size() > 1 else "", "pt": e[2] if e.size() > 2 else "",
@@ -145,7 +198,7 @@ static func text(voice_id: String, line_id: String) -> Dictionary:
 ## English subtitle (T-309): the voice's own wording when it has one, else the base line ("" = none).
 static func en_text(voice_id: String, line_id: String) -> String:
 	_load()
-	if line_id in BOSS_LINES:
+	if line_id in BOSS_LINES or (own(voice_id) != null and own(voice_id).by_id(line_id) != null):   # T-394: own line
 		return String(text(voice_id, line_id)["en"])
 	var own: Dictionary = (_en.get("voices", {}) as Dictionary).get(voice_id, {})
 	if own.has(line_id):
@@ -169,11 +222,36 @@ static func candidates(voice_id: String, trigger: String, allow_strong: bool) ->
 	var v: VoiceDef = voice(voice_id)
 	if v == null:
 		return out
+	if has_own(voice_id):                      # T-394: a voice with own lines speaks only them (the bank is a reserve)
+		for ol in own(voice_id).lines:
+			var l2: VoiceOwnLine = ol as VoiceOwnLine
+			if trigger in l2.triggers and (allow_strong or not l2.strong):
+				out.append(l2.id)
+		return out
 	for id in v.lines:
 		var l: VoiceLineDef = line(id)
 		if l != null and trigger in l.triggers and (allow_strong or not l.strong):
 			out.append(id)
 	return out
+
+
+## T-394: the line of the duel OPENING. `context` = "rematch" (2nd encounter, stages 6-10), "final" (the last bosses,
+## stages 11-12) or "" (1st encounter / quick race). A voice with own lines picks its rematch/final lines for that
+## context (else its intro lines); a voice without them says its written boss_intro, else a duel_start line.
+static func opening_line(voice_id: String, context: String, allow_strong: bool, rng: RandomNumberGenerator) -> String:
+	if has_own(voice_id):
+		var pool: Array[String] = []
+		for sit in ([context, "intro"] if context in VoiceOwnLine.OPENING_ONLY else ["intro"]):
+			for ol in own(voice_id).of_situation(sit):
+				if allow_strong or not ol.strong:
+					pool.append(ol.id)
+			if not pool.is_empty():
+				break
+		if not pool.is_empty():
+			return pool[rng.randi_range(0, pool.size() - 1)]
+	if has_text(voice_id, "boss_intro"):
+		return "boss_intro"
+	return pick(voice_id, "duel_start", allow_strong, rng)
 
 
 ## One line for the trigger (weighted: angry mood prefers the intense ones); `avoid` = lines just said
@@ -189,7 +267,7 @@ static func pick(voice_id: String, trigger: String, allow_strong: bool, rng: Ran
 	var weights: Array[float] = []
 	var total: float = 0.0
 	for id in c:
-		var w: float = float(line(id).intensity) ** 2 if angry else 1.0
+		var w: float = float(intensity(voice_id, id)) ** 2 if angry else 1.0
 		weights.append(w)
 		total += w
 	var r: float = rng.randf() * total
@@ -229,7 +307,7 @@ static func _usable(v: VoiceDef, ids: Array, allow_strong: bool) -> Array[String
 ## Client side of "Falas fortes" off (online the server picks from every line): a strong line becomes a mild one
 ## of the same voice for the same trigger, or "" (skip it).
 static func substitute(voice_id: String, line_id: String, trigger: String, allow_strong: bool) -> String:
-	var l: VoiceLineDef = line(line_id)
+	var l: VoiceLineDef = line_of(voice_id, line_id)
 	if l == null or allow_strong or not l.strong:
 		return line_id
 	var c: Array[String] = candidates(voice_id, trigger, false)

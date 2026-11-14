@@ -6,15 +6,15 @@
 script = ExtResource("1_s")
 id = "chefe_02"
 gender = "f"
-age = 26
+age = 22
 age_band = "young"
 archetype = "yankii"
 wave = 4
 lines = PackedStringArray("01", "02", "03", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "19", "20", "22", "23", "24", "25", "27", "28", "30")
-default_taunt = "29"
+default_taunt = "taunt_1"
 chatty = 1.2
-timbre_pt = "Voz média brilhante com um rouco de fumaça, sarcástica e teatral, gíria de Tóquio."
-design_prompt = "A 26-year-old Japanese woman, bright sharp mid-range voice with a slight smoky rasp, sarcastic and theatrical, fast confident Tokyo street slang, a gang queen who treats the elevated highway as her stage. Native Japanese, not breathy, not childish."
+timbre_pt = "Mulher jovem, voz aguda e animada, ritmo médio, teatral."
+design_prompt = "Young Japanese woman (about 22), high bright lively voice, medium pace with theatrical rises; Tokyo speech."
 overrides = {}
 audio_durations = {}
 uso = "chefe"
@@ -31,5 +31,25 @@ exclusive_lines = {
 "boss_defeat": "",
 "boss_win": ""
 }
+uso = "chefe"
+status = "escolhida"
+display_name = "Mulher_jovem_animada · Reika Nakamura"
+design_pt = "Mulher japonesa jovem (uns 22 anos), voz aguda e brilhante, animada, ritmo médio com subidas teatrais; no jogo é a rainha gótica do viaduto (fala de Tóquio, atashi)."
+pitch = "agudo"
+rhythm = "medio"
+dialect = "padrao"
+fx_pitch = 1.0
+fx_speed = 1.0
+exclusive_lines = {}
 suggested_for = "reika_nakamura"
-direction_pt = "deboche teatral, sobe no fim das frases, ri curto pelo nariz, nunca grita de verdade: provoca"
+direction_pt = "teatral e debochada, sobe no fim das frases, ri curto pelo nariz; nunca grita de verdade, provoca"
+elevenlabs_name = "Mulher_jovem_animada"
+sample_path = "docs/Personagens/Reika Nakamura - Gotica/Mulher_jovem_animada.mp3"
+energy = "alta"
+used_by = PackedStringArray("reika_nakamura")
+measured = {
+"f0_hz": 292.1,
+"f0_range_st": 9.1,
+"syll_s": 6.94,
+"bright_hz": 1582.0
+}

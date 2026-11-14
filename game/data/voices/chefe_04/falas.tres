@@ -1,0 +1,351 @@
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
+[ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
+
+[sub_resource type="Resource" id="ol_intro_1"]
+script = ExtResource("2_ol")
+id = "intro_1"
+ja = "月が出たな。下りの時間だぜ！"
+romaji = "Tsuki ga deta na. Kudari no jikan da ze!"
+pt = "A lua saiu. Hora da descida!"
+tone = "C"
+triggers = PackedStringArray("duel_start")
+intensity = 2
+strong = false
+duration = 2.17
+when_pt = "entrada do duelo"
+en = "The moon's up. Time for the downhill!"
+situation = "intro"
+eleven_text = "[excited] 月が出たな。下りの時間だぜ！"
+direction_pt = "animado, arrasta o na e acelera no fim"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/intro_1.mp3"
+
+[sub_resource type="Resource" id="ol_intro_2"]
+script = ExtResource("2_ol")
+id = "intro_2"
+ja = "限界なんて、超えるためにあんだよ！"
+romaji = "Genkai nante, koeru tame ni an da yo!"
+pt = "Limite existe pra ser superado!"
+tone = "C"
+triggers = PackedStringArray("duel_start")
+intensity = 3
+strong = false
+duration = 2.35
+when_pt = "entrada do duelo"
+en = "Limits are made to be broken!"
+situation = "intro"
+eleven_text = "[confident] 限界なんて、超えるためにあんだよ！"
+direction_pt = "a frase da música, energia lá em cima"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/intro_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_1"]
+script = ExtResource("2_ol")
+id = "taunt_1"
+ja = "遅っ！寝てんの？"
+romaji = "Osso! Neten no?"
+pt = "Que lerdeza! Tá dormindo?"
+tone = "D"
+triggers = PackedStringArray("behind_close", "pressing", "provoked")
+intensity = 2
+strong = true
+duration = 1.49
+when_pt = "provocação na corrida"
+en = "So slow! You asleep?"
+situation = "taunt"
+eleven_text = "[laughs] 遅っ！寝てんの？"
+direction_pt = "risada fácil, provoca cantando"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/taunt_1.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_2"]
+script = ExtResource("2_ol")
+id = "taunt_2"
+ja = "横向きでも余裕で勝てるっしょ！"
+romaji = "Yokomuki demo yoyū de kateru ssho!"
+pt = "Até de lado eu ganho fácil!"
+tone = "D"
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+intensity = 2
+strong = true
+duration = 1.99
+when_pt = "provocação na corrida"
+en = "I could win sideways, easy!"
+situation = "taunt"
+eleven_text = "[mockingly] 横向きでも余裕で勝てるっしょ！"
+direction_pt = "convencido, relaxado"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/taunt_2.mp3"
+
+[sub_resource type="Resource" id="ol_taunt_3"]
+script = ExtResource("2_ol")
+id = "taunt_3"
+ja = "風を追い越すぜ、ついてこれる？"
+romaji = "Kaze o oikosu ze, tsuite koreru?"
+pt = "Vou passar o vento. Consegue acompanhar?"
+tone = "C"
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+intensity = 2
+strong = false
+duration = 1.99
+when_pt = "provocação na corrida"
+en = "I'm outrunning the wind. Can you keep up?"
+situation = "taunt"
+eleven_text = "[excited] 風を追い越すぜ、ついてこれる？"
+direction_pt = "a frase da música, rápido"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/taunt_3.mp3"
+
+[sub_resource type="Resource" id="ol_boost_1"]
+script = ExtResource("2_ol")
+id = "boost_1"
+ja = "限界突破ァ！"
+romaji = "Genkai toppaa!"
+pt = "Superando o limite!"
+tone = "G"
+triggers = PackedStringArray("boost", "rival_combo")
+intensity = 3
+strong = false
+duration = 1.13
+when_pt = "acelerada (Passing)"
+en = "Breaking the limit!"
+situation = "boost"
+eleven_text = "[shouting] 限界突破ァ！"
+direction_pt = "grito de anime, comprido no fim"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/boost_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_1"]
+script = ExtResource("2_ol")
+id = "pass_1"
+ja = "はい、お疲れー！"
+romaji = "Hai, otsukarē!"
+pt = "Pronto, valeu, falou!"
+tone = "D"
+triggers = PackedStringArray("overtake", "retake")
+intensity = 1
+strong = false
+duration = 1.43
+when_pt = "ao ultrapassar"
+en = "Aaand, see ya!"
+situation = "pass"
+eleven_text = "[laughs] はい、お疲れー！"
+direction_pt = "passando rindo, leve"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/pass_1.mp3"
+
+[sub_resource type="Resource" id="ol_pass_2"]
+script = ExtResource("2_ol")
+id = "pass_2"
+ja = "見えた？今のが月光ドリフトだ！"
+romaji = "Mieta? Ima no ga gekkō dorifuto da!"
+pt = "Viu? Esse é o drift da lua!"
+tone = "C"
+triggers = PackedStringArray("overtake", "retake", "given_way")
+intensity = 2
+strong = false
+duration = 2.29
+when_pt = "ao ultrapassar"
+en = "See that? That's the moonlight drift!"
+situation = "pass"
+eleven_text = "[confident] 見えた？今のが月光ドリフトだ！"
+direction_pt = "exibido, orgulhoso"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/pass_2.mp3"
+
+[sub_resource type="Resource" id="ol_passed_1"]
+script = ExtResource("2_ol")
+id = "passed_1"
+ja = "マジかよ！？今のアリ？"
+romaji = "Maji ka yo!? Ima no ari?"
+pt = "Sério?! Isso vale?"
+tone = "G"
+triggers = PackedStringArray("overtaken")
+intensity = 2
+strong = false
+duration = 1.61
+when_pt = "ao ser ultrapassado"
+en = "Seriously?! Does that even count?"
+situation = "passed"
+eleven_text = "[surprised] マジかよ！？今のアリ？"
+direction_pt = "incrédulo, agudo"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/passed_1.mp3"
+
+[sub_resource type="Resource" id="ol_passed_2"]
+script = ExtResource("2_ol")
+id = "passed_2"
+ja = "くっそ、次のコーナーで抜き返す！"
+romaji = "Kusso, tsugi no kōnā de nukikaesu!"
+pt = "Droga, eu passo de volta na próxima curva!"
+tone = "G"
+triggers = PackedStringArray("overtaken")
+intensity = 2
+strong = false
+duration = 2.23
+when_pt = "ao ser ultrapassado"
+en = "Damn, I'll pass you back at the next corner!"
+situation = "passed"
+eleven_text = "[frustrated] くっそ、次のコーナーで抜き返す！"
+direction_pt = "raiva rápida que vira plano"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/passed_2.mp3"
+
+[sub_resource type="Resource" id="ol_hit_1"]
+script = ExtResource("2_ol")
+id = "hit_1"
+ja = "うわっ！ボディ凹んだって！"
+romaji = "Uwa! Bodi hekonda tte!"
+pt = "Uau! Amassou a lataria!"
+tone = "G"
+triggers = PackedStringArray("crash_suffered", "crash_side", "cut_suffered")
+intensity = 3
+strong = false
+duration = 1.56
+when_pt = "dano ou batida"
+en = "Whoa! You dented my truck!"
+situation = "hit"
+eleven_text = "[shouting] うわっ！ボディ凹んだって！"
+direction_pt = "susto e reclamação"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/hit_1.mp3"
+
+[sub_resource type="Resource" id="ol_hit_2"]
+script = ExtResource("2_ol")
+id = "hit_2"
+ja = "痛ってぇ！今のわざとだろ！"
+romaji = "Ittē! Ima no wazato daro!"
+pt = "Ai! Isso foi de propósito!"
+tone = "G"
+triggers = PackedStringArray("traffic_hit", "heavy_damage", "blocked_traffic", "crash_side")
+intensity = 3
+strong = false
+duration = 1.8
+when_pt = "dano ou batida"
+en = "Ow! That was on purpose!"
+situation = "hit"
+eleven_text = "[angry] 痛ってぇ！今のわざとだろ！"
+direction_pt = "bravo, acusando"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/hit_2.mp3"
+
+[sub_resource type="Resource" id="ol_win_1"]
+script = ExtResource("2_ol")
+id = "win_1"
+ja = "余裕っしょ！月はオレの味方だ！"
+romaji = "Yoyū ssho! Tsuki wa ore no mikata da!"
+pt = "Fácil! A lua tá do meu lado!"
+tone = "D"
+triggers = PackedStringArray("win")
+intensity = 2
+strong = false
+duration = 2.47
+when_pt = "vitória do chefe"
+en = "Easy! The moon's on my side!"
+situation = "win"
+eleven_text = "[laughs] 余裕っしょ！月はオレの味方だ！"
+direction_pt = "risada solta, vitória fácil"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/win_1.mp3"
+
+[sub_resource type="Resource" id="ol_win_2"]
+script = ExtResource("2_ol")
+id = "win_2"
+ja = "タイヤ替えてから出直しな！"
+romaji = "Taiya kaete kara denaoshi na!"
+pt = "Troca os pneus e volta depois!"
+tone = "D"
+triggers = PackedStringArray("win")
+intensity = 2
+strong = true
+duration = 1.74
+when_pt = "vitória do chefe"
+en = "Change your tires and try again!"
+situation = "win"
+eleven_text = "[mockingly] タイヤ替えてから出直しな！"
+direction_pt = "deboche de garoto"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/win_2.mp3"
+
+[sub_resource type="Resource" id="ol_lose_1"]
+script = ExtResource("2_ol")
+id = "lose_1"
+ja = "うわ、マジか…やるじゃん。"
+romaji = "Uwa, maji ka… yaru jan."
+pt = "Nossa, sério... você manda bem."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 1.72
+when_pt = "derrota do chefe"
+en = "Whoa, seriously... you're good."
+situation = "lose"
+eleven_text = "[sighs] うわ、マジか…やるじゃん。"
+direction_pt = "surpresa que vira respeito"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/lose_1.mp3"
+
+[sub_resource type="Resource" id="ol_lose_2"]
+script = ExtResource("2_ol")
+id = "lose_2"
+ja = "次は限界の先で待ってるぜ。"
+romaji = "Tsugi wa genkai no saki de matteru ze."
+pt = "Da próxima te espero além do limite."
+tone = "R"
+triggers = PackedStringArray("lose")
+intensity = 1
+strong = false
+duration = 2.11
+when_pt = "derrota do chefe"
+en = "Next time I'll be waiting beyond the limit."
+situation = "lose"
+eleven_text = "[determined] 次は限界の先で待ってるぜ。"
+direction_pt = "promessa calma, olhar longe"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/lose_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_1"]
+script = ExtResource("2_ol")
+id = "rematch_1"
+ja = "一か月、今夜のために走ってきた！"
+romaji = "Ikkagetsu, kon'ya no tame ni hashitte kita!"
+pt = "Treinei um mês inteiro só pra hoje!"
+tone = "C"
+triggers = PackedStringArray()
+intensity = 3
+strong = false
+duration = 2.48
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "I trained a whole month just for tonight!"
+situation = "rematch"
+eleven_text = "[excited] 一か月、今夜のために走ってきた！"
+direction_pt = "ansioso, quase sem fôlego (fase 9)"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/rematch_1.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_2"]
+script = ExtResource("2_ol")
+id = "rematch_2"
+ja = "今夜はコーナー一つも外さねえ！"
+romaji = "Kon'ya wa kōnā hitotsu mo hazusanee!"
+pt = "Hoje não erro nenhuma curva!"
+tone = "C"
+triggers = PackedStringArray()
+intensity = 2
+strong = false
+duration = 2.23
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "Tonight I won't miss a single corner!"
+situation = "rematch"
+eleven_text = "[firmly] 今夜はコーナー一つも外さねえ！"
+direction_pt = "sério pela primeira vez"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/rematch_2.mp3"
+
+[sub_resource type="Resource" id="ol_rematch_3"]
+script = ExtResource("2_ol")
+id = "rematch_3"
+ja = "今度は飛ぶぜ。見逃すなよ！"
+romaji = "Kondo wa tobu ze. Minogasu na yo!"
+pt = "Agora eu voo. Não pisca!"
+tone = "C"
+triggers = PackedStringArray()
+intensity = 2
+strong = false
+duration = 1.92
+when_pt = "revanche (2º encontro, fases 6 a 10)"
+en = "This time I fly. Don't blink!"
+situation = "rematch"
+eleven_text = "[confident] 今度は飛ぶぜ。見逃すなよ！"
+direction_pt = "sorriso confiante"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/rematch_3.mp3"
+
+[resource]
+script = ExtResource("1_vl")
+voice_id = "chefe_04"
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]

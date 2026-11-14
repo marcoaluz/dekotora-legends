@@ -38,6 +38,17 @@ extends Resource
 @export var exclusive_lines: Dictionary = {}
 @export var suggested_for: String = ""         # PROVISIONAL hint: character the draft was thought for (NOT an assignment)
 @export var direction_pt: String = ""          # general acting direction (pt-BR)
+## T-394: the REAL voice Marco made in ElevenLabs for a boss (status "escolhida" = chosen, own lines written, audio still
+## missing; "pronta" once tools/importar_vozes_personagem.py brings the files). Written by tools/gen_vozes_chefes_t394.py.
+@export var elevenlabs_name: String = ""       # name exactly as in ElevenLabs ("Homem_Jovem_adulto_ch1")
+@export var sample_path: String = ""           # timbre sample, relative to the project root (docs/Personagens/<pasta>/<arquivo>.mp3)
+@export var energy: String = "media"           # baixa | media | alta (matrix "quem é diferente de quem")
+@export var used_by: PackedStringArray = []    # characters that use this voice (kept equal to CharacterDef.voice_id by the tests)
+## Numbers measured on the sample (tools/analisar_amostras_vozes_t394.py): f0_hz (median pitch), f0_range_st (spread in
+## semitones), syll_s (energy peaks per second of speech ~ syllables/s), bright_hz (spectral centroid). {} = not measured.
+@export var measured: Dictionary = {}
+
+const OWN_LINES_FILE := "falas.tres"           # T-394: data/voices/<id>/falas.tres (VoiceLinesDef: the voice's own lines)
 
 const FX_MAX: float = 0.1                       # post-processing never beyond +-10% (it would sound artificial)
 
@@ -52,3 +63,8 @@ func pitch_scale() -> float:
 
 func waiting() -> bool:
 	return status == "aguardando"
+
+
+## T-394: chosen by Marco (real ElevenLabs voice + own lines), with or without audio yet.
+func chosen() -> bool:
+	return status in ["escolhida", "pronta"] and uso != "jogador"
