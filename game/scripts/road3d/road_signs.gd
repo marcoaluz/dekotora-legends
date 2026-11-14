@@ -249,7 +249,7 @@ func _tunnel(t: Vector2, route_id: String, kind: StringName) -> void:
 func _toll() -> void:
 	var lat: float = Lanes.X[Lanes.SHOULDER_L] * Track.ROAD_HALF_WIDTH_M
 	var z: float = TOLL_Z - 24.0
-	var b: Basis = Basis(Vector3.UP, path.yaw_at(z)) * Basis(Vector3.RIGHT, -PI * 0.5)
+	var b: Basis = path.basis_at(z) * Basis(Vector3.RIGHT, -PI * 0.5)     # T-393: acompanha a inclinacao da pista
 	faces.add_quad(Transform3D(b * Basis.from_scale(Vector3(2.3, 3.4, 1.0)), _at(z, lat, 0.04)), SignAtlas.uv("tomare"))
 	_sign(z - 6.0, -(Track.ROAD_HALF_WIDTH_M + 0.6), 2.4, Vector2(1.0, 1.0), "stop", 1, 0.35)
 	counts["stop"] = 1

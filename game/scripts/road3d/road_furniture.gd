@@ -200,8 +200,22 @@ func _label(text: String, z: float, lat_m: float, y: float, size: int, px: float
 ## T-192: texto de varias letras (速度落とせ) vai EMPILHADO no sentido da pista, a 1a letra mais perto do motorista
 ## (como no Japao); deitado numa linha so ele tinha ~6,4 m de largura e invadia as faixas vizinhas (3,6 m cada).
 func _road_text(text: String, z: float, lane_x: float, size: int, stretch: float) -> void:
+	var lines: PackedStringArray = road_text_lines(text).split("\n")
+	if lines.size() <= 1:
+		_road_label(text, z, lane_x, size, stretch)
+		return
+	# T-393: texto empilhado = UM rotulo por letra, cada um com a inclinacao da pista no PROPRIO z. Um plano unico de
+	# ~20 m (reto) descolava do asfalto em subida, descida e topo de morro (letra "flutuando"/enterrada nas pontas).
+	var line_h: float = (_font.get_height(size) - float(size) * 0.18) * 0.02 * stretch   # m ao longo da pista
+	var n: int = lines.size()
+	for i in n:
+		var off: float = (float(n - 1) * 0.5 - float(i)) * line_h        # linha 0 = topo = mais a frente
+		_road_label(lines[i], z + off, lane_x, size, stretch)
+
+
+func _road_label(text: String, z: float, lane_x: float, size: int, stretch: float) -> void:
 	var l := Label3D.new()
-	l.text = road_text_lines(text)
+	l.text = text
 	l.line_spacing = -float(size) * 0.18
 	l.font = _font
 	l.font_size = size
@@ -211,7 +225,7 @@ func _road_text(text: String, z: float, lane_x: float, size: int, stretch: float
 	l.shaded = false
 	l.double_sided = false
 	l.visibility_range_end = 170.0
-	var b: Basis = Basis(Vector3.UP, path.yaw_at(z)) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis.from_scale(Vector3(1.0, stretch, 1.0))
+	var b: Basis = path.basis_at(z) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis.from_scale(Vector3(1.0, stretch, 1.0))
 	l.transform = Transform3D(b, path.world_point(z, lane_x, 0.035))
 	add_child(l)
 
