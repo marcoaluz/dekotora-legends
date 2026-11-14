@@ -1,0 +1,992 @@
+{
+ "boss_kimono": {
+  "bg_lum": 42.0,
+  "bg_noise": 1.11,
+  "bg_rgb_top": [
+   38.6,
+   37.4,
+   37.7
+  ],
+  "dst": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_semfundo.png",
+  "h": 1536,
+  "holes": 0,
+  "opaque": 0.3494296603732639,
+  "partial": 0.023192794234664353,
+  "soft_hair": false,
+  "src": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono.png",
+  "transparent": 0.6273775453920718,
+  "w": 1152
+ },
+ "boss_kimono_angry": {
+  "bg_lum": 37.5,
+  "bg_noise": 1.45,
+  "bg_rgb_top": [
+   34.7,
+   34.4,
+   34.3
+  ],
+  "dst": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_angry_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.6343889508928572,
+  "partial": 0.03372674851190476,
+  "soft_hair": false,
+  "src": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_angry.png",
+  "transparent": 0.3318843005952381,
+  "w": 896
+ },
+ "boss_kimono_lose": {
+  "bg_lum": 39.8,
+  "bg_noise": 1.51,
+  "bg_rgb_top": [
+   37.2,
+   37.0,
+   36.7
+  ],
+  "dst": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_lose_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.6214946056547619,
+  "partial": 0.03188709077380952,
+  "soft_hair": false,
+  "src": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_lose.png",
+  "transparent": 0.3466183035714286,
+  "w": 896
+ },
+ "boss_kimono_neutral": {
+  "bg_lum": 38.9,
+  "bg_noise": 1.43,
+  "bg_rgb_top": [
+   36.5,
+   36.3,
+   36.3
+  ],
+  "dst": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.563949962797619,
+  "partial": 0.030204613095238097,
+  "soft_hair": false,
+  "src": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_neutral.png",
+  "transparent": 0.40584542410714286,
+  "w": 896
+ },
+ "boss_kimono_talk": {
+  "bg_lum": 38.8,
+  "bg_noise": 1.5,
+  "bg_rgb_top": [
+   36.7,
+   35.8,
+   35.9
+  ],
+  "dst": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_talk_semfundo.png",
+  "h": 1200,
+  "holes": 3,
+  "opaque": 0.6446754092261905,
+  "partial": 0.03776692708333333,
+  "soft_hair": false,
+  "src": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_talk.png",
+  "transparent": 0.31755766369047617,
+  "w": 896
+ },
+ "boss_kimono_win": {
+  "bg_lum": 39.6,
+  "bg_noise": 1.47,
+  "bg_rgb_top": [
+   37.1,
+   36.9,
+   36.6
+  ],
+  "dst": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_win_semfundo.png",
+  "h": 1200,
+  "holes": 4,
+  "opaque": 0.6632124255952381,
+  "partial": 0.030108816964285714,
+  "soft_hair": false,
+  "src": "docs/Personagens/Miyuki Kanzaki - Queixa/boss_kimono_win.png",
+  "transparent": 0.3066787574404762,
+  "w": 896
+ },
+ "boss_night_drift": {
+  "bg_lum": 19.8,
+  "bg_noise": 1.1,
+  "bg_rgb_top": [
+   14.1,
+   15.9,
+   24.9
+  ],
+  "dst": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_semfundo.png",
+  "h": 1536,
+  "holes": 1,
+  "opaque": 0.2728774459273727,
+  "partial": 0.031355681242766206,
+  "soft_hair": false,
+  "src": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift.png",
+  "transparent": 0.6957668728298612,
+  "w": 1152
+ },
+ "boss_night_drift_angry": {
+  "bg_lum": 15.5,
+  "bg_noise": 1.43,
+  "bg_rgb_top": [
+   12.3,
+   14.6,
+   22.6
+  ],
+  "dst": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_angry_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.7119103422619047,
+  "partial": 0.019069010416666667,
+  "soft_hair": false,
+  "src": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_angry.png",
+  "transparent": 0.26902064732142855,
+  "w": 896
+ },
+ "boss_night_drift_lose": {
+  "bg_lum": 17.4,
+  "bg_noise": 1.55,
+  "bg_rgb_top": [
+   14.0,
+   16.5,
+   25.1
+  ],
+  "dst": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_lose_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6995712425595239,
+  "partial": 0.018087797619047618,
+  "soft_hair": false,
+  "src": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_lose.png",
+  "transparent": 0.2823409598214286,
+  "w": 896
+ },
+ "boss_night_drift_neutral": {
+  "bg_lum": 5.1,
+  "bg_noise": 1.23,
+  "bg_rgb_top": [
+   4.0,
+   3.3,
+   6.0
+  ],
+  "dst": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.7086049107142857,
+  "partial": 0.017666480654761906,
+  "soft_hair": false,
+  "src": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_neutral.png",
+  "transparent": 0.2737286086309524,
+  "w": 896
+ },
+ "boss_night_drift_talk": {
+  "bg_lum": 15.8,
+  "bg_noise": 1.41,
+  "bg_rgb_top": [
+   11.7,
+   14.0,
+   22.4
+  ],
+  "dst": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_talk_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.6972721354166667,
+  "partial": 0.017817150297619048,
+  "soft_hair": false,
+  "src": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_talk.png",
+  "transparent": 0.2849107142857143,
+  "w": 896
+ },
+ "boss_night_drift_win": {
+  "bg_lum": 12.6,
+  "bg_noise": 1.31,
+  "bg_rgb_top": [
+   8.7,
+   11.1,
+   19.0
+  ],
+  "dst": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_win_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.6929603794642857,
+  "partial": 0.017759486607142858,
+  "soft_hair": false,
+  "src": "docs/Personagens/Ren Kurogane - Jovem/boss_night_drift_win.png",
+  "transparent": 0.28928013392857144,
+  "w": 896
+ },
+ "boss_punk_goth": {
+  "bg_lum": 35.7,
+  "bg_noise": 1.1,
+  "bg_rgb_top": [
+   33.5,
+   33.3,
+   36.8
+  ],
+  "dst": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_semfundo.png",
+  "h": 1536,
+  "holes": 1,
+  "opaque": 0.1988644070095486,
+  "partial": 0.03403162073206018,
+  "soft_hair": false,
+  "src": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth.png",
+  "transparent": 0.7671039722583912,
+  "w": 1152
+ },
+ "boss_punk_goth_angry": {
+  "bg_lum": 31.5,
+  "bg_noise": 1.23,
+  "bg_rgb_top": [
+   30.8,
+   30.0,
+   32.1
+  ],
+  "dst": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_angry_semfundo.png",
+  "h": 1200,
+  "holes": 3,
+  "opaque": 0.7243656994047619,
+  "partial": 0.017180059523809525,
+  "soft_hair": false,
+  "src": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_angry.png",
+  "transparent": 0.25845424107142856,
+  "w": 896
+ },
+ "boss_punk_goth_lose": {
+  "bg_lum": 32.4,
+  "bg_noise": 1.52,
+  "bg_rgb_top": [
+   32.1,
+   31.6,
+   35.3
+  ],
+  "dst": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_lose_semfundo.png",
+  "h": 1200,
+  "holes": 6,
+  "opaque": 0.6292094494047619,
+  "partial": 0.02152622767857143,
+  "soft_hair": false,
+  "src": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_lose.png",
+  "transparent": 0.34926432291666665,
+  "w": 896
+ },
+ "boss_punk_goth_neutral": {
+  "bg_lum": 21.7,
+  "bg_noise": 0.97,
+  "bg_rgb_top": [
+   20.9,
+   20.1,
+   22.0
+  ],
+  "dst": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.5930450148809524,
+  "partial": 0.019654017857142856,
+  "soft_hair": false,
+  "src": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_neutral.png",
+  "transparent": 0.38730096726190477,
+  "w": 896
+ },
+ "boss_punk_goth_talk": {
+  "bg_lum": 30.8,
+  "bg_noise": 1.06,
+  "bg_rgb_top": [
+   28.4,
+   28.3,
+   30.4
+  ],
+  "dst": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_talk_semfundo.png",
+  "h": 1200,
+  "holes": 4,
+  "opaque": 0.6125641741071428,
+  "partial": 0.02353422619047619,
+  "soft_hair": false,
+  "src": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_talk.png",
+  "transparent": 0.36390159970238095,
+  "w": 896
+ },
+ "boss_punk_goth_win": {
+  "bg_lum": 30.2,
+  "bg_noise": 0.91,
+  "bg_rgb_top": [
+   28.9,
+   27.9,
+   30.0
+  ],
+  "dst": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_win_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6171968005952381,
+  "partial": 0.018075706845238095,
+  "soft_hair": false,
+  "src": "docs/Personagens/Reika Nakamura - Gotica/boss_punk_goth_win.png",
+  "transparent": 0.3647274925595238,
+  "w": 896
+ },
+ "boss_suit": {
+  "bg_lum": 99.6,
+  "bg_noise": 1.15,
+  "bg_rgb_top": [
+   90.8,
+   91.1,
+   95.6
+  ],
+  "dst": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_semfundo.png",
+  "h": 1536,
+  "holes": 0,
+  "opaque": 0.19965108235677084,
+  "partial": 0.026817039207175927,
+  "soft_hair": true,
+  "src": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit.png",
+  "transparent": 0.7735318784360532,
+  "w": 1152
+ },
+ "boss_suit_angry": {
+  "bg_lum": 90.9,
+  "bg_noise": 1.7,
+  "bg_rgb_top": [
+   88.5,
+   88.7,
+   92.8
+  ],
+  "dst": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_angry_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.6748353794642857,
+  "partial": 0.018002232142857143,
+  "soft_hair": true,
+  "src": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_angry.png",
+  "transparent": 0.30716238839285714,
+  "w": 896
+ },
+ "boss_suit_lose": {
+  "bg_lum": 92.8,
+  "bg_noise": 1.46,
+  "bg_rgb_top": [
+   90.9,
+   89.3,
+   94.5
+  ],
+  "dst": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_lose_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6254473586309524,
+  "partial": 0.021415550595238097,
+  "soft_hair": true,
+  "src": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_lose.png",
+  "transparent": 0.3531370907738095,
+  "w": 896
+ },
+ "boss_suit_neutral": {
+  "bg_lum": 85.6,
+  "bg_noise": 1.33,
+  "bg_rgb_top": [
+   81.7,
+   80.8,
+   84.2
+  ],
+  "dst": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.5979845610119048,
+  "partial": 0.028341703869047618,
+  "soft_hair": true,
+  "src": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_neutral.png",
+  "transparent": 0.3736737351190476,
+  "w": 896
+ },
+ "boss_suit_talk": {
+  "bg_lum": 91.5,
+  "bg_noise": 1.73,
+  "bg_rgb_top": [
+   88.2,
+   88.1,
+   92.4
+  ],
+  "dst": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_talk_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6099525669642857,
+  "partial": 0.019559151785714286,
+  "soft_hair": true,
+  "src": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_talk.png",
+  "transparent": 0.37048828125,
+  "w": 896
+ },
+ "boss_suit_win": {
+  "bg_lum": 70.7,
+  "bg_noise": 1.03,
+  "bg_rgb_top": [
+   68.8,
+   67.9,
+   70.9
+  ],
+  "dst": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_win_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.65115234375,
+  "partial": 0.01779110863095238,
+  "soft_hair": true,
+  "src": "docs/Personagens/Renji Kuroda - Homem com terno/boss_suit_win.png",
+  "transparent": 0.3310565476190476,
+  "w": 896
+ },
+ "boss_veteran": {
+  "bg_lum": 42.6,
+  "bg_noise": 1.1,
+  "bg_rgb_top": [
+   41.4,
+   41.3,
+   41.7
+  ],
+  "dst": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_semfundo.png",
+  "h": 1536,
+  "holes": 1,
+  "opaque": 0.3585628933376736,
+  "partial": 0.026095920138888888,
+  "soft_hair": false,
+  "src": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran.png",
+  "transparent": 0.6153411865234375,
+  "w": 1152
+ },
+ "boss_veteran_angry": {
+  "bg_lum": 36.1,
+  "bg_noise": 1.27,
+  "bg_rgb_top": [
+   34.8,
+   34.8,
+   34.7
+  ],
+  "dst": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_angry_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.7044800967261905,
+  "partial": 0.011946614583333333,
+  "soft_hair": false,
+  "src": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_angry.png",
+  "transparent": 0.2835732886904762,
+  "w": 896
+ },
+ "boss_veteran_lose": {
+  "bg_lum": 41.2,
+  "bg_noise": 1.06,
+  "bg_rgb_top": [
+   40.2,
+   40.1,
+   39.5
+  ],
+  "dst": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_lose_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6893340773809524,
+  "partial": 0.013424479166666666,
+  "soft_hair": false,
+  "src": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_lose.png",
+  "transparent": 0.29724144345238096,
+  "w": 896
+ },
+ "boss_veteran_neutral": {
+  "bg_lum": 38.2,
+  "bg_noise": 1.29,
+  "bg_rgb_top": [
+   38.0,
+   38.0,
+   37.8
+  ],
+  "dst": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6811495535714286,
+  "partial": 0.010582217261904761,
+  "soft_hair": false,
+  "src": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_neutral.png",
+  "transparent": 0.3082682291666667,
+  "w": 896
+ },
+ "boss_veteran_talk": {
+  "bg_lum": 39.4,
+  "bg_noise": 1.27,
+  "bg_rgb_top": [
+   38.8,
+   38.8,
+   38.6
+  ],
+  "dst": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_talk_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6870740327380952,
+  "partial": 0.010752418154761904,
+  "soft_hair": false,
+  "src": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_talk.png",
+  "transparent": 0.30217354910714284,
+  "w": 896
+ },
+ "boss_veteran_win": {
+  "bg_lum": 39.9,
+  "bg_noise": 1.19,
+  "bg_rgb_top": [
+   39.6,
+   39.6,
+   39.6
+  ],
+  "dst": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_win_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.699858630952381,
+  "partial": 0.009915364583333334,
+  "soft_hair": false,
+  "src": "docs/Personagens/Takeshi Mori - Gordinho/boss_veteran_win.png",
+  "transparent": 0.2902260044642857,
+  "w": 896
+ },
+ "boss_yakuza": {
+  "bg_lum": 20.8,
+  "bg_noise": 1.06,
+  "bg_rgb_top": [
+   19.2,
+   19.2,
+   18.8
+  ],
+  "dst": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_semfundo.png",
+  "h": 1536,
+  "holes": 0,
+  "opaque": 0.32332582826967593,
+  "partial": 0.029700385199652776,
+  "soft_hair": false,
+  "src": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza.png",
+  "transparent": 0.6469737865306713,
+  "w": 1152
+ },
+ "boss_yakuza_angry": {
+  "bg_lum": 17.7,
+  "bg_noise": 1.38,
+  "bg_rgb_top": [
+   18.2,
+   18.2,
+   17.8
+  ],
+  "dst": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_angry_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.6696940104166667,
+  "partial": 0.011705729166666666,
+  "soft_hair": false,
+  "src": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_angry.png",
+  "transparent": 0.31860026041666667,
+  "w": 896
+ },
+ "boss_yakuza_lose": {
+  "bg_lum": 17.3,
+  "bg_noise": 1.27,
+  "bg_rgb_top": [
+   17.2,
+   17.2,
+   17.1
+  ],
+  "dst": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_lose_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6696586681547619,
+  "partial": 0.009970238095238095,
+  "soft_hair": false,
+  "src": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_lose.png",
+  "transparent": 0.32037109375,
+  "w": 896
+ },
+ "boss_yakuza_neutral": {
+  "bg_lum": 16.0,
+  "bg_noise": 1.32,
+  "bg_rgb_top": [
+   15.6,
+   15.6,
+   15.2
+  ],
+  "dst": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6682459077380952,
+  "partial": 0.010474330357142857,
+  "soft_hair": false,
+  "src": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_neutral.png",
+  "transparent": 0.32127976190476193,
+  "w": 896
+ },
+ "boss_yakuza_talk": {
+  "bg_lum": 16.6,
+  "bg_noise": 1.33,
+  "bg_rgb_top": [
+   16.1,
+   16.1,
+   15.9
+  ],
+  "dst": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_talk_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.66732421875,
+  "partial": 0.010445498511904763,
+  "soft_hair": false,
+  "src": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_talk.png",
+  "transparent": 0.32223028273809523,
+  "w": 896
+ },
+ "boss_yakuza_win": {
+  "bg_lum": 18.3,
+  "bg_noise": 1.35,
+  "bg_rgb_top": [
+   18.2,
+   18.2,
+   17.8
+  ],
+  "dst": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_win_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6570498511904762,
+  "partial": 0.01162109375,
+  "soft_hair": false,
+  "src": "docs/Personagens/Daichi Shirogane - Yakuza/boss_yakuza_win.png",
+  "transparent": 0.3313290550595238,
+  "w": 896
+ },
+ "chefe1": {
+  "bg_lum": 56.2,
+  "bg_noise": 1.09,
+  "bg_rgb_top": [
+   50.1,
+   50.7,
+   57.2
+  ],
+  "dst": "docs/Personagens/Daigo Tanaka - Primeiro Chefe/chefe1_semfundo.png",
+  "h": 1536,
+  "holes": 0,
+  "opaque": 0.22599622938368055,
+  "partial": 0.040771484375,
+  "soft_hair": true,
+  "src": "docs/Personagens/Daigo Tanaka - Primeiro Chefe/chefe1.png",
+  "transparent": 0.7332322862413194,
+  "w": 1152
+ },
+ "female_protagonist": {
+  "bg_lum": 196.9,
+  "bg_noise": 1.15,
+  "bg_rgb_top": [
+   187.5,
+   189.3,
+   195.4
+  ],
+  "dst": "docs/Personagens/female_protagonist_semfundo.png",
+  "h": 1536,
+  "holes": 0,
+  "opaque": 0.19428055374710648,
+  "partial": 0.034848813657407406,
+  "soft_hair": true,
+  "src": "docs/Personagens/female_protagonist.png",
+  "transparent": 0.7708706325954862,
+  "w": 1152
+ },
+ "female_protagonist_angry": {
+  "bg_lum": 188.5,
+  "bg_noise": 1.52,
+  "bg_rgb_top": [
+   183.1,
+   183.7,
+   189.2
+  ],
+  "dst": "docs/Personagens/female_protagonist_angry_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.5913058035714286,
+  "partial": 0.026412760416666667,
+  "soft_hair": true,
+  "src": "docs/Personagens/female_protagonist_angry.png",
+  "transparent": 0.3822814360119048,
+  "w": 896
+ },
+ "female_protagonist_lose": {
+  "bg_lum": 194.0,
+  "bg_noise": 1.78,
+  "bg_rgb_top": [
+   187.5,
+   189.2,
+   196.0
+  ],
+  "dst": "docs/Personagens/female_protagonist_lose_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.5219242931547619,
+  "partial": 0.03409877232142857,
+  "soft_hair": true,
+  "src": "docs/Personagens/female_protagonist_lose.png",
+  "transparent": 0.44397693452380954,
+  "w": 896
+ },
+ "female_protagonist_neutral": {
+  "bg_lum": 192.9,
+  "bg_noise": 1.4,
+  "bg_rgb_top": [
+   185.7,
+   188.6,
+   195.4
+  ],
+  "dst": "docs/Personagens/female_protagonist_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.49060918898809525,
+  "partial": 0.03198567708333333,
+  "soft_hair": true,
+  "src": "docs/Personagens/female_protagonist_neutral.png",
+  "transparent": 0.4774051339285714,
+  "w": 896
+ },
+ "female_protagonist_talk": {
+  "bg_lum": 192.4,
+  "bg_noise": 1.78,
+  "bg_rgb_top": [
+   185.2,
+   187.3,
+   194.2
+  ],
+  "dst": "docs/Personagens/female_protagonist_talk_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.5002632068452381,
+  "partial": 0.028348214285714286,
+  "soft_hair": true,
+  "src": "docs/Personagens/female_protagonist_talk.png",
+  "transparent": 0.4713885788690476,
+  "w": 896
+ },
+ "female_protagonist_win": {
+  "bg_lum": 192.1,
+  "bg_noise": 1.44,
+  "bg_rgb_top": [
+   185.0,
+   187.9,
+   194.8
+  ],
+  "dst": "docs/Personagens/female_protagonist_win_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.5140104166666667,
+  "partial": 0.030475260416666667,
+  "soft_hair": true,
+  "src": "docs/Personagens/female_protagonist_win.png",
+  "transparent": 0.45551432291666666,
+  "w": 896
+ },
+ "male_protagonist": {
+  "bg_lum": 196.7,
+  "bg_noise": 1.17,
+  "bg_rgb_top": [
+   185.2,
+   187.3,
+   194.1
+  ],
+  "dst": "docs/Personagens/male_protagonist_semfundo.png",
+  "h": 1536,
+  "holes": 0,
+  "opaque": 0.2195293285228588,
+  "partial": 0.032550953052662035,
+  "soft_hair": true,
+  "src": "docs/Personagens/male_protagonist.png",
+  "transparent": 0.7479197184244791,
+  "w": 1152
+ },
+ "male_protagonist_angry": {
+  "bg_lum": 188.7,
+  "bg_noise": 1.39,
+  "bg_rgb_top": [
+   181.2,
+   184.2,
+   191.2
+  ],
+  "dst": "docs/Personagens/male_protagonist_angry_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.669535900297619,
+  "partial": 0.02222377232142857,
+  "soft_hair": true,
+  "src": "docs/Personagens/male_protagonist_angry.png",
+  "transparent": 0.30824032738095236,
+  "w": 896
+ },
+ "male_protagonist_lose": {
+  "bg_lum": 188.3,
+  "bg_noise": 1.37,
+  "bg_rgb_top": [
+   181.0,
+   183.6,
+   190.7
+  ],
+  "dst": "docs/Personagens/male_protagonist_lose_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6558203125,
+  "partial": 0.015361793154761905,
+  "soft_hair": true,
+  "src": "docs/Personagens/male_protagonist_lose.png",
+  "transparent": 0.3288178943452381,
+  "w": 896
+ },
+ "male_protagonist_neutral": {
+  "bg_lum": 189.9,
+  "bg_noise": 1.43,
+  "bg_rgb_top": [
+   181.1,
+   184.2,
+   191.2
+  ],
+  "dst": "docs/Personagens/male_protagonist_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 3,
+  "opaque": 0.5963848586309524,
+  "partial": 0.02415829613095238,
+  "soft_hair": true,
+  "src": "docs/Personagens/male_protagonist_neutral.png",
+  "transparent": 0.37945684523809525,
+  "w": 896
+ },
+ "male_protagonist_talk": {
+  "bg_lum": 190.9,
+  "bg_noise": 1.44,
+  "bg_rgb_top": [
+   181.5,
+   184.5,
+   191.5
+  ],
+  "dst": "docs/Personagens/male_protagonist_talk_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.5610416666666667,
+  "partial": 0.02545293898809524,
+  "soft_hair": true,
+  "src": "docs/Personagens/male_protagonist_talk.png",
+  "transparent": 0.4135053943452381,
+  "w": 896
+ },
+ "male_protagonist_win": {
+  "bg_lum": 190.7,
+  "bg_noise": 1.27,
+  "bg_rgb_top": [
+   183.1,
+   186.2,
+   193.0
+  ],
+  "dst": "docs/Personagens/male_protagonist_win_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.6457933407738096,
+  "partial": 0.01844215029761905,
+  "soft_hair": true,
+  "src": "docs/Personagens/male_protagonist_win.png",
+  "transparent": 0.3357645089285714,
+  "w": 896
+ },
+ "mechanic": {
+  "bg_lum": 43.6,
+  "bg_noise": 1.58,
+  "bg_rgb_top": [
+   40.5,
+   40.5,
+   42.1
+  ],
+  "dst": "docs/Personagens/Mecanico/mechanic_semfundo.png",
+  "h": 1200,
+  "holes": 1,
+  "opaque": 0.27612537202380955,
+  "partial": 0.03614397321428572,
+  "soft_hair": false,
+  "src": "docs/Personagens/Mecanico/mechanic.png",
+  "transparent": 0.6877306547619048,
+  "w": 896
+ },
+ "mechanic_angry": {
+  "bg_lum": 39.2,
+  "bg_noise": 1.81,
+  "bg_rgb_top": [
+   37.1,
+   37.5,
+   39.0
+  ],
+  "dst": "docs/Personagens/Mecanico/mechanic_angry_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6551683407738095,
+  "partial": 0.017533482142857142,
+  "soft_hair": false,
+  "src": "docs/Personagens/Mecanico/mechanic_angry.png",
+  "transparent": 0.3272981770833333,
+  "w": 896
+ },
+ "mechanic_lose": {
+  "bg_lum": 39.3,
+  "bg_noise": 1.81,
+  "bg_rgb_top": [
+   37.5,
+   37.7,
+   38.5
+  ],
+  "dst": "docs/Personagens/Mecanico/mechanic_lose_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.6468145461309524,
+  "partial": 0.018364955357142856,
+  "soft_hair": false,
+  "src": "docs/Personagens/Mecanico/mechanic_lose.png",
+  "transparent": 0.33482049851190476,
+  "w": 896
+ },
+ "mechanic_neutral": {
+  "bg_lum": 40.5,
+  "bg_noise": 1.87,
+  "bg_rgb_top": [
+   38.5,
+   38.6,
+   40.1
+  ],
+  "dst": "docs/Personagens/Mecanico/mechanic_neutral_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6537760416666667,
+  "partial": 0.016821986607142857,
+  "soft_hair": false,
+  "src": "docs/Personagens/Mecanico/mechanic_neutral.png",
+  "transparent": 0.32940197172619046,
+  "w": 896
+ },
+ "mechanic_talk": {
+  "bg_lum": 42.9,
+  "bg_noise": 1.44,
+  "bg_rgb_top": [
+   41.2,
+   41.2,
+   42.9
+  ],
+  "dst": "docs/Personagens/Mecanico/mechanic_talk_semfundo.png",
+  "h": 1200,
+  "holes": 0,
+  "opaque": 0.6516313244047619,
+  "partial": 0.016359747023809525,
+  "soft_hair": false,
+  "src": "docs/Personagens/Mecanico/mechanic_talk.png",
+  "transparent": 0.33200892857142855,
+  "w": 896
+ },
+ "mechanic_win": {
+  "bg_lum": 40.2,
+  "bg_noise": 1.85,
+  "bg_rgb_top": [
+   37.7,
+   37.8,
+   39.3
+  ],
+  "dst": "docs/Personagens/Mecanico/mechanic_win_semfundo.png",
+  "h": 1200,
+  "holes": 2,
+  "opaque": 0.6019410342261905,
+  "partial": 0.01947451636904762,
+  "soft_hair": false,
+  "src": "docs/Personagens/Mecanico/mechanic_win.png",
+  "transparent": 0.3785844494047619,
+  "w": 896
+ }
+}
