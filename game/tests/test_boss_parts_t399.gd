@@ -301,7 +301,7 @@ func test_own_light_animation() -> void:
 
 
 func test_underglow_designs() -> void:
-	check("ryu" in UnderglowFit.KINDS and "deco" in UnderglowFit.KINDS, "desenhos novos do neon de chao")
+	check("uroko" in UnderglowFit.KINDS and "deco" in UnderglowFit.KINDS, "desenhos novos do neon de chao")
 	var gs: Node = _gs()
 	for id in ["underglow_ryu_daichi", "underglow_deco_renji"]:
 		var t: TruckNode = OV.make_truck("base", "chata")

@@ -14,7 +14,9 @@ func _parts_in_slot(slot: String) -> Array[String]:
 		if not f.ends_with(".tres"):
 			continue
 		var d: Resource = load("res://data/parts/" + f)
-		if d != null and String(d.get("slot")) == slot:
+		# T-399: escapamento exclusivo de chefe (fora da loja) ainda sem perfil proprio: soa como o escape do motor
+		# (pendencia anotada; a pasta data/audio e de outra tarefa)
+		if d != null and String(d.get("slot")) == slot and not bool(d.get("shop_hidden")):
 			out.append(String(d.get("id")))
 	return out
 

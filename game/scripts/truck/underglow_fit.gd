@@ -38,10 +38,10 @@ const GLOW_W: float = 1.3            # m: largura da mancha de luz no asfalto (p
 const GLOW_OUT: float = 0.25         # m: centro da mancha para fora da linha do neon
 const GLOW_END: float = 0.25         # m alem de cada ponta do trecho
 const GLOW_Y: float = 0.012
-## T-399: "ryu" (escamas de ouro, Daichi) e "deco" (risca de giz cromada, Renji): pecas exclusivas dos chefes.
-const KINDS: Array[String] = ["tube", "dash", "twin", "led", "ryu", "deco"]
+## T-399: "uroko" (escamas de ouro, Daichi) e "deco" (risca de giz cromada, Renji): pecas exclusivas dos chefes.
+const KINDS: Array[String] = ["tube", "dash", "twin", "led", "uroko", "deco"]
 ## Topo de cada desenho acima da linha (segment): sobe (Y_HI - topo) para o topo de todos ficar em y + Y_HI.
-const KIND_TOP: Dictionary = {"tube": 0.06, "dash": 0.051, "twin": 0.085, "led": 0.045, "ryu": 0.06, "deco": 0.05}
+const KIND_TOP: Dictionary = {"tube": 0.06, "dash": 0.051, "twin": 0.085, "led": 0.045, "uroko": 0.06, "deco": 0.05}
 const TOP_GAP: float = 0.003         # m: topo da peca abaixo do fundo medido (`ceil`) - encosta sem entrar
 const NO_LIFT: float = -1.0          # layout(..., ceil_y = NO_LIFT): a linha de antes (para medir)
 ## Medida do que esta na linha do neon em cada caminhao (tools_dev/measure_underglow_t291.gd; o teste acusa se esquecer).
@@ -275,7 +275,7 @@ static func segment(mesh: FrontMesh, kind: String, x: float, y: float, z0: float
 			var m: int = maxi(1, int(floor(ln / 0.085)))
 			for k in m:
 				mesh.led("deco_led", Vector3(x + sx * 0.047, y + 0.01, z0 + (float(k) + 0.5) * ln / float(m)), Vector3(sx, 0, 0), 0.036)
-		"ryu":                                       # T-399 (Daichi): canal de ouro, neon e escamas de ouro por baixo
+		"uroko":                                       # T-399 (Daichi): canal de ouro, neon e escamas de ouro por baixo
 			box(mesh, "paint_gold", Vector3(x - 0.04, y + 0.03, z0), Vector3(x + 0.04, y + 0.06, z1))
 			tube(mesh, "deco_neon", Vector2(x + sx * 0.006, y), 0.022, z0, z1)
 			var ns: int = maxi(1, int(floor(ln / 0.16)))
@@ -291,7 +291,7 @@ static func segment(mesh: FrontMesh, kind: String, x: float, y: float, z0: float
 				box(mesh, "chrome", Vector3(x - 0.024, y - 0.030, zc - 0.012), Vector3(x + 0.024, y + 0.036, zc + 0.012))
 
 
-## T-399: escama de ouro (cunha apontando para baixo) embaixo do neon "ryu": 0,10 m ao longo da linha, ate y - 0,045.
+## T-399: escama de ouro (cunha apontando para baixo) embaixo do neon "uroko": 0,10 m ao longo da linha, ate y - 0,045.
 static func _scale(mesh: FrontMesh, x: float, y: float, zc: float, sx: float) -> void:
 	var w: float = 0.05
 	var a := Vector3(x - 0.018, y, zc - w)

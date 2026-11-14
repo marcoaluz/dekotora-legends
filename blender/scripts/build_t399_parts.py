@@ -2,7 +2,7 @@
 (`boss_suit`, art deco noir). Geometria em accessories/boss_daichi_t399.py e accessories/boss_renji_t399.py (kit comum
 accessories/t399_kit.py). Cada peca segue a convencao e o encaixe medido da familia dela (calota, grade japonesa,
 para-choque de 3 faixas, traseiro, viseira, saia montada pelo jogo, escapamento, deque, segunda parte do teto); o neon de
-chao e feito pelo jogo (UnderglowFit, desenhos "ryu" e "deco"): aqui so a entrada do catalogo.
+chao e feito pelo jogo (UnderglowFit, desenhos "uroko" e "deco"): aqui so a entrada do catalogo.
 Todas: "style": "deco" (cor L/R, dano igual as da oficina), "rare": true (familia propria: fora das tabelas/lotes das
 familias, como os tetos da T-382) e "boss_t399" = id do rival dono.
 
@@ -39,7 +39,7 @@ GROUPS = ("TOP", "MID", "BOT", "CEN")
 MAT_KEY = {"deco_body": "body", "deco_trim": "trim", "deco_led": "led", "deco_neon": "neon", "chrome": "chrome",
            "paint_gold": "gold", "lamp_ice": "ice"}
 SOCKETS = os.path.join(OUT, "truck", "sockets")
-UG_TRIS = {"ryu": 1400, "deco": 1300}       # pior caso (2 lados, caminhao mais comprido); medido no jogo pelo teste
+UG_TRIS = {"uroko": 1400, "deco": 1300}       # pior caso (2 lados, caminhao mais comprido); medido no jogo pelo teste
 
 
 def log(*a):

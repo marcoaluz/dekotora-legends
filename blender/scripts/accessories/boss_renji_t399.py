@@ -167,16 +167,16 @@ def visor_deco_renji(m):
 
 def stack_deco_renji(m):
     o = [M.box("base", (0.24, 0.14, 0.05), (0.0, 0, 0.025), m["body"], bevel=0.01, seg=1)]
-    z0, z1, r = 0.05, 2.26, 0.052
+    z0, z1, r = 0.05, 2.26, 0.046
     o.append(M.cylinder("column", r, z1 - z0, (0, 0, (z0 + z1) / 2), m["body"], axis="Z", seg=8))
     for k in range(8):                                   # caneluras cromadas
         a = 2 * math.pi * (k + 0.5) / 8
         o.append(M.box(f"flute_{k}", (0.010, 0.012, 1.80), (math.cos(a) * (r * 0.93 + 0.005), math.sin(a) * (r * 0.93 + 0.005), 1.22),
                        m["chrome"], bevel=0.0, seg=1, rot=(0, 0, math.degrees(a))))
     for z in (0.28, 2.16):
-        o.append(M.cylinder(f"band_{z}", 0.090, 0.03, (0, 0, z), m["chrome"], axis="Z", seg=8))   # (encostam como as da loja)
+        o.append(M.cylinder(f"band_{z}", 0.074, 0.03, (0, 0, z), m["chrome"], axis="Z", seg=8))
     z = z1
-    for k, (rr, h) in enumerate(((0.078, 0.14), (0.066, 0.12), (0.054, 0.10))):     # 3 recuos (setbacks)
+    for k, (rr, h) in enumerate(((0.066, 0.14), (0.058, 0.12), (0.050, 0.10))):     # 3 recuos (setbacks)
         o.append(M.cylinder(f"tier_{k}", rr, h, (0, 0, z + h / 2), m["body"], axis="Z", seg=8))
         o.append(M.cylinder(f"cap_{k}", rr + 0.006, 0.012, (0, 0, z + h + 0.006), m["chrome"], axis="Z", seg=8))
         for j in range(3):
@@ -185,7 +185,7 @@ def stack_deco_renji(m):
             o.append(X.sweep(f"bulb_{k}_{j}", [c, c + Vector((math.cos(a), math.sin(a), 0)) * 0.014], lambda i, a2: 0.010, 6, m["ice"]))
         z += h + 0.012
     o.append(M.torus("neon", 0.040, 0.008, (0, 0, z + 0.012), m["neon"], axis="Z", seg=12, tube_seg=4))
-    o.append(M.cylinder("deck_ring", 0.090, 0.010, (0, 0, z + 0.075), m["chrome"], axis="Z", seg=8))   # mirante da agulha
+    o.append(M.cylinder("deck_ring", 0.074, 0.010, (0, 0, z + 0.075), m["chrome"], axis="Z", seg=8))   # mirante da agulha
     o.append(X.lathe("spire", [(0, z), (0.032, z), (0.024, z + 0.06), (0.012, z + 0.14), (0.004, STACK_H - 0.004), (0, STACK_H)],
                      8, 0, 0, m["chrome"]))
     for z in (0.60, 1.50, 2.30):                         # abracadeiras na altura das da loja (poste da quina da carga)

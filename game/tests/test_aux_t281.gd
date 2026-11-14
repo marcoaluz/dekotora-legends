@@ -15,7 +15,8 @@ static func _bumper_ids() -> Array[String]:
 		if not f.trim_suffix(".remap").ends_with(".tres"):
 			continue
 		var d: PartDef = load("res://data/parts/" + f.trim_suffix(".remap")) as PartDef
-		if d != null and String(d.slot) == "front_bumper" and not RetiredParts.has(String(d.id)):
+		# T-399: os para-choques exclusivos dos chefes (fora da loja) ainda nao tem lugar medido para farol auxiliar (aux_room)
+		if d != null and String(d.slot) == "front_bumper" and not RetiredParts.has(String(d.id)) and not d.shop_hidden:
 			out.append(String(d.id))
 	return out
 

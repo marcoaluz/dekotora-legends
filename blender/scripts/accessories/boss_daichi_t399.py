@@ -365,7 +365,7 @@ PARTS = [
                        {"k": "bar", "t": [0.44, 0.49], "m": "deco_neon"},
                        {"k": "bar", "t": [0.38, 0.40], "m": "paint_gold", "d": 0.008}]}),
     _p("stack_ryu_daichi", "stack", stack_ryu_daichi, "Chaminé do dragão subindo", "Climbing dragon stack"),
-    _p("underglow_ryu_daichi", "underglow", None, "Neon de chão de escamas", "Dragon scale underglow", ug_kind="ryu"),
+    _p("underglow_ryu_daichi", "underglow", None, "Neon de chão de escamas", "Dragon scale underglow", ug_kind="uroko"),
     _p("deck_oyabun_daichi", "deck", deck_oyabun_daichi, "Deque do Oyabun", "Oyabun's roof deck",
        stack={"kind": "box", "base": True, "top_y": round(DECK_H, 3),
               "top_rect": [round(-DECK_W / 2 + 0.04, 3), round(DECK_W / 2 - 0.04, 3), round(-DECK_D + 0.03, 3), 0.0]}),
