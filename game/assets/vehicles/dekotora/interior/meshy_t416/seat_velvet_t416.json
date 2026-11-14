@@ -1,0 +1,50 @@
+{
+  "aabb_max": [
+    0.2937,
+    1.1501,
+    0.4321
+  ],
+  "aabb_min": [
+    -0.2949,
+    0.0002,
+    -0.4367
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 6000,
+  "class": "INTERIOR DA CABINE (loja)",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 170660,
+  "id": "seat_velvet_t416",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 smart topology, peça T-416, 2026-11-14)",
+  "lod1": {
+    "glb_bytes": 97636,
+    "path": "res://assets/vehicles/dekotora/interior/meshy_t416/lod/seat_velvet_t416_lod1.glb",
+    "tris": 2126
+  },
+  "look_keys": true,
+  "materials": {
+    "gold": 285,
+    "metal": 392,
+    "neon": 295,
+    "velvet_purple": 3779
+  },
+  "meshy_task": "01a1dbba-dcec-70f8-b02c-c37222113ce4",
+  "pivot": "base",
+  "scale_from_source": 1.20903,
+  "size_m": [
+    0.5886,
+    1.1499,
+    0.8688
+  ],
+  "source": "d2_banco_veludo.glb",
+  "source_tris": 7907,
+  "task": "T-416",
+  "textures": {
+    "rough_mean": 0.6
+  },
+  "tris": 5231
+}

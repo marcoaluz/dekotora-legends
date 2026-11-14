@@ -1,0 +1,54 @@
+{
+  "aabb_max": [
+    0.0575,
+    0.0,
+    0.0575
+  ],
+  "aabb_min": [
+    -0.0575,
+    -0.36,
+    -0.0575
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 6000,
+  "class": "INTERIOR DA CABINE (loja)",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 158404,
+  "id": "chandelier_t416",
+  "lamp": [
+    0.0,
+    -0.1744,
+    0.0
+  ],
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 smart topology, peça T-416, 2026-11-14)",
+  "lod1": {
+    "glb_bytes": 55100,
+    "path": "res://assets/vehicles/dekotora/interior/meshy_t416/lod/chandelier_t416_lod1.glb",
+    "tris": 1067
+  },
+  "look_keys": true,
+  "materials": {
+    "crystal": 291,
+    "gold": 3427,
+    "lantern": 356
+  },
+  "meshy_task": "01a1dbba-d1a9-7784-bc4a-79fcd3d5bd3f",
+  "pivot": "top",
+  "scale_from_source": 0.37829,
+  "size_m": [
+    0.1151,
+    0.36,
+    0.1151
+  ],
+  "source": "d1_lustre_borlas.glb",
+  "source_tris": 6134,
+  "task": "T-416",
+  "textures": {
+    "rough_mean": 0.6
+  },
+  "tris": 4074
+}

@@ -21004,6 +21004,153 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "id": "grille_ryujin_daichi",
+      "name": "Grade da cabeça do dragão de ouro",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t416/grille_ryujin_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/boss_t416/lod/grille_ryujin_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 1.36,
+        "y": 0.86,
+        "z": 0.151
+      },
+      "bounds_godot": [
+        [
+          -0.68,
+          -0.43,
+          -0.151
+        ],
+        [
+          0.68,
+          0.43,
+          -0.0
+        ]
+      ],
+      "triangles": 9270,
+      "triangles_lod": 3934,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_led",
+        "deco_neon",
+        "deco_trim",
+        "lamp_tail",
+        "paint_gold",
+        "t416_grille_ryujin_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t416_grille_ryujin_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-413 refino, encaixe T-416, 2026-11-14)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-416, 2026-11-14): peças da Meshy aprovadas; PRECISA TER NEON E LUZ",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t416": "boss_oyabun",
+      "alt_of": "grille_ryu_daichi",
+      "meshy": {
+        "task": "01a1dbbb-27fb-74b0-9421-6b6e737fb8a8",
+        "source": "refinado_p1_dragao_grade",
+        "scale": 0.43788,
+        "flatten_y": 0.216
+      },
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "grille",
+      "fit": "grille",
+      "nominal": [
+        1.3,
+        0.8,
+        0.09
+      ],
+      "nominal_w": 1.3,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ]
+    },
+    {
+      "id": "roofbox_shrine_daichi",
+      "name": "Baú do santuário do dragão",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t416/roofbox_shrine_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/boss_t416/lod/roofbox_shrine_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 1.96,
+        "y": 0.838,
+        "z": 0.828
+      },
+      "bounds_godot": [
+        [
+          -0.98,
+          0.0,
+          -0.814
+        ],
+        [
+          0.98,
+          0.838,
+          0.014
+        ]
+      ],
+      "triangles": 10838,
+      "triangles_lod": 4048,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "lamp_ruby",
+        "paint_gold",
+        "t416_roofbox_shrine_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t416_roofbox_shrine_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-413 refino, encaixe T-416, 2026-11-14)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-416, 2026-11-14): peças da Meshy aprovadas; PRECISA TER NEON E LUZ",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": false
+      },
+      "rare": true,
+      "boss_t416": "boss_oyabun",
+      "alt_of": "roofbox_ryu_daichi",
+      "meshy": {
+        "task": "01a1dbbb-32db-72bb-a4c4-9a1faa6fcafc",
+        "source": "refinado_p3_bau_dragao",
+        "scale": 0.39948,
+        "flatten_y": 1.0
+      },
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 1.96,
+      "roofbox": "box",
+      "deck_tail": false,
+      "light_anim": "wave"
     }
   ]
 }

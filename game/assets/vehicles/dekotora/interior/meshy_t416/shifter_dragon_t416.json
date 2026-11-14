@@ -1,0 +1,50 @@
+{
+  "aabb_max": [
+    0.0173,
+    0.11,
+    0.0564
+  ],
+  "aabb_min": [
+    -0.0173,
+    -0.0,
+    -0.0984
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 6000,
+  "class": "INTERIOR DA CABINE (loja)",
+  "front": [
+    0,
+    0,
+    1
+  ],
+  "glb_bytes": 128040,
+  "height": 0.11,
+  "id": "shifter_dragon_t416",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 smart topology, peça T-416, 2026-11-14)",
+  "lod1": {
+    "glb_bytes": 59880,
+    "path": "res://assets/vehicles/dekotora/interior/meshy_t416/lod/shifter_dragon_t416_lod1.glb",
+    "tris": 999
+  },
+  "look_keys": true,
+  "materials": {
+    "eye_red": 80,
+    "gold": 2406,
+    "lacquer": 503
+  },
+  "meshy_task": "01a1dbba-e695-776e-9ee6-76255f6a4ab1",
+  "pivot": "base",
+  "scale_from_source": 0.16242,
+  "size_m": [
+    0.0346,
+    0.11,
+    0.1548
+  ],
+  "source": "d3_cambio_dragao.glb",
+  "source_tris": 5240,
+  "task": "T-416",
+  "textures": {
+    "rough_mean": 0.6
+  },
+  "tris": 3037
+}
