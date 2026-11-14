@@ -53,6 +53,14 @@ CLIPS = {
     "i6_off_b": (3, 10.0, True, "Heavy diesel cargo truck engine with the driver's foot off the accelerator, engine braking at "
                  "medium RPM, hollow fluttering exhaust pulses, soft bub bub bub burble from the tailpipe, no combustion roar, "
                  "constant RPM, " + TAIL),
+    # lote 4 = segunda tentativa dos papeis fracos do lote 2 (zumbido de uma nota so, ou linha grave longe dos giros altos)
+    "i6t_off_b": (4, 10.0, True, "Tuned inline-six diesel truck engine decelerating in gear with the throttle closed, "
+                  "straight-through exhaust popping and crackling softly, hollow raspy overrun burble, irregular gurgling "
+                  "exhaust pulses, no sustained tone, no hum, " + TAIL),
+    "i4_on_b": (4, 10.0, True, "Small four-cylinder diesel delivery truck engine revving hard near its redline, strained busy "
+                "rattling roar, very fast staccato combustion knock, thin metallic buzz, constant RPM, " + TAIL),
+    "i4_off_b": (4, 10.0, True, "Small four-cylinder diesel delivery truck engine decelerating in gear with the throttle closed "
+                 "at high RPM, light hollow overrun burble, quick soft fluttering exhaust pulses, no hum, " + TAIL),
     # lote 2 = os outros 3 motores, ja com a redacao que deu pulsos no 6 cil. (lote 3)
     "i6t_idle_a": (2, 10.0, True, "Tuned high-performance inline-six diesel truck engine with a free-flowing straight exhaust "
                    "idling, sharp crisp combustion crackle, every combustion knock clearly audible, lumpy and raspy, steady "

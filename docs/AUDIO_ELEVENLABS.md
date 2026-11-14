@@ -356,8 +356,11 @@ por `tools/el_engine_t404.py` para a frequência exata das explosões em cada po
 | 2 | i4_idle_a | 10 s | 100 | Small light-duty Japanese delivery truck, 3-liter four-cylinder diesel engine idling, light tinny diesel clatter, every combustion knock clearly audible, slightly rattly, steady constant RPM, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
 | 2 | i4_on_a | 10 s | 100 | Small light-duty Japanese delivery truck, 3-liter four-cylinder diesel engine held at high RPM under full power, busy buzzing rattly small diesel, fast staccato combustion knock, thin and urgent, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
 | 2 | i4_off_a | 10 s | 100 | Small light-duty Japanese delivery truck, four-cylinder diesel engine, driver's foot off the accelerator, engine braking at medium RPM, light hollow fluttering exhaust pulses, soft burble, no combustion roar, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 4 | i6t_off_b | 10 s | 100 | Tuned inline-six diesel truck engine decelerating in gear with the throttle closed, straight-through exhaust popping and crackling softly, hollow raspy overrun burble, irregular gurgling exhaust pulses, no sustained tone, no hum, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 4 | i4_on_b | 10 s | 100 | Small four-cylinder diesel delivery truck engine revving hard near its redline, strained busy rattling roar, very fast staccato combustion knock, thin metallic buzz, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 4 | i4_off_b | 10 s | 100 | Small four-cylinder diesel delivery truck engine decelerating in gear with the throttle closed at high RPM, light hollow overrun burble, quick soft fluttering exhaust pulses, no hum, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
 
-Total da T-404: **1600 créditos** em 16 gerações (10 créditos por segundo de som).
+Total da T-404: **1900 créditos** em 19 gerações (10 créditos por segundo de som).
 <!-- T-404:FIM -->
 
 ## Vozes dos rivais e do jogador (T-276)
