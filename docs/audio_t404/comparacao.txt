@@ -1,0 +1,79 @@
+T-414: comparacao independente dos loops novos (el) x padrao (syn) x gravacao real (rec)
+periodicidade no periodo das explosoes: 1 = preso ao giro, 0 = sem relacao
+
+i6   on   700  el grave  0.44 batida  0.25 | syn grave  0.85 batida  0.80 | rec grave  0.87 batida  0.09
+i6   on  1000  el grave  0.31 batida  0.01 | syn grave  0.96 batida  0.82 | rec grave  0.91 batida  0.12
+i6   on  1400  el grave  0.54 batida  0.05 | syn grave  0.98 batida  0.74 | rec grave  0.91 batida  0.29
+i6   on  1900  el grave  0.48 batida  0.07 | syn grave  0.98 batida  0.70 | rec grave  0.90 batida  0.25
+i6   on  2500  el grave  0.85 batida  0.06 | syn grave  0.98 batida  0.89 | rec grave  0.93 batida  0.24
+i6   off  700  el grave  0.44 batida  0.24 | syn grave  0.79 batida  0.80 | rec grave  0.94 batida  0.29
+i6   off 1000  el grave  0.61 batida  0.05 | syn grave  0.98 batida  0.87 | rec grave  0.93 batida  0.41
+i6   off 1400  el grave  0.65 batida  0.02 | syn grave  0.98 batida  0.66 | rec grave  0.92 batida  0.32
+i6   off 1900  el grave  0.73 batida  0.25 | syn grave  0.97 batida  0.85 | rec grave  0.91 batida  0.18
+i6   off 2500  el grave  0.88 batida  0.12 | syn grave  0.98 batida  0.92 | rec grave  0.94 batida  0.36
+i6t  on   700  el grave  0.43 batida  0.07 | syn grave  0.80 batida  0.76 | rec grave  0.85 batida  0.10
+i6t  on  1000  el grave  0.31 batida  0.06 | syn grave  0.96 batida  0.86 | rec grave  0.90 batida  0.14
+i6t  on  1400  el grave  0.53 batida  0.05 | syn grave  0.96 batida  0.87 | rec grave  0.89 batida  0.29
+i6t  on  1900  el grave  0.46 batida  0.07 | syn grave  0.96 batida  0.83 | rec grave  0.87 batida  0.27
+i6t  on  2500  el grave  0.76 batida -0.00 | syn grave  0.97 batida  0.89 | rec grave  0.92 batida  0.30
+i6t  off  700  el grave  0.43 batida  0.07 | syn grave  0.79 batida  0.81 | rec grave  0.93 batida  0.34
+i6t  off 1000  el grave  0.65 batida  0.09 | syn grave  0.97 batida  0.85 | rec grave  0.93 batida  0.45
+i6t  off 1400  el grave  0.73 batida  0.07 | syn grave  0.97 batida  0.91 | rec grave  0.91 batida  0.32
+i6t  off 1900  el grave  0.72 batida  0.22 | syn grave  0.97 batida  0.92 | rec grave  0.88 batida  0.17
+i6t  off 2500  el grave  0.89 batida  0.09 | syn grave  0.97 batida  0.94 | rec grave  0.94 batida  0.36
+v8   on   700  el grave -0.03 batida -0.03 | syn grave  0.72 batida  0.49 | rec grave   nan batida   nan
+v8   on  1000  el grave  0.16 batida  0.03 | syn grave  0.70 batida  0.62 | rec grave   nan batida   nan
+v8   on  1400  el grave  0.12 batida  0.11 | syn grave  0.84 batida  0.55 | rec grave   nan batida   nan
+v8   on  1900  el grave  0.22 batida  0.08 | syn grave  0.66 batida  0.41 | rec grave   nan batida   nan
+v8   on  2500  el grave  0.41 batida  0.15 | syn grave  0.76 batida  0.44 | rec grave   nan batida   nan
+v8   off  700  el grave -0.03 batida -0.03 | syn grave  0.71 batida  0.56 | rec grave   nan batida   nan
+v8   off 1000  el grave  0.64 batida  0.05 | syn grave  0.70 batida  0.66 | rec grave   nan batida   nan
+v8   off 1400  el grave  0.65 batida  0.02 | syn grave  0.84 batida  0.48 | rec grave   nan batida   nan
+v8   off 1900  el grave  0.48 batida  0.05 | syn grave  0.69 batida  0.50 | rec grave   nan batida   nan
+v8   off 2500  el grave  0.30 batida  0.14 | syn grave  0.79 batida  0.50 | rec grave   nan batida   nan
+i4   on   700  el grave  0.54 batida  0.08 | syn grave  0.67 batida  0.74 | rec grave  0.76 batida  0.13
+i4   on  1000  el grave  0.75 batida  0.52 | syn grave  0.94 batida  0.80 | rec grave  0.81 batida  0.35
+i4   on  1400  el grave  0.69 batida  0.55 | syn grave  0.95 batida  0.75 | rec grave  0.88 batida  0.23
+i4   on  1900  el grave  0.46 batida  0.79 | syn grave  0.97 batida  0.77 | rec grave  0.90 batida  0.32
+i4   on  2500  el grave  0.50 batida  0.79 | syn grave  0.96 batida  0.80 | rec grave  0.78 batida  0.22
+i4   off  700  el grave  0.54 batida  0.08 | syn grave  0.64 batida  0.80 | rec grave  0.93 batida  0.33
+i4   off 1000  el grave  0.37 batida  0.02 | syn grave  0.96 batida  0.78 | rec grave  0.87 batida  0.14
+i4   off 1400  el grave  0.58 batida  0.04 | syn grave  0.96 batida  0.75 | rec grave  0.95 batida  0.16
+i4   off 1900  el grave  0.65 batida  0.07 | syn grave  0.97 batida  0.81 | rec grave  0.91 batida  0.38
+i4   off 2500  el grave  0.71 batida  0.14 | syn grave  0.97 batida  0.84 | rec grave  0.83 batida  0.13
+
+MEDIA POR MOTOR (grave / batida)
+i6   on   el  0.53 /  0.09   syn  0.95 /  0.79   rec  0.90 /  0.20
+i6   off  el  0.66 /  0.14   syn  0.94 /  0.82   rec  0.93 /  0.31
+i6t  on   el  0.50 /  0.05   syn  0.93 /  0.84   rec  0.89 /  0.22
+i6t  off  el  0.68 /  0.11   syn  0.93 /  0.89   rec  0.92 /  0.33
+v8   on   el  0.18 /  0.07   syn  0.74 /  0.50   rec   (nao existe)
+v8   off  el  0.41 /  0.05   syn  0.74 /  0.54   rec   (nao existe)
+i4   on   el  0.59 /  0.55   syn  0.90 /  0.77   rec  0.83 /  0.25
+i4   off  el  0.57 /  0.07   syn  0.90 /  0.80   rec  0.90 /  0.23
+
+DEMOS antes (loops) x novo (el): RMS dB, brilho Hz, bandas 31-125/125-500/500-2k/2k-8k (novo - antes, dB)
+6cil_padrao        lenta    RMS  -35.1 /  -35.3   brilho   459 /   470   bandas  +5.5  -2.3  -0.0  +1.4
+6cil_padrao        acelera  RMS  -27.0 /  -27.4   brilho   781 /  1154   bandas  +1.4  -3.4  +1.9  +2.7
+6cil_padrao        solta    RMS  -30.9 /  -31.1   brilho   719 /   764   bandas  +1.4  -1.5  +0.7  +0.2
+6cil_reto          lenta    RMS  -34.6 /  -34.8   brilho   541 /   640   bandas  +5.7  -2.7  +0.6  +1.9
+6cil_reto          acelera  RMS  -26.1 /  -26.0   brilho   910 /  1243   bandas  +0.9  -3.0  +1.4  +2.1
+6cil_reto          solta    RMS  -30.7 /  -31.3   brilho   738 /   789   bandas  +0.8  -1.5  +0.9  +0.0
+6cil_chamines      lenta    RMS  -32.8 /  -33.0   brilho   354 /   309   bandas  +5.7  -2.3  -0.5  +2.4
+6cil_chamines      acelera  RMS  -24.9 /  -26.1   brilho   604 /   825   bandas  +2.0  -2.5  +1.7  +2.3
+6cil_chamines      solta    RMS  -30.8 /  -31.1   brilho   630 /   710   bandas  +1.8  -1.8  +0.9  +0.7
+6cil_cromado       lenta    RMS  -34.3 /  -34.4   brilho   527 /   611   bandas  +5.5  -2.9  +0.5  +1.9
+6cil_cromado       acelera  RMS  -25.9 /  -25.6   brilho   873 /  1244   bandas  +0.4  -2.9  +1.3  +2.3
+6cil_cromado       solta    RMS  -30.7 /  -30.6   brilho   706 /   801   bandas  +1.0  -1.6  +0.8  +0.6
+6cil_cabine        lenta    RMS  -32.5 /  -32.1   brilho   262 /   183   bandas  +4.5  -2.7  -1.7  +1.6
+6cil_cabine        acelera  RMS  -24.9 /  -26.2   brilho   404 /   460   bandas  +2.4  -2.9  +1.4  +1.4
+6cil_cabine        solta    RMS  -30.7 /  -30.9   brilho   570 /   620   bandas  +2.2  -2.3  +0.8  +0.7
+6cil_prep_reto     lenta    RMS  -34.4 /  -34.0   brilho   527 /   659   bandas  +4.1  -2.3  +1.0  +2.9
+6cil_prep_reto     acelera  RMS  -25.4 /  -25.3   brilho   924 /  1170   bandas  -2.1  -0.4  -0.0  +2.8
+6cil_prep_reto     solta    RMS  -30.4 /  -30.6   brilho   777 /   817   bandas  +0.9  -1.1  +0.5  +0.2
+v8_chamines_jake   lenta    RMS  -31.2 /  -30.9   brilho   250 /   204   bandas  +1.6  -2.5  +1.5  +1.5
+v8_chamines_jake   acelera  RMS  -22.9 /  -23.7   brilho   496 /   613   bandas  -0.2  -1.0  +2.0  +1.5
+v8_chamines_jake   solta    RMS  -23.8 /  -23.8   brilho   381 /   381   bandas  +0.0  +0.0  -0.0  -0.0
+leve_canter        lenta    RMS  -34.6 /  -34.6   brilho   508 /   494   bandas  +4.9  -4.6  +1.1  -4.5
+leve_canter        acelera  RMS  -27.1 /  -27.6   brilho   566 /   865   bandas  -3.0  -1.2  +1.8  +2.8
+leve_canter        solta    RMS  -35.2 /  -35.7   brilho   633 /   730   bandas  -1.6  -0.5  +0.9  +0.4
