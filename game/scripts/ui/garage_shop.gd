@@ -98,8 +98,7 @@ func part_info(d: PartDef, sel: String) -> Dictionary:
 		"fallback": GarageCategories.sub_of_slot(String(d.slot)), "rarity": String(d.rarity), "state": part_state(d),
 		"price": d.price, "fame": d.fame_required, "selected": String(d.id) == sel}
 	if boss_locked(d):                              # cadeado + "Venca <chefe>" no lugar do preco
-		var rv: RivalDef = RivalCatalog.find(d.reward_of)
-		info["status"] = Tr.t("garage.boss_reward_short", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
+		info["status"] = BossRewards.lock_text(d, true)   # T-397: pintura de chefe = "Vença X pela 2ª vez"
 	elif d.rival_exclusive != "" and not gs.owns(String(d.id)):   # T-382: "Exclusiva de <rival>" (editor de rivais)
 		info["status"] = RivalExclusive.label(d)
 	return info

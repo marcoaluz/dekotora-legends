@@ -39,6 +39,11 @@ extends Resource
 ## campaign: one truck, already at the final strength; only nivel_1.tres is used and nothing asks for a Level 2).
 @export var levels: int = 2
 @export var notes: String = ""
+## T-397: what this boss gives after `reward_wins` WINS against him in the campaign (different boss stages; 2 = the 2nd
+## encounter, the rematch f06-f10; 1 = Renji/Daichi, single encounter): his paints (PartDef.reward_of = this id, linked
+## by themselves) + `win_rewards` ("part:<id>" or "mech:<id>"; empty today). BossRewards applies it.
+@export var reward_wins: int = 2
+@export var win_rewards: PackedStringArray = []
 
 
 func level_count() -> int:

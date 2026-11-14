@@ -39,7 +39,8 @@ STAGES = [
     {   # 1 ------------------------------------------------------------------ Daigo Tanaka, o Homem de Naniwa
         "id": "f01", "number": 1, "boss": True, "route": ROUTE_MOUNTAIN, "character": "daigo_tanaka", "time": "night", "climate": "",
         "level": 1, "fame": 0, "money": 30000, "fame_rw": 15,
-        "part": "mural_ryu_naniwa,rearpaint_ryu_naniwa,mural_ryu_t337,rearpaint_ryu_t337,roofpaint_ryu_t337",
+        # T-397: as 5 pinturas do Daigo sairam daqui: pintura de chefe so na 2a vitoria (f06; BossRewards/RivalDef.reward_wins)
+        "part": "",
         "from": "Hakone", "to": "Kofu", "legacy": ROUTE_MOUNTAIN,
         "intro": [
             ("rival", "taunt", "07", "Hã? Vou correr com uma criança dessas?!", "Huh? You want ME to race a kid like this?!"),

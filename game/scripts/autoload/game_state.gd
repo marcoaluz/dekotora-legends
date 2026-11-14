@@ -148,6 +148,9 @@ func migrate_profile() -> bool:
 		if ld != null and not owns(pid):
 			add_owned(ld)
 		changed = true
+	for key in BossRewards.due(profile, CampaignDef.main()):   # T-397: premios de chefe (N vitorias contra ele)
+		grant_boss_item(key)
+		changed = true
 	var st: Variant = profile.get("contracts", null)
 	if st is Dictionary and (st as Dictionary).get("list", null) is Array:
 		for c in (st as Dictionary)["list"]:
@@ -438,8 +441,7 @@ func can_buy(d: PartDef) -> String:
 	if d.shop_hidden:                                # T-382: fora da loja (nem o modo de teste libera; economia congelada)
 		return Tr.t("reason.unavailable")
 	if d.reward_of != "" and not Settings.dev_unlock:   # T-313: premio exclusivo da Campanha (T-337: modo de teste libera)
-		var rv: RivalDef = RivalCatalog.find(d.reward_of)
-		return Tr.t("reason.campaign_reward", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
+		return BossRewards.lock_text(d, false)          # T-397: pintura de chefe = "vença X pela 2ª vez"
 	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
 		return Tr.t("reason.factory_part", [Tr.t("body." + d.factory_of)])
 	var unfit: String = fit_reason(d)                # T-272 etapa 3: nao se compra peca que nao cabe no caminhao atual
@@ -1593,6 +1595,21 @@ func contract_block_reason_for_stage(c: Dictionary) -> String:
 	return ""
 
 
+## T-397: entrega um item de premio de chefe (chave de BossRewards: id = peca, "mech:<id>" = item mecanico), de graca.
+func grant_boss_item(key: String) -> void:
+	var id: String = BossRewards.id_of(key)
+	match BossRewards.kind_of(key):
+		"part":
+			var d: PartDef = part(id)
+			if d != null and not owns(id):
+				add_owned(d)
+		"mech":
+			if mech_def(id) != null:
+				if not (profile.get("owned_mech", null) is Dictionary):
+					profile["owned_mech"] = {}
+				(profile["owned_mech"] as Dictionary)[id] = true
+
+
 ## Depois de apply_race_result numa etapa: grava o progresso e paga o premio da PRIMEIRA vitoria (dinheiro, Fama e
 ## a peca exclusiva, que vai para a garagem sem instalar). Guarda `campaign_outro` para a tela da Campanha mostrar o
 ## dialogo de depois e o premio. Devolve o premio ({first, money, fame, part, won}).
@@ -1609,6 +1626,15 @@ func apply_campaign_result(res: Dictionary) -> Dictionary:
 			var d: PartDef = part(pid.strip_edges())
 			if d != null and not owns(String(d.id)):
 				add_owned(d)
+	var ids: PackedStringArray = String(rw.get("part", "")).split(",", false)
+	var got: bool = false
+	for key in BossRewards.due(profile, CampaignDef.main()):   # T-397: premios do chefe (2a vitoria; Renji/Daichi 1a)
+		grant_boss_item(key)
+		if BossRewards.kind_of(key) == "part":       # a tela do fim mostra "Peça exclusiva na garagem" de cada peca
+			ids.append(key)
+			got = true
+	if got:
+		rw["part"] = ",".join(ids)
 	campaign_outro = {"stage": String(stage.id), "won": bool(rw.get("won", false)), "reward": rw}
 	pending_stage = null
 	save_profile()

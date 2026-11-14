@@ -230,8 +230,9 @@ func _info(gs: Node) -> Control:
 
 static func _prize_text(s: CampaignStageDef) -> String:
 	var parts: PackedStringArray = [Tr.yen(s.reward_money), "+%d %s" % [s.reward_fame, Tr.t("result.fame")]]
-	if not s.reward_parts().is_empty():
-		parts.append(Tr.t("campaign.reward_parts", [s.reward_parts().size()]))
+	var n_parts: int = s.reward_parts().size() + BossRewards.unlocked_by(s, CampaignDef.main()).size()   # T-397: pinturas do chefe
+	if n_parts > 0:
+		parts.append(Tr.t("campaign.reward_parts", [n_parts]))
 	return " · ".join(parts)
 
 

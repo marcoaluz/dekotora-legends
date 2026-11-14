@@ -34,9 +34,13 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 				var d: PartDef = gs.part(id)
 				if d != null and gs.buy(d):
 					gs.install(id)
-	if "--boss-won" in args and "--demo" in args:      # T-337: perfil de teste que ja venceu o Chefe 1 (premios na garagem)
+	var won_boss: String = "boss_kanto" if "--boss-won" in args else ""   # T-337: perfil de teste que ja venceu o Chefe 1
+	for a in args:                                    # T-397: --boss-won=<rival> (ex.: boss_punk = Reika Nakamura), todas as fases dele
+		if a.begins_with("--boss-won="):
+			won_boss = a.substr(11)
+	if won_boss != "" and "--demo" in args:
 		for s in CampaignDef.main().all_stages():
-			if s.boss and String(s.rival_id) == "boss_kanto":
+			if s.boss and String(s.rival_id) == won_boss:
 				gs.pending_stage = s
 				gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
 				gs.campaign_outro = {}

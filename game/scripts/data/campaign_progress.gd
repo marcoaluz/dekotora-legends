@@ -114,9 +114,8 @@ static func record(profile: Dictionary, stage: CampaignStageDef, res: Dictionary
 ## T-337: exclusive parts ADDED to a stage reward after the game shipped (stage id -> part ids). A profile that had
 ## already been rewarded for the stage gets them once (late_rewards); `given` remembers them, so a part the player
 ## sold never comes back. Stages/parts that ship together with the reward do NOT need to be listed here.
-const ADDED_REWARDS: Dictionary = {
-	"f01": ["mural_ryu_t337", "rearpaint_ryu_t337", "roofpaint_ryu_t337"],   # T-380: new id of the old first boss stage (IdAliases)
-}
+## T-397: the f01 entry (Daigo's T-337 paints) left: boss paints now follow BossRewards (2nd win against the boss).
+const ADDED_REWARDS: Dictionary = {}
 
 
 static func _given(d: Dictionary) -> Dictionary:
