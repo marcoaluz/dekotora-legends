@@ -1500,6 +1500,8 @@
  "reason.unfit_bumper_lip": "com a extensão no para-choque de fábrica desta cabine não sobra lugar para os faróis auxiliares (compre um para-choque)",
  "reason.unfit_stack": "com o deque instalado fica alto demais (nem por cima nem por baixo)",
  "reason.use_gates": "nesta carga a imagem vai nas Tampas (direita, esquerda e traseira)",
+ "reason.needs_dump_tarp": "na caçamba a pintura do teto vai em cima da lona: instale a Lona da caçamba (Caçamba tapada)",
+ "garage.tarp_art_hint": "Nesta carga a pintura vai na lona: Mural = os dois lados, Traseira = atrás, Teto = em cima (cordas e arcos continuam por cima).",
  "slot.gate_r": "Tampa direita",
  "slot.gate_l": "Tampa esquerda",
  "slot.gate_rear": "Tampa traseira",

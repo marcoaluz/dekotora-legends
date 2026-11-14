@@ -103,6 +103,7 @@ static func build(bed: Dictionary) -> Node3D:
 		node.add_child(mi)
 	node.set_meta("paint", true)                      # (lona: nao amassa nem cai)
 	node.set_meta("dump_cover", true)
+	node.set_meta("tarp_top_z", Vector2(z0, z1))      # T-398: trecho do teto da lona (sem o rolo) para a estampa (TarpSkin)
 	return node
 
 

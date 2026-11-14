@@ -642,6 +642,7 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 	# T-282: segunda parte do teto (bau/cilindro) por cima ou por baixo do deque: quem vai no 2o nivel sai do laço
 	var rb: Dictionary = RoofBox.roles(defs, styles, TruckSockets.for_model(model_path(body_kind, cab_kind)))
 	var stem: String = model_path(body_kind, cab_kind).get_file().get_basename()   # T-381: chave da tabela PartNudge
+	var tarp_paints: Array[PartDef] = []               # T-398: pinturas que vao NA LONA (montadas depois da lona da cacamba)
 	for d in FrontFit.ordered(defs, catalog):          # T-272 e4a: extensao e farois auxiliares depois do para-choque
 		var entry: Dictionary = catalog.entry(d.accessory_id)
 		if entry.is_empty() or (d.factory_of != "" and d.factory_of != body_kind):   # T-272: peca de fabrica so no modelo dela
@@ -664,6 +665,9 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 			made.append(GateFit.attach(model, d, entry, styles.get(String(d.id), {}), body_kind))
 		elif DumpCover.handles(entry):                  # T-283: cacamba tapada (lona preta por cima)
 			made.append(DumpCover.attach(model, d))
+		elif TarpSkin.wants(entry, String(d.slot), body_kind):   # T-398: estampa na lona (depois do laço)
+			tarp_paints.append(d)
+			continue
 		else:
 			var sides: Array = ["R", "L"] if bool(entry.get("mirror_for_left", false)) else ["R"]
 			if String(entry.get("fit", "")) == "horn":        # T-256: cornetas na esquerda, na direita ou nos dois lados
@@ -685,6 +689,7 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 					lower_entry = entry
 		_acc_nodes[String(d.id)] = list
 		_acc_state[String(d.id)] = "ok"
+	_mount_tarp_paints(catalog, tarp_paints, styles, stem)
 	_after_frame_parts(catalog, defs)
 	for d in tops:
 		var top: Node3D = _mount_top(catalog, d, lower, lower_entry)
@@ -693,6 +698,23 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 			_acc_nodes[String(d.id)] = [top]
 			_acc_state[String(d.id)] = "ok"
 	_queue_plates()
+
+
+## T-398: pinturas na lona (Lona verde/graneleira: mural nos dois lados, traseira, teto; cacamba tapada: teto).
+func _mount_tarp_paints(catalog: AccessoryCatalog, defs: Array[PartDef], styles: Dictionary, stem: String) -> void:
+	if defs.is_empty():
+		return
+	var box: Dictionary = (TruckSockets.for_model(model_path(body_kind, cab_kind)).get("measure", {}) as Dictionary).get("box", {})
+	for d in defs:
+		var entry: Dictionary = catalog.entry(d.accessory_id)
+		var list: Array = []
+		for side in (["R", "L"] if String(d.slot) == "mural" else ["R"]):
+			var n: Node3D = TarpSkin.attach(model, d, entry, side, body_kind, stem, box)
+			if n != null:
+				_finish_part(n, d, entry, styles)
+				list.append(n)
+		_acc_nodes[String(d.id)] = list
+		_acc_state[String(d.id)] = "ok"
 
 
 ## T-233: espelho de fabrica some onde ha haste de retrovisor da oficina; seta da frente vai para o para-choque novo.

@@ -57,6 +57,10 @@ static func reason_key(d: PartDef, body: String, cab: String, installed: Diction
 		return ""
 	if sock == "front_trim":
 		return "reason.unfit_trim"
+	if String(e.get("fit", "")) == PaintFit.FIT and TarpSkin.takes(body, String(d.slot)):
+		if TarpSkin.needs_cover(body, String(d.slot)) and String(installed.get("dump_cover", "")) == "":
+			return "reason.needs_dump_tarp"            # T-398: na cacamba o teto vai em cima da lona (Lona da cacamba)
+		return ""                                      # T-398: Lona verde/graneleira: a pintura vai NA LONA
 	if (sock.begins_with("mural_") or sock == "rear_paint") and (data.get("sockets", {}) as Dictionary).has("gate_r"):
 		return "reason.use_gates"                      # T-283 (D3): na graneleira/lona a imagem vai nas Tampas
 	for p in BOX_ONLY_PREFIX:
@@ -145,6 +149,10 @@ static func drop_dependents(installed: Dictionary, body: String, cab: String) ->
 		if d != null and reason_key(d, body, cab, installed) in ["reason.unfit_bumper", "reason.unfit_bumper_lip"]:
 			installed.erase("aux_lights")
 			out.append("aux_lights")
+	var roof: String = String(installed.get("roof_paint", ""))         # T-398: cacamba aberta: a pintura do teto da lona sai
+	if roof != "" and TarpSkin.needs_cover(body, "roof_paint") and String(installed.get("dump_cover", "")) == "":
+		installed.erase("roof_paint")
+		out.append("roof_paint")
 	var box: String = String(installed.get(RoofBox.SLOT, ""))         # T-282: deque novo que nao combina com a peca do teto
 	if box != "":
 		var bd: PartDef = TruckConfig.part_def(box)

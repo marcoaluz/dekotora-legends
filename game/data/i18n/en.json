@@ -1500,6 +1500,8 @@
  "reason.unfit_bumper_lip": "with the extension on this cab's factory bumper there is no room left for the auxiliary lights (buy a bumper)",
  "reason.unfit_stack": "too tall with the installed deck (neither on top nor underneath)",
  "reason.use_gates": "on this load the picture goes on the Gates (right, left and rear)",
+ "reason.needs_dump_tarp": "on the dump truck the roof picture goes on the tarp: install the Dump body tarp (Covered dump body)",
+ "garage.tarp_art_hint": "On this load the picture goes on the tarp: Mural = both sides, Rear = back, Roof = top (ropes and bows stay on top).",
  "slot.gate_r": "Right gate",
  "slot.gate_l": "Left gate",
  "slot.gate_rear": "Rear gate",

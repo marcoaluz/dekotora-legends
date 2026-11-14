@@ -96,7 +96,12 @@ static func bot_part_ids(seed_: int, body: String = "", cab: String = "") -> Arr
 	var all: Array[String] = _bot_pick(seed_)
 	if body == "":
 		return all
-	var out: Array[String] = PartRules.fitting_ids(all, body, cab)
+	var out: Array[String] = []
+	for id in PartRules.fitting_ids(all, body, cab):     # T-398: bot nao estampa a lona (so o jogador escolhe isso)
+		var pd: PartDef = part_def(id)
+		if pd == null or not TarpSkin.takes(body, String(pd.slot)) or DeckStack.truck_data(body, cab).get("sockets", {}).has(
+				String(AccessoryCatalog.get_instance().entry(pd.accessory_id).get("socket", ""))):
+			out.append(id)
 	for id in all:                                   # T-272 e4a (P15): grade da familia da cabine do bot
 		if id in BOT_GRILLE and not id in out:
 			var alt: Array[String] = PartRules.fitting_ids(BOT_GRILLE_FAMILY, body, cab)

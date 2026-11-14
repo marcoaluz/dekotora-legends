@@ -445,7 +445,7 @@ func can_buy(d: PartDef) -> String:
 	if d.factory_of != "" and not body_owned(d.factory_of):   # T-272: peca de fabrica so com o modelo dela
 		return Tr.t("reason.factory_part", [Tr.t("body." + d.factory_of)])
 	var unfit: String = fit_reason(d)                # T-272 etapa 3: nao se compra peca que nao cabe no caminhao atual
-	if unfit != "" and _fit_key(d) != "reason.use_gates":   # (T-283: mural/pintura comprado na graneleira vale nas tampas)
+	if unfit != "" and not _fit_key(d) in ["reason.use_gates", "reason.needs_dump_tarp"]:   # (T-283: vale nas tampas; T-398: com a lona)
 		return unfit
 	if fame() < d.fame_required:
 		return Tr.t("reason.needs_fame", [d.fame_required])
