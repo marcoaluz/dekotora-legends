@@ -297,6 +297,32 @@ def sheet(objs: list) -> None:
     log("folha:", os.path.join(SHEETS, "t416_blender_interior.png"))
 
 
+PART_OF = {"seat_velvet_t416": "int_seat_velvet_t416", "chandelier_t416": "int_chandelier_t416",
+           "shifter_dragon_t416": "int_shift_dragon_t416"}
+THUMBS = os.path.join(ROOT, "game", "assets", "ui", "thumbs", "parts")
+
+
+def thumb(mid: str, ob) -> None:
+    """Miniatura da garagem (320x200, fundo transparente, como as da T-271): a peça de interior não monta por fora do
+    caminhão, então a miniatura sai daqui (mesmas cores da folha; no jogo o CockpitLook pinta igual)."""
+    from lib.part_preview import setup_render, set_night, shoot
+    co, lights = setup_render((320, 200))
+    set_night(lights, False)
+    sc = bpy.context.scene
+    sc.render.film_transparent = True
+    for o in sc.objects:
+        if o.type == "MESH":
+            o.hide_render = o is not ob
+    lo = Vector(T.coords(ob.data).min(0).tolist())
+    hi = Vector(T.coords(ob.data).max(0).tolist())
+    az = {"seat_velvet_t416": 25, "chandelier_t416": 20, "shifter_dragon_t416": 205}[mid]
+    dist = (hi - lo).length * 2.6
+    os.makedirs(THUMBS, exist_ok=True)
+    shoot(co, (lo + hi) / 2, az, 14, dist, os.path.join(THUMBS, PART_OF[mid] + ".png"), lens=60)
+    sc.render.film_transparent = False
+    log("miniatura:", PART_OF[mid])
+
+
 def main() -> None:
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     only = a[a.index("--only") + 1].split(",") if "--only" in a else list(MODELS)
@@ -306,6 +332,7 @@ def main() -> None:
         r = convert(mid, MODELS[mid])
         # (a próxima importação limpa a cena: grava a folha deste modelo antes)
         sheet([(mid, r["full"])])
+        thumb(mid, r["full"])
         os.replace(os.path.join(SHEETS, "t416_blender_interior.png"), os.path.join(SHEETS, f"t416_blender_{mid}.png"))
         built.append(mid)
     log("OK", built)
