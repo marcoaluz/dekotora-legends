@@ -138,8 +138,8 @@ func _on_welcome(profile: Dictionary) -> void:
 			gs.buy_mech(_exhaust)
 		gs.install_mech(_exhaust)
 	if not host_mode:                            # T-273: cabine trocada, cor da cabine e modelo salvo, tudo pela rede
-		if gs.buy(gs.part("visor_basic")):
-			gs.install("visor_basic")
+		if gs.buy(gs.part("visor_single_line")):
+			gs.install("visor_single_line")   # T-389: era visor_basic (classica, saiu da loja)
 		gs.set_paint("cab", "#2b2f3a")
 		gs.save_preset("cab", "Rede: teste")
 		gs.select_cab("jac")
@@ -248,7 +248,7 @@ func _on_setup(setup: Dictionary, my_truck: int) -> void:
 				String(lo.get("body", "?")), str(bp.contains("visor_")), (lo.get("parts", []) as Array).size()])
 		if not bool(entry["bot"]):                  # T-273: cabine e cor da cabine que o servidor guardou
 			print("[botclient %s] CABINE: caminhao %d cab=%s cor_cabine=%s viseira=%s" % [_name, int(entry["idx"]), String(lo.get("cab", "?")),
-				String(lo.get("cab_paint", "?")), str(JSON.stringify(lo.get("parts", [])).contains("visor_basic"))])
+				String(lo.get("cab_paint", "?")), str(JSON.stringify(lo.get("parts", [])).contains("visor_single_line"))])
 
 
 ## T-156: relogio da abertura/largada como o cliente de verdade calcula (inicio do relogio + ping).

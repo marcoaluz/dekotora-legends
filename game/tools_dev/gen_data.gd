@@ -8,7 +8,7 @@ extends SceneTree
 # id, slot, zonas, peso, durabilidade, fama, preco, accessory_id, variante
 const PARTS: Array = [
 	# --- as 16 pecas da tabela "Pecas decorativas (MVP)" do BALANCEAMENTO
-	["fb_basic", "front_bumper", ["front"], 120, 80, 5, 8000, "fb_standard_chrome", {"main": "steel"}],
+	["fb_basic", "front_bumper", ["front"], 120, 80, 5, 8000, "fb_smooth_chrome", {}],   # T-389: modelo da oficina (era fb_standard_chrome, classico)
 	["fb_chrome_steps", "front_bumper", ["front"], 420, 220, 25, 45000, "fb_ornate_steps", {}],
 	["fb_gold_wing", "front_bumper", ["front"], 560, 300, 40, 90000, "fb_ornate_steps", {"main": "paint_gold", "accent": "paint_gold"}],
 	["visor_basic", "visor", ["front"], 40, 40, 5, 5000, "visor_sunshade", {"main": "paint_white"}],

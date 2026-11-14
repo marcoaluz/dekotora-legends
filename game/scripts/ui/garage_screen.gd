@@ -61,6 +61,19 @@ func _ready() -> void:
 	var refund: int = gs.take_retired_notice()       # T-215: pecas antigas de teto sairam (aviso uma vez)
 	if refund > 0:
 		flash(Tr.t("garage.retired_refund", [Tr.yen(refund)]))
+	var legacy: Dictionary = gs.take_legacy_notice()  # T-389: classicas viraram a versao da oficina (aviso uma vez)
+	if not legacy.is_empty():
+		flash(legacy_text(legacy))
+
+
+## T-389: texto do aviso das classicas (reembolso e/ou trocas; "" se nada).
+static func legacy_text(n: Dictionary) -> String:
+	var parts: Array[String] = []
+	if int(n.get("swapped", 0)) > 0:
+		parts.append(Tr.t("garage.legacy_swap", [int(n["swapped"])]))
+	if int(n.get("refund", 0)) > 0:
+		parts.append(Tr.t("garage.legacy_refund", [Tr.yen(int(n["refund"]))]))
+	return " ".join(parts)
 
 
 func _apply_debug(dbg: Dictionary) -> void:

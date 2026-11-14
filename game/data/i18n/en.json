@@ -1298,6 +1298,8 @@
  "garage.stack_moved": "Level 2 (another deck, box or cylinder on top): ROOF > Second roof section.",
  "garage.stack_swap_box": "Installing takes deck %s off level 2 (you keep it).",
  "garage.retired_refund": "Some old parts left the game: we refunded the full price, %s.",
+ "garage.legacy_swap": "Your fitted classic parts became the workshop version (%d).",
+ "garage.legacy_refund": "Classic parts left the shop: we refunded the full price, %s.",
  "mechanic.name": "Oyassan",
  "mechanic.enter_1": "Hey, you made it! This is where we build the truck you dreamed of.",
  "mechanic.enter_2": "Make yourself at home. Pick any part and I'll fit it.",

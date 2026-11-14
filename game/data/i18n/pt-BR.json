@@ -1298,6 +1298,8 @@
  "garage.stack_moved": "2º nível (outro deque, baú ou cilindro em cima): TETO > Segunda parte do teto.",
  "garage.stack_swap_box": "Instalar tira do 2º nível o deque %s (continua comprado).",
  "garage.retired_refund": "Algumas peças antigas saíram do jogo: devolvemos o preço cheio, %s.",
+ "garage.legacy_swap": "As peças clássicas montadas viraram a versão da oficina (%d).",
+ "garage.legacy_refund": "Peças clássicas saíram da loja: devolvemos o preço cheio, %s.",
  "mechanic.name": "Oyassan",
  "mechanic.enter_1": "Opa, chegou! Aqui a gente deixa o caminhão do jeito que você sonhou.",
  "mechanic.enter_2": "Fica à vontade. Qualquer peça é só escolher que eu monto.",

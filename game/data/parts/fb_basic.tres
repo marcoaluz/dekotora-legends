@@ -12,7 +12,4 @@ weight_kg = 120.0
 durability = 80.0
 fame = 5
 price = 8000
-accessory_id = "fb_standard_chrome"
-variant = {
-"main": "steel"
-}
+accessory_id = "fb_smooth_chrome"

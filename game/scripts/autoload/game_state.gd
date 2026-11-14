@@ -23,6 +23,7 @@ const SAVE_VERSION: int = 1
 
 var profile: Dictionary = {}
 var save_path: String = SAVE_PATH               # o servidor usa user://profiles/<codigo>.json
+var backups_root: String = "user://backups/"     # T-389: backup do perfil antes de migracao que tira pecas (testes: outro)
 
 # Preenchido pelo menu antes de iniciar uma corrida
 var pending_route: RouteDef = null
@@ -114,6 +115,10 @@ func migrate_profile() -> bool:
 	var changed: bool = false
 	if ProfileBuilds.migrate(profile):               # T-273: montagem por cabine/carga; a atual fica com as em uso
 		changed = true
+	if LegacyParts.needs(profile):                   # T-389: classicas -> substitutas da oficina (antes de tudo que
+		_backup_profile("t389")                      # filtra peca retirada), com backup do perfil como estava
+		if bool(LegacyParts.migrate(profile)["changed"]):
+			changed = true
 	var old: Variant = profile.get("cab", null)
 	var cab: String = CabCatalog.normalize(old)
 	if not (old is String and String(old) == cab):
@@ -259,6 +264,32 @@ func _grant_factory_parts() -> bool:
 			if String(profile.get("body", "")) == String(b) and installed_id(String(d2.slot)) == "":
 				(profile["installed"] as Dictionary)[String(d2.slot)] = pid
 	return changed
+
+
+## T-389: copia do perfil COMO ESTA (antes de uma migracao que tira pecas) em user://backups/<tag>/<arquivo>_<data>.json.
+## Nunca apaga backup antigo. Devolve o caminho gravado ("" = nao gravou).
+func _backup_profile(tag: String) -> String:
+	var dir: String = "%s%s/" % [backups_root, tag]
+	DirAccess.make_dir_recursive_absolute(dir)
+	var stamp: String = Time.get_datetime_string_from_system().replace(":", "-")
+	var path: String = "%s%s_%s.json" % [dir, save_path.get_file().get_basename(), stamp]
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		push_warning("GameState: nao consegui gravar o backup " + path)
+		return ""
+	f.store_string(JSON.stringify(profile, "\t"))
+	f.close()
+	return path
+
+
+## T-389: aviso discreto da garagem (uma vez): {"refund": ienes devolvidos, "swapped": classicas trocadas}. Vazio = nada.
+func take_legacy_notice() -> Dictionary:
+	var v: Variant = profile.get(LegacyParts.NOTICE, null)
+	if not (v is Dictionary):
+		return {}
+	profile.erase(LegacyParts.NOTICE)
+	save_profile()
+	return v as Dictionary
 
 
 ## Aviso da garagem (uma vez): quanto foi devolvido pelas pecas que sairam (0 = nada). Zera depois de ler.
@@ -560,8 +591,9 @@ func apply_demo_profile() -> void:
 	profile["money"] = 900000
 	profile["fame"] = 500
 	# T-272 etapa 3: sem as pecas que sairam do jogo (asa dourada, ornamentos, mural raios, lanternas, para-barro)
-	for id in ["fb_wrap_chrome", "visor_gold_lights", "deck_led_box", "skirt_light_bar", "rb_chrome", "mural_ryu_nami", "hub_chrome",
-			"grille_frame_chrome", "aux_round_lamps_pair", "rocket_led", "boxlight_dash_r", "boxlight_dash_l", "fender_extension", "rearpaint_hoo"]:
+	# T-389: viseira, saia e grade classicas trocadas pelas substitutas da oficina (RetiredParts.T389)
+	for id in ["fb_wrap_chrome", "visor_lamp_row", "deck_led_box", "skirt_neon_twin", "rb_chrome", "mural_ryu_nami", "hub_chrome",
+			"grille_bars_led", "aux_round_lamps_pair", "rocket_led", "boxlight_dash_r", "boxlight_dash_l", "fender_extension", "rearpaint_hoo"]:
 		var d: PartDef = part(id)
 		if d != null and buy(d):
 			install(id)

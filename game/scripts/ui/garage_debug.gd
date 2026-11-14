@@ -14,8 +14,8 @@ extends RefCounted
 ## O --demo grava em user://demo_profile.json, NUNCA no perfil real do jogador.
 
 ## T-272 etapa 3: sem as pecas que sairam do jogo (asa dourada, ornamentos, mural raios, lanternas, para-barro).
-const DEMO_PARTS: Array[String] = ["fb_wrap_chrome", "visor_gold_lights", "deck_led_box", "skirt_light_bar",
-		"rb_chrome", "mural_ryu_nami", "hub_chrome", "grille_frame_chrome", "aux_round_lamps_pair", "rocket_led",
+const DEMO_PARTS: Array[String] = ["fb_wrap_chrome", "visor_lamp_row", "deck_led_box", "skirt_neon_twin",
+		"rb_chrome", "mural_ryu_nami", "hub_chrome", "grille_bars_led", "aux_round_lamps_pair", "rocket_led",
 		"boxlight_dash_r", "boxlight_dash_l", "fender_extension", "rearpaint_hoo"]
 
 
