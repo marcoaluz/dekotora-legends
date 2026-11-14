@@ -209,7 +209,10 @@ def csign_arch(m):
 
 
 PARTS = [
-    {"id": "csign_classic", "name": "Andon clássico", "build": csign_classic, "default_color": "vermelho_amarelo", "sign_cell": 0},
+    # T-386 (decisão 3 do Marco: aumentar): no jogo a placa clássica cresce na frente (largura e altura, CargoSign.scale_for)
+    # até perto da família; a espessura fica (a caixa do encaixe tem 0,36 m de fundo e 0,70 m de altura)
+    {"id": "csign_classic", "name": "Andon clássico", "build": csign_classic, "default_color": "vermelho_amarelo", "sign_cell": 0,
+     "sign_grow": 1.25},
     {"id": "csign_neon", "name": "Placa neon", "build": csign_neon, "default_color": "preto_rosa", "sign_cell": 2},
     {"id": "csign_marquee", "name": "Letreiro de lâmpadas", "build": csign_marquee, "default_color": "dourado_ambar", "sign_cell": 5},
     {"id": "csign_triple", "name": "Placa tripla com artes", "build": csign_triple, "default_color": "azul_cromo", "sign_cell": 3},
@@ -260,6 +263,8 @@ def build_parts(todo, m):
             "nominal_w": round(size.x, 3), "default_color": p["default_color"], "has_sign": True, "sign_cell": p["sign_cell"],
             "captures": CAPS, "pods": 0, "stack": None, "broken_tilt": [0.0, 6.0],
         }
+        if "sign_grow" in p:
+            entry["sign_grow"] = p["sign_grow"]
         built[p["id"]] = (root, merged, entry)
         log(f"{p['id']:16s} tris={tris:5d} mats={len(mats)} tam=({size.x:.2f} x {size.z:.2f} x {size.y:.2f})")
         for o in merged:

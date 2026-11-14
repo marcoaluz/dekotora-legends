@@ -18434,7 +18434,8 @@
       "broken_tilt": [
         0.0,
         6.0
-      ]
+      ],
+      "sign_grow": 1.25
     },
     {
       "id": "csign_neon",

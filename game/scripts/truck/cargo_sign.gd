@@ -8,7 +8,9 @@ extends RefCounted
 ##  - "both" (padrao, como os andons de fabrica antigos: um na frente e outro atras);
 ##  - "front" so na frente; "rear" so atras.
 ## As placas tem as duas faces iguais; a de tras gira 180 graus (o letreiro le certo para quem vem atras). Nos tetos mais
-## estreitos (Canter) a placa encolhe ate caber entre os foguetes; nunca cresce. Codigo puro (montagem, testes, garagem).
+## estreitos (Canter) a placa encolhe ate caber entre os foguetes. Cresce so a que tem `sign_grow` no catalogo (T-386,
+## decisao 3 do Marco: a `csign_classic` era menor que as outras): largura e altura ate esse fator, a espessura nao (a
+## caixa do encaixe tem 0,36 m de fundo). Codigo puro (montagem, testes, garagem).
 
 const SLOT := "cargo_sign"
 const FIT := "cargo_sign"
@@ -45,13 +47,20 @@ static func spot_of(side: String) -> String:
 	return "rear" if side == "B" else "front"
 
 
-## Escala da placa neste caminhao: so encolhe ate caber na largura util do teto.
+## Escala da placa neste caminhao (largura e altura): encolhe ate caber na largura util do teto; cresce ate `sign_grow`.
 static func scale_for(s: Dictionary, entry: Dictionary) -> float:
 	var nom: float = float(entry.get("nominal_w", 0.0))
 	var half: float = float(s.get("half_w", 0.0))
+	var grow: float = maxf(float(entry.get("sign_grow", 1.0)), 1.0)
 	if nom <= 0.0 or half <= 0.0:
 		return 1.0
-	return clampf(2.0 * half / nom, SCALE_MIN, 1.0)
+	return clampf(2.0 * half / nom, SCALE_MIN, grow)
+
+
+## Escala completa (x, y, z): a espessura (z) nunca cresce (o fundo da caixa do encaixe e justo).
+static func scale_vec(s: Dictionary, entry: Dictionary) -> Vector3:
+	var sc: float = scale_for(s, entry)
+	return Vector3(sc, sc, minf(sc, 1.0))
 
 
 ## Poe a placa ja instanciada (filha do SOCKET_cargo_sign) no ponto da frente ou de tras.
@@ -63,8 +72,7 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 	var a: Array = s.get("anchor", [0.0, 0.0, 0.0])
 	var p: Array = s.get(spot, a)
 	node.position = Vector3(float(p[0]) - float(a[0]), float(p[1]) - float(a[1]), float(p[2]) - float(a[2]))
-	var sc: float = scale_for(s, entry)
-	node.transform.basis = Basis(Vector3.UP, PI if spot == "rear" else 0.0).scaled(Vector3.ONE * sc)
+	node.transform.basis = Basis(Vector3.UP, PI if spot == "rear" else 0.0) * Basis.from_scale(scale_vec(s, entry))
 	node.set_meta("cargo_sign_spot", spot)
 
 

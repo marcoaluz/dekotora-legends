@@ -121,6 +121,7 @@ static func seat(node: Node3D, mount: Node3D, data: Dictionary, entry: Dictionar
 	var sc: float = node.scale.x
 	var anchor: Vector3 = mount.position
 	if slot == "andon":
+		PodSpread.apply(node, s, entry)                  # T-386: canhoes afastados ate a largura dos outros deques
 		var floor_y: float = float(s["box"][0][1]) + 0.005 if s.has("box") else -INF
 		_seat_deck(node, anchor, surf, entry, sc, floor_y)
 		DeckTail.add(node, mount, s, surf, entry)        # T-272 4b (P10): teto fundo (HAYATE) = o deque estica para tras
@@ -426,6 +427,7 @@ static func stack_fits(data: Dictionary, lower: Dictionary, upper: Dictionary, l
 static func place_upper(upper: Node3D, lower: Node3D, lower_entry: Dictionary, upper_entry: Dictionary = {}) -> void:
 	var info: Dictionary = stack_info(lower_entry)
 	var y: float = float(info.get("top_y", 0.0))
+	PodSpread.fit_on(upper, upper_entry, lower_entry)      # T-386: canhoes em cima da caixa: dentro da face de cima dela
 	var arranged: float = StackArrange.arrange(upper, lower, lower_entry, upper_entry)
 	var pods: Array[Node3D] = _pods(lower)
 	if not is_nan(arranged):
