@@ -17,6 +17,7 @@ extends Node
 ## escape (ExhaustFx: EQ, abafador que abre com o acelerador, aspereza, eco do tunel); momentos (EngineEvents): "vruum"
 ## ao pisar, estalos ao tirar o pe, corte/estalo/pssh na troca, blip na reducao, lenta viva e assentando na chegada.
 ## Vale em rec/loops/synth/mix; "old" (ElevenLabs) fica igual.
+## T-404: modo "el" = loops el_<voz>_<on|off>_<rpm> (ElevenLabs afinado pelo giro) no lugar dos ON/OFF; o resto igual.
 
 const BANDS: Array[String] = ["idle", "low", "mid", "high"]
 const CENTERS: Array[float] = [0.0, 0.3, 0.62, 0.95]       # rpm normalizado (0..1) onde cada camada e mais forte
@@ -178,8 +179,10 @@ func _setup_diesel(s: Dictionary) -> void:
 	if m == "old":                                      # T-298: spec do diesel (rival, ou faltou o arquivo antigo)
 		m = "loops"
 	# T-260: gravacoes reais (rec_*) em todo modo menos "loops" (= os sintetizados da T-197, para comparar)
-	_src = "rec" if m != "loops" and recordings_complete(_voice) else "syn"
-	sound_mode = "rec" if _src == "rec" else "loops"
+	_src = "rec" if m != "loops" and m != "el" and recordings_complete(_voice) else "syn"
+	if m == "el" and el_allowed(positional) and source_complete(_voice, "el"):   # T-404; faltou arquivo = sintetizados
+		_src = "el"
+	sound_mode = _src if _src != "syn" else "loops"
 	var vdef: EngineVoiceDef = null
 	if not positional and (m == "synth" or m == "mix"):  # T-220: outros caminhoes ficam nos loops (custo)
 		vdef = EngineSoundMode.voice_def(_voice)
@@ -273,7 +276,7 @@ func active_layers() -> Array[String]:
 	return out
 
 
-## T-260: origem dos loops ON/OFF do diesel: "rec" (gravacoes reais) ou "syn" (sintetizados da T-197).
+## T-260: origem dos loops ON/OFF do diesel: "rec" (gravacoes reais), "el" (T-404) ou "syn" (sintetizados da T-197).
 func loop_source() -> String:
 	return _src
 
@@ -281,11 +284,24 @@ func loop_source() -> String:
 ## T-220: gravacoes reais recortadas (tools/cut_loops.py) so entram com TODOS os pontos ON e OFF (sem buracos).
 ## T-260: tools/rec_engine_t260.py gera os 10 de i4, i6 e i6t a partir das gravacoes do Iveco Daily (CC0).
 static func recordings_complete(voice: String) -> bool:
+	return source_complete(voice, "rec")
+
+
+## T-404: os 10 loops ON/OFF de uma fonte ("rec" gravacao real, "el" ElevenLabs afinado) existem para a voz?
+static func source_complete(voice: String, src: String) -> bool:
 	for r in DieselMix.RPM_POINTS:
 		for k in ["on", "off"]:
-			if not EngineSounds.has_engine_file(DieselMix.layer(voice, k, r, "rec")):
+			if not EngineSounds.has_engine_file(DieselMix.layer(voice, k, r, src)):
 				return false
 	return true
+
+
+## T-404: no modo "el" os outros caminhoes tambem tocam os loops novos? (dado: engine_audio.tres; no celular, desligado)
+static func el_allowed(other_truck: bool) -> bool:
+	if not other_truck:
+		return true
+	var cfg: EngineAudioConfig = EngineSoundMode.config()
+	return cfg.el_rivals_mobile if OS.has_feature("mobile") else cfg.el_rivals
 
 
 ## T-220: diesel procedural do caminhao do jogador (so cliente; o no nao toca sem janela).

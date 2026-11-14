@@ -11,7 +11,7 @@ extends Control
 ##   "Dentro de um túnel" (eco). --cfg aceita 2 campos a mais: ...:out|cab:PECA|-[:tunnel] (tools/render_t347_audio.sh).
 
 ## T-298: a cena abre no modo padrao do jogo (data/audio/engine_audio.tres; hoje "loops").
-const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops (padrão)"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
+const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops (padrão)"], ["el", "Novo (ElevenLabs afinado)"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
 const ACCEL_S: float = 6.0             # ACELERAR: lenta -> corte em 6 s (pé no fundo, uma marcha longa)
 const RELEASE_S: float = 3.0
 ## --ramp (gravacoes da T-220): lenta 2 s, acelera 8 s ate o corte, segura 1 s, solta 4 s, lenta 2 s.
@@ -105,7 +105,7 @@ func _build_left(v: VBoxContainer) -> void:
 		outs.append([oid, Tr.t("part." + oid)])
 	_row(v, "Escapamento alto (peça, soma ao escape)", outs, func(id: String) -> void: _outlet = id)
 	_row(v, "Turbina", [["turbo_none", "Sem turbo"], ["turbo_single", "Simples"], ["turbo_twin", "Duplo"]], func(id: String) -> void: _turbo = id)
-	_row(v, "Som (T-220/T-298: compare)", MODES, func(id: String) -> void:
+	_row(v, "Som (T-220/T-298/T-404: compare)", MODES, func(id: String) -> void:
 		_mode = id
 		_legacy = id == "old")
 	for opt in [["Freio-motor", "_jake"], ["Dentro da cabine", "_interior"], ["Dentro de um túnel (eco)", "_tunnel"]]:
@@ -344,6 +344,8 @@ func _rebuild() -> void:
 		mode_txt += " (sintetizador ainda não feito para este motor: só o 6 cil. padrão, até o Marco aprovar)"
 	if not _legacy and _mode == "rec" and _audio.loop_source() != "rec":
 		mode_txt += " (sem gravação real para este motor: loops sintetizados)"
+	if not _legacy and _mode == "el" and _audio.loop_source() != "el":   # T-404
+		mode_txt += " (sem loops novos do ElevenLabs para este motor: loops sintetizados)"
 	_info.text = "Som: %s  |  arquivos: %s  |  loops: %s  |  escape: %s%s" % [mode_txt, String(s["set"]), _audio.loop_source(),
 		_exhaust, (" + " + _outlet) if _outlet != "" else ""]
 	_spec_view.cylinders = 8 if _engine_id == "eng_v8" else (4 if _body == "canter" else 6)

@@ -27,7 +27,7 @@ const CHOICES: Dictionary = {
 	"controls": {"options.touch_overlay": ["touch_overlay", [0, 1, 2]]},
 	"graphics": {"options.menu_bg": ["menu_bg", ["a", "b"]], "options.race_cam": ["race_cam", ["near", "standard", "far", "cinema", "orbit"]],
 		"options.mirror": ["mirror_mode", [0, 1, 2]], "options.cockpit_sway": ["cockpit_sway", [0, 1, 2]]},
-	"audio": {"options.engine_sound": ["engine_sound", ["", "loops", "rec", "synth", "mix", "old"]], "options.voice_subs": ["voice_subs", [0, 1, 2]]},
+	"audio": {"options.engine_sound": ["engine_sound", ["", "loops", "el", "rec", "synth", "mix", "old"]], "options.voice_subs": ["voice_subs", [0, 1, 2]]},
 }
 const SLIDERS: Dictionary = {
 	"controls": {"options.touch_size": "touch_scale"},

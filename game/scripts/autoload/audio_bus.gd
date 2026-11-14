@@ -6,6 +6,8 @@ extends Node
 const ROOT := "res://assets/audio/"
 const FOLDERS: Array[String] = ["engines/", "sfx/truck/", "sfx/crash/", "sfx/ambient/", "sfx/ui/", "sfx/net/", "music/"]
 const LOOP_HINTS: Array[String] = ["_loop", "_idle", "_low", "_mid", "_high", "_whine", "_layer", "_rattle", "jake_brake", "engine_damaged"]
+## T-404: files whose name STARTS with one of these always loop (el_<voice>_<on|off>_<rpm>.ogg: an OGG has no loop chunk).
+const LOOP_PREFIXES: Array[String] = ["el_"]
 
 var _streams: Dictionary = {}
 var _warming: Dictionary = {}       # T-362: name -> path being loaded in the background (see `warm`)
@@ -215,6 +217,9 @@ func stream(name: String) -> AudioStream:
 		var looping: bool = name.begins_with("music_") or _is_music(name)
 		for h in LOOP_HINTS:
 			if name.contains(h):
+				looping = true
+		for pre in LOOP_PREFIXES:
+			if name.begins_with(pre):
 				looping = true
 		if found is AudioStreamMP3:
 			(found as AudioStreamMP3).loop = looping

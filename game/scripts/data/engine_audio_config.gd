@@ -7,10 +7,11 @@ extends Resource
 ##   old   = the ElevenLabs loops (T-173/T-178) on the player's truck (rivals stay on the synthesized loops)
 ##   synth = procedural diesel (DieselSynth) for the engine core; turbo, jake brake, pops and rattle stay loops
 ##   mix   = procedural below `crossover_hz` + loops above it (body from the synth, texture from the loops)
+##   el    = T-404: ElevenLabs clips retuned to the firing rate (el_*, tools/el_engine_t404.py) as the ON/OFF loops
 ## Rivals and other trucks always use loops (cost).
 
-@export_enum("rec", "loops", "synth", "mix", "old") var mode: String = "loops"
-@export_enum("rec", "loops", "synth", "mix", "old") var mode_mobile: String = "loops"
+@export_enum("rec", "loops", "synth", "mix", "old", "el") var mode: String = "loops"
+@export_enum("rec", "loops", "synth", "mix", "old", "el") var mode_mobile: String = "loops"
 @export var crossover_hz: float = 300.0
 ## Synth sample rate on PC and in the light version (phones).
 @export var rate_pc: int = 22050
@@ -21,3 +22,7 @@ extends Resource
 @export var buffer_s: float = 0.08
 ## Synth level against the loops (dB), measured with tools/render_t220_audio.sh.
 @export var synth_db: float = 0.0
+## T-404: in the "el" mode the other trucks also play the el_* loops (OGG: a little more CPU per truck than the
+## synthesized .wav). Off on phones until measured there (`el_rivals_mobile`).
+@export var el_rivals: bool = true
+@export var el_rivals_mobile: bool = false
