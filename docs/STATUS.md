@@ -7,6 +7,17 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 T-409 pronta; Marco ouve `docs/audio_t409/` (README lá). Raio da abertura do duelo = `duel_bolt_t409.wav`; chegada = TAM TAM TAM `finish_slam_t409.wav` no corte lateral. Decisões: `docs/DECISOES.md` (T-409); conferência: `docs/CONFERENCIA_MARCO.md` (T-409). Testes: `-- --only=t409`.
 
+## Peças da Meshy aprovadas (T-416, 2026-11-14)
+
+Grade e baú NOVOS do Daichi (exclusivos, editor de rivais; os da T-399 ficam como alternativa) e banco, lustre e câmbio
+de interior NA LOJA (encaixe novo "Câmbio"). Decisões: `docs/DECISOES.md` (T-416); conferência: `docs/CONFERENCIA_MARCO.md`.
+Comandos (Git Bash, raiz, depois de `source tools/env.sh`):
+
+- Daichi (uma peça por processo): `"$BLENDER" -b --factory-startup -P blender/scripts/build_t416_daichi.py -- --only grille_ryujin_daichi` (ou `roofbox_shrine_daichi`)
+- Interior: `"$BLENDER" -b --factory-startup -P blender/scripts/build_t416_interior.py`
+- Dados: `python -I tools/gen_t416_data.py`; texturas: `bash tools/import_textures_3d.sh game/assets/vehicles/dekotora/accessories/boss_t416 game/assets/vehicles/dekotora/accessories/boss_t416/lod`
+- Testes: `-- --only=meshy_parts_t416` (10/10); prints: `PYTHONIOENCODING=utf-8 python -I tools/capture_t416.py [--only=ext,editor,inside,race]`
+
 ## Rodas da Meshy (T-407, 2026-11-14)
 
 6 rodas da Meshy (lote 1 da Parte 4 do 23F) como peças fora da loja, só no editor de rivais (flag `wheels_t407`). Decisões:

@@ -3695,3 +3695,40 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
 - **Decisão pendente do Marco**: ouvir `docs/audio_t404/` e escolher entre manter como opção, virar padrão em algum
   motor, apagar os 40 loops (−1,09 MB) ou pedir a versão misturada (som novo por cima do ritmo dos sintetizados, sem
   gastar créditos).
+
+## 2026-11-14 · T-416 · Peças da Meshy aprovadas: grade e baú do Daichi, banco/lustre/câmbio de interior (NEON E LUZ)
+
+**Pedido do Marco: aprovou as peças da Meshy e exigiu "PRECISA TER NEON E LUZ OK". Detalhes técnicos decididos pelo Claude
+(confirmar).** Conferência em `docs/CONFERENCIA_MARCO.md` (seção T-416).
+- **Daichi (exclusivas, fora da loja, flag `boss_parts_t399`, lendárias, preço 0)**: `grille_ryujin_daichi` ("Grade da
+  cabeça do dragão de ouro", a cabeça refinada da T-413 no meio da moldura de laca e ouro da T-399) e
+  `roofbox_shrine_daichi` ("Baú do santuário do dragão", o santuário-pagode da T-413 sobre um baú de laca com 2 lanternas
+  de pedra). **As antigas ficam** (`grille_ryu_daichi` "Grade da cara de dragão" e `roofbox_ryu_daichi` "Baú de teto do
+  dragão") como alternativa: campo novo `PartDef.alt_of` (a nova aponta a antiga); o editor de rivais não avisa "duas
+  exclusivas no mesmo encaixe" para esse par (`RivalExclusive`), mas continua avisando para qualquer outro par.
+- **Luz e neon**: a emissão da Meshy virou MÁSCARA (nunca textura): olhos e brasas da cabeça = `lamp_tail` (acendem à
+  noite sem piscar), lanternas do santuário = `lamp_ruby` animadas; neon de contorno = papel `deco_neon` (vermelho de
+  fábrica, troca com a cor L/R), contorno de LED da grade = `deco_led`; o baú acende EM ONDA da esquerda para a direita
+  (`light_anim` "wave", fase na UV.x, como o baú da T-399). O ouro da Meshy virou o ouro do jogo (`paint_gold`, matcap:
+  brilha de dia e de noite); preto/vermelho/marfim ficam na textura (cor gravada + normal, sem metal).
+- **LOD em peça comum (novo)**: `model_lod` + `lod_m` (15 m) no catálogo valem agora para qualquer peça montada por
+  `AccessoryCatalog.attach` e para a peça de cima do deque (`TruckNode._mount_top`): LOD0 até 15 m, LOD1 até 90 m, só o
+  LOD1 na qualidade Baixa (como as rodas da T-407). Triângulos: grade 9.270 (LOD1 3.934), baú 10.837 (LOD1 4.047);
+  originais 1,36 e 1,49 milhão. Teto pedido (12 mil / 18 mil) respeitado; o LOD1 cabe no orçamento de uma peça (4.500).
+- **Medidas**: cabeça achatada em relevo (9,4 cm de fundo, como a grade da T-399: mais funda sai da caixa do encaixe);
+  baú com 0,65 m de altura total (mais alto não cabe em cima do deque nas cabines altas, `stack_max_y`). Grade embutida
+  aceita até 5 cm no vão dos faróis, como as da loja e a da T-399 (`LEVE_OK`).
+- **Texturas (ETC2)**: grade cor 512 + normal 256 (a cabeça é quase toda ouro do jogo, sem textura); baú cor 1024 +
+  normal 512; LOD1 só cor 256.
+- **Interior (LOJA, de todos)**: `int_seat_velvet_t416` (Bancos), `int_chandelier_t416` (Enfeite pendurado) e
+  `int_shift_dragon_t416` (**encaixe novo "Câmbio"**, `int_shift`, na subcategoria INTERIOR). Preço/Destaque PROPOSTOS na
+  faixa do interior da loja: banco 22.000/14, lustre 20.000/14, câmbio 14.000/10; incomum; peso 0 (como todo interior).
+  Muda a decisão da T-391 só para estas 3 (as 6 da T-390 continuam fora da loja).
+- **Material do interior = chaves do CockpitLook** (`.json` `"look_keys": true`; o modelo veio cinza): veludo roxo
+  (`velvet_purple`), ouro, laca, metal; luzes `neon` (fita de LED rosa nos frisos do banco), `lantern` (lanterna do
+  lustre, acesa também de dia), `crystal`, `eye_red` (olhos do dragão). Acendem mais à noite junto com o farol.
+- **O lustre ilumina a cabine**: com ele instalado, a luz da cabine passa a ser âmbar, no centro da lanterna, com força
+  0,55 (a de fábrica é 0,10), e o lustre balança como o da T-234. Fica 16 cm atrás do retrovisor interno e acima dos
+  olhos; o rádio PX de fábrica continua. O câmbio fica no alto da alavanca, virado para o motorista; a mão esquerda
+  pousa em cima dele.
+- **Peso no APK** (ETC2 + cenas importadas + miniaturas): 2,9 MB para as 5 peças (limite do teste 3,2 MB).

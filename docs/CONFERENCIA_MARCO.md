@@ -1396,3 +1396,39 @@ clique em "Novo (ElevenLabs afinado)" e use ACELERAR / SOLTAR / DIRIGIR.
 5. Gerar de novo só o V8 acelerando (cerca de 300 créditos), se o resto agradar.
 
 **Custo:** 1.900 créditos de 30.000 (restam 28.100; a reserva de 15.000 para as vozes dos chefes está intacta).
+
+## T-416 — A CONFERIR e A DECIDIR (peças da Meshy no jogo: grade e baú do Daichi, banco/lustre/câmbio, 2026-11-14)
+
+**Qual é qual (Daichi):**
+- NOVA "Grade da cabeça do dragão de ouro" = a cabeça dourada da Meshy. ANTIGA (alternativa) "Grade da cara de dragão".
+- NOVO "Baú do santuário do dragão" = o pagode com o dragão e 2 lanternas. ANTIGO (alternativa) "Baú de teto do dragão".
+- As duas versões aparecem lado a lado no editor de rivais; a ficha da nova diz "Alternativa à ...".
+
+**Como testar (editor de rivais):**
+1. Menu > Editor de rivais > Daichi Shirogane > Garagem.
+2. DECORAÇÃO > FRENTE > Grade frontal: escolha "Grade da cabeça do dragão de ouro" e INSTALAR.
+3. TETO > Segunda parte do teto: "Baú do santuário do dragão" (vai em cima do "Deque do Oyabun" se ele estiver instalado).
+4. Botão NOITE (embaixo, à direita): os olhos e a boca do dragão acendem em vermelho e o neon de contorno acende; no baú,
+   as lanternas e o neon acendem EM ONDA, da esquerda para a direita.
+
+**Como testar (interior, LOJA):**
+1. Garagem > DECORAÇÃO > INTERIOR: "Banco capitonê de veludo roxo", "Lustre de borlas aceso" e o encaixe novo "Câmbio"
+   com "Câmbio de dragão de ouro". Compre e instale.
+2. CÂMERA > POR DENTRO: banco roxo com frisos dourados e fita de LED rosa; arraste para cima para ver o lustre; para
+   baixo, perto do volante, para ver o dragão na alavanca (olhos vermelhos).
+3. NOITE: a lanterna do lustre deixa a cabine âmbar; os LEDs do banco e os olhos do dragão acendem.
+4. Na corrida, tecla F (câmera de dentro): o lustre fica acima da vista (não tapa a estrada); olhe para a esquerda (Q)
+   para ver o câmbio de dragão.
+
+**Imagens:** `docs/capturas_t416/` (`t416_daichi_pecas.png` nova x antiga, dia e noite; `t416_daichi_caminhao.png`;
+`t416_bau_onda.png`; `t416_editor.png`; `t416_interior.png`; `t416_blender_*.png` = as peças sozinhas).
+
+**Números:** grade 9.270 triângulos de perto (3.934 de longe), baú 10.837 (4.047); a Meshy tinha 1,36 e 1,49 milhão.
+Banco 5.231, lustre 4.074, câmbio 3.037 (limite do interior 6.000). Peso no APK das 5 peças: 2,9 MB.
+
+**A decidir:**
+1. Preço/Destaque do interior (proposta): banco 22.000/+14, lustre 20.000/+14, câmbio 14.000/+10; raridade incomum.
+2. As antigas do Daichi (grade e baú da T-399) ficam como alternativa ou saem do jogo?
+3. Montar a grade e o baú novos no caminhão do Daichi (hoje o rival ainda usa as peças da loja; o editor monta).
+4. O neon da grade e do baú segue a cor L/R da peça: no caminhão do Daichi, se a cor dele usar neon âmbar, o contorno
+   fica âmbar. Prefere o contorno SEMPRE vermelho?

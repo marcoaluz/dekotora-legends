@@ -1801,6 +1801,26 @@ Armadilhas:
 - **Cubo de fábrica**: a roda nova fica por cima do cubo de fábrica, que sobra além da face do pneu. Para medir, use
   `game/tools_dev/probe_t407_wheel_face.gd` (`godot --headless --path game -s res://tools_dev/probe_t407_wheel_face.gd`).
 
+## Peças da Meshy com luz e LOD (T-416)
+
+- Blender: `build_t416_daichi.py -- --only ID` (1 peça por processo; malha original de 1,4 mi) e `build_t416_interior.py`
+  (lib `lib/t416_meshy.py`: redução + UV nova + bake de cor/normal + emissão da Meshy só como MÁSCARA de luz).
+- Triângulo da Meshy vira material do jogo pela textura gravada: ouro = `paint_gold` (matcap), luz = `lamp_tail` (fixa,
+  acende à noite) ou `lamp_ruby` (anima; fase na UV.x para `light_anim`), resto = textura `t416_<id>` sem metal.
+- LOD em peça comum: `model_lod` + `lod_m` no catálogo -> `AccessoryCatalog.add_lod` (em `attach` e em
+  `TruckNode._mount_top`); LOD1 filho `part_lod1` com meta `part_lod` (as medidas ignoram). Rodas continuam em TruckWheels.
+- Interior com materiais por CHAVE do CockpitLook: `.json` `"look_keys": true` -> `CockpitParts` troca cada superfície por
+  `look.mat(nome)`. Chaves novas: `velvet_purple`, `lacquer`, `lantern`, `eye_red`. Pasta própria `interior/meshy_t416/`
+  (o teste `meshy_t390` varre a pasta da T-390 e exige textura).
+- Kinds novos do InteriorParts: `chandelier` (encaixe `int_hang`, pivô no gancho; `CockpitView.chandelier` balança;
+  `look.set_lamp` = luz âmbar da cabine) e `shifter` (encaixe novo `int_shift`; `CockpitDriver` tira a manopla).
+- Exclusivas alternativas: `PartDef.alt_of` = id da outra exclusiva do mesmo rival e encaixe (sem aviso "same_slot").
+- Armadilhas: (a) grade com relevo mais fundo que ~11 cm sai da caixa do encaixe; (b) baú mais alto que ~0,67 m não
+  cabe em cima do deque nas cabines altas; (c) triângulo < 1e-8 m² reprova (`MeshAudit`): triangule e apague no Blender;
+  (d) o lustre no lugar do da T-234 bate no retrovisor interno (vai 16 cm para trás); (e) a peça de cima do deque não
+  passa por `attach` (`_mount_top`): o LOD dela é ligado lá.
+- Teste `-- --only=meshy_parts_t416`; prints `python -I tools/capture_t416.py`.
+
 ## Sons da largada/chegada (T-409)
 
 - **FinishSlam** (`game/scripts/audio/finish_slam.gd`): lê `RaceCinema.cut_kind()` e `cut_elapsed()` depois da câmera; toca o TAM TAM TAM uma vez por corrida, no corte lateral.
