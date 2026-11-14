@@ -59,7 +59,8 @@ func test_rules_on_open_bodies() -> void:
 	var rear: PartDef = TruckConfig.part_def("rearpaint_hoo")
 	check_eq(PartRules.reason_key(mural, "dump", "chata"), "", "mural cabe na cacamba (D2)")
 	check_eq(PartRules.reason_key(rear, "dump", "jac"), "", "pintura da traseira cabe na cacamba")
-	check_eq(PartRules.reason_key(mural, "graneleira", "chata"), "reason.use_gates", "graneleira: a imagem vai nas tampas")
+	# T-398: na graneleira/Lona verde o mural agora vai NA LONA (antes: "a imagem vai nas tampas"; as tampas continuam)
+	check_eq(PartRules.reason_key(mural, "graneleira", "chata"), "", "graneleira: o mural vai na lona (T-398)")
 	check_eq(PartRules.reason_key(TruckConfig.part_def("rocket_round"), "dump", "chata"), "reason.unfit_box", "foguete continua so no bau")
 	for id in LEDS:
 		for body in ["dump", "graneleira", "tarp"]:

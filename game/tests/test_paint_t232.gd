@@ -120,10 +120,7 @@ func test_truck_node_mounts_glows_and_never_dents() -> void:
 		var nodes: int = 0
 		for id in ["mural_koi", "rearpaint_oni", "roofpaint_03"]:
 			nodes += (t._acc_nodes.get(id, []) as Array).size()
-		if body == "graneleira":
-			check_eq(nodes, 0, "graneleira: pinturas guardadas")
-			t.free()
-			continue
+		# (T-398: na graneleira as pinturas vao NA LONA, antes ficavam guardadas; mesmas regras de brilho e de nao amassar)
 		check_eq(nodes, 4, "%s: mural nos 2 lados + traseira + teto" % body)
 		t.set_mural_glow(0.8)
 		var mat: StandardMaterial3D = (t._acc_nodes["mural_koi"][0] as Node3D).get_meta("paint_mat")

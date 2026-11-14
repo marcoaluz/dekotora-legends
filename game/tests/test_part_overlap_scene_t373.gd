@@ -47,6 +47,12 @@ const KNOWN_COMBO: Dictionary = {
 ## "encaixe@carga" -> motivo (nenhuma peca daquele encaixe naquela carga e medida): encaixe a medir de novo (lista B).
 const KNOWN_SLOT_BODY: Dictionary = {
 	"rear_bumper@tanker": "para-choque traseiro 8-11 cm atras do tanque, cromo do tanque atravessa o topo (encaixe rear_bumper do tanque a medir de novo)",
+	# T-398: pintura NA LONA = pele 6 mm por fora da lona de fabrica (TarpSkin); arcos, trilhos do teto da graneleira, cordas e
+	# cintas passam por cima/atravessam de proposito (a lona fica embaixo deles). Conferida no test_paint_t398.
+	"mural@graneleira": "lona estampada (T-398)", "rear_paint@graneleira": "lona estampada (T-398)",
+	"roof_paint@graneleira": "lona estampada (T-398)", "mural@tarp": "lona estampada (T-398)",
+	"rear_paint@tarp": "lona estampada (T-398)", "roof_paint@tarp": "lona estampada (T-398)",
+	"roof_paint@dump": "lona estampada na lona da cacamba (T-398)",
 }
 ## Pares de pecas que podem se tocar entrando ate 3 cm (pe/alca do farol auxiliar no para-choque ou na extensao).
 const PAIR_LEVE_PREFIX: Array = ["aux_"]

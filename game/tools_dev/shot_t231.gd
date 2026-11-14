@@ -185,6 +185,10 @@ func _mount(j: Dictionary) -> void:
 		"roof_back": [Vector3(-3.0, 6.2, 5.5), Vector3(0.0, 3.0, mid * 0.5)],
 		"roof": [Vector3(0.01, 16.0, mid + 0.01), Vector3(0.0, 3.0, mid)],
 		"roof_corner": [Vector3(-2.6, 4.6, 1.8), Vector3(-1.0, 3.2, -0.6)],
+		# T-398: lona estampada de perto (lado direito de tras para a frente), 3/4 de tras pela esquerda, quina do teto
+		"tarp_close": [Vector3(4.4, 3.0, 0.6), Vector3(1.2, 2.4, -3.0)],
+		"tarp_l34": [Vector3(-7.8, 4.0, 4.2), Vector3(0.0, 2.3, mid * 0.75)],
+		"tarp_edge": [Vector3(3.2, 4.4, -1.2), Vector3(1.0, 3.0, -3.6)],
 		"roof_front": [Vector3(-2.8, 4.8, front + 1.2), Vector3(-0.8, 3.2, front + 3.6)],
 		# T-233: frente (para-choque, retrovisor), escada e saia
 		"front34": [Vector3(-4.6, 1.5, front - 5.2), Vector3(0.0, 1.1, front + 0.9)],
