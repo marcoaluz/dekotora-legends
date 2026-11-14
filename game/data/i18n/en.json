@@ -240,6 +240,7 @@
  "dialog.skip": "SKIP",
  "dialog.you": "YOU",
  "reason.campaign_reward": "Campaign prize: beat %s",
+ "reason.campaign_reward_n": "Campaign prize: beat %s %d times",
  "menu.campaign_sub": "story and bosses",
  "menu.freight_sub": "cargo, deadline, payday",
  "options.boss_difficulty": "Boss difficulty",
@@ -255,6 +256,7 @@
  "part.rearpaint_ryu_t337": "Rear: Daigo's Dragon Eye (exclusive)",
  "part.roofpaint_ryu_t337": "Roof: Daigo's Dragon and Strength (exclusive)",
  "garage.boss_reward_short": "Beat %s",
+ "garage.boss_reward_short_n": "Beat %s %d times",
  "market.boss_ready": "accepts the challenge",
  "market.boss_refuses": "still refuses",
  "menu.plate_money": "Money",
@@ -1780,5 +1782,8 @@
  "part.wallrear_anime_quimono_b": "Rear (wallpaper): Lady in red kimono (2)",
  "part.wallrear_anime_lua": "Rear (wallpaper): Lady of the moon and the torii",
  "part.wallrear_anime_cyber": "Rear (wallpaper): Cyber lady and the dekotora",
- "part.wallroof_anime_neon": "Roof (wallpaper): Neon city and the kimono lady"
+ "part.wallroof_anime_neon": "Roof (wallpaper): Neon city and the kimono lady",
+ "part.wall_reika_gatos": "Reika · Plush cats (sides)",
+ "part.wallrear_reika_urso": "Reika · Teddy bear at the torii (rear)",
+ "part.wallroof_reika_urso": "Reika · Teddy bear on the skull (roof)"
 }

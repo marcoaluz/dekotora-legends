@@ -7,7 +7,8 @@ Uso (raiz do projeto, Python do sistema):
               game/assets/vehicles/dekotora/paint_t299/fontes.json)
   --no-build  nao chama o Blender; --no-godot nao reimporta as texturas no Godot
   --sheet     folhas de revisao dos recortes (recortes_<grupo>.jpg) nessa pasta
-Passos: (1) varre docs/Murais (md5: copia repetida e ignorada); (2) Blender gera a textura + emissao das imagens da
+Passos: (1) varre docs/Murais e (T-397) cada docs/Personagens/<nome>/Pintura do caminhão (md5: copia repetida e
+ignorada); (2) Blender gera a textura + emissao das imagens da
 tabela que faltam (`blender/scripts/build_t299_murais.py`); (3) catalogo (`catalog.json`, fit "paint", recortes
 `crop`), .tres e nome pt-BR de TODAS as pecas da tabela (idempotente; peca que ja existe so e atualizada);
 (4) `tools/import_textures_3d.sh` (VRAM + mipmaps). Miniaturas da garagem: o comando sai no fim (precisa de janela).
@@ -20,6 +21,7 @@ import os
 import struct
 import subprocess
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -29,6 +31,7 @@ from lib import t299_murais as T  # noqa: E402
 GAME = os.path.join(ROOT, "game")
 CATALOG = os.path.join(GAME, "assets", "vehicles", "dekotora", "catalog.json")
 I18N = os.path.join(GAME, "data", "i18n", "pt-BR.json")
+I18N_EN = os.path.join(GAME, "data", "i18n", "en.json")
 PARTS = os.path.join(GAME, "data", "parts")
 EXTS = (".png", ".jpg", ".jpeg")
 SLOT = {"mural": ("mural", "mural_r", "mural_l", "SOCKET_mural_r", "SOCKET_mural_l", 'left", "right'),
@@ -89,45 +92,73 @@ def spec_hash(stem):
 
 
 # ------------------------------------------------------------------------------------------------ 1. varredura
+def nfc(s):
+    return unicodedata.normalize("NFC", s)
+
+
+def scan_dirs():
+    """docs/Murais e (T-397) cada docs/Personagens/<nome>/Pintura do caminhão (acento comparado em NFC)."""
+    out = [os.path.join(ROOT, T.SRC_DIR)]
+    pdir = os.path.join(ROOT, T.PERSON_DIR)
+    if os.path.isdir(pdir):
+        for who in sorted(os.listdir(pdir)):
+            d = os.path.join(pdir, who)
+            if not os.path.isdir(d):
+                continue
+            for sub in sorted(os.listdir(d)):
+                if nfc(sub).lower() == nfc(T.PERSON_PAINT).lower() and os.path.isdir(os.path.join(d, sub)):
+                    out.append(os.path.join(d, sub))
+    return out
+
+
 def scan():
-    base = os.path.join(ROOT, T.SRC_DIR)
-    by_src = {v["src"]: k for k, v in T.SOURCES.items()}
+    murais = os.path.join(ROOT, T.SRC_DIR)
+    by_src = {nfc(T.src_rel(k)): k for k in T.SOURCES}      # caminho a partir da raiz (T-337/T-397: `base` fora de docs/Murais)
     known_md5 = {}
     for stem, v in T.SOURCES.items():
         f = os.path.join(ROOT, T.src_rel(stem))
         if os.path.exists(f):
             known_md5[md5(f)] = stem
     rep = {"tabela": [], "duplicada": [], "outra": [], "nova": [], "faltando": []}
-    for d, _dirs, files in os.walk(base):
-        for name in sorted(files):
-            if not name.lower().endswith(EXTS):
-                continue
-            path = os.path.join(d, name)
-            rel = os.path.relpath(path, base).replace(os.sep, "/")
-            if rel in by_src:
-                rep["tabela"].append((rel, by_src[rel]))
-                continue
-            h = md5(path)
-            if h in known_md5:
-                rep["duplicada"].append((rel, known_md5[h]))
-                continue
-            other = next((why for k, why in T.OTHER.items() if rel == k or rel.startswith(k)), "")
-            if other:
-                rep["outra"].append((rel, other))
-                continue
-            w, hh = image_size(path)
-            a = w / hh
-            hint = ("mural (lateral) + traseira" if a >= 2.4 else "traseira + mural (faixa 3:1 do meio)" if a >= 1.3
-                    else "traseira" if a >= 0.8 else "teto (vertical)")
-            rep["nova"].append((rel, "%dx%d (%.2f:1) -> sugestão: %s" % (w, hh, a, hint)))
+    for base in scan_dirs():
+        for d, _dirs, files in os.walk(base):
+            for name in sorted(files):
+                _scan_file(rep, murais, base, os.path.join(d, name), by_src, known_md5)
     for stem, v in T.SOURCES.items():
         if not os.path.exists(os.path.join(ROOT, T.src_rel(stem))):
             rep["faltando"].append((T.src_rel(stem), stem))
     return rep
 
 
+def _scan_file(rep, murais, base, path, by_src, known_md5):
+    """Classifica uma imagem: na tabela, copia repetida (md5), de outra tarefa ou nova."""
+    if not path.lower().endswith(EXTS):
+        return
+    root_rel = nfc(os.path.relpath(path, ROOT).replace(os.sep, "/"))
+    # docs/Murais: relativo a ela (como antes); pastas de personagem (T-397): a partir da raiz
+    rel = os.path.relpath(path, base).replace(os.sep, "/") if base == murais else root_rel
+    if root_rel in by_src:
+        rep["tabela"].append((rel, by_src[root_rel]))
+        return
+    h = md5(path)
+    if h in known_md5:
+        rep["duplicada"].append((rel, known_md5[h]))
+        return
+    other = next((why for k, why in T.OTHER.items() if base == murais and (rel == k or rel.startswith(k))), "")
+    if other:
+        rep["outra"].append((rel, other))
+        return
+    w, hh = image_size(path)
+    a = w / hh
+    hint = ("mural (lateral) + traseira" if a >= 2.4 else "traseira + mural (faixa 3:1 do meio)" if a >= 1.3
+            else "traseira" if a >= 0.8 else "teto (vertical)")
+    if base != murais:                                  # T-397: caminhao de personagem (left/right/rear/top no nome)
+        hint += "; personagem: copiar o bloco T-397 de lib/t299_murais.py (sem recorte nem espelho)"
+    rep["nova"].append((rel, "%dx%d (%.2f:1) -> sugestão: %s" % (w, hh, a, hint)))
+
+
 def print_scan(rep):
-    labels = {"tabela": "na tabela (T-299/T-303)", "duplicada": "cópia repetida (mesmos bytes; ignorada)",
+    labels = {"tabela": "na tabela (T-299/T-303/T-397)", "duplicada": "cópia repetida (mesmos bytes; ignorada)",
               "outra": "de outra tarefa (não mexo)", "nova": "NOVA (falta escolher rosto/lado/brilho na tabela)",
               "faltando": "na tabela mas o arquivo sumiu"}
     for k in ("tabela", "duplicada", "outra", "nova", "faltando"):
@@ -237,9 +268,11 @@ def entry(pc):
 def gen_data():
     cat = json.load(open(CATALOG, encoding="utf-8"))
     tr = json.load(open(I18N, encoding="utf-8"))
+    tr_en = json.load(open(I18N_EN, encoding="utf-8"))
     idx = {x["id"]: i for i, x in enumerate(cat["accessories"])}
     new, upd = [], []
     tr_changed = False
+    en_changed = False
     for pc in T.PIECES:
         stems = [s for s, _f, _c in T.sides(pc).values()]
         if not all(os.path.exists(os.path.join(out_of(s), s + ".jpg")) for s in stems):
@@ -259,11 +292,17 @@ def gen_data():
         if ("part." + pc["id"]) not in tr:          # T-337: so se faltar (a T-309 tirou os kanji de 4 nomes; nao desfazer)
             tr["part." + pc["id"]] = pc["name"]
             tr_changed = True
+        if pc.get("name_en") and ("part." + pc["id"]) not in tr_en:   # T-397: nome em ingles na tabela (so se faltar)
+            tr_en["part." + pc["id"]] = pc["name_en"]
+            en_changed = True
     if write_if_changed(CATALOG, json.dumps(cat, ensure_ascii=False, indent=2)):
         say("  catalog.json gravado")
     if tr_changed:                                  # o pt-BR pode estar sendo editado por outra tarefa: so se faltar nome
         write_if_changed(I18N, json.dumps(tr, ensure_ascii=False, indent=1) + "\n")
         say("  pt-BR.json gravado")
+    if en_changed:
+        write_if_changed(I18N_EN, json.dumps(tr_en, ensure_ascii=False, indent=1) + "\n")
+        say("  en.json gravado")
     return new, upd
 
 

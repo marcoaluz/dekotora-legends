@@ -326,6 +326,61 @@ PIECES += [
 ]   # nomes em ingles: game/data/i18n/en.json (a ferramenta so confere o pt-BR)
 
 
+# ------------------------------------------------------------------------------------------------ T-397
+# Pinturas que o Marco fez para o caminhao de uma PERSONAGEM (pasta docs/Personagens/<nome>/Pintura do caminhão), para
+# ele montar o caminhao dela depois (garagem e editor de rivais). As imagens ja vem no tamanho das texturas do jogo
+# (mural 1536x512 = 3:1, traseira 768x640, teto 320x960): a textura e a imagem inteira, SEM espelho e SEM recorte nosso
+# (o 3:1 do mural e o 1:3 do teto pegam a imagem toda; o resto e o encaixe de sempre por caminhao: PaintFit estica ate
+# 25% e corta so a sobra das bordas em bau mais comprido, e a faixa 20:1 das tampas da graneleira).
+# Lado esquerdo = a imagem "left", lado direito = a "right" (como o Marco deu; nao seguimos a regra do rosto para a frente).
+# Grupo Wallpapers; nome comeca com o nome da personagem. Regra do Marco (T-397): pintura de CHEFE e lendaria e so sai
+# depois de vencer o chefe pela 2a vez (`reward_of` = id do chefe; GameState/BossRewards da de graca na vitoria da revanche,
+# RivalDef.reward_wins). Bots e rivais aleatorios NAO usam (listas fixas em TruckConfig).
+PERSON_DIR = "docs/Personagens"          # a ferramenta varre <PERSON_DIR>/*/Pintura do caminhão
+PERSON_PAINT = "Pintura do caminhão"
+SRC_T397 = PERSON_DIR + "/Reika Nakamura - Gotica/" + PERSON_PAINT
+OUT_T397 = "game/assets/vehicles/dekotora/paint_t397"
+ORIGIN_T397 = ("arte do Marco (pintura do caminhão da Reika Nakamura, docs/Personagens/Reika Nakamura - Gotica), uso por "
+               "decisão dele (grupo Wallpapers, T-397; ver docs/CREDITOS_MURAIS.md)")
+GOTH_PINK = (1.0, 0.45, 0.8)            # janelas do pagode
+GOTH_RED = (0.92, 0.12, 0.14)           # coracao costurado, olho do ursinho
+LANT_RED = (1.0, 0.32, 0.22)            # lanternas 夢 do torii
+_G = {"group": "Reika", "task": "T-397", "out": OUT_T397, "origin": ORIGIN_T397, "base": SRC_T397}
+SOURCES.update({
+    # gato de pelucia preto sentado: olho amarelo, X no outro olho, coleira, coracao costurado; lua, pagode, torii, correntes
+    "reika_gato_l": dict(_G, src="gothic_cat_left_1536x512.png", text=False, max=(1536, 512), focus=(0.55, 0.32),
+                         mural_fy=0.5,
+                         glow=[(0.483, 0.23, 0.12, 0.13, YEL, 0.38, 1.3), (0.27, 0.07, 0.3, 0.3, None, None, 0.45),
+                               (0.19, 0.4, 0.1, 0.12, GOTH_PINK, 0.38, 1.0), (0.609, 0.73, 0.12, 0.13, GOTH_RED, 0.34, 1.0)]),
+    # gato de pelucia preto deitado: rosto a esquerda (olho amarelo), leque com sakura, coracao, medalha da patinha
+    "reika_gato_r": dict(_G, src="gothic_cat_right_1536x512.png", text=False, max=(1536, 512), focus=(0.36, 0.6),
+                         mural_fy=0.5,
+                         glow=[(0.306, 0.766, 0.13, 0.14, YEL, 0.38, 1.3), (0.713, 0.84, 0.13, 0.14, GOTH_RED, 0.34, 1.0),
+                               (0.068, 0.1, 0.11, 0.11, GOLD, 0.34, 0.9)]),
+    # ursinho de pelucia preto com cachecol vermelho, katana, torii com 2 lanternas 夢 (kanji: nunca espelhar), lua, rosas
+    "reika_urso_rear": dict(_G, src="gothic_bear_rear_768x640.png", text=True, max=(768, 640), focus=(0.47, 0.45),
+                            glow=[(0.436, 0.39, 0.035, 0.035, GOTH_RED, 0.36, 1.4), (0.508, 0.2, 0.24, 0.24, None, None, 0.45),
+                                  (0.71, 0.47, 0.07, 0.1, LANT_RED, 0.38, 1.2), (0.927, 0.42, 0.07, 0.1, LANT_RED, 0.38, 1.2),
+                                  (0.09, 0.43, 0.09, 0.1, LANT_RED, 0.38, 0.9)]),
+    # ursinho com cachecol xadrez sentado numa caveira; lua, pagode, sakura, rosas (ja em pe, 1:3: lua na frente)
+    "reika_urso_top": dict(_G, src="gothic_bear_top_320x960.png", text=False, max=(320, 960), roof_upright=True,
+                           focus=(0.5, 0.5),
+                           glow=[(0.297, 0.47, 0.03, 0.03, YEL, 0.38, 1.3), (0.5, 0.156, 0.115, 0.115, None, None, 0.45),
+                                 (0.73, 0.28, 0.06, 0.08, LANT_RED, 0.38, 0.9)]),
+})
+# price/fame = PROPOSTA (lendaria, a mesma faixa das pinturas do chefe 1 da T-337): o Marco pode mudar. A peca vem de
+# graca; o preco so vale para vender/valor e o Destaque conta no caminhao.
+_Wr = {"group": "wallpapers", "task": "T-397", "reward_of": "boss_punk", "rarity": "lendaria", "fame_min": 60}
+PIECES += [
+    dict(_Wr, id="wall_reika_gatos", kind="mural", name="Reika · Gatos de pelúcia (laterais)",
+         name_en="Reika · Plush cats (sides)", R=("reika_gato_r", False), L=("reika_gato_l", False), price=60000, fame=46),
+    dict(_Wr, id="wallrear_reika_urso", kind="rear", name="Reika · Ursinho do torii (traseira)",
+         name_en="Reika · Teddy bear at the torii (rear)", src="reika_urso_rear", price=30000, fame=26),
+    dict(_Wr, id="wallroof_reika_urso", kind="roof", name="Reika · Ursinho da caveira (teto)",
+         name_en="Reika · Teddy bear on the skull (roof)", src="reika_urso_top", price=24000, fame=20),
+]
+
+
 # ------------------------------------------------------------------------------------------------ contas (sem bpy)
 def src_rel(stem: str) -> str:
     """Caminho da imagem original relativo a raiz do projeto (T-337: `base` = outra pasta que nao docs/Murais)."""

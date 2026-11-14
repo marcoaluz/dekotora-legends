@@ -2,21 +2,21 @@
  "ryu_mural_l": {
   "src": "Esquerdo.png",
   "md5": "96ea5877244c288b32e5079ca8215f0b",
-  "spec": "8c1f6ce4e261"
+  "spec": "ebd26cfb31b9"
  },
  "ryu_mural_r": {
   "src": "Direito.png",
   "md5": "5b789df77021a10530964ec5e6672732",
-  "spec": "38ead4f5fd88"
+  "spec": "98efebc15afd"
  },
  "ryu_rear": {
   "src": "Traseiro.png",
   "md5": "692baa4ddb1edde2b0ad8da06179c225",
-  "spec": "06bd7d346425"
+  "spec": "b72164afafbb"
  },
  "ryu_roof": {
   "src": "CIma.png",
   "md5": "06e46ec4001549d99d22e5b99046c66f",
-  "spec": "15eabad28f42"
+  "spec": "b70b08520e19"
  }
 }

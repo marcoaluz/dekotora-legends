@@ -18833,6 +18833,273 @@
       "stack": null,
       "light_anim": "tiers",
       "rare": true
+    },
+    {
+      "id": "wall_reika_gatos",
+      "name": "Reika · Gatos de pelúcia (laterais)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão da Reika Nakamura, docs/Personagens/Reika Nakamura - Gotica), uso por decisão dele (grupo Wallpapers, T-397; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_gato_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_gato_r_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.36,
+              0.6
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_gato_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_gato_r_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.525,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.36,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_gato_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_gato_l_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.55,
+              0.32
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_gato_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_gato_l_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.245,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.55,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "gothic_cat_left_1536x512.png",
+          "gothic_cat_right_1536x512.png"
+        ],
+        "task": "T-397"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wallrear_reika_urso",
+      "name": "Reika · Ursinho do torii (traseira)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão da Reika Nakamura, docs/Personagens/Reika Nakamura - Gotica), uso por decisão dele (grupo Wallpapers, T-397; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_urso_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_urso_rear_emit.png",
+            "aspect": 1.17,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              0.975,
+              1.0
+            ],
+            "focus": [
+              0.482,
+              0.45
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_urso_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_urso_rear_emit.png",
+            "aspect": 2.2,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.17727,
+              1.0,
+              0.54545
+            ],
+            "focus": [
+              0.47,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_urso_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_urso_rear_emit.png",
+            "aspect": 5.0,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.33,
+              1.0,
+              0.24
+            ],
+            "focus": [
+              0.47,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "gothic_bear_rear_768x640.png"
+        ],
+        "task": "T-397"
+      }
+    },
+    {
+      "id": "wallroof_reika_urso",
+      "name": "Reika · Ursinho da caveira (teto)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão da Reika Nakamura, docs/Personagens/Reika Nakamura - Gotica), uso por decisão dele (grupo Wallpapers, T-397; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t397/reika_urso_top.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t397/reika_urso_top_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              320,
+              960
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "gothic_bear_top_320x960.png"
+        ],
+        "task": "T-397"
+      }
     }
   ]
 }

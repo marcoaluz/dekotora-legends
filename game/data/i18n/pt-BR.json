@@ -240,6 +240,7 @@
  "dialog.skip": "PULAR",
  "dialog.you": "VOCÊ",
  "reason.campaign_reward": "prêmio da Campanha: vença %s",
+ "reason.campaign_reward_n": "prêmio da Campanha: vença %s pela %dª vez",
  "menu.campaign_sub": "história e chefes",
  "menu.freight_sub": "carga, prazo e pagamento",
  "options.boss_difficulty": "Dificuldade dos chefes",
@@ -255,6 +256,7 @@
  "part.rearpaint_ryu_t337": "Traseira: Olho do Dragão de Daigo (exclusiva)",
  "part.roofpaint_ryu_t337": "Teto: Dragão de Daigo e a Força (exclusivo)",
  "garage.boss_reward_short": "Vença %s",
+ "garage.boss_reward_short_n": "Vença %s pela %dª vez",
  "market.boss_ready": "aceita o desafio",
  "market.boss_refuses": "ainda recusa",
  "menu.plate_money": "Dinheiro",
@@ -1780,5 +1782,8 @@
  "part.wallrear_anime_quimono_b": "Traseira (wallpaper): Dama do quimono vermelho (2)",
  "part.wallrear_anime_lua": "Traseira (wallpaper): Dama da lua e do torii",
  "part.wallrear_anime_cyber": "Traseira (wallpaper): Dama cyber e o dekotora",
- "part.wallroof_anime_neon": "Teto (wallpaper): Cidade neon e a dama do quimono"
+ "part.wallroof_anime_neon": "Teto (wallpaper): Cidade neon e a dama do quimono",
+ "part.wall_reika_gatos": "Reika · Gatos de pelúcia (laterais)",
+ "part.wallrear_reika_urso": "Reika · Ursinho do torii (traseira)",
+ "part.wallroof_reika_urso": "Reika · Ursinho da caveira (teto)"
 }
