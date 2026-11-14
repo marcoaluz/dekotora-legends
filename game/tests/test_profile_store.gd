@@ -38,13 +38,13 @@ func test_server_validates_purchases_with_same_rules() -> void:
 	var store: ProfileStore = _fresh_store()
 	var gs: Node = store.get_profile("CCCC4444")
 	check(not gs.apply_action("buy_part", "fb_wrap_deck_wide"), "peca cara e bloqueada por Fama/dinheiro")
-	check(gs.apply_action("buy_part", "visor_basic"), "compra permitida")
-	check_eq(gs.money(), 45000, "preco debitado no servidor")
-	check(gs.apply_action("install", "visor_basic"), "instalou")
+	check(gs.apply_action("buy_part", "visor_single_line"), "compra permitida")   # T-389: era visor_basic (saiu da loja)
+	check_eq(gs.money(), 42000, "preco debitado no servidor")
+	check(gs.apply_action("install", "visor_single_line"), "instalou")
 	check(not gs.apply_action("buy_part", "nao_existe"), "peca inexistente recusada")
 	gs.profile["owned"]["fb_basic"]["dur"] = 40.0
 	check(gs.apply_action("repair_part", "fb_basic"), "reparo online")
-	check_eq(gs.money(), 43000, "reparo cobrado: 2.000")
+	check_eq(gs.money(), 40000, "reparo cobrado: 2.000")   # (42.000 depois da viseira de 1 linha, T-389)
 	store.release_all()
 
 
@@ -77,13 +77,13 @@ func test_same_player_code_gives_same_garage_on_two_devices() -> void:
 	gs.profile["money"] = 200000
 	gs.profile["fame"] = 100
 	gs.save_profile()
-	check(gs.apply_action("buy_part", "skirt_chrome"), "comprou no celular")
-	check(gs.apply_action("install", "skirt_chrome"), "instalou no celular")
+	check(gs.apply_action("buy_part", "skirt_chrome_rails"), "comprou no celular")   # T-389: era skirt_chrome (saiu da loja)
+	check(gs.apply_action("install", "skirt_chrome_rails"), "instalou no celular")
 	# "PC": um aparelho novo, perfil vazio (rev 0), mesmo codigo
 	var fresh_pc := {"money": 50000, "fame": 0, "owned": {}, "installed": {}, "engine": "eng_i6_std", "turbo": "turbo_none", "exhaust": "exh_std", "systems": {"engine": 100.0, "steering": 100.0}, "rev": 0}
 	var served: Node = store.sync_from_client("EEEE6666", fresh_pc)
-	check_eq(served.installed_id("side_skirts"), "skirt_chrome", "o PC recebe a mesma garagem")
-	check_eq(served.money(), 200000 - gs.part("skirt_chrome").price, "mesmo dinheiro")
+	check_eq(served.installed_id("side_skirts"), "skirt_chrome_rails", "o PC recebe a mesma garagem")
+	check_eq(served.money(), 200000 - gs.part("skirt_chrome_rails").price, "mesmo dinheiro")
 	store.release_all()
 
 

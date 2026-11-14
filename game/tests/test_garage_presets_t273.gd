@@ -26,7 +26,7 @@ func _open() -> Node:
 	gs.new_profile()
 	gs.profile["money"] = 3000000
 	gs.profile["fame"] = 900
-	for id in ["visor_basic", "mural_koi"]:
+	for id in ["visor_single_line", "mural_koi"]:   # T-389: era visor_basic (classica, saiu da loja)
 		gs.buy(gs.part(id))
 		gs.install(id)
 	GaragePresets.kind = "cab"
@@ -59,7 +59,7 @@ func test_cab_switch_from_the_sheet_goes_to_default_and_back() -> void:
 	check_eq(scene.stage.truck.cab_kind, "jac", "o palco montou a JAC")
 	scene._select("chata")
 	(scene._right.find_child("Primary", true, false) as Button).pressed.emit()
-	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_basic", "chata voltou com a viseira")
+	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_single_line", "chata voltou com a viseira")
 	scene.free()
 	gs.new_profile()
 
@@ -107,7 +107,7 @@ func test_save_load_delete_in_saved_tab() -> void:
 	check(scene._cards.has("cab:Exposição"), "cartao do modelo na lista")
 	check(_texts(scene._right).contains("Exposição"), "ficha do modelo escolhido")
 	gs.select_cab("jac")
-	gs.sell("visor_basic")
+	gs.sell("visor_single_line")
 	scene._select("cab:Exposição")
 	check(_texts(scene._right).contains(Tr.t("garage.presets.why.not_owned")), "ficha lista o que falta")
 	(scene._right.find_child("Primary", true, false) as Button).pressed.emit()

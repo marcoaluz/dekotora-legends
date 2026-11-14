@@ -64,10 +64,13 @@ func test_buying_raises_destaque() -> void:
 	gs.profile["money"] = 900000
 	gs.profile["fame"] = 100
 	var before: int = gs.destaque()
-	for id in ["kw_exhaust_stacks", "kw_visor"]:          # (T-215: o aerofolio de teto fumi_wing saiu do jogo)
+	# T-389: os escapamentos e o para-sol kw_* sairam da loja (substitutas da oficina); a regra e a mesma com elas
+	for id in ["kw_exhaust_stacks", "kw_visor"]:
+		check(not gs.buy(gs.part(id)), "%s saiu da loja (T-389)" % id)
+	for id in ["stack_neon_twin", "visor_chrome_v"]:      # (T-215: o aerofolio de teto fumi_wing saiu do jogo)
 		check(gs.buy(gs.part(id)), "compra %s" % id)
 		check(gs.install(id), "instala %s" % id)
-	check_eq(gs.destaque() - before, 18 + 16, "destaque sobe com as pecas novas")
+	check_eq(gs.destaque() - before, 20 + 14, "destaque sobe com as pecas novas")
 	check(not gs.buy(gs.part("fumi_wing")), "peca que saiu do jogo nao se compra mais")
 	var t := TruckSim.new()
 	gs.configure_truck(t)
