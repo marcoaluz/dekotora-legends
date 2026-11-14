@@ -1,0 +1,96 @@
+{
+ "task": "T-404",
+ "generations": [
+  {
+   "id": "i6_idle_a",
+   "batch": 1,
+   "file": "i6_idle_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine idling, slow lumpy diesel clatter with every combustion knock clearly audible, steady constant RPM, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 17:38",
+   "note": "custo lido depois (contador com atraso): 100 creditos = 10 por segundo"
+  },
+  {
+   "id": "i6_low_a",
+   "batch": 1,
+   "file": "i6_low_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine pulling a heavy load at steady low RPM, lugging, deep chugging combustion pulses and gritty growl, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 17:39"
+  },
+  {
+   "id": "i6_high_a",
+   "batch": 1,
+   "file": "i6_high_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine at steady high RPM under full power, loud rough hard-edged diesel roar with mechanical clatter, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 17:40"
+  },
+  {
+   "id": "i6_off_a",
+   "batch": 1,
+   "file": "i6_off_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine coasting at medium RPM with the driver's foot off the accelerator, no load, engine spinning down on overrun, hollow muffled mechanical whirr and soft exhaust burble, quieter, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 17:41",
+   "note": "custo lido depois (contador da conta com atraso)"
+  },
+  {
+   "id": "i6_low_b",
+   "batch": 3,
+   "file": "i6_low_b.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Old heavy diesel cargo truck engine lugging slowly at very low RPM, each cylinder firing as a separate deep thump, slow heavy chug chug chug rhythm with clearly separated exhaust pulses, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 17:44"
+  },
+  {
+   "id": "i6_high_b",
+   "batch": 3,
+   "file": "i6_high_b.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Heavy diesel cargo truck engine held at high RPM, harsh fast staccato combustion knock like a machine gun over a deep growl, rattling injectors and valve clatter, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 17:45"
+  },
+  {
+   "id": "i6_off_b",
+   "batch": 3,
+   "file": "i6_off_b.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Heavy diesel cargo truck engine with the driver's foot off the accelerator, engine braking at medium RPM, hollow fluttering exhaust pulses, soft bub bub bub burble from the tailpipe, no combustion roar, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 17:46"
+  },
+  {
+   "id": "i6t_idle_a",
+   "batch": 2,
+   "file": "i6t_idle_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Tuned high-performance inline-six diesel truck engine with a free-flowing straight exhaust idling, sharp crisp combustion crackle, every combustion knock clearly audible, lumpy and raspy, steady constant RPM, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 18:07",
+   "note": "custo lido depois (a consulta do saldo estourou o tempo e o lote parou aqui)"
+  }
+ ]
+}

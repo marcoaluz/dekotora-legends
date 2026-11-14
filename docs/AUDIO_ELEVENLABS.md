@@ -320,6 +320,38 @@ explode 116 vezes por segundo; os loops ficam em 50 Hz). O caminho agora é:
 | `engines/rec_<voz>_<on\|off>_<rpm>.wav` | (futuro) loops de gravação real, feitos pelo `cut_loops.py` |
 | `docs/audio_t220/*.wav` | gravações do jogo na mesma rampa 700 → 2400 rpm: antes (ElevenLabs, loops T-197) × depois (sintetizador PC, leve, mistura) |
 
+## 12. Som novo dos motores, ElevenLabs afinado pelo giro — T-404 (2026-11-14)
+
+Pedido do Marco: recriar o som dos motores usando a API do ElevenLabs (créditos autorizados). Estes clipes **não vão para
+o jogo como estão**: são a matéria-prima. O ElevenLabs não segura um giro fixo (seção 11), então cada clipe é **afinado**
+por `tools/el_engine_t404.py` para a frequência exata das explosões em cada ponto de giro do jogo e vira os loops
+`game/assets/audio/engines/el_<voz>_<on|off>_<rpm>.ogg`. Como ouvir e comparar: `docs/audio_t404/README.md`.
+
+- Conta em 2026-11-14: plano **Starter**, 30.000 créditos por mês, 0 usados no começo da tarefa (renova em 2026-12-10).
+- Custo medido: **10 créditos por segundo** de efeito sonoro (clipe de 10 s = 100 créditos). O contador da conta
+  atualiza com até ~1 minuto de atraso.
+- Guarda de gasto da tarefa: teto de 12.000 créditos e **reserva de 15.000 para as vozes dos chefes** (131 falas =
+  3.018 caracteres por tomada, ou seja, quase 5 tomadas de cada fala). O gerador para sozinho antes de passar disso.
+- Gerar: `python -P tools/gen_engine_t404.py --batch N` (pula o que já existe; `--list` mostra; `--saldo` só consulta).
+  Os mp3 ficam em `audio_backup/t404_fontes/` (no Git, para refazer os loops sem gastar de novo) e cada geração é
+  registrada em `audio_backup/t404_fontes/lotes.json`. A tabela abaixo é regravada por `--tabela`.
+- Modelo `eleven_text_to_sound_v2`, `prompt_influence` 0,6, opção de loop ligada, mp3 44,1 kHz 128 kbps.
+
+<!-- T-404:LOTES -->
+| Lote | Id | Duração | Créditos | Prompt |
+| --- | --- | --- | --- | --- |
+| 1 | i6_idle_a | 10 s | 100 | Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine idling, slow lumpy diesel clatter with every combustion knock clearly audible, steady constant RPM, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 1 | i6_low_a | 10 s | 100 | Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine pulling a heavy load at steady low RPM, lugging, deep chugging combustion pulses and gritty growl, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 1 | i6_high_a | 10 s | 100 | Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine at steady high RPM under full power, loud rough hard-edged diesel roar with mechanical clatter, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 1 | i6_off_a | 10 s | 100 | Heavy-duty Japanese cab-over cargo truck, big inline-six turbo diesel engine coasting at medium RPM with the driver's foot off the accelerator, no load, engine spinning down on overrun, hollow muffled mechanical whirr and soft exhaust burble, quieter, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 3 | i6_low_b | 10 s | 100 | Old heavy diesel cargo truck engine lugging slowly at very low RPM, each cylinder firing as a separate deep thump, slow heavy chug chug chug rhythm with clearly separated exhaust pulses, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 3 | i6_high_b | 10 s | 100 | Heavy diesel cargo truck engine held at high RPM, harsh fast staccato combustion knock like a machine gun over a deep growl, rattling injectors and valve clatter, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 3 | i6_off_b | 10 s | 100 | Heavy diesel cargo truck engine with the driver's foot off the accelerator, engine braking at medium RPM, hollow fluttering exhaust pulses, soft bub bub bub burble from the tailpipe, no combustion roar, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | i6t_idle_a | 10 s | 100 | Tuned high-performance inline-six diesel truck engine with a free-flowing straight exhaust idling, sharp crisp combustion crackle, every combustion knock clearly audible, lumpy and raspy, steady constant RPM, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+
+Total da T-404: **800 créditos** em 8 gerações (10 créditos por segundo de som).
+<!-- T-404:FIM -->
+
 ## Vozes dos rivais e do jogador (T-276)
 
 Falas em japonês (11 vozes, 30 falas, 24 por voz): textos exatos, prompts de Voice Design, nomes dos arquivos e direção em
