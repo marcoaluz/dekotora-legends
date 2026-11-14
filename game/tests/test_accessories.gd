@@ -66,7 +66,10 @@ func test_dimensions_and_budgets() -> void:
 			var lim: float = MAX_SKIRT_LEN if k == "z" and (SkirtFit.handles(e) or UnderglowFit.handles(e)) else MAX_DIM   # T-291: neon de chao tambem
 			check(float(d[k]) > 0.0 and float(d[k]) < lim, "%s dimensao %s em metros (%.2f)" % [id, k, float(d[k])])
 		var budget: int = 6000 if String(e.get("tier", "")) == "deluxe" else 4500      # T-172: deluxe gasta mais
-		check(int(e["triangles"]) <= budget, "%s dentro do orcamento de triangulos (%d)" % [id, e["triangles"]])
+		var tris: int = int(e["triangles"])
+		if e.has("model_lod"):                      # T-407: roda da Meshy = catalogo soma as 6 rodas (so a cheia, ate lod_m); LOD1 de longe
+			tris = int(ceil(float(tris) / 6.0))
+		check(tris <= budget, "%s dentro do orcamento de triangulos (%d por peca)" % [id, tris])
 		check((e["fit_warnings"] as Array).is_empty(), "%s sem avisos de encaixe %s" % [id, e["fit_warnings"]])
 
 
