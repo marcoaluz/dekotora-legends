@@ -40,7 +40,7 @@ gshot() {   # gshot ARQUIVO args...
 }
 
 garage() {
-  # destravadas: perfil de teste que já venceu a Reika nas 2 fases (f02 + revanche f08), as 3 montadas
+  # destravadas: perfil de teste que já venceu a Reika Nakamura nas 2 fases (f02 + revanche f08), as 3 montadas
   local W="--boss-won=boss_punk --parts=$ALL"
   gshot gar_mural_l_dia.png $W --day --slot=mural --view=side_l
   gshot gar_mural_r_dia.png $W --day --slot=mural --view=side

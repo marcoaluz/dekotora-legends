@@ -2,21 +2,21 @@
  "reika_gato_l": {
   "src": "gothic_cat_left_1536x512.png",
   "md5": "7dff95e74a32814d212ea5ff06e15604",
-  "spec": "1a0d60e3e42e"
+  "spec": "3f5cf3ef8316"
  },
  "reika_gato_r": {
   "src": "gothic_cat_right_1536x512.png",
   "md5": "b613640aa3bf043d7104ddd45e4c7f79",
-  "spec": "d59d06192d71"
+  "spec": "6e13dc0609b5"
  },
  "reika_urso_rear": {
   "src": "gothic_bear_rear_768x640.png",
   "md5": "c282c4cd012a5c60c17c1ad241ba7658",
-  "spec": "2085c4468fac"
+  "spec": "a39e6610b9fb"
  },
  "reika_urso_top": {
   "src": "gothic_bear_top_320x960.png",
   "md5": "ed0ad7d4a55b80ab20f3b18be9d76690",
-  "spec": "3784212c8d23"
+  "spec": "0c1ac50438dc"
  }
 }

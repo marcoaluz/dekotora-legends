@@ -345,7 +345,7 @@ ORIGIN_T397 = ("arte do Marco (pintura do caminhão da Reika Nakamura, docs/Pers
 GOTH_PINK = (1.0, 0.45, 0.8)            # janelas do pagode
 GOTH_RED = (0.92, 0.12, 0.14)           # coracao costurado, olho do ursinho
 LANT_RED = (1.0, 0.32, 0.22)            # lanternas 夢 do torii
-_G = {"group": "Reika", "task": "T-397", "out": OUT_T397, "origin": ORIGIN_T397, "base": SRC_T397}
+_G = {"group": "Nakamura", "task": "T-397", "out": OUT_T397, "origin": ORIGIN_T397, "base": SRC_T397}
 SOURCES.update({
     # gato de pelucia preto sentado: olho amarelo, X no outro olho, coleira, coracao costurado; lua, pagode, torii, correntes
     "reika_gato_l": dict(_G, src="gothic_cat_left_1536x512.png", text=False, max=(1536, 512), focus=(0.55, 0.32),
@@ -372,12 +372,12 @@ SOURCES.update({
 # graca; o preco so vale para vender/valor e o Destaque conta no caminhao.
 _Wr = {"group": "wallpapers", "task": "T-397", "reward_of": "boss_punk", "rarity": "lendaria", "fame_min": 60}
 PIECES += [
-    dict(_Wr, id="wall_reika_gatos", kind="mural", name="Reika · Gatos de pelúcia (laterais)",
-         name_en="Reika · Plush cats (sides)", R=("reika_gato_r", False), L=("reika_gato_l", False), price=60000, fame=46),
-    dict(_Wr, id="wallrear_reika_urso", kind="rear", name="Reika · Ursinho do torii (traseira)",
-         name_en="Reika · Teddy bear at the torii (rear)", src="reika_urso_rear", price=30000, fame=26),
-    dict(_Wr, id="wallroof_reika_urso", kind="roof", name="Reika · Ursinho da caveira (teto)",
-         name_en="Reika · Teddy bear on the skull (roof)", src="reika_urso_top", price=24000, fame=20),
+    dict(_Wr, id="wall_reika_gatos", kind="mural", name="Nakamura · Gatos de pelúcia (laterais)",
+         name_en="Nakamura · Plush cats (sides)", R=("reika_gato_r", False), L=("reika_gato_l", False), price=60000, fame=46),
+    dict(_Wr, id="wallrear_reika_urso", kind="rear", name="Nakamura · Ursinho do torii (traseira)",
+         name_en="Nakamura · Teddy bear at the torii (rear)", src="reika_urso_rear", price=30000, fame=26),
+    dict(_Wr, id="wallroof_reika_urso", kind="roof", name="Nakamura · Ursinho da caveira (teto)",
+         name_en="Nakamura · Teddy bear on the skull (roof)", src="reika_urso_top", price=24000, fame=20),
 ]
 
 

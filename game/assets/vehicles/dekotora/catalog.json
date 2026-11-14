@@ -18836,7 +18836,7 @@
     },
     {
       "id": "wall_reika_gatos",
-      "name": "Reika · Gatos de pelúcia (laterais)",
+      "name": "Nakamura · Gatos de pelúcia (laterais)",
       "category": "paint",
       "model": "",
       "mount_point": "SOCKET_mural_r",
@@ -18955,7 +18955,7 @@
     },
     {
       "id": "wallrear_reika_urso",
-      "name": "Reika · Ursinho do torii (traseira)",
+      "name": "Nakamura · Ursinho do torii (traseira)",
       "category": "paint",
       "model": "",
       "mount_point": "SOCKET_rear_paint",
@@ -19048,7 +19048,7 @@
     },
     {
       "id": "wallroof_reika_urso",
-      "name": "Reika · Ursinho da caveira (teto)",
+      "name": "Nakamura · Ursinho da caveira (teto)",
       "category": "paint",
       "model": "",
       "mount_point": "SOCKET_roof_paint",
