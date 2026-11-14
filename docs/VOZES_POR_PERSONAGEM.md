@@ -101,5 +101,5 @@ Duração das amostras: `docs/INVENTARIO_PERSONAGENS_2026-11.md`. Vozes antigas 
   script; `--jogo/--personagens` permitem testar numa cópia (ver o teste manual na T-393, LOG).
 - Se a T-394 escrever as falas exclusivas ou mudar os perfis, faça isso em `tools/gen_voices_t375.py` **e** preserve
   `status` e `audio_durations` (hoje o gerador apaga os dois; ver "Cuidado" acima).
-- Reika (`yankii_f22`) e Ren (`kozo_m19`) estão hoje em vozes **sem nenhum arquivo**: são os primeiros que ganham com
+- Reika Nakamura (`yankii_f22`) e Ren Kurogane (`kozo_m19`) estão hoje em vozes **sem nenhum arquivo**: são os primeiros que ganham com
   a importação.
