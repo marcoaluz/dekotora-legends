@@ -77,6 +77,19 @@ CLIPS = {
                 "hard-edged roar, fast barking exhaust pulses, crackling rasp, constant RPM, " + TAIL),
     "v8_off_a": (2, 10.0, True, "Big displacement V8 truck engine with open headers, driver's foot off the accelerator, engine "
                  "braking at medium RPM, deep fluttering burble and gurgle from the headers, no roar, constant RPM, " + TAIL),
+    # lote 5 = T-418: V8 refeito (v8_on_a mediu periodicidade grave 0,18 na T-414: roco largo e ressonancia fora da
+    # serie harmonica). Redacao sem "rasp/crackle" e com giro fixo e pulsos regulares; 8 s bastam para um loop de 3,2 s.
+    "v8_on_b": (5, 8.0, True, "Big-block V8 truck engine with open headers held at constant high RPM on a dyno at full "
+                "throttle, deep thundering rhythmic exhaust pulses in a fast even beat, strong steady bass drone with one clear "
+                "pitch, no revving, no gear changes, " + TAIL),
+    "v8_on_c": (5, 8.0, True, "Big V8 truck engine pulling a heavy trailer uphill at steady medium RPM, deep chugging V8 "
+                "rumble, heavy thumping exhaust pulses clearly separated in a regular rhythm, one constant pitch, no revving, "
+                + TAIL),
+    # usado: v8_on_c (periodicidade grave 0,75). Medidos e nao usados: v8_on_b (linha limpa, 0,51) e v8_off_b (0,35 < 0,52
+    # do v8_off_a, que continua)
+    "v8_off_b": (5, 8.0, True, "Big V8 truck engine with open headers decelerating in gear with the throttle closed at steady "
+                 "medium RPM, deep hollow rhythmic burble, soft regular exhaust pulses, one constant pitch, no roar, no hum, "
+                 + TAIL),
     "i4_idle_a": (2, 10.0, True, "Small light-duty Japanese delivery truck, 3-liter four-cylinder diesel engine idling, light "
                   "tinny diesel clatter, every combustion knock clearly audible, slightly rattly, steady constant RPM, no "
                   "revving, " + TAIL),

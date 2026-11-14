@@ -212,6 +212,39 @@
    "prompt": "Small four-cylinder diesel delivery truck engine decelerating in gear with the throttle closed at high RPM, light hollow overrun burble, quick soft fluttering exhaust pulses, no hum, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
    "credits": 100,
    "utc": "2026-11-14 20:02"
+  },
+  {
+   "id": "v8_on_b",
+   "batch": 5,
+   "file": "v8_on_b.mp3",
+   "seconds": 8.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Big-block V8 truck engine with open headers held at constant high RPM on a dyno at full throttle, deep thundering rhythmic exhaust pulses in a fast even beat, strong steady bass drone with one clear pitch, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 80,
+   "utc": "2026-11-14 22:51"
+  },
+  {
+   "id": "v8_on_c",
+   "batch": 5,
+   "file": "v8_on_c.mp3",
+   "seconds": 8.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Big V8 truck engine pulling a heavy trailer uphill at steady medium RPM, deep chugging V8 rumble, heavy thumping exhaust pulses clearly separated in a regular rhythm, one constant pitch, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 80,
+   "utc": "2026-11-14 22:52"
+  },
+  {
+   "id": "v8_off_b",
+   "batch": 5,
+   "file": "v8_off_b.mp3",
+   "seconds": 8.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Big V8 truck engine with open headers decelerating in gear with the throttle closed at steady medium RPM, deep hollow rhythmic burble, soft regular exhaust pulses, one constant pitch, no roar, no hum, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 80,
+   "utc": "2026-11-14 22:54"
   }
  ]
 }

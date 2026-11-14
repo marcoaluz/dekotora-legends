@@ -54,6 +54,9 @@ FAV_LOUD = [-14.2, -10.7, -7.8, -7.8, -8.0, -10.5, -15.2, -18.6, -26.1]
 FAV_IDLE = [-14.8, -8.9, -8.2, -8.2, -7.2, -13.1, -19.9, -30.7, -45.0]
 EQ_STRENGTH = 0.6
 EQ_MAX_DB = 8.0
+# per source clip: (strength, max dB) when the clip is far from the favourites' shape. v8_on_c is very dark (31-62 Hz
+# band at -2 dB, 2 kHz at -31): with the default EQ its loops had a 160-235 Hz centroid (synthesized V8: 290-400)
+EQ_CLIP = {"v8_on_c": (1.0, 12.0)}
 # voice: cylinders and, per role (idle / on / off), the source clip: (clip id, line hint in Hz, M, resonance factor).
 #   hint = the clip's steady low line, measured with --scan (the tracker only looks around it);
 #   M    = what that line is in the engine: 1 = the firing frequency; 0.5 = half of it (the V8 clips carry their weight on
@@ -67,7 +70,10 @@ VOICES = {
     "i6t": {"cyl": 6, "idle": ("i6t_idle_a", 41.0, 1.0, 1.0), "on": ("i6t_on_a", 113.7, 1.0, 1.0), "off": ("i6_off_b", 65.5, 1.0, 1.12)},
     # V8: the idle clip lopes at 14.1 Hz and its strongest line (70.4 Hz) is the 5th harmonic of that: it lands on 5 x the
     # crank rate (= 1.25 x firing); load and lifted clips have their line on HALF the firing rate at every point
-    "v8": {"cyl": 8, "idle": ("v8_idle_a", 70.4, 1.25, 1.0), "on": ("v8_on_a", 52.4, 0.5, 1.0), "off": ("v8_off_a", 48.9, 0.5, 1.0)},
+    # T-418: load = v8_on_c (line 52.2 Hz with its harmonic 104.7 at -6 dB, knock rate 13 Hz = a quarter of the line);
+    #   v8_on_a (T-404) had a strong line OUTSIDE the harmonic series (143.8 Hz, -1 dB) and broadband rasp: bass
+    #   periodicity 0.23 -> 0.75 (tools/audio_t414_compare.py). v8_off_b (lote 5) was measured and NOT used (0.35 < 0.52).
+    "v8": {"cyl": 8, "idle": ("v8_idle_a", 70.4, 1.25, 1.0), "on": ("v8_on_c", 52.2, 0.5, 1.0), "off": ("v8_off_a", 48.9, 0.5, 1.0)},
     # light truck (4 cyl.): lifted = the 6 cyl. burble with the resonances 15% up (i4_off_a / i4_off_b are all below
     # 250 Hz: measured, not used; i4_on_a has its line too low for the high points: replaced by i4_on_b)
     "i4": {"cyl": 4, "idle": ("i4_idle_a", 33.4, 1.0, 1.0), "on": ("i4_on_b", 57.5, 1.0, 1.0), "off": ("i6_off_b", 65.5, 1.0, 1.15)},
@@ -211,13 +217,13 @@ def best_loop(seq, sr, period, want_s, xfade_s=0.04):
     return loop, r
 
 
-def eq_to_profile(loop, sr, target, strength=EQ_STRENGTH):
+def eq_to_profile(loop, sr, target, strength=EQ_STRENGTH, max_db=EQ_MAX_DB):
     """Circular FFT EQ (a seamless loop stays seamless): octave bands moved `strength` of the way to `target`."""
     have = octave_db(loop, sr)
     # compare shapes: remove the mean difference over the bands that carry the engine (62 Hz-4 kHz)
     diff = np.array(target) - np.array(have)
     diff -= np.mean(diff[1:7])
-    gain = np.clip(diff * strength, -EQ_MAX_DB, EQ_MAX_DB)
+    gain = np.clip(diff * strength, -max_db, max_db)
     centres = np.array([np.sqrt(a * b) for a, b in BANDS])
     Y = np.fft.rfft(loop)
     f = np.maximum(np.fft.rfftfreq(len(loop), 1.0 / sr), 1.0)
@@ -288,7 +294,8 @@ def build(src, voice, kind, point, forced_m=None, formant=1.0):
     seq = seq * np.clip((np.median(env) / env) ** 0.7, 0.5, 2.0)
     period = 1.0 / min(f_line, f_fire)
     loop, match = best_loop(seq, OUT_SR, period, LOOP_S)
-    loop, gain = eq_to_profile(loop, OUT_SR, FAV_LOUD if kind == "on" and point > POINTS[0] else FAV_IDLE)
+    loop, gain = eq_to_profile(loop, OUT_SR, FAV_LOUD if kind == "on" and point > POINTS[0] else FAV_IDLE,
+                               *EQ_CLIP.get(src.clip, (EQ_STRENGTH, EQ_MAX_DB)))
     loop -= np.mean(loop)
     loop *= 10 ** (syn_rms_db(voice, kind, point) / 20.0) / (np.sqrt(np.mean(loop ** 2)) + 1e-12)
     pk = float(np.max(np.abs(loop)))
