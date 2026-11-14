@@ -91,6 +91,94 @@
    "credits": 100,
    "utc": "2026-11-14 18:07",
    "note": "custo lido depois (a consulta do saldo estourou o tempo e o lote parou aqui)"
+  },
+  {
+   "id": "i6t_on_a",
+   "batch": 2,
+   "file": "i6t_on_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Tuned high-performance inline-six diesel truck engine with a straight-through exhaust held at high RPM, hard raspy snarling bark, fast staccato combustion knock like a machine gun, aggressive, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:49"
+  },
+  {
+   "id": "i6t_off_a",
+   "batch": 2,
+   "file": "i6t_off_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Tuned inline-six diesel truck engine with a straight-through exhaust, driver's foot off the accelerator, engine braking at medium RPM, hollow raspy fluttering exhaust pulses, crackly burble from the open tailpipe, no combustion roar, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:50"
+  },
+  {
+   "id": "v8_idle_a",
+   "batch": 2,
+   "file": "v8_idle_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Big displacement V8 truck engine with open headers idling, loud choppy uneven cammed lope, every exhaust pulse clearly audible, raw and metallic, steady RPM, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:51"
+  },
+  {
+   "id": "v8_on_a",
+   "batch": 2,
+   "file": "v8_on_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Big displacement V8 truck engine with open headers held at high RPM at full throttle, loud raw hard-edged roar, fast barking exhaust pulses, crackling rasp, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:52"
+  },
+  {
+   "id": "v8_off_a",
+   "batch": 2,
+   "file": "v8_off_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Big displacement V8 truck engine with open headers, driver's foot off the accelerator, engine braking at medium RPM, deep fluttering burble and gurgle from the headers, no roar, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:53"
+  },
+  {
+   "id": "i4_idle_a",
+   "batch": 2,
+   "file": "i4_idle_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Small light-duty Japanese delivery truck, 3-liter four-cylinder diesel engine idling, light tinny diesel clatter, every combustion knock clearly audible, slightly rattly, steady constant RPM, no revving, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:54"
+  },
+  {
+   "id": "i4_on_a",
+   "batch": 2,
+   "file": "i4_on_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Small light-duty Japanese delivery truck, 3-liter four-cylinder diesel engine held at high RPM under full power, busy buzzing rattly small diesel, fast staccato combustion knock, thin and urgent, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:55"
+  },
+  {
+   "id": "i4_off_a",
+   "batch": 2,
+   "file": "i4_off_a.mp3",
+   "seconds": 10.0,
+   "loop": true,
+   "influence": 0.6,
+   "prompt": "Small light-duty Japanese delivery truck, four-cylinder diesel engine, driver's foot off the accelerator, engine braking at medium RPM, light hollow fluttering exhaust pulses, soft burble, no combustion roar, constant RPM, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise",
+   "credits": 100,
+   "utc": "2026-11-14 19:56"
   }
  ]
 }
