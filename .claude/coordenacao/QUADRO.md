@@ -7,7 +7,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T-390 | Aplicar objetos 3D do Marco (interior da cabine, props de garagem/escritório) + criar com créditos Meshy (prompt 23F) | Marco (2026-11-13) | difícil | especialista | precisa Marco (modelos novos não estão no disco; MCP da Meshy não conectado) | 2026-11-13 | |
 | T-389 | Peças clássicas, decisão 6 (a): tirar da loja as que já têm substituta melhor, com reembolso e troca da peça de fábrica por uma da oficina | Marco (2026-11-13) | difícil | especialista | em andamento | 2026-11-13 | |
-| T-388 | Música nova do Takeshi (f03 = あの日のように, f07 = 月影の駅): atualizar CSV/gerador, recalibrar f03 e f07 | Marco (2026-11-13) | médio | coordenador | em andamento | 2026-11-13 | |
+| T-388 | Música nova do Takeshi (f03 = あの日のように, f07 = 月影の駅): atualizar CSV/gerador, recalibrar f03 e f07 | Marco (2026-11-13) | médio | coordenador | concluída (commit c772a16e; t380 12/12; test_stage_t370 ajustado, a rodar de novo quando a T-389 compilar) | 2026-11-13 | 2026-11-13 |
 | T-387 | Docs da T-386 (skill godot-dekotora, ARQUITETURA, ROADMAP, STATUS, LEGENDA de capturas, fechar T-386 no quadro) | delegado da T-386 | fácil | ajudante-rapido | concluída | 2026-11-13 | 2026-11-13 |
 | T-386 | Neon de chão encostado no chassi + aumentar canhões do deque e placa csign_classic (decisões 7 e 8 do Marco) | Marco (2026-11-13) | difícil | especialista | concluída | 2026-11-13 | 2026-11-13 |
 | T-385 | Apelido Queixa → Gueixa (decisão 3) e respostas do Marco às decisões da T-380 | Marco (2026-11-13) | fácil | coordenador | concluída | 2026-11-13 | 2026-11-13 |
