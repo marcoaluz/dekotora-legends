@@ -1,0 +1,109 @@
+{
+  "aabb_max": [
+    0.1091,
+    0.0799,
+    0.1252
+  ],
+  "aabb_min": [
+    -0.1099,
+    -0.0001,
+    -0.1251
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3000,
+  "class": "INTERIOR DA CABINE",
+  "front": [
+    0,
+    0,
+    1
+  ],
+  "glb_bytes": 1346288,
+  "id": "cb_radio_t390",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "lod1": {
+    "albedo": [
+      512,
+      512
+    ],
+    "glb_bytes": 113248,
+    "path": "res://assets/vehicles/dekotora/interior/meshy/lod/cb_radio_t390_lod1.glb",
+    "tris": 776
+  },
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0004,
+    -0.0399,
+    -0.0001
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.13153,
+  "size_m": [
+    0.219,
+    0.08,
+    0.2503
+  ],
+  "source_folder": "Meshy_AI_Vintage_CB_Radio_3D_20261110_image-to-3d-texture_d9716986",
+  "source_lot": "Meshy_AI_assets_20261114_024835",
+  "source_name": "Vintage_CB_Radio",
+  "source_size_units": [
+    1.6726,
+    1.8997,
+    0.6085
+  ],
+  "source_tris": 506644,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 1.0,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.425,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 2910,
+  "use": "rádio PX no teto/painel da cabine; também serve de prop na mesa do escritório"
+}

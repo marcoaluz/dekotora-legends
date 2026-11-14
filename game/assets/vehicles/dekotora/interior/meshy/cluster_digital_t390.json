@@ -1,0 +1,105 @@
+{
+  "aabb_max": [
+    0.2747,
+    0.1129,
+    0.084
+  ],
+  "aabb_min": [
+    -0.2748,
+    -0.1129,
+    0.0001
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 5000,
+  "class": "INTERIOR DA CABINE",
+  "front": [
+    0,
+    0,
+    1
+  ],
+  "glb_bytes": 1779388,
+  "id": "cluster_digital_t390",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "lod1": {
+    "albedo": [
+      512,
+      512
+    ],
+    "glb_bytes": 109076,
+    "path": "res://assets/vehicles/dekotora/interior/meshy/lod/cluster_digital_t390_lod1.glb",
+    "tris": 1164
+  },
+  "mount": "costas no painel em CockpitLayout.cluster_c; mostradores para +Z (motorista)",
+  "notes": "",
+  "offset": [
+    0.0001,
+    0.0,
+    -0.042
+  ],
+  "pivot": "back",
+  "problems": [],
+  "scale_from_source": 0.28903,
+  "size_m": [
+    0.5495,
+    0.2258,
+    0.0839
+  ],
+  "source_folder": "Meshy_AI_Truck_Cluster_Digital_3D_20261110_image-to-3d-texture_c3efa922",
+  "source_lot": "Meshy_AI_assets_20261114_025123",
+  "source_name": "Truck_Cluster_Digital",
+  "source_size_units": [
+    1.9029,
+    0.2912,
+    0.7812
+  ],
+  "source_tris": 450498,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.953,
+    "normal": [
+      1024,
+      1024,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.493,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 4850,
+  "use": "quadro de instrumentos digital"
+}

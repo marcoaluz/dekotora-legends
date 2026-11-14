@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.2458,
+    0.2654,
+    -0.0005
+  ],
+  "aabb_min": [
+    -0.2481,
+    -0.2675,
+    -0.4676
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 4000,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1583388,
+  "id": "wall_fan",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0012,
+    0.0011,
+    0.2341
+  ],
+  "pivot": "back",
+  "problems": [],
+  "scale_from_source": 0.28347,
+  "size_m": [
+    0.4939,
+    0.533,
+    0.4671
+  ],
+  "source_folder": "Meshy_AI_Industrial_Wall_Fan_3D_20261110_image-to-3d-texture_a52f54e9",
+  "source_lot": "Meshy_AI_assets_20261114_024717",
+  "source_name": "Industrial_Wall_Fan",
+  "source_size_units": [
+    1.7639,
+    1.6532,
+    1.8994
+  ],
+  "source_tris": 1627602,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.827,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.456,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 3980,
+  "use": "ventilador de parede"
+}

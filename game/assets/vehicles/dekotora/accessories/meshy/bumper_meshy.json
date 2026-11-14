@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    1.2504,
+    0.4584,
+    -0.0008
+  ],
+  "aabb_min": [
+    -1.2499,
+    -0.458,
+    -1.0292
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 4500,
+  "class": "PEÇA EXTERNA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1381272,
+  "id": "bumper_meshy",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "MOUNT_FRONT_BUMPER / SOCKET_front_bumper (costas na frente da cabine)",
+  "notes": "",
+  "offset": [
+    -0.0002,
+    -0.0002,
+    0.515
+  ],
+  "pivot": "back",
+  "problems": [],
+  "scale_from_source": 1.31631,
+  "size_m": [
+    2.5004,
+    0.9165,
+    1.0284
+  ],
+  "source_folder": "Meshy_AI_Dekotora_Bumper_3D_20261110_image-to-3d-texture_17f7f12a",
+  "source_lot": "Meshy_AI_assets_20261114_025014",
+  "source_name": "Dekotora_Bumper",
+  "source_size_units": [
+    1.8992,
+    0.7817,
+    0.6961
+  ],
+  "source_tris": 331004,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.965,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.3,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 4476,
+  "use": "para-choque dianteiro"
+}

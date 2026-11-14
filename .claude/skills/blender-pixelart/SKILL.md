@@ -487,6 +487,7 @@ um problema visual não puder ser entendido pelos renders.
 - T-303: opcionais por imagem `box` (só esse pedaço vai para a textura), `regions` (faixas com o seu rosto e
   `mural_aspect`), `out`/`group`/`task`/`origin`; coordenadas sempre em frações da imagem ORIGINAL inteira.
 - Cor em JPG q92 (Git 5x menor que PNG; o APK leva o ETC2 de qualquer jeito); emissão PNG em 1/4.
+- T-397: o importador também varre `docs/Personagens/*/Pintura do caminhão` (imagens já no tamanho do jogo: `max` = tamanho da imagem, sem `compose`; `name_en` vai para o en.json).
 
 ## Retratos renderizados do chefe (T-324)
 
@@ -502,3 +503,52 @@ um problema visual não puder ser entendido pelos renders.
   luz pontual da brasa fica presa dentro da malha).
 - `build_t301_rival1.py --only portrait` usa a mesma luz, mas reduz a textura para 1024 (o `build_t313` usa 2048, mais
   nítida): o `rival1.png` oficial sai do `build_t313 -- --only normal`.
+
+## Modelos da Meshy para o jogo (T-390)
+
+- Conversor: `blender -b --factory-startup -P blender/scripts/build_t390_meshy.py -- [--only id1,id2] [--sheet PASTA_ABS] [--no-glb] [--list]`
+  (tabela em `lib/t390_meshy_table.py`; texturas/bake em `lib/t390_meshy_mat.py`; folha em `lib/t390_sheet.py`). Lê
+  `docs/Referencias/Novos Itens 3D` (fora do Git), grava `.glb` + `.json` em `game/assets/{props/workshop,
+  vehicles/dekotora/interior/meshy, vehicles/dekotora/accessories/meshy}`. Folhas por classe:
+  `blender -b --factory-startup -P tools/sheet_t390.py -- LINHAS_ABS SAIDA_ABS`; tabela: `python -I tools/t390_inventory_table.py`.
+- **Memória**: cada modelo da Meshy tem 0,2 a 1,7 milhão de triângulos e texturas 4096; rode **no máximo 3 ids por
+  processo** e um Blender por vez (a rodada com os 29 de uma vez foi morta por falta de memória).
+- A Meshy normaliza tudo para ~1,9 unidade no maior lado, frente em -Y do Blender. A versão "generate" é a MESMA malha
+  da "image-to-3d-texture", sem textura: use sempre a texturizada.
+- **Armadilha (UV da Meshy)**: reduzir 200–800x mantendo a UV dela (centenas de ilhas) rasga a arte em cacos. Tire a UV,
+  reduza, faça Smart UV e **grave** (bake Cycles selected-to-active) cor (passe EMIT, depois sRGB), rugosidade/metal
+  (EMIT com o mapa ligado na emissão) e normal (NORMAL tangente) da malha alta.
+- **Armadilha (colapso travado)**: chapa furada / grade de arame não desce do piso (bordas abertas). O conversor refaz a
+  casca em voxels (maior lado / 260) e reduz de novo; mesmo assim estante de arame vira lâminas (fica de fora). Objeto
+  plano (painel de ferramentas): `card` = placa fina com a frente gravada (gaiola = profundidade do original).
+- Emissão da Meshy é lixo (manchas cinza em latas e lâmpadas): descartada; a luz vem do jogo.
+- Depois do `--import`: `bash tools/import_textures_3d.sh <as 4 pastas>` (as texturas extraídas nascem com
+  `compress/mode=0`). Teste: `-- --only=meshy_t390`.
+
+## Retratos sem fundo (T-393)
+
+- Comando (raiz do projeto): `blender -b --factory-startup -P blender/scripts/build_t393_semfundo.py -- --only <nome> --out <pasta> --sheet <pasta> --debug`
+- `--only <nomes>`: só essas imagens, separadas por vírgula, por trecho do nome (ex.: `--only boss_suit,mechanic`).
+- `--out <pasta>`: grava lá em vez de ao lado do original (para testar sem mexer em `docs/Personagens/`).
+- `--sheet <pasta>`: folhas de contato (tabuleiro claro e escuro) e `semfundo_t393.json` com as medidas.
+- `--debug`: liga o modo de depuração do recorte (opção `debug`).
+- Sem opções: grava `<nome>_semfundo.png` ao lado de cada original (o original nunca muda; os `_semfundo` não entram de novo). Pula a pasta "Pintura do caminhão".
+- Ajustes por imagem (tabela `OPTS` do script; chave = nome sem `.png`, ou prefixo terminado em `*`):
+
+| Chave | Ajuste | Por quê |
+| --- | --- | --- |
+| `mechanic*` | `shadow_g: 3.0` | Mecânico: o vão entre o braço e o tronco tem granulado parecido com tecido; a jaqueta é vinho, não cinza do tom do fundo |
+| `mechanic` (896×1200) | `shadow_g: 1.3`, `border_sides: "tlrb"` | Sem a regra da sombra no chão: a calça cinza tem o tom do chão |
+| `boss_suit*` (Renji, terno) | `shadow_g: 3.0` | Terno bem mais escuro que o fundo e camisa branca: a regra pode ser mais solta sem comer roupa |
+
+- Imagens de corpo inteiro (largura ≥ 1100) ganham sozinhas a sombra lisa no chão e a borda de baixo como fundo (`opts_for`).
+- Regras da `DEFAULTS` em `blender/scripts/lib/t393_matte.py`:
+  - Fundo = degradê estimado: polinômio de grau 2 a partir das bordas, depois graus 3 e 4 só nos pixels lisos ligados à borda (`t_bg` 5.0, `g_bg` 1.6).
+  - Só conta como fundo o que está **ligado à borda**. Buraco fechado (ex.: entre braço e corpo) vira fundo só se for grande, liso e igual ao fundo.
+  - Roupa preta sobre fundo escuro **não vira buraco**: o que não encosta no fundo é personagem.
+  - Borda suave (`band` 6 px a 896 de largura): alfa pela diferença para o fundo, sem abrir buraco no meio da roupa.
+  - Limpeza de cor na borda (descontaminação, `C = B + (I − B) / alfa`): sem franja escura ao redimensionar no Godot.
+  - Vãos entre fios só somem quando há **fios de contraste alto** em volta (`gap_ring` 18.0); sem isso, a roupa escura é mantida.
+  - Zona de fios (`haze` 16 px) só com fundo mais claro que `hair_lum` 55; fundo escuro desliga essa zona.
+- Armadilha: escrever arquivo com Python no Windows sem `newline='\n'` gera CRLF (fim de linha errado no Git).
+- Teste: `-- --only=t393`.

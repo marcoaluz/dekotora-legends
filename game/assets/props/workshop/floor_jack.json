@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.3744,
+    0.4138,
+    0.1286
+  ],
+  "aabb_min": [
+    -0.3755,
+    -0.0017,
+    -0.129
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3500,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1500928,
+  "id": "floor_jack",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0006,
+    -0.2061,
+    0.0002
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.39468,
+  "size_m": [
+    0.7499,
+    0.4154,
+    0.2576
+  ],
+  "source_folder": "Meshy_AI_Hydraulic_Floor_Jack_3D_20261110_image-to-3d-texture_3b83f01d",
+  "source_lot": "Meshy_AI_assets_20261114_025014",
+  "source_name": "Hydraulic_Floor_Jack",
+  "source_size_units": [
+    1.9003,
+    0.6471,
+    1.0461
+  ],
+  "source_tris": 637254,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.91,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.535,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 3482,
+  "use": "macaco jacaré"
+}

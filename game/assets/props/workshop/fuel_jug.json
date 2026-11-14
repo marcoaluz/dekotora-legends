@@ -1,0 +1,95 @@
+{
+  "aabb_max": [
+    0.211,
+    0.4692,
+    0.0699
+  ],
+  "aabb_min": [
+    -0.2107,
+    0.0003,
+    -0.0697
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 2000,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 233500,
+  "id": "fuel_jug",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    -0.0001,
+    -0.2347,
+    -0.0001
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.24745,
+  "size_m": [
+    0.4217,
+    0.4689,
+    0.1396
+  ],
+  "source_folder": "Meshy_AI_Fuel_Jug_3D_20261110_image-to-3d-texture_375e346d",
+  "source_lot": "Meshy_AI_assets_20261114_024940",
+  "source_name": "Fuel_Jug",
+  "source_size_units": [
+    1.7044,
+    0.5627,
+    1.8994
+  ],
+  "source_tris": 255668,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      512,
+      512,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.533,
+    "normal": null,
+    "orm": [
+      256,
+      256,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.427,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 1990,
+  "use": "galão de combustível (oficina; serve no cenário)"
+}

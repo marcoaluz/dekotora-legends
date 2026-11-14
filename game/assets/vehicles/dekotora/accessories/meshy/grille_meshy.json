@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.7994,
+    0.6061,
+    0.0025
+  ],
+  "aabb_min": [
+    -0.8032,
+    -0.6053,
+    -0.6088
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 4500,
+  "class": "PEÇA EXTERNA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1512108,
+  "id": "grille_meshy",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "SOCKET_grille / MOUNT_FRONT_GRILLE",
+  "notes": "",
+  "offset": [
+    0.0019,
+    -0.0004,
+    0.3032
+  ],
+  "pivot": "back",
+  "problems": [],
+  "scale_from_source": 0.8425,
+  "size_m": [
+    1.6027,
+    1.2113,
+    0.6113
+  ],
+  "source_folder": "Meshy_AI_Dekotora_Front_Grille_3D_20261110_image-to-3d-texture_c2b3e2d3",
+  "source_lot": "Meshy_AI_assets_20261114_024940",
+  "source_name": "Dekotora_Front_Grille",
+  "source_size_units": [
+    1.8991,
+    0.7218,
+    1.4379
+  ],
+  "source_tris": 857738,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.984,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.249,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 4476,
+  "use": "frente inteira (grade + molduras), não só a grade"
+}

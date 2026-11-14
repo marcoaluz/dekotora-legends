@@ -1,0 +1,95 @@
+{
+  "aabb_max": [
+    0.0593,
+    0.0901,
+    0.0464
+  ],
+  "aabb_min": [
+    -0.0594,
+    -0.0001,
+    -0.0463
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 1200,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 192140,
+  "id": "enamel_mug",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0001,
+    -0.045,
+    -0.0
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.06233,
+  "size_m": [
+    0.1186,
+    0.0902,
+    0.0927
+  ],
+  "source_folder": "Meshy_AI_Enamel_Mug_3D_20261110_image-to-3d-texture_f68b634f",
+  "source_lot": "Meshy_AI_assets_20261114_024809",
+  "source_name": "Enamel_Mug",
+  "source_size_units": [
+    1.8991,
+    1.4845,
+    1.4438
+  ],
+  "source_tris": 241208,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      512,
+      512,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.051,
+    "normal": null,
+    "orm": [
+      256,
+      256,
+      "R=1 G=rugosidade",
+      "png"
+    ],
+    "rough_mean": 0.238,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 1194,
+  "use": "caneca esmaltada (mesa; também cabine)"
+}

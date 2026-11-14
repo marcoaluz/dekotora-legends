@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.6,
+    0.4667,
+    -0.0
+  ],
+  "aabb_min": [
+    -0.6,
+    -0.4667,
+    -0.03
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 5000,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1314640,
+  "id": "pegboard",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "a chapa furada e as ferramentas finas não sobrevivem à redução (virou trapo com 9,6 mil tri): virou placa de 3 cm com a frente original gravada na textura 1024 + normal 1024 (12 triângulos)",
+  "offset": [
+    -0.0,
+    -0.0,
+    0.015
+  ],
+  "pivot": "back",
+  "problems": [],
+  "scale_from_source": 0.63168,
+  "size_m": [
+    1.2,
+    0.9334,
+    0.03
+  ],
+  "source_folder": "Meshy_AI_Tool_Pegboard_3D_20261110_image-to-3d-texture_7d1f6344",
+  "source_lot": "Meshy_AI_assets_20261114_024717",
+  "source_name": "Tool_Pegboard",
+  "source_size_units": [
+    1.8997,
+    0.214,
+    1.4777
+  ],
+  "source_tris": 1025400,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 1.0,
+    "normal": [
+      1024,
+      1024,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.496,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 12,
+  "use": "painel de ferramentas (parede)"
+}

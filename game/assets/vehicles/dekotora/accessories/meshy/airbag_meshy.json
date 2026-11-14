@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.1416,
+    0.2995,
+    0.1045
+  ],
+  "aabb_min": [
+    -0.1423,
+    -0.0002,
+    -0.1045
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 2500,
+  "class": "PEÇA EXTERNA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1242472,
+  "id": "airbag_meshy",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0004,
+    -0.1497,
+    0.0
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.15795,
+  "size_m": [
+    0.2839,
+    0.2997,
+    0.209
+  ],
+  "source_folder": "Meshy_AI_Air_Suspension_Bag_3D_20261110_image-to-3d-texture_02b8c1e8",
+  "source_lot": "Meshy_AI_assets_20261114_024835",
+  "source_name": "Air_Suspension_Bag",
+  "source_size_units": [
+    1.7898,
+    1.3281,
+    1.8994
+  ],
+  "source_tris": 1673368,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 1.0,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.41,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 2486,
+  "use": "bolsa da suspensão a ar (fica atrás da roda; melhor como prop)"
+}

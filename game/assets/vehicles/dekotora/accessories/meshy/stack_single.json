@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.2118,
+    1.7967,
+    0.1593
+  ],
+  "aabb_min": [
+    -0.211,
+    -0.003,
+    -0.1574
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 4500,
+  "class": "PEÇA EXTERNA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1719512,
+  "id": "stack_single",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "SOCKET_exhaust_stacks_r (base no pé do encaixe, frente -Z); o lado esquerdo é o espelho em X",
+  "notes": "",
+  "offset": [
+    -0.0004,
+    -0.8968,
+    -0.001
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.94807,
+  "size_m": [
+    0.4228,
+    1.7997,
+    0.3166
+  ],
+  "source_folder": "Meshy_AI_Dekotora_Exhaust_Stacks_3D_20261110_image-to-3d-texture_cc4bb4b7",
+  "source_lot": "Meshy_AI_assets_20261114_024940",
+  "source_name": "Dekotora_Exhaust_Stacks",
+  "source_size_units": [
+    1.1151,
+    0.3384,
+    1.8988
+  ],
+  "source_tris": 624640,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 1.0,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.196,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 4476,
+  "use": "escapamento vertical (silencioso com proteção furada e ponteira cromada); o original é um PAR, fica 1"
+}

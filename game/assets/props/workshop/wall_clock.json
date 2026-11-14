@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.1752,
+    0.1753,
+    -0.0
+  ],
+  "aabb_min": [
+    -0.1758,
+    -0.1757,
+    -0.1682
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 2000,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 917132,
+  "id": "wall_clock",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0003,
+    0.0002,
+    0.0841
+  ],
+  "pivot": "back",
+  "problems": [],
+  "scale_from_source": 0.18485,
+  "size_m": [
+    0.351,
+    0.3511,
+    0.1682
+  ],
+  "source_folder": "Meshy_AI_Vintage_Workshop_Clock_3D_20261110_image-to-3d-texture_1f127d8e",
+  "source_lot": "Meshy_AI_assets_20261114_024717",
+  "source_name": "Vintage_Workshop_Clock",
+  "source_size_units": [
+    1.8934,
+    0.9087,
+    1.8992
+  ],
+  "source_tris": 491578,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.906,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.352,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 1938,
+  "use": "relógio de parede"
+}

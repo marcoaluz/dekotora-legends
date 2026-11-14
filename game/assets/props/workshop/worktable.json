@@ -1,0 +1,100 @@
+{
+  "aabb_max": [
+    0.8998,
+    0.9108,
+    0.3918
+  ],
+  "aabb_min": [
+    -0.8998,
+    0.0002,
+    -0.3916
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3000,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1100128,
+  "id": "worktable",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0,
+    -0.4555,
+    -0.0001
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.94763,
+  "size_m": [
+    1.7995,
+    0.9106,
+    0.7834
+  ],
+  "source_folder": "Meshy_AI_Tactical_Worktable_3D_20261110_image-to-3d-texture_1e50cd41",
+  "source_lot": "Meshy_AI_assets_20261114_024835",
+  "source_name": "Tactical_Worktable",
+  "source_size_units": [
+    1.8995,
+    0.8275,
+    0.9613
+  ],
+  "source_tris": 190548,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 1.0,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.504,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 2910,
+  "use": "bancada de trabalho"
+}

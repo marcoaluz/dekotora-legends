@@ -1,0 +1,105 @@
+{
+  "aabb_max": [
+    0.2548,
+    0.2475,
+    0.0409
+  ],
+  "aabb_min": [
+    -0.2559,
+    -0.248,
+    -0.1431
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 6000,
+  "class": "INTERIOR DA CABINE",
+  "front": [
+    0,
+    0,
+    1
+  ],
+  "glb_bytes": 2008136,
+  "id": "steer_t390",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "lod1": {
+    "albedo": [
+      512,
+      512
+    ],
+    "glb_bytes": 148068,
+    "path": "res://assets/vehicles/dekotora/interior/meshy/lod/steer_t390_lod1.glb",
+    "tris": 1452
+  },
+  "mount": "centro do aro em CockpitLayout.wheel_c, girar wheel_tilt_deg em X; face para +Z (motorista); aro externo 0,51 m (WHEEL_R 0,235 + tubo)",
+  "notes": "",
+  "offset": [
+    0.0006,
+    0.0003,
+    0.0511
+  ],
+  "pivot": "rim",
+  "problems": [],
+  "scale_from_source": 0.26798,
+  "size_m": [
+    0.5107,
+    0.4955,
+    0.1839
+  ],
+  "source_folder": "Meshy_AI_Truck_Steering_Wheel_3D_20261110_image-to-3d-texture_c8055467",
+  "source_lot": "Meshy_AI_assets_20261114_025123",
+  "source_name": "Truck_Steering_Wheel",
+  "source_size_units": [
+    1.9031,
+    0.6986,
+    1.8027
+  ],
+  "source_tris": 1168532,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 1.0,
+    "normal": [
+      1024,
+      1024,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.382,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 5820,
+  "use": "volante"
+}

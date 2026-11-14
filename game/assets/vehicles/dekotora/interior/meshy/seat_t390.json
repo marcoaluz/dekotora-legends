@@ -1,0 +1,105 @@
+{
+  "aabb_max": [
+    0.37,
+    1.1985,
+    0.3553
+  ],
+  "aabb_min": [
+    -0.3707,
+    -0.0003,
+    -0.3548
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 6000,
+  "class": "INTERIOR DA CABINE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 2217864,
+  "id": "seat_t390",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "lod1": {
+    "albedo": [
+      512,
+      512
+    ],
+    "glb_bytes": 138852,
+    "path": "res://assets/vehicles/dekotora/interior/meshy/lod/seat_t390_lod1.glb",
+    "tris": 1454
+  },
+  "mount": "base do banco no piso: (drv_x, floor_y, eye_z + 0,12) do CockpitLayout; frente -Z",
+  "notes": "",
+  "offset": [
+    0.0003,
+    -0.5991,
+    -0.0002
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.63045,
+  "size_m": [
+    0.7407,
+    1.1989,
+    0.7101
+  ],
+  "source_folder": "Meshy_AI_Truck_Driver_Seat_3D_20261110_image-to-3d-texture_7425c893",
+  "source_lot": "Meshy_AI_assets_20261114_025123",
+  "source_name": "Truck_Driver_Seat",
+  "source_size_units": [
+    1.1817,
+    1.1308,
+    1.9034
+  ],
+  "source_tris": 997234,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.514,
+    "normal": [
+      1024,
+      1024,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.362,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 5820,
+  "use": "banco do motorista"
+}

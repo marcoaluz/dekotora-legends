@@ -1,0 +1,95 @@
+{
+  "aabb_max": [
+    0.0278,
+    0.115,
+    0.0279
+  ],
+  "aabb_min": [
+    -0.0279,
+    0.0,
+    -0.0277
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 1200,
+  "class": "PROP DE GARAGEM/OFICINA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 250892,
+  "id": "soda_can",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14); guardar o comprovante do plano",
+  "mount": "",
+  "notes": "",
+  "offset": [
+    0.0,
+    -0.0575,
+    -0.0001
+  ],
+  "pivot": "base",
+  "problems": [],
+  "scale_from_source": 0.06054,
+  "size_m": [
+    0.0557,
+    0.1149,
+    0.0556
+  ],
+  "source_folder": "Meshy_AI_Crushed_Soda_Can_3D_20261110_image-to-3d-texture_3a4b5834",
+  "source_lot": "Meshy_AI_assets_20261114_024809",
+  "source_name": "Crushed_Soda_Can",
+  "source_size_units": [
+    0.9178,
+    0.9195,
+    1.8995
+  ],
+  "source_tris": 227768,
+  "task": "T-390",
+  "textures": {
+    "albedo": [
+      512,
+      512,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 1.0,
+    "normal": null,
+    "orm": [
+      256,
+      256,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.31,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 1194,
+  "use": "lata amassada (mesa, chão)"
+}
