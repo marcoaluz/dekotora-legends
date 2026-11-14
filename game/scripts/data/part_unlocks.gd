@@ -7,7 +7,8 @@ extends RefCounted
 ## raros e as pecas de interior da T-391 aparecem na garagem do rival (perfil-sandbox, tudo "possuido") e em nenhum outro lugar.
 
 ## Flags ligadas dentro do editor de rivais. Tirar uma daqui = as pecas dela somem tambem do editor.
-const EDITOR_FLAGS: Array[String] = ["rare_roofs_t382", "interior_t391"]   # T-391: banco, volante, painel, console, radio
+const EDITOR_FLAGS: Array[String] = ["rare_roofs_t382", "interior_t391",   # T-391: banco, volante, painel, console, radio
+	"boss_parts_t399"]                                                      # T-399: pecas exclusivas dos 2 ultimos chefes
 
 static var _on: Dictionary = {}
 

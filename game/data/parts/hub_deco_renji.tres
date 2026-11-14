@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"hub_deco_renji"
+display_key = "part.hub_deco_renji"
+slot = &"hubcaps"
+zones = PackedStringArray("wheels")
+weight_kg = 50.0
+durability = 70.0
+fame = 24
+accessory_id = "hub_deco_renji"
+rarity = &"lendaria"
+shop_hidden = true
+unlock_flag = &"boss_parts_t399"
+rival_exclusive = "boss_suit"

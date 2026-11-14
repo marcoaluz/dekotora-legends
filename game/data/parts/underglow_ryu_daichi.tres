@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"underglow_ryu_daichi"
+display_key = "part.underglow_ryu_daichi"
+slot = &"underglow"
+zones = PackedStringArray("left", "right")
+weight_kg = 20.0
+durability = 30.0
+fame = 24
+accessory_id = "underglow_ryu_daichi"
+rarity = &"lendaria"
+shop_hidden = true
+unlock_flag = &"boss_parts_t399"
+rival_exclusive = "boss_oyabun"
