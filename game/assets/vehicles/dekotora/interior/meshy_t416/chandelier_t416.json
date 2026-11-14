@@ -17,7 +17,7 @@
     0,
     -1
   ],
-  "glb_bytes": 158404,
+  "glb_bytes": 234684,
   "id": "chandelier_t416",
   "lamp": [
     0.0,
@@ -26,7 +26,7 @@
   ],
   "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 smart topology, peça T-416, 2026-11-14)",
   "lod1": {
-    "glb_bytes": 55100,
+    "glb_bytes": 75348,
     "path": "res://assets/vehicles/dekotora/interior/meshy_t416/lod/chandelier_t416_lod1.glb",
     "tris": 1067
   },

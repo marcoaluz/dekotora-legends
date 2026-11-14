@@ -69,6 +69,7 @@ const LEVE_OK: Dictionary = {
 	"grille_slats_neon": [0.05, "grade embutida no vao entre os farois"],
 	"grille_ryu_daichi": [0.05, "grade embutida no vao entre os farois (T-399, como as da loja)"],
 	"grille_deco_renji": [0.05, "grade embutida no vao entre os farois (T-399, como as da loja)"],
+	"grille_ryujin_daichi": [0.05, "grade embutida no vao entre os farois (T-416, a mesma moldura da T-399)"],
 	"stack_ryu_daichi": [0.05, "preso no poste cromado da quina da carga (T-399, como os da loja)"],
 	"stack_deco_renji": [0.05, "preso no poste cromado da quina da carga (T-399, como os da loja)"],
 	"aux_cannon": [0.03, "pe/alca do farol auxiliar preso no para-choque de fabrica"],

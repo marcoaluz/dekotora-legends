@@ -1,19 +1,19 @@
 {
-  "glb_bytes": 1616964,
+  "glb_bytes": 947668,
   "id": "grille_ryujin_daichi",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; T-413 refino, encaixe T-416, 2026-11-14)",
-  "lod1_glb_bytes": 425164,
+  "lod1_glb_bytes": 416844,
   "lod1_material_tris": {
-    "lamp_tail": 40,
-    "paint_gold": 1130,
-    "t416_grille_ryujin_daichi_lod1": 284
+    "lamp_tail": 35,
+    "paint_gold": 1168,
+    "t416_grille_ryujin_daichi_lod1": 251
   },
   "lod1_tris": 3934,
   "lod_m": 15.0,
   "material_tris": {
-    "lamp_tail": 215,
-    "paint_gold": 5380,
-    "t416_grille_ryujin_daichi": 1195
+    "lamp_tail": 149,
+    "paint_gold": 5441,
+    "t416_grille_ryujin_daichi": 1200
   },
   "meshy_task": "01a1dbbb-27fb-74b0-9421-6b6e737fb8a8",
   "meshy_tris": [
@@ -21,15 +21,15 @@
     1454
   ],
   "place": {
-    "flatten_y": 0.216,
+    "flatten_y": 0.145,
     "max": [
       0.4159,
-      0.152,
+      0.112,
       0.38
     ],
     "min": [
       -0.4159,
-      0.012,
+      0.018,
       -0.38
     ],
     "scale": 0.43788
@@ -38,10 +38,10 @@
   "source_tris": 1359668,
   "task": "T-416",
   "textures": {
-    "albedo": 1024,
+    "albedo": 512,
     "emission": "só máscara de luz (classes), não vai para o jogo",
     "lod1_albedo": 256,
-    "normal": 512
+    "normal": 256
   },
   "tris": 9270
 }

@@ -404,7 +404,7 @@ func parts_for_slot(slot: String) -> Array[PartDef]:
 	return out
 
 
-const SLOT_ORDER: Array[String] = ["front_bumper", "front_lip", "grille", "front_trim", "front_ornament", "aux_lights", "plate_front", "mirror_stay", "interior", "int_seat", "int_wheel", "int_cluster", "int_console", "int_hang", "visor",   # T-391: interior
+const SLOT_ORDER: Array[String] = ["front_bumper", "front_lip", "grille", "front_trim", "front_ornament", "aux_lights", "plate_front", "mirror_stay", "interior", "int_seat", "int_wheel", "int_cluster", "int_console", "int_hang", "int_shift", "visor",   # T-391: interior (T-416: int_shift)
 	"roof_lights", "roof_frame", "roof_ornament", "roof_wing", "andon", "rocket", "box_light_top", "roof_paint", "cargo_sign", "horn", "body_ornament", "exhaust_stacks", "ladder", "side_skirts", "underglow", "fenders", "steps", "side_trim",
 	"side_box", "side_ornament", "mural", "box_light_r", "box_light_l", "hubcaps", "rear_bumper", "rear_lamps", "plate", "box_light_rear", "mudflaps",
 	"rear_ornament", "rear_paint"]

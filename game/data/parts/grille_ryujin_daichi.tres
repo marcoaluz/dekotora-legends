@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"grille_ryujin_daichi"
+display_key = "part.grille_ryujin_daichi"
+slot = &"grille"
+zones = PackedStringArray("front")
+weight_kg = 70.0
+durability = 55.0
+fame = 22
+accessory_id = "grille_ryujin_daichi"
+rarity = &"lendaria"
+fit_cabs = PackedStringArray("chata", "jac", "curta", "canter")
+shop_hidden = true
+unlock_flag = &"boss_parts_t399"
+rival_exclusive = "boss_oyabun"
+alt_of = "grille_ryu_daichi"

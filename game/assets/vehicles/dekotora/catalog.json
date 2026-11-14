@@ -21015,13 +21015,13 @@
       "dimensions_m": {
         "x": 1.36,
         "y": 0.86,
-        "z": 0.151
+        "z": 0.111
       },
       "bounds_godot": [
         [
           -0.68,
           -0.43,
-          -0.151
+          -0.111
         ],
         [
           0.68,
@@ -21062,7 +21062,7 @@
         "task": "01a1dbbb-27fb-74b0-9421-6b6e737fb8a8",
         "source": "refinado_p1_dragao_grade",
         "scale": 0.43788,
-        "flatten_y": 0.216
+        "flatten_y": 0.145
       },
       "mount_point": "SOCKET_grille",
       "mount_point_left": null,
@@ -21089,23 +21089,23 @@
       "lod_m": 15.0,
       "dimensions_m": {
         "x": 1.96,
-        "y": 0.838,
-        "z": 0.828
+        "y": 0.647,
+        "z": 0.818
       },
       "bounds_godot": [
         [
           -0.98,
           0.0,
-          -0.814
+          -0.808
         ],
         [
           0.98,
-          0.838,
-          0.014
+          0.647,
+          0.01
         ]
       ],
-      "triangles": 10838,
-      "triangles_lod": 4048,
+      "triangles": 10837,
+      "triangles_lod": 4047,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
@@ -21139,7 +21139,7 @@
       "meshy": {
         "task": "01a1dbbb-32db-72bb-a4c4-9a1faa6fcafc",
         "source": "refinado_p3_bau_dragao",
-        "scale": 0.39948,
+        "scale": 0.3131,
         "flatten_y": 1.0
       },
       "mount_point": "SOCKET_andon",

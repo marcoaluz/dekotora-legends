@@ -26,6 +26,7 @@ import os
 import shutil
 import sys
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -51,15 +52,18 @@ LOD_M = 15.0
 TEX = {"base": 1024, "normal": 512, "emit": 512}
 LOD_TEX = 256
 ROUGH = 0.34                                  # laca (preto/vermelho) e marfim: rugosidade fixa, sem metal
-W_BOX, D_BOX, H_BOX = 1.92, 0.80, 0.14        # baú de laca debaixo do santuário (T-399: 1,92 x 0,78)
+W_BOX, D_BOX, H_BOX = 1.92, 0.80, 0.10        # baú de laca debaixo do santuário (T-399: 1,92 x 0,78)
+# altura total <= a do baú da T-399 (0,67 m): mais alto não cabe em cima do deque nas cabines altas (stack_max_y)
 
 PARTS = {
     "grille_ryujin_daichi": {
-        "src": "refinado_p1_dragao_grade", "kind": "grille", "tris": 7000, "lod": 1500, "height": 0.76, "depth": 0.14,
-        "y0": 0.012, "lamp": "lamp_tail", "alt_of": "grille_ryu_daichi",
+        "src": "refinado_p1_dragao_grade", "kind": "grille", "tris": 7000, "lod": 1500, "height": 0.76, "depth": 0.094,
+        "y0": 0.018, "lamp": "lamp_tail", "alt_of": "grille_ryu_daichi",
+        # a cabeça é quase toda ouro do jogo (matcap, sem textura): a textura só cobre preto/marfim/vermelho
+        "tex": {"base": 512, "normal": 256},
         "name": "Grade da cabeça do dragão de ouro", "en": "Golden dragon head grille", "meshy_task": "01a1dbbb-27fb-74b0-9421-6b6e737fb8a8"},
     "roofbox_shrine_daichi": {
-        "src": "refinado_p3_bau_dragao", "kind": "roofbox", "tris": 9000, "lod": 2000, "depth": 0.74,
+        "src": "refinado_p3_bau_dragao", "kind": "roofbox", "tris": 9000, "lod": 2000, "depth": 0.58,
         "lamp": "lamp_ruby", "alt_of": "roofbox_ryu_daichi",
         "name": "Baú do santuário do dragão", "en": "Dragon shrine roof box", "meshy_task": "01a1dbbb-32db-72bb-a4c4-9a1faa6fcafc"},
 }
@@ -139,7 +143,7 @@ def meshy_part(hi, src, p: dict, pid: str, tmp: str, lod: bool, m: dict, gold_re
     span = float((T.coords(low.data).max(0) - T.coords(low.data).min(0)).max())
     cage, ray = span * 0.02, span * 0.05
     mid = "t416_" + pid + ("_lod1" if lod else "")
-    sizes = {"base": LOD_TEX, "normal": 0, "emit": 0} if lod else TEX
+    sizes = {"base": LOD_TEX, "normal": 0, "emit": 0} if lod else dict(TEX, **p.get("tex", {}))
     b = T.bake_maps(src, hi, low, sizes, tmp, mid, cage, ray)
     tex = T.textured_material(mid, b["albedo"], b["normal"], ROUGH)
     tex.diffuse_color = (*[float(x) for x in b["alb_px"][..., :3].reshape(-1, 3).mean(0) ** 2.2], 1.0)
@@ -189,8 +193,8 @@ def _torou(m, cx, cy, z0, name) -> list:
 def kit_roofbox(m: dict) -> list:
     W, D, H = W_BOX, D_BOX, H_BOX
     o = [K.wedge_box("box", W, D, H, 0.03, m["body"], bevel=0.015)]
-    o.append(X.box("trim_f", -W / 2 + 0.03, W / 2 - 0.03, D - 0.016, D + 0.006, 0.090, 0.108, m["gold"]))
-    o.append(X.box("trim_b", -W / 2 + 0.03, W / 2 - 0.03, -0.008, 0.004, 0.090, 0.108, m["gold"]))
+    o.append(X.box("trim_f", -W / 2 + 0.03, W / 2 - 0.03, D - 0.024, D - 0.002, 0.060, 0.076, m["gold"]))
+    o.append(X.box("trim_b", -W / 2 + 0.03, W / 2 - 0.03, -0.008, 0.004, 0.060, 0.076, m["gold"]))
     n = 18                                      # neon de contorno da frente e de trás, em pedaços (a onda anda)
     for side, (y0, y1) in (("f", (D - 0.010, D + 0.008)), ("b", (-0.010, 0.002))):
         for k in range(n):
@@ -200,8 +204,8 @@ def kit_roofbox(m: dict) -> list:
     for sd in (-1, 1):                          # lados: neon inteiro (fase da ponta)
         x0, x1 = (W / 2 - 0.002, W / 2 + 0.008) if sd > 0 else (-W / 2 - 0.008, -W / 2 + 0.002)
         o.append(X.phase(X.box(f"neon_s{sd}", x0, x1, 0.05, D - 0.06, 0.030, 0.050, m["neon"]), phase_x(sd * W / 2)))
-        o += X.kamon(f"kamon{sd}", (sd * W / 2, D * 0.5, H * 0.62), "+X" if sd > 0 else "-X", 0.05, m, depth=0.010)
-    hw, hd, cy = 0.42, 0.40, D / 2               # neon em volta do santuário (na tampa), 4 lados em pedaços
+        o += X.kamon(f"kamon{sd}", (sd * W / 2, D * 0.5, H * 0.55), "+X" if sd > 0 else "-X", 0.038, m, depth=0.010)
+    hw, hd, cy = 0.33, 0.32, D / 2               # neon em volta do santuário (na tampa), 4 lados em pedaços
     k = 0
     for (xa, xb, ya, yb) in ((-hw, hw, cy + hd, cy + hd + 0.014), (-hw, hw, cy - hd - 0.014, cy - hd),
                              (-hw - 0.014, -hw, cy - hd, cy + hd), (hw, hw + 0.014, cy - hd, cy + hd)):
@@ -238,6 +242,17 @@ def assemble(pid: str, meshy_objs: list, kit: list, cen: bool, tag: str) -> tupl
         groups.setdefault(o.data.materials[0].name, []).append(o)
     for mat, lst in sorted(groups.items()):
         merged += M.join_by_material(lst, prefix=f"{pid}{tag}_{'CEN_' if cen else 'MSH_'}")
+    for o in merged:                            # sem triângulo degenerado (o teste do jogo confere)
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:])
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        bad = [f for f in bm.faces if f.calc_area() < 2e-8]          # (MeshAudit.AREA_EPS = 1e-8 m2 no jogo)
+        if bad:
+            bmesh.ops.delete(bm, geom=bad, context="FACES")
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.update()
     root = bpy.data.objects.new(pid + tag, None)
     bpy.context.scene.collection.objects.link(root)
     for o in merged:
@@ -362,7 +377,7 @@ def convert(pid: str, p: dict, o: dict) -> None:
     meta = {"id": pid, "task": "T-416", "meshy_task": p["meshy_task"], "source": p["src"], "source_tris": n_src,
             "tris": tris0, "lod1_tris": tris1, "meshy_tris": [sum(counts0.values()), sum(counts1.values())],
             "material_tris": counts0, "lod1_material_tris": counts1, "place": info, "lod_m": LOD_M,
-            "textures": {"albedo": TEX["base"], "normal": TEX["normal"], "lod1_albedo": LOD_TEX,
+            "textures": {"albedo": dict(TEX, **p.get("tex", {}))["base"], "normal": dict(TEX, **p.get("tex", {}))["normal"], "lod1_albedo": LOD_TEX,
                          "emission": "só máscara de luz (classes), não vai para o jogo"},
             "glb_bytes": os.path.getsize(out), "lod1_glb_bytes": os.path.getsize(lp), "license": LICENSE}
     with open(out.replace(".glb", ".json"), "w", encoding="utf-8", newline="\n") as fh:

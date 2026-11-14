@@ -91,7 +91,8 @@ func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redli
 	driver = CockpitDriver.new()
 	driver.name = "Driver"
 	add_child(driver)
-	driver.build(lay, look, {"interior": interior, "wheel": String(fit.get(InteriorParts.WHEEL, ""))}, q)
+	driver.build(lay, look, {"interior": interior, "wheel": String(fit.get(InteriorParts.WHEEL, "")),
+			"shift": String(fit.get(InteriorParts.SHIFT, ""))}, q)
 	tris += driver.tris
 	surfaces += 6 + 2 * 3
 	parts = CockpitParts.new()
@@ -99,7 +100,11 @@ func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redli
 	parts.build(lay, look, fit, q)
 	tris += parts.tris
 	surfaces += parts.surfaces
-	if interior == "interior_chandelier":
+	if parts.chandelier != null:                      # T-416: o lustre de borlas balanca e e a luz da cabine
+		chandelier = parts.chandelier
+		lamp_pos = parts.lamp
+		look.set_lamp(CockpitLook.LAMP_CHANDELIER, CockpitLook.LAMP_AMBER)
+	elif interior == "interior_chandelier":
 		chandelier = CockpitDeco.chandelier(lay, look, q)
 		add_child(chandelier)
 		tris += int(chandelier.get_meta("tris", 0))

@@ -17,12 +17,12 @@
     0,
     1
   ],
-  "glb_bytes": 128040,
+  "glb_bytes": 183872,
   "height": 0.11,
   "id": "shifter_dragon_t416",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 smart topology, peça T-416, 2026-11-14)",
   "lod1": {
-    "glb_bytes": 59880,
+    "glb_bytes": 80236,
     "path": "res://assets/vehicles/dekotora/interior/meshy_t416/lod/shifter_dragon_t416_lod1.glb",
     "tris": 999
   },

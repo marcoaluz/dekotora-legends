@@ -17,11 +17,11 @@
     0,
     -1
   ],
-  "glb_bytes": 170660,
+  "glb_bytes": 242628,
   "id": "seat_velvet_t416",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 smart topology, peça T-416, 2026-11-14)",
   "lod1": {
-    "glb_bytes": 97636,
+    "glb_bytes": 129940,
     "path": "res://assets/vehicles/dekotora/interior/meshy_t416/lod/seat_velvet_t416_lod1.glb",
     "tris": 2126
   },

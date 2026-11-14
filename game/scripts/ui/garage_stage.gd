@@ -29,7 +29,7 @@ const SLOT_FOCUS: Dictionary = {
 	"roof_paint": "box_roof", "rear_paint": "rear",                                      # T-232
 	"plate_front": "front", "box_light_rear": "rear",                                    # T-272 e6
 	"cargo_sign": "box_roof",                                                            # T-339
-	"int_seat": "inside", "int_wheel": "inside", "int_cluster": "inside", "int_console": "inside", "int_hang": "inside",   # T-391
+	"int_seat": "inside", "int_wheel": "inside", "int_cluster": "inside", "int_console": "inside", "int_hang": "inside", "int_shift": "inside",   # T-391, T-416
 }
 ## Velocidade de mentira das rodas em "Ver em movimento" (m/s; ~1 volta a cada 3 s).
 const WHEEL_VIEW_SPEED: float = 1.0

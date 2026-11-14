@@ -88,6 +88,7 @@ func attach(truck_model: Node3D, id: String, side: String = "R") -> Node3D:
 		return null
 	node.name = "acc_%s_%s" % [id, side]
 	mount.add_child(node)
+	add_lod(node, e)                                  # T-416: peca da Meshy com LOD (antes do encaixe: ele ve as duas)
 	if mirror and side == "L":
 		node.scale = Vector3(-1, 1, 1)
 	if mount.has_meta("sockets") and CargoSign.handles(e):     # T-339: placa no teto da carga (frente "F" ou tras "B")
@@ -116,6 +117,36 @@ func attach(truck_model: Node3D, id: String, side: String = "R") -> Node3D:
 		node.scale = Vector3.ONE * TruckSockets.fit_scale(mount.get_meta("sockets"), e)
 		SocketSeat.seat(node, mount as Node3D, mount.get_meta("sockets"), e)   # T-214: assenta no teto/testa real
 	return node
+
+
+## T-416: peca com LOD no catalogo ("model_lod" + "lod_m"; rodas da T-407 usam TruckWheels.attach_part): o modelo cheio
+## ate `lod_m` metros, o LOD1 (filho "part_lod1", meta "part_lod": as medidas de encaixe o ignoram) dali ate
+## LOD_RANGE_M; na qualidade Baixa so o LOD1. Encaixe, cores e luzes tratam os dois (sao filhos do mesmo no).
+const LOD_RANGE_M: float = 90.0
+
+
+static func add_lod(node: Node3D, e: Dictionary) -> void:
+	var p: String = String(e.get("model_lod", ""))
+	if p == "" or TruckWheels.is_wheel_part(e) or not ResourceLoader.exists(p):
+		return
+	var lod: Node3D = (load(p) as PackedScene).instantiate() as Node3D
+	if lod == null:
+		return
+	var lod_m: float = float(e.get("lod_m", 15.0))
+	var low_q: bool = TruckWheels._low_quality()
+	for mi in node.find_children("*", "MeshInstance3D", true, false):
+		var m: MeshInstance3D = mi as MeshInstance3D
+		m.visibility_range_end = lod_m
+		m.visibility_range_end_margin = 1.0
+		m.visible = m.visible and not low_q
+	lod.name = "part_lod1"
+	node.add_child(lod)
+	for mi in lod.find_children("*", "MeshInstance3D", true, false):
+		var m: MeshInstance3D = mi as MeshInstance3D
+		m.set_meta("part_lod", true)
+		m.visibility_range_begin = 0.0 if low_q else lod_m
+		m.visibility_range_begin_margin = 0.0 if low_q else 1.0
+		m.visibility_range_end = LOD_RANGE_M
 
 
 ## Troca o material de todos os MeshInstance3D cujo material tem `from_name` por `to_name`

@@ -29,6 +29,7 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from accessories import t399_kit as X  # noqa: E402
+from lib import mesh3d as M  # noqa: E402
 from lib import t416_meshy as T  # noqa: E402
 from lib import t407_wheel_geo as WG  # noqa: E402
 
@@ -229,6 +230,7 @@ def build(mid: str, p: dict, lod: bool, src_ob):
     elif mid == "shifter_dragon_t416":
         extra = shifter_eyes(ob, s)
     ob = join([ob] + extra, "M_" + mid + ("_lod1" if lod else ""))
+    M.uv_world(ob, 1.0)                         # UV em metros: a trama do veludo / o veio do CockpitLook (escala da cabine)
     return ob
 
 

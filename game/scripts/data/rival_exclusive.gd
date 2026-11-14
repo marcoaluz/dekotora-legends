@@ -3,7 +3,8 @@ extends RefCounted
 ## T-382: pecas EXCLUSIVAS de um rival (PartDef.rival_exclusive = id do RivalDef). Codigo puro (sem cena): o editor de
 ## rivais mostra "Exclusiva de <rival>" e lista os AVISOS (nao bloqueiam o nivel; o validador continua igual):
 ##  - "other":     a peca e exclusiva de um rival e esta instalada num nivel de OUTRO rival (dois rivais com a mesma);
-##  - "same_slot": o mesmo rival tem duas exclusivas no mesmo encaixe (so uma pode ficar instalada);
+##  - "same_slot": o mesmo rival tem duas exclusivas no mesmo encaixe (so uma pode ficar instalada; T-416: menos quando
+##                 uma e a ALTERNATIVA declarada da outra, PartDef.alt_of);
 ##  - "unknown":   a peca diz ser exclusiva de um rival que nao existe.
 ## Textos em i18n "creator.exclusive_of" e "creator.warn.exclusive_<codigo>" (pt-BR e en).
 
@@ -56,6 +57,8 @@ static func collisions(parts: Array, levels: Dictionary, known: Array) -> Array[
 		var k: String = "%s|%s" % [d.rival_exclusive, d.slot]
 		if by_owner_slot.has(k):
 			var first: PartDef = by_owner_slot[k]
+			if d.alt_of == String(first.id) or first.alt_of == String(d.id):   # T-416: alternativas declaradas
+				continue
 			out.append({"code": "same_slot", "part": String(first.id), "other": String(d.id), "owner": d.rival_exclusive,
 				"slot": String(d.slot)})
 		else:

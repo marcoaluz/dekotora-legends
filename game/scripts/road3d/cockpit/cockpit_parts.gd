@@ -1,6 +1,7 @@
 class_name CockpitParts
 extends Node3D
-## T-391: the installed interior parts (InteriorParts: seat, instrument cluster, centre console, hanging CB radio) inside
+## T-391: the installed interior parts (InteriorParts: seat, instrument cluster, centre console, hanging CB radio; T-416:
+## velvet seat, tasselled chandelier, dragon gear knob) inside
 ## the first-person cab, placed by CockpitFit on the cab's own measurements, and the game's readouts (CockpitDisplay):
 ## speed and gear on the installed cluster, or a gear window on the T-348 drawn dials when no cluster is installed.
 ## The steering wheel part is built by CockpitDriver (it turns with the hands). Child of the CockpitView: visible only
@@ -15,6 +16,10 @@ var readouts: Array[MeshInstance3D] = []
 var tris: int = 0
 var surfaces: int = 0
 var _shader: Shader
+## T-416: the tasselled chandelier part hangs from this pivot (CockpitView swings it like the T-234 chandelier) and its
+## lantern is the cab lamp (`lamp`, cab space; ZERO = no chandelier part).
+var chandelier: Node3D
+var lamp := Vector3.ZERO
 
 
 ## Loads the model of `part_id` for the quality: [mesh, colour texture, roughness] ([] when missing).
@@ -63,7 +68,9 @@ func build(lay: Dictionary, look: CockpitLook, fit_: Dictionary, q: int) -> void
 		var md: Array = load_model(id, q)
 		if md.is_empty():
 			continue
-		var mat: ShaderMaterial = look.textured("part_" + InteriorParts.model_id(id), md[1], float(md[2]))
+		var info: Dictionary = InteriorParts.info(id)
+		var keyed: bool = bool(info.get("look_keys", false))     # T-416: one surface per CockpitLook key
+		var mat: ShaderMaterial = null if keyed else look.textured("part_" + InteriorParts.model_id(id), md[1], float(md[2]))
 		var list: Array = []
 		var k: int = 0
 		for xf in xfs[slot]:
@@ -71,10 +78,25 @@ func build(lay: Dictionary, look: CockpitLook, fit_: Dictionary, q: int) -> void
 			mi.name = "%s_%d" % [InteriorParts.model_id(id), k]
 			mi.mesh = md[0]
 			mi.transform = xf
-			mi.material_override = mat
+			if keyed:
+				for si in (md[0] as Mesh).get_surface_count():
+					var sm: Material = (md[0] as Mesh).surface_get_material(si)
+					mi.set_surface_override_material(si, look.mat(sm.resource_name if sm != null else "dash"))
+			else:
+				mi.material_override = mat
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.set_meta("part", id)
-			add_child(mi)
+			if InteriorParts.kind(id) == "chandelier":            # T-416: hangs from a pivot at the hook (it swings)
+				chandelier = Node3D.new()
+				chandelier.name = "ChandelierPart"
+				chandelier.position = xf.origin
+				add_child(chandelier)
+				mi.transform = Transform3D(xf.basis, Vector3.ZERO)
+				chandelier.add_child(mi)
+				var la: Array = info.get("lamp", [0.0, -0.18, 0.0]) as Array
+				lamp = xf * Vector3(float(la[0]), float(la[1]), float(la[2]))
+			else:
+				add_child(mi)
 			list.append(mi)
 			tris += mesh_tris(md[0])
 			surfaces += 1

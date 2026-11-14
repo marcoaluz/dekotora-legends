@@ -815,6 +815,7 @@ func _mount_top(catalog: AccessoryCatalog, d: PartDef, lower: Node3D, lower_entr
 		return null
 	top.name = "acc_%s_TOP" % d.accessory_id
 	lower.add_child(top)
+	AccessoryCatalog.add_lod(top, catalog.entry(d.accessory_id))    # T-416: bau da Meshy em cima do deque tambem tem LOD
 	SocketSeat.place_upper(top, lower, lower_entry, catalog.entry(d.accessory_id))
 	return top
 

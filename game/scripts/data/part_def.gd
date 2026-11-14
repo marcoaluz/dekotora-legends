@@ -35,6 +35,9 @@ extends Resource
 ## T-382: peca EXCLUSIVA de um rival (id de RivalDef; "" = de ninguem). O editor de rivais mostra "Exclusiva de <rival>"
 ## e avisa quando outro rival a usa ou quando o mesmo rival tem duas exclusivas no mesmo encaixe (RivalExclusive).
 @export var rival_exclusive: String = ""
+## T-416: ALTERNATIVA de outra peca exclusiva do mesmo rival no mesmo encaixe (id da outra peca; "" = nenhuma). O editor
+## de rivais nao avisa "duas exclusivas no mesmo encaixe" para esse par (o Marco escolhe uma das duas).
+@export var alt_of: String = ""
 
 
 ## Dicionario usado pela simulacao (DamageModel.make_part): da mais externa para a interna = ordem da lista.

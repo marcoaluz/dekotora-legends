@@ -32,7 +32,14 @@ const FIXED: Dictionary = {
 	"skin": ["soft", "#c48f6a", "#a8765a", 0.0, 0.6],
 	"curtain": ["velvet", "#9c2a3a", "#5a1620", 0.0, -1.0],
 	"tufted": ["tufted", "#6a1424", "#120508", 0.0, -1.0],
+	"velvet_purple": ["velvet", "#3d1460", "#1b0730", 0.0, -1.0],     # T-416: banco de veludo roxo
+	"lacquer": ["plastic", "#121216", "#060608", 0.3, 0.24],         # T-416: rocha de laca preta do cambio
 }
+## T-416: luz da cabine com o lustre de borlas instalado (ambar, mais forte que a luzinha de teto de fabrica).
+const LAMP_FACTORY: float = 0.10
+const LAMP_CHANDELIER: float = 0.55
+const LAMP_AMBER := Color("#ffb860")
+const GLOW_KEYS: Array[String] = ["neon", "crystal", "bulb", "led_blue", "led_amber", "lantern", "eye_red"]
 
 var family: String = "jp"
 var interior: String = ""
@@ -46,6 +53,7 @@ var _detail: Texture2D
 var _glow_pos := Vector3.ZERO
 var _lights_on: bool = false
 var _atlas: Texture2D
+var lamp_gain: float = LAMP_FACTORY
 
 
 ## `tufted_or_interior`: the interior part id (T-348); a bool is still accepted (T-325 callers: true = tufted).
@@ -96,6 +104,8 @@ func _init(family_: String = "jp", tufted_or_interior: Variant = "", q: int = 1,
 	mats["neon"] = _glow_mat(NEON_PINK, 2.0)
 	mats["led_blue"] = _glow_mat(Color("#57b7ff"), 1.4)
 	mats["led_amber"] = _glow_mat(AMBER, 1.4)
+	mats["lantern"] = _glow_mat(Color("#ffbe6a"), 1.6)      # T-416: lanterna acesa do lustre de borlas
+	mats["eye_red"] = _glow_mat(Color("#ff2a2a"), 1.6)      # T-416: olhos do dragao do cambio
 	var cm := ShaderMaterial.new()
 	cm.shader = _shader("cluster", CockpitShaders.CLUSTER)
 	cm.set_shader_parameter("glow_k", 0.3 if family == "us" else 1.4)
@@ -250,13 +260,22 @@ func set_fill(fill: float, lights: bool, lamp: Vector3 = Vector3.ZERO) -> void:
 		m.set_shader_parameter("fill", fill)
 		m.set_shader_parameter("bounce", Vector3(bounce.r, bounce.g, bounce.b))
 		m.set_shader_parameter("glow_a", Vector4(_glow_pos.x, _glow_pos.y, _glow_pos.z, 0.9 if lights else 0.0))
-		m.set_shader_parameter("lamp_a", Vector4(lamp.x, lamp.y, lamp.z, 0.10 if lights and lamp != Vector3.ZERO else 0.0))
+		m.set_shader_parameter("lamp_a", Vector4(lamp.x, lamp.y, lamp.z, lamp_gain if lights and lamp != Vector3.ZERO else 0.0))
 	(mats["cluster"] as ShaderMaterial).set_shader_parameter("backlight", 1.0 if lights else 0.0)
 	(mats["glass"] as ShaderMaterial).set_shader_parameter("night", 1.0 if lights else 0.0)
 	(mats["gauge_glass"] as ShaderMaterial).set_shader_parameter("night", 1.0 if lights else 0.0)
-	for k in ["neon", "crystal", "bulb", "led_blue", "led_amber"]:
+	for k in GLOW_KEYS:
 		var gl: StandardMaterial3D = mats[k]
 		gl.emission_energy_multiplier = (1.0 if lights else 0.35) * (2.0 if k == "neon" else 1.3)
+	for k in ["lantern", "eye_red"]:                         # T-416: acesas tambem de dia (lampada de verdade)
+		(mats[k] as StandardMaterial3D).emission_energy_multiplier = 2.2 if lights else 1.1
+
+
+## T-416: luz da cabine do lustre de borlas (forca e cor; chame antes de set_fill).
+func set_lamp(gain: float, col: Color) -> void:
+	lamp_gain = gain
+	for m in _inner:
+		m.set_shader_parameter("lamp_col", col)
 
 
 func set_tufted_color(c: Color) -> void:

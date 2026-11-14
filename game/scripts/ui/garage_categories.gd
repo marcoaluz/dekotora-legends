@@ -28,7 +28,7 @@ const SUBS: Dictionary = {
 ## Subcategorias de DECORACAO que sao lugares do caminhao -> encaixes (rodas e interior sairam de "side"/"front").
 const AREA_SUBS: Array[String] = ["front", "roof", "side", "rear", "wheels", "interior"]
 const SPLIT: Dictionary = {"hubcaps": "wheels", "interior": "interior",
-	"int_seat": "interior", "int_wheel": "interior", "int_cluster": "interior", "int_console": "interior", "int_hang": "interior"}   # T-391
+	"int_seat": "interior", "int_wheel": "interior", "int_cluster": "interior", "int_console": "interior", "int_hang": "interior", "int_shift": "interior"}   # T-391, T-416
 ## Vista da camera de cada lugar.
 const AREA_VIEW: Dictionary = {"front": "front", "roof": "roof", "side": "side", "rear": "rear", "wheels": "wheel", "interior": "front"}
 

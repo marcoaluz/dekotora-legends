@@ -10,7 +10,10 @@ extends RefCounted
 ##              together with the kit cowl;
 ##   console -> the centre stack: standing on the front of the engine hump (CockpitShell), its back on the dash face, top
 ##              no higher than the dial face (the road stays in view), in front of the gear lever; the kit wing leaves;
-##   hang    -> the CB radio hung upside down from the headliner, passenger side, behind the folded sun visor.
+##   hang    -> the CB radio hung upside down from the headliner, passenger side, behind the folded sun visor;
+##   chandelier (T-416, slot int_hang) -> hung from the headliner where the T-234 chandelier hangs (centre, a little
+##              towards the driver's view), its bottom above the eye line;
+##   shifter (T-416, slot int_shift) -> on top of the gear lever, turned to the driver (the lever knob leaves).
 ## Model space of the truck (front -Z, up +Y, driver +X); `box` = the model's AABB (InteriorParts.info -> aabb_min/max).
 
 const DOOR_CLEAR_M: float = 0.10        # door hardware (8.5 cm) + 1.5 cm
@@ -20,6 +23,7 @@ const CONSOLE_IN_M: float = 0.04        # back of the console this far into the 
 const HUMP_TOP_M: float = 0.43          # top of the engine hump over the floor, at the front (CockpitShell: 0.40 .. 0.44)
 const GAP_M: float = 0.03
 const MIN_SCALE: float = 0.35
+const MIRROR_CLEAR_M: float = 0.16      # T-416: the chandelier hangs this far behind the interior mirror (it swings)
 
 
 static func box_of(info: Dictionary) -> AABB:
@@ -126,6 +130,31 @@ static func hang(lay: Dictionary, box: AABB) -> Transform3D:
 	return Transform3D(_scaled(Basis(Vector3.UP, yaw) * flip, s), pos)
 
 
+## T-416: chandelier hook at the headliner (near the T-234 chandelier's place, CockpitDeco.chandelier, but behind the
+## interior mirror so the swing never hits it), scaled down until its
+## bottom stays above the eye line (+ a margin, more in the short American day cab). Pivot = the hook (model top, y 0).
+static func chandelier(lay: Dictionary, box: AABB) -> Transform3D:
+	var wt: Vector3 = lay["ws_top"]
+	var eye: Vector3 = lay["eye"]
+	var cy: float = lay["ceil_y"]
+	var my: float = minf(wt.y - 0.02, cy - 0.04)                  # interior mirror under the header (CockpitProps)
+	var behind_mirror: float = CockpitShell.zf(lay, my) + 0.035 + MIRROR_CLEAR_M
+	var hang := Vector3(eye.x * 0.3, cy - 0.004, maxf(wt.z + 0.05, behind_mirror))
+	var short_cab: bool = eye.z - hang.z < 0.45
+	var drop: float = maxf(cy - (eye.y + (0.24 if short_cab else 0.14)), 0.10)
+	var s: float = clampf(drop / maxf(-box.position.y, 0.01), MIN_SCALE, 1.0)
+	return Transform3D(_scaled(Basis.IDENTITY, s), hang)
+
+
+## T-416: gear knob on the lever top (CockpitDriver._lever: lay["lever"] + 1 cm), turned so its face (+Z) looks at the
+## driver's eye. Real size (11 cm; a lever knob never shrinks).
+static func shifter(lay: Dictionary, box: AABB) -> Transform3D:
+	var top: Vector3 = (lay["lever"] as Vector3) + Vector3(0.0, 0.01, 0.0)
+	var to_eye: Vector3 = (lay["eye"] as Vector3) - top
+	var yaw: float = atan2(to_eye.x, to_eye.z)
+	return Transform3D(Basis(Vector3.UP, yaw), top)
+
+
 ## Scale of the installed wheel model so its rim lies on the rim the hands hold (CockpitLayout.WHEEL_R + tube).
 static func wheel_scale(box: AABB, wheel_r: float, tube_r: float) -> float:
 	var r: float = maxf(maxf(-box.position.x, box.end.x), maxf(-box.position.y, box.end.y))
@@ -150,7 +179,11 @@ static func place_all(lay: Dictionary, fit: Dictionary) -> Dictionary:
 			fronts.append(seat_front(lay, seat_xf[0], seat_box))
 		out[InteriorParts.CONSOLE] = [console(lay, box_of(InteriorParts.info(String(fit[InteriorParts.CONSOLE]))), fronts)]
 	if fit.has(InteriorParts.HANG):
-		out[InteriorParts.HANG] = [hang(lay, box_of(InteriorParts.info(String(fit[InteriorParts.HANG]))))]
+		var hid: String = String(fit[InteriorParts.HANG])
+		var hb: AABB = box_of(InteriorParts.info(hid))
+		out[InteriorParts.HANG] = [chandelier(lay, hb) if InteriorParts.kind(hid) == "chandelier" else hang(lay, hb)]
+	if fit.has(InteriorParts.SHIFT):
+		out[InteriorParts.SHIFT] = [shifter(lay, box_of(InteriorParts.info(String(fit[InteriorParts.SHIFT]))))]
 	return out
 
 
@@ -164,6 +197,6 @@ static func kit_skip(fit: Dictionary) -> Array[String]:
 		out.append("cup")                  # the coffee can sat beside the drawn face; the cluster housing is wider
 	if fit.has(InteriorParts.CONSOLE):
 		out.append("stack")                # the kit's centre stack wing stood in the same place
-	if fit.has(InteriorParts.HANG):
-		out.append("cb")                   # one CB radio in the cab
+	if fit.has(InteriorParts.HANG) and InteriorParts.kind(String(fit[InteriorParts.HANG])) == "hang":
+		out.append("cb")                   # one CB radio in the cab (the T-416 chandelier keeps the factory radio)
 	return out

@@ -59,8 +59,9 @@ func test_parts_load_off_the_shop_and_only_in_the_editor() -> void:
 		check(ResourceLoader.exists(InteriorParts.model_path(id, 2)) and ResourceLoader.exists(InteriorParts.model_path(id, 0)),
 				"%s: modelo e LOD existem" % id)
 		check(Tr.t("part." + id) != "part." + id and Tr.t("slot." + String(d.slot)) != "slot." + String(d.slot), "%s: nome em texto" % id)
-	for s in InteriorParts.SLOTS:
-		check(not (s in gs.slots()), "encaixe %s escondido fora do editor" % s)
+	for s in InteriorParts.SLOTS:                 # T-416: banco, enfeite pendurado e cambio tem pecas da LOJA
+		var shop: bool = s in [InteriorParts.SEAT, InteriorParts.HANG, InteriorParts.SHIFT]
+		check((s in gs.slots()) == shop, "encaixe %s %s fora do editor" % [s, "na loja (T-416)" if shop else "escondido"])
 	PartUnlocks.enter_editor()
 	var in_ed: Array = []
 	for d in gs.all_parts():

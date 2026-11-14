@@ -1,19 +1,19 @@
 {
-  "glb_bytes": 1852516,
+  "glb_bytes": 1869552,
   "id": "roofbox_shrine_daichi",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; T-413 refino, encaixe T-416, 2026-11-14)",
-  "lod1_glb_bytes": 404616,
+  "lod1_glb_bytes": 431724,
   "lod1_material_tris": {
-    "lamp_ruby": 34,
-    "paint_gold": 324,
-    "t416_roofbox_shrine_daichi_lod1": 1582
+    "lamp_ruby": 31,
+    "paint_gold": 325,
+    "t416_roofbox_shrine_daichi_lod1": 1584
   },
-  "lod1_tris": 4048,
+  "lod1_tris": 4047,
   "lod_m": 15.0,
   "material_tris": {
-    "lamp_ruby": 387,
-    "paint_gold": 2318,
-    "t416_roofbox_shrine_daichi": 6025
+    "lamp_ruby": 380,
+    "paint_gold": 2281,
+    "t416_roofbox_shrine_daichi": 6069
   },
   "meshy_task": "01a1dbbb-32db-72bb-a4c4-9a1faa6fcafc",
   "meshy_tris": [
@@ -23,16 +23,16 @@
   "place": {
     "flatten_y": 1.0,
     "max": [
-      0.3793,
-      0.77,
-      0.8428
+      0.2973,
+      0.69,
+      0.6508
     ],
     "min": [
-      -0.3793,
-      0.03,
-      0.14
+      -0.2973,
+      0.11,
+      0.1
     ],
-    "scale": 0.39948
+    "scale": 0.3131
   },
   "source": "refinado_p3_bau_dragao",
   "source_tris": 1486200,
@@ -43,5 +43,5 @@
     "lod1_albedo": 256,
     "normal": 512
   },
-  "tris": 10838
+  "tris": 10837
 }

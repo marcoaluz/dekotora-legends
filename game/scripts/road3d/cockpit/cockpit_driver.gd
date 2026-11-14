@@ -221,12 +221,16 @@ func _lever(mb: CockpitMesh, sides: int) -> void:
 			PackedFloat32Array([0.04, 0.014, 0.012]), sides)
 	mb.ellipsoid("rubber", base + Vector3(0, 0.03, 0), Vector3(0.07, 0.04, 0.07), 5, 10)   # rubber boot
 	var deco_on: bool = String(deco.get("interior", "")) != ""
-	if deco_on:                                                     # crystal shift knob (dekotora classic)
+	var shift: String = String(deco.get("shift", ""))
+	var knob_y: float = 0.05
+	if shift != "":                                                 # T-416: gear knob part (CockpitParts) on the lever
+		knob_y = float(InteriorParts.info(shift).get("height", 0.11)) + 0.02
+	elif deco_on:                                                   # crystal shift knob (dekotora classic)
 		mb.crystal("crystal", top + Vector3(0, 0.035, 0), 0.034, 0.045, 0.03, 8)
 	else:
 		mb.ellipsoid("rubber", top + Vector3(0, 0.03, 0), Vector3(0.034, 0.03, 0.034), 6, 12)
 	knob_xf = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-70.0)) * Basis(Vector3.UP, deg_to_rad(90.0)),
-			top + Vector3(0, 0.05, 0.02))
+			top + Vector3(0, knob_y, 0.02))
 
 
 ## Wheel angle (rad, > 0 = right) and how much the left hand is on the gear knob (0..1).
