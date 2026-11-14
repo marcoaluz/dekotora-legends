@@ -43,6 +43,8 @@ const ALL_CABS: Array[String] = ["fb_basic"]
 const KNOWN_COMBO: Dictionary = {
 	"stack_j_amber@dump": "protetor da cacamba ocupa o vao cabine-carga (8-10 cm; encaixe exhaust_stacks a medir de novo)",
 	"stack_neon_twin@dump": "protetor da cacamba ocupa o vao cabine-carga (8 cm; encaixe exhaust_stacks a medir de novo)",
+	"stack_ryu_daichi@dump": "protetor da cacamba ocupa o vao cabine-carga (como os da loja; T-399)",
+	"stack_deco_renji@dump": "protetor da cacamba ocupa o vao cabine-carga (como os da loja; T-399)",
 }
 ## "encaixe@carga" -> motivo (nenhuma peca daquele encaixe naquela carga e medida): encaixe a medir de novo (lista B).
 const KNOWN_SLOT_BODY: Dictionary = {
@@ -65,6 +67,10 @@ const LEVE_OK: Dictionary = {
 	"grille_bars_led": [0.05, "grade embutida no vao entre os farois"],
 	"grille_honey_sun": [0.05, "grade embutida no vao entre os farois"],
 	"grille_slats_neon": [0.05, "grade embutida no vao entre os farois"],
+	"grille_ryu_daichi": [0.05, "grade embutida no vao entre os farois (T-399, como as da loja)"],
+	"grille_deco_renji": [0.05, "grade embutida no vao entre os farois (T-399, como as da loja)"],
+	"stack_ryu_daichi": [0.05, "preso no poste cromado da quina da carga (T-399, como os da loja)"],
+	"stack_deco_renji": [0.05, "preso no poste cromado da quina da carga (T-399, como os da loja)"],
 	"aux_cannon": [0.03, "pe/alca do farol auxiliar preso no para-choque de fabrica"],
 	"aux_round_lamps_pair": [0.03, "pe/alca do farol auxiliar preso no para-choque de fabrica"],
 	"aux_square_pair": [0.03, "pe/alca do farol auxiliar preso no para-choque de fabrica"],
