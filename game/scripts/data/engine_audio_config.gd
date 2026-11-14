@@ -2,16 +2,18 @@ class_name EngineAudioConfig
 extends Resource
 ## T-220: which engine sound the player's truck uses (game/data/audio/engine_audio.tres). Options > Audio and
 ## `-- --engine-sound=rec|loops|synth|mix|old` override it.
-##   loops = T-298 default (Marco's favourites, docs/audio_t298): synthesized loops (T-197, 6 cyl. retuned in T-298)
+##   loops = T-298..T-417 default (Marco's favourites, docs/audio_t298): synthesized loops (T-197, 6 cyl. retuned in
+##           T-298); still selectable in Options > Audio
 ##   rec   = real recordings (T-260, rec_*, tools/rec_engine_t260.py) mixed by RPM; voices without them use syn_*
 ##   old   = the ElevenLabs loops (T-173/T-178) on the player's truck (rivals stay on the synthesized loops)
 ##   synth = procedural diesel (DieselSynth) for the engine core; turbo, jake brake, pops and rattle stay loops
 ##   mix   = procedural below `crossover_hz` + loops above it (body from the synth, texture from the loops)
-##   el    = T-404: ElevenLabs clips retuned to the firing rate (el_*, tools/el_engine_t404.py) as the ON/OFF loops
+##   el    = T-404: ElevenLabs clips retuned to the firing rate (el_*, tools/el_engine_t404.py) as the ON/OFF loops;
+##           DEFAULT since T-418 (Marco: "o som novo ficou bom"), PC and phones
 ## Rivals and other trucks always use loops (cost).
 
-@export_enum("rec", "loops", "synth", "mix", "old", "el") var mode: String = "loops"
-@export_enum("rec", "loops", "synth", "mix", "old", "el") var mode_mobile: String = "loops"
+@export_enum("rec", "loops", "synth", "mix", "old", "el") var mode: String = "el"
+@export_enum("rec", "loops", "synth", "mix", "old", "el") var mode_mobile: String = "el"
 @export var crossover_hz: float = 300.0
 ## Synth sample rate on PC and in the light version (phones).
 @export var rate_pc: int = 22050

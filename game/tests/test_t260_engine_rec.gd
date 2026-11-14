@@ -24,11 +24,11 @@ func test_recorded_loops_exist_and_loop() -> void:
 	check(not EngineAudio.recordings_complete("v8"), "V8 sem gravacao: fica nos loops sintetizados")
 
 
-## T-298: o padrao voltou aos loops sintetizados (favoritos do Marco); a gravacao real continua como opcao.
+## T-298: o padrao voltou aos loops sintetizados; T-418: padrao = som novo ("el"). A gravacao real continua como opcao.
 func test_recordings_mode_still_available() -> void:
 	var cfg: EngineAudioConfig = EngineSoundMode.config()
-	check_eq(cfg.mode, "loops", "PC: loops por padrao desde a T-298")
-	check_eq(cfg.mode_mobile, "loops", "celular: loops por padrao desde a T-298")
+	check_eq(cfg.mode, "el", "PC: som novo por padrao desde a T-418")
+	check_eq(cfg.mode_mobile, "el", "celular: som novo por padrao desde a T-418")
 	check("rec" in EngineSoundMode.MODES, "modo rec existe")
 	check_eq(EngineSoundMode.resolve("", "rec", false, cfg), "rec", "opcao do jogador liga a gravacao real")
 	check_eq(EngineSoundMode.resolve("", "loops", false, cfg), "loops", "opcao do jogador volta aos sintetizados")

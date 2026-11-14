@@ -10,8 +10,8 @@ extends Control
 ## T-347: linha "Escapamento alto (peça)" (som proprio de cada peça do encaixe exhaust_stacks, somado ao escape) e
 ##   "Dentro de um túnel" (eco). --cfg aceita 2 campos a mais: ...:out|cab:PECA|-[:tunnel] (tools/render_t347_audio.sh).
 
-## T-298: a cena abre no modo padrao do jogo (data/audio/engine_audio.tres; hoje "loops").
-const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops (padrão)"], ["el", "Novo (ElevenLabs afinado)"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
+## T-298: a cena abre no modo padrao do jogo (data/audio/engine_audio.tres; hoje "el", desde a T-418).
+const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops (antigo)"], ["el", "Novo (ElevenLabs afinado, padrão)"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
 const ACCEL_S: float = 6.0             # ACELERAR: lenta -> corte em 6 s (pé no fundo, uma marcha longa)
 const RELEASE_S: float = 3.0
 ## --ramp (gravacoes da T-220): lenta 2 s, acelera 8 s ate o corte, segura 1 s, solta 4 s, lenta 2 s.

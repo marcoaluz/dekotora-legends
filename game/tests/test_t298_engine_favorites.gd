@@ -8,10 +8,12 @@ func _bus() -> Node:
 	return Engine.get_main_loop().root.get_node("AudioBus")
 
 
-func test_default_mode_is_loops() -> void:
+## T-418: o padrao passou ao som novo ("el", T-404); os loops sintetizados da T-298 continuam como opcao.
+func test_loops_mode_still_selectable() -> void:
 	var cfg: EngineAudioConfig = EngineSoundMode.config()
-	check_eq(cfg.mode, "loops", "PC: loops sintetizados por padrao")
-	check_eq(cfg.mode_mobile, "loops", "celular: loops sintetizados por padrao (sem o sintetizador: leve)")
+	check_eq(cfg.mode, "el", "PC: padrao = som novo desde a T-418")
+	check_eq(cfg.mode_mobile, "el", "celular: padrao = som novo desde a T-418 (loops tambem: sem o sintetizador)")
+	check_eq(EngineSoundMode.resolve("", "loops", false, cfg), "loops", "Opcoes > Audio aceita os loops sintetizados")
 	for m in ["rec", "loops", "synth", "mix", "old"]:
 		check(m in EngineSoundMode.MODES, "modo %s continua disponivel" % m)
 	check_eq(EngineSoundMode.resolve("", "old", false, cfg), "old", "Opcoes > Audio aceita o som antigo (ElevenLabs)")

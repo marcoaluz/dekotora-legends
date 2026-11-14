@@ -1,6 +1,7 @@
 extends TestCase
 ## T-404: som novo dos motores = clipes do ElevenLabs AFINADOS pelo giro (el_<voz>_<on|off>_<rpm>.ogg,
-## tools/el_engine_t404.py). Modo "el" (Opcoes > Audio > Som do motor); o padrao continua "loops" ate o Marco decidir.
+## tools/el_engine_t404.py). Modo "el" (Opcoes > Audio > Som do motor); PADRAO desde a T-418 (Marco aprovou); "loops"
+## (os sintetizados de antes) continua como opcao. T-418: V8 acelerando refeito (clipe v8_on_c).
 ## Confere: arquivos, loop sem degrau na emenda (medido pelo decodificador do jogo), nivel igual ao dos loops sintetizados
 ## (a mistura e os escapamentos continuam equilibrados), relatorio da ferramenta, opcao nova, padrao igual, nada apagado,
 ## peso no APK.
@@ -121,12 +122,17 @@ func test_report_matches_files() -> void:
 		check_eq(int(q["samples"]), int(q["samples_wav"]), "%s: o ogg tem o mesmo numero de amostras do loop" % n)
 
 
-## A opcao nova existe, o padrao NAO mudou e os modos de antes continuam.
-func test_mode_is_an_option_and_default_unchanged() -> void:
+## T-418: o som novo e o PADRAO (jogador novo e save sem escolha = Settings.engine_sound ""); os modos de antes continuam,
+## e quem escolheu "loops" em Opcoes fica nos sintetizados.
+func test_el_is_default_and_loops_still_an_option() -> void:
 	var cfg: EngineAudioConfig = EngineSoundMode.config()
-	check_eq(cfg.mode, "loops", "PC: o padrao continua loops")
-	check_eq(cfg.mode_mobile, "loops", "celular: o padrao continua loops")
-	check_eq(EngineSoundMode.resolve("", "", false, cfg), "loops", "sem mexer em Opcoes = loops")
+	check_eq(cfg.mode, "el", "PC: o padrao e o som novo")
+	check_eq(cfg.mode_mobile, "el", "celular: o padrao e o som novo")
+	check_eq(EngineSoundMode.resolve("", "", false, cfg), "el", "sem mexer em Opcoes = som novo (PC)")
+	check_eq(EngineSoundMode.resolve("", "", true, cfg), "el", "sem mexer em Opcoes = som novo (celular)")
+	check_eq(EngineSoundMode.resolve("", "loops", false, cfg), "loops", "quem escolheu loops continua nos sintetizados")
+	check_eq(EngineSoundMode.resolve("", "loops", true, cfg), "loops", "no celular tambem")
+	check_eq(EngineAudioConfig.new().mode, "el", "sem o arquivo de dados: tambem o som novo")
 	for m in ["rec", "loops", "synth", "mix", "old", "el"]:
 		check(m in EngineSoundMode.MODES, "modo %s disponivel" % m)
 	check_eq(EngineSoundMode.resolve("", "el", false, cfg), "el", "Opcoes > Audio aceita o som novo")

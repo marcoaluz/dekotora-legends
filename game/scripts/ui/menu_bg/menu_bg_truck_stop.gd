@@ -194,8 +194,8 @@ func _after_truck() -> void:
 	spec["gain_db"] = float(spec.get("gain_db", 0.0)) - 15.0
 	engine = EngineAudio.new()
 	engine.name = "IdleEngine"
-	if q <= 1:
-		engine.mode_override = "loops"           # phone: no CPU synth in the menu
+	if q <= 1 and EngineSoundMode.current() in ["synth", "mix"]:   # T-418: "el" (default) is loops too: it stays
+		engine.mode_override = "loops"         # phone: no CPU synth in the menu
 	add_child(engine)
 	engine.setup_spec(spec, false)
 

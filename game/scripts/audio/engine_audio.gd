@@ -13,6 +13,7 @@ extends Node
 ## T-260: modo "rec" = gravacoes reais (tools/rec_engine_t260.py); "loops" = so os sintetizados.
 ## T-298: padrao = "loops" (favoritos do Marco, docs/audio_t298); "old" = ElevenLabs no jogador (EngineSounds.player_legacy);
 ## com spec do diesel (rivais) "old" toca como "loops".
+## T-418: padrao = "el" (loops do ElevenLabs afinados, T-404); "loops" continua opcao (Opcoes > Audio > Som do motor).
 ## T-347: cada escapamento tem som proprio (spec "exh_fx", ExhaustSound): as camadas do diesel passam pelo barramento do
 ## escape (ExhaustFx: EQ, abafador que abre com o acelerador, aspereza, eco do tunel); momentos (EngineEvents): "vruum"
 ## ao pisar, estalos ao tirar o pe, corte/estalo/pssh na troca, blip na reducao, lenta viva e assentando na chegada.
