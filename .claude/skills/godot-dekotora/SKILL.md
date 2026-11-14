@@ -1171,6 +1171,13 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `UnderglowCheck.shrunk`); `\` para quebrar linha dentro de lambda num `.filter(func...)` dá Parse Error; o `AccessoryGlow`
   procurava a cor só em `LightPatterns.ANIMATED` e o LED com lente (`lamp_x@lens`) deixava o chão preto (agora
   `is_animated`); peça comprida rente ao chão: meta `no_tilt` (amassada não gira, `TruckNode.set_part_state`).
+- T-386 (neon encostado no chassi): a linha sobe até `ceil - TOP_GAP`. O `ceil` fica na tabela `underglow_fit.json`
+  (`game/assets/vehicles/dekotora/truck/underglow_fit.json`) e é medido por `UnderglowCheck.ceiling` (moda de raios para cima).
+  `KIND_TOP`/`kind_raise` por desenho (cada um sobe até o topo dele encostar). Com a linha subida vale `INSET_LIFTED` 0,28.
+  `SLAB_TOP` precisa ser menor que `TOP_GAP`.
+- Sonda: `godot --headless --path game -s res://tools_dev/probe_underglow_ceil_t386.gd -- [--only=base_chata] [--profile] [--cut=z] [--short]`.
+- Armadilha: os raios do `ceil` têm de cobrir a mesma largura da laje (`SLAB_X`); com raios mais estreitos, a caçamba, o tanque
+  e a lona ficavam bloqueados quase inteiros.
 
 ## T-289: APK em cópia limpa e medidor de desempenho
 
@@ -1601,6 +1608,37 @@ Armadilhas:
 - (b) `MeshAudit.tris` aceita `Mesh`, mas `BoxMesh` é um `PrimitiveMesh` e não tem `surface_get_primitive_type` (só `ArrayMesh` tem).
   Hoje a função protege com `mesh is ArrayMesh`; se mudar essa checagem, ela precisa aceitar `PrimitiveMesh` sem chamar esse método.
 
+### Parte 2: correções de encaixe (T-381)
+
+Só transformação e encaixe; nenhum modelo, preço ou forma de obter peça mudou. Resultado e tabelas: `docs/AUDITORIA_PECAS.md`, seção 8.
+Mesmos comandos de medição (`audit_parts_t373.gd --phase=matrix,bodies,mounted --only=...`); dados depois: `docs/capturas/pecas/medidas_t381_depois.json`.
+
+- Refazer a tabela do ajuste fino (~15 min): `"$GODOT" --headless --path game -s res://tools_dev/gen_part_nudge_t381.gd`
+  Opções: `-- --parts=id1,id2 --merge` (refaz só essas peças, mantém o resto), `-- --dry` (só imprime), `--models=stem1,stem2`.
+  Rodar de novo se mudar o modelo de um caminhão, um encaixe ou uma dessas peças. Saída: `game/assets/vehicles/dekotora/truck/part_nudge.json`.
+- Em que malha do caminhão a peça entra ou atravessa: `"$GODOT" --headless --path game -s res://tools_dev/probe_who_t381.gd -- --part=ID --body=alubox --cab=chata [--tris] [--axle]`
+- `room` dos para-lamas (Blender) × lataria do jogo: `"$GODOT" --headless --path game -s res://tools_dev/probe_fender_room_t381.gd -- --all`
+  (ou `-- --body=alubox --cab=chata [--part=fender_extension]`)
+- O que sobra do para-lama de fábrica em volta do eixo: `"$GODOT" --headless --path game -s res://tools_dev/probe_stock_fender_t381.gd -- --body=alubox --cab=chata [--part=fender_extension]`
+- Custo (PC): `"$GODOT" --headless --path game -s res://tools_dev/time_fender_t381.gd -- [--body=alubox] [--cab=chata] [--n=5]`
+- Teste: `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=part_overlap`
+
+Classes novas e metas:
+- `PartNudge` (`game/scripts/truck/part_nudge.gd`): lê a tabela `part_nudge.json` (ajuste fino medido por peça, cabine e carga) e a aplica
+  em `TruckNode.apply_loadout`. A chave é o nome do modelo da carroceria (`stem`). Só ajuste de até 8 cm.
+- Metas gravadas no nó da peça: `part_snap_hide` (caixa do que a peça atravessou; `PartSnap.hide_boxes`), `part_nudge` (ajuste aplicado)
+  e `plate_clear` (folga da placa comprada na frente da extensão).
+- `FenderFit.walls`: raios na lataria real ao montar o para-lama; o arco para antes da parede que sobra.
+- `PlateFit.front_clear`: quanto a moldura da placa precisa andar para ficar na frente do que estiver na área dela (máximo 8 cm).
+- `Lot5Fit.grown_by_snap`: a caixa do encaixe aceita o quanto a buzina (ou peça parecida) desceu ao encostar.
+
+Armadilhas T-381:
+- (a) A lataria em cache na auditoria precisa incluir `PartSnap.hide_boxes` na chave. Sem isso, a peça nova reaproveita a lataria de outra
+  montagem com suporte escondido ou não. Ver `test_part_overlap_scene_t373.gd` (chave `k|mirror|fender|hide_boxes`).
+- (b) `PartOverlap.against(..., full=false)` não conta contato: uma peça que só encosta vira "cruza" falso. Para veredito de encosta use `full=true` (padrão).
+- (c) A placa comprada só vai para o lugar no quadro seguinte (`_place_plates` roda depois). Nos testes, chame `t.call("_place_plates")` antes de medir.
+- (d) Parâmetro de função com o mesmo nome de uma variável interna dá Parse Error, e o `-s` trava sem mensagem clara. Dê nomes diferentes (ex.: `part_id` em vez de `id` se já existir `id`).
+
 ## Campanha oficial de 12 fases e chuva com raios (T-380)
 
 - Fonte única: `tools/campaign_story_t380.py` → `python -I tools/gen_t370_data.py` (personagens e fases; numa fase que já existe só troca as
@@ -1617,3 +1655,27 @@ Armadilhas:
 - **Armadilha (prints de raio)**: o relógio da `RainStorm` começa alguns quadros depois do `--shot-delay`; para pegar o clarão use
   `--strike-at` uns 0,15 s antes do instante do print e `--storm-log` (imprime `STORM raio t=...`).
 - Busca dos nomes antigos: `tests/test_old_names_t380.gd` (lista de exceções explícita; nome novo de arquivo/doc com nome antigo = falha).
+
+## T-386: canhões do deque afastados e placa csign_classic maior
+
+- `PodSpread` (`truck/pod_spread.gd`): afasta os canhões do deque (nós `POD*`) até a largura dos deques de caixa. Chamado em
+  `SocketSeat.seat` (`PodSpread.apply`) e em `place_upper`/`fit_on` (canhões em cima de caixa). O limite é a caixa do encaixe,
+  não o `width`, porque o `width` da americana é 0,56.
+- `CargoSign.scale_vec`/`sign_grow` no catálogo: a placa cresce pelo campo `sign_grow` (`csign_classic` = 1,25 em largura e
+  altura); a espessura não muda.
+
+## Tetos raros (T-382)
+
+Três peças do deque frontal fora da loja (`shop_hidden`), liberadas só no editor de rivais. Detalhes: `docs/AUDITORIA_PECAS.md`, seção 10.
+Rodar sempre na raiz do projeto, em Git Bash, com `source tools/env.sh` (define `$GODOT` e `$BLENDER`).
+
+- Refazer modelos e catálogo: `"$BLENDER" -b --factory-startup -P blender/scripts/build_t382_parts.py [-- --only id --no-preview]`,
+  depois `"$GODOT" --headless --path game --import`
+- Medidas por cabine: `"$GODOT" --headless --path game -s res://tools_dev/measure_t382.gd`
+- Imagens (janela): `GODOT=$GODOT PYTHONIOENCODING=utf-8 python -I tools/capture_t382.py [--sheets-only]`
+- Testes: `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=rare_roofs_t382` e `-- --only=part_overlap`
+- **Armadilha (a)**: `PartFit.socket_parts` deixa as entradas com `"rare": true` fora das tabelas e lotes dos deques (`stack_fit.json`,
+  `test_part_fit`, `test_deck_stack`), a menos que o pedido peça o slot `"rare"`.
+- **Armadilha (b)**: peça com `shop_hidden` só aparece em `GameState.all_parts()` com a flag `unlock_flag` ligada
+  (`PartUnlocks.EDITOR_FLAGS`). Teste ou script que espera a peça na lista precisa ligar a flag antes.
+- **Armadilha (c)**: o `--only` de `game/tools_dev/make_thumbs_t271.gd` também acha as peças fora da loja (T-382).

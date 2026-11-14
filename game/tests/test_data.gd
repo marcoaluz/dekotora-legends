@@ -31,6 +31,7 @@ func test_all_parts_load_and_reference_existing_models() -> void:
 			check(z in VALID_ZONES, "%s: zona valida (%s)" % [p.id, z])
 		# T-272: peca de fabrica de um modelo (mural da gueixa do baú rosa) vem de graca com ele
 		var free_ok: bool = String(p.slot) in ["gate_r", "gate_l", "gate_rear", "dump_cover"]   # T-283: tampas e lona gratis (D1/D3)
+		free_ok = free_ok or p.shop_hidden            # T-382: fora da loja, sem preco por decisao (economia congelada)
 		check((p.price > 0 or p.factory_of != "" or free_ok) and p.weight_kg >= 0.0, "%s: preco e peso coerentes" % p.id)
 
 

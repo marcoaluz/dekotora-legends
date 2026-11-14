@@ -18664,6 +18664,175 @@
         0.0,
         6.0
       ]
+    },
+    {
+      "id": "deck_torii",
+      "name": "Torii dourado com lanternas",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t382/deck_torii.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.14,
+        "y": 1.186,
+        "z": 0.93
+      },
+      "bounds_godot": [
+        [
+          -1.07,
+          0.0,
+          -0.93
+        ],
+        [
+          1.07,
+          1.186,
+          -0.0
+        ]
+      ],
+      "triangles": 3742,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "acrylic_sign",
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "rope_straw",
+        "shide_paper"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t382_deck_torii_day.png",
+      "license": "original (gerado por script; desenho nosso, T-382)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.14,
+      "default_color": "dourado_ambar",
+      "has_sign": true,
+      "sign_cell": 5,
+      "captures": "pedido do Marco (T-382, 2026-11-13): tetos raros torii, leque e pagode",
+      "pods": 0,
+      "stack": null,
+      "light_anim": "wave",
+      "rare": true
+    },
+    {
+      "id": "deck_sensu",
+      "name": "Leque gigante de ondas",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t382/deck_sensu.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 1.15,
+        "z": 0.41
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          0.0,
+          -0.41
+        ],
+        [
+          1.05,
+          1.15,
+          -0.0
+        ]
+      ],
+      "triangles": 1796,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "acrylic_art",
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t382_deck_sensu_day.png",
+      "license": "original (gerado por script; desenho nosso, T-382)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.1,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-382, 2026-11-13): tetos raros torii, leque e pagode",
+      "pods": 0,
+      "stack": null,
+      "light_anim": "sequence",
+      "rare": true
+    },
+    {
+      "id": "deck_pagoda",
+      "name": "Pagode de três andares",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t382/deck_pagoda.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 1.184,
+        "z": 0.93
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          0.0,
+          -0.93
+        ],
+        [
+          1.05,
+          1.184,
+          -0.0
+        ]
+      ],
+      "triangles": 2848,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "lamp_amber",
+        "lamp_cyan",
+        "lamp_pink"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t382_deck_pagoda_day.png",
+      "license": "original (gerado por script; desenho nosso, T-382)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.1,
+      "default_color": "vermelho_amarelo",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-382, 2026-11-13): tetos raros torii, leque e pagode",
+      "pods": 0,
+      "stack": null,
+      "light_anim": "tiers",
+      "rare": true
     }
   ]
 }

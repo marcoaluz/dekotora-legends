@@ -71,6 +71,13 @@ static func place(truck: Node3D, model: Node3D, spots: Array) -> Array:
 		var lay: Dictionary = layout(spots[i], e, h.get("box", AABB()) as AABB)
 		var parent: Node3D = part.get_parent() as Node3D
 		part.transform = PlateSpot.rel_transform(parent, truck).affine_inverse() * (lay["frame"] as Transform3D)
+		if i == 0:                                   # T-381: a moldura inteira (nao so a placa) na frente do que estiver ali
+			var dz: float = front_clear(truck, model, part)
+			part.set_meta("plate_clear", dz)
+			if dz < 0.0:
+				lay["frame"] = (lay["frame"] as Transform3D).translated(Vector3(0.0, 0.0, dz))
+				lay["plate"] = (lay["plate"] as Transform3D).translated(Vector3(0.0, 0.0, dz))
+				part.transform = PlateSpot.rel_transform(parent, truck).affine_inverse() * (lay["frame"] as Transform3D)
 		out[i] = lay["plate"]
 		var old: Node = part.get_node_or_null(BRACKET)
 		if old != null:
@@ -79,6 +86,35 @@ static func place(truck: Node3D, model: Node3D, spots: Array) -> Array:
 		if i == 1 and h.is_empty() and RearFit.part_node(model) == null:
 			_bracket(truck, model, part)
 	return out
+
+
+## T-381 (AUDITORIA_PECAS Parte 2): quanto a moldura da FRENTE anda para a frente (z negativo, espaco de `truck`) para
+## ficar na frente do que estiver na area dela. A extensao do para-choque (front_lip) passa na frente da metade de baixo
+## da caixa da placa e a moldura comprada ficava 2-4 cm dentro dela. 0 = nada na frente; no maximo CLEAR_MAX.
+const CLEAR_MAX: float = 0.08
+
+
+static func front_clear(truck: Node3D, model: Node3D, part: Node3D) -> float:
+	var fb: AABB = PartFit.aabb_in(part, truck)
+	if fb.size == Vector3.ZERO:
+		return 0.0
+	# (so as outras PECAS: a lataria de fabrica em volta da caixa da placa ja e o lugar medido pelo TruckPlateSpots)
+	var tms: Array = []
+	for n in model.find_children("acc_*", "Node3D", true, false):
+		if n == part or n.is_queued_for_deletion() or PlateSpot.in_plate(n, model) or String(n.get_parent().name).begins_with("SOCKET_plate_"):
+			continue
+		var nx: Transform3D = PlateSpot.rel_transform(n as Node3D, truck)
+		for e in PlateSpot.triangle_meshes(n):
+			e[1] = nx * (e[1] as Transform3D)
+			tms.append(e)
+	if tms.is_empty():
+		return 0.0
+	var c: Vector3 = fb.get_center()
+	var hit: float = PlateSpot.surface_z(tms, Vector2(c.x, c.y), fb.size.x * 0.45, true, fb.size.y * 0.45)
+	if is_nan(hit) or hit >= fb.end.z - 0.003:
+		return 0.0
+	var dz: float = hit - PlateSpot.GAP - fb.end.z
+	return dz if dz >= -CLEAR_MAX else 0.0
 
 
 ## Placa de tras pendurada embaixo da carga (sem para-choque da oficina e sem barra de lanternas atras dela): chapa de

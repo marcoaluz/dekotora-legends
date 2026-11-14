@@ -3386,6 +3386,18 @@ Decidido pelo Claude (confirmar):
 - **Figura da Reika restaurada**: a alteração não commitada do Marco no `boss_punk/rival.tres` (nome "Reika Nakamura") tinha apagado
   `figure = "boss_punk_goth"` (o menu Figura do editor só listava "rival1"); a figura voltou e o menu agora lista as figuras de retrato.
 
+## 2026-11-13 · T-381 · Correções de encaixe das peças (parte 2 da auditoria T-373)
+
+Pedido do Marco: corrigir as peças soltas, enterradas ou atravessadas medidas na T-373, sem mudar modelo, preço ou forma de obter peça.
+Detalhes e números: `docs/AUDITORIA_PECAS.md`, seção 8. Decidido pelo Claude (confirmar):
+- **Tabela de ajuste fino `PartNudge`** (`game/assets/vehicles/dekotora/truck/part_nudge.json`, medida pelo `gen_part_nudge_t381.gd`):
+  no máximo 8 cm por peça, e só entra na tabela se a peça passa a encostar sem entrar na lataria. Peça que já estava certa não muda.
+- **Suporte pequeno de fábrica dentro de uma peça encostada é escondido**, do mesmo jeito que o espelho e o para-lama de fábrica
+  (`PartSnap.hide_boxes`, aplicado no `TruckNode._refresh_stock`). Só some o que a lataria tem inteiro dentro da peça; a peça não muda.
+- **Teste de sobreposição aceita só `ok` ou `encosta`** (nem enterrada, nem solta, nem atravessando), com exceções por projeto
+  listadas na seção 8.2 do relatório (clássicas, rodas, neon de chão, peças com encaixe a medir de novo). Cada exceção tem o motivo escrito no teste.
+  Peças clássicas e neon de chão continuam como estão até o Marco decidir (seção 8.6).
+
 ## 2026-11-13 · T-386 · Neon de chão rente à carroceria; canhões do deque e `csign_classic` maiores (decisões 2 e 3 da auditoria)
 
 Respostas do Marco às decisões 2 e 3 da `docs/AUDITORIA_PECAS.md` (seção 6). A decisão 1 (peças clássicas) continua aberta.
@@ -3402,3 +3414,12 @@ Nenhum modelo, preço, ganho ou forma de obter peça mudou. Detalhes e números:
 - **`csign_classic` cresce 1,25× na largura e na altura** (campo `sign_grow` no catálogo), a espessura fica. Decidido pelo Claude
   (confirmar): 1,25× é o máximo sem passar da altura da caixa do encaixe (0,70 m) e sem esticar o desenho; fica 1,41 m de largura,
   perto do `csign_marquee` (1,43), um pouco menor que a `csign_neon` (1,53).
+
+## 2026-11-13 · T-382 · Tetos raros do deque frontal (3 peças fora da loja, liberadas só no editor de rivais)
+
+Pedido do Marco: três tetos novos com silhueta própria (torii dourado, leque de ondas e pagode), para os chefes. Detalhes e números: `docs/AUDITORIA_PECAS.md`, seção 10. Decidido pelo Claude (confirmar):
+- **Fora da loja**: `PartDef.shop_hidden = true` e `unlock_flag = "rare_roofs_t382"`. `GameState.all_parts()` só lista a peça com a flag ligada (`PartUnlocks`, `scripts/data/part_unlocks.gd`, lista `EDITOR_FLAGS`). `GameState.can_buy` recusa sempre, também no modo de teste e no servidor. Só o editor de rivais liga a flag (`RivalSandbox.enter`; `leave` desliga).
+- **Sem economia**: raridade `rara`, preço 0, destaque 0, Fama pedida 0, sem `reward_of` e sem `factory_of` (ninguém as obtém ainda). Preço e forma de obter ficam para quando a economia descongelar (pendência do Marco).
+- **Campo `rival_exclusive`** (id do rival dono), vazio nas três por enquanto. `RivalExclusive` (`scripts/data/rival_exclusive.gd`) mostra "Exclusiva de <rival>" no cartão e na ficha, e dá avisos no editor de rivais (peça de um rival instalada no nível de outro; dois itens exclusivos do mesmo rival no mesmo encaixe; dono que não existe). Os avisos **não bloqueiam** o nível: o validador e o salvamento (T-375) não mudaram.
+- **Raridade rara com moldura neon** no cartão da garagem (`GarageCards.NEON_RARITIES`, só visual). Decidido pelo Claude (confirmar): a moldura vale para TODA peça rara, inclusive as 37 que já estavam à venda. Pendência do Marco.
+- **Animações próprias das luzes**: cada lâmpada leva a sua fase na UV.x do modelo, e o shader lê essa fase (`LightPatterns.SIGNATURE_FN`, índices de `LightPatterns.SIGNATURES`: wave = 4, sequence = 5, tiers = 6). Torii com onda de um lado ao outro; leque com as bordas acendendo em sequência; pagode com cada andar na sua cor e fase. Mesmo custo de um material comum, sem script por lâmpada. A peça com animação própria não mostra a escolha de modo na ficha.

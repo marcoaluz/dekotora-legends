@@ -1,0 +1,1591 @@
+{
+  "version": 1,
+  "tool": "tools_dev/gen_part_nudge_t381.gd",
+  "nudge": {
+    "dekotora_truck_alubox_americana": {
+      "stack_j_amber": [
+        [
+          -0.013,
+          0.0,
+          0.0185
+        ],
+        [
+          0.013,
+          0.0,
+          0.0185
+        ]
+      ]
+    },
+    "dekotora_truck_alubox_chata": {
+      "stack_j_amber": [
+        [
+          -0.0125,
+          0.0,
+          0.0175
+        ],
+        [
+          0.0125,
+          0.0,
+          0.0175
+        ]
+      ]
+    },
+    "dekotora_truck_alubox_curta": {
+      "stack_j_amber": [
+        [
+          -0.0115,
+          0.0,
+          0.018
+        ],
+        [
+          0.0115,
+          0.0,
+          0.018
+        ]
+      ]
+    },
+    "dekotora_truck_alubox_flat_quad": {
+      "stack_j_amber": [
+        [
+          -0.0125,
+          0.0,
+          0.0175
+        ],
+        [
+          0.0125,
+          0.0,
+          0.0175
+        ]
+      ]
+    },
+    "dekotora_truck_alubox_flat_wide": {
+      "stack_j_amber": [
+        [
+          -0.0125,
+          0.0,
+          0.0175
+        ],
+        [
+          0.0125,
+          0.0,
+          0.0175
+        ]
+      ]
+    },
+    "dekotora_truck_alubox_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "stack_j_amber": [
+        [
+          -0.0115,
+          0.0,
+          0.0185
+        ],
+        [
+          0.0115,
+          0.0,
+          0.0185
+        ]
+      ]
+    },
+    "dekotora_truck_base_curta": {
+      "stack_j_amber": [
+        [
+          -0.015,
+          0.0,
+          0.035
+        ],
+        [
+          0.015,
+          0.0,
+          0.035
+        ]
+      ],
+      "stack_neon_twin": [
+        [
+          -0.015,
+          0.0,
+          0.0185
+        ],
+        [
+          0.015,
+          0.0,
+          0.0185
+        ]
+      ],
+      "stack_side_triple": [
+        [
+          -0.0085,
+          0.0,
+          0.026
+        ],
+        [
+          0.0085,
+          0.0,
+          0.026
+        ]
+      ]
+    },
+    "dekotora_truck_base_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ]
+    },
+    "dekotora_truck_canter": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.005
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.002
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.002
+        ]
+      ],
+      "boxlight_block_l": [
+        [
+          -0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "skirt_chrome_rails": [
+        [
+          -0.0125,
+          0.002,
+          0.038
+        ],
+        [
+          0.017,
+          0.002,
+          0.038
+        ]
+      ],
+      "stack_j_amber": [
+        [
+          0.0,
+          -0.02,
+          0.02
+        ],
+        [
+          0.0,
+          -0.02,
+          0.02
+        ]
+      ],
+      "stack_neon_twin": [
+        [
+          0.0,
+          -0.0185,
+          0.0185
+        ],
+        [
+          0.0,
+          -0.0185,
+          0.0185
+        ]
+      ]
+    },
+    "dekotora_truck_dump_americana": {
+      "boxlight_block_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_bulb_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_dash_rear": [
+        [
+          0.0,
+          0.0,
+          0.049
+        ]
+      ],
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ]
+    },
+    "dekotora_truck_dump_chata": {
+      "boxlight_block_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_bulb_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_dash_rear": [
+        [
+          0.0,
+          0.0,
+          0.049
+        ]
+      ],
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ]
+    },
+    "dekotora_truck_dump_curta": {
+      "boxlight_block_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_bulb_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_dash_rear": [
+        [
+          0.0,
+          0.0,
+          0.049
+        ]
+      ],
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "dump_tarp_roll": [
+        [
+          0.0,
+          0.054,
+          0.0
+        ]
+      ],
+      "stack_j_amber": [
+        [
+          0.0,
+          -0.0145,
+          0.071
+        ],
+        [
+          0.0,
+          -0.0145,
+          0.071
+        ]
+      ],
+      "stack_neon_twin": [
+        [
+          0.0195,
+          -0.0195,
+          0.071
+        ],
+        [
+          -0.0195,
+          -0.0195,
+          0.071
+        ]
+      ],
+      "stack_side_triple": [
+        [
+          0.0095,
+          -0.0145,
+          0.071
+        ],
+        [
+          -0.0095,
+          -0.0145,
+          0.071
+        ]
+      ]
+    },
+    "dekotora_truck_dump_flat_quad": {
+      "boxlight_block_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_bulb_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_dash_rear": [
+        [
+          0.0,
+          0.0,
+          0.049
+        ]
+      ],
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ]
+    },
+    "dekotora_truck_dump_flat_wide": {
+      "boxlight_block_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_bulb_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_dash_rear": [
+        [
+          0.0,
+          0.0,
+          0.049
+        ]
+      ],
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ]
+    },
+    "dekotora_truck_dump_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "boxlight_block_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_bulb_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "boxlight_dash_rear": [
+        [
+          0.0,
+          0.0,
+          0.049
+        ]
+      ],
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.051
+        ]
+      ],
+      "dump_tarp_roll": [
+        [
+          0.0,
+          0.038,
+          0.0
+        ]
+      ],
+      "stack_j_amber": [
+        [
+          0.0,
+          -0.0145,
+          0.071
+        ],
+        [
+          0.0,
+          -0.0145,
+          0.071
+        ]
+      ],
+      "stack_neon_twin": [
+        [
+          0.0195,
+          -0.0195,
+          0.071
+        ],
+        [
+          -0.0195,
+          -0.0195,
+          0.071
+        ]
+      ],
+      "stack_side_triple": [
+        [
+          0.0095,
+          -0.0145,
+          0.071
+        ],
+        [
+          -0.0095,
+          -0.0145,
+          0.071
+        ]
+      ]
+    },
+    "dekotora_truck_graneleira_curta": {
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.047
+        ]
+      ],
+      "stack_j_amber": [
+        [
+          0.0,
+          0.0,
+          0.031
+        ],
+        [
+          0.0,
+          0.0,
+          0.031
+        ]
+      ],
+      "stack_neon_twin": [
+        [
+          -0.0365,
+          0.0,
+          0.0405
+        ],
+        [
+          0.0365,
+          0.0,
+          0.0405
+        ]
+      ],
+      "stack_side_triple": [
+        [
+          -0.029,
+          0.0,
+          0.0435
+        ],
+        [
+          0.029,
+          0.0,
+          0.0435
+        ]
+      ]
+    },
+    "dekotora_truck_graneleira_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "boxlight_neon_rear": [
+        [
+          0.0,
+          0.0,
+          0.043
+        ]
+      ]
+    },
+    "dekotora_truck_leve_americana": {
+      "boxlight_block_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_leve_chata": {
+      "boxlight_block_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_leve_curta": {
+      "boxlight_block_l": [
+        [
+          -0.019,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.011,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "stack_j_amber": [
+        [
+          -0.0185,
+          0.0,
+          0.0185
+        ],
+        [
+          0.0185,
+          0.0,
+          0.0185
+        ]
+      ],
+      "stack_neon_twin": [
+        [
+          -0.0185,
+          0.0,
+          0.0185
+        ],
+        [
+          0.0185,
+          0.0,
+          0.0185
+        ]
+      ],
+      "stack_side_triple": [
+        [
+          -0.041,
+          0.0,
+          0.0405
+        ],
+        [
+          0.041,
+          0.0,
+          0.041
+        ]
+      ]
+    },
+    "dekotora_truck_leve_flat_quad": {
+      "boxlight_block_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_leve_flat_wide": {
+      "boxlight_block_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_leve_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "boxlight_block_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_longo_americana": {
+      "boxlight_block_l": [
+        [
+          -0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.019,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_longo_chata": {
+      "boxlight_block_l": [
+        [
+          -0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_longo_curta": {
+      "boxlight_block_l": [
+        [
+          -0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.017,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.018,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.022,
+          0.0,
+          0.0
+        ]
+      ],
+      "stack_j_amber": [
+        [
+          -0.0185,
+          0.0,
+          0.0185
+        ],
+        [
+          0.0185,
+          0.0,
+          0.0185
+        ]
+      ],
+      "stack_neon_twin": [
+        [
+          -0.0185,
+          0.0,
+          0.0185
+        ],
+        [
+          0.0185,
+          0.0,
+          0.0185
+        ]
+      ],
+      "stack_side_triple": [
+        [
+          -0.041,
+          0.0,
+          0.041
+        ],
+        [
+          0.0405,
+          0.0,
+          0.041
+        ]
+      ]
+    },
+    "dekotora_truck_longo_flat_quad": {
+      "boxlight_block_l": [
+        [
+          -0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_longo_flat_wide": {
+      "boxlight_block_l": [
+        [
+          -0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_longo_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "boxlight_block_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_block_r": [
+        [
+          0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_bulb_r": [
+        [
+          0.021,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_dash_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_l": [
+        [
+          -0.023,
+          0.0,
+          0.0
+        ]
+      ],
+      "boxlight_neon_r": [
+        [
+          0.023,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "dekotora_truck_pinkbox_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ]
+    },
+    "dekotora_truck_tanker_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ]
+    },
+    "dekotora_truck_tarp_jac": {
+      "aux_cannon": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_led_bar": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_round_lamps_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ],
+      "aux_square_pair": [
+        [
+          0.0,
+          0.0,
+          -0.02
+        ]
+      ]
+    }
+  }
+}

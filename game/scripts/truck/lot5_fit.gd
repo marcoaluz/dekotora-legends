@@ -144,13 +144,27 @@ static func problems(model: Node3D, data: Dictionary, entry: Dictionary, node: N
 	if not s.has("box"):
 		return ["encaixe %s nao existe neste caminhao" % slot]
 	var box: AABB = PartFit.aabb_in(node, model)
-	var sb: AABB = TruckSockets.aabb_of(s["box"])
+	var sb: AABB = grown_by_snap(TruckSockets.aabb_of(s["box"]), node, entry)
 	if not PartFit.inside(box, sb):
 		out.append("%s: sai da caixa do encaixe (peca %s, caixa %s)" % [slot, PartFit._fmt(box), PartFit._fmt(sb)])
 	for z in data.get("protected", {}):
 		var zv: Dictionary = data["protected"][z]
 		if not PartFit._exempt(slot, zv) and PartFit.overlap(box, TruckSockets.aabb_of(zv["box"]), 0.002):
 			out.append("%s: cobre a zona protegida %s" % [slot, z])
+	return out
+
+
+## T-373/T-381: a caixa do encaixe vale ate onde o PartSnap (encosta na lataria real) e o PartNudge (ajuste fino da
+## tabela) levaram a peca: a caixa medida no Blender comeca no ponto de encaixe, que ficou 3-11 cm acima do teto real.
+static func grown_by_snap(sb: AABB, node: Node3D, entry: Dictionary) -> AABB:
+	var out: AABB = sb
+	var snap: float = float(node.get_meta("part_snap", 0.0))
+	var rule: Array = PartSnap.RULES.get(String(entry.get("fit", "")), [])
+	if snap > 0.0 and not rule.is_empty():
+		out = out.expand(sb.get_center() + (rule[0] as Vector3) * (sb.size.dot((rule[0] as Vector3).abs()) * 0.5 + snap + 0.002))
+	if node.has_meta("part_nudge"):
+		var d: Vector3 = node.get_meta("part_nudge")
+		out = AABB(out.position + d.min(Vector3.ZERO) - Vector3.ONE * 0.002, out.size + d.abs() + Vector3.ONE * 0.004)
 	return out
 
 

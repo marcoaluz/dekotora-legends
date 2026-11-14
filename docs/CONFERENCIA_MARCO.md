@@ -931,6 +931,58 @@ e a placa `csign_classic` é menor que as outras placas do teto. Escolha uma:
 
 O que pode dar errado: se a imagem abrir pequena demais, use o zoom do visualizador. Não apague nenhuma imagem desta pasta.
 
+---
+
+## T-381 — A CONFERIR e A DECIDIR (correções de encaixe das peças, 2026-11-13)
+
+As correções de encaixe já estão no jogo (sem mudar modelo, preço ou forma de obter peça). Detalhes: `docs/AUDITORIA_PECAS.md`, seções 8.1 e 8.8.
+Imagens antes/depois: `docs/capturas/pecas/t381/` (seção 8.7).
+
+**Conferir no jogo (Garagem → MODELO):**
+
+1. Cabine **HAYATE** (larga ou quad) → FRENTE → para-choque baixo (ex.: leque): ele fica colado no para-choque de fábrica,
+   sem os 2 suportes de reboque aparecendo por cima.
+2. Carga **Baú de alumínio** (ou Leve, Caçamba, Tanque) → LATERAIS → para-lamas: o arco aparece inteiro por fora da caixa preta
+   de fábrica, nos dois eixos.
+3. Cabine **Curta** ou **Canter** → escapamento alto: encostado na quina da frente da carga (não fica mais no ar).
+4. Cabine **chata** → FRENTE → extensão do para-choque + PLACA da frente: a placa fica na frente da extensão.
+
+**Decidir (seção 8.6 do relatório; o estado atual não mudou):**
+
+1. **Peças clássicas (23)**: continuam sem mudança e fora da conferência automática. Escolha as opções (a) ou (b) da
+   **Decisão 1** da seção T-373 acima.
+2. **Neon de chão T-291**: agora fica 5 a 8 cm solto embaixo do chassi (antes 8 a 12 cm). Escolha as opções (a) ou (b) da
+   **Decisão 2** da seção T-373 acima.
+3. **Canhões do deque e `csign_classic`** (pequenos): sem mudança. Escolha as opções (a) ou (b) da **Decisão 3** da seção T-373 acima.
+
+O que pode dar errado: se o para-choque da HAYATE aparecer com um pedaço escondido, anote a cabine e a peça e mande para o coordenador.
+
+## T-380 — conferir (2026-11-13)
+
+Prints: `docs/capturas_t380/selecao_pc.png` (1920x1080) e `docs/capturas_t380/selecao_cel.png` (2400x1080). Abri os dois.
+
+O que eu vi:
+- **Ficha da fase (lado direito), PC e celular**: título, "Cidade · entardecer · Caminhão nível 1", duração 4:05, "Prêmio da 1ª vitória: 36.000 ¥ · +15 Fama" e a frase do chefe aparecem inteiros, sem corte e dentro da ficha.
+- **Card 01 "Serra de Hakone à noite", PC**: o título está coberto pela linha de desempenho ("FPS 74 | 13.4 ms ... menu_principal ultra | corrida"). Dá para ler só "...kone à noite"; o começo do nome fica escondido.
+- **Card 01, PC e celular**: a linha de detalhe "Caminhão nível 1 · Melhor ..." aparece cortada com reticências. Não dá para ver o que vem depois de "Melhor".
+- **Card 04 "Descida da serra d...", PC e celular**: aparece pela metade na borda de baixo da lista. Parece a área de rolagem, não sei se é corte de texto.
+- **Celular**: a linha de desempenho passa por cima do topo do card 01 (sobre o número "01"), sem cobrir o nome.
+- **Cadeados e ícones** (Costa de Shōnan "Vença a fase 2", ícone de chuva, ícone de hora) estão legíveis.
+
+Pergunta para o Marco: a linha de FPS aparece nas duas capturas. Se for o medidor de teste (modo de teste), não é a tela final. Se estiver no build normal, precisa ser escondida antes de entregar.
+
+Consegui abrir as duas imagens.
+
+## T-380 — A DECIDIR
+
+Uma linha por decisão, com o arquivo onde se troca.
+
+- **a) Nomes das fases 6 a 10 (propostos)**: `tools/campaign_story_t380.py`, bloco `STAGE_NAMES`, linhas 387 a 391 (f06 a f10). Propostos: f06 "Serra de Hakone · Revanche ao entardecer"; f07 "Costa de Shōnan · Revanche ao sol"; f08 "Viaduto de Tóquio · Revanche na tempestade"; f09 "Descida da serra · Revanche à meia-noite"; f10 "Costa de Shōnan · Revanche na chuva". Cada uma tem a versão em inglês na mesma linha. Depois de trocar, os dados da campanha precisam ser regerados (comando exato não confirmado nesta conferência; pedir ao coordenador).
+- **b) Música da fase 3 é provisória** (é o mesmo arquivo da música 1 da fase 1): trocar a linha `f03` em `tools/musicas.csv` (linha 4) e o aviso `PROVISÓRIA` em `tools/campaign_story_t380.py` (linha 421). Depois rodar `bash tools/recalibrar_tudo.sh` na raiz do projeto (Git Bash).
+- **c) Apelido "Queixa" (provavelmente "Gueixa")**: `tools/campaign_story_t380.py`, linhas 410 e 416 ("Miyuki Kanzaki - Queixa"). Também aparece em `tools/musicas.csv` (linhas 6 e 11, coluna pasta_origem), em `docs/INVENTARIO_PERSONAGENS_2026-11.md` (linha 47) e em `docs/STATUS.md` (linha 122). Na seção T-339 você escreveu "Gueixa" (baú rosa). A pasta real no seu disco não foi aberta, então não sei qual nome ela tem.
+- **d) Fama e prêmios das fases 6 a 10 (propostos)**: `tools/campaign_story_t380.py`, nas linhas de cada fase (f06 linha 184, f07 linha 211, f08 linha 238, f09 linha 264, f10 linha 291). Chave `fame` (fama para liberar): 100, 105, 110, 115, 120. Chave `money` (prêmio em ¥): 76.000, 80.000, 84.000, 88.000, 90.000. No mesmo bloco há a chave `fame_rw` (fama ganha na vitória): 30, 32, 34, 36, 38. Não estava na pergunta, mas é o mesmo bloco.
+- **e) Fase vencida pode ser corrida de novo na seleção, sem prêmio**: é regra de código, não linha de dado. Não há arquivo para trocar. Responda: fica assim (sim) ou a fase vencida volta a ficar bloqueada (não).
+
 ## T-386 — A CONFERIR (neon de chão, canhões do deque e placa clássica; continuação da T-381, 2026-11-13)
 
 Suas respostas às decisões 2 e 3 da auditoria já estão no jogo. A decisão 1 (peças clássicas) **não foi mexida**.
@@ -957,3 +1009,28 @@ encurta), porque ali o para-lama de fábrica desce e o neon para antes dele. Se 
 mais baixo (volta a ficar solto embaixo); diga ao coordenador.
 
 O que pode dar errado: se o neon aparecer atravessando alguma peça (saia, degrau, escada), anote a cabine, a carga e a peça e mande.
+
+## T-382 — A CONFERIR e A DECIDIR (tetos raros do deque frontal, 2026-11-13)
+
+Três tetos novos do **deque frontal**: **torii dourado**, **leque de ondas** e **pagode**. Eles **não aparecem na loja**: ficam só
+no editor de rivais, já "possuídos". Detalhes e números: `docs/AUDITORIA_PECAS.md`, seção 10.
+Imagens (dia e noite, 4 ângulos, as 7 cabines, dano e quadros da animação): `docs/capturas/pecas/t382/` (legenda em `t382/LEGENDA.md`).
+
+**Conferir no jogo (PC):**
+1. Modo Criador → escolha um rival → **EDITAR NA GARAGEM**.
+2. **DECORAÇÃO** → **TETO** → **Deque frontal**.
+3. Devem aparecer 3 tetos com **moldura neon** e a etiqueta **POSSUI**. Toque em cada um para ver a prévia e a descrição.
+4. Ligue **NOITE** para ver as luzes animadas: o torii com a onda de um lado ao outro; o leque com as bordas acendendo uma a uma;
+   o pagode com cada andar na sua cor e fase.
+5. Saia do editor e veja a garagem normal e a loja: os três **não aparecem**.
+
+**Pendências para o Marco (A DECIDIR):**
+- (a) **Moldura neon**: hoje vale para TODA peça rara, inclusive as 37 que já estão à venda (`GarageCards.NEON_RARITIES`). Quer só
+  nas peças fora da loja, ou em todas as raras?
+- (b) **Qual chefe recebe cada teto**: o campo `rival_exclusive` está vazio nas três. Diga o chefe de cada uma.
+- (c) **Preço e como obter**, quando a economia descongelar. Hoje: preço 0, sem destaque, sem Fama e sem forma de obter.
+- (d) **Meshy não usado**: os modelos foram feitos por script no Blender, sem gerador de modelo externo.
+
+**Achados de passagem (não são destas peças, não foram mexidos; vão para a auditoria das peças):**
+- `horn_ship` × `visor_v_band` no **Canter**: entram 4,8 cm uma na outra.
+- `wall_anime_neon` na **americana** e no **longo**: a chapa atravessa 1 mm (cruza 56 arestas).

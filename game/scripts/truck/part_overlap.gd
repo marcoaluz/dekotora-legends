@@ -425,6 +425,7 @@ static func verdict(r: Dictionary) -> String:
 ## porta desce ate a roda da frente). Devolve ["zona:pontos", ...].
 const LAMP_ZONE_OK: Array[String] = ["front_trim", "front_lip", "grille"]
 const PLATE_SLOTS: Array[String] = ["plate", "plate_front", "plate_rear"]
+const PLATE_FREE_SLOTS: Array[String] = ["front_lip"]
 
 
 static func zone_hits(data: Dictionary, slot: String, faces: PackedVector3Array, wheel: bool = false) -> Array:
@@ -441,6 +442,8 @@ static func zone_hits(data: Dictionary, slot: String, faces: PackedVector3Array,
 			continue
 		if slot in PLATE_SLOTS and zn.ends_with("_plate"):
 			continue
+		if slot in PLATE_FREE_SLOTS and zn == "front_plate":   # T-381: caminhao Dekotora sem placa (P8); a moldura comprada
+			continue                                         #  vai na frente da extensao (PlateFit; par conferido no teste)
 		if slot in LAMP_ZONE_OK and zn.begins_with("front_lamp"):
 			continue
 		var zb: AABB = TruckSockets.aabb_of(zv["box"])
@@ -458,14 +461,15 @@ static func zone_hits(data: Dictionary, slot: String, faces: PackedVector3Array,
 ## Ajudante (le nos, sem arvore): triangulos das malhas visiveis de `nodes` no espaco de `root`. Pula LOD
 ## (visibility_range_begin > 0 / meta "lod" / nome "_lod"), nos escondidos e, com `skip`, os nos para os quais
 ## `skip.call(no)` devolve true (e os filhos deles). Transformacao espelhada (det < 0) troca o sentido do triangulo.
-static func faces_of(nodes: Array, root: Node3D, skip: Callable = Callable()) -> PackedVector3Array:
+## T-381: `original` = usa a malha de antes do FrameFit.hide_stock (meta "stock_mesh"), igual em todo caminhao do modelo.
+static func faces_of(nodes: Array, root: Node3D, skip: Callable = Callable(), original: bool = false) -> PackedVector3Array:
 	var out := PackedVector3Array()
 	for n in nodes:
-		_collect(n as Node, root, skip, out)
+		_collect(n as Node, root, skip, out, original)
 	return out
 
 
-static func _collect(n: Node, root: Node3D, skip: Callable, out: PackedVector3Array) -> void:
+static func _collect(n: Node, root: Node3D, skip: Callable, out: PackedVector3Array, original: bool = false) -> void:
 	if n is Node3D and not (n as Node3D).visible:
 		return
 	if skip.is_valid() and bool(skip.call(n)):
@@ -474,10 +478,11 @@ static func _collect(n: Node, root: Node3D, skip: Callable, out: PackedVector3Ar
 		var m: MeshInstance3D = n as MeshInstance3D
 		var lod: bool = m.visibility_range_begin > 0.0 or m.has_meta("lod") or m.has_meta("part_lod") \
 			or String(m.name).contains("_lod")
-		if m.mesh != null and not lod:
+		var src: Mesh = m.get_meta("stock_mesh") as Mesh if original and m.has_meta("stock_mesh") else m.mesh
+		if src != null and not lod:
 			var t: Transform3D = PartFit.rel_xform(m, root)
 			var flip: bool = t.basis.determinant() < 0.0
-			var f: PackedVector3Array = m.mesh.get_faces()
+			var f: PackedVector3Array = src.get_faces()
 			for i in range(0, f.size() - 2, 3):
 				out.append(t * f[i])
 				if flip:
@@ -487,4 +492,4 @@ static func _collect(n: Node, root: Node3D, skip: Callable, out: PackedVector3Ar
 					out.append(t * f[i + 1])
 					out.append(t * f[i + 2])
 	for c in n.get_children():
-		_collect(c, root, skip, out)
+		_collect(c, root, skip, out, original)

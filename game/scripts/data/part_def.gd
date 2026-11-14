@@ -28,6 +28,13 @@ extends Resource
 ## completa (com os encaixes medidos) fica em PartRules. As etapas seguintes (grades por familia de cabine etc.) usam isto.
 @export var fit_cabs: PackedStringArray = []
 @export var fit_bodies: PackedStringArray = []
+## T-382 (tetos raros): fora da loja por enquanto (nunca aparece na lista nem se compra; sem preco/forma de obter: economia
+## congelada). So aparece onde a flag `unlock_flag` estiver ligada (PartUnlocks; hoje: o editor de rivais).
+@export var shop_hidden: bool = false
+@export var unlock_flag: StringName = &""
+## T-382: peca EXCLUSIVA de um rival (id de RivalDef; "" = de ninguem). O editor de rivais mostra "Exclusiva de <rival>"
+## e avisa quando outro rival a usa ou quando o mesmo rival tem duas exclusivas no mesmo encaixe (RivalExclusive).
+@export var rival_exclusive: String = ""
 
 
 ## Dicionario usado pela simulacao (DamageModel.make_part): da mais externa para a interna = ordem da lista.

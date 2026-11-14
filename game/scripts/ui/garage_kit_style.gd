@@ -17,6 +17,7 @@ var paint: Color = Color(0, 0, 0, 0)    # alpha 0 = base material
 var paint2: Color = Color(0, 0, 0, 0)
 var glow: Color = Color(0, 0, 0, 0)
 var clip: bool = false
+var neon: Color = Color(0, 0, 0, 0)     # T-382: neon frame of a RARE part card (alpha 0 = none): halo + bright tube
 
 
 static func of(k: KitStyle.Kind, tint_: Color = KitPalette.STEEL_DARK, accent_: Color = KitPalette.GOLD) -> GarageKitStyle:
@@ -45,6 +46,10 @@ func _draw(ci: RID, rect: Rect2) -> void:
 		super._draw(ci, rect)
 	if clip and kind == Kind.PAPER:
 		_clip(ci, rect)
+	if neon.a > 0.0:                                  # T-382: rare part: neon tube around the card (under the gold ring)
+		_outline(ci, _chamfer_poly(rect.grow(2.0), 6.0), Color(neon, 0.22), 5.0)
+		_outline(ci, _chamfer_poly(rect.grow(1.0), 5.0), Color(neon, 0.55), 2.5)
+		_outline(ci, _chamfer_poly(rect.grow(1.0), 5.0), neon.lerp(Color.WHITE, 0.55), 1.0)
 	if ring.a > 0.0:
 		_outline(ci, _chamfer_poly(rect.grow(1.0), 5.0), ring, 2.0)
 		_outline(ci, _chamfer_poly(rect.grow(-2.0), 3.0), Color(ring, 0.25), 1.0)

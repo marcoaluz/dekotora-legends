@@ -101,6 +101,11 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	header(box, "parts", id, area, Tr.t("part." + id), "%s · %s" % [Tr.t("slot." + shown_slot), Tr.t("garage.cat." + area)],
 			String(d.rarity), st == GarageCards.State.LOCKED or st == GarageCards.State.UNFIT)
 	price(box, st, d.price, d.fame_required)
+	if d.rival_exclusive != "":                             # T-382: peca exclusiva de um rival
+		note(box, RivalExclusive.label(d), GarageStyle.GOLD).name = "RivalExclusive"
+	var desc_key: String = "part.%s.desc" % id              # T-382: descricao da peca (so as que tem texto)
+	if Tr.t(desc_key) != desc_key:
+		note(box, Tr.t(desc_key)).name = "PartDesc"
 	if scr.preview.part_id == id:
 		var pv: Label = note(box, Tr.t("garage.preview_hint"), GaragePreviewUi.PREVIEW_COLOR)
 		pv.name = "PreviewNote"

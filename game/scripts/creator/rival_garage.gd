@@ -178,6 +178,8 @@ func _refresh_bar() -> void:
 	var iss: Array = RivalValidator.issues(RivalCatalog.level(RivalSandbox.rival_id, RivalSandbox.level_n))
 	if not iss.is_empty():
 		lines.append(Tr.t("creator.issues_n", [iss.size(), RivalValidator.text(iss[0])]))
+	for w in RivalExclusive.for_rival(RivalExclusive.current(), RivalSandbox.rival_id):   # T-382: pecas exclusivas
+		lines.append(RivalExclusive.text(w))
 	_warn.text = "  ".join(lines) if not lines.is_empty() else Tr.t("creator.level_ok")
 	_warn.add_theme_color_override("font_color", GarageStyle.GOLD if not lines.is_empty() else Color("#3fb26f"))
 	_warn.tooltip_text = "\n".join(lines)

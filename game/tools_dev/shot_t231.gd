@@ -8,6 +8,7 @@ extends SceneTree
 ##       T-239: [--signal=-1|1|2] (seta acesa no print) [--brake] (freio apertado)
 ##       T-272 e4a: [--ledopt=id:1] (LED do retrovisor ligado)
 ##       T-281: [--label=texto_com_sublinhado] [--rules]; T-282: [--pos=id:top|under] (segunda parte do teto); T-283: [--img=gate_paint_r:color|factory|ID] (tampa) (so as pecas que a loja/servidor deixam instalar: PartRules.fits com o que esta instalado)
+##       T-382: [--wait=N] (N quadros a mais antes do print); vistas andon_q34|andon_front|andon_side|andon_back34
 ##       T-272: [--factory-deco] (decoracao antiga de fabrica, para o "antes") [--paint=#rrggbb] (cor da pintura)
 ##       T-272 e5: [--spin=GRAUS] (giro das rodas no print) [--steer=-1..1] (esterçamento); vistas wheels_rear (rodas de
 ##       fora da direita, de tras, de lado e de perto) e wheel_front (roda da frente direita)
@@ -68,6 +69,8 @@ static func _parse(args: PackedStringArray) -> Dictionary:
 			j["steer"] = float(v)
 		elif a.begins_with("--out="):
 			j["out"] = v
+		elif a.begins_with("--wait="):             # T-382: quadros a mais antes do print (luzes animadas em outro instante)
+			j["wait"] = int(v)
 		elif a.begins_with("--decal="):            # T-234: --decal=id:lugar:cor (lugar side_l|side_r|rear|cab)
 			var dd: Dictionary = DecalCatalog.make(v.get_slice(":", 0), v.get_slice(":", 1))
 			if v.get_slice_count(":") > 2:
@@ -265,6 +268,15 @@ func _mount(j: Dictionary) -> void:
 	if String(j["view"]) == "roof_stack" and asock != null:      # T-282: deque e segunda parte do teto de perto (3/4 frente)
 		var ap: Vector3 = asock.global_position
 		v = [ap + Vector3(-3.2, 1.5, -3.4), ap + Vector3(0.0, 0.55, -0.45)]
+	var rare: Dictionary = {                                     # T-382: tetos raros de perto (4 angulos, pelo encaixe)
+		"andon_q34": [Vector3(-2.7, 1.25, -2.9), Vector3(0.0, 0.5, -0.4)],
+		"andon_front": [Vector3(0.0, 0.85, -3.9), Vector3(0.0, 0.55, -0.4)],
+		"andon_side": [Vector3(-3.6, 0.75, -0.5), Vector3(0.0, 0.5, -0.5)],
+		"andon_back34": [Vector3(2.9, 2.6, 2.0), Vector3(0.0, 0.55, -0.4)],
+	}
+	if rare.has(String(j["view"])) and asock != null:
+		var rp: Vector3 = asock.global_position
+		v = [rp + rare[String(j["view"])][0], rp + rare[String(j["view"])][1]]
 	if String(j["view"]).begins_with("mirror_") and sock != null:
 		var p: Vector3 = sock.global_position
 		var rel: Dictionary = {
@@ -323,7 +335,7 @@ func _process(_dt: float) -> bool:
 		tn.set_signal(int(_job["signal"]))
 		if bool(_job["brake"]) and tn.has_method("set_brake"):
 			tn.call("set_brake", true, 1.0)
-	if _frames == 16:
+	if _frames == 16 + int(_job.get("wait", 0)):
 		var img: Image = root.get_viewport().get_texture().get_image()
 		if String(_job["out"]) != "":
 			img.save_png(String(_job["out"]))

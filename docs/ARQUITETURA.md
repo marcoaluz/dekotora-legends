@@ -87,6 +87,9 @@ game/
       part_lights.gd       PartLights: modo das luzes por peça (estilo `pattern`) e cor da luz de peça clássica (neon de chão, T-340)
       part_overlap.gd      PartOverlap: interpenetração pura (peça dentro da lataria, distância, solta no ar) (T-373)
       mesh_audit.gd        MeshAudit: normais invertidas, z-fighting (faces no mesmo plano) e materiais (T-373)
+      part_nudge.gd        PartNudge: ajuste fino de posição por tabela medida (`part_nudge.json`, aplicada no TruckNode.apply_loadout) (T-381)
+      pod_spread.gd        PodSpread: canhões do deque afastados até a largura dos deques de caixa (T-386)
+      light_patterns.gd    LightPatterns: padrões das luzes; `SIGNATURES` = animações próprias de peça (wave, sequence, tiers; fase na UV.x) (T-382)
     input/
       local_input.gd        touch, teclado e controle → Commands
       touch_controls.tscn   botões na tela
@@ -140,6 +143,8 @@ game/
     data/
       exhaust_sound_def.gd  ExhaustSoundDef: um perfil de escapamento (T-347)
       exhaust_sound_set.gd  ExhaustSoundSet: índice dos perfis (lista, sem varrer pasta; `ExhaustSound.def_for()` lê) (T-347)
+      part_unlocks.gd       PartUnlocks: peças fora da loja (`shop_hidden`) e as flags que as liberam; só o editor de rivais liga (T-382)
+      rival_exclusive.gd    RivalExclusive: peça exclusiva de um rival e avisos do editor (não bloqueiam o nível) (T-382)
     net/
       server_main.gd        entrada do servidor headless
       room.gd               uma sala: jogadores, regras, corrida, conta o combo de estilo (StyleCombo) e aplica o bônus no resultado

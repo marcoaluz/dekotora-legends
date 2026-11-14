@@ -27,6 +27,27 @@ float pattern_k(int pattern, vec3 lp, float t) {
 	return 1.0;
 }
 """
+## T-382: animacoes PROPRIAS de uma peca (catalogo "light_anim"; tetos raros), alem dos 4 modos. Leem a FASE de cada
+## elemento na UV.x (0..1, gravada no Blender: blender/scripts/accessories/roof_t382.py), nao a posicao: a mesma conta vale
+## em qualquer cabine/escala. Indices 4+ no shader; a peca com assinatura nao tem escolha de modo (PartLights.has_lights).
+##  wave     (torii): uma crista de luz corre pela fileira de lanternas, de um lado ao outro;
+##  sequence (leque): tudo apagado um instante, os paineis acendem um depois do outro, ficam acesos e apagam juntos;
+##  tiers    (pagode): cada andar "respira" na sua fase (de baixo para cima).
+const SIGNATURES: Dictionary = {"wave": 4, "sequence": 5, "tiers": 6}
+const SIGNATURE_FN := """
+float signature_k(int pattern, float ph, float t) {
+	if (pattern == 4) {
+		float x = fract(ph * 0.85 - t * 0.45);
+		return 0.12 + 0.88 * smoothstep(0.0, 0.10, x) * (1.0 - smoothstep(0.10, 0.45, x));
+	} else if (pattern == 5) {
+		float c = fract(t * 0.30) * 1.6 - 0.2;
+		return mix(0.12, 1.0, step(ph, c));
+	} else if (pattern == 6) {
+		return 0.22 + 0.78 * (0.5 + 0.5 * sin(t * 1.9 - ph * 4.2));
+	}
+	return 1.0;
+}
+"""
 ## Materiais de luz que piscam; lamp_red (lanterna/freio) e lamp_white (farol) ficam fixos.
 const ANIMATED: Array[String] = ["lamp_amber", "lamp_yellow", "lamp_pink", "lamp_cyan", "lamp_green", "lamp_blue", "lamp_violet",
 	"lamp_orange", "lamp_ice", "lamp_lime", "lamp_ruby"]
@@ -65,7 +86,7 @@ void vertex() {
 
 void fragment() {
 	// 0 fixas; 1 sequencial (onda correndo); 2 alternado (dois grupos trocando); 3 respirando (tudo junto, devagar)
-	float k = pattern_k(pattern, lp, TIME * speed);
+	float k = pattern >= 4 ? signature_k(pattern, UV.x, TIME * speed) : pattern_k(pattern, lp, TIME * speed);
 	if (lens > 0.5) {
 		float d = length(UV - vec2(0.5));
 		k *= mix(1.3, 0.42, smoothstep(0.10, 0.52, d));
@@ -82,7 +103,29 @@ static var _shader: Shader
 
 ## Codigo do shader das lampadas (cabecalho + funcao do padrao + corpo).
 static func shader_code() -> String:
-	return SHADER_HEAD + PATTERN_FN + SHADER_BODY
+	return SHADER_HEAD + PATTERN_FN + SIGNATURE_FN + SHADER_BODY
+
+
+## T-382: indice da animacao propria (SIGNATURES) ou -1.
+static func signature_index(anim: String) -> int:
+	return int(SIGNATURES.get(anim, -1))
+
+
+## T-382: a MESMA conta do SIGNATURE_FN em GDScript (testes e sondas: o shader nao roda sem tela). Mude os dois juntos.
+static func signature_k(pattern: int, ph: float, t: float) -> float:
+	if pattern == 4:
+		var x: float = _fract(ph * 0.85 - t * 0.45)
+		return 0.12 + 0.88 * smoothstep(0.0, 0.10, x) * (1.0 - smoothstep(0.10, 0.45, x))
+	elif pattern == 5:
+		var c: float = _fract(t * 0.30) * 1.6 - 0.2
+		return lerpf(0.12, 1.0, 0.0 if c < ph else 1.0)
+	elif pattern == 6:
+		return 0.22 + 0.78 * (0.5 + 0.5 * sin(t * 1.9 - ph * 4.2))
+	return 1.0
+
+
+static func _fract(x: float) -> float:
+	return x - floorf(x)
 
 
 ## Indice do padrao no shader (0 fixas ... 3 respirando); id desconhecido = 0.

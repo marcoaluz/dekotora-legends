@@ -123,12 +123,19 @@ static func corner_cap(node: Node3D, d: Dictionary, sx: float, sc: float, pid: S
 	for i in range(1, pts.size() - 1):
 		var tri: Array[Vector2] = [pts[0], pts[i], pts[i + 1]]
 		for y in [0.0, -t]:
-			# (as duas ordens de vertice: a face aparece de cima no topo e de baixo embaixo, qualquer que seja o lado)
-			for order in [[0, 1, 2], [0, 2, 1]]:
-				for k in order:
-					st.set_normal(Vector3.UP if y == 0.0 else Vector3.DOWN)
-					st.set_uv(Vector2(tri[k].x * sx, tri[k].y) / 0.3)
-					st.add_vertex(Vector3(tri[k].x * sx, y, tri[k].y))
+			# T-381: UMA ordem de vertice por face, a que da a frente para cima no topo e para baixo embaixo (antes iam as
+			# duas ordens com a mesma normal: metade dos triangulos ficava com a luz invertida, MeshAudit.winding)
+			var up: Vector3 = Vector3.UP if y == 0.0 else Vector3.DOWN
+			var v: Array[Vector3] = []
+			for k in 3:
+				v.append(Vector3(tri[k].x * sx, y, tri[k].y))
+			if PartOverlap.outward(v[0], v[1], v[2]).dot(up) < 0.0:
+				v.reverse()
+				tri.reverse()
+			for k in 3:
+				st.set_normal(up)
+				st.set_uv(Vector2(tri[k].x * sx, tri[k].y) / 0.3)
+				st.add_vertex(v[k])
 	st.set_material(mat)
 	var mi := MeshInstance3D.new()
 	mi.name = "%s_cap_%s_%s" % [pid, "r" if sx > 0.0 else "l", mat.resource_name]

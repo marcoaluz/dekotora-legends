@@ -9,6 +9,8 @@ extends RefCounted
 enum State { BUY, NO_MONEY, LOCKED, UNFIT, OWNED, INSTALLED }
 
 const COLS: int = 2
+## T-382 (pedido do Marco): raridades com moldura de neon no cartao (so visual) e a cor do neon.
+const NEON_RARITIES: Dictionary = {"rara": Color(1.0, 0.25, 0.75)}
 const THUMB_H: float = 58.0
 
 
@@ -31,6 +33,7 @@ static func card(info: Dictionary, on_tap: Callable, on_accept: Callable) -> Pan
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c.set_meta("item_id", id)
 	c.set_meta("state", st)
+	c.set_meta("rarity", String(info.get("rarity", "")))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 3)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -124,6 +127,9 @@ static func apply_style(c: PanelContainer, selected: bool) -> void:
 	var s: GarageKitStyle = GarageKit.glass_box(KitPalette.NAVY.lightened(0.06) if selected else KitPalette.NAVY)
 	if selected:
 		s.ring = KitPalette.GOLD
+	var rar: String = String(c.get_meta("rarity", ""))
+	if NEON_RARITIES.has(rar):
+		s.neon = NEON_RARITIES[rar]
 	if st == State.INSTALLED:
 		s.led = KitPalette.LED_GREEN
 		s.led_on = true

@@ -25,6 +25,7 @@ static func real_profile(gs: Node) -> Dictionary:
 
 
 static func enter(gs: Node, id: String, n: int) -> void:
+	PartUnlocks.enter_editor()                         # T-382: os tetos raros so aparecem aqui
 	if not active():
 		_saved = {"profile": gs.profile, "path": gs.save_path, "mute": gs._mute_actions}
 		DirAccess.make_dir_recursive_absolute(SANDBOX_PATH.get_base_dir())
@@ -76,5 +77,6 @@ static func leave(gs: Node) -> void:
 	gs.save_path = String(_saved["path"])
 	gs._mute_actions = bool(_saved["mute"])
 	_saved = {}
+	PartUnlocks.leave_editor()
 	rival_id = ""
 	level_n = 0

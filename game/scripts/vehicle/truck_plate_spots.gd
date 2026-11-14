@@ -35,7 +35,9 @@ static func spots(truck: Node3D, model: Node3D, cab: String) -> Array:
 		var s: float = minf(minf(size.x, box.size.x * 0.92), box.size.y * 2.0 * 1.05)
 		var c: Vector3 = box.get_center()
 		var z: float = box.position.z
-		var hit: float = PlateSpot.surface_z(tms, Vector2(c.x, c.y), s * 0.4, true, s * 0.17)
+		# T-381: os raios cobrem a placa inteira na altura (meia altura = 0,25 s): a extensao do para-choque (front_lip)
+		# passa na frente da metade de baixo da caixa e a placa comprada ficava 2-4 cm dentro dela
+		var hit: float = PlateSpot.surface_z(tms, Vector2(c.x, c.y), s * 0.4, true, s * 0.24)
 		if not is_nan(hit) and hit < z:                    # algo da peca (luzinhas) na frente do retangulo: passa na frente
 			z = hit
 		front = Transform3D(Basis(Vector3.UP, PI) * Basis.from_scale(Vector3(s, s * 0.5, 1.0)), Vector3(c.x, c.y, z - PlateSpot.GAP))

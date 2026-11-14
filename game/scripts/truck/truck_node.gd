@@ -641,6 +641,7 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 	var lower_entry: Dictionary = {}
 	# T-282: segunda parte do teto (bau/cilindro) por cima ou por baixo do deque: quem vai no 2o nivel sai do laço
 	var rb: Dictionary = RoofBox.roles(defs, styles, TruckSockets.for_model(model_path(body_kind, cab_kind)))
+	var stem: String = model_path(body_kind, cab_kind).get_file().get_basename()   # T-381: chave da tabela PartNudge
 	for d in FrontFit.ordered(defs, catalog):          # T-272 e4a: extensao e farois auxiliares depois do para-choque
 		var entry: Dictionary = catalog.entry(d.accessory_id)
 		if entry.is_empty() or (d.factory_of != "" and d.factory_of != body_kind):   # T-272: peca de fabrica so no modelo dela
@@ -671,8 +672,11 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 				sides = CargoSign.sides(styles.get(String(d.id), {}))
 			for side in sides:
 				made.append(catalog.attach(model, d.accessory_id, side))
+		var k_made: int = 0
 		for n in made:
 			if n != null:
+				PartNudge.apply(n, model, stem, String(d.id), k_made)    # T-381: ajuste fino medido (encosta, sem entrar)
+				k_made += 1
 				MirrorLed.apply(n, entry, styles.get(String(d.id), {}))   # T-272 e4a: LED do retrovisor (opcao comprada)
 				_finish_part(n, d, entry, styles)
 				list.append(n)
@@ -717,6 +721,9 @@ func _refresh_stock() -> void:
 	var boxes: Array[AABB] = FrameFit.stock_boxes(data, _mirror_sides)
 	var mats: Array[String] = FrameFit.stock_mats(data, _mirror_sides)
 	RearFit.add_hidden(data, RearFit.part_node(model) != null, boxes, mats)
+	for b in PartSnap.hide_boxes(model):             # T-381: suporte pequeno de fabrica que ficou dentro da peca encostada
+		boxes.append(b)
+		mats.append("")
 	FrameFit.hide_stock(model, boxes, mats, FenderFit.stock_rings(data) if _fender_on else [])
 	RearFit.update(model, data)
 
@@ -758,6 +765,8 @@ func _finish_part(n: Node3D, d: PartDef, entry: Dictionary, styles: Dictionary) 
 	else:
 		PartLights.recolor(n, entry, st)     # T-340: cor do neon de chao original (peca classica)
 	var mode: int = PartLights.mode_index(st)    # T-340: modo das luzes da propria peca (-1 = o do caminhao)
+	if PartLights.signature_index(entry) >= 0:   # T-382: tetos raros: animacao propria (onda, sequencia, andares)
+		mode = PartLights.signature_index(entry)
 	glow.apply(n, mode)                      # antes das luzinhas (que tiram o nome dos materiais lamp_*)
 	if chrome_mode != "":
 		ChromeMatcap.apply(n, chrome_mode)

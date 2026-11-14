@@ -37,6 +37,15 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef, compare_open: bool
 			lines.append(Tr.t("creator.warn." + String(x["what"]), [RivalDef.shown_name(rv), int(x["level"]), int(x["level"]) - 1]))
 		w.text = "\n".join(lines)
 		box.add_child(w)
+	var ex: Array[Dictionary] = RivalExclusive.for_rival(RivalExclusive.current(), id)   # T-382: exclusivas que colidem
+	if not ex.is_empty():
+		var xs: PackedStringArray = []
+		for x in ex:
+			xs.append(RivalExclusive.text(x))
+		var xl: Label = GarageStyle.text("\n".join(xs), 12, GarageStyle.GOLD)
+		xl.name = "ExclusiveWarnings"
+		xl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(xl)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	box.add_child(row)

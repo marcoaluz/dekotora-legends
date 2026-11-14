@@ -60,9 +60,14 @@ func _run() -> void:
 	var gs: Node = root.get_node("GameState")
 	gs.save_path = "user://thumbs_profile.json"       # nunca o perfil real
 	if kind in ["parts", "all"]:
-		for d in gs.all_parts():
-			if only.is_empty() or String(d.id) in only:
-				await _part(gs, d)
+		var plist: Array[PartDef] = gs.all_parts()
+		if not only.is_empty():                       # T-382: --only tambem acha as pecas fora da loja (PartDef.shop_hidden)
+			plist.clear()
+			for oid in only:
+				if gs.part(String(oid)) != null:
+					plist.append(gs.part(String(oid)))
+		for d in plist:
+			await _part(gs, d)
 	if kind in ["bodies", "all"]:
 		for b in ["canter", "leve", "base", "longo", "graneleira", "alubox", "tarp", "pinkbox", "tanker", "dump"]:
 			if only.is_empty() or b in only:

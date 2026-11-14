@@ -100,6 +100,8 @@ func part_info(d: PartDef, sel: String) -> Dictionary:
 	if boss_locked(d):                              # cadeado + "Venca <chefe>" no lugar do preco
 		var rv: RivalDef = RivalCatalog.find(d.reward_of)
 		info["status"] = Tr.t("garage.boss_reward_short", [RivalDef.shown_name(rv) if rv != null else d.reward_of])
+	elif d.rival_exclusive != "" and not gs.owns(String(d.id)):   # T-382: "Exclusiva de <rival>" (editor de rivais)
+		info["status"] = RivalExclusive.label(d)
 	return info
 
 

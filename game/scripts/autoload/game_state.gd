@@ -356,7 +356,7 @@ func all_parts() -> Array[PartDef]:
 		var name: String = f.trim_suffix(".remap")     # T-229: no APK exportado os .tres viram .tres.remap
 		if name.ends_with(".tres") and not RetiredParts.has(name.get_basename()):   # T-215: pecas antigas de teto sairam
 			var d: PartDef = part(name.get_basename())
-			if d != null:
+			if d != null and PartUnlocks.listed(d):   # T-382: peca fora da loja so com a flag dela (editor de rivais)
 				out.append(d)
 	out.sort_custom(func(a: PartDef, b: PartDef) -> bool: return a.price < b.price)
 	return out
@@ -404,6 +404,8 @@ func can_buy(d: PartDef) -> String:
 		return Tr.t("reason.retired")
 	if owns(String(d.id)):
 		return Tr.t("reason.owned")
+	if d.shop_hidden:                                # T-382: fora da loja (nem o modo de teste libera; economia congelada)
+		return Tr.t("reason.unavailable")
 	if d.reward_of != "" and not Settings.dev_unlock:   # T-313: premio exclusivo da Campanha (T-337: modo de teste libera)
 		var rv: RivalDef = RivalCatalog.find(d.reward_of)
 		return Tr.t("reason.campaign_reward", [RivalDef.shown_name(rv) if rv != null else d.reward_of])

@@ -1,6 +1,7 @@
-# Auditoria das peças (T-373, parte 1)
+# Auditoria das peças (T-373, parte 1; T-381, parte 2)
 
-Data: 2026-11-12. **Só medição: nenhuma peça, preço, modelo ou regra do jogo foi alterada.**
+Data: 2026-11-12. **Parte 1 (seções 1 a 7) = só medição: nenhuma peça, preço, modelo ou regra do jogo foi alterada.**
+As correções (só posição/encaixe, sem refazer arte, sem mexer em preço) estão na seção 8, "Parte 2 — correções".
 Tabelas completas (geradas, não editar à mão): `docs/capturas/pecas/medidas_t373.md`. Dados brutos:
 `docs/capturas/pecas/medidas_t373.json`. Imagens: `docs/capturas/pecas/*.png` (legenda em `docs/capturas/pecas/LEGENDA.md`).
 
@@ -191,6 +192,140 @@ virar teste que reprova: montar as peças (como `tools_dev/audit_parts_t373.gd` 
 **Não rodou até o fim**: a fase `bodies` (cada peça da carga/lateral/traseira em cada uma das 10 cargas, ~630 montagens) foi
 parada pelo sistema por falta de memória do PC. As montagens aleatórias cobriram as 10 cargas e foi delas que saiu o
 problema dos para-lamas; rodar `--phase=bodies` com o PC livre completa a tabela.
+
+## 8. Parte 2 — correções (T-381, 2026-11-13)
+
+Só **ajuste de transformação e de encaixe** (posição, quanto a peça anda até encostar, o que a peça esconde da lataria de
+fábrica atrás dela, ordem dos triângulos de uma tampa feita no jogo). **Nenhum modelo .glb, preço, ganho ou forma de obter
+peça mudou.** Medidas: `PartOverlap` (as mesmas da Parte 1). "Antes" = Parte 1 (`medidas_t373.json`, sem o encosto
+automático) e, quando diferente, o estado no começo da T-381 (o `PartSnap` da Parte 1 já estava no código).
+
+### 8.1 O que foi corrigido (antes → depois)
+
+| # | Peças | Antes | Depois | Como |
+| --- | --- | --- | --- | --- |
+| A1 | 11 para-choques baixos T-233 nas HAYATE (larga e quad) | Parte 1: **solta** (> 4 cm à frente). Começo da T-381: encosta no nariz (recua 4,4 cm), mas **atravessa** 2 suportes de reboque de fábrica (aço, saem 4,4 cm, 49–57 arestas) | **ok**, folga 5 mm, 0 arestas atravessando | `PartSnap` grava a caixa do que a peça atravessou (`part_snap_hide`); o `TruckNode._refresh_stock` esconde o que a lataria tem INTEIRO ali dentro (os 2 suportes), como já fazia com o espelho e o para-lama de fábrica |
+| A2 | 5 para-lamas (`fender_*`) nas 8 cargas que não são `base` | **grave** 5–13 cm (alubox 6,8 cm em 226 pontos; leve, caçamba e tanque 12,9 cm em 243–414 pontos) | **encosta** (alubox, caçamba, tanque: 5–6 mm em 2 pontos; leve: folga 4 mm); `base` igual | Causa: o `room` medido no Blender está certo (`probe_fender_room_t381`: 0 ângulos diferentes nas 10 cargas); nessas cargas o para-lama de fábrica é uma CAIXA larga e o jogo só esconde o anel dela: o arco novo ia até `x_in` e ficava dentro das paredes que sobram. Agora o lado de dentro do arco para antes dessa parede, raio por raio (`FenderFit.walls`: raios na lataria real ao montar) |
+| A3 | 3 buzinas (`horn_*`) | Parte 1: **solta** 3,6 cm (JAC, curta), > 4 cm (Canter). Começo da T-381: na HAYATE **atravessa** a borracha do teto (2 mm); na chata **afundava 4,4 cm** no painel de trás do teto | JAC ok (folga 11 mm); curta e Canter encostam; HAYATE ok; chata **encosta** (folga 4 mm) | `PartSnap` da buzina para no 1º toque (percentil 0; antes 10%) e fica a 8 mm (antes 3 mm). A caixa do encaixe aceita o quanto ela desceu (`Lot5Fit.grown_by_snap`) |
+| A4 | 3 escapamentos `stack_*` na curta, no Canter e em mais cargas (leve, longo, graneleira, alubox, caçamba) | Parte 1: **solta** 28–30 cm (curta) e 23 cm (Canter). Começo da T-381: solta 2,6–4 cm (curta), 2,8–3 cm (Canter), 2,3–2,4 cm (alubox), 8–13 cm (caçamba JAC/curta) | **ok**, folga 2 mm (26 caminhões) | Tabela `PartNudge` (ajuste fino medido): a peça anda até o ponto da lataria mais perto (1,8–7,1 cm; o maior é na caçamba) |
+| A5 | `skirt_chrome_rails` no Canter | **solta** 6,1 cm (começo da T-381: 4,2 cm) | **ok**, folga 2 mm | `PartNudge` (4,0–4,2 cm, para dentro e para trás) |
+| A6 | Leves: contornos de LED laterais (Canter, leve, americana, HAYATE…: 13 modelos), de trás e de cima (caçamba, graneleira…) | **enterrada leve** 2,1–3,7 cm | **encosta** (≤ 2 cm em menos de 3 pontos) | `PartNudge`: laterais para fora 1,1–2,3 cm; de trás e de cima 4,3–5,1 cm (a moldura da tampa da caçamba sai 5 cm) |
+| A6 | Faróis auxiliares na JAC e no Canter (10 modelos) | **enterrada leve** 2,1–2,6 cm | **encosta** | `PartNudge` 0,2–2,0 cm para a frente |
+| A6 | `dump_tarp_roll` (JAC, curta) | **enterrada leve** 2,3–2,4 cm | **encosta** | `PartNudge` 3,8–5,4 cm para cima |
+| A7 | Placa da frente comprada + extensão do para-choque (`front_lip`) | (não medido na Parte 1) moldura **enterrada** 4,3 cm (`bumper_extension_lip`) e 2,4 cm (`lip_gold_bar`) na extensão | **na frente da extensão** (o par não entra) | `PlateFit.front_clear`: a moldura inteira vai para a frente do que estiver na área dela (no máximo 8 cm); `TruckPlateSpots` mede a placa na altura toda |
+| A8 | Regra das zonas | placas "cobrem a zona da placa"; frisos, extensões e grades "cobrem a lanterna" (`front_lamp_*`); extensões "cobrem a placa" na chata | isentos | `PartOverlap.zone_hits`: placa na zona de placa; `front_trim`/`front_lip`/`grille` fora das `front_lamp_*` (armadilha da T-272); `front_lip` fora da `front_plate` (sem placa de fábrica, P8; com placa comprada vale o A7). Com para-choque traseiro da oficina a lanterna de fábrica some: as zonas `rear_lamp_*`/`blinker_rear_*` não valem (no teste) |
+| A9 | Abas do `BumperWrap` (`fb_wrap_*`) | 24 triângulos virados (luz invertida) depois de montado | **0** | `BumperWrap.corner_cap`: uma ordem de vértice por face (a que olha para cima no topo e para baixo embaixo), em vez das duas |
+| A10 | Suportes do para-choque traseiro (`RB_MOUNT`, `RearFit`) | `rb_double_deck`/`rb_square_row` "atravessam" (os suportes entram 2–5 mm na peça) | ok | Nas medidas os suportes contam como parte do para-choque (eles o seguram), não como lataria |
+
+Custo (PC, `tools_dev/time_fender_t381.gd`): a parede do para-lama mede em ~4 ms por caminhão; a malha de raios do
+caminhão (`PartSnap.truck_mesh`, ~90 ms) agora é feita uma vez **por modelo** (cache estático, das malhas originais) em vez
+de uma vez por caminhão montado; montar de novo a mesma peça leva 10–18 ms, como antes.
+
+Medição completa depois das correções: seção 8.4. Imagens de conferência (antes/depois): seção 8.7.
+
+### 8.2 Teste que reprova (`game/tests/test_part_overlap_scene_t373.gd`, entra sozinho no `run_tests`)
+
+- Peça × caminhão: o veredito tem de ser **`ok` ou `encosta`** (nem enterrada, nem solta, nem chapa atravessando) e
+  **nenhuma zona protegida** coberta (regra do prompt 17). Rodízio pelas 7 cabines; para-choques sem abas também na HAYATE
+  quad; peças da carga/lateral/traseira em mais 2 cargas (rodízio pelas 10); **para-lamas e saias em todas as cargas**.
+- 20 montagens aleatórias (semente 373, as 10 cargas): peça × caminhão igual (sem "solta": a peça pode estar em cima de
+  outra) e **par de peças nunca enterrado**.
+- Um teste por correção (HAYATE encosta e os suportes somem e voltam sem a peça; para-lamas em 5 cargas; tabela do
+  `PartNudge` só com ajuste fino ≤ 8 cm; tampas do `BumperWrap` sem triângulo virado; extensão × placa comprada) e um que
+  confere que a regra REPROVA (a mesma peça certa empurrada 6 cm para dentro ou para o ar).
+- Exceções por projeto (cada uma com o motivo escrito no teste):
+
+| Lista | Peças | Motivo |
+| --- | --- | --- |
+| `KNOWN` (não mede) | as 17 clássicas da seção 5.B1 | decisão 1 do Marco (seção 6) |
+| `KNOWN` | 6 rodas/calotas (`hub_*`, `fumi_sport_rims`, `jac_steel_rims`) | por cima da roda de fábrica, por projeto |
+| `KNOWN` | 4 neons de chão T-291 | decisão 2 do Marco (hoje soltos 5–8 cm) |
+| `KNOWN` | `grille_rad_chrome` | fundo da caixa da grade dentro do capô da americana (escondido; só remodelando) |
+| `KNOWN_COMBO` | `stack_j_amber`, `stack_neon_twin` na caçamba | o protetor da caçamba ocupa o vão cabine-carga (8–10 cm na tela perfurada): encaixe a medir de novo |
+| `KNOWN_SLOT_BODY` | todo para-choque traseiro no tanque | 8–11 cm atrás do tanque e o cromo do tanque atravessa o topo: encaixe a medir de novo |
+| `LEVE_OK` (aceita "enterrada leve" até o limite) | escapamentos `stack_*` (5 cm) | presos no poste cromado da quina da carga (nas cabines em que o vão é estreito; conferido no olho) |
+| `LEVE_OK` | grades `grille_bars_led`, `grille_honey_sun`, `grille_slats_neon` (5 cm) | grade embutida no vão entre os faróis |
+| `LEVE_OK` | 5 faróis auxiliares (3 cm) | pé/alça do farol preso no para-choque de fábrica (também no par com a extensão) |
+| `SEAT_LEVE` | deques e segunda parte do teto (5 cm) | assento no teto curto e inclinado da americana (T-214); subir deixaria a frente no ar |
+
+Resultado: `part_overlap` **17/17** (a parte com o caminhão leva ~6 min). Suíte inteira em partes (`tools/run_tests_parts.sh`): 1.111 testes, 2 falhas de outras tarefas (retratos T-366 sem as imagens de `docs/Personagens`; texto `campaign.all_done` da T-380 com exclamação).
+
+### 8.3 Ferramentas novas
+
+| Para | Comando (raiz do projeto, Git Bash, `source tools/env.sh`) |
+| --- | --- |
+| Refazer a tabela do ajuste fino (`game/assets/vehicles/dekotora/truck/part_nudge.json`) | `"$GODOT" --headless --path game -s res://tools_dev/gen_part_nudge_t381.gd` (~15 min; `--parts=id1,id2 --merge` refaz só essas; `--dry` só imprime). Rode de novo se mudar o modelo de um caminhão, um encaixe ou uma dessas peças |
+| Em que malha do caminhão a peça entra ou atravessa | `"$GODOT" --headless --path game -s res://tools_dev/probe_who_t381.gd -- --part=ID --body=alubox --cab=chata [--tris] [--axle]` |
+| `room` dos para-lamas (Blender) × lataria do jogo | `"$GODOT" --headless --path game -s res://tools_dev/probe_fender_room_t381.gd -- --all` |
+| O que sobra do para-lama de fábrica em volta do eixo | `"$GODOT" --headless --path game -s res://tools_dev/probe_stock_fender_t381.gd -- --body=alubox [--part=fender_extension]` |
+| Teste | `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=part_overlap` |
+
+### 8.4 Medição completa depois
+
+Mesma ferramenta da Parte 1 (`audit_parts_t373.gd --phase=matrix,bodies,mounted --only=...`), nas **87 peças afetadas**
+(para-choques T-233 e T-264, para-lamas, buzinas, escapamentos, neon de chão, saias, deques e 2ª parte do teto, faróis
+auxiliares, contornos de LED, extensões, placas, `dump_tarp_roll`). Dados: `docs/capturas/pecas/medidas_t381_depois.json`
+(o "antes" continua em `medidas_t373.json`). A auditoria agora refaz a lataria quando uma peça esconde um suporte de fábrica
+(antes ela reaproveitava a lataria de outra montagem).
+
+| Cabine × peça (7 cabines, 1ª carga onde cabe) | ok | encosta | enterrada leve | enterrada grave | solta | atravessa |
+| --- | --- | --- | --- | --- | --- | --- |
+| Antes (Parte 1) | 132 | 345 | 62 | 0 | 66 | 0 |
+| **Depois** | **170** | **372** | **35** | 0 | **28** | 0 |
+
+- As 28 "soltas" que sobraram são **todas o neon de chão T-291** (4 peças × 7 cabines, 5–8 cm): decisão 2 do Marco.
+- As 35 "enterradas leves" são as aceitas por projeto (seção 8.2): deques e 2ª parte do teto na americana (1–4,7 cm),
+  escapamentos no poste da quina (1,9–3,3 cm) e o pé dos faróis auxiliares na chata (5 mm).
+- **Cargas** (peças da carga/lateral/traseira nas 9 outras cargas, cabine chata e Canter; esta fase não tinha rodado na
+  Parte 1): 46 ok, 185 encosta, 19 leves (escapamentos), **2 graves** (escapamentos `stack_j_amber`/`stack_neon_twin` na
+  caçamba: seção 8.5, item 3) e 36 soltas (todas neon de chão). **Para-lamas: encostam nas 10 cargas.**
+- Peça montada: abas do `fb_wrap_*` **0** triângulos virados (eram 24); sobram `aux_twin_round` (160) e `dump_tarp_roll`
+  (38), que vêm do modelo/da lona e estão na seção 8.5.
+
+### 8.5 Só dá certo remodelando (LISTADO, NÃO TOCADO)
+
+1. **Normais invertidas nos modelos** `fb_standard_chrome` (= `fb_basic`, 80 triângulos), `rb_decorative` (= `rb_basic`/`rb_chrome`,
+   72), `aux_twin_round` (80 por farol) e `visor_chrome_louver` (9). Provável causa comum: `M.cylinder(..., bevel=...)` de
+   `blender/scripts/lib/mesh3d.py` (cilindro com chanfro e tampa em n-gono; os 3 primeiros têm cilindros deitados com
+   chanfro). Consertar no Blender (recalcular as normais no `_bevel`) e regerar só esses 4 modelos. **Arriscado agora**:
+   `fb_basic` e `rb_basic` vêm em todo caminhão novo, e mexer no `mesh3d.py` muda todo modelo que usa cilindro com chanfro.
+2. **Z-fighting** (faces no mesmo plano com materiais diferentes): contornos de LED "bloco" (39–46 pares cromo × corpo),
+   escadas (16–32), para-choques traseiros (6), para-choques da frente T-233/T-264 (4–5), deques e 2ª parte do teto (2,
+   enchimento × acabamento). Afastar 1–2 mm a face de cima no script do Blender de cada família e regerar: barato por peça,
+   mas são ~45 modelos e precisa de folha de contato; fica para uma tarefa de Blender.
+3. **Escapamentos × caçamba** e **para-choques traseiros × tanque**: medir de novo os encaixes `exhaust_stacks_*` (caçamba)
+   e `rear_bumper` (tanque) no Blender (`build_sockets.py -- --only dump_*,tanker_*`). Não é arte, mas regera os encaixes de
+   12 modelos e o que depende deles (tabela do neon de chão, `stack_fit.json`, esta tabela do `PartNudge`).
+4. As **clássicas** e `grille_rad_chrome`: seção 6 (decisão do Marco).
+
+### 8.6 Estado da seção 6 (decisões do Marco, NÃO decididas aqui)
+
+1. **Peças clássicas (23)**: sem mudança; continuam fora do teste (`KNOWN`). `fb_basic`/`rb_basic` seguem como peça de fábrica.
+2. **Neon de chão T-291**: medido agora 5–8 cm solto embaixo do chassi (a Parte 1 dava 8–12 cm). Sem mudança: aceitar ou
+   subir até o chassi é decisão do Marco.
+3. **Canhões do deque** (0,44–0,63 da cabine) e **`csign_classic`** (0,43 da carga): sem mudança.
+
+### 8.7 Imagens de conferência
+
+Em `docs/capturas/pecas/t381/` (prints do `tools_dev/shot_t231.gd`, mesma câmera antes e depois):
+
+| Arquivos | O que olhar |
+| --- | --- |
+| `hayate_parachoque_antes/depois.png` (HAYATE quad, `fb_fan_plate`, de lado) | depois: a peça encostada no para-choque de fábrica, sem vão |
+| `paralama_alubox_antes/depois.png` (baú de alumínio, `fender_chrome_ribs`) | depois: o arco cromado inteiro por fora da caixa preta de fábrica (antes metade sumia dentro dela) |
+| `escapamento_curta_antes/depois.png`, `escapamento_canter_antes/depois.png` | depois: o escapamento encostado na quina da carga |
+| `saia_trilhos_canter_antes/depois.png` | depois: os trilhos encostados embaixo da carga |
+| `extensao_placa_depois.png` (chata, `bumper_extension_lip` + `plate_wing_front`) | a placa comprada na frente da extensão azul (antes metade ficava dentro dela) |
+| `contorno_tras_cacamba_depois.png` (caçamba, `boxlight_bulb_rear`) | o contorno de LED de trás na borda da tampa |
+
+### 8.8 Como o Marco confere no jogo
+
+1. Garagem → MODELO → cabine **HAYATE** (larga ou quad) → FRENTE → para-choque baixo (ex.: leque): ele fica colado no
+   para-choque de fábrica, sem os 2 suportes de reboque aparecendo por cima.
+2. MODELO → carga **Baú de alumínio** (ou Leve, Caçamba, Tanque) → LATERAIS → para-lamas: o arco aparece inteiro por fora
+   da caixa preta de fábrica, nos dois eixos.
+3. Cabine **Curta** ou **Canter** → escapamento alto: encostado na quina da frente da carga (não fica mais no ar).
+4. Cabine **chata** → FRENTE → extensão do para-choque + PLACA da frente: a placa fica na frente da extensão.
 
 ## 9. Decisões 2 e 3 do Marco (T-386, 2026-11-13)
 

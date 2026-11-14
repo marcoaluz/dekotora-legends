@@ -15,11 +15,18 @@ const RECOLOR: Dictionary = {"underglow_neon_dx": "neon"}
 
 ## A peca tem luz que pisca (LED/neon da oficina, lampada colorida classica ou o LED ligado do retrovisor)?
 static func has_lights(entry: Dictionary, style: Dictionary = {}) -> bool:
+	if signature_index(entry) >= 0:                 # T-382: animacao propria da peca (sem escolha de modo)
+		return false
 	for m in entry.get("materials_used", []):
 		var n: String = String(m)
 		if n == "deco_led" or n == "deco_neon" or LightPatterns.is_animated(n):
 			return true
 	return MirrorLed.has_option(entry) and MirrorLed.is_on(style)
+
+
+## T-382: indice da animacao propria da peca (catalogo "light_anim": LightPatterns.SIGNATURES) ou -1.
+static func signature_index(entry: Dictionary) -> int:
+	return LightPatterns.signature_index(String(entry.get("light_anim", "")))
 
 
 ## Modo da peca (id de LightPatterns.IDS); sem escolha (ou invalido) = "steady".

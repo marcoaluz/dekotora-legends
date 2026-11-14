@@ -31,7 +31,9 @@ static func socket_name(entry: Dictionary, side: String) -> String:
 
 
 ## Monta os para-lamas deste lado (no `node`, filho do SOCKET_fenders_*). Devolve false se nenhum eixo coube.
-static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: String) -> bool:
+## `model` (T-381, opcional) = modelo do caminhao: o lado de dentro do arco para antes da parede que sobra do para-lama
+## de fabrica (`walls`); sem ele, o arco vai do rodado ate x_in como antes.
+static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: String, model: Node3D = null) -> bool:
 	var s: Dictionary = TruckSockets.socket(data, socket_name(entry, side))
 	var src: Dictionary = FrontFit._take(node)
 	node.scale = Vector3.ONE                       # (o lado esquerdo ja vem medido do lado dele: sem espelho)
@@ -39,8 +41,10 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 	var spec: Dictionary = entry.get("fender", {})
 	var mesh := FrontMesh.new()
 	var n: int = 0
+	var rings: Array = stock_rings(data) if model != null else []
 	for a in s.get("axles", []):
-		if _axle(mesh, a as Dictionary, sx, spec):
+		var wall: Array[float] = walls(model, a as Dictionary, sx, rings, outer_radii(a as Dictionary, float(spec.get("t", 0.05))))
+		if _axle(mesh, a as Dictionary, sx, spec, wall):
 			n += 1
 	node.set_meta("fender_axles", n)
 	if n == 0:
@@ -92,39 +96,110 @@ static func _p(a: Dictionary, x: float, r: float, ang: float) -> Vector3:
 	return Vector3(x, float(a["yc"]) + r * sin(ang), float(a["zc"]) + r * cos(ang))
 
 
-static func _axle(mesh: FrontMesh, a: Dictionary, sx: float, spec: Dictionary) -> bool:
+static func _axle(mesh: FrontMesh, a: Dictionary, sx: float, spec: Dictionary, wall: Array[float] = []) -> bool:
 	var t: float = float(spec.get("t", 0.05))
 	var radii: Array[float] = outer_radii(a, t)
+	var r_in: float = float(a["r_in"])
+	var xa0: float = sx * (float(a["x_in"]) - 0.02)
+	var xb: float = sx * float(a.get("x_lim", float(a["x_out"]) + 0.03))
+	var xs: float = signf(sx)
+	var xas: Array[float] = []                        # T-381: lado de dentro em cada raio (parede de fabrica = mais para fora)
+	for i in radii.size():
+		var xa_i: float = xa0
+		if i < wall.size() and wall[i] > 0.0:
+			xa_i = sx * maxf(absf(xa0), wall[i])
+			if absf(xb) - absf(xa_i) < WALL_MIN_W:     # (sobra pouco por fora da parede: sem arco neste raio)
+				radii[i] = -1.0
+		xas.append(xa_i)
 	var rs: Array = runs(radii)
 	if rs.is_empty():
 		return false
-	var r_in: float = float(a["r_in"])
 	var dang: float = deg_to_rad(float(a.get("dang", 5.0)))
-	var xa: float = sx * (float(a["x_in"]) - 0.02)
-	var xb: float = sx * float(a.get("x_lim", float(a["x_out"]) + 0.03))
-	var xs: float = signf(sx)
 	var band: String = String(spec.get("band", "deco_body"))
 	var inner: String = String(spec.get("inner", "deco_trim"))
 	var face: String = String(spec.get("face", "chrome"))
 	for run in rs:
+		var prev_xa: float = 0.0
 		for i in range(int(run[0]), int(run[1])):
 			var a0: float = i * dang
 			var a1: float = (i + 1) * dang
 			var r0: float = radii[i]
 			var r1: float = radii[i + 1]
+			var xa: float = xs * maxf(absf(xas[i]), absf(xas[i + 1]))     # (trecho inteiro por fora da parede)
 			var nr: Vector3 = Vector3(0, sin((a0 + a1) * 0.5), cos((a0 + a1) * 0.5))
 			mesh.quad_n(band, _p(a, xa, r0, a0), _p(a, xb, r0, a0), _p(a, xb, r1, a1), _p(a, xa, r1, a1), nr)
 			mesh.quad_n(inner, _p(a, xa, r_in, a0), _p(a, xb, r_in, a0), _p(a, xb, r_in, a1), _p(a, xa, r_in, a1), -nr)
 			mesh.quad_n(face, _p(a, xb, r_in, a0), _p(a, xb, r0, a0), _p(a, xb, r1, a1), _p(a, xb, r_in, a1), Vector3(xs, 0, 0))
 			mesh.quad_n(inner, _p(a, xa, r_in, a0), _p(a, xa, r0, a0), _p(a, xa, r1, a1), _p(a, xa, r_in, a1), Vector3(-xs, 0, 0))
 			_stripes(mesh, a, spec, xa, xb, r0, r1, a0, a1, nr)
+			if i > int(run[0]) and absf(xa - prev_xa) > 0.001:   # T-381: degrau entre trechos de largura diferente
+				var xw: float = xs * minf(absf(xa), absf(prev_xa))
+				var xn: float = xs * maxf(absf(xa), absf(prev_xa))
+				# (a face fica na ponta do trecho mais largo, virada para o mais estreito)
+				var tn0: Vector3 = Vector3(0, cos(a0), -sin(a0)) * (1.0 if absf(xa) > absf(prev_xa) else -1.0)
+				mesh.quad_n(inner, _p(a, xw, r_in, a0), _p(a, xn, r_in, a0), _p(a, xn, r0, a0), _p(a, xw, r0, a0), tn0)
+			prev_xa = xa
 		for k in [int(run[0]), int(run[1])]:          # tampas das pontas do trecho
 			var ang: float = k * dang
 			var ro: float = radii[k]
+			var kk: int = k if k == int(run[0]) else k - 1
+			var xa_k: float = xs * maxf(absf(xas[kk]), absf(xas[mini(kk + 1, xas.size() - 1)]))
 			var tn: Vector3 = Vector3(0, cos(ang), -sin(ang)) * (1.0 if k == int(run[0]) else -1.0)
-			mesh.quad_n(inner, _p(a, xa, r_in, ang), _p(a, xb, r_in, ang), _p(a, xb, ro, ang), _p(a, xa, ro, ang), -tn)
+			mesh.quad_n(inner, _p(a, xa_k, r_in, ang), _p(a, xb, r_in, ang), _p(a, xb, ro, ang), _p(a, xa_k, ro, ang), -tn)
 		_lights(mesh, a, spec, xb + xs * 0.002, radii, run, dang, xs)
 	return true
+
+
+## T-381 (AUDITORIA_PECAS 5.A.2): em 8 das 10 cargas o para-lama de fabrica e uma caixa larga (alubox, leve...); o jogo
+## esconde so o anel dele (`stock_rings`) e as paredes de fora e de cima ficam: o arco novo, que ia do rodado ate x_in,
+## ficava DENTRO dessa caixa (5 a 13 cm). Por raio do arco: raios de fora para dentro (x) na altura do arco, contra a
+## lataria (sem pecas, sem rodas, sem o anel escondido); a 1a parede = |x| onde o lado de dentro do arco para (+ WALL_GAP).
+## -1 = nada no caminho (fica o x_in de sempre). `radii` = raio de fora em cada raio (outer_radii).
+const WALL_GAP: float = 0.004
+const WALL_MIN_W: float = 0.03        # m: arco mais estreito que isto por fora da parede nao e feito
+
+
+static func walls(model: Node3D, a: Dictionary, sx: float, rings: Array, radii: Array[float]) -> Array[float]:
+	var out: Array[float] = []
+	if model == null:
+		return out
+	var tm: TriangleMesh = PartSnap.truck_mesh(model)
+	var tf: PackedVector3Array = PartSnap.truck_faces(model)
+	var r_in: float = float(a["r_in"])
+	var x_in: float = float(a["x_in"]) - 0.02
+	var x_lim: float = float(a.get("x_lim", float(a["x_out"]) + 0.03))
+	var dang: float = deg_to_rad(float(a.get("dang", 5.0)))
+	for i in radii.size():
+		var w: float = -1.0
+		if radii[i] > 0.0:
+			var ang: float = i * dang
+			for rr in [r_in + 0.006, (r_in + radii[i]) * 0.5, radii[i] - 0.004]:
+				var o: Vector3 = _p(a, sx * (x_lim + 0.02), float(rr), ang)
+				var hx: float = _wall_hit(tm, tf, o, Vector3(-sx, 0.0, 0.0), x_lim + 0.02 - x_in, rings)
+				if hx > x_in - 0.001:
+					w = maxf(w, hx + WALL_GAP)
+		out.append(w)
+	return out
+
+
+## |x| da 1a face no caminho do raio (pula as faces do anel escondido: os 3 vertices no anel); -1 se nada ate `reach`.
+static func _wall_hit(tm: TriangleMesh, tf: PackedVector3Array, o: Vector3, d: Vector3, reach: float, rings: Array) -> float:
+	var start: Vector3 = o
+	for _k in 6:
+		var h: Dictionary = tm.intersect_ray(start, d)
+		if h.is_empty():
+			return -1.0
+		var p: Vector3 = h["position"]
+		if (p - o).dot(d) > reach:
+			return -1.0
+		var fi: int = int(h["face_index"])
+		var hidden: bool = false
+		if not rings.is_empty() and fi >= 0 and fi * 3 + 2 < tf.size():
+			hidden = in_ring(tf[fi * 3], rings) and in_ring(tf[fi * 3 + 1], rings) and in_ring(tf[fi * 3 + 2], rings)
+		if not hidden:
+			return absf(p.x)
+		start = p + d * 0.001
+	return -1.0
 
 
 ## Frisos em cima da faixa (`stripes`: posicoes de 0 = lado de dentro a 1 = lado de fora, largura `stripe_w`).

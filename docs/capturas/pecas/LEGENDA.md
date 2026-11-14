@@ -448,3 +448,31 @@ instalar naquela cabine fica de fora do print.
 | --- | --- | --- | --- | --- |
 | 36 | americana / base | visor_close, roof_front | `visor_basic` | folga > 0,04 m |
 | 37 | americana / base | visor_close, roof_front | `visor_gold_lights` | folga > 0,04 m |
+
+## Tetos raros (T-382)
+
+Imagens em `t382/` (torii, leque e pagode: 4 ângulos dia e noite, as 7 cabines, dano e animação). Legenda própria em
+`t382/LEGENDA.md` (esta seção é acrescentada à mão: se `tools/capture_t373.py` regravar este arquivo, cole de novo).
+
+## t386/ (T-386: neon de chão, canhões do deque e placa csign_classic)
+
+Pares `*_antes.png` (antes da T-386) e `*_depois.png` (depois). Descrição só pelo nome do arquivo:
+
+| Pares (antes / depois) | O que o nome indica |
+| --- | --- |
+| `canhoes_americana_frente` | canhões do deque, cabine americana, vista de frente |
+| `canhoes_caixa_q34` | canhões do deque sobre caixa, vista três quartos |
+| `canhoes_chata_frente` | canhões do deque, cabine chata, vista de frente |
+| `canhoes5_chata_q34` | deque de cinco canhões, cabine chata, vista três quartos |
+| `csign_classic_q34` | placa `csign_classic`, vista três quartos |
+| `csign_classic_tras` | placa `csign_classic`, vista de trás |
+| `neon_canter_esq` | neon de chão, Canter, lado esquerdo |
+| `neon_canter_lado` | neon de chão, Canter, vista lateral |
+| `neon_chata_baixo` | neon de chão, cabine chata, vista de baixo |
+| `neon_chata_dia` | neon de chão, cabine chata, de dia |
+| `neon_chata_lado` | neon de chão, cabine chata, vista lateral |
+| `neon_chata_perto` | neon de chão, cabine chata, close |
+| `neon_led_paralama` | neon de LED no para-lama |
+| `neon_tanque_perto` | neon de chão perto do tanque |
+
+Sem par: `csign_neon_q34_referencia.png` (referência de placa de neon, vista três quartos; não é antes/depois).
