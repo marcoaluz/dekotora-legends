@@ -3423,3 +3423,26 @@ Pedido do Marco: três tetos novos com silhueta própria (torii dourado, leque d
 - **Campo `rival_exclusive`** (id do rival dono), vazio nas três por enquanto. `RivalExclusive` (`scripts/data/rival_exclusive.gd`) mostra "Exclusiva de <rival>" no cartão e na ficha, e dá avisos no editor de rivais (peça de um rival instalada no nível de outro; dois itens exclusivos do mesmo rival no mesmo encaixe; dono que não existe). Os avisos **não bloqueiam** o nível: o validador e o salvamento (T-375) não mudaram.
 - **Raridade rara com moldura neon** no cartão da garagem (`GarageCards.NEON_RARITIES`, só visual). Decidido pelo Claude (confirmar): a moldura vale para TODA peça rara, inclusive as 37 que já estavam à venda. Pendência do Marco.
 - **Animações próprias das luzes**: cada lâmpada leva a sua fase na UV.x do modelo, e o shader lê essa fase (`LightPatterns.SIGNATURE_FN`, índices de `LightPatterns.SIGNATURES`: wave = 4, sequence = 5, tiers = 6). Torii com onda de um lado ao outro; leque com as bordas acendendo em sequência; pagode com cada andar na sua cor e fase. Mesmo custo de um material comum, sem script por lâmpada. A peça com animação própria não mostra a escolha de modo na ficha.
+
+## 2026-11-13 · T-389 · Peças clássicas com substituta saem da loja (decisão 1 da auditoria, opção a)
+
+Resposta do Marco à decisão 1 da `docs/AUDITORIA_PECAS.md` (seção 6): opção (a). Detalhes, tabela das 23 e testes: seção 11.
+- **Saíram da loja 11 clássicas** que têm substituta da oficina no MESMO encaixe: `kw_bumper`, `kw_grille`,
+  `grille_frame_chrome`, `kw_visor`, `visor_basic`, `visor_gold_lights`, `skirt_chrome`, `skirt_light_bar`, `side_bumper_dx`,
+  `underglow_neon_dx`, `kw_exhaust_stacks` (lista `RetiredParts.T389`, com as substitutas em ordem). Os `.tres`, modelos e
+  miniaturas ficam no projeto (saves antigos, rede, preço do reembolso). Revoga a regra da T-291 "o neon de chão de hoje
+  continua à venda" (os novos acrescentavam; agora substituem).
+- **Saves antigos não quebram** (`LegacyParts`, `game/scripts/data/legacy_parts.gd`): backup do perfil em
+  `user://backups/t389/`; em toda montagem (em uso, guardadas, modelos salvos) a clássica vira a substituta que deixa
+  aquele caminhão com a mesma cara (aparecia → a 1ª que cabe; estava só guardada → a 1ª que também não cabe); reembolso do preço cheio de loja de cada clássica que o jogador tinha, uma vez só (registro `legacy_t389` no
+  perfil); aviso discreto na garagem. Decidido pelo Claude (confirmar): **a substituta vem de graça onde a clássica estava
+  montada** (e nos modelos salvos de uma clássica comprada), além do reembolso — sem isso a montagem teria peça que o jogador
+  não tem (o descritor da rede exige posse). Clássica só comprada (sem montagem): só o reembolso.
+- **Peça de fábrica**: decidido pelo Claude (confirmar): o `fb_basic` **continua com o mesmo id, preço (¥8.000), peso
+  (120 kg), durabilidade e destaque** e só troca de modelo: do clássico `fb_standard_chrome` para o `fb_smooth_chrome` da oficina
+  (encaixe medido em cada cabine). Assim nenhum save, bot, rival ou modelo salvo muda e a física do caminhão novo é a mesma.
+  Efeito visível: o para-choque simples fica igual ao "Cromado liso" (¥36.000, 350 kg, mais durável e com mais destaque) e
+  perdeu as lampadinhas do clássico. `rb_basic` não é clássica (já tem encaixe medido) e não mudou.
+- **Ficaram (decisão do Marco depois)**: os 5 degraus (`steps`: não há degrau da oficina; a escada é outro encaixe) e as
+  6 rodas/calotas (aceitáveis, por cima da roda de fábrica). Não foram refeitos.
+- Protocolo de rede igual (nenhuma ação nova; os ids continuam existindo).

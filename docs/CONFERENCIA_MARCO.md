@@ -1034,3 +1034,45 @@ Imagens (dia e noite, 4 ângulos, as 7 cabines, dano e quadros da animação): `
 **Achados de passagem (não são destas peças, não foram mexidos; vão para a auditoria das peças):**
 - `horn_ship` × `visor_v_band` no **Canter**: entram 4,8 cm uma na outra.
 - `wall_anime_neon` na **americana** e no **longo**: a chapa atravessa 1 mm (cruza 56 arestas).
+
+## T-389 — A CONFERIR e A DECIDIR (peças clássicas saíram da loja: sua escolha (a) da Decisão 1, 2026-11-13)
+
+Tirei da loja 11 peças clássicas que já têm uma versão melhor da oficina. Ninguém perde nada: quem tinha recebe o preço
+cheio de volta, e a peça montada no caminhão vira a versão da oficina (de graça). Os modelos não foram apagados.
+Detalhes e a lista das 23: `docs/AUDITORIA_PECAS.md`, seção 11.
+
+**Saíram da loja** (e o que entra no lugar): para-choque americano → cromado liso; grade cromada americana → radiador cromado
+(na americana); grade com moldura → barras cromadas com LED; para-sol cromado com lanternas → viseira cromada em V;
+quebra-sol simples → viseira de 1 linha; quebra-sol com luzes → viseira com 8 lanternas; saia cromada e estrutura lateral
+cromada → trilhos cromados; saia com barra de luz → neon de 2 linhas; neon de chão antigo → neon de chão contínuo;
+escapamentos altos cromados → chaminé dupla com ponta neon.
+
+**Conferir no jogo (PC):**
+
+1. Abra o jogo e vá à **Garagem**. Olhe o para-choque da frente do seu caminhão: agora é o **para-choque simples no modelo
+   novo** (igual ao "Cromado liso", encaixado certinho na cabine). O preço, o peso e o nome continuam os mesmos.
+2. Toque em **DECORAÇÃO → PEÇAS → TETO → Viseira**: as viseiras "Quebra-sol simples", "Quebra-sol com luzes" e "Para-sol
+   cromado com lanternas" **não aparecem mais**. Faça o mesmo em **LATERAIS → Saias laterais**, **Neon de chão** e
+   **Escapamentos altos**, e em **FRENTE → Para-choque frontal** e **Grade**: as clássicas sumiram, as da oficina continuam.
+3. **Degraus** continua na lista de LATERAIS, com os 5 degraus de antes (eles ficaram; veja "Decidir" abaixo).
+4. O seu save do PC não tinha nenhuma das 11 peças, então **não aparece aviso de reembolso**. Em um save que tinha, a
+   garagem mostra uma vez, embaixo: "As peças clássicas montadas viraram a versão da oficina (N). Peças clássicas saíram da
+   loja: devolvemos o preço cheio, X ¥."
+5. Se algo der errado com o save, a cópia de antes está em
+   `%APPDATA%\Godot\app_userdata\Kaido Bakuso\backups\t389_2026-11-13\profile.json` (feche o jogo e copie por cima do
+   `profile.json` da pasta `Kaido Bakuso`).
+
+**Decidir (nada foi mudado nisto):**
+
+1. **Degraus clássicos (5)**: não existe degrau da oficina (a escada é outra peça, e as duas podem ficar juntas). Escolha:
+   (a) deixar como estão; (b) tirar da loja mesmo assim (com reembolso; o item "Degraus" some da garagem); (c) refazer como
+   peças da oficina (trabalho de Blender).
+2. **Rodas e calotas clássicas (6)**: estão aceitáveis. Escolha: (a) deixar; (b) tirar da loja (só há 3 calotas da oficina e
+   nenhuma roda inteira para pôr no lugar).
+3. **Para-choque de fábrica**: eu mantive o `fb_basic` com o mesmo preço e peso e só troquei o modelo pelo do "Cromado liso".
+   Ele ficou com a mesma cara do "Cromado liso" (que custa ¥36.000 e é mais forte). Está bom assim, ou prefere outro modelo da
+   oficina para o caminhão novo?
+4. **Presente**: quem tinha uma clássica montada recebe o dinheiro de volta **e** a peça da oficina de graça. Confirma?
+
+O que pode dar errado: se um caminhão salvo (modelo salvo ou de outra cabine/carga) aparecer sem uma peça, anote qual era e
+mande para o coordenador; a cópia do save de antes da troca fica em `...\Kaido Bakuso\backups\t389\`.

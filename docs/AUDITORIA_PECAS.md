@@ -1,4 +1,4 @@
-# Auditoria das peças (T-373, parte 1; T-381, parte 2)
+# Auditoria das peças (T-373, parte 1; T-381, parte 2; T-389, decisão 1)
 
 Data: 2026-11-12. **Parte 1 (seções 1 a 7) = só medição: nenhuma peça, preço, modelo ou regra do jogo foi alterada.**
 As correções (só posição/encaixe, sem refazer arte, sem mexer em preço) estão na seção 8, "Parte 2 — correções".
@@ -163,7 +163,8 @@ Materiais: nenhuma superfície sem material, nenhuma cópia ".001" do Blender, n
 
 ## 6. PRECISA DECISÃO DO MARCO
 
-1. **Peças clássicas (23)**, entre elas `fb_basic` e `rb_basic`, que **vêm em todo caminhão novo**:
+1. **Peças clássicas (23)**, entre elas `fb_basic` e `rb_basic`, que **vêm em todo caminhão novo** (**decidido: opção (a),
+   T-389, seção 11**):
    - (a) **Retirar da loja** as que já têm substituta melhor (saias, degraus, viseiras, escapamento e neon antigos),
      com reembolso automático (`RetiredParts`, como na T-272), e trocar a peça de fábrica por uma da oficina; ou
    - (b) **Refazer** cada uma como peça da oficina (encaixe medido por cabine), mantendo os ids (quem comprou continua com
@@ -515,3 +516,79 @@ quadros da animação. Prévia do modelo sozinho no Blender: `game/assets/vehicl
 | Medidas por cabine (tabela 10.1) | `"$GODOT" --headless --path game -s res://tools_dev/measure_t382.gd` |
 | Imagens (janela) | `GODOT=$GODOT PYTHONIOENCODING=utf-8 python -I tools/capture_t382.py [--sheets-only]` |
 | Testes | `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=rare_roofs_t382` e `-- --only=part_overlap` |
+
+## 11. Decisão 1 do Marco: peças clássicas (T-389, 2026-11-13)
+
+O Marco escolheu a **opção (a)**: tirar da loja as clássicas que já têm substituta melhor, com reembolso, e trocar a peça
+de fábrica por uma da oficina. **Nenhum modelo .glb foi apagado nem refeito**; nenhum preço, peso ou regra de economia mudou.
+Backup: `docs/backup_t389/` (dados e código como eram) e `user://backups/t389_2026-11-13/` (saves do PC).
+
+### 11.1 As 23 clássicas
+
+| Peça | Encaixe | Situação | Substitutas, em ordem (regra na seção 11.2) |
+| --- | --- | --- | --- |
+| `kw_bumper` Para-choque americano | frente | **saiu da loja** | `fb_smooth_chrome` Cromado liso → `fb_wrap_chrome` |
+| `kw_grille` Grade cromada americana | grade | **saiu** | `grille_rad_chrome` (americana) → `grille_panel_louver` (HAYATE) → `grille_bars_led` |
+| `grille_frame_chrome` Grade com moldura | grade | **saiu** | `grille_bars_led` (japonesas, Canter) → `grille_panel_louver` → `grille_rad_chrome` |
+| `kw_visor` Para-sol cromado com lanternas | viseira | **saiu** | `visor_chrome_v` → `visor_lamp_row` |
+| `visor_basic` Quebra-sol simples | viseira | **saiu** | `visor_single_line` → `visor_chrome_v` |
+| `visor_gold_lights` Quebra-sol com luzes | viseira | **saiu** | `visor_lamp_row` → `visor_neon_frame` |
+| `skirt_chrome` Saia cromada | saia | **saiu** | `skirt_chrome_rails` → `skirt_neon_twin` |
+| `skirt_light_bar` Saia com barra de luz | saia | **saiu** | `skirt_neon_twin` → `skirt_chrome_rails` |
+| `side_bumper_dx` Estrutura lateral cromada | saia | **saiu** | `skirt_chrome_rails` → `skirt_neon_twin` |
+| `underglow_neon_dx` Neon de chão | neon de chão | **saiu** | `underglow_tube` → `underglow_dash` → `underglow_twin` → `underglow_led` |
+| `kw_exhaust_stacks` Escapamentos altos cromados | escapamento | **saiu** | `stack_neon_twin` → `stack_j_amber` → `stack_side_triple` |
+| `fb_basic` Para-choque simples (de fábrica) | frente | **fica, com o modelo da oficina** | mesmo id, preço, peso, durabilidade e destaque; `accessory_id` passou de `fb_standard_chrome` (clássico) para `fb_smooth_chrome` (encaixe medido por cabine) |
+| `kw_steps`, `kw_steps_led`, `step_lit_dx`, `step_metal`, `step_metal_led` (degraus) | degraus | **ficam (sem substituta)** | não existe degrau da oficina; a escada (`ladder_*`) é outro encaixe e convive com os degraus. Continuam fora do teste (`KNOWN`) |
+| `hub_chrome`, `hub_chrome_pink`, `hub_gold`, `hub_steel_cyan`, `fumi_sport_rims`, `jac_steel_rims` (rodas) | calotas | **ficam (aceitáveis)** | ficam por cima da roda de fábrica por projeto; há 3 calotas da oficina, mas nenhuma roda inteira (aro) da oficina |
+
+`rb_basic`/`rb_chrome` (para-choque traseiro de fábrica) **não são clássicas**: o modelo `rb_decorative` já tem encaixe medido
+(`rear_bumper`). Só têm as normais invertidas (seção 8.5, item 1), que não mudam aqui.
+
+### 11.2 Como funciona no jogo
+
+- Lista `RetiredParts.T389` (`game/scripts/data/retired_parts.gd`): id → substitutas em ordem. `RetiredParts.has()` inclui
+  essas 11, então loja, garagem, editor de rivais, bots, rivais e servidor as tratam como as retiradas antigas (não aparecem,
+  não se compram, não se instalam). Os `.tres`, modelos e miniaturas continuam no projeto.
+- Migração `LegacyParts` (`game/scripts/data/legacy_parts.gd`), chamada pelo `GameState.migrate_profile` (ao abrir o jogo e
+  quando o servidor adota o perfil de um jogador), **antes** de qualquer coisa que filtra peça retirada:
+  1. backup do perfil como estava em `user://backups/t389/<arquivo>_<data>.json`;
+  2. em toda montagem (em uso, guardada de cada cabine/carga e modelos salvos) a clássica vira a substituta que deixa aquele
+     caminhão **com a mesma cara**: se a clássica aparecia, a 1ª substituta que cabe; se ela estava só guardada (não cabia,
+     ex.: grade de cabine japonesa na HAYATE), a 1ª que também não cabe (continua guardada, nada aparece do nada); sem
+     nenhuma assim, a 1ª da lista;
+  3. a substituta entra **de graça** onde ficou montada (em uso ou guardada) e nos modelos salvos de uma clássica que o
+     jogador tinha (sem isso a montagem teria peça que ele não tem);
+  4. cada clássica que o jogador tinha sai e devolve o **preço cheio de loja** (o save não guarda quanto foi pago; mesma
+     regra das retiradas da T-215/T-272); o modo das luzes escolhido nela passa para a substituta;
+  5. registro `legacy_t389` no perfil (o que foi devolvido, dado e trocado): uma clássica já registrada nunca paga de novo;
+  6. aviso discreto na garagem, uma vez: "As peças clássicas montadas viraram a versão da oficina (N). Peças clássicas
+     saíram da loja: devolvemos o preço cheio, X ¥."
+- Save do Marco no PC (`profile.json`): não tem nenhuma das 11 (só `fb_basic` e `rb_basic`): **nada a devolver**; o
+  para-choque de fábrica aparece com o modelo novo.
+
+### 11.3 Testes (`game/tests/test_legacy_parts_t389.gd`, 7 testes)
+
+| Caso | Reembolso |
+| --- | --- |
+| Perfil com 7 clássicas compradas (5 montadas, 2 em montagens guardadas, 3 em modelos salvos) | **216.000 ¥** (uma vez; rodar de novo e a clássica voltando ao perfil: 0) |
+| Modo de teste ligado, quebra-sol simples montado | **5.000 ¥** no dinheiro de verdade (`money_real`) |
+| Save real do teste de rede (`BETO3333`, fixture `tests/fixtures/profile_t389_beto.json`): quebra-sol simples na JAC, na chata guardada e no modelo salvo | **5.000 ¥**; as 3 montagens com a viseira de 1 linha; backup gravado |
+| Fixture antiga da T-273 (`test_retired_t272`, `test_builds_t273`): grade com moldura guardada na HAYATE (não cabe) | **12.000 ¥** (além dos 15.000 das retiradas da T-272); virou a grade de barras com LED, também guardada: massa, destaque e peças montadas iguais |
+| Peça montada sem estar comprada + id que não existe | **0 ¥**; ganha a substituta, sem travar |
+
+Também: as 11 fora da loja e da garagem, substitutas à venda e do mesmo encaixe, nenhuma montagem aponta para peça sumida,
+nenhum bot/rival/editor de rivais com clássica retirada, `fb_basic` com os mesmos números. `test_part_overlap_scene_t373`:
+as 11 saíram da lista `KNOWN`; o `fb_basic` agora é medido nas 7 cabines (`ALL_CABS`, sem mudar o rodízio nem as 20
+montagens sorteadas); ficam em `KNOWN` só os 5 degraus, as 6 rodas e `grille_rad_chrome`.
+
+Testes antigos que compravam uma clássica passaram a usar a substituta (`retired_t272`, `builds_t273`, `garage_presets_t273`,
+`game_state`, `profile_store`, `parts_thirdparty`, `rival_refusal`, `light_modes_t340`, `aux_t281`, `underglow_t291`).
+Resultado: `legacy_parts_t389` 7/7, `part_overlap` 18/18; suíte inteira em partes (`tools/run_tests_parts.sh`): 1.130 testes,
+2 falhas no `garage_presets_t273` (ainda com `visor_basic`), corrigidas e reconferidas depois (4/4).
+
+### 11.4 Seção 6 depois da T-389
+
+1. Peças clássicas: **feito** (opção a). Ficam para o Marco decidir depois: os **5 degraus** (retirar mesmo sem substituta,
+   e o encaixe Degraus some da garagem, ou refazer como peça da oficina) e as **6 rodas** (aceitar como estão).
+2. e 3. Feitos na T-386 (seção 9).
