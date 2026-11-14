@@ -54,7 +54,7 @@ func _ready() -> void:
 	_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hb.add_child(_pic)
+	hb.add_child(PortraitBack.make(_pic, PortraitBack.Look.LACQUER))   # T-393: portrait without background
 	var vb := VBoxContainer.new()
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL

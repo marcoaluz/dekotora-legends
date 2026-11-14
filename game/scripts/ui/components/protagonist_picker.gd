@@ -65,7 +65,7 @@ func _card(id: String) -> Control:
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	pic.texture = CharacterPortrait.texture(id)
-	cv.add_child(pic)
+	cv.add_child(PortraitBack.make(pic, PortraitBack.Look.NIGHT))      # T-393: portrait without background
 	var nm: Label = UiKit.heading(Tr.t("character.%s.name" % id), 20, UiTheme.TEXT)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cv.add_child(nm)

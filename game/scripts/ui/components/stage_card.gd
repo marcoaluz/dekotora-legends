@@ -39,9 +39,11 @@ static func make(gs: Node, s: CampaignStageDef, st: String, is_selected: bool) -
 	pic.custom_minimum_size = Vector2(PORTRAIT_PX, PORTRAIT_PX)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	pic.texture = face_of(s)
-	pic.modulate = Color(1, 1, 1, 0.45) if st == "locked" else Color.WHITE
-	h.add_child(pic)
+	pic.texture = face_crop(face_of(s))
+	var back: PortraitBack = PortraitBack.make(pic, PortraitBack.Look.LACQUER)   # T-393: portrait without background
+	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	back.modulate = Color(1, 1, 1, 0.45) if st == "locked" else Color.WHITE
+	h.add_child(back)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 0)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -104,6 +106,20 @@ static func face_of(s: CampaignStageDef) -> Texture2D:
 		var rv: RivalDef = s.rival()
 		path = RivalFigure.portrait_path(rv.figure) if rv != null and rv.figure != "" else ""
 	return load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+
+
+## T-393: the square of the FACE (the portraits are 4:5 busts; a centred square showed chin and chest at 34 px).
+## Region in fractions of the picture: x 22%..78%, y 6%..50% of the height (head and neck of every character).
+static func face_crop(t: Texture2D) -> Texture2D:
+	if t == null:
+		return null
+	var at := AtlasTexture.new()
+	at.atlas = t
+	var w: float = float(t.get_width())
+	var hh: float = float(t.get_height())
+	var side: float = w * 0.56
+	at.region = Rect2(w * 0.22, hh * 0.06, side, side)
+	return at
 
 
 static func _glass(st: String, sel: bool) -> StyleBox:

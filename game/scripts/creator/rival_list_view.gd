@@ -121,6 +121,12 @@ static func portrait(rv: RivalDef, size: Vector2) -> Control:
 		path = rv.portrait
 	var tex: Texture2D = image_texture(path)
 	var layers: Array = [tex] if tex != null else [image_texture(RivalPortrait.BUST_BASE), image_texture(RivalPortrait.BUST_SHIRT)]
+	var light := TextureRect.new()                      # T-393: portraits have no background now: studio light behind
+	light.texture = PortraitBack.light_texture(PortraitBack.Look.LACQUER)
+	light.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	light.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	light.stretch_mode = TextureRect.STRETCH_SCALE
+	c.add_child(light)
 	for i in layers.size():
 		var t := TextureRect.new()
 		t.texture = layers[i]
