@@ -6,6 +6,9 @@ extends RefCounted
 const START_CUT_S: float = 1.9           # comeca 1,6 s antes do "larga" e dura um pouco depois dele
 const START_CUT_BEFORE: float = 1.6
 const FINISH_CUT_S: float = 1.9
+## Finish cut: the side camera slides from this far ahead of the truck centre to this far behind it (m along the truck).
+const FINISH_AHEAD_FROM: float = 4.0
+const FINISH_AHEAD_TO: float = -2.0
 const FLASH_S: float = 0.75
 
 var cut_t: float = 0.0
@@ -40,6 +43,20 @@ func start_cut(kind: String, length: float, side: float) -> void:
 
 func active() -> bool:
 	return cut_t > 0.0
+
+
+## T-409: kind of the cut on screen ("" = none) and seconds since it started (the finish slam follows this clock).
+func cut_kind() -> String:
+	return _kind if cut_t > 0.0 else ""
+
+
+func cut_elapsed() -> float:
+	return _cut_len - cut_t
+
+
+## T-409: seconds into the finish cut when the camera is abeam of the truck centre (the truck crosses the screen).
+static func finish_abeam_s() -> float:
+	return FINISH_CUT_S * FINISH_AHEAD_FROM / (FINISH_AHEAD_FROM - FINISH_AHEAD_TO)
 
 
 ## Clarao na saida do tunel: forte de dia (olho acostumado ao escuro), mais suave a noite.
@@ -117,7 +134,7 @@ func apply_cut(dt: float, cam: Camera3D, truck: Node3D) -> bool:
 	var right: Vector3 = basis.x
 	var fwd: Vector3 = -basis.z
 	var center: Vector3 = (truck.global_position if in_tree else truck.position) + fwd * 6.0
-	var ahead: float = lerpf(-3.0, 3.0, prog) if _kind == "start" else lerpf(4.0, -2.0, prog)
+	var ahead: float = lerpf(-3.0, 3.0, prog) if _kind == "start" else lerpf(FINISH_AHEAD_FROM, FINISH_AHEAD_TO, prog)
 	var pos: Vector3 = center + right * (_side * 15.0) + fwd * ahead + Vector3.UP * (5.2 + 0.8 * prog)
 	if in_tree:
 		cam.global_position = pos

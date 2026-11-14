@@ -307,7 +307,7 @@ func _sound(prev: float, dt: float) -> void:
 		if _crossed(prev, t, DuelPlan.phase_start("bands")) and RaceAudio.has_sound("vs_taiko_hit"):
 			bus.play_sfx("vs_taiko_hit", -9.0, 1.12)
 		if _crossed(prev, t, DuelPlan.BOLT_AT):
-			bus.play_sfx(_thunder(), 0.0)
+			bus.play_sfx(bolt_sound(), bolt_db(reduced))
 	var rpm: float = 0.1
 	var thr: float = 0.08
 	var stop_at: float = DuelPlan.phase_len("enter") * DuelShots.STOP_AT
@@ -327,6 +327,21 @@ func _sound(prev: float, dt: float) -> void:
 
 static func _thunder() -> String:
 	return "duel_thunder" if RaceAudio.has_sound("duel_thunder") else "crash_heavy_1"
+
+
+## T-409: the strike itself = duel_thunder remade (sharper crack, more body, shorter tail; tools/synth_t409_sfx.py).
+## The distant rumble of the guardians keeps the old duel_thunder (and so does the rain storm).
+const BOLT_SOUND: String = "duel_bolt_t409"
+## "Reduce flashes" on: the bolt is a soft glow, so its crack is a little softer too.
+const BOLT_REDUCED_DB: float = -4.0
+
+
+static func bolt_sound() -> String:
+	return BOLT_SOUND if RaceAudio.has_sound(BOLT_SOUND) else _thunder()
+
+
+static func bolt_db(reduced_: bool) -> float:
+	return BOLT_REDUCED_DB if reduced_ else 0.0
 
 
 ## Captures (--shots=): one at each moment of DuelPlan.SHOT_TIMES (abertura_00.50s_1.png ...).
