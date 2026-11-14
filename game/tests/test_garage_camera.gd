@@ -85,3 +85,23 @@ func test_zoom_wheel_and_pinch_clamped() -> void:
 			stage._unhandled_input(d)
 	check(stage._zoom_goal <= GarageStage.ZOOM_MAX and stage._zoom_goal >= GarageStage.ZOOM_MIN, "pinca dentro dos limites")
 	stage.queue_free()
+
+
+## T-405: camera acima do telhado do galpao (vista de cima / orbita alta) nao pode ver a face preta do telhado.
+func test_roof_hidden_when_camera_above_t405() -> void:
+	check(not GarageStage.roof_hidden(6.0), "camera baixa: telhado visivel")
+	check(GarageStage.roof_hidden(20.0), "camera acima: telhado escondido")
+	var stage := _stage()
+	check(stage._roof != null, "galpao tem a malha do telhado")
+	for v in ["roof", "top", "default"]:
+		stage.focus_view(v)
+		_run(stage, 5.0)
+		var above: bool = stage.cam.global_position.y > GarageStage.ROOF_HIDE_Y
+		check_eq(stage._roof.visible, not above, "%s: telhado %s com a camera em y=%.1f" % [v, "some" if above else "fica", stage.cam.global_position.y])
+		check(stage.cam.global_position.y < 14.0 or not stage._roof.visible, "%s: camera nunca fica dentro/atras do telhado visivel" % v)
+	stage.focus_view("top")
+	stage._zoom = 2.0
+	stage._zoom_goal = 2.0
+	_run(stage, 2.0)
+	check(stage.cam.global_position.y > GarageStage.ROOF_HIDE_Y and not stage._roof.visible, "zoom maximo na vista de cima: telhado escondido")
+	stage.queue_free()

@@ -30,15 +30,17 @@ static var _hf: Font
 static var _bf: Font
 
 
+## T-410: the kit fonts of the menu (Saira ExtraCondensed for numbers / titles, Barlow Semi Condensed for labels) instead
+## of Rajdhani + Noto: the game now speaks the same typographic language as the menu.
 static func heading() -> Font:
 	if _hf == null:
-		_hf = UiTheme.heading_font(true)
+		_hf = KitPalette.display(false)
 	return _hf
 
 
 static func body() -> Font:
 	if _bf == null:
-		_bf = load(UiTheme.BODY_FONT) as Font
+		_bf = KitPalette.text(true)
 	return _bf
 
 
@@ -59,13 +61,10 @@ static func level_color(level: int) -> Color:
 	return OFF_COL
 
 
-## Dark glass panel with a thin chrome edge and a light line on top (reflection).
+## T-410: panel = the chamfered plate of the in-game language (HudFrame): navy glass, steel edge, gold hairline, bolts,
+## accent LED bar. Small rects (popups, hints) get a smaller cut.
 static func panel(ci: CanvasItem, r: Rect2, accent: Color = Color(0, 0, 0, 0)) -> void:
-	ci.draw_rect(r, PANEL_BG)
-	ci.draw_rect(r, PANEL_EDGE, false, 1.0)
-	ci.draw_line(r.position + Vector2(2, 1), Vector2(r.end.x - 2, r.position.y + 1), Color(1, 1, 1, 0.14), 1.0)
-	if accent.a > 0.0:
-		ci.draw_rect(Rect2(r.position.x, r.position.y + 3, 2, r.size.y - 6), accent)
+	HudFrame.plate(ci, r, accent, 3.0 if minf(r.size.x, r.size.y) >= 20.0 else 2.0)
 
 
 ## Heading text (Rajdhani) with a soft shadow.
@@ -89,6 +88,23 @@ static func text_width(text: String, px: int, heading_font: bool = true) -> floa
 static func glow(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
 	ci.draw_circle(c, r * 1.9, Color(col, 0.10 * col.a))
 	ci.draw_circle(c, r * 1.3, Color(col, 0.18 * col.a))
+
+
+## T-410 batching: a component draws all its shapes first and its text last (the canvas renderer merges consecutive
+## commands that use the same texture; text and shapes alternating = one draw call each time). `q` is the component's
+## own Array; `qtext` queues a string (with the soft shadow), `flush` draws and empties it.
+static func qtext(q: Array, font: Font, pos: Vector2, text: String, px: int, col: Color,
+		align: int = HORIZONTAL_ALIGNMENT_LEFT, width: float = -1.0, shadow: bool = true) -> void:
+	q.append([font, pos, text, px, col, align, width, shadow])
+
+
+static func flush(ci: CanvasItem, q: Array) -> void:
+	for e in q:
+		if bool(e[7]):
+			ci.draw_string(e[0], (e[1] as Vector2) + Vector2(0.5, 0.7), e[2], e[5], e[6], e[3], Color(0, 0, 0, 0.6 * (e[4] as Color).a))
+	for e in q:
+		ci.draw_string(e[0], e[1], e[2], e[5], e[6], e[3], e[4])
+	q.clear()
 
 
 ## "M:SS" clock.

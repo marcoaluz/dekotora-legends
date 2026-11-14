@@ -42,6 +42,7 @@ func _ready() -> void:
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	band.row.add_child(title)
 	col.add_child(band)
+	col.add_child(HudTrim.make("hazard", 5.0, KitPalette.GOLD))        # T-410: workshop warning tape under the title
 	var go: NeonButton = NeonButton.make(Tr.t("race.resume"), Vector2(0, 48))
 	go.pressed.connect(func() -> void: resume_pressed.emit())
 	col.add_child(go)
@@ -51,6 +52,7 @@ func _ready() -> void:
 	_row(col, [["options", Tr.t("menu.settings"), options_pressed], ["controls", Tr.t("race.review_controls"), controls_pressed]])
 	if freecam_enabled:                            # T-181: way into the free camera on the phone (PC: also F1)
 		_row(col, [["freecam", Tr.t("race.freecam"), freecam_pressed]])
+	col.add_child(HudTrim.make("wave", 12.0))                           # T-410: seigaiha band at the foot of the plate
 
 
 func _row(col: VBoxContainer, items: Array) -> void:

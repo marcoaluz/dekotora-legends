@@ -81,9 +81,8 @@ func _draw() -> void:
 	for px in sizes:
 		height += px + 3.0
 	var r := Rect2(w * 0.5 - width * 0.5 - PAD.x, h * y_frac - PAD.y, width + PAD.x * 2.0, height + PAD.y * 2.0)
-	draw_rect(r, Color(0.02, 0.03, 0.07, 0.62 * a))
 	var accent: Color = UiTheme.CYAN if _own else UiTheme.PINK
-	draw_rect(Rect2(r.position.x, r.position.y + 2, 2, r.size.y - 4), Color(accent, a))
+	HudFrame.plate(self, r, Color(accent, a), 3.0, HudFrame.DEFAULT_CUT, 0.78 * a)          # T-410: same chamfered plate
 	var y: float = r.position.y + PAD.y + NAME_PX
 	HudStyle.lbl(self, Vector2(w * 0.5 - HudStyle.text_width(_name, NAME_PX, false) * 0.5, y), _name, NAME_PX, Color(accent, a))
 	for i in _lines.size():

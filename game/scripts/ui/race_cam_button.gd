@@ -27,7 +27,7 @@ var _font: Font
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	size = ICON_SIZE
-	_font = UiTheme.heading_font(true)
+	_font = HudFrame.display(false)
 
 
 func show_name(text: String) -> void:
@@ -74,24 +74,16 @@ func _draw() -> void:
 		_draw_toast(0.0)
 		return
 	var r := Rect2(Vector2.ZERO, ICON_SIZE)
-	draw_rect(r, Color(0.03, 0.04, 0.09, 0.5))
-	draw_rect(r, Color(1, 1, 1, 0.35), false, 1.0)
-	var c: Color = Color(1, 1, 1, 0.85)
-	draw_rect(Rect2(5, 6, 12, 8), c, false, 1.5)                      # camera body
-	draw_colored_polygon(PackedVector2Array([Vector2(17, 9), Vector2(22, 6), Vector2(22, 14), Vector2(17, 11)]), c)
-	draw_circle(Vector2(8, 4.5), 1.6, c)                              # film reels
-	draw_circle(Vector2(13, 4.5), 1.6, c)
+	HudFrame.cell(self, r)                                            # T-410: cut-corner glass cell + detailed icons (HudIcons)
+	var c: Color = Color(1, 1, 1, 0.9)
+	HudIcons.draw(self, "camera", r.get_center(), 6.2, c)
 	var tx: float = ICON_SIZE.x + 3
 	if cockpit_icon:                                                  # T-325: steering wheel = view from the cab
 		var cr: Rect2 = _cockpit_rect()
-		draw_rect(cr, Color(0.03, 0.04, 0.09, 0.5) if not cockpit_on else Color(0.35, 0.26, 0.05, 0.7))
-		draw_rect(cr, Color(1, 1, 1, 0.35) if not cockpit_on else Color(GOLD, 0.9), false, 1.0)
-		var wc: Color = c if not cockpit_on else GOLD
-		var ctr: Vector2 = cr.position + Vector2(13, 9)
-		draw_arc(ctr, 6.0, 0.0, TAU, 20, wc, 1.5)
-		draw_circle(ctr, 1.6, wc)
-		draw_line(ctr + Vector2(-5.5, 1), ctr + Vector2(5.5, 1), wc, 1.2)
-		draw_line(ctr, ctr + Vector2(0, 5.5), wc, 1.2)
+		HudFrame.cell(self, cr, GOLD, cockpit_on)
+		if cockpit_on:
+			draw_rect(cr.grow(-1.5), Color(GOLD, 0.16))
+		HudIcons.draw(self, "wheel", cr.get_center() + Vector2(0, -0.4), 6.2, c if not cockpit_on else GOLD)
 		tx = cr.end.x + 3
 	_draw_toast(tx)
 

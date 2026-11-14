@@ -18,7 +18,6 @@ var sim: RaceSim
 var player: int = 0
 var _hf: Font
 var _bf: Font
-var _sb: StyleBoxFlat
 var _shown: int = -1                    # index of the event whose alert is showing
 var _shown_t: float = 0.0
 var alert_cx: float = -1.0              # T-202: centre x / top of the warning panel (RaceHud layout; < 0 = old place)
@@ -32,9 +31,8 @@ func bind(sim_: RaceSim, player_: int) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	size = Vector2(480, 270)
-	_hf = UiTheme.heading_font(true)
-	_bf = load(UiTheme.BODY_FONT) as Font
-	_sb = UiTheme.box(Color(0.03, 0.04, 0.09, 0.72), Color(1, 1, 1, 0.12), 1, 5, 0)
+	_hf = HudStyle.heading()                       # T-410: kit fonts + chamfered plates (HudFrame)
+	_bf = HudStyle.body()
 
 
 ## Event the player is approaching or inside (index), or -1.
@@ -98,8 +96,7 @@ func _draw() -> void:
 			x = refused_at.x + float(t.lane_refused_dir) * 24.0
 			y = refused_at.y - 15.0
 		var r := Rect2(x - 34, y, 68, 13)
-		draw_style_box(_sb, r)
-		draw_rect(Rect2(r.position.x, r.position.y + 2, 2, r.size.y - 4), BAD_COL)
+		HudFrame.plate(self, r, BAD_COL, 2.0)
 		_text(Vector2(r.position.x, r.position.y + 10), Tr.t("hud.event.refused"), 9, BAD_COL if blink else Color.WHITE, r.size.x)
 
 
@@ -112,14 +109,10 @@ func _draw_alert(t: TruckSim, w: float, blink: bool) -> void:
 	var h: float = 36.0 if danger else 26.0
 	var cx: float = alert_cx if alert_cx >= 0.0 else w * 0.5
 	var r := Rect2(cx - PANEL_W * 0.5, alert_top, PANEL_W, h)
-	draw_style_box(_sb, r)
 	var edge: Color = (BAD_COL if blink else Color.WHITE) if danger else col
-	draw_rect(Rect2(r.position.x, r.position.y + 3, 3, r.size.y - 6), edge)
-	# hazard diamond with "!"
-	var c := Vector2(r.position.x + 14, r.position.y + 13)
-	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -8), c + Vector2(8, 0), c + Vector2(0, 8), c + Vector2(-8, 0)]), col)
-	draw_rect(Rect2(c.x - 1, c.y - 4.5, 2, 5), Color.BLACK)
-	draw_rect(Rect2(c.x - 1, c.y + 2, 2, 2), Color.BLACK)
+	HudFrame.plate(self, r, edge)
+	var c := Vector2(r.position.x + 15, r.position.y + 13)                       # T-410: hazard-triangle icon
+	HudIcons.draw(self, "hazard", c, 7.5, col)
 	var dist: float = ev.z - nose
 	var dtxt: String = ("%d m" % int(maxf(dist, 0.0))) if dist > 0.0 else Tr.t("hud.event.now")
 	_heading(Vector2(r.position.x + 26, r.position.y + 12), lns[0], 11, col)
@@ -132,7 +125,7 @@ func _draw_alert(t: TruckSim, w: float, blink: bool) -> void:
 	var extra: float = ev.allowance()
 	if extra > 0.0 and _shown_t < 5.0 and sim.deadline > 0.0:
 		var cr := Rect2(r.end.x - 62, r.end.y + 2, 62, 11)
-		draw_style_box(_sb, cr)
+		HudFrame.plate(self, cr, Color(0, 0, 0, 0), 2.0)
 		_text(Vector2(cr.position.x, cr.position.y + 8.5), Tr.t("hud.event.deadline", [int(extra)]), 7, Color("#3fb26f"), cr.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 
 
@@ -143,8 +136,7 @@ func _draw_plates(t: TruckSim, w: float, blink: bool) -> void:
 		return
 	var cx: float = alert_cx if alert_cx >= 0.0 else w * 0.5
 	var r := Rect2(cx - 90, alert_top + 42.0, 180, 15)
-	draw_style_box(_sb, r)
-	draw_rect(Rect2(r.position.x, r.position.y + 2, 3, r.size.y - 4), BAD_COL)
+	HudFrame.plate(self, r, BAD_COL, 2.0)
 	_heading(Vector2(r.position.x, r.position.y + 12), Tr.t("hud.event.plates", [roundi(t.speed * 3.6)]), 10,
 		BAD_COL if blink else Color.WHITE, r.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 

@@ -38,6 +38,10 @@ const WHEEL_VIEW_SPEED: float = 1.0
 const REF_ASPECT: float = 16.0 / 9.0
 ## Malha do galpao onde o caminhao fica (plataforma giratoria, 10 cm acima do piso; T-171).
 const PLATFORM_MESH: String = "turntable"
+## T-405: the hall roof is a 14 m slab (blender/scripts/build_garage_env.py, H = 14). A camera above it (TETO / top view, high
+## orbit + zoom out) used to see the black top face of the slab. While the camera is above ROOF_HIDE_Y the slab is hidden.
+const ROOF_MESH_HINT: String = "roof"
+const ROOF_HIDE_Y: float = 13.2
 ## Topo da plataforma se o galpao nao tiver a malha (m).
 const PLATFORM_TOP_FALLBACK: float = 0.1
 
@@ -102,6 +106,7 @@ var mechanic: GarageMechanic
 var truck_look: Node3D
 ## T-392: workshop props around the turntable (tool wall, bench, shelf, clock with the real time...). null with --no-props.
 var decor: PropDecor
+var _roof: MeshInstance3D                           # T-405: ceiling slab of the hall (hidden when the camera passes above it)
 static var _wheel_bottom_cache: Dictionary = {}     # caminho do .glb -> ponto mais baixo dos pneus (m)
 
 
@@ -112,6 +117,7 @@ func _ready() -> void:
 		var h: Node3D = hall.instantiate() as Node3D
 		add_child(h)
 		floor_y = platform_top(h)
+		_roof = find_roof(h)
 		decor = PropDecor.make(self, "garage", int(get_node("/root/Settings").quality))   # T-392
 	for n in get_children():
 		if n is WorldEnvironment:
@@ -221,6 +227,19 @@ func _respawn() -> void:
 		truck.queue_free()
 	_spawn_truck()
 	refresh_truck()
+
+
+## T-405: true when the camera at height `cam_y` is above the roof slab of the hall (so the slab must not be drawn).
+static func roof_hidden(cam_y: float) -> bool:
+	return cam_y > ROOF_HIDE_Y
+
+
+## T-405: the mesh of the hall made of the "roof" material (the slab), or null.
+static func find_roof(hall: Node) -> MeshInstance3D:
+	for n in hall.find_children("*", "MeshInstance3D", true, false):
+		if String(n.name).contains(ROOF_MESH_HINT):
+			return n as MeshInstance3D
+	return null
 
 
 ## Topo da plataforma giratoria do galpao `hall` (m). Sem a malha, PLATFORM_TOP_FALLBACK.
@@ -420,6 +439,8 @@ func _process(delta: float) -> void:
 		cam.global_position.y = maxf(cam.global_position.y, decor.clear_height(cam.global_position))
 	cam.look_at(tg, Vector3.UP)
 	cam.global_position -= cam.global_transform.basis.x * (_shift * reach)
+	if _roof != null:                                 # T-405: camera above the roof = roof off (no black screen)
+		_roof.visible = not roof_hidden(cam.global_position.y)
 
 
 func _unhandled_input(event: InputEvent) -> void:

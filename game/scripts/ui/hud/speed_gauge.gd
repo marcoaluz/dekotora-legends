@@ -30,6 +30,7 @@ var limit_kmh: float = -1.0                 # works limit beside the truck / ahe
 var fancy: bool = true
 var needle := GaugeNeedle.new()
 var _was_jolted: bool = false
+var _tq: Array = []                          # T-410: text queue (drawn after the shapes, see HudStyle.qtext)
 
 
 func _ready() -> void:
@@ -54,18 +55,24 @@ func _draw() -> void:
 	_bottom_readout(c, back)
 	_needle(c)
 	_cap(c, back)
+	HudStyle.flush(self, _tq)
 	if fancy:
 		_glass(c)
 
 
 func _bezel(c: Vector2) -> void:
 	draw_circle(c, R, HudStyle.CHROME_LO)
-	var n: int = 28
+	var n: int = 28 if HudFrame.tier >= 2 else 16     # T-410: fewer segments below the top tier (each arc = 1 draw call)
 	for i in n:                                      # chrome ring lit from the top left
 		var a: float = TAU * i / n
 		var lit: float = 0.5 + 0.5 * cos(a - deg_to_rad(225.0))
 		draw_arc(c, R - 1.6, a, a + TAU / n + 0.01, 3, HudStyle.CHROME_LO.lerp(HudStyle.CHROME_HI, lit * lit), 3.0)
 	draw_arc(c, FACE_R + 0.4, 0.0, TAU, 48, Color(0, 0, 0, 0.9), 1.0)
+	if HudFrame.tier >= 1:                           # T-410: gold trim ring + four slotted screws on the bezel
+		draw_arc(c, FACE_R + 2.0, 0.0, TAU, 48, Color(KitPalette.GOLD, 0.5), 0.8)
+		for deg in [180.0, 0.0, 225.0, 315.0]:
+			var sp: Vector2 = c + Vector2.from_angle(deg_to_rad(deg)) * (R - 1.6)
+			HudFrame.bolt(self, sp, 1.0)
 	# turbo (left) and Passing (right) arcs in the bottom gap of the bezel
 	var g0: float = deg_to_rad(36.0)
 	var g1: float = deg_to_rad(144.0)
@@ -97,7 +104,7 @@ func _scale_marks(c: Vector2, back: Color) -> void:
 		var d: Vector2 = Vector2.from_angle(GaugeNeedle.angle_for(float(v)))
 		if v % 20 == 0:
 			draw_line(c + d * 36.0, c + d * 30.6, back, 1.5)
-			HudStyle.num(self, c + d * NUM_R + Vector2(-10.0, 3.0), str(v), 8, back, HORIZONTAL_ALIGNMENT_CENTER, 20.0)
+			HudStyle.qtext(_tq, HudStyle.heading(), c + d * NUM_R + Vector2(-10.0, 3.0), str(v), 8, back, HORIZONTAL_ALIGNMENT_CENTER, 20.0)
 		else:
 			draw_line(c + d * 36.0, c + d * 33.0, Color(back, 0.75), 1.0)
 		v += 10
@@ -121,19 +128,19 @@ func _rpm_ring(c: Vector2, back: Color) -> void:
 	var f: float = clampf(rpm_frac, 0.0, 1.0)
 	if f > 0.01:
 		draw_arc(c, 17.5, a0, a0 + span * f, 32, HudStyle.PINK if f > 0.88 else Color(HudStyle.CYAN, 0.85), 1.8)
-	var dcol: Color = HudStyle.CYAN if draft > 0.1 else Color(back, 0.13)       # draft lamp
-	HudStyle.lbl(self, c + Vector2(-16.0, -10.0), Tr.t("hud.draft"), 6, dcol, HORIZONTAL_ALIGNMENT_CENTER, 32.0)
+	var dcol: Color = HudStyle.CYAN if draft > 0.1 else Color(back, 0.16)       # draft lamp (T-410: wind-lines icon)
+	HudIcons.draw(self, "draft", c + Vector2(0.0, -9.5), 3.4, dcol, draft > 0.1)
 
 
 func _bottom_readout(c: Vector2, back: Color) -> void:
 	var kmh: int = roundi(speed_ms * 3.6)
 	var col: Color = HudStyle.BAD_COL if jolted else Color.WHITE.lerp(back, 0.35)
-	HudStyle.num(self, c + Vector2(-16.0, 23.0), str(kmh), 11, col, HORIZONTAL_ALIGNMENT_CENTER, 32.0)
-	HudStyle.lbl(self, c + Vector2(-16.0, 29.5), "km/h", 6, Color(back, 0.7), HORIZONTAL_ALIGNMENT_CENTER, 32.0)
-	var tp: Vector2 = c + Vector2.from_angle(deg_to_rad(126.0)) * 33.0          # letters by the bezel arcs
-	var pp: Vector2 = c + Vector2.from_angle(deg_to_rad(54.0)) * 33.0
-	HudStyle.lbl(self, tp + Vector2(-4.0, 2.0), Tr.t("hud.turbo_short"), 6, Color(HudStyle.CYAN, 0.8), HORIZONTAL_ALIGNMENT_CENTER, 8.0)
-	HudStyle.lbl(self, pp + Vector2(-4.0, 2.0), Tr.t("hud.passing_short"), 6, Color(HudStyle.GOLD, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 8.0)
+	HudStyle.qtext(_tq, HudStyle.heading(), c + Vector2(-16.0, 23.0), str(kmh), 11, col, HORIZONTAL_ALIGNMENT_CENTER, 32.0)
+	HudStyle.qtext(_tq, HudFrame.text_font(), c + Vector2(-16.0, 29.5), "km/h", 6, Color(back, 0.75), HORIZONTAL_ALIGNMENT_CENTER, 32.0)
+	var tp: Vector2 = c + Vector2.from_angle(deg_to_rad(126.0)) * 33.5          # T-410: turbo / Passing icons by the bezel arcs
+	var pp: Vector2 = c + Vector2.from_angle(deg_to_rad(54.0)) * 33.5
+	HudIcons.draw(self, "turbo", tp + Vector2(-1.0, 1.0), 3.2, Color(HudStyle.CYAN, 0.95 if boost > 0.01 else 0.55))
+	HudIcons.draw(self, "bolt", pp + Vector2(1.0, 1.0), 3.2, Color(HudStyle.PINK if passing_active else HudStyle.GOLD, 0.95 if passing_charge > 0.01 else 0.6))
 
 
 func _needle(c: Vector2) -> void:
@@ -149,15 +156,15 @@ func _needle(c: Vector2) -> void:
 func _cap(c: Vector2, back: Color) -> void:
 	draw_circle(c + Vector2(0.4, 0.8), 9.6, Color(0, 0, 0, 0.5))
 	draw_circle(c, 9.2, HudStyle.CHROME_LO)
-	var n: int = 16
+	var n: int = 16 if HudFrame.tier >= 2 else 8
 	for i in n:
 		var a: float = TAU * i / n
 		var lit: float = 0.5 + 0.5 * cos(a - deg_to_rad(225.0))
 		draw_arc(c, 8.4, a, a + TAU / n + 0.02, 2, HudStyle.CHROME_LO.lerp(HudStyle.CHROME_HI, lit), 1.6)
 	draw_circle(c, 7.4, Color("#0b0e16"))
-	var ring: Color = HudStyle.PINK if passing_active else Color(back, 0.35)
-	draw_arc(c, 7.4, 0.0, TAU, 24, ring, 0.8)
-	HudStyle.num(self, c + Vector2(-8.0, 4.0), GaugeNeedle.cap_letter(speed_ms, gear), 11, back, HORIZONTAL_ALIGNMENT_CENTER, 16.0)
+	var ring: Color = HudStyle.PINK if passing_active else Color(KitPalette.GOLD, 0.7)
+	draw_arc(c, 7.4, 0.0, TAU, 24, ring, 0.9)
+	HudStyle.qtext(_tq, HudStyle.heading(), c + Vector2(-8.0, 4.0), GaugeNeedle.cap_letter(speed_ms, gear), 11, back, HORIZONTAL_ALIGNMENT_CENTER, 16.0)
 
 
 ## Glass: faint sheen over the face, a crescent reflection on the top left and a small highlight.

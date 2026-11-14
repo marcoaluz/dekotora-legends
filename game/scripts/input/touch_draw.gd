@@ -86,48 +86,27 @@ static func round_base(ci: CanvasItem, c: Vector2, r: float, press: float, accen
 	ci.draw_circle(c, rr, GLASS.lerp(GLASS_ON, press))
 	ci.draw_arc(c, rr, 0.0, TAU, 40, RING.lerp(Color(accent, 0.95), press), 1.2, true)
 	ci.draw_arc(c, rr - 1.6, PI * 1.12, PI * 1.88, 14, Color(1, 1, 1, 0.20), 1.0, true)      # light from above
+	if HudFrame.tier >= 1:                                       # T-410: gold hairline inside the ring + four brass studs
+		ci.draw_arc(c, rr - 3.4, 0.0, TAU, 36, Color(BRASS, 0.22), 0.8, true)
+		for a in 4:
+			ci.draw_circle(c + Vector2.from_angle(PI * 0.25 + PI * 0.5 * float(a)) * (rr - 0.2), maxf(rr * 0.045, 0.9), Color(BRASS, 0.8))
 	if press > 0.02:
 		ci.draw_arc(c, rr + 1.6, 0.0, TAU, 40, Color(accent, 0.22 * press), 2.0, true)
 
 
+## T-410: the icons come from HudIcons (one drawing for the HUD and the touch buttons); only the CB-radio balloon is local.
+const HUD_ICON: Dictionary = {"left": "left", "right": "right", "horn": "horn", "camera": "camera", "look": "eye", "passing": "chevrons",
+		"pause": "pause"}
+
+
 static func icon(ci: CanvasItem, id: String, c: Vector2, r: float, col: Color = ICON) -> void:
 	var k: float = r / 15.0
+	if HUD_ICON.has(id):
+		HudIcons.draw(ci, String(HUD_ICON[id]), c, r * 0.56, col)
+		return
 	match id:
-		"left", "right":
-			var d: float = -1.0 if id == "left" else 1.0
-			var a: float = r * 0.34
-			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(d * a * 1.05, 0), c + Vector2(-d * a * 0.75, -a * 1.15),
-				c + Vector2(-d * a * 0.25, 0), c + Vector2(-d * a * 0.75, a * 1.15)]), col)
-		"horn":                                              # trumpet + two sound waves
-			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-7, -2.2) * k, c + Vector2(-2.5, -2.2) * k, c + Vector2(2.5, -6) * k,
-				c + Vector2(2.5, 6) * k, c + Vector2(-2.5, 2.2) * k, c + Vector2(-7, 2.2) * k]), col)
-			ci.draw_arc(c + Vector2(2.5, 0) * k, 4.0 * k, -0.9, 0.9, 8, col, 1.3 * k, true)
-			ci.draw_arc(c + Vector2(2.5, 0) * k, 7.0 * k, -0.8, 0.8, 10, Color(col, col.a * 0.7), 1.3 * k, true)
-		"camera":                                            # film camera (the one of the HUD icon)
-			ci.draw_rect(Rect2(c + Vector2(-7.5, -2.5) * k, Vector2(10, 7.5) * k), col, false, 1.5 * k)
-			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(2.5, 0.2) * k, c + Vector2(7.5, -2.6) * k, c + Vector2(7.5, 5.2) * k,
-				c + Vector2(2.5, 2.4) * k]), col)
-			ci.draw_circle(c + Vector2(-5.0, -4.6) * k, 1.9 * k, col)
-			ci.draw_circle(c + Vector2(0.0, -4.6) * k, 1.9 * k, col)
-		"look":                                              # eye
-			var pts := PackedVector2Array()
-			for i in 13:
-				var t: float = float(i) / 12.0
-				pts.append(c + Vector2(lerpf(-8.0, 8.0, t), -sin(t * PI) * 5.0) * k)
-			for i in 13:
-				var t2: float = 1.0 - float(i) / 12.0
-				pts.append(c + Vector2(lerpf(-8.0, 8.0, t2), sin(t2 * PI) * 5.0) * k)
-			ci.draw_polyline(pts, col, 1.4 * k, true)
-			ci.draw_circle(c, 2.6 * k, col)
 		"voice":                                             # speech balloon with three dots (the CB radio line)
 			ci.draw_rect(Rect2(c + Vector2(-7.5, -6.5) * k, Vector2(15, 10) * k), col, false, 1.5 * k)
 			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-3.5, 3.5) * k, c + Vector2(1.0, 3.5) * k, c + Vector2(-5.0, 8.0) * k]), col)
 			for dx in [-3.6, 0.0, 3.6]:
 				ci.draw_circle(c + Vector2(dx, -1.5) * k, 1.15 * k, col)
-		"passing":                                           # double chevron up: go past
-			for dy in [-1.5, 4.0]:
-				ci.draw_polyline(PackedVector2Array([c + Vector2(-5.5, dy + 1.5) * k, c + Vector2(0, dy - 4.0) * k,
-					c + Vector2(5.5, dy + 1.5) * k]), col, 2.2 * k, true)
-		"pause":
-			ci.draw_rect(Rect2(c + Vector2(-4.4, -5.0) * k, Vector2(3.0, 10.0) * k), col)
-			ci.draw_rect(Rect2(c + Vector2(1.4, -5.0) * k, Vector2(3.0, 10.0) * k), col)

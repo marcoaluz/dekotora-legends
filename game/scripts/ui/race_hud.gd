@@ -14,6 +14,7 @@ var player: int = 0
 var countdown: float = 0.0
 var banner: String = ""
 var banner_time: float = 0.0
+var banner_total: float = 1.6            # T-410: length of the banner being shown (for its entrance)
 var rival_idx: int = -1                  # route rival (gold marker / radar dot)
 var cargo_notice: Array[String] = []     # cargo warning before the start (lines)
 var amber: float = 0.0                   # gauge backlight: 0 day .. 1 night / tunnel (race scene)
@@ -39,6 +40,7 @@ var _layout_key: String = ""
 func bind(sim_: RaceSim, player_: int) -> void:
 	sim = sim_
 	player = player_
+	HudFrame.sync()                              # T-410: detail tier + calm flag of the in-game language
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	size = Vector2(480, 270)
@@ -67,6 +69,7 @@ func bind(sim_: RaceSim, player_: int) -> void:
 func show_banner(text: String, seconds: float = 1.6) -> void:
 	banner = text
 	banner_time = seconds
+	banner_total = seconds
 
 
 func _process(delta: float) -> void:
@@ -192,16 +195,37 @@ func _draw() -> void:
 		var fp: Vector2 = layout.pos_at + Vector2(HudLayout.POS.x * layout.s + 5.0, 9.0)   # right of POSITION (T-202)
 		HudStyle.lbl(self, fp, "FPS %d" % Engine.get_frames_per_second(), 8, Color(1, 1, 1, 0.6))
 	if countdown > 0.0:
-		HudStyle.num(self, Vector2(0, size.y * 0.47), "%d" % int(ceil(countdown)), 56, HudStyle.GOLD, HORIZONTAL_ALIGNMENT_CENTER, w)
-		var hint: String = Tr.t("hud.lane_hint")       # T-362: on dark glass (it was unreadable over a painted truck)
-		var hw: float = HudStyle.text_width(hint, 11) + 16.0
-		HudStyle.panel(self, Rect2(w * 0.5 - hw * 0.5, size.y * 0.57 - 11.5, hw, 16.0))
-		HudStyle.num(self, Vector2(0, size.y * 0.57), hint, 11, Color(1, 1, 1, 0.9), HORIZONTAL_ALIGNMENT_CENTER, w)
+		_draw_countdown(w)
 		_draw_cargo_notice(w)
 	elif banner_time > 0.0:
-		HudStyle.num(self, Vector2(0, size.y * 0.36), banner, 26, HudStyle.PINK, HORIZONTAL_ALIGNMENT_CENTER, w)
+		_draw_banner(w)
 	else:
 		_draw_curve_warning(t, w * 0.5, layout.curve_y)
+
+
+## T-410: start lamps (one more lit each second, all on = amber) over a gold numeral; the lane hint on a plate.
+func _draw_countdown(w: float) -> void:
+	var n: int = int(ceil(countdown))
+	HudFrame.start_lamps(self, w * 0.5, size.y * 0.47 - 40.0, clampi(4 - n, 0, 3))
+	HudFrame.gold_text(self, Vector2(0, size.y * 0.47 + 12.0), "%d" % n, 56, HORIZONTAL_ALIGNMENT_CENTER, w, HudStyle.GOLD)
+	var hint: String = Tr.t("hud.lane_hint")       # T-362: on dark glass (it was unreadable over a painted truck)
+	var hw: float = HudStyle.text_width(hint, 11) + 20.0
+	HudStyle.panel(self, Rect2(w * 0.5 - hw * 0.5, size.y * 0.57 - 11.5, hw, 16.0))
+	HudStyle.num(self, Vector2(0, size.y * 0.57), hint, 11, Color(1, 1, 1, 0.9), HORIZONTAL_ALIGNMENT_CENTER, w)
+
+
+## T-410: banner plaque (HudFrame.banner): the colour of the hazard tape says what happened (green = go,
+## red = time out, gold = overtake / finish). It opens from the centre in 0,18 s (instant with reduced effects).
+func _draw_banner(w: float) -> void:
+	var accent: Color = KitPalette.GOLD
+	if banner == Tr.t("hud.go"):
+		accent = KitPalette.LED_GREEN
+	elif banner == Tr.t("hud.timeout"):
+		accent = KitPalette.LED_RED
+	var bw: float = clampf(HudFrame.display(true).get_string_size(banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 96.0, 170.0, w - 24.0)
+	var k: float = 1.0 if HudFrame.calm else clampf((banner_total - banner_time) / 0.18, 0.0, 1.0)
+	var fade: float = clampf(banner_time / 0.25, 0.0, 1.0)
+	HudFrame.banner(self, w * 0.5, size.y * 0.36 - 20.0, bw, 36.0, banner, 26, Color(accent, accent.a * fade), k)
 
 
 func _draw_position(t: TruckSim) -> void:
@@ -211,10 +235,13 @@ func _draw_position(t: TruckSim) -> void:
 			pos += 1
 	var s: float = layout.s
 	draw_set_transform(layout.pos_at, 0.0, Vector2(s, s))
-	HudStyle.panel(self, Rect2(Vector2.ZERO, HudLayout.POS), HudStyle.PINK)
-	HudStyle.lbl(self, Vector2(8, 11), Tr.t("hud.position"), 7)
-	HudStyle.num(self, Vector2(8, 33), "%d" % pos, 26, HudStyle.GOLD)
-	HudStyle.num(self, Vector2(26, 33), "/ %d" % sim.trucks.size(), 12, Color.WHITE)
+	HudFrame.plate(self, Rect2(Vector2.ZERO, HudLayout.POS), HudStyle.PINK)
+	var win := Rect2(8.0, 5.0, 25.0, 26.0)                 # T-410: the place number sits in an andon (lit lantern window)
+	HudFrame.andon(self, win, KitPalette.LED_AMBER if pos > 1 else KitPalette.GOLD)
+	HudFrame.gold_text(self, Vector2(win.position.x, win.position.y + 21.0), "%d" % pos, 22, HORIZONTAL_ALIGNMENT_CENTER, win.size.x,
+			KitPalette.GOLD_LIGHT if pos == 1 else KitPalette.TEXT)
+	HudFrame.label(self, Vector2(39.0, 13.0), Tr.t("hud.position"), 7)
+	HudStyle.num(self, Vector2(39.0, 29.0), "/ %d" % sim.trucks.size(), 14, Color.WHITE)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 

@@ -1,0 +1,14 @@
+HUD_T410 state=race q=0 touch=false night=true draws=183 process_ms=0.127 render_cpu_ms=0.203 render_gpu_ms=0.583 frame_ms=3.214
+HUD_T410 state=damage q=0 touch=false night=true draws=190 process_ms=0.129 render_cpu_ms=0.213 render_gpu_ms=0.574 frame_ms=3.306
+HUD_T410 state=count q=0 touch=false night=true draws=188 process_ms=0.127 render_cpu_ms=0.226 render_gpu_ms=0.612 frame_ms=3.474
+HUD_T410 state=go q=0 touch=false night=true draws=184 process_ms=0.133 render_cpu_ms=0.212 render_gpu_ms=0.563 frame_ms=3.258
+HUD_T410 state=race q=1 touch=false night=true draws=183 process_ms=0.123 render_cpu_ms=0.205 render_gpu_ms=0.556 frame_ms=3.162
+HUD_T410 state=damage q=1 touch=false night=true draws=190 process_ms=0.125 render_cpu_ms=0.208 render_gpu_ms=0.602 frame_ms=3.271
+HUD_T410 state=count q=1 touch=false night=true draws=188 process_ms=0.106 render_cpu_ms=0.209 render_gpu_ms=0.625 frame_ms=3.189
+HUD_T410 state=go q=1 touch=false night=true draws=184 process_ms=0.153 render_cpu_ms=0.283 render_gpu_ms=0.636 frame_ms=3.871
+HUD_T410 state=race q=2 touch=false night=true draws=183 process_ms=0.119 render_cpu_ms=0.200 render_gpu_ms=0.540 frame_ms=3.122
+HUD_T410 state=damage q=2 touch=false night=true draws=190 process_ms=0.126 render_cpu_ms=0.210 render_gpu_ms=0.582 frame_ms=3.282
+HUD_T410 state=count q=2 touch=false night=true draws=188 process_ms=0.110 render_cpu_ms=0.211 render_gpu_ms=0.594 frame_ms=3.276
+HUD_T410 state=go q=2 touch=false night=true draws=184 process_ms=0.126 render_cpu_ms=0.207 render_gpu_ms=0.566 frame_ms=3.172
+HUD_T410 state=race q=1 touch=true night=false draws=162 process_ms=0.140 render_cpu_ms=0.214 render_gpu_ms=0.598 frame_ms=3.574
+finished

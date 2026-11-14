@@ -17,6 +17,7 @@ var pinned: int = -1
 var _pin_t: float = 0.0
 var _last: Array[int] = []
 var _flash: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
+var _tq: Array = []                         # T-410: text queue (drawn after the shapes, see HudStyle.qtext)
 
 
 func _ready() -> void:
@@ -101,24 +102,35 @@ func _draw() -> void:
 		var lv: int = HudStatus.level(truck, seg)
 		var r := Rect2(i * (sw + SEG_GAP), 1.0, sw, SEG_H)
 		var col: Color = HudStyle.level_color(lv)
-		draw_rect(r.grow(0.8), Color(0, 0, 0, 0.55))
+		if HudFrame.tier < 1:                                # low profile: rects (batched)
+			draw_rect(r.grow(0.8), Color(KitPalette.NIGHT, 0.82))
+			draw_rect(r.grow(0.8), Color(KitPalette.STEEL, 0.5), false, 1.0)
+		else:
+			var pts: PackedVector2Array = HudFrame.cut_poly(r.grow(0.8), 1.6, HudFrame.TL | HudFrame.BR)
+			draw_colored_polygon(pts, Color(KitPalette.NIGHT, 0.82))
+			pts.append(pts[0])
+			draw_polyline(pts, Color(KitPalette.STEEL, 0.5), 1.0)
 		if lv == HudStatus.Level.DESTROYED:
-			draw_rect(r, Color(0.08, 0.08, 0.1, 0.85))
-			draw_line(r.position + Vector2(2, SEG_H - 1.5), r.end - Vector2(2, SEG_H - 1.5), Color(1, 1, 1, 0.16), 1.0)
+			draw_line(r.position + Vector2(2.5, SEG_H - 1.5), r.end - Vector2(2.5, SEG_H - 1.5), Color(1, 1, 1, 0.18), 1.0)
+			draw_line(r.position + Vector2(2.5, 1.5), Vector2(r.end.x - 2.5, r.end.y - 1.5), Color(1, 1, 1, 0.18), 1.0)
 		else:
 			if _flash[i] > 0.0 and blink:
 				col = Color.WHITE
-			draw_rect(r, Color(col, 0.22))
-			var fill: float = clampf(HudStatus.value(truck, seg), 0.08, 1.0)
-			draw_rect(Rect2(r.position, Vector2(r.size.x * fill, r.size.y)), col)
-			draw_line(r.position + Vector2(1, 1), Vector2(r.end.x - 1, r.position.y + 1), Color(1, 1, 1, 0.35), 1.0)
+			var blocks: int = 4                                  # T-410: LED blocks instead of a flat bar
+			var bw: float = (sw - 3.0 - float(blocks - 1)) / float(blocks)
+			var fill: int = clampi(int(ceil(clampf(HudStatus.value(truck, seg), 0.0, 1.0) * float(blocks) - 0.001)), 1, blocks)
+			for b_i in blocks:
+				var br := Rect2(r.position.x + 1.5 + float(b_i) * (bw + 1.0), r.position.y + 1.4, bw, SEG_H - 2.8)
+				draw_rect(br, col if b_i < fill else Color(col, 0.18))
+				if b_i < fill and HudFrame.tier >= 2:
+					draw_line(br.position, Vector2(br.end.x, br.position.y), Color(1, 1, 1, 0.4), 1.0)
 		if i == shown():
 			draw_rect(r.grow(1.4), Color.WHITE, false, 1.0)
 		var txt: String = Tr.t("hud.seg." + seg)          # centred by hand: a width limit would cut "FRENTE"
 		var tw: float = HudStyle.text_width(txt, 6, false)
 		var lp := Vector2(r.get_center().x - tw * 0.5, 15.5)
-		HudStyle.lbl(self, lp + Vector2(0.5, 0.6), txt, 6, Color(0, 0, 0, 0.7))
-		HudStyle.lbl(self, lp, txt, 6, Color(1, 1, 1, 0.85))
+		HudStyle.qtext(_tq, HudStyle.body(), lp, txt, 6, Color(1, 1, 1, 0.85))
+	HudStyle.flush(self, _tq)
 	if shown() >= 0:
 		_popup(shown())
 
@@ -137,4 +149,5 @@ func _popup(i: int) -> void:
 		var col: Color = Color.WHITE if k == 0 else Color(1, 1, 1, 0.82)
 		if k == 1:
 			col = HudStyle.level_color(lv) if lv != HudStatus.Level.DESTROYED else Color(1, 1, 1, 0.6)
-		HudStyle.num(self, Vector2(r.position.x + 6.0, r.position.y + 10.0 + 9.0 * k), lines[k], 8 if k == 0 else 7, col)
+		HudStyle.qtext(_tq, HudStyle.heading(), Vector2(r.position.x + 6.0, r.position.y + 10.0 + 9.0 * k), lines[k], 8 if k == 0 else 7, col)
+	HudStyle.flush(self, _tq)

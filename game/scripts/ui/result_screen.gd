@@ -175,7 +175,9 @@ func _panel(res: Dictionary) -> MetalPlate:
 	right.add_child(recover_slot)
 	right.add_child(ResultKitCards.damage(res, anim))
 	cols.add_child(right)
-	v.add_child(UiKit.spacer(true))
+	var rule: HudTrim = HudTrim.make("rule", 0.0)            # T-410: replaces the spacer: gold rule with a diamond and LEDs in the free
+	rule.size_flags_vertical = Control.SIZE_EXPAND_FILL     # space above the summary (nothing drawn, and no height taken, when it is full)
+	v.add_child(rule)
 	var bottom := HBoxContainer.new()
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bottom.add_theme_constant_override("separation", 10)

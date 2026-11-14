@@ -44,84 +44,45 @@ func _draw() -> void:
 	var x0: float = 19.0
 	for i in 4:
 		var r := Rect2(x0 + i * (LAMP_W + 1.0), 0, LAMP_W, BOX_H)
-		_box(r)
-		var c: Vector2 = r.get_center()
+		var c: Vector2 = r.get_center() + Vector2(0, -0.6)
 		match i:
 			0:
-				_headlight(c, headlights)
+				_lamp(r, c, "headlight", headlights, HEAD_COL)
 			1:
-				_hazard(c, hazard and _hazard_blink.lit)
+				_lamp(r, c, "hazard", hazard and _hazard_blink.lit, HudStyle.BAD_COL)
 			2:
-				_horn(c, horn)
+				_lamp(r, c, "horn", horn, HudStyle.GOLD)
 			3:
-				_brake(c, brake_hard, brake_held)
+				_brake(r, c)
 	_lane_dots(Vector2(HudLayout.STRIP.x * 0.5, 19.5))
 
 
-func _box(r: Rect2) -> void:
-	draw_rect(r, Color(0.02, 0.03, 0.06, 0.72))
-	draw_rect(r, Color(1, 1, 1, 0.14), false, 1.0)
-	draw_line(r.position + Vector2(1, 1), Vector2(r.end.x - 1, r.position.y + 1), Color(1, 1, 1, 0.1), 1.0)
+## T-410: every lamp is a cut-corner glass cell + a detailed icon (HudIcons); lit = icon in colour, glow, LED line under it.
+func _lamp(r: Rect2, c: Vector2, id: String, on: bool, col: Color) -> void:
+	HudFrame.cell(self, r, col, on)
+	if on:
+		HudStyle.glow(self, c, 4.0, col)
+	HudIcons.draw(self, id, c, 4.6, col if on else HudStyle.LAMP_OFF, on)
 
 
 func _arrow(r: Rect2, side: int) -> void:
-	_box(r)
 	var on: bool = signal_dir == side
 	var lit: bool = on and _blink.lit
 	var col: Color = HudStyle.ARROW_ON if lit else (Color(HudStyle.ARROW_ON, 0.35) if on else HudStyle.ARROW_OFF)
-	var c: Vector2 = r.get_center()
-	var d: float = float(side)
-	var pts := PackedVector2Array([c + Vector2(d * 6.0, 0), c + Vector2(d * 0.5, -5.0), c + Vector2(d * 0.5, -2.2),
-			c + Vector2(-d * 5.5, -2.2), c + Vector2(-d * 5.5, 2.2), c + Vector2(d * 0.5, 2.2), c + Vector2(d * 0.5, 5.0)])
+	HudFrame.cell(self, r, HudStyle.ARROW_ON, lit)
+	var c: Vector2 = r.get_center() + Vector2(0, -0.5)
 	if lit:
 		HudStyle.glow(self, c, 5.0, col)
-	draw_colored_polygon(pts, col)
+	HudIcons.draw(self, "left" if side < 0 else "right", c, 5.4, col, lit)
 
 
-func _headlight(c: Vector2, on: bool) -> void:
-	var col: Color = HEAD_COL if on else HudStyle.LAMP_OFF
-	if on:
+## Brake: the disc icon (hard braking = bright red + glow, brake held = dim red).
+func _brake(r: Rect2, c: Vector2) -> void:
+	var col: Color = HudStyle.BAD_COL if brake_hard else (Color(HudStyle.BAD_COL, 0.6) if brake_held else HudStyle.LAMP_OFF)
+	HudFrame.cell(self, r, HudStyle.BAD_COL, brake_hard or brake_held)
+	if brake_hard:
 		HudStyle.glow(self, c, 4.0, col)
-	draw_arc(c + Vector2(-1.5, 0), 3.6, PI * 0.5, PI * 1.5, 8, col, 1.3)       # lamp body (D shape)
-	draw_line(c + Vector2(-1.5, -3.6), c + Vector2(-1.5, 3.6), col, 1.3)
-	for k in 3:
-		var y: float = -2.6 + k * 2.6
-		draw_line(c + Vector2(0.8, y), c + Vector2(4.6, y + 0.9), col, 1.0)
-
-
-func _hazard(c: Vector2, on: bool) -> void:
-	var col: Color = HudStyle.BAD_COL if on else HudStyle.LAMP_OFF
-	if on:
-		HudStyle.glow(self, c, 4.0, col)
-	var p := PackedVector2Array([c + Vector2(0, -4.8), c + Vector2(5.2, 4.0), c + Vector2(-5.2, 4.0), c + Vector2(0, -4.8)])
-	draw_polyline(p, col, 1.3)
-	var q := PackedVector2Array([c + Vector2(0, -1.8), c + Vector2(2.6, 2.4), c + Vector2(-2.6, 2.4), c + Vector2(0, -1.8)])
-	draw_polyline(q, col, 1.0)
-
-
-## Horn (T-144): a trumpet that lights gold with sound waves.
-func _horn(c: Vector2, on: bool) -> void:
-	var col: Color = HudStyle.GOLD if on else HudStyle.LAMP_OFF
-	if on:
-		HudStyle.glow(self, c, 4.0, col)
-	var o: Vector2 = c + Vector2(-1.2, 0)
-	draw_colored_polygon(PackedVector2Array([o + Vector2(-3, -1.3), o + Vector2(2.2, -3.8), o + Vector2(2.2, 3.8), o + Vector2(-3, 1.3)]), col)
-	draw_rect(Rect2(o + Vector2(-5, -1.0), Vector2(2.0, 2.0)), col)
-	if on:
-		for k in 2:
-			draw_arc(o + Vector2(2.8, 0), 2.4 + k * 1.9, -0.9, 0.9, 6, Color(col, 0.9 - k * 0.3), 0.9)
-
-
-## Brake: circle with "!" (hard braking = bright red, brake held = dim red).
-func _brake(c: Vector2, hard: bool, held: bool) -> void:
-	var col: Color = HudStyle.BAD_COL if hard else (Color(HudStyle.BAD_COL, 0.6) if held else HudStyle.LAMP_OFF)
-	if hard:
-		HudStyle.glow(self, c, 4.0, col)
-	draw_arc(c, 3.6, 0.0, TAU, 14, col, 1.1)
-	draw_arc(c, 5.4, 2.4, 3.9, 5, col, 0.9)
-	draw_arc(c, 5.4, -0.75, 0.75, 5, col, 0.9)
-	draw_line(c + Vector2(0, -2.2), c + Vector2(0, 0.6), col, 1.1)
-	draw_circle(c + Vector2(0, 1.9), 0.6, col)
+	HudIcons.draw(self, "brake", c, 4.6, col, brake_hard or brake_held)
 
 
 func _lane_dots(c: Vector2) -> void:
