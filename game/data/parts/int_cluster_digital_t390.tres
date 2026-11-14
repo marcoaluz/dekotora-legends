@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"int_cluster_digital_t390"
+display_key = "part.int_cluster_digital_t390"
+slot = &"int_cluster"
+rarity = &"comum"
+shop_hidden = true
+unlock_flag = &"interior_t391"

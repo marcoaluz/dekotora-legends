@@ -2,7 +2,7 @@ class_name GarageDebug
 extends RefCounted
 ## Argumentos de depuracao da garagem (capturas): --demo (monta um caminhao cheio de pecas; --noparts = sem pecas;
 ## --cab=<estilo>; --body=<modelo>; --parts=a,b), --damage, --decals, --lights=<padrao>, --hideui, --day,
-## --top=<peca> (T-215: 2o nivel do deque), --view=<vista>, --spin (rodas em movimento), --zoom=<z>, --tab=model|parts|mech|repair, --slot=<slot>,
+## --top=<peca> (T-215: 2o nivel do deque), --view=<vista> (T-391: inside = ver por dentro), --interior-parts=all|hybrid|ids (T-391), --spin (rodas em movimento), --zoom=<z>, --tab=model|parts|mech|repair, --slot=<slot>,
 ## --deco=parts|paint|decals (secao da DECORACAO, T-177; T-340: lights saiu), --paint-filter=all|pinturas|wallpapers (T-266),
 ## --shot=ARQUIVO.png (depois de 6 s; --shot-pair = mais um quadro seguido), --preview=<peca> e
 ## --preview-paint=<#hex> (T-171: previa antes de comprar), --cat=<subcategoria> (T-271: body|cab|engine|turbo|...),
@@ -97,6 +97,17 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 				var pd: PartDef = gs.part(pid)
 				if pd != null and (gs.owns(pid) or gs.buy(pd)):
 					gs.install(pid)
+			stage.refresh_truck()
+		elif a.begins_with("--inside-look="):                # T-391: --inside-look=GIRO,INCL (graus) na vista por dentro
+			var yp: PackedStringArray = a.substr(14).split(",")
+			screen.get_tree().create_timer(0.5).timeout.connect(func() -> void:
+				stage.interior.yaw_deg = float(yp[0])
+				stage.interior.pitch_deg = float(yp[1]) if yp.size() > 1 else 0.0)
+		elif a.begins_with("--interior-parts=") and "--demo" in args:   # T-391: pecas de interior (fora da loja) so no perfil de teste
+			var fit: Dictionary = InteriorParts.forced_from_args(PackedStringArray([a]))
+			for slot in fit:
+				gs.add_owned(gs.part(String(fit[slot])))
+				gs.profile["installed"][slot] = String(fit[slot])
 			stage.refresh_truck()
 		elif (a.begins_with("--part-mode=") or a.begins_with("--part-light=")) and "--demo" in args:   # T-340
 			for item in a.get_slice("=", 1).split(","):

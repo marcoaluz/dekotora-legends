@@ -25,6 +25,7 @@ var FORE_DIR: Vector3 = Vector3(0.0, -0.58, 0.81)   # wrist -> elbow in the grip
 var cuff_r: float = 0.03
 var model_hand: bool = false
 var model_wheel: bool = false
+var part_wheel: String = ""               # T-391: installed steering wheel part (InteriorParts), "" = wheel_t348
 var rim_tube: float = RIM_R               # radius of the rim tube the hands hold (round)
 
 var lay: Dictionary
@@ -57,8 +58,24 @@ func build(lay_: Dictionary, look_: CockpitLook, deco_: Dictionary, quality: int
 	add_child(wheel)
 	var sides: int = 10 if quality >= 1 else 7
 	var mb := CockpitMesh.new()
-	var wsurf: Array = CockpitKit.load_single(WHEEL_GLB)
-	if not wsurf.is_empty():
+	var pw: String = String(deco.get("wheel", ""))
+	var pmd: Array = CockpitParts.load_model(pw, quality) if InteriorParts.has_model(pw) else []
+	var wsurf: Array = CockpitKit.load_single(WHEEL_GLB) if pmd.is_empty() else []
+	if not pmd.is_empty():
+		# T-391: the wheel part (Meshy, steer_t390) on the same rim the gloves hold: its outer edge = WHEEL_R + tube
+		part_wheel = pw
+		rim_tube = float(CockpitKit.info_of(WHEEL_GLB).get("tube_r", 0.021))
+		var ws: float = CockpitFit.wheel_scale(CockpitFit.box_of(InteriorParts.info(pw)), float(lay["wheel_r"]), rim_tube)
+		var wm := MeshInstance3D.new()
+		wm.name = "WheelMesh"
+		wm.mesh = pmd[0]
+		wm.transform = Transform3D(Basis.from_scale(Vector3.ONE * ws), Vector3.ZERO)
+		wm.material_override = look.textured("part_" + InteriorParts.model_id(pw), pmd[1], float(pmd[2]))
+		wm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		wm.set_meta("part", pw)
+		wheel.add_child(wm)
+		tris += CockpitParts.mesh_tris(pmd[0])
+	elif not wsurf.is_empty():
 		model_wheel = true
 		# T-351: the model's own rim came out as a flat band (6.6 x 1.5 cm, tilted) and the gloves could not hold it
 		# (fingers through it, hand floating over it): its centre (hub, bar, buttons) stays and the rim is a round
@@ -80,7 +97,8 @@ func build(lay_: Dictionary, look_: CockpitLook, deco_: Dictionary, quality: int
 			mb.ellipsoid("gold", Vector3(0, 0.0, 0.03), Vector3(0.02, 0.02, 0.006), 4, 10)
 	else:
 		CockpitDriverCode.wheel(mb, lay, deco, look, sides)
-	_add_mesh(wheel, mb, "WheelMesh")
+	if pmd.is_empty():
+		_add_mesh(wheel, mb, "WheelMesh")
 	# column (fixed) from the hub down into the dash
 	var col := CockpitMesh.new()
 	var c: Vector3 = lay["wheel_c"]

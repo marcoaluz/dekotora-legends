@@ -27,14 +27,17 @@ static func forced_from_args(args: PackedStringArray) -> int:
 	return -1
 
 
-func setup(truck: TruckNode, interior: String, q: int, env: Environment, redline: float, cam_button: RaceCamButton) -> void:
+## `fit` = T-391 interior parts installed in the player's cab (InteriorParts.fit_of). The inside camera stays an OPTION:
+## it starts only if the player chose it (Settings.cockpit_view, false by default) or a debug flag forces it.
+func setup(truck: TruckNode, interior: String, q: int, env: Environment, redline: float, cam_button: RaceCamButton,
+		fit: Dictionary = {}) -> void:
 	name = "CockpitGlue"
 	wanted = Settings.cockpit_view
 	var f: int = forced_from_args(OS.get_cmdline_user_args())
 	if f >= 0:
 		wanted = f == 1
 		_save = false
-	_args = [truck, interior, q, env, redline]
+	_args = [truck, interior, q, env, redline, fit]
 	if wanted or DisplayServer.get_name() != "headless":
 		ensure_view()                                # built while loading (no hitch on the first F); headless = on demand
 	button = cam_button
@@ -64,7 +67,7 @@ func toggle() -> void:
 func ensure_view() -> CockpitView:
 	if view == null and not _args.is_empty():
 		view = CockpitView.new()
-		view.setup(_args[0], _args[1], _args[2], _args[3], _args[4])
+		view.setup(_args[0], _args[1], _args[2], _args[3], _args[4], _args[5])
 		view.pitch_add_deg = pitch_add_deg
 	return view
 

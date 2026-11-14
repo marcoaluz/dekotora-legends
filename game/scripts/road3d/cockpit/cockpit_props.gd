@@ -26,9 +26,10 @@ static func _yaw_to(from: Vector3, to: Vector3) -> Basis:
 	return _basis_zy(d if d.length() > 0.01 else Vector3.BACK, Vector3.UP)
 
 
-## Everything. `q` = quality (0 = Baixa). Returns {"placed": [names], "charm": Transform3D or null, "lamp": Vector3}.
-static func build(mb: CockpitMesh, kit: CockpitKit, lay: Dictionary, interior: String, q: int) -> Dictionary:
-	var out: Dictionary = {"placed": [], "charm": null, "lamp": Vector3.ZERO}
+## Everything. `q` = quality (0 = Baixa). Returns {"placed": [names], "charm": Transform3D or null, "lamp": Vector3,
+## "xf": [[name, Transform3D], ...]}. T-391: `skip` = kit modules replaced by installed interior parts (CockpitFit.kit_skip).
+static func build(mb: CockpitMesh, kit: CockpitKit, lay: Dictionary, interior: String, q: int, skip: Array[String] = []) -> Dictionary:
+	var out: Dictionary = {"placed": [], "charm": null, "lamp": Vector3.ZERO, "xf": []}
 	var iw: float = lay["half_w"]
 	var fy: float = lay["floor_y"]
 	var cy: float = lay["ceil_y"]
@@ -42,9 +43,10 @@ static func build(mb: CockpitMesh, kit: CockpitKit, lay: Dictionary, interior: S
 	var sz: Vector2 = lay["side_z"]
 	var back: float = lay["back_z"]
 	var P := func(name: String, at: Transform3D) -> void:
-		if kit != null and kit.has(name) and (q >= 1 or name in LOW_ONLY):
+		if kit != null and kit.has(name) and (q >= 1 or name in LOW_ONLY) and not name in skip:
 			kit.place(mb, name, at)
 			(out["placed"] as Array).append(name)
+			(out["xf"] as Array).append([name, at])
 	# --- instrument cowl (frame of the dial face)
 	var fr: Array = CockpitShell.face_frame(lay)
 	P.call("cowl", Transform3D(Basis(fr[1], fr[2], fr[3]), fr[0]))

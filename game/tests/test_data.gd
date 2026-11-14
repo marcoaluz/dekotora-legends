@@ -23,6 +23,10 @@ func test_all_parts_load_and_reference_existing_models() -> void:
 		if p == null:
 			continue
 		check(String(p.id) != "" and String(p.slot) != "", "%s tem id e slot" % p.id)
+		if InteriorParts.is_interior(p):                  # T-391: interior da cabine (sem acessorio de fora; modelo proprio)
+			check(p.accessory_id == "" and ResourceLoader.exists(InteriorParts.model_path(String(p.id), 1)), "%s: modelo de interior existe" % p.id)
+			check(p.shop_hidden and p.price == 0 and p.fame == 0, "%s: fora da loja, sem preco nem ganho" % p.id)
+			continue
 		check(catalog.entry(p.accessory_id) != {}, "%s: acessorio %s existe no catalogo" % [p.id, p.accessory_id])
 		var ce: Dictionary = catalog.entry(p.accessory_id)
 		if ce != {} and not PaintFit.handles(ce) and not GateFit.handles(ce) and not DumpCover.handles(ce):   # T-232/T-283: sem .glb

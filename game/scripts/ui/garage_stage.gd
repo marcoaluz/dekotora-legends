@@ -16,6 +16,7 @@ const FOCUS: Dictionary = {   # alvo no mundo Godot (x, y, -z do Blender), dista
 	"top": {"target": Vector3(0, 2.6, -6.0), "dist": 17.0, "az": 20.0, "el": 58.0},     # T-211: conferencia de cima
 	"box_roof": {"target": Vector3(0, 3.0, -3.5), "dist": 13.0, "az": 150.0, "el": 32.0}, # T-231: teto do bau por tras
 	"side_l": {"target": Vector3(-0.6, 1.8, -5.0), "dist": 15.5, "az": -95.0, "el": 7.0},  # T-231: lado esquerdo
+	"inside": {"target": Vector3(0, 1.6, -10.5), "dist": 9.5, "az": 28.0, "el": 9.0},    # T-391: camera dentro da cabine (GarageInterior)
 }
 const SLOT_FOCUS: Dictionary = {
 	"front_bumper": "front", "front_lip": "front", "grille": "front", "front_trim": "front", "front_ornament": "front",
@@ -28,6 +29,7 @@ const SLOT_FOCUS: Dictionary = {
 	"roof_paint": "box_roof", "rear_paint": "rear",                                      # T-232
 	"plate_front": "front", "box_light_rear": "rear",                                    # T-272 e6
 	"cargo_sign": "box_roof",                                                            # T-339
+	"int_seat": "inside", "int_wheel": "inside", "int_cluster": "inside", "int_console": "inside", "int_hang": "inside",   # T-391
 }
 ## Velocidade de mentira das rodas em "Ver em movimento" (m/s; ~1 volta a cada 3 s).
 const WHEEL_VIEW_SPEED: float = 1.0
@@ -84,8 +86,10 @@ var _fit: float = 1.0
 const FRAME_REF: float = 0.5
 ## Vistas que mostram o caminhao inteiro de lado precisam de mais distancia para caber na area livre (T-271).
 const VIEW_FIT: Dictionary = {"side": 1.22, "side_l": 1.22, "top": 1.1}
-## Vista atual ("default", "front", "side", "rear", "roof", "wheel", "hero").
+## Vista atual ("default", "front", "side", "rear", "roof", "wheel", "hero", "inside").
 var view: String = "default"
+## T-391: "ver por dentro" (camera dentro da cabine, com as pecas de interior mostradas).
+var interior := GarageInterior.new()
 ## Rodas girando ("Ver em movimento"). Desliga ao trocar de vista.
 var wheel_spin: bool = false
 ## Previa da garagem (T-171): peca/cor temporaria mostrada no caminhao sem mexer no perfil. null = sem previa.
@@ -240,6 +244,8 @@ func refresh_truck() -> void:
 		_spawn_truck()
 	var shown: Array[PartDef] = preview.loadout(gs) if preview != null else gs.installed_part_defs()
 	truck.apply_loadout(shown, preview.styles(gs) if preview != null else gs.part_styles())   # T-282: posicao em previa
+	if view == "inside":                                 # T-391: a cabine por dentro acompanha a previa e a troca de caminhao
+		_refresh_interior(shown)
 	var col: Color = preview.paint(gs) if preview != null else Color(gs.paint_of("body"))
 	var cab_col: Color = preview.cab_paint(gs) if preview != null else Color(gs.paint_of("cab"))
 	truck.set_paint_colors(col, cab_col)                 # T-273: cabine e carga com cores proprias
@@ -306,8 +312,19 @@ func _set_view(v: String) -> void:
 	_seek = true
 	if v != view:
 		set_wheel_spin(false)
+	if view == "inside" and v != "inside":
+		interior.leave(cam)
 	view = v
+	if v == "inside":                                   # T-391
+		var gs: Node = get_node("/root/GameState")
+		_refresh_interior(preview.loadout(gs) if preview != null else gs.installed_part_defs())
+		interior.enter(cam)
 	view_changed.emit(v)
+
+
+## T-391: monta (ou reaproveita) a cabine por dentro com as pecas de interior mostradas.
+func _refresh_interior(shown: Array) -> void:
+	interior.refresh(truck, InteriorParts.fit_of_defs(shown), _env, int(get_node("/root/Settings").quality))
 
 
 ## Liga/desliga o giro das rodas ("Ver em movimento").
@@ -354,6 +371,9 @@ func wheel_at(screen_pos: Vector2) -> bool:
 
 func _process(delta: float) -> void:
 	spin_wheels(delta)
+	if view == "inside" and interior.active:             # T-391: camera dentro da cabine
+		interior.update(delta, cam, not day)
+		return
 	var k: float = 1.0 - exp(-4.0 * delta)
 	_target = _target.lerp(_goal["target"], k)
 	_dist = lerpf(_dist, float(_goal["dist"]), k)
@@ -414,6 +434,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _rotate(rel: Vector2, vel: Vector2) -> void:
 	_moved += rel.length()
+	if view == "inside":                                # T-391: arrastar vira a cabeca dentro da cabine
+		interior.turn(rel)
+		return
 	_az -= rel.x * 0.4
 	_el = clampf(_el + rel.y * 0.3, EL_MIN, EL_MAX)
 	_az_vel = clampf(-vel.x * 0.4, -MAX_SPIN, MAX_SPIN)

@@ -3,11 +3,11 @@ extends RefCounted
 ## T-382: pecas fora da loja (PartDef.shop_hidden) e as flags que as liberam. Codigo puro (sem cena): GameState, garagem,
 ## servidor e testes usam. Uma peca escondida so entra em GameState.all_parts() quando a flag dela (`unlock_flag`) esta
 ## ligada; nunca se compra (GameState.can_buy recusa sempre, mesmo com a flag ligada ou o modo de teste).
-## Hoje so o EDITOR DE RIVAIS liga flags (RivalSandbox.enter -> enter_editor, leave -> leave_editor): os tetos raros
-## aparecem na garagem do rival (perfil-sandbox, tudo "possuido") e em nenhum outro lugar.
+## Hoje so o EDITOR DE RIVAIS (Modo Criador) liga flags (RivalSandbox.enter -> enter_editor, leave -> leave_editor): os tetos
+## raros e as pecas de interior da T-391 aparecem na garagem do rival (perfil-sandbox, tudo "possuido") e em nenhum outro lugar.
 
 ## Flags ligadas dentro do editor de rivais. Tirar uma daqui = as pecas dela somem tambem do editor.
-const EDITOR_FLAGS: Array[String] = ["rare_roofs_t382"]
+const EDITOR_FLAGS: Array[String] = ["rare_roofs_t382", "interior_t391"]   # T-391: banco, volante, painel, console, radio
 
 static var _on: Dictionary = {}
 

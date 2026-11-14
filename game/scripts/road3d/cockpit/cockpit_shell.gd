@@ -67,7 +67,8 @@ static func top_y(lay: Dictionary, z: float) -> float:
 	return y0 - 0.02 - 0.01 * t
 
 
-static func build(mb: CockpitMesh, lay: Dictionary, skin: Dictionary, quality: int, has_kit: bool = false) -> void:
+## T-391: `skip_face` = an installed instrument cluster (CockpitParts) takes the place of the drawn dial face.
+static func build(mb: CockpitMesh, lay: Dictionary, skin: Dictionary, quality: int, has_kit: bool = false, skip_face: bool = false) -> void:
 	var iw: float = lay["half_w"]
 	var fy: float = lay["floor_y"]
 	var cy: float = lay["ceil_y"]
@@ -101,7 +102,8 @@ static func build(mb: CockpitMesh, lay: Dictionary, skin: Dictionary, quality: i
 	mb.box("trim", Vector3(split, y0 - 0.075, z0 + dd - 0.01), Vector3(0.012, 0.11, 0.05))   # seam strip
 	_dash_details(mb, lay, iw, y0, z0, dd, quality, has_kit)
 	# --- instrument pod (the kit's cowl goes around the face)
-	_cluster(mb, lay, skin, has_kit)
+	if not skip_face:
+		_cluster(mb, lay, skin, has_kit)
 	# --- header over the windshield and the headliner
 	var hz: float = wt.z + 0.10
 	mb.quad(_k(skin, "liner"), Vector3(-iw, wt.y - 0.01, wt.z + 0.01), Vector3(iw, wt.y - 0.01, wt.z + 0.01),

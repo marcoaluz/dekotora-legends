@@ -1212,7 +1212,11 @@ func _setup_cockpit(q: int, env: Environment) -> void:
 	_cockpit = CockpitGlue.new()
 	add_child(_cockpit)
 	var interior: String = gs.installed_id("interior") if gs != null and gs.has_method("installed_id") else ""
-	_cockpit.setup(_trucks[player], interior, q, env, sim.trucks[player].engine.redline_rpm, _camv.button)
+	# T-391: banco, volante, painel, console e radio instalados (so aparecem aqui dentro); --interior-parts= (prints) forca
+	var fit: Dictionary = InteriorParts.forced_from_args(OS.get_cmdline_user_args())
+	if fit.is_empty() and gs != null and gs.get("profile") is Dictionary:
+		fit = InteriorParts.fit_of((gs.profile as Dictionary).get("installed", {}) as Dictionary)
+	_cockpit.setup(_trucks[player], interior, q, env, sim.trucks[player].engine.redline_rpm, _camv.button, fit)
 	_cockpit.set_pitch_add(CockpitView.TOUCH_PITCH_DEG if _hud.touch_layout else 0.0)
 	_camv.cockpit = _cockpit
 	_cockpit.changed.connect(func(inside: bool) -> void:

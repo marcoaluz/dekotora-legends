@@ -15,7 +15,8 @@ extends RefCounted
 const LEFT_RATIO: float = 27.0
 const CENTER_RATIO: float = 49.0
 const RIGHT_RATIO: float = 24.0
-const CAM_VIEWS: Array = [["front", "view.front"], ["side", "view.side"], ["rear", "view.rear"], ["roof", "view.roof"], ["wheel", "view.wheel"]]
+const CAM_VIEWS: Array = [["front", "view.front"], ["side", "view.side"], ["rear", "view.rear"], ["roof", "view.roof"], ["wheel", "view.wheel"],
+	["inside", "view.inside"]]   # T-391: ver por dentro (GarageInterior)
 
 
 ## Monta tudo dentro de `layer` e devolve as referencias (Dictionary).

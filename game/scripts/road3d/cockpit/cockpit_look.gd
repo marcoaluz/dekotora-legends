@@ -176,6 +176,23 @@ func mat(key: String) -> Material:
 	return mats.get(key, mats["dash"])
 
 
+## T-391: material of an interior part model (InteriorParts): its own colour texture through the same interior shader
+## (sun through the glass, cab AO, night fill and dash glow like the rest of the cab). One per model, kept in `mats`.
+func textured(key: String, tex: Texture2D, rough: float) -> ShaderMaterial:
+	if mats.has(key):
+		return mats[key]
+	var m: ShaderMaterial = _inner_mat("plastic", Color.WHITE, Color.WHITE)
+	m.set_shader_parameter("finish", 11)
+	m.set_shader_parameter("rough", clampf(rough, 0.5, 0.9))       # Meshy bakes: no glitter on the island seams
+	m.set_shader_parameter("spec", 0.3)
+	m.set_shader_parameter("use_vcol", 0.0)
+	m.set_shader_parameter("detail_on", 0.0)
+	if tex != null:
+		m.set_shader_parameter("atlas", tex)
+	mats[key] = m
+	return m
+
+
 ## Finish of a region / key ("fabric", "tufted", ...).
 func finish_of(key: String) -> String:
 	var m: Material = mats.get(key)

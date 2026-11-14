@@ -25,6 +25,9 @@ var chandelier: Node3D
 var charm: Node3D                          # T-348: amulet hanging from the interior mirror (swings)
 var kit: CockpitKit
 var placed: Array = []                     # kit modules placed (CockpitProps)
+var placed_xf: Array = []                  # T-391: [[module, Transform3D], ...] (tests: nothing overlaps)
+var fit: Dictionary = {}                   # T-391: installed interior parts (InteriorParts slot -> part id)
+var parts: CockpitParts                    # T-391: their models and the speed / gear readouts
 var lamp_pos: Vector3 = Vector3.ZERO
 var tris: int = 0
 var surfaces: int = 0
@@ -50,10 +53,12 @@ static func fov_for(aspect: float) -> float:
 	return minf(v, v_cap)
 
 
-## Builds everything (call once, after the player's truck is in the tree). `interior` = installed interior part id.
-func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redline_: float) -> void:
+## Builds everything (call once, after the player's truck is in the tree). `interior` = installed interior part id;
+## `fit_` = T-391 interior parts (InteriorParts.fit_of: seat, wheel, cluster, console, hanging radio).
+func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redline_: float, fit_: Dictionary = {}) -> void:
 	truck = truck_
 	interior = interior_ if interior_ in CockpitDeco.PARTS else ""
+	fit = InteriorParts.fit_of(fit_)
 	redline = redline_
 	name = "Cockpit"
 	lay = CockpitLayout.compute(truck.cab_measure(), truck.shown_cab())
@@ -61,9 +66,10 @@ func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redli
 	var skin: Dictionary = CockpitDeco.skin(interior)
 	kit = CockpitKit.load_kit()
 	var mb := CockpitMesh.new()
-	CockpitShell.build(mb, lay, skin, q, kit != null)
-	var props: Dictionary = CockpitProps.build(mb, kit, lay, interior, q)
+	CockpitShell.build(mb, lay, skin, q, kit != null, fit.has(InteriorParts.CLUSTER))
+	var props: Dictionary = CockpitProps.build(mb, kit, lay, interior, q, CockpitFit.kit_skip(fit))
 	placed = props["placed"]
+	placed_xf = props["xf"]
 	lamp_pos = props["lamp"]
 	CockpitDeco.build(mb, lay, interior, q)
 	var glass: Dictionary = CockpitLayout.mirror_glass(truck.sockets_data())
@@ -85,9 +91,14 @@ func setup(truck_: TruckNode, interior_: String, q: int, env: Environment, redli
 	driver = CockpitDriver.new()
 	driver.name = "Driver"
 	add_child(driver)
-	driver.build(lay, look, {"interior": interior}, q)
+	driver.build(lay, look, {"interior": interior, "wheel": String(fit.get(InteriorParts.WHEEL, ""))}, q)
 	tris += driver.tris
 	surfaces += 6 + 2 * 3
+	parts = CockpitParts.new()
+	add_child(parts)
+	parts.build(lay, look, fit, q)
+	tris += parts.tris
+	surfaces += parts.surfaces
 	if interior == "interior_chandelier":
 		chandelier = CockpitDeco.chandelier(lay, look, q)
 		add_child(chandelier)
@@ -240,6 +251,8 @@ func update(dt: float, d: Dictionary) -> void:
 	var kmh: float = speed * 3.6
 	var nd: PackedFloat32Array = CockpitMotion.needles(kmh, rpm, redline, d.get("boost", 0.0),
 			CockpitMotion.fuel(d.get("progress", 0.0)), CockpitMotion.temp(d.get("engine", 100.0), rpm01), motion.air)
+	var tmax: float = CockpitMotion.tacho_max(redline)
+	parts.feed(kmh, int(d.get("gear", 1)), rpm, rpm / tmax, redline / tmax, bool(d.get("lights", false)))   # T-391
 	var cm: ShaderMaterial = look.mat("cluster") as ShaderMaterial
 	cm.set_shader_parameter("ang_a", Vector4(nd[0], nd[1], nd[2], nd[3]))
 	cm.set_shader_parameter("ang_b", Vector2(nd[4], nd[5]))
@@ -293,6 +306,15 @@ static func pendulum(ang: Vector2, vel: Vector2, dt: float, lat: float, lon: flo
 	vel += acc * dt
 	ang += vel * dt
 	return [ang.limit_length(0.5), vel]
+
+
+## T-391: the driver's body (hands, sleeves) is hidden in the garage "ver por dentro" (nobody at the wheel).
+func set_driver_body(on: bool) -> void:
+	if driver == null:
+		return
+	for arr in [driver.hands, driver.forearms, driver.uppers]:
+		for mi in arr:
+			(mi as MeshInstance3D).visible = on
 
 
 func amulet_angle() -> Vector2:

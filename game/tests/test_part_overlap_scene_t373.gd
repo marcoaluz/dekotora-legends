@@ -107,6 +107,8 @@ static func plan() -> Array:
 		var d: PartDef = gs.part(id)
 		if d == null or RetiredParts.has(id) or d.factory_of != "" or KNOWN.has(id):
 			continue
+		if InteriorParts.is_interior(d):                 # T-391: interior da cabine nao vai por fora (test_interior_t391 mede)
+			continue
 		if d.shop_hidden or ALL_CABS.has(id):           # T-382: tetos raros (fora da loja): nas 7 cabines, sem mexer no
 			for cb in CABS:                              # rodizio das outras pecas (o `i` nao anda)
 				var hb: String = _body_for(d, String(cb[0]), String(cb[1]))
@@ -453,6 +455,8 @@ func test_hidden_parts_in_random_loadouts() -> void:
 	for id in _ids():
 		var d: PartDef = gs.part(id)
 		if d == null or RetiredParts.has(String(d.id)) or KNOWN.has(String(d.id)) or d.factory_of != "" or ALL_CABS.has(String(d.id)):
+			continue
+		if InteriorParts.is_interior(d):                 # T-391: interior da cabine (test_interior_t391)
 			continue
 		if d.shop_hidden:
 			hidden.append(d)
