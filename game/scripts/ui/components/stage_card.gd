@@ -85,9 +85,9 @@ static func _sub_text(gs: Node, s: CampaignStageDef, st: String, why: String) ->
 	var lv: String = s.rival_level_label()
 	var parts: PackedStringArray = []
 	if lv == "final":
-		parts.append(Tr.t("campaign.level_final"))
+		parts.append(Tr.t("campaign.level_final_short"))
 	elif lv != "":
-		parts.append(Tr.t("campaign.level_n", [lv]))
+		parts.append(Tr.t("campaign.level_short", [lv]))
 	var rec: Dictionary = CampaignProgress.stats(gs.profile, String(s.id))
 	if RaceRecord.best_time(rec, String(s.route_id)) >= 0.0:
 		parts.append(Tr.t("campaign.best_n", [RaceRecord.shown(rec, String(s.route_id), "")]))

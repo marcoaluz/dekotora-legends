@@ -1016,6 +1016,8 @@
  "climate.dusk_rain": "Entardecer com chuva",
  "campaign.level_n": "Caminhão nível %s",
  "campaign.level_final": "Caminhão final (nível único)",
+ "campaign.level_short": "Nível %s",
+ "campaign.level_final_short": "Final",
  "campaign.replay": "CORRER DE NOVO",
  "creator.f.levels": "Níveis",
  "creator.levels_one": "1 (nível único)",

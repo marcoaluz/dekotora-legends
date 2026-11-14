@@ -405,12 +405,12 @@ STAGE_KANJI = {
 MUSIC = {
     "f01": ("Daigo Tanaka - Primeiro Chefe", "1 - 男の道 — Otoko no Michi.mp3", "f01_daigo_n1.ogg", "男の道 — Otoko no Michi", False),
     "f02": ("Reika Nakamura - Gotica", "1 - 鬼火 — Onibi.mp3", "f02_reika_n1.ogg", "鬼火 — Onibi", False),
-    "f03": ("Takeshi Mori - Gordinho", "1 - 男の道 — Otoko no Michi.mp3", "f03_takeshi_n1.ogg", "男の道 — Otoko no Michi", True),
+    "f03": ("Takeshi Mori - Gordinho", "1 - あの日のように.mp3", "f03_takeshi_n1.ogg", "あの日のように", False),
     "f04": ("Ren Kurogane - Jovem", "1 - 限界を超えてゆけ.mp3", "f04_ren_n1.ogg", "限界を超えてゆけ", False),
     "f05": ("Miyuki Kanzaki - Queixa", "1 -「紅の恋路」(O caminho do amor carmesim).mp3", "f05_miyuki_n1.ogg",
             "「紅の恋路」(O caminho do amor carmesim)", False),
     "f06": ("Daigo Tanaka - Primeiro Chefe", "2 - Lyrics — 鋼の魂.mp3", "f06_daigo_n2.ogg", "鋼の魂", False),
-    "f07": ("Takeshi Mori - Gordinho", "2 - あの日のように.mp3", "f07_takeshi_n2.ogg", "あの日のように", False),
+    "f07": ("Takeshi Mori - Gordinho", "2- 月影の駅 — Tsukikage no Eki.mp3", "f07_takeshi_n2.ogg", "月影の駅 — Tsukikage no Eki", False),
     "f08": ("Reika Nakamura - Gotica", "2 - 紅蓮の牙 — Guren no Kiba.mp3", "f08_reika_n2.ogg", "紅蓮の牙 — Guren no Kiba", False),
     "f09": ("Ren Kurogane - Jovem", "2 - 風を追い越して — Kaze o Oikoshite.mp3", "f09_ren_n2.ogg", "風を追い越して — Kaze o Oikoshite", False),
     "f10": ("Miyuki Kanzaki - Queixa", "2 -花よ、もう一度 — Hana yo, Mō Ichido.mp3", "f10_miyuki_n2.ogg", "花よ、もう一度 — Hana yo, Mō Ichido", False),
@@ -418,7 +418,6 @@ MUSIC = {
     "f12": ("Daichi Shirogane - Yakuza", "1 - 黒い旅路 — Kuroi Tabiji.mp3", "f12_daichi.ogg", "黒い旅路 — Kuroi Tabiji", False),
 }
 MUSIC_NOTES = {
-    "f03": "PROVISÓRIA: o arquivo da pasta do Takeshi é byte a byte igual à música 1 do Daigo (fase 1). Trocar quando chegar a música própria.",
 }
 
 # Save antigo -> ids novos (game/scripts/data/id_aliases.gd é a cópia que o jogo usa; o teste compara as duas).

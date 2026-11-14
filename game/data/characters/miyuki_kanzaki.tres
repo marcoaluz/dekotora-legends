@@ -6,7 +6,7 @@
 script = ExtResource("1_cd")
 id = &"miyuki_kanzaki"
 display_name = "Miyuki Kanzaki"
-nickname = "Queixa"
+nickname = "Gueixa"
 kanji = "神崎美雪"
 role = &"boss"
 model = ""
@@ -17,4 +17,4 @@ scale = 1.0
 offset = Vector3(0, 0, 0)
 tri_budget = 0
 rival_id = "boss_geisha"
-notes = "Chefe das fases 5 e 10. Apelido igual ao nome da pasta (\"Queixa\"; talvez \"Gueixa\": a confirmar com o Marco)."
+notes = "Chefe das fases 5 e 10. Apelido \"Gueixa\" confirmado pelo Marco em 2026-11-13 (a pasta em docs/Personagens ainda se chama \"Queixa\")."

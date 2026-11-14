@@ -44,8 +44,8 @@ func test_twelve_stages_in_order_with_their_table() -> void:
 		var rv: RivalDef = CampaignDef.main().stage(id).rival()
 		check(rv != null and rv.single_level(), "%s: rival de nivel unico" % id)
 		check_eq(CampaignDef.main().stage(id).rival_level_label(), "final", "%s: nivel 'final' na tela" % id)
-	check(StageCatalog.find("f03").music_provisional, "f03 com musica PROVISORIA (duplicata da f01)")
-	check_eq(StageCatalog.find("f03").warnings().count("music_provisional"), 1, "editor avisa a musica provisoria da f03")
+	check(not StageCatalog.find("f03").music_provisional, "f03 com musica propria (Marco trocou em 2026-11-13)")
+	check_eq(StageCatalog.find("f03").warnings().count("music_provisional"), 0, "sem aviso de musica provisoria na f03")
 
 
 func test_duration_read_from_the_file_matches_file_and_csv() -> void:
@@ -174,7 +174,7 @@ func test_stage_select_shows_the_twelve_with_duration_and_lock_reason() -> void:
 	var wi: WeatherIcon = c03.find_child("WeatherIcon", true, false) as WeatherIcon
 	check(wi != null and wi.rain and wi.time_id == "day", "f03: dia com chuva (gota e raio)")
 	var plate: StagePlate = c03.find_child("StagePlate", true, false) as StagePlate
-	check(plate != null and plate.duration_label.text == "3:55", "f03: duracao 3:55 (musica + 5 s)")
+	check(plate != null and plate.duration_label.text == "3:45", "f03: duracao 3:45 (musica + 5 s)")
 	check(String((c03.find_child("Sub", true, false) as Label).text).contains("Melhor"), "f03 vencida: melhor tempo")
 	check_eq(String(b.stage.id), "f04", "a atual e a fase 4")
 	b.select_stage("f02")
@@ -192,11 +192,11 @@ func test_editor_has_route_climate_and_new_warnings() -> void:
 	_root().add_child(ed)
 	var row3: Node = ed.find_child("Row_f03", true, false)
 	check(row3 != null and row3.find_child("Route", true, false) != null and row3.find_child("Climate", true, false) != null, "seletores de rota e clima")
-	check(row3.find_child("Warn_music_provisional", true, false) != null, "aviso de musica provisoria na f03")
+	check(row3.find_child("Warn_music_provisional", true, false) == null, "sem aviso de musica provisoria na f03")
 	var lv11: OptionButton = ed.find_child("Row_f11", true, false).find_child("Level", true, false) as OptionButton
 	check(lv11 != null and lv11.disabled and lv11.get_item_text(0) == Tr.t("creator.stage.level_single"), "f11: nivel unico")
 	var md: String = ed.map_markdown()
-	for t in ["f12", "Daichi Shirogane", "PROVISÓRIA", "5:15", "nível único"]:
+	for t in ["f12", "Daichi Shirogane", "5:15", "nível único"]:
 		check(md.contains(t), "mapa exportado cita %s" % t)
 	ed.queue_free()
 

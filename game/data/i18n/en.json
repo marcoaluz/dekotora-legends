@@ -1016,6 +1016,8 @@
  "climate.dusk_rain": "Dusk with rain",
  "campaign.level_n": "Truck level %s",
  "campaign.level_final": "Final truck (single level)",
+ "campaign.level_short": "Level %s",
+ "campaign.level_final_short": "Final",
  "campaign.replay": "RACE AGAIN",
  "creator.f.levels": "Levels",
  "creator.levels_one": "1 (single level)",

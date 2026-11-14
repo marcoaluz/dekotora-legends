@@ -12,7 +12,7 @@ func _root() -> Node:
 
 func test_duration_is_read_from_the_audio_file() -> void:
 	StageDef.clear_cache()
-	for pair in [["f01", 229.56], ["f07", 219.6], ["f12", 309.6]]:          # T-380: as musicas reais (inventario)
+	for pair in [["f01", 229.56], ["f03", 219.6], ["f07", 252.04], ["f12", 309.6]]:          # T-380: as musicas reais (inventario)
 		var s: StageDef = StageCatalog.find(String(pair[0]))
 		check(s != null, "fase %s existe" % pair[0])
 		if s == null:
@@ -58,7 +58,7 @@ func test_stage_plate_shows_the_duration() -> void:
 	check(s != null and String(s.id) == "f03", "alias do id antigo")
 	var plate: StagePlate = StagePlate.make(s, true)
 	_root().add_child(plate)
-	check_eq(plate.duration_label.text, "3:55", "a placa mostra musica + 5 s (3:50 + 0:05)")
+	check_eq(plate.duration_label.text, "3:45", "a placa mostra musica + 5 s (3:40 + 0:05)")
 	plate.queue_free()
 	var gs: Node = _root().get_node("GameState")
 	gs.new_profile()
