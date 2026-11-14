@@ -108,7 +108,7 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 		note(box, Tr.t(desc_key)).name = "PartDesc"
 	if slot in PaintFit.GROUP_SLOTS and TarpSkin.takes(String(gs.profile.get("body", "base")), slot) \
 			and not (gs.truck_sockets().get("sockets", {}) as Dictionary).has(slot if slot != "mural" else "mural_r"):
-		note(box, Tr.t("garage.tarp_art_hint")).name = "TarpArtHint"   # T-398: nesta carga a pintura vai na lona
+		note(box, Tr.t("garage.tarp_art_hint_dump" if String(gs.profile.get("body", "")) == "dump" else "garage.tarp_art_hint")).name = "TarpArtHint"   # T-398: nesta carga a pintura vai na lona
 	if scr.preview.part_id == id:
 		var pv: Label = note(box, Tr.t("garage.preview_hint"), GaragePreviewUi.PREVIEW_COLOR)
 		pv.name = "PreviewNote"

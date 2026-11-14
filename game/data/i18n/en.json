@@ -1502,6 +1502,7 @@
  "reason.use_gates": "on this load the picture goes on the Gates (right, left and rear)",
  "reason.needs_dump_tarp": "on the dump truck the roof picture goes on the tarp: install the Dump body tarp (Covered dump body)",
  "garage.tarp_art_hint": "On this load the picture goes on the tarp: Mural = both sides, Rear = back, Roof = top (ropes and bows stay on top).",
+ "garage.tarp_art_hint_dump": "On the covered dump body the Roof picture goes on top of the tarp (with the Dump body tarp installed).",
  "slot.gate_r": "Right gate",
  "slot.gate_l": "Left gate",
  "slot.gate_rear": "Rear gate",

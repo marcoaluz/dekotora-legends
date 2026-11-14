@@ -1502,6 +1502,7 @@
  "reason.use_gates": "nesta carga a imagem vai nas Tampas (direita, esquerda e traseira)",
  "reason.needs_dump_tarp": "na caçamba a pintura do teto vai em cima da lona: instale a Lona da caçamba (Caçamba tapada)",
  "garage.tarp_art_hint": "Nesta carga a pintura vai na lona: Mural = os dois lados, Traseira = atrás, Teto = em cima (cordas e arcos continuam por cima).",
+ "garage.tarp_art_hint_dump": "Na caçamba tapada a Pintura do teto vai em cima da lona (com a Lona da caçamba instalada).",
  "slot.gate_r": "Tampa direita",
  "slot.gate_l": "Tampa esquerda",
  "slot.gate_rear": "Tampa traseira",
