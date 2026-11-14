@@ -1,0 +1,10 @@
+{
+ "id": "finish_1",
+ "kind": "sfx",
+ "seconds": 2.6,
+ "influence": 0.65,
+ "prompt": "Cinematic finish line sound design: a powerful heavy diesel truck blasts past the microphone at very high speed, engine roaring and accelerating, strong whoosh of displaced air with doppler pitch drop, a thin shimmering layer of chrome metal, and one short strong satisfying low impact at the end. Feels like something important just happened. No explosion, no crash, no tire screech, no car horn, no voice, no music.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 62736
+}

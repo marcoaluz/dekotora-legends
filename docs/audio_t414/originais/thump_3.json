@@ -1,0 +1,10 @@
+{
+ "id": "thump_3",
+ "kind": "sfx",
+ "seconds": 1.6,
+ "influence": 0.8,
+ "prompt": "Cinematic hit: a short, strong, tight low boom like a huge taiko drum fused with a heavy steel plate, quick decay, a delicate chrome shimmer at the end, premium, clean. No explosion, no crash, no music, no voice.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 40167
+}

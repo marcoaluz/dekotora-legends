@@ -1,0 +1,10 @@
+{
+ "id": "thump_1",
+ "kind": "sfx",
+ "seconds": 1.4,
+ "influence": 0.8,
+ "prompt": "Short cinematic low impact hit: a deep punchy sub bass boom with a brief shimmer of chrome metal ringing on top, tight clean decay, premium trailer style, no explosion debris, no music, no voice.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 34524
+}

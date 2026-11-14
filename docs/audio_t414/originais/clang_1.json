@@ -1,0 +1,10 @@
+{
+ "id": "clang_1",
+ "kind": "sfx",
+ "seconds": 1.0,
+ "influence": 0.8,
+ "prompt": "One single short heavy metallic strike, a hammer hitting a thick steel plate, sharp attack with a bright chrome ring and a short tight decay, close microphone, dry, no music, no voice, no engine.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 25747
+}

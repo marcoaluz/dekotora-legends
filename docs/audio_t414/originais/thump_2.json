@@ -1,0 +1,10 @@
+{
+ "id": "thump_2",
+ "kind": "sfx",
+ "seconds": 1.4,
+ "influence": 0.8,
+ "prompt": "A single powerful deep impact thud with a quick sharp attack and a short resonant tail, like a heavy stamp of completion, with a faint glassy metal ring, cinematic and satisfying, no crash, no explosion, no music, no voice.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 34524
+}

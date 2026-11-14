@@ -1,0 +1,155 @@
+{
+ "start_A": {
+  "base": "start_9",
+  "layers": [
+   [
+    "clang_1",
+    -4.0,
+    1.011
+   ],
+   [
+    "thump_1",
+    -9.0,
+    1.011
+   ]
+  ],
+  "base_peak_s": 1.011,
+  "limiter_max_reduction_db": 1.81,
+  "gain_applied_db": -1.77,
+  "peak_db": -1.0,
+  "loud500_db": -8.96,
+  "dur_s": 3.0
+ },
+ "start_B": {
+  "base": "start_4",
+  "layers": [
+   [
+    "clang_2",
+    -5.0,
+    0.942
+   ],
+   [
+    "clang_1",
+    -11.0,
+    0.942
+   ]
+  ],
+  "base_peak_s": 0.942,
+  "limiter_max_reduction_db": 1.92,
+  "gain_applied_db": -1.49,
+  "peak_db": -1.0,
+  "loud500_db": -8.88,
+  "dur_s": 3.0
+ },
+ "start_C": {
+  "base": "start_10",
+  "layers": [
+   [
+    "clang_3",
+    -7.0,
+    0.678
+   ],
+   [
+    "clang_1",
+    -6.0,
+    0.678
+   ]
+  ],
+  "base_peak_s": 0.678,
+  "limiter_max_reduction_db": 2.36,
+  "gain_applied_db": -2.01,
+  "peak_db": -1.0,
+  "loud500_db": -9.15,
+  "dur_s": 2.56
+ },
+ "finish_A": {
+  "base": "finish_5",
+  "layers": [
+   [
+    "thump_1",
+    -5.0,
+    1.27
+   ],
+   [
+    "clang_1",
+    -9.0,
+    1.27
+   ]
+  ],
+  "base_peak_s": 0.847,
+  "limiter_max_reduction_db": 0.26,
+  "gain_applied_db": -0.94,
+  "peak_db": -1.0,
+  "loud500_db": -8.5,
+  "dur_s": 2.63
+ },
+ "finish_B": {
+  "base": "finish_6",
+  "layers": [
+   [
+    "thump_2",
+    -5.0,
+    1.27
+   ],
+   [
+    "clang_1",
+    -9.0,
+    1.27
+   ]
+  ],
+  "base_peak_s": 0.797,
+  "limiter_max_reduction_db": -0.0,
+  "gain_applied_db": -2.26,
+  "peak_db": -2.44,
+  "loud500_db": -8.5,
+  "dur_s": 3.0
+ },
+ "finish_C": {
+  "base": "finish_1",
+  "layers": [
+   [
+    "thump_1",
+    -6.0,
+    1.27
+   ],
+   [
+    "clang_1",
+    -8.0,
+    1.27
+   ]
+  ],
+  "base_peak_s": 0.882,
+  "limiter_max_reduction_db": -0.0,
+  "gain_applied_db": -1.68,
+  "peak_db": -2.68,
+  "loud500_db": -8.5,
+  "dur_s": 2.63
+ },
+ "sig_A": {
+  "base": "sig_2",
+  "layers": [],
+  "base_peak_s": 10.067,
+  "gain_applied_db": 0.0,
+  "peak_db": -1.0,
+  "loud500_db": -10.57,
+  "dur_s": 14.054
+ },
+ "sig_B": {
+  "base": "sig_4",
+  "layers": [],
+  "base_peak_s": 3.967,
+  "gain_applied_db": 0.0,
+  "peak_db": -1.0,
+  "loud500_db": -11.34,
+  "dur_s": 14.054
+ },
+ "sig_C": {
+  "base": "sig_3",
+  "layers": [],
+  "base_peak_s": 8.324,
+  "gain_applied_db": 0.0,
+  "peak_db": -1.0,
+  "loud500_db": -11.45,
+  "dur_s": 12.016
+ }
+}

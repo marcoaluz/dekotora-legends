@@ -1,0 +1,10 @@
+{
+ "id": "start_10",
+ "kind": "sfx",
+ "seconds": 2.6,
+ "influence": 0.85,
+ "prompt": "Heavy truck engine rev-up building quickly from quiet to extremely loud, getting more intense and higher in pitch with turbo spool, ending in a full-power diesel roar of acceleration that dies away. Deep, aggressive, cinematic, gritty engine texture. No horn, no gunshot, no beeps, no voice, no music.",
+ "cost_credits": 86,
+ "format": "mp3_44100_192",
+ "bytes": 62736
+}

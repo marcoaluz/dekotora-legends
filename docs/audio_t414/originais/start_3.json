@@ -1,0 +1,10 @@
+{
+ "id": "start_3",
+ "kind": "sfx",
+ "seconds": 3.0,
+ "influence": 0.65,
+ "prompt": "Epic trailer sound effect, truck race start: two massive diesel engines side by side idling then revving higher and higher, air brake release hiss, a short heavy metallic strike with a chrome ring, then an explosive release as both engines surge forward at full throttle with a deep thundering roar. Raw, cinematic, premium. No horn, no gunfire, no electronic effects, no vocals, no music.",
+ "cost_credits": 56,
+ "format": "mp3_44100_192",
+ "bytes": 73394
+}

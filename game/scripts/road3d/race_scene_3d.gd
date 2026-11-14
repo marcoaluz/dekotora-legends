@@ -34,7 +34,8 @@ var _cargo_notice: Array[String] = []
 var _lights_state: bool = true
 var _mural_glow_state: float = -1.0
 var _cinema := RaceCinema.new()         # cortes de camera da largada/chegada e clarao do tunel
-var _finish_slam := FinishSlam.new()     # T-409: TAM! TAM! TAM! quando o caminhao cruza a tela no corte da chegada
+var _finish_slam := FinishSlam.new()     # T-414: CHROME RACE FINISH (race_finish), no instante em que o caminhao cruza a linha
+var _start_sound := RaceStartSound.new() # T-414: CHROME RACE START (race_start), a batida metalica cai no VAI (contagem em zero)
 var _final_result: Dictionary = {}     # resultado fixado no instante em que a corrida acaba
 var _debug_start: bool = false         # T-328: corrida de depuracao com --start= (nao vira recorde)
 const END_SCREEN_DELAY: float = 2.6    # tempo do corte e do banner de chegada antes da tela de resultado
@@ -348,6 +349,8 @@ func _ready() -> void:
 		Haptics.pulse(60))
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	_autoplay = "--autoplay" in args
+	if "--play-signature" in args:                   # T-414: ouvir a assinatura sonora (so depuracao; nada mais muda)
+		ChromeSignature.play()
 	_debug_events = "--debug-events" in args
 	_demo = RaceDemo.new(args)
 	if not online:
@@ -1012,7 +1015,8 @@ func _player_x() -> float:
 func _update_audio(dt: float) -> void:
 	var t: TruckSim = sim.trucks[player]
 	_audio.update(dt, t, _countdown)
-	_finish_slam.update(_cinema)                      # T-409: relogio do corte da chegada (ja andou neste quadro)
+	_start_sound.update(_countdown)                   # T-414: largada (a batida metalica cai quando a contagem chega a zero)
+	_finish_slam.update(_cinema)                      # T-414: relogio do corte da chegada (ja andou neste quadro)
 	if _storm != null:
 		_storm.audio = _audio
 		_storm.update(dt, _audio.ambient_db(), _tunnel.amount)   # T-380: so apresentacao (relogio local, nao o da sim)

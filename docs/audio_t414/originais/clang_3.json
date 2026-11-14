@@ -1,0 +1,10 @@
+{
+ "id": "clang_3",
+ "kind": "sfx",
+ "seconds": 1.2,
+ "influence": 0.8,
+ "prompt": "A massive cinematic metal impact: a heavy chrome bumper struck once, deep punch with a sharp bright ringing overtone and short decay, trailer sound design, clean, no music, no voice, no engine noise.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 30136
+}

@@ -329,15 +329,17 @@ static func _thunder() -> String:
 	return "duel_thunder" if RaceAudio.has_sound("duel_thunder") else "crash_heavy_1"
 
 
-## T-409: the strike itself = duel_thunder remade (sharper crack, more body, shorter tail; tools/synth_t409_sfx.py).
-## The distant rumble of the guardians keeps the old duel_thunder (and so does the rain storm).
+## T-409 made a synthesized bolt (duel_bolt_t409.wav); the Marco did not like it, so T-414 goes back to the original
+## duel_thunder (ElevenLabs) for the strike. The T-409 file stays in the project as a reserve (turn BOLT_T409 on to hear it).
+## The race start has its own sound now (RaceStartSound, laid on the green light), not the bolt.
 const BOLT_SOUND: String = "duel_bolt_t409"
+const BOLT_T409: bool = false
 ## "Reduce flashes" on: the bolt is a soft glow, so its crack is a little softer too.
 const BOLT_REDUCED_DB: float = -4.0
 
 
 static func bolt_sound() -> String:
-	return BOLT_SOUND if RaceAudio.has_sound(BOLT_SOUND) else _thunder()
+	return BOLT_SOUND if BOLT_T409 and RaceAudio.has_sound(BOLT_SOUND) else _thunder()
 
 
 static func bolt_db(reduced_: bool) -> float:

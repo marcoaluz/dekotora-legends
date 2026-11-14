@@ -1,0 +1,192 @@
+[
+ {
+  "id": "start_1",
+  "kind": "sfx",
+  "seconds": 2.8,
+  "influence": 0.65,
+  "prompt": "Cinematic race start sound design: a deep heavy diesel truck engine revving up with rising pressure and tension, turbo spooling, chrome exhaust growl, several big trucks about to launch. One short sharp metallic clang like a heavy steel gate slamming open, then an explosion of energy as the engines roar away at full throttle. Aggressive, premium, trailer quality. No car horn, no gunshot, no electronic beeps, no voice, no music."
+ },
+ {
+  "id": "start_2",
+  "kind": "sfx",
+  "seconds": 2.8,
+  "influence": 0.65,
+  "prompt": "Race start sting: low sub-bass rumble and a thick gritty diesel engine climbing in RPM, rising air pressure, turbocharger whistle building, tense and menacing. A single tight metallic impact like a steel chain snapping taut, then a huge burst of power as the engine screams into full acceleration. Dark, cinematic, aggressive big-rig character. No horn, no gunshot, no synth beeps, no voices, no melody."
+ },
+ {
+  "id": "start_3",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "influence": 0.65,
+  "prompt": "Epic trailer sound effect, truck race start: two massive diesel engines side by side idling then revving higher and higher, air brake release hiss, a short heavy metallic strike with a chrome ring, then an explosive release as both engines surge forward at full throttle with a deep thundering roar. Raw, cinematic, premium. No horn, no gunfire, no electronic effects, no vocals, no music."
+ },
+ {
+  "id": "finish_1",
+  "kind": "sfx",
+  "seconds": 2.6,
+  "influence": 0.65,
+  "prompt": "Cinematic finish line sound design: a powerful heavy diesel truck blasts past the microphone at very high speed, engine roaring and accelerating, strong whoosh of displaced air with doppler pitch drop, a thin shimmering layer of chrome metal, and one short strong satisfying low impact at the end. Feels like something important just happened. No explosion, no crash, no tire screech, no car horn, no voice, no music."
+ },
+ {
+  "id": "finish_2",
+  "kind": "sfx",
+  "seconds": 2.6,
+  "influence": 0.65,
+  "prompt": "A huge diesel truck rushing past at full speed, deep thick engine roar rising in pitch, big swoosh of wind with doppler effect, a subtle bright metallic shimmer riding on the whoosh, and a final short deep punchy cinematic boom that closes the moment with weight and satisfaction. Premium sports broadcast sound design. No crash, no explosion, no screeching tyres, no horn, no speech, no music."
+ },
+ {
+  "id": "finish_3",
+  "kind": "sfx",
+  "seconds": 2.8,
+  "influence": 0.65,
+  "prompt": "Triumphant finish-line pass-by: a heavy chrome-decorated truck with a powerful diesel engine tears past the listener flat out, engine note climbing then fading with doppler shift, fast air whoosh, a brief glassy chrome ring-out, and a short forceful resonant low impact hit with a tight tail at the very end. Bold, cinematic, conclusive. No collision, no explosion, no skidding, no horn, no voice, no melody."
+ },
+ {
+  "id": "sig_1",
+  "kind": "music",
+  "seconds": 13,
+  "prompt": "Original instrumental brand signature, about 13 seconds, no vocals, no lyrics, no words. It opens with one massive cinematic taiko drum hit and a shimmering chrome metallic ring, then a modern plucked shamisen riff in a dark minor pentatonic mode over a deep growling bass, distorted electric guitars join with a punchy memorable riff, cinematic synthesizer pads and epic string swells rise while rolling taiko drums drive the energy, and it ends on a powerful resolved hit with a long metallic ring-out. Mood: neon-lit rainy night highway, rivalry, speed, determination, nostalgia, freedom on the road, grandeur. Polished cinematic rock and electronic fusion, not traditional folk music."
+ },
+ {
+  "id": "sig_2",
+  "kind": "music",
+  "seconds": 14,
+  "prompt": "Original instrumental signature theme, about 14 seconds, stereo, no vocals, no lyrics. Dramatic koto arpeggios and a modern shamisen melody over deep sub bass, cinematic synth textures, soaring epic strings, thunderous taiko ensemble, and heavy electric guitar power chords with a driving rhythmic riff, metallic chrome percussion accents. Builds from a tense mysterious start to a heroic, powerful climax and a decisive final hit. Atmosphere of decorated trucks racing through neon city streets on a rainy night: rivalry, power, nostalgia, determination, freedom. Modern cinematic Japanese-inspired rock-electronic fusion, original composition."
+ },
+ {
+  "id": "sig_3",
+  "kind": "music",
+  "seconds": 12,
+  "prompt": "Original instrumental audio logo, about 12 seconds, no vocals, no lyrics. A heavy palm-muted electric guitar riff with a distinctive memorable hook locks with a deep synth bass and fast taiko and metallic percussion, a koto and shamisen phrase answers the guitar, wide cinematic synthesizer pads and epic string crescendo lift into a grand finale with a huge taiko and cymbal hit and a shimmering metallic tail. Energetic, aggressive but heroic, neon-soaked rainy night racing atmosphere, rivalry, speed, achievement, nostalgia. Cinematic rock-electronic fusion with Japanese instruments, modern and original, not traditional folk music."
+ },
+ {
+  "id": "start_4",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "influence": 0.8,
+  "prompt": "Truck race start, in strict order: 0-1 s a quiet distant low diesel idle, barely audible; 1-2 s the engine RPM and volume rise steadily with turbo spool and tension; at 2 s one sharp short metallic clang; 2-3 s a loud explosive burst of full-throttle diesel acceleration and a fast whoosh of air. Heavy, aggressive, cinematic. No horn, no gunshot, no beeps, no voice, no music."
+ },
+ {
+  "id": "start_5",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "influence": 0.8,
+  "prompt": "Build-up then release: a big diesel truck engine starts low and soft and revs higher and higher, growing louder every moment with rising whine of the turbocharger and rattling chrome, the pressure climbing for two seconds, then a single hard metal strike and a roaring burst as the truck launches forward. Gritty, deep, cinematic, premium. No horn, no gunshot, no electronic sounds, no voice."
+ },
+ {
+  "id": "start_6",
+  "kind": "sfx",
+  "seconds": 2.6,
+  "influence": 0.8,
+  "prompt": "Diesel race launch riser: engine revs rising from a low growl to a screaming full-throttle roar over two seconds, getting louder and louder, air pressure hiss, a short heavy metallic slam at the peak, then the roar rushes away and fades quickly. Dark cinematic trailer style, powerful and aggressive. No horn, no gunshot, no beeps, no voice, no music."
+ },
+ {
+  "id": "start_7",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "influence": 0.8,
+  "prompt": "Starting grid tension and launch: heavy trucks revving, the sound swelling from quiet to loud with deep diesel pulses getting faster, a low rumble growing underneath, one sharp chrome-metal clank, and a huge surge of engine power and rushing air as they take off. Cinematic, aggressive, premium. No horn, no gunshot, no beeps, no voice, no music."
+ },
+ {
+  "id": "finish_4",
+  "kind": "sfx",
+  "seconds": 2.6,
+  "influence": 0.8,
+  "prompt": "Truck pass-by at high speed: the sound starts with a diesel engine roaring in from far away, getting louder, rushing right past the microphone with a strong whoosh and doppler shift, then fading into the distance, and a short low cinematic impact with a faint chrome ring at the very end. Powerful, premium, no crash, no explosion, no tire screech, no horn, no voice, no music."
+ },
+ {
+  "id": "finish_5",
+  "kind": "sfx",
+  "seconds": 2.6,
+  "influence": 0.8,
+  "prompt": "Fast powerful diesel truck approaching, accelerating and crossing right in front of the listener with a thick whoosh of wind and deep engine roar, doppler pitch falling, a bright metallic shimmer, and then one clean strong low thump that signals the end of the race. Clean, cinematic, satisfying. No explosion, no crash, no skid, no horn, no voice, no music."
+ },
+ {
+  "id": "finish_6",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "influence": 0.8,
+  "prompt": "Cinematic race finish: a heavy chrome truck sweeps past at top speed, engine roar swelling then dropping in pitch, a wide airy whoosh, a gleaming metallic sweep, and a final deep resonant hit with a short tail like a stamp of completion. Epic, polished, clean, conclusive, no crash, no explosion, no horn, no voice, no music."
+ },
+ {
+  "id": "sig_4",
+  "kind": "music",
+  "seconds": 14,
+  "prompt": "Original instrumental signature theme, about 14 seconds, stereo, no vocals, no lyrics. Structure: 0-4 s tense atmospheric intro, low drone, distant rain texture and a lone shamisen phrase with metallic chrome shimmer; 4-9 s a heavy distorted electric guitar riff, deep bass and driving taiko drums build with rising cinematic strings; 9-12 s powerful climax, huge taiko hits, epic synth and strings; final hit with a long ring-out. Neon rainy night highway, rivalry, speed, determination, nostalgia. Cinematic rock-electronic fusion with Japanese instruments, original."
+ },
+ {
+  "id": "sig_5",
+  "kind": "music",
+  "seconds": 13,
+  "prompt": "Original instrumental audio logo, about 13 seconds, no vocals, no lyrics. Starts with a quiet cinematic low synth pulse and a single koto note, then a steady rolling taiko groove and a muted palm-muted electric guitar riff enter with a strong catchy rhythm at a fast tempo around 140 bpm, bass guitar and synth bass lock in, epic strings swell and a lead shamisen melody soars on top, ending with a massive unison hit, shimmering metal ring and a clean stop. Heroic, powerful, nostalgic, neon, rain, freedom on the road. Modern original cinematic rock."
+ },
+ {
+  "id": "sig_6",
+  "kind": "music",
+  "seconds": 12,
+  "prompt": "Original instrumental signature, about 12 seconds, no vocals. A bold, memorable minor-key lead melody played by electric guitar doubled with shamisen, over pounding taiko drums, a deep growling bass and cinematic synth arpeggios, quickly rising in intensity with epic orchestral strings and a rising synth sweep into a huge final chord and drum hit that rings out with a metallic chrome shimmer. Mood: rivalry, speed, neon rain, grandeur, determination. Energetic cinematic rock-electronic fusion, original composition."
+ },
+ {
+  "id": "start_8",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "influence": 0.85,
+  "prompt": "A big diesel truck engine starting low and soft, then revving higher and higher, getting louder every moment, turbocharger whine rising, chrome exhaust rattling, tension growing for about one and a half seconds, then the engine hits full throttle with a deep thundering roar and launches forward, the roar fading away as it speeds off. Gritty, heavy, cinematic, premium. No horn, no gunshot, no electronic sounds, no voice, no music."
+ },
+ {
+  "id": "start_9",
+  "kind": "sfx",
+  "seconds": 3.0,
+  "influence": 0.9,
+  "prompt": "Two powerful diesel truck engines at the starting line, the sound swelling slowly from a quiet rumble to a loud aggressive rev with rising pressure, then both trucks launching with a tremendous roar of full acceleration and a fast whoosh, fading as they rush away. Deep, raw, cinematic, premium big-rig sound. No horn, no gunshot, no beeps, no voice, no music."
+ },
+ {
+  "id": "start_10",
+  "kind": "sfx",
+  "seconds": 2.6,
+  "influence": 0.85,
+  "prompt": "Heavy truck engine rev-up building quickly from quiet to extremely loud, getting more intense and higher in pitch with turbo spool, ending in a full-power diesel roar of acceleration that dies away. Deep, aggressive, cinematic, gritty engine texture. No horn, no gunshot, no beeps, no voice, no music."
+ },
+ {
+  "id": "clang_1",
+  "kind": "sfx",
+  "seconds": 1.0,
+  "influence": 0.8,
+  "prompt": "One single short heavy metallic strike, a hammer hitting a thick steel plate, sharp attack with a bright chrome ring and a short tight decay, close microphone, dry, no music, no voice, no engine."
+ },
+ {
+  "id": "clang_2",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "influence": 0.8,
+  "prompt": "Heavy steel gate slamming open with one loud metallic clang and a brief shimmering metal ring-out, punchy cinematic hit, tight and dry, no music, no voice, no engine."
+ },
+ {
+  "id": "clang_3",
+  "kind": "sfx",
+  "seconds": 1.2,
+  "influence": 0.8,
+  "prompt": "A massive cinematic metal impact: a heavy chrome bumper struck once, deep punch with a sharp bright ringing overtone and short decay, trailer sound design, clean, no music, no voice, no engine noise."
+ },
+ {
+  "id": "thump_1",
+  "kind": "sfx",
+  "seconds": 1.4,
+  "influence": 0.8,
+  "prompt": "Short cinematic low impact hit: a deep punchy sub bass boom with a brief shimmer of chrome metal ringing on top, tight clean decay, premium trailer style, no explosion debris, no music, no voice."
+ },
+ {
+  "id": "thump_2",
+  "kind": "sfx",
+  "seconds": 1.4,
+  "influence": 0.8,
+  "prompt": "A single powerful deep impact thud with a quick sharp attack and a short resonant tail, like a heavy stamp of completion, with a faint glassy metal ring, cinematic and satisfying, no crash, no explosion, no music, no voice."
+ },
+ {
+  "id": "thump_3",
+  "kind": "sfx",
+  "seconds": 1.6,
+  "influence": 0.8,
+  "prompt": "Cinematic hit: a short, strong, tight low boom like a huge taiko drum fused with a heavy steel plate, quick decay, a delicate chrome shimmer at the end, premium, clean. No explosion, no crash, no music, no voice."
+ }
+]

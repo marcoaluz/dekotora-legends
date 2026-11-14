@@ -1,0 +1,10 @@
+{
+ "id": "finish_6",
+ "kind": "sfx",
+ "seconds": 3.0,
+ "influence": 0.8,
+ "prompt": "Cinematic race finish: a heavy chrome truck sweeps past at top speed, engine roar swelling then dropping in pitch, a wide airy whoosh, a gleaming metallic sweep, and a final deep resonant hit with a short tail like a stamp of completion. Epic, polished, clean, conclusive, no crash, no explosion, no horn, no voice, no music.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 73394
+}

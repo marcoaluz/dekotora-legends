@@ -1,0 +1,10 @@
+{
+ "id": "finish_5",
+ "kind": "sfx",
+ "seconds": 2.6,
+ "influence": 0.8,
+ "prompt": "Fast powerful diesel truck approaching, accelerating and crossing right in front of the listener with a thick whoosh of wind and deep engine roar, doppler pitch falling, a bright metallic shimmer, and then one clean strong low thump that signals the end of the race. Clean, cinematic, satisfying. No explosion, no crash, no skid, no horn, no voice, no music.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 62736
+}

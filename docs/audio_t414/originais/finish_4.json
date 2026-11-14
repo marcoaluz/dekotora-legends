@@ -1,0 +1,10 @@
+{
+ "id": "finish_4",
+ "kind": "sfx",
+ "seconds": 2.6,
+ "influence": 0.8,
+ "prompt": "Truck pass-by at high speed: the sound starts with a diesel engine roaring in from far away, getting louder, rushing right past the microphone with a strong whoosh and doppler shift, then fading into the distance, and a short low cinematic impact with a faint chrome ring at the very end. Powerful, premium, no crash, no explosion, no tire screech, no horn, no voice, no music.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 62736
+}

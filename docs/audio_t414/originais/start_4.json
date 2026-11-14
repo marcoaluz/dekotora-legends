@@ -1,0 +1,10 @@
+{
+ "id": "start_4",
+ "kind": "sfx",
+ "seconds": 3.0,
+ "influence": 0.8,
+ "prompt": "Truck race start, in strict order: 0-1 s a quiet distant low diesel idle, barely audible; 1-2 s the engine RPM and volume rise steadily with turbo spool and tension; at 2 s one sharp short metallic clang; 2-3 s a loud explosive burst of full-throttle diesel acceleration and a fast whoosh of air. Heavy, aggressive, cinematic. No horn, no gunshot, no beeps, no voice, no music.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 73394
+}
