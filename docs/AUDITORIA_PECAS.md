@@ -592,3 +592,17 @@ Resultado: `legacy_parts_t389` 7/7, `part_overlap` 18/18; suíte inteira em part
 1. Peças clássicas: **feito** (opção a). Ficam para o Marco decidir depois: os **5 degraus** (retirar mesmo sem substituta,
    e o encaixe Degraus some da garagem, ou refazer como peça da oficina) e as **6 rodas** (aceitar como estão).
 2. e 3. Feitos na T-386 (seção 9).
+
+## 12. Rodas da Meshy (T-407, 2026-11-14)
+
+- As 6 rodas T-407 (`wheel_chrome_spokes`, `wheel_deep_dish`, `wheel_star`, `wheel_turbine`, `wheel_neon`,
+  `wheel_rusty_work`) são medidas nas **7 cabines** (`game/tests/test_wheels_t407.gd`).
+- O sorteio de peças fora da loja (`test_part_overlap_scene_t373.gd`, `test_hidden_parts_in_random_loadouts`) usa a
+  isenção de roda no `PartOverlap.zone_hits(..., wheel = true)`: as zonas de porta e de roda não contam para essas peças.
+
+## 13. Peças dos chefes (T-399, 2026-11-14)
+
+- Lote 1: 19 peças exclusivas (10 do Daichi Shirogane, 9 do Renji Kuroda), só no editor de rivais, com etiqueta
+  "Exclusiva de …", fora da loja. Decisões pendentes do Marco e imagens: `docs/CONFERENCIA_MARCO.md` (seção T-399).
+- Testes: `game/tests/test_boss_parts_t399.gd` (`-- --only=boss_parts_t399`).
+- Nota: a seção 12 já era das rodas da T-407, por isso esta entrou como 13.

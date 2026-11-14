@@ -1116,6 +1116,45 @@ tinha continua com elas. Renji e Daichi (um encontro só): 1 vitória, como voc�
 O que pode dar errado: se uma pintura não aparecer no editor de rivais, confira se a carga é baú fechado (caçamba e
 graneleira não têm teto). Para ver no celular é preciso um APK novo (+1,7 MB).
 
+## T-393 — A CONFERIR e A DECIDIR (retratos sem fundo e vozes na pasta de cada personagem, 2026-11-14)
+
+**Retratos sem fundo (feito).** Todas as imagens de personagem perderam o fundo cinza: ao lado de cada original em
+`docs/Personagens/` há agora `<nome>_semfundo.png` (55 arquivos, mesmo tamanho; os originais não mudaram). No jogo, os 45
+retratos de `game/assets/ui/portraits/` foram trocados pelos sem fundo (mesmos nomes); backup dos antigos em
+`docs/backup_retratos_2026-11/`. O Daigo no jogo (foto do 3D) já era sem fundo.
+
+Como conferir:
+1. Folhas de contato: `docs/capturas_t393/folhas/contact_sheet_claro_1..4.png` (tabuleiro claro) e `contact_sheet_escuro_1..4.png`
+   (tabuleiro escuro). Cada linha = um personagem; os 2 quadros da direita = a borda mais difícil ampliada 4x (cabelo, enfeites).
+2. Telas do jogo: `docs/capturas_t393/` (`_1920_1080` = PC, `_1200_540` = celular): campanha (foto do chefe e fichas das fases),
+   diálogo do chefe e do jogador, escolha do piloto, mecânico na garagem, reação do chefe no resultado (venceu/perdeu),
+   editor de rivais e de fases. Para tirar de novo: `bash tools/capture_t393.sh`.
+3. No jogo: menu > CAMPANHA (fichas com o rosto do chefe; CORRER abre o diálogo com o chefe "em pé" sobre a tela) e GARAGEM
+   (o Oyassan na caixa de conversa). Atrás do retrato agora há uma luz de estúdio (laca ou azul-noite) em vez do cinza da foto.
+
+Ficaram só razoáveis (diga se quer que eu refaça de outro jeito):
+- **Corpo inteiro** (as imagens grandes, só em `docs/`, o jogo não usa): sobra um pouco de sombra no chão sob os pés
+  (Ren: reflexo escuro; Renji: cinza entre as pernas; Mecânico: faixa escura embaixo).
+- **Mecânico e Renji (busto), cantos de baixo**: o vão entre o braço e o corpo é fundo na sombra, com granulado parecido com
+  tecido; parte saiu, parte ficou cinza-escuro. No jogo quase não aparece (o recorte 4:5 corta embaixo e as caixas escondem).
+- **Cabelo preto sobre fundo escuro** (Ren, Daichi, Reika): os fios mais finos que tinham a mesma cor do fundo ficaram com um
+  pouco do fundo escuro entre eles. Na interface escura não se vê; sobre um fundo claro aparece um contorno escuro.
+Alternativa para esses casos: remoção de fundo pela Meshy (image-to-image) custa créditos (3 a 12 por imagem) e precisa da sua
+autorização; não usei.
+
+**Vozes (só estrutura, nada gerado):** ver `docs/VOZES_POR_PERSONAGEM.md`. Coloque as falas em
+`docs/Personagens/<Nome - Apelido>/voz/<código>.mp3` (ex.: `voz/15.mp3`, `voz/boss_intro.mp3`; mecânico: `voz/enter_1.mp3`)
+e rode `python -I tools/importar_vozes_personagem.py` (só mostra) e depois `... --aplicar` (converte e liga ao personagem;
+a voz antiga fica como reserva).
+
+A DECIDIR (vozes):
+- (a) **O que você entrega**: um arquivo por fala (recomendado; 24 + 3 por chefe, 22 do mecânico) ou só uma amostra do timbre
+  (aí as falas teriam de ser geradas no ElevenLabs a partir dela, com custo a aprovar).
+- (b) **Para qual voz vão**: a voz de chefe já reservada `chefe_01`…`chefe_07` (recomendado) ou uma voz nova com o nome do
+  personagem.
+- (c) **Idioma**: chefes em japonês e mecânico em português (como hoje)?
+- (d) Protagonistas continuam escolhendo uma das 17 vozes de jogador?
+
 ## T-398 — A CONFERIR e A DECIDIR (pinturas do Takeshi Mori + lona estampada, 2026-11-14)
 
 **Sua pergunta: "dá para customizar a lona e parecer uma lona ainda?" Sim.** Nas cargas com lona, as pinturas que você
@@ -1162,6 +1201,70 @@ sem cortar. Elas ficam liberadas ao vencer o Takeshi **pela 2ª vez** (fase 7, a
 
 O que pode dar errado: na primeira vez que um caminhão com lona estampada aparece, o jogo mede a lona (um instante,
 uma vez por modelo). Para ver no celular é preciso um APK novo (+~2 MB de texturas).
+
+## T-394 — conferir (vozes dos chefes e falas novas, 2026-11-14)
+
+Cada um dos 7 chefes agora tem a SUA voz do ElevenLabs e 131 falas novas em japonês (a revisão do japonês por nativo ainda falta).
+
+1. (a) Modo Criador > Banco de vozes: toque "Amostra da voz" de cada chefe. Deve tocar o mp3 do ElevenLabs. Se você tocar "Ouvir", aparece a legenda; se aparecer "sem áudio ainda", o mp3 ainda não foi colocado.
+2. (b) Ficha do Daichi Shirogane > "Falas desta voz (18)" > ▶ em "Último chefe · final_2": deve aparecer a legenda da fala.
+3. (c) Aba Fases > botão Voz na f07: deve aparecer uma fala de revanche do Takeshi Mori.
+4. (d) Para gravar: siga `docs/AUDIO_VOZES.md`, seção "As 7 vozes dos chefes". Os mp3 vão em `docs/Personagens/<Nome - Apelido>/voz/<id>.mp3`. Depois rode `python -I tools/importar_vozes_personagem.py --aplicar`.
+
+## T-394 — A DECIDIR (vozes dos chefes, 2026-11-14)
+
+1) Liberar `game/data/rivals/boss_kanto/rival.tres` para trocar `voice` de `aniki_m40` para `chefe_01`? Hoje o Daigo corre com a voz antiga.
+2) Pós-processamento de ±5% que separa os pares parecidos (Daigo × Ren, Takeshi × Daichi): manter, ou vozes puras (fx = 1,0 na tabela do gerador)?
+3) Daichi falando como chefe yakuza (washi, -ja) sem dialeto de Hiroshima: ok?
+4) Os protagonistas continuam com as 17 vozes de jogador?
+5) Imagens do Daigo: quem tem a Meshy gera o lote pequeno de `docs/IMAGENS_DAIGO.md` (5 imagens, de 30 a 42 créditos; reserva de 150 intocável).
+
+## T-391 — A DECIDIR (interior da cabine como peças, POR DENTRO na garagem, 2026-11-14)
+
+O interior da cabine virou peças: banco, volante, quadro de instrumentos (digital ou híbrido), console e rádio PX.
+Os mostradores de velocidade e marcha são os do jogo. Os prints ficam em `docs/capturas/novos/interior/`
+(`bash tools/capture_t391.sh [PASTA] [casos]`).
+
+**Decidir:**
+
+1. **Rádio PX no teto**: a peça `int_cb_radio_t390` fica no teto. Na garagem POR DENTRO ela aparece, mas na corrida
+   não, porque fica acima do campo de visão do motorista. Manter assim?
+2. **Como o jogador obtém peças de interior**: hoje só os rivais do editor as mostram. Na corrida elas só aparecem com
+   `--interior-parts=all`. Quer que apareçam para o jogador? Se sim, em qual lugar (loja, prêmio, Campanha) e qual
+   preço? Isso mexe na economia, que está congelada: precisa da sua decisão antes.
+3. **"Garagem em modo criador"**: entendi que é a garagem do editor de rivais (o modo criador). Está certo, ou você
+   quis dizer outra tela?
+
+**Testar no jogo (PC):**
+
+1. Garagem: CÂMERA > POR DENTRO. Com `--interior-parts=all` as peças aparecem no interior.
+2. Corrida: `godot --path game res://scenes/race/race3d.tscn -- --decorated --cockpit --interior-parts=all`, depois tecla F.
+   O volante gira e o painel mostra velocidade e marcha.
+
+**Pendência técnica (não é da T-391):** o teste `test_part_overlap_scene_t373::test_random_loadouts_touch_and_pairs_never_sunk`
+falha com 7 casos de peças externas desde que as pinturas `*_mori_tigre` da T-398 entraram no sorteio da semente 373.
+A correção depende de uma decisão: tirar as pinturas do sorteio ou ajustar o teste. Não foi mexido nisso.
+
+## T-392 — A CONFERIR (props de oficina e escritório, garagem e menu, 2026-11-14)
+
+Props da oficina e do escritório (estante, parede de ferramentas, relógio, ventilador, mapa). Capturas em
+`docs/capturas/novos/props/pc` e `docs/capturas/novos/props/celular`.
+
+**Como conferir:**
+
+1. **Garagem:** afaste a câmera com a roda do mouse ou a pinça. A parede de ferramentas fica à direita do caminhão.
+   O relógio mostra a hora do aparelho.
+2. **Menu:** foco em CAMPANHA. O relógio e o mapa ficam no vidro atrás do Oyassan. Clicar no mapa abre a Campanha.
+
+**Decidir: parede de ferramentas**
+
+- **(a) Deixar como está (recomendado):** a parede só aparece afastando ou girando a câmera.
+- **(b) Trazer para trás do caminhão na vista padrão:** aparece mais, mas fica entre a câmera e o caminhão ao girar.
+
+**Observações:**
+
+- O shader do mapa foi testado só com o renderizador de celular, no PC. Não foi testado num aparelho.
+- As bordas rasgadas do mapa deixam pequenos rasgos claros nos cantos.
 
 ## T-399 — A CONFERIR e A DECIDIR (peças exclusivas do Daichi e do Renji, LOTE 1: aprovar o estilo, 2026-11-14)
 
@@ -1221,3 +1324,47 @@ loja, não se compram e não são prêmio (os itens extras dos chefes você adio
 - (d) **Grade**: fiz só a da família japonesa. Quer as versões HAYATE (painel largo) e americana (radiador) no lote 2?
 - (e) **Renji sem "segunda parte do teto"**: a coroa ocupa o teto sozinha. Quer um baú art déco para usar com outros deques?
 - (f) A cara de dragão da grade lembra uma máscara (chifres, bigodes, pérola na testa): está boa ou prefere outra cara?
+
+## T-407 — A DECIDIR e A CONFERIR (6 rodas da Meshy, lote 1, 2026-11-14)
+
+As 6 rodas são peças de roda **fora da loja**, só no editor de rivais (flag `wheels_t407`). Registro das gerações e
+custos: `docs/MESHY_CRIADOS.md` (185 créditos; saldo 1.036; reserva 150 intacta).
+
+**Como testar:** Modo Criador > garagem de um rival > categoria Rodas > câmera RODA > dia/noite.
+
+**Prints (para ver antes do celular):**
+- Folha com as 6: `docs/capturas/novos/rodas/rodas_todas.png`
+- Uma por roda: `docs/capturas/novos/rodas/rodas_wheel_chrome_spokes.png`, `rodas_wheel_deep_dish.png`,
+  `rodas_wheel_star.png`, `rodas_wheel_turbine.png`, `rodas_wheel_neon.png`, `rodas_wheel_rusty_work.png`
+
+**A DECIDIR (3 decisões técnicas, proposta do Claude):**
+1. **Triângulos e distância**: ~1.950 triângulos por roda cheia, usada só até 12 m; de 12 a 60 m entra o LOD1 (~300).
+   Contra ~1.000 por roda das rodas atuais (estimativa, a conferir). Você aceita este custo?
+2. **Peso no APK**: ~7,9 MB com a cor em 1024 (estimativa, não medida no APK), contra ~3,5 MB com a cor em 512.
+   O número fica em `TEX` no `blender/scripts/build_t407_wheels.py`. Quer 512 (menos peso, textura um pouco menos nítida)?
+3. **Peso, durabilidade e como o jogador obtém**: propostas por roda (kg / durabilidade): cromada de raios 45 / 60;
+   prato fundo 55 / 65; estrela 45 / 60; turbina 50 / 55; neon 45 / 50; enferrujada de trabalho 60 / 80. Como referência,
+   as calotas da loja são 40 / 60 e as jac_steel_rims 50 / 80. Hoje o jogador **não consegue** nenhuma (fora da loja, só no
+   editor de rivais). Ficam assim, ou entram como prêmio de chefe ou na loja? Preço e Fama continuam sem valor.
+
+**Riscos (o que pode não agradar):**
+- A roda de raios (cromada) saiu com **8 raios largos**, e não os 16 raios finos pedidos.
+- A roda de neon saiu com **9 raios** finos, e a luz só acende no **anel da aba** (os raios não acendem).
+- A roda estrela tem **cantos escuros** na aba, visíveis só de muito perto.
+
+---
+
+## T-409 — A OUVIR e A DECIDIR (som do raio do duelo e TAM TAM TAM da chegada, 2026-11-14)
+
+**Como ouvir:** pasta `docs/audio_t409/` (README lá): `antes_raio_largada.wav` / `depois_raio_largada.wav`, `antes_chegada_sequencia.wav` / `depois_chegada_sequencia.wav` e `depois_chegada_tam_tam_tam.wav`.
+
+**Como testar no jogo:**
+- Raio: corrida com `--intro=full` e o primeiro duelo da campanha; o raio cai perto de 7 s. Para a versão mais baixa, use `--reduce-flash`.
+- Chegada: terminar qualquer corrida; cerca de 1,3 s depois da linha vem o TAM TAM TAM.
+
+**Decisão pequena (confirmar):** a 1ª batida cai com a câmera de lado (1,27 s depois da linha). Se preferir o TAM na própria linha, troque `FinishSlam.start_s()` e o intervalo no script de síntese (`tools/synth_t409_sfx.py`).
+
+**Riscos (o que pode não agradar):**
+- No celular o grave de 50–60 Hz quase não sai.
+- Online, o resultado do servidor pode chegar entre 1,27 e 2,57 s e encostar no jingle.
+- A fala do rival pode coincidir com o TAM TAM TAM.

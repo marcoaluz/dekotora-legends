@@ -552,3 +552,12 @@ um problema visual não puder ser entendido pelos renders.
   - Zona de fios (`haze` 16 px) só com fundo mais claro que `hair_lum` 55; fundo escuro desliga essa zona.
 - Armadilha: escrever arquivo com Python no Windows sem `newline='\n'` gera CRLF (fim de linha errado no Git).
 - Teste: `-- --only=t393`.
+
+## Converter roda da Meshy (T-407)
+
+- Script: `blender/scripts/build_t407_wheels.py`, com as libs `blender/scripts/lib/t407_wheel_geo.py` (geometria, colapso
+  para LOD0 e LOD1) e `blender/scripts/lib/t407_wheel_mat.py` (material: cor, metal/rugosidade, normal e luz por máscara).
+- No máximo **3 rodas por processo** (memória do PC): use `--only id1,id2,id3`. O script recusa mais de 3.
+- Antes de pagar o refino da Meshy, gere a folha das prévias com `blender/scripts/t407_meshy_sheet.py`
+  (uso no cabeçalho do script: `blender -b --factory-startup -P blender/scripts/t407_meshy_sheet.py -- SAIDA.png PASTA1 ...`).
+- Texturas: `TEX` em `build_t407_wheels.py` (base 1024, orm e normal 512, sem emissão da Meshy).

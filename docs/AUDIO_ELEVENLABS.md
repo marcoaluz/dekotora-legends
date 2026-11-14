@@ -195,6 +195,8 @@ Mapa no código: `ExhaustDef.sound_profile` (`game/data/engines/exh_*.tres`) e `
 > sobre o `.wav`. O `.wav` sintetizado foi mantido como reserva (não apagar). Para regerar: `--only duel_thunder --force`
 > (atenção: o `--all` também gera este, porque o script só procura o `.mp3`). O taiko do título é o `vs_taiko_hit` de antes.
 
+> **T-409: o raio usa `duel_bolt_t409.wav`** (sintetizado por `python -P tools/synth_t409_sfx.py` sobre o `duel_thunder`); o `duel_thunder` continua no ronco dos guardiões e na chuva.
+
 > **T-156 (abertura frente a frente):** `vs_taiko_hit` (tambor no banner VS) foi gerado com `tools/gen_audio.py`
 > (conta em ~61.100 de 131.000 créditos). Os outros sons da cena já existiam: motor acelerando parado = as camadas
 > do motor (`i6_*`/`v8_*`) com o giro subindo e descendo; buzina de provocação do rival = `horn_musical_1` (ou a

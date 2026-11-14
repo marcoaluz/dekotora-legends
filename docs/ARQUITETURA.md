@@ -67,6 +67,9 @@ game/
       track.gd              segmentos da rota, carregados de data/routes
       commands.gd           struct dos comandos (steer, throttle, brake, passing)
       race_state.gd         estado serializável da corrida (para rede)
+    data/
+      boss_rewards.gd       BossRewards (T-397): prêmios de chefe = pinturas com reward_of + RivalDef.win_rewards, liberados
+                            após RivalDef.reward_wins vitórias em fases de chefe diferentes; GameState.grant_boss_item entrega
     road/
       road_renderer.gd      desenha a pista pseudo-3D e posiciona sprites por profundidade
       parallax_bg.gd        céu, montanhas, cidade
@@ -80,6 +83,8 @@ game/
                             T-348: cockpit_trim (regiões e acabamentos), cockpit_shaders (shaders), cockpit_kit (carrega
                             o kit do Blender), cockpit_props (encaixa as peças pelas medidas), cockpit_atlas (células do atlas)
                             cockpit_driver_code.gd (T-351): mão e volante feitos por código, usados só se faltarem os .glb
+                            T-391: cockpit_fit (CockpitFit: medidas do encaixe de cada peça de interior), cockpit_parts (CockpitParts:
+                            monta as peças), cockpit_display (CockpitDisplay: mostradores do jogo, shader de 7 segmentos)
     truck/
       truck_view.gd         monta o caminhão em camadas (base + peças + estado de dano)
       fx_view.gd            fumaça, faíscas, peças voando
@@ -90,6 +95,8 @@ game/
       part_nudge.gd        PartNudge: ajuste fino de posição por tabela medida (`part_nudge.json`, aplicada no TruckNode.apply_loadout) (T-381)
       pod_spread.gd        PodSpread: canhões do deque afastados até a largura dos deques de caixa (T-386)
       light_patterns.gd    LightPatterns: padrões das luzes; `SIGNATURES` = animações próprias de peça (wave, sequence, tiers; fase na UV.x) (T-382)
+      tarp_skin.gd         TarpSkin: pintura na lona (Mural, traseira e teto nas cargas lonadas; teto na caçamba tapada) (T-398)
+      tarp_measure.gd      TarpMeasure: medida da lona por raios, com cache por modelo (T-398)
     input/
       local_input.gd        touch, teclado e controle → Commands
       touch_controls.tscn   botões na tela
@@ -98,6 +105,7 @@ game/
       sfx_player.gd         efeitos pontuais
       exhaust_sound.gd      ExhaustSound: perfil do escape (busca, soma base + alto, EQ/abafador; puro) (T-347)
       exhaust_fx.gd         ExhaustFx: barramento `EngineExh` do escape do jogador e dos rivais (T-347)
+      finish_slam.gd        FinishSlam: TAM TAM TAM da chegada no relógio do corte (RaceCinema.finish_abeam_s), uma vez por corrida (T-409)
       engine_events.gd      EngineEvents: vruum, estalos ao soltar, troca de marcha (corte, estalo, pssh, blip), lenta, chegada; puro (T-347)
     ui/                     HUD, menus, garagem
       kit/                  peças do kit de UI (T-328, docs/DIRECAO_UI.md): KitPalette, KitStyle, KitTheme, MetalPlate,
@@ -122,6 +130,7 @@ game/
                             com carimbo VENCIDO/ABERTO ou cadeado, entrada animada (T-335)
       menu/career_confirm.gd CareerConfirm: confirmação de NOVA CARREIRA no kit (placa de aço, CANCELAR com foco) (T-335)
       menu/diary_debug.gd   DiaryDebug: --diary-demo=records|all|career (perfil de demonstração) (T-335)
+      menu/menu_map_tip.gd  MenuMapTip: dica ao lado do mouse sobre o mapa do terraço ("Abrir o mapa da Campanha") (T-392)
       kit/safety_key.gd     SafetyKey: tecla vermelha com tampa de segurança que abre ao apertar (T-335)
       options_panel.gd      OptionsPanel: Opções (menu e pausa) no kit: placa das abas em teclas + placa do conteúdo
                             rolável por toque, VOLTAR; escurece a corrida na pausa (T-336)
@@ -131,20 +140,36 @@ game/
       kit/led_slider.gd     LedSlider: HSlider desenhado como barra de LED com botão cromado (T-336)
       kit/level_selector.gd LevelSelector: blocos de LED acesos até o nível escolhido (qualidade, dificuldade) (T-336)
       garage_cargo_sign.gd GarageCargoSign: ficha das placas do teto da carga (FRENTE/TRÁS/AS DUAS) (T-339)
+      garage_interior.gd    GarageInterior: vista POR DENTRO da cabine na garagem (CÂMERA > POR DENTRO) (T-391)
       result_demo.gd        ResultDemo: resultados de demonstração para print e depuração; não toca no perfil (T-328)
       result_kit_cards.gd   ResultKitCards: grupos do resultado montados com o kit (T-328)
       components/dialogue_box.gd   caixa de diálogo da Campanha com retrato e 3 expressões (DialogueBox, T-313)
+      components/portrait_back.gd  PortraitBack: fundo atrás do retrato sem fundo (luz LACQUER ou NIGHT); `PortraitBack.make(pic, look)` (T-393)
+      components/stage_card.gd     StageCard: cartão de fase; `StageCard.face_crop(t)` recorta o rosto do retrato (T-393)
       menu_bg/menu_stop_t323.gd    MenuStopT323: casinha de Fretes e loja do menu a partir dos .glb da T-323, materiais trocados pelo nome
       menu_bg/menu_stop_terrace.gd MenuStopTerrace: mapa de papel de Kantō, piso, luminária e fumaça do terraço da loja (T-323)
       menu_bg/menu_stop_t329.gd    MenuStopT329: prédio grande (IBuilding49) e garagem nova (Warehouse, portas que sobem) do menu (T-329)
+    props/                editor de oficina e escritório da garagem e do menu (T-392)
+      prop_catalog.gd       PropCatalog: os 16 props de oficina da T-390 (.glb + .json)
+      prop_layout.gd        PropLayout: onde cada prop fica, com qualidade mínima (tier); dados puros
+      prop_frame.gd         PropFrame: peças de oficina feitas por código, em 1 malha e 1 material
+      prop_decor.gd         PropDecor: decoração da oficina e do escritório montada pelo PropLayout
+      prop_clearance.gd     PropClearance: checagens de folga e geometria da decoração (puro)
+      wall_clock.gd         WallClock: ponteiros do relógio da parede, com a hora real do aparelho
+      route_map_face.gd     RouteMapFace: moldura do mapa de rotas com o nosso Japão por dentro
     people/
       freight_clerk.gd      FreightClerk: atendente da casinha de Fretes com idle, aceno e reverência (T-323)
       clerk_look.gd         ClerkLook: pescoço e cabeça que seguem a câmera do menu (T-323)
     data/
       exhaust_sound_def.gd  ExhaustSoundDef: um perfil de escapamento (T-347)
       exhaust_sound_set.gd  ExhaustSoundSet: índice dos perfis (lista, sem varrer pasta; `ExhaustSound.def_for()` lê) (T-347)
+      retired_parts.gd      RetiredParts: peças que saíram do jogo (loja, garagem, bots e rivais não usam); T-389: 11 com substituta (`T389`)
+      legacy_parts.gd       LegacyParts: migração pura do perfil das clássicas da T-389 (troca pela substituta, reembolso, registro)
       part_unlocks.gd       PartUnlocks: peças fora da loja (`shop_hidden`) e as flags que as liberam; só o editor de rivais liga (T-382)
+      interior_parts.gd     InteriorParts: peças de interior da cabine (5 encaixes, sem `accessory_id`), modelos e tipo de encaixe (T-391)
       rival_exclusive.gd    RivalExclusive: peça exclusiva de um rival e avisos do editor (não bloqueiam o nível) (T-382)
+      voice_own_line.gd     VoiceOwnLine: uma fala que pertence a UMA voz (falas novas dos chefes, em data/voices/<voz>/falas.tres) (T-394)
+      voice_lines_def.gd    VoiceLinesDef: as falas próprias de uma voz (`falas.tres`); hoje só as 7 vozes de chefe (T-394)
     net/
       server_main.gd        entrada do servidor headless
       room.gd               uma sala: jogadores, regras, corrida, conta o combo de estilo (StyleCombo) e aplica o bônus no resultado
@@ -203,6 +228,7 @@ game/tools_dev/
   sheet_t351.gd             folha antes × depois das mãos (T-351)
   audit_parts_t373.gd       auditoria das peças, sem tela; grava docs/capturas/pecas/medidas_t373.json (T-373)
   audit_parts_t373_static.gd  parte estática da auditoria das peças (T-373)
+  voice_docs_t394.gd        parte dos chefes do docs/AUDIO_VOZES.md (vozes, falas novas, quem é diferente de quem); chamado pelo voice_docs_t375.gd (T-394)
 ```
 
 ## Recursos de dados (Resources)
@@ -241,3 +267,9 @@ iniciais estão em `BALANCEAMENTO.md`.
 | `Server` | Linux x86_64 | `--headless`, sem assets visuais nem áudio (filtro de recursos) |
 
 O mesmo projeto decide o modo pelo argumento de linha de comando: `--server` inicia `server_main.gd`.
+
+## Peças de roda com LOD (T-407)
+
+`game/scripts/truck/truck_wheels.gd` (`TruckWheels.attach_part`): se a peça do catálogo tem `model_lod` e `lod_m`, o modelo
+cheio fica até `lod_m` metros (12 m nas rodas T-407) e o LOD1 (filho `part_lod1`, com a meta `part_lod`) dali até
+`PART_RANGE_M`. Na qualidade Baixa só o LOD1 aparece. As medidas de encaixe ignoram o LOD1 (por isso a meta).

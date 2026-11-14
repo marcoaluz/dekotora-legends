@@ -3447,6 +3447,16 @@ Resposta do Marco à decisão 1 da `docs/AUDITORIA_PECAS.md` (seção 6): opçã
   6 rodas/calotas (aceitáveis, por cima da roda de fábrica). Não foram refeitos.
 - Protocolo de rede igual (nenhuma ação nova; os ids continuam existindo).
 
+## 2026-11-14 · Escopo da demo e recompensas do Renji e do Daichi (decisão do Marco)
+- A **demo terá só 3 a 4 chefes** (quais ainda não foram escolhidos). **Renji Kuroda (f11) e Daichi Shirogane (f12) não estarão na demo.**
+- Os itens extras que esses dois vão dar além da pintura ficam **para depois** (o Marco ainda vai pensar em peças novas). Por enquanto só a pintura, liberada com 1 vitória nos dois (os outros 5 chefes: 2 vitórias).
+- Nada é tirado do jogo completo por causa da demo. Pendente: escolher os 3 a 4 chefes da demo.
+
+## 2026-11-14 · Peças exclusivas do Renji e do Daichi (T-399, decisão do Marco)
+- Entram na fila já, junto com o resto (depois da T-397 e da T-398, que mexem no mesmo catálogo). Modelo: Opus (Fable só se o estilo não bater).
+- Estilo: **Daichi (yakuza)** com dragão, incluindo complemento do baú na parte do teto; **Renji** com "algo novo e épico que ainda não exista no jogo". Ao menos 1 peça por tipo de encaixe para cada um; lote 1 com os encaixes principais para o Marco aprovar o estilo antes do resto.
+- Os dois continuam fora da demo.
+
 ## 2026-11-14 · T-397 · Pinturas do caminhão da Reika Nakamura + regra das pinturas de chefe (2ª vitória)
 
 - As 4 imagens do Marco em `docs/Personagens/Reika Nakamura - Gotica/Pintura do caminhão/` viraram **3 peças** (o encaixe
@@ -3477,37 +3487,38 @@ Resposta do Marco à decisão 1 da `docs/AUDITORIA_PECAS.md` (seção 6): opçã
   24.000/+20 (`docs/BALANCEAMENTO.md`). O caminhão da Reika NÃO foi montado (o Marco monta no editor de rivais).
 - Bots e rivais aleatórios não usam (listas fixas em `TruckConfig`); protocolo de rede igual (33); só local (Campanha).
 
-## 2026-11-14 · T-394 · A voz de cada chefe, as falas novas e o editor ouvindo
-**Decidido pelo Marco (pedido da T-394):** cada chefe usa a voz que ele criou no ElevenLabs (amostra na pasta do
-personagem): Daigo Tanaka = `Homem_Jovem_adulto_ch1`, Reika Nakamura = `Mulher_jovem_animada`, Takeshi Mori =
-`Homem_Adulto_gord`, Ren Kurogane = `Homem_voz_energica_jovem`, Miyuki Kanzaki = `MUlher_voz_normal`, Renji Kuroda =
-`Homem_Jovem_boa`, Daichi Shirogane = `Homem_voz_forte_centrada` (os 7 nomes batem com os arquivos). As vozes ficam em
-`chefe_01`…`chefe_07` (status "escolhida" até chegar o áudio). Falas novas em japonês; o Marco cola o texto no
-ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelido>/voz/<id>.mp3` e roda o importador.
-**Decidido pelo Claude (confirmar):**
-- **Falas por chefe:** 16 de base (2 entrada, 3 provocação, 1 acelerada, 2 ao ultrapassar, 2 ao ser ultrapassado,
-  2 batida, 2 vitória, 2 derrota; a "acelerada" foi acrescentada para chegar às 16 pedidas) + 3 de revanche (Daigo,
-  Takeshi, Reika Nakamura, Ren, Miyuki) ou 2 de último chefe (Renji e Daichi) = 131 falas. Fonte única:
-  `tools/falas_chefes_t394.py` → `game/data/voices/chefe_0N/falas.tres` (`VoiceOwnLine`), `docs/AUDIO_VOZES.md`,
-  `docs/audio_falas_chefes_t394.csv`, `docs/REVISAO_JAPONES.md` seção 4 (todas pendentes de nativo).
-- **Na corrida o chefe fala só as falas dele** (`VoiceBank.candidates`); o perfil de 24 falas do banco fica de reserva.
-  Abertura do duelo: 1º encontro = entrada; caminhão nível 2 (2º encontro, fases 6 a 10) = revanche; rival de nível único
-  (fases 11 e 12) = último chefe (`RivalAppearance.duel_context`, `VoiceBank.opening_line`; vale também no "Testar
-  abertura" do editor e no botão Voz da aba Fases).
-- **Registro de fala:** Daigo kansai-ben (Homem de Naniwa); Reika Nakamura fala de Tóquio teatral (atashi); Takeshi fala de
-  velho (washi, -ja); Ren gíria jovem; Miyuki kyō-kotoba leve (-dosu, -e, ōkini); Renji keigo de negócios (cai quando
-  perde); Daichi fala de chefe yakuza (washi, -ja) **sem** marcar o dialeto de Hiroshima.
-- **Quem é diferente de quem** medido nas amostras (`tools/analisar_amostras_vozes_t394.py`: altura, melodia, sílabas/s).
-  Parecidas no original: Daigo × Ren e Takeshi × Daichi. O jogo separa com pós-processamento dentro de ±5% (Daigo altura
-  0,96; Ren 1,04 e vel. 1,02; Takeshi 1,03 e 0,98; Daichi 0,95 e 0,93; Renji vel. 1,04; Miyuki vel. 0,97). Regra de
-  "parecida": altura < 1,5 semitom, ritmo < 0,5 sílaba/s e melodia < 4 semitons (`VoiceCast.measured_close`).
-- **Editor:** botão "Amostra da voz" (ficha do rival e Banco de vozes) toca o mp3 do ElevenLabs direto da pasta do
-  personagem (só PC; não entra no jogo); lista das falas com a situação; "parecida no original" em cinza no Banco.
-- **Rival de nível único** também na garagem do editor (só o botão N1, Ctrl+2 não abre nível 2), na tabela de comparar,
-  no "copiar para o nível" e no teste rápido; o relatório conta 1 nível para eles ("8 de 20").
-- **Não tocado:** `game/data/rivals/boss_kanto/rival.tres` (alteração do Marco em andamento): o Daigo ainda corre com
-  `aniki_m40` até trocar a linha `voice` para `chefe_01` (o editor mostra o aviso "personagem e rival com vozes
-  diferentes"). Imagens do Daigo não geradas (a sessão não tinha a Meshy): prompts em `docs/IMAGENS_DAIGO.md`.
+
+## 2026-11-14 · T-393 · Retratos sem fundo e convenção das vozes por personagem (pedido do Marco)
+- **Retrato de personagem = PNG com transparência.** O fundo cinza em degradê das imagens da Meshy saiu de todas as
+  imagens de personagem (7 chefes, Mecânico, 2 protagonistas; base + 5 expressões). Recorte LOCAL com numpy no Python do
+  Blender (`blender/scripts/build_t393_semfundo.py` + `lib/t393_matte.py`), sem Pillow e sem gastar créditos da Meshy.
+  Os originais não mudam: a versão sem fundo fica ao lado, `<nome>_semfundo.png`; no jogo, os 45 PNGs de
+  `game/assets/ui/portraits/` foram trocados mantendo os nomes (os `.tres` não mudaram); backup em
+  `docs/backup_retratos_2026-11/`. O cortador do jogo (`tools_dev/make_portraits_t366.gd`) passa a preferir o `_semfundo`
+  (`--opaque` = como antes). Daigo (`rival1*`) já tinha alfa e não mudou.
+- **Atrás do retrato vai uma "luz de estúdio"** (`PortraitBack`: gradiente radial em laca ou azul-noite, mais claro atrás
+  da cabeça) nas caixas que mostravam o retrato direto sobre o painel: reação do chefe no resultado, conversa do mecânico
+  na garagem, escolha do protagonista, ficha da fase (StageCard, agora com recorte quadrado do ROSTO) e lista do editor de
+  rivais. O diálogo da campanha fica sem moldura (o personagem "em pé" sobre a tela escurecida) e a foto do chefe na
+  Campanha/Fretes (`RivalPortrait`) já tinha o seigaiha vinho atrás.
+- Regra do recorte (para refazer igual): fundo = liso, parecido com o fundo estimado E ligado à borda (de cima/lados no
+  busto; também de baixo no corpo inteiro); o que não encosta no fundo é personagem (roupa preta sobre fundo escuro não
+  vira buraco). Fundo escuro (< 55 de 255) desliga a "zona de fios" (o resto que sobra é cinza-escuro, invisível na
+  interface escura). Ajustes por imagem na tabela `OPTS` do script (mecânico e terno).
+- **Vozes:** convenção `docs/Personagens/<Nome - Apelido>/voz/<código>.mp3` (código do banco da T-375 ou id da fala do
+  mecânico) + `tools/importar_vozes_personagem.py` (padrão = só mostra; `--aplicar` converte para OGG, grava em
+  `game/assets/audio/voices/<voz>/`, liga ao personagem e ao rival, sem apagar a voz antiga). Destino proposto = a voz de
+  chefe já reservada (`chefe_01`…`chefe_07`). **A confirmar com o Marco** (ver `docs/VOZES_POR_PERSONAGEM.md`): um arquivo
+  por fala ou só amostra; voz `chefe_0N` ou nova; idioma.
+
+## 2026-11-14 · T-390 · Modelos Meshy: convenções, pivôs e o que ficou de fora
+**Decidido pelo Claude (confirmar).** Detalhes em `docs/INVENTARIO_MODELOS_2026-11.md`.
+- **Eixos:** os modelos de arquivo usam frente -Z e Y para cima, como o Godot. O interior que olha para o motorista vem com a face em +Z (`"front": [0, 0, 1]` no `.json`).
+- **Pivôs:** `base`, `back`, `back_base`, `top`, `center`, `rim` (conforme a peça; a tabela do inventário diz qual).
+- **Emissão da Meshy:** descartada em todos os modelos (eram manchas sem sentido).
+- **Cor:** gravada (bake) numa UV nova. Nunca reduzir com a UV da Meshy, que rasga a arte em cacos na redução.
+- **Compressor:** reclassificado como prop de oficina (é compressor de garagem, não peça de caminhão).
+- **Estante de metal (`Industrial_Metal_Shelf`):** ficou de fora. As prateleiras de grade viram lâminas na redução.
 
 ## 2026-11-14 · T-398 · Pinturas do caminhão do Takeshi Mori + LONA ESTAMPADA nas cargas lonadas (pedido do Marco)
 
@@ -3550,6 +3561,65 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
   servidor online antigo, ele não aceita pintura na lona: subir para 34 junto com o próximo APK (pendente com o
   coordenador; 3 testes fixam 33).
 
+## 2026-11-14 · T-394 · A voz de cada chefe, as falas novas e o editor ouvindo
+**Decidido pelo Marco (pedido da T-394):** cada chefe usa a voz que ele criou no ElevenLabs (amostra na pasta do
+personagem): Daigo Tanaka = `Homem_Jovem_adulto_ch1`, Reika Nakamura = `Mulher_jovem_animada`, Takeshi Mori =
+`Homem_Adulto_gord`, Ren Kurogane = `Homem_voz_energica_jovem`, Miyuki Kanzaki = `MUlher_voz_normal`, Renji Kuroda =
+`Homem_Jovem_boa`, Daichi Shirogane = `Homem_voz_forte_centrada` (os 7 nomes batem com os arquivos). As vozes ficam em
+`chefe_01`…`chefe_07` (status "escolhida" até chegar o áudio). Falas novas em japonês; o Marco cola o texto no
+ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelido>/voz/<id>.mp3` e roda o importador.
+**Decidido pelo Claude (confirmar):**
+- **Falas por chefe:** 16 de base (2 entrada, 3 provocação, 1 acelerada, 2 ao ultrapassar, 2 ao ser ultrapassado,
+  2 batida, 2 vitória, 2 derrota; a "acelerada" foi acrescentada para chegar às 16 pedidas) + 3 de revanche (Daigo,
+  Takeshi, Reika Nakamura, Ren, Miyuki) ou 2 de último chefe (Renji e Daichi) = 131 falas. Fonte única:
+  `tools/falas_chefes_t394.py` → `game/data/voices/chefe_0N/falas.tres` (`VoiceOwnLine`), `docs/AUDIO_VOZES.md`,
+  `docs/audio_falas_chefes_t394.csv`, `docs/REVISAO_JAPONES.md` seção 4 (todas pendentes de nativo).
+- **Na corrida o chefe fala só as falas dele** (`VoiceBank.candidates`); o perfil de 24 falas do banco fica de reserva.
+  Abertura do duelo: 1º encontro = entrada; caminhão nível 2 (2º encontro, fases 6 a 10) = revanche; rival de nível único
+  (fases 11 e 12) = último chefe (`RivalAppearance.duel_context`, `VoiceBank.opening_line`; vale também no "Testar
+  abertura" do editor e no botão Voz da aba Fases).
+- **Registro de fala:** Daigo kansai-ben (Homem de Naniwa); Reika Nakamura fala de Tóquio teatral (atashi); Takeshi fala de
+  velho (washi, -ja); Ren gíria jovem; Miyuki kyō-kotoba leve (-dosu, -e, ōkini); Renji keigo de negócios (cai quando
+  perde); Daichi fala de chefe yakuza (washi, -ja) **sem** marcar o dialeto de Hiroshima.
+- **Quem é diferente de quem** medido nas amostras (`tools/analisar_amostras_vozes_t394.py`: altura, melodia, sílabas/s).
+  Parecidas no original: Daigo × Ren e Takeshi × Daichi. O jogo separa com pós-processamento dentro de ±5% (Daigo altura
+  0,96; Ren 1,04 e vel. 1,02; Takeshi 1,03 e 0,98; Daichi 0,95 e 0,93; Renji vel. 1,04; Miyuki vel. 0,97). Regra de
+  "parecida": altura < 1,5 semitom, ritmo < 0,5 sílaba/s e melodia < 4 semitons (`VoiceCast.measured_close`).
+- **Editor:** botão "Amostra da voz" (ficha do rival e Banco de vozes) toca o mp3 do ElevenLabs direto da pasta do
+  personagem (só PC; não entra no jogo); lista das falas com a situação; "parecida no original" em cinza no Banco.
+- **Rival de nível único** também na garagem do editor (só o botão N1, Ctrl+2 não abre nível 2), na tabela de comparar,
+  no "copiar para o nível" e no teste rápido; o relatório conta 1 nível para eles ("8 de 20").
+- **Não tocado:** `game/data/rivals/boss_kanto/rival.tres` (alteração do Marco em andamento): o Daigo ainda corre com
+  `aniki_m40` até trocar a linha `voice` para `chefe_01` (o editor mostra o aviso "personagem e rival com vozes
+  diferentes"). Imagens do Daigo não geradas (a sessão não tinha a Meshy): prompts em `docs/IMAGENS_DAIGO.md`.
+
+## 2026-11-14 · T-391 · Interior da cabine como peças, POR DENTRO na garagem e mostradores do jogo
+
+**Decidido pelo Claude (confirmar).** Detalhes técnicos na seção "Interior como peças (T-391)" de `.claude/skills/godot-dekotora/SKILL.md`.
+- **6 peças em 5 encaixes**, fora da loja: `shop_hidden = true` + `unlock_flag = "interior_t391"`. A flag só liga pelo editor de rivais. Economia congelada: nenhuma delas se compra.
+  - `int_seat` (Bancos, `int_seat_t390`).
+  - `int_wheel` (Volante): `int_steer_t390` como opção extra; o `wheel_t348` continua o padrão.
+  - `int_cluster` (Quadro de instrumentos): 2 opções, `int_cluster_digital_t390` e `int_cluster_hybrid_t390`.
+  - `int_console` (Console central, `int_console_t390`).
+  - `int_hang` (Rádio PX, `int_cb_radio_t390`), no teto.
+- **Sem `accessory_id`**: não se montam por fora do caminhão; só aparecem dentro da cabine (`CockpitView`).
+- **Interior de fábrica não muda**: com o encaixe vazio fica o interior da T-348 (`wheel_t348`, banco do kit, mostradores desenhados).
+- **Garagem**: CÂMERA > POR DENTRO. Pode-se ver o caminhão com as peças de interior, sem precisar da corrida.
+- **Corrida**: câmera de dentro da cabine da T-325 (tecla F), opcional e nunca a padrão. O volante gira e o painel mostra velocidade e marcha.
+- **Mostradores**: os mostradores do jogo (velocidade e marcha) são desenhados num shader de 7 segmentos (`CockpitDisplay`).
+- **Classes novas**: `InteriorParts`, `CockpitFit`, `CockpitParts`, `CockpitDisplay`, `GarageInterior`.
+- **Teste**: `-- --only=interior_t391` (11/11). Ao varrer `data/parts`, pular `InteriorParts.is_interior(d)`, porque essas peças não têm `accessory_id`.
+
+## 2026-11-14 · T-392 · Props de oficina e escritório (garagem e menu)
+
+**Decidido pelo Claude (confirmar).** Detalhes técnicos na seção "Props de oficina (T-392)" de `.claude/skills/godot-dekotora/SKILL.md`.
+- **Escritório da Campanha** é o terraço da mesa do mapa do menu.
+- **Parede de ferramentas** fica solta, a oeste da plataforma da garagem.
+- **Ventilador** fica parado (malha única, sem animação).
+- **Relógio** tem mostrador novo, com números e a hora real do aparelho.
+- **Mapa** usa o contorno do papel do modelo (Meshy `route_map`, só a moldura) com o nosso Japão por dentro. O mapa é clicável só no menu (abre a Campanha).
+- **Estante** por código, com 4 prateleiras e a textura recortada da estante Meshy (que foi deixada de fora na T-390).
+
 ## 2026-11-14 · T-399 · Peças exclusivas dos 2 últimos chefes (lote 1, para o Marco aprovar o estilo)
 
 **Decidido pelo Claude (confirmar).** Detalhes em `docs/CONFERENCIA_MARCO.md` (seção T-399) e na skill `godot-dekotora` ("Peças dos chefes (T-399)").
@@ -3579,3 +3649,25 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
   gravada no `.tres` (conta no destaque do caminhão do chefe no editor); **preço proposto só no documento**.
 - **Grade só da família japonesa** (chata, JAC, curta, Canter); HAYATE e americana ficam para o lote 2.
 - **Neon de chão**: 2 desenhos novos feitos pelo jogo (`UnderglowFit` "uroko" e "deco"); os outros 4 não mudaram.
+
+## 2026-11-14 · T-407 · 6 rodas novas da Meshy como peças fora da loja (lote 1 da Parte 4 do 23F)
+
+**Decidido pelo Claude (confirmar).** Detalhes em `docs/CONFERENCIA_MARCO.md` (seção T-407) e em `docs/MESHY_CRIADOS.md`.
+- **Fora da loja**: as 6 rodas (`wheel_chrome_spokes`, `wheel_deep_dish`, `wheel_star`, `wheel_turbine`, `wheel_neon`,
+  `wheel_rusty_work`) são peças de roda com `shop_hidden` e flag `wheels_t407`, liberadas só no editor de rivais. Sem preço,
+  sem Fama e sem forma de obter no jogo.
+- **Raridade comum.**
+- **Modelo da Meshy**: `meshy-6` nas rodas (a `meshy-6-lite` foi descartada: aço genérico, sem os raios pedidos).
+- **LOD das peças de roda**: `model_lod` e `lod_m` = 12 m no catálogo (roda cheia até 12 m; dali até 60 m o LOD1). Na
+  qualidade Baixa só o LOD1.
+- **Material**: cromo e dourado do jogo; a luz neon `lamp_cyan` vai por máscara de código no anel da aba; a emissão que a
+  Meshy gerou foi descartada.
+
+## 2026-11-14 · T-409 · som do raio do duelo e TAM TAM TAM da chegada
+
+**Decidido pelo Claude (confirmar).** Detalhes em `docs/CONFERENCIA_MARCO.md` (seção T-409) e em `docs/AUDIO_ELEVENLABS.md`.
+- **Raio da abertura do duelo** = `duel_bolt_t409.wav` (o `duel_thunder` remixado: estalo, corpo e cauda curta). Opção
+  "Reduzir clarões" = −4 dB.
+- **Chegada** = `finish_slam_t409.wav` (TAM TAM TAM, 1,3 s) no corte lateral: 1ª batida com a câmera de lado (1,267 s depois
+  da linha) e 3ª no fim do corte. Uma vez por corrida, barramento SFX.
+- `duel_thunder.mp3`/`.wav` e `vs_taiko_hit` mantidos (os guardiões e a chuva seguem com `duel_thunder`).

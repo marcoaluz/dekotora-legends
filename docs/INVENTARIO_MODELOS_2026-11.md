@@ -118,7 +118,7 @@ e emissão 2048 (o lote `025123`, de interior, vem sem emissão). Escala de orig
 
 | Modelo | Por quê | Alternativa |
 | --- | --- | --- |
-| `Industrial_Metal_Shelf` (estante de metal) | As 5 prateleiras são grade de arame: a redução não consegue fechar os furos; com 5 mil triângulos viram lâminas triangulares atravessando a estante (`docs/capturas/novos/folha_deixados_de_fora.jpg`) | Estante por código (4 colunas + 5 chapas, ~200 triângulos) com a textura gravada desta. Se o Marco quiser, vira tarefa curta |
+| `Industrial_Metal_Shelf` (estante de metal) | As 5 prateleiras são grade de arame: a redução não consegue fechar os furos; com 5 mil triângulos viram lâminas triangulares atravessando a estante (`docs/capturas/novos/folha_deixados_de_fora.jpg`) | Estante por código (4 colunas + 5 chapas, ~200 triângulos) com a textura gravada desta. Se o Marco quiser, vira tarefa curta. **Feito na T-392** (estante por código; mapa com o nosso Japão) |
 | Versões "generate" (29) | Mesma malha da texturizada, sem textura | Nenhuma: ficam só em `docs/Referencias` |
 | Mapas de emissão (todos) | São manchas cinza sem sentido (até na lata e no extintor); nas luminárias também não marcam a lâmpada | A luz das luminárias e dos mostradores vem do jogo (material próprio, como no T-348) |
 
@@ -202,7 +202,7 @@ Por que gravar e não só reduzir: com a UV da Meshy (centenas de ilhas), reduzi
    (tarefa mecânica, delegada).
 2. **Volante**: trocar o `wheel_t348` (Tripo, licença pendente) pelo `steer_t390` (Meshy paga) na T-391? Recomendo trocar.
 3. **Quadro de instrumentos**: digital, analógico + tela, ou os dois como peça de interior à escolha?
-4. **Estante de metal**: refazer por código (tarefa curta) ou deixar sem estante?
+4. **Estante de metal**: refazer por código (tarefa curta) ou deixar sem estante? *(feito na T-392 (estante por código; mapa com o nosso Japão))*
 5. **Peças externas**: o para-choque, a frente/grade, o escapamento e o aro só viram peças da loja numa tarefa própria
    (encaixe medido, preço, catálogo). Turbo e bolsa de ar: usar como enfeite da oficina?
-6. **Mapa de rotas**: usar a moldura com o nosso mapa (Japão) na textura, ou o mapa inventado como está?
+6. **Mapa de rotas**: usar a moldura com o nosso mapa (Japão) na textura, ou o mapa inventado como está? *(feito na T-392 (estante por código; mapa com o nosso Japão))*

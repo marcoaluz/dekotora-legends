@@ -78,6 +78,15 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `CanvasItemMaterial` em modo aditivo; teste antes de depender de efeitos de `WorldEnvironment`.
 - Estrada pseudo-3D: desenhe com poucos nós (um `_draw()` ou uma malha); medir FPS no celular desde cedo.
 
+## Retratos sem fundo (T-393)
+
+- Retrato de personagem é PNG com transparência (sem o fundo cinza da Meshy). Atrás dele, use **sempre**
+  `PortraitBack.make(pic, PortraitBack.Look.LACQUER)` ou `PortraitBack.Look.NIGHT` (`game/scripts/ui/components/portrait_back.gd`).
+  O `pic` vira o quadro (usa o `custom_minimum_size` dele); o componente põe a luz de estúdio atrás e a imagem por cima, cortada no quadro. Sem ele, o busto flutua na caixa.
+- Usos atuais: `stage_card` (LACQUER), `reaction_box` (LACQUER), `protagonist_picker` (NIGHT), `mechanic_talk_box` (NIGHT), `creator/rival_list_view` (luz LACQUER).
+- Miniatura só do rosto: `StageCard.face_crop(t)` (`game/scripts/ui/components/stage_card.gd`) recorta o quadrado do rosto (x 22%..78%, y 6%..50% da altura).
+- Teste: `-- --only=t393` (`tests/test_portrait_alpha_t393.gd`). Capturas: `bash tools/capture_t393.sh`.
+
 ## Rede (Fase 6)
 
 - `ENetMultiplayerPeer.create_server(porta, max_clientes)` / `create_client(ip, porta)` (confirmados no 4.7.1);
@@ -1680,6 +1689,31 @@ Rodar sempre na raiz do projeto, em Git Bash, com `source tools/env.sh` (define 
   (`PartUnlocks.EDITOR_FLAGS`). Teste ou script que espera a peça na lista precisa ligar a flag antes.
 - **Armadilha (c)**: o `--only` de `game/tools_dev/make_thumbs_t271.gd` também acha as peças fora da loja (T-382).
 
+## Peças clássicas retiradas com substituta (T-389)
+
+- `RetiredParts.T389` (`game/scripts/data/retired_parts.gd`): id da clássica → substitutas em ordem, todas no MESMO encaixe. `RetiredParts.has()` já inclui essas 11: loja, garagem, bots, rivais e servidor tratam como peça retirada.
+- Migração: `LegacyParts.migrate(profile)` (`game/scripts/data/legacy_parts.gd`, pura, sem cena). É chamada em `GameState.migrate_profile`, depois de `ProfileBuilds.migrate` e **antes** de `_retire_old_parts` (que filtra peça retirada). Troca a clássica em toda montagem (em uso, guardadas e modelos salvos), dá a substituta de graça onde ela ficou montada e devolve o preço cheio da clássica (uma vez só).
+- Regra da substituta = "mesma cara": `LegacyParts.substitute(id, body, cab)`. Se a clássica aparecia no caminhão, vale a 1ª substituta que cabe; se estava só guardada (não cabia), a 1ª que também não cabe; sem caminhão, a 1ª da lista.
+- Registro no perfil: `legacy_t389` (`LegacyParts.KEY`: `refunded`, `granted`, `swapped`, `total`, `v`). Uma clássica já registrada nunca paga de novo.
+- Aviso: `legacy_notice` (`LegacyParts.NOTICE`). `GameState.take_legacy_notice()` lê e apaga (uma vez). A garagem mostra o texto com `legacy_text(n)` de `game/scripts/ui/garage_screen.gd`. Esse script NÃO tem `class_name`: use `load("res://scripts/ui/garage_screen.gd").legacy_text(n)`.
+- Backup: `GameState._backup_profile(tag)` grava em `backups_root` + `tag/`; a migração usa `tag = "t389"`, então o padrão é `user://backups/t389/`. Os testes trocam `backups_root` para `user://test_backups/` (`tests/run_tests.gd`); o teste da T-389 usa `user://test_backups_t389/`.
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=legacy_parts_t389` (`tests/test_legacy_parts_t389.gd`; fixture `tests/fixtures/profile_t389_beto.json`).
+- **Teste novo que precisa de uma dessas peças deve COMPRAR A SUBSTITUTA, não a clássica.** A clássica não se compra mais (`gs.buy` devolve falso). A lista das 11 está em `retired_parts.gd` (`T389`); para pegar a substituta certa use `LegacyParts.substitute(id, body, cab)`.
+
+## Modelos Meshy da T-390
+
+- Modelos Meshy da T-390: teste `-- --only=meshy_t390`; depois de qualquer `--import` dos .glb novos, rodar `bash tools/import_textures_3d.sh game/assets/props/workshop game/assets/vehicles/dekotora/accessories/meshy game/assets/vehicles/dekotora/interior/meshy game/assets/vehicles/dekotora/interior/meshy/lod`.
+
+## Pinturas de chefe na 2ª vitória (T-397)
+
+- Regra do Marco: pintura de chefe é LENDÁRIA e só sai depois de vencer o chefe `RivalDef.reward_wins` vezes na Campanha (padrão 2; a 2ª vitória contra a Reika Nakamura = f02 + f08). Vitórias valem só em fases de chefe DIFERENTES (`BossRewards.wins`); a mesma fase não conta de novo.
+- `game/scripts/data/boss_rewards.gd` (`BossRewards`, puro): `paints_of(rival)` = peças com `PartDef.reward_of` = id do chefe nos encaixes de pintura (mural, traseira, teto); `items_of(rival)` = pinturas + `RivalDef.win_rewards` (`"part:<id>"` ou `"mech:<id>"`); `unlocked_by(stage, campaign)`; `due(profile, campaign)` lista o que já deve ser entregue; `is_boss_paint(d)`.
+- Entrega: `BossRewards.due` → `GameState.grant_boss_item(key)` (de graça, UMA vez). A marca fica em `profile["campaign"]["given"]` (`CampaignProgress._given`, mesmo mecanismo da T-337): quem já tem o item não ganha de novo; a checagem roda ao fim de cada corrida da Campanha e ao abrir o perfil (idempotente).
+- Peça nova com `reward_of` entra sozinha na lista; não precisa mexer em `boss_rewards.gd`.
+- Garagem de teste: `--boss-won=<rival>` (ex.: `--boss-won=boss_punk` = Reika Nakamura) lido em `game/scripts/ui/garage_debug.gd`; com `--demo` aplica a vitória em todas as fases de chefe desse rival (destrava as pinturas dele).
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=paint_t397` (`tests/test_paint_t397.gd`).
+- **Armadilha (nome da Reika Nakamura)**: o nome dela é SEMPRE "Reika Nakamura" (com sobrenome). `test_old_names_t380` falha se aparecer o primeiro nome sem o sobrenome em textos ou no código (exceto a tabela de aliases de `tools/campaign_story_t380.py`).
+
 ## Lona estampada e pinturas do Takeshi Mori (T-398)
 
 - Nas cargas lonadas a pintura vai NA LONA (`TarpSkin`, `game/scripts/truck/tarp_skin.gd`): Lona verde/graneleira = mural
@@ -1698,6 +1732,41 @@ Rodar sempre na raiz do projeto, em Git Bash, com `source tools/env.sh` (define 
 - Importador: pasta `Pintura Caminhão` (sem o "do") aceita (`PERSON_PAINTS`); teto em pé com a própria proporção
   `roof_own_aspect`; mural com `mural_aspect` = proporção da imagem (sem corte de 1%).
 
+## Vozes dos chefes (T-394)
+
+- Falas próprias de uma voz: `game/data/voices/<voz>/falas.tres` (Resource `VoiceLinesDef` com itens `VoiceOwnLine`,
+  `game/scripts/data/voice_lines_def.gd` e `voice_own_line.gd`). Hoje só as 7 vozes de chefe (`chefe_01` a `chefe_07`) têm.
+- Fonte das falas: `tools/falas_chefes_t394.py`. Depois de mudar qualquer fala, rode `python -I tools/gen_vozes_chefes_t394.py`
+  e depois `godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd` (os documentos saem de `tools_dev/voice_docs_t394.gd`).
+  Não existe `--only=voices_t394`: o gerador de documentos gera tudo de uma vez.
+- Abertura de duelo: `VoiceBank.opening_line(voice_id, context, allow_strong, rng)` (`game/scripts/sim/voice_bank.gd`) escolhe a fala
+  pelo contexto; o contexto vem de `RivalAppearance.duel_context(rv, level)` (`game/scripts/data/rival_appearance.gd`),
+  que devolve `"rematch"` (revanche), `"final"` (último chefe) ou `""`.
+- Regra: voz que tem falas próprias fala SÓ essas na corrida (`VoiceBank.candidates`); as falas de banco da voz ficam de reserva.
+- Armadilha: romaji antigo com macron em maiúscula (a forma com "ū" maiúsculo do nome de um chefe) quebra
+  `game/tests/test_old_names_t380.gd`. Use sempre o nome novo dos chefes ao escrever falas ou dados.
+
+## Interior como peças (T-391)
+
+- Peças: `game/data/parts/int_*_t390.tres` (6, em 5 encaixes `int_seat`, `int_wheel`, `int_cluster`, `int_console`, `int_hang`), todas com `shop_hidden = true` e `unlock_flag = &"interior_t391"` (só o editor de rivais liga). Não têm `accessory_id`: `TruckNode.apply_loadout` pula; só aparecem na cabine (`CockpitView`).
+- Armadilha: testes que varrem `data/parts` precisam pular `InteriorParts.is_interior(d)`. Já é feito em `tests/test_part_overlap_scene_t373.gd`.
+- `game/scripts/data/interior_parts.gd` (`InteriorParts`, puro): lista de slots (`SLOTS`), `MODELS` (id da peça -> modelo, tipo de encaixe e `display`), `is_interior`, `has_model`, `fit_of(installed)`.
+- Cabine: `game/scripts/road3d/cockpit/cockpit_fit.gd` (`CockpitFit`, medidas do encaixe), `cockpit_parts.gd` (`CockpitParts`, monta as peças), `cockpit_display.gd` (`CockpitDisplay`, mostradores do jogo em shader de 7 segmentos). Sem peça instalada vale o interior de fábrica da T-348 (`wheel_t348`, banco do kit, mostradores desenhados).
+- Garagem: `game/scripts/ui/garage_interior.gd` (`GarageInterior`), aberta por CÂMERA > POR DENTRO.
+- Corrida: a câmera de dentro (T-325, tecla F) mostra as peças e o painel; volante gira e painel mostra velocidade e marcha (`cockpit_driver.gd`, `cockpit_glue.gd`).
+- Materiais do interior (Meshy): `look.textured()` usa `finish 11` com `use_vcol 0`. Não mudar isso sem rodar `--only=interior_t391`.
+- Comandos: ver a linha "Peças de interior da cabine (T-391)" em `docs/STATUS.md` (garagem `--interior-parts=all|hybrid --view=inside`; corrida `--cockpit --interior-parts=all`).
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=interior_t391` (`tests/test_interior_t391.gd`, 11/11). Prints: `bash tools/capture_t391.sh [PASTA] [casos]`.
+
+## Props de oficina (T-392)
+
+- Layout em `game/scripts/props/prop_layout.gd` (`PropLayout`): o tier de cada prop é a qualidade mínima em que ele aparece.
+- Props repetidos vão em MultiMesh (`PropDecor`, `PropFrame`).
+- Prop novo precisa passar em `-- --only=props_t392` antes de ir para o jogo.
+- Armadilha: não guardar `Mesh` ou `Shader` em `static var`. O Godot acusa "resources still in use at exit".
+- Armadilha: lambdas copiam a variável local. Para injetar a hora (relógio), mude o dicionário com merge em vez de trocá-lo por outro.
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=props_t392`. Cena de prints: `game/scenes/tools/props_view_t392.tscn` (args `--place=garage|office --views=... --out=PASTA [--day] [--quality=N] [--measure] [--no-props]`).
+
 ## Peças dos chefes (T-399)
 
 Peças exclusivas do Daichi (`boss_oyabun`, dragão) e do Renji (`boss_suit`, art déco). Catálogo: campo `boss_t399` = dono e
@@ -1714,3 +1783,26 @@ Peças exclusivas do Daichi (`boss_oyabun`, dragão) e do Renji (`boss_suit`, ar
 - **Armadilha (c)**: a caixa da placa (`t231_kit.plate_box`) e o friso de cima do traseiro (`rear_t231._lip`) têm faces no
   mesmo plano também nas peças da loja; o teste da T-399 aceita só esses pares (`KIT_COPLANAR`).
 - **Armadilha (d)**: `previews/` tem `.gdignore`: as prévias não entram no APK (o peso conta só .glb e miniaturas).
+
+## Rodas da Meshy (T-407)
+
+Comandos (Git Bash, raiz do projeto, depois de `source tools/env.sh`):
+- `"$BLENDER" -b --factory-startup -P blender/scripts/build_t407_wheels.py -- --only id1,id2,id3 --sheet PASTA`
+- `python -I tools/gen_t407_data.py`
+- `bash tools/import_textures_3d.sh game/assets/vehicles/dekotora/accessories/meshy/wheels_t407 game/assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod`
+- `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=wheels_t407`
+- `PYTHONIOENCODING=utf-8 python -I tools/capture_t407.py`
+
+Armadilhas:
+- **Ordem no sorteio**: os ids começam com `wheel_` para ficarem por último no sorteio das peças fora da loja do
+  `test_part_overlap` (a lista de ids sai em ordem alfabética).
+- **LOD**: `TruckWheels.attach_part` lê `model_lod` e `lod_m`; o LOD1 tem a meta `part_lod`, que as medidas de encaixe ignoram.
+- **Triângulos**: o importador do Godot solta de 0 a 3 triângulos do `.glb` que o Blender conta; o teste aceita 0,5% no catálogo.
+- **Cubo de fábrica**: a roda nova fica por cima do cubo de fábrica, que sobra além da face do pneu. Para medir, use
+  `game/tools_dev/probe_t407_wheel_face.gd` (`godot --headless --path game -s res://tools_dev/probe_t407_wheel_face.gd`).
+
+## Sons da largada/chegada (T-409)
+
+- **FinishSlam** (`game/scripts/audio/finish_slam.gd`): lê `RaceCinema.cut_kind()` e `cut_elapsed()` depois da câmera; toca o TAM TAM TAM uma vez por corrida, no corte lateral.
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=t409`.
+- Armadilha: em teste IN_TREE que toca som, faça `player.stop()` e `player.stream = null` no fim; senão aparecem `ObjectDB instances leaked` e `resources still in use`.
