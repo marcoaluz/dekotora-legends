@@ -31,6 +31,13 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	open.custom_minimum_size.x = 150.0
 	open.disabled = v == null
 	head.add_child(open)
+	var sample: Button = GarageStyle.chip_button(Tr.t("creator.voice.sample"), "", false, 26)   # T-394: timbre (ElevenLabs mp3)
+	sample.name = "VoiceSample"
+	sample.clip_text = false
+	sample.custom_minimum_size.x = 150.0
+	sample.disabled = EditorVoice.sample_file(vid) == ""
+	sample.tooltip_text = Tr.t("creator.voice.sample_hint", [v.elevenlabs_name if v != null and v.elevenlabs_name != "" else "-"])
+	head.add_child(sample)
 	var bank: Button = GarageStyle.chip_button(Tr.t("creator.voice.bank"), "", false, 26)
 	bank.name = "VoiceBank"
 	bank.clip_text = false
@@ -71,6 +78,10 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	open.pressed.connect(func() -> void:
 		lines_open = not lines_open
 		list.visible = lines_open)
+	sample.pressed.connect(func() -> void:
+		var r: Dictionary = ev.play_sample(vid)
+		cap.text = Tr.t("creator.voice.sample_playing", [v.elevenlabs_name]) if bool(r.get("ok", false)) else Tr.t("creator.voice.sample_missing")
+		cap.add_theme_color_override("font_color", GarageStyle.CYAN if bool(r.get("ok", false)) else GarageStyle.DIM))
 
 
 ## One line of the voice list: play button, id, Portuguese caption, and "sem áudio ainda" in grey when no file.
@@ -87,6 +98,9 @@ static func line_row(ev: EditorVoice, vid: String, lid: String, cap: Label) -> H
 	b.pressed.connect(func() -> void: show_play(cap, ev.play(vid, lid)))
 	h.add_child(b)
 	var name: String = Tr.t("creator.voice.line." + lid) if lid in VoiceBank.BOSS_LINES else lid
+	var own: VoiceOwnLine = VoiceBank.line_of(vid, lid) as VoiceOwnLine     # T-394: "Revanche · rematch_2"
+	if own != null:
+		name = "%s · %s" % [Tr.t("creator.voice.sit." + own.situation), lid]
 	var tx: Dictionary = VoiceBank.text(vid, lid)
 	var body: String = String(tx.get("pt", "")) if has_text else Tr.t("creator.voice.no_text")
 	var l: Label = GarageStyle.text("%s  %s" % [name, body], 11, GarageStyle.TEXT if has_audio else GarageStyle.DIM, false)
@@ -135,6 +149,10 @@ static func voice_label(vid: String) -> String:
 	var parts: PackedStringArray = [nm, Tr.t(ak) if Tr.t(ak) != ak else v.archetype, Tr.t("creator.voice.uso." + v.uso)]
 	if v.waiting():
 		parts.append(Tr.t("creator.voice.status.aguardando"))
+	elif v.chosen():                                           # T-394: real ElevenLabs voice chosen by Marco
+		parts.append(Tr.t("creator.voice.status." + v.status))
+	if v.elevenlabs_name != "":
+		parts.append(v.elevenlabs_name)
 	return " · ".join(parts)
 
 

@@ -91,6 +91,14 @@ func row(vid: String) -> PanelContainer:
 	b.custom_minimum_size.x = 110.0
 	b.pressed.connect(func() -> void: listen(vid))
 	h.add_child(b)
+	if v.sample_path != "":                                    # T-394: timbre sample (the ElevenLabs mp3 of the character)
+		var sb: Button = GarageStyle.chip_button(Tr.t("creator.voice.sample"), "", false, 24)
+		sb.name = "Sample"
+		sb.clip_text = false
+		sb.custom_minimum_size.x = 120.0
+		sb.disabled = EditorVoice.sample_file(vid) == ""
+		sb.pressed.connect(func() -> void: listen_sample(vid))
+		h.add_child(sb)
 	var txt := VBoxContainer.new()
 	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	txt.add_theme_constant_override("separation", 0)
@@ -108,13 +116,19 @@ func row(vid: String) -> PanelContainer:
 		flags.append(Tr.t("creator.voice.similar", [", ".join(sim)]))
 		if color != GarageStyle.BAD:
 			color = GarageStyle.GOLD
+	var raw: Array[String] = VoiceCast.similar_raw(vid).filter(func(x: String) -> bool: return not x in sim)
+	if not raw.is_empty():                                     # T-394: alike in the sample, kept apart by the fx
+		flags.append(Tr.t("creator.voice.similar_raw", [", ".join(raw)]))
+		if color == GarageStyle.DIM:
+			p.set_meta("flag", "similar_raw")
 	if not flags.is_empty():
 		var f: Label = GarageStyle.text(" · ".join(flags), 11, color)
 		f.name = "Flags"
 		f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		f.custom_minimum_size = Vector2(40, 0)
 		txt.add_child(f)
-		p.set_meta("flag", "repeated" if color == GarageStyle.BAD else "similar")
+		if color != GarageStyle.DIM:
+			p.set_meta("flag", "repeated" if color == GarageStyle.BAD else "similar")
 	var audio: int = 0
 	for lid in EditorVoice.lines_of(vid):
 		if VoiceBank.audio_path(vid, lid) != "":
@@ -136,6 +150,14 @@ func listen(vid: String) -> Dictionary:
 		return {}
 	var r: Dictionary = EditorVoice.of(self).play(vid, lid)
 	RivalVoiceView.show_play(_cap, r)
+	return r
+
+
+## T-394: plays the timbre sample of the voice (or says it is missing).
+func listen_sample(vid: String) -> Dictionary:
+	var v: VoiceDef = VoiceBank.voice(vid)
+	var r: Dictionary = EditorVoice.of(self).play_sample(vid)
+	_cap.text = Tr.t("creator.voice.sample_playing", [v.elevenlabs_name if v != null else vid]) if bool(r.get("ok", false)) 		else Tr.t("creator.voice.sample_missing")
 	return r
 
 

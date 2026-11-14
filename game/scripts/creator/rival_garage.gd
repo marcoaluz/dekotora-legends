@@ -4,8 +4,9 @@ extends "res://scripts/ui/garage_screen.gd"
 ## perfil do jogador nem para a rede); as regras de encaixe, a camera (arrastar gira, sem giro automatico), dia/noite e
 ## a previa sao as da garagem. Cada alteracao vira o nivel e grava data/rivals/<id>/nivel_<n>.tres (desfazer/refazer).
 ## Barra de cima: numeros do caminhao (massa, torque, 0-100, destaque) com os do caminhao do jogador; barra do rival:
-## nivel 1/2/3, avisos (nivel mais fraco que o anterior, problemas do validador), desfazer, refazer, testar corrida e
-## voltar a ficha. Atalhos: Ctrl+Z / Ctrl+Y, Ctrl+1..3 troca o nivel, F5 testa a corrida, Esc volta a ficha.
+## nivel 1/2 (T-394: so o N1 nos rivais de nivel unico, Renji Kuroda e Daichi Shirogane), avisos (nivel 2 mais fraco que o
+## 1, problemas do validador), desfazer, refazer, testar corrida e voltar a ficha. Atalhos: Ctrl+Z / Ctrl+Y, Ctrl+1..2
+## troca o nivel, F5 testa a corrida, Esc volta a ficha.
 
 const GAME_STATE := "res://scripts/autoload/game_state.gd"
 
@@ -24,6 +25,9 @@ func _ready() -> void:
 			RivalSession.current_id = a.substr(16)
 		elif a.begins_with("--editor-level="):
 			RivalSession.current_level = clampi(int(a.substr(15)), 1, RivalCatalog.LEVELS)
+	var rv0: RivalDef = RivalCatalog.find(RivalSession.current_id)
+	if rv0 != null:                                      # T-394: a single-level rival never opens a Level 2
+		RivalSession.current_level = clampi(RivalSession.current_level, 1, rv0.level_count())
 	RivalSandbox.enter(g, RivalSession.current_id, RivalSession.current_level)
 	_rv = RivalCatalog.find(RivalSession.current_id)
 	var tmp: Node = load(GAME_STATE).new()               # numeros do caminhao do jogador (perfil real, sem tocar nele)
@@ -78,10 +82,16 @@ func back_to_editor() -> void:
 
 
 func switch_level(n: int) -> void:
-	if n == RivalSandbox.level_n or n < 1 or n > RivalCatalog.LEVELS:
+	if n == RivalSandbox.level_n or n < 1 or n > _level_count():
 		return
 	RivalSession.current_level = n
 	_reload(RivalSandbox.rival_id)
+
+
+## T-394: levels of the rival being edited (1 for Renji Kuroda / Daichi Shirogane, else 2).
+func _level_count() -> int:
+	var rv: RivalDef = RivalCatalog.find(RivalSandbox.rival_id) if RivalSandbox.rival_id != "" else null
+	return rv.level_count() if rv != null else RivalCatalog.LEVELS
 
 
 func _reload(id: String) -> void:
@@ -138,7 +148,7 @@ func _build_rival_bar() -> void:
 	_rbar.add_child(name)
 	if _rv != null and _rv.boss:
 		_rbar.add_child(EngravedTag.make(Tr.t("creator.boss_tag", [maxi(_rv.boss_rank, 1)]), 11))
-	for n in range(1, RivalCatalog.LEVELS + 1):
+	for n in range(1, _level_count() + 1):                     # T-394: single-level rival = only N1
 		var b: Button = GarageStyle.chip_button("N%d" % n, "", false, 28)
 		b.name = "Lv%d" % n
 		b.clip_text = false
@@ -169,7 +179,7 @@ func _refresh_bar() -> void:
 			GarageStyle.style_chip(b, n == RivalSandbox.level_n)
 	var lines: PackedStringArray = []
 	if _levels_stats.is_empty():
-		for n in range(1, RivalCatalog.LEVELS + 1):
+		for n in range(1, _level_count() + 1):
 			_levels_stats[n] = RivalTruck.stats(RivalCatalog.level(RivalSandbox.rival_id, n))
 	_levels_stats[RivalSandbox.level_n] = cur
 	for w in RivalTruck.ladder_warnings(_levels_stats):
@@ -225,7 +235,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		redo() if k.shift_pressed else undo()
 	elif k.ctrl_pressed and k.keycode == KEY_Y:
 		redo()
-	elif k.ctrl_pressed and k.keycode in [KEY_1, KEY_2, KEY_3]:
+	elif k.ctrl_pressed and k.keycode in [KEY_1, KEY_2]:
 		switch_level(int(k.keycode - KEY_0))
 	elif k.keycode == KEY_F5:
 		test_race()

@@ -17,7 +17,7 @@ static var test_level: int = 1
 
 static func build(box: VBoxContainer, ed: Node, rv: RivalDef, compare_open: bool = false) -> void:
 	var id: String = String(rv.id)
-	var sec: Label = UiKit.heading(Tr.t("creator.sec.levels").to_upper(), 14, GarageStyle.CYAN)
+	var sec: Label = UiKit.heading(Tr.t("creator.sec.levels" if rv.level_count() >= 2 else "creator.sec.level_single").to_upper(), 14, GarageStyle.CYAN)
 	sec.name = "Levels"
 	box.add_child(sec)
 	var stats: Dictionary = {}
@@ -145,7 +145,7 @@ static func _other_copy(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	row.add_child(src)
 	var to := OptionButton.new()
 	to.name = "CopyTarget"
-	for n in range(1, RivalCatalog.LEVELS + 1):
+	for n in range(1, (rv.level_count() if rv != null else RivalCatalog.LEVELS) + 1):   # T-394: single level = only N1
 		to.add_item(Tr.t("creator.to_level", [n]))
 	row.add_child(to)
 	var go: Button = GarageStyle.chip_button(Tr.t("creator.btn.copy"), "", false, 26)
@@ -166,9 +166,11 @@ static func _quick_test(box: VBoxContainer, ed: Node) -> void:
 	_opt(row, "TestRoute", ROUTES.map(func(r: String) -> String: return Tr.t("route." + r)), test_route, func(i: int) -> void: test_route = i)
 	_opt(row, "TestTime", TIMES.map(func(t: String) -> String: return Tr.t("creator.time." + t)), test_time, func(i: int) -> void: test_time = i)
 	var lv_names: Array = []
-	for n in range(1, RivalCatalog.LEVELS + 1):
+	var rv_t: RivalDef = RivalCatalog.find(RivalSession.current_id) if RivalSession.current_id != "" else null
+	var count: int = rv_t.level_count() if rv_t != null else RivalCatalog.LEVELS     # T-394: single level = only N1
+	for n in range(1, count + 1):
 		lv_names.append(Tr.t("creator.level_n", [n]))
-	test_level = clampi(test_level, 1, RivalCatalog.LEVELS)
+	test_level = clampi(test_level, 1, count)
 	_opt(row, "TestLevel", lv_names, test_level - 1, func(i: int) -> void: test_level = i + 1)
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 6)
@@ -233,12 +235,13 @@ static func prepare_test(gs: Node, intro_only: bool) -> bool:
 static func compare_table(gs: Node, rv: RivalDef) -> GridContainer:
 	var g := GridContainer.new()
 	g.name = "CompareTable"
-	g.columns = 2 + RivalCatalog.LEVELS
+	var count: int = rv.level_count() if rv != null else RivalCatalog.LEVELS        # T-394: single level = 1 column
+	g.columns = 2 + count
 	g.add_theme_constant_override("h_separation", 12)
 	var mine: Dictionary = RivalTruck.stats_of_state(gs)
 	var cols: Array = [{"title": Tr.t("creator.my_truck"), "stats": mine, "body": String(RivalSandbox.real_profile(gs).get("body", "base")),
 		"cab": CabCatalog.normalize(RivalSandbox.real_profile(gs).get("cab", ""))}]
-	for n in range(1, RivalCatalog.LEVELS + 1):
+	for n in range(1, count + 1):
 		var lv: RivalLevelDef = RivalCatalog.level(String(rv.id), n) if rv != null else null
 		cols.append({"title": Tr.t("creator.level_n", [n]), "stats": RivalTruck.stats(lv), "body": lv.body if lv != null else "",
 			"cab": lv.cab if lv != null else ""})

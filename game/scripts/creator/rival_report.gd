@@ -32,8 +32,10 @@ static func check_all() -> Dictionary:
 	var problems: Array = []
 	var ready_rivals: int = 0
 	var levels_ready: int = 0
+	var levels_total: int = 0                                     # T-394: a single-level rival counts 1, not 2
 	for rv in RivalCatalog.all():
 		var id: String = String(rv.id)
+		levels_total += rv.level_count()
 		var levels: Array = []
 		var stats: Dictionary = {}
 		var all_ready: bool = true
@@ -57,7 +59,8 @@ static func check_all() -> Dictionary:
 		if all_ready:
 			ready_rivals += 1
 		rows.append({"rival": rv, "levels": levels, "warnings": warns, "stages": stages_of(id)})
-	return {"total": rows.size(), "ready_rivals": ready_rivals, "levels_ready": levels_ready, "problems": problems, "rows": rows}
+	return {"total": rows.size(), "ready_rivals": ready_rivals, "levels_ready": levels_ready, "levels_total": levels_total,
+		"problems": problems, "rows": rows}
 
 
 ## Text of the report (Markdown, pt-BR).
@@ -66,10 +69,10 @@ static func markdown(r: Dictionary, date: String) -> String:
 	md.append("# REPORT_RIVAIS — rivais congelados (T-314)")
 	md.append("")
 	md.append("Gerado pelo editor de rivais (\"Congelar rivais\") em %s. Fonte: `game/data/rivals/<id>/` (rival.tres + nivel_1.tres + nivel_2.tres)." % date)
-	md.append("Regra de aparição (T-375): 1º encontro = Nível 1; do 2º em diante = Nível 2 (a etapa pode forçar um nível: o chefe pode usar o Nível 2 no duelo final).")
+	md.append("Regra de aparição (T-375): 1º encontro = Nível 1; do 2º em diante = Nível 2. A fase pode forçar o nível: fases 1 a 5 = Nível 1, 6 a 10 = Nível 2, 11 e 12 = nível único (Renji Kuroda e Daichi Shirogane têm 1 só caminhão, já no nível final; T-380). O contador de encontros fica no save (`rival_encounters`).")
 	md.append("")
-	md.append("- Rivais: **%d** · com os %d níveis prontos: **%d** · níveis prontos: **%d de %d**" % [int(r["total"]), RivalCatalog.LEVELS, int(r["ready_rivals"]),
-		int(r["levels_ready"]), int(r["total"]) * RivalCatalog.LEVELS])
+	md.append("- Rivais: **%d** · com todos os níveis prontos: **%d** · níveis prontos: **%d de %d** (rival de nível único conta 1)" % [int(r["total"]),
+		int(r["ready_rivals"]), int(r["levels_ready"]), int(r.get("levels_total", int(r["total"]) * RivalCatalog.LEVELS))])
 	md.append("- Problemas: **%d**" % (r["problems"] as Array).size())
 	md.append("")
 	md.append("## Rivais")

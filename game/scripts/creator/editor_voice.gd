@@ -75,7 +75,8 @@ static func _apply_volume(idx: int, v: float) -> void:
 	AudioServer.set_bus_mute(idx, v <= 0.001)
 
 
-## Lines of the voice in the editor list: the bank lines of its profile + the boss exclusive slots.
+## Lines of the voice in the editor list: the bank lines of its profile + the boss exclusive slots. T-394: a voice with
+## its own lines (the 7 bosses) lists only them (that is what it says in the race; the bank profile is a reserve).
 static func lines_of(voice_id: String) -> Array[String]:
 	var out: Array[String] = []
 	var v: VoiceDef = VoiceBank.voice(voice_id)
@@ -84,9 +85,22 @@ static func lines_of(voice_id: String) -> Array[String]:
 	for k in VoiceBank.BOSS_LINES:
 		if v.exclusive_lines.has(k):
 			out.append(k)
+	if VoiceBank.has_own(voice_id):
+		out.append_array(VoiceBank.own_ids(voice_id))
+		return out
 	for id in v.lines:
 		out.append(String(id))
 	return out
+
+
+## T-394: absolute path of the timbre sample of the voice (the mp3 Marco made in ElevenLabs, in the character folder;
+## "" = none or missing). Editor only: the file lives in docs/, outside the game.
+static func sample_file(voice_id: String) -> String:
+	var v: VoiceDef = VoiceBank.voice(voice_id)
+	if v == null or v.sample_path == "":
+		return ""
+	var p: String = ProjectSettings.globalize_path("res://").path_join("..").path_join(v.sample_path).simplify_path()
+	return p if FileAccess.file_exists(p) else ""
 
 
 ## A sample line of the voice (random from the profile; a boss exclusive line with text comes first in the draw too).
@@ -98,11 +112,10 @@ static func sample_line(voice_id: String, rng: RandomNumberGenerator) -> String:
 	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else ""
 
 
-## Line to hear "in context" (stage row, duel intro): the boss entrance when written, else a duel-start line.
-static func context_line(voice_id: String, rng: RandomNumberGenerator) -> String:
-	if VoiceBank.has_text(voice_id, "boss_intro"):
-		return "boss_intro"
-	var lid: String = VoiceBank.pick(voice_id, "duel_start", true, rng)
+## Line to hear "in context" (stage row, duel intro): the boss opening for that duel (T-394: `context` = "rematch" |
+## "final" | "", RivalAppearance.duel_context), else a duel-start line, else any line.
+static func context_line(voice_id: String, rng: RandomNumberGenerator, context: String = "") -> String:
+	var lid: String = VoiceBank.opening_line(voice_id, context, true, rng)
 	return lid if lid != "" else sample_line(voice_id, rng)
 
 
@@ -127,6 +140,26 @@ func play(voice_id: String, line_id: String) -> Dictionary:
 		ok = true                                  # tests: the file exists (nothing is played)
 	last = {"voice": voice_id, "line": line_id, "text": text, "ok": ok, "path": path}
 	started.emit(voice_id, line_id, text, ok)
+	return last
+
+
+## T-394: plays the timbre sample of the voice (the ElevenLabs mp3 in docs/Personagens). {"ok", "path"}. Never an error.
+func play_sample(voice_id: String) -> Dictionary:
+	var path: String = sample_file(voice_id)
+	var ok: bool = false
+	if path != "" and not quiet and _player != null:
+		var s := AudioStreamMP3.new()
+		s.data = FileAccess.get_file_as_bytes(path)
+		s.loop = false
+		if s.get_length() > 0.0:
+			_apply_fx(null)                         # the sample as it was made (no post-processing)
+			_player.stop()
+			_player.stream = s
+			_player.play()
+			ok = true
+	elif path != "" and quiet:
+		ok = true
+	last = {"voice": voice_id, "line": "sample", "text": {}, "ok": ok, "path": path}
 	return last
 
 

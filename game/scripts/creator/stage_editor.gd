@@ -285,7 +285,7 @@ func play_voice(stage_id: String) -> Dictionary:
 		return {}
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	var lid: String = EditorVoice.context_line(vid, rng)
+	var lid: String = EditorVoice.context_line(vid, rng, RivalAppearance.duel_context(rv, s.rival_level))   # T-394
 	if lid == "":
 		say(Tr.t("creator.voice.sample_none"))
 		return {}
