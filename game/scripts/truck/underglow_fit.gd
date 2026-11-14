@@ -10,6 +10,11 @@ extends RefCounted
 ##    do fundo dela, com o topo sempre AXLE_GAP abaixo do centro da roda (para-lamas de fabrica e comprados ficam acima
 ##    do eixo: nunca se cruzam);
 ##  - mancha de luz no asfalto (material glow_*: AccessoryGlow, a cor vem da 1a lampada da peca).
+## T-386 (decisao 2 do Marco: "subir ate o chassi"): a linha sobe ate RENTE ao fundo da carroceria/chassi que esta em
+## cima dela (TOP_GAP abaixo do `ceil` medido por caminhao na tabela TABLE: a altura que cobre a maior parte da linha);
+## o que fica mais baixo que isso na linha (para-lama de fabrica, tanque, travessa) sai pelos bloqueios medidos nessa
+## altura. Cada desenho sobe ate o topo dele encostar (KIND_TOP), entao o tubo/LED continua por baixo do canal (o "fio de
+## luz" visto de baixo e a mancha no asfalto ficam). Sem `ceil` na tabela: a linha de antes (LIFT/AXLE_GAP).
 ## Desenho no catalogo (`underglow.kind`): tube (neon continuo num canal), dash (tracejado), twin (2 linhas) ou led
 ## (trilho cromado com LEDs). Cor da estrutura e da luz pela garagem (DecoStyle: deco_body, deco_neon, deco_led).
 ## O que estiver na linha (suporte do tanque, para-barro de fabrica...) sai pela tabela TABLE (medida por
@@ -17,6 +22,9 @@ extends RefCounted
 
 const FIT := "underglow"
 const INSET: float = 0.20            # m para dentro da face de fora da saia (proposta T-288 aprovada)
+## T-386: subida ate o fundo, a linha vai mais 8 cm para dentro: na altura nova as saias classicas (skirt_chrome,
+## skirt_light_bar, side_bumper_dx, ponto fixo) chegam ate 1,08 m do centro e o LED sai 6,5 cm da linha.
+const INSET_LIFTED: float = 0.28
 const LIFT: float = 0.12             # m acima do fundo da saia (floor_y)
 const AXLE_GAP: float = 0.05         # m: topo da peca abaixo do centro da roda mais baixa daquele lado
 const TYRE_GAP: float = 0.04         # m alem do cilindro do pneu (+3 cm da zona) na altura da peca
@@ -31,6 +39,10 @@ const GLOW_OUT: float = 0.25         # m: centro da mancha para fora da linha do
 const GLOW_END: float = 0.25         # m alem de cada ponta do trecho
 const GLOW_Y: float = 0.012
 const KINDS: Array[String] = ["tube", "dash", "twin", "led"]
+## Topo de cada desenho acima da linha (segment): sobe (Y_HI - topo) para o topo de todos ficar em y + Y_HI.
+const KIND_TOP: Dictionary = {"tube": 0.06, "dash": 0.051, "twin": 0.085, "led": 0.045}
+const TOP_GAP: float = 0.003         # m: topo da peca abaixo do fundo medido (`ceil`) - encosta sem entrar
+const NO_LIFT: float = -1.0          # layout(..., ceil_y = NO_LIFT): a linha de antes (para medir)
 ## Medida do que esta na linha do neon em cada caminhao (tools_dev/measure_underglow_t291.gd; o teste acusa se esquecer).
 const TABLE := "res://assets/vehicles/dekotora/truck/underglow_fit.json"
 const GLOW_MAT := "glow_floor_ug"
@@ -55,20 +67,22 @@ static func socket_name(entry: Dictionary, side: String) -> String:
 	return String(entry.get("socket", "side_skirts_r"))
 
 
-## Linha do neon de um lado: {x, y, spans: [Vector2(z0, z1)]} no espaco do modelo (vazio se o caminhao nao tem o encaixe).
-## Contas puras sobre os encaixes medidos (servidor/PartRules tambem usam).
+## Linha do neon de um lado: {x, y, spans: [Vector2(z0, z1)], lifted} no espaco do modelo (vazio se o caminhao nao tem
+## o encaixe). Contas puras sobre os encaixes medidos (servidor/PartRules tambem usam).
 ## `blocked` = tira tambem o que a medida achou na linha (tabela TABLE; UnderglowCheck.measure usa false para medir).
-static func layout(data: Dictionary, side: String, blocked: bool = true) -> Dictionary:
+## `ceil_y` = fundo do que esta em cima (NAN: o da tabela; NO_LIFT: a linha de antes, sem subir).
+static func layout(data: Dictionary, side: String, blocked: bool = true, ceil_y: float = NAN) -> Dictionary:
 	var s: Dictionary = TruckSockets.socket(data, "side_skirts_" + side.to_lower())
 	if s.is_empty() or not s.has("anchor"):
 		return {}
 	var sx: float = -1.0 if side.to_upper() == "L" else 1.0
-	var a: Array = s["anchor"]
-	var x: float = float(a[0]) - sx * (float(s.get("depth", 0.06)) + INSET)
 	var tyres: Array = wheels(data, sx)
-	var y: float = float(s.get("floor_y", 0.22)) + LIFT
-	for w in tyres:
-		y = minf(y, float(w[1]) - AXLE_GAP - Y_HI)
+	var y: float = base_y(s, tyres)
+	var top: float = ceil_of(String(data.get("model", ""))) if is_nan(ceil_y) else ceil_y
+	var lifted: bool = top > 0.0 and top - TOP_GAP - Y_HI > y
+	if lifted:
+		y = top - TOP_GAP - Y_HI
+	var x: float = line_x(s, sx, lifted)
 	var holes: Array = []
 	for w in tyres:
 		var hw: float = tyre_half(w, y + Y_LO, y + Y_HI, TYRE_GAP)
@@ -82,21 +96,53 @@ static func layout(data: Dictionary, side: String, blocked: bool = true) -> Dict
 		var z0: float = minf(float(r[0]), float(r[1]))
 		var z1: float = maxf(float(r[0]), float(r[1]))
 		spans.append_array(cut(z0 + END_GAP, z1 - END_GAP, holes))
-	return {"x": x, "y": y, "sx": sx, "spans": spans}
+	return {"x": x, "y": y, "sx": sx, "spans": spans, "lifted": lifted}
+
+
+## x da linha do neon (encaixe da saia `s`, lado `sx`): INSET para dentro da face de fora; INSET_LIFTED se subiu.
+static func line_x(s: Dictionary, sx: float, lifted: bool) -> float:
+	var a: Array = s["anchor"]
+	return float(a[0]) - sx * (float(s.get("depth", 0.06)) + (INSET_LIFTED if lifted else INSET))
+
+
+## Altura da linha antes da T-386 (LIFT acima do fundo da saia, topo AXLE_GAP abaixo do eixo mais baixo).
+static func base_y(s: Dictionary, tyres: Array) -> float:
+	var y: float = float(s.get("floor_y", 0.22)) + LIFT
+	for w in tyres:
+		y = minf(y, float(w[1]) - AXLE_GAP - Y_HI)
+	return y
+
+
+## Fundo medido do que esta em cima da linha no modelo `stem` (tabela TABLE, "ceil"); NAN se nao tem.
+static func ceil_of(stem: String) -> float:
+	_load()
+	var m: Dictionary = (_table.get("models", {}) as Dictionary).get(stem, {})
+	return float(m["ceil"]) if m.has("ceil") else NAN
+
+
+## Quanto o desenho `kind` sobe acima da linha para o topo dele ficar em y + Y_HI (so com a linha subida).
+static func kind_raise(kind: String) -> float:
+	return Y_HI - float(KIND_TOP.get(kind, Y_HI))
 
 
 ## Trechos de z bloqueados no lado `side` do modelo `stem` (tabela medida; vazio = nada no caminho).
 static func blocks(stem: String, side: String) -> Array:
+	_load()
+	return ((_table.get("models", {}) as Dictionary).get(stem, {}) as Dictionary).get(side.to_lower(), [])
+
+
+static func _load() -> void:
 	if _table.is_empty() and FileAccess.file_exists(TABLE):
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TABLE))
 		_table = parsed if parsed is Dictionary else {"models": {}}
-	return ((_table.get("models", {}) as Dictionary).get(stem, {}) as Dictionary).get(side.to_lower(), [])
 
 
 ## Parametros da linha do neon gravados com a tabela (mudou algum: medir de novo).
 static func params() -> Dictionary:
-	return {"inset": INSET, "lift": LIFT, "axle_gap": AXLE_GAP, "y_lo": Y_LO, "y_hi": Y_HI,
-		"slab_x": UnderglowCheck.SLAB_X, "slab_y": UnderglowCheck.SLAB_Y, "gap": UnderglowCheck.BLOCK_GAP}
+	return {"inset": INSET, "inset_lifted": INSET_LIFTED, "lift": LIFT, "axle_gap": AXLE_GAP, "y_lo": Y_LO, "y_hi": Y_HI,
+		"slab_x": UnderglowCheck.SLAB_X, "slab_y": UnderglowCheck.SLAB_Y, "gap": UnderglowCheck.BLOCK_GAP,
+		"top_gap": TOP_GAP, "slab_top": UnderglowCheck.SLAB_TOP, "ceil_bin": UnderglowCheck.CEIL_BIN,
+		"band_y": [UnderglowCheck.BAND_Y.x, UnderglowCheck.BAND_Y.y]}
 
 
 ## Recarrega a tabela (depois de medir de novo).
@@ -170,9 +216,11 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 	var mesh := FrontMesh.new()
 	var glow := FrontMesh.new()
 	var length: float = 0.0
+	var y: float = float(lay["y"]) + (kind_raise(kind) if bool(lay.get("lifted", false)) else 0.0)
+	node.set_meta("underglow_top", y + float(KIND_TOP.get(kind, Y_HI)))
 	for sp in spans:
 		var v: Vector2 = sp
-		segment(mesh, kind, float(lay["x"]), float(lay["y"]), v.x, v.y, float(lay["sx"]))
+		segment(mesh, kind, float(lay["x"]), y, v.x, v.y, float(lay["sx"]))
 		_glow(glow, float(lay["x"]), v.x, v.y, float(lay["sx"]))
 		length += v.y - v.x
 	var pivot: Vector3 = FrontFit._center(mesh)

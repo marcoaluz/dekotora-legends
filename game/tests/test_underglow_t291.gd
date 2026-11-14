@@ -1,7 +1,7 @@
 extends TestCase
 ## T-291 (auditoria T-272 etapa 6, imagem 3; 4 modelos da T-288 aprovados pelo Marco, que ACRESCENTAM): neon de chao
-## ENTRE AS RODAS em todos os caminhoes jogaveis (55 combinacoes), nunca no pneu, longe dos para-lamas (topo abaixo do
-## eixo), sem entrar no que esta embaixo da carga (tabela medida), sem cruzar saias/para-lamas/degraus/escadas/escapamentos/
+## ENTRE AS RODAS em todos os caminhoes jogaveis (55 combinacoes), nunca no pneu, rente ao fundo da carroceria/chassi
+## (T-386; antes: topo abaixo do eixo), sem entrar no que esta embaixo da carga (tabela medida), sem cruzar saias/para-lamas/degraus/escadas/escapamentos/
 ## para-choque traseiro instalados; cor da luz e padrao como as outras luzes; regra do servidor; a peca de hoje fica.
 
 const IN_TREE := true
@@ -69,8 +69,13 @@ func test_line_between_the_wheels_on_every_truck() -> void:
 			var sx: float = float(lay["sx"])
 			var y: float = float(lay["y"])
 			var s: Dictionary = TruckSockets.socket(data, "side_skirts_" + side.to_lower())
+			# T-386 (decisao 2 do Marco): a linha sobe ate rente ao fundo medido da carroceria/chassi (antes: topo abaixo do
+			# eixo); nunca fica mais baixa que a linha de antes
+			var ceil_y: float = UnderglowFit.ceil_of(String(data["model"]))
+			check(bool(lay.get("lifted", false)), "%s %s: linha subida ate o fundo de cima" % [m["stem"], side])
+			check_near(y + UnderglowFit.Y_HI, ceil_y - UnderglowFit.TOP_GAP, 0.0005, "%s %s: topo rente ao fundo medido" % [m["stem"], side])
+			check(y >= float(UnderglowFit.layout(data, side, true, UnderglowFit.NO_LIFT)["y"]) - 0.0005, "%s %s: nunca abaixo da linha de antes" % [m["stem"], side])
 			for w in UnderglowFit.wheels(data, sx):
-				check(y + UnderglowFit.Y_HI <= float(w[1]) - UnderglowFit.AXLE_GAP + 0.001, "%s %s: topo abaixo do eixo" % [m["stem"], side])
 				for v in lay["spans"]:
 					var sp: Vector2 = v
 					var room: float = UnderglowFit.tyre_half(w, y + UnderglowFit.Y_LO, y + UnderglowFit.Y_HI, 0.04)   # zona (pneu + 3 cm) + 4 cm
@@ -86,6 +91,45 @@ func test_line_between_the_wheels_on_every_truck() -> void:
 					check(sp2.y <= float(b[0]) + 0.001 or sp2.x >= float(b[1]) - 0.001, "%s %s: fora do bloqueio %s" % [m["stem"], side, str(b)])
 		n += 1
 	check_eq(n, 55, "55 combinacoes jogaveis")
+
+
+## T-386: cada desenho sobe ate o topo dele ficar rente ao fundo medido (TOP_GAP abaixo), e o neon/LED continua por baixo
+## ou do lado de fora do canal (o fio de luz visto de baixo); a mancha de luz continua no asfalto.
+func test_every_kind_touches_the_floor_above() -> void:
+	var c := AccessoryCatalog.get_instance()
+	for stem in ["base_chata", "canter", "tanker_flat_wide", "dump_americana"]:
+		var data: Dictionary = TruckSockets.for_model("dekotora_truck_%s.glb" % stem)
+		var model: Node3D = PartFit.load_model(TruckNode.MODEL_DIR + "dekotora_truck_%s.glb" % stem, String(data["body"]), String(data["cab"]))
+		var want: float = UnderglowFit.ceil_of(String(data["model"])) - UnderglowFit.TOP_GAP
+		for id in IDS:
+			var un: Node3D = c.attach(model, id, "R")
+			check(un != null and int(un.get_meta("underglow_spans", 0)) > 0, "%s em %s: montou" % [id, stem])
+			if un == null:
+				continue
+			var top: float = -INF
+			var light_low: float = INF
+			var body_low: float = INF
+			var floor_y: float = INF
+			for mi in StripFit._meshes(un):
+				var t: Transform3D = PartFit.rel_xform(mi, model)
+				var mat: Material = mi.get_active_material(0)
+				var nm: String = mat.resource_name if mat != null else ""
+				for v in mi.mesh.get_faces():
+					var w: Vector3 = t * v
+					if UnderglowFit.is_floor_glow(mi):
+						floor_y = minf(floor_y, w.y)
+						continue
+					top = maxf(top, w.y)
+					if nm.begins_with("deco_neon") or nm.begins_with("deco_led") or nm.begins_with("lamp_"):
+						light_low = minf(light_low, w.y)
+					else:
+						body_low = minf(body_low, w.y)
+			check_near(top, want, 0.001, "%s em %s: topo rente ao fundo de cima (%.3f, fundo %.3f)" % [id, stem, top, want])
+			check(light_low < INF and (light_low < body_low - 0.005 or id == "underglow_led"), "%s em %s: luz por baixo do canal (luz %.3f, canal %.3f)" % [id, stem, light_low, body_low])
+			check(floor_y < 0.05, "%s em %s: mancha de luz no asfalto" % [id, stem])
+			un.get_parent().remove_child(un)
+			un.free()
+		model.free()
 
 
 ## A tabela do que esta na linha do neon continua igual a medida (amostra; tudo: measure_underglow_t291.gd -- --check).

@@ -4,25 +4,37 @@ extends RefCounted
 ##  - `measure(model, data)`: o que esta na linha do neon (suporte do tanque, para-barro e para-lama de fabrica do Canter,
 ##    caixa de bateria...) em cada lado -> trechos de z bloqueados (tabela UnderglowFit.TABLE, gravada por
 ##    tools_dev/measure_underglow_t291.gd; o jogo e o servidor so leem a tabela, nada de raios em tempo de jogo);
+##  - T-386: `ceil` = o fundo do que esta EM CIMA da linha (carroceria/chassi), medido por raios para cima ao longo da
+##    linha de antes: a altura que cobre a maior parte dela (moda em faixas de CEIL_BIN; a mais baixa das 2 laterais). A
+##    linha sobe ate encostar nele (UnderglowFit.layout) e os bloqueios sao medidos JA na altura nova (o que fica mais
+##    baixo que o `ceil` - para-lama de fabrica, tanque, travessa - sai da linha);
 ##  - `problems(...)`: pneu/zonas protegidas, chao e lataria (caixa de cada elemento x triangulos do caminhao).
 ## Malha do caminhao sem rodas, SOCKET_/MOUNT_/acc_ (pecas montadas), LODs, lampadas (o neon e as luzinhas de fabrica
 ## saem no jogo, StockClean) e brilhos.
 
 const BLOCK_GAP: float = 0.05        # m de folga de cada lado do que esta na linha do neon
 const SLAB_X: float = 0.06           # m para cada lado da linha (canal/trilho de 9 cm + LED)
-const SLAB_Y: float = 0.01           # m alem de UnderglowFit.Y_LO/Y_HI
+const SLAB_Y: float = 0.01           # m abaixo de UnderglowFit.Y_LO
+const SLAB_TOP: float = 0.001        # m acima de Y_HI (T-386: menor que TOP_GAP, senao o fundo em que a peca encosta bloqueia tudo)
 const BAND_X: Vector2 = Vector2(0.45, 1.5)   # |x| da faixa do baixo da lateral (cache de triangulos)
-const BAND_Y: Vector2 = Vector2(0.05, 0.75)
+const BAND_Y: Vector2 = Vector2(0.05, 1.3)   # T-386: ate acima do fundo da carroceria (0,84-0,95 m)
+const CEIL_BIN: float = 0.01         # m: faixa da moda do fundo de cima
+const CEIL_DZ: float = 0.02          # m: passo dos raios ao longo da linha
+const CEIL_XS: Array[float] = [-0.06, -0.03, 0.0, 0.03, 0.06]   # x dos raios na largura da laje SLAB_X (o mais baixo vale)
 
 static var _band_key: String = ""
 static var _band: Dictionary = {}    # sx -> Array de [a, b, c]
 
 
-## Trechos bloqueados de cada lado {"r": [[z0, z1]...], "l": [...]} (z do modelo, ja com BLOCK_GAP, juntados).
+## Trechos bloqueados de cada lado {"r": [[z0, z1]...], "l": [...]} (z do modelo, ja com BLOCK_GAP, juntados) e o fundo
+## de cima {"ceil": y} (T-386; sem ele a linha fica onde era).
 static func measure(model: Node3D, data: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
+	var top: float = ceiling(model, data)
+	if top > 0.0:
+		out["ceil"] = snappedf(top, 0.001)
 	for side in ["R", "L"]:
-		var lay: Dictionary = UnderglowFit.layout(data, side, false)
+		var lay: Dictionary = UnderglowFit.layout(data, side, false, top if top > 0.0 else UnderglowFit.NO_LIFT)
 		if lay.is_empty():
 			continue
 		var x: float = float(lay["x"])
@@ -30,7 +42,7 @@ static func measure(model: Node3D, data: Dictionary) -> Dictionary:
 		var iv: Array = []
 		for tr in band_tris(model, float(lay["sx"]), String(data.get("model", ""))):
 			var zr: Vector2 = clip_z(tr[0], tr[1], tr[2], x - SLAB_X, x + SLAB_X, y + UnderglowFit.Y_LO - SLAB_Y,
-					y + UnderglowFit.Y_HI + SLAB_Y)
+					y + UnderglowFit.Y_HI + SLAB_TOP)
 			if zr.x <= zr.y:
 				iv.append(Vector2(zr.x - BLOCK_GAP, zr.y + BLOCK_GAP))
 		var merged: Array = []
@@ -38,6 +50,62 @@ static func measure(model: Node3D, data: Dictionary) -> Dictionary:
 			merged.append([snappedf((v as Vector2).x, 0.001), snappedf((v as Vector2).y, 0.001)])
 		out[side.to_lower()] = merged
 	return out
+
+
+## T-386: fundo do que esta em cima da linha do neon (os 2 lados; -1 = nada em cima). Raios para cima de CEIL_DZ em CEIL_DZ
+## ao longo dos trechos da linha de antes (no x da linha subida, UnderglowFit.line_x), nos CEIL_XS da largura do canal (por z vale o mais baixo); por lado, a faixa de
+## CEIL_BIN com mais raios (moda) e o mais baixo dela; do caminhao, o mais baixo dos 2 lados.
+static func ceiling(model: Node3D, data: Dictionary) -> float:
+	var best: float = INF
+	for side in ["R", "L"]:
+		var lay: Dictionary = UnderglowFit.layout(data, side, false, UnderglowFit.NO_LIFT)
+		if lay.is_empty():
+			continue
+		var faces := PackedVector3Array()
+		for tr in band_tris(model, float(lay["sx"]), String(data.get("model", ""))):
+			faces.append_array(PackedVector3Array([tr[0], tr[1], tr[2]]))
+		if faces.is_empty():
+			continue
+		var tm := TriangleMesh.new()
+		tm.create_from_faces(faces)
+		var x: float = UnderglowFit.line_x(TruckSockets.socket(data, "side_skirts_" + side.to_lower()), float(lay["sx"]), true)
+		var y0: float = float(lay["y"]) + UnderglowFit.Y_HI + 0.0005
+		var hs: Array[float] = []
+		for sp in lay["spans"]:
+			var v: Vector2 = sp
+			var z: float = v.x + CEIL_DZ * 0.5
+			while z < v.y:
+				var low: float = INF
+				for dx in CEIL_XS:
+					var r: Dictionary = tm.intersect_ray(Vector3(x + dx, y0, z), Vector3.UP)
+					if not r.is_empty():
+						low = minf(low, (r["position"] as Vector3).y)
+				if low < INF:
+					hs.append(low)
+				z += CEIL_DZ
+		var m: float = mode_low(hs, CEIL_BIN)
+		if m < INF:
+			best = minf(best, m)
+	return best if best < INF else -1.0
+
+
+## O mais baixo da faixa (de largura `bin`) com mais valores; empate = a faixa mais baixa. INF se vazio.
+static func mode_low(vals: Array[float], bin: float) -> float:
+	var count: Dictionary = {}
+	var low: Dictionary = {}
+	for v in vals:
+		var k: int = int(floor(v / bin))
+		count[k] = int(count.get(k, 0)) + 1
+		low[k] = minf(float(low.get(k, INF)), v)
+	var pick: int = 0
+	var n: int = 0
+	var found: bool = false
+	for k in count:
+		if int(count[k]) > n or (int(count[k]) == n and int(k) < pick):
+			pick = int(k)
+			n = int(count[k])
+			found = true
+	return float(low[pick]) if found else INF
 
 
 ## Junta intervalos (Vector2) que se cruzam; devolve em ordem.
