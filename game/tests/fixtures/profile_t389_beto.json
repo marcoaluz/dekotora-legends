@@ -1,0 +1,252 @@
+{
+	"best_destaque": 52.0,
+	"body": "base",
+	"builds": {
+		"body": {
+			"base": {
+				"decals": [],
+				"installed": {
+					"plate": "plate_bulbs_rear",
+					"rear_bumper": "rb_basic",
+					"underglow": "underglow_twin"
+				},
+				"paint": "#e9eef5"
+			},
+			"graneleira": {
+				"decals": [],
+				"installed": {
+					"box_light_rear": "boxlight_neon_rear",
+					"gate_r": "gate_paint_r"
+				},
+				"paint": "#e9eef5"
+			}
+		},
+		"cab": {
+			"chata": {
+				"decals": [],
+				"installed": {
+					"front_bumper": "fb_basic",
+					"visor": "visor_basic"
+				},
+				"paint": "#2b2f3a"
+			},
+			"flat_wide": {
+				"decals": [],
+				"installed": {
+					"front_lip": "bumper_extension_lip"
+				},
+				"paint": "#e9eef5"
+			},
+			"jac": {
+				"decals": [],
+				"installed": {
+					"andon": "deck_led_box",
+					"aux_lights": "aux_cannon",
+					"front_bumper": "fb_wrap_lamps",
+					"front_trim": "front_trim_set",
+					"mirror_stay": "mirror_stay_l",
+					"plate_front": "plate_led_front",
+					"roof_box": "roofbox_led",
+					"visor": "visor_basic"
+				},
+				"paint": "#2b2f3a"
+			}
+		}
+	},
+	"cab": "jac",
+	"cab_paint": "#2b2f3a",
+	"campaign": {
+		"given": {},
+		"migrated": 1.0,
+		"rewarded": {
+			"ch1_s1_coast": true
+		},
+		"stages": {
+			"ch1_s1_coast": {
+				"best_time": 103.93333333333,
+				"legacy": true,
+				"won": true
+			}
+		}
+	},
+	"decals": [],
+	"engine": "eng_i6_std",
+	"exhaust": "exh_stack",
+	"factory_granted_t283": {
+		"graneleira": true
+	},
+	"fame": 99999,
+	"horn": "horn_ship_deep",
+	"installed": {
+		"andon": "deck_led_box",
+		"aux_lights": "aux_cannon",
+		"front_bumper": "fb_wrap_lamps",
+		"front_trim": "front_trim_set",
+		"mirror_stay": "mirror_stay_l",
+		"plate": "plate_bulbs_rear",
+		"plate_front": "plate_led_front",
+		"rear_bumper": "rb_basic",
+		"roof_box": "roofbox_led",
+		"underglow": "underglow_twin",
+		"visor": "visor_basic"
+	},
+	"jake_brake": false,
+	"money": 99999999,
+	"owned": {
+		"aux_cannon": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"boxlight_neon_rear": {
+			"broken": false,
+			"dur": 15.0,
+			"scratch": 0.0
+		},
+		"bumper_extension_lip": {
+			"broken": false,
+			"dur": 60.0,
+			"scratch": 0.0
+		},
+		"deck_led_box": {
+			"broken": false,
+			"dur": 40.0,
+			"scratch": 0.0
+		},
+		"fb_basic": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"fb_wrap_lamps": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"front_trim_set": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"gate_paint_l": {
+			"broken": false,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"gate_paint_r": {
+			"broken": false,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"gate_paint_rear": {
+			"broken": false,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"grille_bars_led": {
+			"broken": false,
+			"dur": 50.0,
+			"scratch": 0.0
+		},
+		"mirror_stay_l": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"mural_ryu_kumo": {
+			"broken": false,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"plate_bulbs_rear": {
+			"broken": false,
+			"dur": 15.0,
+			"scratch": 0.0
+		},
+		"plate_led_front": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"rb_basic": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"roofbox_led": {
+			"broken": false,
+			"dur": 40.0,
+			"scratch": 0.0
+		},
+		"underglow_twin": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		},
+		"visor_basic": {
+			"broken": true,
+			"dur": 0.0,
+			"scratch": 0.0
+		}
+	},
+	"owned_mech": {
+		"eng_i6_std": true,
+		"exh_stack": true,
+		"exh_std": true,
+		"turbo_none": true
+	},
+	"paint": "#e9eef5",
+	"part_style": {
+		"gate_paint_r": {
+			"img": "factory"
+		},
+		"mirror_stay_l": {
+			"ledopt": 1
+		},
+		"roofbox_led": {
+			"pos": "under"
+		},
+		"underglow_twin": {
+			"neon": "rosa",
+			"pattern": "sequential"
+		}
+	},
+	"player_code": "BETO3333",
+	"presets": {
+		"body": [],
+		"cab": [
+			{
+				"decals": [],
+				"from": "jac",
+				"installed": {
+					"andon": "deck_led_box",
+					"aux_lights": "aux_cannon",
+					"front_bumper": "fb_wrap_lamps",
+					"front_trim": "front_trim_set",
+					"mirror_stay": "mirror_stay_l",
+					"plate_front": "plate_led_front",
+					"roof_box": "roofbox_led",
+					"visor": "visor_basic"
+				},
+				"name": "Rede: teste",
+				"paint": "#2b2f3a"
+			}
+		]
+	},
+	"rev": 780,
+	"routes_done": {
+		"kanto_1_coast": {
+			"best_position": 1,
+			"best_time": 103.93333333333,
+			"won": true
+		}
+	},
+	"sport_tires": false,
+	"systems": {
+		"engine": 0.0,
+		"steering": 0.0
+	},
+	"turbo": "turbo_none",
+	"version": 1.0,
+	"voice": "anego_f30"
+}

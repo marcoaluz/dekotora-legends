@@ -5,7 +5,8 @@ extends TestCase
 ## padrao geral vai para as pecas que tinham luz. Rede: estilo `pattern` + acao set_part_pattern (protocolo 32).
 
 const IN_TREE := true
-const UNDERGLOW: Array[String] = ["underglow_neon_dx", "underglow_tube", "underglow_dash", "underglow_twin", "underglow_led"]
+## T-389: o neon de chao classico (underglow_neon_dx) saiu da loja; ficam os 4 da oficina.
+const UNDERGLOW: Array[String] = ["underglow_tube", "underglow_dash", "underglow_twin", "underglow_led"]
 
 
 func _gs() -> Node:
@@ -51,7 +52,7 @@ func _floor_mat(n: Node3D) -> ShaderMaterial:
 
 func test_which_parts_have_lights() -> void:
 	var gs: Node = _gs()
-	for id in UNDERGLOW + ["deck_led_box", "visor_lamp_row", "skirt_light_bar", "fb_basic"]:
+	for id in UNDERGLOW + ["deck_led_box", "visor_lamp_row", "skirt_neon_twin"]:   # T-389: sem as classicas que sairam/mudaram
 		check(PartLights.has_lights(_entry(gs, id)), "%s tem luz (modo na ficha)" % id)
 	for id in ["mural_koi", "rb_basic"]:
 		if gs.part(id) != null:
@@ -106,7 +107,8 @@ func test_mode_rules_and_network_action() -> void:
 ## O neon de chao original (peca classica) troca de cor pela mesma grade, com o mesmo preco; voltar ao ciano e de graca.
 func test_original_underglow_colour() -> void:
 	var gs: Node = _gs()
-	check(_own(gs, "underglow_neon_dx"), "neon de chao original instalado")
+	gs.add_owned(gs.part("underglow_neon_dx"))        # T-389: saiu da loja; a cor continua para quem ainda tem (save sem migrar, rede)
+	check(gs.owns("underglow_neon_dx"), "neon de chao original na garagem")
 	check_eq(gs.part_light("underglow_neon_dx", "neon"), "ciano", "de fabrica: ciano")
 	var pink: DecoLightDef = DecoLightDef.find("rosa")
 	check_eq(gs.light_price("underglow_neon_dx", "neon", "rosa"), pink.price, "preco igual ao das outras pecas de neon")
@@ -115,7 +117,7 @@ func test_original_underglow_colour() -> void:
 	check_eq(gs.money(), money - pink.price, "pagou a troca")
 	check_eq(gs.light_price("underglow_neon_dx", "neon", "ciano"), 0, "voltar ao de fabrica e de graca")
 	check(not gs.set_part_light("underglow_neon_dx", "led", "rosa"), "papel errado recusado")
-	check(not gs.set_part_light("fb_basic", "neon", "rosa"), "outra peca classica nao troca de cor por aqui")
+	check(not gs.set_part_light("rb_basic", "neon", "rosa"), "outra peca classica nao troca de cor por aqui")   # T-389: fb_basic virou modelo da oficina
 	var t: TruckNode = _truck(["underglow_neon_dx"], gs.part_styles())
 	var nodes: Array = t._acc_nodes.get("underglow_neon_dx", [])
 	check(not nodes.is_empty(), "montou")
@@ -160,7 +162,7 @@ func test_shader_has_the_wave_on_floor_and_lamps() -> void:
 ## caminhao volta a fixas; rodar de novo nao muda nada.
 func test_old_profile_moves_pattern_to_parts() -> void:
 	var gs: Node = _gs()
-	for id in ["deck_led_box", "underglow_neon_dx", "fb_basic"]:
+	for id in ["deck_led_box", "underglow_tube", "skirt_neon_twin"]:   # T-389: era o neon classico e o fb_basic com lampadas
 		check(_own(gs, id), "%s" % id)
 	check(_own(gs, "visor_lamp_row", false), "viseira so comprada (guardada)")
 	if gs.part("mural_koi") != null:
@@ -169,8 +171,8 @@ func test_old_profile_moves_pattern_to_parts() -> void:
 	gs.profile["light_pattern"] = "breathing"
 	check(gs.migrate_profile(), "migrou")
 	check_eq(String(gs.profile["light_pattern"]), "steady", "padrao do caminhao volta a fixas")
-	check_eq(gs.part_light_mode("underglow_neon_dx"), "breathing", "neon de chao ficou respirando")
-	check_eq(gs.part_light_mode("fb_basic"), "breathing", "para-choque com lampadas tambem")
+	check_eq(gs.part_light_mode("underglow_tube"), "breathing", "neon de chao ficou respirando")
+	check_eq(gs.part_light_mode("skirt_neon_twin"), "breathing", "saia com neon tambem")
 	check_eq(gs.part_light_mode("visor_lamp_row"), "breathing", "peca guardada com luz tambem")
 	check_eq(gs.part_light_mode("deck_led_box"), "alternate", "peca que ja tinha modo fica com o dela")
 	check_eq(int(gs.part_style("deck_led_box").get("sign", -1)), 2, "resto do estilo intacto")
@@ -190,14 +192,14 @@ func test_garage_mode_in_part_sheet() -> void:
 	for s in GarageCategories.SUBS["parts"]:
 		check(String(s[0]) != "lights", "DECORACAO sem a secao LUZES")
 	var gs: Node = _gs()
-	check(_own(gs, "underglow_neon_dx"), "neon de chao original")
+	check(_own(gs, "underglow_tube"), "neon de chao")   # T-389: era o classico (saiu da loja)
 	var scene: Node = (load("res://scenes/garage/garage.tscn") as PackedScene).instantiate()
 	Engine.get_main_loop().root.add_child(scene)
 	scene._set_tab("parts")
 	scene._pick_slot("underglow", true)
-	check_eq(String(scene._sel), "underglow_neon_dx", "ficha do neon de chao instalado")
-	check(scene._right.find_child("Lights_neon_underglow_neon_dx", true, false) != null, "grade de cor do neon na ficha")
-	var grid: Node = scene._right.find_child("LightMode_underglow_neon_dx", true, false)
+	check_eq(String(scene._sel), "underglow_tube", "ficha do neon de chao instalado")
+	check(scene._right.find_child("Lights_neon_underglow_tube", true, false) != null, "grade de cor do neon na ficha")
+	var grid: Node = scene._right.find_child("LightMode_underglow_tube", true, false)
 	check(grid != null and grid.get_child_count() == LightPatterns.IDS.size(), "4 modos na ficha da peca")
 	var seq: Button = scene._right.find_child("Mode_sequential", true, false) as Button
 	check(seq != null and not seq.disabled, "tecla SEQUENCIAL")
@@ -205,7 +207,7 @@ func test_garage_mode_in_part_sheet() -> void:
 	check(cur != null and cur.disabled, "FIXAS e a atual (acesa)")
 	if seq != null:
 		seq.pressed.emit()
-	check_eq(gs.part_light_mode("underglow_neon_dx"), "sequential", "tocar muda o modo da peca")
+	check_eq(gs.part_light_mode("underglow_tube"), "sequential", "tocar muda o modo da peca")
 	var seq2: Button = scene._right.find_child("Mode_sequential", true, false) as Button
 	check(seq2 != null and seq2.disabled, "a ficha redesenhada mostra SEQUENCIAL aceso")
 	scene._pick_slot("rear_bumper", true)

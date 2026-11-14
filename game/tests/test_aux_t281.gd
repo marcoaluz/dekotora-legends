@@ -51,9 +51,9 @@ func _problems(t: TruckNode, node: Node3D, aux: String) -> Array[String]:
 	return FrontFit.problems(t.model, data, AccessoryCatalog.get_instance().entry(aux), node)
 
 
-func test_all_18_bumpers_have_room_in_the_7_cabs() -> void:
+func test_all_17_bumpers_have_room_in_the_7_cabs() -> void:
 	var ids: Array[String] = _bumper_ids()
-	check_eq(ids.size(), 18, "18 para-choques da frente na loja")
+	check_eq(ids.size(), 17, "17 para-choques da frente na loja (T-389: o americano kw_bumper saiu)")
 	var aux: PartDef = TruckConfig.part_def("aux_round_lamps_pair")
 	for stem in STEMS:
 		var bc: Array[String] = _body_cab(stem)
@@ -77,13 +77,14 @@ func test_every_bumper_mounts_the_lamps_touching_and_outside_protected_zones() -
 				check(p.is_empty(), "%s/%s (%s): %s" % [stem, b, String(node.get_meta("aux_mode", "")), "; ".join(p)])
 				n += 1
 			(r[0] as Node).free()
-	check_eq(n, 7 * 19, "133 combinacoes montadas")
+	check_eq(n, 7 * 18, "126 combinacoes montadas")
 
 
 func test_each_mode_on_the_hard_bumpers() -> void:
-	# para-choque alto (classico na JAC, de fabrica na plana): pendurados embaixo; de deque na curta: em pe em cima;
-	# de torre na chata: frente apertada; cromado liso: na frente (como na etapa 4a)
-	var cases: Array = [["base_jac", "fb_basic", "under"], ["base_flat_wide", "sem", "under"], ["base_curta", "fb_wrap_deck4", "top"],
+	# de fabrica na plana: pendurados embaixo; de deque na curta: em pe em cima; de torre na chata: frente apertada;
+	# cromado liso: na frente (como na etapa 4a). T-389: o fb_basic usa o modelo do cromado liso (antes: classico alto,
+	# pendurado embaixo na JAC) -> na frente.
+	var cases: Array = [["base_jac", "fb_basic", "face"], ["base_flat_wide", "sem", "under"], ["base_curta", "fb_wrap_deck4", "top"],
 		["base_chata", "fb_wrap_tower", "tight"], ["base_chata", "fb_smooth_chrome", "face"]]
 	for c in cases:
 		var ids: Array[String] = ["aux_cannon"]
@@ -168,7 +169,7 @@ func test_changing_the_bumper_keeps_the_lamps() -> void:
 	gs.profile["cab"] = "jac"
 	var aux: PartDef = gs.part("aux_round_lamps_pair")
 	check(gs.buy(aux) and gs.install("aux_round_lamps_pair"), "farois no para-choque simples da JAC (antes: nao cabia)")
-	for b in ["fb_wrap_lamps", "fb_fan_plate", "fb_wrap_deck_wide", "kw_bumper"]:
+	for b in ["fb_wrap_lamps", "fb_fan_plate", "fb_wrap_deck_wide", "fb_smooth_chrome"]:   # T-389: era kw_bumper
 		check(gs.buy(gs.part(b)) and gs.install(b), "instala " + b)
 		check_eq(gs.installed_id("aux_lights"), "aux_round_lamps_pair", "%s: os farois continuam montados" % b)
 	check(gs.apply_action("install", "aux_round_lamps_pair"), "servidor aceita (mesma regra)")

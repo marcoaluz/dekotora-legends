@@ -44,10 +44,12 @@ func test_data_names_and_the_old_part_stays() -> void:
 		check(Tr.t("part." + id) != "part." + id, "%s: nome em pt-BR" % id)
 		check(ResourceLoader.exists("res://assets/ui/thumbs/parts/%s.png" % id), "%s: miniatura" % id)
 		check(not RetiredParts.has(id), "%s a venda" % id)
+	# T-389 (decisao 1 do Marco, opcao a): o neon de chao classico saiu da loja; o .tres fica (reembolso, saves antigos) e
+	# o perfil troca pelo neon continuo (RetiredParts.T389 / LegacyParts)
 	var old: PartDef = TruckConfig.part_def("underglow_neon_dx")
-	check(old != null and String(old.slot) == "underglow" and old.price == 24000 and not RetiredParts.has("underglow_neon_dx"),
-			"a peca de hoje continua igual e a venda (o Marco: os novos ACRESCENTAM)")
-	check_eq(String(c.entry("underglow_neon_dx").get("fit", "")), "", "a peca de hoje continua no ponto fixo de antes")
+	check(old != null and String(old.slot) == "underglow" and old.price == 24000 and RetiredParts.has_substitute("underglow_neon_dx"),
+			"o classico continua nos dados (preco do reembolso) e saiu da loja com substituta")
+	check_eq(String(RetiredParts.T389["underglow_neon_dx"][0]), "underglow_tube", "substituta: neon continuo")
 
 
 func test_pure_cut_and_tyre() -> void:
@@ -278,11 +280,12 @@ func test_shop_and_server_rules() -> void:
 	gs.new_profile()
 	gs.profile["money"] = 5000000
 	gs.profile["fame"] = 900
-	check(gs.buy(gs.part("underglow_neon_dx")) and gs.install("underglow_neon_dx"), "a de hoje instala")
+	check(gs.buy(gs.part("underglow_tube")) and gs.install("underglow_tube"), "um neon instala")   # T-389: era o classico
 	check(gs.buy(gs.part("underglow_twin")), "compra o neon de 2 linhas")
 	check(gs.install("underglow_twin"), "instala")
-	check_eq(gs.installed_id("underglow"), "underglow_twin", "um neon de chao por vez (o de hoje vai para a garagem)")
-	check(gs.owns("underglow_neon_dx"), "a de hoje continua comprada")
+	check_eq(gs.installed_id("underglow"), "underglow_twin", "um neon de chao por vez (o outro vai para a garagem)")
+	check(gs.owns("underglow_tube"), "o outro continua comprado")
+	check(not gs.buy(gs.part("underglow_neon_dx")), "o classico nao se compra mais (T-389)")
 	check_eq(gs.refusal_reason("install", "underglow_twin"), "", "servidor aceita")
 	check(gs.set_part_light("underglow_twin", "neon", "rosa"), "troca a cor da luz")
 	check_eq(String(gs.part_style("underglow_twin").get("neon", "")), "rosa", "cor da luz guardada no estilo")

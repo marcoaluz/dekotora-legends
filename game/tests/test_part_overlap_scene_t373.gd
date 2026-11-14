@@ -25,18 +25,20 @@ const BODY_SLOTS: Array = ["exhaust_stacks", "ladder", "side_skirts", "underglow
 	"gate_l", "gate_rear", "dump_cover"]
 const ALL_CARGO_SLOTS: Array = ["fenders", "side_skirts"]
 ## id -> motivo (nao mede). Classicas: ponto fixo, tamanho de uma cabine so (AUDITORIA_PECAS secao 6, decisao 1).
+## T-389 (decisao 1, opcao a): as 11 classicas com substituta sairam da loja (RetiredParts.T389: nem entram aqui) e o
+## fb_basic passou ao modelo da oficina (medido em ALL_CABS); ficam so os 5 degraus classicos, sem substituta.
 const KNOWN: Dictionary = {
-	"fb_basic": "classica (decisao 1)", "kw_bumper": "classica (decisao 1)", "kw_grille": "classica (decisao 1)",
-	"grille_frame_chrome": "classica (decisao 1)", "kw_steps": "classica (decisao 1)", "kw_steps_led": "classica (decisao 1)",
-	"step_lit_dx": "classica (decisao 1)", "step_metal": "classica (decisao 1)", "step_metal_led": "classica (decisao 1)",
-	"skirt_chrome": "classica (decisao 1)", "skirt_light_bar": "classica (decisao 1)", "side_bumper_dx": "classica (decisao 1)",
-	"underglow_neon_dx": "classica (decisao 1)", "kw_exhaust_stacks": "classica (decisao 1)", "kw_visor": "classica (decisao 1)",
-	"visor_basic": "classica (decisao 1)", "visor_gold_lights": "classica (decisao 1)",
+	"kw_steps": "classica sem substituta (T-389: Marco decide)", "kw_steps_led": "classica sem substituta (T-389: Marco decide)",
+	"step_lit_dx": "classica sem substituta (T-389: Marco decide)", "step_metal": "classica sem substituta (T-389: Marco decide)",
+	"step_metal_led": "classica sem substituta (T-389: Marco decide)",
 	"hub_chrome": "roda por cima da de fabrica", "hub_chrome_pink": "roda por cima da de fabrica",
 	"hub_gold": "roda por cima da de fabrica", "hub_steel_cyan": "roda por cima da de fabrica",
 	"fumi_sport_rims": "roda por cima da de fabrica", "jac_steel_rims": "roda por cima da de fabrica",
 	"grille_rad_chrome": "fundo da caixa da grade dentro do capo da americana (escondido; precisa remodelagem)",
 }
+## Medidas nas 7 cabines SEM entrar no rodizio nem nos sorteios (o resto do plano e as 20 montagens ficam iguais).
+## T-389: o para-choque de fabrica (todo caminhao novo) no modelo da oficina.
+const ALL_CABS: Array[String] = ["fb_basic"]
 ## "id@carga" -> motivo (nao mede so naquela carga): precisa medir o encaixe de novo no Blender (lista B da Parte 2).
 const KNOWN_COMBO: Dictionary = {
 	"stack_j_amber@dump": "protetor da cacamba ocupa o vao cabine-carga (8-10 cm; encaixe exhaust_stacks a medir de novo)",
@@ -99,7 +101,7 @@ static func plan() -> Array:
 		var d: PartDef = gs.part(id)
 		if d == null or RetiredParts.has(id) or d.factory_of != "" or KNOWN.has(id):
 			continue
-		if d.shop_hidden:                                # T-382: tetos raros (fora da loja): nas 7 cabines, sem mexer no
+		if d.shop_hidden or ALL_CABS.has(id):           # T-382: tetos raros (fora da loja): nas 7 cabines, sem mexer no
 			for cb in CABS:                              # rodizio das outras pecas (o `i` nao anda)
 				var hb: String = _body_for(d, String(cb[0]), String(cb[1]))
 				if hb != "":
@@ -382,7 +384,7 @@ func test_random_loadouts_touch_and_pairs_never_sunk() -> void:
 	var by_slot: Dictionary = {}
 	for id in _ids():
 		var d: PartDef = gs.part(id)
-		if d == null or RetiredParts.has(String(d.id)) or KNOWN.has(String(d.id)) or d.factory_of != "" or d.shop_hidden:
+		if d == null or RetiredParts.has(String(d.id)) or KNOWN.has(String(d.id)) or d.factory_of != "" or d.shop_hidden or ALL_CABS.has(String(d.id)):
 			continue                                     # (T-382: as fora da loja tem sorteio proprio, abaixo: este fica igual)
 		if not by_slot.has(String(d.slot)):
 			by_slot[String(d.slot)] = []
@@ -444,7 +446,7 @@ func test_hidden_parts_in_random_loadouts() -> void:
 	var hidden: Array[PartDef] = []
 	for id in _ids():
 		var d: PartDef = gs.part(id)
-		if d == null or RetiredParts.has(String(d.id)) or KNOWN.has(String(d.id)) or d.factory_of != "":
+		if d == null or RetiredParts.has(String(d.id)) or KNOWN.has(String(d.id)) or d.factory_of != "" or ALL_CABS.has(String(d.id)):
 			continue
 		if d.shop_hidden:
 			hidden.append(d)

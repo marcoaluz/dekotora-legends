@@ -17,6 +17,7 @@ func _initialize() -> void:
 	var gs: Node = root.get_node_or_null("GameState")
 	if gs != null:
 		gs.save_path = "user://test_profile.json"
+		gs.backups_root = "user://test_backups/"     # T-389: backups das migracoes dos testes fora de user://backups/
 	var files := DirAccess.get_files_at(TEST_DIR)
 	files.sort()
 	var only: String = ""                       # -- --only=test_lane_sections: roda so os arquivos com esse trecho no nome

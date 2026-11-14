@@ -25,14 +25,14 @@ func test_new_profile_defaults() -> void:
 
 func test_buy_install_and_rules() -> void:
 	var gs: Node = _fresh()
-	var visor: PartDef = gs.part("visor_basic")
-	check_eq(gs.can_buy(visor), "", "pode comprar viseira basica")
+	var visor: PartDef = gs.part("visor_single_line")    # T-389: era visor_basic (classica, saiu da loja)
+	check_eq(gs.can_buy(visor), "", "pode comprar viseira de 1 linha")
 	check(gs.buy(visor), "comprou")
-	check_eq(gs.money(), 45000, "pagou 5.000")
-	check(gs.install("visor_basic"), "instalou")
-	check_eq(gs.installed_id("visor"), "visor_basic", "slot ocupado")
-	var gold: PartDef = gs.part("visor_gold_lights")      # T-272 e3: a asa dourada saiu do jogo
-	check(gs.can_buy(gold) != "", "quebra-sol com luzes: bloqueado (Fama)")
+	check_eq(gs.money(), 42000, "pagou 8.000")
+	check(gs.install("visor_single_line"), "instalou")
+	check_eq(gs.installed_id("visor"), "visor_single_line", "slot ocupado")
+	var gold: PartDef = gs.part("visor_gold_lights")      # T-389: classica fora da loja
+	check(gs.can_buy(gold) != "", "quebra-sol com luzes: bloqueado")
 	check(not gs.buy(gold), "nao compra o que nao pode")
 
 

@@ -68,10 +68,10 @@ func test_refund_full_price_and_clean_builds_once() -> void:
 		gs.add_owned(d)
 		gs.profile["installed"][String(d.slot)] = id
 		refund += d.price
-	gs.add_owned(gs.part("visor_basic"))
-	gs.profile["installed"]["visor"] = "visor_basic"
-	gs.profile["part_style"] = {"fb_gold_wing": {"color": "x"}, "visor_basic": {"color": "y"}}
-	gs.profile["builds"] = {"cab": {"jac": {"installed": {"front_bumper": "fb_chrome_steps", "visor": "visor_basic"}}},
+	gs.add_owned(gs.part("visor_single_line"))        # T-389: era visor_basic (classica que saiu com substituta)
+	gs.profile["installed"]["visor"] = "visor_single_line"
+	gs.profile["part_style"] = {"fb_gold_wing": {"color": "x"}, "visor_single_line": {"color": "y"}}
+	gs.profile["builds"] = {"cab": {"jac": {"installed": {"front_bumper": "fb_chrome_steps", "visor": "visor_single_line"}}},
 		"body": {"leve": {"installed": {"mural": "mural_waves", "side_box": "kw_fuel_tank"}}}}
 	gs.profile["presets"] = {"cab": [{"name": "Velho", "from": "chata", "installed": {"front_bumper": "fb_gold_wing"}}], "body": []}
 	check(gs.migrate_profile(), "migracao mexeu no perfil")
@@ -81,11 +81,11 @@ func test_refund_full_price_and_clean_builds_once() -> void:
 	var inst: Dictionary = gs.profile["installed"]
 	check(not inst.has("front_bumper") and not inst.has("mural") and not inst.has("side_box") and not inst.has("rear_ornament"),
 		"encaixes das retiradas vazios")
-	check_eq(String(inst.get("visor", "")), "visor_basic", "as outras pecas ficam")
-	check(gs.owns("visor_basic") and (gs.profile["part_style"] as Dictionary).has("visor_basic"), "peca que fica mantem a cor")
+	check_eq(String(inst.get("visor", "")), "visor_single_line", "as outras pecas ficam")
+	check(gs.owns("visor_single_line") and (gs.profile["part_style"] as Dictionary).has("visor_single_line"), "peca que fica mantem a cor")
 	check(not (gs.profile["part_style"] as Dictionary).has("fb_gold_wing"), "cor da retirada apagada")
 	var jac: Dictionary = gs.profile["builds"]["cab"]["jac"]["installed"]
-	check(not jac.has("front_bumper") and String(jac.get("visor", "")) == "visor_basic", "montagem guardada da JAC limpa")
+	check(not jac.has("front_bumper") and String(jac.get("visor", "")) == "visor_single_line", "montagem guardada da JAC limpa")
 	check((gs.profile["builds"]["body"]["leve"]["installed"] as Dictionary).is_empty(), "montagem guardada do leve limpa")
 	var pl: Dictionary = gs.preset_plan("cab", "Velho")
 	check(bool(pl["ok"]) and String((pl["missing"] as Array)[0]["why"]) == "gone", "modelo salvo lista a peca como 'saiu do jogo'")
@@ -124,10 +124,14 @@ func test_old_profile_fixture_migrates_with_refund() -> void:
 		(p["installed"] as Dictionary).erase(gsl)
 	check_eq(String(p.get("player_code", "")), "FIXT2730", "perfil antigo carregou (nao virou perfil novo)")
 	check_eq(int(p["rev"]), int(old["rev"]), "rev igual")
-	var refund: int = gs.part("jac_toolbox").price + gs.part("side_trim_set").price
-	check_eq(int(p["money"]), int(old["money"]) + refund, "caixa de ferramentas + frisos laterais devolvidos (%d)" % refund)
-	check_eq((p["owned"] as Dictionary).size(), (old["owned"] as Dictionary).size() - 2, "so as 2 retiradas sairam")
-	check_eq(JSON.stringify(p["installed"]), JSON.stringify(old["installed"]), "montagem igual (nenhuma retirada estava instalada)")
+	# T-389: a grade com moldura (classica) saiu com substituta: devolvida e trocada pela de barras com LED (guardada
+	# como a classica: nenhuma das duas cabe na HAYATE, o caminhao fica igual)
+	var refund: int = gs.part("jac_toolbox").price + gs.part("side_trim_set").price + gs.part("grille_frame_chrome").price
+	check_eq(int(p["money"]), int(old["money"]) + refund, "caixa de ferramentas + frisos laterais + grade devolvidos (%d)" % refund)
+	check_eq((p["owned"] as Dictionary).size(), (old["owned"] as Dictionary).size() - 2, "so as 2 retiradas sairam (a grade virou a substituta)")
+	var want: Dictionary = (old["installed"] as Dictionary).duplicate()
+	want["grille"] = "grille_bars_led"
+	check_eq(JSON.stringify(p["installed"]), JSON.stringify(want), "montagem igual (so a grade classica trocada)")
 	for k in ["fame", "routes_done", "owned_bodies", "owned_mech", "decals", "body", "cab", "engine", "turbo"]:
 		check_eq(JSON.stringify(p[k]), JSON.stringify(old[k]), "campo %s intacto" % k)
 	for pid in (old["part_style"] as Dictionary):          # T-340: so ganha o modo das luzes (padrao antigo "breathing")

@@ -6,7 +6,7 @@ extends TestCase
 const IN_TREE := true                            # os testes da pintura montam o TruckNode (_ready precisa da arvore)
 const FIXTURE := "res://tests/fixtures/profile_v1_t273.json"
 const DIR := "user://test_profiles_t273/"
-const CAB_PARTS: Array[String] = ["visor_basic", "fb_box_steps"]
+const CAB_PARTS: Array[String] = ["visor_single_line", "fb_box_steps"]
 
 
 func _gs() -> Node:
@@ -61,7 +61,11 @@ func test_old_profile_fixture_migrates_without_losing_anything() -> void:
 	check_eq(String(p.get("player_code", "")), "FIXT2730", "perfil antigo carregou (nao virou perfil novo)")
 	check_eq(int(p["version"]), GameState.SAVE_VERSION, "SAVE_VERSION nao mudou")
 	check_eq(int(p["rev"]), 425, "migrar nao muda rev (sincronizacao)")
-	for k in ["fame", "installed", "owned_bodies", "owned_mech", "routes_done", "decals",
+	# T-389: a grade com moldura (classica, guardada: nao cabe na HAYATE) vira a de barras com LED, tambem guardada
+	var inst_want: Dictionary = (old["installed"] as Dictionary).duplicate()
+	inst_want["grille"] = "grille_bars_led"
+	check_eq(JSON.stringify(p["installed"]), JSON.stringify(inst_want), "campo installed intacto (fora a grade classica)")
+	for k in ["fame", "owned_bodies", "owned_mech", "routes_done", "decals",
 			"paint", "engine", "turbo", "exhaust", "horn", "body", "cab"]:
 		check_eq(JSON.stringify(p[k]), JSON.stringify(old[k]), "campo %s intacto" % k)
 	# T-340: o padrao geral das luzes ("breathing") passou para cada peca com luz; o resto do estilo fica igual
@@ -79,7 +83,8 @@ func test_old_profile_fixture_migrates_without_losing_anything() -> void:
 		if RetiredParts.has(String(rid)):
 			refund += gs.part(String(rid)).price
 			kept.erase(rid)
-	check_eq(JSON.stringify(p["owned"]), JSON.stringify(kept), "pecas intactas (menos as que sairam do jogo)")
+	kept["grille_bars_led"] = {"dur": gs.part("grille_bars_led").durability, "broken": false, "scratch": 0.0}   # T-389: substituta
+	check_eq(JSON.stringify(p["owned"]), JSON.stringify(kept), "pecas intactas (menos as que sairam do jogo, mais a substituta)")
 	check_eq(int(p["money"]), int(old["money"]) + refund, "dinheiro + reembolso das pecas que sairam")
 	check_eq(String(p["cab_paint"]), String(old["paint"]), "a cabine fica com a cor de antes")
 	check(p["builds"] is Dictionary and (p["builds"]["cab"] as Dictionary).is_empty() and (p["builds"]["body"] as Dictionary).is_empty(),
@@ -97,7 +102,7 @@ func test_old_profile_fixture_migrates_without_losing_anything() -> void:
 	check(not (gs.profile["installed"] as Dictionary).has("visor"), "cabine nova sem a viseira da outra")
 	check_eq(String(gs.profile["installed"].get("side_skirts", "")), "skirt_neon_diamond", "a carga nao muda")
 	check(gs.select_cab("flat_wide"), "volta a cabine")
-	check_eq(JSON.stringify(gs.profile["installed"]), JSON.stringify(old["installed"]), "voltou exatamente como estava")
+	check_eq(JSON.stringify(gs.profile["installed"]), JSON.stringify(inst_want), "voltou exatamente como estava")
 	check_eq(JSON.stringify(gs.profile["decals"]), JSON.stringify(old["decals"]), "adesivos voltaram")
 	gs.free()
 	# migrar de novo nao muda nada (idempotente)
@@ -130,25 +135,25 @@ func test_cab_switch_keeps_each_cab_in_its_own_build() -> void:
 	check_eq(String(inst.get("mural", "")), "mural_koi", "a carga continua com o mural")
 	check_eq(gs.paint_of("cab"), "#e9eef5", "JAC na cor de fabrica")
 	check_eq(gs.paint_of("body"), "#c8202f", "a carga mantem a cor")
-	_buy(gs, "visor_gold_lights")
+	_buy(gs, "visor_lamp_row")
 	check(gs.select_cab("chata"), "volta para a chata")
 	check_eq(JSON.stringify(gs.profile["installed"]), chata, "chata exatamente como estava")
 	check_eq(gs.paint_of("cab"), "#2b2f3a", "chata com a cor dela")
 	check(gs.select_cab("jac"), "JAC de novo")
-	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_gold_lights", "JAC guardou a viseira dela")
-	check(gs.owns("visor_basic"), "a peca da chata continua do jogador")
+	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_lamp_row", "JAC guardou a viseira dela")
+	check(gs.owns("visor_single_line"), "a peca da chata continua do jogador")
 
 
 func test_body_switch_keeps_each_cargo_in_its_own_build() -> void:
 	var gs: Node = _gs()
 	gs.select_body("base")
-	_buy(gs, "visor_basic")
+	_buy(gs, "visor_single_line")
 	_buy(gs, "mural_koi")
 	_buy(gs, "rb_chrome")
 	gs.set_decals([DecalCatalog.make("raio", "side_l"), DecalCatalog.make("sol", "cab")])
 	check(gs.select_body("leve"), "troca para o baú leve")
 	var inst: Dictionary = gs.profile["installed"]
-	check_eq(String(inst.get("visor", "")), "visor_basic", "a cabine nao muda")
+	check_eq(String(inst.get("visor", "")), "visor_single_line", "a cabine nao muda")
 	check(not inst.has("mural") and not inst.has("rear_bumper"), "baú leve no padrao (sem o mural e o para-choque do medio)")
 	var slots: Array = []
 	for d in gs.profile["decals"]:
@@ -164,19 +169,19 @@ func test_body_switch_keeps_each_cargo_in_its_own_build() -> void:
 func test_canter_has_its_own_cab_build() -> void:
 	var gs: Node = _gs()
 	gs.select_cab("chata")
-	_buy(gs, "visor_basic")
+	_buy(gs, "visor_single_line")
 	check(gs.select_body("canter"), "Canter")
 	check_eq(BuildOps.cab_key(gs), "canter", "cabine fixa do Canter e a chave")
 	check(not (gs.profile["installed"] as Dictionary).has("visor"), "o Canter nao leva a viseira da chata")
 	check(gs.select_body("base"), "volta ao baú")
-	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_basic", "a chata com a viseira")
+	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_single_line", "a chata com a viseira")
 
 
 func test_buy_body_starts_at_factory_and_keeps_old_cargo() -> void:
 	var gs: Node = _gs()
 	gs.select_body("base")
 	_buy(gs, "mural_koi")
-	_buy(gs, "visor_basic")
+	_buy(gs, "visor_single_line")
 	check(gs.buy_body("pinkbox"), "compra o baú rosa")
 	var inst: Dictionary = gs.profile["installed"]
 	check_eq(String(inst.get("mural", "")), "mural_geisha_pinkbox", "baú rosa vem com a gueixa")
@@ -187,7 +192,7 @@ func test_buy_body_starts_at_factory_and_keeps_old_cargo() -> void:
 	gs.select_body("base")
 	check_eq(String(gs.profile["installed"].get("mural", "")), "mural_koi", "baú medio guardou o mural dele")
 	gs.select_cab("chata")
-	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_basic", "chata guardou a viseira")
+	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_single_line", "chata guardou a viseira")
 
 
 func test_unowned_body_on_load_is_stored_not_lost() -> void:
@@ -219,7 +224,7 @@ func test_presets_save_load_missing_and_limit() -> void:
 	var gs: Node = _gs()
 	gs.select_body("base")
 	gs.select_cab("chata")
-	_buy(gs, "visor_basic")
+	_buy(gs, "visor_single_line")
 	_buy(gs, "fb_box_steps")
 	gs.set_paint("cab", "#1d3f8a")
 	check_eq(gs.save_preset("cab", "  Exposição  "), "", "salva o modelo de cabine")
@@ -229,9 +234,9 @@ func test_presets_save_load_missing_and_limit() -> void:
 	gs.select_cab("jac")
 	var res: Dictionary = gs.load_preset("cab", "exposição")
 	check(bool(res.get("ok", false)), "carrega pelo nome (sem diferenca de maiusculas)")
-	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_basic", "viseira entrou na JAC")
+	check_eq(String(gs.profile["installed"].get("visor", "")), "visor_single_line", "viseira entrou na JAC")
 	check_eq(gs.paint_of("cab"), "#1d3f8a", "cor do modelo")
-	gs.sell("visor_basic")
+	gs.sell("visor_single_line")
 	gs.uninstall("front_bumper")
 	res = gs.load_preset("cab", "Exposição")
 	var miss: Array = res["missing"]
@@ -289,7 +294,7 @@ func test_actions_mirror_on_server_profile() -> void:
 	server.profile["player_code"] = "MIRR2730"
 	var log: Array = []
 	client.action_performed.connect(func(a: String, arg: String) -> void: log.append([a, arg]))
-	_buy(client, "visor_basic")
+	_buy(client, "visor_single_line")
 	_buy(client, "mural_koi")
 	client.set_paint("cab", "#2b2f3a")
 	client.set_decals([DecalCatalog.make("raio", "side_r")])
