@@ -401,6 +401,8 @@ func test_random_loadouts_touch_and_pairs_never_sunk() -> void:
 		var d: PartDef = gs.part(id)
 		if d == null or RetiredParts.has(String(d.id)) or KNOWN.has(String(d.id)) or d.factory_of != "" or d.shop_hidden or ALL_CABS.has(String(d.id)):
 			continue                                     # (T-382: as fora da loja tem sorteio proprio, abaixo: este fica igual)
+		if InteriorParts.is_interior(d):                 # T-416: interior da loja nao vai por fora (e nao muda o sorteio)
+			continue
 		if not by_slot.has(String(d.slot)):
 			by_slot[String(d.slot)] = []
 		(by_slot[String(d.slot)] as Array).append(d)
@@ -473,6 +475,10 @@ func test_hidden_parts_in_random_loadouts() -> void:
 		(by_slot[String(d.slot)] as Array).append(d)
 	var slots: Array = by_slot.keys()
 	slots.sort()
+	# T-416: as pecas da Meshy do Daichi (alternativas das da T-399) vao no fim: as montagens das outras ficam iguais
+	var late: Array[PartDef] = hidden.filter(func(d: PartDef) -> bool: return d.alt_of != "")
+	hidden = hidden.filter(func(d: PartDef) -> bool: return d.alt_of == "")
+	hidden.append_array(late)
 	var k: int = 0
 	for hd in hidden:
 		for rep in 3:
