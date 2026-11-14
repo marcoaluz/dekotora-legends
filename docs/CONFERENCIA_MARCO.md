@@ -1162,3 +1162,62 @@ sem cortar. Elas ficam liberadas ao vencer o Takeshi **pela 2ª vez** (fase 7, a
 
 O que pode dar errado: na primeira vez que um caminhão com lona estampada aparece, o jogo mede a lona (um instante,
 uma vez por modelo). Para ver no celular é preciso um APK novo (+~2 MB de texturas).
+
+## T-399 — A CONFERIR e A DECIDIR (peças exclusivas do Daichi e do Renji, LOTE 1: aprovar o estilo, 2026-11-14)
+
+19 peças novas, **só no editor de rivais**, cada uma **exclusiva** de um chefe (etiqueta "Exclusiva de ..."). Não aparecem na
+loja, não se compram e não são prêmio (os itens extras dos chefes você adiou). **Não montei o caminhão deles**: é você que monta.
+- **Daichi Shirogane** (yakuza): tema **dragão de ouro sobre laca preta** (neon vermelho). 10 peças.
+- **Renji Kuroda** (homem de terno): tema **art déco noir / arranha-céu** (terno risca de giz = caneluras cromadas, leques
+  de raios, lâmpadas de letreiro brancas). 9 peças. A **peça épica** é a **Coroa do arranha-céu** no deque frontal.
+  As outras 2 ideias que pensei (e por que ficaram de fora) estão em `docs/DECISOES.md`, T-399.
+
+**Imagens** (`docs/capturas_t399/`): `t399_daichi_pecas.png` e `t399_renji_pecas.png` (cada peça montada, dia e noite),
+`t399_renji_x_daichi.png` (o caminhão inteiro de cada um, frente e trás, dia e noite), `t399_dragao_animacao.png` e
+`t399_coroa_animacao.png` (a luz andando), `t399_blender_daichi.png` / `t399_blender_renji.png` (as peças sozinhas, Blender).
+
+**Onde achar cada peça (PC):**
+1. Ligue o **Modo Criador** → editor de rivais → escolha **Daichi Shirogane** ou **Renji Kuroda** → **EDITAR NA GARAGEM**.
+2. Em **DECORAÇÃO**:
+
+| Aba / encaixe | Daichi (dragão) | Renji (art déco) |
+| --- | --- | --- |
+| RODAS → Calotas | Calota do dragão enrolado | Calota de leque art déco |
+| FRENTE → Para-choque frontal | Para-choque das garras de dragão | Para-choque de letreiro art déco |
+| FRENTE → Grade frontal (só cabines chata, JAC, curta e Canter) | Grade da cara de dragão | Grade do arranha-céu |
+| FRENTE → Viseira | Viseira de escamas de dragão | Viseira de letreiro art déco |
+| TETO → Deque frontal | Deque do Oyabun | **Coroa do arranha-céu** (peça épica) |
+| TETO → Segunda parte do teto | Baú de teto do dragão (vai POR CIMA do Deque do Oyabun) | (nenhuma: a coroa ocupa o teto) |
+| LATERAL → Saias laterais | Saia de escamas de dragão | Saia de leques e risca de giz |
+| LATERAL → Escapamentos altos | Chaminé do dragão subindo | Chaminé arranha-céu |
+| LATERAL → Neon de chão | Neon de chão de escamas | Neon de chão risca de giz |
+| TRASEIRA → Para-choque traseiro | Para-choque do dragão de ouro | Para-choque das torres de luz |
+
+3. Ligue **NOITE**: o dragão do baú de teto acende a crista **em onda, do rabo à cabeça**; a coroa do Renji acende as janelas
+   **de baixo para cima até a agulha**. As outras peças seguem o modo de luz escolhido na ficha, como as da loja.
+4. Se você puser uma peça do Daichi no caminhão do Renji (ou o contrário), aparece o aviso "Exclusiva de ..." (não bloqueia).
+5. Saia do editor: na garagem normal e na loja nenhuma das 19 aparece.
+
+**Proposta de números (A DECIDIR; hoje o preço é 0 e só o destaque está gravado):**
+
+| Encaixe | Peso (kg) | Destaque | Preço proposto |
+| --- | --- | --- | --- |
+| Calotas | 50 | 24 | ¥36.000 |
+| Para-choque frontal | 500 | 42 | ¥76.000 |
+| Para-choque traseiro | 330 | 42 | ¥76.000 |
+| Grade | 65 | 18 | ¥26.000 |
+| Viseira | 62 | 24 | ¥32.000 |
+| Saias | 160 | 26 | ¥38.000 |
+| Escapamentos | 95 | 22 | ¥34.000 |
+| Neon de chão | 20 | 24 | ¥30.000 |
+| Deque do Oyabun | 115 | 42 | ¥60.000 |
+| Coroa do arranha-céu (épica) | 130 | 50 | ¥80.000 |
+| Baú de teto do dragão | 95 | 24 | ¥30.000 |
+
+**A DECIDIR:**
+- (a) **Aprovar o estilo** de cada chefe (dragão para o Daichi; art déco/arranha-céu para o Renji) antes do lote 2.
+- (b) **Raridade**: pus **lendária** (sua regra para itens de chefe). A T-382 usou "rara" (moldura neon na garagem). Fica lendária?
+- (c) **Destaque gravado e preço 0**: o destaque conta no caminhão do chefe no editor; o preço só vale quando você decidir os prêmios.
+- (d) **Grade**: fiz só a da família japonesa. Quer as versões HAYATE (painel largo) e americana (radiador) no lote 2?
+- (e) **Renji sem "segunda parte do teto"**: a coroa ocupa o teto sozinha. Quer um baú art déco para usar com outros deques?
+- (f) A cara de dragão da grade lembra uma máscara (chifres, bigodes, pérola na testa): está boa ou prefere outra cara?

@@ -1697,3 +1697,20 @@ Rodar sempre na raiz do projeto, em Git Bash, com `source tools/env.sh` (define 
   `bash tools/capture_t398.sh`; testes `-- --only=paint_t398`.
 - Importador: pasta `Pintura Caminhão` (sem o "do") aceita (`PERSON_PAINTS`); teto em pé com a própria proporção
   `roof_own_aspect`; mural com `mural_aspect` = proporção da imagem (sem corte de 1%).
+
+## Peças dos chefes (T-399)
+
+Peças exclusivas do Daichi (`boss_oyabun`, dragão) e do Renji (`boss_suit`, art déco). Catálogo: campo `boss_t399` = dono e
+`rare: true` (fora das tabelas/lotes das famílias). Fora da loja com a flag `boss_parts_t399` (`PartUnlocks.EDITOR_FLAGS`).
+- Modelos e catálogo: `"$BLENDER" -b --factory-startup -P blender/scripts/build_t399_parts.py [-- --only id --no-preview]`
+  (geometria em `accessories/boss_daichi_t399.py`, `boss_renji_t399.py`, kit `t399_kit.py`), depois `--import`.
+- Dados (.tres + textos pt-BR/en): `python -I tools/gen_t399_data.py`. Neon de chão "uroko"/"deco": `UnderglowFit.segment`.
+- Testes: `-- --only=boss_parts_t399`; sonda `-s res://tools_dev/probe_t399.gd -- --geo --fit --body=longo --cab=curta [--ids=...]`.
+- Imagens (janela): `GODOT=$GODOT PYTHONIOENCODING=utf-8 python -I tools/capture_t399.py [--sheets-only]` → `docs/capturas_t399/`.
+- **Armadilha (a)**: escapamento novo fica "solto" ~2,8 cm em algumas cargas até ganhar o ajuste fino medido:
+  `-s res://tools_dev/gen_part_nudge_t381.gd -- --parts=ID --merge` (os da loja têm `part_nudge`; sem ele o teste reprova).
+- **Armadilha (b)**: `roof_t382.sweep` troca de referencial quando a curva fica de pé e torce o tubo (triângulos virados em
+  bigode/chifre). Use `t399_kit.sweep` (anel transportado).
+- **Armadilha (c)**: a caixa da placa (`t231_kit.plate_box`) e o friso de cima do traseiro (`rear_t231._lip`) têm faces no
+  mesmo plano também nas peças da loja; o teste da T-399 aceita só esses pares (`KIT_COPLANAR`).
+- **Armadilha (d)**: `previews/` tem `.gdignore`: as prévias não entram no APK (o peso conta só .glb e miniaturas).

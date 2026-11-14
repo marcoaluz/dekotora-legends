@@ -3549,3 +3549,33 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
 - **Rede**: protocolo continua 33 (só a regra de encaixe mudou; cliente e servidor da mesma versão concordam). Se houver
   servidor online antigo, ele não aceita pintura na lona: subir para 34 junto com o próximo APK (pendente com o
   coordenador; 3 testes fixam 33).
+
+## 2026-11-14 · T-399 · Peças exclusivas dos 2 últimos chefes (lote 1, para o Marco aprovar o estilo)
+
+**Decidido pelo Claude (confirmar).** Detalhes em `docs/CONFERENCIA_MARCO.md` (seção T-399) e na skill `godot-dekotora` ("Peças dos chefes (T-399)").
+- **Daichi Shirogane** (`boss_oyabun`, yakuza): tema **"Ryūjin" (deus dragão)**, tirado do retrato (haori preto com dragões
+  dourados e ondas, brasão de família, tatuagem vermelha): laca preta + ouro fixo (`paint_gold`) + vermelho laca + neon
+  vermelho (cor de fábrica `preto_vermelho`). Dragão em quase todas as peças; o **complemento do teto** é a "Segunda parte
+  do teto" (`roof_box`): baú de laca com o dragão de ouro enrolado por cima, crista acendendo em onda do rabo à cabeça.
+- **Renji Kuroda** (`boss_suit`, homem de terno): **3 ideias** pensadas, sem repetir temas do catálogo (que tem japonês
+  tradicional, neon/LED, anime, cromo liso, dragão e tigre):
+  - **(A) Art déco noir / arranha-céu (ESCOLHIDA)**: o terno risca de giz vira caneluras cromadas, a era dos chefes de terno
+    (anos 1930) vira degraus de arranha-céu, leques de raios (sunburst) e lâmpadas de letreiro brancas frias. Por quê:
+    nenhuma peça do jogo é geométrica desse jeito; contrasta de propósito com o dragão orgânico do Daichi; formas de caixa
+    e raios ficam nítidas no celular e baratas em triângulos; a peça épica sai natural (coroa de arranha-céu).
+  - (B) Alta relojoaria / cronógrafo (o relógio de aço do retrato, a música "Kaeranu Kisetsu", tempo que não volta):
+    calota-mostrador, engrenagens, ponteiro de luz girando no teto. Ficou de fora: rodas, grade e teto viram todos círculos
+    parecidos, saias e escapamento não têm forma natural, e o ponteiro girando pediria uma animação nova no shader.
+  - (C) Corvo negro (Kuro-da, karasu): penas de obsidiana, asas abertas no teto. Ficou de fora: asas lembram a asa dourada
+    (retirada) e o aerofólio; curvas orgânicas competiriam com o dragão do Daichi.
+- **Peça épica do Renji = o deque frontal** (`andon`): "Coroa do arranha-céu", família rara como os tetos da T-382 (sem 2º
+  nível; nada vai junto em cima). As janelas acendem de baixo para cima até a agulha (`light_anim` "sequence"). Por isso o
+  Renji não tem `roof_box` no lote 1 (com a coroa no teto ele não montaria).
+- **Deque do Daichi aceita a segunda parte do teto em cima** (`stack` box): o baú do dragão vai POR CIMA dele (por baixo
+  não: o dragão fica por cima). Conferido nas 7 cabines.
+- **Regras iguais às da T-382**: fora da loja (`shop_hidden`), flag nova do editor de rivais `boss_parts_t399`
+  (`PartUnlocks.EDITOR_FLAGS`), `rival_exclusive` = o chefe dono, sem preço, sem prêmio (os itens extras dos chefes foram
+  adiados pelo Marco). Raridade **lendária** (regra do Marco para itens de chefe). **Destaque (Fama da peça) = proposta**
+  gravada no `.tres` (conta no destaque do caminhão do chefe no editor); **preço proposto só no documento**.
+- **Grade só da família japonesa** (chata, JAC, curta, Canter); HAYATE e americana ficam para o lote 2.
+- **Neon de chão**: 2 desenhos novos feitos pelo jogo (`UnderglowFit` "uroko" e "deco"); os outros 4 não mudaram.
