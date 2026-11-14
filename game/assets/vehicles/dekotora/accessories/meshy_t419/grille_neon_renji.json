@@ -1,0 +1,36 @@
+{
+  "glb_bytes": 375060,
+  "id": "grille_neon_renji",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
+  "lod1_glb_bytes": 194176,
+  "lod1_tris": 3598,
+  "lod_m": 15.0,
+  "material_tris": {
+    "chrome": 2262,
+    "deco_neon": 116,
+    "paint_gold": 9399,
+    "t419_grille_neon_renji": 144
+  },
+  "place": {
+    "depth": 0.08,
+    "scale": 1.4147,
+    "src_max": [
+      0.4749,
+      0.0422,
+      0.304
+    ],
+    "src_min": [
+      -0.4749,
+      -0.0422,
+      -0.304
+    ]
+  },
+  "source": "c2_grade_neon",
+  "source_tris": 11925,
+  "task": "T-419",
+  "textures": {
+    "albedo": 256,
+    "lod1_albedo": 128
+  },
+  "tris": 7999
+}

@@ -1,0 +1,36 @@
+{
+  "glb_bytes": 451160,
+  "id": "rb_uroko_daichi",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
+  "lod1_glb_bytes": 242740,
+  "lod1_tris": 3600,
+  "lod_m": 15.0,
+  "material_tris": {
+    "chrome": 7988,
+    "lamp_tail": 2028,
+    "t419_rb_uroko_daichi": 1281
+  },
+  "place": {
+    "depth": 0.45,
+    "height": 0.7,
+    "scale_x": 2.5364,
+    "src_max": [
+      0.4753,
+      0.2444,
+      0.157
+    ],
+    "src_min": [
+      -0.4788,
+      -0.214,
+      -0.1575
+    ]
+  },
+  "source": "b1_traseiro_escamas",
+  "source_tris": 11660,
+  "task": "T-419",
+  "textures": {
+    "albedo": 256,
+    "lod1_albedo": 128
+  },
+  "tris": 8000
+}

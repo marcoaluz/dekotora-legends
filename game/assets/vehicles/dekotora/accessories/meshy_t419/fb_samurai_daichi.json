@@ -1,0 +1,47 @@
+{
+  "glb_bytes": 531136,
+  "id": "fb_samurai_daichi",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
+  "lod1_glb_bytes": 256424,
+  "lod1_tris": 3595,
+  "lod_m": 15.0,
+  "material_tris": {
+    "chrome": 202,
+    "paint_gold": 5102,
+    "t419_fb_samurai_daichi": 8788
+  },
+  "place": {
+    "bands_m": [
+      -0.54,
+      -0.42000000000000004,
+      -0.17,
+      0.0
+    ],
+    "bands_src": [
+      -0.2874,
+      -0.12,
+      0.04,
+      0.2869
+    ],
+    "depth": 0.5,
+    "scale_x": 2.4243,
+    "src_max": [
+      0.4744,
+      0.2434,
+      0.2869
+    ],
+    "src_min": [
+      -0.4744,
+      -0.2366,
+      -0.2874
+    ]
+  },
+  "source": "a2_para_choque_samurai",
+  "source_tris": 12312,
+  "task": "T-419",
+  "textures": {
+    "albedo": 512,
+    "lod1_albedo": 256
+  },
+  "tris": 8496
+}

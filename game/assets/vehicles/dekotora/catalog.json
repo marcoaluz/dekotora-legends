@@ -21151,6 +21151,355 @@
       "roofbox": "box",
       "deck_tail": false,
       "light_anim": "wave"
+    },
+    {
+      "id": "fb_bullbar_led",
+      "name": "Para-choque bull-bar de LED",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t419/fb_bullbar_led.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t419/lod/fb_bullbar_led_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.3,
+        "y": 0.53,
+        "z": 0.367
+      },
+      "bounds_godot": [
+        [
+          -1.15,
+          -0.53,
+          -0.367
+        ],
+        [
+          1.15,
+          0.0,
+          0.0
+        ]
+      ],
+      "triangles": 8009,
+      "triangles_lod": 3609,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "lamp_amber",
+        "t419_fb_bullbar_led"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t419_fb_bullbar_led_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-419, 2026-11-14): peças da Meshy do lote 2; cromo de verdade, ouro do jogo, luz e neon acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": false,
+      "meshy": {
+        "source": "a1_para_choque_bullbar",
+        "place": {
+          "src_min": [
+            -0.4729,
+            -0.2312,
+            -0.2332
+          ],
+          "src_max": [
+            0.4753,
+            -0.08,
+            0.2883
+          ],
+          "scale_x": 2.4255,
+          "depth": 0.3667,
+          "bands_src": [
+            -0.2332,
+            0.025,
+            0.215,
+            0.2883
+          ],
+          "bands_m": [
+            -0.53,
+            -0.32,
+            -0.07,
+            0.0
+          ]
+        }
+      },
+      "default_color": "cromo_ciano",
+      "mount_point": "SOCKET_front_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "front_bumper",
+      "fit": "bumper",
+      "nominal_w": 2.3,
+      "vfit": {
+        "top": 0.07,
+        "mid": 0.25,
+        "bot": 0.21,
+        "target": 0.62
+      },
+      "broken_tilt": [
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "id": "fb_samurai_daichi",
+      "name": "Para-choque do samurai de ouro",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t419/fb_samurai_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t419/lod/fb_samurai_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.301,
+        "y": 0.54,
+        "z": 0.5
+      },
+      "bounds_godot": [
+        [
+          -1.151,
+          -0.54,
+          -0.5
+        ],
+        [
+          1.15,
+          0.0,
+          -0.0
+        ]
+      ],
+      "triangles": 8496,
+      "triangles_lod": 3595,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "paint_gold",
+        "t419_fb_samurai_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t419_fb_samurai_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-419, 2026-11-14): peças da Meshy do lote 2; cromo de verdade, ouro do jogo, luz e neon acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "meshy": {
+        "source": "a2_para_choque_samurai",
+        "place": {
+          "src_min": [
+            -0.4744,
+            -0.2366,
+            -0.2874
+          ],
+          "src_max": [
+            0.4744,
+            0.2434,
+            0.2869
+          ],
+          "scale_x": 2.4243,
+          "depth": 0.5,
+          "bands_src": [
+            -0.2874,
+            -0.12,
+            0.04,
+            0.2869
+          ],
+          "bands_m": [
+            -0.54,
+            -0.42000000000000004,
+            -0.17,
+            0.0
+          ]
+        }
+      },
+      "default_color": "preto_vermelho",
+      "boss_t419": "boss_oyabun",
+      "alt_of": "fb_ryu_daichi",
+      "mount_point": "SOCKET_front_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "front_bumper",
+      "fit": "bumper",
+      "nominal_w": 2.3,
+      "vfit": {
+        "top": 0.17,
+        "mid": 0.25,
+        "bot": 0.12,
+        "target": 0.55
+      },
+      "broken_tilt": [
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "id": "rb_uroko_daichi",
+      "name": "Para-choque traseiro das escamas de dragão",
+      "category": "rear",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t419/rb_uroko_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t419/lod/rb_uroko_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.42,
+        "y": 0.699,
+        "z": 0.45
+      },
+      "bounds_godot": [
+        [
+          -1.21,
+          -0.7,
+          -0.0
+        ],
+        [
+          1.21,
+          -0.001,
+          0.45
+        ]
+      ],
+      "triangles": 8000,
+      "triangles_lod": 3600,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "lamp_tail",
+        "t419_rb_uroko_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t419_rb_uroko_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-419, 2026-11-14): peças da Meshy do lote 2; cromo de verdade, ouro do jogo, luz e neon acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "meshy": {
+        "source": "b1_traseiro_escamas",
+        "place": {
+          "src_min": [
+            -0.4788,
+            -0.214,
+            -0.1575
+          ],
+          "src_max": [
+            0.4753,
+            0.2444,
+            0.157
+          ],
+          "scale_x": 2.5364,
+          "depth": 0.45,
+          "height": 0.7
+        }
+      },
+      "default_color": "preto_vermelho",
+      "boss_t419": "boss_oyabun",
+      "alt_of": "rb_ryu_daichi",
+      "mount_point": "SOCKET_rear_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "rear_bumper",
+      "fit": "uniform",
+      "nominal_w": 2.42
+    },
+    {
+      "id": "grille_neon_renji",
+      "name": "Grade dourada de neon azul",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t419/grille_neon_renji.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t419/lod/grille_neon_renji_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 1.344,
+        "y": 0.86,
+        "z": 0.08
+      },
+      "bounds_godot": [
+        [
+          -0.672,
+          -0.43,
+          -0.11
+        ],
+        [
+          0.672,
+          0.43,
+          -0.03
+        ]
+      ],
+      "triangles": 7999,
+      "triangles_lod": 3598,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "paint_gold",
+        "t419_grille_neon_renji"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t419_grille_neon_renji_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-419, 2026-11-14): peças da Meshy do lote 2; cromo de verdade, ouro do jogo, luz e neon acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "meshy": {
+        "source": "c2_grade_neon",
+        "place": {
+          "src_min": [
+            -0.4749,
+            -0.0422,
+            -0.304
+          ],
+          "src_max": [
+            0.4749,
+            0.0422,
+            0.304
+          ],
+          "scale": 1.4147,
+          "depth": 0.08
+        }
+      },
+      "default_color": "azul_cromo",
+      "boss_t419": "boss_suit",
+      "alt_of": "grille_deco_renji",
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "grille",
+      "fit": "grille",
+      "nominal": [
+        1.3,
+        0.8,
+        0.09
+      ],
+      "nominal_w": 1.3,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ]
     }
   ]
 }
