@@ -80,3 +80,17 @@ Na dúvida entre dois níveis, usa-se o **mais alto**.
 - Validação: <o que foi rodado> (especialista e coordenador)
 - Observação / Decisão pendente: <texto ou "nada">
 ```
+
+## Regras de economia de consumo (T-412, 2026-11-14, pedido do Marco)
+
+O plano estourou o limite de 5 horas duas vezes em tarefas longas do especialista (Opus). Para gastar menos e acertar mais de primeira:
+
+1. **Modelo certo, nunca Fable.** Haiku, Sonnet e Opus apenas (ver `feedback_nao_usar_fable` na memória). Opus só para o que a tabela chama de difícil de verdade.
+2. **Dividir o que é médio.** Integrar sistemas prontos, UI, câmera, textos, ligar dados e consertar bugs localizados são **médios**: o coordenador (Sonnet) faz sozinho. Antes, o que era "difícil" por ser grande (ex.: HUD inteiro) vira etapas: a parte de arquitetura/medição vai ao especialista, o resto fica no coordenador.
+3. **Tarefa pequena e fechada.** Cada delegação tem um objetivo, os arquivos já indicados (nada de "explore o projeto"), o critério de pronto e o teste exato a rodar. Tarefa que passa de ~2 horas ou ~300 mil tokens deve ser dividida antes de ser enviada.
+4. **Um agente de documentação para várias tarefas.** Em vez de um ajudante por tarefa para `DECISOES/ROADMAP/STATUS/CONFERENCIA/SKILL`, o coordenador junta os `DELEGAR AO AJUDANTE` de 2 a 4 tarefas e manda **uma vez só**. Documentação urgente não existe: pode esperar o fim do lote.
+5. **Medir uma vez, rodar o que muda.** Testes sempre com `--only=` do que foi tocado. A suíte completa só no fim de um lote e em partes (o PC tem pouca memória: nunca Godot e Blender juntos).
+6. **Não reler o que já se sabe.** O prompt do agente cita o commit/relatório anterior e pede só a seção necessária (ex.: `docs/AUDITORIA_PECAS.md` seção 8), em vez do documento inteiro.
+7. **Créditos externos (Meshy etc.).** Sempre prévia barata, olhar a folha de contato, e só então pagar textura. Lote só com o OK do Marco e teto escrito.
+8. **Um commit por tarefa, só com os arquivos dela.** Arquivos compartilhados com outras sessões: conferir o `git diff` antes e filtrar o que não é da tarefa.
+9. **Relatório curto.** O agente devolve: o que mudou, testes, como o Marco confere, o que depende dele, arquivos. Sem repetir o que está no código.
