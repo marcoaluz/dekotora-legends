@@ -1679,3 +1679,21 @@ Rodar sempre na raiz do projeto, em Git Bash, com `source tools/env.sh` (define 
 - **Armadilha (b)**: peça com `shop_hidden` só aparece em `GameState.all_parts()` com a flag `unlock_flag` ligada
   (`PartUnlocks.EDITOR_FLAGS`). Teste ou script que espera a peça na lista precisa ligar a flag antes.
 - **Armadilha (c)**: o `--only` de `game/tools_dev/make_thumbs_t271.gd` também acha as peças fora da loja (T-382).
+
+## Lona estampada e pinturas do Takeshi Mori (T-398)
+
+- Nas cargas lonadas a pintura vai NA LONA (`TarpSkin`, `game/scripts/truck/tarp_skin.gd`): Lona verde/graneleira = mural
+  nos 2 lados, traseira e teto da lona; caçamba = teto em cima da "Lona da caçamba" (`reason.needs_dump_tarp` sem ela;
+  `PartRules.drop_dependents` tira o teto quando a lona sai). `TruckNode.apply_loadout` monta essas pinturas DEPOIS do laço
+  (`_mount_tarp_paints`), porque a lona da caçamba precisa existir antes.
+- A forma vem de `TarpMeasure` (raios só contra a malha da lona: `truck_tarp` na Lona verde, `truck_plastic_trim` acima de
+  1,72 m na graneleira, a malha do `DumpCover`), cache por modelo. Grade = colunas ao longo da face, linhas da barra até a
+  quina (normal > 45° = face vizinha); linhas extras perto da quina, senão a corda reta entra na lona de fábrica.
+- Material: `StandardMaterial3D` com `detail_uv_layer = DETAIL_UV_2` (o nome no 4.7 é `detail_uv_layer`, não
+  `detail_uv_layout`), detalhe MUL + normal do tecido (`tarp_t398/`, `python -I tools/gen_tarp_fabric_t398.py`),
+  `vertex_color_use_as_albedo` (barra, costura, vãos), rim leve, `MuralGlow.setup` (acende à noite como os murais).
+- Bots não estampam a lona (`TruckConfig.bot_part_ids`). Sondas: `-s res://tools_dev/probe_tarp_skin_t398.gd` (linhas
+  `TARP_T398 ... tris= medida_ms=`), vistas `tarp_close`/`tarp_l34`/`tarp_edge` no `shot_t231.gd`; prints
+  `bash tools/capture_t398.sh`; testes `-- --only=paint_t398`.
+- Importador: pasta `Pintura Caminhão` (sem o "do") aceita (`PERSON_PAINTS`); teto em pé com a própria proporção
+  `roof_own_aspect`; mural com `mural_aspect` = proporção da imagem (sem corte de 1%).
