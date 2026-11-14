@@ -1432,3 +1432,16 @@ Banco 5.231, lustre 4.074, câmbio 3.037 (limite do interior 6.000). Peso no APK
 3. Montar a grade e o baú novos no caminhão do Daichi (hoje o rival ainda usa as peças da loja; o editor monta).
 4. O neon da grade e do baú segue a cor L/R da peça: no caminhão do Daichi, se a cor dele usar neon âmbar, o contorno
    fica âmbar. Prefere o contorno SEMPRE vermelho?
+
+## T-418 — A OUVIR e A DECIDIR (som do motor 'el' como padrão + V8 acelerando refeito, 2026-11-14)
+
+**O padrão mudou.** O som novo (`el`) agora é o padrão no PC e no celular, a seu pedido. O antigo continua em
+Opções > Áudio > Som do motor como "Loops sintetizados (antigo)".
+
+**Como ouvir (3 minutos):** abra `docs/audio_t404/novo_v8_chamines_jake.wav` e compare com
+`docs/audio_t404/antes_v8_chamines_jake.wav` (aceleração de 3 s a 15 s).
+
+**Como testar no jogo:** Opções > Áudio > Som do motor = "Padrão" (agora o som novo); motor V8; pise fundo.
+Compare com "Loops sintetizados (antigo)".
+
+**A decidir:** o grave do V8 acelerando ficou bom ou embolou (+3,5 dB contra os loops)?

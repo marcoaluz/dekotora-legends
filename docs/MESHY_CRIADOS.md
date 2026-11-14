@@ -53,3 +53,17 @@ texto ou personagem.
 | 6 prévias meshy-6 (todas aprovadas) | 120 |
 | 6 refinos com textura PBR | 60 |
 | **Total** | **185** (teto 270) |
+
+### T-416 (2026-11-14): nomes finais no jogo das peças da T-413 e da T-415 (sem créditos novos)
+
+Encaixadas na T-416 (simplificadas por decimate). Os refinos da T-413 e os modelos de interior da T-415 viraram estas peças:
+
+| Id no jogo | Veio de | Pasta no jogo |
+| --- | --- | --- |
+| `grille_ryujin_daichi` | `refinado_p1_dragao_grade` (T-413, cabeça de dragão de ouro) | `assets/vehicles/dekotora/accessories/boss_t416/` |
+| `roofbox_shrine_daichi` | `refinado_p3_bau_dragao` (T-413, santuário com dragão) | `assets/vehicles/dekotora/accessories/boss_t416/` |
+| `int_chandelier_t416` | `d1` (T-415, lustre com borlas) | `assets/vehicles/dekotora/interior/meshy_t416/` |
+| `int_seat_velvet_t416` | `d2` (T-415, banco de veludo) | `assets/vehicles/dekotora/interior/meshy_t416/` |
+| `int_shift_dragon_t416` | `d3` (T-415, câmbio com cabeça de dragão) | `assets/vehicles/dekotora/interior/meshy_t416/` |
+
+Nenhum crédito novo nesta tarefa.

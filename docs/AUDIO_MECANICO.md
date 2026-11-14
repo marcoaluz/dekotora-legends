@@ -32,3 +32,8 @@ Voz sugerida: homem japonês de uns 35 a 40 anos, tom calmo, meio debochado, cal
 | `mechanic_chat_4.ogg` | Puxa assunto sozinho (a cada ~34 s parado) | Caminhão bonito é caminhão que a gente cuida. Lava, lustra, e não bate! | A beautiful truck is one that gets taken care of. Wash it, polish it, and don't crash it! |
 
 Total: 22 falas. Para acrescentar uma fala: nova chave `mechanic.<contexto>_<n>` em `game/data/i18n/pt-BR.json` e `en.json` e o id na lista `POOLS` de `game/scripts/people/mechanic_lines.gd`.
+
+## Nota: padrão do som do motor (T-418, 2026-11-14)
+
+O padrão do som do motor passou a ser `el` (ElevenLabs afinado pelo giro, T-404), no PC e no celular. O V8 acelerando
+usa o clipe `v8_on_c` (T-418). Detalhes: `docs/STATUS.md` (seção Som do motor) e `docs/DECISOES.md` (T-418).

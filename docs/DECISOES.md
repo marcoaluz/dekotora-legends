@@ -3732,3 +3732,11 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
   olhos; o rádio PX de fábrica continua. O câmbio fica no alto da alavanca, virado para o motorista; a mão esquerda
   pousa em cima dele.
 - **Peso no APK** (ETC2 + cenas importadas + miniaturas): 2,9 MB para as 5 peças (limite do teste 3,2 MB).
+
+## 2026-11-14 · T-418 · som do motor 'el' como padrão (PC e celular)
+
+**Pedido do Marco: "o som novo ficou bom".** O som do motor `el` (ElevenLabs afinado pelo giro, T-404) passa a ser o
+**padrão no PC e no celular**. 'loops' continua em Opções como "Loops sintetizados (antigo)". Saves com Som do motor =
+Padrão passam ao novo. V8 acelerando refeito com o clipe `v8_on_c` (periodicidade grave 0,23 → 0,75), 240 créditos,
+saldo 26.358 (reserva de 15.000 das vozes intacta). Testes que precisam dos sintetizados fixam `mode_override = "loops"`.
+Conferência em `docs/CONFERENCIA_MARCO.md` (seção T-418).

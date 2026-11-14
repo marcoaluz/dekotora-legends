@@ -1826,3 +1826,9 @@ Armadilhas:
 - **FinishSlam** (`game/scripts/audio/finish_slam.gd`): lê `RaceCinema.cut_kind()` e `cut_elapsed()` depois da câmera; toca o TAM TAM TAM uma vez por corrida, no corte lateral.
 - Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=t409`.
 - Armadilha: em teste IN_TREE que toca som, faça `player.stop()` e `player.stream = null` no fim; senão aparecem `ObjectDB instances leaked` e `resources still in use`.
+
+## Som do motor padrão 'el' (T-418)
+
+- Padrão = `el` desde a T-418 (`game/data/audio/engine_audio.tres`: `mode` e `mode_mobile` = "el"). Os sintetizados e os loops antigos continuam como opção.
+- Testes que precisam dos sintetizados devem fixar `mode_override = "loops"` (ver `tests/test_t197_audio.gd`).
+- Refazer uma voz do el: `python -P tools/el_engine_t404.py --voices v8`. Depois de regerar, voltar com `git checkout` os `.ogg` que não mudaram (a codificação OGG não sai byte a byte igual) e rodar `--measure --voices v8` para o relatório bater com os md5.

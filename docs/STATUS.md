@@ -398,7 +398,7 @@ Desde a T-197 o jogo usa loops SINTETIZADOS (`syn_*`), não os do ElevenLabs. An
 `audio/engine_synth_voice.gd` (AudioStreamGenerator + barramento `EngineSynth`), voz em `game/data/audio/voice_i6.tres`,
 modo em `game/data/audio/engine_audio.tres` e em Opções > Áudio > Som do motor (`Settings.engine_sound`); linha de
 comando `-- --engine-sound=loops|synth|mix`, `--synth-light` (versão do celular no PC), `--synth-log` (imprime
-`SYNTH_CPU`). **Padrão (T-298, 2026-11-05) = `loops`** (loops sintetizados; o 6 cil. refeito pelos 8 favoritos do Marco, `docs/audio_t298/README.md`); `rec` (gravação real, padrão da T-260 até a T-298), `synth`, `mix` e `old` (ElevenLabs, novo em Opções > Áudio, só no caminhão do jogador) continuam como opção. Cena de teste: `scenes/tools/engine_audio_test.tscn` (F6 no editor).
+`SYNTH_CPU`). **Padrão desde a T-418 (2026-11-14) = `el`** (ElevenLabs afinado pelo giro, T-404; PC e celular). Antes o padrão era `loops` (T-298, 2026-11-05; loops sintetizados, `docs/audio_t298/README.md`), que continua em Opções como 'Loops sintetizados (antigo)'; `rec` (gravação real, padrão da T-260 até a T-298), `synth`, `mix` e `old` (ElevenLabs, só no caminhão do jogador) continuam como opção. T-418: V8 acelerando refeito com o clipe `v8_on_c`; demo `docs/audio_t404/novo_v8_chamines_jake.wav` (comparar com `antes_v8_chamines_jake.wav`); saldo ElevenLabs 26.358, reserva de 15.000 intacta. Cena de teste: `scenes/tools/engine_audio_test.tscn` (F6 no editor).
 Gravações do jogo: `GODOT=... bash tools/render_t220_audio.sh` (Movie Maker, janela) → `docs/audio_t220/*.wav` +
 `rampa_comparacao.png`. Gravações reais: `docs/AUDIO_FONTES.md` + `tools/cut_loops.py`. Testes `-- --only=t220`.
 Passo 5 (preparado/V8/Canter) espera o Marco aprovar o 6 cil.

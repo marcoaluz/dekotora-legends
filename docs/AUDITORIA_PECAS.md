@@ -606,3 +606,7 @@ Resultado: `legacy_parts_t389` 7/7, `part_overlap` 18/18; suíte inteira em part
   "Exclusiva de …", fora da loja. Decisões pendentes do Marco e imagens: `docs/CONFERENCIA_MARCO.md` (seção T-399).
 - Testes: `game/tests/test_boss_parts_t399.gd` (`-- --only=boss_parts_t399`).
 - Nota: a seção 12 já era das rodas da T-407, por isso esta entrou como 13.
+
+## 14. Encaixes novos e LOD (T-416, 2026-11-14)
+
+- Encaixe novo "Câmbio" (`int_shift`, subcategoria INTERIOR), com `int_shift_dragon_t416`; e LOD genérico para peças com `model_lod`.

@@ -848,3 +848,17 @@ Opções > Controles > Dificuldade dos chefes.
 | Chance de cortar na frente (a cada 0,5 s, 6–34 m à frente) | 0,35 | 0,65 | 0,90 |
 
 Usa o Passing (buzina/empurrão) quando o jogador está até 45 m à frente.
+
+## Peças da Meshy do Daichi e do interior (T-416, 2026-11-14) — PROPOSTA
+
+Preço e Destaque **propostos**, ainda não aprovados pelo Marco (decisão pendente em `docs/CONFERENCIA_MARCO.md`, seção T-416).
+Os 3 de interior vão para a loja, raridade incomum, peso 0 (como todo interior). As 2 do Daichi são exclusivas dele
+(fora da loja), com preço 0; raridade e peso delas não foram definidos.
+
+| Peça | Encaixe | Id | Preço ¥ | Destaque | Obs. |
+| --- | --- | --- | --- | --- | --- |
+| Banco capitonê de veludo roxo | Bancos (interior) | `int_seat_velvet_t416` | 22.000 | 14 | incomum; peso 0 |
+| Lustre de borlas aceso | Enfeite pendurado (interior) | `int_chandelier_t416` | 20.000 | 14 | incomum; peso 0 |
+| Câmbio de dragão de ouro | Câmbio (interior, `int_shift`) | `int_shift_dragon_t416` | 14.000 | 10 | incomum; peso 0 |
+| Grade da cabeça do dragão de ouro (Daichi) | Grade frontal | `grille_ryujin_daichi` | 0 | 22 | exclusiva do Daichi |
+| Baú do santuário do dragão (Daichi) | Teto (segunda parte do teto) | `roofbox_shrine_daichi` | 0 | 30 | exclusiva do Daichi |
