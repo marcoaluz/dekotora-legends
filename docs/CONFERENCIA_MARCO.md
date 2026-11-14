@@ -1368,3 +1368,31 @@ custos: `docs/MESHY_CRIADOS.md` (185 créditos; saldo 1.036; reserva 150 intacta
 - No celular o grave de 50–60 Hz quase não sai.
 - Online, o resultado do servidor pode chegar entre 1,27 e 2,57 s e encostar no jingle.
 - A fala do rival pode coincidir com o TAM TAM TAM.
+
+## T-404 / T-414 — A OUVIR e A DECIDIR (som novo dos motores, ElevenLabs afinado pelo giro, 2026-11-14)
+
+**O padrão do jogo não mudou.** O som novo é uma opção para comparar.
+
+**Como ouvir (5 minutos):** abra a pasta `docs/audio_t404/` (o README lá explica). Ouça `antes_6cil_padrao.wav` e logo
+depois `novo_6cil_padrao.wav`; depois os outros 7 pares (escape reto, chaminés, cromado, cabine, preparado, V8, leve).
+Cada arquivo tem 26 s: lenta, pé no fundo trocando marchas, solta, freia e para.
+
+**Como testar no jogo:** Opções > Áudio > Som do motor > "Novo (ElevenLabs afinado)" e faça uma corrida. Para voltar,
+escolha "Padrão". No editor do Godot: abra `game/scenes/tools/engine_audio_test.tscn`, aperte F6, na linha "Som"
+clique em "Novo (ElevenLabs afinado)" e use ACELERAR / SOLTAR / DIRIGIR.
+
+**O que as medidas dizem (ouça para confirmar):**
+- Melhor que hoje: timbre mais parecido com gravação de verdade, mais brilho acelerando; emenda dos loops sem estalo.
+- Pior que hoje: menos "tec-tec" das explosões e o tom acompanha menos o giro. O V8 acelerando é o mais fraco (soa mais
+  como um rugido sem nota); o leve (Canter) acelerando é o mais forte.
+- 3 dos 4 motores usam a mesma base ao soltar o acelerador (os clipes próprios saíram ruins e não foram usados).
+- Na lenta o som novo tem mais grave (cerca de +5 dB em 31 a 125 Hz). Na T-298 você preferiu menos zumbido grave.
+
+**Decisão (escolha uma):**
+1. Manter como está: padrão "loops", som novo só como opção (+1,09 MB no APK).
+2. Pôr o som novo como padrão nos motores de que gostar (diga quais: 6 cil., preparado, V8, leve).
+3. Apagar o som novo (−1,09 MB no APK; os clipes ficam guardados em `audio_backup/t404_fontes/`).
+4. Pedir a versão misturada: o som novo por cima do ritmo dos loops sintetizados (sem créditos; uma tarefa).
+5. Gerar de novo só o V8 acelerando (cerca de 300 créditos), se o resto agradar.
+
+**Custo:** 1.900 créditos de 30.000 (restam 28.100; a reserva de 15.000 para as vozes dos chefes está intacta).

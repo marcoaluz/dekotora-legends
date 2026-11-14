@@ -3671,3 +3671,27 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
 - **Chegada** = `finish_slam_t409.wav` (TAM TAM TAM, 1,3 s) no corte lateral: 1ª batida com a câmera de lado (1,267 s depois
   da linha) e 3ª no fim do corte. Uma vez por corrida, barramento SFX.
 - `duel_thunder.mp3`/`.wav` e `vs_taiko_hit` mantidos (os guardiões e a chuva seguem com `duel_thunder`).
+
+## 2026-11-14 · T-404 / T-414 · som novo dos motores (ElevenLabs afinado pelo giro) como OPÇÃO, padrão igual
+
+**Decidido pelo Claude (confirmar ao ouvir).** Detalhes e medidas em `docs/audio_t404/README.md` e na seção 12 de
+`docs/AUDIO_ELEVENLABS.md`; para o Marco, `docs/CONFERENCIA_MARCO.md` (seção T-404 / T-414).
+- **Padrão continua "loops"** (sintetizados da T-197/T-298) no PC e no celular. O som novo é o modo `el`, em
+  Opções > Áudio > Som do motor > "Novo (ElevenLabs afinado)" e na cena de teste do motor.
+- **Como**: 19 clipes de 10 s (1.900 créditos, `eleven_text_to_sound_v2`, sem o modelo Fable) afinados por
+  `tools/el_engine_t404.py` → 40 loops `el_<i6|i6t|v8|i4>_<on|off>_<rpm>.ogg` (+1,09 MB no APK). Só os 10 loops ON/OFF
+  de cada motor trocam; escapamentos (T-347), turbina, estalos, freio-motor e troca de marcha continuam por cima.
+- **Reaproveitamento**: o "pé fora" do 6 cil. preparado e do leve usa o clipe do 6 cil. padrão (`i6_off_b`) com as
+  ressonâncias 12% e 15% acima; os clipes próprios gerados para eles saíram ruins (medido: o do preparado, um zumbido de nota só; o do leve, só
+  grave, nada acima de 250 Hz) e não foram usados. Por isso 3 dos 4 motores soltam o acelerador com o mesmo som de base.
+- **Rivais**: no modo `el` os outros caminhões também tocam os loops novos no PC; no celular não (`el_rivals_mobile`
+  falso até medir o custo lá).
+- **Medido na T-414 (honesto, o Marco ainda não ouviu)**: emenda sem degrau (0,4 a 0,9 do maior passo normal, limite
+  1,5), nível a menos de 0,3 dB dos sintetizados (mistura e escapamentos continuam equilibrados). Mas o ritmo das
+  explosões é fraco: periodicidade no período das explosões, grave 0,5 a 0,7 (sintetizados 0,9; gravação real 0,9) e
+  "batida" dos médios 0,05 a 0,14 (sintetizados 0,8; gravação real 0,2 a 0,3). O V8 acelerando é o pior (grave 0,18).
+  O leve acelerando é o melhor (batida 0,55). Quer dizer: o som novo tem timbre mais "de gravação" e mais brilho, mas
+  menos tec-tec de diesel e um tom menos preso ao giro.
+- **Decisão pendente do Marco**: ouvir `docs/audio_t404/` e escolher entre manter como opção, virar padrão em algum
+  motor, apagar os 40 loops (−1,09 MB) ou pedir a versão misturada (som novo por cima do ritmo dos sintetizados, sem
+  gastar créditos).

@@ -338,6 +338,11 @@ por `tools/el_engine_t404.py` para a frequência exata das explosões em cada po
   Os mp3 ficam em `audio_backup/t404_fontes/` (no Git, para refazer os loops sem gastar de novo) e cada geração é
   registrada em `audio_backup/t404_fontes/lotes.json`. A tabela abaixo é regravada por `--tabela`.
 - Modelo `eleven_text_to_sound_v2`, `prompt_influence` 0,6, opção de loop ligada, mp3 44,1 kHz 128 kbps.
+- T-414 (conferência, 2026-11-14): nenhum clipe novo. Saldo consultado: 1.900 usados de 30.000, restam 28.100 (reserva
+  das vozes dos chefes intacta). Clipes gerados e **não usados** nos loops (medidos ruins): `i6t_off_a`, `i6t_off_b` (zumbido de nota só),
+  `i4_off_a`, `i4_off_b` (só grave, nada acima de 250 Hz), `i4_on_a` (linha grave baixa demais), `i6_low_a`, `i6_low_b`,
+  `i6_high_a`, `i6_off_a` (o afinador usa um clipe por papel: lenta, carga e pé fora; ficaram as outras versões).
+  Usados: 10 de 19. Medidas e demos: `docs/audio_t404/README.md`.
 
 <!-- T-404:LOTES -->
 | Lote | Id | Duração | Créditos | Prompt |

@@ -75,7 +75,7 @@ Números completos em `comparacao.txt` (refazer: `python -P tools/audio_t414_com
 - **Mais brilho acelerando:** o "centro" do som sobe de 780 para 1.150 Hz no 6 cil. padrão (nos outros caminhões, de
   +60 a +370 Hz). Pode soar mais vivo ou mais áspero.
 - **Pé fora repetido:** o 6 cil. padrão, o preparado e o leve usam a mesma base ao soltar o acelerador. Os clipes
-  próprios do preparado e do leve saíram do ElevenLabs como um zumbido de nota só e foram descartados.
+  próprios do preparado (um zumbido de nota só) e do leve (só grave) saíram ruins do ElevenLabs e foram descartados.
 - No V8 com freio-motor jake, o "trrr" do jake cobre o resto ao soltar: esse trecho é igual nas duas versões.
 
 ## O que decidir
