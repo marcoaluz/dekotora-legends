@@ -1,0 +1,122 @@
+{
+  "aabb_max": [
+    0.1091,
+    0.345,
+    0.345
+  ],
+  "aabb_min": [
+    0.0,
+    -0.345,
+    -0.345
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X (face da roda para +X = lado direito); metros",
+  "budget": [
+    2000,
+    400
+  ],
+  "class": "PEÇA EXTERNA (roda)",
+  "cut": {
+    "flatten": 0.382,
+    "kept_m": 0.2881
+  },
+  "front": [
+    1,
+    0,
+    0
+  ],
+  "glb_bytes": 899144,
+  "id": "wheel_neon",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+  "lod1": {
+    "albedo": [
+      512,
+      512
+    ],
+    "glb_bytes": 86424,
+    "path": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_neon_lod1.glb",
+    "tris": 308
+  },
+  "lod1_materials": [
+    "t407_wheel_neon_lod1",
+    "lamp_cyan"
+  ],
+  "lod1_tris": 308,
+  "material_tris": {
+    "lamp_cyan": 102,
+    "t407_wheel_neon": 1855
+  },
+  "materials": [
+    "t407_wheel_neon",
+    "lamp_cyan"
+  ],
+  "meshy_preview": "01a1db3c-2cdc-704a-b189-54ee1630e031",
+  "meshy_task": "01a1db40-e8c0-72ae-8c86-7e80f326caf6",
+  "mount": "MOUNT_WHEEL_*_FACE_* (TruckWheels.attach_part: filha do pneu, gira e esterça; esquerda espelhada)",
+  "notes": "",
+  "orient": {
+    "core_back": 0.0688,
+    "core_fwd": 0.0755,
+    "face": "-",
+    "face_auto": "-",
+    "scale": 0.3588676019477736
+  },
+  "pivot": "center (eixo da roda; costas em x0)",
+  "radius_m": 0.345,
+  "size_m": [
+    0.1091,
+    0.69,
+    0.69
+  ],
+  "source_folder": "w5_neon_refine",
+  "source_tris": 57949,
+  "task": "T-407",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.427,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.303,
+    "source_maps": {
+      "base": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        2048,
+        2048
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 1957,
+  "use": "roda preta de 9 raios finos com filetes de neon (a luz é do jogo: máscara por código)",
+  "x0": 0.0
+}

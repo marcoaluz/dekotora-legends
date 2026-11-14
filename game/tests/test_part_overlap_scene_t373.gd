@@ -480,9 +480,17 @@ func test_hidden_parts_in_random_loadouts() -> void:
 			var body: String = "canter" if cb[1] == "canter" else String(CARGOS[rng.randi_range(0, CARGOS.size() - 1)])
 			if not PartRules.fits(hd, body, String(cb[0])):
 				continue
+			# T-399: lista de casos conhecidos igual a do sorteio das pecas da loja (escapamento x cacamba, traseiro x tanque)
+			if KNOWN_COMBO.has("%s@%s" % [hd.id, body]) or KNOWN_SLOT_BODY.has("%s@%s" % [hd.slot, body]):
+				continue
 			var installed: Dictionary = {String(hd.slot): String(hd.id)}
+			# T-399: nao sorteia o que tiraria a peca fora da loja da montagem (grade x frisos frontais; o bau de teto
+			# exclusivo vai sozinho no teto, sem deque da loja embaixo)
+			var skip_slots: Array = (PartRules.EXCLUSIVE.get(String(hd.slot), []) as Array).duplicate()
+			if String(hd.slot) == RoofBox.SLOT:
+				skip_slots.append(DeckStack.LOWER_SLOT)
 			for slot in slots:
-				if slot == String(hd.slot):
+				if slot == String(hd.slot) or slot in skip_slots:
 					continue
 				var cands: Array = (by_slot[slot] as Array).filter(func(d: PartDef) -> bool: return PartRules.fits(d, body, String(cb[0]), installed))
 				if cands.is_empty() or rng.randf() > 0.8:
@@ -503,7 +511,9 @@ func test_hidden_parts_in_random_loadouts() -> void:
 			var r0: Dictionary = PartOverlap.against(faces[hid], truck_solid(t))
 			if String(r0["verdict"]) == "solta":
 				r0["verdict"] = "ok"
-			var why: String = judge(hd, r0, PartOverlap.zone_hits(t.sockets_data(), String(hd.slot), faces[hid]))
+			# T-407: peca de roda (calota/roda) isenta das zonas da roda e da porta, como no rodizio (test_every_part...)
+			var whl: bool = TruckWheels.is_wheel_part(AccessoryCatalog.get_instance().entry(hd.accessory_id))
+			var why: String = judge(hd, r0, PartOverlap.zone_hits(t.sockets_data(), String(hd.slot), faces[hid], whl))
 			check(why == "", "%s (montagem aleatoria): %s" % [where, why])
 			for other in faces:
 				if String(other) == hid or (faces[other] as PackedVector3Array).is_empty():

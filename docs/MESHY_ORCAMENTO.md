@@ -94,3 +94,40 @@ Como os chefes não precisam de animação 3D, o lote 3D deles (remesh + rig, 10
 ## Atualização T-369 (2026-11-11): chefe de terno
 
 Faltava o rosto do chefe 6 (o de roupa chique): 5 imagens × 6 = **30 créditos**. Gasto total: 112 + 240 + 30 = **382**; saldo 1.121 (reserva de 150 intacta).
+
+## Parte 4 do 23F (T-407): criar peças e objetos novos — saldo e plano de lotes
+
+Consulta de saldo em 2026-11-14 (API `/openapi/v1/balance`, grátis): **1.221 créditos** (991 mensais, renovam em 2026-12-10 + 230 permanentes).
+Reserva intocável: 150. **Disponível: 1.071.**
+
+Preços lidos em docs.meshy.ai/en/api/pricing em 2026-11-14: texto→3D prévia (só malha) 20 (meshy-6/7.1) ou **5** (meshy-6-lite, t2, t2.5);
+texto→3D refino (textura) **10** (2K/4K); imagem→3D 30 com textura 2K (meshy-6) ou 15 (lite/t2); remesh 5 (fazemos local, de graça).
+
+Método de economia: **prévia barata (5) → contact sheet → só refinar (10) o que ficou bom**. Descartar antes de gastar com textura.
+Para as rodas (peça mais vista) a prévia é em meshy-6 (20) por qualidade de forma.
+
+| Lote | Conteúdo | Prévias | Refino (só aprovados) | Custo estimado (com 50% de folga para descartes) |
+| --- | --- | --- | --- | --- |
+| 1 | 6 rodas: cromada de raios, prato fundo, estrela, turbina, neon, enferrujada de trabalho | 6 × 20 = 120 | 6 × 10 = 60 | 180 → até 270 |
+| 2 | Placas/letreiros de rodovia SEM texto (6 formatos); texto vem do Godot | 6 × 5 = 30 | 6 × 10 = 60 | 90 → até 135 |
+| 3 | Detalhes de caminhão: antena, escapamento cromado, farol de milha, tanque, correntes, lanterna de teto, adesivo em relevo, etc. (8) | 8 × 5 = 40 | 8 × 10 = 80 | 120 → até 180 |
+| 4 | Objetos de fase: cone, tambor, barreira, cabine de pedágio, máquina de bebidas, orelhão, postes, outdoor, container, pilha de pneus, duna (16) | 16 × 5 = 80 | 16 × 10 = 160 | 240 → até 360 |
+| **Total** | | | | **630 → até ~945 (limite 1.071)** |
+
+Cada lote só começa com o OK do Marco. O registro de cada geração (prompt, id da tarefa, créditos, resultado) vai em `docs/MESHY_CRIADOS.md`.
+
+### Resultado do lote 1 (T-407, 2026-11-14): 6 rodas
+
+| | Créditos |
+| --- | --- |
+| Saldo antes (API) | 1.221 |
+| 1 prévia meshy-6-lite (comparação, descartada) | 5 |
+| 6 prévias meshy-6 (todas aprovadas) | 120 |
+| 6 refinos com textura PBR (todos aprovados) | 60 |
+| **Gasto do lote 1** | **185** (teto 270; nenhuma repetição, nenhuma falha) |
+| **Saldo depois (API)** | **1.036** (reserva de 150 intacta; disponível 886) |
+
+Lição para os lotes 2 a 4: a prévia meshy-6-lite (5) saiu com a superfície ondulada e ignorou o desenho pedido na roda;
+para objetos simples (cone, tambor, placa lisa) ela ainda pode servir. Sugestão: em cada lote, gerar 1 item em lite antes
+e só passar o resto para meshy-6 se a lite não servir. Registro de cada geração: `docs/MESHY_CRIADOS.md`.
+Os lotes 2 a 4 continuam esperando o OK do Marco.

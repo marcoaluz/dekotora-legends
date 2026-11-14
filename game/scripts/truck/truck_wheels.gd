@@ -121,9 +121,17 @@ func part_transform(w: Node3D) -> Transform3D:
 
 
 ## Instancia a peca de roda `id` em todas as rodas externas (filha de cada roda). Devolve os nos criados.
+## T-407: peca com LOD no catalogo ("model_lod" + "lod_m"): o modelo cheio ate `lod_m` metros, o LOD1 (filho "part_lod1",
+## meta "part_lod": as medidas de encaixe o ignoram) dali ate PART_RANGE_M; na qualidade Baixa so o LOD1.
 func attach_part(catalog: AccessoryCatalog, id: String) -> Array[Node3D]:
 	var out: Array[Node3D] = []
-	var nominal_r: float = float(catalog.entry(id).get("wheel_r", 0.0))    # T-234: calota feita para a roda de raio X
+	var e: Dictionary = catalog.entry(id)
+	var nominal_r: float = float(e.get("wheel_r", 0.0))    # T-234: calota feita para a roda de raio X
+	var lod_ps: PackedScene = null
+	if String(e.get("model_lod", "")) != "" and ResourceLoader.exists(String(e["model_lod"])):
+		lod_ps = load(String(e["model_lod"])) as PackedScene
+	var lod_m: float = float(e.get("lod_m", PART_RANGE_M))
+	var low_q: bool = lod_ps != null and _low_quality()
 	for w in outer_wheels():
 		var n: Node3D = catalog.instantiate(id)
 		if n == null:
@@ -135,12 +143,32 @@ func attach_part(catalog: AccessoryCatalog, id: String) -> Array[Node3D]:
 		var i: int = wheels.find(w)
 		if nominal_r > 0.0 and i >= 0:                 # T-234: escala pelo raio desta roda (Canter 0,44; frente da JAC)
 			n.transform.basis = n.transform.basis * Basis.from_scale(Vector3.ONE * (radii[i] / nominal_r))
+		var lod: Node3D = lod_ps.instantiate() as Node3D if lod_ps != null else null
 		for mi in n.find_children("*", "MeshInstance3D", true, false):
 			var m: MeshInstance3D = mi as MeshInstance3D
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # fica dentro do arco: sombra imperceptivel
-			m.visibility_range_end = PART_RANGE_M                             # longe vira o aro de fabrica do pneu
+			m.visibility_range_end = PART_RANGE_M if lod == null else lod_m   # longe vira o aro de fabrica do pneu
+			m.visibility_range_end_margin = 0.0 if lod == null else 1.0
+			m.visible = m.visible and not low_q
+		if lod != null:
+			lod.name = "part_lod1"
+			n.add_child(lod)
+			for mi in lod.find_children("*", "MeshInstance3D", true, false):
+				var m: MeshInstance3D = mi as MeshInstance3D
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				m.set_meta("part_lod", true)
+				m.visibility_range_begin = 0.0 if low_q else lod_m
+				m.visibility_range_begin_margin = 0.0 if low_q else 1.0
+				m.visibility_range_end = PART_RANGE_M
 		out.append(n)
 	return out
+
+
+## Qualidade grafica Baixa (Settings.quality 0)? Sem o autoload (ferramenta solta) = nao.
+static func _low_quality() -> bool:
+	var ml: SceneTree = Engine.get_main_loop() as SceneTree
+	var st: Node = ml.root.get_node_or_null("Settings") if ml != null else null
+	return st != null and int(st.get("quality")) <= 0
 
 
 ## Peca que encaixa na roda (calota/roda da loja): o ponto de montagem do catalogo e um MOUNT_WHEEL_*.

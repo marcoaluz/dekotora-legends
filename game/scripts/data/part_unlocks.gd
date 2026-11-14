@@ -8,7 +8,8 @@ extends RefCounted
 
 ## Flags ligadas dentro do editor de rivais. Tirar uma daqui = as pecas dela somem tambem do editor.
 const EDITOR_FLAGS: Array[String] = ["rare_roofs_t382", "interior_t391",   # T-391: banco, volante, painel, console, radio
-	"boss_parts_t399"]                                                      # T-399: pecas exclusivas dos 2 ultimos chefes
+	"boss_parts_t399",                                                      # T-399: pecas exclusivas dos 2 ultimos chefes
+	"wheels_t407"]                                                          # T-407: 6 rodas da Meshy (lote 1)
 
 static var _on: Dictionary = {}
 

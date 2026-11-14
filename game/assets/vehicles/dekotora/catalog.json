@@ -19883,7 +19883,7 @@
       "socket_left": "side_skirts_l",
       "fit": "underglow",
       "underglow": {
-        "kind": "ryu"
+        "kind": "uroko"
       },
       "dimensions_m": {
         "x": 1.3,
@@ -20449,18 +20449,18 @@
       "dimensions_m": {
         "x": 0.245,
         "y": 2.85,
-        "z": 0.18
+        "z": 0.148
       },
       "bounds_godot": [
         [
           -0.125,
           0.0,
-          -0.09
+          -0.074
         ],
         [
           0.12,
           2.85,
-          0.09
+          0.074
         ]
       ],
       "triangles": 1944,
@@ -20609,6 +20609,401 @@
       "fit": "uniform",
       "nominal_w": 2.1,
       "light_anim": "sequence"
+    },
+    {
+      "id": "wheel_chrome_spokes",
+      "name": "Roda cromada de raios",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/wheel_chrome_spokes.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_chrome_spokes_lod1.glb",
+      "lod_m": 12.0,
+      "dimensions_m": {
+        "x": 0.105,
+        "y": 0.69,
+        "z": 0.69
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.345,
+          -0.345
+        ],
+        [
+          0.105,
+          0.345,
+          0.345
+        ]
+      ],
+      "triangles": 11742,
+      "triangles_lod": 1848,
+      "triangles_one": 1957,
+      "triangles_lod_one": 308,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "t407_wheel_chrome_spokes_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t407_wheel_chrome_spokes_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-407, lote 1 da parte 4 do 23F, 2026-11-14): rodas novas geradas na Meshy",
+      "meshy": {
+        "task": "01a1db40-a625-741c-9e5f-0b773e8a7d6c",
+        "preview_task": "01a1db36-8180-722c-a4c5-0bc49dfb33ca",
+        "source": "w1_spokes_refine"
+      },
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "t407": "wheels",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "wheel_deep_dish",
+      "name": "Roda prato fundo",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/wheel_deep_dish.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_deep_dish_lod1.glb",
+      "lod_m": 12.0,
+      "dimensions_m": {
+        "x": 0.107,
+        "y": 0.69,
+        "z": 0.69
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.345,
+          -0.345
+        ],
+        [
+          0.107,
+          0.345,
+          0.345
+        ]
+      ],
+      "triangles": 11700,
+      "triangles_lod": 1848,
+      "triangles_one": 1950,
+      "triangles_lod_one": 308,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "t407_wheel_deep_dish",
+        "t407_wheel_deep_dish_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t407_wheel_deep_dish_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-407, lote 1 da parte 4 do 23F, 2026-11-14): rodas novas geradas na Meshy",
+      "meshy": {
+        "task": "01a1db40-b85b-75fa-94a7-49e4e118fc59",
+        "preview_task": "01a1db3b-fae7-737f-810d-41f2e87c17cf",
+        "source": "w2_deepdish_refine"
+      },
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "t407": "wheels",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "wheel_star",
+      "name": "Roda estrela",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/wheel_star.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_star_lod1.glb",
+      "lod_m": 12.0,
+      "dimensions_m": {
+        "x": 0.107,
+        "y": 0.69,
+        "z": 0.69
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.345,
+          -0.345
+        ],
+        [
+          0.107,
+          0.345,
+          0.345
+        ]
+      ],
+      "triangles": 11682,
+      "triangles_lod": 1512,
+      "triangles_one": 1947,
+      "triangles_lod_one": 252,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "paint_gold",
+        "t407_wheel_star",
+        "t407_wheel_star_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t407_wheel_star_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-407, lote 1 da parte 4 do 23F, 2026-11-14): rodas novas geradas na Meshy",
+      "meshy": {
+        "task": "01a1db40-c936-72a3-acc3-b27310d2aec7",
+        "preview_task": "01a1db3c-0c80-72b3-87f3-0cef6142e60d",
+        "source": "w3_star_refine"
+      },
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "t407": "wheels",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "wheel_turbine",
+      "name": "Roda turbina",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/wheel_turbine.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_turbine_lod1.glb",
+      "lod_m": 12.0,
+      "dimensions_m": {
+        "x": 0.105,
+        "y": 0.69,
+        "z": 0.69
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.345,
+          -0.345
+        ],
+        [
+          0.105,
+          0.345,
+          0.345
+        ]
+      ],
+      "triangles": 11682,
+      "triangles_lod": 1512,
+      "triangles_one": 1947,
+      "triangles_lod_one": 252,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "t407_wheel_turbine",
+        "t407_wheel_turbine_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t407_wheel_turbine_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-407, lote 1 da parte 4 do 23F, 2026-11-14): rodas novas geradas na Meshy",
+      "meshy": {
+        "task": "01a1db40-da28-729a-b3a8-fce3c3973ab7",
+        "preview_task": "01a1db3c-1c74-741c-8682-2f53024793ee",
+        "source": "w4_turbine_refine"
+      },
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "t407": "wheels",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "wheel_neon",
+      "name": "Roda neon",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/wheel_neon.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_neon_lod1.glb",
+      "lod_m": 12.0,
+      "dimensions_m": {
+        "x": 0.109,
+        "y": 0.69,
+        "z": 0.69
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.345,
+          -0.345
+        ],
+        [
+          0.109,
+          0.345,
+          0.345
+        ]
+      ],
+      "triangles": 11742,
+      "triangles_lod": 1848,
+      "triangles_one": 1957,
+      "triangles_lod_one": 308,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "lamp_cyan",
+        "t407_wheel_neon",
+        "t407_wheel_neon_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t407_wheel_neon_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-407, lote 1 da parte 4 do 23F, 2026-11-14): rodas novas geradas na Meshy",
+      "meshy": {
+        "task": "01a1db40-e8c0-72ae-8c86-7e80f326caf6",
+        "preview_task": "01a1db3c-2cdc-704a-b189-54ee1630e031",
+        "source": "w5_neon_refine"
+      },
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "t407": "wheels",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "wheel_rusty_work",
+      "name": "Roda enferrujada de trabalho",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/wheel_rusty_work.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_rusty_work_lod1.glb",
+      "lod_m": 12.0,
+      "dimensions_m": {
+        "x": 0.088,
+        "y": 0.69,
+        "z": 0.69
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.345,
+          -0.345
+        ],
+        [
+          0.088,
+          0.345,
+          0.345
+        ]
+      ],
+      "triangles": 11736,
+      "triangles_lod": 1848,
+      "triangles_one": 1956,
+      "triangles_lod_one": 308,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "t407_wheel_rusty_work",
+        "t407_wheel_rusty_work_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t407_wheel_rusty_work_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-407, lote 1 da parte 4 do 23F, 2026-11-14): rodas novas geradas na Meshy",
+      "meshy": {
+        "task": "01a1db40-fa92-7780-ac16-57a346104f4a",
+        "preview_task": "01a1db3c-3fac-7452-a617-dcdb4024be71",
+        "source": "w6_rusty_refine"
+      },
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "t407": "wheels",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
     }
   ]
 }

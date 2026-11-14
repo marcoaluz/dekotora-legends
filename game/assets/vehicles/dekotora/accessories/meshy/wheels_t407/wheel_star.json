@@ -1,0 +1,124 @@
+{
+  "aabb_max": [
+    0.1066,
+    0.345,
+    0.345
+  ],
+  "aabb_min": [
+    0.0,
+    -0.345,
+    -0.345
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X (face da roda para +X = lado direito); metros",
+  "budget": [
+    2000,
+    400
+  ],
+  "class": "PEÇA EXTERNA (roda)",
+  "cut": {
+    "flatten": 1.0,
+    "kept_m": 0.1069
+  },
+  "front": [
+    1,
+    0,
+    0
+  ],
+  "glb_bytes": 826732,
+  "id": "wheel_star",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; T-407 lote 1, 2026-11-14); guardar o comprovante do plano",
+  "lod1": {
+    "albedo": [
+      512,
+      512
+    ],
+    "glb_bytes": 65688,
+    "path": "res://assets/vehicles/dekotora/accessories/meshy/wheels_t407/lod/wheel_star_lod1.glb",
+    "tris": 252
+  },
+  "lod1_materials": [
+    "t407_wheel_star_lod1",
+    "chrome"
+  ],
+  "lod1_tris": 252,
+  "material_tris": {
+    "chrome": 1019,
+    "paint_gold": 856,
+    "t407_wheel_star": 72
+  },
+  "materials": [
+    "t407_wheel_star",
+    "chrome",
+    "paint_gold"
+  ],
+  "meshy_preview": "01a1db3c-0c80-72b3-87f3-0cef6142e60d",
+  "meshy_task": "01a1db40-c936-72a3-acc3-b27310d2aec7",
+  "mount": "MOUNT_WHEEL_*_FACE_* (TruckWheels.attach_part: filha do pneu, gira e esterça; esquerda espelhada)",
+  "notes": "",
+  "orient": {
+    "core_back": 0.1061,
+    "core_fwd": 0.0369,
+    "face": "+",
+    "face_auto": "+",
+    "scale": 0.35478392037749046
+  },
+  "pivot": "center (eixo da roda; costas em x0)",
+  "radius_m": 0.345,
+  "size_m": [
+    0.1066,
+    0.69,
+    0.69
+  ],
+  "source_folder": "w3_star_refine",
+  "source_tris": 59744,
+  "task": "T-407",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.988,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.236,
+    "source_maps": {
+      "base": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        2048,
+        2048
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 1947,
+  "use": "estrela de 5 pontas dourada no miolo, aba cromada",
+  "x0": 0.0
+}
