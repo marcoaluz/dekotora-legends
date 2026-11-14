@@ -85,7 +85,7 @@ Na dúvida entre dois níveis, usa-se o **mais alto**.
 
 O plano estourou o limite de 5 horas duas vezes em tarefas longas do especialista (Opus). Para gastar menos e acertar mais de primeira:
 
-1. **Modelo certo, nunca Fable.** Haiku, Sonnet e Opus apenas (ver `feedback_nao_usar_fable` na memória). Opus só para o que a tabela chama de difícil de verdade.
+1. **Modelo certo, nunca Fable.** Haiku, Sonnet e Opus apenas (ver `fable-only-for-engine-sound` na memória). O Fable foi liberado pelo Marco só para o som dos motores (T-404); depois dela, nunca mais. Opus só para o que a tabela chama de difícil de verdade.
 2. **Dividir o que é médio.** Integrar sistemas prontos, UI, câmera, textos, ligar dados e consertar bugs localizados são **médios**: o coordenador (Sonnet) faz sozinho. Antes, o que era "difícil" por ser grande (ex.: HUD inteiro) vira etapas: a parte de arquitetura/medição vai ao especialista, o resto fica no coordenador.
 3. **Tarefa pequena e fechada.** Cada delegação tem um objetivo, os arquivos já indicados (nada de "explore o projeto"), o critério de pronto e o teste exato a rodar. Tarefa que passa de ~2 horas ou ~300 mil tokens deve ser dividida antes de ser enviada.
 4. **Um agente de documentação para várias tarefas.** Em vez de um ajudante por tarefa para `DECISOES/ROADMAP/STATUS/CONFERENCIA/SKILL`, o coordenador junta os `DELEGAR AO AJUDANTE` de 2 a 4 tarefas e manda **uma vez só**. Documentação urgente não existe: pode esperar o fim do lote.
