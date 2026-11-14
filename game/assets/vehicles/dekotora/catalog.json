@@ -19367,6 +19367,1248 @@
         ],
         "task": "T-398"
       }
+    },
+    {
+      "id": "hub_ryu_daichi",
+      "name": "Calota do dragão enrolado",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/hub_ryu_daichi.glb",
+      "dimensions_m": {
+        "x": 0.129,
+        "y": 0.692,
+        "z": 0.692
+      },
+      "bounds_godot": [
+        [
+          0.012,
+          -0.346,
+          -0.346
+        ],
+        [
+          0.141,
+          0.346,
+          0.346
+        ]
+      ],
+      "triangles": 3948,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "paint_gold",
+        "paint_red"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_hub_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "grille_ryu_daichi",
+      "name": "Grade da cara de dragão",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/grille_ryu_daichi.glb",
+      "dimensions_m": {
+        "x": 1.36,
+        "y": 0.86,
+        "z": 0.113
+      },
+      "bounds_godot": [
+        [
+          -0.68,
+          -0.43,
+          -0.113
+        ],
+        [
+          0.68,
+          0.43,
+          -0.0
+        ]
+      ],
+      "triangles": 3348,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led",
+        "deco_neon",
+        "deco_trim",
+        "paint_gold",
+        "paint_red"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_grille_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "grille",
+      "fit": "grille",
+      "nominal": [
+        1.3,
+        0.8,
+        0.09
+      ],
+      "nominal_w": 1.3,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ]
+    },
+    {
+      "id": "fb_ryu_daichi",
+      "name": "Para-choque das garras de dragão",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/fb_ryu_daichi.glb",
+      "dimensions_m": {
+        "x": 2.528,
+        "y": 0.46,
+        "z": 0.482
+      },
+      "bounds_godot": [
+        [
+          -1.264,
+          -0.46,
+          -0.482
+        ],
+        [
+          1.264,
+          0.0,
+          -0.0
+        ]
+      ],
+      "triangles": 2120,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "acrylic_art",
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_plate",
+        "deco_signal",
+        "deco_trim",
+        "lamp_amber",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_fb_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_front_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "front_bumper",
+      "fit": "bumper",
+      "nominal_w": 2.3,
+      "vfit": {
+        "top": 0.14,
+        "mid": 0.22,
+        "bot": 0.1
+      },
+      "broken_tilt": [
+        2.0,
+        4.0
+      ],
+      "module_tris": {
+        "TOP": 920,
+        "MID": 136,
+        "BOT": 68,
+        "CEN": 996,
+        "HEAD": 0,
+        "TAIL": 0
+      }
+    },
+    {
+      "id": "rb_ryu_daichi",
+      "name": "Para-choque do dragão de ouro",
+      "category": "rear",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/rb_ryu_daichi.glb",
+      "dimensions_m": {
+        "x": 2.42,
+        "y": 0.584,
+        "z": 0.38
+      },
+      "bounds_godot": [
+        [
+          -1.21,
+          -0.582,
+          -0.01
+        ],
+        [
+          1.21,
+          0.002,
+          0.37
+        ]
+      ],
+      "triangles": 3728,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_plate",
+        "deco_trim",
+        "lamp_tail",
+        "paint_gold",
+        "paint_red"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_rb_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_rear_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "rear_bumper",
+      "fit": "uniform",
+      "nominal_w": 2.4
+    },
+    {
+      "id": "visor_ryu_daichi",
+      "name": "Viseira de escamas de dragão",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/visor_ryu_daichi.glb",
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 0.17,
+        "z": 0.497
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          0.0,
+          -0.497
+        ],
+        [
+          1.05,
+          0.17,
+          -0.0
+        ]
+      ],
+      "triangles": 627,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_visor_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_visor",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "visor",
+      "fit": "uniform",
+      "nominal_w": 2.1
+    },
+    {
+      "id": "skirt_ryu_daichi",
+      "name": "Saia de escamas de dragão",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/skirt_ryu_daichi.glb",
+      "triangles": 0,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json; montada no jogo, SkirtFit)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.1,
+        "y": 1.08,
+        "z": 10.934
+      },
+      "bounds_godot": [
+        [
+          -0.1,
+          -1.08,
+          -10.934
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "triangles_lod": 0,
+      "lod_m": 35.0,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "skirt",
+      "motif_tris": {
+        "scale_gold": 7
+      },
+      "skirt": {
+        "rows": [
+          {
+            "k": "bar",
+            "t": [
+              0.8,
+              0.83
+            ],
+            "m": "paint_gold",
+            "d": 0.008
+          },
+          {
+            "k": "motif",
+            "t": 0.64,
+            "h": 0.11,
+            "w": 0.15,
+            "pitch": 0.18,
+            "shrink": 0.5,
+            "o": "scale_gold",
+            "m": "paint_gold"
+          },
+          {
+            "k": "bar",
+            "t": [
+              0.44,
+              0.49
+            ],
+            "m": "deco_neon"
+          },
+          {
+            "k": "bar",
+            "t": [
+              0.38,
+              0.4
+            ],
+            "m": "paint_gold",
+            "d": 0.008
+          }
+        ]
+      },
+      "broken_tilt": [
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "id": "stack_ryu_daichi",
+      "name": "Chaminé do dragão subindo",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/stack_ryu_daichi.glb",
+      "dimensions_m": {
+        "x": 0.282,
+        "y": 2.83,
+        "z": 0.18
+      },
+      "bounds_godot": [
+        [
+          -0.125,
+          0.0,
+          -0.09
+        ],
+        [
+          0.157,
+          2.83,
+          0.09
+        ]
+      ],
+      "triangles": 3312,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "paint_gold",
+        "paint_red"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_stack_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_exhaust_stacks_r",
+      "mount_point_left": "SOCKET_exhaust_stacks_l",
+      "mirror_for_left": true,
+      "socket": "exhaust_stacks_r",
+      "socket_left": "exhaust_stacks_l",
+      "fit": "stack",
+      "nominal": [
+        0.3,
+        2.85,
+        0.18
+      ],
+      "nominal_w": 0.3,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ]
+    },
+    {
+      "id": "underglow_ryu_daichi",
+      "name": "Neon de chão de escamas",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "triangles": 1400,
+      "compatibility": [
+        "todos (entre as rodas, pela medida de cada caminhão: side_skirts_r/l; UnderglowFit)"
+      ],
+      "materials_used": [
+        "deco_neon",
+        "glow_floor_ug",
+        "paint_gold"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "underglow",
+      "underglow": {
+        "kind": "ryu"
+      },
+      "dimensions_m": {
+        "x": 1.3,
+        "y": 0.43,
+        "z": 11.23
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "deck_oyabun_daichi",
+      "name": "Deque do Oyabun",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/deck_oyabun_daichi.glb",
+      "dimensions_m": {
+        "x": 2.112,
+        "y": 0.44,
+        "z": 0.919
+      },
+      "bounds_godot": [
+        [
+          -1.056,
+          0.0,
+          -0.909
+        ],
+        [
+          1.056,
+          0.44,
+          0.01
+        ]
+      ],
+      "triangles": 1954,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "acrylic_art",
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "paint_gold",
+        "paint_red"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_deck_oyabun_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": {
+        "kind": "box",
+        "base": true,
+        "top_y": 0.44,
+        "top_rect": [
+          -1.01,
+          1.01,
+          -0.71,
+          0.0
+        ]
+      },
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.112
+    },
+    {
+      "id": "roofbox_ryu_daichi",
+      "name": "Baú de teto do dragão",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/roofbox_ryu_daichi.glb",
+      "dimensions_m": {
+        "x": 1.964,
+        "y": 0.668,
+        "z": 0.833
+      },
+      "bounds_godot": [
+        [
+          -0.982,
+          0.0,
+          -0.825
+        ],
+        [
+          0.982,
+          0.668,
+          0.008
+        ]
+      ],
+      "triangles": 2316,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "paint_gold",
+        "paint_red"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_roofbox_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": false
+      },
+      "rare": true,
+      "boss_t399": "boss_oyabun",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 1.964,
+      "roofbox": "box",
+      "deck_tail": false,
+      "light_anim": "wave"
+    },
+    {
+      "id": "hub_deco_renji",
+      "name": "Calota de leque art déco",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/hub_deco_renji.glb",
+      "dimensions_m": {
+        "x": 0.094,
+        "y": 0.688,
+        "z": 0.688
+      },
+      "bounds_godot": [
+        [
+          0.012,
+          -0.344,
+          -0.344
+        ],
+        [
+          0.106,
+          0.344,
+          0.344
+        ]
+      ],
+      "triangles": 3432,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_hub_deco_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "grille_deco_renji",
+      "name": "Grade do arranha-céu",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/grille_deco_renji.glb",
+      "dimensions_m": {
+        "x": 1.3,
+        "y": 0.8,
+        "z": 0.091
+      },
+      "bounds_godot": [
+        [
+          -0.65,
+          -0.4,
+          -0.091
+        ],
+        [
+          0.65,
+          0.4,
+          -0.0
+        ]
+      ],
+      "triangles": 828,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_grille_deco_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "grille",
+      "fit": "grille",
+      "nominal": [
+        1.3,
+        0.8,
+        0.09
+      ],
+      "nominal_w": 1.3,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ]
+    },
+    {
+      "id": "fb_deco_renji",
+      "name": "Para-choque de letreiro art déco",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/fb_deco_renji.glb",
+      "dimensions_m": {
+        "x": 2.528,
+        "y": 0.54,
+        "z": 0.423
+      },
+      "bounds_godot": [
+        [
+          -1.264,
+          -0.54,
+          -0.423
+        ],
+        [
+          1.264,
+          0.0,
+          -0.0
+        ]
+      ],
+      "triangles": 1008,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_plate",
+        "deco_signal",
+        "deco_trim",
+        "lamp_ice"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_fb_deco_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_front_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "front_bumper",
+      "fit": "bumper",
+      "nominal_w": 2.3,
+      "vfit": {
+        "top": 0.14,
+        "mid": 0.28,
+        "bot": 0.12
+      },
+      "broken_tilt": [
+        2.0,
+        4.0
+      ],
+      "module_tris": {
+        "TOP": 500,
+        "MID": 156,
+        "BOT": 44,
+        "CEN": 308,
+        "HEAD": 0,
+        "TAIL": 0
+      }
+    },
+    {
+      "id": "rb_deco_renji",
+      "name": "Para-choque das torres de luz",
+      "category": "rear",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/rb_deco_renji.glb",
+      "dimensions_m": {
+        "x": 2.42,
+        "y": 0.6,
+        "z": 0.273
+      },
+      "bounds_godot": [
+        [
+          -1.21,
+          -0.6,
+          -0.01
+        ],
+        [
+          1.21,
+          0.0,
+          0.263
+        ]
+      ],
+      "triangles": 2672,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_plate",
+        "deco_trim",
+        "lamp_ice",
+        "lamp_tail"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_rb_deco_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_rear_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "rear_bumper",
+      "fit": "uniform",
+      "nominal_w": 2.4
+    },
+    {
+      "id": "visor_deco_renji",
+      "name": "Viseira de letreiro art déco",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/visor_deco_renji.glb",
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 0.17,
+        "z": 0.484
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          0.0,
+          -0.484
+        ],
+        [
+          1.05,
+          0.17,
+          -0.0
+        ]
+      ],
+      "triangles": 846,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "lamp_ice"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_visor_deco_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_visor",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "visor",
+      "fit": "uniform",
+      "nominal_w": 2.1
+    },
+    {
+      "id": "skirt_deco_renji",
+      "name": "Saia de leques e risca de giz",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/skirt_deco_renji.glb",
+      "triangles": 0,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json; montada no jogo, SkirtFit)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "lamp_ice"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.1,
+        "y": 1.08,
+        "z": 10.934
+      },
+      "bounds_godot": [
+        [
+          -0.1,
+          -1.08,
+          -10.934
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "triangles_lod": 0,
+      "lod_m": 35.0,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "skirt",
+      "motif_tris": {
+        "bulb_ice": 10,
+        "fan_chrome": 50
+      },
+      "skirt": {
+        "rows": [
+          {
+            "k": "bar",
+            "t": [
+              0.82,
+              0.835
+            ],
+            "m": "chrome",
+            "d": 0.006
+          },
+          {
+            "k": "motif",
+            "t": 0.68,
+            "h": 0.095,
+            "w": 0.19,
+            "pitch": 0.4,
+            "shrink": 0.5,
+            "o": "fan_chrome",
+            "m": "chrome"
+          },
+          {
+            "k": "motif",
+            "t": 0.53,
+            "h": 0.03,
+            "w": 0.03,
+            "pitch": 0.13,
+            "o": "bulb_ice",
+            "m": "lamp_ice"
+          },
+          {
+            "k": "bar",
+            "t": [
+              0.43,
+              0.455
+            ],
+            "m": "deco_neon"
+          },
+          {
+            "k": "bar",
+            "t": [
+              0.395,
+              0.405
+            ],
+            "m": "chrome",
+            "d": 0.006
+          }
+        ]
+      },
+      "broken_tilt": [
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "id": "stack_deco_renji",
+      "name": "Chaminé arranha-céu",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/stack_deco_renji.glb",
+      "dimensions_m": {
+        "x": 0.245,
+        "y": 2.85,
+        "z": 0.18
+      },
+      "bounds_godot": [
+        [
+          -0.125,
+          0.0,
+          -0.09
+        ],
+        [
+          0.12,
+          2.85,
+          0.09
+        ]
+      ],
+      "triangles": 1944,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "lamp_ice"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_stack_deco_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_exhaust_stacks_r",
+      "mount_point_left": "SOCKET_exhaust_stacks_l",
+      "mirror_for_left": true,
+      "socket": "exhaust_stacks_r",
+      "socket_left": "exhaust_stacks_l",
+      "fit": "stack",
+      "nominal": [
+        0.3,
+        2.85,
+        0.18
+      ],
+      "nominal_w": 0.3,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ]
+    },
+    {
+      "id": "underglow_deco_renji",
+      "name": "Neon de chão risca de giz",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/fender_t272/fender_mats.glb",
+      "triangles": 1300,
+      "compatibility": [
+        "todos (entre as rodas, pela medida de cada caminhão: side_skirts_r/l; UnderglowFit)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "glow_floor_ug"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_side_skirts_r",
+      "mount_point_left": "SOCKET_side_skirts_l",
+      "mirror_for_left": true,
+      "socket": "side_skirts_r",
+      "socket_left": "side_skirts_l",
+      "fit": "underglow",
+      "underglow": {
+        "kind": "deco"
+      },
+      "dimensions_m": {
+        "x": 1.3,
+        "y": 0.43,
+        "z": 11.23
+      },
+      "broken_tilt": [
+        0.0,
+        0.0
+      ],
+      "fade_end": 120.0
+    },
+    {
+      "id": "deck_crown_renji",
+      "name": "Coroa do arranha-céu",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/boss_t399/deck_crown_renji.glb",
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 1.17,
+        "z": 0.87
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          0.0,
+          -0.87
+        ],
+        [
+          1.05,
+          1.17,
+          -0.0
+        ]
+      ],
+      "triangles": 3964,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "lamp_ice"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t399_deck_crown_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-399)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-399, 2026-11-14): pecas exclusivas dos chefes Daichi Shirogane e Renji Kuroda",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t399": "boss_suit",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.1,
+      "light_anim": "sequence"
     }
   ]
 }
