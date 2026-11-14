@@ -813,6 +813,23 @@ Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque
 - Quem já tinha vencido o chefe antes da T-337 ganha as 3 uma vez ao abrir o jogo (`CampaignProgress.ADDED_REWARDS`);
   se vender, não voltam.
 - Modo de teste do Marco (Opções > Avançado) libera as peças de chefe sem vencer (só para testar).
+- **T-397 (regra do Marco)**: pintura de chefe só vem na **2ª vitória** contra ele (as 5 do Daigo agora vêm na revanche
+  f06, não mais na f01); a linha acima sobre `ADDED_REWARDS` deixou de valer (ver a seção seguinte).
+
+### Pinturas de chefe: lendárias, liberadas na 2ª vitória (T-397) — regra do Marco; valores da Reika Nakamura = PROPOSTA
+
+- Toda pintura de chefe (`PartDef.reward_of = <chefe>` em mural, traseira ou teto) é **lendária**, não se compra e vem
+  **de graça** quando o jogador vence o chefe `RivalDef.reward_wins` vezes na Campanha (fases de chefe DIFERENTES dele;
+  repetir a mesma fase não conta). Padrão **2** = o 2º encontro (revanche): Daigo f01+f06, Reika Nakamura f02+f08, Takeshi
+  f03+f07, Ren f04+f09, Miyuki f05+f10. Renji (f11) e Daichi (f12) têm um encontro só: **1 vitória** (decisão do Marco,
+  2026-11-14). Código: `game/scripts/data/boss_rewards.gd` (`BossRewards`).
+- Pinturas da Reika Nakamura (`boss_punk`, T-397), mesma faixa das do Daigo (T-337):
+
+| Peça | Valor ¥ | Destaque | Na loja (referência) |
+| --- | --- | --- | --- |
+| Nakamura · Gatos de pelúcia (laterais) `wall_reika_gatos` | 60.000 | +46 | mural 30.000 / +22 |
+| Nakamura · Ursinho do torii (traseira) `wallrear_reika_urso` | 30.000 | +26 | traseira 14.000 / +12 |
+| Nakamura · Ursinho da caveira (teto) `wallroof_reika_urso` | 24.000 | +20 | teto 12.000 / +10 |
 
 ### Chefe: força e dificuldade (`game/data/campaign/boss_tuning.tres`)
 

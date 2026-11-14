@@ -3446,3 +3446,33 @@ Resposta do Marco à decisão 1 da `docs/AUDITORIA_PECAS.md` (seção 6): opçã
 - **Ficaram (decisão do Marco depois)**: os 5 degraus (`steps`: não há degrau da oficina; a escada é outro encaixe) e as
   6 rodas/calotas (aceitáveis, por cima da roda de fábrica). Não foram refeitos.
 - Protocolo de rede igual (nenhuma ação nova; os ids continuam existindo).
+
+## 2026-11-14 · T-397 · Pinturas do caminhão da Reika Nakamura + regra das pinturas de chefe (2ª vitória)
+
+- As 4 imagens do Marco em `docs/Personagens/Reika Nakamura - Gotica/Pintura do caminhão/` viraram **3 peças** (o encaixe
+  Mural é UMA peça com um desenho em cada lado): `wall_reika_gatos` (esquerdo = `gothic_cat_left_1536x512.png`, direito =
+  `gothic_cat_right_1536x512.png`), `wallrear_reika_urso` (`gothic_bear_rear_768x640.png`) e `wallroof_reika_urso`
+  (`gothic_bear_top_320x960.png`, em pé: lua na frente, caveira atrás). Nomes: "Nakamura · Gatos de pelúcia (laterais)",
+  "Nakamura · Ursinho do torii (traseira)", "Nakamura · Ursinho da caveira (teto)" (en: "Nakamura · Plush cats (sides)" etc.).
+  Grupo **Wallpapers** (um filtro "Reika" pediria mais uma tecla na barra de grupos; não foi feito).
+- **Sem espelho e sem recorte nosso**: cada lado usa a imagem que o Marco deu, inteira (o rosto do gato da direita olha
+  para trás do caminhão, como desenhado). A textura é a própria imagem (mesmo tamanho); o encaixe é o de sempre por
+  caminhão (estica até 25% e corta só a sobra da borda em baú mais comprido; faixa 20:1 nas tampas da graneleira).
+- Fluxo reexecutável: `python -I tools/import_murais_t299.py` agora varre também cada
+  `docs/Personagens/<nome>/Pintura do caminhão` (md5; idempotente; o nome em inglês da tabela vai para o `en.json` se faltar).
+  Texturas em `game/assets/vehicles/dekotora/paint_t397/`. Peso ETC2 **+1,68 MB** (Git +1,15 MB).
+- **Regra do Marco (2026-11-14)**: toda pintura de chefe é **lendária** e só sai depois de **vencer o chefe pela 2ª vez**
+  (o 2º encontro, a revanche f06–f10). Renji Kuroda (f11) e Daichi Shirogane (f12) têm um encontro só: **1 vitória**
+  (decisão do Marco). Implementação (Claude): reaproveita o prêmio de chefe da T-313/T-337 (`PartDef.reward_of`, cadeado
+  na garagem, `can_buy` recusa, modo de teste libera, editor de rivais tem tudo) e o `given` do save; a contagem usa o
+  `won` que o save já guarda por fase (fases de chefe DIFERENTES do mesmo rival; repetir a f02 não conta). Campo
+  `RivalDef.reward_wins` (padrão 2; `boss_suit`/`boss_oyabun` = 1) e `RivalDef.win_rewards` (lista de outros itens
+  "part:<id>"/"mech:<id>", vazia: os extras do Renji e do Daichi ficam para depois). Cartão: "Vença Reika Nakamura pela 2ª
+  vez". As peças vêm de graça na vitória (como as da T-337); o resumo do prêmio da fase e a tela do fim mostram.
+- **Mudou para o Daigo** (a regra vale para toda pintura de chefe): as 5 pinturas dele (2 do Dragão de Naniwa + 3 da
+  T-337) saíram do prêmio da f01 e vêm na revanche f06. Quem já as tinha continua com elas; quem venceu só a f01 e ainda
+  não tinha recebido passa a esperar a f06. `CampaignProgress.ADDED_REWARDS` ficou vazio. Fonte da campanha
+  (`tools/campaign_story_t380.py`) e `f01.tres` com `part: ""`.
+- Preço/Destaque da Reika = PROPOSTA (faixa das lendárias do Daigo): mural 60.000/+46, traseira 30.000/+26, teto
+  24.000/+20 (`docs/BALANCEAMENTO.md`). O caminhão da Reika NÃO foi montado (o Marco monta no editor de rivais).
+- Bots e rivais aleatórios não usam (listas fixas em `TruckConfig`); protocolo de rede igual (33); só local (Campanha).

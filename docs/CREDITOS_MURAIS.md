@@ -278,3 +278,19 @@ emissão PNG em 1/4). São prêmio da 1ª vitória contra o chefe (não estão n
 | `CIma.png` | 724 x 2172 | inteira, em pé (cabeça na frente do caminhão, kanji 力 atrás), reduzida para 320 x 960 | `roofpaint_ryu_t337` |
 
 - **Peso medido**: ETC2 **1,29 MB** (4 texturas + 4 emissões) para as 3 peças. Teste `test_paint_t337` segura < 1,5 MB.
+
+## T-397 · Pintura do caminhão da Reika Nakamura (arte do Marco)
+
+Imagens que o Marco fez para o caminhão da chefe Reika Nakamura, em `docs/Personagens/Reika Nakamura - Gotica/Pintura do
+caminhão/`; uso por decisão dele. Ferramenta `python -I tools/import_murais_t299.py` (bloco T-397 de
+`blender/scripts/lib/t299_murais.py`), texturas em `game/assets/vehicles/dekotora/paint_t397/` (cor JPG q92 + emissão PNG
+em 1/4). Pinturas de chefe: lendárias, vêm de graça na 2ª vitória contra ela (f02 + revanche f08).
+
+| arquivo | tamanho | o que entra na textura | uso no jogo |
+| --- | --- | --- | --- |
+| `gothic_cat_left_1536x512.png` | 1536 x 512 | inteira, sem espelho (gato de pelúcia sentado, lua, pagode, torii) | `wall_reika_gatos`, lado esquerdo |
+| `gothic_cat_right_1536x512.png` | 1536 x 512 | inteira, sem espelho (gato de pelúcia deitado, leque, sakura) | `wall_reika_gatos`, lado direito |
+| `gothic_bear_rear_768x640.png` | 768 x 640 | inteira (ursinho, katana, torii com lanternas 夢: nunca espelhada) | `wallrear_reika_urso` |
+| `gothic_bear_top_320x960.png` | 320 x 960 | inteira, em pé (lua na frente do caminhão, caveira atrás) | `wallroof_reika_urso` |
+
+- **Peso medido**: ETC2 **1,68 MB** (4 texturas + 4 emissões). Teste `test_paint_t397` segura < 2 MB.

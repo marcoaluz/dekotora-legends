@@ -1076,3 +1076,42 @@ escapamentos altos cromados → chaminé dupla com ponta neon.
 
 O que pode dar errado: se um caminhão salvo (modelo salvo ou de outra cabine/carga) aparecer sem uma peça, anote qual era e
 mande para o coordenador; a cópia do save de antes da troca fica em `...\Kaido Bakuso\backups\t389\`.
+
+## T-397 — A CONFERIR (pinturas do caminhão da Reika Nakamura + pintura de chefe só na 2ª vitória, 2026-11-14)
+
+**O que entrou:** as suas 4 imagens viraram 3 peças (o Mural é uma peça só, com um desenho em cada lado):
+"Nakamura · Gatos de pelúcia (laterais)", "Nakamura · Ursinho do torii (traseira)" e "Nakamura · Ursinho da caveira (teto)".
+Lado esquerdo = `gothic_cat_left`, lado direito = `gothic_cat_right`, sem espelhar e sem cortar. Pela sua regra, são
+**lendárias** e só ficam liberadas depois de vencer a Reika **pela 2ª vez** (fase 2 e a revanche, fase 8). Prints em
+`docs/capturas_t397/` (caminhão de dia e de noite, garagem destravada e travada).
+
+**Conferir as imagens:** abra `docs/capturas_t397/caminhao_dia.png` e `caminhao_noite.png` (lado esquerdo, direito,
+traseira e teto) e `garagem_dia.png`, `garagem_noite.png`, `garagem_travada.png`.
+
+**Montar o caminhão da Reika (editor de rivais):**
+
+1. Abra o jogo, ligue o **Modo Criador** e entre no **editor de rivais**. Escolha **Reika Nakamura** e o nível que quer montar.
+2. Na garagem do rival, vá em **DECORAÇÃO → PEÇAS → LATERAIS → Mural**. Toque no filtro **WALLPAPERS** (ou TODOS) e
+   escolha **"Nakamura · Gatos de pelúcia (laterais)"**. No editor ela aparece liberada (lá você tem todas as peças).
+3. **TRASEIRA → Pintura da traseira** → "Nakamura · Ursinho do torii (traseira)".
+4. **TETO → Pintura do teto** → "Nakamura · Ursinho da caveira (teto)" (o teto só aparece em baú fechado).
+5. Salve o nível como sempre. Gire o caminhão para ver os dois lados.
+
+**Na garagem normal (jogador):** as 3 aparecem nos mesmos lugares, com cadeado e "Vença Reika Nakamura pela 2ª vez". Com o
+**Modo de teste** (Opções > Avançado) elas ficam liberadas para você experimentar no seu caminhão.
+
+**Mudança que vale para todos os chefes (sua regra):** pintura de chefe = lendária, liberada na 2ª vitória. Por isso as 5
+pinturas do **Daigo** (Dragão de Naniwa e as 3 da T-337) agora vêm na **revanche (fase 6)**, não mais na fase 1. Quem já as
+tinha continua com elas. Renji e Daichi (um encontro só): 1 vitória, como você decidiu.
+
+**Decidir (proposta):**
+
+1. **Valores** das 3 da Reika (vêm de graça; o valor conta para revenda e o Destaque no caminhão): mural ¥60.000 / +46,
+   traseira ¥30.000 / +26, teto ¥24.000 / +20 (iguais às lendárias do Daigo). Confirma?
+2. **Lado direito**: o gato da imagem da direita olha para a traseira do caminhão (como desenhado; nos outros murais o
+   rosto olha para a frente). Deixei como você mandou (sem espelhar). Se quiser, dá para espelhar só esse lado.
+3. **Filtro**: estão no grupo Wallpapers com o nome começando por "Reika ·". Quer um filtro próprio para pinturas de
+   chefe (mais uma tecla na barra TODOS / PINTURAS / WALLPAPERS)?
+
+O que pode dar errado: se uma pintura não aparecer no editor de rivais, confira se a carga é baú fechado (caçamba e
+graneleira não têm teto). Para ver no celular é preciso um APK novo (+1,7 MB).
