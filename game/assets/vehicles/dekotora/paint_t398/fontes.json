@@ -1,0 +1,22 @@
+{
+ "mori_tigre_r": {
+  "src": "direito.jpeg",
+  "md5": "87d5f77aba73dab6349ce680f4a8ec86",
+  "spec": "df4ef75d457a"
+ },
+ "mori_tigre_rear": {
+  "src": "atras.jpeg",
+  "md5": "a5d178af92c36cb2a61d1ed7f7cdab20",
+  "spec": "a93ff50b877f"
+ },
+ "mori_tigre_top": {
+  "src": "topo.jpeg",
+  "md5": "dbb8f035d5de21e9dfb1eb17744fc48a",
+  "spec": "20ad84c8c47a"
+ },
+ "mori_vale_l": {
+  "src": "esquerdo.jpeg",
+  "md5": "b2448836250bfad83cde0cc657817973",
+  "spec": "c68a01f763be"
+ }
+}

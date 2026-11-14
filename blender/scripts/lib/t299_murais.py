@@ -381,6 +381,56 @@ PIECES += [
 ]
 
 
+# ------------------------------------------------------------------------------------------------ T-398
+# Pinturas que o Marco fez para o caminhao do Takeshi Mori (chefe boss_veteran, f03 e revanche f07), pasta
+# docs/Personagens/Takeshi Mori - Gordinho/Pintura Caminhão (sem o "do": a ferramenta aceita os dois nomes, PERSON_PAINTS).
+# JPEG, tinta azul-marinho sobre papel: esquerdo = vale dos templos com o Fuji e grous (sem tigre), direito = tigre branco
+# no penhasco, atras = tigre branco de frente numa moldura de sakura e seigaiha, topo = tigre branco descendo entre nuvens
+# e montanhas (1:3, EM PE: o alto da imagem vai na frente do caminhao, como a T-397). Mesma regra da T-397: SEM espelho e
+# SEM recorte nosso (lado esquerdo = esquerdo.jpeg, direito = direito.jpeg); lendaria, sai na 2a vitoria contra o chefe.
+# Sem texto/kanji nas imagens (podia espelhar, mas a regra do Marco e nao espelhar).
+PERSON_PAINTS = ("Pintura do caminhão", "Pintura Caminhão")   # nomes de pasta aceitos (comparados em NFC, sem caixa)
+SRC_T398 = PERSON_DIR + "/Takeshi Mori - Gordinho/Pintura Caminhão"
+OUT_T398 = "game/assets/vehicles/dekotora/paint_t398"
+ORIGIN_T398 = ("arte do Marco (pintura do caminhão do Takeshi Mori, docs/Personagens/Takeshi Mori - Gordinho), uso por "
+               "decisão dele (grupo Wallpapers, T-398; ver docs/CREDITOS_MURAIS.md)")
+INK_EYE = (0.72, 0.84, 0.95)           # olhos claros do tigre (azul-acinzentado)
+INK_SNOW = (0.93, 0.93, 0.95)          # neve do Fuji, pelo branco
+_T8 = {"group": "Mori", "task": "T-398", "out": OUT_T398, "origin": ORIGIN_T398, "base": SRC_T398}
+SOURCES.update({
+    # vale dos templos: torii e lanternas de pedra a esquerda, ponte, pagodes, grous voando, Fuji nevado a direita
+    "mori_vale_l": dict(_T8, src="esquerdo.jpeg", text=False, max=(1536, 512), focus=(0.5, 0.45), mural_fy=0.5,
+                        mural_aspect=1792 / 592,       # (a propria proporcao: o mural pega a imagem inteira)
+                        glow=[(0.81, 0.15, 0.13, 0.12, INK_SNOW, 0.16, 0.5), (0.36, 0.45, 0.08, 0.08, INK_SNOW, 0.16, 0.5),
+                              (0.225, 0.8, 0.03, 0.05, CREAM, 0.2, 0.6), (0.11, 0.85, 0.03, 0.05, CREAM, 0.2, 0.6)]),
+    # tigre branco em pe no penhasco, rosto olhando para quem ve (cabeca em x ~0,59, y ~0,25)
+    "mori_tigre_r": dict(_T8, src="direito.jpeg", text=False, max=(1536, 512), focus=(0.62, 0.42), mural_fy=0.5,
+                         mural_aspect=1792 / 592,
+                         glow=[(0.575, 0.245, 0.02, 0.02, INK_EYE, 0.3, 1.2), (0.606, 0.245, 0.02, 0.02, INK_EYE, 0.3, 1.2),
+                               (0.68, 0.45, 0.3, 0.5, INK_SNOW, 0.14, 0.45)]),
+    # tigre branco de frente numa moldura prateada com sakura e seigaiha
+    "mori_tigre_rear": dict(_T8, src="atras.jpeg", text=False, max=(768, 640), focus=(0.5, 0.45),
+                            glow=[(0.465, 0.375, 0.02, 0.02, INK_EYE, 0.3, 1.2), (0.545, 0.375, 0.02, 0.02, INK_EYE, 0.3, 1.2),
+                                  (0.5, 0.55, 0.25, 0.5, INK_SNOW, 0.14, 0.45)]),
+    # tigre branco descendo entre nuvens e montanhas (1:3, em pe)
+    "mori_tigre_top": dict(_T8, src="topo.jpeg", text=False, max=(320, 960), roof_upright=True, roof_own_aspect=True,
+                           focus=(0.5, 0.5),
+                           glow=[(0.54, 0.47, 0.02, 0.02, INK_EYE, 0.3, 1.1), (0.62, 0.47, 0.02, 0.02, INK_EYE, 0.3, 1.1),
+                                 (0.55, 0.45, 0.12, 0.25, INK_SNOW, 0.14, 0.45)]),
+})
+# price/fame = PROPOSTA (lendaria, a mesma faixa das pinturas de chefe da T-337/T-397). Vem de graca na 2a vitoria.
+_Wm = {"group": "wallpapers", "task": "T-398", "reward_of": "boss_veteran", "rarity": "lendaria", "fame_min": 60}
+PIECES += [
+    dict(_Wm, id="wall_mori_tigre", kind="mural", name="Mori · Tigre branco e o vale dos templos (laterais)",
+         name_en="Mori · White tiger and the temple valley (sides)", R=("mori_tigre_r", False), L=("mori_vale_l", False),
+         price=60000, fame=46),
+    dict(_Wm, id="wallrear_mori_tigre", kind="rear", name="Mori · Tigre branco na moldura de sakura (traseira)",
+         name_en="Mori · White tiger in the sakura frame (rear)", src="mori_tigre_rear", price=30000, fame=26),
+    dict(_Wm, id="wallroof_mori_tigre", kind="roof", name="Mori · Tigre branco entre as nuvens (teto)",
+         name_en="Mori · White tiger among the clouds (roof)", src="mori_tigre_top", price=24000, fame=20),
+]
+
+
 # ------------------------------------------------------------------------------------------------ contas (sem bpy)
 def src_rel(stem: str) -> str:
     """Caminho da imagem original relativo a raiz do projeto (T-337: `base` = outra pasta que nao docs/Murais)."""
@@ -502,6 +552,8 @@ def arts(piece_kind: str, stem: str, flip: bool, src_w: int, src_h: int, cell: s
     upright = piece_kind == "roof" and bool(spec.get("roof_upright", False))
     out = []
     for aspect, keep in (UPRIGHT_ROOF if upright else VARIANTS[piece_kind]):
+        if upright and spec.get("roof_own_aspect"):  # T-398: teto em pe com a propria proporcao (imagem inteira)
+            aspect = ia
         if piece_kind == "mural" and aspect < 10 and mural_aspect:
             aspect = mural_aspect                   # T-303: imagem larga (4:1, 6:1) usa a propria proporcao
         if piece_kind == "mural":

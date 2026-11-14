@@ -97,16 +97,18 @@ def nfc(s):
 
 
 def scan_dirs():
-    """docs/Murais e (T-397) cada docs/Personagens/<nome>/Pintura do caminhão (acento comparado em NFC)."""
+    """docs/Murais e (T-397) cada docs/Personagens/<nome>/Pintura do caminhão (acento comparado em NFC; T-398: também
+    "Pintura Caminhão", sem o "do", T.PERSON_PAINTS)."""
     out = [os.path.join(ROOT, T.SRC_DIR)]
     pdir = os.path.join(ROOT, T.PERSON_DIR)
+    names = {nfc(n).lower() for n in getattr(T, "PERSON_PAINTS", (T.PERSON_PAINT,))}
     if os.path.isdir(pdir):
         for who in sorted(os.listdir(pdir)):
             d = os.path.join(pdir, who)
             if not os.path.isdir(d):
                 continue
             for sub in sorted(os.listdir(d)):
-                if nfc(sub).lower() == nfc(T.PERSON_PAINT).lower() and os.path.isdir(os.path.join(d, sub)):
+                if nfc(sub).lower() in names and os.path.isdir(os.path.join(d, sub)):
                     out.append(os.path.join(d, sub))
     return out
 

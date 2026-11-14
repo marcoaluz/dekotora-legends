@@ -19100,6 +19100,273 @@
         ],
         "task": "T-397"
       }
+    },
+    {
+      "id": "wall_mori_tigre",
+      "name": "Mori · Tigre branco e o vale dos templos (laterais)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Takeshi Mori, docs/Personagens/Takeshi Mori - Gordinho), uso por decisão dele (grupo Wallpapers, T-398; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_r_emit.png",
+            "aspect": 3.027,
+            "px": [
+              1536,
+              508
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.62,
+              0.42
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_r_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              508
+            ],
+            "crop": [
+              0.0,
+              0.34432,
+              1.0,
+              0.15135
+            ],
+            "focus": [
+              0.62,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_vale_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_vale_l_emit.png",
+            "aspect": 3.027,
+            "px": [
+              1536,
+              508
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.45
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_vale_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_vale_l_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              508
+            ],
+            "crop": [
+              0.0,
+              0.37432,
+              1.0,
+              0.15135
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "direito.jpeg",
+          "esquerdo.jpeg"
+        ],
+        "task": "T-398"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wallrear_mori_tigre",
+      "name": "Mori · Tigre branco na moldura de sakura (traseira)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Takeshi Mori, docs/Personagens/Takeshi Mori - Gordinho), uso por decisão dele (grupo Wallpapers, T-398; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_rear_emit.png",
+            "aspect": 1.17,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.01387,
+              0.0,
+              0.97225,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.45
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_rear_emit.png",
+            "aspect": 2.2,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.1765,
+              1.0,
+              0.547
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_rear_emit.png",
+            "aspect": 5.0,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.32966,
+              1.0,
+              0.24068
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "atras.jpeg"
+        ],
+        "task": "T-398"
+      }
+    },
+    {
+      "id": "wallroof_mori_tigre",
+      "name": "Mori · Tigre branco entre as nuvens (teto)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Takeshi Mori, docs/Personagens/Takeshi Mori - Gordinho), uso por decisão dele (grupo Wallpapers, T-398; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_top.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t398/mori_tigre_top_emit.png",
+            "aspect": 0.3304,
+            "px": [
+              316,
+              960
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "topo.jpeg"
+        ],
+        "task": "T-398"
+      }
     }
   ]
 }
