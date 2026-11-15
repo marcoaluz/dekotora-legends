@@ -1,0 +1,6 @@
+1: p1_dragao_grade.glb  (1359668 faces)
+2: p2_dragao_s.glb  (563438 faces)
+3: p3_bau_dragao.glb  (1486200 faces)
+4: p4_coroa_dragoes.glb  (1225612 faces)
+5: refinado_p1_dragao_grade.glb  (1359668 faces)
+6: refinado_p3_bau_dragao.glb  (1486200 faces)

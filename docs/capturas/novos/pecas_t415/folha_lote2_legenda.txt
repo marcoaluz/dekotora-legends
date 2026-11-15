@@ -1,0 +1,4 @@
+1: a1_para_choque_bullbar.glb  (11096 faces)
+2: a2_para_choque_samurai.glb  (12312 faces)
+3: b1_traseiro_escamas.glb  (11660 faces)
+4: c2_grade_neon.glb  (11925 faces)

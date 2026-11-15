@@ -82,3 +82,6 @@ game/assets/characters/*/remesh.glb
 docs/Personagens/
 docs/capturas/novos/**/*.glb
 docs/capturas/novos/**/_textures/
+
+# Backups locais de retratos (T-4xx); ficam so no PC
+docs/backup_retratos_*/
