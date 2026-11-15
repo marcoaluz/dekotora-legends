@@ -1252,3 +1252,5 @@ Ordem sugerida: T-131 (T-132, T-133 e T-138 já resolvidas).
 - **Props de oficina e escritório (T-392)**: teste `godot --headless --path game -s res://tests/run_tests.gd -- --only=props_t392`. Cena de prints `game/scenes/tools/props_view_t392.tscn` (args `--place=garage|office --views=... --out=PASTA [--day] [--quality=N] [--measure] [--no-props]`). Decisões em `docs/DECISOES.md` (T-392); conferência em `docs/CONFERENCIA_MARCO.md` (seção T-392).
 
 - **T-425 (2026-11-15):** 4 modelos de `game/assets/props/meshy_t420/` corrigidos (maquina de bebidas sem texto, poste de luz com braco curvo, placa redonda 0,76 m, para-barro 1,10 m); continuam fora da exportacao do APK. O pivo do poste de luz agora e o eixo do poste.
+
+- **T-426 (2026-11-15):** Marco escolheu trovao_2_boom_sem_crack para o raio do duelo. `duel_bolt_thunder.wav` vem do thunder_2 (primeiros 0,20 s aparados, entrada 4 ms, saida 250 ms, RMS igual ao antigo, pico -5,3 dBFS); o estrondo chega ~50 ms apos o clarao (7,12 s). Candidato 1 de reserva em docs/audio_t414/trovao/.

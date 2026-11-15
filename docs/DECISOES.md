@@ -3836,3 +3836,7 @@ Motivo: pedido do Marco (2026-11-15). Detalhes em `docs/STATUS.md` (seção "T-4
 5. Peças dos chefes da T-399 usam o mesmo `plate_box` e só recebem o conserto quando forem regeradas.
 
 Motivo: pedido do Marco (2026-11-14, remodelagem autorizada). Detalhes em `docs/STATUS.md` (seção "T-408") e `docs/CONFERENCIA_MARCO.md` (T-408). Números em `docs/AUDITORIA_PECAS.md` (seção 15).
+
+## T-426 (2026-11-15)
+
+Marco escolheu `trovao_2_boom_sem_crack` para o raio do duelo (so trovao, sem som estranho). Primeiros 0,20 s aparados em cruzamento por zero; gatilho do `duel_intro.gd` inalterado. Candidato 1 de reserva.

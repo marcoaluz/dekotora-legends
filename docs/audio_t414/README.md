@@ -13,10 +13,7 @@ Sons ORIGINAIS gerados no ElevenLabs. Eu (Claude) NÃO ouço áudio: medi tudo p
   abre em 2,6 s: a cauda restante (-37 dB) sobrevive à troca porque o `AudioBus` é autoload.
 - **Assinatura**: `08_assinatura_B_atmosfera_e_entrada` (14,05 s) virou `game/assets/audio/music/chrome_dynasty_signature.ogg` (OGG Vorbis estéreo 192 kbps, 312 KB; Blender `aud`).
 - **Trovão do raio do duelo** (`trovao/`): o raio não faz som, só o trovão. O `duel_thunder` antigo abria com ~0,5 s de chiado claro e plano (centro de brilho
-  ~6 kHz) e depois um zumbido fixo de 200 Hz: era o "som estranho". Gerados 3 trovões novos (ElevenLabs, ~110 créditos no total); o escolhido é o `trovao_1`
-  (estalo seco em 3 ms que cai de 6,9 kHz para 0,7 kHz em meio segundo, depois ronco longo). Está no jogo como `duel_bolt_thunder.wav` (3,3 s, mesmo volume médio do antigo),
-  tocado no mesmo quadro do clarão (7,12 s). `duel_thunder` (mp3) continua para o ronco dos guardiões e para a chuva. Para trocar por outro candidato, converta o mp3 de
-  `trovao/` em WAV mono 16 bits e substitua `duel_bolt_thunder.wav`.
+  ~6 kHz) e depois um zumbido fixo de 200 Hz: era o "som estranho". Gerados 3 trovões novos (ElevenLabs, ~110 créditos no total); o Marco ouviu e escolheu o `trovao_2_boom_sem_crack` (T-426; só trovão, sem estalo estranho no começo). Está no jogo como `duel_bolt_thunder.wav` (mono 44,1 kHz 16 bits, 3,28 s, mesmo volume médio (RMS) do antigo, rampa de entrada de 4 ms, saída suave de 250 ms), tocado no mesmo quadro do clarão (7,12 s). Alinhamento: o original `thunder_2` abre com 0,25 s de ronco baixo (-11 a -17 dB) e o estrondo forte entra em 0,25 s; foram aparados os primeiros 0,20 s (corte em cruzamento por zero), então o estrondo chega ~50 ms depois do clarão, sem atraso estranho e sem clique (o gatilho do `duel_intro.gd` não mudou). Pico -5,3 dBFS. O candidato 1 ficou de reserva: `trovao/trovao_1_ESCOLHIDO_crack_e_ronco_duel_bolt_thunder.wav` (WAV que estava no jogo) e `trovao/trovao_1_ESCOLHIDO_crack_e_ronco.mp3`. `duel_thunder` (mp3) continua para o ronco dos guardiões e para a chuva. Para trocar por outro candidato, converta o mp3 de `trovao/` em WAV mono 16 bits e substitua `duel_bolt_thunder.wav`.
 
 ## Os 9 para ouvir (a escolha provisória é a letra A de cada grupo)
 
