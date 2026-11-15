@@ -202,7 +202,7 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 - [x] **T-420** Parte 4 do 23F, lotes 2 a 4 gerados e convertidos: 6 placas, 8 detalhes de caminhão e 15 objetos de fase, 29 modelos com LOD1 em `game/assets/props/meshy_t420/` (commit c0b9d60d, 2026-11-15). Teste `--only=meshy_props_t420` (4/4).
 - [x] **T-421** Peças da Meshy dos chefes no jogo: 12 peças exclusivas (5 do Daichi, 7 do Renji) em `game/data/parts/`, com alternativas (topos como Deque frontal, foguetes de verdade, viseiras óculos, para-choque e traseiro art déco). Feita nos commits 748594bf, dfd2e2cd, 8ec144e3, 7c0265a1 e fb41143d (2026-11-15). Teste `-- --only=meshy_parts_t421`. Falta do Marco: conferir em `docs/CONFERENCIA_MARCO.md` (T-421).
 - [ ] **T-420b** Colocar as placas e os objetos de fase nas fases (ainda não estão no jogo).
-- [ ] **T-423** Peças externas da Meshy como peças da oficina (aro, escapamento, grade, para-choque). Turbo e airbag dependem de decisão do Marco.
+- [x] [T-423] Peças externas da Meshy na loja (aro, chaminé, grade, para-choque) (2026-11-15, tests/test_meshy_parts_t423.gd, docs/capturas/novos/pecas_t423/). Turbo e bolsa de ar: pendentes de decisão.
 - [ ] Turbo e airbag como peça: decisão do Marco (encaixe visível, só enfeite ou melhoria sem visual; `docs/CONFERENCIA_MARCO.md`).
 - [ ] **T-408** Remodelagem autorizada pelo Marco (normais invertidas, z-fighting, encaixes a remedir, peças substitutas).
 - [ ] T-399 lote 2: grades HAYATE/americana, faróis auxiliares nos para-choques dos chefes, som dos escapamentos e os ~16 encaixes restantes de cada chefe.

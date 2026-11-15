@@ -1582,3 +1582,19 @@ Resumo do que mudou: garagem de cima sem tela preta (T-405), HUD/pausa/resultado
 
 **7. Telas citadas**
 - Duas telas citadas ficam como estão.
+
+## T-423 — A CONFERIR e A DECIDIR (4 peças externas da Meshy na loja, 2026-11-15)
+
+Feito: aro, chaminé, grade e para-choque da T-390 viraram peças da LOJA, raridade incomum, fama mínima 20.
+Turbo e bolsa de ar NÃO entraram (esperam decisão).
+
+**Conferir:** GARAGEM → LOJA. As 4 peças aparecem como incomuns a partir de Fama 20 (Rodas/calotas, Escapamentos,
+Grade, Para-choque frontal). Capturas: `docs/capturas/novos/pecas_t423/t423_antes_depois.png`, `t423_noite.png`,
+`t423_cabines.png`.
+
+**Decidir:**
+1. Preços e Destaque propostos (tabela da DECISOES, T-423; também em `docs/BALANCEAMENTO.md`, T-423).
+2. Aro com cerca de 2.900 triângulos por roda (com cerca de 2.000 o disco quebra). Manter?
+3. Proteção da chaminé como textura clara em vez de cromo. Aceitar?
+4. Grade só nas cabines japonesas, ou testar nas chatas largas e na americana?
+5. Turbo e bolsa de ar: sem encaixe. Sugestão: virar enfeite da oficina.

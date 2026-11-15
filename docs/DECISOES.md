@@ -3804,3 +3804,13 @@ Motivo: pedido do Marco (2026-11-14). Detalhes em `docs/STATUS.md` (seção "Pó
 - **Traseiro do Renji** (`rb_deco_sky_renji`): tem `lamp_tail` (lanterna traseira) embaixo das colunas ciano.
 
 Motivo: pedido do Marco (2026-11-15), commits 748594bf, dfd2e2cd, 8ec144e3, 7c0265a1 e fb41143d. Detalhes em `docs/STATUS.md` e `docs/CONFERENCIA_MARCO.md` (T-421). Dados em `docs/BALANCEAMENTO.md` (T-421).
+
+## 2026-11-15 T-423 · peças externas da Meshy na loja (incomuns)
+
+**Decisão:** com o OK do Marco ("tudo entra"), aro, escapamento, grade e para-choque da T-390 viram peças da loja, raridade incomum. Preço e Destaque são **PROPOSTA** na faixa incomum do mesmo encaixe (economia congelada): aro 24.000 ¥ / Destaque 16 / 48 kg / durabilidade 70; chaminé 30.000 ¥ / 20 / 90 kg / 60; grade 22.000 ¥ / 16 / 60 kg / 50; para-choque 29.000 ¥ / 18 / 300 kg / 190.
+
+- A grade só vale nas cabines japonesas.
+- A chaminé não tem LOD1, e a proteção furada é textura clara (em cromo os furos sumiam).
+- As 4 ficam em ALL_CABS no `part_overlap`; chaminé e grade em LEVE_OK (até 5 cm).
+
+Motivo: pedido do Marco (2026-11-15). Detalhes em `docs/STATUS.md` (seção "T-423") e `docs/CONFERENCIA_MARCO.md` (T-423). Dados em `docs/BALANCEAMENTO.md` (T-423).

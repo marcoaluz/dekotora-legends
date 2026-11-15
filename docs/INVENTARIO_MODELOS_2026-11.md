@@ -204,5 +204,5 @@ Por que gravar e não só reduzir: com a UV da Meshy (centenas de ilhas), reduzi
 3. **Quadro de instrumentos**: digital, analógico + tela, ou os dois como peça de interior à escolha?
 4. **Estante de metal**: refazer por código (tarefa curta) ou deixar sem estante? *(feito na T-392 (estante por código; mapa com o nosso Japão))*
 5. **Peças externas**: o para-choque, a frente/grade, o escapamento e o aro só viram peças da loja numa tarefa própria
-   (encaixe medido, preço, catálogo). Turbo e bolsa de ar: usar como enfeite da oficina?
+   (encaixe medido, preço, catálogo). Turbo e bolsa de ar: usar como enfeite da oficina? *(feito na T-423: aro, escapamento, grade e para-choque na loja; turbo e bolsa de ar seguem pendentes)*
 6. **Mapa de rotas**: usar a moldura com o nosso mapa (Japão) na textura, ou o mapa inventado como está? *(feito na T-392 (estante por código; mapa com o nosso Japão))*

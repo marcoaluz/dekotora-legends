@@ -816,7 +816,7 @@ Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque
 - **T-397 (regra do Marco)**: pintura de chefe só vem na **2ª vitória** contra ele (as 5 do Daigo agora vêm na revanche
   f06, não mais na f01); a linha acima sobre `ADDED_REWARDS` deixou de valer (ver a seção seguinte).
 
-### Pinturas de chefe: lendárias, liberadas na 2ª vitória (T-397) — regra do Marco; valores da Reika Nakamura = PROPOSTA
+### Pinturas de chefe: lendárias, liberadas na 2ª vitória (T-397) — regra do Marco; valores da Reika Nakamura e do Takeshi Mori = PROPOSTA
 
 - Toda pintura de chefe (`PartDef.reward_of = <chefe>` em mural, traseira ou teto) é **lendária**, não se compra e vem
   **de graça** quando o jogador vence o chefe `RivalDef.reward_wins` vezes na Campanha (fases de chefe DIFERENTES dele;
@@ -830,6 +830,9 @@ Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque
 | Nakamura · Gatos de pelúcia (laterais) `wall_reika_gatos` | 60.000 | +46 | mural 30.000 / +22 |
 | Nakamura · Ursinho do torii (traseira) `wallrear_reika_urso` | 30.000 | +26 | traseira 14.000 / +12 |
 | Nakamura · Ursinho da caveira (teto) `wallroof_reika_urso` | 24.000 | +20 | teto 12.000 / +10 |
+| Mori · Tigre branco e o vale dos templos (laterais) `wall_mori_tigre` (T-398, PROPOSTA) | 60.000 | +46 | — |
+| Mori · Tigre branco na moldura de sakura (traseira) `wallrear_mori_tigre` (T-398, PROPOSTA) | 30.000 | +26 | — |
+| Mori · Tigre branco entre as nuvens (teto) `wallroof_mori_tigre` (T-398, PROPOSTA) | 24.000 | +20 | — |
 
 ### Chefe: força e dificuldade (`game/data/campaign/boss_tuning.tres`)
 
@@ -897,3 +900,15 @@ Raridade e fama mínima não entram nesta tabela.
 | Foguete art déco (Renji) | Foguete (teto) | `rocket_deco_ship_renji` | 0 | 16 | 55 | 45 | alternativa da barra; só na ponta da frente |
 | Para-choque das aletas de arranha-céu (Renji) | Para-choque frontal | `fb_deco_sky_renji` | 0 | 42 | 500 | 300 | alternativa de `fb_deco_renji` |
 | Para-choque traseiro das colunas de luz ciano (Renji) | Traseiro | `rb_deco_sky_renji` | 0 | 42 | 330 | 200 | alternativa de `rb_deco_renji`; `lamp_tail` embaixo das colunas |
+
+## Peças externas da Meshy na loja (T-423, 2026-11-15) — PROPOSTA
+
+Preço e Destaque **propostos** na faixa incomum do mesmo encaixe (economia congelada), ainda não aprovados pelo Marco
+(decisão em `docs/CONFERENCIA_MARCO.md`, seção T-423). Fama mínima 20 para as 4. Origem: peças externas da T-390.
+
+| Peça | Encaixe | Id | Preço ¥ | Destaque | Fama mín. | Raridade | Peso | Durabilidade | Obs. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Aro cromado de ponteira | Roda (aro) | `wheel_spike_chrome` | 24.000 | 16 | 20 | incomum | 48 kg | 70 | loja, todas as cabines |
+| Chaminé com proteção furada | Chaminé | `stack_shield_chrome` | 30.000 | 20 | 20 | incomum | 90 kg | 60 | loja; sem LOD1 |
+| Grade do brasão cromado | Grade frontal | `grille_crest_chrome` | 22.000 | 16 | 20 | incomum | 60 kg | 50 | loja, só nas cabines japonesas |
+| Para-choque de neblina cromado | Para-choque frontal | `fb_fog_chrome` | 29.000 | 18 | 20 | incomum | 300 kg | 190 | loja, todas as cabines |

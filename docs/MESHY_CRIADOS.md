@@ -231,3 +231,14 @@ entre dois pedidos meus). Saldo final 161: só 11 acima da reserva de 150. A T-4
 
 Folhas: `docs/capturas/novos/meshy_t420/lote{2,3,4}_previas.png` (prévias) e `lote{2,3,4}_final.png` (no jogo: frente, 3/4, lado,
 trás e só a forma com backface culling) + `_legenda.txt`. Teste: `-- --only=meshy_props_t420` (4/4).
+
+## T-423 (2026-11-15): peças externas da T-390 na loja (sem créditos novos)
+
+Nenhum crédito Meshy gasto. As 4 peças são das gerações da T-390 (plano pago), reaproveitadas como peças da loja (incomuns).
+
+| Origem (T-390) | Peça no jogo (T-423) | Pasta |
+| --- | --- | --- |
+| `Dekotora_Chrome_Wheel` | `wheel_spike_chrome` (Aro cromado de ponteira) | `game/assets/vehicles/dekotora/accessories/meshy_t423/` |
+| `Dekotora_Exhaust_Stacks` | `stack_shield_chrome` (Chaminé com proteção furada) | idem |
+| `Dekotora_Front_Grille` | `grille_crest_chrome` (Grade do brasão cromado) | idem |
+| `Dekotora_Bumper` | `fb_fog_chrome` (Para-choque de neblina cromado) | idem |

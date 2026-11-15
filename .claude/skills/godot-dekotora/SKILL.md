@@ -1876,3 +1876,20 @@ Armadilhas:
 - Medir o custo de desenho: `godot --path game res://tools_dev/hud_probe_t410.tscn -- --quality=0|1|2 --state=race|damage|count|go --measure [--only=gauge|strip|segments|clocks|radar|self]`. Medido: 183 → 185 / 198 / 265 (baixo / médio / alto).
 - Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=hud_t410`.
 - Armadilha: em `DamageSegments`, defina `size` antes de testar `index_at` fora da árvore.
+
+## Peças externas da Meshy na loja (T-423)
+
+Peças: `wheel_spike_chrome` (aro), `stack_shield_chrome` (chaminé), `grille_crest_chrome` (grade, só cabines japonesas) e `fb_fog_chrome` (para-choque), todas incomuns, fama mínima 20. Pasta `game/assets/vehicles/dekotora/accessories/meshy_t423/`. Comandos (Git Bash, na raiz, depois de `source tools/env.sh`):
+
+- Modelos: `"$BLENDER" -b --factory-startup -P blender/scripts/build_t423_parts.py -- --only ID` (o aro sozinho; até 3 das outras por processo).
+- Dados: `python -I tools/gen_t423_data.py`.
+- Texturas: `bash tools/import_textures_3d.sh game/assets/vehicles/dekotora/accessories/meshy_t423 game/assets/vehicles/dekotora/accessories/meshy_t423/lod`.
+- Teste: `"$GODOT" --headless --path game -s res://tests/run_tests.gd -- --only=meshy_parts_t423` (7/7).
+- Capturas: `PYTHONIOENCODING=utf-8 python -I tools/capture_t423.py`.
+- Ajuste de encaixe da chaminé: `"$GODOT" --headless --path game -s res://tools_dev/gen_part_nudge_t381.gd -- --parts=stack_shield_chrome --merge`.
+
+Armadilhas:
+- (a) Para-choque cujo miolo fica atrás das asas precisa de barra e painel densos nas costas; senão o PartSnap não encosta nas cabines de nariz redondo.
+- (b) Nicho de placa no para-choque faz a placa comprada entrar na borda: deixe o nicho liso.
+- (c) Escapamento novo precisa de `gen_part_nudge_t381.gd -- --parts=ID --merge` (comando acima).
+- (d) Redução por colapso estraga chapa furada: sem LOD1 ou LOD0 mais alto.
