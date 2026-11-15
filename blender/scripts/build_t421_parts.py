@@ -406,7 +406,9 @@ def entry(pid: str, p: dict, mn, mx, tris: int, tris_lod: int, mats: list, info:
                   "socket": "rear_bumper", "fit": "uniform", "nominal_w": p["width"]})
     elif k == "deck":
         e.update({"mount_point": "SOCKET_andon", "mount_point_left": None, "mirror_for_left": False, "socket": "andon",
-                  "fit": "uniform", "nominal_w": round(max(size.x, 2.10), 3), "light_anim": "wave"})
+                  "fit": "uniform", "nominal_w": round(max(size.x, 2.10), 3), "light_anim": "wave",
+                  # T-424: aceita o baú (2ª parte do teto): o topo vai em cima dele, encolhido (CrestStack no jogo)
+                  "stack": {"kind": "crest", "base": False}})
     elif k in ("visor", "wrap"):
         e.update({"mount_point": "SOCKET_visor", "mount_point_left": None, "mirror_for_left": False, "socket": "visor",
                   "fit": "uniform", "nominal_w": 2.1})

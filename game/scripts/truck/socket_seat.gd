@@ -407,6 +407,8 @@ static func stack_pair_ok(lower: Dictionary, upper: Dictionary) -> bool:
 	var b: Dictionary = stack_info(upper)
 	if a.is_empty() or b.is_empty() or not bool(a.get("base", false)):
 		return false
+	if String(a["kind"]) == CrestStack.KIND or String(b["kind"]) == CrestStack.KIND:
+		return false                                     # T-424: topo do chefe tem regra propria (CrestStack)
 	return String(a["kind"]) != String(b["kind"])
 
 
@@ -425,6 +427,9 @@ static func stack_fits(data: Dictionary, lower: Dictionary, upper: Dictionary, l
 ## Embaixo canhoes e em cima caixa: arranjo da T-216 (StackArrange: canhoes a frente da caixa, pes cromados atras).
 ## Embaixo canhoes (outros casos): apoia no canhao mais alto depois de cada um descer ate o teto (a caixa e rigida).
 static func place_upper(upper: Node3D, lower: Node3D, lower_entry: Dictionary, upper_entry: Dictionary = {}) -> void:
+	if CrestStack.is_crest(upper_entry):                 # T-424: torii/leque do chefe encolhido em cima do bau
+		CrestStack.place(upper, lower, lower_entry, upper_entry)
+		return
 	var info: Dictionary = stack_info(lower_entry)
 	var y: float = float(info.get("top_y", 0.0))
 	PodSpread.fit_on(upper, upper_entry, lower_entry)      # T-386: canhoes em cima da caixa: dentro da face de cima dela

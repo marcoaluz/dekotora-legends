@@ -21551,7 +21551,10 @@
       "sign_cell": -1,
       "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
       "pods": 0,
-      "stack": null,
+      "stack": {
+        "kind": "crest",
+        "base": false
+      },
       "rare": true,
       "boss_t421": "boss_oyabun",
       "alt_of": "deck_oyabun_daichi",
@@ -21627,7 +21630,10 @@
       "sign_cell": -1,
       "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
       "pods": 0,
-      "stack": null,
+      "stack": {
+        "kind": "crest",
+        "base": false
+      },
       "rare": true,
       "boss_t421": "boss_suit",
       "alt_of": "deck_crown_renji",

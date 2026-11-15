@@ -314,8 +314,7 @@ func test_full_boss_kits_seven_cabs() -> void:
 				else ["grille_neon_renji"]
 		for id in later + new_ids:
 			by_slot[String(gs.part(id).slot)] = id
-		if by_slot.has("andon") and String(by_slot["andon"]) == "deck_torii_daichi":
-			by_slot.erase("roof_box")                    # (o torii nao leva bau em cima)
+		# T-424: o torii/leque aceita o bau (vai em cima dele, encolhido): o kit fica com os dois
 		var slots: Array = by_slot.keys()
 		slots.sort_custom(func(a: String, b: String) -> bool: return (0 if a == "andon" else 1) < (0 if b == "andon" else 1))
 		for cb in OV.CABS:
@@ -346,6 +345,8 @@ func test_full_boss_kits_seven_cabs() -> void:
 				if not (String(keys[a]) in new_ids):
 					continue
 				var r0: Dictionary = PartOverlap.against(fa, solid)
+				if String(r0["verdict"]) == "solta" and installed.has("roof_box") and String(da.slot) == "andon":
+					r0["verdict"] = "ok"                     # (T-424: topo em cima do bau: solto da lataria e normal)
 				var zones: Array = PartOverlap.zone_hits(data, String(da.slot), fa, false)
 				zones = zones.filter(func(z: String) -> bool: return not (z.begins_with("rear_lamp") or z.begins_with("blinker_rear")))
 				var why: String = OV.judge(da, r0, zones)
