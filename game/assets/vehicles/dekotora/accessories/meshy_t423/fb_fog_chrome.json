@@ -1,0 +1,71 @@
+{
+  "aabb_max": [
+    1.15,
+    0.0,
+    0.0002
+  ],
+  "aabb_min": [
+    -1.1501,
+    -0.56,
+    -0.5469
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "glb_bytes": 363704,
+  "id": "fb_fog_chrome",
+  "kind": "front",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+  "lod1_glb_bytes": 148812,
+  "lod1_materials": [
+    "chrome",
+    "lamp_amber",
+    "plastic",
+    "t423_fb_fog_chrome_lod1"
+  ],
+  "lod1_tris": 1521,
+  "material_tris": {
+    "chrome": 1609,
+    "lamp_amber": 370,
+    "t423_fb_fog_chrome": 2509
+  },
+  "materials": [
+    "chrome",
+    "lamp_amber",
+    "plastic",
+    "t423_fb_fog_chrome"
+  ],
+  "place": {
+    "bands_m": [
+      -0.56,
+      -0.44,
+      -0.14,
+      0.0
+    ],
+    "bands_src": [
+      -0.458,
+      -0.22,
+      0.22,
+      0.44
+    ],
+    "depth": 0.5469,
+    "plate_flat_y": 0.9938,
+    "scale_x": 0.9281,
+    "src_max": [
+      1.2382,
+      1.0292,
+      0.44
+    ],
+    "src_min": [
+      -1.24,
+      0.44,
+      -0.458
+    ]
+  },
+  "source": "bumper_meshy",
+  "source_tris": 4476,
+  "task": "T-423",
+  "textures": {
+    "albedo": 512,
+    "lod1_albedo": 256
+  },
+  "tris": 4317
+}

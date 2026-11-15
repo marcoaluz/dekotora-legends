@@ -1,0 +1,129 @@
+{
+  "aabb_max": [
+    0.13,
+    0.345,
+    0.345
+  ],
+  "aabb_min": [
+    0.0,
+    -0.345,
+    -0.345
+  ],
+  "anchor": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X (face da roda para +X = lado direito); metros",
+  "budget": [
+    3000,
+    400
+  ],
+  "class": "PEÇA EXTERNA (roda)",
+  "cut": {
+    "flatten": 0.379,
+    "kept_m": 0.3432
+  },
+  "front": [
+    1,
+    0,
+    0
+  ],
+  "glb_bytes": 1118956,
+  "id": "wheel_spike_chrome",
+  "kind": "rim",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+  "lod1": {
+    "albedo": [
+      512,
+      512
+    ],
+    "glb_bytes": 56344,
+    "path": "res://assets/vehicles/dekotora/accessories/meshy_t423/lod/wheel_spike_chrome_lod1.glb",
+    "tris": 308
+  },
+  "lod1_glb": "lod/wheel_spike_chrome_lod1.glb",
+  "lod1_materials": [
+    "t407_wheel_spike_chrome_lod1",
+    "chrome"
+  ],
+  "lod1_tris": 308,
+  "material_tris": {
+    "chrome": 2246,
+    "t407_wheel_spike_chrome": 672
+  },
+  "materials": [
+    "t407_wheel_spike_chrome",
+    "chrome"
+  ],
+  "meshy_preview": "",
+  "meshy_task": "",
+  "mount": "MOUNT_WHEEL_*_FACE_* (TruckWheels.attach_part: filha do pneu, gira e esterça; esquerda espelhada)",
+  "notes": "T-423",
+  "orient": {
+    "core_back": 0.2413,
+    "core_fwd": 0.1345,
+    "face": "-",
+    "face_auto": "+",
+    "scale": 0.3634582159347882
+  },
+  "pivot": "center (eixo da roda; costas em x0)",
+  "radius_m": 0.345,
+  "size_m": [
+    0.13,
+    0.69,
+    0.69
+  ],
+  "source_folder": "docs/Referencias/Novos Itens 3D/Meshy_AI_assets_20261114_024717/Meshy_AI_Dekotora_Chrome_Wheel_3D_20261110_image-to-3d-texture_720eb632",
+  "source_name": "Dekotora_Chrome_Wheel",
+  "source_tris": 791300,
+  "task": "T-423",
+  "textures": {
+    "albedo": [
+      1024,
+      1024,
+      "RGB",
+      "jpg"
+    ],
+    "emission": null,
+    "metal_max": 0.965,
+    "normal": [
+      512,
+      512,
+      "tangente OpenGL (+Y)",
+      "png"
+    ],
+    "orm": [
+      512,
+      512,
+      "R=1 G=rugosidade B=metal",
+      "png"
+    ],
+    "rough_mean": 0.257,
+    "source_maps": {
+      "base": [
+        4096,
+        4096
+      ],
+      "emission": [
+        2048,
+        2048
+      ],
+      "metallic": [
+        2048,
+        2048
+      ],
+      "normal": [
+        4096,
+        4096
+      ],
+      "roughness": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "tris": 2918,
+  "use": "Aro de aço cromado com oito janelas, dez porcas e uma ponteira cônica no cubo.",
+  "x0": 0.0
+}

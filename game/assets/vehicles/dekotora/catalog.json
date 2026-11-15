@@ -22508,6 +22508,256 @@
       "rare": true,
       "boss_t421": "boss_suit",
       "alt_of": ""
+    },
+    {
+      "id": "wheel_spike_chrome",
+      "name": "Aro cromado de ponteira",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t423/wheel_spike_chrome.glb",
+      "dimensions_m": {
+        "x": 0.13,
+        "y": 0.69,
+        "z": 0.69
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.345,
+          -0.345
+        ],
+        [
+          0.13,
+          0.345,
+          0.345
+        ]
+      ],
+      "triangles": 17508,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "t407_wheel_spike_chrome",
+        "t407_wheel_spike_chrome_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t423_wheel_spike_chrome_day.png",
+      "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-423, 2026-11-15, \"tudo entra\"): peças externas da Meshy da T-390 na loja",
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": false,
+      "t423": "meshy",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t423/lod/wheel_spike_chrome_lod1.glb",
+      "lod_m": 12.0,
+      "triangles_lod": 1848,
+      "triangles_one": 2918,
+      "triangles_lod_one": 308,
+      "mount_point": "MOUNT_WHEEL_FRONT_FACE_R",
+      "mount_point_left": "MOUNT_WHEEL_FRONT_FACE_L",
+      "mirror_for_left": true,
+      "socket": "hubcaps",
+      "fit": "wheel",
+      "nominal_w": 1.0,
+      "wheel_r": 0.52,
+      "broken_tilt": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "stack_shield_chrome",
+      "name": "Chaminé com proteção furada",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t423/stack_shield_chrome.glb",
+      "dimensions_m": {
+        "x": 0.265,
+        "y": 2.85,
+        "z": 0.228
+      },
+      "bounds_godot": [
+        [
+          -0.133,
+          0.0,
+          -0.113
+        ],
+        [
+          0.132,
+          2.85,
+          0.115
+        ]
+      ],
+      "triangles": 3958,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "t423_stack_shield_chrome"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t423_stack_shield_chrome_day.png",
+      "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-423, 2026-11-15, \"tudo entra\"): peças externas da Meshy da T-390 na loja",
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": false,
+      "t423": "meshy",
+      "fit": "stack",
+      "nominal_w": 0.265,
+      "nominal": [
+        0.265,
+        2.85,
+        0.228
+      ],
+      "broken_tilt": [
+        2.0,
+        5.0
+      ],
+      "mount_point": "SOCKET_exhaust_stacks_r",
+      "socket": "exhaust_stacks_r",
+      "mount_point_left": "SOCKET_exhaust_stacks_l",
+      "mirror_for_left": true,
+      "socket_left": "exhaust_stacks_l"
+    },
+    {
+      "id": "grille_crest_chrome",
+      "name": "Grade do brasão cromado",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t423/grille_crest_chrome.glb",
+      "dimensions_m": {
+        "x": 1.36,
+        "y": 0.761,
+        "z": 0.08
+      },
+      "bounds_godot": [
+        [
+          -0.68,
+          -0.38,
+          -0.101
+        ],
+        [
+          0.68,
+          0.38,
+          -0.02
+        ]
+      ],
+      "triangles": 3406,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "t423_grille_crest_chrome",
+        "t423_grille_crest_chrome_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t423_grille_crest_chrome_day.png",
+      "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-423, 2026-11-15, \"tudo entra\"): peças externas da Meshy da T-390 na loja",
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": false,
+      "t423": "meshy",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t423/lod/grille_crest_chrome_lod1.glb",
+      "lod_m": 15.0,
+      "triangles_lod": 1500,
+      "mount_point": "SOCKET_grille",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "grille",
+      "fit": "grille",
+      "nominal": [
+        1.3,
+        0.8,
+        0.09
+      ],
+      "nominal_w": 1.3,
+      "broken_tilt": [
+        2.0,
+        5.0
+      ]
+    },
+    {
+      "id": "fb_fog_chrome",
+      "name": "Para-choque de neblina cromado",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t423/fb_fog_chrome.glb",
+      "dimensions_m": {
+        "x": 2.3,
+        "y": 0.56,
+        "z": 0.547
+      },
+      "bounds_godot": [
+        [
+          -1.15,
+          -0.56,
+          -0.547
+        ],
+        [
+          1.15,
+          0.0,
+          0.0
+        ]
+      ],
+      "triangles": 4317,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "lamp_amber",
+        "plastic",
+        "t423_fb_fog_chrome",
+        "t423_fb_fog_chrome_lod1"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t423_fb_fog_chrome_day.png",
+      "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "captures": "pedido do Marco (T-423, 2026-11-15, \"tudo entra\"): peças externas da Meshy da T-390 na loja",
+      "has_sign": false,
+      "sign_cell": -1,
+      "pods": 0,
+      "stack": null,
+      "rare": false,
+      "t423": "meshy",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t423/lod/fb_fog_chrome_lod1.glb",
+      "lod_m": 15.0,
+      "triangles_lod": 1521,
+      "mount_point": "SOCKET_front_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "front_bumper",
+      "fit": "bumper",
+      "nominal_w": 2.3,
+      "vfit": {
+        "top": 0.14,
+        "mid": 0.3,
+        "bot": 0.12,
+        "target": 0.62
+      },
+      "broken_tilt": [
+        2.0,
+        4.0
+      ]
     }
   ]
 }

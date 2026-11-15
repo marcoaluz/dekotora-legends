@@ -1,0 +1,51 @@
+{
+  "aabb_max": [
+    0.1321,
+    2.85,
+    0.1147
+  ],
+  "aabb_min": [
+    -0.1328,
+    0.0,
+    -0.1134
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "glb_bytes": 426648,
+  "id": "stack_shield_chrome",
+  "kind": "stack",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+  "lod1_materials": [],
+  "lod1_tris": 0,
+  "material_tris": {
+    "chrome": 101,
+    "t423_stack_shield_chrome": 3857
+  },
+  "materials": [
+    "chrome",
+    "t423_stack_shield_chrome"
+  ],
+  "place": {
+    "axis_src": [
+      -0.0782,
+      -0.0181
+    ],
+    "brackets_faces": 222,
+    "stretch": [
+      0.27,
+      0.3,
+      1.3533
+    ],
+    "tex_band_m": [
+      1.3833,
+      2.5433
+    ]
+  },
+  "source": "stack_single",
+  "source_tris": 4475,
+  "task": "T-423",
+  "textures": {
+    "albedo": 512,
+    "lod1_albedo": 256
+  },
+  "tris": 3958
+}

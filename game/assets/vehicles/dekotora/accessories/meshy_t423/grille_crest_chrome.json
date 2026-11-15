@@ -1,0 +1,53 @@
+{
+  "aabb_max": [
+    0.68,
+    0.3803,
+    -0.0201
+  ],
+  "aabb_min": [
+    -0.68,
+    -0.3803,
+    -0.1005
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "glb_bytes": 305056,
+  "id": "grille_crest_chrome",
+  "kind": "grille",
+  "license": "Meshy AI, plano pago (informado pelo Marco em 2026-11-14; T-390), peça da loja na T-423 (2026-11-15)",
+  "lod1_glb_bytes": 140920,
+  "lod1_materials": [
+    "chrome",
+    "t423_grille_crest_chrome_lod1"
+  ],
+  "lod1_tris": 1500,
+  "material_tris": {
+    "chrome": 1307,
+    "t423_grille_crest_chrome": 2099
+  },
+  "materials": [
+    "chrome",
+    "t423_grille_crest_chrome"
+  ],
+  "place": {
+    "depth": 0.09,
+    "scale": 0.8593,
+    "src_max": [
+      0.7915,
+      0.5762,
+      0.28
+    ],
+    "src_min": [
+      -0.7913,
+      0.1508,
+      -0.6053
+    ]
+  },
+  "source": "grille_meshy",
+  "source_tris": 4476,
+  "task": "T-423",
+  "textures": {
+    "albedo": 512,
+    "lod1_albedo": 256
+  },
+  "tris": 3406
+}
