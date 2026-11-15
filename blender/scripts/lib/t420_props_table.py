@@ -18,6 +18,9 @@ MODELS = {
     "sign_round_t420": {"lot": 2, "src": "s1_round", "cls": "PLACA DE ESTRADA", "measure": ("h", 2.9), "rot": 180,
                         "tris": 3200, "lod": 500, "tex": 1024, "ntex": 512,
                         "plate": {"z0": 0.45, "fill": "white", "bands": [(0.03, "white"), (0.19, "red")]},
+                        # T-425: placa de 1,47 m era grande demais: só a placa (z >= zb) encolhe (disco de ~0,76 m) e o
+                        # poste estica para a altura total continuar 2,9 m (pivô e topo iguais)
+                        "shrink": {"zb": 0.45, "za": 0.05, "diam": 0.76},
                         "use": "placa redonda de regulamentação (anel vermelho, centro branco): velocidade, proibido"},
     "sign_diamond_t420": {"lot": 2, "src": "s2_diamond", "cls": "PLACA DE ESTRADA", "measure": ("h", 3.0), "rot": 180,
                           "tris": 3200, "lod": 500, "tex": 1024, "ntex": 512,
@@ -78,13 +81,19 @@ MODELS = {
            "use": "cabine de pedágio com vidros na ilha de concreto"},
     "vending_t420": {"lot": 4, "src": "p05_vending", "cls": "OBJETO DE FASE", "measure": ("h", 1.83), "rot": 180,
            "tris": 4400, "lod": 700, "tex": 1024,
+           # T-425: a lateral tinha pseudo-letras (texto inventado): retângulo da textura (pixels 1024, origem no canto
+           # superior esquerdo) repintado com a cor média da amostra (chapa lisa; texto, se houver, vem do Godot)
+           "tex_fix": [{"rect": (296, 520, 512, 1000), "sample": (530, 520, 710, 900)}],
            "use": "máquina de bebidas japonesa (sem marca)"},
     "phone_booth_t420": {"lot": 4, "src": "p06_phone_booth", "cls": "OBJETO DE FASE", "measure": ("h", 2.3), "rot": 180,
            "tris": 4400, "lod": 700, "tex": 512,
            "use": "cabine de telefone público verde e vidro"},
     "street_lamp_t420": {"lot": 4, "src": "p07_street_lamp", "cls": "OBJETO DE FASE", "measure": ("h", 10.0), "rot": 180,
-           "tris": 2700, "lod": 450, "tex": 512,
-           "use": "poste de luz da via expressa"},
+           "tris": 3000, "lod": 450, "tex": 512,
+           # T-425: a Meshy deixou só um gancho curto: o topo (acima de ztop m) é cortado e vira um braço curvo com
+           # luminária (geometria própria, cor do poste); axis = centro do poste, reach = alcance do braço (m)
+           "pivot": "pole_axis", "arm": {"ztop": 8.7, "axis": (0.0, -0.44), "reach": 2.1, "apex": 10.1, "end_z": 9.55},
+           "use": "poste de luz da via expressa com braço curvo e luminária"},
     "billboard_t420": {"lot": 4, "src": "p09_billboard", "cls": "OBJETO DE FASE", "measure": ("w", 8.0), "rot": 180,
            "tris": 3300, "lod": 550, "tex": 1024, "plate": {"z0": 0.45, "fill": "white", "bands": []},
            "use": "outdoor em branco com passarela (a imagem vem do Godot)"},
@@ -110,6 +119,6 @@ MODELS = {
            "tris": 3300, "lod": 550, "tex": 512,
            "use": "pallets com caixotes e caixas amarradas (carga, porto)"},
     "truck_mud_flap_t420": {"lot": 3, "src": "d8_mud_flap_v2", "cls": "DETALHE DE CAMINHÃO", "chrome": True,
-                            "measure": ("h", 0.9), "rotx": -90, "rot": 0, "tris": 1700, "lod": 350, "tex": 512,
-                            "use": "para-barro largo de borracha com friso cromado e olhos-de-gato (atrás das rodas de trás)"},
+                            "measure": ("h", 0.9), "rotx": -90, "rot": 0, "sx": 1.10 / 1.7614, "tris": 1700, "lod": 350, "tex": 512,
+                            "use": "para-barro (afinado em X na T-425: 1,10 m) de borracha com friso cromado e olhos-de-gato (atrás das rodas de trás)"},
 }

@@ -1,21 +1,21 @@
 {
   "aabb_max": [
-    0.7619,
-    10.0,
-    0.9005
+    0.4284,
+    9.9753,
+    0.4605
   ],
   "aabb_min": [
-    -0.7619,
+    -0.4336,
     0.0,
-    -0.9005
+    -3.1756
   ],
   "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
-  "budget": 2700,
+  "budget": 3000,
   "checks": {
     "degenerate_removed": 0,
     "duplicate_faces": 0,
     "flipped_vs_consistent": 0,
-    "open_edges": 152
+    "open_edges": 168
   },
   "class": "OBJETO DE FASE",
   "front": [
@@ -23,24 +23,24 @@
     0,
     -1
   ],
-  "glb_bytes": 485484,
+  "glb_bytes": 429996,
   "id": "street_lamp_t420",
   "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
   "lod1": {
     "albedo": 256,
-    "glb_bytes": 50600,
+    "glb_bytes": 41200,
     "path": "res://assets/props/meshy_t420/stage/lod/street_lamp_t420_lod1.glb",
-    "tris": 435
+    "tris": 436
   },
   "lot": 4,
   "meshy_preview_task": "01a1dfc7-c224-76d2-8f21-0b2cdc20ef73",
   "meshy_refine_task": "01a1dfd0-b577-72ab-b654-845386ab9925",
-  "pivot": "base",
+  "pivot": "pole_axis",
   "scale_from_source": 10.50795,
   "size_m": [
-    1.5239,
-    10.0,
-    1.8009
+    0.862,
+    9.9753,
+    3.6361
   ],
   "source": "p07_street_lamp",
   "source_tris": 2450,
@@ -52,6 +52,6 @@
     "normal": 512,
     "rough_const": 0.311
   },
-  "tris": 2450,
-  "use": "poste de luz da via expressa"
+  "tris": 1834,
+  "use": "poste de luz da via expressa com braço curvo e luminária"
 }

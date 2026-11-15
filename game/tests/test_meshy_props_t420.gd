@@ -97,8 +97,13 @@ func test_models_load_within_budget_size_and_pivot() -> void:
 		check_near(box.size.y, float(sz[1]), TOL, "%s: altura" % id)
 		check_near(box.size.z, float(sz[2]), TOL, "%s: profundidade" % id)
 		check_near(box.position.y, 0.0, TOL, "%s: pivô no chão" % id)
-		check_near(box.get_center().x, 0.0, TOL, "%s: base centrada em X" % id)
-		check_near(box.get_center().z, 0.0, TOL, "%s: base centrada em Z" % id)
+		if str(info.get("pivot", "base")) == "pole_axis":
+			# T-425: poste com braço: o pivô é o eixo do poste (origem), não o centro da caixa (o braço sai para -Z)
+			check(box.position.x < 0.0 and box.end.x > 0.0, "%s: eixo do poste dentro da caixa em X" % id)
+			check(box.position.z < -0.5 and box.end.z > 0.0, "%s: braço para a frente (-Z) e base atrás da origem" % id)
+		else:
+			check_near(box.get_center().x, 0.0, TOL, "%s: base centrada em X" % id)
+			check_near(box.get_center().z, 0.0, TOL, "%s: base centrada em Z" % id)
 		var textured: int = 0
 		for mat in m["mats"]:
 			var bm: BaseMaterial3D = mat as BaseMaterial3D

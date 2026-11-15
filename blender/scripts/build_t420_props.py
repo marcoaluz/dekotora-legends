@@ -352,6 +352,108 @@ def repaint_plate(me, alb, nrm, spec: dict) -> int:
     return len(front) + len(back)
 
 
+# ---------------------------------------------------------------- T-425: correções de forma e textura
+
+def shrink_plate(me, sp: dict) -> None:
+    """Placa grande demais para o poste: tudo acima de zb (placa + haste) encolhe por igual (x, y, z) até a placa ter
+    `diam` m de diâmetro, com a ponta de cima da placa na mesma altura (altura total igual); o poste entre za e zb
+    estica para fechar o vão. Abaixo de za (base) nada muda. Pivô na base e LOD1 (feito depois, por colapso) seguem."""
+    co = coords(me)
+    h = co[:, 2].max()
+    za, zb = sp["za"] * h, sp["zb"] * h
+    plate = co[co[:, 2] >= zb]
+    k = sp["diam"] / float(np.ptp(plate[:, 0]))
+    yc = float((plate[:, 1].min() + plate[:, 1].max()) / 2)
+    zb2 = h - k * (h - zb)
+    z = co[:, 2].copy()
+    top = z >= zb
+    mid = (z > za) & ~top
+    co[top, 0] *= k
+    co[top, 1] = yc + (co[top, 1] - yc) * k
+    co[top, 2] = zb2 + (z[top] - zb) * k
+    co[mid, 2] = za + (z[mid] - za) * (zb2 - za) / (zb - za)
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+    log("placa encolhida: k=%.3f, diâmetro %.2f m, poste esticado x%.2f" % (k, k * float(np.ptp(plate[:, 0])),
+                                                                          (zb2 - za) / (zb - za)))
+
+
+def add_lamp_arm(me, a: dict) -> None:
+    """Poste de luz sem braço curvo: corta o topo (faces acima de `ztop`), fecha com um braço em curva (bézier no plano
+    do poste, sobe e volta a descer em direção à pista, +Y) de seção circular que afina, mais uma luminária achatada
+    na ponta. O novo material é o do próprio poste: toda a malha nova usa a UV de uma face do tubo do poste."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    pole = [f for f in bm.faces if 3.0 < f.calc_center_median().z < 6.0]
+    uvl = bm.loops.layers.uv.active
+    uv = Vector((0.0, 0.0))
+    for lp in pole[0].loops:
+        uv += lp[uvl].uv / len(pole[0].loops)
+    cut = [f for f in bm.faces if min(v.co.z for v in f.verts) >= a["ztop"]]
+    bmesh.ops.delete(bm, geom=cut, context="FACES")
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    ax, ay = a["axis"]
+    z0 = a["ztop"] - 0.15
+    p0, p1 = Vector((0, ay, z0)), Vector((0, ay, a["apex"]))
+    p2, p3 = Vector((0, ay + a["reach"] * 0.45, a["apex"] + 0.02)), Vector((0, ay + a["reach"], a["end_z"]))
+
+    def bez(t):
+        u = 1 - t
+        return u ** 3 * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t ** 3 * p3
+
+    n, sides = 28, 12
+    rings = []
+    prev_side = Vector((1, 0, 0))
+    for i in range(n + 1):
+        t = i / n
+        c = bez(t)
+        tan = (bez(min(1.0, t + 0.01)) - bez(max(0.0, t - 0.01))).normalized()
+        side = prev_side
+        nor = tan.cross(side).normalized()
+        r = 0.105 + (0.07 - 0.105) * t
+        ring = []
+        for j in range(sides):
+            ang = 2 * math.pi * j / sides
+            ring.append(bm.verts.new(c + side * (math.cos(ang) * r) + nor * (math.sin(ang) * r)))
+        rings.append(ring)
+    faces = []
+    for i in range(n):
+        for j in range(sides):
+            faces.append(bm.faces.new((rings[i][j], rings[i][(j + 1) % sides], rings[i + 1][(j + 1) % sides],
+                                       rings[i + 1][j])))
+    # luminária: elipsoide achatado (longo no sentido do braço) inclinado levemente para baixo na ponta
+    geo = bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=1.0)["verts"]
+    rot = Matrix.Rotation(math.radians(-6), 4, "X")
+    ctr = p3 + Vector((0, 0.28, -0.06))
+    for v in geo:
+        v.co = ctr + (rot @ Vector((v.co.x * 0.36, v.co.y * 0.80, v.co.z * 0.12)))
+    for f in set(f for v in geo for f in v.link_faces) | set(faces):
+        for lp in f.loops:
+            lp[uvl].uv = uv
+    bmesh.ops.translate(bm, verts=list(bm.verts), vec=(-ax, -ay, 0.0))   # pivô no eixo do poste (base)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    log("braço curvo: alcance %.1f m, %d triângulos novos" % (a["reach"], 2 * n * sides + 2 * 16 * 8 - 32))
+
+
+def fix_texture(alb, fixes: list) -> None:
+    """Retângulos da textura repintados lisos com a média de uma amostra (pixels, origem no canto superior esquerdo)."""
+    w, h = alb.size
+    px = np.array(alb.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    sc = w / 1024.0
+    for f in fixes:
+        x0, y0, x1, y1 = [int(v * sc) for v in f["rect"]]
+        sx0, sy0, sx1, sy1 = [int(v * sc) for v in f["sample"]]
+        col = px[h - sy1:h - sy0, sx0:sx1, :3].reshape(-1, 3).mean(0)
+        px[h - y1:h - y0, x0:x1, :3] = col
+        log("textura: retângulo %s repintado com cor %s" % (f["rect"], np.round(col, 3).tolist()))
+    alb.pixels = px.ravel().tolist()
+    alb.save()
+
+
 def clean(ob) -> dict:
     """Solda, tira triângulo degenerado (< 1e-8 m², MeshAudit da T-416), conta normais viradas (relativas ao vizinho
     pela orientação consistente) e faces duplicadas (mesmo centro e mesma área = z-fighting)."""
@@ -440,6 +542,10 @@ def convert(mid: str, p: dict) -> None:
     maps = meshy_maps(ob)
     rough = rough_mean(maps["rough"])
     s = place(ob.data, p)
+    if p.get("sx"):                             # T-425: afina em X (para-barro largo demais)
+        ob.data.transform(Matrix.Diagonal((p["sx"], 1.0, 1.0, 1.0)))
+    if p.get("arm"):
+        add_lamp_arm(ob.data, p["arm"])
     if p.get("flip"):
         flip_plate(ob.data, p["flip"])
     chk = clean(ob)
@@ -450,6 +556,10 @@ def convert(mid: str, p: dict) -> None:
         if maps["normal"] else None
     if p.get("plate"):
         chk["plate_tris_repainted"] = repaint_plate(ob.data, alb, nrm, p["plate"])
+    if p.get("shrink"):
+        shrink_plate(ob.data, p["shrink"])
+    if p.get("tex_fix"):
+        fix_texture(alb, p["tex_fix"])
     alb_l = _save(alb, 256, os.path.join(TMP, mid + "_lod1_albedo.jpg"), "JPEG", False)
     chrome = chrome_faces(ob.data, maps["metal"]) if p.get("chrome") and maps["metal"] else None
     for img in list(bpy.data.images):
@@ -483,7 +593,7 @@ def convert(mid: str, p: dict) -> None:
             "meshy_preview_task": pre_id, "meshy_refine_task": task.get("id", ""), "source": p["src"],
             "source_tris": n_src, "tris": n0, "budget": p["tris"], "scale_from_source": round(s, 5),
             "size_m": [round(float(x), 4) for x in hi - lo], "aabb_min": [round(float(x), 4) for x in lo],
-            "aabb_max": [round(float(x), 4) for x in hi], "pivot": "base", "front": [0, 0, -1],
+            "aabb_max": [round(float(x), 4) for x in hi], "pivot": p.get("pivot", "base"), "front": [0, 0, -1],
             "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
             "textures": {"albedo": tex, "normal": tex if nrm else None, "rough_const": round(rough, 3), "metal": 0,
                          "emission": None},

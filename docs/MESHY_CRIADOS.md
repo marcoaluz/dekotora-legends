@@ -242,3 +242,12 @@ Nenhum crédito Meshy gasto. As 4 peças são das gerações da T-390 (plano pag
 | `Dekotora_Exhaust_Stacks` | `stack_shield_chrome` (Chaminé com proteção furada) | idem |
 | `Dekotora_Front_Grille` | `grille_crest_chrome` (Grade do brasão cromado) | idem |
 | `Dekotora_Bumper` | `fb_fog_chrome` (Para-choque de neblina cromado) | idem |
+
+## T-425 (2026-11-15): correcao de 4 modelos da T-420 (sem creditos)
+
+Corrigidos por `build_t420_props.py` (opcoes `tex_fix`, `arm`, `shrink`, `sx`); folhas em `docs/capturas/novos/meshy_t425/`; teste `-- --only=meshy_props_t420` 4/4.
+
+- `vending_t420`: pseudo-letras da lateral repintadas lisas.
+- `street_lamp_t420`: braco curvo com luminaria adicionado (alcance 2,1 m para -Z); pivo no eixo do poste (`pivot` = `pole_axis`).
+- `sign_round_t420`: placa encolhida para 0,76 m, poste esticado, altura 2,9 m mantida.
+- `truck_mud_flap_t420`: afinado em X para 1,10 m.

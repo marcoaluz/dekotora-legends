@@ -1,11 +1,11 @@
 {
   "aabb_max": [
-    0.7377,
+    0.4042,
     2.9,
     0.3074
   ],
   "aabb_min": [
-    -0.7377,
+    -0.4042,
     0.0,
     -0.3074
   ],
@@ -29,9 +29,9 @@
   "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
   "lod1": {
     "albedo": 256,
-    "glb_bytes": 63076,
+    "glb_bytes": 63820,
     "path": "res://assets/props/meshy_t420/signs/lod/sign_round_t420_lod1.glb",
-    "tris": 484
+    "tris": 485
   },
   "lot": 2,
   "meshy_preview_task": "01a1dfb8-945e-726f-bcb2-44532257f0c8",
@@ -39,7 +39,7 @@
   "pivot": "base",
   "scale_from_source": 3.04887,
   "size_m": [
-    1.4753,
+    0.8084,
     2.9,
     0.6148
   ],

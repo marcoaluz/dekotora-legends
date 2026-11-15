@@ -23,12 +23,12 @@
     0,
     -1
   ],
-  "glb_bytes": 1555540,
+  "glb_bytes": 1544256,
   "id": "vending_t420",
   "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
   "lod1": {
     "albedo": 256,
-    "glb_bytes": 69904,
+    "glb_bytes": 68660,
     "path": "res://assets/props/meshy_t420/stage/lod/vending_t420_lod1.glb",
     "tris": 679
   },

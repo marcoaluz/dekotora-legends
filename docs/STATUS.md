@@ -1250,3 +1250,5 @@ Ordem sugerida: T-131 (T-132, T-133 e T-138 já resolvidas).
 - Decidido na T-391 (2026-11-14): volante e quadro. Ficam o `wheel_t348` como padrão, com `steer_t390` como opção extra, e os dois quadros (digital e híbrido) como opções. Ver `docs/DECISOES.md`, T-391.
 - Pendências do Marco: estante, peças externas da loja, mapa de rotas.
 - **Props de oficina e escritório (T-392)**: teste `godot --headless --path game -s res://tests/run_tests.gd -- --only=props_t392`. Cena de prints `game/scenes/tools/props_view_t392.tscn` (args `--place=garage|office --views=... --out=PASTA [--day] [--quality=N] [--measure] [--no-props]`). Decisões em `docs/DECISOES.md` (T-392); conferência em `docs/CONFERENCIA_MARCO.md` (seção T-392).
+
+- **T-425 (2026-11-15):** 4 modelos de `game/assets/props/meshy_t420/` corrigidos (maquina de bebidas sem texto, poste de luz com braco curvo, placa redonda 0,76 m, para-barro 1,10 m); continuam fora da exportacao do APK. O pivo do poste de luz agora e o eixo do poste.

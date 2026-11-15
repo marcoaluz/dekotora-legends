@@ -1,11 +1,11 @@
 {
   "aabb_max": [
-    0.8807,
+    0.55,
     0.9,
     0.2713
   ],
   "aabb_min": [
-    -0.8807,
+    -0.55,
     0.0,
     -0.2713
   ],
@@ -24,14 +24,14 @@
     0,
     -1
   ],
-  "glb_bytes": 301772,
+  "glb_bytes": 300368,
   "id": "truck_mud_flap_t420",
   "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
   "lod1": {
     "albedo": 256,
-    "glb_bytes": 38196,
+    "glb_bytes": 38040,
     "path": "res://assets/props/meshy_t420/truck/lod/truck_mud_flap_t420_lod1.glb",
-    "tris": 338
+    "tris": 339
   },
   "lot": 3,
   "meshy_preview_task": "01a1dfc7-4169-75ce-9138-8be38b260425",
@@ -39,7 +39,7 @@
   "pivot": "base",
   "scale_from_source": 1.83952,
   "size_m": [
-    1.7614,
+    1.1,
     0.9,
     0.5425
   ],
@@ -54,5 +54,5 @@
     "rough_const": 0.273
   },
   "tris": 1391,
-  "use": "para-barro largo de borracha com friso cromado e olhos-de-gato (atrás das rodas de trás)"
+  "use": "para-barro (afinado em X na T-425: 1,10 m) de borracha com friso cromado e olhos-de-gato (atrás das rodas de trás)"
 }
