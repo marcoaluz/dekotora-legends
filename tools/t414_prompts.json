@@ -188,5 +188,26 @@
   "seconds": 1.6,
   "influence": 0.8,
   "prompt": "Cinematic hit: a short, strong, tight low boom like a huge taiko drum fused with a heavy steel plate, quick decay, a delicate chrome shimmer at the end, premium, clean. No explosion, no crash, no music, no voice."
+ },
+ {
+  "id": "thunder_1",
+  "kind": "sfx",
+  "seconds": 3.5,
+  "influence": 0.6,
+  "prompt": "Single close thunderclap: a sharp instant crack of lightning energy followed immediately by a deep rolling rumble that fades slowly into the distance. Dry outdoor recording, no music, no voices, no rain, no impact hit, no electronic or synthetic tones, no hiss at the start."
+ },
+ {
+  "id": "thunder_2",
+  "kind": "sfx",
+  "seconds": 3.5,
+  "influence": 0.6,
+  "prompt": "Realistic thunder, one strike: a sudden loud tearing crack, then a heavy low rolling boom that decays over three seconds. Natural storm field recording, dry, no music, no voices, no rain, no wind, no synth, no static."
+ },
+ {
+  "id": "thunder_3",
+  "kind": "sfx",
+  "seconds": 4.0,
+  "influence": 0.6,
+  "prompt": "Thunder cinematic but natural: a short sharp cracking thunderclap with a punchy low-frequency boom right at the start and long distant rolling rumble tail. Only thunder, no music, no voices, no rain, no tonal hum, no electronic sounds."
  }
 ]

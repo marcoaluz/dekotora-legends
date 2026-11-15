@@ -4,6 +4,20 @@ Sons ORIGINAIS gerados no ElevenLabs. Eu (Claude) NÃO ouço áudio: medi tudo p
 (`espectros/`). A escolha abaixo é PROVISÓRIA; quem decide é o seu ouvido. Abra os 9 arquivos com dois cliques (WAV 48 kHz,
 24 bits, estéreo) e ouça no fone e no alto-falante do celular.
 
+## ESCOLHAS FINAIS DO MARCO (T-421, 2026-11-15)
+
+- **Largada**: `01_largada_A` (já no jogo).
+- **Chegada**: `05_chegada_B_passagem_longa` (3,0 s, pico -2,4 dBFS; foi mantida como gerada porque a versão normalizada em -1 dBFS ficava 2,2 dB mais
+  alta que a largada). O ataque do impacto grave + anel cromado mede em 1,26 s (`FinishSlam.HIT_S`; RMS de 10 ms na banda < 150 Hz sobe de -22 dB em 1,24 s
+  para -9,7 dB em 1,26 s; pico de amostra em 1,32 s); a câmera lateral fica de frente para o caminhão em 1,267 s: 7 ms de diferença. O som dura 3,0 s e a tela de resultado
+  abre em 2,6 s: a cauda restante (-37 dB) sobrevive à troca porque o `AudioBus` é autoload.
+- **Assinatura**: `08_assinatura_B_atmosfera_e_entrada` (14,05 s) virou `game/assets/audio/music/chrome_dynasty_signature.ogg` (OGG Vorbis estéreo 192 kbps, 312 KB; Blender `aud`).
+- **Trovão do raio do duelo** (`trovao/`): o raio não faz som, só o trovão. O `duel_thunder` antigo abria com ~0,5 s de chiado claro e plano (centro de brilho
+  ~6 kHz) e depois um zumbido fixo de 200 Hz: era o "som estranho". Gerados 3 trovões novos (ElevenLabs, ~110 créditos no total); o escolhido é o `trovao_1`
+  (estalo seco em 3 ms que cai de 6,9 kHz para 0,7 kHz em meio segundo, depois ronco longo). Está no jogo como `duel_bolt_thunder.wav` (3,3 s, mesmo volume médio do antigo),
+  tocado no mesmo quadro do clarão (7,12 s). `duel_thunder` (mp3) continua para o ronco dos guardiões e para a chuva. Para trocar por outro candidato, converta o mp3 de
+  `trovao/` em WAV mono 16 bits e substitua `duel_bolt_thunder.wav`.
+
 ## Os 9 para ouvir (a escolha provisória é a letra A de cada grupo)
 
 | Arquivo | Dur. | O que é (como foi feito) | Números |

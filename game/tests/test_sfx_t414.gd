@@ -186,7 +186,9 @@ func _check_sfx_file(path: String, dur_expected: float) -> Dictionary:
 	check_near(dur, dur_expected, 0.02, "duracao igual a constante do codigo")
 	check_eq(int(w["full"]), 0, "sem amostra no teto (clipping)")
 	var top: float = _peak(a, rate, 0.0, dur)
-	check_near(linear_to_db(top), -1.0, 0.3, "pico perto de -1 dBFS (%.2f)" % linear_to_db(top))
+	# T-421: the finish B was kept as generated (peak -2.4 dBFS) because it already matches the start's loudness (the normalised
+	# one was 2.2 dB louder than the start); so the peak may sit between -3 and -0.7 dBFS.
+	check(linear_to_db(top) <= -0.7 and linear_to_db(top) >= -3.0, "pico entre -3 e -0,7 dBFS (%.2f)" % linear_to_db(top))
 	check(_peak(a, rate, 0.0, 0.002) < 0.05, "fade de entrada (sem estalo no 1o milissegundo)")
 	check(linear_to_db(_peak(a, rate, dur - 0.05, dur)) < -45.0, "fade de saida (acaba em silencio, sem corte seco)")
 	return w
@@ -237,7 +239,7 @@ func test_signature_file() -> void:
 	check_near(len_s, ChromeSignature.LENGTH_S, 0.15, "duracao igual a constante do codigo")
 	if st is AudioStreamOggVorbis:
 		check(not (st as AudioStreamOggVorbis).loop, "nao repete")
-	var src: Dictionary = _wav(ProjectSettings.globalize_path("res://").path_join("../docs/audio_t414/07_assinatura_A_tensao_e_climax.wav"))
+	var src: Dictionary = _wav(ProjectSettings.globalize_path("res://").path_join("../docs/audio_t414/08_assinatura_B_atmosfera_e_entrada.wav"))
 	if not src.is_empty():                                      # the 24-bit source (kept in docs/) is the one that was encoded
 		check_eq(int(src["rate"]), 48000, "fonte WAV 48 kHz")
 		check_eq(int(src["bits"]), 24, "fonte WAV 24 bits")
@@ -251,12 +253,28 @@ func test_nothing_replaced_or_playing_by_default() -> void:
 	var f: FileAccess = FileAccess.open("res://scripts/road3d/race_scene_3d.gd", FileAccess.READ)
 	var src: String = f.get_as_text() if f != null else ""
 	check(src.contains("--play-signature"), "so a chave de depuracao toca a assinatura")
-	for n in ["duel_thunder", "duel_bolt_t409", "finish_slam_t409", "countdown_go", "countdown_beep", "vs_taiko_hit"]:
+	for n in ["duel_thunder", "duel_bolt_thunder", "duel_bolt_t409", "finish_slam_t409", "countdown_go", "countdown_beep", "vs_taiko_hit"]:
 		check(RaceAudio.has_sound(n), "som antigo continua no projeto: " + n)
 
 
+func test_bolt_thunder_file_attacks_at_once_and_decays() -> void:
+	var w: Dictionary = _wav("res://assets/audio/sfx/ui/duel_bolt_thunder.wav")
+	check(not w.is_empty(), "WAV do trovao legivel")
+	if w.is_empty():
+		return
+	var a: PackedFloat32Array = w["a"]
+	var rate: int = int(w["rate"])
+	var dur: float = float(a.size()) / float(rate)
+	check(dur >= 2.5 and dur <= 4.0, "trovao de 2,5 a 4 s (%.2f s)" % dur)
+	check(_peak(a, rate, 0.0, 0.0002) < 0.05, "comeca do zero (rampa de 4 ms, sem estalo)")
+	check(_peak(a, rate, 0.0, 0.08) > 0.4 * _peak(a, rate, 0.0, dur), "o estalo vem logo no inicio (junto do clarao), sem chiado antes")
+	check(_rms_db(a, rate, 0.0, 0.5) > _rms_db(a, rate, 2.0, 2.5) + 10.0, "ronco decai ate o fim")
+	check(linear_to_db(_peak(a, rate, dur - 0.05, dur)) < -45.0, "acaba em silencio")
+
+
 func test_duel_bolt_is_the_original_thunder_again() -> void:
-	check_eq(DuelIntro.bolt_sound(), "duel_thunder", "o raio da abertura volta ao trovao original (T-409 nao agradou)")
+	check_eq(DuelIntro.bolt_sound(), "duel_bolt_thunder", "o raio da abertura so faz TROVAO limpo (T-421; sem o chiado do duel_thunder)")
+	check(RaceAudio.has_sound("duel_bolt_thunder"), "arquivo do trovao do raio existe")
 	check_eq(DuelIntro._thunder(), "duel_thunder", "ronco dos guardioes intocado")
 
 

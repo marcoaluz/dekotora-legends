@@ -334,12 +334,19 @@ static func _thunder() -> String:
 ## The race start has its own sound now (RaceStartSound, laid on the green light), not the bolt.
 const BOLT_SOUND: String = "duel_bolt_t409"
 const BOLT_T409: bool = false
+## T-421: the lightning makes no sound, the THUNDER does. The old duel_thunder opened with ~0.5 s of bright flat hiss (centroid
+## ~6 kHz) and then a steady 200 Hz hum, which the Marco heard as strange. The strike now plays a clean thunderclap (sharp crack
+## at 3 ms, then a rolling rumble; ElevenLabs, docs/audio_t414/trovao/) that starts on the frame of the flash. duel_thunder stays
+## for the guardians' rumble and the rain, untouched.
+const BOLT_THUNDER: String = "duel_bolt_thunder"
 ## "Reduce flashes" on: the bolt is a soft glow, so its crack is a little softer too.
 const BOLT_REDUCED_DB: float = -4.0
 
 
 static func bolt_sound() -> String:
-	return BOLT_SOUND if BOLT_T409 and RaceAudio.has_sound(BOLT_SOUND) else _thunder()
+	if BOLT_T409 and RaceAudio.has_sound(BOLT_SOUND):
+		return BOLT_SOUND
+	return BOLT_THUNDER if RaceAudio.has_sound(BOLT_THUNDER) else _thunder()
 
 
 static func bolt_db(reduced_: bool) -> float:

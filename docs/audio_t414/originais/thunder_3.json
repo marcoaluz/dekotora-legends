@@ -1,0 +1,10 @@
+{
+ "id": "thunder_3",
+ "kind": "sfx",
+ "seconds": 4.0,
+ "influence": 0.6,
+ "prompt": "Thunder cinematic but natural: a short sharp cracking thunderclap with a punchy low-frequency boom right at the start and long distant rolling rumble tail. Only thunder, no music, no voices, no rain, no tonal hum, no electronic sounds.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 97845
+}

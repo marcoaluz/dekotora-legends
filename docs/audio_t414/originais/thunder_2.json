@@ -1,0 +1,10 @@
+{
+ "id": "thunder_2",
+ "kind": "sfx",
+ "seconds": 3.5,
+ "influence": 0.6,
+ "prompt": "Realistic thunder, one strike: a sudden loud tearing crack, then a heavy low rolling boom that decays over three seconds. Natural storm field recording, dry, no music, no voices, no rain, no wind, no synth, no static.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 85306
+}

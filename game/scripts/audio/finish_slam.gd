@@ -12,10 +12,11 @@ extends RefCounted
 
 const SOUND: String = "race_finish"
 const VOLUME_DB: float = -1.0
-## Seconds into the file where the low impact + chrome clang sit (tools/audio_t414_build.py FINISH_HIT_S).
-const HIT_S: float = 1.27
+## Seconds into the file where the low impact + chrome clang attack starts (measured on 05_chegada_B: the 10 ms low-band RMS
+## jumps from -22 dB at 1.24 s to -9.7 dB at 1.26 s; the peak is 1.32 s). RaceCinema.finish_abeam_s() is 1.267 s: 7 ms apart.
+const HIT_S: float = 1.26
 ## Length of the file (s).
-const LENGTH_S: float = 2.63
+const LENGTH_S: float = 3.0
 
 var fired: bool = false
 var fired_at: float = -1.0          # cut time (s) of the frame it started (log / tests)

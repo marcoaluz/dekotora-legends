@@ -1,0 +1,10 @@
+{
+ "id": "thunder_1",
+ "kind": "sfx",
+ "seconds": 3.5,
+ "influence": 0.6,
+ "prompt": "Single close thunderclap: a sharp instant crack of lightning energy followed immediately by a deep rolling rumble that fades slowly into the distance. Dry outdoor recording, no music, no voices, no rain, no impact hit, no electronic or synthetic tones, no hiss at the start.",
+ "cost_credits": 0,
+ "format": "mp3_44100_192",
+ "bytes": 85306
+}
