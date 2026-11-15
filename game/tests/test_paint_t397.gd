@@ -13,7 +13,7 @@ const ROOF := "wallroof_reika_urso"
 const IDS: Array[String] = [MURAL, REAR, ROOF]
 const SLOTS: Dictionary = {MURAL: "mural", REAR: "rear_paint", ROOF: "roof_paint"}
 ## PROPOSTA (lendaria, a faixa das pinturas do chefe 1 da T-337): [preco, Destaque]
-const PRICES: Dictionary = {MURAL: [60000, 46], REAR: [30000, 26], ROOF: [24000, 20]}
+const PRICES: Dictionary = {MURAL: [90000, 52], REAR: [45000, 30], ROOF: [36000, 24]}
 const DIR := "res://assets/vehicles/dekotora/paint_t397/"
 ## textura -> tamanho (o mesmo das imagens do Marco: nada reduzido nem cortado)
 const TEX: Dictionary = {"reika_gato_l": Vector2i(1536, 512), "reika_gato_r": Vector2i(1536, 512),
