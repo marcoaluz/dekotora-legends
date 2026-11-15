@@ -1482,6 +1482,22 @@ Compare com "Loops sintetizados (antigo)".
 - O cromo cobre as escamas do traseiro (o relevo some de perto).
 - O samurai não tem luz própria.
 
+## T-424 — A CONFERIR (torii e leque aceitam o baú, 2026-11-15)
+
+**O que mudou:** o torii do Daichi e o leque do Renji agora aceitam o baú. O baú fica no teto e o topo vai em cima, encolhido (0,45 a 0,75 do tamanho) até caber na altura máxima do teto. Nos baús do dragão e do santuário (sem tampa plana), o estrado ganha 4 pés (dourados no torii, cromados no leque). Sozinho, o topo continua com 1,24 m.
+
+**Imagens:** `docs/capturas_t424/`: `t424_daichi.png`, `t424_renji.png` (os caminhões), `t424_cabines.png` (cabines), `t424_kits.png` (kits).
+
+**Como testar (editor de rivais):**
+1. Menu > Editor de rivais > Daichi Shirogane > Decoração > Teto.
+2. Instale o Deque do portal torii do dragão e depois o baú do santuário ou qualquer outro baú.
+3. Não deve aparecer "não cabe", e o torii fica em cima do baú.
+4. Faça o mesmo com o Renji e o leque (Renji Kuroda > Decoração > Teto).
+
+**Opções para o Marco:**
+- A Coroa do Renji também aceitar baú? É uma linha no catálogo e um teste. Hoje não aceita.
+- Tamanho do topo em cima do baú: o limite é a constante `K_MAX` em `crest_stack.gd`.
+
 ## T-421 — A CONFERIR e A DECIDIR (12 peças exclusivas dos chefes Daichi e Renji, da Meshy, 2026-11-15)
 
 **Qual é qual:**
@@ -1512,10 +1528,9 @@ no Blender estão em `docs/capturas_t421/t421_blender_*.png`.
 
 **Números:** 12 peças com LOD1. Peso no APK: 3,9 MB nas 12 (3,2 MB nas 8 originais). Teste: `-- --only=meshy_parts_t421`.
 
-**A decidir (decisões pendentes do Marco):**
-1. Topos no Deque frontal tiram o baú do Daichi com o torii. Aceita? A alternativa é colocar o torii na 2ª parte do teto
-   (com só 0,65 m de altura).
-2. Viseiras óculos (Daichi e Renji): são baixas e rasas. Aceita as 2 ou tira as 2 peças?
+**Decisões (resolvidas):**
+1. Baú com o torii: RESOLVIDA. O Marco disse "aceita baú sim" (T-424): o torii e o leque aceitam o baú.
+2. Viseiras óculos (Daichi e Renji): RESOLVIDA. Mantidas (decisão do Marco).
 
 ## Pós-T-405 a T-421 — A CONFERIR/DECIDIR (2026-11-15)
 

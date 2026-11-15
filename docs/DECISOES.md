@@ -3798,7 +3798,7 @@ Motivo: pedido do Marco (2026-11-14). Detalhes em `docs/STATUS.md` (seção "Pó
 
 **Decisão (feita pela equipe, a confirmar pelo Marco):** 12 peças exclusivas dos chefes entram no jogo. Daichi: 5 peças. Renji: 7 peças. Todas sem preço (são recompensa de chefe).
 
-- **Topos viram Deque frontal (slot `andon`, altura 1,24 m).** O torii do Daichi (`deck_torii_daichi`) e o leque do Renji (`deck_fan_renji`) entram como alternativas de `deck_oyabun_daichi` e `deck_crown_renji`. Com o torii, o Daichi fica **sem baú em cima**.
+- **Topos viram Deque frontal (slot `andon`, altura 1,24 m).** O torii do Daichi (`deck_torii_daichi`) e o leque do Renji (`deck_fan_renji`) entram como alternativas de `deck_oyabun_daichi` e `deck_crown_renji`. Com o torii, o Daichi fica **sem baú em cima** (revisto na T-424: aceitam o baú).
 - **Encaixe Foguete:** a barra esticável (`rocket_ryu_daichi`, `rocket_deco_renji`) é a peça âncora. O foguete de verdade (`rocket_ryu_missile_daichi`, `rocket_deco_ship_renji`) é a alternativa e fica só na ponta da frente da faixa.
 - **Viseira óculos** (`visor_ryu_megane_daichi`, `visor_deco_specs_renji`): altura de 0,18 m e hastes achatadas. Tem uma régua preta nas costas das viseiras para encostar na testa do motorista.
 - **Traseiro do Renji** (`rb_deco_sky_renji`): tem `lamp_tail` (lanterna traseira) embaixo das colunas ciano.
@@ -3814,3 +3814,15 @@ Motivo: pedido do Marco (2026-11-15), commits 748594bf, dfd2e2cd, 8ec144e3, 7c02
 - As 4 ficam em ALL_CABS no `part_overlap`; chaminé e grade em LEVE_OK (até 5 cm).
 
 Motivo: pedido do Marco (2026-11-15). Detalhes em `docs/STATUS.md` (seção "T-423") e `docs/CONFERENCIA_MARCO.md` (T-423). Dados em `docs/BALANCEAMENTO.md` (T-423).
+
+## 2026-11-15 · T-424 · torii e leque aceitam o baú (decisão do Marco: "aceita baú sim")
+
+**Decisão:** o torii do Daichi e o leque do Renji passam a aceitar o baú (2ª parte do teto), como o resto dos topos.
+
+- O baú fica no teto e o topo vai em cima dele. O jogo escolhe a posição "POR BAIXO" sozinho.
+- O topo encolhe por igual (0,45 a 0,75) até caber na altura máxima do teto, centrado no baú. Sozinho, continua com 1,24 m.
+- Baú do dragão e do santuário não têm tampa plana, então o estrado ganha 4 pés (dourados no torii, cromados no leque).
+- A Coroa do Renji continua sem aceitar baú.
+- Viseiras de óculos: mantidas (decisão do Marco).
+
+Motivo: pedido do Marco (2026-11-15). Detalhes em `docs/STATUS.md` (seção "T-421", pós-T-424) e `docs/CONFERENCIA_MARCO.md` (T-424).

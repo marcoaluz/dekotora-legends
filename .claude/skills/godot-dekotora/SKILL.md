@@ -1888,6 +1888,15 @@ Peças: `wheel_spike_chrome` (aro), `stack_shield_chrome` (chaminé), `grille_cr
 - Capturas: `PYTHONIOENCODING=utf-8 python -I tools/capture_t423.py`.
 - Ajuste de encaixe da chaminé: `"$GODOT" --headless --path game -s res://tools_dev/gen_part_nudge_t381.gd -- --parts=stack_shield_chrome --merge`.
 
+## Torii e leque com baú (T-424)
+
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=crest_roofbox_t424` (cerca de 12 min).
+- Capturas: `PYTHONIOENCODING=utf-8 python -I tools/capture_t424.py`.
+- Armadilhas:
+  1. `--only=roofbox` também roda o teste da T-424, porque o nome contém "roofbox".
+  2. "crest" é um tipo próprio de `stack`: `stack_pair_ok` recusa, e a regra fica em `CrestStack` (`deck_stack.gd` e `socket_seat.gd` chamam antes).
+  3. Os pés se chamam `SEAT_crest_post_*` (BoxMesh), e os testes os tratam como apoio.
+
 Armadilhas:
 - (a) Para-choque cujo miolo fica atrás das asas precisa de barra e painel densos nas costas; senão o PartSnap não encosta nas cabines de nariz redondo.
 - (b) Nicho de placa no para-choque faz a placa comprada entrar na borda: deixe o nicho liso.

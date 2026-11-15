@@ -23,6 +23,7 @@ Turbo e bolsa de ar esperam o Marco. Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **T-409**: substituída pela T-414/T-421; os sons antigos ficam de reserva, sem uso.
 - **T-420** (commit c0b9d60d; em andamento): 29 modelos da Meshy (lotes 2, 3 e 4 do 23F) em `game/assets/props/meshy_t420/{signs,truck,stage}`: 6 placas em branco, 8 detalhes de caminhão, 15 objetos de fase, todos com LOD1. **Ainda não estão nas fases nem viraram peças** (abertos no ROADMAP). Teste `--only=meshy_props_t420` (4/4). Conversor: `blender -b --factory-startup -P blender/scripts/build_t420_props.py -- --only id1,id2,id3` (máximo de 3 por processo; `-- --sheet N` para a folha).
 - **T-423** (feita em 2026-11-15, ver a seção "T-423" acima): peças externas da Meshy (aro, escapamento, grade, para-choque) na loja; turbo e airbag esperam decisão do Marco.
+- **T-424** (commit ce44cc41): torii do Daichi e leque do Renji aceitam o baú (ver a seção "T-421"). Teste `-- --only=crest_roofbox_t424`; capturas em `docs/capturas_t424/`.
 - Créditos Meshy: saldo 161 (reserva 150); detalhes em `docs/MESHY_ORCAMENTO.md`.
 - Para o Marco conferir: `docs/CONFERENCIA_MARCO.md`, seção "Pós-T-405 a T-421".
 
@@ -32,7 +33,7 @@ T-409 pronta; Marco ouve `docs/audio_t409/` (README lá). Raio da abertura do du
 
 ## Peças da Meshy dos chefes (T-421, 2026-11-15)
 
-12 peças exclusivas dos chefes, todas sem preço. Daichi (5): `deck_torii_daichi`, `visor_ryu_uroko_daichi`, `visor_ryu_megane_daichi`, `rocket_ryu_daichi`, `rocket_ryu_missile_daichi`. Renji (7): `deck_fan_renji`, `visor_deco_sky_renji`, `visor_deco_specs_renji`, `rocket_deco_renji`, `rocket_deco_ship_renji`, `fb_deco_sky_renji`, `rb_deco_sky_renji`. Os topos (torii e leque) são Deque frontal (`andon`, 1,24 m) e alternativas de `deck_oyabun_daichi` e `deck_crown_renji`; com o torii o Daichi fica sem baú em cima. Peso no APK: 3,9 MB nas 12 (3,2 MB nas 8 originais). Teste: `-- --only=meshy_parts_t421`. Decisões: `docs/DECISOES.md` (T-421); conferência: `docs/CONFERENCIA_MARCO.md` (T-421). Comandos e armadilhas: `.claude/skills/godot-dekotora/SKILL.md` (T-421).
+12 peças exclusivas dos chefes, todas sem preço. Daichi (5): `deck_torii_daichi`, `visor_ryu_uroko_daichi`, `visor_ryu_megane_daichi`, `rocket_ryu_daichi`, `rocket_ryu_missile_daichi`. Renji (7): `deck_fan_renji`, `visor_deco_sky_renji`, `visor_deco_specs_renji`, `rocket_deco_renji`, `rocket_deco_ship_renji`, `fb_deco_sky_renji`, `rb_deco_sky_renji`. Os topos (torii e leque) são Deque frontal (`andon`, 1,24 m) e alternativas de `deck_oyabun_daichi` e `deck_crown_renji`; desde a T-424 o torii e o leque aceitam o baú: o baú fica no teto e o topo vai em cima, encolhido (0,45 a 0,75 do tamanho); nos baús do dragão e do santuário o estrado ganha 4 pés. Peso no APK: 3,9 MB nas 12 (3,2 MB nas 8 originais). Teste: `-- --only=meshy_parts_t421`. Decisões: `docs/DECISOES.md` (T-421); conferência: `docs/CONFERENCIA_MARCO.md` (T-421). Comandos e armadilhas: `.claude/skills/godot-dekotora/SKILL.md` (T-421).
 
 ## Peças da Meshy do lote 2 (T-419, 2026-11-14)
 
