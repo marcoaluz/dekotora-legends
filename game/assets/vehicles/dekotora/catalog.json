@@ -22327,6 +22327,153 @@
       "socket": "rear_bumper",
       "fit": "uniform",
       "nominal_w": 2.42
+    },
+    {
+      "id": "rocket_ryu_daichi",
+      "name": "Barra de foguete do dragão",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/rocket_t421/rocket_ryu_daichi.glb",
+      "mount_point": "SOCKET_rocket_r",
+      "mount_point_left": "SOCKET_rocket_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.134,
+        "y": 0.182,
+        "z": 1.336
+      },
+      "bounds_godot": [
+        [
+          -0.151,
+          0.0,
+          -1.336
+        ],
+        [
+          -0.017,
+          0.182,
+          0.0
+        ]
+      ],
+      "triangles": 5344,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "lamp_tail",
+        "paint_gold",
+        "paint_red"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_rocket_ryu_daichi_day.png",
+      "license": "original (gerado por script; desenho nosso, T-421)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "rocket_r",
+      "socket_left": "rocket_l",
+      "fit": "stretch",
+      "nominal_w": 0.17,
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): barra do encaixe Foguete de cada chefe (tubo/calha que estica no teto)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "head": 0.1,
+        "mid": 1.0,
+        "tail": 0.24
+      },
+      "module_tris": {
+        "HEAD": 120,
+        "MID": 220,
+        "TAIL": 352
+      },
+      "min_scale": 0.7,
+      "max_scale": 1.65,
+      "wide_k": 1.1,
+      "broken_tilt": [
+        0.0,
+        5.0
+      ],
+      "rare": true,
+      "boss_t421": "boss_oyabun",
+      "alt_of": ""
+    },
+    {
+      "id": "rocket_deco_renji",
+      "name": "Barra de foguete art déco",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/rocket_t421/rocket_deco_renji.glb",
+      "mount_point": "SOCKET_rocket_r",
+      "mount_point_left": "SOCKET_rocket_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.171,
+        "y": 0.122,
+        "z": 1.33
+      },
+      "bounds_godot": [
+        [
+          -0.165,
+          0.0,
+          -1.33
+        ],
+        [
+          0.006,
+          0.122,
+          -0.0
+        ]
+      ],
+      "triangles": 4272,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_rocket_deco_renji_day.png",
+      "license": "original (gerado por script; desenho nosso, T-421)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "rocket_r",
+      "socket_left": "rocket_l",
+      "fit": "stretch",
+      "nominal_w": 0.17,
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): barra do encaixe Foguete de cada chefe (tubo/calha que estica no teto)",
+      "pods": 0,
+      "stack": null,
+      "stretch": {
+        "head": 0.1,
+        "mid": 1.0,
+        "tail": 0.24
+      },
+      "module_tris": {
+        "HEAD": 100,
+        "MID": 168,
+        "TAIL": 356
+      },
+      "min_scale": 0.7,
+      "max_scale": 1.65,
+      "wide_k": 1.1,
+      "broken_tilt": [
+        0.0,
+        5.0
+      ],
+      "rare": true,
+      "boss_t421": "boss_suit",
+      "alt_of": ""
     }
   ]
 }
