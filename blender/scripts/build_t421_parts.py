@@ -5,12 +5,13 @@ Daichi (boss_oyabun):
                            num estrado de laca com neon vermelho; deque (andon), alternativa do deck_oyabun_daichi
   visor_ryu_uroko_daichi   viseira em placa: escamas de ouro e neon vermelho na borda da frente, dragões nas pontas
   visor_ryu_megane_daichi  viseira "óculos" curva (laca, ouro, neon vermelho), baixa, com as pontas para trás
-  rocket_ryu_missile_daichi foguete de dragão de verdade na ponta da frente da faixa do teto da carga (olhos lamp_tail)
+  rocket_ryu_missile_daichi foguete de dragão de verdade do comprimento da faixa do teto da carga (olhos lamp_tail);
+                           T-425: cabeça/meio/cauda, o meio (corpo espelhado, esticado 2x) repete; linha de neon limpa
 Renji (boss_suit):
   deck_fan_renji           topo: leque art déco de arranha-céus com neon ciano num estrado preto e cromo (deque)
   visor_deco_sky_renji     viseira em placa: silhuetas de arranha-céus cromadas e neon ciano, torres nas pontas
   visor_deco_specs_renji   viseira "óculos" cromo e preto com neon ciano
-  rocket_deco_ship_renji   foguete art déco (aletas encolhidas para caber na faixa)
+  rocket_deco_ship_renji   foguete art déco (aletas encolhidas para caber na faixa); T-425: em módulos como o do Daichi
   fb_deco_sky_renji        para-choque dianteiro art déco (aletas de arranha-céu, neon ciano), faixas TOP/MID/BOT
   rb_deco_sky_renji        para-choque traseiro com 2 lanternas ciano verticais (neon) e lanternas de freio (lamp_tail)
 As barras esticáveis do encaixe Foguete (rocket_ryu_daichi, rocket_deco_renji) são feitas à mão: build_t421_rockets.py.
@@ -34,6 +35,7 @@ import os
 import shutil
 import sys
 
+import bmesh
 import bpy
 import numpy as np
 
@@ -61,6 +63,7 @@ PLAT_W, PLAT_D, PLAT_H = 2.0, 0.86, 0.10       # estrado do topo (deque): como o
 R_HEAD, R_MOD = 0.10, 1.00                     # foguete: tampa de trás e módulo do meio (vazios: só a ponta da frente)
 R_CX = -0.085                                  # centro da seção da faixa do foguete (0,17 m, cresce para dentro)
 R_SC = 1.65                                    # o jogo alarga a seção 1,65x (faixa de 0,294 m): o comprimento compensa
+LONGEST_BOX = 10.6                             # T-425: conta do pior caso do foguete em módulos (como as barras)
 DAICHI, RENJI = "boss_oyabun", "boss_suit"
 
 PARTS = {
@@ -103,16 +106,23 @@ PARTS = {
         "width": 2.1, "height": 0.18, "ymap": [(-0.2976, 0.45), (-0.09, 0.02), (0.2976, 0.0)],
         "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1700,
         "name": "Viseira óculos art déco", "en": "Art deco goggle visor"},
+    # T-425: o foguete cobre a faixa inteira do teto da carga. Cortes no eixo X da Meshy (bico em -X): `cut` = (c0, c1);
+    # HEAD = tudo atrás de c1 (bocal e aletas), TAIL = o bico até c1 (bico + um trecho do corpo), MID = o trecho
+    # [c0, c1] do corpo + o mesmo trecho espelhado (as duas pontas do módulo têm a seção de c1: emenda sem degrau;
+    # o espelho em c0 solda os vértices). O jogo repete o MID pelo comprimento (StripFit "stretch"), as pontas não
+    # deformam. O trecho [c0, c1] é reduzido à parte (`slice_tris` / `lod_slice` triângulos) depois da redução geral.
     "rocket_ryu_missile_daichi": {
         "src": "a1_foguete_daichi", "kind": "rocket", "owner": DAICHI, "alt_of": "rocket_ryu_daichi",
         "classes": (GOLD, NEON, LAMP), "neon": "red", "lamp": "red", "lamp_mat": "lamp_tail", "lit_frac": 0.45,
         "lamp_where": lambda c: c[:, 0] < -0.33,          # olhos/brasas na cabeça do dragão (o resto = neon)
-        "body_r": 0.097, "fin_k": 1.0, "tex": 256, "lod_tex": 128, "tris": 4500, "lod": 1400,
+        "body_r": 0.097, "fin_k": 1.0, "tex": 256, "lod_tex": 128, "tris": 3000, "lod": 900,
+        "cut": (-0.15, 0.17), "slice_tris": 130, "lod_slice": 40, "mid_k": 2.0, "neon_line": True,
         "name": "Foguete do dragão", "en": "Dragon rocket"},
     "rocket_deco_ship_renji": {
         "src": "a2_foguete_renji", "kind": "rocket", "owner": RENJI, "alt_of": "rocket_deco_renji",
         "classes": (CHROME, NEON), "neon": "cyan", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "body_r": 0.070, "fin_k": 0.5, "tex": 256, "lod_tex": 128, "tris": 4500, "lod": 1400,
+        "body_r": 0.070, "fin_k": 0.5, "tex": 256, "lod_tex": 128, "tris": 3000, "lod": 900,
+        "cut": (-0.205, 0.10), "slice_tris": 130, "lod_slice": 40, "mid_k": 2.0,
         "name": "Foguete art déco", "en": "Art deco rocket"},
     "fb_deco_sky_renji": {
         "src": "b1_pc_dianteiro_renji", "kind": "front", "owner": RENJI, "alt_of": "fb_deco_renji",
@@ -215,11 +225,14 @@ def place(ob, p: dict) -> dict:
         yw = float(np.abs(fins(co[:, 1] - cyz[0])).max()) * 2
         sc = min(0.160 / yw, 0.225 / size[2])
         sl = sc * R_SC
-        y0 = R_HEAD + R_MOD
+        y0 = 0.0 if p.get("cut") else R_HEAD + R_MOD          # T-425: módulos montados depois (rocket_modules)
         fn = lambda c: np.column_stack([R_CX + fins(c[:, 1] - cyz[0]) * sc, y0 + (hi[0] - c[:, 0]) * sl,  # noqa: E731
                                         (c[:, 2] - lo[2]) * sc])
         info.update({"scale": round(sc, 4), "length": round(float(size[0] * sl), 3), "body_bottom": round(float((cyz[1] - r - lo[2]) * sc), 4),
                      "body_r": round(r * sc, 4)})
+        if p.get("cut"):                         # cortes e região do corpo em y do jogo (o bico fica em +y)
+            yc = lambda x: float((hi[0] - x) * sl)  # noqa: E731
+            info.update({"cut_y": [round(yc(p["cut"][1]), 4), round(yc(p["cut"][0]), 4)], "sl": round(float(sl), 4)})
     O.map_co(me, fn)
     if k in ("deck", "visor", "wrap", "front"):
         pass                                     # (x e y trocam de sinal juntos = giro de 180 graus: faces iguais)
@@ -340,16 +353,186 @@ def tail_lamps(m: dict, ob_list: list) -> list:
     return kit_objs(out)
 
 
-def saddles(m: dict, info: dict) -> list:
-    """Foguete: 2 pés cromados do teto até o corpo (as aletas encostam, o corpo não)."""
+def saddles(m: dict, info: dict, group: str = "TAIL") -> list:
+    """Foguete: pés cromados do teto até o corpo (as aletas encostam, o corpo não). T-425 (módulos): um pé no meio de
+    cada módulo do meio (no espelho) e um no trecho do corpo da ponta; a cauda (aletas) apoia sozinha."""
     zb = info["body_bottom"] + 0.012
-    y0 = R_HEAD + R_MOD
-    L = info["length"]
+    if "cut_y" in info:
+        y1, y0 = info["cut_y"]
+        ys = {"HEAD": [], "MID": [y1 + info["mod"] / 2], "TAIL": [info["mod"] + (y0 + y1) / 2]}[group]
+    else:
+        ys = [R_HEAD + R_MOD + info["length"] * f for f in (0.28, 0.66)]
     out = []
-    for k, f in enumerate((0.28, 0.66)):
-        y = y0 + L * f
+    for k, y in enumerate(ys):
         out.append(X.box(f"saddle{k}", R_CX - 0.022, R_CX + 0.022, y - 0.03, y + 0.03, 0.0, zb, m["chrome"]))
-    return kit_objs(out)
+    return kit_objs(out) if out else []
+
+
+def _clear_custom_normals(ob) -> None:
+    if ob.data.has_custom_normals:
+        with bpy.context.temp_override(object=ob, active_object=ob):
+            bpy.ops.mesh.customdata_custom_splitnormals_clear()
+
+
+def _weighted_decimate(ob, mask: np.ndarray, target: int) -> None:
+    """Colapso só nos vértices de `mask` (peso 1; os outros peso 0 = o Blender não mexe) até `target` triângulos."""
+    n = len(ob.data.polygons)
+    if target >= n:
+        return
+    vg = ob.vertex_groups.new(name="dec")
+    vg.add([int(i) for i in np.nonzero(mask)[0]], 1.0, "REPLACE")
+    md = ob.modifiers.new("dec_w", "DECIMATE")
+    md.decimate_type = "COLLAPSE"
+    md.use_collapse_triangulate = True
+    md.vertex_group = "dec"
+    md.vertex_group_factor = 1.0
+    md.ratio = target / n
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.modifier_apply(modifier=md.name)
+    for g in list(ob.vertex_groups):
+        ob.vertex_groups.remove(g)
+    O.clean(ob)
+
+
+def _region_decimate(ob, total: int, region_y: list, region_tris: int, neon_line: bool = False) -> dict:
+    """Reduz tudo até ~1,4x `total` (menos vértices nos anéis dos cortes), corta nos 2 planos do trecho do meio (as
+    lascas compridas da Meshy que cruzam o corpo viram pedaços) e reduz o trecho (y em `region_y`) até `region_tris` e
+    o resto até `total`. Os vértices dos cortes ficam com peso 0 (o colapso do Blender não mexe neles): os anéis ficam
+    exatos nos planos, e cabeça, módulos e cauda emendam sem fresta e sem recorte."""
+    O.decimate(ob, min(1.0, 1.4 * total / T.tri_count(ob.data)))
+    O.clean(ob)
+    for y in region_y:
+        O.split_plane(ob, (0, y, 0), (0, 1, 0))
+    O.clean(ob)
+    co = T.coords(ob.data)
+    sides = {}
+    if neon_line:                                # neon do trecho vira textura; a linha acesa é refeita (neon_strips)
+        me = ob.data
+        idx = np.zeros(len(me.polygons), dtype=np.int32)
+        me.polygons.foreach_get("material_index", idx)
+        cen = np.array([q.center[:] for q in me.polygons])
+        sel = (idx == NEON) & (cen[:, 1] > region_y[0]) & (cen[:, 1] < region_y[1])
+        for sd in (-1, 1):
+            m_ = sel & (np.sign(cen[:, 0] - R_CX) == sd)
+            if m_.any():
+                sides[sd] = float(np.median(cen[m_, 2]))
+        idx[sel] = TEX
+        me.polygons.foreach_set("material_index", idx)
+        me.update()
+    ring = (np.abs(co[:, 1] - region_y[0]) < 1e-5) | (np.abs(co[:, 1] - region_y[1]) < 1e-5)
+    inside = (co[:, 1] > region_y[0]) & (co[:, 1] < region_y[1]) & ~ring
+    fb = sum(1 for q in ob.data.polygons if not any((co[v, 1] < region_y[0] - 1e-5) or (co[v, 1] > region_y[1] + 1e-5)
+                                                    for v in q.vertices))
+    n = len(ob.data.polygons)
+    _weighted_decimate(ob, inside, n - fb + region_tris)
+    co = T.coords(ob.data)
+    ring = (np.abs(co[:, 1] - region_y[0]) < 1e-5) | (np.abs(co[:, 1] - region_y[1]) < 1e-5)
+    outside = ((co[:, 1] < region_y[0]) | (co[:, 1] > region_y[1])) & ~ring
+    n1 = len(ob.data.polygons)
+    _weighted_decimate(ob, outside, total)
+    log("trecho do meio: %d -> %d triângulos (anéis presos: %d vértices); total %d -> %d -> %d; neon %s" % (
+        fb, fb - (n - n1), int(ring.sum()), n, n1, len(ob.data.polygons), sides))
+    return sides
+
+
+def neon_strips(m: dict, ob, y_from: float, y_to: float, sides: dict, step: float, name: str) -> list:
+    """Linha de neon limpa (tira fina, 2 mm fora da casca) em cada lado, na altura do neon da Meshy, de y_from a y_to:
+    raios de fora para o eixo acham a casca a cada `step` m (a tira acompanha a barriga do corpo)."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromPolygons([v.co.copy() for v in ob.data.vertices], [tuple(q.vertices) for q in ob.data.polygons])
+    n = max(2, int(round((y_to - y_from) / step)) + 1)
+    out = []
+    h = 0.0045
+    for sd, z in sorted(sides.items()):
+        verts, faces = [], []
+        prev = None
+        for i in range(n):
+            y = y_from + (y_to - y_from) * i / (n - 1)
+            hit = bvh.ray_cast(Vector((R_CX + sd * 0.5, y, z)), Vector((-sd, 0.0, 0.0)), 1.0)
+            if hit[0] is None:
+                prev = None
+                continue
+            x = hit[0].x + sd * 0.002
+            verts += [(x, y, z - h), (x, y, z + h)]
+            k = len(verts) - 2
+            if prev is not None:
+                a, b = prev, k                   # (frente para fora: +x no lado direito)
+                faces.append((a, b, b + 1, a + 1) if sd > 0 else (a, a + 1, b + 1, b))
+            prev = k
+        if not faces:
+            continue
+        me = bpy.data.meshes.new(f"{name}_neon{sd}")
+        me.from_pydata(verts, [], faces)
+        me.materials.append(m["neon"])
+        o = bpy.data.objects.new(f"{name}_neon{sd}", me)
+        bpy.context.scene.collection.objects.link(o)
+        out.append(o)
+    return kit_objs(out) if out else []
+
+
+def _cut_modules(ob, info: dict, name: str) -> dict:
+    """HEAD (y < c1), TAIL (y > c1, empurrada +mod) e MID = trecho [c1, c0] + espelho em c0 (mesmos vértices do corte
+    nas emendas: sem fresta entre cabeça, módulos e cauda)."""
+    y1, y0 = info["cut_y"]
+    mod = info["mod"]
+    O.split_plane(ob, (0, y1, 0), (0, 1, 0))
+    O.clean(ob)
+    yc = np.array([q.center.y for q in ob.data.polygons])
+    head = O.separate_faces(ob, yc < y1, name + "_head")
+    sl = ob.copy()
+    sl.data = ob.data.copy()
+    sl.name = name + "_mid"
+    bpy.context.scene.collection.objects.link(sl)
+    O.bisect(sl, (0, y0, 0), (0, 1, 0), False)               # fica y <= c0 (o lado do corte c1)
+    O.clean(sl)
+    log("  trecho cortado: %d triângulos" % len(sl.data.polygons))
+    mi = sl.copy()
+    mi.data = sl.data.copy()
+    bpy.context.scene.collection.objects.link(mi)
+    O.map_co(mi.data, lambda c: np.column_stack([c[:, 0], 2 * y0 - c[:, 1], c[:, 2]]))
+    bm = bmesh.new()
+    bm.from_mesh(mi.data)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces[:])          # espelho vira o sentido das faces
+    bm.to_mesh(mi.data)
+    bm.free()
+    with bpy.context.temp_override(active_object=sl, selected_editable_objects=[sl, mi]):
+        bpy.ops.object.join()
+    bm = bmesh.new()
+    bm.from_mesh(sl.data)
+    seam = [v for v in bm.verts if abs(v.co.y - y0) < 1e-5]
+    bmesh.ops.remove_doubles(bm, verts=seam, dist=1e-5)     # costura do espelho (normais suaves no meio do módulo)
+    bm.to_mesh(sl.data)
+    bm.free()
+    sl.data.update()
+    k = info["mid_k"]                                       # o meio estica (as pontas não): módulo mais comprido
+    O.map_co(sl.data, lambda c: np.column_stack([c[:, 0], y1 + (c[:, 1] - y1) * k, c[:, 2]]))
+    O.map_co(ob.data, lambda c: np.column_stack([c[:, 0], c[:, 1] + mod, c[:, 2]]))
+    out = {"MID": sl, "TAIL": ob}
+    if head is not None:
+        out["HEAD"] = head
+    for g in out.values():
+        _clear_custom_normals(g)
+        if g.data.validate(verbose=True):
+            log("malha corrigida:", g.name)
+    return out
+
+
+def rocket_modules(ob, p: dict, info: dict) -> tuple:
+    """T-425: LOD0 e LOD1 do foguete da Meshy em módulos HEAD/MID/TAIL (cada LOD reduzido antes de cortar)."""
+    y1, y0 = info["cut_y"]
+    info.update({"head": round(y1, 4), "mid_k": p["mid_k"], "mod": round(2 * (y0 - y1) * p["mid_k"], 4)})
+    lod = ob.copy()
+    lod.data = ob.data.copy()
+    lod.name = ob.name + "_l1"
+    bpy.context.scene.collection.objects.link(lod)
+    info["neon_line"] = _region_decimate(ob, p["tris"], info["cut_y"], p["slice_tris"], bool(p.get("neon_line")))
+    _region_decimate(lod, p["lod"], info["cut_y"], p["lod_slice"], bool(p.get("neon_line")))
+    g0 = _cut_modules(ob, info, ob.name)
+    g1 = _cut_modules(lod, info, lod.name)
+    co = T.coords(g0["TAIL"].data)
+    info["tail"] = round(float(co[:, 1].max()) - y1 - info["mod"] + 0.002, 4)
+    return g0, g1
 
 
 def back_cap(m: dict, objs: list) -> list:
@@ -417,12 +600,20 @@ def entry(pid: str, p: dict, mn, mx, tris: int, tris_lod: int, mats: list, info:
                   "socket": "rocket_r", "socket_left": "rocket_l", "fit": "stretch", "nominal_w": 0.17,
                   "stretch": {"head": R_HEAD, "mid": R_MOD, "tail": round(info["length"] + 0.002, 3)},
                   "min_scale": 0.7, "max_scale": R_SC, "wide_k": 1.0, "broken_tilt": [0.0, 5.0]})
+        if "mod" in info:                        # T-425: módulos; triângulos = pior caso (2 lados, baú de 10,6 m)
+            e["stretch"] = {"head": info["head"], "mid": info["mod"], "tail": info["tail"]}
+            t0, t1 = info["module_tris"], info["module_tris_lod"]
+            n = max(1, round((LONGEST_BOX - info["head"] - info["tail"]) / info["mod"]))
+            e["triangles"] = 2 * (t0["HEAD"] + t0["TAIL"] + n * t0["MID"])
+            e["triangles_lod"] = 2 * (t1["HEAD"] + t1["TAIL"] + n * t1["MID"])
+            e["module_tris"] = t0
+            e["module_tris_lod"] = t1
     return e
 
 
 VIEW = {"front": [(330, 14, 4.6), (0, 4, 4.2)], "rear": [(150, 14, 4.6), (180, 4, 4.2)],
         "deck": [(325, 18, 4.4), (0, 4, 4.0)], "visor": [(330, 28, 3.6), (0, 10, 3.2)],
-        "wrap": [(330, 28, 3.6), (0, 10, 3.2)], "rocket": [(300, 20, 2.4), (90, 6, 2.2)]}
+        "wrap": [(330, 28, 3.6), (0, 10, 3.2)], "rocket": [(300, 20, 3.4), (90, 6, 3.6)]}       # (T-425: peça com 2,5 m)
 
 
 def previews(pid: str, p: dict, show: list, hide: list, m: dict, tag_lod: bool = False) -> list:
@@ -486,6 +677,7 @@ def convert(pid: str, p: dict, o: dict) -> None:
     me.polygons.foreach_set("material_index", cls.astype(np.int32))
     me.update()
     counts = {mats[k].name: int((cls == k).sum()) for k in sorted(set(int(c) for c in cls))}
+
     log(pid, "classes:", json.dumps(counts))
     info = place(ob, p)
     k = p["kind"]
@@ -508,19 +700,31 @@ def convert(pid: str, p: dict, o: dict) -> None:
             groups0["TOP"] = top
         if bot:
             groups0["BOT"] = bot
-    elif k == "rocket":
+    elif k == "rocket" and not p.get("cut"):
         groups0 = {"TAIL": ob}
-    else:
+    elif k != "rocket":
         groups0 = {"": ob}
     lod_groups = {}
-    for g, gob in groups0.items():
-        c = gob.copy()
-        c.data = gob.data.copy()
-        c.name = gob.name + "_l1"
-        bpy.context.scene.collection.objects.link(c)
-        lod_groups[g] = c
-        O.decimate(gob, min(1.0, p["tris"] / n0))
-        O.decimate(c, p["lod"] / n0)
+    rocket_src = None
+    if k == "rocket" and p.get("cut"):          # T-425: cabeça/meio/cauda (cada LOD reduzido antes de cortar)
+        groups0, lod_groups = rocket_modules(ob, p, info)
+        rocket_src = []
+        for grp in (groups0, lod_groups):        # (cópia da casca para os raios da linha de neon)
+            d = {}
+            for g, gob in grp.items():
+                c = gob.copy()
+                c.data = gob.data.copy()
+                d[g] = c
+            rocket_src.append(d)
+    else:
+        for g, gob in groups0.items():
+            c = gob.copy()
+            c.data = gob.data.copy()
+            c.name = gob.name + "_l1"
+            bpy.context.scene.collection.objects.link(c)
+            lod_groups[g] = c
+            O.decimate(gob, min(1.0, p["tris"] / n0))
+            O.decimate(c, p["lod"] / n0)
     objs0 = O.by_material(groups0, pid)
     objs1 = O.by_material(lod_groups, pid + "_lod1")
     alb1 = O.downsized(src_img, p["lod_tex"], os.path.join(tmp, f"t421_{pid}_lod1_albedo.jpg"))
@@ -559,16 +763,31 @@ def convert(pid: str, p: dict, o: dict) -> None:
                 x.name = f"{pre}_deco_body_plate"
                 add.append(x)
         elif k == "rocket":
-            for x in saddles(m, info):
-                x.name = f"{pre}_TAIL_chrome_plate"
-                add.append(x)
+            for g in (("HEAD", "MID", "TAIL") if p.get("cut") else ("TAIL",)):
+                for x in saddles(m, info, g):
+                    x.name = f"{pre}_{g}_chrome_plate"
+                    add.append(x)
+            if info.get("neon_line"):                # T-425: linha de neon limpa no meio e no trecho do corpo da ponta
+                y1, y0 = info["cut_y"]
+                src = rocket_src[0 if lod0 else 1]
+                step = 0.05 if lod0 else 0.15
+                for g, a, b in (("MID", y1, y1 + info["mod"]), ("TAIL", y1 + info["mod"], y0 + info["mod"])):
+                    for x in neon_strips(m, src[g], a, b, info["neon_line"], step, f"{pre}_{g}"):
+                        x.name = f"{pre}_{g}_deco_neon_plate"
+                        add.append(x)
         objs += add
     if k == "front":
         extra = signal_points(objs0, p, info)
+    if k == "rocket" and p.get("cut"):          # T-425: o trecho do meio foi muito reduzido: sombra suave (sem facetas)
+        for x in objs0 + objs1:
+            if "_MID_" in x.name and "neon" not in x.name and x.data.materials and x.data.materials[0].name != "chrome":
+                T.shade(x.data, 75.0)
     objs0[:] = O.join_same(objs0)
     objs1[:] = O.join_same(objs1)
     for x in objs0 + objs1:                      # sem triângulo degenerado depois de juntar
         O.clean(x)
+        if k == "rocket" and p.get("cut") and x.data.validate():
+            log("malha corrigida:", x.name)          # (T-425: aresta repetida que o colapso do LOD1 deixa)
     root0 = bpy.data.objects.new(pid, None)
     bpy.context.scene.collection.objects.link(root0)
     root1 = bpy.data.objects.new(pid + "_lod1", None)
@@ -579,6 +798,9 @@ def convert(pid: str, p: dict, o: dict) -> None:
         x.parent = root1
     mn, mx = M.bounds(objs0)
     tris0, tris1 = M.count_tris(objs0), M.count_tris(objs1)
+    if k == "rocket" and p.get("cut"):
+        info["module_tris"] = {g: M.count_tris([x for x in objs0 if f"_{g}_" in x.name]) for g in ("HEAD", "MID", "TAIL")}
+        info["module_tris_lod"] = {g: M.count_tris([x for x in objs1 if f"_{g}_" in x.name]) for g in ("HEAD", "MID", "TAIL")}
     used = sorted({s.material.name for ob2 in objs0 for s in ob2.material_slots if s.material})
     out = os.path.join(ROOT, OUT, FOLDER, pid + ".glb")
     O.export(out, [root0] + objs0 + extra)

@@ -22009,23 +22009,23 @@
       "lod_m": 15.0,
       "dimensions_m": {
         "x": 0.16,
-        "y": 0.174,
-        "z": 1.106
+        "y": 0.175,
+        "z": 2.594
       },
       "bounds_godot": [
         [
           -0.165,
           -0.0,
-          -2.207
+          -2.595
         ],
         [
           -0.004,
-          0.174,
-          -1.1
+          0.175,
+          -0.001
         ]
       ],
-      "triangles": 4524,
-      "triangles_lod": 1424,
+      "triangles": 14964,
+      "triangles_lod": 6796,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
@@ -22068,7 +22068,30 @@
           "scale": 0.7047,
           "length": 1.107,
           "body_bottom": 0.0185,
-          "body_r": 0.0684
+          "body_r": 0.0684,
+          "cut_y": [
+            0.3562,
+            0.7282
+          ],
+          "sl": 1.1627,
+          "head": 0.3562,
+          "mid_k": 2.0,
+          "mod": 1.488,
+          "neon_line": {
+            "-1": 0.08294010162353516,
+            "1": 0.0828213021159172
+          },
+          "tail": 0.7524,
+          "module_tris": {
+            "HEAD": 848,
+            "MID": 742,
+            "TAIL": 2182
+          },
+          "module_tris_lod": {
+            "HEAD": 292,
+            "MID": 418,
+            "TAIL": 598
+          }
         }
       },
       "mount_point": "SOCKET_rocket_r",
@@ -22079,9 +22102,9 @@
       "fit": "stretch",
       "nominal_w": 0.17,
       "stretch": {
-        "head": 0.1,
-        "mid": 1.0,
-        "tail": 1.109
+        "head": 0.3562,
+        "mid": 1.488,
+        "tail": 0.7524
       },
       "min_scale": 0.7,
       "max_scale": 1.65,
@@ -22089,7 +22112,17 @@
       "broken_tilt": [
         0.0,
         5.0
-      ]
+      ],
+      "module_tris": {
+        "HEAD": 848,
+        "MID": 742,
+        "TAIL": 2182
+      },
+      "module_tris_lod": {
+        "HEAD": 292,
+        "MID": 418,
+        "TAIL": 598
+      }
     },
     {
       "id": "rocket_deco_ship_renji",
@@ -22099,24 +22132,24 @@
       "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/rocket_deco_ship_renji_lod1.glb",
       "lod_m": 15.0,
       "dimensions_m": {
-        "x": 0.16,
+        "x": 0.159,
         "y": 0.189,
-        "z": 1.106
+        "z": 2.526
       },
       "bounds_godot": [
         [
           -0.165,
           0.0,
-          -2.206
+          -2.526
         ],
         [
-          -0.005,
+          -0.006,
           0.189,
-          -1.1
+          -0.0
         ]
       ],
-      "triangles": 4523,
-      "triangles_lod": 1424,
+      "triangles": 14728,
+      "triangles_lod": 6232,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
@@ -22157,7 +22190,27 @@
           "scale": 0.7057,
           "length": 1.106,
           "body_bottom": 0.0454,
-          "body_r": 0.0494
+          "body_r": 0.0494,
+          "cut_y": [
+            0.4365,
+            0.7916
+          ],
+          "sl": 1.1643,
+          "head": 0.4365,
+          "mid_k": 2.0,
+          "mod": 1.4204,
+          "neon_line": {},
+          "tail": 0.6713,
+          "module_tris": {
+            "HEAD": 1758,
+            "MID": 622,
+            "TAIL": 1252
+          },
+          "module_tris_lod": {
+            "HEAD": 496,
+            "MID": 326,
+            "TAIL": 338
+          }
         }
       },
       "mount_point": "SOCKET_rocket_r",
@@ -22168,9 +22221,9 @@
       "fit": "stretch",
       "nominal_w": 0.17,
       "stretch": {
-        "head": 0.1,
-        "mid": 1.0,
-        "tail": 1.108
+        "head": 0.4365,
+        "mid": 1.4204,
+        "tail": 0.6713
       },
       "min_scale": 0.7,
       "max_scale": 1.65,
@@ -22178,7 +22231,17 @@
       "broken_tilt": [
         0.0,
         5.0
-      ]
+      ],
+      "module_tris": {
+        "HEAD": 1758,
+        "MID": 622,
+        "TAIL": 1252
+      },
+      "module_tris_lod": {
+        "HEAD": 496,
+        "MID": 326,
+        "TAIL": 338
+      }
     },
     {
       "id": "fb_deco_sky_renji",

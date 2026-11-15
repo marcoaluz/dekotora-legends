@@ -1,9 +1,9 @@
 {
-  "glb_bytes": 306564,
+  "glb_bytes": 312012,
   "id": "rocket_ryu_missile_daichi",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
-  "lod1_glb_bytes": 124804,
-  "lod1_tris": 1424,
+  "lod1_glb_bytes": 124912,
+  "lod1_tris": 1308,
   "lod_m": 15.0,
   "material_tris": {
     "deco_neon": 547,
@@ -14,8 +14,30 @@
   "place": {
     "body_bottom": 0.0185,
     "body_r": 0.0684,
+    "cut_y": [
+      0.3562,
+      0.7282
+    ],
+    "head": 0.3562,
     "length": 1.107,
+    "mid_k": 2.0,
+    "mod": 1.488,
+    "module_tris": {
+      "HEAD": 848,
+      "MID": 742,
+      "TAIL": 2182
+    },
+    "module_tris_lod": {
+      "HEAD": 292,
+      "MID": 418,
+      "TAIL": 598
+    },
+    "neon_line": {
+      "-1": 0.08294010162353516,
+      "1": 0.0828213021159172
+    },
     "scale": 0.7047,
+    "sl": 1.1627,
     "src_max": [
       0.4763,
       0.1135,
@@ -25,7 +47,8 @@
       -0.4753,
       -0.1135,
       -0.1228
-    ]
+    ],
+    "tail": 0.7524
   },
   "source": "a1_foguete_daichi",
   "source_tris": 12296,
@@ -34,5 +57,5 @@
     "albedo": 256,
     "lod1_albedo": 128
   },
-  "tris": 4524
+  "tris": 3772
 }

@@ -5,6 +5,8 @@ extends TestCase
 ##    com a ALTERNATIVA declarada (alt_of) da peca do mesmo rival e encaixe; nenhum aviso de exclusiva;
 ##  - Meshy: LOD0 <= 12 mil, LOD1 <= 4.500 triangulos, LOD1 filho part_lod1 (tambem no foguete esticado e no para-choque);
 ##  - barras do Foguete: modulos HEAD/MID/TAIL, MID repetido pelo comprimento da carga (varias cabines e cargas);
+##  - T-425: o foguete da Meshy tambem (bico = TAIL, corpo = MID repetido, aletas = HEAD), nos 2 LODs, cobrindo a faixa
+##    inteira do teto da carga; triangulos do catalogo = pior caso (2 lados, bau de 10,6 m);
 ##  - materiais: ouro (paint_gold), cromo (chrome), neon (deco_neon), luz (lamp_tail/lamp_ruby) e a textura t421_*;
 ##  - encaixe medido (PartFit) em todas as cabines/cargas; caminhao inteiro do Daichi e do Renji com as pecas novas
 ##    (2 montagens por chefe: barra + viseira placa; foguete + viseira oculos) nas 7 cabines sem entrar na lataria nem
@@ -30,6 +32,10 @@ const ALT: Dictionary = {
 const BARS: Array[String] = ["rocket_ryu_daichi", "rocket_deco_renji"]
 const MAX_LOD0: int = 12000
 const MAX_LOD1: int = 4500
+## T-425: foguete da Meshy em modulos, pior caso (2 lados, bau de 10,6 m; antes 9 mil / 2,8 mil com o foguete so na ponta)
+const MAX_STRETCH_LOD0: int = 16000
+const MAX_STRETCH_LOD1: int = 7500
+const MESHY_ROCKETS: Array[String] = ["rocket_ryu_missile_daichi", "rocket_deco_ship_renji"]
 const LIGHTS: Dictionary = {
 	"rocket_ryu_daichi": ["paint_gold", "deco_neon", "lamp_tail"], "rocket_deco_renji": ["chrome", "deco_neon"],
 	"rocket_ryu_missile_daichi": ["paint_gold", "deco_neon", "lamp_tail"], "rocket_deco_ship_renji": ["chrome", "deco_neon"],
@@ -160,9 +166,21 @@ func test_triangles_lod_and_materials() -> void:
 		var t1: Array = _tris(lod)
 		check(t0.size() > 3000 and t0.size() <= MAX_LOD0, "%s: LOD0 %d triangulos (<= %d)" % [id, t0.size(), MAX_LOD0])
 		check(t1.size() <= MAX_LOD1 and t1.size() * 2 < t0.size(), "%s: LOD1 %d triangulos (<= %d)" % [id, t1.size(), MAX_LOD1])
-		check(absi(int(e["triangles"]) - t0.size()) <= t0.size() / 200 + 3, "%s: catalogo = LOD0 (%d x %d)" % [id, int(e["triangles"]), t0.size()])
-		check(absi(int(e["triangles_lod"]) - t1.size()) <= t1.size() * 5 / 100 + 3,    # (o importador solta ate ~5% do LOD1 reduzido do torii)
-				 "%s: catalogo = LOD1 (%d x %d)" % [id, int(e["triangles_lod"]), t1.size()])
+		if String(e.get("fit", "")) == "stretch":                # T-425: catalogo = pior caso; os modulos somam o modelo
+			var m0: Dictionary = e.get("module_tris", {})
+			var m1: Dictionary = e.get("module_tris_lod", {})
+			var s0: int = int(m0.get("HEAD", 0)) + int(m0.get("MID", 0)) + int(m0.get("TAIL", 0))
+			var s1: int = int(m1.get("HEAD", 0)) + int(m1.get("MID", 0)) + int(m1.get("TAIL", 0))
+			check(absi(s0 - t0.size()) <= t0.size() / 200 + 3, "%s: modulos = LOD0 (%d x %d)" % [id, s0, t0.size()])
+			check(absi(s1 - t1.size()) <= t1.size() * 5 / 100 + 3, "%s: modulos = LOD1 (%d x %d)" % [id, s1, t1.size()])
+			check(int(e["triangles"]) > t0.size() and int(e["triangles"]) <= MAX_STRETCH_LOD0,
+					"%s: pior caso LOD0 %d triangulos (<= %d)" % [id, int(e["triangles"]), MAX_STRETCH_LOD0])
+			check(int(e["triangles_lod"]) <= MAX_STRETCH_LOD1 and int(e["triangles_lod"]) * 2 < int(e["triangles"]),
+					"%s: pior caso LOD1 %d triangulos (<= %d)" % [id, int(e["triangles_lod"]), MAX_STRETCH_LOD1])
+		else:
+			check(absi(int(e["triangles"]) - t0.size()) <= t0.size() / 200 + 3, "%s: catalogo = LOD0 (%d x %d)" % [id, int(e["triangles"]), t0.size()])
+			check(absi(int(e["triangles_lod"]) - t1.size()) <= t1.size() * 5 / 100 + 3,    # (o importador solta ate ~5% do LOD1 reduzido do torii)
+					 "%s: catalogo = LOD1 (%d x %d)" % [id, int(e["triangles_lod"]), t1.size()])
 		check(float(e.get("lod_m", 0.0)) >= 10.0, "%s: troca de LOD a %.0f m" % [id, float(e.get("lod_m", 0.0))])
 		check_eq(int(MeshAudit.winding(t1)["degenerate"]), 0, "%s LOD1 sem triangulo degenerado" % id)
 		for pair in [["LOD0", n], ["LOD1", lod]]:
@@ -180,10 +198,17 @@ func test_triangles_lod_and_materials() -> void:
 				check_eq(groups.size(), 3, "%s: faixas TOP/MID/BOT (%s)" % [id, root.name])
 			check(n.find_child("SIGNAL_L*", true, false) != null and n.find_child("SIGNAL_R*", true, false) != null,
 					"%s: pontos da seta" % id)
-		if String(e.get("fit", "")) == "stretch":
+		if String(e.get("fit", "")) == "stretch":                # T-425: bico/corpo/aletas (antes: tudo no TAIL, so na ponta)
 			for root in [n, lod]:
+				var groups: Dictionary = {}
 				for mi in root.find_children("*", "MeshInstance3D", true, false):
-					check(String(mi.name).contains("_TAIL_"), "%s: foguete inteiro na ponta da frente (%s)" % [id, mi.name])
+					for g in ["HEAD_", "MID_", "TAIL_"]:
+						if String(mi.name).contains(g):
+							groups[g] = true
+				check_eq(groups.size(), 3, "%s: modulos HEAD/MID/TAIL (%s)" % [id, root.name])
+			var st: Dictionary = e.get("stretch", {})
+			check(float(st.get("mid", 0.0)) > 1.0 and float(st.get("head", 0.0)) > 0.2 and float(st.get("tail", 0.0)) > 0.5,
+					"%s: cabeca, modulo do meio e bico com medida (%s)" % [id, st])
 		n.free()
 		lod.free()
 
@@ -250,12 +275,15 @@ func test_mounted_lod_and_lights() -> void:
 			OV.drop_truck(t)
 
 
-## Barra do Foguete: o modulo do meio repete pelo comprimento da carga (curta, longa, Canter, carreta), sem esticar demais.
+## Barra do Foguete e (T-425) foguete da Meshy: o modulo do meio repete pelo comprimento da carga (curta, longa, Canter,
+## leve, baus alubox/pinkbox), a peca cobre a faixa inteira do teto (o LOD1 tambem) e os modulos nao esticam demais.
 func test_bars_stretch_with_the_cargo() -> void:
 	var gs: Node = _gs()
-	for id in BARS:
+	for id in BARS + MESHY_ROCKETS:
 		var lens: Array = []
-		for bc in [["longo", "chata"], ["longo", "curta"], ["canter", "canter"], ["base", "jac"]]:
+		var st: Dictionary = _cat().entry(id).get("stretch", {})
+		for bc in [["longo", "chata"], ["longo", "curta"], ["canter", "canter"], ["base", "jac"], ["leve", "chata"],
+				["alubox", "jac"], ["pinkbox", "curta"]]:
 			if not PartRules.fits(gs.part(id), String(bc[0]), String(bc[1])):
 				continue
 			var t: TruckNode = OV.make_truck(String(bc[0]), String(bc[1]))
@@ -273,6 +301,22 @@ func test_bars_stretch_with_the_cargo() -> void:
 				var want: float = float(TruckSockets.socket(t.sockets_data(), "rocket_r").get("length", 0.0))
 				check_near(hi - lo, want, 0.08, "%s em %s/%s: comprimento da faixa (%.2f x %.2f)" % [id, bc[0], bc[1], hi - lo, want])
 				lens.append(hi - lo)
+				if id in MESHY_ROCKETS:
+					var body: float = want - float(st["head"]) - float(st["tail"])
+					var nm: int = maxi(1, roundi(body / float(st["mid"])))
+					var k: float = body / (nm * float(st["mid"]))
+					check(k > 0.7 and k < 1.35, "%s em %s/%s: %d modulos do meio, cada um x%.2f" % [id, bc[0], bc[1], nm, k])
+					var lod: Node3D = (nodes[0] as Node3D).get_node_or_null("part_lod1") as Node3D
+					var lz: Array = [INF, -INF]
+					if lod != null:
+						for mi in lod.find_children("*", "MeshInstance3D", true, false):
+							var m: MeshInstance3D = mi as MeshInstance3D
+							var tr: Transform3D = PartFit.rel_xform(m, t.model)
+							for v in m.mesh.get_faces():
+								var w: Vector3 = tr * v
+								lz[0] = minf(lz[0], w.z)
+								lz[1] = maxf(lz[1], w.z)
+					check_near(lz[1] - lz[0], want, 0.08, "%s em %s/%s: LOD1 cobre a faixa (%.2f)" % [id, bc[0], bc[1], lz[1] - lz[0]])
 			OV.drop_truck(t)
 		check(lens.size() >= 3, "%s: medida em %d caminhoes" % [id, lens.size()])
 
