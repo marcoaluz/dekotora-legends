@@ -1825,6 +1825,7 @@ Armadilhas:
 
 - **FinishSlam** (`game/scripts/audio/finish_slam.gd`): lê `RaceCinema.cut_kind()` e `cut_elapsed()` depois da câmera; toca o TAM TAM TAM uma vez por corrida, no corte lateral.
 - Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=t409`.
+- Atualizado na T-421 (2026-11-15): o FinishSlam toca na linha com `race_finish` (escolha B, 3,0 s; `FinishSlam.HIT_S` = 1,26). O raio do duelo não tem som próprio: a queda do raio toca `duel_bolt_thunder.wav` (troca de `duel_thunder`, que abria com 0,5 s de chiado). `duel_thunder` segue para guardiões e chuva. `BOLT_T409` está desligado; os arquivos da T-409 são reserva sem uso.
 - Armadilha: em teste IN_TREE que toca som, faça `player.stop()` e `player.stream = null` no fim; senão aparecem `ObjectDB instances leaked` e `resources still in use`.
 
 ## Som do motor padrão 'el' (T-418)
@@ -1848,3 +1849,13 @@ Armadilhas:
      `AccessoryCatalog.set_lod_ranges`.
   3. Triângulo grande da Meshy com lanterna pintada num canto acende inteiro se a classe for pela média da cor.
      Classifique pela fração de amostras (70%).
+
+## HUD, T-410
+
+- Arquivos: `ui/components/hud_frame.gd` (`HudFrame`, molduras do kit), `ui/hud/hud_icons.gd` (`HudIcons`, 19 ícones por código), `ui/components/hud_trim.gd` (`HudTrim`, detalhes: andon, ondas, faixa de aviso, parafusos de latão, LED). Fontes Saira e Barlow. Tudo por código, sem shader.
+- Ordem de desenho: cada polígono, círculo ou linha é uma chamada de desenho. Desenhe as formas ANTES do texto em cada peça; senão a fonte some atrás da moldura.
+- Pontos pequenos: prefira retângulos (`draw_rect`); um polígono de 8 pontos custa mais que um retângulo.
+- Níveis de detalhe: qualidade 0, 1 e 2+. Perfil baixo = só retângulos. "Reduzir efeitos" da interface desliga o movimento.
+- Medir o custo de desenho: `godot --path game res://tools_dev/hud_probe_t410.tscn -- --quality=0|1|2 --state=race|damage|count|go --measure [--only=gauge|strip|segments|clocks|radar|self]`. Medido: 183 → 185 / 198 / 265 (baixo / médio / alto).
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=hud_t410`.
+- Armadilha: em `DamageSegments`, defina `size` antes de testar `index_at` fora da árvore.

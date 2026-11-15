@@ -3763,3 +3763,33 @@ Conferência em `docs/CONFERENCIA_MARCO.md` (seção T-418).
   de fábrica, então a caixa vai junto.
 - **Preço do bull-bar = PROPOSTA** (32.000 ¥, Destaque 20, fama mínima 20): ver `docs/BALANCEAMENTO.md` (T-419) e a
   decisão em `docs/CONFERENCIA_MARCO.md` (T-419).
+
+## 2026-11-15 · T-410 · HUD, pausa e resultados com a identidade do menu
+
+**Decisão:** o HUD da corrida, a pausa e a tela de resultados usam a mesma identidade do menu. Reaproveitam as fontes (Saira e Barlow), as cores e as molduras do kit, com detalhes da cultura Dekotora além de texto: andon, ondas, faixa de aviso, parafusos de latão e LED. Tudo é desenhado por código, sem shader. No perfil baixo sobram só retângulos. O texto "Pé na tábua!" mantém a exclamação (decisão do Marco).
+
+Motivo: pedido do Marco (2026-11-14). Detalhes em `docs/STATUS.md` (seção "Pós-T-405 a T-421").
+
+## 2026-11-15 · T-421 · sons da largada, chegada e assinatura (escolhas do Marco)
+
+**Decisão do Marco:** largada A, chegada B (3,0 s, pico de −2,4 dBFS mantido, `FinishSlam.HIT_S` = 1,26) e assinatura B (OGG estéreo 192 kbps).
+
+- A assinatura musical B é só recurso: não toca no jogo; ouve-se com `-- --play-signature`.
+- **O raio do duelo não faz som, só o trovão:** `duel_bolt_thunder.wav` (ElevenLabs, estalo em 3 ms + ronco) substitui `duel_thunder` na queda do raio. Motivo: `duel_thunder` abria com 0,5 s de chiado e zumbido de 200 Hz. `duel_thunder` continua para guardiões e chuva.
+- `BOLT_T409` desligado. Os arquivos da T-409 ficam de reserva, sem uso.
+- Candidatos do trovão em `docs/audio_t414/trovao/`. Conferência em `docs/CONFERENCIA_MARCO.md`.
+
+## 2026-11-15 · Marco aprova as Meshy dos lotes 2 a 4 e as peças externas ("tudo entra")
+
+- Lotes 2, 3 e 4 da Meshy e as peças externas aprovados: "tudo entra" (virou T-423 para encaixar as peças externas na oficina).
+- O neon da moldura só nos itens raros "de momento".
+- Parede de ferramentas: deixar como está (opção a).
+- Preços e voz do `boss_kanto` e os murais do Dragão de Naniwa foram alterados a pedido do Marco; ok.
+
+## 2026-11-15 · T-420 · modelos da Meshy por smart topology e refino
+
+- Modelos por prévia smart topology `meshy-t2.5` (5 créditos) + refino `meshy-6` PBR (10 créditos), sem bake.
+- Placas: face lisa repintada (o texto vem do Godot), ficam em branco.
+- Metal da Meshy vira o material `chrome`.
+- Escala por eixo quando a proporção veio errada.
+- Os 29 modelos ficam em `game/assets/props/meshy_t420/{signs,truck,stage}`, todos com LOD1. Ainda não estão nas fases.

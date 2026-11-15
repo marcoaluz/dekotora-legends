@@ -1584,3 +1584,8 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: tools/meshy/t420_meshy.py; blender/scripts/build_t420_props.py, lib/t420_props_table.py; game/assets/props/meshy_t420/{signs,truck,stage}/ (+lod/); game/tests/test_meshy_props_t420.gd; docs/capturas/novos/meshy_t420/; docs/MESHY_CRIADOS.md (seção T-420 no fim).
 - Validação: Blender ≤3 modelos por processo; folhas conferidas uma a uma; --import + import_textures_3d (63 .import); meshy_props_t420 4/4.
 - Decisão pendente: peças externas (para-choque, aro, escapamento, grade: encaixe T-407/T-419; turbo e bolsa de ar: não existe encaixe); 38 MB no repositório e entram no APK (export all_resources) até serem usados; poste de luz sem braço; poste de energia sem refino; máquina de bebidas com pseudo-letras.
+
+## 2026-11-15 12:38 · sem ID (docs do pacote T-405 a T-421) · ajudante-rapido · CONCLUÍDA
+- Feito: textos de docs pedidos pelo coordenador (quadro, STATUS, decisões, roadmap, orçamento Meshy, conferência do Marco, licenças, duas skills); sem Godot, sem commit.
+- Arquivos: .claude/coordenacao/QUADRO.md, docs/STATUS.md, docs/DECISOES.md, docs/ROADMAP.md, docs/MESHY_ORCAMENTO.md, docs/CONFERENCIA_MARCO.md, game/assets/LICENCAS.md, .claude/skills/godot-dekotora/SKILL.md, .claude/skills/blender-pixelart/SKILL.md, .claude/coordenacao/LOG.md.
+- Observação: a tarefa não trazia ID; quadro ganhou T-423 (fila) e linha T-420 (parcial, antes sem linha). Licença da Meshy T-420 entrou como linha da tabela de LICENCAS.md. A frase "Duas telas citadas ficam como estão" do pedido não diz quais telas (pendência para o coordenador).

@@ -131,3 +131,8 @@ Lição para os lotes 2 a 4: a prévia meshy-6-lite (5) saiu com a superfície o
 para objetos simples (cone, tambor, placa lisa) ela ainda pode servir. Sugestão: em cada lote, gerar 1 item em lite antes
 e só passar o resto para meshy-6 se a lite não servir. Registro de cada geração: `docs/MESHY_CRIADOS.md`.
 Os lotes 2 a 4 continuam esperando o OK do Marco.
+
+## Lotes 2 a 4 (T-420, 2026-11-15)
+
+Lotes 2 a 4 (T-420): 450 créditos (teto previsto 675). Saldo 821 → 161; outra sessão gastou ~210 em paralelo.
+Os 29 modelos estão em `game/assets/props/meshy_t420/`; ainda não estão nas fases. Renovação do plano: 2026-12-10.

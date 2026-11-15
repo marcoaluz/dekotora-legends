@@ -245,7 +245,7 @@ Se alguma fala soar errada, diga o arquivo (ex.: `aniki_m40_09`): refazer uma fa
 ## Som do motor pelos seus favoritos (T-298) — ouvir e decidir
 
 Você escolheu 8 sons (3 do ElevenLabs e 5 dos loops sintetizados; nenhuma gravação real nem o sintetizador novo).
-O jogo agora usa **os loops sintetizados** como padrão, com o 6 cil. refeito para soar como os seus favoritos.
+**(Superado pela T-418: o padrão agora é o som novo "el"; os loops sintetizados são a opção "antigo".)** O jogo usava **os loops sintetizados** como padrão, com o 6 cil. refeito para soar como os seus favoritos.
 
 Como ouvir antes × depois (sem abrir o jogo): abra a pasta `docs/audio_t298/` e leia o `README.md`. O primeiro trio é
 `antes_6cil_padrao.wav` (o que tocava até hoje), `depois_6cil_padrao.wav` (o novo padrão) e
@@ -1389,7 +1389,7 @@ clique em "Novo (ElevenLabs afinado)" e use ACELERAR / SOLTAR / DIRIGIR.
 - Na lenta o som novo tem mais grave (cerca de +5 dB em 31 a 125 Hz). Na T-298 você preferiu menos zumbido grave.
 
 **Decisão (escolha uma):**
-1. Manter como está: padrão "loops", som novo só como opção (+1,09 MB no APK).
+1. (Resolvido pelo Marco na T-418: o som novo virou o padrão.) Manter como estava: padrão "loops", som novo só como opção (+1,09 MB no APK).
 2. Pôr o som novo como padrão nos motores de que gostar (diga quais: 6 cil., preparado, V8, leve).
 3. Apagar o som novo (−1,09 MB no APK; os clipes ficam guardados em `audio_backup/t404_fontes/`).
 4. Pedir a versão misturada: o som novo por cima do ritmo dos loops sintetizados (sem créditos; uma tarefa).
@@ -1481,3 +1481,69 @@ Compare com "Loops sintetizados (antigo)".
 - O LED âmbar do bull-bar quase não se destaca do cromo à noite.
 - O cromo cobre as escamas do traseiro (o relevo some de perto).
 - O samurai não tem luz própria.
+
+## Pós-T-405 a T-421 — A CONFERIR/DECIDIR (2026-11-15)
+
+Resumo do que mudou: garagem de cima sem tela preta (T-405), HUD/pausa/resultados com a identidade do menu (T-410), sons novos de largada, chegada, assinatura e trovão (T-414/T-421), 29 modelos da Meshy dos lotes 2 a 4 prontos mas ainda fora das fases (T-420). Detalhes em `docs/STATUS.md`, seção "Pós-T-405 a T-421".
+
+### A CONFERIR
+
+**(a) PC, corrida de dia e de noite**
+- Placa de posição com o número aceso.
+- Relógios LED e velocímetro com anel dourado.
+- Largada com 3 luzes e número dourado.
+- Plaqueta laqueada ao largar e ao ultrapassar.
+
+**(b) Celular, ou PC com `--touch`**
+- Botões do mesmo tamanho, com os ícones novos.
+
+**(c) Pausa e resultado**
+- Pausa (tecla ESC): fita e ondas.
+- Resultado: régua dourada.
+
+**(d) Garagem**
+- Vista de cima (câmera do teto) sem tela preta (T-405).
+
+**(e) Sons (T-414 / T-421)**
+- Pasta `docs/audio_t414/trovao/`: ouvir o 00 (antigo) e o 1, 2 e 3 (novos).
+- No duelo: o trovão ao cair o raio (o raio em si não faz som).
+- Chegada B: ao cruzar a linha.
+- Assinatura: rodar o jogo com `-- --play-signature` para ouvir (só recurso, não toca no jogo).
+- No celular: conferir a largada no VAI, sem chiado; testar mudo e volume.
+
+**(f) Capturas do HUD**
+- `docs/capturas/novos/hud/folha_antes_depois.png`.
+
+**(g) Capturas da Meshy (T-420)**
+- `docs/capturas/novos/meshy_t420/lote2_final.png`, `lote3_final.png` e `lote4_final.png`.
+
+### A DECIDIR
+
+**1. Turbo e airbag como peça (T-423)**
+- (a) Encaixe novo visível: turbo exposto no capô, airbags à mostra.
+- (b) Só enfeite da oficina.
+- (c) Melhoria de desempenho sem visual (mexe na economia, que está congelada).
+
+**2. Créditos da Meshy**
+- Saldo 161, reserva 150. Renovação em 2026-12-10.
+- Outra sessão também gasta na mesma conta.
+
+**3. APK**
+- Os 38 MB de `game/assets/props/meshy_t420/` entram no APK mesmo sem uso.
+- Excluir da exportação até serem colocados nas fases? (recomendado)
+
+**4. Aceitar ou refazer**
+- Máquina de bebidas com pseudo-letras.
+- Poste de luz sem braço.
+- Placa redonda grande.
+- Para-barro largo.
+
+**5. Degraus e calotas**
+- Degraus: 5 peças clássicas sem substituta. Recomendado refazer na T-408.
+- Calotas: manter.
+
+**6. Tetos raros**
+- Quem usa cada teto raro, e como obter interior, rodas e tetos. O Marco define ao editar.
+
+**7. Telas citadas**
+- Duas telas citadas ficam como estão.

@@ -561,3 +561,14 @@ um problema visual não puder ser entendido pelos renders.
 - Antes de pagar o refino da Meshy, gere a folha das prévias com `blender/scripts/t407_meshy_sheet.py`
   (uso no cabeçalho do script: `blender -b --factory-startup -P blender/scripts/t407_meshy_sheet.py -- SAIDA.png PASTA1 ...`).
 - Texturas: `TEX` em `build_t407_wheels.py` (base 1024, orm e normal 512, sem emissão da Meshy).
+
+## Meshy smart topology (T-420)
+
+- Build dos modelos (a partir da raiz): `blender -b --factory-startup -P blender/scripts/build_t420_props.py -- --only id1,id2,id3`. Máximo de 3 IDs por processo.
+- Folha de contato dos sprites/modelos: `blender -b --factory-startup -P blender/scripts/build_t420_props.py -- --sheet N`.
+- Saída: `game/assets/props/meshy_t420/{signs,truck,stage}` (29 modelos, LOD1 cada).
+- Armadilhas:
+  1. A "frente" da placa é o plano dominante por ÁREA, não o mais à frente.
+  2. Normais próprias da Meshy fazem degradê nas placas: limpar as normais.
+  3. Peça de cromo da Meshy vem escura. Para o material `chrome`, use o mapa de metal (canal B).
+  4. No tasklist, `mcp-for-blender.exe` contém a palavra "blender.exe". Filtre com a âncora: `tasklist | grep -E "^blender\.exe"`.
