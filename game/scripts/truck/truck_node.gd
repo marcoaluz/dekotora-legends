@@ -643,6 +643,8 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 	var rb: Dictionary = RoofBox.roles(defs, styles, TruckSockets.for_model(model_path(body_kind, cab_kind)))
 	var stem: String = model_path(body_kind, cab_kind).get_file().get_basename()   # T-381: chave da tabela PartNudge
 	var tarp_paints: Array[PartDef] = []               # T-398: pinturas que vao NA LONA (montadas depois da lona da cacamba)
+	var horns: Array = []                              # T-408: buzina em cima da viseira sobe ate apoiar nela (HornClear)
+	var visors: Array = []
 	for d in FrontFit.ordered(defs, catalog):          # T-272 e4a: extensao e farois auxiliares depois do para-choque
 		var entry: Dictionary = catalog.entry(d.accessory_id)
 		if entry.is_empty() or (d.factory_of != "" and d.factory_of != body_kind):   # T-272: peca de fabrica so no modelo dela
@@ -689,6 +691,11 @@ func apply_loadout(defs: Array[PartDef], styles: Dictionary = {}) -> void:
 					lower_entry = entry
 		_acc_nodes[String(d.id)] = list
 		_acc_state[String(d.id)] = "ok"
+		if String(entry.get("fit", "")) == "horn":
+			horns.append_array(list)
+		elif String(d.slot) == "visor":
+			visors.append_array(list)
+	HornClear.apply(model, horns, visors)
 	_mount_tarp_paints(catalog, tarp_paints, styles, stem)
 	_after_frame_parts(catalog, defs)
 	for d in tops:

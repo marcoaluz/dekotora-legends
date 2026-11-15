@@ -47,7 +47,12 @@ def cylinder(name, radius, depth, loc, mat=None, axis="Z", seg=24, bevel=0.0, be
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=seg, radius1=radius,
                           radius2=radius if radius2 is None else radius2, depth=depth)
-    _bevel(bm, min(bevel, radius * 0.45, depth * 0.45), bevel_seg)
+    # T-408: o chanfro pega TODAS as arestas, também as verticais entre as faces do lado; mais largo que ~metade da
+    # face do lado, os dois chanfros vizinhos se cruzam e a tampa sai com triângulos dobrados (luz invertida no jogo:
+    # fb_standard_chrome, rb_decorative, aux_twin_round). Limita pela face do lado (menor raio, se for cone).
+    r_min = min(radius, radius if radius2 is None else radius2) or radius
+    side = 2.0 * r_min * math.sin(math.pi / seg)
+    _bevel(bm, min(bevel, radius * 0.45, depth * 0.45, side * 0.45), bevel_seg)
     ob = _link(name, bm, mat, collection)
     ob.location = loc
     if axis == "X":

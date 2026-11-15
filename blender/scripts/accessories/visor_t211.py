@@ -206,8 +206,12 @@ def slat(name, mat, depth, z0, saw=0.035, saw_n=6, t=0.03):
         x = -W / 2 + W * i / (N * 2)
         ph = (x + W / 2) / W * saw_n
         dz = saw * (1.0 - 2.0 * abs(ph - int(ph) - 0.5))
-        prof = [(0.0, z0 + t + 0.03), (0.0, z0 + t + 0.06), (depth, z0 + t), (depth + 0.005, z0 + saw - dz),
-                (depth - 0.02, z0 + saw - dz)]
+        # T-408: no vão entre dentes a borda (z0 + saw) passava 5 mm ACIMA do topo da frente (z0 + t): o perfil dobrava
+        # sobre si (9 triângulos virados); para 6 mm abaixo do topo
+        low = min(z0 + saw - dz, z0 + t - 0.006)
+        # (costas 2 mm à frente das costas da aba: mesmo plano = z-fighting depois de desvirada)
+        prof = [(0.002, z0 + t + 0.03), (0.002, z0 + t + 0.06), (depth, z0 + t), (depth + 0.005, low),
+                (depth - 0.02, low)]
         rows.append([bm.verts.new((x, y, z)) for y, z in prof])
     for a, b in zip(rows[:-1], rows[1:]):
         for k in range(5):
@@ -215,6 +219,11 @@ def slat(name, mat, depth, z0, saw=0.035, saw_n=6, t=0.03):
     bm.faces.new(rows[0][::-1])
     bm.faces.new(rows[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    # T-408: com o zigue-zague o recalc escolhia o lado de DENTRO (lâmina do avesso, volume negativo): confere pelo
+    # volume com sinal e desvira (armadilha da casca, T-179/T-211)
+    vol = sum(f.verts[0].co.dot(f.verts[i].co.cross(f.verts[i + 1].co)) for f in bm.faces for i in range(1, len(f.verts) - 1))
+    if vol < 0.0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
     return M._link(name, bm, mat)
 
 

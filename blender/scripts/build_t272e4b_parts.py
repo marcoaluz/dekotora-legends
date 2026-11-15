@@ -66,7 +66,9 @@ def cont_block(m):
     """Blocos quadrados de LED (2 por módulo de 45 cm) entre dois frisos cromados."""
     o = [_rail(m, m["body"], h=0.012, ln=0.45)]
     for k, x in enumerate((-W * 0.44, W * 0.44)):
-        o.append(M.box(f"edge_{k}", (0.006, 0.45, 0.020), (x, 0.225, 0.010), m["chrome"], bevel=0.0, seg=1))
+        # T-408: frisos 4 mm mais curtos (2 mm em cada ponta) e 2 mm acima do fundo: as pontas e o fundo ficavam no
+        # mesmo plano do trilho (z-fighting na ponta de cada faixa)
+        o.append(M.box(f"edge_{k}", (0.006, 0.446, 0.020), (x, 0.225, 0.012), m["chrome"], bevel=0.0, seg=1))
     o.append(_leds(m, "blocks", 2, 0.03, 0.42, 0.048, 0.012, fill=0.62, depth=0.016))
     return o
 

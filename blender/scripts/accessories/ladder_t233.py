@@ -46,7 +46,11 @@ def _ledbox(m, wx, z0, name="ledbox"):
 
 def _step(m, wx, name="step"):
     """T-263: estribo (degrau) embaixo da escada, junto da soleira, saindo da lateral."""
-    return [M.box(f"{name}_plate", (2 * wx + 0.04, STEP_OUT, 0.02), (0.0, STEP_OUT / 2, 0.01), m["checker"], bevel=0.004, seg=1),
+    # T-408: chapa 2 mm para dentro do friso cromado nas pontas, na frente e embaixo (faces no mesmo plano = z-fighting)
+    # (costas 2 mm fora da lataria e fundo 4 mm acima: o pé e os trilhos da escada também encostam em y = 0 e z = 0,002)
+    return [M.box(f"{name}_plate", (2 * wx + 0.036, STEP_OUT - 0.008, 0.02), (0.0, 0.002 + (STEP_OUT - 0.008) / 2, 0.014),
+                  m["checker"],
+                  bevel=0.004, seg=1),
             M.box(f"{name}_lip", (2 * wx + 0.04, 0.02, 0.05), (0.0, STEP_OUT - 0.01, 0.025), m["chrome"], bevel=0.004, seg=1)]
 
 
@@ -80,11 +84,11 @@ def _hole(m, z, name):
 
 def ladder_neon(m):
     z1 = N_BOT + N_MOD
-    bot = _channel(m, 0.0, N_BOT, "b") + _brackets(m, 0.06, N_WX, "b") + \
+    bot = _channel(m, 0.002, N_BOT, "b") + _brackets(m, 0.06, N_WX, "b") + \
         [M.box("foot", (2 * N_WX + 0.02, DEPTH, 0.02), (0.0, DEPTH / 2, 0.01), m["chrome"], bevel=0.004, seg=1)]
     mid = _channel(m, N_BOT, z1, "m") + _neon_run(m, N_BOT + 0.03, z1 - 0.03, "m") + \
         [_hole(m, N_BOT + N_MOD * 0.3, "hole0"), _hole(m, N_BOT + N_MOD * 0.7, "hole1")]
-    top = _channel(m, 0.0, N_TOP, "t") + _brackets(m, N_TOP - 0.06, N_WX, "t") + \
+    top = _channel(m, 0.0, N_TOP - 0.002, "t") + _brackets(m, N_TOP - 0.06, N_WX, "t") + \
         [M.box("cap", (2 * N_WX + 0.02, DEPTH, 0.02), (0.0, DEPTH / 2, N_TOP - 0.01), m["chrome"], bevel=0.004, seg=1)]
     return _groups(bot + _step(m, N_WX), mid, top + _ledbox(m, N_WX, N_TOP), z1)
 
@@ -141,10 +145,10 @@ def _grate(m, z0, z1, name, rows=True):
 
 def ladder_chrome(m):
     z1 = C_BOT + C_MOD
-    bot = _grate(m, 0.0, C_BOT, "b") + _brackets(m, 0.05, C_WX, "b") + \
+    bot = _grate(m, 0.002, C_BOT, "b") + _brackets(m, 0.05, C_WX, "b") + \
         [M.box("foot", (2 * C_WX, 0.05, 0.016), (0.0, BR + 0.025, 0.008), m["chrome"], bevel=0.003, seg=1)]
     mid = _grate(m, C_BOT, z1, "m")
-    top = _grate(m, 0.0, C_TOP, "t") + _brackets(m, C_TOP - 0.05, C_WX, "t") + \
+    top = _grate(m, 0.0, C_TOP - 0.002, "t") + _brackets(m, C_TOP - 0.05, C_WX, "t") + \
         [M.box("cap", (2 * C_WX, 0.05, 0.016), (0.0, BR + 0.025, C_TOP - 0.008), m["chrome"], bevel=0.003, seg=1)]
     return _groups(bot + _step(m, C_WX), mid, top + _ledbox(m, C_WX, C_TOP), z1)
 

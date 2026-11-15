@@ -165,6 +165,8 @@ static func grown_by_snap(sb: AABB, node: Node3D, entry: Dictionary) -> AABB:
 	if node.has_meta("part_nudge"):
 		var d: Vector3 = node.get_meta("part_nudge")
 		out = AABB(out.position + d.min(Vector3.ZERO) - Vector3.ONE * 0.002, out.size + d.abs() + Vector3.ONE * 0.004)
+	if node.has_meta(HornClear.META):                # T-408: buzina que subiu para apoiar na viseira
+		out.size.y += float(node.get_meta(HornClear.META)) + 0.002
 	return out
 
 

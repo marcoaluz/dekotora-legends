@@ -27,7 +27,8 @@ def _shell(m, D, H, inset, name="shell", W_=W, bevel=0.012, side_inset=0.0, rim=
     T-214: cantoneiras cromadas nas quinas da frente, friso cromado no alto da frente, rebites no rodapé e frisos nos
     lados (detalhe barato: poucas dezenas de triângulos)."""
     H = hh(H)
-    o = K.wedge_box(name, W_, D, H, inset, m["body"], bevel=bevel, side_inset=side_inset)
+    # T-408: fundo da caixa 2 mm acima do fundo do rodapé (os dois no mesmo plano = z-fighting); o topo não muda
+    o = K.wedge_box(name, W_, D, H - 0.002, inset, m["body"], z0=0.002, bevel=bevel, side_inset=side_inset)
     w = W_ / 2
     front = K.Face((w, D, 0), (-W_, 0, 0), (0, -inset, H))
     right = K.Face((w, 0, 0), (0, D - inset, 0), (0, 0, H))
@@ -58,7 +59,8 @@ def deck_cap_trio(m):
     o, f, r, l = _shell(m, 0.92, 0.30, 0.26, bevel=0.07, rim=False, grooves=False)
     for k, s in enumerate((0.36, 0.5, 0.64)):
         o.append(K.bar_on(f"lamp_rim_{k}", f, s - 0.058, 0.38, s + 0.058, 0.76, m["chrome"], depth=0.015))
-        o.append(K.bar_on(f"lamp_{k}", f, s - 0.045, 0.42, s + 0.045, 0.72, m["led"], depth=0.028))
+        # T-408: lente com as costas 3 mm fora da face (como bar_on, as costas da lente e do aro ficavam no mesmo plano)
+        o.append(K.quad_panel(f"lamp_{k}", f, s - 0.045, 0.42, s + 0.045, 0.72, m["led"], off=0.036, depth=0.033))
     o.append(K.bar_on("lip", f, 0.05, 0.04, 0.95, 0.12, m["chrome"], depth=0.015))
     return o
 

@@ -127,7 +127,8 @@ def plate_box(name, face: K.Face, s0, t0, s1, t1, m, neon=False, bezel=0.035):
     (o jogo põe a placa do caminhão em cima, ver TruckPlateSpots) e a capa cromada da lâmpada da placa em cima."""
     W, Hh = face.u.length, face.v.length
     bs, bt = bezel / W, bezel / Hh
-    out = [K.quad_panel(name + "_back", face, s0, t0, s1, t1, m["trim"], off=0.010, depth=0.012),
+    es, et = 0.002 / W, 0.002 / Hh       # T-408: fundo 2 mm para dentro da moldura (lados no mesmo plano = z-fighting)
+    out = [K.quad_panel(name + "_back", face, s0 + es, t0 + et, s1 - es, t1 - et, m["trim"], off=0.010, depth=0.012),
            K.quad_panel(name + "_plate", face, s0 + bs, t0 + bt, s1 - bs, t1 - bt * 1.4, m["plate"], off=0.024, depth=0.012)]
     out += K.frame_on(name + "_fr", face, s0 + bs * 0.4, t0 + bt * 0.4, s1 - bs * 0.4, t1 - bt * 0.4, bs * 0.4, bt * 0.4,
                       m["neon"] if neon else m["chrome"], off=0.012, depth=0.02)

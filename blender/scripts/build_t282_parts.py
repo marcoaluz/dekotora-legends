@@ -45,7 +45,8 @@ def log(*a):
 def _shell(m, H, name="box", bevel=0.02):
     """Caixa do baú de teto (frente levemente inclinada) + faces para pendurar frisos e LEDs."""
     inset = 0.06
-    o = K.wedge_box(name, W, D, H, inset, m["body"], bevel=bevel)
+    # T-408: fundo da caixa 2 mm acima do fundo do rodapé (mesmo plano = z-fighting); o topo não muda
+    o = K.wedge_box(name, W, D, H - 0.002, inset, m["body"], z0=0.002, bevel=bevel)
     w = W / 2
     front = K.Face((w, D, 0), (-W, 0, 0), (0, -inset, H))
     right = K.Face((w, 0, 0), (0, D - inset, 0), (0, 0, H))
@@ -121,7 +122,8 @@ def roofcyl_chrome(m):
     o += _saddles(m, (-0.62, 0.0, 0.62), (D * 0.5,), r)
     # chapa de proteção na frente (para o tanque não ficar "solto" visto de frente) com friso cromado
     face = K.Face((W / 2, D, 0.04), (-W, 0, 0), (0, 0, 0.10))
-    o.append(K.bar_on("guard", face, 0.02, 0.0, 0.98, 1.0, m["body"], depth=0.02))
+    # T-408: chapa um pouco mais estreita e 2 mm mais baixa que o friso (topo e pontas no mesmo plano = z-fighting)
+    o.append(K.bar_on("guard", face, 0.022, 0.0, 0.978, 0.98, m["body"], depth=0.02))
     o.append(K.bar_on("guard_rim", face, 0.02, 0.8, 0.98, 1.0, m["chrome"], depth=0.026))
     return o
 

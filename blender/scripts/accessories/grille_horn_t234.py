@@ -122,8 +122,9 @@ def grille_honey_sun(m):
         x0 = sx * (GW / 2 - 0.0375) + 0.017
         face = K.Face((x0, 0.071, -GH / 2 + 0.08), (-0.034, 0, 0), (0, 0, GH - 0.16))
         o.append(K.led_grid(f"led_col_{sx}", face, 0.0, 0.0, 1.0, 1.0, 1, 12, m["led"], fill=0.72, off=0.004, depth=0.010))
-    face = K.Face((GW / 2 - 0.075, 0.03, -GH / 2 + 0.075), (-(GW - 0.15), 0, 0), (0, 0, GH - 0.15))
-    o += K.frame_on("inner", face, 0.0, 0.0, 1.0, 1.0, 0.012 / (GW - 0.15), 0.012 / (GH - 0.15), m["chrome"], off=0.0, depth=0.02)
+    # T-408: friso de dentro 2 mm para dentro da moldura dourada (a face de dentro dos dois ficava no mesmo plano)
+    face = K.Face((GW / 2 - 0.077, 0.03, -GH / 2 + 0.077), (-(GW - 0.154), 0, 0), (0, 0, GH - 0.154))
+    o += K.frame_on("inner", face, 0.0, 0.0, 1.0, 1.0, 0.012 / (GW - 0.154), 0.012 / (GH - 0.154), m["chrome"], off=0.0, depth=0.02)
     o += _emblem(m, "emb", 1.25, y=0.085, fill="neon", frame="gold")
     o += _led_ring(m)
     return o

@@ -108,6 +108,11 @@ static func build(bed: Dictionary) -> Node3D:
 
 
 static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3) -> void:
-	for v in [a, b, c, a, c, d]:
+	# T-408: a ordem dos vertices segue a normal (o rolo, a aba e as cintas do lado direito vinham ao contrario: com
+	# CULL_DISABLED o jogo via a face "de tras" e invertia a luz, rolo escuro de dia)
+	var order: Array = [a, b, c, a, c, d]
+	if PartOverlap.outward(a, b, c).dot(n) < 0.0:
+		order = [a, c, b, a, d, c]
+	for v in order:
 		st.set_normal(n)
 		st.add_vertex(v)

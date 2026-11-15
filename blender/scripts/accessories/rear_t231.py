@@ -19,7 +19,8 @@ D = 0.22
 
 def _body(m, H, name="body", d=D, z_top=0.0, mat=None):
     """Corpo do para-choque (caixa) e a face de trás (vista por quem vem atrás)."""
-    o = [K.wedge_box(name, W, d, H, 0.0, mat or m["body"], y0=-d, z0=z_top - H, bevel=0.014)]
+    # T-408: corpo 2 mm mais baixo em cima e embaixo (o topo e o fundo ficavam no mesmo plano dos frisos cromados)
+    o = [K.wedge_box(name, W, d, H - 0.004, 0.0, mat or m["body"], y0=-d, z0=z_top - H + 0.002, bevel=0.014)]
     f = K.Face((-W / 2, -d, z_top - H), (W, 0, 0), (0, 0, H))
     return o, f
 
@@ -102,8 +103,10 @@ def rb_target(m):
 def rb_double_deck(m):
     H = 0.62
     lo_h = 0.32
-    o = [K.wedge_box("body_low", W, D, lo_h, 0.0, m["body"], y0=-D, z0=-H, bevel=0.014),
-         K.wedge_box("body_up", W - 0.06, D - 0.07, H - lo_h, 0.0, m["body"], y0=-(D - 0.07), z0=-(H - lo_h), bevel=0.014)]
+    # T-408: fundo e topo 2 mm para dentro dos frisos cromados (mesmo plano = z-fighting)
+    o = [K.wedge_box("body_low", W, D, lo_h - 0.002, 0.0, m["body"], y0=-D, z0=-H + 0.002, bevel=0.014),
+         K.wedge_box("body_up", W - 0.06, D - 0.07, H - lo_h - 0.002, 0.0, m["body"], y0=-(D - 0.07), z0=-(H - lo_h),
+                     bevel=0.014)]
     fl = K.Face((-W / 2, -D, -H), (W, 0, 0), (0, 0, lo_h))
     fu = K.Face((-(W - 0.06) / 2, -(D - 0.07), -(H - lo_h)), (W - 0.06, 0, 0), (0, 0, H - lo_h))
     o.append(M_box("friso_mid", (W + 0.01, D + 0.015, 0.03), (0, -D / 2, -H + lo_h), m["chrome"]))
