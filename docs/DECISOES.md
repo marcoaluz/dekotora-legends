@@ -3826,3 +3826,13 @@ Motivo: pedido do Marco (2026-11-15). Detalhes em `docs/STATUS.md` (seção "T-4
 - Viseiras de óculos: mantidas (decisão do Marco).
 
 Motivo: pedido do Marco (2026-11-15). Detalhes em `docs/STATUS.md` (seção "T-421", pós-T-424) e `docs/CONFERENCIA_MARCO.md` (T-424).
+
+## 2026-11-15 · T-408 · remodelagem: regras de modelagem e de build
+
+1. `mesh3d.cylinder` limita o chanfro a 45% da face do lado (chanfro largo dobrava os triângulos da tampa).
+2. Regra de modelagem: peças empilhadas ou encostadas ficam 2 mm para dentro (fundo, pontas, costas), nunca no mesmo plano de outra peça de material diferente.
+3. Buzina com viseira embaixo sobe até apoiar nela (máx. 10 cm, 4 mm de folga), sem pedestal.
+4. `catalog.json` não é regravado pelos builds de peça avulsa: copiar antes e restaurar depois (`build_t211_parts --only` DUPLICA peças da T-211).
+5. Peças dos chefes da T-399 usam o mesmo `plate_box` e só recebem o conserto quando forem regeradas.
+
+Motivo: pedido do Marco (2026-11-14, remodelagem autorizada). Detalhes em `docs/STATUS.md` (seção "T-408") e `docs/CONFERENCIA_MARCO.md` (T-408). Números em `docs/AUDITORIA_PECAS.md` (seção 15).

@@ -1613,3 +1613,29 @@ Grade, Para-choque frontal). Capturas: `docs/capturas/novos/pecas_t423/t423_ante
 3. Proteção da chaminé como textura clara em vez de cromo. Aceitar?
 4. Grade só nas cabines japonesas, ou testar nas chatas largas e na americana?
 5. Turbo e bolsa de ar: sem encaixe. Sugestão: virar enfeite da oficina.
+
+## T-408 — A CONFERIR e A DECIDIR (remodelagem das peças, 2026-11-15)
+
+Feito (commit 0f693297): normais e z-fighting refeitos em 52 modelos (fatias 1 e 2); buzina apoia na viseira (fatia 4).
+Fatias 3 e 5 esperam você. Fatia 6 não iniciada.
+
+**Conferir na garagem:**
+- Canter com VISEIRA "em V larga" + BUZINA "de navio" (buzina por cima da viseira, sem atravessar).
+- Para-choques traseiros e da frente sem piscar na caixa da placa.
+- Escadas sem piscar no estribo.
+- Caçamba com lona sem rolo escuro do lado errado.
+
+Folhas em `docs/capturas/novos/pecas_t408/`: f1_normais_antes_depois.png, f2_zfighting_antes_depois.png,
+f4_buzina_viseira_antes_depois.png, f3_estado_tanque_cacamba.png.
+
+**Decidir:**
+- 3a. Escapamentos altos na caçamba com cabine chata, americana ou HAYATE: o protetor da caçamba ocupa o vão
+  (só ~3 cm livres; o escapamento entra 9 a 14 cm). Opções:
+  (a) escapamento alto não cabe nessa combinação;
+  (b) encurtar o protetor no modelo da caçamba (regera os encaixes `dump_*` e `part_nudge`);
+  (c) aceitar como está (KNOWN_COMBO).
+- 3b. Para-choque traseiro no tanque cruza 2 mm no cromo. Aceitar? (recomendado: sim)
+- 5. Degraus: tarefa própria (medida nova nos 56 caminhões e modelos) OU retirar da loja como os outros clássicos
+  (mexe em reembolso e economia). Ver também a seção "T-389".
+
+Motivo: pedido do Marco (2026-11-14). Detalhes em `docs/STATUS.md` (seção "T-408") e `docs/AUDITORIA_PECAS.md` (seção 15).

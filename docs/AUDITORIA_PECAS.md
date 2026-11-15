@@ -610,3 +610,23 @@ Resultado: `legacy_parts_t389` 7/7, `part_overlap` 18/18; suíte inteira em part
 ## 14. Encaixes novos e LOD (T-416, 2026-11-14)
 
 - Encaixe novo "Câmbio" (`int_shift`, subcategoria INTERIOR), com `int_shift_dragon_t416`; e LOD genérico para peças com `model_lod`.
+
+## 15. Remodelagem (T-408, 2026-11-15)
+
+Feitas as fatias 1, 2 e 4 (commit 0f693297). Fatias 3 e 5 esperam o Marco (ver abaixo). Fatia 6 não iniciada.
+
+| Problema | Antes | Depois |
+| --- | --- | --- |
+| Triângulos virados (fb_standard_chrome, rb_decorative, aux_twin_round, visor_chrome_louver, dump_tarp_roll), por modelo na mesma ordem | 80 / 72 / 80 / 9 / 38 | 0 |
+| Pares de z-fighting montados: boxlight, escadas, rb, fb, deques, roofbox/cyl, colmeia | boxlight 46/39/39/5, escadas 32/17/16, rb 6, fb 4–5, deques 2–6, roofbox/cyl 2, colmeia 2 | 0 |
+
+- Sobras sem efeito visível (ficam como estão): fb_wrap_chrome 1, trim_led_band 4, stack_j_amber e stack_neon_twin (fundo escondido), fb_box_* e ladder_chrome (só o mesmo material).
+- Buzina × viseira no Canter: 2,1 a 4,9 cm de distância, então não encostam mais.
+- wall_anime_neon: os murais da americana e do longo encostam 1 mm no friso do topo do baú (também mural_koi e wall_anime_kitsune). Invisível; não mexido.
+- Pendentes (decisão do Marco, ver `docs/CONFERENCIA_MARCO.md`, T-408): 3a escapamentos altos na caçamba com cabine chata, americana ou HAYATE (o protetor ocupa o vão); 3b para-choque traseiro no tanque cruza 2 mm no cromo; 5 degraus.
+
+**Como repetir** (a partir da raiz do projeto, com o Godot):
+- `probe_mesh_t408`: checagem estática das malhas (`game/tools_dev/probe_mesh_t408.gd`).
+- `probe_zfight_t408 -- --ids=`: peças montadas; lista os pares com z-fighting (`game/tools_dev/probe_zfight_t408.gd`).
+- `probe_pairs_t408 -- --jobs=cab:carga:a+b`: um par específico numa combinação (`game/tools_dev/probe_pairs_t408.gd`).
+- Teste: `-- --only=mesh_t408` (6/6).

@@ -572,3 +572,9 @@ um problema visual não puder ser entendido pelos renders.
   2. Normais próprias da Meshy fazem degradê nas placas: limpar as normais.
   3. Peça de cromo da Meshy vem escura. Para o material `chrome`, use o mapa de metal (canal B).
   4. No tasklist, `mcp-for-blender.exe` contém a palavra "blender.exe". Filtre com a âncora: `tasklist | grep -E "^blender\.exe"`.
+
+## Remodelagem T-408
+
+- Chanfro de `mesh3d.cylinder` maior que metade da face do lado dobra a tampa. Já está limitado a 45%.
+- `build_t211_parts --only` duplica entradas no `catalog.json`. Copie o arquivo antes e restaure depois.
+- `bmesh` `recalc_face_normals` em perfil em zigue-zague escolhe o lado de dentro. Confira o volume depois de rodar.

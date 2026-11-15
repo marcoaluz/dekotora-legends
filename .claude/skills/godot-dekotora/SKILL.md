@@ -1902,3 +1902,8 @@ Armadilhas:
 - (b) Nicho de placa no para-choque faz a placa comprada entrar na borda: deixe o nicho liso.
 - (c) Escapamento novo precisa de `gen_part_nudge_t381.gd -- --parts=ID --merge` (comando acima).
 - (d) Redução por colapso estraga chapa furada: sem LOD1 ou LOD0 mais alto.
+
+## Buzina na viseira e sondas da T-408
+
+- A buzina com viseira embaixo sobe até apoiar nela: `HornClear` (`game/scripts/truck/horn_clear.gd`, máx. 10 cm, 4 mm de folga).
+- Sondas (`-s res://tools_dev/...`): `probe_mesh_t408.gd` (estático), `probe_zfight_t408.gd -- --ids=` (montado, lista pares) e `probe_pairs_t408.gd -- --jobs=cab:carga:a+b`.
