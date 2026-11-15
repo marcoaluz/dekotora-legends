@@ -163,7 +163,7 @@ func test_dialogue_box_lines_and_expressions() -> void:
 	_root().add_child(d)
 	check_eq(d.index, 0, "primeira fala")
 	check_eq(d.current_expression(), "taunt", "o chefe abre provocando")
-	check(d._pic.texture != null and d._pic.texture.resource_path.ends_with("rival1_taunt.png"), "retrato provocando")
+	check(d._pic.texture != null and d._pic.texture.resource_path.ends_with("chefe1_win.png"), "retrato provocando")
 	d.advance()                                          # completes the typing
 	check_eq(d._text.visible_characters, -1, "1o toque completa a fala")
 	d.advance()
@@ -172,9 +172,9 @@ func test_dialogue_box_lines_and_expressions() -> void:
 	d.advance()
 	d.advance()
 	check_eq(d.current_expression(), "angry", "furioso")
-	check(d._pic.texture.resource_path.ends_with("rival1_angry.png"), "retrato furioso")
+	check(d._pic.texture.resource_path.ends_with("chefe1_angry.png"), "retrato furioso (T-420: imagens novas do Daigo)")
 	for e in RivalFigure.EXPRESSION_IDS:
-		check(RivalFigure.expression_path("rival1", e).ends_with("rival1_%s.png" % e), "retrato %s existe" % e)
+		check(RivalFigure.expression_path("rival1", e).contains("chefe1") and ResourceLoader.exists(RivalFigure.expression_path("rival1", e)), "retrato %s existe" % e)
 	check(DialogueBox.mood_motion("angry", 0.05).x != 0.0 and DialogueBox.mood_motion("taunt", 0.5).z < 0.0, "cada humor mexe diferente")
 	for n in 10:
 		d.advance()
@@ -262,7 +262,7 @@ func test_boss_truck_and_ai() -> void:
 	check(rv.paint.v < 0.1, "caminhao preto")
 	check_eq(String(rv.part_style.get("neon", "")), "vermelho", "neon vermelho")
 	check("mural_ryu_naniwa" in rv.part_ids, "mural do dragao vermelho")
-	check_eq(rv.voice, "aniki_m40", "voz de Kansai (aniki)")
+	check_eq(rv.voice, "chefe_01", "voz do Daigo (T-394: banco dos chefes)")
 	var styles: Dictionary = rv.styles_for(PackedStringArray(["fb_wrap_tower"]))
 	check_eq(String((styles["fb_wrap_tower"] as Dictionary)["color"]), "preto_vermelho", "pecas em preto/vermelho")
 	var card: Dictionary = DuelCards.rival(rv, TruckSim.new())

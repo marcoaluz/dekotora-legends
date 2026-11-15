@@ -6,12 +6,15 @@ extends Node3D
 ## Only visual: nothing in the simulation or the network. Model: blender/scripts/build_t301_rival1.py.
 
 const MODELS: Dictionary = {"rival1": "res://assets/people/rival1/rival1.glb"}
-const PORTRAITS: Dictionary = {"rival1": "res://assets/ui/portraits/rival1.png"}
+## T-420: the faces of Daigo (rival1) are the new concept images (chefe1*.png, Meshy); the 3D model is only for the duel.
+const PORTRAITS: Dictionary = {"rival1": "res://assets/ui/portraits/chefe1.png"}
 const IDLE: String = "idle"
 ## T-313: 3 expressions of the portrait (dialogue box of the Campaign), rendered from the same 3D model with the head
 ## posed and lit for each mood (blender/scripts/build_t313_boss_portraits.py). Missing file = the normal portrait.
-const EXPRESSIONS: Dictionary = {"rival1": {"taunt": "res://assets/ui/portraits/rival1_taunt.png",
-	"angry": "res://assets/ui/portraits/rival1_angry.png", "confident": "res://assets/ui/portraits/rival1_confident.png"}}
+const EXPRESSIONS: Dictionary = {"rival1": {"taunt": "res://assets/ui/portraits/chefe1_win.png",
+	"angry": "res://assets/ui/portraits/chefe1_angry.png", "confident": "res://assets/ui/portraits/chefe1.png",
+	"talk": "res://assets/ui/portraits/chefe1_talk.png", "win": "res://assets/ui/portraits/chefe1_win.png",
+	"lose": "res://assets/ui/portraits/chefe1_lose.png"}}
 const EXPRESSION_IDS: Array[String] = ["taunt", "angry", "confident"]
 ## T-316: the lit cigarette between the lips (LitCigarette), held by a BoneAttachment3D on the head bone so it follows
 ## the idle. `pos` = filter end in head-bone space (x = his left, y = up, z = forward, metres of the model before the

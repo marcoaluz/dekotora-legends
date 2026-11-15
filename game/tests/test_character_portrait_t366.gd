@@ -19,7 +19,7 @@ func test_rival_figure_uses_the_image() -> void:
 		check_eq(RivalFigure.expression_path(id, "angry"), CharacterPortrait.DIR + id + "_angry.png", "expressao: bravo (T-367): " + id)
 		check_eq(RivalFigure.expression_path(id, "xyz"), CharacterPortrait.path(id), "expressao desconhecida cai no retrato: " + id)
 	# o rival 1 continua com o retrato dele (foto do 3D) e sem figura nao tem retrato
-	check(RivalFigure.portrait_path("rival1").ends_with("rival1.png"), "rival1 mantem o retrato dele")
+	check(RivalFigure.portrait_path("rival1").ends_with("chefe1.png"), "rival1 usa o retrato novo do Daigo (T-420)")
 	check_eq(RivalFigure.portrait_path("nao_existe"), "", "sem imagem = vazio")
 	check_eq(CharacterPortrait.path("nao_existe"), "", "sem imagem = vazio (CharacterPortrait)")
 
@@ -57,5 +57,6 @@ func test_every_character_has_expression_faces() -> void:
 
 
 func test_rival1_keeps_its_own_expressions() -> void:
-	check(RivalFigure.expression_path("rival1", "angry").ends_with("rival1_angry.png"), "rival1 bravo continua o dele")
-	check(RivalFigure.expression_path("rival1", "talk").ends_with("rival1.png"), "rival1 sem rosto 'falando' cai no retrato dele")
+	check(RivalFigure.expression_path("rival1", "angry").ends_with("chefe1_angry.png"), "rival1 bravo: imagem nova (T-420)")
+	check(RivalFigure.expression_path("rival1", "talk").ends_with("chefe1_talk.png"), "rival1 falando: imagem nova (T-420)")
+	check(RivalFigure.expression_path("rival1", "lose").ends_with("chefe1_lose.png"), "rival1 derrota: imagem nova (T-420)")

@@ -14,7 +14,7 @@ const MAP: Dictionary = {
 const REMATCH_BOSSES: Array[String] = ["daigo_tanaka", "takeshi_mori", "reika_nakamura", "ren_kurogane", "miyuki_kanzaki"]
 const FINAL_BOSSES: Array[String] = ["renji_kuroda", "daichi_shirogane"]
 ## Rival que a T-394 NAO pode tocar (alteracao do Marco em andamento): a voz dele troca quando o Marco liberar.
-const PENDING_RIVALS: Array[String] = ["boss_kanto"]
+const PENDING_RIVALS: Array[String] = []
 ## Triggers every boss must answer in the race (the player's retort needs "provoked").
 const MUST_TRIGGERS: Array[String] = ["duel_start", "overtake", "overtaken", "crash_suffered", "win", "lose", "provoked"]
 ## Nothing offensive / extreme in the bank (docs/AUDIO_VOZES.md): a few words that must never appear.
