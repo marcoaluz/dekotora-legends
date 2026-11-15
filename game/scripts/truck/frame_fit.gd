@@ -34,6 +34,7 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 	var pid: String = String(entry.get("id", "part"))
 	var fit: String = String(entry.get("fit", ""))
 	var jobs: Array = []
+	var lod_jobs: Array = []                      # T-419: LOD1 do catalogo (AccessoryCatalog.add_lod, filho part_lod1)
 	if fit == "bumper":
 		var sc: float = TruckSockets.fit_scale(data, entry)
 		node.scale = Vector3.ONE * sc
@@ -52,6 +53,9 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 				x = Transform3D(Basis.IDENTITY, Vector3(0, m * (1.0 - k), 0))
 			elif nm.contains("CEN_"):
 				x = Transform3D(Basis.IDENTITY, Vector3(0, m * (1.0 - k) * 0.5, 0))
+			if mi.has_meta("part_lod"):               # T-419: o LOD1 estica igual, mas fica separado (troca a lod_m)
+				lod_jobs.append([mi, [x]])
+				continue
 			(jobs1 if BumperWrap.is_lod1(nm) else jobs).append([mi, [x]])
 		node.set_meta("bumper_k", k)
 		if BumperWrap.handles(entry):             # T-264: abas ate a roda, tampa da quina e LOD
@@ -115,6 +119,11 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 			var nm3: String = String(mi.name)
 			jobs.append([mi, mids if nm3.contains("_MID_") else (tails if nm3.contains("_TAIL_") else heads)])
 	StripFit._merge(node, jobs, pid)
+	if not lod_jobs.is_empty():                   # T-419: LOD1 juntado dentro do part_lod1, distancias de novo
+		var lod_node: Node3D = node.get_node_or_null("part_lod1") as Node3D
+		if lod_node != null:
+			StripFit._merge(lod_node, lod_jobs, pid + "_lod1")
+			AccessoryCatalog.set_lod_ranges(node, entry)
 	_set_fade(node, entry)
 	return true
 
@@ -140,7 +149,8 @@ static func _set_fade(node: Node3D, entry: Dictionary) -> void:
 ## Regras de encaixe (cada vertice dentro das caixas do encaixe e fora das zonas protegidas): as mesmas do StripFit.
 ## T-263: retrovisor e escada tambem encostados (raios na malha real, FrameContact).
 static func problems(model: Node3D, data: Dictionary, entry: Dictionary, node: Node3D, side: String) -> Array[String]:
-	var out: Array[String] = StripFit.problems(model, data, entry, node, side)
+	var back: float = float(node.get_meta("part_snap", 0.0)) if String(entry.get("fit", "")) == "bumper" else 0.0   # T-419
+	var out: Array[String] = StripFit.problems(model, data, entry, node, side, back)
 	out.append_array(FrameContact.problems(model, data, entry, node, side))
 	return out
 

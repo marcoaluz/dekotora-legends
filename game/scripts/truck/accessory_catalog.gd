@@ -132,21 +132,30 @@ static func add_lod(node: Node3D, e: Dictionary) -> void:
 	var lod: Node3D = (load(p) as PackedScene).instantiate() as Node3D
 	if lod == null:
 		return
+	lod.name = "part_lod1"
+	node.add_child(lod)
+	set_lod_ranges(node, e)
+
+
+## Distancias do LOD: malhas fora do filho "part_lod1" = LOD0 (ate `lod_m`), as de dentro = LOD1 (meta "part_lod").
+## T-419: chamado de novo depois de um encaixe que junta as malhas (FrameFit "bumper").
+static func set_lod_ranges(node: Node3D, e: Dictionary) -> void:
+	var lod: Node3D = node.get_node_or_null("part_lod1") as Node3D
+	if lod == null:
+		return
 	var lod_m: float = float(e.get("lod_m", 15.0))
 	var low_q: bool = TruckWheels._low_quality()
 	for mi in node.find_children("*", "MeshInstance3D", true, false):
 		var m: MeshInstance3D = mi as MeshInstance3D
-		m.visibility_range_end = lod_m
-		m.visibility_range_end_margin = 1.0
-		m.visible = m.visible and not low_q
-	lod.name = "part_lod1"
-	node.add_child(lod)
-	for mi in lod.find_children("*", "MeshInstance3D", true, false):
-		var m: MeshInstance3D = mi as MeshInstance3D
-		m.set_meta("part_lod", true)
-		m.visibility_range_begin = 0.0 if low_q else lod_m
-		m.visibility_range_begin_margin = 0.0 if low_q else 1.0
-		m.visibility_range_end = LOD_RANGE_M
+		if lod.is_ancestor_of(m):
+			m.set_meta("part_lod", true)
+			m.visibility_range_begin = 0.0 if low_q else lod_m
+			m.visibility_range_begin_margin = 0.0 if low_q else 1.0
+			m.visibility_range_end = LOD_RANGE_M
+		else:
+			m.visibility_range_end = lod_m
+			m.visibility_range_end_margin = 1.0
+			m.visible = m.visible and not low_q
 
 
 ## Troca o material de todos os MeshInstance3D cujo material tem `from_name` por `to_name`

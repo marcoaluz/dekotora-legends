@@ -37,8 +37,8 @@ const KNOWN: Dictionary = {
 	"grille_rad_chrome": "fundo da caixa da grade dentro do capo da americana (escondido; precisa remodelagem)",
 }
 ## Medidas nas 7 cabines SEM entrar no rodizio nem nos sorteios (o resto do plano e as 20 montagens ficam iguais).
-## T-389: o para-choque de fabrica (todo caminhao novo) no modelo da oficina.
-const ALL_CABS: Array[String] = ["fb_basic"]
+## T-389: o para-choque de fabrica (todo caminhao novo) no modelo da oficina. T-419: o bull-bar da Meshy (loja).
+const ALL_CABS: Array[String] = ["fb_basic", "fb_bullbar_led"]
 ## "id@carga" -> motivo (nao mede so naquela carga): precisa medir o encaixe de novo no Blender (lista B da Parte 2).
 const KNOWN_COMBO: Dictionary = {
 	"stack_j_amber@dump": "protetor da cacamba ocupa o vao cabine-carga (8-10 cm; encaixe exhaust_stacks a medir de novo)",

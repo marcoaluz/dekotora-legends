@@ -172,13 +172,17 @@ static func _merge(node: Node3D, jobs: Array, pid: String) -> void:
 
 ## Regras de encaixe (T-231) das pecas por modulo: cada vertice dentro de alguma caixa do encaixe (folga PartFit.TOL)
 ## e fora de toda zona protegida sem isencao. `node` montado no modelo `model`.
-static func problems(model: Node3D, data: Dictionary, entry: Dictionary, node: Node3D, side: String) -> Array[String]:
+## T-419: `back` = quanto a peca andou para tras ate encostar (PartSnap, meta "part_snap"): o ponto e a caixa do encaixe
+## foram medidos com o mesmo erro (HAYATE: a placa de fabrica), entao as caixas vao junto para tras.
+static func problems(model: Node3D, data: Dictionary, entry: Dictionary, node: Node3D, side: String, back: float = 0.0) -> Array[String]:
 	var probs: Array[String] = []
 	var slot: String = socket_name(entry, side)
 	var s: Dictionary = TruckSockets.socket(data, slot)
 	var boxes: Array[AABB] = []
 	for b in (s.get("boxes", [s["box"]] if s.has("box") else []) as Array):
-		boxes.append(TruckSockets.aabb_of(b).grow(PartFit.TOL))
+		var bx: AABB = TruckSockets.aabb_of(b).grow(PartFit.TOL)
+		bx.size.z += maxf(back, 0.0)
+		boxes.append(bx)
 	var zones: Array = []
 	for z in data.get("protected", {}):
 		var zv: Dictionary = data["protected"][z]
