@@ -21160,30 +21160,31 @@
       "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t419/lod/fb_bullbar_led_lod1.glb",
       "lod_m": 15.0,
       "dimensions_m": {
-        "x": 2.3,
+        "x": 2.53,
         "y": 0.53,
-        "z": 0.367
+        "z": 0.404
       },
       "bounds_godot": [
         [
-          -1.15,
+          -1.265,
           -0.53,
-          -0.367
+          -0.403
         ],
         [
-          1.15,
+          1.265,
           0.0,
           0.0
         ]
       ],
-      "triangles": 8009,
-      "triangles_lod": 3609,
+      "triangles": 8807,
+      "triangles_lod": 3632,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],
       "materials_used": [
         "chrome",
         "lamp_amber",
+        "plastic",
         "t419_fb_bullbar_led"
       ],
       "materials_available": {},
@@ -21212,8 +21213,8 @@
             -0.08,
             0.2883
           ],
-          "scale_x": 2.4255,
-          "depth": 0.3667,
+          "scale_x": 2.6681,
+          "depth": 0.4034,
           "bands_src": [
             -0.2332,
             0.025,
@@ -21366,8 +21367,8 @@
           0.45
         ]
       ],
-      "triangles": 8000,
-      "triangles_lod": 3600,
+      "triangles": 8380,
+      "triangles_lod": 3612,
       "compatibility": [
         "todos (encaixe por caminhão: truck/sockets/*.json)"
       ],

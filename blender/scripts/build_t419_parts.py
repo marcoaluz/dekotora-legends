@@ -67,7 +67,7 @@ PARTS = {
         "classes": (CHROME, LAMP), "lamp_frac": 0.45, "keep_y": (-1.0, -0.08), "keep_z": (-0.235, 1.0), "depth": None,
         # faixas na altura ORIGINAL (unidades da Meshy) -> altura no jogo (m): TOP / MID / BOT
         "bands": (0.215, 0.025), "heights": (0.07, 0.25, 0.21), "target": 0.62, "back_plate": True,
-        "signal": (0.40, 0.225), "boss": "", "alt_of": "",
+        "signal": (0.40, 0.225), "width": 2.53, "boss": "", "alt_of": "",
         "name": "Para-choque bull-bar de LED", "en": "LED bull bar bumper"},
     "fb_samurai_daichi": {
         "src": "a2_para_choque_samurai", "kind": "front", "lamp": "", "tex": 512, "lod_tex": 256, "tris": 8500, "lod": 3600,
@@ -80,7 +80,7 @@ PARTS = {
     "rb_uroko_daichi": {
         "src": "b1_traseiro_escamas", "kind": "rear", "lamp": "lamp_tail", "tex": 256, "lod_tex": 128, "tris": 8000, "lod": 3600,
         "classes": (CHROME, LAMP), "keep_y": (-0.214, 1.0), "keep_z": None, "depth": 0.45, "height": 0.70,
-        "width": 2.42, "boss": "boss_oyabun", "alt_of": "rb_ryu_daichi",
+        "width": 2.42, "back_plate": True, "boss": "boss_oyabun", "alt_of": "rb_ryu_daichi",
         "name": "Para-choque traseiro das escamas de dragão", "en": "Dragon scale rear bumper"},
     "grille_neon_renji": {
         "src": "c2_grade_neon", "kind": "grille", "lamp": "", "tex": 256, "lod_tex": 128, "tris": 8000, "lod": 3600,
@@ -191,7 +191,8 @@ def place(ob, p: dict) -> dict:
     cx = (lo[0] + hi[0]) / 2
     kind = p["kind"]
     if kind == "front":
-        s = W_NOM / (hi[0] - lo[0])
+        # largura da malha: 2,3 m (nominal); o bull-bar 2,53 m como os da oficina (as pontas encostam nas quinas da cabine)
+        s = p.get("width", W_NOM) / (hi[0] - lo[0])
         t_b, b_b = p["bands"]
         ht, hm, hb = p["heights"]
         xs = [lo[2], b_b, t_b, hi[2]]
@@ -435,10 +436,71 @@ def back_plate(m: dict, info: dict, ob_list: list):
     """Bull-bar: chapa cromada nas costas da caixa de baixo (fecha o corte das abas)."""
     ys = info["bands_m"]
     co = np.concatenate([T.coords(o.data) for o in ob_list if "_BOT_" in o.name])
-    x0, x1 = float(co[:, 0].min()) + 0.02, float(co[:, 0].max()) - 0.02
+    x0, x1 = float(co[:, 0].min()), float(co[:, 0].max())    # largura toda: as pontas encostam nas quinas da cabine
     z0, z1 = float(co[:, 2].min()) + 0.01, ys[1] - 0.004
-    o = M.box("plate", (x1 - x0, 0.012, z1 - z0), ((x0 + x1) / 2, 0.006, (z0 + z1) / 2), m["chrome"], bevel=0.0, seg=1)
+    # (4,5 cm à frente das costas: fora da faixa que o PartSnap usa, ele mede pelo painel e pela barra de cima; embaixo
+    # ficam os ganchos de reboque de fábrica, que o jogo esconde depois e deixariam a peça solta)
+    o = M.box("plate", (x1 - x0, 0.012, z1 - z0), ((x0 + x1) / 2, 0.051, (z0 + z1) / 2), m["chrome"], bevel=0.0, seg=1)
     M.apply_transforms([o])
+    M.uv_world(o, tile=0.5)
+    return o
+
+
+def dense_x(o, step: float = 0.05) -> None:
+    """Corta a caixa ao longo de x a cada `step` m (o juiz de encosto do jogo mede pelos VÉRTICES: uma caixa de 8
+    vértices só "encosta" nas pontas)."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    xs = [v.co.x for v in bm.verts]
+    x0, x1 = min(xs), max(xs)
+    n = max(1, int((x1 - x0) / step))
+    for k in range(1, n):
+        x = x0 + (x1 - x0) * k / n
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(x, 0, 0), plane_no=(1, 0, 0), dist=1e-6)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
+
+
+def top_bar(m: dict, info: dict, ob_list: list, dense: bool = True):
+    """Bull-bar: barra cromada nas costas da faixa de cima, largura toda (o nariz da cabine fica logo atrás dela)."""
+    ys = info["bands_m"]
+    co = np.concatenate([T.coords(o.data) for o in ob_list if "_BOT_" in o.name])
+    x0, x1 = float(co[:, 0].min()), float(co[:, 0].max())
+    z0, z1 = ys[2] + 0.006, -0.0005             # (até o topo: o nariz só encosta logo embaixo do farol)
+    o = M.box("bar", (x1 - x0, 0.03, z1 - z0), ((x0 + x1) / 2, 0.015, (z0 + z1) / 2), m["chrome"], bevel=0.0, seg=1)
+    M.apply_transforms([o])
+    if dense:                                    # (só o LOD0: o LOD1 não é medido)
+        dense_x(o)
+    M.uv_world(o, tile=0.5)
+    return o
+
+
+def mid_panel(m: dict, info: dict, ob_list: list, dense: bool = True):
+    """Bull-bar: painel escuro (cor do chassi) nas costas da faixa do meio, entre a barra de cima e a caixa de baixo."""
+    ys = info["bands_m"]
+    co = np.concatenate([T.coords(o.data) for o in ob_list if "_BOT_" in o.name])
+    x0, x1 = float(co[:, 0].min()) + 0.04, float(co[:, 0].max()) - 0.04
+    z0, z1 = ys[1] + 0.002, ys[2] - 0.002
+    o = M.box("panel", (x1 - x0, 0.010, z1 - z0), ((x0 + x1) / 2, 0.005, (z0 + z1) / 2), m["plastic"], bevel=0.0, seg=1)
+    M.apply_transforms([o])
+    if dense:                                    # (só o LOD0: o LOD1 não é medido)
+        dense_x(o)
+    M.uv_world(o, tile=0.5)
+    return o
+
+
+def rear_plate(m: dict, ob_list: list, dense: bool = True):
+    """Traseiro: chapa cromada nas costas (a casca da Meshy é aberta para o caminhão): encosta no fim da carga/longarinas
+    (~1 cm atrás do ponto do encaixe, como o rb_ryu_daichi)."""
+    co = np.concatenate([T.coords(o.data) for o in ob_list])
+    x0, x1 = float(co[:, 0].min()) + 0.03, float(co[:, 0].max()) - 0.03
+    o = M.box("plate", (x1 - x0, 0.010, 0.30), ((x0 + x1) / 2, -0.017, -0.155), m["chrome"], bevel=0.0, seg=1)
+    M.apply_transforms([o])
+    if dense:                                    # (só o LOD0: o LOD1 não é medido)
+        dense_x(o)
     M.uv_world(o, tile=0.5)
     return o
 
@@ -576,7 +638,7 @@ def convert(pid: str, p: dict, o: dict) -> None:
     m = {"chrome": K._mat("chrome", "#e6ebf2", 1.0, 0.07), "gold": K._mat("paint_gold", "#f0b83a", 1.0, 0.22),
          "lamp_amber": K._mat("lamp_amber", "#ffb347", 0.0, 0.35, 2.5),
          "lamp_tail": K._mat("lamp_tail", "#ff2a2a", 0.0, 0.4, 2.5),
-         "neon": K._mat("deco_neon", "#2f7bff", 0.0, 0.5, 2.0)}
+         "neon": K._mat("deco_neon", "#2f7bff", 0.0, 0.5, 2.0), "plastic": K._mat("plastic", "#121214", 0.0, 0.55)}
     tex = T.textured_material(f"t419_{pid}", alb, None, ROUGH)
     px = image_px(src_img)
     tex.diffuse_color = (*[float(x) for x in px[..., :3].reshape(-1, 3).mean(0) ** 2.2], 1.0)
@@ -614,10 +676,18 @@ def convert(pid: str, p: dict, o: dict) -> None:
             x.name = x.name.replace(tex.name, tex1.name)
             x.data.name = x.name
     extra = []
-    if p["kind"] == "front" and p.get("back_plate"):
+    if p.get("back_plate"):
         for objs, pre in ((objs0, pid), (objs1, pid + "_lod1")):
-            bp = back_plate(m, info, objs)
-            bp.name = f"{pre}_BOT_chrome_plate"
+            lod0 = objs is objs0
+            bp = back_plate(m, info, objs) if p["kind"] == "front" else rear_plate(m, objs, lod0)
+            bp.name = f"{pre}_BOT_chrome_plate" if p["kind"] == "front" else f"{pre}_chrome_plate"
+            if p["kind"] == "front":             # barra de fixação na faixa de cima + painel escuro no meio (a peça
+                tb = top_bar(m, info, objs, lod0)  # encosta no nariz em qualquer altura, como os da oficina)
+                tb.name = f"{pre}_TOP_chrome_plate"
+                objs.append(tb)
+                mp = mid_panel(m, info, objs, lod0)
+                mp.name = f"{pre}_MID_plastic"
+                objs.append(mp)
             objs.append(bp)
     if p["kind"] == "front":
         extra = signal_points(objs0, p, info, pid)

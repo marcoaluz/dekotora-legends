@@ -1,9 +1,9 @@
 {
-  "glb_bytes": 451160,
+  "glb_bytes": 465988,
   "id": "rb_uroko_daichi",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
-  "lod1_glb_bytes": 242740,
-  "lod1_tris": 3600,
+  "lod1_glb_bytes": 243580,
+  "lod1_tris": 3612,
   "lod_m": 15.0,
   "material_tris": {
     "chrome": 7988,
@@ -32,5 +32,5 @@
     "albedo": 256,
     "lod1_albedo": 128
   },
-  "tris": 8000
+  "tris": 8380
 }

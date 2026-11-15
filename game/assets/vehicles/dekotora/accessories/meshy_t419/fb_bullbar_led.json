@@ -1,9 +1,9 @@
 {
-  "glb_bytes": 453452,
+  "glb_bytes": 485096,
   "id": "fb_bullbar_led",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; T-415 lote 2, encaixe T-419, 2026-11-14)",
-  "lod1_glb_bytes": 247972,
-  "lod1_tris": 3609,
+  "lod1_glb_bytes": 251868,
+  "lod1_tris": 3632,
   "lod_m": 15.0,
   "material_tris": {
     "chrome": 9786,
@@ -23,8 +23,8 @@
       0.215,
       0.2883
     ],
-    "depth": 0.3667,
-    "scale_x": 2.4255,
+    "depth": 0.4034,
+    "scale_x": 2.6681,
     "src_max": [
       0.4753,
       -0.08,
@@ -43,5 +43,5 @@
     "albedo": 256,
     "lod1_albedo": 128
   },
-  "tris": 8009
+  "tris": 8807
 }
