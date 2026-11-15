@@ -38,7 +38,7 @@ const OUT_DIR: String = "res://assets/ui/portraits/"
 const OUT_W: int = 512
 const OUT_H: int = 640
 const IDS: Array[String] = ["mechanic", "male_protagonist", "female_protagonist", "boss_kimono", "boss_yakuza",
-	"boss_night_drift", "boss_veteran", "boss_punk_goth", "boss_suit"]
+	"boss_night_drift", "boss_veteran", "boss_punk_goth", "boss_suit", "chefe1"]
 const EXPRESSIONS: Array[String] = ["talk", "win", "lose", "angry"]
 const RECTS: Dictionary = {
 	"mechanic": [186, 0, 480],
@@ -50,6 +50,7 @@ const RECTS: Dictionary = {
 	"boss_veteran": [260, 0, 640],
 	"boss_punk_goth": [285, 0, 560],
 	"boss_suit": [260, 0, 620],
+	"chefe1": [296, 0, 560],
 }
 
 
