@@ -1859,13 +1859,15 @@ Armadilhas:
 - Teste: `-- --only=meshy_parts_t421`
 - Sonda de encaixe: `godot --headless --path game -s res://tools_dev/probe_t421.gd -- --ids=... --stem=...`
 - Capturas: `PYTHONIOENCODING=utf-8 python -I tools/capture_t421.py [--only=ext,editor,thumbs]`
+- Capturas T-425: `PYTHONIOENCODING=utf-8 python -I tools/capture_t425.py --tag=antes|depois`
 - Armadilhas:
   1. Só o alto das costas da viseira encosta na testa. Por isso a viseira precisa de algo na altura toda nas costas (a régua preta) e o tampo com pelo menos 40% da altura.
   2. No para-choque da frente, TOP + BOT ≤ 0,28 m, para caber nas cabines chatas largas (vão de 0,345 m).
   3. No aviso de exclusivas, a "âncora" é a 1ª peça em ordem alfabética de arquivo. Os ids novos vêm depois dela.
-  4. Foguete "stretch" pode ter só o grupo TAIL.
+  4. Foguete da Meshy usa HEAD/MID/TAIL (T-425); o catálogo guarda `module_tris`/`module_tris_lod` e `triangles` = pior caso (2 lados, 10,6 m).
   5. Decida a classe de material ANTES de cortar a malha. A luz é limitável por `lamp_where`.
   6. Outra sessão mexe em `catalog.json` e nos `i18n`: commite esses arquivos por blob (só a sua parte), nunca o arquivo inteiro.
+  7. Depois de regerar .glb, rode `godot --headless --path game --import` antes dos testes, senão o teste lê o modelo antigo.
 
 ## HUD, T-410
 

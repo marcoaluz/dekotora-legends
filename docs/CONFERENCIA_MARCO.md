@@ -1482,6 +1482,23 @@ Compare com "Loops sintetizados (antigo)".
 - O cromo cobre as escamas do traseiro (o relevo some de perto).
 - O samurai não tem luz própria.
 
+## T-425 — A CONFERIR e A DECIDIR (foguetes dos chefes com o tamanho da caçamba, 2026-11-15)
+
+**O que mudou:** os foguetes da Meshy dos chefes (`rocket_ryu_missile_daichi` do Daichi e `rocket_deco_ship_renji` do Renji) agora cobrem a faixa inteira do teto da carga: cauda (aletas), meio (corpo esticado e repetido) e ponta (bico). Antes ficavam pequenos.
+
+**Imagens:** `docs/capturas_t425/`: antes (`t425_antes_daichi.png`, `t425_antes_renji.png`, `t425_antes_kits.png`) e depois (`t425_depois_daichi.png`, `t425_depois_renji.png`, `t425_depois_kits.png`, `t425_depois_perto.png`, `t425_depois_barras.png`).
+
+**Como testar (editor de rivais):**
+1. Menu > Editor de rivais > Daichi ou Renji > Foguete.
+2. Escolha "Foguete do dragão" (Daichi) ou "Foguete art déco" (Renji).
+3. Troque a cabine e a carga e veja que o foguete vai do início ao fim do teto.
+
+**Decisão para o Marco (opcional):**
+- Meio esticado 2x (atual) ou 3x (menos triângulos, escamas mais alongadas).
+
+**Riscos:**
+- De perto, o corpo do Daichi fica facetado e avermelhado (é a cor da textura).
+
 ## T-424 — A CONFERIR (torii e leque aceitam o baú, 2026-11-15)
 
 **O que mudou:** o torii do Daichi e o leque do Renji agora aceitam o baú. O baú fica no teto e o topo vai em cima, encolhido (0,45 a 0,75 do tamanho) até caber na altura máxima do teto. Nos baús do dragão e do santuário (sem tampa plana), o estrado ganha 4 pés (dourados no torii, cromados no leque). Sozinho, o topo continua com 1,24 m.

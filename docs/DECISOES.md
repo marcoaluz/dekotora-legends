@@ -3837,6 +3837,17 @@ Motivo: pedido do Marco (2026-11-15). Detalhes em `docs/STATUS.md` (seção "T-4
 
 Motivo: pedido do Marco (2026-11-14, remodelagem autorizada). Detalhes em `docs/STATUS.md` (seção "T-408") e `docs/CONFERENCIA_MARCO.md` (T-408). Números em `docs/AUDITORIA_PECAS.md` (seção 15).
 
+## 2026-11-15 · T-425 · foguetes da Meshy com o comprimento da caçamba
+
+**Decidido pelo Claude (confirmar).** Pedido do Marco: "o foguete está pequeno, deveria ser do tamanho da caçamba".
+
+- Foguete da Meshy em 3 módulos: HEAD = aletas (cauda); MID = trecho do corpo, espelhado e esticado 2x, repetido pelo jogo; TAIL = bico/cabeça de dragão.
+- Neon do meio do Daichi refeito como linha limpa.
+- Pior caso (2 lados, 10,6 m): LOD0 ~15 mil e LOD1 ~6,8 mil triângulos.
+- Alternativa pendente: esticar o meio 3x (~12,5 mil triângulos, escamas mais alongadas). Marco decide.
+
+Motivo: pedido do Marco (2026-11-15), commit 0bd7fff4. Detalhes em `docs/STATUS.md` (seção "T-421", pós-T-425) e `docs/CONFERENCIA_MARCO.md` (T-425).
+
 ## T-426 (2026-11-15)
 
 Marco escolheu `trovao_2_boom_sem_crack` para o raio do duelo (so trovao, sem som estranho). Primeiros 0,20 s aparados em cruzamento por zero; gatilho do `duel_intro.gd` inalterado. Candidato 1 de reserva.

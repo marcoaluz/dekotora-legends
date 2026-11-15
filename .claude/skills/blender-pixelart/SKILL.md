@@ -578,3 +578,9 @@ um problema visual não puder ser entendido pelos renders.
 - Chanfro de `mesh3d.cylinder` maior que metade da face do lado dobra a tampa. Já está limitado a 45%.
 - `build_t211_parts --only` duplica entradas no `catalog.json`. Copie o arquivo antes e restaure depois.
 - `bmesh` `recalc_face_normals` em perfil em zigue-zague escolhe o lado de dentro. Confira o volume depois de rodar.
+
+## Foguete da Meshy, T-425 (reduzir sem derreter)
+
+- Armadilha (a): no Decimate COLLAPSE com `vertex_group`, vértice com peso 0 ou fora do grupo NÃO se move. Serve para prender anéis de corte, mas se a meta for baixa demais o colapso destrói a região livre.
+- Armadilha (b): cortar a malha da Meshy em planos e simplificar cada pedaço separado abre fresta. Simplifique com os anéis presos e só então separe.
+- Armadilha (c): cascas sobrepostas da Meshy (fitas, camadas) limitam o quanto a malha pode ser reduzida.
