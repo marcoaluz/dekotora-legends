@@ -3740,3 +3740,26 @@ ElevenLabs e gera um arquivo por fala; solta em `docs/Personagens/<Nome - Apelid
 Padrão passam ao novo. V8 acelerando refeito com o clipe `v8_on_c` (periodicidade grave 0,23 → 0,75), 240 créditos,
 saldo 26.358 (reserva de 15.000 das vozes intacta). Testes que precisam dos sintetizados fixam `mode_override = "loops"`.
 Conferência em `docs/CONFERENCIA_MARCO.md` (seção T-418).
+
+## 2026-11-14 · T-419 · peças da Meshy do lote 2 no jogo (bull-bar, samurai, escamas e grade de neon)
+
+**Pedido: encaixar as 4 peças de carroceria da Meshy do lote 2 (T-415).** Decisões tomadas na execução:
+
+- **Quem é loja e quem é exclusiva**: o bull-bar cromado com LED âmbar (`fb_bullbar_led`) vai para a LOJA, em todas as
+  cabines, raridade incomum. O para-choque samurai (`fb_samurai_daichi`), o traseiro de escamas (`rb_uroko_daichi`) e a
+  grade de neon azul do Renji (`grille_neon_renji`) são EXCLUSIVAS (flag `boss_parts_t399`, lendárias, preço 0), fora da
+  loja. As antigas (`fb_ryu_daichi`, `rb_ryu_daichi`, `grille_deco_renji`) ficam como alternativa (`alt_of`).
+- **Materiais por cor do triângulo, sem bake**: a malha e o UV da Meshy ficam como estão. Cada triângulo recebe um
+  material pela cor da imagem (cromo, ouro, luz âmbar, lanterna, neon). A luz só acende quando pelo menos 70% das
+  amostras do triângulo são da cor: um triângulo grande com a lanterna pintada num canto acendia inteiro pela média.
+- **Para-choques da frente cortados em faixas TOP/MID/BOT**, ao longo de x (dense_x). O juiz de encosto
+  (`StripFit.problems`) mede pelos VÉRTICES; uma caixa de 8 vértices só encostava nas pontas. A faixa MID estica de
+  0,35 m (nas chatas largas) a 0,82 m (na chata).
+- **Bull-bar sem abas laterais**: as abas entrariam na porta. Ganhou barra e painel de fixação. A versão com abas
+  (BumperWrap) dá mais trabalho e fica como opção, a decidir pelo Marco.
+- **LOD1 dos para-choques da frente separado no FrameFit**: o FrameFit "bumper" estica o LOD1 do catálogo (`part_lod1`)
+  igual ao LOD0 e o deixa separado (`AccessoryCatalog.set_lod_ranges`). Sem isso o LOD1 ficava fora do merge.
+- **HAYATE**: a caixa do encaixe recua junto com o `part_snap`. Na HAYATE o ponto e a caixa têm o mesmo erro da placa
+  de fábrica, então a caixa vai junto.
+- **Preço do bull-bar = PROPOSTA** (32.000 ¥, Destaque 20, fama mínima 20): ver `docs/BALANCEAMENTO.md` (T-419) e a
+  decisão em `docs/CONFERENCIA_MARCO.md` (T-419).

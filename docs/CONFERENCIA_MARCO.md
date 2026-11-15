@@ -1445,3 +1445,39 @@ Opções > Áudio > Som do motor como "Loops sintetizados (antigo)".
 Compare com "Loops sintetizados (antigo)".
 
 **A decidir:** o grave do V8 acelerando ficou bom ou embolou (+3,5 dB contra os loops)?
+
+## T-419 — A CONFERIR e A DECIDIR (4 peças da Meshy do lote 2 no jogo: bull-bar, samurai, escamas e grade de neon, 2026-11-14)
+
+**Qual é qual:**
+- Bull-bar cromado com LED âmbar: peça da LOJA (para-choque frontal), em todas as cabines.
+- Para-choque samurai e traseiro de escamas (Daichi) e grade de neon azul (Renji): EXCLUSIVAS, só no editor de rivais,
+  fora da loja. As antigas do Daichi e do Renji continuam como alternativa.
+
+**Como testar (loja):**
+1. Garagem > DECORAÇÃO > FRENTE > Para-choque frontal: escolha o bull-bar com LED âmbar e INSTALAR.
+2. Veja nas cabines (`docs/capturas_t419/t419_bullbar_cabines.png`) que ele cabe em todas.
+
+**Como testar (editor de rivais):**
+1. Menu > Editor de rivais > Daichi Shirogane (ou Renji Kuroda) > Garagem.
+2. Cada peça exclusiva mostra "Exclusiva de ..." na ficha.
+3. Instale o para-choque samurai e o traseiro de escamas (Daichi), ou a grade de neon azul (Renji).
+4. Botão NOITE (embaixo, à direita): as lanternas do traseiro e o neon da grade acendem.
+
+**Imagens:** `docs/capturas_t419/`: `t419_pecas.png` (as 4 peças), `t419_bullbar_cabines.png` (bull-bar nas cabines),
+`t419_daichi_caminhao.png`, `t419_renji_caminhao.png`, `t419_editor.png`; as peças sozinhas em
+`t419_blender_fb_bullbar_led.png`, `t419_blender_fb_samurai_daichi.png`, `t419_blender_rb_uroko_daichi.png` e
+`t419_blender_grille_neon_renji.png`.
+
+**Números:** LOD0 de 8.000 a 8.800 triângulos, LOD1 de 3.600 (limite 4.500). Peso no APK das 4 peças com miniaturas:
+2,32 MB (limite do teste 2,5).
+
+**A decidir:**
+1. Preço do bull-bar (proposta): 32.000 ¥, Destaque 20, fama mínima 20, raridade incomum. Aceita ou muda?
+2. Neon vermelho no samurai: o modelo não tem luz própria. Quer um neon vermelho do Daichi nele?
+3. Montar as peças novas nos caminhões dos chefes, ou deixar só no editor de rivais?
+4. Bull-bar com abas laterais (mais trabalho: versão BumperWrap), ou como está (sem abas)?
+
+**Riscos:**
+- O LED âmbar do bull-bar quase não se destaca do cromo à noite.
+- O cromo cobre as escamas do traseiro (o relevo some de perto).
+- O samurai não tem luz própria.

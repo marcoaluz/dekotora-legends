@@ -1832,3 +1832,19 @@ Armadilhas:
 - Padrão = `el` desde a T-418 (`game/data/audio/engine_audio.tres`: `mode` e `mode_mobile` = "el"). Os sintetizados e os loops antigos continuam como opção.
 - Testes que precisam dos sintetizados devem fixar `mode_override = "loops"` (ver `tests/test_t197_audio.gd`).
 - Refazer uma voz do el: `python -P tools/el_engine_t404.py --voices v8`. Depois de regerar, voltar com `git checkout` os `.ogg` que não mudaram (a codificação OGG não sai byte a byte igual) e rodar `--measure --voices v8` para o relatório bater com os md5.
+
+## Peças da Meshy do lote 2 (T-419)
+
+- Peças (Blender, a partir da raiz; ID = id da peça, vários separados por vírgula): `"$BLENDER" -b --factory-startup -P blender/scripts/build_t419_parts.py -- --only ID[,ID] [--no-preview]`
+- Dados: `python -I tools/gen_t419_data.py`
+- Texturas: `bash tools/import_textures_3d.sh game/assets/vehicles/dekotora/accessories/meshy_t419 game/assets/vehicles/dekotora/accessories/meshy_t419/lod`
+- Teste: `-- --only=meshy_parts_t419`
+- Capturas: `PYTHONIOENCODING=utf-8 python -I tools/capture_t419.py [--only=ext,editor,thumbs]`
+- Sonda de encaixe: `godot --headless --path game -s res://tools_dev/probe_t419.gd -- --ids=... --stem=...`
+- Armadilhas:
+  1. O juiz de encosto (`StripFit` / `FrameFit`) mede pelos VÉRTICES: uma caixa de 8 vértices só encosta nas pontas.
+     Corte o para-choque ao longo de x (`dense_x`), em faixas.
+  2. O LOD1 do catálogo, num fit "bumper", fica fora do merge: ele precisa de `part_lod` e de
+     `AccessoryCatalog.set_lod_ranges`.
+  3. Triângulo grande da Meshy com lanterna pintada num canto acende inteiro se a classe for pela média da cor.
+     Classifique pela fração de amostras (70%).

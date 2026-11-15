@@ -80,3 +80,5 @@ game/assets/characters/*/remesh.glb
 
 # Imagens de conceito dos personagens (originais pesados da Meshy; os retratos do jogo ficam em game/assets/ui/portraits/)
 docs/Personagens/
+docs/capturas/novos/**/*.glb
+docs/capturas/novos/**/_textures/

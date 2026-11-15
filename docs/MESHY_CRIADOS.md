@@ -67,3 +67,14 @@ Encaixadas na T-416 (simplificadas por decimate). Os refinos da T-413 e os model
 | `int_shift_dragon_t416` | `d3` (T-415, câmbio com cabeça de dragão) | `assets/vehicles/dekotora/interior/meshy_t416/` |
 
 Nenhum crédito novo nesta tarefa.
+
+### T-419 (2026-11-14): lote 2 no jogo (sem créditos novos)
+
+| Id da Meshy (lote 2) | Peça | Estado | Id no jogo |
+| --- | --- | --- | --- |
+| `a1_para_choque_bullbar` | para-choque bull-bar com LED âmbar | no jogo (T-419) | `fb_bullbar_led` (loja, todas as cabines) |
+| `a2_para_choque_samurai` | para-choque samurai | no jogo (T-419) | `fb_samurai_daichi` (exclusiva do Daichi) |
+| `b1_traseiro_escamas` | traseiro de escamas de dragão | no jogo (T-419) | `rb_uroko_daichi` (exclusiva do Daichi) |
+| `c2_grade_neon` | grade com medalhão de neon azul | no jogo (T-419) | `grille_neon_renji` (exclusiva do Renji) |
+
+Malhas e UV da Meshy mantidos; materiais por cor do triângulo (sem bake). Para-choques da frente em faixas TOP/MID/BOT.

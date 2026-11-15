@@ -862,3 +862,16 @@ Os 3 de interior vão para a loja, raridade incomum, peso 0 (como todo interior)
 | Câmbio de dragão de ouro | Câmbio (interior, `int_shift`) | `int_shift_dragon_t416` | 14.000 | 10 | incomum; peso 0 |
 | Grade da cabeça do dragão de ouro (Daichi) | Grade frontal | `grille_ryujin_daichi` | 0 | 22 | exclusiva do Daichi |
 | Baú do santuário do dragão (Daichi) | Teto (segunda parte do teto) | `roofbox_shrine_daichi` | 0 | 30 | exclusiva do Daichi |
+
+## Peças da Meshy do lote 2 (T-419, 2026-11-14) — PROPOSTA
+
+Preço e Destaque **propostos**, ainda não aprovados pelo Marco (decisão pendente em `docs/CONFERENCIA_MARCO.md`, seção T-419).
+Só o bull-bar vai para a loja. As 3 exclusivas do Daichi e do Renji ficam fora da loja, com preço 0 e raridade lendária
+(flag `boss_parts_t399`); Destaque, fama e peso delas não foram definidos.
+
+| Peça | Encaixe | Id | Preço ¥ | Destaque | Fama mín. | Raridade | Peso | Durabilidade | Obs. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bull-bar cromado com LED âmbar | Para-choque frontal | `fb_bullbar_led` | 32.000 | 20 | 20 | incomum | 360 kg | 240 | loja, todas as cabines |
+| Para-choque samurai (Daichi) | Para-choque frontal | `fb_samurai_daichi` | 0 | não definido | não definida | lendária | não definido | não definida | exclusiva; alternativa `fb_ryu_daichi` |
+| Traseiro de escamas (Daichi) | Traseiro | `rb_uroko_daichi` | 0 | não definido | não definida | lendária | não definido | não definida | exclusiva; alternativa `rb_ryu_daichi` |
+| Grade de neon azul (Renji) | Grade frontal | `grille_neon_renji` | 0 | não definido | não definida | lendária | não definido | não definida | exclusiva; alternativa `grille_deco_renji` |
