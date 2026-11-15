@@ -1,0 +1,38 @@
+{
+  "glb_bytes": 373800,
+  "id": "visor_ryu_megane_daichi",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+  "lod1_glb_bytes": 160540,
+  "lod1_tris": 1999,
+  "lod_m": 15.0,
+  "material_tris": {
+    "deco_neon": 2853,
+    "paint_gold": 4538,
+    "t421_visor_ryu_megane_daichi": 5104
+  },
+  "place": {
+    "scale": [
+      2.2272,
+      1.3642,
+      0.3957
+    ],
+    "src_max": [
+      0.4734,
+      0.2937,
+      0.2522
+    ],
+    "src_min": [
+      -0.4695,
+      -0.2927,
+      -0.2532
+    ]
+  },
+  "source": "d1_viseira_daichi",
+  "source_tris": 12495,
+  "task": "T-421",
+  "textures": {
+    "albedo": 256,
+    "lod1_albedo": 128
+  },
+  "tris": 6000
+}

@@ -1,0 +1,35 @@
+{
+  "glb_bytes": 726484,
+  "id": "deck_fan_renji",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+  "lod1_glb_bytes": 287876,
+  "lod1_tris": 3151,
+  "lod_m": 15.0,
+  "material_tris": {
+    "chrome": 4286,
+    "deco_neon": 1827,
+    "t421_deck_fan_renji": 3923
+  },
+  "place": {
+    "height": 1.246,
+    "scale": 1.295,
+    "src_max": [
+      0.4788,
+      0.1125,
+      0.4426
+    ],
+    "src_min": [
+      -0.4788,
+      -0.116,
+      -0.4426
+    ]
+  },
+  "source": "c2_topo_renji",
+  "source_tris": 10036,
+  "task": "T-421",
+  "textures": {
+    "albedo": 512,
+    "lod1_albedo": 128
+  },
+  "tris": 8552
+}

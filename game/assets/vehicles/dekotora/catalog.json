@@ -21501,6 +21501,832 @@
         2.0,
         5.0
       ]
+    },
+    {
+      "id": "deck_torii_daichi",
+      "name": "Deque do portal torii do dragão",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/deck_torii_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/deck_torii_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.056,
+        "y": 1.238,
+        "z": 0.884
+      },
+      "bounds_godot": [
+        [
+          -1.028,
+          0.0,
+          -0.872
+        ],
+        [
+          1.028,
+          1.238,
+          0.012
+        ]
+      ],
+      "triangles": 9323,
+      "triangles_lod": 3923,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_body",
+        "deco_neon",
+        "deco_trim",
+        "lamp_ruby",
+        "paint_gold",
+        "t421_deck_torii_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_deck_torii_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_oyabun",
+      "alt_of": "deck_oyabun_daichi",
+      "meshy": {
+        "source": "c1_topo_daichi",
+        "place": {
+          "src_min": [
+            -0.4807,
+            -0.1179,
+            -0.4441
+          ],
+          "src_max": [
+            0.4807,
+            0.1179,
+            0.4373
+          ],
+          "scale": 1.2898,
+          "height": 1.237
+        }
+      },
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.1,
+      "light_anim": "wave"
+    },
+    {
+      "id": "deck_fan_renji",
+      "name": "Deque do leque de arranha-céus",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/deck_fan_renji.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/deck_fan_renji_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.024,
+        "y": 1.246,
+        "z": 0.884
+      },
+      "bounds_godot": [
+        [
+          -1.012,
+          0.0,
+          -0.872
+        ],
+        [
+          1.012,
+          1.246,
+          0.012
+        ]
+      ],
+      "triangles": 8552,
+      "triangles_lod": 3151,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "t421_deck_fan_renji"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_deck_fan_renji_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_suit",
+      "alt_of": "deck_crown_renji",
+      "meshy": {
+        "source": "c2_topo_renji",
+        "place": {
+          "src_min": [
+            -0.4788,
+            -0.116,
+            -0.4426
+          ],
+          "src_max": [
+            0.4788,
+            0.1125,
+            0.4426
+          ],
+          "scale": 1.295,
+          "height": 1.246
+        }
+      },
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.1,
+      "light_anim": "wave"
+    },
+    {
+      "id": "visor_ryu_uroko_daichi",
+      "name": "Viseira das escamas de ouro",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/visor_ryu_uroko_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/visor_ryu_uroko_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.099,
+        "y": 0.195,
+        "z": 0.388
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          -0.0,
+          -0.389
+        ],
+        [
+          1.05,
+          0.195,
+          -0.001
+        ]
+      ],
+      "triangles": 5000,
+      "triangles_lod": 1799,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_neon",
+        "paint_gold",
+        "t421_visor_ryu_uroko_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_visor_ryu_uroko_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_oyabun",
+      "alt_of": "visor_ryu_daichi",
+      "meshy": {
+        "source": "d1b_viseira_daichi",
+        "place": {
+          "src_min": [
+            -0.4773,
+            -0.1287,
+            -0.0662
+          ],
+          "src_max": [
+            0.4773,
+            0.1306,
+            0.0637
+          ],
+          "scale": 1.5,
+          "ends_src": 0.4,
+          "mid_stretch": 1.557
+        }
+      },
+      "mount_point": "SOCKET_visor",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "visor",
+      "fit": "uniform",
+      "nominal_w": 2.1
+    },
+    {
+      "id": "visor_deco_sky_renji",
+      "name": "Viseira da linha de arranha-céus",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/visor_deco_sky_renji.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/visor_deco_sky_renji_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 0.223,
+        "z": 0.334
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          -0.0,
+          -0.334
+        ],
+        [
+          1.05,
+          0.223,
+          -0.0
+        ]
+      ],
+      "triangles": 5000,
+      "triangles_lod": 1798,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "t421_visor_deco_sky_renji"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_visor_deco_sky_renji_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_suit",
+      "alt_of": "visor_deco_renji",
+      "meshy": {
+        "source": "d2b_viseira_renji",
+        "place": {
+          "src_min": [
+            -0.4753,
+            -0.1091,
+            -0.0754
+          ],
+          "src_max": [
+            0.4753,
+            0.114,
+            0.073
+          ],
+          "scale": 1.5,
+          "ends_src": 0.4,
+          "mid_stretch": 1.562
+        }
+      },
+      "mount_point": "SOCKET_visor",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "visor",
+      "fit": "uniform",
+      "nominal_w": 2.1
+    },
+    {
+      "id": "visor_ryu_megane_daichi",
+      "name": "Viseira óculos do dragão",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/visor_ryu_megane_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/visor_ryu_megane_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.1,
+        "y": 0.2,
+        "z": 0.8
+      },
+      "bounds_godot": [
+        [
+          -1.05,
+          -0.0,
+          -0.8
+        ],
+        [
+          1.05,
+          0.2,
+          -0.0
+        ]
+      ],
+      "triangles": 6000,
+      "triangles_lod": 1999,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "deco_neon",
+        "paint_gold",
+        "t421_visor_ryu_megane_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_visor_ryu_megane_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_oyabun",
+      "alt_of": "visor_ryu_daichi",
+      "meshy": {
+        "source": "d1_viseira_daichi",
+        "place": {
+          "src_min": [
+            -0.4695,
+            -0.2927,
+            -0.2532
+          ],
+          "src_max": [
+            0.4734,
+            0.2937,
+            0.2522
+          ],
+          "scale": [
+            2.2272,
+            1.3642,
+            0.3957
+          ]
+        }
+      },
+      "mount_point": "SOCKET_visor",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "visor",
+      "fit": "uniform",
+      "nominal_w": 2.1
+    },
+    {
+      "id": "visor_deco_specs_renji",
+      "name": "Viseira óculos art déco",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/visor_deco_specs_renji.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/visor_deco_specs_renji_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.101,
+        "y": 0.2,
+        "z": 0.8
+      },
+      "bounds_godot": [
+        [
+          -1.051,
+          0.0,
+          -0.8
+        ],
+        [
+          1.05,
+          0.2,
+          0.0
+        ]
+      ],
+      "triangles": 5999,
+      "triangles_lod": 1999,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "t421_visor_deco_specs_renji"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_visor_deco_specs_renji_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_suit",
+      "alt_of": "visor_deco_renji",
+      "meshy": {
+        "source": "d2_viseira_renji",
+        "place": {
+          "src_min": [
+            -0.4744,
+            -0.2976,
+            -0.1677
+          ],
+          "src_max": [
+            0.4739,
+            0.2976,
+            0.1648
+          ],
+          "scale": [
+            2.2146,
+            1.3441,
+            0.6015
+          ]
+        }
+      },
+      "mount_point": "SOCKET_visor",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "visor",
+      "fit": "uniform",
+      "nominal_w": 2.1
+    },
+    {
+      "id": "rocket_ryu_missile_daichi",
+      "name": "Foguete do dragão",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/rocket_ryu_missile_daichi.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/rocket_ryu_missile_daichi_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 0.16,
+        "y": 0.174,
+        "z": 1.106
+      },
+      "bounds_godot": [
+        [
+          -0.165,
+          -0.0,
+          -2.207
+        ],
+        [
+          -0.004,
+          0.174,
+          -1.1
+        ]
+      ],
+      "triangles": 5024,
+      "triangles_lod": 1624,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "lamp_tail",
+        "paint_gold",
+        "t421_rocket_ryu_missile_daichi"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_rocket_ryu_missile_daichi_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_vermelho",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_oyabun",
+      "alt_of": "rocket_ryu_daichi",
+      "meshy": {
+        "source": "a1_foguete_daichi",
+        "place": {
+          "src_min": [
+            -0.4753,
+            -0.1135,
+            -0.1228
+          ],
+          "src_max": [
+            0.4763,
+            0.1135,
+            0.1238
+          ],
+          "scale": 0.7047,
+          "length": 1.107,
+          "body_bottom": 0.0185,
+          "body_r": 0.0684
+        }
+      },
+      "mount_point": "SOCKET_rocket_r",
+      "mount_point_left": "SOCKET_rocket_l",
+      "mirror_for_left": true,
+      "socket": "rocket_r",
+      "socket_left": "rocket_l",
+      "fit": "stretch",
+      "nominal_w": 0.17,
+      "stretch": {
+        "head": 0.1,
+        "mid": 1.0,
+        "tail": 1.109
+      },
+      "min_scale": 0.7,
+      "max_scale": 1.65,
+      "wide_k": 1.0,
+      "broken_tilt": [
+        0.0,
+        5.0
+      ]
+    },
+    {
+      "id": "rocket_deco_ship_renji",
+      "name": "Foguete art déco",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/rocket_deco_ship_renji.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/rocket_deco_ship_renji_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 0.16,
+        "y": 0.189,
+        "z": 1.106
+      },
+      "bounds_godot": [
+        [
+          -0.165,
+          0.0,
+          -2.206
+        ],
+        [
+          -0.005,
+          0.189,
+          -1.1
+        ]
+      ],
+      "triangles": 5024,
+      "triangles_lod": 1622,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "t421_rocket_deco_ship_renji"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_rocket_deco_ship_renji_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_suit",
+      "alt_of": "rocket_deco_renji",
+      "meshy": {
+        "source": "a2_foguete_renji",
+        "place": {
+          "src_min": [
+            -0.4749,
+            -0.157,
+            -0.1345
+          ],
+          "src_max": [
+            0.4749,
+            0.1565,
+            0.134
+          ],
+          "scale": 0.7057,
+          "length": 1.106,
+          "body_bottom": 0.0454,
+          "body_r": 0.0494
+        }
+      },
+      "mount_point": "SOCKET_rocket_r",
+      "mount_point_left": "SOCKET_rocket_l",
+      "mirror_for_left": true,
+      "socket": "rocket_r",
+      "socket_left": "rocket_l",
+      "fit": "stretch",
+      "nominal_w": 0.17,
+      "stretch": {
+        "head": 0.1,
+        "mid": 1.0,
+        "tail": 1.108
+      },
+      "min_scale": 0.7,
+      "max_scale": 1.65,
+      "wide_k": 1.0,
+      "broken_tilt": [
+        0.0,
+        5.0
+      ]
+    },
+    {
+      "id": "fb_deco_sky_renji",
+      "name": "Para-choque das aletas de arranha-céu",
+      "category": "front",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/fb_deco_sky_renji.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/fb_deco_sky_renji_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.3,
+        "y": 0.55,
+        "z": 0.24
+      },
+      "bounds_godot": [
+        [
+          -1.15,
+          -0.55,
+          -0.24
+        ],
+        [
+          1.15,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "triangles": 7737,
+      "triangles_lod": 2432,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "plastic",
+        "t421_fb_deco_sky_renji"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_fb_deco_sky_renji_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_suit",
+      "alt_of": "fb_deco_renji",
+      "meshy": {
+        "source": "b1_pc_dianteiro_renji",
+        "place": {
+          "src_min": [
+            -0.4749,
+            -0.1819,
+            -0.238
+          ],
+          "src_max": [
+            0.4749,
+            0.1843,
+            0.2395
+          ],
+          "scale_x": 2.4218,
+          "bands_m": [
+            -0.55,
+            -0.42000000000000004,
+            -0.2,
+            0.0
+          ],
+          "zmap": [
+            [
+              -0.238,
+              -0.55
+            ],
+            [
+              -0.12,
+              -0.42
+            ],
+            [
+              -0.03,
+              -0.2
+            ],
+            [
+              0.09,
+              -0.125
+            ],
+            [
+              0.24,
+              0.0
+            ]
+          ]
+        }
+      },
+      "mount_point": "SOCKET_front_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "front_bumper",
+      "fit": "bumper",
+      "nominal_w": 2.3,
+      "vfit": {
+        "top": 0.2,
+        "mid": 0.22,
+        "bot": 0.13,
+        "target": 0.55
+      },
+      "broken_tilt": [
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "id": "rb_deco_sky_renji",
+      "name": "Para-choque traseiro das colunas de luz ciano",
+      "category": "rear",
+      "model": "res://assets/vehicles/dekotora/accessories/meshy_t421/rb_deco_sky_renji.glb",
+      "model_lod": "res://assets/vehicles/dekotora/accessories/meshy_t421/lod/rb_deco_sky_renji_lod1.glb",
+      "lod_m": 15.0,
+      "dimensions_m": {
+        "x": 2.42,
+        "y": 0.62,
+        "z": 0.32
+      },
+      "bounds_godot": [
+        [
+          -1.21,
+          -0.62,
+          -0.0
+        ],
+        [
+          1.21,
+          0.0,
+          0.32
+        ]
+      ],
+      "triangles": 6404,
+      "triangles_lod": 2036,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_neon",
+        "lamp_tail",
+        "t421_rb_deco_sky_renji"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t421_rb_deco_sky_renji_day.png",
+      "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "default_color": "preto_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-421, 2026-11-15): peças da Meshy dos chefes Daichi e Renji; ouro, cromo, neon e luz acesos",
+      "pods": 0,
+      "stack": null,
+      "rare": true,
+      "boss_t421": "boss_suit",
+      "alt_of": "rb_deco_renji",
+      "meshy": {
+        "source": "b2_pc_traseiro_renji",
+        "place": {
+          "src_min": [
+            -0.4768,
+            -0.1111,
+            -0.1345
+          ],
+          "src_max": [
+            0.4768,
+            0.1135,
+            0.1345
+          ],
+          "scale_x": 2.5377,
+          "depth": 0.3,
+          "height": 0.62
+        }
+      },
+      "mount_point": "SOCKET_rear_bumper",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "socket": "rear_bumper",
+      "fit": "uniform",
+      "nominal_w": 2.42
     }
   ]
 }

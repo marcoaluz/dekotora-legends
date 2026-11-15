@@ -1,0 +1,36 @@
+{
+  "glb_bytes": 279328,
+  "id": "visor_ryu_uroko_daichi",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
+  "lod1_glb_bytes": 125228,
+  "lod1_tris": 1799,
+  "lod_m": 15.0,
+  "material_tris": {
+    "deco_neon": 63,
+    "paint_gold": 8396,
+    "t421_visor_ryu_uroko_daichi": 2777
+  },
+  "place": {
+    "ends_src": 0.4,
+    "mid_stretch": 1.557,
+    "scale": 1.5,
+    "src_max": [
+      0.4773,
+      0.1306,
+      0.0637
+    ],
+    "src_min": [
+      -0.4773,
+      -0.1287,
+      -0.0662
+    ]
+  },
+  "source": "d1b_viseira_daichi",
+  "source_tris": 11236,
+  "task": "T-421",
+  "textures": {
+    "albedo": 256,
+    "lod1_albedo": 128
+  },
+  "tris": 5000
+}
