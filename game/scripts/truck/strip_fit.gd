@@ -32,6 +32,7 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 	var st: Dictionary = entry.get("stretch", {})
 	var mid_len: float = float(st.get("mid", 1.0))
 	var jobs: Array = []                      # [MeshInstance3D, Array[Transform3D]]
+	var lod_jobs: Array = []                  # T-421: LOD1 do catalogo (filho part_lod1) montado igual, mas separado
 	if String(entry.get("fit", "")) == "stretch":
 		var head: float = float(st.get("head", 0.0))
 		var tail: float = float(st.get("tail", 0.0))
@@ -52,12 +53,13 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 		var tail_x: Transform3D = Transform3D(Basis.IDENTITY, Vector3(0, 0, -(n * mid_len * sz - mid_len)))
 		for mi in _meshes(node):
 			var nm: String = String(mi.name)
+			var dst: Array = lod_jobs if mi.has_meta("part_lod") else jobs
 			if nm.contains("_MID_"):
-				jobs.append([mi, mids])
+				dst.append([mi, mids])
 			elif nm.contains("_TAIL_"):
-				jobs.append([mi, [tail_x]])
+				dst.append([mi, [tail_x]])
 			else:
-				jobs.append([mi, [Transform3D.IDENTITY]])
+				dst.append([mi, [Transform3D.IDENTITY]])
 	else:
 		node.scale = Vector3.ONE
 		var xs: Array[Transform3D] = []
@@ -77,6 +79,11 @@ static func apply(node: Node3D, data: Dictionary, entry: Dictionary, side: Strin
 		for mi in _meshes(node):
 			jobs.append([mi, xs])
 	_merge(node, jobs, String(entry.get("id", "part")))
+	if not lod_jobs.is_empty():                   # T-421: foguete da Meshy com LOD (como o FrameFit da T-419)
+		var lod_node: Node3D = node.get_node_or_null("part_lod1") as Node3D
+		if lod_node != null:
+			_merge(lod_node, lod_jobs, String(entry.get("id", "part")) + "_lod1")
+			AccessoryCatalog.set_lod_ranges(node, entry)
 	var fade: float = float(entry.get("fade_end", 0.0))
 	if fade > 0.0:
 		for mi in _meshes(node):

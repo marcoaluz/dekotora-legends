@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"rb_deco_sky_renji"
+display_key = "part.rb_deco_sky_renji"
+slot = &"rear_bumper"
+zones = PackedStringArray("rear")
+weight_kg = 330.0
+durability = 200.0
+fame = 42
+accessory_id = "rb_deco_sky_renji"
+rarity = &"lendaria"
+shop_hidden = true
+unlock_flag = &"boss_parts_t399"
+rival_exclusive = "boss_suit"
+alt_of = "rb_deco_renji"

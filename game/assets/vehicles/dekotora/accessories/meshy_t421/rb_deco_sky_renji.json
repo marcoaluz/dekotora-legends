@@ -1,9 +1,9 @@
 {
-  "glb_bytes": 317460,
+  "glb_bytes": 285028,
   "id": "rb_deco_sky_renji",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
-  "lod1_glb_bytes": 136096,
-  "lod1_tris": 2036,
+  "lod1_glb_bytes": 124052,
+  "lod1_tris": 1735,
   "lod_m": 15.0,
   "material_tris": {
     "chrome": 8831,
@@ -32,5 +32,5 @@
     "albedo": 256,
     "lod1_albedo": 128
   },
-  "tris": 6404
+  "tris": 5404
 }

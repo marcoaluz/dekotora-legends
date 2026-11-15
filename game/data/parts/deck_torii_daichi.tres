@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"deck_torii_daichi"
+display_key = "part.deck_torii_daichi"
+slot = &"andon"
+zones = PackedStringArray("roof")
+weight_kg = 125.0
+durability = 45.0
+fame = 48
+accessory_id = "deck_torii_daichi"
+rarity = &"lendaria"
+shop_hidden = true
+unlock_flag = &"boss_parts_t399"
+rival_exclusive = "boss_oyabun"
+alt_of = "deck_oyabun_daichi"

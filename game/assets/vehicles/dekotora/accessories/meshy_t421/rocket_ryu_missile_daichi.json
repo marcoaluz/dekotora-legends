@@ -1,9 +1,9 @@
 {
-  "glb_bytes": 329656,
+  "glb_bytes": 306564,
   "id": "rocket_ryu_missile_daichi",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
-  "lod1_glb_bytes": 136084,
-  "lod1_tris": 1624,
+  "lod1_glb_bytes": 124804,
+  "lod1_tris": 1424,
   "lod_m": 15.0,
   "material_tris": {
     "deco_neon": 547,
@@ -34,5 +34,5 @@
     "albedo": 256,
     "lod1_albedo": 128
   },
-  "tris": 5024
+  "tris": 4524
 }

@@ -38,7 +38,9 @@ const KNOWN: Dictionary = {
 }
 ## Medidas nas 7 cabines SEM entrar no rodizio nem nos sorteios (o resto do plano e as 20 montagens ficam iguais).
 ## T-389: o para-choque de fabrica (todo caminhao novo) no modelo da oficina. T-419: o bull-bar da Meshy (loja).
-const ALL_CABS: Array[String] = ["fb_basic", "fb_bullbar_led"]
+## T-423: as 4 pecas externas da Meshy da T-390 (loja); as montagens aleatorias delas ficam em test_meshy_parts_t423.
+const ALL_CABS: Array[String] = ["fb_basic", "fb_bullbar_led", "wheel_spike_chrome", "stack_shield_chrome",
+	"grille_crest_chrome", "fb_fog_chrome"]
 ## "id@carga" -> motivo (nao mede so naquela carga): precisa medir o encaixe de novo no Blender (lista B da Parte 2).
 const KNOWN_COMBO: Dictionary = {
 	"stack_j_amber@dump": "protetor da cacamba ocupa o vao cabine-carga (8-10 cm; encaixe exhaust_stacks a medir de novo)",
@@ -72,6 +74,8 @@ const LEVE_OK: Dictionary = {
 	"grille_ryujin_daichi": [0.05, "grade embutida no vao entre os farois (T-416, a mesma moldura da T-399)"],
 	"stack_ryu_daichi": [0.05, "preso no poste cromado da quina da carga (T-399, como os da loja)"],
 	"stack_deco_renji": [0.05, "preso no poste cromado da quina da carga (T-399, como os da loja)"],
+	"stack_shield_chrome": [0.05, "abracadeiras da protecao furada presas no poste da quina da carga (T-423, como os da loja)"],
+	"grille_crest_chrome": [0.05, "grade embutida no vao entre os farois (T-423, como as da loja)"],
 	"aux_cannon": [0.03, "pe/alca do farol auxiliar preso no para-choque de fabrica"],
 	"aux_round_lamps_pair": [0.03, "pe/alca do farol auxiliar preso no para-choque de fabrica"],
 	"aux_square_pair": [0.03, "pe/alca do farol auxiliar preso no para-choque de fabrica"],
@@ -476,9 +480,14 @@ func test_hidden_parts_in_random_loadouts() -> void:
 	var slots: Array = by_slot.keys()
 	slots.sort()
 	# T-416: as pecas da Meshy do Daichi (alternativas das da T-399) vao no fim: as montagens das outras ficam iguais
+	# T-421: as pecas novas dos chefes (catalogo "boss_t421") depois de todas: os sorteios das outras ficam iguais
+	var cat: AccessoryCatalog = AccessoryCatalog.get_instance()
+	var t421: Array[PartDef] = hidden.filter(func(d: PartDef) -> bool: return cat.entry(d.accessory_id).has("boss_t421"))
+	hidden = hidden.filter(func(d: PartDef) -> bool: return not cat.entry(d.accessory_id).has("boss_t421"))
 	var late: Array[PartDef] = hidden.filter(func(d: PartDef) -> bool: return d.alt_of != "")
 	hidden = hidden.filter(func(d: PartDef) -> bool: return d.alt_of == "")
 	hidden.append_array(late)
+	hidden.append_array(t421)
 	var k: int = 0
 	for hd in hidden:
 		for rep in 3:

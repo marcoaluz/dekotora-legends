@@ -48,10 +48,11 @@ def split_plane(ob, co, no) -> None:
     ob.data.update()
 
 
-def clean(ob) -> None:
+def clean(ob, dist: float = 1e-6) -> None:
+    """Sem triângulo degenerado. `dist` maior no LOD1 (colapso deixa lascas finas que o importador do Godot solta)."""
     bm = bmesh.new()
     bm.from_mesh(ob.data)
-    bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:])
+    bmesh.ops.dissolve_degenerate(bm, dist=dist, edges=bm.edges[:])
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bad = [f for f in bm.faces if f.calc_area() < 2e-8]          # (MeshAudit.AREA_EPS = 1e-8 m2 no jogo)
     if bad:
@@ -229,7 +230,7 @@ def by_material(groups: dict, pid: str) -> list:
     """Objetos finais <pid>_<GRUPO>_<material> (o jogo lê TOP_/MID_/BOT_/CEN_/TAIL_ no nome)."""
     out = []
     for g, ob in sorted(groups.items()):
-        clean(ob)
+        clean(ob, 6e-4 if pid.endswith("_lod1") else 1e-6)
         if len(ob.data.polygons) == 0:
             continue
         for o in split_mat(ob, "tmp_"):

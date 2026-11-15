@@ -1,9 +1,9 @@
 {
-  "glb_bytes": 740108,
+  "glb_bytes": 601584,
   "id": "deck_torii_daichi",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
-  "lod1_glb_bytes": 321660,
-  "lod1_tris": 3923,
+  "lod1_glb_bytes": 259892,
+  "lod1_tris": 3124,
   "lod_m": 15.0,
   "material_tris": {
     "lamp_ruby": 816,
@@ -28,8 +28,8 @@
   "source_tris": 11494,
   "task": "T-421",
   "textures": {
-    "albedo": 512,
+    "albedo": 256,
     "lod1_albedo": 128
   },
-  "tris": 9323
+  "tris": 8324
 }

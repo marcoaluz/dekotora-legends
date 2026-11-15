@@ -69,59 +69,67 @@ PARTS = {
         "classes": (GOLD, LAMP), "lamp": "red", "lamp_mat": "lamp_ruby", "lit_frac": 0.45,
         # lanternas penduradas na trave de baixo (o vermelho do telhado fica laca, textura)
         "lamp_where": lambda c: (c[:, 2] > -0.27) & (c[:, 2] < -0.04) & (np.abs(c[:, 0]) < 0.36),
-        "top_w": 1.24, "tex": 512, "lod_tex": 128, "tris": 8000, "lod": 2600,
+        "top_w": 1.24, "tex": 256, "lod_tex": 128, "tris": 7000, "lod": 1800,
         "name": "Deque do portal torii do dragão", "en": "Dragon torii gate deck"},
     "deck_fan_renji": {
         "src": "c2_topo_renji", "kind": "deck", "owner": RENJI, "alt_of": "deck_crown_renji", "style": "renji",
         "classes": (CHROME, NEON), "neon": "cyan", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "top_w": 1.24, "tex": 512, "lod_tex": 128, "tris": 8000, "lod": 2600,
+        "top_w": 1.24, "tex": 256, "lod_tex": 128, "tris": 7000, "lod": 1800,
         "name": "Deque do leque de arranha-céus", "en": "Skyscraper fan deck"},
     "visor_ryu_uroko_daichi": {
         "src": "d1b_viseira_daichi", "kind": "visor", "owner": DAICHI, "alt_of": "visor_ryu_daichi",
         "classes": (GOLD, NEON), "neon": "red", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "s": 1.5, "ends": 0.40, "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1800,
+        # a aba de trás/suportes (y > 0,07) sai: as costas do tampo encostam na testa (enchimento do jogo)
+        "s": 1.5, "ends": 0.40, "cut_y": 0.07, "top_z": 0.016, "orn_k": 0.8,
+        "tex": 256, "lod_tex": 128, "tris": 4500, "lod": 1600,
         "name": "Viseira das escamas de ouro", "en": "Golden scale visor"},
     "visor_deco_sky_renji": {
         "src": "d2b_viseira_renji", "kind": "visor", "owner": RENJI, "alt_of": "visor_deco_renji",
         "classes": (CHROME, NEON), "neon": "cyan", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "s": 1.5, "ends": 0.40, "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1800,
+        # torres e silhuetas acima do tampo baixam (0,45): o tampo fica com mais de 40% da altura (regra da viseira)
+        "s": 1.5, "ends": 0.40, "cut_y": None, "top_z": -0.032, "orn_k": 0.45,
+        "tex": 256, "lod_tex": 128, "tris": 4500, "lod": 1600,
         "name": "Viseira da linha de arranha-céus", "en": "Skyline visor"},
     "visor_ryu_megane_daichi": {
         "src": "d1_viseira_daichi", "kind": "wrap", "owner": DAICHI, "alt_of": "visor_ryu_daichi",
         "classes": (GOLD, NEON), "neon": "red", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "width": 2.1, "depth": 0.80, "height": 0.20, "tex": 256, "lod_tex": 128, "tris": 6000, "lod": 2000,
+        # fundo: a lente do meio (y até -0,02) com 0,45 m; as hastes de trás achatadas em 2 cm junto da testa
+        "width": 2.1, "height": 0.18, "ymap": [(-0.2927, 0.45), (-0.02, 0.02), (0.2937, 0.0)],
+        "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1700,
         "name": "Viseira óculos do dragão", "en": "Dragon goggle visor"},
     "visor_deco_specs_renji": {
         "src": "d2_viseira_renji", "kind": "wrap", "owner": RENJI, "alt_of": "visor_deco_renji",
         "classes": (CHROME, NEON), "neon": "cyan", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "width": 2.1, "depth": 0.80, "height": 0.20, "tex": 256, "lod_tex": 128, "tris": 6000, "lod": 2000,
+        "width": 2.1, "height": 0.18, "ymap": [(-0.2976, 0.45), (-0.09, 0.02), (0.2976, 0.0)],
+        "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1700,
         "name": "Viseira óculos art déco", "en": "Art deco goggle visor"},
     "rocket_ryu_missile_daichi": {
         "src": "a1_foguete_daichi", "kind": "rocket", "owner": DAICHI, "alt_of": "rocket_ryu_daichi",
         "classes": (GOLD, NEON, LAMP), "neon": "red", "lamp": "red", "lamp_mat": "lamp_tail", "lit_frac": 0.45,
         "lamp_where": lambda c: c[:, 0] < -0.33,          # olhos/brasas na cabeça do dragão (o resto = neon)
-        "body_r": 0.097, "fin_k": 1.0, "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1600,
+        "body_r": 0.097, "fin_k": 1.0, "tex": 256, "lod_tex": 128, "tris": 4500, "lod": 1400,
         "name": "Foguete do dragão", "en": "Dragon rocket"},
     "rocket_deco_ship_renji": {
         "src": "a2_foguete_renji", "kind": "rocket", "owner": RENJI, "alt_of": "rocket_deco_renji",
         "classes": (CHROME, NEON), "neon": "cyan", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "body_r": 0.070, "fin_k": 0.5, "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1600,
+        "body_r": 0.070, "fin_k": 0.5, "tex": 256, "lod_tex": 128, "tris": 4500, "lod": 1400,
         "name": "Foguete art déco", "en": "Art deco rocket"},
     "fb_deco_sky_renji": {
         "src": "b1_pc_dianteiro_renji", "kind": "front", "owner": RENJI, "alt_of": "fb_deco_renji",
         # neon da imagem é um ciano escuro com um risco claro: limiar de brilho baixo
         "classes": (CHROME, NEON), "neon": "cyan", "neon_v": 0.16, "lamp_mat": "lamp_tail", "lit_frac": 0.35,
-        # altura ORIGINAL -> altura no jogo (m): BOT até -0,42, MID até -0,20 (estica), TOP (barra de cima + aletas)
-        "zmap": [(-0.238, -0.55), (-0.12, -0.42), (-0.03, -0.20), (0.09, -0.125), (0.24, 0.0)],
-        "heights": (0.20, 0.22, 0.13), "target": 0.55,
+        # altura ORIGINAL -> altura no jogo (m): BOT até -0,44, MID até -0,16 (estica), TOP (barra de cima + aletas);
+        # TOP + BOT <= 0,28 m: cabe nas cabines chatas largas (0,345 m de vão, o MID encolhe até 5%)
+        "zmap": [(-0.238, -0.55), (-0.12, -0.44), (-0.03, -0.16), (0.09, -0.09), (0.24, 0.0)],
+        "heights": (0.16, 0.28, 0.11), "target": 0.55,
         # fundo (y ORIGINAL -> m): barras da frente com 0,24 m, braços dos lados achatados nas costas
         "ymap": [(-0.182, 0.24), (-0.09, 0.004), (0.184, 0.0)],
-        "signal": (0.42, 0.0), "back_plate": True, "tex": 512, "lod_tex": 128, "tris": 7000, "lod": 2400,
+        "signal": (0.42, 0.0), "back_plate": True, "tex": 256, "lod_tex": 128, "tris": 6000, "lod": 2000,
         "name": "Para-choque das aletas de arranha-céu", "en": "Skyscraper fin bumper"},
     "rb_deco_sky_renji": {
         "src": "b2_pc_traseiro_renji", "kind": "rear", "owner": RENJI, "alt_of": "rb_deco_renji",
         "classes": (CHROME, NEON), "neon": "cyan", "lamp_mat": "lamp_tail", "lit_frac": 0.5,
-        "width": 2.42, "depth": 0.30, "height": 0.62, "tex": 256, "lod_tex": 128, "tris": 6000, "lod": 2000,
+        "width": 2.42, "depth": 0.30, "height": 0.62, "tex": 256, "lod_tex": 128, "tris": 5000, "lod": 1700,
         "name": "Para-choque traseiro das colunas de luz ciano", "en": "Cyan light column rear bumper"},
 }
 COLOR = {DAICHI: "preto_vermelho", RENJI: "preto_ciano"}
@@ -178,17 +186,24 @@ def place(ob, p: dict) -> dict:
                                         (c[:, 2] - lo[2]) * s + PLAT_H])
         info.update({"scale": round(s, 4), "height": round(float(size[2] * s + PLAT_H), 3)})
     elif k == "visor":                           # placa: pontas na escala s, o meio estica até 2,1 m
+        if p.get("cut_y") is not None:
+            O.bisect(ob, (0, p["cut_y"], 0), (0, 1, 0), False)
+            co = T.coords(me)
+            lo, hi = co.min(0), co.max(0)
         s, e = p["s"], p["ends"]
         half = 1.05
         xs = [lo[0], -e, e, hi[0]]
         ys = [-half, -half + (-e - lo[0]) * s, half - (hi[0] - e) * s, half]
-        fn = lambda c: np.column_stack([-np.interp(c[:, 0], xs, ys), -(c[:, 1] - hi[1]) * s,  # noqa: E731
-                                        (c[:, 2] - lo[2]) * s])
-        info.update({"scale": s, "ends_src": e, "mid_stretch": round((ys[2] - ys[1]) / (2 * e) / s, 3)})
-    elif k == "wrap":                            # óculos: baixos (0,20 m), largura 2,1 m, pontas para trás
-        sx, sy, sz = p["width"] / size[0], p["depth"] / size[1], p["height"] / size[2]
-        fn = lambda c: np.column_stack([-(c[:, 0] - cx) * sx, -(c[:, 1] - hi[1]) * sy, (c[:, 2] - lo[2]) * sz])  # noqa: E731
-        info.update({"scale": [round(sx, 4), round(sy, 4), round(sz, 4)]})
+        tz, ok = p["top_z"], p["orn_k"]
+        fz = lambda z: np.where(z <= tz, (z - lo[2]) * s, (tz - lo[2]) * s + (z - tz) * s * ok)  # noqa: E731
+        fn = lambda c: np.column_stack([-np.interp(c[:, 0], xs, ys), -(c[:, 1] - hi[1]) * s, fz(c[:, 2])])  # noqa: E731
+        info.update({"scale": s, "ends_src": e, "mid_stretch": round((ys[2] - ys[1]) / (2 * e) / s, 3),
+                     "cut_y": p.get("cut_y"), "orn_k": ok})
+    elif k == "wrap":                            # óculos: baixos (0,20 m), largura 2,1 m, lente na frente, hastes achatadas
+        sx, sz = p["width"] / size[0], p["height"] / size[2]
+        yx, yy = [a for a, _ in p["ymap"]], [b for _, b in p["ymap"]]
+        fn = lambda c: np.column_stack([-(c[:, 0] - cx) * sx, np.interp(c[:, 1], yx, yy), (c[:, 2] - lo[2]) * sz])  # noqa: E731
+        info.update({"scale": [round(sx, 4), round(sz, 4)], "ymap": p["ymap"]})
     else:                                        # foguete: eixo X da Meshy (bico em -X) -> +Y; seção na faixa
         r, fk = p["body_r"], p["fin_k"]
         cyz = np.array([(lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2])
@@ -335,6 +350,16 @@ def saddles(m: dict, info: dict) -> list:
         y = y0 + L * f
         out.append(X.box(f"saddle{k}", R_CX - 0.022, R_CX + 0.022, y - 0.03, y + 0.03, 0.0, zb, m["chrome"]))
     return kit_objs(out)
+
+
+def back_cap(m: dict, objs: list) -> list:
+    """Viseira: régua de laca nas costas (largura do meio, ALTURA TODA da peça, como a aba das viseiras da T-399): o
+    jogo inclina a viseira com o vidro (cisalha) e só o alto das costas chega na testa; o tampo da Meshy é mais baixo
+    que os enfeites e ficava 2-6 cm longe dela (regra da viseira, PartFitSeat._visor_contact)."""
+    co = np.concatenate([T.coords(o.data) for o in objs])
+    hx = min(0.92, float(co[:, 0].max()) - 0.12)
+    h = float(co[:, 2].max()) - 0.004
+    return kit_objs([X.box("cap", -hx, hx, 0.0, 0.05, 0.0, h, m["body"])])
 
 
 def signal_points(objs: list, p: dict, info: dict) -> list:
@@ -526,6 +551,10 @@ def convert(pid: str, p: dict, o: dict) -> None:
         elif k == "deck":
             for x in kit_objs(platform(m, p["style"])):
                 x.name = f"{pre}_{x.data.materials[0].name}_plate"
+                add.append(x)
+        elif k in ("visor", "wrap"):
+            for x in back_cap(m, objs0):
+                x.name = f"{pre}_deco_body_plate"
                 add.append(x)
         elif k == "rocket":
             for x in saddles(m, info):
