@@ -78,3 +78,17 @@ Nenhum crédito novo nesta tarefa.
 | `c2_grade_neon` | grade com medalhão de neon azul | no jogo (T-419) | `grille_neon_renji` (exclusiva do Renji) |
 
 Malhas e UV da Meshy mantidos; materiais por cor do triângulo (sem bake). Para-choques da frente em faixas TOP/MID/BOT.
+
+## T-420 (2026-11-15): retratos do Daigo Tanaka (chefe 1), `nano-banana-2` (6 créditos cada, 30 no total; saldo depois: 791)
+
+Cinco expressões do rosto do chefe 1 (mesmo rosto do `chefe1.png`), aprovadas pelo Marco. Cópias em `docs/Personagens/Daigo Tanaka - Primeiro Chefe/` (pasta fora do Git); originais em `docs/capturas/novos/daigo_t420/`; retratos do jogo em `game/assets/ui/portraits/chefe1*.png` (T-420, `make_portraits_t366.gd`).
+
+| Expressão | Id da tarefa | Créditos | Resultado |
+| --- | --- | --- | --- |
+| neutral | `01a1dfb6-27f5-72e3-8b4b-8c57e7432c19` | 6 (prévia) | aprovada pelo Marco |
+| talk | `01a1dfb6-cfe7-71fe-9033-a3dec9182794` | 6 | aprovada pelo Marco |
+| win | `01a1dfb6-d22e-7351-9209-aeb576abd15b` | 6 | aprovada pelo Marco |
+| lose | `01a1dfb6-d427-73c7-b988-9b380bbd9fb1` | 6 | aprovada pelo Marco |
+| angry | `01a1dfb6-d5bb-74a9-93ac-8b7bb4f6b3c3` | 6 | aprovada pelo Marco |
+
+Pendente: o retrato ainda não é usado no duelo (`figure` continua `rival1`, porque `RivalFigure` não conhece `chefe1` e não tem as expressões `taunt` e `confident`) e a voz do rival `boss_kanto` passa a `chefe_01` só depois que o Marco commitar o `rival.tres`.
