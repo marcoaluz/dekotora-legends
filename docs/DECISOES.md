@@ -3793,3 +3793,14 @@ Motivo: pedido do Marco (2026-11-14). Detalhes em `docs/STATUS.md` (seção "Pó
 - Metal da Meshy vira o material `chrome`.
 - Escala por eixo quando a proporção veio errada.
 - Os 29 modelos ficam em `game/assets/props/meshy_t420/{signs,truck,stage}`, todos com LOD1. Ainda não estão nas fases.
+
+## 2026-11-15 · T-421 · peças exclusivas dos chefes (Daichi e Renji) feitas na Meshy
+
+**Decisão (feita pela equipe, a confirmar pelo Marco):** 12 peças exclusivas dos chefes entram no jogo. Daichi: 5 peças. Renji: 7 peças. Todas sem preço (são recompensa de chefe).
+
+- **Topos viram Deque frontal (slot `andon`, altura 1,24 m).** O torii do Daichi (`deck_torii_daichi`) e o leque do Renji (`deck_fan_renji`) entram como alternativas de `deck_oyabun_daichi` e `deck_crown_renji`. Com o torii, o Daichi fica **sem baú em cima**.
+- **Encaixe Foguete:** a barra esticável (`rocket_ryu_daichi`, `rocket_deco_renji`) é a peça âncora. O foguete de verdade (`rocket_ryu_missile_daichi`, `rocket_deco_ship_renji`) é a alternativa e fica só na ponta da frente da faixa.
+- **Viseira óculos** (`visor_ryu_megane_daichi`, `visor_deco_specs_renji`): altura de 0,18 m e hastes achatadas. Tem uma régua preta nas costas das viseiras para encostar na testa do motorista.
+- **Traseiro do Renji** (`rb_deco_sky_renji`): tem `lamp_tail` (lanterna traseira) embaixo das colunas ciano.
+
+Motivo: pedido do Marco (2026-11-15), commits 748594bf, dfd2e2cd, 8ec144e3, 7c0265a1 e fb41143d. Detalhes em `docs/STATUS.md` e `docs/CONFERENCIA_MARCO.md` (T-421). Dados em `docs/BALANCEAMENTO.md` (T-421).

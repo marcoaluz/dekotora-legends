@@ -1482,6 +1482,41 @@ Compare com "Loops sintetizados (antigo)".
 - O cromo cobre as escamas do traseiro (o relevo some de perto).
 - O samurai não tem luz própria.
 
+## T-421 — A CONFERIR e A DECIDIR (12 peças exclusivas dos chefes Daichi e Renji, da Meshy, 2026-11-15)
+
+**Qual é qual:**
+- Daichi (5): topo torii (`deck_torii_daichi`), viseira das escamas de ouro (`visor_ryu_uroko_daichi`), viseira óculos
+  (`visor_ryu_megane_daichi`), barra de foguete do dragão (`rocket_ryu_daichi`), foguete do dragão (`rocket_ryu_missile_daichi`).
+- Renji (7): Deque do leque de arranha-céus (`deck_fan_renji`), viseira da linha de arranha-céus (`visor_deco_sky_renji`),
+  viseira óculos art déco (`visor_deco_specs_renji`), barra de foguete art déco (`rocket_deco_renji`), foguete art déco (`rocket_deco_ship_renji`),
+  para-choque das aletas de arranha-céu (`fb_deco_sky_renji`), para-choque traseiro das colunas de luz ciano (`rb_deco_sky_renji`).
+- Todas são EXCLUSIVAS, sem preço. Cada uma tem uma alternativa já existente (a peça antiga continua no jogo).
+
+**Como o encaixe funciona agora:**
+- Topos (torii e leque) entram no Deque frontal (andon, 1,24 m), como alternativa de `deck_oyabun_daichi` e `deck_crown_renji`.
+  Com o torii, o Daichi fica SEM baú em cima.
+- Foguete: a barra esticável é a peça principal. O foguete de verdade é a alternativa e fica só na ponta da frente da faixa.
+- Viseira óculos: 0,18 m de altura, hastes achatadas. Tem uma régua preta nas costas para encostar na testa.
+- Traseiro do Renji: a lanterna traseira (`lamp_tail`) fica embaixo das colunas ciano.
+
+**Como testar (editor de rivais):**
+1. Menu > Editor de rivais > Daichi Shirogane (ou Renji Kuroda) > Decoração > Teto. Veja Deque frontal (torii ou leque),
+   Viseira, Foguete.
+2. Depois, Frente e Traseira.
+3. Cada peça mostra "Exclusiva de ..." na ficha.
+4. Botão NOITE (embaixo, à direita): o neon das peças acende (vermelho do Daichi, ciano do Renji).
+
+**Imagens:** `docs/capturas_t421/`: `t421_pecas_daichi.png`, `t421_pecas_renji.png` (as peças), `t421_daichi_caminhao.png`,
+`t421_renji_caminhao.png` (caminhões), `t421_cabines.png` (cabines), `t421_editor.png` (editor de rivais). As peças sozinhas
+no Blender estão em `docs/capturas_t421/t421_blender_*.png`.
+
+**Números:** 12 peças com LOD1. Peso no APK: 3,9 MB nas 12 (3,2 MB nas 8 originais). Teste: `-- --only=meshy_parts_t421`.
+
+**A decidir (decisões pendentes do Marco):**
+1. Topos no Deque frontal tiram o baú do Daichi com o torii. Aceita? A alternativa é colocar o torii na 2ª parte do teto
+   (com só 0,65 m de altura).
+2. Viseiras óculos (Daichi e Renji): são baixas e rasas. Aceita as 2 ou tira as 2 peças?
+
 ## Pós-T-405 a T-421 — A CONFERIR/DECIDIR (2026-11-15)
 
 Resumo do que mudou: garagem de cima sem tela preta (T-405), HUD/pausa/resultados com a identidade do menu (T-410), sons novos de largada, chegada, assinatura e trovão (T-414/T-421), 29 modelos da Meshy dos lotes 2 a 4 prontos mas ainda fora das fases (T-420). Detalhes em `docs/STATUS.md`, seção "Pós-T-405 a T-421".

@@ -1850,6 +1850,23 @@ Armadilhas:
   3. Triângulo grande da Meshy com lanterna pintada num canto acende inteiro se a classe for pela média da cor.
      Classifique pela fração de amostras (70%).
 
+## Peças dos chefes T-421 (Meshy, 12 peças)
+
+- Peças (Blender, a partir da raiz; ID = id da peça, vários separados por vírgula): `"$BLENDER" -b --factory-startup -P blender/scripts/build_t421_parts.py -- --only ID[,ID]`
+- Foguetes (barras e foguetes de verdade): `"$BLENDER" -b --factory-startup -P blender/scripts/build_t421_rockets.py`
+- Dados: `python -I tools/gen_t421_data.py`
+- Texturas: `bash tools/import_textures_3d.sh game/assets/vehicles/dekotora/accessories/meshy_t421 game/assets/vehicles/dekotora/accessories/meshy_t421/lod`
+- Teste: `-- --only=meshy_parts_t421`
+- Sonda de encaixe: `godot --headless --path game -s res://tools_dev/probe_t421.gd -- --ids=... --stem=...`
+- Capturas: `PYTHONIOENCODING=utf-8 python -I tools/capture_t421.py [--only=ext,editor,thumbs]`
+- Armadilhas:
+  1. Só o alto das costas da viseira encosta na testa. Por isso a viseira precisa de algo na altura toda nas costas (a régua preta) e o tampo com pelo menos 40% da altura.
+  2. No para-choque da frente, TOP + BOT ≤ 0,28 m, para caber nas cabines chatas largas (vão de 0,345 m).
+  3. No aviso de exclusivas, a "âncora" é a 1ª peça em ordem alfabética de arquivo. Os ids novos vêm depois dela.
+  4. Foguete "stretch" pode ter só o grupo TAIL.
+  5. Decida a classe de material ANTES de cortar a malha. A luz é limitável por `lamp_where`.
+  6. Outra sessão mexe em `catalog.json` e nos `i18n`: commite esses arquivos por blob (só a sua parte), nunca o arquivo inteiro.
+
 ## HUD, T-410
 
 - Arquivos: `ui/components/hud_frame.gd` (`HudFrame`, molduras do kit), `ui/hud/hud_icons.gd` (`HudIcons`, 19 ícones por código), `ui/components/hud_trim.gd` (`HudTrim`, detalhes: andon, ondas, faixa de aviso, parafusos de latão, LED). Fontes Saira e Barlow. Tudo por código, sem shader.

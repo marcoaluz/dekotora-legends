@@ -18,6 +18,10 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 T-409 pronta; Marco ouve `docs/audio_t409/` (README lá). Raio da abertura do duelo = `duel_bolt_t409.wav`; chegada = TAM TAM TAM `finish_slam_t409.wav` no corte lateral. Decisões: `docs/DECISOES.md` (T-409); conferência: `docs/CONFERENCIA_MARCO.md` (T-409). Testes: `-- --only=t409`.
 
+## Peças da Meshy dos chefes (T-421, 2026-11-15)
+
+12 peças exclusivas dos chefes, todas sem preço. Daichi (5): `deck_torii_daichi`, `visor_ryu_uroko_daichi`, `visor_ryu_megane_daichi`, `rocket_ryu_daichi`, `rocket_ryu_missile_daichi`. Renji (7): `deck_fan_renji`, `visor_deco_sky_renji`, `visor_deco_specs_renji`, `rocket_deco_renji`, `rocket_deco_ship_renji`, `fb_deco_sky_renji`, `rb_deco_sky_renji`. Os topos (torii e leque) são Deque frontal (`andon`, 1,24 m) e alternativas de `deck_oyabun_daichi` e `deck_crown_renji`; com o torii o Daichi fica sem baú em cima. Peso no APK: 3,9 MB nas 12 (3,2 MB nas 8 originais). Teste: `-- --only=meshy_parts_t421`. Decisões: `docs/DECISOES.md` (T-421); conferência: `docs/CONFERENCIA_MARCO.md` (T-421). Comandos e armadilhas: `.claude/skills/godot-dekotora/SKILL.md` (T-421).
+
 ## Peças da Meshy do lote 2 (T-419, 2026-11-14)
 
 4 peças da T-415 no jogo: bull-bar com LED âmbar NA LOJA (`fb_bullbar_led`, proposta 32.000 ¥, todas as cabines) e,

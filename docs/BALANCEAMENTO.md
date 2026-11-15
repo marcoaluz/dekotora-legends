@@ -875,3 +875,25 @@ Só o bull-bar vai para a loja. As 3 exclusivas do Daichi e do Renji ficam fora 
 | Para-choque samurai (Daichi) | Para-choque frontal | `fb_samurai_daichi` | 0 | não definido | não definida | lendária | não definido | não definida | exclusiva; alternativa `fb_ryu_daichi` |
 | Traseiro de escamas (Daichi) | Traseiro | `rb_uroko_daichi` | 0 | não definido | não definida | lendária | não definido | não definida | exclusiva; alternativa `rb_ryu_daichi` |
 | Grade de neon azul (Renji) | Grade frontal | `grille_neon_renji` | 0 | não definido | não definida | lendária | não definido | não definida | exclusiva; alternativa `grille_deco_renji` |
+
+## Peças da Meshy dos chefes (T-421, 2026-11-15) — sem preço
+
+As 12 peças são **exclusivas** dos chefes (fora da loja), com **preço 0**, então não têm preço para propor. Peso, durabilidade
+e Destaque vêm da lista `BOSS` de `tools/gen_t421_data.py` (colunas 4 a 6) e foram gravados nos `.tres` de `game/data/parts/`.
+Destaque e durabilidade ainda são **propostas**, sem aprovação do Marco (decisão em `docs/CONFERENCIA_MARCO.md`, seção T-421).
+Raridade e fama mínima não entram nesta tabela.
+
+| Peça | Encaixe | Id | Preço ¥ | Destaque | Peso (kg) | Durabilidade | Obs. |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Portal torii dos dragões (Daichi) | Deque frontal (teto) | `deck_torii_daichi` | 0 | 48 | 125 | 45 | alternativa de `deck_oyabun_daichi`; sem baú em cima |
+| Viseira das escamas de ouro (Daichi) | Viseira | `visor_ryu_uroko_daichi` | 0 | 26 | 62 | 50 | alternativa de `visor_ryu_daichi` |
+| Viseira óculos do dragão (Daichi) | Viseira | `visor_ryu_megane_daichi` | 0 | 24 | 58 | 45 | alternativa de `visor_ryu_daichi`; 0,18 m de altura |
+| Barra de foguete do dragão (Daichi) | Foguete (teto) | `rocket_ryu_daichi` | 0 | 14 | 70 | 55 | âncora do encaixe Foguete |
+| Foguete do dragão (Daichi) | Foguete (teto) | `rocket_ryu_missile_daichi` | 0 | 16 | 55 | 45 | alternativa da barra; só na ponta da frente |
+| Leque dos arranha-céus (Renji) | Deque frontal (teto) | `deck_fan_renji` | 0 | 48 | 125 | 50 | alternativa de `deck_crown_renji` |
+| Viseira da linha de arranha-céus (Renji) | Viseira | `visor_deco_sky_renji` | 0 | 26 | 62 | 50 | alternativa de `visor_deco_renji` |
+| Viseira óculos art déco (Renji) | Viseira | `visor_deco_specs_renji` | 0 | 24 | 58 | 45 | alternativa de `visor_deco_renji`; 0,18 m de altura |
+| Barra de foguete art déco (Renji) | Foguete (teto) | `rocket_deco_renji` | 0 | 14 | 70 | 55 | âncora do encaixe Foguete |
+| Foguete art déco (Renji) | Foguete (teto) | `rocket_deco_ship_renji` | 0 | 16 | 55 | 45 | alternativa da barra; só na ponta da frente |
+| Para-choque das aletas de arranha-céu (Renji) | Para-choque frontal | `fb_deco_sky_renji` | 0 | 42 | 500 | 300 | alternativa de `fb_deco_renji` |
+| Para-choque traseiro das colunas de luz ciano (Renji) | Traseiro | `rb_deco_sky_renji` | 0 | 42 | 330 | 200 | alternativa de `rb_deco_renji`; `lamp_tail` embaixo das colunas |

@@ -181,6 +181,8 @@ Receita do lote 2 (imagem isolada nano-banana-2-lite 3 cr, remove_background, de
 
 Total da T-421 até aqui: 144 + 36 = 180 (teto escrito 200 + 60 = 260). **Saldo conferido: 161 (tudo permanente; mensal 0); reserva de 150 intocável: restam 11 acima dela.** A outra sessão (objetos de cenário) gastou cerca de 450 créditos nesta conta no mesmo período.
 
+**Nomes no jogo (mapa dos 10 GLB de `docs/capturas/novos/pecas_t421/glb/`, feito em 2026-11-15):** a1 = `rocket_ryu_missile_daichi`; a2 = `rocket_deco_ship_renji`; b1 = `fb_deco_sky_renji`; b2 = `rb_deco_sky_renji`; c1 = `deck_torii_daichi`; c2 = `deck_fan_renji`; d1 = `visor_ryu_megane_daichi`; d2 = `visor_deco_specs_renji`; d1b = `visor_ryu_uroko_daichi`; d2b = `visor_deco_sky_renji`. Os GLB a1 e a2 viram o foguete alternativo; a barra esticável (`rocket_ryu_daichi`, `rocket_deco_renji`) é feita no Blender, não vem da Meshy.
+
 ## T-420 (2026-11-15): lotes 2, 3 e 4 da parte 4 do 23F (placas, detalhes de caminhão, objetos de fase)
 
 OK do Marco: "ok, tudo entra". Regra: gastar só até saldo − 150 (conferido na API antes de CADA pedido, `tools/meshy/t420_meshy.py`).
