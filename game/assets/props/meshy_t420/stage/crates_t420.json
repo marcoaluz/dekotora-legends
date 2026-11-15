@@ -1,0 +1,57 @@
+{
+  "aabb_max": [
+    1.0,
+    1.1803,
+    0.8268
+  ],
+  "aabb_min": [
+    -1.0,
+    0.0,
+    -0.8268
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3300,
+  "checks": {
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 0,
+    "open_edges": 49
+  },
+  "class": "OBJETO DE FASE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 636348,
+  "id": "crates_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 61056,
+    "path": "res://assets/props/meshy_t420/stage/lod/crates_t420_lod1.glb",
+    "tris": 532
+  },
+  "lot": 4,
+  "meshy_preview_task": "01a1dfc8-4ceb-7698-9e41-a419a4c45b3d",
+  "meshy_refine_task": "01a1dfd1-7198-7086-a7c7-418491c1820d",
+  "pivot": "base",
+  "scale_from_source": 2.09836,
+  "size_m": [
+    2.0,
+    1.1803,
+    1.6537
+  ],
+  "source": "p16_crates",
+  "source_tris": 2639,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.666
+  },
+  "tris": 2639,
+  "use": "pallets com caixotes e caixas amarradas (carga, porto)"
+}

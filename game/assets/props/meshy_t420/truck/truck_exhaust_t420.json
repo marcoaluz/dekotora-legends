@@ -1,0 +1,58 @@
+{
+  "aabb_max": [
+    0.3698,
+    1.8,
+    0.2348
+  ],
+  "aabb_min": [
+    -0.3698,
+    0.0,
+    -0.2348
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3700,
+  "checks": {
+    "chrome_tris": 3237,
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 35,
+    "open_edges": 180
+  },
+  "class": "DETALHE DE CAMINHÃO",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 512268,
+  "id": "truck_exhaust_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 60872,
+    "path": "res://assets/props/meshy_t420/truck/lod/truck_exhaust_t420_lod1.glb",
+    "tris": 582
+  },
+  "lot": 3,
+  "meshy_preview_task": "01a1dfba-a22a-705e-8686-0383548b928c",
+  "meshy_refine_task": "01a1dfc6-801c-72a2-8bb5-51ba67d8250c",
+  "pivot": "base",
+  "scale_from_source": 1.89337,
+  "size_m": [
+    0.7396,
+    1.8,
+    0.4696
+  ],
+  "source": "d2_exhaust",
+  "source_tris": 3560,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.25
+  },
+  "tris": 3560,
+  "use": "escapamento vertical cromado com protetor furado (quina da cabine)"
+}

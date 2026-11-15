@@ -1,0 +1,58 @@
+{
+  "aabb_max": [
+    0.125,
+    0.28,
+    0.0571
+  ],
+  "aabb_min": [
+    -0.125,
+    0.0,
+    -0.0571
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 2700,
+  "checks": {
+    "chrome_tris": 2592,
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 318,
+    "open_edges": 36
+  },
+  "class": "DETALHE DE CAMINHÃO",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 146268,
+  "id": "truck_fog_lamp_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 37584,
+    "path": "res://assets/props/meshy_t420/truck/lod/truck_fog_lamp_t420_lod1.glb",
+    "tris": 484
+  },
+  "lot": 3,
+  "meshy_preview_task": "01a1dfba-b581-7736-89d2-9a076d4f1606",
+  "meshy_refine_task": "01a1dfc6-8d6f-778b-8b0d-cdc08d695edc",
+  "pivot": "base",
+  "scale_from_source": 0.29437,
+  "size_m": [
+    0.25,
+    0.28,
+    0.1141
+  ],
+  "source": "d3_fog_lamp",
+  "source_tris": 2592,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.25
+  },
+  "tris": 2592,
+  "use": "farol de milha redondo cromado com barra de proteção (para-choque)"
+}

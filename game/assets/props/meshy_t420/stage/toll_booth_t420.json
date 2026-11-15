@@ -1,0 +1,57 @@
+{
+  "aabb_max": [
+    1.5565,
+    3.0,
+    1.5557
+  ],
+  "aabb_min": [
+    -1.5565,
+    0.0,
+    -1.5557
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 6000,
+  "checks": {
+    "degenerate_removed": 8,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 323,
+    "open_edges": 619
+  },
+  "class": "OBJETO DE FASE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1756136,
+  "id": "toll_booth_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 91076,
+    "path": "res://assets/props/meshy_t420/stage/lod/toll_booth_t420_lod1.glb",
+    "tris": 970
+  },
+  "lot": 4,
+  "meshy_preview_task": "01a1dfc7-95aa-7274-b39e-7ab96a8a0654",
+  "meshy_refine_task": "01a1dfd0-8609-76b9-86a4-efdfb8f24faa",
+  "pivot": "base",
+  "scale_from_source": 3.25769,
+  "size_m": [
+    3.1129,
+    3.0,
+    3.1113
+  ],
+  "source": "p04_toll_booth",
+  "source_tris": 5510,
+  "task": "T-420",
+  "textures": {
+    "albedo": 1024,
+    "emission": null,
+    "metal": 0,
+    "normal": 1024,
+    "rough_const": 0.351
+  },
+  "tris": 5470,
+  "use": "cabine de pedágio com vidros na ilha de concreto"
+}

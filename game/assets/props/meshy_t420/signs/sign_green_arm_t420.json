@@ -1,0 +1,58 @@
+{
+  "aabb_max": [
+    3.1281,
+    6.0,
+    0.205
+  ],
+  "aabb_min": [
+    -3.1281,
+    0.0,
+    -0.205
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3500,
+  "checks": {
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 0,
+    "open_edges": 299,
+    "plate_tris_repainted": 183
+  },
+  "class": "PLACA DE ESTRADA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 611160,
+  "id": "sign_green_arm_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 64564,
+    "path": "res://assets/props/meshy_t420/signs/lod/sign_green_arm_t420_lod1.glb",
+    "tris": 532
+  },
+  "lot": 2,
+  "meshy_preview_task": "01a1dfb8-cf18-77d3-b7a3-d748214bdebb",
+  "meshy_refine_task": "01a1dfba-3e36-7204-8372-5c3670e8c1b9",
+  "pivot": "base",
+  "scale_from_source": 6.5606,
+  "size_m": [
+    6.2563,
+    6.0,
+    0.41
+  ],
+  "source": "s5_green_cantilever",
+  "source_tris": 3309,
+  "task": "T-420",
+  "textures": {
+    "albedo": 1024,
+    "emission": null,
+    "metal": 0,
+    "normal": 1024,
+    "rough_const": 0.421
+  },
+  "tris": 3309,
+  "use": "placa verde de via expressa num braço lateral (saídas e distâncias pelo Godot)"
+}

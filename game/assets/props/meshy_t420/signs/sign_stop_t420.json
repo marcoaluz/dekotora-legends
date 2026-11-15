@@ -1,0 +1,58 @@
+{
+  "aabb_max": [
+    0.4627,
+    2.6,
+    0.1956
+  ],
+  "aabb_min": [
+    -0.4627,
+    0.0,
+    -0.1956
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3200,
+  "checks": {
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 5,
+    "open_edges": 193,
+    "plate_tris_repainted": 184
+  },
+  "class": "PLACA DE ESTRADA",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 426700,
+  "id": "sign_stop_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 49248,
+    "path": "res://assets/props/meshy_t420/signs/lod/sign_stop_t420_lod1.glb",
+    "tris": 484
+  },
+  "lot": 2,
+  "meshy_preview_task": "01a1dfb8-b03d-72b7-aab5-ed38a77caa93",
+  "meshy_refine_task": "01a1dfba-1d21-72e4-a353-0dbfbb4adbca",
+  "pivot": "base",
+  "scale_from_source": 2.73487,
+  "size_m": [
+    0.9254,
+    2.6,
+    0.3913
+  ],
+  "source": "s3_stop",
+  "source_tris": 2978,
+  "task": "T-420",
+  "textures": {
+    "albedo": 1024,
+    "emission": null,
+    "metal": 0,
+    "normal": 1024,
+    "rough_const": 0.44
+  },
+  "tris": 2969,
+  "use": "placa 'pare' japonesa (triângulo vermelho de ponta para baixo; o texto vem do Godot)"
+}

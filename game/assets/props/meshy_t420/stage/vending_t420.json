@@ -1,0 +1,57 @@
+{
+  "aabb_max": [
+    0.3247,
+    1.83,
+    0.3492
+  ],
+  "aabb_min": [
+    -0.3247,
+    0.0,
+    -0.3492
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 4400,
+  "checks": {
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 2,
+    "open_edges": 184
+  },
+  "class": "OBJETO DE FASE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1555540,
+  "id": "vending_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 69904,
+    "path": "res://assets/props/meshy_t420/stage/lod/vending_t420_lod1.glb",
+    "tris": 679
+  },
+  "lot": 4,
+  "meshy_preview_task": "01a1dfc7-a3f6-779e-9e22-ae56bdf2065f",
+  "meshy_refine_task": "01a1dfd0-9738-713c-a833-6ea8b43c9a3d",
+  "pivot": "base",
+  "scale_from_source": 1.92493,
+  "size_m": [
+    0.6495,
+    1.83,
+    0.6984
+  ],
+  "source": "p05_vending",
+  "source_tris": 3921,
+  "task": "T-420",
+  "textures": {
+    "albedo": 1024,
+    "emission": null,
+    "metal": 0,
+    "normal": 1024,
+    "rough_const": 0.25
+  },
+  "tris": 3917,
+  "use": "máquina de bebidas japonesa (sem marca)"
+}

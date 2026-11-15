@@ -1,0 +1,57 @@
+{
+  "aabb_max": [
+    0.225,
+    0.4136,
+    0.0188
+  ],
+  "aabb_min": [
+    -0.225,
+    0.0,
+    -0.0188
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3300,
+  "checks": {
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 175,
+    "open_edges": 524
+  },
+  "class": "DETALHE DE CAMINHÃO",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 627312,
+  "id": "truck_emblem_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 77920,
+    "path": "res://assets/props/meshy_t420/truck/lod/truck_emblem_t420_lod1.glb",
+    "tris": 581
+  },
+  "lot": 3,
+  "meshy_preview_task": "01a1dfba-f3a2-7726-82c1-bfac27d1eb62",
+  "meshy_refine_task": "01a1dfc6-c51a-77e9-bbcf-dcce84235fa4",
+  "pivot": "base",
+  "scale_from_source": 0.46616,
+  "size_m": [
+    0.45,
+    0.4136,
+    0.0376
+  ],
+  "source": "d7_emblem",
+  "source_tris": 3198,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.367
+  },
+  "tris": 3198,
+  "use": "medalhão em relevo (onda e sakura, ouro sobre laca vermelha) para colar na lataria"
+}

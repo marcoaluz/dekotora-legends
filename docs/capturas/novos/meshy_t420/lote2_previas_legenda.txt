@@ -1,0 +1,6 @@
+1: s1_round.glb  (3092 faces)
+2: s2_diamond.glb  (2922 faces)
+3: s3_stop.glb  (2975 faces)
+4: s4_blue_guide.glb  (3014 faces)
+5: s5_green_cantilever.glb  (3392 faces)
+6: s6_message_board.glb  (3177 faces)

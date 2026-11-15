@@ -1,0 +1,58 @@
+{
+  "aabb_max": [
+    4.0,
+    5.5681,
+    1.5292
+  ],
+  "aabb_min": [
+    -4.0,
+    0.0,
+    -1.5292
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3300,
+  "checks": {
+    "degenerate_removed": 2,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 52,
+    "open_edges": 59,
+    "plate_tris_repainted": 23
+  },
+  "class": "OBJETO DE FASE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 1231140,
+  "id": "billboard_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 52048,
+    "path": "res://assets/props/meshy_t420/stage/lod/billboard_t420_lod1.glb",
+    "tris": 532
+  },
+  "lot": 4,
+  "meshy_preview_task": "01a1dfc7-e071-7242-9c59-ef053d70706b",
+  "meshy_refine_task": "01a1dfd0-c5c7-7422-a9fa-5a650a3d69a6",
+  "pivot": "base",
+  "scale_from_source": 8.38486,
+  "size_m": [
+    8.0,
+    5.5681,
+    3.0583
+  ],
+  "source": "p09_billboard",
+  "source_tris": 2588,
+  "task": "T-420",
+  "textures": {
+    "albedo": 1024,
+    "emission": null,
+    "metal": 0,
+    "normal": 1024,
+    "rough_const": 0.394
+  },
+  "tris": 2581,
+  "use": "outdoor em branco com passarela (a imagem vem do Godot)"
+}

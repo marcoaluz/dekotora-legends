@@ -1,0 +1,57 @@
+{
+  "aabb_max": [
+    0.3177,
+    1.8,
+    0.3177
+  ],
+  "aabb_min": [
+    -0.3177,
+    0.0,
+    -0.3177
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 3300,
+  "checks": {
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 0,
+    "open_edges": 28
+  },
+  "class": "OBJETO DE FASE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 596644,
+  "id": "stone_lantern_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 64452,
+    "path": "res://assets/props/meshy_t420/stage/lod/stone_lantern_t420_lod1.glb",
+    "tris": 532
+  },
+  "lot": 4,
+  "meshy_preview_task": "01a1dfc8-28a7-730d-a459-7ede9addab61",
+  "meshy_refine_task": "01a1dfd1-44d8-7490-97cf-a33a64621d2e",
+  "pivot": "base",
+  "scale_from_source": 1.88852,
+  "size_m": [
+    0.6353,
+    1.8,
+    0.6353
+  ],
+  "source": "p14_stone_lantern",
+  "source_tris": 3168,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.686
+  },
+  "tris": 3168,
+  "use": "lanterna de pedra japonesa (tōrō)"
+}

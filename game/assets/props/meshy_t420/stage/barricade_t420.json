@@ -1,0 +1,57 @@
+{
+  "aabb_max": [
+    0.6,
+    0.4954,
+    0.2483
+  ],
+  "aabb_min": [
+    -0.6,
+    0.0,
+    -0.2483
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 2700,
+  "checks": {
+    "degenerate_removed": 5,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 4,
+    "open_edges": 412
+  },
+  "class": "OBJETO DE FASE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 414176,
+  "id": "barricade_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 59956,
+    "path": "res://assets/props/meshy_t420/stage/lod/barricade_t420_lod1.glb",
+    "tris": 436
+  },
+  "lot": 4,
+  "meshy_preview_task": "01a1dfc7-8678-7270-9280-4f9c52391531",
+  "meshy_refine_task": "01a1dfd0-3f86-7642-92a2-99b1085c398b",
+  "pivot": "base",
+  "scale_from_source": 1.2526,
+  "size_m": [
+    1.2,
+    0.4954,
+    0.4966
+  ],
+  "source": "p03_barricade",
+  "source_tris": 2198,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.355
+  },
+  "tris": 2160,
+  "use": "cavalete de obra listrado amarelo e preto"
+}

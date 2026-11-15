@@ -1,0 +1,57 @@
+{
+  "aabb_max": [
+    1.0,
+    0.81,
+    0.31
+  ],
+  "aabb_min": [
+    -1.0,
+    0.0,
+    -0.31
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 1700,
+  "checks": {
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 0,
+    "open_edges": 0
+  },
+  "class": "OBJETO DE FASE",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 400676,
+  "id": "jersey_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 47584,
+    "path": "res://assets/props/meshy_t420/stage/lod/jersey_t420_lod1.glb",
+    "tris": 290
+  },
+  "lot": 4,
+  "meshy_preview_task": "01a1dfc8-1b5a-7797-bf3a-90027ae7fa79",
+  "meshy_refine_task": "01a1dfd1-3420-767a-846c-10909a3492c0",
+  "pivot": "base",
+  "scale_from_source": 1.30741,
+  "size_m": [
+    2.0,
+    0.81,
+    0.62
+  ],
+  "source": "p13_jersey",
+  "source_tris": 1550,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.543
+  },
+  "tris": 1550,
+  "use": "barreira de concreto tipo New Jersey"
+}

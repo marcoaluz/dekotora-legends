@@ -1,0 +1,7 @@
+Linhas (de cima para baixo); colunas: frente, 3/4, lado, trás, 3/4 só forma
+1: sign_blue_guide_t420  2997 tri (LOD1 483)  [2.4, 1.6935, 0.1932] m
+2: sign_diamond_t420  2912 tri (LOD1 485)  [1.6317, 3.0, 0.6364] m
+3: sign_green_arm_t420  3309 tri (LOD1 532)  [6.2563, 6.0, 0.41] m
+4: sign_message_t420  3166 tri (LOD1 533)  [3.6, 3.4329, 0.9491] m
+5: sign_round_t420  3086 tri (LOD1 484)  [1.4753, 2.9, 0.6148] m
+6: sign_stop_t420  2969 tri (LOD1 484)  [0.9254, 2.6, 0.3913] m

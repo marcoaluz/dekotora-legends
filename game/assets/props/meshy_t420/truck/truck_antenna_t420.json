@@ -1,0 +1,58 @@
+{
+  "aabb_max": [
+    0.6889,
+    1.2,
+    0.1736
+  ],
+  "aabb_min": [
+    -0.6889,
+    0.0,
+    -0.1736
+  ],
+  "axes": "Godot: +Y para cima, frente -Z, direita +X; metros",
+  "budget": 2700,
+  "checks": {
+    "chrome_tris": 1313,
+    "degenerate_removed": 0,
+    "duplicate_faces": 0,
+    "flipped_vs_consistent": 0,
+    "open_edges": 53
+  },
+  "class": "DETALHE DE CAMINHÃO",
+  "front": [
+    0,
+    0,
+    -1
+  ],
+  "glb_bytes": 516304,
+  "id": "truck_antenna_t420",
+  "license": "Meshy AI, plano pago (autorizado pelo Marco: 'ok, tudo entra', T-420, 2026-11-15)",
+  "lod1": {
+    "albedo": 256,
+    "glb_bytes": 65264,
+    "path": "res://assets/props/meshy_t420/truck/lod/truck_antenna_t420_lod1.glb",
+    "tris": 485
+  },
+  "lot": 3,
+  "meshy_preview_task": "01a1dfba-947c-7792-a165-3faa1e1b9a22",
+  "meshy_refine_task": "01a1dfc6-726a-75e6-b5c9-ded4290b11ac",
+  "pivot": "base",
+  "scale_from_source": 1.45077,
+  "size_m": [
+    1.3778,
+    1.2,
+    0.3471
+  ],
+  "source": "d1_antenna",
+  "source_tris": 2561,
+  "task": "T-420",
+  "textures": {
+    "albedo": 512,
+    "emission": null,
+    "metal": 0,
+    "normal": 512,
+    "rough_const": 0.25
+  },
+  "tris": 2561,
+  "use": "antena de rádio PX cromada com mola (teto da cabine ou espelho)"
+}

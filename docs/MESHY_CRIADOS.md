@@ -54,6 +54,68 @@ texto ou personagem.
 | 6 refinos com textura PBR | 60 |
 | **Total** | **185** (teto 270) |
 
+## T-413 (2026-11-14): peças-herói do Daichi Shirogane (dragão e baú do dragão)
+
+Teto autorizado pelo Marco: 140 créditos (reserva intocável de 150; saldo antes: 1.036). Prévias sem textura, `meshy-6`, 20 créditos cada.
+
+| # | Nome | Id da tarefa | Créditos | Resultado |
+| --- | --- | --- | --- | --- |
+| 1 | cabeça de dragão (emblema da grade) | `01a1dbb4-82ba-737d-a37f-3946aa078c5f` | 20 | muito detalhada, feroz, simétrica; candidata forte (24 MB bruto, precisa simplificar) |
+| 2 | dragão enrolado em S (para-choque) | `01a1dbb4-906e-7078-a0df-1d6ea6c8cd7a` | 20 | ficou sentado com a pérola, simpático e pouco épico; descartar (10 MB bruto) |
+| 3 | baú do dragão (ornamento de teto, santuário laqueado) | `01a1dbb4-9acd-7229-965f-97c244b3e9f6` | 20 | santuário-pagode com dragão enrolado, lanternas e relevos; candidata forte (27 MB bruto) |
+| 4 | coroa-trono de dois dragões (teto) | `01a1dbb4-a9e7-771a-8a46-c5fccccf756e` | 20 | dois dragões bons no topo, base parece um capacete/tanque; aproveitável só o topo (22 MB bruto) |
+
+Subtotal das prévias: 80 créditos. Falta o refino com textura (10 cada, até 3) depois que o Marco escolher.
+
+Arquivos (prévia PNG e GLB bruto sem textura): `docs/capturas/novos/chefes_t413/`. Os links da Meshy expiram em 3 dias (2026-11-17); já baixados.
+Saldo esperado depois das prévias: 1.036 − 80 = 956.
+
+### T-413: refinos (textura PBR 2K com mapa de emissão, `enable_pbr`)
+
+| Peça | Prévia | Id do refino | Créditos | Resultado |
+| --- | --- | --- | --- | --- |
+| cabeça de dragão (grade) | 1 | `01a1dbbb-27fb-74b0-9421-6b6e737fb8a8` | 10 | aprovado para encaixe; textura ouro/preto/vermelho/marfim; GLB 46 MB, 1,36 mi faces: PRECISA simplificar (Blender decimate) |
+| santuário com dragão (baú) | 3 | `01a1dbbb-32db-72bb-a4c4-9a1faa6fcafc` | 10 | aprovado para encaixe; GLB 52 MB, 1,49 mi faces: PRECISA simplificar |
+
+Arquivos: `docs/capturas/novos/chefes_t413/refinado_p1_dragao_grade.glb` e `refinado_p3_bau_dragao.glb` (+ pastas `_textures` com cor, metal, rugosidade, normal e emissão). Folha: `docs/capturas/novos/chefes_t413/folha_chefes.png` (os refinados aparecem pretos em Workbench porque o material é todo metálico; a cor real está em `base_color.png`).
+
+## T-415 (2026-11-14): lote 1 de peças novas, `meshy-t2.5` smart-topology (5 créditos cada, sem textura)
+
+Teto que me imponho: 560 de 806 acima da reserva de 150. Alvo de faces: 5 a 8 mil (cada GLB tem 95 a 150 KB, contra 10 a 27 MB do `meshy-6` padrão).
+
+| # | Peça | Id da tarefa | Créditos | Resultado |
+| --- | --- | --- | --- | --- |
+| a1 | para-choque bull-bar cromado | `01a1dbba-9120-7497-bb7d-c878917a2fcc` | 5 | FALHOU: virou um SUV inteiro |
+| a2 | para-choque samurai | `01a1dbba-9e1d-7502-ad4e-87ed433347f8` | 5 | FALHOU: virou um carro com asas |
+| a3 | para-choque em ondas | `01a1dbba-ae3f-7626-9c1e-033afec347f1` | 5 | FALHOU: virou a frente de uma cabine |
+| b1 | para-choque traseiro de escamas | `01a1dbba-b99e-7365-9146-4c743789edaa` | 5 | FALHOU: virou uma picape |
+| c1 | grade com emblema | `01a1dbba-c5fb-738a-b72d-86d416ead6e4` | 5 | FALHOU: virou um chassi de carreta |
+| d1 | lustre com borlas (teto da cabine) | `01a1dbba-d1a9-7784-bc4a-79fcd3d5bd3f` | 5 | bom (parece uma lanterna chinesa com borlas) |
+| d2 | banco de veludo | `01a1dbba-dcec-70f8-b02c-c37222113ce4` | 5 | bom (banco capitonê com cabeceira) |
+| d3 | câmbio com cabeça de dragão | `01a1dbba-e695-776e-9ee6-76255f6a4ab1` | 5 | razoável (o dragão ficou baixo em detalhe) |
+
+Folha: `docs/capturas/novos/pecas_t415/folha_previas.png` (script `blender/scripts/contact_glb_t415.py`).
+
+**Lição:** pedir "para-choque" ou "grade" por texto faz a Meshy desenhar o VEÍCULO inteiro (25 créditos perdidos nos 5 primeiros). Peças de carroceria precisam do caminho por imagem (imagem do objeto isolado em fundo branco, depois image-to-3d) ou serem modeladas no Blender. Itens soltos (interior, ornamentos) funcionam bem por texto.
+
+Total desta sessão (prévias do dragão/baú 80 + refinos 20 + lote T-415 40) = 140. Saldo conferido depois: ver `meshy_check_balance`.
+
+### T-415, lote 2: peças de carroceria pelo caminho da IMAGEM (imagem isolada primeiro, depois image-to-3d)
+
+Imagens `nano-banana-2-lite` (3 créditos cada, fundo removido). Depois `meshy_image_to_3d`: `meshy-t2.5` smart-topology, 12.000 faces, textura `meshy-n1` (cor da própria imagem) = 5 + 10 = 15 créditos cada.
+
+| Peça | Imagem (tarefa) | 3D (tarefa) | Créditos | Resultado |
+| --- | --- | --- | --- | --- |
+| para-choque samurai (kabuto, laca preta e ouro, chifres) | `01a1dbd0-1c8b-77a5-a471-c40a4995ea86` | `01a1dbd0-e5d5-7029-a57d-404d5d82f9fc` | 3 + 15 | imagem excelente |
+| para-choque bull-bar cromado com LED âmbar | `01a1dbd0-1ba3-7137-b883-9e6bae101568` | `01a1dbd0-ec48-7140-a391-8c2faef62a32` | 3 + 15 | imagem excelente (tubos vazados) |
+| para-choque traseiro de escamas de dragão, lanternas vermelhas | `01a1dbd0-1d94-763e-ab4c-a6b321bd6038` | `01a1dbd0-f1bd-72ab-9821-441a520918cf` | 3 + 15 | imagem excelente (pequeno pseudo-texto no suporte do paralama) |
+| grade cromada com moldura dourada, com TEXTO ("AETHELRED TRUCKS") | `01a1dbd0-1e81-7712-a6b4-721a02252738` | não gerado | 3 | descartada: tem texto/marca |
+| grade, medalhão SEM texto, luz de neon azul | `01a1dbd0-e4a0-7089-8778-83f3bfccc906` | `01a1dbd1-d064-76a1-a07b-d3bd4987aa9e` | 3 + 15 | ótima, sem texto |
+
+Resultado do lote 2 (todos com 11 a 12 mil faces e 2,4 a 4,4 MB de GLB com textura): samurai excelente; grade ótima; bull-bar e traseiro com boa geometria, partes cromadas saíram em cinza claro (a cor vem só da imagem: `meshy-n1` não faz PBR) e pedem material de cromo no encaixe. Arquivos: `docs/capturas/novos/pecas_t415/lote2/`, folha `docs/capturas/novos/pecas_t415/folha_lote2.png`.
+Custo do lote 2: 5 imagens × 3 + 4 modelos × 15 = 75 créditos. Total do programa T-413/T-415 até aqui: 140 + 75 = 215 (teto 560).
+**Receita que funciona para peças de carroceria:** (1) imagem do objeto isolado com `nano-banana-2-lite` (3 créditos, "ONLY a single ... nothing else, no vehicle, isolated on plain white background", `remove_background`), (2) conferir se há texto/marca na imagem e refazer se houver, (3) `image_to_3d` com `meshy-t2.5` smart-topology 12.000 faces e `meshy-n1`.
+
 ### T-416 (2026-11-14): nomes finais no jogo das peças da T-413 e da T-415 (sem créditos novos)
 
 Encaixadas na T-416 (simplificadas por decimate). Os refinos da T-413 e os modelos de interior da T-415 viraram estas peças:
@@ -92,3 +154,78 @@ Cinco expressões do rosto do chefe 1 (mesmo rosto do `chefe1.png`), aprovadas p
 | angry | `01a1dfb6-d5bb-74a9-93ac-8b7bb4f6b3c3` | 6 | aprovada pelo Marco |
 
 Pendente: o retrato ainda não é usado no duelo (`figure` continua `rival1`, porque `RivalFigure` não conhece `chefe1` e não tem as expressões `taunt` e `confident`) e a voz do rival `boss_kanto` passa a `chefe_01` só depois que o Marco commitar o `rival.tres`.
+
+## T-421 — foguete, peça de topo e viseira do Renji e do Daichi, para-choques do Renji (2026-11-15)
+
+Receita do lote 2 (imagem isolada nano-banana-2-lite 3 cr, remove_background, depois image-to-3d meshy-t2.5 smart-topology 12.000 faces + texture meshy-n1, 15 cr). **Custo desta rodada: 144** (8 imagens = 24, 8 modelos = 120; teto escrito 200). Arquivos em `docs/capturas/novos/pecas_t421/` (imagens, `glb/`, `folha_imagens.png`, `folha_3d.png`), expiram na Meshy em 3 dias (2026-11-18).
+
+| Peça | Imagem (id) | Modelo 3D (id) | Faces |
+| --- | --- | --- | --- |
+| a1 foguete dragão (Daichi) | 01a1dfcd-5e42-7379-bb19-e910fb51f80f | 01a1dfce-f5e9-7171-b43c-73177affb4ec | 12.296 |
+| a2 foguete art déco (Renji) | 01a1dfcd-5d5b-723e-b1a3-df4fd74b5fe6 | 01a1dfce-f97d-726b-9720-af78fdc91fdb | 11.963 |
+| b1 para-choque dianteiro (Renji) | 01a1dfcd-62a2-7799-b5a8-26404f9f6992 | 01a1dfce-fca7-7089-b3df-35ed264d2756 | 11.639 |
+| b2 para-choque traseiro (Renji) | 01a1dfcd-638e-72ab-bf81-8ade73eb2932 | 01a1dfcf-005c-736d-8ddf-222cb7095a7f | 11.055 |
+| c1 portal torii dos dragões (Daichi, topo) | 01a1dfcd-600f-750b-ba51-50c4cb9dad3a | 01a1dfcf-034d-735d-8bc3-06db525215dc | 11.494 |
+| c2 leque dos arranha-céus (Renji, topo) | 01a1dfcd-5f27-7434-937b-7cfb28a9d50c | 01a1dfcf-073c-76e3-b9b0-77308ae50c09 | 10.036 |
+| d1 viseira dragão (Daichi) | 01a1dfcd-61c8-77d1-a0ad-750e72200a2f | 01a1dfcf-0b61-7798-80ef-1eaf1fe4d92e | 12.495 |
+| d2 viseira art déco (Renji) | 01a1dfcd-60ed-76dd-985d-e98525ac193d | 01a1dfcf-0f04-7468-9d3e-e88ba4be0036 | 12.789 |
+
+**Saldo conferido depois: 352** (mensal 122 + permanente 230; reserva 150 intocável). Esperado era 647: a diferença de 295 é de **outra sessão** que gera, na mesma conta, objetos de cenário da estrada (cones, barreiras, contêiner, cabine de telefone etc., text-to-3d). Acima da reserva restam 202.
+
+**Refação das viseiras (2026-11-15, correção do Marco: a viseira do jogo é uma placa comprida, não óculos):** 2 imagens (6 cr) + 2 modelos (30 cr) = **36**. Os foguetes literais a1/a2 e as viseiras de óculos d1/d2 (30 + 30 créditos) ficaram sem uso (viseiras: modelos d1/d2; foguetes: a1/a2).
+
+| Peça | Imagem (id) | Modelo 3D (id) |
+| --- | --- | --- |
+| d1b viseira placa dragão (Daichi) | 01a1dfd5-3c5c-755c-9225-9b24366ba4f0 | 01a1dfd5-c9f2-7764-a707-01f8ef49e66c |
+| d2b viseira placa art déco (Renji) | 01a1dfd5-3d55-770e-b289-b3b5459d2098 | 01a1dfd5-cd27-74ba-a0b8-a0bd0249ac10 |
+
+Total da T-421 até aqui: 144 + 36 = 180 (teto escrito 200 + 60 = 260). **Saldo conferido: 161 (tudo permanente; mensal 0); reserva de 150 intocável: restam 11 acima dela.** A outra sessão (objetos de cenário) gastou cerca de 450 créditos nesta conta no mesmo período.
+
+## T-420 (2026-11-15): lotes 2, 3 e 4 da parte 4 do 23F (placas, detalhes de caminhão, objetos de fase)
+
+OK do Marco: "ok, tudo entra". Regra: gastar só até saldo − 150 (conferido na API antes de CADA pedido, `tools/meshy/t420_meshy.py`).
+Modelo: prévia `meshy-t2.5` smart topology (5 créditos, malha já no orçamento: 1.400 a 5.500 triângulos) → folha de contato → refino
+`meshy-6` com textura PBR 2K (10 créditos) só do que foi aprovado. Downloads (fora do Git): `docs/Referencias/Meshy t420/lote<N>/`.
+Conversão sem bake: `blender/scripts/build_t420_props.py` (tabela `lib/t420_props_table.py`) → `game/assets/props/meshy_t420/{signs,truck,stage}/`.
+
+| Lote | Nome Meshy | Id no jogo | Prévia | Refino | Créditos | Resultado |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | s1_round | `sign_round_t420` | `01a1dfb8-945e-726f-bcb2-44532257f0c8` | `01a1dfb9-fb77-74e3-a3bb-755563daa636` | 15 | placa grande (1,47 m) para 2,9 m de altura; face repintada |
+| 2 | s2_diamond | `sign_diamond_t420` | `01a1dfb8-a30e-7074-9a2c-16566ca3b50e` | `01a1dfba-0cf2-72e8-afa8-8a5a67a7531d` | 15 | aprovado |
+| 2 | s3_stop | `sign_stop_t420` | `01a1dfb8-b03d-72b7-aab5-ed38a77caa93` | `01a1dfba-1d21-72e4-a353-0dbfbb4adbca` | 15 | Meshy fez triângulo de ponta para cima com "STOP": placa virada no Blender e face repintada lisa |
+| 2 | s4_blue_guide | `sign_blue_guide_t420` | `01a1dfb8-bfcf-767c-a17a-f4f7ecc7bdcc` | `01a1dfba-2e60-732e-8874-3f6237b8a09a` | 15 | aprovado |
+| 2 | s5_green_cantilever | `sign_green_arm_t420` | `01a1dfb8-cf18-77d3-b7a3-d748214bdebb` | `01a1dfba-3e36-7204-8372-5c3670e8c1b9` | 15 | aprovado |
+| 2 | s6_message_board | `sign_message_t420` | `01a1dfb8-dbc6-711b-aad4-3d4d35a9ba82` | `01a1dfba-4dc4-7429-9fa3-191130209c7e` | 15 | aprovado |
+| 3 | d1_antenna | `truck_antenna_t420` | `01a1dfba-947c-7792-a165-3faa1e1b9a22` | `01a1dfc6-726a-75e6-b5c9-ded4290b11ac` | 15 | aprovado |
+| 3 | d2_exhaust | `truck_exhaust_t420` | `01a1dfba-a22a-705e-8686-0383548b928c` | `01a1dfc6-801c-72a2-8bb5-51ba67d8250c` | 15 | aprovado |
+| 3 | d3_fog_lamp | `truck_fog_lamp_t420` | `01a1dfba-b581-7736-89d2-9a076d4f1606` | `01a1dfc6-8d6f-778b-8b0d-cdc08d695edc` | 15 | toda cromada (lente perdeu a cor) |
+| 3 | d4_fuel_tank | `truck_fuel_tank_t420` | `01a1dfba-c5d0-760b-a485-45419268aa2f` | `01a1dfc6-9abb-70eb-87c4-e555ee715498` | 15 | aprovado |
+| 3 | d5_chain | `truck_chain_t420` | `01a1dfba-d47e-75bd-a7e2-eb90a0335e39` | `01a1dfc6-a98a-7451-b231-a987b9179063` | 15 | toda cromada |
+| 3 | d6_roof_lamp | `truck_roof_lamp_t420` | `01a1dfba-e49c-7665-8a42-0f68ab1b49d0` | `01a1dfc6-b7a4-75cf-b89b-798d50d1180e` | 15 | aprovado |
+| 3 | d7_emblem | `truck_emblem_t420` | `01a1dfba-f3a2-7726-82c1-bfac27d1eb62` | `01a1dfc6-c51a-77e9-bbcf-dcce84235fa4` | 15 | aprovado |
+| 3 | d8_mud_flap | — | `01a1dfbb-00a1-7075-b2ed-afacfd34664d` | — | 5 | FALHOU: virou um carrinho; refeita (v2) |
+| 3 | d8_mud_flap_v2 | `truck_mud_flap_t420` | `01a1dfc7-4169-75ce-9138-8be38b260425` | `01a1dfd1-7f06-7547-b64f-19c9723fa78c` | 15 | virou para-barro LARGO (1,76 m), não o de 0,6 m pedido |
+| 4 | p01_cone | `cone_t420` | `01a1dfc7-6a6b-71d5-be63-458a50734dff` | `01a1dfd0-17d5-7286-aee9-c75e4e30dbe6` | 15 | aprovado |
+| 4 | p02_drum | `drum_t420` | `01a1dfc7-77c7-7282-9be0-a136f6f524f6` | `01a1dfd0-261d-76f6-815b-d47e59bb6177` | 15 | aprovado |
+| 4 | p03_barricade | `barricade_t420` | `01a1dfc7-8678-7270-9280-4f9c52391531` | `01a1dfd0-3f86-7642-92a2-99b1085c398b` | 15 | aprovado |
+| 4 | p04_toll_booth | `toll_booth_t420` | `01a1dfc7-95aa-7274-b39e-7ab96a8a0654` | `01a1dfd0-8609-76b9-86a4-efdfb8f24faa` | 15 | aprovado |
+| 4 | p05_vending | `vending_t420` | `01a1dfc7-a3f6-779e-9e22-ae56bdf2065f` | `01a1dfd0-9738-713c-a833-6ea8b43c9a3d` | 15 | lateral com pseudo-letras (parecem kanji) na textura |
+| 4 | p06_phone_booth | `phone_booth_t420` | `01a1dfc7-b46d-755e-9529-0af40da4bdc2` | `01a1dfd0-a547-7333-bcde-0d2beb9e02f3` | 15 | aprovado |
+| 4 | p07_street_lamp | `street_lamp_t420` | `01a1dfc7-c224-76d2-8f21-0b2cdc20ef73` | `01a1dfd0-b577-72ab-b654-845386ab9925` | 15 | poste sem braço curvo (cabeça no topo) |
+| 4 | p08_utility_pole | — | `01a1dfc7-cf69-70d7-a2c7-65a3445291f1` | — | 5 | FALHOU: saiu só o topo do poste |
+| 4 | p09_billboard | `billboard_t420` | `01a1dfc7-e071-7242-9c59-ef053d70706b` | `01a1dfd0-c5c7-7422-a9fa-5a650a3d69a6` | 15 | face com sombras; a imagem do outdoor deve vir do Godot por cima |
+| 4 | p10_container | `container_t420` | `01a1dfc7-ee44-7545-82a4-04214d094d2e` | `01a1dfd0-d41f-7555-81a8-d3a6cdf3c5da` | 15 | proporção da Meshy errada: escala por eixo 6,06 × 2,59 × 2,44 |
+| 4 | p11_tire_stack | `tire_stack_t420` | `01a1dfc7-fd24-71c3-871f-5da653c7af67` | `01a1dfd0-e0bb-7489-8b9e-e62823a158b9` | 15 | aprovado |
+| 4 | p12_sand_dune | `sand_dune_t420` | `01a1dfc8-0a57-77a1-9fc5-0efe07de7ecd` | `01a1dfd1-25a5-75c4-bf87-50856ca6a1b5` | 15 | aprovado |
+| 4 | p13_jersey | `jersey_t420` | `01a1dfc8-1b5a-7797-bf3a-90027ae7fa79` | `01a1dfd1-3420-767a-846c-10909a3492c0` | 15 | proporção errada: escala por eixo 2,0 × 0,81 × 0,62 |
+| 4 | p14_stone_lantern | `stone_lantern_t420` | `01a1dfc8-28a7-730d-a459-7ede9addab61` | `01a1dfd1-44d8-7490-97cf-a33a64621d2e` | 15 | aprovado |
+| 4 | p15_shrine | `shrine_t420` | `01a1dfc8-38af-708b-a209-c77e04b22c70` | `01a1dfd1-5b74-75e4-a259-a91dbc087ca0` | 15 | aprovado |
+| 4 | p16_crates | `crates_t420` | `01a1dfc8-4ceb-7698-9e41-a419a4c45b3d` | `01a1dfd1-7198-7086-a7c7-418491c1820d` | 15 | aprovado |
+| 4 | p08_utility_pole_v2 | — | `01a1dfd1-8b3a-711b-8bf4-407cec613cc9` | — | 5 | prévia paga; refino NÃO feito (saldo perto da reserva): fora do jogo |
+
+Total gasto pela T-420: **450 créditos** (lote 2: 90; lote 3: 125; lote 4: 235). Saldo conferido no começo: 821; no fim: 161.
+**Atenção**: outra sessão gastou ~210 créditos na mesma conta enquanto a T-420 rodava (saldo caiu 30 antes do 1º pedido e 144
+entre dois pedidos meus). Saldo final 161: só 11 acima da reserva de 150. A T-420 parou de pedir na Meshy.
+
+Folhas: `docs/capturas/novos/meshy_t420/lote{2,3,4}_previas.png` (prévias) e `lote{2,3,4}_final.png` (no jogo: frente, 3/4, lado,
+trás e só a forma com backface culling) + `_legenda.txt`. Teste: `-- --only=meshy_props_t420` (4/4).
