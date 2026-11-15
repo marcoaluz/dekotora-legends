@@ -14,8 +14,8 @@ RES = "res://assets/vehicles/dekotora/paint_t313"
 LICENSE = "original (arte nossa feita por código, T-313; letreiro na fonte Yuji Syuku, OFL)"
 # id, slot, zonas, destaque, valor (¥; só para revenda/repintura: não está na loja), nome, socket
 PARTS = [
-    ("mural_ryu_naniwa", "mural", ["left", "right"], 46, 60000, "Mural: Dragão de Naniwa (exclusivo)"),
-    ("rearpaint_ryu_naniwa", "rear_paint", ["rear"], 26, 30000, "Traseira: Dragão de Naniwa (exclusiva)"),
+    ("mural_ryu_naniwa", "mural", ["left", "right"], 52, 90000, "Mural: Dragão de Naniwa (exclusivo)"),
+    ("rearpaint_ryu_naniwa", "rear_paint", ["rear"], 30, 45000, "Traseira: Dragão de Naniwa (exclusiva)"),
 ]
 
 
