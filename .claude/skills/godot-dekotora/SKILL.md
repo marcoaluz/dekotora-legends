@@ -1930,3 +1930,12 @@ Armadilhas:
 - `ResultDemo` nunca tem dinheiro escrito à mão: o valor sai de `_money` em `game/scripts/ui/result_demo.gd`.
 - Teste: `-- --only=pay_t432` (`game/tests/test_pay_t432.gd`).
 - Medição: `game/tools_dev/measure_economy_t432.gd`.
+
+## Economia (T-434)
+
+- Interruptores nos testes: `EconomyFlags.use_for_tests(...)` fixa os interruptores do teste; `EconomyFlags.reset_cache()` limpa o cache depois de mudar (`game/scripts/economy/economy_flags.gd`).
+- Relógio de teste: `TimeProvider.fake_now` (segundos unix) e `TimeProvider.fake_ticks` (ms desde o início); `-1` = relógio real (`game/scripts/economy/time_provider.gd`).
+- Para simular fechar e abrir o jogo, use `ClockGuard.reset_session()` (`game/scripts/economy/clock_guard.gd`).
+- Avançar `fake_now` sem avançar `fake_ticks` conta como "pulo" de relógio e não dá tempo.
+- Antes de `GameState.apply_race_result`, chame `EcoGame.settle(gs, res, ctx)` (`game/scripts/economy/eco_game.gd`).
+- `--check-only` não compila scripts que usam autoloads. Isso é normal e não é erro do código.

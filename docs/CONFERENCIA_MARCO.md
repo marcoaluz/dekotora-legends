@@ -1730,3 +1730,29 @@ Arquivos para olhar (pasta `docs/economia/saida/`):
 
 - `docs/economia/saida/economia.xlsx`
 - `docs/economia/saida/grafico_caminhao_completo.png` e `docs/economia/saida/grafico_pecas.png` (na mesma pasta)
+
+## T-434 (economia nova, atrás de interruptores)
+
+Tudo está DESLIGADO por padrão: o jogo continua como antes até você ligar. Só offline.
+
+Passo a passo:
+
+1. **Ligar**: Opções > Avançado > "Economia nova (teste)". Ligue uma chave ou todas.
+2. **Combustível**: o menu mostra COMBUSTÍVEL 6/6. Com 6 fretes, no 7º aparece TANQUE VAZIO. A corrida rápida continua grátis. Depois de 1 hora, o tanque volta 1 (1 por hora).
+3. **Reparo com tempo**: depois de bater, vá em Garagem > REPARO. Aparece OFICINA GRÁTIS (com cronômetro; o mecânico comenta) ou PAGAR AGORA.
+4. **Preços e pagamentos novos**: a loja fica mais cara. O recibo mostra as linhas novas. O saldo sobe exatamente o total do recibo.
+5. **Nível do caminhão**: a placa na garagem tem uma barra.
+6. **Botões de anúncio e gemas**: aparecem "(EM BREVE)" e não fazem nada.
+
+Se algo estranho aparecer: desligue a chave e me mande o texto do Output do Godot.
+
+**Pergunta 1 — dano lateral entre caminhões.** Hoje as saias e paralamas quebram peça em quase todo duelo (medição da T-432). Isso tira do jogador o "bater menos = ganhar mais". Escolha:
+- (a) diminuir só o dano do encosto lateral, para quebrar só em batida forte; ou
+- (b) deixar como está e contar com a oficina grátis.
+
+Sugestão para qualquer uma das opções: mostrar no resultado "as batidas custaram: ¥X de carga + N peças na oficina (~Y h)".
+
+**Pergunta 2 — três interpretações a confirmar.** Eu escolhi estas regras; diga sim ou outra regra:
+1. **Bônus do dia**: como no simulador, vale até a 4ª vitória do dia, inclusive derrotas que pagam 25%.
+2. **Prazo estourado paga 0** (`timeout_pay` em `game/data/economy/params.tres`).
+3. **Fama nova e Destaque mínimo de fase**, dentro de `curva_preco`.

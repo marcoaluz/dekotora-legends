@@ -280,3 +280,9 @@ cheio fica até `lod_m` metros (12 m nas rodas T-407) e o LOD1 (filho `part_lod1
 - `blender/scripts/lib/t429_steps.py`: mede o encaixe `steps_r/l`; `build_sockets.py --steps-only` grava só os degraus nos JSON.
 - `game/scripts/truck/step_fit.gd` (StepFit, fit `step`): posiciona o degrau embaixo da porta.
 - `game/tools_dev/probe_steps_t429.gd`: sonda do encaixe; `tools/capture_t429.py`: capturas antes/depois.
+
+## Economia nova (T-434)
+
+- `game/scripts/economy/`: regras da economia (funções sem nó de tela), que o servidor pode reaproveitar. Arquivos: `economy.gd`, `economy_flags.gd`, `economy_params.gd`, `fuel_tank.gd`, `repair_queue.gd`, `time_provider.gd`, `clock_guard.gd`, `eco_game.gd` (ponte com o jogo), `ad_provider.gd` e `gem_provider.gd` (stubs dos ganchos).
+- `game/scripts/ui/eco/`: telas da economia nova (`eco_ui.gd`, `eco_repair_sheet.gd`, `eco_countdown.gd`).
+- `game/data/economy/`: `flags.tres` (os 6 interruptores, todos desligados), `params.tres` (números da economia nova, aprovada), `params_atual.tres` (números de antes da T-434, guardados para comparar e voltar atrás).
