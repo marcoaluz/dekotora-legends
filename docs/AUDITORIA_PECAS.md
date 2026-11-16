@@ -540,7 +540,7 @@ Backup: `docs/backup_t389/` (dados e código como eram) e `user://backups/t389_2
 | `underglow_neon_dx` Neon de chão | neon de chão | **saiu** | `underglow_tube` → `underglow_dash` → `underglow_twin` → `underglow_led` |
 | `kw_exhaust_stacks` Escapamentos altos cromados | escapamento | **saiu** | `stack_neon_twin` → `stack_j_amber` → `stack_side_triple` |
 | `fb_basic` Para-choque simples (de fábrica) | frente | **fica, com o modelo da oficina** | mesmo id, preço, peso, durabilidade e destaque; `accessory_id` passou de `fb_standard_chrome` (clássico) para `fb_smooth_chrome` (encaixe medido por cabine) |
-| `kw_steps`, `kw_steps_led`, `step_lit_dx`, `step_metal`, `step_metal_led` (degraus) | degraus | **ficam (sem substituta)** | não existe degrau da oficina; a escada (`ladder_*`) é outro encaixe e convive com os degraus. Continuam fora do teste (`KNOWN`) |
+| `kw_steps`, `kw_steps_led`, `step_lit_dx`, `step_metal`, `step_metal_led` (degraus) | degraus | **feito na T-429** | refeitos como peças da oficina (mesmo id, preço, peso); a escada (`ladder_*`) é outro encaixe e convive com os degraus. Saíram do `KNOWN` (encaixe `steps` medido) |
 | `hub_chrome`, `hub_chrome_pink`, `hub_gold`, `hub_steel_cyan`, `fumi_sport_rims`, `jac_steel_rims` (rodas) | calotas | **ficam (aceitáveis)** | ficam por cima da roda de fábrica por projeto; há 3 calotas da oficina, mas nenhuma roda inteira (aro) da oficina |
 
 `rb_basic`/`rb_chrome` (para-choque traseiro de fábrica) **não são clássicas**: o modelo `rb_decorative` já tem encaixe medido
@@ -590,8 +590,7 @@ Resultado: `legacy_parts_t389` 7/7, `part_overlap` 18/18; suíte inteira em part
 
 ### 11.4 Seção 6 depois da T-389
 
-1. Peças clássicas: **feito** (opção a). Ficam para o Marco decidir depois: os **5 degraus** (retirar mesmo sem substituta,
-   e o encaixe Degraus some da garagem, ou refazer como peça da oficina) e as **6 rodas** (aceitar como estão).
+1. Peças clássicas: **feito** (opção a). Os **5 degraus**: feito na T-429. Ficam para o Marco decidir depois: as **6 rodas** (aceitar como estão).
 2. e 3. Feitos na T-386 (seção 9).
 
 ## 12. Rodas da Meshy (T-407, 2026-11-14)
@@ -624,7 +623,8 @@ Feitas as fatias 1, 2 e 4 (commit 0f693297). Fatias 3 e 5 esperam o Marco (ver a
 - Sobras sem efeito visível (ficam como estão): fb_wrap_chrome 1, trim_led_band 4, stack_j_amber e stack_neon_twin (fundo escondido), fb_box_* e ladder_chrome (só o mesmo material).
 - Buzina × viseira no Canter: 2,1 a 4,9 cm de distância, então não encostam mais.
 - wall_anime_neon: os murais da americana e do longo encostam 1 mm no friso do topo do baú (também mural_koi e wall_anime_kitsune). Invisível; não mexido.
-- T-428: 3a feita (protetor perfurado de fábrica some com escapamento alto; neon duplo cabe nas 4 cabines, J na chata/HAYATE; aceitos: J na americana 6,8 cm, escapamentos dos chefes 8–9 cm) e 3b aceito. Pendente: 5 degraus (T-429).
+- T-428: 3a feita (protetor perfurado de fábrica some com escapamento alto; neon duplo cabe nas 4 cabines, J na chata/HAYATE; aceitos: J na americana 6,8 cm, escapamentos dos chefes 8–9 cm) e 3b aceito.
+- 5 degraus: feito na T-429. Encaixe `steps` medido, fora do KNOWN, em ALL_CABS do test_part_overlap_scene_t373 + test_steps_t429. Seção 6 da auditoria: fica só a decisão das 6 rodas/calotas.
 
 **Como repetir** (a partir da raiz do projeto, com o Godot):
 - `probe_mesh_t408`: checagem estática das malhas (`game/tools_dev/probe_mesh_t408.gd`).

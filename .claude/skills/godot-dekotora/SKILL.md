@@ -1916,3 +1916,11 @@ Armadilhas:
 
 - StackHide esconde o protetor perfurado da caçamba quando há peça no slot `exhaust_stacks` (`hide_parts` dos encaixes).
 - Armadilha: quem guarda a lataria medida em cache (test part_overlap, audit_parts_t373, gen_part_nudge_t381) precisa ter `_stack_on` na chave.
+
+## Degraus da oficina (T-429)
+
+- Fit `step` (StepFit, `game/scripts/truck/step_fit.gd`). Encaixe `steps_r/l` com `anchor`, `len`, `drop`, `out` e `mode` (`under` ou `side`).
+- Teste: `-- --only=steps_t429` (7/7).
+- Sonda: `probe_steps_t429.gd -- --body= --cab= --part= [--near=x0,y0,z0,x1,y1,z1]`.
+- Vistas no `shot_t231.gd`: `step_34`, `step_side`, `step_back34`, `step_low`, `step_cab`, `step_l34`.
+- Armadilha: a folga do PartOverlap é medida pelos vértices, então chapa grande precisa ser dividida (`grid_box`).

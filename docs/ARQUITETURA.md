@@ -273,3 +273,10 @@ O mesmo projeto decide o modo pelo argumento de linha de comando: `--server` ini
 `game/scripts/truck/truck_wheels.gd` (`TruckWheels.attach_part`): se a peça do catálogo tem `model_lod` e `lod_m`, o modelo
 cheio fica até `lod_m` metros (12 m nas rodas T-407) e o LOD1 (filho `part_lod1`, com a meta `part_lod`) dali até
 `PART_RANGE_M`. Na qualidade Baixa só o LOD1 aparece. As medidas de encaixe ignoram o LOD1 (por isso a meta).
+
+## Degraus da oficina (T-429)
+
+- `blender/scripts/build_t429_steps.py`: gera os 5 degraus (modelos `step_t429_*`).
+- `blender/scripts/lib/t429_steps.py`: mede o encaixe `steps_r/l`; `build_sockets.py --steps-only` grava só os degraus nos JSON.
+- `game/scripts/truck/step_fit.gd` (StepFit, fit `step`): posiciona o degrau embaixo da porta.
+- `game/tools_dev/probe_steps_t429.gd`: sonda do encaixe; `tools/capture_t429.py`: capturas antes/depois.

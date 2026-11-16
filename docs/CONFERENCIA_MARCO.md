@@ -1482,6 +1482,14 @@ Compare com "Loops sintetizados (antigo)".
 - O cromo cobre as escamas do traseiro (o relevo some de perto).
 - O samurai não tem luz própria.
 
+## T-429 — A CONFERIR (degraus como peça da oficina, 2026-11-15)
+
+Garagem → Laterais → Degraus: instale qualquer um dos 5, troque a cabine e veja o degrau embaixo da porta, colado no caminhão.
+
+Folhas em `docs/capturas/novos/pecas_t429/`: `t429_antes_depois.png` (principal), `_cabines`, `_lado` (noite com LED), `_cabine` (estribo deluxe), `_cargas`, `_pecas`.
+
+Observação: na curta (carga base) e no Canter há só 20–22 cm entre roda e saia/escapamento, então o degrau fica estreito (cabe um pé); na americana fica por fora da caixa de degrau de fábrica. Quem tem o jogo antigo vê o modelo clássico nos caminhões dos outros (só visual, rede não muda).
+
 ## T-430 — A CONFERIR (foguetes dos chefes com a grossura dos outros, 2026-11-16)
 
 **O que mudou:** o corpo dos 2 foguetes da Meshy (Daichi e Renji) agora tem a seção do Foguete redondo (0,248 m), igual aos foguetes da oficina. Por isso o corpo fica deitado no teto. O Renji não flutua mais.

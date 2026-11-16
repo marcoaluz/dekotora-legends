@@ -590,3 +590,8 @@ um problema visual não puder ser entendido pelos renders.
 
 - build_sockets chama `lib/t428_measure.stack_hide` na caçamba (peças coaxiais ao ponto do escapamento: mesh_perf + cromo com diâmetro >= 0,245 m; folga 4 cm por causa do LOD).
 - Para conferir sem tocar no jogo: `--out PASTA_ABS --only dump_chata,...` e comparar.
+
+## Degraus da oficina, T-429
+
+- `build_sockets.py --steps-only` só acrescenta os degraus nos JSON. O build completo mudaria o `box_light` de vários caminhões, então não use o completo para isso.
+- `runb` do Windows: procure o processo com `^blender.exe` (o `mcp-for-blender.exe` também casa com a palavra solta).

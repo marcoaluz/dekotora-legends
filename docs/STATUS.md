@@ -49,6 +49,7 @@ T-409 pronta; Marco ouve `docs/audio_t409/` (README lá). Raio da abertura do du
 
 T-425 (commit 0bd7fff4): os foguetes da Meshy (rocket_ryu_missile_daichi, rocket_deco_ship_renji) cobrem a faixa inteira do teto da carga: cauda (aletas), meio (corpo espelhado, esticado 2x, repetido pelo jogo) e ponta (bico). Teste `-- --only=meshy_parts_t421`; capturas em docs/capturas_t425/.
 T-430 (commit ba63748b): o corpo dos foguetes da Meshy (Daichi e Renji) tem a seção do Foguete redondo (0,248 m), como os da oficina. Sonda `tools_dev/probe_t430.gd`, captura `tools/capture_t430.py --tag=antes|depois`, teste `-- --only=rocket_section_t430`.
+T-429: os 5 degraus viraram peças da oficina (encaixe `steps_r/l` medido nos 56 caminhões por blender/scripts/lib/t429_steps.py via `build_sockets.py --steps-only`; StepFit em game/scripts/truck/step_fit.gd; modelos step_t429_* em accessories/steps_t429/). Economia igual. Teste `-- --only=steps_t429` (7/7); capturas docs/capturas/novos/pecas_t429/ (`python -I tools/capture_t429.py --tag=depois`).
 
 ## Peças da Meshy do lote 2 (T-419, 2026-11-14)
 

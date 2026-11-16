@@ -3870,6 +3870,12 @@ Motivo: resposta do Marco "b e c ok, pode seguir".
 - (f) Textos das placas pelo Godot (atlas + Label3D japonês com contorno). Pôster do outdoor = arte dos outdoors existentes.
 - (g) Exportação: excluído só `assets/props/meshy_t420/truck/*`.
 
+## 2026-11-15 · T-429 · degraus como peças da oficina (decisão 5 da T-408)
+
+- Os 5 degraus clássicos (kw_steps, kw_steps_led, step_lit_dx, step_metal, step_metal_led) viraram peças da oficina com o mesmo id, preço, peso, durabilidade e destaque; só o modelo mudou.
+- Encaixe embaixo da porta, atrás da roda da frente (na frente dela na JAC), simétrico.
+- JSONs atualizados só nos degraus (`--steps-only`), porque o build completo mudaria o contorno de LED de vários caminhões.
+
 ## 2026-11-16 · T-430 · foguetes da Meshy com a seção dos foguetes da oficina
 
 **Decidido pelo Claude (confirmar).** Pedido do Marco: "do tamanho dos outros, seguir padrão".
