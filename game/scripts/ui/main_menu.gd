@@ -171,6 +171,7 @@ func _show_market() -> void:
 	stage.on_screen("market")                     # T-323: o atendente da casinha se curva
 	var fm := FreightMarket.new()
 	fm.back_pressed.connect(_back_to("freight"))
+	fm.quick_pressed.connect(_quick_race)              # T-434: tanque vazio
 	fm.contract_chosen.connect(func(c: Dictionary) -> void:
 		get_node("/root/GameState").accept_contract(c)
 		SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn"))
@@ -186,6 +187,7 @@ func _show_campaign() -> void:
 	b.back_pressed.connect(_back_to("campaign"))
 	b.race_pressed.connect(func() -> void: SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn"))   # T-313: start_stage ja feito
 	b.market_pressed.connect(_show_market)
+	b.quick_pressed.connect(_quick_race)               # T-434: tanque vazio
 	_panel.add_child(b)
 	b.main_button.grab_focus.call_deferred()
 	for a in OS.get_cmdline_user_args():

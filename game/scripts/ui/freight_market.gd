@@ -13,6 +13,7 @@ extends Control
 
 signal back_pressed
 signal contract_chosen(contract: Dictionary)
+signal quick_pressed                                       # T-434: empty tank -> the free quick race
 
 const SCENERY_ICON: Dictionary = {"coast": "waves", "city": "building-2", "mountain": "mountain"}
 
@@ -71,6 +72,9 @@ func _header() -> HBoxContainer:
 	chips.add_child(GarageKitBars.plate("truck", "cargo", Tr.t("market.truck"), "%s · %s %d t" % [body, Tr.t("market.capacity"), roundi(_gs.capacity_t())], KitPalette.CHROME))
 	chips.add_child(GarageKitBars.plate("money", "coin", Tr.t("garage.money"), Tr.yen(_gs.money()), KitPalette.GOLD))
 	chips.add_child(GarageKitBars.plate("fame", "star", Tr.t("garage.fame"), str(_gs.fame()), KitPalette.CHROME))
+	var fuel: Control = EcoUi.fuel_plate(_gs)             # T-434: combustivel (so com o interruptor)
+	if fuel != null:
+		chips.add_child(fuel)
 	head.add_child(chips)
 	ui["chips"] = chips
 	return head
@@ -260,6 +264,9 @@ func _select(row: HBoxContainer, animate: bool) -> void:
 ## Aceita o contrato (so se puder: o neon apagado e as etiquetas bloqueadas nao fazem nada).
 func _accept(c: Dictionary) -> void:
 	if c.is_empty() or _gs.contract_block_reason(c) != "":
+		return
+	if not bool(EcoGame.race_gate(_gs, "freight")["ok"]):   # T-434: tanque vazio -> esperar ou corrida rapida gratis
+		EcoUi.fuel_notice(self, _gs, func() -> void: quick_pressed.emit())
 		return
 	contract_chosen.emit(c)
 

@@ -94,7 +94,7 @@ static func actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
 			AudioBus.play_ui("ui_select")
 			gs.uninstall(DeckStack.SLOT))
 	if gs.owns(id):
-		var sell: Button = GarageSheet.secondary(box, "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(int(float(d.price) * 0.5))], "coins")
+		var sell: Button = GarageSheet.secondary(box, "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(EcoGame.sell_value(gs, d))], "coins")
 		sell.name = "Sell"
 		sell.pressed.connect(func() -> void:
 			AudioBus.play_ui("ui_buy")

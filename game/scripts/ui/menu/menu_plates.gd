@@ -10,6 +10,7 @@ const PLATE_GREEN := Color("#0f6b3a")
 var money_label: Label
 var fame_label: Label
 var code_label: Label
+var fuel_label: Label                    # T-434: only with the `combustivel` switch on
 
 
 func build(gs: Node) -> void:
@@ -19,6 +20,9 @@ func build(gs: Node) -> void:
 	add_theme_constant_override("separation", 6)
 	money_label = _tag("coins", Tr.t("menu.plate_money"), Tr.yen(int(gs.money())), UiTheme.GOLD)
 	fame_label = _tag("star", Tr.t("menu.plate_fame"), str(int(gs.fame())), Color("#ffd6ea"))
+	var fi: Dictionary = EcoUi.fuel_info(gs)
+	if not fi.is_empty():
+		fuel_label = _tag("fuel", Tr.t("eco.fuel"), "%s · %s" % [fi["value"], fi["next"]], UiTheme.BAD if bool(fi["empty"]) else UiTheme.TEXT)
 	code_label = _plate(String(gs.profile.get("player_code", "")))
 
 

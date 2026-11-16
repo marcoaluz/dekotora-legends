@@ -17,6 +17,9 @@ const POOLS: Dictionary = {
 	"remove": ["remove_1"],
 	"buy": ["buy_1", "buy_2"],
 	"chat": ["chat_1", "chat_2", "chat_3", "chat_4"],
+	"shop_queue": ["shop_queue_1", "shop_queue_2"],      # T-434: free shop (wait)
+	"shop_paid": ["shop_paid_1"],                        # T-434: paid on the spot
+	"shop_many": ["shop_many_1"],                        # T-434: many parts at once (crashing too much)
 }
 ## Gesture he does while he says the line (MechanicActor state); "" = just talks.
 const GESTURE: Dictionary = {

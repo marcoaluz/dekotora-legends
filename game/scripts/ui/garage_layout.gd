@@ -200,6 +200,9 @@ static func fill_chips(chips: HBoxContainer, gs: Node) -> void:
 	chips.add_child(GarageKitBars.plate("money", "coin", Tr.t("garage.money"), Tr.yen(gs.money()), KitPalette.GOLD))
 	chips.add_child(GarageKitBars.plate("fame", "star", Tr.t("garage.fame"), str(gs.fame()), KitPalette.CHROME))
 	chips.add_child(GarageKitBars.plate("destaque", "laurel", Tr.t("garage.destaque"), str(gs.destaque()), KitPalette.CHROME))
+	for extra in [EcoUi.level_plate(gs), EcoUi.fuel_plate(gs)]:   # T-434: nivel e combustivel (so com os interruptores)
+		if extra != null:
+			chips.add_child(extra)
 
 
 ## Liga os botoes da barra de baixo a tela `scr` (garage_screen.gd): VOLTAR, vistas, rodas e dia/noite.

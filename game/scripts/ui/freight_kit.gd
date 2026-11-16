@@ -67,7 +67,8 @@ static func info(gs: Node, c: Dictionary) -> Dictionary:
 		"stamp": stamp, "trait": trait_kind, "need": Tr.t("market.needs." + String(need)) if need != &"any" else "",
 		"origin": String(c["origin"]), "destination": String(c["destination"]),
 		"route": Tr.t("route." + String(c["route"])), "scenery": Tr.t("scenery." + String(r.scenery)),
-		"kamon": String(SCENERY_KAMON.get(String(r.scenery), "road")), "reward": int(c["reward"]),
+		"kamon": String(SCENERY_KAMON.get(String(r.scenery), "road")), "reward": EcoGame.contract_value(gs, c),
+		"fatigue": EcoGame.route_fatigue(gs, String(c["route"])),   # T-434: valor na economia nova (x0,3, cansaco)
 		"km": FreightMarket._km(r), "deadline": "%d:%02d" % [dl / 60, dl % 60],
 		"reason": gs.contract_block_reason(c), "refusal": gs.rival_refusal(String(c["route"])),
 		"fame": int(gs.fame()), "destaque": int(gs.destaque()),

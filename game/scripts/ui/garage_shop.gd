@@ -83,7 +83,7 @@ func part_state(d: PartDef) -> int:
 		return GarageCards.State.LOCKED
 	if gs.fame() < d.fame_required:
 		return GarageCards.State.LOCKED
-	if gs.money() < d.price:
+	if gs.money() < EcoGame.part_price(d):         # T-434: curva de preco
 		return GarageCards.State.NO_MONEY
 	return GarageCards.State.BUY
 
@@ -96,7 +96,7 @@ func boss_locked(d: PartDef) -> bool:
 func part_info(d: PartDef, sel: String) -> Dictionary:
 	var info: Dictionary = {"id": String(d.id), "name": Tr.t("part." + String(d.id)), "kind": "parts", "thumb": String(d.id),
 		"fallback": GarageCategories.sub_of_slot(String(d.slot)), "rarity": String(d.rarity), "state": part_state(d),
-		"price": d.price, "fame": d.fame_required, "selected": String(d.id) == sel}
+		"price": EcoGame.part_price(d), "fame": d.fame_required, "selected": String(d.id) == sel}
 	if boss_locked(d):                              # cadeado + "Venca <chefe>" no lugar do preco
 		info["status"] = BossRewards.lock_text(d, true)   # T-397: pintura de chefe = "Vença X pela 2ª vez"
 	elif d.rival_exclusive != "" and not gs.owns(String(d.id)):   # T-382: "Exclusiva de <rival>" (editor de rivais)

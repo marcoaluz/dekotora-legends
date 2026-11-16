@@ -23,7 +23,7 @@ static func body_state(gs: Node, kind: String) -> int:
 	var bd: BodyDef = BodyDef.find(kind)
 	if bd != null and gs.fame() < bd.fame_required:
 		return GarageCards.State.LOCKED
-	if bd != null and gs.money() < bd.price:
+	if bd != null and gs.money() < EcoGame.body_price(bd.price):
 		return GarageCards.State.NO_MONEY
 	return GarageCards.State.BUY
 
@@ -35,7 +35,7 @@ static func build_bodies(box: VBoxContainer, gs: Node, sel: String, on_tap: Call
 		var bd: BodyDef = BodyDef.find(String(k))
 		var st: int = body_state(gs, String(k))
 		var info: Dictionary = {"id": String(k), "name": Tr.t("body." + String(k)), "kind": "bodies", "fallback": "bodies",
-			"state": st, "price": bd.price if bd != null else 0, "fame": bd.fame_required if bd != null else 0, "selected": String(k) == sel}
+			"state": st, "price": EcoGame.body_price(bd.price) if bd != null else 0, "fame": bd.fame_required if bd != null else 0, "selected": String(k) == sel}
 		if st == GarageCards.State.INSTALLED:
 			info["status"] = Tr.t("garage.in_use")
 		var c: PanelContainer = GarageCards.card(info, on_tap, on_accept)
@@ -92,7 +92,7 @@ static func build_mech(box: VBoxContainer, gs: Node, kind: String, sel: String, 
 		var def: Resource = gs.mech_def(String(id))
 		var st: int = mech_state(gs, String(id))
 		var info: Dictionary = {"id": String(id), "name": mech_name(kind, String(id)), "kind": "mech", "fallback": kind,
-			"state": st, "price": int(def.get("price")) if def != null else 0, "selected": String(id) == sel}
+			"state": st, "price": EcoGame.mech_price(int(def.get("price"))) if def != null else 0, "selected": String(id) == sel}
 		if kind == "upgrade" and st == GarageCards.State.INSTALLED:
 			info["status"] = Tr.t("garage.on")
 		elif kind == "upgrade" and st == GarageCards.State.OWNED:

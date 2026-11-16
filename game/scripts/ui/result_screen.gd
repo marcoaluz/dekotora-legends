@@ -205,6 +205,14 @@ func _recover_slot(res: Dictionary) -> Control:
 		var k: Keycap = Keycap.make(Tr.t("result.recover_cargo"), "cargo", Vector2(150, 40))
 		k.pressed.connect(func() -> void: recover_ad_pressed.emit())
 		holder.add_child(k)
+		return holder
+	var eco_lost: int = int(res.get("eco_lost_yen", 0))   # T-434: hook "recover the lost payment" (spoiled cargo, defeat)
+	if eco_lost > 0:
+		for src in ["ad", "gems"]:                       # AdProvider / GemProvider are stubs: "coming soon", disabled
+			var b: Button = EcoUi.soon_button(src, "eco.recover_" + src, [Tr.yen(eco_lost)])
+			if b != null:
+				holder.add_child(b)
+		holder.visible = holder.get_child_count() > 0
 	return holder
 
 

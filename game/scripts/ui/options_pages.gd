@@ -181,12 +181,26 @@ static func _advanced(p: OptionsPanel, box: VBoxContainer) -> void:
 			msg.text = Tr.t("options.perf_copied") if txt != "" else Tr.t("options.perf_none"))
 	OptionsKit.toggle(g, Tr.t("options.dev_unlock"), s.dev_unlock, func(on: bool) -> void: GameState.set_dev_unlock(on))
 	OptionsKit.hint(g, Tr.t("options.dev_unlock_hint"))
+	_economy(box)
 	g = OptionsKit.group(box, Tr.t("options.grp.explorer"))           # T-181: camera livre de exploracao
 	OptionsKit.toggle(g, Tr.t("options.explorer_mode"), s.explorer_mode, func(on: bool) -> void: s.explorer_mode = on)
 	OptionsKit.hint(g, Tr.t("options.explorer_hint"))
 	OptionsKit.hint(g, Tr.t("options.explorer_keys"))
 	if CreatorGate.menu_item_visible():         # T-314: Modo Criador (so build de debug com o editor dentro)
 		_creator(p, box)
+
+
+## T-434: interruptores da economia nova (so neste aparelho, user://economy_flags.json). `--eco=` na linha de comando
+## manda mais que o menu (o aviso diz qual vale agora).
+static func _economy(box: VBoxContainer) -> void:
+	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.eco_title"))
+	OptionsKit.hint(g, Tr.t("options.eco_hint"))
+	for n in EconomyFlags.NAMES:
+		var sw: MetalSwitch = OptionsKit.toggle(g, Tr.t("options.eco." + n), EconomyFlags.user_value(n),
+			func(on: bool) -> void: EconomyFlags.set_user(n, on))
+		sw.name = "Eco_" + n
+	if EconomyFlags.cmdline_override() != "":
+		OptionsKit.hint(g, Tr.t("options.eco_cmdline", [EconomyFlags.cmdline_override()]))
 
 
 ## T-314: Modo Criador. 1a vez: o Marco define o codigo (min. 4 caracteres; so o hash vai para o settings.cfg). Depois:

@@ -100,7 +100,7 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	var area: String = GarageCategories.sub_of_slot(shown_slot)
 	header(box, "parts", id, area, Tr.t("part." + id), "%s · %s" % [Tr.t("slot." + shown_slot), Tr.t("garage.cat." + area)],
 			String(d.rarity), st == GarageCards.State.LOCKED or st == GarageCards.State.UNFIT)
-	price(box, st, d.price, d.fame_required)
+	price(box, st, EcoGame.part_price(d), d.fame_required)   # T-434
 	if d.rival_exclusive != "":                             # T-382: peca exclusiva de um rival
 		note(box, RivalExclusive.label(d), GarageStyle.GOLD).name = "RivalExclusive"
 	var desc_key: String = "part.%s.desc" % id              # T-382: descricao da peca (so as que tem texto)
@@ -234,7 +234,7 @@ static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) ->
 			AudioBus.play_ui("ui_select")
 			gs.uninstall(String(d.slot)))
 	if gs.owns(id):
-		var sell: Button = secondary(box, "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(int(float(d.price) * 0.5))], "coins")
+		var sell: Button = secondary(box, "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(EcoGame.sell_value(gs, d))], "coins")
 		sell.name = "Sell"
 		sell.pressed.connect(func() -> void:
 			AudioBus.play_ui("ui_buy")

@@ -22,12 +22,12 @@ static func body(box: VBoxContainer, scr: Node, kind: String) -> void:
 	GarageSheet.header(box, "bodies", kind, "bodies", Tr.t("body." + kind), Tr.t("garage.cat.body"), null,
 			st == GarageCards.State.LOCKED)
 	box.add_child(GarageStyle.text(Tr.t("body.desc." + kind), 12, GarageStyle.DIM))
-	GarageSheet.price(box, st, bd.price if bd != null else 0, bd.fame_required if bd != null else 0)
+	GarageSheet.price(box, st, EcoGame.body_price(bd.price) if bd != null else 0, bd.fame_required if bd != null else 0)
 	GarageSheet.section(box, "garage.sheet_data")
 	GarageSheet.stat(box, "package", Tr.t("garage.capacity"), "%d t" % roundi(Contracts.capacity_t(kind)))
 	GarageSheet.stat(box, "truck", Tr.t("garage.carries"), Tr.t("garage.carries." + String(Contracts.body_kind(kind))))
 	if bd != null and bd.price > 0:
-		GarageSheet.stat(box, "coins", Tr.t("garage.price"), Tr.yen(bd.price), GarageStyle.GOLD)
+		GarageSheet.stat(box, "coins", Tr.t("garage.price"), Tr.yen(EcoGame.body_price(bd.price)), GarageStyle.GOLD)
 		GarageSheet.stat(box, "star", Tr.t("garage.fame_needed"), str(bd.fame_required),
 				GarageStyle.BAD if gs.fame() < bd.fame_required else GarageStyle.TEXT)
 	GarageSheet.section(box, "garage.sheet_actions")
@@ -69,7 +69,7 @@ static func mech(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 		status = Tr.t("garage.on")
 	elif kind == "upgrade" and st == GarageCards.State.OWNED:
 		status = Tr.t("garage.off")
-	GarageSheet.price(box, st, int(def.get("price")), 0, status)
+	GarageSheet.price(box, st, EcoGame.mech_price(int(def.get("price"))), 0, status)
 	GarageSheet.section(box, "garage.sheet_actions")
 	if not gs.owns_mech(id):
 		var why: String = gs.can_buy_mech(id)
@@ -129,6 +129,9 @@ static func mech(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 
 ## Sem item escolhido: total, REPARAR TUDO e a formula.
 static func repair_summary(box: VBoxContainer, scr: Node) -> void:
+	if EcoGame.on("reparo_tempo"):                  # T-434: oficina gratis com fila ou pagar agora
+		EcoRepairSheet.summary(box, scr)
+		return
 	var gs: Node = scr.gs
 	var total: int = gs.total_repair_cost()
 	box.add_child(GarageKit.engraved(Tr.t("garage.repair"), "wrench", 13))
@@ -149,6 +152,9 @@ static func repair_summary(box: VBoxContainer, scr: Node) -> void:
 
 ## Item danificado: estado, custo, REPARAR (ou REPINTAR) e COMPRAR NOVA (peca quebrada).
 static func repair_item(box: VBoxContainer, scr: Node, kind: String, id: String) -> void:
+	if EcoGame.on("reparo_tempo"):                  # T-434
+		EcoRepairSheet.item(box, scr, kind, id)
+		return
 	var gs: Node = scr.gs
 	var dt: Array = GarageLists.damage_text(gs, kind, id)
 	if kind == "system":
@@ -175,7 +181,7 @@ static func repair_item(box: VBoxContainer, scr: Node, kind: String, id: String)
 			if gs.repair_part(id):
 				AudioBus.play_ui("ui_repair"))
 		if bool(gs.profile["owned"][id]["broken"]):
-			var nb: Button = GarageSheet.secondary(box, "%s  %s" % [Tr.t("garage.buy_new"), Tr.yen(d.price)], "package")
-			nb.disabled = gs.money() < d.price
+			var nb: Button = GarageSheet.secondary(box, "%s  %s" % [Tr.t("garage.buy_new"), Tr.yen(EcoGame.part_price(d))], "package")
+			nb.disabled = gs.money() < EcoGame.part_price(d)
 			nb.pressed.connect(func() -> void: gs.buy_new_replacement(id))
 	box.add_child(GarageStyle.text(Tr.t("garage.repair_formula"), 11, GarageStyle.DIM))

@@ -108,6 +108,8 @@ static func _paper(inf: Dictionary) -> PaperSlip:
 	p.add_line(Tr.t("market.distance"), "%s km" % inf["km"])
 	p.add_line(Tr.t("market.deadline"), String(inf["deadline"]))
 	p.add_line(Tr.t("market.weight"), "%s t" % inf["weight"], KitPalette.STAMP if bool(inf["heavy"]) else KitPalette.INK)
+	if float(inf.get("fatigue", 1.0)) < 0.999:          # T-434: o mesmo trecho de novo hoje paga menos
+		p.add_line(Tr.t("eco.fatigue"), "%d%%" % roundi(float(inf["fatigue"]) * 100.0), KitPalette.STAMP)
 	var total: Label = p.add_total(Tr.t("market.value"), Tr.yen(int(inf["reward"])))
 	total.name = "Value"
 	return p

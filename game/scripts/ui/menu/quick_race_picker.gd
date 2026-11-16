@@ -138,3 +138,4 @@ static func prepare(gs: Node, rid: String, cl: String) -> void:
 	gs.pending_route = null if rid == TEST else load("res://data/routes/%s.tres" % rid) as RouteDef
 	gs.pending_climate = RaceClimate.sanitize(cl)
 	gs.pending_quick = true
+	EcoGame.before_race(gs, "quick")                # T-434: reparo de estrada gratis (a rapida nao gasta combustivel)

@@ -14,6 +14,7 @@ extends PanelContainer
 signal back_pressed
 signal race_pressed
 signal market_pressed
+signal quick_pressed                                       # T-434: empty tank -> the free quick race
 
 var stage: CampaignStageDef               # stage of the button (the current one, or the boss for a rematch)
 var chapter: CampaignChapterDef
@@ -80,6 +81,10 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 		var ch: Label = UiKit.heading(Tr.t(chapter.name_key), 18, UiTheme.GOLD)
 		ch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		head.add_child(ch)
+	var fuel: Control = EcoUi.fuel_plate(gs)              # T-434: combustivel (so com o interruptor)
+	if fuel != null:
+		fuel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(fuel)
 	var body := HBoxContainer.new()
 	body.add_theme_constant_override("separation", 14)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -229,7 +234,7 @@ func _info(gs: Node) -> Control:
 
 
 static func _prize_text(s: CampaignStageDef) -> String:
-	var parts: PackedStringArray = [Tr.yen(s.reward_money), "+%d %s" % [s.reward_fame, Tr.t("result.fame")]]
+	var parts: PackedStringArray = [Tr.yen(EcoGame.stage_reward_money(s.reward_money)), "+%d %s" % [s.reward_fame, Tr.t("result.fame")]]
 	var n_parts: int = s.reward_parts().size() + BossRewards.unlocked_by(s, CampaignDef.main()).size()   # T-397: pinturas do chefe
 	if n_parts > 0:
 		parts.append(Tr.t("campaign.reward_parts", [n_parts]))
@@ -267,6 +272,9 @@ func select_stage(id: String) -> void:
 ## CORRER / REVANCHE: the dialogue BEFORE the stage, then the race.
 func press_race() -> void:
 	if stage == null or dialogue != null:
+		return
+	if not bool(EcoGame.race_gate(_gs, "stage")["ok"]):   # T-434: tanque vazio -> esperar ou corrida rapida gratis
+		EcoUi.fuel_notice(get_parent() if get_parent() != null else self, _gs, func() -> void: quick_pressed.emit())
 		return
 	_show_dialogue(stage.intro, func() -> void:
 		_gs.start_stage(stage)
