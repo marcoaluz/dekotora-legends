@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-427 | Placas e objetos de fase da Meshy (T-420) nas 3 rotas (MultiMesh, LOD, qualidade, clareiras), teste, capturas e exportação (só sem `truck/`) | — | difícil | especialista | concluída (2026-11-15; commit 53728c29; aguarda conferência do Marco, `docs/CONFERENCIA_MARCO.md`, seção "T-427") | 2026-11-15 | 2026-11-15 |
 | T-404 | Recriar o som dos motores dos caminhões (ElevenLabs, créditos autorizados pelo Marco), rodando no modelo Fable a pedido dele | Marco (2026-11-14) | difícil | especialista (modelo Fable, pedido do Marco) | interrompida pelo Marco (2026-11-14: Fable "não está executando mais nada correto"); feito e commitado: 19 gerações ElevenLabs (1900 créditos), 40 loops novos el_*.ogg e modo "el" em Opções > Som do motor (padrão não muda); faltou: README das demos, revisão do Marco | 2026-11-14 | 2026-11-14 |
 | T-403 | Docs da T-398 (STATUS, ROADMAP, BALANCEAMENTO, CREDITOS_MURAIS, LICENCAS, ARQUITETURA, fechar T-398) | delegado da T-398 | fácil | ajudante-rapido | concluída (2026-11-14) | 2026-11-14 | 2026-11-14 |
 | T-402 | Docs da T-394 (STATUS, CONFERENCIA_MARCO, skill godot-dekotora, ARQUITETURA, fechar T-394) | delegado da T-394 | fácil | ajudante-rapido | concluída | 2026-11-14 | 2026-11-14 |

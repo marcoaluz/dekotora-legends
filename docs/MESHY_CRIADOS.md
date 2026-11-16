@@ -251,3 +251,9 @@ Corrigidos por `build_t420_props.py` (opcoes `tex_fix`, `arm`, `shrink`, `sx`); 
 - `street_lamp_t420`: braco curvo com luminaria adicionado (alcance 2,1 m para -Z); pivo no eixo do poste (`pivot` = `pole_axis`).
 - `sign_round_t420`: placa encolhida para 0,76 m, poste esticado, altura 2,9 m mantida.
 - `truck_mud_flap_t420`: afinado em X para 1,10 m.
+
+## T-427 (2026-11-15): objetos da T-420 nas fases (sem créditos)
+
+- 6 placas e 15 objetos de fase nas 3 rotas (`game/scripts/road3d/meshy_props/`).
+- 8 `truck_*` sem uso; excluídos da exportação.
+- Nenhum crédito gasto.

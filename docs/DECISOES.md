@@ -3859,3 +3859,13 @@ Marco escolheu `trovao_2_boom_sem_crack` para o raio do duelo (so trovao, sem so
 - (3) para-choque traseiro no tanque cruza 2 mm: aceito.
 
 Motivo: resposta do Marco "b e c ok, pode seguir".
+
+## T-427 (2026-11-15): objetos da Meshy nas fases (placas e objetos da T-420)
+
+- (a) Objetos da Meshy só atrás da mureta (≥ 13,6 m), na mureta (placas do viaduto) ou no espaço morto do pedágio.
+- (b) Montagem depois de todo o cenário, varrendo o que existe: vegetação no caminho é escondida (clareira); qualquer outra coisa recusa o lugar.
+- (c) Plano fixo por rota (`MeshyPropThemes.PLANS`) + semente pelo id da rota.
+- (d) Cidade: nada no chão (9 m abaixo do viaduto).
+- (e) Qualidade: baixa só no nível 0 e corte 30% antes; média até o nível 1; alta tudo e corte 25% depois. LOD1 a partir de 55 m (35 m na baixa).
+- (f) Textos das placas pelo Godot (atlas + Label3D japonês com contorno). Pôster do outdoor = arte dos outdoors existentes.
+- (g) Exportação: excluído só `assets/props/meshy_t420/truck/*`.

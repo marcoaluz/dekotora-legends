@@ -341,6 +341,7 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `out.resource_name = path` para a mira mostrar o arquivo (`GlbMesh.source_of`).
 - **Armadilha (headless)**: sem tela o `MultiMesh` não guarda a posição de cada cópia (`get_instance_transform` volta identidade,
   `get_aabb` vazio). Teste com a posição do próprio nó ou numa janela.
+- **Armadilha (headless, T-427)**: no `--headless` (renderizador dummy), `MultiMesh.get_instance_transform` devolve identidade, `MultiMesh.buffer` vem vazio e `VisualInstance3D.get_aabb()` pode ser lento ou vazio. Para medir o que existe na cena use execução com janela (ex.: `--meshy-check` da T-427), ou `Mesh.get_aabb()` com cache e o meta `pieces` do `MeshBatch`.
 - Script `-s` que cita classe que usa autoload (Settings, AudioBus) com tipo estático não compila (autoloads ainda não existem):
   use variáveis sem tipo nesses scripts de sonda, ou carregue a cena em tempo de execução.
 - Testes: `-- --only=freecam` (`tests/test_freecam.gd`, IN_TREE).

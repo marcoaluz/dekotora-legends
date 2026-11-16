@@ -1666,3 +1666,14 @@ Garagem → caçamba → cabine chata/americana/HAYATE → LATERAL > Escapamento
 Folhas: `docs/capturas/novos/pecas_t428/t428_antes_depois.png` (principal), `t428_depois.png`, `t428_depois_lona.png`.
 
 Se preferir que o protetor nunca suma, dá para afinar o modelo (perde o visual grosso).
+
+## T-427: objetos da Meshy nas fases
+
+Abrir `docs/capturas/novos/fases_t427/antes/` e `depois/` (mesmos nomes, dia e noite) e as folhas `folha_placas_dia.jpg` e `folha_placas_noite.jpg`. Ou rodar a corrida nas 3 rotas: porto e parada no começo do litoral, dunas do lado do mar, santuários na serra. Comparar com `-- --no-meshy-props` (desliga os objetos).
+
+Perguntas:
+1. Cidade só com as placas na mureta e as cabines do pedágio, ok?
+2. Tirar algumas árvores para abrir clareira, ok?
+3. Textos 工事中, 渋滞注意, 合流注意, 霧 注意, この先 渋滞 / 2km, ok?
+
+Medidas: +0 a +8 chamadas de desenho; corrida no alto 769 vs 762 chamadas, 125 vs 122 FPS; montagem 70–130 ms no PC (celular falta medir).
