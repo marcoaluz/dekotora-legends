@@ -42,15 +42,17 @@ const KNOWN: Dictionary = {
 const ALL_CABS: Array[String] = ["fb_basic", "fb_bullbar_led", "wheel_spike_chrome", "stack_shield_chrome",
 	"grille_crest_chrome", "fb_fog_chrome"]
 ## "id@carga" -> motivo (nao mede so naquela carga): precisa medir o encaixe de novo no Blender (lista B da Parte 2).
+## T-428 (opcoes b + c do Marco): o protetor perfurado da cacamba sai com escapamento alto (StackHide); o duplo de neon
+## passou a caber em todas as cabines e o J na chata/HAYATE (test_dump_stack_t428). O que ainda encosta no escapamento
+## de fabrica (tubo e cintas, coaxiais a peca) fica aqui, aceito como esta:
 const KNOWN_COMBO: Dictionary = {
-	"stack_j_amber@dump": "protetor da cacamba ocupa o vao cabine-carga (8-10 cm; encaixe exhaust_stacks a medir de novo)",
-	"stack_neon_twin@dump": "protetor da cacamba ocupa o vao cabine-carga (8 cm; encaixe exhaust_stacks a medir de novo)",
-	"stack_ryu_daichi@dump": "protetor da cacamba ocupa o vao cabine-carga (como os da loja; T-399)",
-	"stack_deco_renji@dump": "protetor da cacamba ocupa o vao cabine-carga (como os da loja; T-399)",
+	"stack_j_amber@dump": "americana: 6,8 cm no escapamento de fabrica (chata/HAYATE cabem: test_dump_stack_t428; T-428 opcao c)",
+	"stack_ryu_daichi@dump": "chata/americana/HAYATE: 8-9 cm no escapamento de fabrica (peca de chefe; T-428 opcao c)",
+	"stack_deco_renji@dump": "chata/americana/HAYATE: 8-9 cm no escapamento de fabrica (peca de chefe; T-428 opcao c)",
 }
 ## "encaixe@carga" -> motivo (nenhuma peca daquele encaixe naquela carga e medida): encaixe a medir de novo (lista B).
 const KNOWN_SLOT_BODY: Dictionary = {
-	"rear_bumper@tanker": "para-choque traseiro 8-11 cm atras do tanque, cromo do tanque atravessa o topo (encaixe rear_bumper do tanque a medir de novo)",
+	"rear_bumper@tanker": "para-choque traseiro: cromo do tanque cruza 2 mm o topo (aceito como esta: T-408 3b, opcao c do Marco, T-428)",
 	# T-398: pintura NA LONA = pele 6 mm por fora da lona de fabrica (TarpSkin); arcos, trilhos do teto da graneleira, cordas e
 	# cintas passam por cima/atravessam de proposito (a lona fica embaixo deles). Conferida no test_paint_t398.
 	"mural@graneleira": "lona estampada (T-398)", "rear_paint@graneleira": "lona estampada (T-398)",
@@ -264,7 +266,8 @@ func test_every_part_touches_without_entering() -> void:
 			continue
 		# lataria sem pecas (refeita quando o jogo esconde algo de fabrica: retrovisor, para-lama, para-choque de tras,
 		# suporte que ficou dentro da peca encostada)
-		var sk: String = "%s|%s|%s|%s" % [k, t.get("_mirror_sides"), t.get("_fender_on"), PartSnap.hide_boxes(t.model)]
+		var sk: String = "%s|%s|%s|%s|%s" % [k, t.get("_mirror_sides"), t.get("_fender_on"), PartSnap.hide_boxes(t.model),
+			t.get("_stack_on")]   # T-428: protetor da cacamba some com escapamento alto
 		if solid == null or String(solid.get_meta("k", "")) != sk or String(d.slot).begins_with("rear_bumper") \
 				or String(job["part"]).begins_with("plate"):
 			solid = truck_solid(t)

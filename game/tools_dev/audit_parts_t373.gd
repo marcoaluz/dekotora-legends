@@ -304,8 +304,8 @@ static func _is_part(n: Node) -> bool:      # T-381: os suportes do para-choque 
 
 
 func _truck_solid() -> PartOverlap.Solid:
-	var key: String = "%s|%s|%s|%s|%s" % [_truck_key, _truck.get("_mirror_sides"), _truck.get("_fender_on"),
-		_rear_sig(), PartSnap.hide_boxes(_truck.model)]   # T-381: suporte escondido pela peca encostada
+	var key: String = "%s|%s|%s|%s|%s|%s" % [_truck_key, _truck.get("_mirror_sides"), _truck.get("_fender_on"),
+		_rear_sig(), PartSnap.hide_boxes(_truck.model), _truck.get("_stack_on")]   # T-381: suporte escondido pela peca encostada
 	if not _solids.has(key):
 		var ts: int = Time.get_ticks_usec()
 		_solids[key] = PartOverlap.make_solid(PartOverlap.faces_of([_truck.model], _truck.model, _is_part))

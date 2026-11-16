@@ -113,7 +113,7 @@ static func _is_part(n: Node) -> bool:
 
 
 func _solid() -> PartOverlap.Solid:
-	var sk: String = "%s|%s|%s" % [_key, _t.get("_mirror_sides"), _t.get("_fender_on")]
+	var sk: String = "%s|%s|%s|%s" % [_key, _t.get("_mirror_sides"), _t.get("_fender_on"), _t.get("_stack_on")]   # T-428
 	if not _solids.has(sk):
 		_solids[sk] = PartOverlap.make_solid(PartOverlap.faces_of([_t.model], _t.model, _is_part))
 	return _solids[sk]

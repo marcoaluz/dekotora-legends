@@ -91,6 +91,7 @@ var _sockets: Dictionary = {}               # encaixes/medidas do .glb (TruckSoc
 var _stock_rear: Node3D                     # T-239: lanterna de fabrica do jogo (so baus sem lanterna ambar atras)
 var _mirror_sides: Array = []               # T-272 e6: lados com haste de retrovisor (espelho de fabrica escondido)
 var _fender_on: bool = false                # T-272 e6: para-lama novo montado (o de fabrica some)
+var _stack_on: bool = false                 # T-428: escapamento alto montado (protetor de fabrica da cacamba some)
 var _brake: float = 0.0                     # T-239: 0..1 luz de freio (todas as luzes vermelhas)
 var _red_mats: Array[StandardMaterial3D] = []   # lanternas vermelhas de fabrica deste caminhao (brilham mais no freio)
 var _red_base: Array[float] = []
@@ -736,6 +737,7 @@ func _after_frame_parts(catalog: AccessoryCatalog, defs: Array[PartDef]) -> void
 			fender = true
 	_mirror_sides = sides
 	_fender_on = fender
+	_stack_on = StackHide.wants(defs, body_kind)
 	_refresh_stock()
 	_place_blinkers()
 
@@ -750,6 +752,7 @@ func _refresh_stock() -> void:
 	var boxes: Array[AABB] = FrameFit.stock_boxes(data, _mirror_sides)
 	var mats: Array[String] = FrameFit.stock_mats(data, _mirror_sides)
 	RearFit.add_hidden(data, RearFit.part_node(model) != null, boxes, mats)
+	StackHide.add_hidden(data, _stack_on, boxes, mats)   # T-428: protetor perfurado da cacamba
 	for b in PartSnap.hide_boxes(model):             # T-381: suporte pequeno de fabrica que ficou dentro da peca encostada
 		boxes.append(b)
 		mats.append("")
