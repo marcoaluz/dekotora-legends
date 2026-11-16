@@ -7,6 +7,9 @@ Daichi (boss_oyabun):
   visor_ryu_megane_daichi  viseira "óculos" curva (laca, ouro, neon vermelho), baixa, com as pontas para trás
   rocket_ryu_missile_daichi foguete de dragão de verdade do comprimento da faixa do teto da carga (olhos lamp_tail);
                            T-425: cabeça/meio/cauda, o meio (corpo espelhado, esticado 2x) repete; linha de neon limpa
+                           T-430 (os 2 foguetes): corpo com a seção dos foguetes da oficina (0,15 m nominal = 0,248 m
+                           no jogo, deitado no teto), trecho do corpo igualado (_even_body), aletas encolhidas por eixo
+                           só no que passa do corpo; trecho do meio reduzido sem anéis presos (corte depois)
 Renji (boss_suit):
   deck_fan_renji           topo: leque art déco de arranha-céus com neon ciano num estrado preto e cromo (deque)
   visor_deco_sky_renji     viseira em placa: silhuetas de arranha-céus cromadas e neon ciano, torres nas pontas
@@ -64,6 +67,10 @@ R_HEAD, R_MOD = 0.10, 1.00                     # foguete: tampa de trás e módu
 R_CX = -0.085                                  # centro da seção da faixa do foguete (0,17 m, cresce para dentro)
 R_SC = 1.65                                    # o jogo alarga a seção 1,65x (faixa de 0,294 m): o comprimento compensa
 LONGEST_BOX = 10.6                             # T-425: conta do pior caso do foguete em módulos (como as barras)
+# T-430: seção dos foguetes em módulos = a dos foguetes da oficina (rocket_round/square/led: 0,15 m nominal de largura,
+# 0,248 m no jogo, deitados no teto). Aletas: até 0,084 m de cada lado do centro (faixa de -0,17 a +0,008), topo 0,20 m.
+BODY_W, FIN_HALF, TOP_MAX, BODY_GAP = 0.150, 0.084, 0.200, 0.008
+PIN_RINGS, R_MARGIN = False, 0.03               # T-430: trecho do meio reduzido sem anéis presos (corte depois)
 DAICHI, RENJI = "boss_oyabun", "boss_suit"
 
 PARTS = {
@@ -116,7 +123,7 @@ PARTS = {
         "classes": (GOLD, NEON, LAMP), "neon": "red", "lamp": "red", "lamp_mat": "lamp_tail", "lit_frac": 0.45,
         "lamp_where": lambda c: c[:, 0] < -0.33,          # olhos/brasas na cabeça do dragão (o resto = neon)
         "body_r": 0.097, "fin_k": 1.0, "tex": 256, "lod_tex": 128, "tris": 3000, "lod": 900,
-        "cut": (-0.15, 0.17), "slice_tris": 130, "lod_slice": 40, "mid_k": 2.0, "neon_line": True,
+        "cut": (-0.15, 0.17), "slice_tris": 60, "lod_slice": 30, "mid_k": 2.0, "neon_line": True,
         "name": "Foguete do dragão", "en": "Dragon rocket"},
     "rocket_deco_ship_renji": {
         "src": "a2_foguete_renji", "kind": "rocket", "owner": RENJI, "alt_of": "rocket_deco_renji",
@@ -214,6 +221,8 @@ def place(ob, p: dict) -> dict:
         yx, yy = [a for a, _ in p["ymap"]], [b for _, b in p["ymap"]]
         fn = lambda c: np.column_stack([-(c[:, 0] - cx) * sx, np.interp(c[:, 1], yx, yy), (c[:, 2] - lo[2]) * sz])  # noqa: E731
         info.update({"scale": [round(sx, 4), round(sz, 4)], "ymap": p["ymap"]})
+    elif p.get("cut"):                           # T-430: foguete em módulos com o corpo do tamanho dos da oficina
+        return _place_body(ob, p, co, lo, hi, info)
     else:                                        # foguete: eixo X da Meshy (bico em -X) -> +Y; seção na faixa
         r, fk = p["body_r"], p["fin_k"]
         cyz = np.array([(lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2])
@@ -236,6 +245,94 @@ def place(ob, p: dict) -> dict:
     O.map_co(me, fn)
     if k in ("deck", "visor", "wrap", "front"):
         pass                                     # (x e y trocam de sinal juntos = giro de 180 graus: faces iguais)
+    return info
+
+
+def _squeeze(v: np.ndarray, r_neg: float, r_pos: float, k_neg: float, k_pos: float) -> np.ndarray:
+    """Encolhe (fator k) só o que passa do corpo: v > r_pos e v < -r_neg; dentro do corpo fica igual."""
+    return np.where(v > r_pos, r_pos + (v - r_pos) * k_pos, np.where(v < -r_neg, -r_neg + (v + r_neg) * k_neg, v))
+
+
+def _plane_cut(co: np.ndarray, ed: np.ndarray, x: float):
+    """Pontos onde as arestas `ed` (pares de índices) cruzam o plano X = x (corte exato da malha)."""
+    a, b = co[ed[:, 0]], co[ed[:, 1]]
+    da, db = a[:, 0] - x, b[:, 0] - x
+    m = (da * db <= 0) & (np.abs(da - db) > 1e-12)
+    t = (da[m] / (da[m] - db[m]))[:, None]
+    return a[m] + (b[m] - a[m]) * t
+
+
+def _even_body(co: np.ndarray, c0: float, c1: float, ed: np.ndarray, nb: int = 16):
+    """T-430: o trecho do corpo entre os cortes vira um tubo de seção igual à do anel do corte c1 (centro e meia
+    largura/altura de cada estação levados aos do anel; a cauda da Meshy afina e o dragão incha nesse trecho). O
+    módulo do meio é quase só os 2 anéis (c1 e o espelho em c0) ligados por triângulos compridos: com anéis de
+    tamanhos diferentes ele fica mais fino que o maior. Atrás de c1 (bocal/aletas) nada muda; à frente de c0 (bico)
+    vale a correção de c0 (sem degrau). Devolve a função (Meshy -> Meshy)."""
+    st = []
+    for x in np.linspace(c0, c1, nb + 1):                  # corte exato em cada estação (c1 incluído)
+        s = _plane_cut(co, ed, float(x))
+        st.append([x, s[:, 1].min(), s[:, 1].max(), s[:, 2].min(), s[:, 2].max()] if len(s) >= 3 else [np.nan] * 5)
+    st = np.array(st)
+    st = st[~np.isnan(st[:, 0])]
+    sm = st.copy()                                         # mediana de 3 estações (escamas e espinhos isolados)
+    for i in range(len(st)):
+        sm[i, 1:] = np.median(st[max(0, i - 1):i + 2, 1:], axis=0)
+    xs = sm[:, 0]
+    cy_, cz_ = (sm[:, 1] + sm[:, 2]) / 2, (sm[:, 3] + sm[:, 4]) / 2
+    hy_, hz_ = (sm[:, 2] - sm[:, 1]) / 2, (sm[:, 4] - sm[:, 3]) / 2
+    ty, tz, ry1, rz1 = cy_[-1], cz_[-1], hy_[-1], hz_[-1]   # anel do corte c1 (a estação de c1 fica igual)
+    log("T-430 corpo no trecho: meia largura %.4f..%.4f, meia altura %.4f..%.4f -> %.4f x %.4f (anel c1)" % (
+        hy_.min(), hy_.max(), hz_.min(), hz_.max(), ry1, rz1))
+
+    def fn(c):
+        x = np.clip(c[:, 0], xs[0], xs[-1])
+        x = np.where(c[:, 0] >= c1, xs[-1], x)
+        ky, kz = ry1 / np.interp(x, xs, hy_), rz1 / np.interp(x, xs, hz_)
+        return np.column_stack([c[:, 0], ty + (c[:, 1] - np.interp(x, xs, cy_)) * ky,
+                                tz + (c[:, 2] - np.interp(x, xs, cz_)) * kz])
+    return fn
+
+
+def _place_body(ob, p: dict, co: np.ndarray, lo, hi, info: dict) -> dict:
+    """T-430: o corpo (trecho dos cortes, que vira o módulo do meio) fica com a seção dos foguetes da oficina
+    (`BODY_W` de largura na escala nominal: 0,248 m no jogo, como o rocket_round) e deitado no teto; tudo na mesma
+    escala (seção e comprimento: as pontas não deformam). Só o que passa do corpo (aletas, bocal, chifres) encolhe,
+    por eixo, para caber na faixa (`FIN_HALF` de cada lado do centro), na altura (`TOP_MAX`) e com o corpo a no
+    máximo `BODY_GAP` do teto (a aleta de baixo encolhe; os pés cromados apoiam o corpo)."""
+    c0, c1 = p["cut"]
+    ed = np.zeros(len(ob.data.edges) * 2, dtype=np.int64)
+    ob.data.edges.foreach_get("vertices", ed)
+    even = _even_body(co, c0, c1, ed.reshape(-1, 2))
+    co = even(co)
+    lo, hi = co.min(0), co.max(0)
+    reg = co[(co[:, 0] > c0) & (co[:, 0] < c1)]
+    rlo, rhi = reg.min(0), reg.max(0)
+    cy, cz = float(rlo[1] + rhi[1]) / 2, float(rlo[2] + rhi[2]) / 2
+    ry, rz = float(rhi[1] - rlo[1]) / 2, float(rhi[2] - rlo[2]) / 2
+    sc = BODY_W / 2 / ry
+    ov_side = (max(cy - float(lo[1]), float(hi[1]) - cy) - ry) * sc
+    ov_dn = (cz - float(lo[2]) - rz) * sc
+    ov_up = (float(hi[2]) - cz - rz) * sc
+    k_side = min(1.0, (FIN_HALF - BODY_W / 2) / ov_side) if ov_side > 1e-6 else 1.0
+    k_dn = min(1.0, BODY_GAP / ov_dn) if ov_dn > 1e-6 else 1.0
+    gap = max(ov_dn, 0.0) * k_dn
+    k_up = min(1.0, (TOP_MAX - gap - 2 * rz * sc) / ov_up) if ov_up > 1e-6 else 1.0
+    sl = sc * R_SC
+    z_min = cz - rz - max(ov_dn, 0.0) * k_dn / sc               # ponta de baixo depois de encolher (fica em z = 0)
+
+    def fn(c):
+        c = even(c)
+        y = _squeeze(c[:, 1] - cy, ry, ry, k_side, k_side)
+        z = cz + _squeeze(c[:, 2] - cz, rz, rz, k_dn, k_up)
+        return np.column_stack([R_CX + y * sc, (hi[0] - c[:, 0]) * sl, (z - z_min) * sc])
+
+    yc = lambda x: float((hi[0] - x) * sl)  # noqa: E731
+    info.update({"scale": round(sc, 4), "length": round(float((hi[0] - lo[0]) * sl), 3), "body_bottom": round(gap, 4),
+                 "body_r": round(ry * sc, 4), "body_h": round(2 * rz * sc, 4), "fin_k": [round(k_side, 3), round(k_up, 3),
+                 round(k_dn, 3)], "cut_y": [round(yc(c1), 4), round(yc(c0), 4)], "sl": round(float(sl), 4)})
+    O.map_co(ob.data, fn)
+    log(p["src"], "T-430 corpo %.3f x %.3f m (nominal), escala %.4f, aletas k lado/cima/baixo %.2f/%.2f/%.2f, fresta %.4f" % (
+        BODY_W, 2 * rz * sc, sc, k_side, k_up, k_dn, gap))
     return info
 
 
@@ -401,6 +498,8 @@ def _region_decimate(ob, total: int, region_y: list, region_tris: int, neon_line
     exatos nos planos, e cabeça, módulos e cauda emendam sem fresta e sem recorte."""
     O.decimate(ob, min(1.0, 1.4 * total / T.tri_count(ob.data)))
     O.clean(ob)
+    if not PIN_RINGS:
+        return _region_decimate_free(ob, total, region_y, region_tris, neon_line)
     for y in region_y:
         O.split_plane(ob, (0, y, 0), (0, 1, 0))
     O.clean(ob)
@@ -432,6 +531,44 @@ def _region_decimate(ob, total: int, region_y: list, region_tris: int, neon_line
     _weighted_decimate(ob, outside, total)
     log("trecho do meio: %d -> %d triângulos (anéis presos: %d vértices); total %d -> %d -> %d; neon %s" % (
         fb, fb - (n - n1), int(ring.sum()), n, n1, len(ob.data.polygons), sides))
+    return sides
+
+
+def _neon_sides(ob, region_y: list) -> dict:
+    """Neon do trecho do meio vira textura; devolve a altura da linha acesa de cada lado (refeita por neon_strips)."""
+    me = ob.data
+    idx = np.zeros(len(me.polygons), dtype=np.int32)
+    me.polygons.foreach_get("material_index", idx)
+    cen = np.array([q.center[:] for q in me.polygons])
+    sel = (idx == NEON) & (cen[:, 1] > region_y[0]) & (cen[:, 1] < region_y[1])
+    sides = {}
+    for sd in (-1, 1):
+        m_ = sel & (np.sign(cen[:, 0] - R_CX) == sd)
+        if m_.any():
+            sides[sd] = float(np.median(cen[m_, 2]))
+    idx[sel] = TEX
+    me.polygons.foreach_set("material_index", idx)
+    me.update()
+    return sides
+
+
+def _region_decimate_free(ob, total: int, region_y: list, region_tris: int, neon_line: bool) -> dict:
+    """T-430: reduz o trecho do meio SEM cortar antes e sem anéis presos (o corte vem depois, em _cut_modules, na
+    malha já reduzida: cabeça, módulos e cauda emendam pelos mesmos pontos). Com os anéis densos presos (T-425) o
+    trecho virava 2 anéis ligados por triângulos compridos e tortos: o meio do módulo ficava 15-20% mais fino.
+    O trecho reduzido vai um pouco além dos cortes (`R_MARGIN`), para o corte cair em triângulos já reduzidos."""
+    sides = _neon_sides(ob, region_y) if neon_line else {}
+    co = T.coords(ob.data)
+    a, b = region_y[0] - R_MARGIN, region_y[1] + R_MARGIN
+    inside = (co[:, 1] > a) & (co[:, 1] < b)
+    fb = sum(1 for q in ob.data.polygons if all(inside[v] for v in q.vertices))
+    n = len(ob.data.polygons)
+    _weighted_decimate(ob, inside, n - fb + region_tris)
+    co = T.coords(ob.data)
+    n1 = len(ob.data.polygons)
+    _weighted_decimate(ob, ~((co[:, 1] > a) & (co[:, 1] < b)), total)
+    log("trecho do meio (sem anéis presos): %d -> %d triângulos; total %d -> %d -> %d; neon %s" % (
+        fb, fb - (n - n1), n, n1, len(ob.data.polygons), sides))
     return sides
 
 
@@ -770,7 +907,7 @@ def convert(pid: str, p: dict, o: dict) -> None:
             if info.get("neon_line"):                # T-425: linha de neon limpa no meio e no trecho do corpo da ponta
                 y1, y0 = info["cut_y"]
                 src = rocket_src[0 if lod0 else 1]
-                step = 0.05 if lod0 else 0.15
+                step = 0.08 if lod0 else 0.15        # (T-430: corpo reto, tira com passo maior)
                 for g, a, b in (("MID", y1, y1 + info["mod"]), ("TAIL", y1 + info["mod"], y0 + info["mod"])):
                     for x in neon_strips(m, src[g], a, b, info["neon_line"], step, f"{pre}_{g}"):
                         x.name = f"{pre}_{g}_deco_neon_plate"

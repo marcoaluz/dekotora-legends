@@ -1,9 +1,9 @@
 {
-  "glb_bytes": 293940,
+  "glb_bytes": 315624,
   "id": "rocket_deco_ship_renji",
   "license": "Meshy AI, plano pago (autorizado pelo Marco; peças dos chefes, encaixe T-421, 2026-11-15)",
-  "lod1_glb_bytes": 109704,
-  "lod1_tris": 1160,
+  "lod1_glb_bytes": 125268,
+  "lod1_tris": 1383,
   "lod_m": 15.0,
   "material_tris": {
     "chrome": 8129,
@@ -11,29 +11,35 @@
     "t421_rocket_deco_ship_renji": 2442
   },
   "place": {
-    "body_bottom": 0.0454,
-    "body_r": 0.0494,
+    "body_bottom": 0.008,
+    "body_h": 0.1538,
+    "body_r": 0.075,
     "cut_y": [
-      0.4365,
-      0.7916
+      0.7519,
+      1.3636
     ],
-    "head": 0.4365,
-    "length": 1.106,
+    "fin_k": [
+      0.078,
+      0.427,
+      0.096
+    ],
+    "head": 0.7519,
+    "length": 1.905,
     "mid_k": 2.0,
-    "mod": 1.4204,
+    "mod": 2.4468,
     "module_tris": {
-      "HEAD": 1758,
-      "MID": 622,
-      "TAIL": 1252
+      "HEAD": 1967,
+      "MID": 808,
+      "TAIL": 1225
     },
     "module_tris_lod": {
-      "HEAD": 496,
-      "MID": 326,
-      "TAIL": 338
+      "HEAD": 646,
+      "MID": 404,
+      "TAIL": 333
     },
     "neon_line": {},
-    "scale": 0.7057,
-    "sl": 1.1643,
+    "scale": 1.2156,
+    "sl": 2.0058,
     "src_max": [
       0.4749,
       0.1565,
@@ -44,7 +50,7 @@
       -0.157,
       -0.1345
     ],
-    "tail": 0.6713
+    "tail": 1.155
   },
   "source": "a2_foguete_renji",
   "source_tris": 11963,
@@ -53,5 +59,5 @@
     "albedo": 256,
     "lod1_albedo": 128
   },
-  "tris": 3632
+  "tris": 4000
 }
