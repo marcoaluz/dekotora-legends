@@ -10,9 +10,9 @@ static func make(kind: String) -> Dictionary:
 			{"id": "hub_chrome", "state": "ok", "dur": 40.0, "max": 40.0}]
 	var hl: Array = [{"kind": "record_time", "old": 191.12, "new": 184.37}, {"kind": "destaque", "old": 36, "new": 42}]
 	var res: Dictionary = {"position": 1, "time": 184.37, "outcome": "win", "deadline": 240.0, "time_left": 55.63,
-		"cargo": 0.85, "cargo_loss": 0.06, "cargo_loss_yen": 2880, "cargo_trait": "fragile", "cargo_hits": 2,
-		"cargo_touches": 3, "cargo_from_damage": 0.0, "destaque": 42, "freight": 48000, "position_bonus": 9600,
-		"fame": 118, "pay": 66520, "overtakes": 5, "parts": parts, "systems": {"engine": 92.0, "steering": 71.0, "cargo": 85.0},
+		"cargo": 0.85, "cargo_loss": 0.06, "cargo_loss_yen": 0, "cargo_trait": "fragile", "cargo_hits": 2,
+		"cargo_touches": 3, "cargo_from_damage": 0.0, "destaque": 42, "freight": 48000, "position_bonus": 0,
+		"fame": 118, "pay": 0, "overtakes": 5, "parts": parts, "systems": {"engine": 92.0, "steering": 71.0, "cargo": 85.0},
 		"highlights": hl}
 	match kind:
 		"result_lose":
@@ -34,7 +34,7 @@ static func make(kind: String) -> Dictionary:
 				many.append({"id": id, "state": "broken" if many.size() % 2 == 0 else "dent", "dur": 10.0 * many.size(), "max": 60.0})
 			res.merge({"parts": many, "cargo_loss": 0.22, "cargo_loss_yen": 26400, "cargo_hits": 7, "cargo_touches": 4,
 				"systems": {"engine": 43.0, "steering": 58.0, "cargo": 45.0}, "highlights": [], "time_left": 12.0,
-				"pay": 31200, "fame": 64, "overtakes": 2}, true)
+				"fame": 64, "overtakes": 2}, true)
 		"result_long":                           # T-312: the longest part names + 2 highlights (nothing cut)
 			var long: Array = []
 			for id in ["boxlight_bulb_rear", "plate_bulbs_front", "boxlight_neon_rear", "rb_chrome"]:
@@ -45,6 +45,8 @@ static func make(kind: String) -> Dictionary:
 
 
 ## T-328: the demo money follows the real rule (RaceRules), so the Financeiro lines add up like in a real race.
+## T-432: the money fields above start at 0 on purpose: pay, position_bonus and cargo_loss_yen are ALWAYS calculated here
+## (the old hand-written "pay": 66520 with "position_bonus": 9600 was the wrong total of Marco's screenshot).
 static func _money(res: Dictionary) -> Dictionary:
 	if String(res.get("outcome", "win")) != "win" or int(res.get("freight", 0)) <= 0:
 		return res
