@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="EconomyParams" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/economy_params.gd" id="1_params"]
+
+[resource]
+script = ExtResource("1_params")
+start_money = 50000
+freight_mult = 1.0
+freight_round = 50
+position_bonus_win = 0.5
+fame_per_destaque = 1.0
+fame_base_win = {}
+fame_base_default = 0
+fame_per_overtake = 2.0
+fame_loss = 0
+fame_to_yen = 50
+loss_pay = 0.0
+timeout_pay = 0.0
+combo_yen_per_point = 120
+combo_max = 6000
+daily_bonus_wins = 0
+daily_bonus_mult = 1.0
+repeat_step = 0.0
+repeat_floor = 1.0
+stage_reward_mult = 1.0
+stage_min_destaque = {}
+quick_freight = 25000
+quick_fame_max = 99999
+price_mult_rarity = {
+"comum": 1.0,
+"incomum": 1.0,
+"rara": 1.0,
+"lendaria": 1.0
+}
+price_round = 1
+classic_common_below = 15000
+price_mult_mech = 1.0
+price_mult_body = 1.0
+sell_fraction = 0.5
+level_destaque_step = 40
+level_max = 1
+level_gain = 0.0
+fuel_tank = 0
+fuel_recharge_min = 0.0
+repair_paid_factor = 0.5
+repaint_paid_factor = 0.3
+repair_minutes = {
+"comum": 0,
+"incomum": 0,
+"rara": 0,
+"lendaria": 0
+}
+repair_min_minutes = 0.0
+system_repair_price = {
+"engine": 30000,
+"steering": 20000
+}
+road_repair_free_to = 0.0
+clock_jump_tolerance_s = 120

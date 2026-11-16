@@ -18,6 +18,8 @@ func _initialize() -> void:
 	if gs != null:
 		gs.save_path = "user://test_profile.json"
 		gs.backups_root = "user://test_backups/"     # T-389: backups das migracoes dos testes fora de user://backups/
+	EconomyFlags.testing = true                   # T-434: so o flags.tres (nada do que o Marco ligou no menu/linha de comando)
+	EconomyFlags.reset_cache()
 	var files := DirAccess.get_files_at(TEST_DIR)
 	files.sort()
 	var only: String = ""                       # -- --only=test_lane_sections: roda so os arquivos com esse trecho no nome
@@ -62,6 +64,8 @@ func _run_file(file: String, script: GDScript) -> void:
 		_total += 1
 		var case: TestCase = script.new()
 		case.call(name)
+		EconomyFlags.reset_cache()                # T-434: um teste que ligou interruptores nao vaza para o proximo
+		TimeProvider.reset_fakes()
 		if case.failures.is_empty():
 			print("  ok    %s :: %s" % [file, name])
 		else:

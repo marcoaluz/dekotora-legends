@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EconomyFlags" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/economy_flags.gd" id="1_flags"]
+
+[resource]
+script = ExtResource("1_flags")
+combustivel = false
+reparo_tempo = false
+curva_preco = false
+estrelas = false
+ganchos_anuncio = false
+ganchos_gemas = false
