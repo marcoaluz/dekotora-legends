@@ -12,6 +12,7 @@ extends SceneTree
 ##       T-272: [--factory-deco] (decoracao antiga de fabrica, para o "antes") [--paint=#rrggbb] (cor da pintura)
 ##       T-272 e5: [--spin=GRAUS] (giro das rodas no print) [--steer=-1..1] (esterçamento); vistas wheels_rear (rodas de
 ##       fora da direita, de tras, de lado e de perto) e wheel_front (roda da frente direita)
+##       T-429: vistas step_34|step_side|step_back34|step_low|step_cab|step_l34 (degraus de perto, pelo encaixe)
 ##   ou --batch=ABS.txt (uma linha por print, mesmos argumentos separados por espaco).
 
 var _jobs: Array = []
@@ -268,6 +269,20 @@ func _mount(j: Dictionary) -> void:
 		}
 		if lrel.has(String(j["view"])):
 			v = [q + lrel[String(j["view"])][0], q + lrel[String(j["view"])][1]]
+	# T-429: degraus de perto (pelo ponto do encaixe: topo/costas/meio do degrau direito; step_l* = o esquerdo)
+	var ssock: Node3D = t.model.find_child("SOCKET_steps_" + ("l" if String(j["view"]).begins_with("step_l") else "r"),
+			true, false) as Node3D if t.model != null else null
+	var srel: Dictionary = {
+		"step_34": [Vector3(1.9, 0.75, -1.9), Vector3(0.0, -0.15, 0.0)],
+		"step_side": [Vector3(2.6, 0.2, 0.0), Vector3(0.0, -0.15, 0.0)],
+		"step_back34": [Vector3(1.9, 0.6, 1.9), Vector3(0.0, -0.15, 0.0)],
+		"step_low": [Vector3(1.7, -0.45, -0.9), Vector3(0.0, -0.05, 0.0)],
+		"step_cab": [Vector3(4.6, 1.6, -3.4), Vector3(0.0, 0.6, -0.4)],
+		"step_l34": [Vector3(-1.9, 0.75, -1.9), Vector3(0.0, -0.15, 0.0)],
+	}
+	if srel.has(String(j["view"])) and ssock != null:
+		var sp: Vector3 = ssock.global_position
+		v = [sp + srel[String(j["view"])][0], sp + srel[String(j["view"])][1]]
 	var asock: Node3D = t.model.find_child("SOCKET_andon", true, false) as Node3D if t.model != null else null
 	if String(j["view"]) == "roof_stack" and asock != null:      # T-282: deque e segunda parte do teto de perto (3/4 frente)
 		var ap: Vector3 = asock.global_position

@@ -34,7 +34,7 @@ const T272: Array[String] = ["fb_chrome_steps", "fb_gold_wing", "front_crest_orn
 ## modelos salvos), da a substituta de graca onde ela estava montada e devolve o preco cheio da classica (uma vez so,
 ## registrado no perfil). id -> substitutas em ordem de preferencia (vale a 1a que cabe no caminhao; nenhuma = a 1a).
 ## Todas no MESMO encaixe da classica. Ficaram de fora (sem substituta no mesmo encaixe ou aceitaveis): os 5 degraus
-## (`steps`: nenhum degrau da oficina; a escada e outro encaixe) e as 6 rodas/calotas.
+## (`steps`; T-429: viraram pecas da oficina com o MESMO id, so o modelo mudou, encaixe medido) e as 6 rodas/calotas.
 const T389: Dictionary = {
 	"kw_bumper": ["fb_smooth_chrome", "fb_wrap_chrome"],
 	"kw_grille": ["grille_rad_chrome", "grille_panel_louver", "grille_bars_led"],

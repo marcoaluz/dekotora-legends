@@ -22827,6 +22827,286 @@
         2.0,
         4.0
       ]
+    },
+    {
+      "id": "step_t429_metal",
+      "name": "Degrau metálico",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/steps_t429/step_t429_metal.glb",
+      "mount_point": "SOCKET_steps_r",
+      "mount_point_left": "SOCKET_steps_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.26,
+        "y": 0.372,
+        "z": 0.5
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.372,
+          -0.25
+        ],
+        [
+          0.26,
+          0.0,
+          0.25
+        ]
+      ],
+      "triangles": 1384,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json steps_r/steps_l, embaixo da porta)"
+      ],
+      "materials_used": [
+        "chrome",
+        "plastic",
+        "rubber",
+        "steel"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t429_step_t429_metal_day.png",
+      "license": "original (gerado por script; desenho nosso, T-429)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "steps_r",
+      "socket_left": "steps_l",
+      "fit": "step",
+      "nominal_len": 0.5,
+      "nominal_drop": 0.372,
+      "nominal_out": 0.26,
+      "captures": "T-429 (decisão 5 da T-408): degraus da oficina no encaixe medido embaixo da porta",
+      "broken_tilt": [
+        0.0,
+        3.0
+      ],
+      "replaces": "step_metal"
+    },
+    {
+      "id": "step_t429_metal_led",
+      "name": "Degrau metálico com LED",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/steps_t429/step_t429_metal_led.glb",
+      "mount_point": "SOCKET_steps_r",
+      "mount_point_left": "SOCKET_steps_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.267,
+        "y": 0.372,
+        "z": 0.5
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.372,
+          -0.25
+        ],
+        [
+          0.267,
+          0.0,
+          0.25
+        ]
+      ],
+      "triangles": 1708,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json steps_r/steps_l, embaixo da porta)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led",
+        "plastic",
+        "rubber",
+        "steel"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t429_step_t429_metal_led_day.png",
+      "license": "original (gerado por script; desenho nosso, T-429)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "steps_r",
+      "socket_left": "steps_l",
+      "fit": "step",
+      "nominal_len": 0.5,
+      "nominal_drop": 0.372,
+      "nominal_out": 0.267,
+      "captures": "T-429 (decisão 5 da T-408): degraus da oficina no encaixe medido embaixo da porta",
+      "broken_tilt": [
+        0.0,
+        3.0
+      ],
+      "replaces": "step_metal_led",
+      "style": "deco",
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "led_of": "step_t429_metal"
+    },
+    {
+      "id": "step_t429_chrome",
+      "name": "Degraus cromados",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/steps_t429/step_t429_chrome.glb",
+      "mount_point": "SOCKET_steps_r",
+      "mount_point_left": "SOCKET_steps_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.259,
+        "y": 0.36,
+        "z": 0.5
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.36,
+          -0.25
+        ],
+        [
+          0.259,
+          0.0,
+          0.25
+        ]
+      ],
+      "triangles": 1416,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json steps_r/steps_l, embaixo da porta)"
+      ],
+      "materials_used": [
+        "chrome",
+        "plastic",
+        "rubber"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t429_step_t429_chrome_day.png",
+      "license": "original (gerado por script; desenho nosso, T-429)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "steps_r",
+      "socket_left": "steps_l",
+      "fit": "step",
+      "nominal_len": 0.5,
+      "nominal_drop": 0.36,
+      "nominal_out": 0.259,
+      "captures": "T-429 (decisão 5 da T-408): degraus da oficina no encaixe medido embaixo da porta",
+      "broken_tilt": [
+        0.0,
+        3.0
+      ],
+      "replaces": "kw_steps"
+    },
+    {
+      "id": "step_t429_chrome_led",
+      "name": "Degraus cromados com LED",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/steps_t429/step_t429_chrome_led.glb",
+      "mount_point": "SOCKET_steps_r",
+      "mount_point_left": "SOCKET_steps_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.259,
+        "y": 0.367,
+        "z": 0.51
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.367,
+          -0.255
+        ],
+        [
+          0.259,
+          0.0,
+          0.255
+        ]
+      ],
+      "triangles": 2064,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json steps_r/steps_l, embaixo da porta)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_led",
+        "plastic",
+        "rubber"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t429_step_t429_chrome_led_day.png",
+      "license": "original (gerado por script; desenho nosso, T-429)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "steps_r",
+      "socket_left": "steps_l",
+      "fit": "step",
+      "nominal_len": 0.51,
+      "nominal_drop": 0.367,
+      "nominal_out": 0.259,
+      "captures": "T-429 (decisão 5 da T-408): degraus da oficina no encaixe medido embaixo da porta",
+      "broken_tilt": [
+        0.0,
+        3.0
+      ],
+      "replaces": "kw_steps_led",
+      "style": "deco",
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "led_of": "step_t429_chrome"
+    },
+    {
+      "id": "step_t429_lit_dx",
+      "name": "Estribo cromado iluminado deluxe",
+      "category": "sides",
+      "model": "res://assets/vehicles/dekotora/accessories/steps_t429/step_t429_lit_dx.glb",
+      "mount_point": "SOCKET_steps_r",
+      "mount_point_left": "SOCKET_steps_l",
+      "mirror_for_left": true,
+      "dimensions_m": {
+        "x": 0.261,
+        "y": 0.36,
+        "z": 0.53
+      },
+      "bounds_godot": [
+        [
+          0.0,
+          -0.36,
+          -0.265
+        ],
+        [
+          0.261,
+          0.0,
+          0.265
+        ]
+      ],
+      "triangles": 2168,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json steps_r/steps_l, embaixo da porta)"
+      ],
+      "materials_used": [
+        "chrome",
+        "lamp_cyan",
+        "plastic",
+        "rubber"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t429_step_t429_lit_dx_day.png",
+      "license": "original (gerado por script; desenho nosso, T-429)",
+      "fit_warnings": [],
+      "tier": "deluxe",
+      "socket": "steps_r",
+      "socket_left": "steps_l",
+      "fit": "step",
+      "nominal_len": 0.53,
+      "nominal_drop": 0.36,
+      "nominal_out": 0.261,
+      "captures": "T-429 (decisão 5 da T-408): degraus da oficina no encaixe medido embaixo da porta",
+      "broken_tilt": [
+        0.0,
+        3.0
+      ],
+      "replaces": "step_lit_dx"
     }
   ]
 }

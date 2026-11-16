@@ -35,7 +35,7 @@ const PARTS: Array = [
 	["roof_light_frame_halo", "roof_frame", ["roof"], 25, 15, 22, 22000, "roof_light_frame_halo", {}],
 	["roof_torii_ornament", "body_ornament", ["roof"], 70, 40, 28, 30000, "roof_torii_ornament", {}],
 	["fender_extension", "fenders", ["left", "right"], 110, 90, 12, 16000, "fender_extension", {}],
-	["step_metal", "steps", ["left", "right"], 35, 40, 4, 4000, "step_metal", {}],
+	["step_metal", "steps", ["left", "right"], 35, 40, 4, 4000, "step_t429_metal", {}],
 	["side_trim_set", "side_trim", ["left", "right"], 45, 30, 8, 7000, "side_trim_set", {}],
 	["side_box_decor", "side_box", ["left", "right"], 150, 120, 10, 14000, "side_box_decor", {}],
 	["side_ornament_wave", "side_ornament", ["left", "right"], 20, 0, 16, 15000, "side_ornament_wave", {}],
@@ -46,7 +46,7 @@ const PARTS: Array = [
 	# --- T-126: tiradas dos modelos de terceiros (Kenworth W990, Fumi SC, JAC 1045; valores PROPOSTOS)
 	["kw_exhaust_stacks", "exhaust_stacks", ["left", "right"], 90, 60, 18, 26000, "kw_exhaust_stacks", {}],
 	["kw_fuel_tank", "side_box", ["left", "right"], 140, 120, 14, 22000, "kw_fuel_tank", {}],
-	["kw_steps", "steps", ["left", "right"], 60, 80, 10, 14000, "kw_steps", {}],
+	["kw_steps", "steps", ["left", "right"], 60, 80, 10, 14000, "step_t429_chrome", {}],
 	["kw_visor", "visor", ["front"], 70, 60, 16, 24000, "kw_visor", {}],
 	["kw_bumper", "front_bumper", ["front"], 300, 200, 18, 38000, "kw_bumper", {}],
 	["kw_grille", "grille", ["front"], 60, 50, 14, 20000, "kw_grille", {}],
@@ -59,7 +59,7 @@ const PARTS: Array = [
 	["marker_crown_dx", "roof_lights", ["roof"], 45, 35, 26, 32000, "marker_crown_dx", {}],
 	["underglow_neon_dx", "underglow", ["left", "right"], 18, 25, 20, 24000, "underglow_neon_dx", {}],
 	["side_bumper_dx", "side_skirts", ["left", "right"], 260, 220, 30, 46000, "side_bumper_dx", {}],
-	["step_lit_dx", "steps", ["left", "right"], 40, 60, 12, 16000, "step_lit_dx", {}],
+	["step_lit_dx", "steps", ["left", "right"], 40, 60, 12, 16000, "step_t429_lit_dx", {}],
 	["rear_tail_bar_dx", "rear_lamps", ["rear"], 55, 40, 22, 26000, "rear_tail_bar_dx", {}],
 ]
 

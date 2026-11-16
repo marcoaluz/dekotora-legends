@@ -4,6 +4,8 @@ extends TestCase
 
 const IDS: Array[String] = ["andon_ichiban_dx", "marker_crown_dx", "underglow_neon_dx", "side_bumper_dx", "step_lit_dx",
 		"rear_tail_bar_dx"]
+## T-429: o estribo deluxe usa o modelo da oficina (encaixe `steps` medido); os outros, o modelo de mesmo id.
+const ACC: Dictionary = {"step_lit_dx": "step_t429_lit_dx"}
 const TRUCKS: Array = [["base", "chata"], ["base", "americana"], ["leve", "chata"], ["longo", "curta"], ["base", "jac"],
 		["canter", "chata"], ["graneleira", "chata"]]
 
@@ -16,7 +18,7 @@ func test_part_data_and_texts() -> void:
 		if d == null:
 			continue
 		check(d.price > 0 and d.fame > 0 and d.weight_kg > 0.0 and d.durability > 0.0, "%s: preco, destaque, peso e durabilidade" % id)
-		check(d.accessory_id == id, "%s: modelo %s" % [id, d.accessory_id])
+		check(d.accessory_id == String(ACC.get(id, id)), "%s: modelo %s" % [id, d.accessory_id])
 		check(Tr.t(d.display_key) != d.display_key, "%s: nome em pt-BR" % id)
 		check(Tr.t("slot." + String(d.slot)) != "slot." + String(d.slot), "%s: nome do encaixe %s em pt-BR" % [id, d.slot])
 		check(String(d.slot) in GameState.SLOT_ORDER, "%s: encaixe %s na ordem da garagem" % [id, d.slot])
@@ -26,14 +28,14 @@ func test_catalog_tier_and_budget() -> void:
 	var c := AccessoryCatalog.new()
 	c.reload()
 	for id in IDS:
-		var e: Dictionary = c.entry(id)
+		var e: Dictionary = c.entry(String(ACC.get(id, id)))
 		check(not e.is_empty(), "%s no catalogo" % id)
 		if e.is_empty():
 			continue
 		check(String(e.get("tier", "")) == "deluxe", "%s marcada como deluxe" % id)
 		check(int(e["triangles"]) >= 500 and int(e["triangles"]) <= 6000, "%s: %d triangulos" % [id, e["triangles"]])
 		check((e["fit_warnings"] as Array).is_empty(), "%s: sem avisos de encaixe" % id)
-		var n: Node3D = c.instantiate(id)
+		var n: Node3D = c.instantiate(String(ACC.get(id, id)))
 		check(n != null, "%s abre" % id)
 		if n != null:
 			var surfaces: int = 0
@@ -49,10 +51,12 @@ func test_parts_fit_every_truck_model() -> void:
 	for tc in TRUCKS:
 		var truck: Node3D = (load(TruckNode.model_path(String(tc[0]), String(tc[1]))) as PackedScene).instantiate() as Node3D
 		TruckNode.add_extra_mounts(truck, String(tc[0]), String(tc[1]))
+		TruckSockets.add_nodes(truck, TruckNode.model_path(String(tc[0]), String(tc[1])))   # T-429: encaixe medido do estribo
 		for id in IDS:
-			var e: Dictionary = c.entry(id)
+			var acc: String = String(ACC.get(id, id))
+			var e: Dictionary = c.entry(acc)
 			for side in (["R", "L"] if bool(e.get("mirror_for_left", false)) else ["R"]):
-				check(c.attach(truck, id, side) != null, "%s monta no %s/%s (%s)" % [id, tc[0], tc[1], side])
+				check(c.attach(truck, acc, side) != null, "%s monta no %s/%s (%s)" % [id, tc[0], tc[1], side])
 		truck.free()
 
 

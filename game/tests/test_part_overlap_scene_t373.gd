@@ -26,11 +26,9 @@ const BODY_SLOTS: Array = ["exhaust_stacks", "ladder", "side_skirts", "underglow
 const ALL_CARGO_SLOTS: Array = ["fenders", "side_skirts"]
 ## id -> motivo (nao mede). Classicas: ponto fixo, tamanho de uma cabine so (AUDITORIA_PECAS secao 6, decisao 1).
 ## T-389 (decisao 1, opcao a): as 11 classicas com substituta sairam da loja (RetiredParts.T389: nem entram aqui) e o
-## fb_basic passou ao modelo da oficina (medido em ALL_CABS); ficam so os 5 degraus classicos, sem substituta.
+## fb_basic passou ao modelo da oficina (medido em ALL_CABS). T-429: os 5 degraus viraram pecas da oficina (encaixe
+## `steps` medido; ALL_CABS + test_steps_t429) e sairam daqui.
 const KNOWN: Dictionary = {
-	"kw_steps": "classica sem substituta (T-389: Marco decide)", "kw_steps_led": "classica sem substituta (T-389: Marco decide)",
-	"step_lit_dx": "classica sem substituta (T-389: Marco decide)", "step_metal": "classica sem substituta (T-389: Marco decide)",
-	"step_metal_led": "classica sem substituta (T-389: Marco decide)",
 	"hub_chrome": "roda por cima da de fabrica", "hub_chrome_pink": "roda por cima da de fabrica",
 	"hub_gold": "roda por cima da de fabrica", "hub_steel_cyan": "roda por cima da de fabrica",
 	"fumi_sport_rims": "roda por cima da de fabrica", "jac_steel_rims": "roda por cima da de fabrica",
@@ -39,8 +37,9 @@ const KNOWN: Dictionary = {
 ## Medidas nas 7 cabines SEM entrar no rodizio nem nos sorteios (o resto do plano e as 20 montagens ficam iguais).
 ## T-389: o para-choque de fabrica (todo caminhao novo) no modelo da oficina. T-419: o bull-bar da Meshy (loja).
 ## T-423: as 4 pecas externas da Meshy da T-390 (loja); as montagens aleatorias delas ficam em test_meshy_parts_t423.
+## T-429: os 5 degraus da oficina (encaixe `steps`; fora do sorteio das 20 montagens, que fica igual: test_steps_t429).
 const ALL_CABS: Array[String] = ["fb_basic", "fb_bullbar_led", "wheel_spike_chrome", "stack_shield_chrome",
-	"grille_crest_chrome", "fb_fog_chrome"]
+	"grille_crest_chrome", "fb_fog_chrome", "kw_steps", "kw_steps_led", "step_lit_dx", "step_metal", "step_metal_led"]
 ## "id@carga" -> motivo (nao mede so naquela carga): precisa medir o encaixe de novo no Blender (lista B da Parte 2).
 ## T-428 (opcoes b + c do Marco): o protetor perfurado da cacamba sai com escapamento alto (StackHide); o duplo de neon
 ## passou a caber em todas as cabines e o J na chata/HAYATE (test_dump_stack_t428). O que ainda encosta no escapamento

@@ -13,6 +13,6 @@ durability = 80.0
 fame = 12
 price = 18000
 fame_required = 20
-accessory_id = "kw_steps_led"
+accessory_id = "step_t429_chrome_led"
 rarity = &"incomum"
 fame_min = 20

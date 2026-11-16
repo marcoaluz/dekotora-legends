@@ -95,6 +95,8 @@ func attach(truck_model: Node3D, id: String, side: String = "R") -> Node3D:
 		CargoSign.apply(node, mount.get_meta("sockets"), e, side)
 	elif mount.has_meta("sockets") and UnderglowFit.handles(e):  # T-291: neon de chao entre as rodas (pela medida)
 		UnderglowFit.apply(node, mount.get_meta("sockets"), e, side)
+	elif mount.has_meta("sockets") and StepFit.handles(e):     # T-429: degraus embaixo da porta (pela medida)
+		StepFit.apply(node, mount.get_meta("sockets"), e, side)
 	elif mount.has_meta("sockets") and FenderFit.handles(e):   # T-272 4b: para-lamas por eixo (pela medida)
 		FenderFit.apply(node, mount.get_meta("sockets"), e, side, truck_model)   # T-381: para antes da parede de fabrica
 	elif mount.has_meta("sockets") and FrontFit.handles(e):  # T-272 e4a: extensao, farois auxiliares e frisos frontais

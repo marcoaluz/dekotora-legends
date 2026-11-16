@@ -13,6 +13,6 @@ durability = 40.0
 fame = 6
 price = 7000
 fame_required = 0
-accessory_id = "step_metal_led"
+accessory_id = "step_t429_metal_led"
 rarity = &"comum"
 fame_min = 0

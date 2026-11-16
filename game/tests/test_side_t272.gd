@@ -199,8 +199,8 @@ func test_stacks_keep_the_model_and_have_bigger_lights() -> void:
 func test_led_steps_are_the_approved_steps_plus_led() -> void:
 	var c := AccessoryCatalog.get_instance()
 	for row in [["step_metal_led", "step_metal"], ["kw_steps_led", "kw_steps"]]:
-		var e: Dictionary = c.entry(String(row[0]))
-		var base: Dictionary = c.entry(String(row[1]))
+		var e: Dictionary = c.entry(TruckConfig.part_def(String(row[0])).accessory_id)     # T-429: modelos da oficina
+		var base: Dictionary = c.entry(TruckConfig.part_def(String(row[1])).accessory_id)
 		check_eq(String(e.get("mount_point", "")), String(base.get("mount_point", "")), "%s: mesmo lugar do aprovado" % row[0])
 		check("deco_led" in (e.get("materials_used", []) as Array), "%s: LED com cor propria" % row[0])
 		check(DecoStyle.is_deco(e), "%s: cor do LED escolhida na garagem" % row[0])

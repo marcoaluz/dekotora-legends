@@ -218,6 +218,17 @@ static func check_part(model: Node3D, data: Dictionary, catalog: AccessoryCatalo
 				fnode.get_parent().remove_child(fnode)
 				fnode.free()
 		return fo
+	if StepFit.handles(e):                           # T-429: degraus, os 2 lados (medida espelhada)
+		var so: Array[String] = []
+		for side in ["R", "L"]:
+			var sn: Node3D = catalog.attach(model, id, side)
+			if sn == null:
+				so.append("nao montou (sem SOCKET_%s)" % StepFit.socket_name(e, side))
+				continue
+			so.append_array(StepFit.problems(model, data, e, sn, side))
+			sn.get_parent().remove_child(sn)
+			sn.free()
+		return so
 	if CargoSign.handles(e):                         # T-339: placa do teto da carga, na frente e atras
 		var co: Array[String] = []
 		for side in ["F", "B"]:

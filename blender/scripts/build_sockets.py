@@ -26,6 +26,7 @@ from lib import paint_measure as PM, socket_rules as R, t234_measure as T234, t2
 from lib import t283_measure as T283  # noqa: E402
 from lib import t339_cargo_sign as T339  # noqa: E402
 from lib import t428_measure as T428  # noqa: E402
+from lib import t429_steps as T429  # noqa: E402
 
 TRUCK_DIR = "game/assets/vehicles/dekotora/truck"
 OUT_DIR = TRUCK_DIR + "/sockets"
@@ -145,6 +146,9 @@ def build_one(path: str) -> dict:
     R.clear_mirror(sk, zones)                                   # T-263: de novo (a buzina entrou depois)
     R.t272(sk, zones, m, data)                                  # T-272 e4a: grade HAYATE, frisos, extensão, faróis aux.
     T339.add(sk)                                                # T-339: placas em pé no teto da carga (frente e trás)
+    st429 = T429.add(sk, zones, m)                              # T-429: degraus embaixo da porta (depois de todos)
+    print(f"[sockets] {stem:34s} T-429 degraus " + (f"{st429['mode']} topo {st429['yt']:.3f} desce {st429['drop']:.2f}"
+          f" costas {st429['x_b']:.3f} sai {st429['out']:.2f} z {st429['za']:.2f}..{st429['zb']:.2f}" if st429 else "SEM LUGAR"))
     n428 = T428.stack_hide(sk) if body == "dump" else 0         # T-428: protetor perfurado sai com escapamento alto
     if n428:
         print(f"[sockets] {stem:34s} T-428 protetor do escapamento: {n428} pecas somem com escapamento alto")
@@ -271,6 +275,7 @@ def main():
     ap.add_argument("--only", default="", help="lista de modelos sem o prefixo, ex.: base_chata,canter")
     ap.add_argument("--preview", default="", help="pasta ABSOLUTA para as imagens de conferência")
     ap.add_argument("--out", default="", help="pasta ABSOLUTA para gravar os JSON (padrão: o jogo)")
+    ap.add_argument("--steps-only", action="store_true", help="T-429: só os degraus nos JSON que já existem")
     args = ap.parse_args(argv)
     if args.out:
         OUT[0] = args.out
@@ -281,6 +286,15 @@ def main():
         files = [f for f in files if os.path.splitext(os.path.basename(f))[0] in want]
     bad = 0
     sheets = []
+    if args.steps_only:                                         # T-429: os outros encaixes ficam como estão
+        for f in files:
+            stem = os.path.splitext(os.path.basename(f))[0]
+            os.makedirs(OUT[0], exist_ok=True)
+            b = T429.update_json(os.path.join(OUT_DIR, stem + ".json"), source_of(f), os.path.join(OUT[0], stem + ".json"))
+            print(f"[sockets] {stem:34s} T-429 degraus " + (f"{b['mode']} topo {b['yt']:.3f} desce {b['drop']:.2f} costas"
+                  f" {b['x_b']:.3f} sai {b['out']:.2f} z {b['za']:.2f}..{b['zb']:.2f}" if b else "SEM LUGAR"))
+        print(f"OK build_sockets --steps-only: {len(files)} caminhoes")
+        return
     for f in files:
         d = build_one(f)
         if d["design_problems"] and d["body"] != "carreta":     # a carreta está guardada (não jogável): só avisa

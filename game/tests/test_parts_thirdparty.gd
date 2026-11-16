@@ -2,7 +2,8 @@ extends TestCase
 ## Pecas novas tiradas dos modelos de terceiros (T-126: Kenworth W990, Fumi SC, JAC 1045): dados da loja, texto pt-BR,
 ## modelo leve e com credito, encaixe em todos os modelos de caminhao (inclusive o Canter e a cabine curta) e destaque.
 
-const IDS: Array[String] = ["kw_exhaust_stacks", "kw_fuel_tank", "kw_steps", "kw_visor", "kw_bumper", "kw_grille",
+## T-429: kw_steps saiu da lista (usa o modelo da oficina, original, no encaixe `steps`: test_steps_t429).
+const IDS: Array[String] = ["kw_exhaust_stacks", "kw_fuel_tank", "kw_visor", "kw_bumper", "kw_grille",
 		"fumi_wing", "fumi_sport_rims", "jac_steel_rims", "jac_toolbox"]
 const TRUCKS: Array = [["base", "americana"], ["leve", "chata"], ["longo", "curta"], ["base", "jac"], ["canter", "chata"]]
 

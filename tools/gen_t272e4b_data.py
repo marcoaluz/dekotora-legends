@@ -26,6 +26,8 @@ NEW = [
     ("kw_steps_led", "Degraus cromados com LED", "steps", ["left", "right"], 63, 80, 12, 18000, 20, "incomum"),
 ]
 RENAME = {"part.fender_extension": "Para-lama em arco com friso"}
+# T-429: os degraus com LED usam o modelo da oficina (encaixe `steps` medido); id, preço e peso continuam
+ACC = {"step_metal_led": "step_t429_metal_led", "kw_steps_led": "step_t429_chrome_led"}
 
 TRES = """[gd_resource type="Resource" script_class="PartDef" format=3]
 
@@ -42,7 +44,7 @@ durability = {d:.1f}
 fame = {fame}
 price = {price}
 fame_required = {req}
-accessory_id = "{id}"
+accessory_id = "{acc}"
 rarity = &"{rar}"
 fame_min = {req}
 """
@@ -51,7 +53,7 @@ fame_min = {req}
 def main():
     for pid, name, slot, zones, w, d, fame, price, req, rar in NEW:
         with open(os.path.join(PARTS, pid + ".tres"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(TRES.format(id=pid, slot=slot, zones=", ".join('"%s"' % z for z in zones), w=w, d=d, fame=fame,
+            f.write(TRES.format(id=pid, acc=ACC.get(pid, pid), slot=slot, zones=", ".join('"%s"' % z for z in zones), w=w, d=d, fame=fame,
                                 price=price, req=req, rar=rar))
     lines = open(I18N, encoding="utf-8").read().split("\n")
     have = {ln.split('"')[1] for ln in lines if ln.strip().startswith('"')}
