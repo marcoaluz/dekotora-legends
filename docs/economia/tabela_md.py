@@ -35,7 +35,7 @@ def main():
         doc = f.read()
     a, b = doc.index("<!-- PECAS -->") + len("<!-- PECAS -->"), doc.index("<!-- /PECAS -->")
     doc = doc[:a] + "\n" + "\n".join(out) + "\n" + doc[b:]
-    with open(DOC, "w", encoding="utf-8") as f:
+    with open(DOC, "w", encoding="utf-8", newline="\n") as f:
         f.write(doc)
     print("tabela com", len(rows), "pecas em", DOC)
 

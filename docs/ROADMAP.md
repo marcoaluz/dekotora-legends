@@ -60,6 +60,7 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 - [x] [T-145] Carroceria graneleira (aberta com lona, 4 cabines, garagem/perfil/rede/bots) e regra carga x carroceria nos contratos: baú leva carga fechada, graneleira leva granel (grãos, brita), madeira/aço/peças vão nas duas (concluída em 2026-10-19, `tests/test_graneleira.gd`, `docs/capturas_t145/`; regra a confirmar pelo Marco)
 
 - [~] [T-172] Peças deluxe (amostras de acabamento fino): andon de cabine 一番星, coroa de lanternas de ônibus, neon de chão (encaixe novo), estrutura lateral cromada, estribo iluminado, barra de 16 lanternas; brilho/acrílico acompanham dia/noite (feito em 2026-10-21, `tests/test_parts_deluxe.gd`, `docs/capturas_t172/`; **PRECISA MARCO** aprovar o visual para seguir com mais peças)
+- [~] [T-432] Economia parte 1 (sem mexer no jogo): levantamento `docs/ECONOMIA_ATUAL.md`, simulador `docs/economia/` (casual/regular/intenso, hoje x proposta, CSV/PNG/xlsx), proposta `docs/ECONOMIA.md`; bug do pagamento 66.520 ¥ explicado e o dado escrito a mão da demonstração removido (teste `-- --only=pay_t432`). Hoje o casual completa o caminhão em 6,5 dias (3,9 h); na proposta, 58 dias (31 h), intenso 26 dias. **Falta**: o Marco aprovar a proposta (perguntas na seção 8 do `docs/ECONOMIA.md`); só então a parte 2 (implementar)
 
 ## Fase 5 — Áudio
 - [x] Sons de `AUDIO_ELEVENLABS.md` gerados pelo Claude via API (tools/gen_audio.py) — Marco precisa OUVIR e pedir regeração dos ruins

@@ -3898,3 +3898,24 @@ Motivo: pedido do Marco ("do tamanho dos outros, seguir padrão"), commit ba6374
 - **Sons**: o Marco ouve depois (não há revisão de som nesta rodada).
 
 Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (seções T-421, T-427, T-429 e T-430).
+
+## 2026-11-16 · T-432 · Economia parte 1: levantamento, simulador e proposta (PROPOSTA, PENDENTE DO MARCO)
+
+- **Nada mudou no jogo** além da correção abaixo. Números de hoje: `docs/ECONOMIA_ATUAL.md`. Proposta: `docs/ECONOMIA.md`.
+  Simulador: `docs/economia/` (`python -I docs/economia/simulador.py`).
+- **Bug do pagamento 66.520 ¥ (resolvido)**: o print era do resultado de demonstração (`--demo=result`) com o total e o bônus
+  de posição escritos à mão (9.600 = bônus do 2º lugar numa vitória). A conta certa da demonstração é
+  48.000 − 2.880 + 24.000 + 5.900 (Fama) = **75.020 ¥**. Os campos de dinheiro escritos à mão saíram de
+  `game/scripts/ui/result_demo.gd`; teste `game/tests/test_pay_t432.gd` (tela = linhas = saldo; prêmio da fase à parte).
+- **Diagnóstico**: hoje o jogador casual (30 min/dia) completa o caminhão (melhor peça dos 33 encaixes + V8 + turbo duplo)
+  em **6,5 dias / 3,9 h**; o intenso (3 h/dia) no 1º dia (1,6 h). Uma vitória média vale ~140.000 ¥ e uma lendária custa
+  ~60.000; a Fama da corrida é o Destaque inteiro (não trava nada); o reparo come ~55.000 ¥ por corrida porque as peças
+  laterais quebram em quase todo duelo (medido no Godot, `game/tools_dev/measure_economy_t432.gd`).
+- **PROPOSTA (não aprovada)**: frete ×0,3; 1º lugar +20%; Fama ×20 ¥; derrota no prazo paga 25%; 4 primeiras vitórias do dia
+  ×1,75; −25% por frete repetido no mesmo trecho no dia (piso 25%); nível do caminhão +6%/nível (Destaque ÷ 40, até +30%);
+  prêmio das fases ×0,5; combustível (tanque 6, 1 por hora, corrida rápida grátis a 1.500 ¥); reparo grátis com espera
+  (30 min a 4 h por raridade) ou pago ×0,3; reparo de estrada grátis até 60%; preços ×2 / ×4,5 / ×8 / ×11
+  (comum / incomum / rara / lendária), mecânica ×4, modelos ×3; dinheiro inicial 20.000; Fama da vitória 6–12 + 10% do
+  Destaque; Destaque mínimo por fase da Campanha (campo novo). Resultado: casual 58 dias (31 h), regular 43, intenso 26.
+- Anúncio, gemas e dinheiro de verdade: **só ganchos** (fonte `wait` / `yen` / `ad` / `gems`), nada ligado.
+- Perguntas abertas: seção 8 do `docs/ECONOMIA.md`.
