@@ -7,7 +7,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 Feito no commit 0f693297:
 - Fatias 1, 2 e 4: normais e z-fighting refeitos em 52 modelos; buzina apoia na viseira (HornClear, `game/scripts/truck/horn_clear.gd`).
-- Pendentes de decisão do Marco: escapamento × caçamba, para-choque × tanque, degraus. Perguntas e opções em `docs/CONFERENCIA_MARCO.md` (seção "T-408").
+- T-428 (2026-11-15): 3a feita (b + c do Marco): com escapamento alto na caçamba (cabine chata, americana, HAYATE) o protetor perfurado do escapamento de fábrica some (StackHide, `game/scripts/truck/stack_hide.gd`; caixas `hide_parts` nos encaixes exhaust_stacks medidas por `blender/scripts/lib/t428_measure.py` no build_sockets). Duplo de neon cabe em todas; J na chata/HAYATE; o J na americana (6,8 cm) e os escapamentos dos chefes (8-9 cm) ficam aceitos (KNOWN_COMBO). 3b aceito como está. Teste `-- --only=dump_stack_t428` (4/4); capturas `PYTHONIOENCODING=utf-8 python -I tools/capture_t428.py --tag=depois` → docs/capturas/novos/pecas_t428/. Pendente do Marco: só os degraus (T-429 em fila).
 - Fatia 6: não iniciada.
 - Teste `-- --only=mesh_t408` (6/6). part_overlap 16/18. As falhas novas não são de peças regeradas: fb_box_steps × extensões (2,0–2,3 cm), deck_led_box no tanque americana (3,3 cm), aux_round_lamps_pair sobre a placa, wheel_star, fb_deco_sky_renji × extensão (2,5 cm).
 - Antes × depois: `docs/capturas/novos/pecas_t408/` (f1_normais_antes_depois.png, f2_zfighting_antes_depois.png, f4_buzina_viseira_antes_depois.png, f3_estado_tanque_cacamba.png).

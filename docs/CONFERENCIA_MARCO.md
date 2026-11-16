@@ -1651,8 +1651,18 @@ f4_buzina_viseira_antes_depois.png, f3_estado_tanque_cacamba.png.
   (a) escapamento alto não cabe nessa combinação;
   (b) encurtar o protetor no modelo da caçamba (regera os encaixes `dump_*` e `part_nudge`);
   (c) aceitar como está (KNOWN_COMBO).
+  → decidido (T-428): 3a = b + c; 3b = c.
 - 3b. Para-choque traseiro no tanque cruza 2 mm no cromo. Aceitar? (recomendado: sim)
+  → decidido (T-428): 3a = b + c; 3b = c.
 - 5. Degraus: tarefa própria (medida nova nos 56 caminhões e modelos) OU retirar da loja como os outros clássicos
   (mexe em reembolso e economia). Ver também a seção "T-389".
 
 Motivo: pedido do Marco (2026-11-14). Detalhes em `docs/STATUS.md` (seção "T-408") e `docs/AUDITORIA_PECAS.md` (seção 15).
+
+### T-428 — conferir
+
+Garagem → caçamba → cabine chata/americana/HAYATE → LATERAL > Escapamento: sem peça aparece o tubo perfurado escuro atrás da cabine; com o escapamento em J ou o duplo de neon o tubo some e a peça aparece inteira; tirando a peça o tubo volta.
+
+Folhas: `docs/capturas/novos/pecas_t428/t428_antes_depois.png` (principal), `t428_depois.png`, `t428_depois_lona.png`.
+
+Se preferir que o protetor nunca suma, dá para afinar o modelo (perde o visual grosso).

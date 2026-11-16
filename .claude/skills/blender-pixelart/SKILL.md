@@ -584,3 +584,8 @@ um problema visual não puder ser entendido pelos renders.
 - Armadilha (a): no Decimate COLLAPSE com `vertex_group`, vértice com peso 0 ou fora do grupo NÃO se move. Serve para prender anéis de corte, mas se a meta for baixa demais o colapso destrói a região livre.
 - Armadilha (b): cortar a malha da Meshy em planos e simplificar cada pedaço separado abre fresta. Simplifique com os anéis presos e só então separe.
 - Armadilha (c): cascas sobrepostas da Meshy (fitas, camadas) limitam o quanto a malha pode ser reduzida.
+
+## Escapamento na caçamba, T-428 (encaixe medido)
+
+- build_sockets chama `lib/t428_measure.stack_hide` na caçamba (peças coaxiais ao ponto do escapamento: mesh_perf + cromo com diâmetro >= 0,245 m; folga 4 cm por causa do LOD).
+- Para conferir sem tocar no jogo: `--out PASTA_ABS --only dump_chata,...` e comparar.

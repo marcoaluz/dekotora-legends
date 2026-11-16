@@ -243,6 +243,7 @@ Medição completa depois das correções: seção 8.4. Imagens de conferência 
 | `KNOWN` | 4 neons de chão T-291 | decisão 2 do Marco (hoje soltos 5–8 cm) |
 | `KNOWN` | `grille_rad_chrome` | fundo da caixa da grade dentro do capô da americana (escondido; só remodelando) |
 | `KNOWN_COMBO` | `stack_j_amber`, `stack_neon_twin` na caçamba | o protetor da caçamba ocupa o vão cabine-carga (8–10 cm na tela perfurada): encaixe a medir de novo |
+| `KNOWN_COMBO` | `stack_j_amber` (americana), `stack_ryu_daichi`, `stack_deco_renji` na caçamba | escapamento de fábrica coaxial (T-428, aceito) |
 | `KNOWN_SLOT_BODY` | todo para-choque traseiro no tanque | 8–11 cm atrás do tanque e o cromo do tanque atravessa o topo: encaixe a medir de novo |
 | `LEVE_OK` (aceita "enterrada leve" até o limite) | escapamentos `stack_*` (5 cm) | presos no poste cromado da quina da carga (nas cabines em que o vão é estreito; conferido no olho) |
 | `LEVE_OK` | grades `grille_bars_led`, `grille_honey_sun`, `grille_slats_neon` (5 cm) | grade embutida no vão entre os faróis |
@@ -623,10 +624,11 @@ Feitas as fatias 1, 2 e 4 (commit 0f693297). Fatias 3 e 5 esperam o Marco (ver a
 - Sobras sem efeito visível (ficam como estão): fb_wrap_chrome 1, trim_led_band 4, stack_j_amber e stack_neon_twin (fundo escondido), fb_box_* e ladder_chrome (só o mesmo material).
 - Buzina × viseira no Canter: 2,1 a 4,9 cm de distância, então não encostam mais.
 - wall_anime_neon: os murais da americana e do longo encostam 1 mm no friso do topo do baú (também mural_koi e wall_anime_kitsune). Invisível; não mexido.
-- Pendentes (decisão do Marco, ver `docs/CONFERENCIA_MARCO.md`, T-408): 3a escapamentos altos na caçamba com cabine chata, americana ou HAYATE (o protetor ocupa o vão); 3b para-choque traseiro no tanque cruza 2 mm no cromo; 5 degraus.
+- T-428: 3a feita (protetor perfurado de fábrica some com escapamento alto; neon duplo cabe nas 4 cabines, J na chata/HAYATE; aceitos: J na americana 6,8 cm, escapamentos dos chefes 8–9 cm) e 3b aceito. Pendente: 5 degraus (T-429).
 
 **Como repetir** (a partir da raiz do projeto, com o Godot):
 - `probe_mesh_t408`: checagem estática das malhas (`game/tools_dev/probe_mesh_t408.gd`).
 - `probe_zfight_t408 -- --ids=`: peças montadas; lista os pares com z-fighting (`game/tools_dev/probe_zfight_t408.gd`).
 - `probe_pairs_t408 -- --jobs=cab:carga:a+b`: um par específico numa combinação (`game/tools_dev/probe_pairs_t408.gd`).
 - Teste: `-- --only=mesh_t408` (6/6).
+- `probe_dump_t428 -- --jobs=cab:dump:peca;...` e teste `-- --only=dump_stack_t428`.

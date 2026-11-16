@@ -1909,3 +1909,8 @@ Armadilhas:
 
 - A buzina com viseira embaixo sobe até apoiar nela: `HornClear` (`game/scripts/truck/horn_clear.gd`, máx. 10 cm, 4 mm de folga).
 - Sondas (`-s res://tools_dev/...`): `probe_mesh_t408.gd` (estático), `probe_zfight_t408.gd -- --ids=` (montado, lista pares) e `probe_pairs_t408.gd -- --jobs=cab:carga:a+b`.
+
+## Escapamento alto × caçamba (T-428)
+
+- StackHide esconde o protetor perfurado da caçamba quando há peça no slot `exhaust_stacks` (`hide_parts` dos encaixes).
+- Armadilha: quem guarda a lataria medida em cache (test part_overlap, audit_parts_t373, gen_part_nudge_t381) precisa ter `_stack_on` na chave.

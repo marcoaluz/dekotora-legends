@@ -206,7 +206,7 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 - [x] **T-424** Torii do Daichi e leque do Renji aceitam o baú (2ª parte do teto), topo encolhido em cima do baú; estrado com 4 pés nos baús sem tampa plana (commit ce44cc41, 2026-11-15). Teste `--only=crest_roofbox_t424`. Falta do Marco: conferir em `docs/CONFERENCIA_MARCO.md` (T-424).
 - [x] **T-425** Foguetes dos chefes (rocket_ryu_missile_daichi, rocket_deco_ship_renji) com o comprimento da caçamba: cauda, meio esticado e ponta (commit 0bd7fff4, 2026-11-15). Teste `-- --only=meshy_parts_t421`. Falta do Marco: decidir meio 2x (atual) ou 3x (`docs/CONFERENCIA_MARCO.md`, T-425).
 - [ ] Turbo e airbag como peça: decisão do Marco (encaixe visível, só enfeite ou melhoria sem visual; `docs/CONFERENCIA_MARCO.md`).
-- [ ] **T-408** Remodelagem autorizada pelo Marco (normais invertidas, z-fighting, encaixes a remedir, peças substitutas). Fatias 1, 2 e 4 feitas (commit 0f693297, 2026-11-15); 3 e 5 aguardando o Marco (`docs/CONFERENCIA_MARCO.md`, T-408); 6 não iniciada.
+- [ ] **T-408** Remodelagem autorizada pelo Marco (normais invertidas, z-fighting, encaixes a remedir, peças substitutas). Fatias 1, 2 e 4 feitas (commit 0f693297, 2026-11-15); fatia 3 (3a/3b) feita pela T-428 (commit 61a426f5); 5 aguardando o Marco (`docs/CONFERENCIA_MARCO.md`, T-408); 6 não iniciada.
 - [ ] T-399 lote 2: grades HAYATE/americana, faróis auxiliares nos para-choques dos chefes, som dos escapamentos e os ~16 encaixes restantes de cada chefe.
 - [ ] T-370b (resto): vozes dos personagens (a rever, ver DECISOES); música própria da fase 3 (hoje repete a da fase 1).
 

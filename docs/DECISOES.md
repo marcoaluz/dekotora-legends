@@ -3851,3 +3851,11 @@ Motivo: pedido do Marco (2026-11-15), commit 0bd7fff4. Detalhes em `docs/STATUS.
 ## T-426 (2026-11-15)
 
 Marco escolheu `trovao_2_boom_sem_crack` para o raio do duelo (so trovao, sem som estranho). Primeiros 0,20 s aparados em cruzamento por zero; gatilho do `duel_intro.gd` inalterado. Candidato 1 de reserva.
+
+## 2026-11-15 · T-428 · escapamento alto × caçamba (T-408 3a/3b)
+
+- (1) o protetor perfurado do escapamento de fábrica da caçamba (tubo, 2 anéis, ponta) some quando há escapamento alto naquele ponto, como espelho/para-lama/para-choque de fábrica; sem peça fica;
+- (2) aceitos como estão (opção c): stack_j_amber na caçamba com americana (6,8 cm), stack_ryu_daichi e stack_deco_renji na caçamba com chata/americana/HAYATE (8–9 cm no tubo de fábrica);
+- (3) para-choque traseiro no tanque cruza 2 mm: aceito.
+
+Motivo: resposta do Marco "b e c ok, pode seguir".
