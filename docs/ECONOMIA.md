@@ -1,4 +1,6 @@
-# Economia nova: proposta T-432 (2026-11-16) — PENDENTE DE APROVAÇÃO DO MARCO
+# Economia nova: proposta T-432 (2026-11-16) — APROVADA PELO MARCO em 2026-11-16
+
+> **Aprovação (Marco, 2026-11-16):** alvo ~2 meses para o casual: sim; combustível (tanque 6, 1 por hora) e derrota paga 25%: sim; preços novos das raras e lendárias: sim; corrida rápida 25.000 → 1.500 ¥: sim; perfis existentes são só de teste, podem ser apagados/migrados sem problema. Itens pagos, passe/VIP e anúncio (inclusive ao fim da corrida quando a carga estraga) ficam para depois, só ganchos. Quanto mais o jogador bate, mais peças quebram: ele precisa mudar a estratégia (divertido e estratégico).
 
 Nada daqui está no jogo. Os números de hoje estão em `docs/ECONOMIA_ATUAL.md`; o simulador e os parâmetros, em
 `docs/economia/` (`parametros.json`, cenário `proposta`). Gráficos e planilha: `docs/economia/saida/`.
