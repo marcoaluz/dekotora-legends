@@ -1482,6 +1482,25 @@ Compare com "Loops sintetizados (antigo)".
 - O cromo cobre as escamas do traseiro (o relevo some de perto).
 - O samurai não tem luz própria.
 
+## T-430 — A CONFERIR (foguetes dos chefes com a grossura dos outros, 2026-11-16)
+
+**O que mudou:** o corpo dos 2 foguetes da Meshy (Daichi e Renji) agora tem a seção do Foguete redondo (0,248 m), igual aos foguetes da oficina. Por isso o corpo fica deitado no teto. O Renji não flutua mais.
+
+**Imagens:** `docs/capturas_t430/`: antes (`t430_antes_lado_a_lado.png`, `t430_antes_caminhoes.png`, `t430_antes_kits.png`) e depois (`t430_depois_lado_a_lado.png`, `t430_depois_caminhoes.png`, `t430_depois_kits.png`).
+
+**Como testar (editor de rivais):**
+1. Menu > Editor de rivais > Daichi ou Renji > Foguete.
+2. Escolha "Foguete do dragão" (Daichi) ou "Foguete art déco" (Renji).
+3. Ponha ao lado de um foguete redondo: a grossura é a mesma.
+
+**Decisão para o Marco (opcional):**
+- Corpo do Renji cromado (como está; reflete o teto azul), ou cor da textura sem metal, ou preto.
+
+**Riscos:**
+- O bico do Renji ficou mais longo (1,15 m; cauda 0,75 m). Cabe a partir de 3,1 m de teto; a menor caçamba é 4,5 m.
+- As aletas laterais do Renji viraram tocos (a de cima continua visível).
+- A miniatura da loja não foi refeita.
+
 ## T-425 — A CONFERIR e A DECIDIR (foguetes dos chefes com o tamanho da caçamba, 2026-11-15)
 
 **O que mudou:** os foguetes da Meshy dos chefes (`rocket_ryu_missile_daichi` do Daichi e `rocket_deco_ship_renji` do Renji) agora cobrem a faixa inteira do teto da carga: cauda (aletas), meio (corpo esticado e repetido) e ponta (bico). Antes ficavam pequenos.

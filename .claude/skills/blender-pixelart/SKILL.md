@@ -584,6 +584,7 @@ um problema visual não puder ser entendido pelos renders.
 - Armadilha (a): no Decimate COLLAPSE com `vertex_group`, vértice com peso 0 ou fora do grupo NÃO se move. Serve para prender anéis de corte, mas se a meta for baixa demais o colapso destrói a região livre.
 - Armadilha (b): cortar a malha da Meshy em planos e simplificar cada pedaço separado abre fresta. Simplifique com os anéis presos e só então separe.
 - Armadilha (c): cascas sobrepostas da Meshy (fitas, camadas) limitam o quanto a malha pode ser reduzida.
+- Armadilha (d), T-430: não prenda anéis densos no corte ao reduzir o trecho do meio (vira 2 anéis ligados por triângulos tortos e o meio afina 15-20%); reduza o trecho sem anéis presos e corte depois (`_region_decimate_free`, PIN_RINGS=False em build_t421_parts.py). Escale pelo corpo (`_place_body`), não pela largura com aletas.
 
 ## Escapamento na caçamba, T-428 (encaixe medido)
 

@@ -3869,3 +3869,15 @@ Motivo: resposta do Marco "b e c ok, pode seguir".
 - (e) Qualidade: baixa só no nível 0 e corte 30% antes; média até o nível 1; alta tudo e corte 25% depois. LOD1 a partir de 55 m (35 m na baixa).
 - (f) Textos das placas pelo Godot (atlas + Label3D japonês com contorno). Pôster do outdoor = arte dos outdoors existentes.
 - (g) Exportação: excluído só `assets/props/meshy_t420/truck/*`.
+
+## 2026-11-16 · T-430 · foguetes da Meshy com a seção dos foguetes da oficina
+
+**Decidido pelo Claude (confirmar).** Pedido do Marco: "do tamanho dos outros, seguir padrão".
+
+- Corpo de 0,15 m nominal (0,248 m no jogo, igual ao Foguete redondo), com escala uniforme.
+- Trecho do corpo igualado à seção dos outros foguetes.
+- Aletas encolhidas por eixo, só fora do corpo.
+- Trecho do meio reduzido sem anéis presos (o corte vem depois).
+- Barras sem mudança.
+
+Motivo: pedido do Marco ("do tamanho dos outros, seguir padrão"), commit ba63748b. Detalhes em `docs/STATUS.md` (seção "T-421", T-430) e `docs/CONFERENCIA_MARCO.md` (T-430).

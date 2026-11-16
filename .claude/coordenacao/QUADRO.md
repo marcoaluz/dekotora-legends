@@ -340,4 +340,5 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 | T-084 | UI premium etapa D: garagem (galpão 3D, ficha técnica real, vistas) | prompt UI/UX | difícil | coordenador | concluída | 2026-10-16 | 2026-10-16 |
 | T-002…T-081 | Prompts P01–P81 (fases 0 a 8) | P01–P81 | misto | coordenador | concluída (pendências com o Marco em docs/STATUS.md) | 2026-10-15 | 2026-10-16 |
 | T-001 | Conhecer o projeto e conferir o ambiente | P00 | médio | coordenador | concluída | 2026-10-15 | 2026-10-15 |
+| T-430 | Foguetes dos chefes (Meshy e barras) com o mesmo tamanho/espessura/altura dos outros foguetes do jogo (seguir o padrão) (Marco 2026-11-15) | especialista (Opus) | concluída (commit ba63748b; Marco confere docs/capturas_t430) | 2026-11-15 |
 | T-429 | Degraus como peça da oficina com encaixe medido nas 7 cabines/56 caminhões (kw_steps, kw_steps_led, step_lit_dx, step_metal, step_metal_led; mesmos ids/preço/peso, só o modelo) — tarefa própria pedida pelo Marco (2026-11-15); começa depois da T-428 (as duas mexem nos JSON de encaixe) | Marco (2026-11-15) | difícil | especialista | fila (depois da T-428) | 2026-11-15 | |

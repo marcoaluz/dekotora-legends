@@ -1861,6 +1861,7 @@ Armadilhas:
 - Sonda de encaixe: `godot --headless --path game -s res://tools_dev/probe_t421.gd -- --ids=... --stem=...`
 - Capturas: `PYTHONIOENCODING=utf-8 python -I tools/capture_t421.py [--only=ext,editor,thumbs]`
 - Capturas T-425: `PYTHONIOENCODING=utf-8 python -I tools/capture_t425.py --tag=antes|depois`
+- T-430: seção dos foguetes medida com `tools_dev/probe_t430.gd` (corte exato no meio; `--rows` imprime ao longo do comprimento); teste `-- --only=rocket_section_t430` (meio >= 90% da largura e 88% da altura do rocket_round).
 - Armadilhas:
   1. Só o alto das costas da viseira encosta na testa. Por isso a viseira precisa de algo na altura toda nas costas (a régua preta) e o tampo com pelo menos 40% da altura.
   2. No para-choque da frente, TOP + BOT ≤ 0,28 m, para caber nas cabines chatas largas (vão de 0,345 m).
