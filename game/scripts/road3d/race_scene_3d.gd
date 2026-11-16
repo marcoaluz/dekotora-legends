@@ -71,7 +71,6 @@ var _rival_idx: Array[int] = []
 var _cmd_acc: float = 0.0
 var _auto_driver: BotDriver
 var tod: TimeOfDay
-const QUICK_FREIGHT: int = 25000           # T-354: frete da corrida rapida (o de sempre, com ou sem trecho)
 var climate: String = ""                # T-354: RaceClimate desta corrida (night, night_rain, day, dusk)
 var rain: bool = false                  # T-354: chuva nesta corrida (clima "noite com chuva" ou a opcao Chuva)
 var _tunnel: Tunnel3D
@@ -143,7 +142,7 @@ func _ready() -> void:
 		if not fake.is_empty():
 			gs.pending_contract = fake
 		sim = RaceSim.new(track, density)
-		sim.freight = route.freight if route != null and not _quick() else QUICK_FREIGHT   # T-354: corrida rapida paga como antes
+		sim.freight = route.freight if route != null and not _quick() else EcoGame.quick_freight()   # T-354 (T-434: 1.500 na curva nova)
 		if not gs.pending_contract.is_empty():         # contrato do Mercado: o valor dele e o frete da corrida
 			sim.freight = int(gs.pending_contract["reward"])
 		sim.deadline = Contracts.deadline_of(gs.pending_contract) if not gs.pending_contract.is_empty() else 0.0   # T-354
@@ -1400,6 +1399,7 @@ func _show_result() -> void:
 	var rv_enc: RivalDef = _route_rival()
 	if rv_enc != null:                             # T-314: mais um encontro com este rival (escolhe o nivel da proxima)
 		print("RIVAL_T314 encontro %s = %d" % [rv_enc.id, RivalAppearance.record(gs.profile, String(rv_enc.id))])
+	EcoGame.settle(gs, res, EcoGame.race_ctx(gs, _eco_kind(), String(route.id) if route != null else "", int(sim.freight)))   # T-434
 	gs.apply_race_result(res, String(route.id) if route != null and not _quick() else "", sim.trucks[player])   # T-354: rapida nao grava recorde
 	var stage: CampaignStageDef = _stage()
 	if stage != null:                             # T-313: progresso e premio da etapa; a Campanha mostra o dialogo de depois
@@ -1420,6 +1420,13 @@ func _open_result(res: Dictionary, next_scene: String, stage: CampaignStageDef =
 	if stage != null:                            # T-369: o chefe reage (bravo e serio / debochando) no canto da tela
 		screen.add_reaction(stage, String(res.get("outcome", "win")) == "win" and int(res.get("position", 1)) == 1)
 	screen.continue_pressed.connect(func() -> void: SceneFader.go(get_tree(), next_scene))
+
+
+## T-434: tipo da corrida para a economia (pagamento, combustivel, cansaco do trecho).
+func _eco_kind() -> String:
+	if _quick():
+		return "quick"
+	return "stage" if _stage() != null else "freight"
 
 
 ## T-354: corrida rapida (menu CORRIDA RAPIDA, trecho e clima escolhidos): sem rival, sem prazo, frete fixo de antes,

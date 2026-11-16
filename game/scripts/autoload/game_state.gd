@@ -19,7 +19,7 @@ const REPAIR_FACTOR: float = 0.5                 # reparo = preco x %dano x 0,5 
 const REPAINT_FACTOR: float = 0.3                # murais riscados: repintar = 30% do preco
 const SYSTEM_REPAIR_PRICE: Dictionary = {"engine": 30000, "steering": 20000}   # suposicao: ver DECISOES
 const DEFAULT_PARTS: Array[String] = ["fb_basic", "rb_basic"]
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2                       # T-434: 2 = economia nova (profile.eco); o 1 migra (EcoProfile)
 
 var profile: Dictionary = {}
 var save_path: String = SAVE_PATH               # o servidor usa user://profiles/<codigo>.json
@@ -57,7 +57,7 @@ func _ready() -> void:
 func new_profile() -> void:
 	profile = {
 		"version": SAVE_VERSION,
-		"money": START_MONEY,
+		"money": EcoGame.start_money(),                # T-434: 50.000 (curva_preco desligada) ou 20.000
 		"fame": 0,
 		"owned": {},                                   # id -> {dur, broken, scratch}
 		"installed": {},                               # slot -> id
@@ -76,6 +76,7 @@ func new_profile() -> void:
 		"campaign": {"stages": {}, "rewarded": {}, "migrated": 1},   # T-313: CampaignProgress (nada a migrar)
 		"player_code": _make_player_code(),
 	}
+	EcoProfile.ensure(profile)                         # T-434: tanque cheio, contadores do dia, relogio
 	for id in DEFAULT_PARTS:
 		var d: PartDef = part(id)
 		if d != null:
@@ -98,7 +99,7 @@ func _make_player_code() -> String:
 func load_profile() -> void:
 	if FileAccess.file_exists(save_path):
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
-		if parsed is Dictionary and int(parsed.get("version", 0)) == SAVE_VERSION:
+		if parsed is Dictionary and int(parsed.get("version", 0)) in range(1, SAVE_VERSION + 1):   # T-434: o v1 migra
 			profile = parsed
 			migrate_profile()
 			profile_changed.emit()
@@ -113,6 +114,8 @@ func load_profile() -> void:
 ## Devolve true se mudou algo. Chamado ao carregar o perfil e quando o servidor adota o perfil de um cliente.
 func migrate_profile() -> bool:
 	var changed: bool = false
+	if EcoProfile.migrate(profile):                  # T-434: save v1 -> v2 (dinheiro, pecas e dano iguais; tanque cheio)
+		changed = true
 	if ProfileBuilds.migrate(profile):               # T-273: montagem por cabine/carga; a atual fica com as em uso
 		changed = true
 	if LegacyParts.needs(profile):                   # T-389: classicas -> substitutas da oficina (antes de tudo que
@@ -449,7 +452,7 @@ func can_buy(d: PartDef) -> String:
 		return unfit
 	if fame() < d.fame_required:
 		return Tr.t("reason.needs_fame", [d.fame_required])
-	if money() < d.price:
+	if money() < EcoGame.part_price(d):              # T-434: curva de preco (interruptor curva_preco)
 		return Tr.t("reason.no_money")
 	return ""
 
@@ -457,8 +460,10 @@ func can_buy(d: PartDef) -> String:
 func buy(d: PartDef) -> bool:
 	if can_buy(d) != "":
 		return false
-	profile["money"] = money() - d.price
+	var price: int = EcoGame.part_price(d)
+	profile["money"] = money() - price
 	add_owned(d)
+	(profile["owned"][String(d.id)] as Dictionary)["paid"] = price   # T-434: revenda = 50% do que pagou
 	save_profile()
 	_act("buy_part", String(d.id))
 	profile_changed.emit()
@@ -484,7 +489,7 @@ func can_buy_body(id: String) -> String:
 		return Tr.t("reason.owned")
 	if fame() < bd.fame_required:
 		return Tr.t("garage.body_need_fame", [bd.fame_required])
-	if money() < bd.price:
+	if money() < EcoGame.body_price(bd.price):
 		return Tr.t("garage.body_no_money")
 	return ""
 
@@ -494,7 +499,7 @@ func buy_body(id: String) -> bool:
 	if can_buy_body(id) != "":
 		return false
 	var bd: BodyDef = BodyDef.find(id)
-	profile["money"] = money() - bd.price
+	profile["money"] = money() - EcoGame.body_price(bd.price)
 	if not profile.has("owned_bodies"):
 		profile["owned_bodies"] = {}
 	profile["owned_bodies"][id] = true
@@ -575,7 +580,7 @@ func sell(id: String) -> void:
 	var d: PartDef = part(id)
 	if d == null or not owns(id):
 		return
-	profile["money"] = money() + int(float(d.price) * 0.5)      # revenda a 50%
+	profile["money"] = money() + EcoGame.sell_value(self, d)    # revenda a 50% (T-434: do que pagou)
 	(profile["owned"] as Dictionary).erase(id)
 	(profile.get("part_style", {}) as Dictionary).erase(id)       # T-211: a cor paga vai junto com a peca
 	if installed_id(String(d.slot)) == id:
@@ -877,8 +882,11 @@ func _acc_id(id: String) -> String:
 func installed_part_defs() -> Array[PartDef]:
 	var out: Array[PartDef] = []
 	var inst: Dictionary = profile["installed"]
+	var shop_t: int = EcoGame.now(self) if EcoGame.on("reparo_tempo") else -1   # T-434: peca na oficina fica fora
 	for slot in inst:
 		if String(slot) == DeckStack.SLOT or RetiredParts.has(String(inst[slot])):
+			continue
+		if shop_t >= 0 and RepairQueue.in_shop((profile["owned"] as Dictionary).get(String(inst[slot]), {}), shop_t):
 			continue
 		var blocked: bool = false                     # T-272 etapa 3 (P9): grade e frisos nunca juntos (fica a grade)
 		for s in PartRules.conflicts_of(String(slot)):
@@ -891,7 +899,7 @@ func installed_part_defs() -> Array[PartDef]:
 			out.append(d)
 	if stack_ok():                                   # T-215: 2o nivel do deque, so se cabe neste caminhao
 		var t: PartDef = part(top_id())
-		if t != null:
+		if t != null and not (shop_t >= 0 and RepairQueue.in_shop((profile["owned"] as Dictionary).get(top_id(), {}), shop_t)):
 			out.append(t)
 	return out
 
@@ -1030,7 +1038,7 @@ func can_buy_mech(id: String) -> String:
 		return Tr.t("reason.unavailable")
 	if owns_mech(id):
 		return Tr.t("reason.owned")
-	if money() < int(d.get("price")):
+	if money() < EcoGame.mech_price(int(d.get("price"))):
 		return Tr.t("reason.no_money")
 	return ""
 
@@ -1038,7 +1046,7 @@ func can_buy_mech(id: String) -> String:
 func buy_mech(id: String) -> bool:
 	if can_buy_mech(id) != "":
 		return false
-	profile["money"] = money() - int(mech_def(id).get("price"))
+	profile["money"] = money() - EcoGame.mech_price(int(mech_def(id).get("price")))
 	(profile["owned_mech"] as Dictionary)[id] = true
 	save_profile()
 	_act("buy_mech", id)
@@ -1304,6 +1312,8 @@ func part_repair_cost(id: String) -> int:
 	var d: PartDef = part(id)
 	if d == null or not owns(id):
 		return 0
+	if EcoGame.on("reparo_tempo"):                           # T-434: pagar na hora = preco x dano x 0,3
+		return EcoGame.paid_repair_cost(self, id)
 	var own: Dictionary = profile["owned"][id]
 	if d.durability <= 0.0:                                  # mural: repintar
 		return roundi(float(d.price) * REPAINT_FACTOR * clampf(float(own["scratch"]), 0.0, 1.0))
@@ -1315,6 +1325,8 @@ func part_repair_cost(id: String) -> int:
 
 func system_repair_cost(system: String) -> int:
 	var health: float = float(profile["systems"][system])
+	if EcoGame.on("reparo_tempo"):                           # T-434: 12.000 / 8.000 x dano
+		return EcoGame.system_repair_cost(health, system)
 	return roundi(float(SYSTEM_REPAIR_PRICE[system]) * (1.0 - health / 100.0))
 
 
@@ -1333,7 +1345,7 @@ func repair_part(id: String) -> bool:
 		return false
 	var d: PartDef = part(id)
 	profile["money"] = money() - c
-	profile["owned"][id] = {"dur": d.durability, "broken": false, "scratch": 0.0}
+	(profile["owned"][id] as Dictionary).merge({"dur": d.durability, "broken": false, "scratch": 0.0}, true)   # T-434: guarda `paid`
 	save_profile()
 	_act("repair_part", id)
 	profile_changed.emit()
@@ -1378,13 +1390,39 @@ func repair_all() -> int:
 	return spent
 
 
+## T-434 (reparo_tempo): manda a peca para a oficina gratis (fila, sem pagar). Devolve false se nao ha o que fazer.
+func repair_part_free(id: String) -> bool:
+	if EcoGame.repair_free(self, id) <= 0:
+		return false
+	save_profile()
+	_act("repair_free", id)
+	profile_changed.emit()
+	return true
+
+
+## T-434: todas as pecas danificadas para a fila da oficina gratis (a mais rapida primeiro). Devolve quantas foram.
+func repair_all_free() -> int:
+	var n: int = 0
+	_mute_actions = true
+	for id in EcoGame.damaged_parts(self):
+		if EcoGame.repair_free(self, id) > 0:
+			n += 1
+	_mute_actions = false
+	if n > 0:
+		save_profile()
+		_act("repair_all_free", "")
+		profile_changed.emit()
+	return n
+
+
 ## Peca quebrada: comprar uma nova custa o preco cheio (alternativa ao reparo).
 func buy_new_replacement(id: String) -> bool:
 	var d: PartDef = part(id)
-	if d == null or money() < d.price:
+	if d == null or money() < EcoGame.part_price(d) or EcoGame.in_shop(self, id):
 		return false
-	profile["money"] = money() - d.price
-	profile["owned"][id] = {"dur": d.durability, "broken": false, "scratch": 0.0}
+	var price: int = EcoGame.part_price(d)
+	profile["money"] = money() - price
+	profile["owned"][id] = {"dur": d.durability, "broken": false, "scratch": 0.0, "paid": price}
 	save_profile()
 	_act("buy_new", id)
 	profile_changed.emit()
@@ -1417,6 +1455,10 @@ func apply_action(action: String, arg: String) -> bool:
 			return repair_system(arg)
 		"repair_all":
 			return repair_all() > 0
+		"repair_free":                                # T-434: oficina gratis com espera
+			return repair_part_free(arg)
+		"repair_all_free":
+			return repair_all_free() > 0
 		"buy_new":
 			return buy_new_replacement(arg)
 		"buy_body":                                   # T-218: caminhao de homenagem
@@ -1568,12 +1610,17 @@ func stage_refusal(stage: CampaignStageDef) -> Dictionary:
 	if rv == null:
 		return {"ok": true}
 	var ok: bool = Settings.dev_unlock or (fame() >= rv.min_fame and destaque() >= rv.min_destaque)
-	return {"ok": ok, "name": RivalDef.shown_name(rv), "min_fame": rv.min_fame, "min_destaque": rv.min_destaque,
+	var need: int = EcoGame.stage_min_destaque(String(stage.id))   # T-434: Destaque minimo da fase (curva_preco)
+	if ok and not Settings.dev_unlock and destaque() < need:
+		return {"ok": false, "name": RivalDef.shown_name(rv), "min_fame": rv.min_fame, "min_destaque": need,
+			"line": Tr.t("eco.stage_needs_destaque", [need, need - destaque()])}
+	return {"ok": ok, "name": RivalDef.shown_name(rv), "min_fame": rv.min_fame, "min_destaque": maxi(rv.min_destaque, need),
 		"line": "" if ok else Tr.t(rv.refuse_key) if rv.refuse_key != "" else "..."}
 
 
 ## Prepara a corrida da etapa: rota, rival e hora vem da etapa; o frete e o melhor contrato do trecho que cabe no bau.
 func start_stage(stage: CampaignStageDef) -> void:
+	EcoGame.before_race(self, "stage")              # T-434: reparo de estrada e 1 de combustivel (a tela ja conferiu)
 	pending_stage = stage
 	pending_climate = ""                          # T-354: a etapa manda na hora
 	pending_quick = false
@@ -1619,6 +1666,7 @@ func apply_campaign_result(res: Dictionary) -> Dictionary:
 	var stage: CampaignStageDef = pending_stage
 	var rw: Dictionary = CampaignProgress.record(profile, stage, res)
 	if bool(rw.get("first", false)):
+		rw["money"] = EcoGame.stage_reward_money(int(rw["money"]))   # T-434: premio x0,5 (o que a tela mostra = o creditado)
 		var key: String = "money_real" if profile.has("money_real") else "money"   # modo de teste: o premio e real
 		profile[key] = int(profile.get(key, 0)) + int(rw["money"])
 		profile["fame"] = int(profile.get("fame", 0)) + int(rw["fame"])
@@ -1716,6 +1764,7 @@ func rival_refusal(route_id: String) -> Dictionary:
 
 ## Aceita o contrato: a proxima corrida usa o trecho, o valor e a carga dele.
 func accept_contract(c: Dictionary) -> void:
+	EcoGame.before_race(self, "freight")            # T-434: reparo de estrada e 1 de combustivel (a tela ja conferiu)
 	pending_climate = ""                          # T-354: frete corre no horario do trecho
 	pending_quick = false
 	pending_contract = c.duplicate()

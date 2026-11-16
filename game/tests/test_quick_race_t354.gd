@@ -137,7 +137,7 @@ func test_quick_race_on_a_stretch_has_no_rival_no_deadline_and_old_pay() -> void
 	check(race._quick(), "modo corrida rapida")
 	check(race._route_rival() == null, "sem rival (nem encontro)")
 	check_eq(race.sim.trucks.size(), 4, "1 + 3 bots, como antes")
-	check_eq(race.sim.freight, race.QUICK_FREIGHT, "frete de sempre")
+	check_eq(race.sim.freight, EcoGame.quick_freight(), "frete de sempre (T-434: EcoGame.quick_freight)")
 	check_eq(race.sim.deadline, 0.0, "sem prazo")
 	check_eq(race.tod.id, &"dusk", "clima escolhido")
 	check_eq(String(race.route.id), "kanto_3_mountain", "no trecho escolhido")

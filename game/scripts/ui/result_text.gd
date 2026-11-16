@@ -23,16 +23,21 @@ static func race_clock(t: float) -> String:
 ## exact; nothing is recalculated for the economy (pay itself comes from RaceRules.build_result). Loss/timeout: only
 ## the freight that was NOT paid (the screen says SEM PAGAMENTO).
 static func pay_breakdown(res: Dictionary) -> Array:
+	if res.get("eco_lines", null) is Array:            # T-434: new economy, Economy.settle wrote the lines (sum = pay)
+		return res["eco_lines"]
 	var freight: int = int(res.get("freight", 0))
 	if String(res.get("outcome", "win")) != "win":
 		return [["result.freight", freight, []]]
 	var pos_b: int = int(res.get("position_bonus", 0))
 	var fame_b: int = int(res.get("fame", 0)) * RaceRules.FAME_TO_YEN
 	var style_b: int = int(res.get("style_bonus", 0))
+	var level_b: int = int(res.get("level_bonus", 0))  # T-434: truck level (estrelas) on the old payment
 	var pay: int = int(res.get("pay", 0))
-	var loss: int = freight + pos_b + fame_b + style_b - pay
-	var out: Array = [["result.freight", freight, []], ["result.cargo_row", -loss, []],
-		["result.position_bonus", pos_b, []]]
+	var loss: int = freight + pos_b + fame_b + style_b + level_b - pay
+	var out: Array = [["result.freight", freight, []]]
+	if level_b > 0:
+		out.append(["eco.line.level", level_b, [int(res.get("level", 1)), roundi(float(level_b) * 100.0 / maxf(float(freight), 1.0))]])
+	out.append_array([["result.cargo_row", -loss, []], ["result.position_bonus", pos_b, []]])
 	if fame_b > 0:
 		out.append(["result.fame_bonus", fame_b, [int(res.get("fame", 0))]])
 	if style_b > 0:
@@ -114,7 +119,7 @@ static func chips(res: Dictionary) -> Array:
 		if dent > 0:
 			bits.append(count(dent, "result.dented"))
 		out.append(["wrench", ", ".join(bits), UiTheme.BAD if broken > 0 else UiTheme.WARN])
-	if won:
+	if won or int(res.get("fame", 0)) > 0:             # T-434: a defeat also gives a little Fame
 		out.append(["star", Tr.t("result.chip_fame", [int(res.get("fame", 0)), count(int(res.get("overtakes", 0)), "result.overtakes")]), UiTheme.CYAN])
 	else:
 		out.append(["star", Tr.t("result.chip_no_fame"), UiTheme.TEXT_DIM])
@@ -147,7 +152,7 @@ static func lines(res: Dictionary) -> Array[String]:
 			out.append(Tr.t("result.why_timeout", [clock(float(res.get("deadline", 0.0)))]))
 	out.append(cargo_line(res, won))
 	out.append(parts_line(res.get("parts", []) as Array))
-	if won:
+	if won or int(res.get("fame", 0)) > 0:
 		out.append(Tr.t("result.why_fame", [int(res.get("fame", 0)), count(int(res.get("overtakes", 0)), "result.overtakes")]))
 	else:
 		out.append(Tr.t("result.why_no_fame"))

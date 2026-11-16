@@ -113,8 +113,9 @@ func test_old_profile_fixture_migrates_without_losing_anything() -> void:
 
 
 func test_save_version_rule_still_protects_profile() -> void:
-	# perfil com versao desconhecida continua virando perfil novo (regra antiga): por isso a T-273 NAO sobe SAVE_VERSION
-	check_eq(GameState.SAVE_VERSION, 1, "SAVE_VERSION continua 1")
+	# perfil com versao desconhecida continua virando perfil novo (regra antiga): por isso a T-273 NAO subiu SAVE_VERSION.
+	# T-434 subiu para 2 com migracao: o v1 carrega e migra (test_economy_game_t434); versao maior que a do jogo = perfil novo.
+	check_eq(GameState.SAVE_VERSION, 2, "SAVE_VERSION 2 (T-434, o 1 migra)")
 
 
 # ---------------------------------------------------------------- troca de cabine / carga
