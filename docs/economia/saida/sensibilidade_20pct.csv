@@ -1,0 +1,13 @@
+﻿perfil;parametro;base_dias;menos_20;mais_20
+casual;frete;58.0;70.0;47.0
+casual;precos das pecas;58.0;48.0;64.5
+casual;custo de reparo;58.0;58.0;57.0
+casual;tanque;58.0;57.5;58.0
+casual;rendimento decrescente;58.0;54.5;60.0
+casual;chance de vitoria do jogador;58.0;66.0;49.5
+intenso;frete;26.0;31.5;22.0
+intenso;precos das pecas;26.0;22.0;31.0
+intenso;custo de reparo;26.0;28.0;25.0
+intenso;tanque;26.0;27.0;26.0
+intenso;rendimento decrescente;26.0;24.0;27.0
+intenso;chance de vitoria do jogador;26.0;30.0;24.0

@@ -1,0 +1,442 @@
+{
+ "medicao": {
+  "corridas": 60,
+  "zonas": {
+   "front": {
+    "p_quebra": 0.041666666666666664,
+    "desgaste": 0.03414375620775031,
+    "amostras": 240
+   },
+   "roof": {
+    "p_quebra": 0.0,
+    "desgaste": 0.0,
+    "amostras": 120
+   },
+   "left+right": {
+    "p_quebra": 1.0,
+    "desgaste": 0.0,
+    "amostras": 120
+   },
+   "rear": {
+    "p_quebra": 0.0,
+    "desgaste": 0.011525921845593482,
+    "amostras": 60
+   },
+   "wheels": {
+    "p_quebra": 0.0,
+    "desgaste": 0.0,
+    "amostras": 60
+   },
+   "right": {
+    "p_quebra": 0.55,
+    "desgaste": 0.06860355393714242,
+    "amostras": 120
+   },
+   "left": {
+    "p_quebra": 0.55,
+    "desgaste": 0.06860355393714242,
+    "amostras": 120
+   }
+  },
+  "motor_perda": 0.058560667738961784,
+  "direcao_perda": 22.313520711709955,
+  "perda_carga": 0.162544327453941,
+  "ultrapassagens": 0.6333333333333333,
+  "combo": 15.85,
+  "batidas_laterais": 2.8333333333333335,
+  "vitorias_bot": {
+   "kanto_1_coast": 0.75,
+   "kanto_2_viaduct": 0.25,
+   "kanto_3_mountain": 0.0
+  },
+  "tempo_sobre_prazo": 0.9351949365915642
+ },
+ "resumo": [
+  {
+   "cenario": "atual",
+   "perfil": "casual",
+   "primeira_peca": {
+    "dias": 0.0,
+    "horas": 0.1,
+    "corridas": 1,
+    "alcancou": "16/16"
+   },
+   "primeira_rara": {
+    "dias": 3.0,
+    "horas": 2.1,
+    "corridas": 18,
+    "alcancou": "16/16"
+   },
+   "fase_5": {
+    "dias": 1.0,
+    "horas": 1.1,
+    "corridas": 9,
+    "alcancou": "16/16"
+   },
+   "campanha_completa": {
+    "dias": 4.0,
+    "horas": 2.4,
+    "corridas": 22,
+    "alcancou": "16/16"
+   },
+   "caminhao_cheio": {
+    "dias": 1.0,
+    "horas": 0.9,
+    "corridas": 8,
+    "alcancou": "16/16"
+   },
+   "caminhao_completo": {
+    "dias": 6.5,
+    "horas": 3.9,
+    "corridas": 37,
+    "alcancou": "16/16"
+   },
+   "colecao_100": {
+    "dias": 39.0,
+    "horas": 22.1,
+    "corridas": 232,
+    "alcancou": "16/16"
+   },
+   "ganho_medio_corrida": 84319,
+   "ganho_medio_vitoria": 139618,
+   "reparo_por_corrida": 55193,
+   "treinos_pct": 0.0
+  },
+  {
+   "cenario": "atual",
+   "perfil": "regular",
+   "primeira_peca": {
+    "dias": 0.0,
+    "horas": 0.1,
+    "corridas": 1,
+    "alcancou": "16/16"
+   },
+   "primeira_rara": {
+    "dias": 1.0,
+    "horas": 1.7,
+    "corridas": 17,
+    "alcancou": "16/16"
+   },
+   "fase_5": {
+    "dias": 0.0,
+    "horas": 0.8,
+    "corridas": 8,
+    "alcancou": "16/16"
+   },
+   "campanha_completa": {
+    "dias": 1.0,
+    "horas": 2.1,
+    "corridas": 20,
+    "alcancou": "16/16"
+   },
+   "caminhao_cheio": {
+    "dias": 0.0,
+    "horas": 0.6,
+    "corridas": 6,
+    "alcancou": "16/16"
+   },
+   "caminhao_completo": {
+    "dias": 2.0,
+    "horas": 2.7,
+    "corridas": 27,
+    "alcancou": "16/16"
+   },
+   "colecao_100": {
+    "dias": 11.0,
+    "horas": 11.8,
+    "corridas": 134,
+    "alcancou": "16/16"
+   },
+   "ganho_medio_corrida": 106736,
+   "ganho_medio_vitoria": 155993,
+   "reparo_por_corrida": 55032,
+   "treinos_pct": 0.0
+  },
+  {
+   "cenario": "atual",
+   "perfil": "intenso",
+   "primeira_peca": {
+    "dias": 0.0,
+    "horas": 0.1,
+    "corridas": 1,
+    "alcancou": "16/16"
+   },
+   "primeira_rara": {
+    "dias": 0.0,
+    "horas": 1.0,
+    "corridas": 11,
+    "alcancou": "16/16"
+   },
+   "fase_5": {
+    "dias": 0.0,
+    "horas": 0.6,
+    "corridas": 6,
+    "alcancou": "16/16"
+   },
+   "campanha_completa": {
+    "dias": 0.1,
+    "horas": 1.5,
+    "corridas": 16,
+    "alcancou": "16/16"
+   },
+   "caminhao_cheio": {
+    "dias": 0.0,
+    "horas": 0.5,
+    "corridas": 5,
+    "alcancou": "16/16"
+   },
+   "caminhao_completo": {
+    "dias": 0.1,
+    "horas": 1.6,
+    "corridas": 17,
+    "alcancou": "16/16"
+   },
+   "colecao_100": {
+    "dias": 2.0,
+    "horas": 6.5,
+    "corridas": 82,
+    "alcancou": "16/16"
+   },
+   "ganho_medio_corrida": 137688,
+   "ganho_medio_vitoria": 170491,
+   "reparo_por_corrida": 49269,
+   "treinos_pct": 0.0
+  },
+  {
+   "cenario": "proposta",
+   "perfil": "casual",
+   "primeira_peca": {
+    "dias": 0.0,
+    "horas": 0.1,
+    "corridas": 1,
+    "alcancou": "16/16"
+   },
+   "primeira_rara": {
+    "dias": 32.0,
+    "horas": 17.6,
+    "corridas": 173,
+    "alcancou": "16/16"
+   },
+   "fase_5": {
+    "dias": 4.0,
+    "horas": 2.4,
+    "corridas": 23,
+    "alcancou": "16/16"
+   },
+   "campanha_completa": {
+    "dias": 32.0,
+    "horas": 17.3,
+    "corridas": 170,
+    "alcancou": "16/16"
+   },
+   "caminhao_cheio": {
+    "dias": 8.5,
+    "horas": 4.9,
+    "corridas": 47,
+    "alcancou": "16/16"
+   },
+   "caminhao_completo": {
+    "dias": 58.0,
+    "horas": 31.1,
+    "corridas": 307,
+    "alcancou": "16/16"
+   },
+   "colecao_100": {
+    "dias": 234.5,
+    "horas": 124.3,
+    "corridas": 1234,
+    "alcancou": "16/16"
+   },
+   "ganho_medio_corrida": 30656,
+   "ganho_medio_vitoria": 43905,
+   "reparo_por_corrida": 224,
+   "treinos_pct": 0.0
+  },
+  {
+   "cenario": "proposta",
+   "perfil": "regular",
+   "primeira_peca": {
+    "dias": 0.0,
+    "horas": 0.1,
+    "corridas": 1,
+    "alcancou": "16/16"
+   },
+   "primeira_rara": {
+    "dias": 24.0,
+    "horas": 25.3,
+    "corridas": 277,
+    "alcancou": "16/16"
+   },
+   "fase_5": {
+    "dias": 3.0,
+    "horas": 3.2,
+    "corridas": 34,
+    "alcancou": "16/16"
+   },
+   "campanha_completa": {
+    "dias": 22.5,
+    "horas": 23.5,
+    "corridas": 256,
+    "alcancou": "16/16"
+   },
+   "caminhao_cheio": {
+    "dias": 5.0,
+    "horas": 5.7,
+    "corridas": 62,
+    "alcancou": "16/16"
+   },
+   "caminhao_completo": {
+    "dias": 43.0,
+    "horas": 45.4,
+    "corridas": 498,
+    "alcancou": "16/16"
+   },
+   "colecao_100": {
+    "dias": 177.0,
+    "horas": 189.7,
+    "corridas": 2090,
+    "alcancou": "16/16"
+   },
+   "ganho_medio_corrida": 35260,
+   "ganho_medio_vitoria": 44577,
+   "reparo_por_corrida": 1426,
+   "treinos_pct": 49.2
+  },
+  {
+   "cenario": "proposta",
+   "perfil": "intenso",
+   "primeira_peca": {
+    "dias": 0.0,
+    "horas": 0.1,
+    "corridas": 1,
+    "alcancou": "16/16"
+   },
+   "primeira_rara": {
+    "dias": 15.0,
+    "horas": 45.4,
+    "corridas": 555,
+    "alcancou": "16/16"
+   },
+   "fase_5": {
+    "dias": 1.0,
+    "horas": 3.3,
+    "corridas": 39,
+    "alcancou": "16/16"
+   },
+   "campanha_completa": {
+    "dias": 13.0,
+    "horas": 39.5,
+    "corridas": 482,
+    "alcancou": "16/16"
+   },
+   "caminhao_cheio": {
+    "dias": 3.0,
+    "horas": 9.5,
+    "corridas": 115,
+    "alcancou": "16/16"
+   },
+   "caminhao_completo": {
+    "dias": 26.0,
+    "horas": 79.1,
+    "corridas": 967,
+    "alcancou": "16/16"
+   },
+   "colecao_100": {
+    "dias": 106.1,
+    "horas": 322.0,
+    "corridas": 3948,
+    "alcancou": "16/16"
+   },
+   "ganho_medio_corrida": 34982,
+   "ganho_medio_vitoria": 39454,
+   "reparo_por_corrida": 1235,
+   "treinos_pct": 78.4
+  }
+ ],
+ "sensibilidade": [
+  {
+   "perfil": "casual",
+   "parametro": "frete",
+   "base_dias": 58.0,
+   "menos_20": 70.0,
+   "mais_20": 47.0
+  },
+  {
+   "perfil": "casual",
+   "parametro": "precos das pecas",
+   "base_dias": 58.0,
+   "menos_20": 48.0,
+   "mais_20": 64.5
+  },
+  {
+   "perfil": "casual",
+   "parametro": "custo de reparo",
+   "base_dias": 58.0,
+   "menos_20": 58.0,
+   "mais_20": 57.0
+  },
+  {
+   "perfil": "casual",
+   "parametro": "tanque",
+   "base_dias": 58.0,
+   "menos_20": 57.5,
+   "mais_20": 58.0
+  },
+  {
+   "perfil": "casual",
+   "parametro": "rendimento decrescente",
+   "base_dias": 58.0,
+   "menos_20": 54.5,
+   "mais_20": 60.0
+  },
+  {
+   "perfil": "casual",
+   "parametro": "chance de vitoria do jogador",
+   "base_dias": 58.0,
+   "menos_20": 66.0,
+   "mais_20": 49.5
+  },
+  {
+   "perfil": "intenso",
+   "parametro": "frete",
+   "base_dias": 26.0,
+   "menos_20": 31.5,
+   "mais_20": 22.0
+  },
+  {
+   "perfil": "intenso",
+   "parametro": "precos das pecas",
+   "base_dias": 26.0,
+   "menos_20": 22.0,
+   "mais_20": 31.0
+  },
+  {
+   "perfil": "intenso",
+   "parametro": "custo de reparo",
+   "base_dias": 26.0,
+   "menos_20": 28.0,
+   "mais_20": 25.0
+  },
+  {
+   "perfil": "intenso",
+   "parametro": "tanque",
+   "base_dias": 26.0,
+   "menos_20": 27.0,
+   "mais_20": 26.0
+  },
+  {
+   "perfil": "intenso",
+   "parametro": "rendimento decrescente",
+   "base_dias": 26.0,
+   "menos_20": 24.0,
+   "mais_20": 27.0
+  },
+  {
+   "perfil": "intenso",
+   "parametro": "chance de vitoria do jogador",
+   "base_dias": 26.0,
+   "menos_20": 30.0,
+   "mais_20": 24.0
+  }
+ ]
+}

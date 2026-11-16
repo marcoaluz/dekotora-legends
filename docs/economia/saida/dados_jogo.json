@@ -1,0 +1,752 @@
+{
+ "const": {
+  "position_bonus": [
+   0.5,
+   0.2,
+   0.05,
+   0.0
+  ],
+  "fame_factor": [
+   1.0,
+   0.8,
+   0.6,
+   0.5
+  ],
+  "fame_per_overtake": 2.0,
+  "fame_to_yen": 50,
+  "max_cargo_loss": 0.4,
+  "start_money": 50000,
+  "repair_factor": 0.5,
+  "repaint_factor": 0.3,
+  "system_repair_price": {
+   "engine": 30000,
+   "steering": 20000
+  },
+  "sell_factor": 0.5,
+  "combo_yen_per_point": 120,
+  "combo_max": 6000,
+  "quick_freight": 25000,
+  "contracts_per_route": 2,
+  "perishable_deadline": 0.8,
+  "default_parts": [
+   "fb_basic",
+   "rb_basic"
+  ]
+ },
+ "routes": {
+  "kanto_1_coast": {
+   "freight": 30000,
+   "fame_required": null,
+   "deadline_s": 248.0,
+   "rival_id": "rival_coast"
+  },
+  "kanto_2_viaduct": {
+   "freight": 45000,
+   "fame_required": 20,
+   "deadline_s": 303.0,
+   "rival_id": "rival_urban"
+  },
+  "kanto_3_mountain": {
+   "freight": 67500,
+   "fame_required": 60,
+   "deadline_s": 228.0,
+   "rival_id": "boss_kanto"
+  }
+ },
+ "cargo": {
+  "aco": {
+   "weight_min_t": 10.0,
+   "weight_max_t": 16.0,
+   "pay_mult": 1.1,
+   "fragility": 0.5,
+   "trait_kind": "heavy",
+   "needs": null
+  },
+  "alimentos": {
+   "weight_min_t": 4.0,
+   "weight_max_t": 10.0,
+   "pay_mult": 1.15,
+   "fragility": 1.2,
+   "trait_kind": "perishable",
+   "needs": "box"
+  },
+  "brita": {
+   "weight_min_t": 10.0,
+   "weight_max_t": 16.0,
+   "pay_mult": 0.8,
+   "fragility": 0.3,
+   "trait_kind": "heavy",
+   "needs": "open"
+  },
+  "ceramica": {
+   "weight_min_t": 3.0,
+   "weight_max_t": 7.0,
+   "pay_mult": 1.4,
+   "fragility": 2.2,
+   "trait_kind": "fragile",
+   "needs": "box"
+  },
+  "combustivel": {
+   "weight_min_t": 8.0,
+   "weight_max_t": 14.0,
+   "pay_mult": 1.2,
+   "fragility": 0.8,
+   "trait_kind": "heavy",
+   "needs": "tank"
+  },
+  "eletronicos": {
+   "weight_min_t": 3.0,
+   "weight_max_t": 8.0,
+   "pay_mult": 1.35,
+   "fragility": 1.8,
+   "trait_kind": "fragile",
+   "needs": "box"
+  },
+  "graos": {
+   "weight_min_t": 8.0,
+   "weight_max_t": 14.0,
+   "pay_mult": 0.85,
+   "fragility": 0.7,
+   "trait_kind": "normal",
+   "needs": "open"
+  },
+  "madeira": {
+   "weight_min_t": 8.0,
+   "weight_max_t": 16.0,
+   "pay_mult": 0.9,
+   "fragility": 0.6,
+   "trait_kind": "heavy",
+   "needs": null
+  },
+  "pecas_industriais": {
+   "weight_min_t": 6.0,
+   "weight_max_t": 14.0,
+   "pay_mult": 1.0,
+   "fragility": 1.0,
+   "trait_kind": "normal",
+   "needs": null
+  }
+ },
+ "bodies": {
+  "alubox": {
+   "price": 60000,
+   "fame_required": 20,
+   "capacity_t": 12.0,
+   "cargo_kind": "box"
+  },
+  "base": {
+   "price": 0,
+   "fame_required": 0,
+   "capacity_t": 12.0,
+   "cargo_kind": 0
+  },
+  "canter": {
+   "price": 0,
+   "fame_required": 0,
+   "capacity_t": 4.0,
+   "cargo_kind": 0
+  },
+  "dump": {
+   "price": 120000,
+   "fame_required": 60,
+   "capacity_t": 15.0,
+   "cargo_kind": "open"
+  },
+  "graneleira": {
+   "price": 0,
+   "fame_required": 0,
+   "capacity_t": 14.0,
+   "cargo_kind": "open"
+  },
+  "leve": {
+   "price": 0,
+   "fame_required": 0,
+   "capacity_t": 6.0,
+   "cargo_kind": 0
+  },
+  "longo": {
+   "price": 0,
+   "fame_required": 0,
+   "capacity_t": 16.0,
+   "cargo_kind": 0
+  },
+  "pinkbox": {
+   "price": 200000,
+   "fame_required": 120,
+   "capacity_t": 12.0,
+   "cargo_kind": "box"
+  },
+  "tanker": {
+   "price": 150000,
+   "fame_required": 120,
+   "capacity_t": 14.0,
+   "cargo_kind": "tank"
+  },
+  "tarp": {
+   "price": 90000,
+   "fame_required": 60,
+   "capacity_t": 13.0,
+   "cargo_kind": "open"
+  }
+ },
+ "mech": {
+  "eng_i6_std": {
+   "price": 0,
+   "fame": 0
+  },
+  "eng_i6_tuned": {
+   "price": 60000,
+   "fame": 0
+  },
+  "eng_v8": {
+   "price": 150000,
+   "fame": 0
+  },
+  "exh_chrome_cut": {
+   "price": 22000,
+   "fame": 12
+  },
+  "exh_stack": {
+   "price": 28000,
+   "fame": 16
+  },
+  "exh_std": {
+   "price": 0,
+   "fame": 0
+  },
+  "exh_straight": {
+   "price": 18000,
+   "fame": 10
+  },
+  "turbo_none": {
+   "price": 0,
+   "fame": 0
+  },
+  "turbo_single": {
+   "price": 40000,
+   "fame": 0
+  },
+  "turbo_twin": {
+   "price": 85000,
+   "fame": 0
+  },
+  "jake_brake": {
+   "price": 25000,
+   "fame": 0
+  },
+  "tires_sport": {
+   "price": 30000,
+   "fame": 0
+  }
+ },
+ "deco_colors": {
+  "azul_cromo": 6000,
+  "branco_azul": 2000,
+  "cromo_ciano": 6000,
+  "cromo_rosa": 6000,
+  "dourado_ambar": 6000,
+  "grafite_laranja": 6000,
+  "grafite_violeta": 6000,
+  "laranja_ambar": 2000,
+  "perola_dourado": 6000,
+  "prata_marinho": 2000,
+  "preto_ciano": 2000,
+  "preto_rosa": 8000,
+  "preto_verde": 2000,
+  "preto_vermelho": 8000,
+  "rosa_branco": 2000,
+  "roxo_rosa": 2000,
+  "verde_dourado": 6000,
+  "vermelho_amarelo": 8000
+ },
+ "deco_lights": {
+  "amarelo": 3000,
+  "ambar": 3000,
+  "azul": 3000,
+  "branco": 3000,
+  "ciano": 3000,
+  "laranja": 3000,
+  "lima": 3000,
+  "rosa": 3000,
+  "verde": 3000,
+  "vermelho": 3000,
+  "violeta": 3000
+ },
+ "rivals": {
+  "boss_drift": {
+   "min_fame": 60,
+   "min_destaque": 80,
+   "reward_wins": 2,
+   "difficulty": 2
+  },
+  "boss_geisha": {
+   "min_fame": 90,
+   "min_destaque": 110,
+   "reward_wins": 2,
+   "difficulty": 2
+  },
+  "boss_kanto": {
+   "min_fame": 0,
+   "min_destaque": 0,
+   "reward_wins": 2,
+   "difficulty": 2
+  },
+  "boss_kanto_02": {
+   "min_fame": 60,
+   "min_destaque": 140,
+   "reward_wins": 2,
+   "difficulty": 2
+  },
+  "boss_oyabun": {
+   "min_fame": 180,
+   "min_destaque": 180,
+   "reward_wins": 1,
+   "difficulty": 2
+  },
+  "boss_punk": {
+   "min_fame": 15,
+   "min_destaque": 25,
+   "reward_wins": 2,
+   "difficulty": 1
+  },
+  "boss_suit": {
+   "min_fame": 130,
+   "min_destaque": 140,
+   "reward_wins": 1,
+   "difficulty": 2
+  },
+  "boss_veteran": {
+   "min_fame": 35,
+   "min_destaque": 50,
+   "reward_wins": 2,
+   "difficulty": 1
+  },
+  "rival_coast": {
+   "min_fame": 0,
+   "min_destaque": 0,
+   "reward_wins": 2,
+   "difficulty": 0
+  },
+  "rival_mountain": {
+   "min_fame": 40,
+   "min_destaque": 90,
+   "reward_wins": 2,
+   "difficulty": 1
+  },
+  "rival_urban": {
+   "min_fame": 20,
+   "min_destaque": 40,
+   "reward_wins": 2,
+   "difficulty": 1
+  }
+ },
+ "stages": [
+  {
+   "id": "f01",
+   "number": 1,
+   "boss": true,
+   "route_id": "kanto_3_mountain",
+   "rival_id": "boss_kanto",
+   "fame_required": 0,
+   "reward_money": 30000,
+   "reward_fame": 15,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f02",
+   "number": 2,
+   "boss": true,
+   "route_id": "kanto_2_viaduct",
+   "rival_id": "boss_punk",
+   "fame_required": 15,
+   "reward_money": 36000,
+   "reward_fame": 15,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f03",
+   "number": 3,
+   "boss": true,
+   "route_id": "kanto_1_coast",
+   "rival_id": "boss_veteran",
+   "fame_required": 35,
+   "reward_money": 44000,
+   "reward_fame": 20,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f04",
+   "number": 4,
+   "boss": true,
+   "route_id": "kanto_3_mountain",
+   "rival_id": "boss_drift",
+   "fame_required": 60,
+   "reward_money": 56000,
+   "reward_fame": 25,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f05",
+   "number": 5,
+   "boss": true,
+   "route_id": "kanto_1_coast",
+   "rival_id": "boss_geisha",
+   "fame_required": 90,
+   "reward_money": 72000,
+   "reward_fame": 30,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f06",
+   "number": 6,
+   "boss": true,
+   "route_id": "kanto_3_mountain",
+   "rival_id": "boss_kanto",
+   "fame_required": 100,
+   "reward_money": 76000,
+   "reward_fame": 30,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f07",
+   "number": 7,
+   "boss": true,
+   "route_id": "kanto_1_coast",
+   "rival_id": "boss_veteran",
+   "fame_required": 105,
+   "reward_money": 80000,
+   "reward_fame": 32,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f08",
+   "number": 8,
+   "boss": true,
+   "route_id": "kanto_2_viaduct",
+   "rival_id": "boss_punk",
+   "fame_required": 110,
+   "reward_money": 84000,
+   "reward_fame": 34,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f09",
+   "number": 9,
+   "boss": true,
+   "route_id": "kanto_3_mountain",
+   "rival_id": "boss_drift",
+   "fame_required": 115,
+   "reward_money": 88000,
+   "reward_fame": 36,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f10",
+   "number": 10,
+   "boss": true,
+   "route_id": "kanto_1_coast",
+   "rival_id": "boss_geisha",
+   "fame_required": 120,
+   "reward_money": 90000,
+   "reward_fame": 38,
+   "reward_part": "",
+   "requires": []
+  },
+  {
+   "id": "f11",
+   "number": 11,
+   "boss": true,
+   "route_id": "kanto_2_viaduct",
+   "rival_id": "boss_suit",
+   "fame_required": 130,
+   "reward_money": 92000,
+   "reward_fame": 40,
+   "reward_part": "",
+   "requires": [
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06",
+    "f07",
+    "f08",
+    "f09",
+    "f10"
+   ]
+  },
+  {
+   "id": "f12",
+   "number": 12,
+   "boss": true,
+   "route_id": "kanto_3_mountain",
+   "rival_id": "boss_oyabun",
+   "fame_required": 180,
+   "reward_money": 150000,
+   "reward_fame": 60,
+   "reward_part": "",
+   "requires": [
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06",
+    "f07",
+    "f08",
+    "f09",
+    "f10"
+   ]
+  }
+ ],
+ "shop_count": 259,
+ "shop_total_yen": 5799000,
+ "parts_files": 362,
+ "by_slot": {
+  "andon": {
+   "n": 17,
+   "min": 9000,
+   "max": 56000,
+   "sum": 504000
+  },
+  "aux_lights": {
+   "n": 5,
+   "min": 15000,
+   "max": 22000,
+   "sum": 90000
+  },
+  "box_light_l": {
+   "n": 4,
+   "min": 6000,
+   "max": 11000,
+   "sum": 36000
+  },
+  "box_light_r": {
+   "n": 4,
+   "min": 6000,
+   "max": 11000,
+   "sum": 36000
+  },
+  "box_light_rear": {
+   "n": 4,
+   "min": 5000,
+   "max": 9000,
+   "sum": 29000
+  },
+  "box_light_top": {
+   "n": 4,
+   "min": 6000,
+   "max": 11000,
+   "sum": 36000
+  },
+  "cargo_sign": {
+   "n": 5,
+   "min": 16000,
+   "max": 38000,
+   "sum": 138000
+  },
+  "exhaust_stacks": {
+   "n": 4,
+   "min": 20000,
+   "max": 30000,
+   "sum": 110000
+  },
+  "fenders": {
+   "n": 5,
+   "min": 16000,
+   "max": 26000,
+   "sum": 103000
+  },
+  "front_bumper": {
+   "n": 19,
+   "min": 8000,
+   "max": 72000,
+   "sum": 794000
+  },
+  "front_lip": {
+   "n": 5,
+   "min": 14000,
+   "max": 26000,
+   "sum": 104000
+  },
+  "front_trim": {
+   "n": 3,
+   "min": 6000,
+   "max": 12000,
+   "sum": 26000
+  },
+  "grille": {
+   "n": 7,
+   "min": 16000,
+   "max": 22000,
+   "sum": 142000
+  },
+  "horn": {
+   "n": 3,
+   "min": 12000,
+   "max": 18000,
+   "sum": 42000
+  },
+  "hubcaps": {
+   "n": 10,
+   "min": 9000,
+   "max": 32000,
+   "sum": 193000
+  },
+  "int_hang": {
+   "n": 1,
+   "min": 20000,
+   "max": 20000,
+   "sum": 20000
+  },
+  "int_seat": {
+   "n": 1,
+   "min": 22000,
+   "max": 22000,
+   "sum": 22000
+  },
+  "int_shift": {
+   "n": 1,
+   "min": 14000,
+   "max": 14000,
+   "sum": 14000
+  },
+  "interior": {
+   "n": 3,
+   "min": 9000,
+   "max": 24000,
+   "sum": 51000
+  },
+  "ladder": {
+   "n": 3,
+   "min": 14000,
+   "max": 16000,
+   "sum": 44000
+  },
+  "mirror_stay": {
+   "n": 6,
+   "min": 7000,
+   "max": 26000,
+   "sum": 86000
+  },
+  "mural": {
+   "n": 29,
+   "min": 26000,
+   "max": 58000,
+   "sum": 996000
+  },
+  "plate": {
+   "n": 4,
+   "min": 3000,
+   "max": 12000,
+   "sum": 33000
+  },
+  "plate_front": {
+   "n": 4,
+   "min": 3000,
+   "max": 12000,
+   "sum": 33000
+  },
+  "rear_bumper": {
+   "n": 13,
+   "min": 6000,
+   "max": 72000,
+   "sum": 450000
+  },
+  "rear_paint": {
+   "n": 40,
+   "min": 14000,
+   "max": 28000,
+   "sum": 641000
+  },
+  "rocket": {
+   "n": 7,
+   "min": 12000,
+   "max": 34000,
+   "sum": 138000
+  },
+  "roof_box": {
+   "n": 4,
+   "min": 18000,
+   "max": 26000,
+   "sum": 88000
+  },
+  "roof_paint": {
+   "n": 13,
+   "min": 12000,
+   "max": 20000,
+   "sum": 192000
+  },
+  "side_skirts": {
+   "n": 8,
+   "min": 20000,
+   "max": 34000,
+   "sum": 217000
+  },
+  "steps": {
+   "n": 5,
+   "min": 4000,
+   "max": 18000,
+   "sum": 59000
+  },
+  "underglow": {
+   "n": 4,
+   "min": 20000,
+   "max": 28000,
+   "sum": 96000
+  },
+  "visor": {
+   "n": 14,
+   "min": 8000,
+   "max": 34000,
+   "sum": 236000
+  }
+ },
+ "by_rarity": {
+  "comum": {
+   "n": 44,
+   "min": 3000,
+   "max": 20000,
+   "sum": 467000
+  },
+  "incomum": {
+   "n": 149,
+   "min": 9000,
+   "max": 32000,
+   "sum": 3056000
+  },
+  "rara": {
+   "n": 37,
+   "min": 28000,
+   "max": 48000,
+   "sum": 1373000
+  },
+  "lendaria": {
+   "n": 11,
+   "min": 52000,
+   "max": 72000,
+   "sum": 660000
+  },
+  "classica": {
+   "n": 17,
+   "min": 3000,
+   "max": 28000,
+   "sum": 217000
+  },
+  "raro": {
+   "n": 1,
+   "min": 26000,
+   "max": 26000,
+   "sum": 26000
+  }
+ }
+}

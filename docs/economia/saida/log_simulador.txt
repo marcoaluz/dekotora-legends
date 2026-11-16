@@ -1,0 +1,18 @@
+[atual    casual ] 1a peca: 0.0 d / 0.1 h | 1a rara: 3.0 d / 2.1 h | fase 5: 1.0 d / 1.1 h | campanha 12/12: 4.0 d / 2.4 h | todos os encaixes: 1.0 d / 0.9 h | caminhao completo: 6.5 d / 3.9 h | colecao 100%: 39.0 d / 22.1 h | ganho/corrida 84319 | reparo/corrida 55193 | treino 0.0%
+[atual    regular] 1a peca: 0.0 d / 0.1 h | 1a rara: 1.0 d / 1.7 h | fase 5: 0.0 d / 0.8 h | campanha 12/12: 1.0 d / 2.1 h | todos os encaixes: 0.0 d / 0.6 h | caminhao completo: 2.0 d / 2.7 h | colecao 100%: 11.0 d / 11.8 h | ganho/corrida 106736 | reparo/corrida 55032 | treino 0.0%
+[atual    intenso] 1a peca: 0.0 d / 0.1 h | 1a rara: 0.0 d / 1.0 h | fase 5: 0.0 d / 0.6 h | campanha 12/12: 0.1 d / 1.5 h | todos os encaixes: 0.0 d / 0.5 h | caminhao completo: 0.1 d / 1.6 h | colecao 100%: 2.0 d / 6.5 h | ganho/corrida 137688 | reparo/corrida 49269 | treino 0.0%
+[proposta casual ] 1a peca: 0.0 d / 0.1 h | 1a rara: 32.0 d / 17.6 h | fase 5: 4.0 d / 2.4 h | campanha 12/12: 32.0 d / 17.3 h | todos os encaixes: 8.5 d / 4.9 h | caminhao completo: 58.0 d / 31.1 h | colecao 100%: 234.5 d / 124.3 h | ganho/corrida 30656 | reparo/corrida 224 | treino 0.0%
+[proposta regular] 1a peca: 0.0 d / 0.1 h | 1a rara: 24.0 d / 25.3 h | fase 5: 3.0 d / 3.2 h | campanha 12/12: 22.5 d / 23.5 h | todos os encaixes: 5.0 d / 5.7 h | caminhao completo: 43.0 d / 45.4 h | colecao 100%: 177.0 d / 189.7 h | ganho/corrida 35260 | reparo/corrida 1426 | treino 49.2%
+[proposta intenso] 1a peca: 0.0 d / 0.1 h | 1a rara: 15.0 d / 45.4 h | fase 5: 1.0 d / 3.3 h | campanha 12/12: 13.0 d / 39.5 h | todos os encaixes: 3.0 d / 9.5 h | caminhao completo: 26.0 d / 79.1 h | colecao 100%: 106.1 d / 322.0 h | ganho/corrida 34982 | reparo/corrida 1235 | treino 78.4%
+sens {'perfil': 'casual', 'parametro': 'frete', 'base_dias': 58.0, 'menos_20': 70.0, 'mais_20': 47.0}
+sens {'perfil': 'casual', 'parametro': 'precos das pecas', 'base_dias': 58.0, 'menos_20': 48.0, 'mais_20': 64.5}
+sens {'perfil': 'casual', 'parametro': 'custo de reparo', 'base_dias': 58.0, 'menos_20': 58.0, 'mais_20': 57.0}
+sens {'perfil': 'casual', 'parametro': 'tanque', 'base_dias': 58.0, 'menos_20': 57.5, 'mais_20': 58.0}
+sens {'perfil': 'casual', 'parametro': 'rendimento decrescente', 'base_dias': 58.0, 'menos_20': 54.5, 'mais_20': 60.0}
+sens {'perfil': 'casual', 'parametro': 'chance de vitoria do jogador', 'base_dias': 58.0, 'menos_20': 66.0, 'mais_20': 49.5}
+sens {'perfil': 'intenso', 'parametro': 'frete', 'base_dias': 26.0, 'menos_20': 31.5, 'mais_20': 22.0}
+sens {'perfil': 'intenso', 'parametro': 'precos das pecas', 'base_dias': 26.0, 'menos_20': 22.0, 'mais_20': 31.0}
+sens {'perfil': 'intenso', 'parametro': 'custo de reparo', 'base_dias': 26.0, 'menos_20': 28.0, 'mais_20': 25.0}
+sens {'perfil': 'intenso', 'parametro': 'tanque', 'base_dias': 26.0, 'menos_20': 27.0, 'mais_20': 26.0}
+sens {'perfil': 'intenso', 'parametro': 'rendimento decrescente', 'base_dias': 26.0, 'menos_20': 24.0, 'mais_20': 27.0}
+sens {'perfil': 'intenso', 'parametro': 'chance de vitoria do jogador', 'base_dias': 26.0, 'menos_20': 30.0, 'mais_20': 24.0}
