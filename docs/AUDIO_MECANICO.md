@@ -33,6 +33,10 @@ Voz sugerida: homem japonês de uns 35 a 40 anos, tom calmo, meio debochado, cal
 
 Total: 22 falas. Para acrescentar uma fala: nova chave `mechanic.<contexto>_<n>` em `game/data/i18n/pt-BR.json` e `en.json` e o id na lista `POOLS` de `game/scripts/people/mechanic_lines.gd`.
 
+## Vozes por personagem (T-393)
+
+As vozes de cada personagem (o mecânico incluso) vão ficar na pasta dele: `docs/Personagens/<Nome - Apelido>/voz/<código>.mp3`, um arquivo por fala (o código é o que vem antes de um espaço no nome; no mecânico a pasta é `docs/Personagens/Mecanico/`). A convenção, o que cada personagem usa hoje e o que falta estão em `docs/VOZES_POR_PERSONAGEM.md`; a importação é `tools/importar_vozes_personagem.py` (sem opção só mostra; `--aplicar` faz backup e liga).
+
 ## Nota: padrão do som do motor (T-418, 2026-11-14)
 
 O padrão do som do motor passou a ser `el` (ElevenLabs afinado pelo giro, T-404), no PC e no celular. O V8 acelerando

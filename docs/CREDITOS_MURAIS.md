@@ -294,3 +294,9 @@ em 1/4). Pinturas de chefe: lendárias, vêm de graça na 2ª vitória contra el
 | `gothic_bear_top_320x960.png` | 320 x 960 | inteira, em pé (lua na frente do caminhão, caveira atrás) | `wallroof_reika_urso` |
 
 - **Peso medido**: ETC2 **1,68 MB** (4 texturas + 4 emissões). Teste `test_paint_t397` segura < 2 MB.
+
+## T-398 · Pinturas do caminhão do Takeshi Mori (arte do Marco) e textura da lona
+
+- Origem das texturas de `game/assets/vehicles/dekotora/paint_t398/`: arte do Marco (pintura do caminhão do Takeshi Mori, `docs/Personagens/Takeshi Mori - Gordinho`), uso por decisão dele (T-398). Ferramenta `python -I tools/import_murais_t299.py` (blocos `mori_*` de `blender/scripts/lib/t299_murais.py`). Texturas: `mori_vale_l` (mural, lado esquerdo), `mori_tigre_r` (mural, lado direito), `mori_tigre_rear` (traseira) e `mori_tigre_top` (teto), cada uma com a emissão `_emit.png`.
+- Textura da lona estampada, `game/assets/vehicles/dekotora/tarp_t398/` (`fabric_detail.png` e `fabric_detail_nrm.png`): textura própria, gerada por `tools/gen_tarp_fabric_t398.py`.
+- **Peso medido**: ETC2 **+1,80 MB** para as pinturas e a lona da T-398.
