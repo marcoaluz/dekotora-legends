@@ -85,3 +85,6 @@ docs/capturas/novos/**/_textures/
 
 # Backups locais de retratos (T-4xx); ficam so no PC
 docs/backup_retratos_*/
+
+# T-422: takes brutos das falas dos chefes (ElevenLabs, ~13 MB; so ficam no PC)
+docs/audio_falas_chefes_t422/takes/
