@@ -1924,3 +1924,9 @@ Armadilhas:
 - Sonda: `probe_steps_t429.gd -- --body= --cab= --part= [--near=x0,y0,z0,x1,y1,z1]`.
 - Vistas no `shot_t231.gd`: `step_34`, `step_side`, `step_back34`, `step_low`, `step_cab`, `step_l34`.
 - Armadilha: a folga do PartOverlap é medida pelos vértices, então chapa grande precisa ser dividida (`grid_box`).
+
+## Economia (T-432)
+
+- `ResultDemo` nunca tem dinheiro escrito à mão: o valor sai de `_money` em `game/scripts/ui/result_demo.gd`.
+- Teste: `-- --only=pay_t432` (`game/tests/test_pay_t432.gd`).
+- Medição: `game/tools_dev/measure_economy_t432.gd`.

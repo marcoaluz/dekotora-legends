@@ -1707,3 +1707,26 @@ Perguntas:
 3. Textos 工事中, 渋滞注意, 合流注意, 霧 注意, この先 渋滞 / 2km, ok?
 
 Medidas: +0 a +8 chamadas de desenho; corrida no alto 769 vs 762 chamadas, 125 vs 122 FPS; montagem 70–130 ms no PC (celular falta medir).
+
+## T-432 (economia)
+
+Perguntas da seção 8 de `docs/ECONOMIA.md`, copiadas como estão:
+
+1. **Alvo**: o casual (30 min/dia) terminar o caminhão em ~2 meses (~30 h de jogo) está bom? Ou prefere ~1 mês ou ~3 meses?
+2. **"Intenso não passar de metade"**: entendi "o intenso leva pelo menos ~metade dos dias do casual" (ficou 0,45). É isso?
+3. **Combustível**: aprova tanque de 6 corridas e 1 por hora? Que nome no jogo (combustível, diesel, turno do motorista)?
+4. **Derrota pagar 25% do frete** (hoje paga 0; muda o GDD)?
+5. **Dano lateral**: as saias/paralamas quebram em quase todo duelo. Abrir uma tarefa para rever o dano entre caminhões, ou
+   deixar e contar só com a oficina grátis?
+6. **Lendárias a ~13–18 vitórias (572–792 mil ¥)** e raras a ~5–9: muito caro? Quer também uma trava de Fama nelas?
+7. **Destaque mínimo por fase da Campanha** (campo novo) para a Campanha durar ~1 mês para o casual?
+8. **Corrida rápida** passar de 25.000 ¥ para 1.500 ¥ (e não gastar combustível)?
+9. **Bônus do dia** (4 primeiras vitórias ×1,75) e **rendimento decrescente** (−25% por repetição no dia): aprova os dois?
+10. **Perfis de hoje** (o seu e o dos amigos): manter saldo e peças como estão, ou zerar o saldo na troca de economia?
+11. **Fama** virar "experiência" (6–12 por vitória + 10% do Destaque, em vez do Destaque inteiro): ok?
+12. **Anúncio/gemas** (no futuro): só para pular espera e encher o tanque, nunca para vender peça. Confirma?
+
+Arquivos para olhar (pasta `docs/economia/saida/`):
+
+- `docs/economia/saida/economia.xlsx`
+- `docs/economia/saida/grafico_caminhao_completo.png` e `docs/economia/saida/grafico_pecas.png` (na mesma pasta)

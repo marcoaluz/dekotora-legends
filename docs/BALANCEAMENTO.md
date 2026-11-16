@@ -783,6 +783,10 @@ caminhões de jogadores (bots não fazem combo). Offline a cena da corrida conta
 Prêmio pago só na **primeira** vitória de cada etapa, em cima do pagamento normal da corrida (frete). Revanche e
 derrota não pagam prêmio. Dados em `game/data/campaign/*.tres` (fonte: `tools/gen_t313_campaign.py`).
 
+> **Tabela histórica (T-313).** Os números abaixo são da proposta original de 3 etapas e não são mais os valores do
+> jogo. Os valores atuais das 12 fases (30.000 a 150.000 ¥, total 898.000 ¥ e 375 de Fama) estão em
+> `docs/ECONOMIA_ATUAL.md`, seção 3.
+
 | Etapa | Rota · hora | Rival | Fama para correr | Prêmio da 1ª vitória |
 | --- | --- | --- | --- | --- |
 | 1 | Costa (kanto_1_coast) · fim de tarde | Trovão Rosa | 0 | 12.000 ¥ · +5 Fama (T-354: antes 8.000) |
