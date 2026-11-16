@@ -3887,3 +3887,14 @@ Motivo: resposta do Marco "b e c ok, pode seguir".
 - Barras sem mudança.
 
 Motivo: pedido do Marco ("do tamanho dos outros, seguir padrão"), commit ba63748b. Detalhes em `docs/STATUS.md` (seção "T-421", T-430) e `docs/CONFERENCIA_MARCO.md` (T-430).
+
+## 2026-11-16 · Decisões do Marco na conferência (T-421, T-427, T-429, T-430)
+
+- **T-430**: o corpo do foguete do Renji fica cromado como está (o Marco não escolheu as alternativas: cor sem metal ou preto).
+- **T-429**: degraus aprovados (os 5 como peças da oficina, com o encaixe medido).
+- **T-421**: viseiras óculos baixas e rasas e os topos do Deque frontal (que tiram o baú do Daichi, com o torii) ficam como estão por enquanto. O Marco reavalia depois.
+- **T-427**: aprovado. Os 3 pontos opcionais foram aceitos: cidade só com placas na mureta e cabines do pedágio; clareiras tirando algumas árvores; textos 工事中, 渋滞注意, 合流注意, 霧 注意 e この先 渋滞 / 2km.
+- **APK**: só depois de finalizar todos os ajustes (nada de APK antes disso).
+- **Sons**: o Marco ouve depois (não há revisão de som nesta rodada).
+
+Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (seções T-421, T-427, T-429 e T-430).

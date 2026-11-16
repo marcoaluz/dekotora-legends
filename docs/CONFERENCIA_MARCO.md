@@ -1482,7 +1482,9 @@ Compare com "Loops sintetizados (antigo)".
 - O cromo cobre as escamas do traseiro (o relevo some de perto).
 - O samurai não tem luz própria.
 
-## T-429 — A CONFERIR (degraus como peça da oficina, 2026-11-15)
+## T-429 — CONFERIDO pelo Marco em 2026-11-16 (degraus aprovados)
+
+(Marco conferiu e aprovou os degraus. Texto original abaixo, sem mudanças.)
 
 Garagem → Laterais → Degraus: instale qualquer um dos 5, troque a cabine e veja o degrau embaixo da porta, colado no caminhão.
 
@@ -1490,7 +1492,7 @@ Folhas em `docs/capturas/novos/pecas_t429/`: `t429_antes_depois.png` (principal)
 
 Observação: na curta (carga base) e no Canter há só 20–22 cm entre roda e saia/escapamento, então o degrau fica estreito (cabe um pé); na americana fica por fora da caixa de degrau de fábrica. Quem tem o jogo antigo vê o modelo clássico nos caminhões dos outros (só visual, rede não muda).
 
-## T-430 — A CONFERIR (foguetes dos chefes com a grossura dos outros, 2026-11-16)
+## T-430 — CONFERIDO pelo Marco em 2026-11-16 (corpo do Renji fica cromado como está)
 
 **O que mudou:** o corpo dos 2 foguetes da Meshy (Daichi e Renji) agora tem a seção do Foguete redondo (0,248 m), igual aos foguetes da oficina. Por isso o corpo fica deitado no teto. O Renji não flutua mais.
 
@@ -1501,8 +1503,7 @@ Observação: na curta (carga base) e no Canter há só 20–22 cm entre roda e 
 2. Escolha "Foguete do dragão" (Daichi) ou "Foguete art déco" (Renji).
 3. Ponha ao lado de um foguete redondo: a grossura é a mesma.
 
-**Decisão para o Marco (opcional):**
-- Corpo do Renji cromado (como está; reflete o teto azul), ou cor da textura sem metal, ou preto.
+**Decidido pelo Marco (2026-11-16):** o corpo do Renji fica cromado como está (reflete o teto azul).
 
 **Riscos:**
 - O bico do Renji ficou mais longo (1,15 m; cauda 0,75 m). Cabe a partir de 3,1 m de teto; a menor caçamba é 4,5 m.
@@ -1542,7 +1543,9 @@ Observação: na curta (carga base) e no Canter há só 20–22 cm entre roda e 
 - A Coroa do Renji também aceitar baú? É uma linha no catálogo e um teste. Hoje não aceita.
 - Tamanho do topo em cima do baú: o limite é a constante `K_MAX` em `crest_stack.gd`.
 
-## T-421 — A CONFERIR e A DECIDIR (12 peças exclusivas dos chefes Daichi e Renji, da Meshy, 2026-11-15)
+## T-421 — CONFERIDO e DECIDIDO pelo Marco em 2026-11-16 (12 peças exclusivas dos chefes Daichi e Renji, da Meshy, 2026-11-15)
+
+Decisão de 2026-11-16: as viseiras óculos baixas e rasas e os topos do Deque frontal (que tiram o baú do Daichi, com o torii) ficam como estão por enquanto. O Marco reavalia depois.
 
 **Qual é qual:**
 - Daichi (5): topo torii (`deck_torii_daichi`), viseira das escamas de ouro (`visor_ryu_uroko_daichi`), viseira óculos
@@ -1694,7 +1697,7 @@ Folhas: `docs/capturas/novos/pecas_t428/t428_antes_depois.png` (principal), `t42
 
 Se preferir que o protetor nunca suma, dá para afinar o modelo (perde o visual grosso).
 
-## T-427: objetos da Meshy nas fases
+## T-427: objetos da Meshy nas fases — APROVADO pelo Marco em 2026-11-16 (3 pontos opcionais aceitos)
 
 Abrir `docs/capturas/novos/fases_t427/antes/` e `depois/` (mesmos nomes, dia e noite) e as folhas `folha_placas_dia.jpg` e `folha_placas_noite.jpg`. Ou rodar a corrida nas 3 rotas: porto e parada no começo do litoral, dunas do lado do mar, santuários na serra. Comparar com `-- --no-meshy-props` (desliga os objetos).
 

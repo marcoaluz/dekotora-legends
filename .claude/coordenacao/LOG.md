@@ -1685,3 +1685,8 @@ Formato em `docs/AGENTES.md`.
 - Feito: documentação da T-429 (status, decisões, conferência, auditoria seção 15 e 11.1/11.4, roadmap, quadro, arquitetura e skills); sem Godot, sem commit.
 - Arquivos: docs/STATUS.md, docs/DECISOES.md, docs/CONFERENCIA_MARCO.md, docs/AUDITORIA_PECAS.md, docs/ROADMAP.md, docs/ARQUITETURA.md, .claude/skills/godot-dekotora/SKILL.md, .claude/skills/blender-pixelart/SKILL.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
 - Observação: nada. Marco confere docs/capturas/novos/pecas_t429/ (folha t429_antes_depois.png) na seção T-429 de docs/CONFERENCIA_MARCO.md.
+
+## 2026-11-16 10:38 · T-431 · ajudante-rapido · CONCLUÍDA
+- Feito: limpeza pós-queda: quadro (T-422, T-411, T-420, T-421, T-427), decisões do Marco de 2026-11-16 em DECISOES, CONFERENCIA_MARCO e ROADMAP; rival.tres commitado (min_fame/min_destaque tinham default 0 no RivalDef; Godot headless --quit-after 30 sem erro); .gitignore dos takes da T-422.
+- Arquivos: .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md, docs/DECISOES.md, docs/CONFERENCIA_MARCO.md, docs/ROADMAP.md, .gitignore, docs/AUDIO_MECANICO.md, docs/CREDITOS_MURAIS.md, game/data/rivals/boss_kanto/rival.tres, game/project.godot
+- Observação: docs/capturas/novos/pecas_t421/ (68 MB) NÃO commitada (limite de 30 MB); takes da T-422 (13 MB) ignorados. Commits com Co-Authored-By Haiku 5.5 (modelo real); o pedido falava em Sonnet 5.5, confirmar. Sem APK e sem push.
