@@ -154,6 +154,7 @@ func _ready() -> void:
 			sim.deadline += track.events.time_allowance()     # T-139: o prazo estica com os eventos de pista
 	path = TrackPath.new(sim.track, ArrivalLayout.runout(String(route.id) if route != null else ""))   # T-195: a estrada segue depois da chegada
 	var q: int = int(Settings.quality)
+	MeshyProps3D.prefetch(String(route.id) if route != null else "")   # T-427: models load on a thread meanwhile
 	UltraLook.apply_viewport(get_viewport(), q)    # escala 3D e antisserrilhado (T-189: FSR2 nativo no Ultra)
 	tod = _resolve_time_of_day()
 	var scenery: StringName = route.scenery if route != null else &"city"
@@ -266,6 +267,12 @@ func _ready() -> void:
 	add_child(_amb)
 	_amb.build(path, rid, scenery, tod, q, scenic.field, func() -> float: return _vis_t, road.soft_spec,
 		route.places if route != null else PackedStringArray(), tunnels)
+	if MeshyProps3D.enabled():                     # T-427: Meshy signs and stage objects (after the rest: keeps clear of it)
+		var meshy := MeshyProps3D.new()
+		add_child(meshy)
+		meshy.build(path, self, {"route_id": rid, "kind": scenery, "tod": tod, "quality": q, "tunnels": tunnels,
+			"bridges": bridges, "field": scenic.field, "overpass_out": over_out + RailwayLayout.keep_out(_rail.lines),
+			"pole_runs": side.pole_runs, "wire_lane": side.wire_lane, "places": route.places if route != null else PackedStringArray()})
 	LoadClock.mark("cenario")
 	if RaceLife.enabled():                         # T-189: vento, passaros, fumaca, insetos, sombras de nuvem
 		_life = RaceLife.new()
