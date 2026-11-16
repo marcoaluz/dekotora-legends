@@ -39,9 +39,28 @@ overrides = {
 "29": "怖いんですか？|Kowai n desu ka?|Está com medo?|1.0",
 "30": "ありがとうございます、助かりました。|Arigatō gozaimasu, tasukarimashita.|Muito obrigado, ajudou.|2.0"
 }
-audio_durations = {}
+audio_durations = {
+"boost_1": 1.155,
+"final_1": 2.615,
+"final_2": 2.47,
+"hit_1": 2.225,
+"hit_2": 2.84,
+"intro_1": 2.32,
+"intro_2": 2.625,
+"lose_1": 1.465,
+"lose_2": 2.08,
+"pass_1": 1.24,
+"pass_2": 2.215,
+"passed_1": 1.47,
+"passed_2": 2.465,
+"taunt_1": 2.045,
+"taunt_2": 1.87,
+"taunt_3": 2.275,
+"win_1": 1.665,
+"win_2": 2.615
+}
 uso = "chefe"
-status = "aguardando"
+status = "pronta"
 display_name = "Chefe 6 (rascunho)"
 design_pt = "Homem japonês de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso, frases curtas, nenhuma emoção sobrando; presidente de empresa de transporte."
 pitch = "medio"

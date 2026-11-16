@@ -1,0 +1,1184 @@
+{
+ "spent": 6036,
+ "takes": {
+  "chefe_01/intro_1": {
+   "escolhido": "intro_1_t1.mp3",
+   "alvo": 1.9,
+   "duracoes": [
+    3.11,
+    3.19
+   ],
+   "creditos": 46
+  },
+  "chefe_01/intro_2": {
+   "escolhido": "intro_2_t2.mp3",
+   "alvo": 2.27,
+   "duracoes": [
+    3.82,
+    3.5
+   ],
+   "creditos": 50
+  },
+  "chefe_01/taunt_1": {
+   "escolhido": "taunt_1_t1.mp3",
+   "alvo": 1.77,
+   "duracoes": [
+    2.61,
+    2.61
+   ],
+   "creditos": 50
+  },
+  "chefe_01/taunt_2": {
+   "escolhido": "taunt_2_t1.mp3",
+   "alvo": 2.19,
+   "duracoes": [
+    4.55,
+    5.02
+   ],
+   "creditos": 42
+  },
+  "chefe_01/taunt_3": {
+   "escolhido": "taunt_3_t2.mp3",
+   "alvo": 1.77,
+   "duracoes": [
+    3.27,
+    2.8
+   ],
+   "creditos": 50
+  },
+  "chefe_01/boost_1": {
+   "escolhido": "boost_1_t2.mp3",
+   "alvo": 1.77,
+   "duracoes": [
+    3.27,
+    3.11
+   ],
+   "creditos": 44
+  },
+  "chefe_01/pass_1": {
+   "escolhido": "pass_1_t1.mp3",
+   "alvo": 2.12,
+   "duracoes": [
+    4.0,
+    5.28
+   ],
+   "creditos": 44
+  },
+  "chefe_01/pass_2": {
+   "escolhido": "pass_2_t2.mp3",
+   "alvo": 1.77,
+   "duracoes": [
+    3.35,
+    3.27
+   ],
+   "creditos": 48
+  },
+  "chefe_01/passed_1": {
+   "escolhido": "passed_1_t2.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    2.14,
+    2.07
+   ],
+   "creditos": 48
+  },
+  "chefe_01/passed_2": {
+   "escolhido": "passed_2_t2.mp3",
+   "alvo": 0.9,
+   "duracoes": [
+    2.3,
+    2.07
+   ],
+   "creditos": 42
+  },
+  "chefe_01/hit_1": {
+   "escolhido": "hit_1_t2.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    3.03,
+    2.95
+   ],
+   "creditos": 48
+  },
+  "chefe_01/hit_2": {
+   "escolhido": "hit_2_t1.mp3",
+   "alvo": 1.65,
+   "duracoes": [
+    3.35,
+    3.35
+   ],
+   "creditos": 38
+  },
+  "chefe_01/win_1": {
+   "escolhido": "win_1_t1.mp3",
+   "alvo": 2.38,
+   "duracoes": [
+    4.39,
+    4.86
+   ],
+   "creditos": 46
+  },
+  "chefe_01/win_2": {
+   "escolhido": "win_2_t2.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    3.82,
+    3.74
+   ],
+   "creditos": 50
+  },
+  "chefe_01/lose_1": {
+   "escolhido": "lose_1_t2.mp3",
+   "alvo": 1.62,
+   "duracoes": [
+    3.58,
+    3.5
+   ],
+   "creditos": 38
+  },
+  "chefe_01/lose_2": {
+   "escolhido": "lose_2_t2.mp3",
+   "alvo": 2.02,
+   "duracoes": [
+    4.16,
+    3.89
+   ],
+   "creditos": 54
+  },
+  "chefe_01/rematch_1": {
+   "escolhido": "rematch_1_t1.mp3",
+   "alvo": 2.21,
+   "duracoes": [
+    2.46,
+    3.42
+   ],
+   "creditos": 52
+  },
+  "chefe_01/rematch_2": {
+   "escolhido": "rematch_2_t2.mp3",
+   "alvo": 2.4,
+   "duracoes": [
+    4.16,
+    3.82
+   ],
+   "creditos": 54
+  },
+  "chefe_01/rematch_3": {
+   "escolhido": "rematch_3_t1.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    3.03,
+    3.42
+   ],
+   "creditos": 46
+  },
+  "chefe_02/intro_1": {
+   "escolhido": "intro_1_t2.mp3",
+   "alvo": 1.77,
+   "duracoes": [
+    2.3,
+    2.14
+   ],
+   "creditos": 46
+  },
+  "chefe_02/intro_2": {
+   "escolhido": "intro_2_t1.mp3",
+   "alvo": 1.9,
+   "duracoes": [
+    2.61,
+    3.03
+   ],
+   "creditos": 60
+  },
+  "chefe_02/taunt_1": {
+   "escolhido": "taunt_1_t2.mp3",
+   "alvo": 2.12,
+   "duracoes": [
+    4.16,
+    4.0
+   ],
+   "creditos": 44
+  },
+  "chefe_02/taunt_2": {
+   "escolhido": "taunt_2_t2.mp3",
+   "alvo": 1.65,
+   "duracoes": [
+    3.5,
+    2.72
+   ],
+   "creditos": 46
+  },
+  "chefe_02/taunt_3": {
+   "escolhido": "taunt_3_t1.mp3",
+   "alvo": 1.77,
+   "duracoes": [
+    2.38,
+    2.54
+   ],
+   "creditos": 48
+  },
+  "chefe_02/boost_1": {
+   "escolhido": "boost_1_t2.mp3",
+   "alvo": 1.02,
+   "duracoes": [
+    2.07,
+    1.83
+   ],
+   "creditos": 36
+  },
+  "chefe_02/pass_1": {
+   "escolhido": "pass_1_t2.mp3",
+   "alvo": 2.25,
+   "duracoes": [
+    3.03,
+    2.95
+   ],
+   "creditos": 48
+  },
+  "chefe_02/pass_2": {
+   "escolhido": "pass_2_t1.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    2.3,
+    2.54
+   ],
+   "creditos": 48
+  },
+  "chefe_02/passed_1": {
+   "escolhido": "passed_1_t1.mp3",
+   "alvo": 2.0,
+   "duracoes": [
+    2.38,
+    2.88
+   ],
+   "creditos": 54
+  },
+  "chefe_02/passed_2": {
+   "escolhido": "passed_2_t1.mp3",
+   "alvo": 1.9,
+   "duracoes": [
+    2.46,
+    2.72
+   ],
+   "creditos": 42
+  },
+  "chefe_02/hit_1": {
+   "escolhido": "hit_1_t2.mp3",
+   "alvo": 1.83,
+   "duracoes": [
+    2.88,
+    2.8
+   ],
+   "creditos": 50
+  },
+  "chefe_02/hit_2": {
+   "escolhido": "hit_2_t1.mp3",
+   "alvo": 1.77,
+   "duracoes": [
+    1.91,
+    2.22
+   ],
+   "creditos": 42
+  },
+  "chefe_02/win_1": {
+   "escolhido": "win_1_t2.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    3.03,
+    2.22
+   ],
+   "creditos": 52
+  },
+  "chefe_02/win_2": {
+   "escolhido": "win_2_t1.mp3",
+   "alvo": 2.5,
+   "duracoes": [
+    3.82,
+    4.16
+   ],
+   "creditos": 52
+  },
+  "chefe_02/lose_1": {
+   "escolhido": "lose_1_t1.mp3",
+   "alvo": 2.1,
+   "duracoes": [
+    2.54,
+    2.54
+   ],
+   "creditos": 44
+  },
+  "chefe_02/lose_2": {
+   "escolhido": "lose_2_t1.mp3",
+   "alvo": 2.25,
+   "duracoes": [
+    2.14,
+    2.54
+   ],
+   "creditos": 56
+  },
+  "chefe_02/rematch_1": {
+   "escolhido": "rematch_1_t1.mp3",
+   "alvo": 2.08,
+   "duracoes": [
+    2.8,
+    2.88
+   ],
+   "creditos": 50
+  },
+  "chefe_02/rematch_2": {
+   "escolhido": "rematch_2_t1.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    3.11,
+    3.35
+   ],
+   "creditos": 62
+  },
+  "chefe_02/rematch_3": {
+   "escolhido": "rematch_3_t2.mp3",
+   "alvo": 2.21,
+   "duracoes": [
+    3.82,
+    3.19
+   ],
+   "creditos": 46
+  },
+  "chefe_03/intro_1": {
+   "escolhido": "intro_1_t1.mp3",
+   "alvo": 1.86,
+   "duracoes": [
+    2.61,
+    2.61
+   ],
+   "creditos": 42
+  },
+  "chefe_03/intro_2": {
+   "escolhido": "intro_2_t1.mp3",
+   "alvo": 2.06,
+   "duracoes": [
+    2.22,
+    3.82
+   ],
+   "creditos": 52
+  },
+  "chefe_03/taunt_1": {
+   "escolhido": "taunt_1_t2.mp3",
+   "alvo": 2.1,
+   "duracoes": [
+    4.08,
+    3.27
+   ],
+   "creditos": 46
+  },
+  "chefe_03/taunt_2": {
+   "escolhido": "taunt_2_t2.mp3",
+   "alvo": 2.24,
+   "duracoes": [
+    3.35,
+    3.27
+   ],
+   "creditos": 42
+  },
+  "chefe_03/taunt_3": {
+   "escolhido": "taunt_3_t1.mp3",
+   "alvo": 2.18,
+   "duracoes": [
+    2.14,
+    2.38
+   ],
+   "creditos": 56
+  },
+  "chefe_03/boost_1": {
+   "escolhido": "boost_1_t1.mp3",
+   "alvo": 2.31,
+   "duracoes": [
+    2.54,
+    3.58
+   ],
+   "creditos": 52
+  },
+  "chefe_03/pass_1": {
+   "escolhido": "pass_1_t2.mp3",
+   "alvo": 2.36,
+   "duracoes": [
+    3.89,
+    3.19
+   ],
+   "creditos": 52
+  },
+  "chefe_03/pass_2": {
+   "escolhido": "pass_2_t1.mp3",
+   "alvo": 2.12,
+   "duracoes": [
+    2.22,
+    2.22
+   ],
+   "creditos": 44
+  },
+  "chefe_03/passed_1": {
+   "escolhido": "passed_1_t2.mp3",
+   "alvo": 2.17,
+   "duracoes": [
+    3.58,
+    3.19
+   ],
+   "creditos": 54
+  },
+  "chefe_03/passed_2": {
+   "escolhido": "passed_2_t2.mp3",
+   "alvo": 1.93,
+   "duracoes": [
+    2.54,
+    2.14
+   ],
+   "creditos": 48
+  },
+  "chefe_03/hit_1": {
+   "escolhido": "hit_1_t1.mp3",
+   "alvo": 1.86,
+   "duracoes": [
+    3.19,
+    3.5
+   ],
+   "creditos": 44
+  },
+  "chefe_03/hit_2": {
+   "escolhido": "hit_2_t1.mp3",
+   "alvo": 2.12,
+   "duracoes": [
+    3.03,
+    3.19
+   ],
+   "creditos": 40
+  },
+  "chefe_03/win_1": {
+   "escolhido": "win_1_t2.mp3",
+   "alvo": 2.29,
+   "duracoes": [
+    4.55,
+    3.5
+   ],
+   "creditos": 46
+  },
+  "chefe_03/win_2": {
+   "escolhido": "win_2_t1.mp3",
+   "alvo": 1.99,
+   "duracoes": [
+    2.22,
+    2.54
+   ],
+   "creditos": 46
+  },
+  "chefe_03/lose_1": {
+   "escolhido": "lose_1_t2.mp3",
+   "alvo": 2.29,
+   "duracoes": [
+    3.66,
+    3.42
+   ],
+   "creditos": 48
+  },
+  "chefe_03/lose_2": {
+   "escolhido": "lose_2_t2.mp3",
+   "alvo": 2.06,
+   "duracoes": [
+    3.03,
+    2.61
+   ],
+   "creditos": 44
+  },
+  "chefe_03/rematch_1": {
+   "escolhido": "rematch_1_t1.mp3",
+   "alvo": 2.5,
+   "duracoes": [
+    2.61,
+    2.8
+   ],
+   "creditos": 52
+  },
+  "chefe_03/rematch_2": {
+   "escolhido": "rematch_2_t1.mp3",
+   "alvo": 2.42,
+   "duracoes": [
+    2.95,
+    3.89
+   ],
+   "creditos": 54
+  },
+  "chefe_03/rematch_3": {
+   "escolhido": "rematch_3_t2.mp3",
+   "alvo": 1.97,
+   "duracoes": [
+    3.66,
+    3.19
+   ],
+   "creditos": 36
+  },
+  "chefe_04/intro_1": {
+   "escolhido": "intro_1_t2.mp3",
+   "alvo": 2.17,
+   "duracoes": [
+    3.11,
+    2.88
+   ],
+   "creditos": 48
+  },
+  "chefe_04/intro_2": {
+   "escolhido": "intro_2_t1.mp3",
+   "alvo": 2.35,
+   "duracoes": [
+    2.72,
+    3.11
+   ],
+   "creditos": 58
+  },
+  "chefe_04/taunt_1": {
+   "escolhido": "taunt_1_t2.mp3",
+   "alvo": 1.49,
+   "duracoes": [
+    3.42,
+    2.8
+   ],
+   "creditos": 34
+  },
+  "chefe_04/taunt_2": {
+   "escolhido": "taunt_2_t2.mp3",
+   "alvo": 1.99,
+   "duracoes": [
+    2.8,
+    2.72
+   ],
+   "creditos": 54
+  },
+  "chefe_04/taunt_3": {
+   "escolhido": "taunt_3_t1.mp3",
+   "alvo": 1.99,
+   "duracoes": [
+    2.72,
+    2.95
+   ],
+   "creditos": 50
+  },
+  "chefe_04/boost_1": {
+   "escolhido": "boost_1_t1.mp3",
+   "alvo": 1.13,
+   "duracoes": [
+    1.6,
+    1.75
+   ],
+   "creditos": 34
+  },
+  "chefe_04/pass_1": {
+   "escolhido": "pass_1_t2.mp3",
+   "alvo": 1.43,
+   "duracoes": [
+    2.72,
+    2.46
+   ],
+   "creditos": 34
+  },
+  "chefe_04/pass_2": {
+   "escolhido": "pass_2_t2.mp3",
+   "alvo": 2.29,
+   "duracoes": [
+    3.11,
+    2.61
+   ],
+   "creditos": 54
+  },
+  "chefe_04/passed_1": {
+   "escolhido": "passed_1_t1.mp3",
+   "alvo": 1.61,
+   "duracoes": [
+    1.91,
+    1.99
+   ],
+   "creditos": 46
+  },
+  "chefe_04/passed_2": {
+   "escolhido": "passed_2_t2.mp3",
+   "alvo": 2.23,
+   "duracoes": [
+    2.8,
+    2.61
+   ],
+   "creditos": 58
+  },
+  "chefe_04/hit_1": {
+   "escolhido": "hit_1_t1.mp3",
+   "alvo": 1.56,
+   "duracoes": [
+    2.07,
+    2.07
+   ],
+   "creditos": 48
+  },
+  "chefe_04/hit_2": {
+   "escolhido": "hit_2_t2.mp3",
+   "alvo": 1.8,
+   "duracoes": [
+    2.72,
+    2.61
+   ],
+   "creditos": 42
+  },
+  "chefe_04/win_1": {
+   "escolhido": "win_1_t2.mp3",
+   "alvo": 2.47,
+   "duracoes": [
+    4.31,
+    3.58
+   ],
+   "creditos": 48
+  },
+  "chefe_04/win_2": {
+   "escolhido": "win_2_t2.mp3",
+   "alvo": 1.74,
+   "duracoes": [
+    2.22,
+    2.07
+   ],
+   "creditos": 50
+  },
+  "chefe_04/lose_1": {
+   "escolhido": "lose_1_t1.mp3",
+   "alvo": 1.72,
+   "duracoes": [
+    2.88,
+    3.03
+   ],
+   "creditos": 42
+  },
+  "chefe_04/lose_2": {
+   "escolhido": "lose_2_t2.mp3",
+   "alvo": 2.11,
+   "duracoes": [
+    3.35,
+    2.61
+   ],
+   "creditos": 52
+  },
+  "chefe_04/rematch_1": {
+   "escolhido": "rematch_1_t1.mp3",
+   "alvo": 2.48,
+   "duracoes": [
+    2.88,
+    3.03
+   ],
+   "creditos": 52
+  },
+  "chefe_04/rematch_2": {
+   "escolhido": "rematch_2_t1.mp3",
+   "alvo": 2.23,
+   "duracoes": [
+    2.54,
+    3.35
+   ],
+   "creditos": 48
+  },
+  "chefe_04/rematch_3": {
+   "escolhido": "rematch_3_t2.mp3",
+   "alvo": 1.92,
+   "duracoes": [
+    2.72,
+    2.46
+   ],
+   "creditos": 50
+  },
+  "chefe_05/intro_1": {
+   "escolhido": "intro_1_t2.mp3",
+   "alvo": 1.82,
+   "duracoes": [
+    3.27,
+    2.46
+   ],
+   "creditos": 42
+  },
+  "chefe_05/intro_2": {
+   "escolhido": "intro_2_t2.mp3",
+   "alvo": 2.46,
+   "duracoes": [
+    2.8,
+    2.72
+   ],
+   "creditos": 50
+  },
+  "chefe_05/taunt_1": {
+   "escolhido": "taunt_1_t2.mp3",
+   "alvo": 1.95,
+   "duracoes": [
+    3.66,
+    3.35
+   ],
+   "creditos": 46
+  },
+  "chefe_05/taunt_2": {
+   "escolhido": "taunt_2_t1.mp3",
+   "alvo": 2.2,
+   "duracoes": [
+    2.46,
+    3.82
+   ],
+   "creditos": 46
+  },
+  "chefe_05/taunt_3": {
+   "escolhido": "taunt_3_t1.mp3",
+   "alvo": 2.46,
+   "duracoes": [
+    2.61,
+    4.08
+   ],
+   "creditos": 50
+  },
+  "chefe_05/boost_1": {
+   "escolhido": "boost_1_t2.mp3",
+   "alvo": 0.79,
+   "duracoes": [
+    2.14,
+    1.6
+   ],
+   "creditos": 30
+  },
+  "chefe_05/pass_1": {
+   "escolhido": "pass_1_t2.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    3.03,
+    2.54
+   ],
+   "creditos": 42
+  },
+  "chefe_05/pass_2": {
+   "escolhido": "pass_2_t1.mp3",
+   "alvo": 2.46,
+   "duracoes": [
+    2.8,
+    3.19
+   ],
+   "creditos": 48
+  },
+  "chefe_05/passed_1": {
+   "escolhido": "passed_1_t1.mp3",
+   "alvo": 1.79,
+   "duracoes": [
+    2.14,
+    2.8
+   ],
+   "creditos": 48
+  },
+  "chefe_05/passed_2": {
+   "escolhido": "passed_2_t2.mp3",
+   "alvo": 2.33,
+   "duracoes": [
+    3.74,
+    2.46
+   ],
+   "creditos": 48
+  },
+  "chefe_05/hit_1": {
+   "escolhido": "hit_1_t2.mp3",
+   "alvo": 2.18,
+   "duracoes": [
+    2.8,
+    2.72
+   ],
+   "creditos": 42
+  },
+  "chefe_05/hit_2": {
+   "escolhido": "hit_2_t1.mp3",
+   "alvo": 2.08,
+   "duracoes": [
+    2.38,
+    3.11
+   ],
+   "creditos": 48
+  },
+  "chefe_05/win_1": {
+   "escolhido": "win_1_t1.mp3",
+   "alvo": 1.88,
+   "duracoes": [
+    2.8,
+    3.5
+   ],
+   "creditos": 44
+  },
+  "chefe_05/win_2": {
+   "escolhido": "win_2_t1.mp3",
+   "alvo": 2.07,
+   "duracoes": [
+    2.61,
+    3.5
+   ],
+   "creditos": 46
+  },
+  "chefe_05/lose_1": {
+   "escolhido": "lose_1_t2.mp3",
+   "alvo": 2.36,
+   "duracoes": [
+    3.11,
+    2.88
+   ],
+   "creditos": 46
+  },
+  "chefe_05/lose_2": {
+   "escolhido": "lose_2_t1.mp3",
+   "alvo": 2.3,
+   "duracoes": [
+    3.11,
+    3.66
+   ],
+   "creditos": 46
+  },
+  "chefe_05/rematch_1": {
+   "escolhido": "rematch_1_t1.mp3",
+   "alvo": 2.07,
+   "duracoes": [
+    2.95,
+    4.31
+   ],
+   "creditos": 44
+  },
+  "chefe_05/rematch_2": {
+   "escolhido": "rematch_2_t2.mp3",
+   "alvo": 1.82,
+   "duracoes": [
+    2.38,
+    1.99
+   ],
+   "creditos": 46
+  },
+  "chefe_05/rematch_3": {
+   "escolhido": "rematch_3_t2.mp3",
+   "alvo": 1.82,
+   "duracoes": [
+    3.58,
+    3.35
+   ],
+   "creditos": 40
+  },
+  "chefe_06/intro_1": {
+   "escolhido": "intro_1_t2.mp3",
+   "alvo": 2.01,
+   "duracoes": [
+    2.95,
+    2.46
+   ],
+   "creditos": 42
+  },
+  "chefe_06/intro_2": {
+   "escolhido": "intro_2_t2.mp3",
+   "alvo": 2.49,
+   "duracoes": [
+    3.11,
+    3.03
+   ],
+   "creditos": 50
+  },
+  "chefe_06/taunt_1": {
+   "escolhido": "taunt_1_t1.mp3",
+   "alvo": 1.59,
+   "duracoes": [
+    2.14,
+    2.61
+   ],
+   "creditos": 38
+  },
+  "chefe_06/taunt_2": {
+   "escolhido": "taunt_2_t2.mp3",
+   "alvo": 1.71,
+   "duracoes": [
+    3.19,
+    2.3
+   ],
+   "creditos": 42
+  },
+  "chefe_06/taunt_3": {
+   "escolhido": "taunt_3_t1.mp3",
+   "alvo": 2.07,
+   "duracoes": [
+    2.38,
+    3.58
+   ],
+   "creditos": 46
+  },
+  "chefe_06/boost_1": {
+   "escolhido": "boost_1_t2.mp3",
+   "alvo": 1.23,
+   "duracoes": [
+    1.83,
+    1.26
+   ],
+   "creditos": 34
+  },
+  "chefe_06/pass_1": {
+   "escolhido": "pass_1_t2.mp3",
+   "alvo": 1.23,
+   "duracoes": [
+    1.52,
+    1.33
+   ],
+   "creditos": 34
+  },
+  "chefe_06/pass_2": {
+   "escolhido": "pass_2_t2.mp3",
+   "alvo": 1.95,
+   "duracoes": [
+    2.54,
+    2.3
+   ],
+   "creditos": 42
+  },
+  "chefe_06/passed_1": {
+   "escolhido": "passed_1_t1.mp3",
+   "alvo": 1.58,
+   "duracoes": [
+    1.99,
+    2.3
+   ],
+   "creditos": 36
+  },
+  "chefe_06/passed_2": {
+   "escolhido": "passed_2_t1.mp3",
+   "alvo": 2.25,
+   "duracoes": [
+    3.19,
+    3.82
+   ],
+   "creditos": 44
+  },
+  "chefe_06/hit_1": {
+   "escolhido": "hit_1_t2.mp3",
+   "alvo": 2.19,
+   "duracoes": [
+    3.35,
+    2.3
+   ],
+   "creditos": 48
+  },
+  "chefe_06/hit_2": {
+   "escolhido": "hit_2_t2.mp3",
+   "alvo": 2.3,
+   "duracoes": [
+    3.66,
+    3.35
+   ],
+   "creditos": 48
+  },
+  "chefe_06/win_1": {
+   "escolhido": "win_1_t1.mp3",
+   "alvo": 1.59,
+   "duracoes": [
+    1.75,
+    1.75
+   ],
+   "creditos": 38
+  },
+  "chefe_06/win_2": {
+   "escolhido": "win_2_t1.mp3",
+   "alvo": 2.07,
+   "duracoes": [
+    3.58,
+    3.82
+   ],
+   "creditos": 46
+  },
+  "chefe_06/lose_1": {
+   "escolhido": "lose_1_t2.mp3",
+   "alvo": 1.58,
+   "duracoes": [
+    2.8,
+    1.6
+   ],
+   "creditos": 38
+  },
+  "chefe_06/lose_2": {
+   "escolhido": "lose_2_t1.mp3",
+   "alvo": 1.83,
+   "duracoes": [
+    2.61,
+    2.88
+   ],
+   "creditos": 44
+  },
+  "chefe_06/final_1": {
+   "escolhido": "final_1_t1.mp3",
+   "alvo": 1.71,
+   "duracoes": [
+    3.82,
+    3.89
+   ],
+   "creditos": 42
+  },
+  "chefe_06/final_2": {
+   "escolhido": "final_2_t2.mp3",
+   "alvo": 2.31,
+   "duracoes": [
+    3.89,
+    2.54
+   ],
+   "creditos": 44
+  },
+  "chefe_07/intro_1": {
+   "escolhido": "intro_1_t2.mp3",
+   "alvo": 1.75,
+   "duracoes": [
+    3.74,
+    3.42
+   ],
+   "creditos": 40
+  },
+  "chefe_07/intro_2": {
+   "escolhido": "intro_2_t2.mp3",
+   "alvo": 2.42,
+   "duracoes": [
+    3.19,
+    2.95
+   ],
+   "creditos": 46
+  },
+  "chefe_07/taunt_1": {
+   "escolhido": "taunt_1_t2.mp3",
+   "alvo": 2.48,
+   "duracoes": [
+    3.66,
+    3.5
+   ],
+   "creditos": 48
+  },
+  "chefe_07/taunt_2": {
+   "escolhido": "taunt_2_t1.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    4.0,
+    4.86
+   ],
+   "creditos": 48
+  },
+  "chefe_07/taunt_3": {
+   "escolhido": "taunt_3_t2.mp3",
+   "alvo": 2.29,
+   "duracoes": [
+    3.42,
+    3.27
+   ],
+   "creditos": 50
+  },
+  "chefe_07/boost_1": {
+   "escolhido": "boost_1_t1.mp3",
+   "alvo": 1.41,
+   "duracoes": [
+    2.38,
+    3.35
+   ],
+   "creditos": 36
+  },
+  "chefe_07/pass_1": {
+   "escolhido": "pass_1_t2.mp3",
+   "alvo": 1.88,
+   "duracoes": [
+    2.95,
+    2.61
+   ],
+   "creditos": 42
+  },
+  "chefe_07/pass_2": {
+   "escolhido": "pass_2_t2.mp3",
+   "alvo": 2.42,
+   "duracoes": [
+    4.31,
+    3.89
+   ],
+   "creditos": 48
+  },
+  "chefe_07/passed_1": {
+   "escolhido": "passed_1_t2.mp3",
+   "alvo": 1.31,
+   "duracoes": [
+    2.95,
+    2.61
+   ],
+   "creditos": 36
+  },
+  "chefe_07/passed_2": {
+   "escolhido": "passed_2_t2.mp3",
+   "alvo": 1.88,
+   "duracoes": [
+    3.27,
+    2.54
+   ],
+   "creditos": 52
+  },
+  "chefe_07/hit_1": {
+   "escolhido": "hit_1_t1.mp3",
+   "alvo": 1.98,
+   "duracoes": [
+    3.82,
+    4.08
+   ],
+   "creditos": 46
+  },
+  "chefe_07/hit_2": {
+   "escolhido": "hit_2_t2.mp3",
+   "alvo": 2.38,
+   "duracoes": [
+    5.83,
+    3.66
+   ],
+   "creditos": 48
+  },
+  "chefe_07/win_1": {
+   "escolhido": "win_1_t2.mp3",
+   "alvo": 2.08,
+   "duracoes": [
+    3.58,
+    3.11
+   ],
+   "creditos": 44
+  },
+  "chefe_07/win_2": {
+   "escolhido": "win_2_t1.mp3",
+   "alvo": 2.08,
+   "duracoes": [
+    2.61,
+    3.82
+   ],
+   "creditos": 44
+  },
+  "chefe_07/lose_1": {
+   "escolhido": "lose_1_t1.mp3",
+   "alvo": 2.42,
+   "duracoes": [
+    3.35,
+    3.5
+   ],
+   "creditos": 52
+  },
+  "chefe_07/lose_2": {
+   "escolhido": "lose_2_t2.mp3",
+   "alvo": 1.88,
+   "duracoes": [
+    2.8,
+    2.38
+   ],
+   "creditos": 42
+  },
+  "chefe_07/final_1": {
+   "escolhido": "final_1_t1.mp3",
+   "alvo": 2.21,
+   "duracoes": [
+    4.0,
+    4.0
+   ],
+   "creditos": 46
+  },
+  "chefe_07/final_2": {
+   "escolhido": "final_2_t1.mp3",
+   "alvo": 1.88,
+   "duracoes": [
+    2.38,
+    3.03
+   ],
+   "creditos": 44
+  }
+ }
+}

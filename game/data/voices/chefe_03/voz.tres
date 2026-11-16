@@ -16,9 +16,29 @@ chatty = 0.8
 timbre_pt = "Homem adulto, voz média e redonda, ritmo médio, bem-humorado."
 design_prompt = "Adult Japanese man (about 45), medium round warm voice, medium pace, good-humoured; old trucker speech style."
 overrides = {}
-audio_durations = {}
+audio_durations = {
+"boost_1": 2.37,
+"hit_1": 2.115,
+"hit_2": 2.065,
+"intro_1": 1.715,
+"intro_2": 2.125,
+"lose_1": 2.975,
+"lose_2": 2.005,
+"pass_1": 2.965,
+"pass_2": 1.94,
+"passed_1": 2.165,
+"passed_2": 1.955,
+"rematch_1": 2.355,
+"rematch_2": 2.555,
+"rematch_3": 2.545,
+"taunt_1": 2.495,
+"taunt_2": 3.015,
+"taunt_3": 2.035,
+"win_1": 3.065,
+"win_2": 2.055
+}
 uso = "chefe"
-status = "aguardando"
+status = "pronta"
 display_name = "Chefe 3 (rascunho)"
 design_pt = "Homem japonês de 66 anos, voz grave e áspera de velho caminhoneiro do litoral, fala devagar com pausas, teimoso e bem-humorado, ri baixo; fala de velho (washi, -ja)."
 pitch = "grave"

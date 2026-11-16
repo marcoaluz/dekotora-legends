@@ -16,9 +16,29 @@ chatty = 1.2
 timbre_pt = "Mulher jovem, voz aguda e animada, ritmo médio, teatral."
 design_prompt = "Young Japanese woman (about 22), high bright lively voice, medium pace with theatrical rises; Tokyo speech."
 overrides = {}
-audio_durations = {}
+audio_durations = {
+"boost_1": 1.275,
+"hit_1": 2.495,
+"hit_2": 1.795,
+"intro_1": 1.875,
+"intro_2": 2.345,
+"lose_1": 2.045,
+"lose_2": 2.035,
+"pass_1": 2.725,
+"pass_2": 1.985,
+"passed_1": 2.175,
+"passed_2": 2.175,
+"rematch_1": 2.52,
+"rematch_2": 2.71,
+"rematch_3": 2.455,
+"taunt_1": 3.275,
+"taunt_2": 2.335,
+"taunt_3": 2.075,
+"win_1": 2.035,
+"win_2": 3.525
+}
 uso = "chefe"
-status = "aguardando"
+status = "pronta"
 display_name = "Chefe 2 (rascunho)"
 design_pt = "Mulher japonesa de 26 anos, voz média e brilhante com um leve rouco, sarcástica e teatral, gíria de rua de Tóquio rápida e segura; rainha de gangue que trata o viaduto como o palco dela."
 pitch = "medio"

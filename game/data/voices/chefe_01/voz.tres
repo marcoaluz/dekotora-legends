@@ -16,9 +16,29 @@ chatty = 1.1
 timbre_pt = "Homem jovem-adulto, voz alta e clara, rápida e cheia de energia, melodia larga (grita e ri do peito)."
 design_prompt = "Young adult Japanese man (about 28), higher than average male pitch, clear projecting voice, fast and very expressive delivery; speaks Kansai-ben in the game."
 overrides = {}
-audio_durations = {}
+audio_durations = {
+"boost_1": 2.175,
+"hit_1": 2.115,
+"hit_2": 1.975,
+"intro_1": 2.155,
+"intro_2": 2.375,
+"lose_1": 2.885,
+"lose_2": 2.595,
+"pass_1": 3.205,
+"pass_2": 2.465,
+"passed_1": 1.965,
+"passed_2": 1.235,
+"rematch_1": 2.395,
+"rematch_2": 2.525,
+"rematch_3": 1.975,
+"taunt_1": 1.995,
+"taunt_2": 3.575,
+"taunt_3": 2.065,
+"win_1": 4.265,
+"win_2": 2.425
+}
 uso = "chefe"
-status = "aguardando"
+status = "pronta"
 display_name = "Chefe 1 (rascunho)"
 design_pt = "Homem japonês de 34 anos de Osaka, barítono grave e rouco (fumante), fala kansai-ben alto e rápido, convencido e debochado, ri do peito; dono de dekotora que desceu de Naniwa para dominar a serra. Falante nativo de Kansai."
 pitch = "grave"

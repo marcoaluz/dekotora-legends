@@ -39,9 +39,29 @@ overrides = {
 "29": "怖いんですか？|Kowai n desu ka?|Está com medo?|1.0",
 "30": "ありがとうございます、助かりました。|Arigatō gozaimasu, tasukarimashita.|Muito obrigado, ajudou.|2.0"
 }
-audio_durations = {}
+audio_durations = {
+"boost_1": 0.895,
+"hit_1": 2.585,
+"hit_2": 2.305,
+"intro_1": 2.395,
+"intro_2": 2.55,
+"lose_1": 2.335,
+"lose_2": 2.63,
+"pass_1": 2.145,
+"pass_2": 2.73,
+"passed_1": 2.09,
+"passed_2": 2.385,
+"rematch_1": 2.525,
+"rematch_2": 1.925,
+"rematch_3": 2.35,
+"taunt_1": 2.71,
+"taunt_2": 2.26,
+"taunt_3": 2.57,
+"win_1": 1.945,
+"win_2": 2.405
+}
 uso = "chefe"
-status = "aguardando"
+status = "pronta"
 display_name = "Chefe 5 (rascunho)"
 design_pt = "Mulher japonesa de 34 anos, voz suave, elegante e sem pressa, fala educada no dialeto de Kyoto (kyō-kotoba: -dosu, -haru, -okureyasu), sorriso na voz mas fria por dentro; gueixa de ouro do litoral."
 pitch = "medio"

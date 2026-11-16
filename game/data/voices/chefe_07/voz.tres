@@ -16,9 +16,28 @@ chatty = 0.6
 timbre_pt = "Homem maduro, a voz mais grave e pesada, lenta, forte e centrada, desce muito no fim das frases."
 design_prompt = "Mature Japanese man (about 50), the deepest and darkest voice of the cast, strong and centred, slow, deep falls at the end of sentences; yakuza patriarch."
 overrides = {}
-audio_durations = {}
+audio_durations = {
+"boost_1": 1.785,
+"final_1": 2.485,
+"final_2": 2.195,
+"hit_1": 2.225,
+"hit_2": 2.415,
+"intro_1": 2.685,
+"intro_2": 2.505,
+"lose_1": 2.815,
+"lose_2": 2.26,
+"pass_1": 2.105,
+"pass_2": 2.915,
+"passed_1": 1.595,
+"passed_2": 2.025,
+"taunt_1": 2.465,
+"taunt_2": 2.545,
+"taunt_3": 2.67,
+"win_1": 2.325,
+"win_2": 2.495
+}
 uso = "chefe"
-status = "aguardando"
+status = "pronta"
 display_name = "Chefe 7 (rascunho)"
 design_pt = "Homem japonês de 62 anos, a voz mais grave e pesada do jogo, fala muito lenta, cada frase é uma sentença; patriarca (oyabun) da Dinastia Cromada. Sugestão: dialeto de Hiroshima (-jaken, -ken), a confirmar com o Marco."
 pitch = "grave"
