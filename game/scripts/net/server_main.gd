@@ -225,6 +225,8 @@ func on_voice(peer: int, slot: String) -> void:
 func on_action(peer: int, action: String, arg: String) -> void:
 	if not peer_player.has(peer):
 		return
+	if accounts != null and accounts.on_action(peer, action, arg):   # T-456: sign-up / rename of the account
+		return
 	var code: String = String(peer_player[peer]["code"])
 	var gs: Node = store.get_profile(code)
 	var why: String = gs.refusal_reason(action, arg)     # T-272 etapa 3: motivo antes (a acao pode mudar o perfil)

@@ -23,6 +23,7 @@ var _rev: Dictionary = {}                 # user id -> rev of the save in the da
 var _saving: Dictionary = {}              # user id -> true (srv_put_save in flight)
 var _dirty: Dictionary = {}               # user id -> true (changed since the last write)
 var _retry_acc: float = 0.0
+var _actions: AccountActions = null
 
 
 ## Reads the switch (AccountConfig.from_os) and, when ON, plugs the account mode into the server.
@@ -133,6 +134,16 @@ static func client_view(user: String, anonymous: bool, acc: Dictionary) -> Dicti
 		"entitlements": acc.get("entitlements", []), "gems": int(acc.get("gems", 0)),
 		"deletion_pending": bool(acc.get("deletion_pending", false)),
 	}
+
+
+## T-456: account actions (sign-up, rename) that arrive through c_action. true = handled here.
+func on_action(peer: int, action: String, arg: String) -> bool:
+	if not AccountActions.handles(action):
+		return false
+	if _actions == null:
+		_actions = AccountActions.new(self)
+	_actions.run(peer, action, arg)
+	return true
 
 
 func forget(peer: int) -> void:
