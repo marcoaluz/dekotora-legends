@@ -69,11 +69,12 @@ static func place(upper: Node3D, lower: Node3D, lower_entry: Dictionary, upper_e
 	upper.transform = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * k), Vector3(0.0, support_y(lower_entry) - SocketSeat.EMBED, z))
 	upper.set_meta("crest_scale", k)
 	if not info.has("top_y"):
-		_add_posts(upper, lower, lower_entry, upper_entry, k)
+		add_posts(upper, lower, lower_entry, upper_entry, k)
 
 
 ## 4 pes do estrado ate o bau (filhos do topo): cada um desce pela malha do bau ate o primeiro ponto que encontrar.
-static func _add_posts(upper: Node3D, lower: Node3D, lower_entry: Dictionary, upper_entry: Dictionary, k: float) -> void:
+## T-450: tambem os pes da peca do teto em cima do deque sem face plana (RoofPerch, k = 1).
+static func add_posts(upper: Node3D, lower: Node3D, lower_entry: Dictionary, upper_entry: Dictionary, k: float) -> void:
 	var faces: PackedVector3Array = _lower_faces(lower, upper, String(lower_entry.get("id", "")))
 	var ub: AABB = SocketSeat.bounds(upper_entry)
 	var y_top: float = upper.position.y + SocketSeat.EMBED          # fundo do estrado (espaco do bau)

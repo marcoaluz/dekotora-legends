@@ -26,6 +26,8 @@ static func fits(data: Dictionary, lower_acc: String, upper_acc: String) -> bool
 		return false
 	if CrestStack.is_crest(up) or CrestStack.is_crest(lo):   # T-424: topo alto do chefe so em cima de bau/cilindro
 		return CrestStack.fits(data, lo, up)
+	if RoofPerch.applies(lo, up):                    # T-450: bau/cilindro em pes acima do deque sem face plana
+		return RoofPerch.fits(data, lo, up)
 	if not SocketSeat.stack_pair_ok(lo, up):
 		return false
 	if RoofBox.is_roofbox(lo) or RoofBox.is_roofbox(up):    # T-282: segunda parte do teto (bau/cilindro) x deque: pela altura

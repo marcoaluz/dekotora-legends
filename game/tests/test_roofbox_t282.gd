@@ -91,7 +91,8 @@ func test_top_and_under_the_deck() -> void:
 
 func test_deck_without_top_takes_it_under_and_rules() -> void:
 	var data: Dictionary = TruckSockets.for_model("dekotora_truck_base_chata.glb")
-	var a: Dictionary = RoofBox.arrange(data, "deck_cap_trio", "roofcyl_chrome", RoofBox.POS_TOP)
+	# T-450: a capa de 3 luzes passou a levar a peca POR CIMA (em pes, RoofPerch); o torii do Daichi continua sem aceitar
+	var a: Dictionary = RoofBox.arrange(data, "deck_torii_daichi", "roofcyl_chrome", RoofBox.POS_TOP)
 	check_eq(String(a.get("pos", "")), RoofBox.POS_UNDER, "deque que nao aceita nada em cima: a peca vai por baixo")
 	check_eq(String(RoofBox.arrange(data, "", "roofbox_led", RoofBox.POS_UNDER)["lower"]), "roofbox_led", "sem deque: no teto")
 	var gs: Node = _gs()

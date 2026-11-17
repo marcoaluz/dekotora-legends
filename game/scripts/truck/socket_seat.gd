@@ -430,6 +430,9 @@ static func place_upper(upper: Node3D, lower: Node3D, lower_entry: Dictionary, u
 	if CrestStack.is_crest(upper_entry):                 # T-424: torii/leque do chefe encolhido em cima do bau
 		CrestStack.place(upper, lower, lower_entry, upper_entry)
 		return
+	if RoofPerch.applies(lower_entry, upper_entry):      # T-450: bau/cilindro em pes acima do deque sem face plana
+		RoofPerch.place(upper, lower, lower_entry, upper_entry)
+		return
 	var info: Dictionary = stack_info(lower_entry)
 	var y: float = float(info.get("top_y", 0.0))
 	PodSpread.fit_on(upper, upper_entry, lower_entry)      # T-386: canhoes em cima da caixa: dentro da face de cima dela

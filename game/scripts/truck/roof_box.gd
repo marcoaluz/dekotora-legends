@@ -26,9 +26,37 @@ static func pos_of(style: Dictionary) -> String:
 	return POS_UNDER if String(style.get("pos", "")) == POS_UNDER else POS_TOP
 
 
-## POR CIMA possivel: o deque aceita peca em cima e a pilha cabe no caminhao.
+## POR CIMA possivel: o deque aceita peca em cima (ou a leva em pes, T-450 RoofPerch) e a pilha cabe no caminhao.
 static func top_ok(data: Dictionary, deck_acc: String, box_acc: String) -> bool:
-	return deck_acc != "" and DeckStack.accepts_top(deck_acc) and DeckStack.fits(data, deck_acc, box_acc)
+	if deck_acc == "":
+		return false
+	var cat: AccessoryCatalog = AccessoryCatalog.get_instance()
+	if not DeckStack.accepts_top(deck_acc) and not RoofPerch.applies(cat.entry(deck_acc), cat.entry(box_acc)):
+		return false
+	return DeckStack.fits(data, deck_acc, box_acc)
+
+
+## T-450: por que a posicao `pos` NAO vale com este deque ("" = vale). Chaves de texto da garagem:
+## no_deck (sem deque frontal), top_shape (o deque nao leva nada em cima), too_tall (passa da altura maxima do caminhao),
+## under_shape (o deque nao vai em cima da peca).
+static func why_not(data: Dictionary, deck_acc: String, box_acc: String, pos: String) -> String:
+	if deck_acc == "":
+		return "no_deck"
+	var cat: AccessoryCatalog = AccessoryCatalog.get_instance()
+	var de: Dictionary = cat.entry(deck_acc)
+	var be: Dictionary = cat.entry(box_acc)
+	if pos == POS_TOP:
+		if top_ok(data, deck_acc, box_acc):
+			return ""
+		if not DeckStack.accepts_top(deck_acc) and not RoofPerch.applies(de, be):
+			return "top_shape"
+		return "too_tall"
+	if under_ok(data, deck_acc, box_acc):
+		return ""
+	var lo: Dictionary = SocketSeat.stack_info(be)
+	if CrestStack.is_crest(de) or (not lo.is_empty() and bool(lo.get("base", false)) and not SocketSeat.stack_info(de).is_empty()):
+		return "too_tall"
+	return "under_shape"
 
 
 ## POR BAIXO possivel: o deque cabe em cima da peca.
