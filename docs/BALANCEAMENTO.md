@@ -810,9 +810,9 @@ Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque
 
 | Peça | Valor ¥ | Destaque | Na loja (referência) |
 | --- | --- | --- | --- |
-| Mural: Dragão de Daigo e Determinação (os 2 lados) | 60.000 | +46 | mural 30.000 / +22 |
-| Traseira: Olho do Dragão de Daigo | 30.000 | +26 | traseira 14.000 / +12 |
-| Teto: Dragão de Daigo e a Força | 24.000 | +20 | teto 12.000 / +10 |
+| Mural: Dragão de Daigo e Determinação (os 2 lados) | 90.000 | +52 | mural 30.000 / +22 |
+| Traseira: Olho do Dragão de Daigo | 45.000 | +30 | traseira 14.000 / +12 |
+| Teto: Dragão de Daigo e a Força | 36.000 | +24 | teto 12.000 / +10 |
 
 - Quem já tinha vencido o chefe antes da T-337 ganha as 3 uma vez ao abrir o jogo (`CampaignProgress.ADDED_REWARDS`);
   se vender, não voltam.

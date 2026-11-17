@@ -3540,7 +3540,7 @@ Resposta do Marco à decisão 1 da `docs/AUDITORIA_PECAS.md` (seção 6): opçã
   (teto)" (en "Mori · White tiger ..."). Sem espelho e sem recorte nosso: o mural e o teto usam a proporção da própria
   imagem (`mural_aspect` e o opcional novo `roof_own_aspect`). Grupo Wallpapers, **lendárias**, prêmio da 2ª vitória
   (f03 + revanche f07) pelo mecanismo da T-397 sem mudar nada nele (`reward_of = "boss_veteran"`, `reward_wins` padrão 2).
-  Preço/Destaque = PROPOSTA (faixa lendária): mural 60.000/+46, traseira 30.000/+26, teto 24.000/+20.
+  Preço/Destaque = PROPOSTA (faixa lendária): mural 60.000/+46, traseira 30.000/+26, teto 24.000/+20 (subiram para 90.000/+52, 45.000/+30, 36.000/+24 em 2026-11-15, commit c4d72b3d).
 - Ferramenta: `import_murais_t299.py` aceita a pasta `Pintura Caminhão` (sem o "do") além de `Pintura do caminhão`
   (`PERSON_PAINTS`); JPEG já era aceito. Texturas em `game/assets/vehicles/dekotora/paint_t398/`.
 - **Parte B (pergunta do Marco: dá para customizar a lona?)**: **sim**, e ficou com cara de lona. Escolha do Claude
