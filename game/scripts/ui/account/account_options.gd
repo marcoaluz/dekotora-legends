@@ -28,7 +28,7 @@ static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 		msg.text = Tr.t("account.err.no_config")
 	link.pressed.connect(func() -> void:
 		link.disabled = true
-		msg.text = Tr.t("welcome.wait")
+		msg.text = Tr.t("welcome.wait_native" if bool(acc.call("google_native")) else "welcome.wait")
 		acc.call("sign_in_google", func(r: Dictionary) -> void:
 			if not is_instance_valid(msg):
 				return

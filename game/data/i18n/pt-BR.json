@@ -2058,6 +2058,7 @@
  "welcome.link": "Ligar ao Google",
  "welcome.later": "Depois",
  "welcome.wait": "Abrindo o navegador... Entre com o Google e depois volte ao jogo.",
+ "welcome.wait_native": "Escolha a sua conta Google na janela do celular. Se o navegador abrir, entre por lá e volte ao jogo.",
  "welcome.cancel": "Cancelar",
  "welcome.ok_google": "Conta Google ligada.",
  "onboard.step": "PASSO %d DE %d",

@@ -93,7 +93,7 @@ func _on_guest() -> void:
 
 func _on_google() -> void:
 	_waiting(true)
-	status.text = Tr.t("welcome.wait")
+	status.text = Tr.t("welcome.wait_native" if bool(_account.call("google_native")) else "welcome.wait")
 	_account.call("sign_in_google", func(r: Dictionary) -> void:
 		_waiting(false)
 		if bool(r["ok"]):

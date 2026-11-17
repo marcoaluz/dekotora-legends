@@ -2058,6 +2058,7 @@
  "welcome.link": "Link Google",
  "welcome.later": "Later",
  "welcome.wait": "Opening the browser... Sign in with Google and then come back to the game.",
+ "welcome.wait_native": "Pick your Google account in the phone's window. If the browser opens, sign in there and come back to the game.",
  "welcome.cancel": "Cancel",
  "welcome.ok_google": "Google account linked.",
  "onboard.step": "STEP %d OF %d",

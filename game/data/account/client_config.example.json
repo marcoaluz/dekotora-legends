@@ -2,7 +2,7 @@
   "_info": "T-456: MODELO. Copie para client_config.json (mesma pasta; fora do Git) e preencha. Use SO a chave PUBLICAVEL (sb_publishable_...), nunca a secreta. Supabase > Project Settings > API Keys. Guia: docs/conta/README.md, secao 'Login no jogo (T-456)'.",
   "url": "https://<ref do projeto>.supabase.co",
   "publishable_key": "sb_publishable_...",
-  "android_google": "browser",
-  "google_web_client_id": "",
+  "android_google": "native",
+  "google_web_client_id": "<numero>-<codigo>.apps.googleusercontent.com (Client ID do tipo Web, o mesmo do Supabase; nao e segredo)",
   "callback_ports": [47365, 47366]
 }

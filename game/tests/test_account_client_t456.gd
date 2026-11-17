@@ -244,8 +244,11 @@ func test_google_login_flows() -> void:
 	check_eq(String(got.back()["error"]), "cancelled", "cancel")
 	g.platform = "Android"
 	g.cfg.android_google = "native"
+	var n_open: int = opened.size()
 	g.start("", func(r: Dictionary) -> void: got.append(r))
-	check_eq(String(got.back()["error"]), "native_unavailable", "native Android isolated (not wired yet)")
+	check(g.busy() and opened.size() == n_open + 1 and g.last_path == "browser",
+			"native Android without plugin/client id falls back to the browser (T-457)")
+	g.cancel()
 	g.free()
 
 

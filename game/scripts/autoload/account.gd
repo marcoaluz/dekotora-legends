@@ -1,7 +1,7 @@
 extends Node
 ## Account (autoload, T-456): the player's Supabase account on THIS device (E2 part 2 of docs/CONTA_LOJA.md).
 ## - Guest = anonymous Supabase user (created in the background; offline it waits and the game plays as always).
-## - Google = browser login (GoogleLogin); a guest links Google keeping the same user id (linkIdentity).
+## - Google = GoogleLogin (Android: native sheet, T-457; PC/fallback: browser); a guest links Google keeping the same user id (linkIdentity).
 ## - Keeps the session encrypted (SessionStore), renews the 1 h token before it ends and fills Net.access_token right
 ##   before every c_hello (Net.hello_gate), so an account server (T-454) recognises the player.
 ## - After an account server says "not onboarded", sends the sign-up choices (c_action "account_onboard").
@@ -124,6 +124,11 @@ func sign_in_google(done: Callable) -> void:
 		done.call({"ok": bool(r["ok"]), "error": last_error}))
 
 
+## T-457: the phone's own Google sheet will be used (Android, plugin in this build, web client id configured).
+func google_native() -> bool:
+	return google != null and google.native_ready()
+
+
 func cancel_google() -> void:
 	google.cancel()
 
@@ -138,6 +143,7 @@ func use_demo() -> void:
 
 ## Leaves the Google account on this device (the progress here stays; next online play = new guest).
 func sign_out() -> void:
+	google.forget()
 	store.clear()
 	session = null
 	state.mode = "guest"

@@ -14,10 +14,12 @@ const USER_PATH := "user://account_client.json"
 
 var url: String = ""
 var publishable_key: String = ""
-## Android "Entrar com Google": "browser" (system browser + local return, works today), "native" (Credential Manager
-## plugin: needs the final package name + SHA-1 in Google Cloud; not wired yet) or "off".
-var android_google: String = "browser"
-## Google Cloud "Web" client id, only for the future native Android flow (public value, not a secret).
+## Android "Entrar com Google" (T-457): "native" (default: the phone's Google sheet through the GdmGoogleSignIn plugin;
+## falls back to the browser when this build has no plugin, the web client id is missing or the native login fails),
+## "browser" (always the system browser + local return) or "off".
+var android_google: String = "native"
+## Google Cloud OAuth client id of type "Web application" (the one in Supabase > Google provider), used by the native
+## Android login as serverClientId: "<number>-<hash>.apps.googleusercontent.com". Public value, not a secret.
 var google_web_client_id: String = ""
 ## Local return of the browser login (PC/Android "browser"): http://127.0.0.1:<port>/auth/<nonce>. Each port must be
 ## in Supabase > Authentication > URL Configuration > Redirect URLs as http://127.0.0.1:<port>/**.
