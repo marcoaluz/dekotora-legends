@@ -85,7 +85,7 @@ Prêmio só na 1ª vitória de cada fase, somado ao pagamento da corrida. Arquiv
 | Fase | Trecho | Chefe (rival) | Fama p/ correr | Rival pede (Fama / Destaque) | Prêmio ¥ | Prêmio Fama |
 | --- | --- | --- | --- | --- | --- | --- |
 | f01 | Montanha | `boss_kanto` (Daigo) | 0 | 0 / 0 | 30.000 | 15 |
-| f02 | Viaduto | `boss_punk` (Reika) | 15 | 15 / 25 | 36.000 | 15 |
+| f02 | Viaduto | `boss_punk` (Reika Nakamura) | 15 | 15 / 25 | 36.000 | 15 |
 | f03 | Costa | `boss_veteran` (Takeshi) | 35 | 35 / 50 | 44.000 | 20 |
 | f04 | Montanha | `boss_drift` (Ren) | 60 | 60 / 80 | 56.000 | 25 |
 | f05 | Costa | `boss_geisha` (Miyuki) | 90 | 90 / 110 | 72.000 | 30 |
