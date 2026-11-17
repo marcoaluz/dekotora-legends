@@ -39,6 +39,10 @@ Feito no commit 0f693297:
 
 Turbo e bolsa de ar esperam o Marco. Conferência: `docs/CONFERENCIA_MARCO.md` (T-423). Armadilhas e comandos extras: `.claude/skills/godot-dekotora/SKILL.md` (T-423).
 
+## T-445 (2026-11-17): carregamentos
+
+T-445 (2026-11-17): Campanha (tela do rival) abria em 15 s no PC por causa da leitura da corrida em segundo plano com sub-threads; agora 0,6 s. Sons da corrida aquecidos no menu. Tela de carregamento da corrida com linha dourada de progresso (SceneFader.progress). Medidor: `bash tools/measure_t445.sh campaign|garage`. Falta medir no celular.
+
 ## Pós-T-405 a T-421 (2026-11-15): garagem, HUD, sons e Meshy lotes 2 a 4
 
 - **T-405** (commit 818cef05; aguarda o Marco): vista de cima da garagem sem tela preta. `GarageStage.roof_hidden`: o telhado some acima de 13,2 m.
@@ -376,7 +380,7 @@ A rodada trabalhou num worktree (`.claude/worktrees/melhoria-fable`) porque outr
   construído: o pré-aquecimento desenha em tamanho real, 400 m abaixo da câmera. (4) `load()` de som no 1º uso trava o
   quadro (~130 ms): peça antes com `warm`. (5) A pasta temporária do Claude pode ser apagada por outra sessão: guarde
   rascunhos dentro do projeto (`.claude/worktrees/_rodada_tmp`).
-- **Pendências** (lista inteira no relatório): medir no celular de verdade; carregamento de ~31 s; 5 testes dos rivais
+- **Pendências** (lista inteira no relatório): medir no celular de verdade; ver T-445: ~7 s no PC com disco quente; 1ª corrida após ligar o aparelho é mais lenta; 5 testes dos rivais
   (dados do Modo Criador); juntar a branch com o trabalho da T-363…T-371.
 
 ## Climas e durações (T-354)

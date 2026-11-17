@@ -1824,3 +1824,13 @@ Esquema da conta, save, loja e gemas em SQL, pronto mas AINDA NÃO aplicado no b
 2. **Prazo de exclusão de conta de 7 dias?** **Respondida: APROVADO** (o recomendado).
 3. **Trocar "vincular com o celular" no PC por "entrar com Google pelo navegador"?** **Respondida: APROVADO.** No PC, entrar com Google pelo navegador. No celular (Android), entrar com Google Play (Play Games) ou com a conta Google.
 
+
+## T-445 — A DECIDIR e A CONFERIR (carregamentos, 2026-11-17)
+
+A Campanha (tela do rival) abre em 0,6 s no PC e a corrida ganhou linha dourada de progresso no carregamento. Três perguntas:
+
+**(a)** Preparar tudo atrás da tela preta para a abertura do duelo ficar lisa no 1º segundo (~1 s a mais de preto)?
+
+**(b)** Ler a garagem em segundo plano no menu (abre ~2 s mais rápido, usa mais memória no celular)?
+
+**(c)** Conferir no celular: a tela do rival da Campanha abre em ~1 s? A linha dourada sobe na tela de carregamento da corrida?

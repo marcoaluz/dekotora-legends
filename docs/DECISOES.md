@@ -3946,3 +3946,7 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   (opção B, muda a stack: decisão do Marco) quando vier a assinatura VIP.
 - Pré-requisitos de segurança antes de vender: `ProfileStore.sync_from_client` deixa de adotar o perfil inteiro do cliente;
   o servidor ignora `Settings.dev_unlock`; `_sanitize_loadout` só aceita cabine paga com direito ativo.
+
+## 2026-11-17 · T-445 · carregamentos (decisão técnica)
+
+- `load_threaded_request` sempre SEM sub-threads (3º argumento `false`) no jogo; com sub-threads, um `load()` da thread principal espera a leitura inteira (Campanha 15 s).

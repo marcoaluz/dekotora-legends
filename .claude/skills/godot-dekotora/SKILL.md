@@ -1948,3 +1948,10 @@ Armadilhas:
 - Demos da linha das batidas: `--demo=result_crash` (com a linha) e `--demo=result_clean` (nada custou).
 - `game/tools_dev/measure_economy_t432.gd` grava `hits` (por tipo, mais `side_log`) e `side_scuff`.
 - Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=side_damage_t436`.
+
+## Carregamentos (T-445)
+
+- Medidor: `bash tools/measure_t445.sh campaign|garage`. Imprime as linhas `FLOW_T445` (cada etapa do caminho) e `LOAD_T208` (leitura da corrida). Flags: `--menu-wait=S`, `--intro-wait=S`, `--no-prefetch`, `--no-warmup`, `--hold=LISTA`.
+- Armadilha 1: `load_threaded_request(..., true)` (com sub-threads) trava a thread principal: um `load()` feito durante a leitura espera a leitura inteira. No jogo, use sempre o 3º argumento `false`.
+- Armadilha 2: `queue_redraw` e `scale` não aparecem com `RenderingServer.force_draw` no meio de um `_ready`; para animar nesse caso use `position`.
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=loading_t445` (5 testes).
