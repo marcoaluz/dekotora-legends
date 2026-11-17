@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-447 | APK de teste com todos os ajustes (economia T-434/T-436 com interruptores desligados, protocolo 34, sons T-444, otimização T-445, placa T-446, arte do duelo T-441b); só depois da T-444, T-445 e T-446; seguir docs/RELEASE_ANDROID.md | Marco (2026-11-17) | fácil | ajudante-rapido | fila (espera T-444, T-445, T-446) | 2026-11-17 | |
 | T-446 | Placa/pórtico de chegada mais bonita e detalhada (Marco 2026-11-17); depois da T-445 (mesma cena da corrida) | Marco (2026-11-17) | difícil | especialista | fila | 2026-11-17 | |
 | T-445 | Otimização e loadings demorados (tela do rival antes da corrida e outros): medir, achar gargalos, corrigir o que for seguro (PC e celular), antes/depois | Marco (2026-11-17) | difícil | especialista | em andamento | 2026-11-17 | |
 | T-444 | Sons da T-414 que o Marco escolheu (docs/audio_t414, ex.: 08_assinatura_B_atmosfera_e_entrada e outros) não foram aplicados antes de começar o jogo: achar a causa e aplicar os escolhidos | Marco (2026-11-17) | difícil | especialista | em andamento | 2026-11-17 | |
