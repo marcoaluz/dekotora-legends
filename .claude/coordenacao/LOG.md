@@ -1742,3 +1742,12 @@ Formato em `docs/AGENTES.md`.
 - Feito: docs da T-439: seção "T-439 (conta e loja)" em CONFERENCIA_MARCO com as 17 perguntas (cópia exata da seção j); linha T-439 em STATUS logo abaixo de "Economia nova (T-434)"; link para CONTA_LOJA em MULTIPLAYER ("Perfis e economia").
 - Arquivos: docs/CONFERENCIA_MARCO.md, docs/STATUS.md, docs/MULTIPLAYER.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
 - Observação: commit com Co-Authored-By Haiku 5.5 (o ambiente pediu Haiku; a tarefa pedia Sonnet 5.5). Cópia das perguntas conferida com diff (linhas 603-624 de CONTA_LOJA). Sem push.
+
+## 2026-11-16 23:40 · T-441 · coordenador (sessão na nuvem) · PRECISA MARCO
+- Feito: 9 artes de guardião do duelo (1024x1280, fundo transparente, relevo 3D) em `game/assets/textures/duel/guardians/` (chefes 1 a 7, lobo do trovão do Kaito, kitsune da Aiko) e os 3 letreiros (`title_duelo/duel/taiketsu.png`, mesmo tamanho 1024x560) refeitos em 3D. `DuelGuardians` (novo, dados puros) devolve a arte e a cor da aura de cada lado; `DuelStage.guardians` e `DuelIntro.guardians` recebem o par; a corrida monta o par só offline com rival da rota. Rival comum, online e piloto não escolhido = Raijin/Fujin como antes.
+- NÃO rodei o Godot (a sessão na nuvem não tem): falta `godot --headless --path game --import` (classe nova + texturas novas), `-- --only=duel` e ver a abertura no PC. Os `.import` das 9 artes foram escritos à mão a partir do `fujin.png.import` (VRAM + mipmaps, sem uid: o Godot cria).
+- Arte feita por código (canvas + relevo por mapa de altura em numpy), fora do `make_duel_art.gd`: rodar `make_duel_art.gd -- --only=title` SOBRESCREVE os letreiros novos.
+- Peso: 13 MB de PNG no repositório; no APK são 9 texturas 1024x1280 comprimidas (estimativa de 12 a 15 MB a mais). Se pesar, reduzir para 768x960.
+- Pendências do Marco: aprovar o visual; os chefes 1 e 6 são os dois dragões (vermelho x grafite/jade); o chefe 7 usa as duas máscaras juntas.
+- Arquivos: game/assets/textures/duel/guardians/*, game/assets/textures/duel/title_*.png, game/scripts/road3d/duel_guardians.gd, duel_stage.gd, duel_intro.gd, race_scene_3d.gd, game/tests/test_duel_guardians_t441.gd
+

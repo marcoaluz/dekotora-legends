@@ -34,6 +34,7 @@ var audio: RaceAudio
 var rival_engine: EngineAudio
 var rival_horn: String = "horn_musical_1"
 var rival_figure: String = ""            # T-301: RivalFigure id standing next to the rival's truck ("" = none)
+var guardians: Array[Dictionary] = DuelGuardians.classic()   # T-441: [player, rival] guardian art + aura colour
 var figure: RivalFigure
 ## T-301: the 3D figure from this quality up (Baixa = only the portrait on the band).
 const FIGURE_MIN_QUALITY: int = 1
@@ -84,6 +85,8 @@ func setup(kind_: String, _tod: TimeOfDay, trucks_: Array[TruckNode], pair_: Arr
 	_layer.add_child(band)
 	if kind == DuelPlan.FULL:
 		stage = DuelStage.new()
+		if guardians.size() == 2:
+			stage.guardians = guardians
 		add_child(stage)
 		var q: int = int(st.get("quality")) if st != null else 1
 		stage.build(q)
