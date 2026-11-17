@@ -318,11 +318,11 @@ SOURCES.update({
 _R = {"group": "pinturas", "task": "T-337", "reward_of": "boss_kanto", "rarity": "lendaria", "fame_min": 60}
 PIECES += [
     dict(_R, id="mural_ryu_t337", kind="mural", name="Mural: Dragão de Daigo e Determinação (exclusivo)",
-         R=("ryu_mural_r", False), L=("ryu_mural_l", False), price=60000, fame=46),
+         R=("ryu_mural_r", False), L=("ryu_mural_l", False), price=90000, fame=52),
     dict(_R, id="rearpaint_ryu_t337", kind="rear", name="Traseira: Olho do Dragão de Daigo (exclusiva)", src="ryu_rear",
-         price=30000, fame=26),
+         price=45000, fame=30),
     dict(_R, id="roofpaint_ryu_t337", kind="roof", name="Teto: Dragão de Daigo e a Força (exclusivo)", src="ryu_roof",
-         price=24000, fame=20),
+         price=36000, fame=24),
 ]   # nomes em ingles: game/data/i18n/en.json (a ferramenta so confere o pt-BR)
 
 
@@ -373,11 +373,11 @@ SOURCES.update({
 _Wr = {"group": "wallpapers", "task": "T-397", "reward_of": "boss_punk", "rarity": "lendaria", "fame_min": 60}
 PIECES += [
     dict(_Wr, id="wall_reika_gatos", kind="mural", name="Nakamura · Gatos de pelúcia (laterais)",
-         name_en="Nakamura · Plush cats (sides)", R=("reika_gato_r", False), L=("reika_gato_l", False), price=60000, fame=46),
+         name_en="Nakamura · Plush cats (sides)", R=("reika_gato_r", False), L=("reika_gato_l", False), price=90000, fame=52),
     dict(_Wr, id="wallrear_reika_urso", kind="rear", name="Nakamura · Ursinho do torii (traseira)",
-         name_en="Nakamura · Teddy bear at the torii (rear)", src="reika_urso_rear", price=30000, fame=26),
+         name_en="Nakamura · Teddy bear at the torii (rear)", src="reika_urso_rear", price=45000, fame=30),
     dict(_Wr, id="wallroof_reika_urso", kind="roof", name="Nakamura · Ursinho da caveira (teto)",
-         name_en="Nakamura · Teddy bear on the skull (roof)", src="reika_urso_top", price=24000, fame=20),
+         name_en="Nakamura · Teddy bear on the skull (roof)", src="reika_urso_top", price=36000, fame=24),
 ]
 
 
@@ -423,11 +423,151 @@ _Wm = {"group": "wallpapers", "task": "T-398", "reward_of": "boss_veteran", "rar
 PIECES += [
     dict(_Wm, id="wall_mori_tigre", kind="mural", name="Mori · Tigre branco e o vale dos templos (laterais)",
          name_en="Mori · White tiger and the temple valley (sides)", R=("mori_tigre_r", False), L=("mori_vale_l", False),
-         price=60000, fame=46),
+         price=90000, fame=52),
     dict(_Wm, id="wallrear_mori_tigre", kind="rear", name="Mori · Tigre branco na moldura de sakura (traseira)",
-         name_en="Mori · White tiger in the sakura frame (rear)", src="mori_tigre_rear", price=30000, fame=26),
+         name_en="Mori · White tiger in the sakura frame (rear)", src="mori_tigre_rear", price=45000, fame=30),
     dict(_Wm, id="wallroof_mori_tigre", kind="roof", name="Mori · Tigre branco entre as nuvens (teto)",
-         name_en="Mori · White tiger among the clouds (roof)", src="mori_tigre_top", price=24000, fame=20),
+         name_en="Mori · White tiger among the clouds (roof)", src="mori_tigre_top", price=36000, fame=24),
+]
+# (2026-11-15, commit c4d72b3d: as pinturas de chefe subiram para 90.000/+52, 45.000/+30, 36.000/+24 nos .tres; a tabela
+# acompanha desde a T-458 para a ferramenta nao voltar os valores antigos ao regravar os .tres.)
+
+
+# ------------------------------------------------------------------------------------------------ T-458
+# Pinturas que o Marco fez para os caminhoes de 3 chefes (pastas "Pintura_caminhao" / "pintura_Caminhão", PNG de IA):
+#   Miyuki Kanzaki (boss_geisha, f05 + revanche f10), Ren Kurogane (boss_drift, f04 + revanche f09) e
+#   Renji Kuroda (boss_suit, f11, um encontro so: reward_wins = 1).
+# Cada pasta tem 4 imagens que ja vem nas proporcoes do jogo: 2 de 3:1 (2172x724, os dois lados), 1 de 1,2:1 (1374x1145,
+# traseira) e 1 de 1:3 (724x2172, teto EM PE: o alto da imagem vai na frente do caminhao). Nenhuma sobra.
+# Mesma regra da T-397/T-398: SEM espelho e SEM recorte nosso. Os nomes dos arquivos nao dizem o lado, entao o lado segue a
+# regra do mural (cabeca/rosto para a FRENTE do caminhao: no lado esquerdo a frente e a esquerda da imagem):
+#   Kanzaki: "Elegancia..." (kanji 美 a esquerda, rosto virado a esquerda) = esquerdo; "Gueixa..." (kanji 雅 a direita) =
+#            direito -> o kanji fica na frente nos dois lados. Kanji (美, 雅, 姫): nunca espelhar.
+#   Kurogane: "...sob a Lua Cheia" (fenix voando para a esquerda) = esquerdo; "...Lua Japonesa" (para a direita) = direito.
+#   Kuroda: "...Montanhas e Nuvens" (cabeca a esquerda) = esquerdo; "...Lua Tempestuosa" (cabeca a direita) = direito.
+PERSON_PAINTS += ("Pintura_caminhao", "Pintura_Caminhão")   # (comparados sem caixa: "pintura_Caminhão" tambem entra)
+OUT_T458 = "game/assets/vehicles/dekotora/paint_t458"
+SRC_T458_MIYUKI = PERSON_DIR + "/Miyuki Kanzaki - Queixa/Pintura_caminhao"
+SRC_T458_REN = PERSON_DIR + "/Ren Kurogane - Jovem/pintura_Caminhão"
+SRC_T458_RENJI = PERSON_DIR + "/Renji Kuroda - Homem com terno/Pintura_caminhao"
+
+
+def _origin_t458(who: str, folder: str) -> str:
+    return ("arte do Marco (pintura do caminhão d%s, docs/Personagens/%s), uso por decisão dele (grupo Wallpapers, T-458; "
+            "ver docs/CREDITOS_MURAIS.md)" % (who, folder))
+
+
+NEON_EYE = (0.55, 0.85, 1.0)            # olho azul-ciano da fenix
+NEON_CYAN = (0.3, 0.85, 1.0)
+NEON_VIOLET = (0.72, 0.3, 1.0)
+DRAGON_EYE = (0.3, 1.0, 0.45)           # olho verde do dragao
+_KZ = {"group": "Kanzaki", "task": "T-458", "out": OUT_T458, "base": SRC_T458_MIYUKI,
+       "origin": _origin_t458("a Miyuki Kanzaki", "Miyuki Kanzaki - Queixa")}
+_KG = {"group": "Kurogane", "task": "T-458", "out": OUT_T458, "base": SRC_T458_REN,
+       "origin": _origin_t458("o Ren Kurogane", "Ren Kurogane - Jovem")}
+_KD = {"group": "Kuroda", "task": "T-458", "out": OUT_T458, "base": SRC_T458_RENJI,
+       "origin": _origin_t458("o Renji Kuroda", "Renji Kuroda - Homem com terno")}
+SOURCES.update({
+    # ---- Miyuki Kanzaki: gueixa de quimono verde e ouro, cerejeiras, casa de cha, Fuji; kanji dourados
+    # gueixa a direita com leque, kanji 美 dourado a esquerda, cascata e Fuji a esquerda, lanternas acesas na varanda
+    "kanzaki_gueixa_l": dict(_KZ, src="Elegância sob as cerejeiras do Japão.png", text=True, max=(1536, 512),
+                             focus=(0.59, 0.3), mural_fy=0.5,
+                             glow=[(0.2, 0.47, 0.3, 0.4, KGOLD, 0.34, 0.9), (0.436, 0.56, 0.035, 0.05, WARM, 0.34, 1.1),
+                                   (0.355, 0.635, 0.03, 0.04, WARM, 0.34, 1.0), (0.825, 0.58, 0.035, 0.05, WARM, 0.34, 1.1),
+                                   (0.89, 0.64, 0.03, 0.05, WARM, 0.34, 1.0), (0.925, 0.8, 0.04, 0.05, WARM, 0.34, 1.0)]),
+    # gueixa a esquerda com leque, kanji 雅 dourado a direita, ponte vermelha e cascata, lanternas
+    "kanzaki_gueixa_r": dict(_KZ, src="Gueixa sob Cerejeiras Douradas.png", text=True, max=(1536, 512),
+                             focus=(0.42, 0.3), mural_fy=0.5,
+                             glow=[(0.81, 0.43, 0.36, 0.32, KGOLD, 0.34, 0.9), (0.195, 0.53, 0.035, 0.05, WARM, 0.34, 1.1),
+                                   (0.636, 0.67, 0.035, 0.05, WARM, 0.34, 1.1), (0.715, 0.7, 0.035, 0.05, WARM, 0.34, 1.0),
+                                   (0.79, 0.88, 0.03, 0.04, WARM, 0.34, 1.0)]),
+    # retrato da princesa (rosto de frente), kanji 姫 dourado a esquerda, lanterna a direita
+    "kanzaki_princesa_rear": dict(_KZ, src="Retrato da Princesa sob as Cerejeiras.png", text=True, max=(768, 640),
+                                  focus=(0.56, 0.45),
+                                  glow=[(0.17, 0.54, 0.18, 0.17, KGOLD, 0.34, 0.9),
+                                        (0.945, 0.645, 0.05, 0.07, WARM, 0.34, 1.1)]),
+    # jardim ao luar: cerejeira, Fuji com a lua, casa de cha, escada de pedra, lanternas (em pe: a cerejeira na frente)
+    "kanzaki_jardim_top": dict(_KZ, src="Jardim Japonês ao Luar com Cerejeiras.png", text=False, max=(320, 960),
+                               roof_upright=True, roof_own_aspect=True, focus=(0.5, 0.5),
+                               glow=[(0.6, 0.464, 0.02, 0.02, None, None, 0.6), (0.22, 0.68, 0.035, 0.03, WARM, 0.34, 1.1),
+                                     (0.81, 0.705, 0.015, 0.02, WARM, 0.34, 1.0), (0.66, 0.64, 0.05, 0.03, WARM, 0.34, 0.9)]),
+    # ---- Ren Kurogane: fenix de neon violeta e ciano sob a lua cheia
+    # fenix voando para a esquerda (olho ciano), lua cheia e pagode a esquerda
+    "kurogane_fenix_l": dict(_KG, src="Fênix Neon sob a Lua Cheia.png", text=False, max=(1536, 512), focus=(0.27, 0.45),
+                             mural_fy=0.5,
+                             glow=[(0.271, 0.437, 0.03, 0.03, NEON_EYE, 0.36, 1.4), (0.164, 0.178, 0.2, 0.2, None, None, 0.45),
+                                   (0.073, 0.52, 0.06, 0.12, PINK, 0.36, 0.8), (0.55, 0.5, 1.5, 0.6, NEON_CYAN, 0.32, 0.5),
+                                   (0.55, 0.5, 1.5, 0.6, NEON_VIOLET, 0.3, 0.4)]),
+    # fenix voando para a direita (olho ciano), lua cheia e pagode a direita
+    "kurogane_fenix_r": dict(_KG, src="Fênix Neon Sob a Lua Japonesa.png", text=False, max=(1536, 512), focus=(0.72, 0.5),
+                             mural_fy=0.5,
+                             glow=[(0.721, 0.519, 0.03, 0.03, NEON_EYE, 0.36, 1.4), (0.755, 0.205, 0.2, 0.2, None, None, 0.45),
+                                   (0.936, 0.63, 0.06, 0.12, PINK, 0.36, 0.8), (0.45, 0.5, 1.5, 0.6, NEON_CYAN, 0.32, 0.5),
+                                   (0.45, 0.5, 1.5, 0.6, NEON_VIOLET, 0.3, 0.4)]),
+    # fenix de frente, asas abertas, lua cheia atras da cabeca
+    "kurogane_fenix_rear": dict(_KG, src="Fênix Elétrica Sob a Lua Cheia.png", text=False, max=(768, 640), focus=(0.5, 0.4),
+                                glow=[(0.4745, 0.371, 0.02, 0.02, NEON_EYE, 0.36, 1.4),
+                                      (0.527, 0.371, 0.02, 0.02, NEON_EYE, 0.36, 1.4), (0.5, 0.164, 0.22, 0.22, None, None, 0.4),
+                                      (0.5, 0.5, 0.7, 0.6, NEON_CYAN, 0.32, 0.5), (0.5, 0.5, 0.7, 0.6, NEON_VIOLET, 0.3, 0.4)]),
+    # fenix subindo para a lua (em pe: a cabeca e a lua na frente)
+    "kurogane_fenix_top": dict(_KG, src="Fênix Neon Ascendendo sob a Lua Celestial.png", text=False, max=(320, 960),
+                               roof_upright=True, roof_own_aspect=True, focus=(0.5, 0.45),
+                               glow=[(0.732, 0.439, 0.012, 0.012, NEON_EYE, 0.36, 1.4),
+                                     (0.615, 0.177, 0.07, 0.07, None, None, 0.4), (0.5, 0.5, 0.2, 0.55, NEON_CYAN, 0.32, 0.5),
+                                     (0.5, 0.5, 0.2, 0.55, NEON_VIOLET, 0.3, 0.4)]),
+    # ---- Renji Kuroda: dragao oriental preto e dourado de olhos verdes, montanhas, Fuji, pagode, tempestade
+    # cabeca do dragao a esquerda (olho verde), Fuji e pagode aceso a direita
+    "kuroda_dragao_l": dict(_KD, src="Dragão Oriental Entre Montanhas e Nuvens.png", text=False, max=(1536, 512),
+                            focus=(0.2, 0.4), mural_fy=0.5,
+                            glow=[(0.221, 0.342, 0.04, 0.04, DRAGON_EYE, 0.38, 1.5),
+                                  (0.755, 0.38, 0.1, 0.2, WARM, 0.34, 1.0)]),
+    # cabeca do dragao a direita (olho verde), lua, Fuji e pagode aceso a esquerda
+    "kuroda_dragao_r": dict(_KD, src="Dragão Oriental sob a Lua Tempestuosa.png", text=False, max=(1536, 512),
+                            focus=(0.8, 0.38), mural_fy=0.5,
+                            glow=[(0.78, 0.333, 0.04, 0.04, DRAGON_EYE, 0.38, 1.5),
+                                  (0.327, 0.137, 0.17, 0.17, None, None, 0.45), (0.214, 0.478, 0.08, 0.16, WARM, 0.34, 1.0)]),
+    # cara do dragao de frente, olhos verdes
+    "kuroda_dragao_rear": dict(_KD, src="Dragão Oriental entre Montanhas Tempestuosas.png", text=False, max=(768, 640),
+                               focus=(0.5, 0.45),
+                               glow=[(0.405, 0.398, 0.045, 0.035, DRAGON_EYE, 0.38, 1.5),
+                                     (0.595, 0.398, 0.045, 0.035, DRAGON_EYE, 0.38, 1.5)]),
+    # escamas do dragao e nuvens douradas (padrao; sem frente/tras)
+    "kuroda_escamas_top": dict(_KD, src="Escamas de Dragão e Nuvens Douradas.png", text=False, max=(320, 960),
+                               roof_upright=True, roof_own_aspect=True, focus=(0.5, 0.5),
+                               glow=[(0.5, 0.5, 0.2, 0.55, KGOLD, 0.3, 0.45)]),
+})
+# price/fame: o padrao atual das pinturas de chefe (Daigo Tanaka, Reika Nakamura, Takeshi Mori). Vem de graca na vitoria que libera.
+_Wk = {"group": "wallpapers", "task": "T-458", "rarity": "lendaria", "fame_min": 60}
+PIECES += [
+    dict(_Wk, reward_of="boss_geisha", id="wall_kanzaki_gueixa", kind="mural",
+         name="Kanzaki · Gueixa dourada sob as cerejeiras (laterais)",
+         name_en="Kanzaki · Golden geisha under the cherry blossoms (sides)",
+         R=("kanzaki_gueixa_r", False), L=("kanzaki_gueixa_l", False), price=90000, fame=52),
+    dict(_Wk, reward_of="boss_geisha", id="wallrear_kanzaki_princesa", kind="rear",
+         name="Kanzaki · Princesa das cerejeiras (traseira)", name_en="Kanzaki · Cherry blossom princess (rear)",
+         src="kanzaki_princesa_rear", price=45000, fame=30),
+    dict(_Wk, reward_of="boss_geisha", id="wallroof_kanzaki_jardim", kind="roof",
+         name="Kanzaki · Jardim ao luar (teto)", name_en="Kanzaki · Moonlit garden (roof)",
+         src="kanzaki_jardim_top", price=36000, fame=24),
+    dict(_Wk, reward_of="boss_drift", id="wall_kurogane_fenix", kind="mural",
+         name="Kurogane · Fênix neon sob a lua (laterais)", name_en="Kurogane · Neon phoenix under the moon (sides)",
+         R=("kurogane_fenix_r", False), L=("kurogane_fenix_l", False), price=90000, fame=52),
+    dict(_Wk, reward_of="boss_drift", id="wallrear_kurogane_fenix", kind="rear",
+         name="Kurogane · Fênix elétrica na lua cheia (traseira)",
+         name_en="Kurogane · Electric phoenix at the full moon (rear)", src="kurogane_fenix_rear", price=45000, fame=30),
+    dict(_Wk, reward_of="boss_drift", id="wallroof_kurogane_fenix", kind="roof",
+         name="Kurogane · Fênix subindo para a lua (teto)", name_en="Kurogane · Phoenix rising to the moon (roof)",
+         src="kurogane_fenix_top", price=36000, fame=24),
+    dict(_Wk, reward_of="boss_suit", id="wall_kuroda_dragao", kind="mural",
+         name="Kuroda · Dragão oriental entre as montanhas (laterais)",
+         name_en="Kuroda · Eastern dragon among the mountains (sides)",
+         R=("kuroda_dragao_r", False), L=("kuroda_dragao_l", False), price=90000, fame=52),
+    dict(_Wk, reward_of="boss_suit", id="wallrear_kuroda_dragao", kind="rear",
+         name="Kuroda · Olhar do dragão na tempestade (traseira)", name_en="Kuroda · Dragon's gaze in the storm (rear)",
+         src="kuroda_dragao_rear", price=45000, fame=30),
+    dict(_Wk, reward_of="boss_suit", id="wallroof_kuroda_escamas", kind="roof",
+         name="Kuroda · Escamas de dragão e nuvens douradas (teto)",
+         name_en="Kuroda · Dragon scales and golden clouds (roof)", src="kuroda_escamas_top", price=36000, fame=24),
 ]
 
 

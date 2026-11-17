@@ -2087,5 +2087,14 @@
  "onboard.summary_char": "Character",
  "onboard.summary_cab": "Cab",
  "onboard.summary_body": "Truck",
- "onboard.summary_hint": "All of this changes later: cab, truck and colours in the garage; name and character in Options > Account."
+ "onboard.summary_hint": "All of this changes later: cab, truck and colours in the garage; name and character in Options > Account.",
+ "part.wall_kanzaki_gueixa": "Kanzaki · Golden geisha under the cherry blossoms (sides)",
+ "part.wallrear_kanzaki_princesa": "Kanzaki · Cherry blossom princess (rear)",
+ "part.wallroof_kanzaki_jardim": "Kanzaki · Moonlit garden (roof)",
+ "part.wall_kurogane_fenix": "Kurogane · Neon phoenix under the moon (sides)",
+ "part.wallrear_kurogane_fenix": "Kurogane · Electric phoenix at the full moon (rear)",
+ "part.wallroof_kurogane_fenix": "Kurogane · Phoenix rising to the moon (roof)",
+ "part.wall_kuroda_dragao": "Kuroda · Eastern dragon among the mountains (sides)",
+ "part.wallrear_kuroda_dragao": "Kuroda · Dragon's gaze in the storm (rear)",
+ "part.wallroof_kuroda_escamas": "Kuroda · Dragon scales and golden clouds (roof)"
 }

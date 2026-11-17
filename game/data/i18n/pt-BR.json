@@ -2087,5 +2087,14 @@
  "onboard.summary_char": "Personagem",
  "onboard.summary_cab": "Cabine",
  "onboard.summary_body": "Caminhão",
- "onboard.summary_hint": "Tudo isso muda depois: cabine, caminhão e cores na garagem; nome e personagem em Opções > Conta."
+ "onboard.summary_hint": "Tudo isso muda depois: cabine, caminhão e cores na garagem; nome e personagem em Opções > Conta.",
+ "part.wall_kanzaki_gueixa": "Kanzaki · Gueixa dourada sob as cerejeiras (laterais)",
+ "part.wallrear_kanzaki_princesa": "Kanzaki · Princesa das cerejeiras (traseira)",
+ "part.wallroof_kanzaki_jardim": "Kanzaki · Jardim ao luar (teto)",
+ "part.wall_kurogane_fenix": "Kurogane · Fênix neon sob a lua (laterais)",
+ "part.wallrear_kurogane_fenix": "Kurogane · Fênix elétrica na lua cheia (traseira)",
+ "part.wallroof_kurogane_fenix": "Kurogane · Fênix subindo para a lua (teto)",
+ "part.wall_kuroda_dragao": "Kuroda · Dragão oriental entre as montanhas (laterais)",
+ "part.wallrear_kuroda_dragao": "Kuroda · Olhar do dragão na tempestade (traseira)",
+ "part.wallroof_kuroda_escamas": "Kuroda · Escamas de dragão e nuvens douradas (teto)"
 }

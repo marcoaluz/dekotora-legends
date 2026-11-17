@@ -23571,6 +23571,807 @@
       },
       "roofbox": "box",
       "deck_tail": true
+    },
+    {
+      "id": "wall_kanzaki_gueixa",
+      "name": "Kanzaki · Gueixa dourada sob as cerejeiras (laterais)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão da Miyuki Kanzaki, docs/Personagens/Miyuki Kanzaki - Queixa), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_r_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.42,
+              0.3
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_r_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.225,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.42,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_l_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.59,
+              0.3
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_gueixa_l_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.225,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.59,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Elegância sob as cerejeiras do Japão.png",
+          "Gueixa sob Cerejeiras Douradas.png"
+        ],
+        "task": "T-458"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wallrear_kanzaki_princesa",
+      "name": "Kanzaki · Princesa das cerejeiras (traseira)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão da Miyuki Kanzaki, docs/Personagens/Miyuki Kanzaki - Queixa), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_princesa_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_princesa_rear_emit.png",
+            "aspect": 1.17,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.025,
+              0.0,
+              0.975,
+              1.0
+            ],
+            "focus": [
+              0.549,
+              0.45
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_princesa_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_princesa_rear_emit.png",
+            "aspect": 2.2,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.17727,
+              1.0,
+              0.54545
+            ],
+            "focus": [
+              0.56,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_princesa_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_princesa_rear_emit.png",
+            "aspect": 5.0,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.33,
+              1.0,
+              0.24
+            ],
+            "focus": [
+              0.56,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Retrato da Princesa sob as Cerejeiras.png"
+        ],
+        "task": "T-458"
+      }
+    },
+    {
+      "id": "wallroof_kanzaki_jardim",
+      "name": "Kanzaki · Jardim ao luar (teto)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão da Miyuki Kanzaki, docs/Personagens/Miyuki Kanzaki - Queixa), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kanzaki_jardim_top.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kanzaki_jardim_top_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              320,
+              960
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Jardim Japonês ao Luar com Cerejeiras.png"
+        ],
+        "task": "T-458"
+      }
+    },
+    {
+      "id": "wall_kurogane_fenix",
+      "name": "Kurogane · Fênix neon sob a lua (laterais)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Ren Kurogane, docs/Personagens/Ren Kurogane - Jovem), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_r_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.72,
+              0.5
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_r_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.425,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.72,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_l_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.27,
+              0.45
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_l_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.375,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.27,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Fênix Neon Sob a Lua Japonesa.png",
+          "Fênix Neon sob a Lua Cheia.png"
+        ],
+        "task": "T-458"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wallrear_kurogane_fenix",
+      "name": "Kurogane · Fênix elétrica na lua cheia (traseira)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Ren Kurogane, docs/Personagens/Ren Kurogane - Jovem), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_rear_emit.png",
+            "aspect": 1.17,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0125,
+              0.0,
+              0.975,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.4
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_rear_emit.png",
+            "aspect": 2.2,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.12727,
+              1.0,
+              0.54545
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_rear_emit.png",
+            "aspect": 5.0,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.28,
+              1.0,
+              0.24
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Fênix Elétrica Sob a Lua Cheia.png"
+        ],
+        "task": "T-458"
+      }
+    },
+    {
+      "id": "wallroof_kurogane_fenix",
+      "name": "Kurogane · Fênix subindo para a lua (teto)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Ren Kurogane, docs/Personagens/Ren Kurogane - Jovem), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_top.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kurogane_fenix_top_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              320,
+              960
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.45
+            ],
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Fênix Neon Ascendendo sob a Lua Celestial.png"
+        ],
+        "task": "T-458"
+      }
+    },
+    {
+      "id": "wall_kuroda_dragao",
+      "name": "Kuroda · Dragão oriental entre as montanhas (laterais)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Renji Kuroda, docs/Personagens/Renji Kuroda - Homem com terno), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_r_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.8,
+              0.38
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_r_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.305,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.8,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_l_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.2,
+              0.4
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_l_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.325,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.2,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Dragão Oriental Entre Montanhas e Nuvens.png",
+          "Dragão Oriental sob a Lua Tempestuosa.png"
+        ],
+        "task": "T-458"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wallrear_kuroda_dragao",
+      "name": "Kuroda · Olhar do dragão na tempestade (traseira)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Renji Kuroda, docs/Personagens/Renji Kuroda - Homem com terno), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_rear_emit.png",
+            "aspect": 1.17,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0125,
+              0.0,
+              0.975,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.45
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_rear_emit.png",
+            "aspect": 2.2,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.17727,
+              1.0,
+              0.54545
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_dragao_rear_emit.png",
+            "aspect": 5.0,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.33,
+              1.0,
+              0.24
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Dragão Oriental entre Montanhas Tempestuosas.png"
+        ],
+        "task": "T-458"
+      }
+    },
+    {
+      "id": "wallroof_kuroda_escamas",
+      "name": "Kuroda · Escamas de dragão e nuvens douradas (teto)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Renji Kuroda, docs/Personagens/Renji Kuroda - Homem com terno), uso por decisão dele (grupo Wallpapers, T-458; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t458/kuroda_escamas_top.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t458/kuroda_escamas_top_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              320,
+              960
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Escamas de Dragão e Nuvens Douradas.png"
+        ],
+        "task": "T-458"
+      }
     }
   ]
 }

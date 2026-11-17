@@ -1,0 +1,62 @@
+{
+ "kanzaki_gueixa_l": {
+  "src": "Elegância sob as cerejeiras do Japão.png",
+  "md5": "7b316d0d50cc66e3cd610f22c2b27f34",
+  "spec": "41d328443a7f"
+ },
+ "kanzaki_gueixa_r": {
+  "src": "Gueixa sob Cerejeiras Douradas.png",
+  "md5": "f46e5d3d4ed99447ff1a00cbad9a31f7",
+  "spec": "2378316d55f1"
+ },
+ "kanzaki_jardim_top": {
+  "src": "Jardim Japonês ao Luar com Cerejeiras.png",
+  "md5": "2924248fadf3500069aa7c18e16e2e07",
+  "spec": "dad53888b7f5"
+ },
+ "kanzaki_princesa_rear": {
+  "src": "Retrato da Princesa sob as Cerejeiras.png",
+  "md5": "2dca5f7bed6178ec88ee20c5b5800a35",
+  "spec": "ad3c5cc0db5e"
+ },
+ "kuroda_dragao_l": {
+  "src": "Dragão Oriental Entre Montanhas e Nuvens.png",
+  "md5": "730fc20f9086bf52490e8f807689cdd6",
+  "spec": "995d04fb2a1d"
+ },
+ "kuroda_dragao_r": {
+  "src": "Dragão Oriental sob a Lua Tempestuosa.png",
+  "md5": "8d69429661fd84b99bca3b9ae33c85ff",
+  "spec": "28e76c973109"
+ },
+ "kuroda_dragao_rear": {
+  "src": "Dragão Oriental entre Montanhas Tempestuosas.png",
+  "md5": "67a770bfa243cb790cb3a751c451a799",
+  "spec": "18b257da501e"
+ },
+ "kuroda_escamas_top": {
+  "src": "Escamas de Dragão e Nuvens Douradas.png",
+  "md5": "9628994ad666278522665789489d6bb4",
+  "spec": "7bc545cc49e8"
+ },
+ "kurogane_fenix_l": {
+  "src": "Fênix Neon sob a Lua Cheia.png",
+  "md5": "347d7205f4d0a8e40badd8e11cccade4",
+  "spec": "951774a92bad"
+ },
+ "kurogane_fenix_r": {
+  "src": "Fênix Neon Sob a Lua Japonesa.png",
+  "md5": "d0c00b1b336efce86936d519548904c9",
+  "spec": "23c718e4cb53"
+ },
+ "kurogane_fenix_rear": {
+  "src": "Fênix Elétrica Sob a Lua Cheia.png",
+  "md5": "6a484f4d4f39838dbd1f77c60770ce3e",
+  "spec": "275eef08b583"
+ },
+ "kurogane_fenix_top": {
+  "src": "Fênix Neon Ascendendo sob a Lua Celestial.png",
+  "md5": "dc3851a1f1fe3773451c6af05d3588b2",
+  "spec": "1197cb8637a5"
+ }
+}
