@@ -3977,3 +3977,22 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - `rev_conflict` (outro servidor gravou no meio): este servidor para de gravar aquele save até o próximo login e avisa no console.
 - Teste de ponta a ponta sem internet: `ACCOUNT=1 bash tools/net_test.sh` sobe um Supabase FALSO local (`tools/fake_supabase_t454.py`)
   e tokens assinados por chaves de teste descartáveis (`game/tests/fixtures/jwt_test_*`, sem relação com o projeto real).
+
+## 2026-11-17 · T-458 · Pinturas dos caminhões da Miyuki Kanzaki, do Ren Kurogane e do Renji Kuroda (pedido do Marco)
+
+- As 4 imagens de cada chefe (`docs/Personagens/<chefe>/Pintura_caminhao` ou `pintura_Caminhão`) viraram 3 peças cada, no
+  mesmo sistema da T-397/T-398 (grupo Wallpapers, lendárias, sem espelho e sem recorte nosso; nome começa pelo sobrenome):
+  - Miyuki Kanzaki (`boss_geisha`, f05 + revanche f10): `wall_kanzaki_gueixa`, `wallrear_kanzaki_princesa`, `wallroof_kanzaki_jardim`.
+  - Ren Kurogane (`boss_drift`, f04 + revanche f09): `wall_kurogane_fenix`, `wallrear_kurogane_fenix`, `wallroof_kurogane_fenix`.
+  - Renji Kuroda (`boss_suit`, f11, 1 vitória): `wall_kuroda_dragao`, `wallrear_kuroda_dragao`, `wallroof_kuroda_escamas`.
+- Cada pasta já vinha com 2 imagens 3:1 (laterais), 1 de 1,2:1 (traseira) e 1 de 1:3 (teto): **nenhuma sobra**.
+- **Qual imagem vai em qual lado (escolha do Claude, os nomes dos arquivos não dizem):** a regra dos murais, cabeça/rosto
+  para a FRENTE do caminhão (no lado esquerdo a frente é a esquerda da imagem). Fênix e dragão: a cabeça a esquerda vai no
+  lado esquerdo. Miyuki: "Elegância..." (kanji 美 a esquerda) no esquerdo e "Gueixa sob Cerejeiras Douradas" (kanji 雅 a
+  direita) no direito: o kanji fica na frente nos dois lados. Trocar é uma linha em `lib/t299_murais.py` (pergunta na
+  conferência).
+- **Valores**: os ATUAIS das pinturas de chefe (Daigo, Reika Nakamura, Takeshi Mori, desde o commit c4d72b3d de
+  2026-11-15): mural ¥90.000 / +52, traseira ¥45.000 / +30, teto ¥36.000 / +24 (o pedido citava 60.000/30.000/24.000,
+  valores antigos). A tabela `lib/t299_murais.py` passou a ter esses valores também nas peças da T-337/T-397/T-398 (antes,
+  rodar a ferramenta voltaria os .tres aos valores antigos).
+- Peso: ETC2 +5,04 MB (1,68 MB por chefe). Protocolo de rede não mudou (continua 35).

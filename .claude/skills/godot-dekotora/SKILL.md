@@ -880,6 +880,12 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   Print destravado: `--demo --boss-won` (garagem). Prints `bash tools/capture_t337.sh`; testes `-- --only=paint_t337`.
 - Armadilha: a ferramenta só grava nome pt-BR que FALTA (a T-309 limpou kanji de nomes; antes ela revertia). O en.json é
   à mão (`tools/i18n_add.py ... --lang en`).
+- Pinturas de PERSONAGEM (T-397 Reika Nakamura, T-398 Takeshi Mori, T-458 Miyuki Kanzaki, Ren Kurogane e Renji Kuroda): copie o bloco T-458 de `lib/t299_murais.py`
+  (`base` = pasta do chefe, `reward_of`, `max`, `roof_upright`/`roof_own_aspect`, `name_en`); a pasta precisa estar em
+  `PERSON_PAINTS` (comparado sem caixa, em NFC). Lado sem nome no arquivo: cabeça/rosto para a frente (esquerdo = a
+  esquerda da imagem). Testes `-- --only=paint_t458`; prints `bash tools/capture_t458.sh`.
+- **Armadilha (T-458)**: a ferramenta REGRAVA os .tres com `price`/`fame` da tabela. Mudou valor de pinturas de chefe à mão
+  no .tres? Mude também na tabela, senão a próxima execução volta o valor antigo (aconteceu com o commit c4d72b3d).
 
 ## Modo de teste do Marco (T-268)
 

@@ -1935,3 +1935,53 @@ Assim, quase todo mundo vai escolher o médio. Quer dar alguma vantagem ao peque
 **(3) Google no celular.** Hoje o "Entrar com Google" do celular usa o navegador (entra e volta ao jogo). O jeito nativo
 do Android (a janelinha do Google) precisa do **nome do pacote definitivo**, que você ainda vai informar. Pode seguir
 assim no teste?
+
+## T-458 · pinturas dos caminhões da Miyuki Kanzaki, do Ren Kurogane e do Renji Kuroda (2026-11-17) — A CONFERIR
+
+**O que entrou:** as suas 12 imagens (4 de cada chefe) viraram 9 peças, 3 por chefe (o Mural é uma peça só, com um
+desenho em cada lado). Cada pasta tinha 2 imagens largas (os dois lados), 1 quase quadrada (traseira) e 1 comprida em pé
+(teto), então **nenhuma ficou sobrando**. Nada foi espelhado nem cortado; as suas imagens originais continuam nas pastas.
+
+| Chefe | Mural (laterais) | Pintura da traseira | Pintura do teto |
+| --- | --- | --- | --- |
+| Miyuki Kanzaki | "Kanzaki · Gueixa dourada sob as cerejeiras" (esquerdo: kanji 美; direito: kanji 雅) | "Kanzaki · Princesa das cerejeiras" (kanji 姫) | "Kanzaki · Jardim ao luar" |
+| Ren Kurogane | "Kurogane · Fênix neon sob a lua" | "Kurogane · Fênix elétrica na lua cheia" | "Kurogane · Fênix subindo para a lua" |
+| Renji Kuroda | "Kuroda · Dragão oriental entre as montanhas" | "Kuroda · Olhar do dragão na tempestade" | "Kuroda · Escamas de dragão e nuvens douradas" |
+
+Pela sua regra, são **lendárias** e vêm **de graça** depois de vencer o chefe **pela 2ª vez**: Ren na fase 4 e na
+revanche (fase 9), Miyuki na fase 5 e na revanche (fase 10). O **Renji** só aparece uma vez (fase 11), então as dele vêm
+na **1ª vitória**. À noite, os olhos, a lua, as lanternas e os kanji dourados acendem um pouco, como nos outros murais.
+
+**Conferir as imagens** (pasta `docs/capturas_t458/`):
+- `kanzaki_caminhao_dia.png`, `kurogane_caminhao_dia.png`, `kuroda_caminhao_dia.png`: lado esquerdo, lado direito,
+  traseira, teto e um caminhão menor (canter).
+- os mesmos com `_noite`: as 4 vistas à noite e o caminhão de Lona verde (a pintura vai na lona).
+- `kanzaki_garagem.png`, `kurogane_garagem.png`, `kuroda_garagem.png`: na garagem, destravadas (dia e noite).
+- `garagem_travada.png`: sem as vitórias, o cartão mostra o cadeado e "Vença Miyuki Kanzaki pela 2ª vez" (Renji:
+  "Vença Renji Kuroda").
+
+**Montar o caminhão de um chefe (editor de rivais):**
+1. Abra o jogo, ligue o **Modo Criador** e entre no **editor de rivais**. Escolha o chefe (Ren Kurogane, Miyuki Kanzaki
+   ou Renji Kuroda) e o nível.
+2. Na garagem do rival, vá em **DECORAÇÃO → PEÇAS → LATERAIS → Mural**, toque no filtro **WALLPAPERS** (ou TODOS) e
+   escolha a peça com o sobrenome do chefe ("Kanzaki ·", "Kurogane ·" ou "Kuroda ·"). No editor elas aparecem liberadas.
+3. **TRASEIRA → Pintura da traseira** e **TETO → Pintura do teto** (o teto só aparece em baú fechado, Lona verde,
+   graneleira e caçamba com lona).
+4. Salve o nível como sempre e gire o caminhão para ver os dois lados.
+
+**Na garagem normal (jogador):** as 9 aparecem nos mesmos lugares, com cadeado. Com o **Modo de teste** (Opções >
+Avançado) ficam liberadas para experimentar no seu caminhão.
+
+**Decidir:**
+1. **Valores**: usei os valores ATUAIS das pinturas de chefe (iguais às da Reika Nakamura, do Takeshi Mori e do Daigo Tanaka desde 15/11):
+   mural ¥90.000 / +52, traseira ¥45.000 / +30, teto ¥36.000 / +24. (O pedido falava em 60.000 / 30.000 / 24.000, que
+   eram os valores antigos.) Confirma?
+2. **Lados da Miyuki**: os nomes das imagens não diziam o lado. Pus "Elegância sob as cerejeiras do Japão" (kanji 美 à
+   esquerda) no **lado esquerdo** e "Gueixa sob Cerejeiras Douradas" (kanji 雅 à direita) no **lado direito**: assim o
+   kanji fica perto da cabine nos dois lados e o rosto dela olha para a frente. No Ren e no Renji a cabeça da fênix e do
+   dragão aponta para a frente do caminhão nos dois lados. Quer trocar algum lado?
+3. **Teto do Renji**: "Escamas de Dragão e Nuvens Douradas" é um padrão sem frente nem trás (ficou bonito em cima do
+   baú). Ok?
+
+O que pode dar errado: se uma pintura não aparecer no editor de rivais, confira o tipo de carga (o teto não existe na
+caçamba aberta nem no tanque). Para ver no celular é preciso um APK novo (+5 MB).

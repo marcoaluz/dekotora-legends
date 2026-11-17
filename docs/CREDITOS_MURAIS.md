@@ -300,3 +300,27 @@ em 1/4). Pinturas de chefe: lendárias, vêm de graça na 2ª vitória contra el
 - Origem das texturas de `game/assets/vehicles/dekotora/paint_t398/`: arte do Marco (pintura do caminhão do Takeshi Mori, `docs/Personagens/Takeshi Mori - Gordinho`), uso por decisão dele (T-398). Ferramenta `python -I tools/import_murais_t299.py` (blocos `mori_*` de `blender/scripts/lib/t299_murais.py`). Texturas: `mori_vale_l` (mural, lado esquerdo), `mori_tigre_r` (mural, lado direito), `mori_tigre_rear` (traseira) e `mori_tigre_top` (teto), cada uma com a emissão `_emit.png`.
 - Textura da lona estampada, `game/assets/vehicles/dekotora/tarp_t398/` (`fabric_detail.png` e `fabric_detail_nrm.png`): textura própria, gerada por `tools/gen_tarp_fabric_t398.py`.
 - **Peso medido**: ETC2 **+1,80 MB** para as pinturas e a lona da T-398.
+
+## T-458 · Pinturas dos caminhões da Miyuki Kanzaki, do Ren Kurogane e do Renji Kuroda (arte do Marco)
+
+Imagens que o Marco fez para os caminhões de 3 chefes; uso por decisão dele. Ferramenta `python -I tools/import_murais_t299.py`
+(bloco T-458 de `blender/scripts/lib/t299_murais.py`), texturas em `game/assets/vehicles/dekotora/paint_t458/` (cor JPG q92 +
+emissão PNG em 1/4). As originais (PNG 2172x724, 1374x1145, 724x2172) ficam onde estão; a textura é a imagem inteira
+reduzida (1536x512, 768x640, 320x960), sem espelho e sem recorte. Lendárias de chefe (2ª vitória; Renji na 1ª).
+
+| pasta / arquivo | uso no jogo |
+| --- | --- |
+| `Miyuki Kanzaki - Queixa/Pintura_caminhao/Elegância sob as cerejeiras do Japão.png` (kanji 美) | `wall_kanzaki_gueixa`, lado esquerdo |
+| `Miyuki Kanzaki - Queixa/Pintura_caminhao/Gueixa sob Cerejeiras Douradas.png` (kanji 雅) | `wall_kanzaki_gueixa`, lado direito |
+| `Miyuki Kanzaki - Queixa/Pintura_caminhao/Retrato da Princesa sob as Cerejeiras.png` (kanji 姫) | `wallrear_kanzaki_princesa` |
+| `Miyuki Kanzaki - Queixa/Pintura_caminhao/Jardim Japonês ao Luar com Cerejeiras.png` | `wallroof_kanzaki_jardim` (em pé) |
+| `Ren Kurogane - Jovem/pintura_Caminhão/Fênix Neon sob a Lua Cheia.png` | `wall_kurogane_fenix`, lado esquerdo |
+| `Ren Kurogane - Jovem/pintura_Caminhão/Fênix Neon Sob a Lua Japonesa.png` | `wall_kurogane_fenix`, lado direito |
+| `Ren Kurogane - Jovem/pintura_Caminhão/Fênix Elétrica Sob a Lua Cheia.png` | `wallrear_kurogane_fenix` |
+| `Ren Kurogane - Jovem/pintura_Caminhão/Fênix Neon Ascendendo sob a Lua Celestial.png` | `wallroof_kurogane_fenix` (em pé) |
+| `Renji Kuroda - Homem com terno/Pintura_caminhao/Dragão Oriental Entre Montanhas e Nuvens.png` | `wall_kuroda_dragao`, lado esquerdo |
+| `Renji Kuroda - Homem com terno/Pintura_caminhao/Dragão Oriental sob a Lua Tempestuosa.png` | `wall_kuroda_dragao`, lado direito |
+| `Renji Kuroda - Homem com terno/Pintura_caminhao/Dragão Oriental entre Montanhas Tempestuosas.png` | `wallrear_kuroda_dragao` |
+| `Renji Kuroda - Homem com terno/Pintura_caminhao/Escamas de Dragão e Nuvens Douradas.png` | `wallroof_kuroda_escamas` (em pé) |
+
+- **Peso medido**: ETC2 **5,04 MB** (12 texturas + 12 emissões; 1,68 MB por chefe, igual à Reika Nakamura). Teste `test_paint_t458` segura < 5,4 MB.

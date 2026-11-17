@@ -820,23 +820,38 @@ Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque
 - **T-397 (regra do Marco)**: pintura de chefe só vem na **2ª vitória** contra ele (as 5 do Daigo agora vêm na revanche
   f06, não mais na f01); a linha acima sobre `ADDED_REWARDS` deixou de valer (ver a seção seguinte).
 
-### Pinturas de chefe: lendárias, liberadas na 2ª vitória (T-397) — regra do Marco; valores da Reika Nakamura e do Takeshi Mori = PROPOSTA
+### Pinturas de chefe: lendárias, liberadas na 2ª vitória (T-397) — regra do Marco; valores no padrão das pinturas de chefe (2026-11-15)
 
 - Toda pintura de chefe (`PartDef.reward_of = <chefe>` em mural, traseira ou teto) é **lendária**, não se compra e vem
   **de graça** quando o jogador vence o chefe `RivalDef.reward_wins` vezes na Campanha (fases de chefe DIFERENTES dele;
   repetir a mesma fase não conta). Padrão **2** = o 2º encontro (revanche): Daigo f01+f06, Reika Nakamura f02+f08, Takeshi
   f03+f07, Ren f04+f09, Miyuki f05+f10. Renji (f11) e Daichi (f12) têm um encontro só: **1 vitória** (decisão do Marco,
   2026-11-14). Código: `game/scripts/data/boss_rewards.gd` (`BossRewards`).
-- Pinturas da Reika Nakamura (`boss_punk`, T-397), mesma faixa das do Daigo (T-337):
+- Pinturas da Reika Nakamura (`boss_punk`, T-397), do Takeshi Mori (`boss_veteran`, T-398), da Miyuki Kanzaki
+  (`boss_geisha`), do Ren Kurogane (`boss_drift`) e do Renji Kuroda (`boss_suit`, 1 vitória) (T-458), mesma faixa das do Daigo (T-337):
 
 | Peça | Valor ¥ | Destaque | Na loja (referência) |
 | --- | --- | --- | --- |
-| Nakamura · Gatos de pelúcia (laterais) `wall_reika_gatos` | 60.000 | +46 | mural 30.000 / +22 |
-| Nakamura · Ursinho do torii (traseira) `wallrear_reika_urso` | 30.000 | +26 | traseira 14.000 / +12 |
-| Nakamura · Ursinho da caveira (teto) `wallroof_reika_urso` | 24.000 | +20 | teto 12.000 / +10 |
-| Mori · Tigre branco e o vale dos templos (laterais) `wall_mori_tigre` (T-398, PROPOSTA) | 60.000 | +46 | — |
-| Mori · Tigre branco na moldura de sakura (traseira) `wallrear_mori_tigre` (T-398, PROPOSTA) | 30.000 | +26 | — |
-| Mori · Tigre branco entre as nuvens (teto) `wallroof_mori_tigre` (T-398, PROPOSTA) | 24.000 | +20 | — |
+| Nakamura · Gatos de pelúcia (laterais) `wall_reika_gatos` | 90.000 | +52 | mural 30.000 / +22 |
+| Nakamura · Ursinho do torii (traseira) `wallrear_reika_urso` | 45.000 | +30 | traseira 14.000 / +12 |
+| Nakamura · Ursinho da caveira (teto) `wallroof_reika_urso` | 36.000 | +24 | teto 12.000 / +10 |
+| Mori · Tigre branco e o vale dos templos (laterais) `wall_mori_tigre` (T-398) | 90.000 | +52 | — |
+| Mori · Tigre branco na moldura de sakura (traseira) `wallrear_mori_tigre` (T-398) | 45.000 | +30 | — |
+| Mori · Tigre branco entre as nuvens (teto) `wallroof_mori_tigre` (T-398) | 36.000 | +24 | — |
+| Kanzaki · Gueixa dourada sob as cerejeiras (laterais) `wall_kanzaki_gueixa` (T-458) | 90.000 | +52 | — |
+| Kanzaki · Princesa das cerejeiras (traseira) `wallrear_kanzaki_princesa` (T-458) | 45.000 | +30 | — |
+| Kanzaki · Jardim ao luar (teto) `wallroof_kanzaki_jardim` (T-458) | 36.000 | +24 | — |
+| Kurogane · Fênix neon sob a lua (laterais) `wall_kurogane_fenix` (T-458) | 90.000 | +52 | — |
+| Kurogane · Fênix elétrica na lua cheia (traseira) `wallrear_kurogane_fenix` (T-458) | 45.000 | +30 | — |
+| Kurogane · Fênix subindo para a lua (teto) `wallroof_kurogane_fenix` (T-458) | 36.000 | +24 | — |
+| Kuroda · Dragão oriental entre as montanhas (laterais) `wall_kuroda_dragao` (T-458) | 90.000 | +52 | — |
+| Kuroda · Olhar do dragão na tempestade (traseira) `wallrear_kuroda_dragao` (T-458) | 45.000 | +30 | — |
+| Kuroda · Escamas de dragão e nuvens douradas (teto) `wallroof_kuroda_escamas` (T-458) | 36.000 | +24 | — |
+
+- Valores das pinturas de chefe subiram em 2026-11-15 (commit c4d72b3d: "valores mais altos por serem de chefe"):
+  mural 90.000 / +52, traseira 45.000 / +30, teto 36.000 / +24 (antes 60.000 / +46, 30.000 / +26, 24.000 / +20). As do
+  Daigo (T-337) também. As do Ren Kurogane, Miyuki Kanzaki e Renji Kuroda (T-458) seguem esse padrão. Vêm de graça; o
+  valor conta para revenda e o Destaque no caminhão.
 
 ### Chefe: força e dificuldade (`game/data/campaign/boss_tuning.tres`)
 
