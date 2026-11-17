@@ -340,6 +340,33 @@ SELECT product_id, COUNT(*), SUM(price_micros) / 1e6 AS valor
 
 Backup: copiar o `.db` uma vez por dia para fora do VPS (o `.db` passa a guardar dinheiro de verdade).
 
+### Decisão: Supabase (T-441, 2026-11-16) — PROPOSTA, pendente do OK do Marco
+
+O Marco criou um projeto Supabase (PostgreSQL 17). A proposta é a **opção B com Supabase** no lugar de "Python + PostgreSQL próprio":
+- **Identidade:** fica com o Supabase Auth (`auth.users`), com o Google e o **convidado = login anônimo**, que depois
+  vira Google com `linkIdentity` (o id não muda). Saem do plano as tabelas `accounts`, `identities`, `sessions` e `link_codes`.
+- **Tabelas em `public`:**
+  - `player_profiles` (nome #número, código de amigo, papel, personagem, cabine e caminhão iniciais);
+  - `player_saves` (JSON + `rev`);
+  - `products` e `product_grants`;
+  - `purchases` (recibo único);
+  - `entitlements`;
+  - `gem_ledger`;
+  - `account_deletion_requests`;
+  - `audit_log`;
+  - `game_config` (chave/valor).
+- **Segurança:** RLS em todas as tabelas. O cliente só lê o que é dele e o servidor Godot (chave secreta) escreve, pelas funções `srv_*`.
+  O servidor confere o JWT do Supabase antes de agir.
+- **Arquivos:** `docs/conta/supabase_schema.sql`, `docs/conta/supabase_checagens.sql` e `docs/conta/README.md`.
+  Ainda **não aplicado**: o coordenador aplica no painel.
+- **Muda no plano:**
+  - **Google no PC pelo navegador** (opção 6 da seção b) fica barato, porque o Supabase faz o OAuth. Isso pode substituir o "vincular com o celular" (opção 5);
+  - os **estornos em tempo real** (opção B da seção d) ficam possíveis com uma Edge Function, sem servidor web nosso;
+  - o servidor Godot continua o mesmo (corrida, ENet), só que passa a guardar a conta no Supabase em vez do SQLite.
+- **Custo e risco:**
+  - o plano grátis do Supabase pausa o projeto parado e não tem backup com volta no tempo, então antes de vender entra o plano pago;
+  - é mais um serviço de terceiro (o trade-off da opção C).
+
 ---
 
 ## (d) Fluxo de compra com Google Play Billing
