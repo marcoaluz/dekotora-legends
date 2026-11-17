@@ -35,8 +35,9 @@ $env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = "SUA_SENHA"
 
 ## 3. Gerar o AAB assinado (Google Play) e o APK
 
-O AAB exige o *build Gradle*: no Godot, *Projeto → Instalar Modelo de Compilação do Android*, e no preset Android
-marque **Use Gradle Build** e **Export Format = Export AAB**. Depois:
+Desde a T-457 o preset Android **já usa o build Gradle** (o plugin do Google nativo precisa). O modelo de compilação
+(`game/android/`, fora do Git) é instalado com `--install-android-build-template` (o `tools/export_apk_clean.sh` faz isso
+na cópia limpa; no editor: *Projeto → Instalar Modelo de Compilação do Android*). Para o AAB, mude **Export Format = Export AAB**. Depois:
 
 ```powershell
 godot --headless --path game --export-release "Android" ../builds/kaido-bakuso.aab
@@ -78,9 +79,12 @@ O comando novo do SDK é `android.exe sdk install "pacote;versao"` (o `sdkmanage
 
 - **Chave:** a APK de teste usa a chave de debug (`%APPDATA%\Godot\keystores\debug.keystore`). Para a loja use a chave de release (seção 2).
 - **Config do projeto:** `rendering/textures/vram_compression/import_etc2_astc=true` (obrigatório no Android; reimporta texturas em ETC2/ASTC).
-- **Gradle desligado** no preset Android: com isso, "Min SDK" e "Target SDK" do preset precisam estar VAZIOS (o Godot recusa valores sem Gradle).
-  O preset do repositório guarda `26`/`36` para a versão da loja (AAB, com Gradle). Para gerar o APK de teste, esvazie os dois valores
-  numa cópia temporária do `export_presets.cfg` e restaure depois (foi o que se fez).
+- **Gradle LIGADO desde a T-457** (antes era desligado e o "Min SDK"/"Target SDK" eram esvaziados numa cópia). Agora o APK sai com
+  Min SDK 26 e Target SDK 36 de verdade e o pacote é **`com.gdm.chromedynasty`** (antes `com.marco.kaidobakuso`: é OUTRO app no celular).
+  Cache do Gradle em `D:/DEV/android-tools/gradle-home` (`GRADLE_USER_HOME`; o C: está quase cheio). A 1ª exportação baixou o
+  Gradle 8.11.1, o plugin do Android e o Build-Tools 36.1.0 (instalado sozinho no SDK).
+- **APK de teste:** `APK_OUT=builds/<nome>.apk bash tools/export_apk_clean.sh` (cópia limpa do commit, modelo Gradle instalado na cópia,
+  confere assinatura, pacote, SDK e o plugin dentro do APK).
 - **Gerar:** `godot --headless --path game --export-debug "Android" ../builds/kaido-bakuso-debug.apk` (84 MB na T-140; 105 MB em 2026-10-19 com graneleira, kit de beira de estrada e sons novos; `builds/` é ignorado pelo Git).
 - **Instalar no celular:** (1) copie o APK para o celular (cabo, nuvem) e abra, permitindo "instalar apps desconhecidos"; ou (2) com cabo e
   "Depuração USB" ligada: `D:\DEV\android-tools\sdk\platform-tools\adb.exe install -r builds\kaido-bakuso-debug.apk`.

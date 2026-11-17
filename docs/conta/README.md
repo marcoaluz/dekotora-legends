@@ -215,12 +215,9 @@ uma vez (o convidado fica em Authentication → Users).
 - **Convidado → Google** ("Ligar ao Google" em Opções > Conta) usa o `linkIdentity` do Supabase: o id continua o mesmo.
   Se esse Google **já tem** conta no jogo, o jogo avisa e o jogador continua convidado. **Pendente (TODO E4):** a tela
   "qual progresso manter?" com `srv_merge_accounts` (precisa dos dois tokens).
-- **Google no Android:** hoje usa o mesmo caminho do navegador (`android_google: "browser"` no arquivo de configuração).
-  Depois de entrar, o jogador volta ao jogo. O caminho **nativo** (Credential Manager, `android_google: "native"`) está
-  isolado em `GoogleLogin` e responde "chega numa próxima versão": ele precisa do **nome do pacote definitivo**, da
-  impressão SHA-1 da chave de assinatura no Google Cloud (Client ID tipo Android), do build com Gradle e de um plugin.
-  A parte REST já existe (`SupabaseAuth.sign_in_id_token`, também para ligar convidado com `link_identity`).
-  `"off"` desliga o botão no celular.
+- **Google no Android:** desde a T-457 é **nativo** (a janela do Google do próprio celular, sem navegador). Se o nativo
+  não estiver configurado ou falhar, o jogo cai sozinho no navegador. Ver a seção "Google nativo no Android (T-457)" abaixo.
+  `"off"` no arquivo de configuração desliga o botão no celular; `"browser"` força o navegador.
 - **Sessão:** guardada **criptografada** em `user://account/session.dat` (senha derivada do id do aparelho + um sal
   aleatório desta instalação). O token de 1 hora é renovado sozinho 5 minutos antes de vencer, ao voltar do segundo
   plano e antes de cada conexão online. A renovação troca o refresh token (o novo é gravado na hora).
@@ -236,6 +233,50 @@ uma vez (o convidado fica em Authentication → Users).
 `OAuthLoopback`, `GoogleLogin`, `AccountState`, `AccountServerSync`), `game/scripts/account/` (`NameRules`,
 `OnboardingChoice`, `AccountActions`), autoload `Account` (`game/scripts/autoload/account.gd`) e telas em
 `game/scripts/ui/account/`. Testes: `-- --only=t456`.
+
+## Google nativo no Android (T-457)
+
+**Nome do pacote:** `com.gdm.chromedynasty` (decidido pelo Marco em 2026-11-17; estúdio GameDev.M / GDM). Ele não muda
+depois do primeiro envio ao Google Play. **Atenção:** para o Android é OUTRO app. O APK antigo (`com.marco.kaidobakuso`)
+continua instalado ao lado, e o save local dele não passa sozinho para o novo.
+
+**Como funciona:** o botão "Entrar com Google" (ou "Ligar ao Google") abre a janela de contas do Google do celular
+(Credential Manager). O Google devolve um **ID token**, que o jogo troca no Supabase (`POST /auth/v1/token?grant_type=id_token`).
+Para o convidado, a troca vai com `link_identity` e o token do convidado, e o id continua o mesmo.
+- **Nonce:** o jogo sorteia um nonce aleatório e manda ao Google só o SHA-256 dele (em hexadecimal). O Google grava esse
+  valor dentro do token, e o Supabase recebe o nonce **original** e confere. Assim um token roubado não serve para outra sessão.
+- **Volta ao navegador:** sem o Web Client ID no `client_config.json`, num APK sem o plugin, sem conta Google no
+  celular, com SHA-1 ou pacote errado no Google Cloud, ou se o Supabase recusar o token, o jogo abre o navegador (o caminho da
+  T-456) na mesma hora. Cancelar a janela do Google **não** abre o navegador. Sem internet, aparece o aviso de offline.
+  O motivo da volta sai no logcat: `GOOGLE_NATIVE: <motivo> -> usando o navegador` (`adb logcat -s godot`).
+- **Login nunca obrigatório:** "Jogar como convidado" continua funcionando sempre.
+
+**O que precisa estar configurado (uma vez):**
+1. **Google Cloud → APIs e serviços → Credenciais**, no MESMO projeto do Client ID Web:
+   - Client ID do tipo **Android** com o pacote **`com.gdm.chromedynasty`** e a impressão **SHA-1 da chave que assina o APK**.
+     Hoje o APK de teste é assinado pela chave de debug deste PC (`%APPDATA%\Godot\keystores\debug.keystore`):
+     **SHA-1 `1D:CB:6A:65:B8:5A:15:96:2B:CA:4B:09:90:EB:1D:2C:DA:03:67:06`**. Não existe chave de release ainda.
+     Quando existir (ou quando o Google Play assinar o app), crie **mais um** Client ID Android com o mesmo pacote e o
+     SHA-1 novo (no Play: Play Console → Integridade do app → certificado da chave de assinatura do app). Um Client ID
+     Android por SHA-1.
+   - Tela de consentimento OAuth: se estiver em "Teste", só as contas da lista de **usuários de teste** conseguem entrar.
+2. **`game/data/account/client_config.json`** (fora do Git): `"google_web_client_id": "<número>-<código>.apps.googleusercontent.com"`,
+   o Client ID do tipo **Web** (o mesmo que está no Supabase). Não é segredo. **Nunca** coloque ali o "Client secret".
+   `"android_google": "native"` é o padrão.
+3. **Supabase → Authentication → Sign In / Providers → Google:** o Client ID Web precisa estar no campo "Client IDs"
+   (o token do celular vem com esse Client ID). "Skip nonce checks" deve ficar **desligado**.
+
+**Peças:**
+- Plugin Android próprio, em Java: `android_plugins/gdm_google_sign_in/` (Credential Manager 1.5.0 + googleid 1.1.1).
+  Compilar de novo (só se o Java mudar): `bash tools/build_google_signin_plugin.sh`, que copia o `.aar` para
+  `game/addons/gdm_google_sign_in/bin/`.
+- `game/addons/gdm_google_sign_in/` (plugin do editor, ligado no `project.godot`) põe o `.aar` e as bibliotecas no APK.
+  Por isso a exportação Android agora usa o **Gradle** (`use_gradle_build=true`, Min SDK 26, Target SDK 36, só arm64).
+- Lado do jogo: `GoogleNative` (`game/scripts/account/client/google_native.gd`, a ponte) e `GoogleLogin` (escolhe nativo ou
+  navegador). Testes sem celular: `-- --only=t457` (plugin falso com os mesmos sinais).
+- Pesquisa (2026-11-17): os plugins prontos que existem (NiqueWrld/GodotGoogleSignIn, zt-pawer/GodotGoogleSignIn) não
+  aceitam nonce e não têm versão publicada; o de Rust (hqf-godot-google-signin) exige outra linguagem e compilador. O
+  nosso tem ~200 linhas, faz só o necessário e fica no repositório.
 
 ## Fluxos principais
 
@@ -287,4 +328,4 @@ Para mudar uma config: **Table Editor → game_config →** editar o `value`.
 - **Chaves:** a chave secreta e a senha do banco ficam fora do Git (como o `.chaves.env`). Se a chave secreta vazar,
   é só girar no painel (Settings → API Keys).
 - **O jogo já faz login (T-456)** e o servidor já sabe usar a conta (T-454, desligado por padrão). Faltam a tela
-  "qual progresso manter?", o Google nativo no Android (E4) e as etapas E6 e E7 do plano.
+  "qual progresso manter?" e as etapas E6 e E7 do plano. O Google nativo no Android foi feito na T-457 (falta testar no celular).

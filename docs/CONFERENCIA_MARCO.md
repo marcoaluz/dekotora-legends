@@ -1935,6 +1935,44 @@ Assim, quase todo mundo vai escolher o médio. Quer dar alguma vantagem ao peque
 **(3) Google no celular.** Hoje o "Entrar com Google" do celular usa o navegador (entra e volta ao jogo). O jeito nativo
 do Android (a janelinha do Google) precisa do **nome do pacote definitivo**, que você ainda vai informar. Pode seguir
 assim no teste?
+**Respondida em 2026-11-17 (T-457):** pacote `com.gdm.chromedynasty` e Google nativo no celular (seção abaixo).
+
+## T-457 · pacote com.gdm.chromedynasty e Google nativo no celular (2026-11-17) — A CONFERIR
+
+**O que mudou:**
+- O app Android agora se chama, por dentro, **`com.gdm.chromedynasty`**. Para o celular ele é **OUTRO app**: o antigo
+  (`com.marco.kaidobakuso`) continua instalado ao lado e o save local dele **não passa sozinho** para o novo. Pode
+  desinstalar o antigo quando quiser (isso apaga o save dele).
+- "Entrar com Google" no celular abre a **janela de contas do Google do próprio celular** (sem navegador). Se ela não
+  puder ser usada (falta configurar, conta errada no Google Cloud etc.), o jogo abre o navegador como antes. Se você
+  fechar a janela do Google, nada mais abre. "Jogar como convidado" continua sempre funcionando.
+- A exportação do APK passou a usar o Gradle (é o que permite o plugin do Google). Mesmo celular mínimo: Android 8 (API 26).
+
+**O que você precisa conferir/fazer antes de testar o Google (uma vez):**
+1. **Google Cloud → APIs e serviços → Credenciais → o Client ID do tipo Android:** o nome do pacote tem que ser
+   exatamente **`com.gdm.chromedynasty`** e a impressão SHA-1 tem que ser
+   **`1D:CB:6A:65:B8:5A:15:96:2B:CA:4B:09:90:EB:1D:2C:DA:03:67:06`** (é a chave de debug deste PC, que assina o APK de
+   teste). Se o seu Client ID Android tiver outro pacote ou outro SHA-1, edite ou crie outro. Ele precisa estar no MESMO
+   projeto do Client ID Web. Chave de release ainda não existe: quando existir, cria-se mais um Client ID Android com o SHA-1 dela.
+2. **Tela de consentimento OAuth:** se estiver em modo "Teste", inclua o seu e-mail Google em "Usuários de teste".
+3. **Web Client ID no jogo:** abra `game/data/account/client_config.json` (se ainda não existe, copie o
+   `client_config.example.json`) e preencha `"google_web_client_id"` com o Client ID **Web** (termina em
+   `.apps.googleusercontent.com`; não é segredo; **não** cole o "Client secret"). Junto, `url` e `publishable_key` do
+   Supabase (passo da T-456). **Hoje esse arquivo não existe no PC, então o APK de teste desta tarefa sai SEM o Google
+   configurado**: o botão do Google fica cinza. Depois de preencher, peça um APK novo.
+4. **Supabase → Authentication → Sign In / Providers → Google:** o Client ID Web deve estar no campo "Client IDs";
+   "Skip nonce checks" desligado.
+
+**Como testar no celular (com o APK novo e o passo 3 feito):**
+1. Instale o APK (é um app novo; o ícone tem o mesmo nome). Abra: aparece "Entrar com Google" / "Jogar como convidado".
+2. Toque em "Entrar com Google": deve subir a janela do Google com as suas contas. Escolha uma. O jogo diz que entrou e segue para o cadastro.
+3. Se em vez da janela abrir o navegador, algo da configuração não bate. Com o cabo, `adb logcat -s godot` mostra a
+   linha `GOOGLE_NATIVE: <motivo> -> usando o navegador` (me mande a linha).
+4. Teste também: tocar no Google e fechar a janela (deve só voltar ao botão); Opções > Conta > Sair e entrar de novo.
+
+**Perguntas:**
+**(1)** Me passe o **Web Client ID** (ou cole você no `client_config.json`) para eu gerar o APK com o Google ligado.
+**(2)** O seu Client ID Android já está com `com.gdm.chromedynasty` + o SHA-1 acima?
 
 ## T-458 · pinturas dos caminhões da Miyuki Kanzaki, do Ren Kurogane e do Renji Kuroda (2026-11-17) — A CONFERIR
 

@@ -2002,3 +2002,22 @@ Armadilhas:
   muda o dicionário. Faça `var b: PackedByteArray = d["buf"]; b.append_array(x); d["buf"] = b`.
 - `--check-only` e os comandos desta skill precisam do executável: no PC do Marco é
   `D:\DEV\Godot\Godot_v4.7.2-stable_win64_console.exe` (fora do PATH; `godot` sozinho não existe no Git Bash).
+
+## Google nativo no Android e exportação com Gradle (T-457)
+
+- Pacote Android: **`com.gdm.chromedynasty`** (antes `com.marco.kaidobakuso`; é outro app no celular). Preset Android com
+  `use_gradle_build=true`, Min SDK 26, Target SDK 36, só arm64. `game/android/` (modelo Gradle) fica fora do Git.
+- APK de teste: `APK_OUT=builds/<nome>.apk bash tools/export_apk_clean.sh` (cópia limpa + `--install-android-build-template
+  --export-debug`; confere assinatura, `aapt2 dump badging` e se o `GdmGoogleSignIn` está no dex). **Exporte sempre com
+  `GRADLE_USER_HOME=D:/DEV/android-tools/gradle-home`** e `TMP/TEMP` no D: (o C: do PC do Marco tem ~3 GB livres); o script já faz.
+- Plugin próprio em Java: `android_plugins/gdm_google_sign_in/` → `bash tools/build_google_signin_plugin.sh` → `.aar` em
+  `game/addons/gdm_google_sign_in/bin/`. O `export_plugin.gd` (EditorPlugin, ligado em `[editor_plugins]`) devolve o `.aar`
+  (caminho relativo a `res://addons/`) e as dependências Maven; versões iguais às do `build.gradle` (o teste `t457` confere).
+- Lado do jogo: `GoogleNative` (ponte, sinais `google_id_token(token)` e `google_failed(code, detail)`) e `GoogleLogin`
+  (nativo → `SupabaseAuth.sign_in_id_token` com o nonce CRU; o Google recebe `raw.sha256_text()`). Falhou = navegador;
+  cancelou = "cancelled". Testes `-- --only=t457` (ponte falsa).
+- **Armadilha (singleton JNI):** `Object.has_method()` não enxerga os métodos Java do singleton Android. Teste a presença
+  chamando um método (`bridgeVersion()`), nunca com `has_method`.
+- **Armadilha:** script de teste não carrega `EditorPlugin` com segurança no executor de testes; leia o `.gd` como texto.
+- SHA-1 da chave de debug deste PC (para o Client ID Android): `keytool -list -v -keystore %APPDATA%\Godot\keystores\debug.keystore`
+  com a senha das Configurações do Editor (nunca imprima a senha). Hoje: `1D:CB:6A:65:B8:5A:15:96:2B:CA:4B:09:90:EB:1D:2C:DA:03:67:06`.
