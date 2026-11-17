@@ -1,0 +1,28 @@
+// T-457: same Android Gradle Plugin as the Godot 4.7.2 build template (android_source.zip, config.gradle).
+// The versions of the Credential Manager libraries MUST match game/addons/gdm_google_sign_in/export_plugin.gd
+// (the game's Gradle build downloads them; this .aar only has our class).
+plugins {
+    id 'com.android.library' version '8.6.1'
+}
+
+android {
+    namespace 'com.gdm.googlesignin'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        minSdk 26
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    compileOnly 'org.godotengine:godot:4.7.2.stable'
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}

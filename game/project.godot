@@ -38,6 +38,10 @@ window/size/window_height_override=810
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdm_google_sign_in/plugin.cfg")
+
 [gui]
 
 theme/custom_font="res://assets/fonts/ui_font.tres"

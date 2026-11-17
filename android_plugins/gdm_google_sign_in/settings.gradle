@@ -1,0 +1,16 @@
+// T-457: Android plugin (Godot v2) for the native "Entrar com Google" (Credential Manager).
+// Build: tools/build_google_signin_plugin.sh (copies the .aar to game/addons/gdm_google_sign_in/bin/).
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "gdm_google_sign_in"
