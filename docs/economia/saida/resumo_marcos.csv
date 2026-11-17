@@ -1,43 +1,43 @@
 ﻿cenario;perfil;marco;dias;horas_jogadas;corridas;alcancou
 atual;casual;1a peca;0.0;0.1;1;16/16
-atual;casual;1a rara;3.0;2.1;18;16/16
-atual;casual;fase 5;1.0;1.1;9;16/16
-atual;casual;campanha 12/12;4.0;2.4;22;16/16
-atual;casual;todos os encaixes;1.0;0.9;8;16/16
-atual;casual;caminhao completo;6.5;3.9;37;16/16
-atual;casual;colecao 100%;39.0;22.1;232;16/16
+atual;casual;1a rara;3.0;2.0;18;16/16
+atual;casual;fase 5;2.0;1.4;13;16/16
+atual;casual;campanha 12/12;4.0;2.5;23;16/16
+atual;casual;todos os encaixes;1.0;1.0;9;16/16
+atual;casual;caminhao completo;4.0;2.5;23;16/16
+atual;casual;colecao 100%;19.5;11.3;115;16/16
 atual;regular;1a peca;0.0;0.1;1;16/16
-atual;regular;1a rara;1.0;1.7;17;16/16
-atual;regular;fase 5;0.0;0.8;8;16/16
-atual;regular;campanha 12/12;1.0;2.1;20;16/16
-atual;regular;todos os encaixes;0.0;0.6;6;16/16
-atual;regular;caminhao completo;2.0;2.7;27;16/16
-atual;regular;colecao 100%;11.0;11.8;134;16/16
+atual;regular;1a rara;1.0;1.2;12;16/16
+atual;regular;fase 5;0.0;0.8;7;16/16
+atual;regular;campanha 12/12;1.0;1.9;19;16/16
+atual;regular;todos os encaixes;0.0;0.5;5;16/16
+atual;regular;caminhao completo;1.0;1.9;19;16/16
+atual;regular;colecao 100%;6.0;7.0;77;16/16
 atual;intenso;1a peca;0.0;0.1;1;16/16
 atual;intenso;1a rara;0.0;1.0;11;16/16
-atual;intenso;fase 5;0.0;0.6;6;16/16
+atual;intenso;fase 5;0.0;0.6;7;16/16
 atual;intenso;campanha 12/12;0.1;1.5;16;16/16
-atual;intenso;todos os encaixes;0.0;0.5;5;16/16
-atual;intenso;caminhao completo;0.1;1.6;17;16/16
-atual;intenso;colecao 100%;2.0;6.5;82;16/16
+atual;intenso;todos os encaixes;0.0;0.3;3;16/16
+atual;intenso;caminhao completo;0.1;1.5;15;16/16
+atual;intenso;colecao 100%;1.1;4.6;57;16/16
 proposta;casual;1a peca;0.0;0.1;1;16/16
-proposta;casual;1a rara;32.0;17.6;173;16/16
-proposta;casual;fase 5;4.0;2.4;23;16/16
-proposta;casual;campanha 12/12;32.0;17.3;170;16/16
-proposta;casual;todos os encaixes;8.5;4.9;47;16/16
-proposta;casual;caminhao completo;58.0;31.1;307;16/16
-proposta;casual;colecao 100%;234.5;124.3;1234;16/16
+proposta;casual;1a rara;28.5;15.5;151;16/16
+proposta;casual;fase 5;3.5;2.1;20;16/16
+proposta;casual;campanha 12/12;27.5;14.7;144;16/16
+proposta;casual;todos os encaixes;7.0;4.1;40;16/16
+proposta;casual;caminhao completo;51.0;27.1;267;16/16
+proposta;casual;colecao 100%;208.0;110.3;1098;16/16
 proposta;regular;1a peca;0.0;0.1;1;16/16
-proposta;regular;1a rara;24.0;25.3;277;16/16
-proposta;regular;fase 5;3.0;3.2;34;16/16
-proposta;regular;campanha 12/12;22.5;23.5;256;16/16
-proposta;regular;todos os encaixes;5.0;5.7;62;16/16
-proposta;regular;caminhao completo;43.0;45.4;498;16/16
-proposta;regular;colecao 100%;177.0;189.7;2090;16/16
+proposta;regular;1a rara;20.0;21.3;234;16/16
+proposta;regular;fase 5;2.0;2.2;23;16/16
+proposta;regular;campanha 12/12;19.5;20.6;226;16/16
+proposta;regular;todos os encaixes;5.0;5.2;56;16/16
+proposta;regular;caminhao completo;36.0;38.7;426;16/16
+proposta;regular;colecao 100%;152.5;163.8;1809;16/16
 proposta;intenso;1a peca;0.0;0.1;1;16/16
-proposta;intenso;1a rara;15.0;45.4;555;16/16
-proposta;intenso;fase 5;1.0;3.3;39;16/16
-proposta;intenso;campanha 12/12;13.0;39.5;482;16/16
-proposta;intenso;todos os encaixes;3.0;9.5;115;16/16
-proposta;intenso;caminhao completo;26.0;79.1;967;16/16
-proposta;intenso;colecao 100%;106.1;322.0;3948;16/16
+proposta;intenso;1a rara;12.0;36.4;445;16/16
+proposta;intenso;fase 5;1.0;3.2;38;16/16
+proposta;intenso;campanha 12/12;11.0;33.4;409;16/16
+proposta;intenso;todos os encaixes;2.1;8.4;102;16/16
+proposta;intenso;caminhao completo;22.0;66.8;819;16/16
+proposta;intenso;colecao 100%;90.6;275.9;3390;16/16

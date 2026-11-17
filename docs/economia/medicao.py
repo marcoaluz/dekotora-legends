@@ -59,7 +59,8 @@ def resumo(parts_all, pattern="medicao_decorado_*.jsonl"):
         "perda_carga": sum(0.4 * (1.0 - r["cargo"]) for r in rows) / n,
         "ultrapassagens": sum(r["overtakes"] for r in rows) / n,
         "combo": sum(r["style_best"] for r in rows) / n,
-        "batidas_laterais": sum(r["side_hits"] for r in rows) / n,
+        # T-436: o risco do mural segue side_scuff (encosto entre caminhoes risca pouco); medicoes antigas: side_hits
+        "batidas_laterais": sum(r.get("side_scuff", r["side_hits"]) for r in rows) / n,
         "vitorias_bot": {k: v["win"] / v["n"] for k, v in by_route.items()},
         "tempo_sobre_prazo": sum(r["time"] / r["deadline"] for r in rows) / n,
     }

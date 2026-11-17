@@ -130,6 +130,10 @@ deixa de ser "reparo come metade do ganho" e passa a ser "decoração parada na 
 
 **Fora da economia, mas pesa nela:** as peças laterais quebram em quase todo duelo (o empurrão do rival passa de 90 pontos
 de dano). Vale uma tarefa à parte para rever o dano lateral entre caminhões (pergunta 5).
+**Feito na T-436 (opção a do Marco):** o encosto lateral entre caminhões agora causa 8% do dano. Com isso, os duelos com
+peça lateral quebrada caíram de 100% para 40 a 53%. O simulador foi rodado de novo com a medição nova: o casual chega ao
+caminhão completo em 51 dias (antes 58). A proposta de frete × 0,27 para voltar a ~56 dias espera o Marco. Detalhes em
+`docs/BALANCEAMENTO.md`, seção T-436.
 
 ### 4.5 Preços em "corridas para comprar"
 

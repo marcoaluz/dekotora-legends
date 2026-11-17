@@ -916,3 +916,44 @@ Preço e Destaque **propostos** na faixa incomum do mesmo encaixe (economia cong
 | Chaminé com proteção furada | Chaminé | `stack_shield_chrome` | 30.000 | 20 | 20 | incomum | 90 kg | 60 | loja; sem LOD1 |
 | Grade do brasão cromado | Grade frontal | `grille_crest_chrome` | 22.000 | 16 | 20 | incomum | 60 kg | 50 | loja, só nas cabines japonesas |
 | Para-choque de neblina cromado | Para-choque frontal | `fb_fog_chrome` | 29.000 | 18 | 20 | incomum | 300 kg | 190 | loja, todas as cabines |
+
+## Encosto lateral entre caminhões (T-436, 2026-11-16) — decisão do Marco (opção a)
+
+Pedido do Marco: o encosto de lado entre caminhões quase não estraga peça. A peça só quebra numa batida forte de
+verdade ou se o jogador insistir em bater. Quem dirige limpo ganha de fato. Constantes em `game/scripts/sim/collision.gd`
+(vale para jogador, bots e servidor, porque é a simulação).
+
+| Regra | Valor |
+| --- | --- |
+| Força do contato lateral (m/s) | entrada na faixa do outro + 0,15 × diferença de velocidade (× 7,2 m), como antes |
+| Encosto (troca de faixa encostando no outro: 3,5 a 7 m/s) | dano das peças × `SIDE_SOFT_MULT` = **0,08** até `SIDE_SOFT_DV` = **7 m/s** |
+| Batida forte (≥ ~25 km/h de diferença trocando de faixa, ou os dois entrando juntos) | dano **cheio** a partir de `SIDE_HARD_DV` = **11 m/s**; linear entre 7 e 11 |
+| Risco nos murais | segue a mesma fração (`TruckSim.side_scuff`; 0,1 de risco por batida inteira, `DamageModel.MURAL_SCRATCH_PER_HIT`) |
+| Não mudou | empurrão para a faixa vizinha, perda de carga por batida (`cargo_hit`), batidas de frente/traseira, batidas no trânsito e nos obstáculos |
+| Insistir | o dano pequeno soma: uma saia de 80 quebra em 4 a 6 encostos |
+
+Consequência: como o dano que sobra das peças (50% vai para a carga e 50% para a direção) também diminui, a **carga
+entregue melhora** nos duelos. A perda de carga das próprias batidas continua igual.
+
+Medição (`game/tools_dev/measure_economy_t432.gd`, 30 duelos por linha, mesmas sementes, caminhão decorado da T-432):
+
+| | Difícil antes | Difícil depois | Normal antes | Normal depois |
+| --- | --- | --- | --- | --- |
+| Peças laterais quebradas (das instaladas) | 78% | 35% | 78% | 22% |
+| Duelos com pelo menos 1 peça lateral quebrada | 100% | 53% | 100% | 40% |
+| Peças quebradas por corrida (todas) | 3,3 | 1,9 | 3,3 | 1,3 |
+| Reparo por corrida, pago na hora (economia nova) | 124.900 ¥ | 88.400 ¥ | 113.800 ¥ | 63.200 ¥ |
+| Reparo grátis esperando (economia nova) | 4 h 41 | 3 h 04 | 4 h 25 | 2 h 14 |
+| Carga entregue (média) | 53% | 74% | 66% | 81% |
+| Direção no fim (saúde) | 73 | 96 | 82 | 98 |
+
+Por tipo de batida (difícil, depois): encosto do rival de 4 a 6 m/s: 37 batidas, dano médio 23, quebraram 2 peças
+(já gastas); de 8 a 10 m/s: 3 batidas, dano médio 271, quebraram 6; acima de 10 m/s: 5 batidas, dano médio 521,
+quebraram 13. Antes, a 1ª fechada do rival (5,5 m/s, dano 284) quebrava as 3 peças do lado de uma vez. O que ainda
+custa caro no reparo é o para-choque da frente (batida de frente no trânsito, culpa de quem dirige: não mudou).
+
+Simulador (`docs/economia/`, proposta aprovada): casual chega ao caminhão completo em **51 dias** (antes 58, −12%);
+ganho por corrida 30.656 → 34.292 ¥ (+12%); regular 43 → 36 dias; intenso 26 → 22 dias (intenso ÷ casual 0,43).
+Passa de 10% do alvo. Proposta (NÃO aplicada, esperando o Marco): frete × 0,30 → **× 0,27** (`calibrar.py`, 8
+sementes: casual 56 dias, ganho 30.828 ¥, intenso ÷ casual 0,41). Economia de hoje (interruptores desligados):
+reparo do casual 55.200 → 31.600 ¥ por corrida.
