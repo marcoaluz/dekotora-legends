@@ -3952,3 +3952,26 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 ## 2026-11-17 · T-445 · carregamentos (decisão técnica)
 
 - `load_threaded_request` sempre SEM sub-threads (3º argumento `false`) no jogo; com sub-threads, um `load()` da thread principal espera a leitura inteira (Campanha 15 s).
+
+## 2026-11-17 · T-454 · servidor no modo conta (Supabase), etapa E2 parte 1
+
+- **Interruptor `--account=on`, DESLIGADO por padrão.** Desligado, o servidor faz exatamente o que fazia (código de
+  jogador + perfis JSON; `tools/net_test.sh` passou igual). Ligado: login por token do Supabase, perfil só do banco (P64),
+  `dev_unlock` forçado a falso, save gravado com `srv_put_save` (comparar e trocar pelo `rev`).
+- **Verificação do token local por JWKS (ES256).** O projeto assina com ES256 (chave P-256 publicada em
+  `/auth/v1/.well-known/jwks.json`, sem chave de API) e o `Crypto` do Godot 4.7.2 confere ECDSA P-256 (conferido em teste).
+  Não é preciso trocar a chave do projeto para RS256. Plano B pronto: `--account-verify=remote` (`GET /auth/v1/user`).
+  Recusa `alg` diferente da chave (inclusive `none` e HS256), token sem `exp`, `aud` diferente de `authenticated`, `iss` de
+  outro projeto, `role` diferente de `authenticated` e `sub` que não seja UUID. Tolerância de relógio: 10 s.
+- **Segredos só em variáveis de ambiente** do servidor (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, opcional `SUPABASE_PUBLISHABLE_KEY`).
+  O console nunca mostra a chave. A chave `sb_secret_` vai só no cabeçalho `apikey`; a antiga `service_role` (JWT) também vai como Bearer.
+- **Leitura do save:** o `srv_get_account` devolve só o `rev`, então o servidor lê `player_saves` direto pela REST com a chave
+  secreta (o `service_role` tem permissão). Assim não foi preciso mudar o SQL aplicado.
+- **Protocolo continua 35:** o token entra como 5º argumento OPCIONAL do `c_hello`, e a conta como 4º argumento OPCIONAL do
+  `s_welcome` (valor padrão ""). Assim, APK 35 e servidor sem o modo conta seguem compatíveis e não é preciso gerar outro APK.
+- Conta nova (sem save): o servidor cria o perfil novo dele (nunca o do cliente), usa o **código de amigo** do banco como
+  `player_code` e grava o 1º save (rev 0 → 1). Save de versão mais nova ou quebrado: login recusado (não sobrescreve).
+- Conta `banned`/`merged`: recusada. `deletion_pending`: entra (pode cancelar a exclusão).
+- `rev_conflict` (outro servidor gravou no meio): este servidor para de gravar aquele save até o próximo login e avisa no console.
+- Teste de ponta a ponta sem internet: `ACCOUNT=1 bash tools/net_test.sh` sobe um Supabase FALSO local (`tools/fake_supabase_t454.py`)
+  e tokens assinados por chaves de teste descartáveis (`game/tests/fixtures/jwt_test_*`, sem relação com o projeto real).

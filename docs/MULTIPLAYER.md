@@ -107,6 +107,13 @@ leva `z`, `x`, **giro** (s16, milirradianos), **altura** (u8, 2 cm) — o carro 
 
 - Cada jogador tem um **código de jogador** gerado na primeira abertura (salvo no aparelho).
   Para usar o mesmo perfil no PC, o jogador digita esse código (MVP; login de verdade depois). Plano de conta de verdade (convidado, Google, sessão, direitos de compra): docs/CONTA_LOJA.md (T-439, proposta).
+- **Modo conta (T-454, desligado por padrão, `--account=on`):** o `c_hello` ganha um 5º argumento opcional, o token
+  do Supabase, e o `s_welcome` um 4º opcional, a conta em JSON (nome, #número, código de amigo, papel, direitos, gemas).
+  Com o modo ligado, o servidor confere o token (ES256 pelo JWKS), carrega o perfil do banco e grava cada mudança com
+  `srv_put_save`. O código de jogador, o nome e o perfil do cliente são ignorados, e o modo de teste também.
+  Os argumentos novos ficam no FIM e têm valor padrão: cliente e servidor sem o modo conta trocam as mensagens de antes,
+  por isso o **protocolo continua 35** (conferido com `tools/net_test.sh`). Um APK antigo num servidor com o modo ligado recebe
+  "Este servidor exige login com conta". Como ligar e testar: `docs/conta/README.md`, seção "Servidor Godot no modo conta".
 - O servidor guarda: dinheiro, Fama, peças possuídas, montagem atual, dano atual.
 - Compra e reparo passam pelo servidor quando online. Offline (campanha), salvam local e sincronizam ao conectar.
 - Regra de sala **Dano: Só na corrida** → o servidor não grava o dano no fim.

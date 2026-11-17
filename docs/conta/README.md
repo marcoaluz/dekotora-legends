@@ -1,7 +1,7 @@
-# Conta, save e loja no Supabase (T-441) — APROVADA pelo Marco em 2026-11-17 (SQL pendente de aplicar)
+# Conta, save e loja no Supabase (T-441) — APROVADA pelo Marco em 2026-11-17 (SQL aplicado em 2026-11-17, T-453)
 
 Este é o banco de dados da conta do jogador, pensado para o projeto Supabase (PostgreSQL 17) que o Marco criou.
-Ele vem do plano `docs/CONTA_LOJA.md` (seção c), adaptado ao Supabase. **Nada disto está aplicado ainda.**
+Ele vem do plano `docs/CONTA_LOJA.md` (seção c), adaptado ao Supabase. **Aplicado e conferido em 2026-11-17 (T-453).**
 
 | Arquivo | Para quê |
 | --- | --- |
@@ -105,13 +105,14 @@ O jogo faz login no Supabase e recebe um **access token**, um JWT que vale 1 hor
 O servidor **não confia no cliente** (P64), então segue estes passos:
 
 1. Pela conexão (ENet com DTLS, etapa E2), o cliente manda o access token, **nunca o id do usuário**.
-2. O servidor confere o token. Há duas formas:
-   - **Simples (recomendado para começar):** `GET <URL>/auth/v1/user` com os cabeçalhos `apikey: <chave publicável>`
-     e `Authorization: Bearer <token>`. Resposta 200 = token válido, e ela traz `id` e `is_anonymous`. Custa uma chamada HTTPS por login.
-   - **Local, sem chamada:** baixar as chaves públicas em `<URL>/auth/v1/.well-known/jwks.json` e conferir a assinatura,
-     além de `exp`, `aud = "authenticated"` e `iss = <URL>/auth/v1`. Atenção: até onde sei, a classe `Crypto` do Godot
-     só confere assinatura **RSA (RS256)**, e o Supabase recomenda ES256. Se formos por aqui, é preciso criar a chave
-     de assinatura como RS256. Conferir na etapa E1.
+2. O servidor confere o token. Há duas formas (as duas prontas desde a T-454):
+   - **Local, sem chamada (padrão, `--account-verify=jwks`):** o servidor baixa as chaves públicas em
+     `<URL>/auth/v1/.well-known/jwks.json` (endereço público, sem chave) e confere a assinatura, `exp`, `aud = "authenticated"`,
+     `iss = <URL>/auth/v1`, `role = "authenticated"` e o `sub` (UUID). **Conferido na T-454:** o projeto assina com
+     **ES256** (curva P-256) e o `Crypto` do Godot 4.7.2 confere ES256 (a assinatura do JWT é convertida para o formato DER).
+     RS256 também funciona. As chaves são lidas de novo a cada 10 minutos, ou quando chega um token com chave desconhecida.
+   - **Remota (`--account-verify=remote`):** `GET <URL>/auth/v1/user` com `apikey` e `Authorization: Bearer <token>`.
+     Resposta 200 = token válido, com `id` e `is_anonymous`. Custa uma chamada HTTPS por login. Fica como plano B.
 3. O `sub` (id) do token conferido vira o `user` de todas as chamadas `srv_*` daquela conexão. Quando o token
    expira, o cliente manda um novo e o servidor confere de novo.
 4. O servidor fala com o banco usando a **chave secreta** (`sb_secret_...`, ou a antiga `service_role`). Ela fica **só no VPS**,
@@ -126,6 +127,62 @@ O servidor **não confia no cliente** (P64), então segue estes passos:
 
 O jogo pode ler direto do Supabase, com a chave publicável e o token, as configs públicas (manutenção e versão mínima,
 mesmo antes do login), o catálogo ativo, os próprios direitos e o próprio saldo. Para **mudar** qualquer coisa, sempre passa pelo servidor.
+
+## Servidor Godot no modo conta (T-454, etapa E2 parte 1)
+
+**O que já existe:** o servidor dedicado sabe receber o token, conferir, carregar a conta e gravar o save no Supabase.
+**Ainda não existe:** a tela de login do jogo (parte 2). Por isso, hoje, só o teste automático entra no modo conta.
+
+**Interruptor:** `--account=on` depois de `--`. Sem ele (o padrão), o servidor funciona exatamente como antes,
+com código de jogador e perfis em JSON. Com ele:
+- o `c_hello` precisa trazer o token do jogador. Quem não manda token recebe "Este servidor exige login com conta";
+- o código de jogador, o nome e o perfil que o cliente manda são **ignorados**. O perfil vem do save do banco
+  (`player_saves`), e o nome vem do `player_profiles`. Conta sem save começa com o perfil novo do servidor;
+- o `s_welcome` leva também a conta: nome, #número, código de amigo, papel, direitos, gemas, convidado ou não;
+- toda mudança de perfil feita no servidor (compra, instalação, resultado de corrida) vai para o banco com o `srv_put_save`,
+  que confere o `rev`. Se outro servidor gravou no meio (`rev_conflict`), este para de gravar aquele save e avisa no console;
+- o modo de teste (`dev_unlock`) é desligado à força nesse servidor, só na memória;
+- conta `banned` ou `merged` é recusada. Save de um jogo mais novo ou quebrado também é recusado, para nunca ser sobrescrito.
+
+**Variáveis de ambiente do servidor** (só na máquina do servidor; nunca no Git nem no APK):
+
+| Variável | O que é |
+| --- | --- |
+| `SUPABASE_URL` | `https://<ref do projeto>.supabase.co` (Project Settings → Data API; não é segredo) |
+| `SUPABASE_SECRET_KEY` | A chave **secreta** (`sb_secret_...`): Supabase → Project Settings → API Keys → Secret keys → criar/copiar |
+| `SUPABASE_PUBLISHABLE_KEY` | Opcional. Só para `--account-verify=remote` (sem ela, usa a secreta) |
+
+Faltou alguma? O servidor nem abre: escreve o que falta e sai com código 2. O console mostra
+`modo conta: LIGADO (<url>, verificacao jwks, chave secreta definida)` e **nunca** mostra a chave.
+
+**Como ligar no PC (Git Bash, na raiz do projeto):**
+```
+export SUPABASE_URL=https://<ref do projeto>.supabase.co
+export SUPABASE_SECRET_KEY='<cole a chave secreta aqui, sem salvar em arquivo do projeto>'
+godot --headless --path game -- --server --account=on
+```
+
+**Como testar:**
+1. Testes sem rede (tokens válido, vencido, assinatura errada, audience errada e outros; servidor contra um Supabase
+   falso): `godot --headless --path game -s res://tests/run_tests.gd -- --only=t454`.
+2. Rede de ponta a ponta com um Supabase **falso** local, sem internet: `ACCOUNT=1 bash tools/net_test.sh`. Ana e Beto
+   entram por token, correm e o save é gravado. O banco falso já começa com um save cheio de dinheiro e Fama (como uma
+   conta `tester`), para o teste comprar as mesmas peças de sempre. Procure `T454_REDE: OK` e `NET_TEST: PASSOU`.
+   Sem `ACCOUNT=1`, o teste é o de sempre.
+3. Conferir o Supabase **de verdade**, só leitura (não cria usuário e não grava nada):
+   `godot --headless --path game -s res://tools_dev/account_probe_t454.gd` com as duas variáveis acima.
+   Deve mostrar `JWKS: HTTP 200, 1 chave(s) usavel(is) ES256` e `srv_get_account(UUID inexistente): HTTP 200 -> no_profile`.
+   Com `-- --token=<access token>`, também confere um token de verdade.
+
+**O que o Marco precisa fazer no painel antes do teste com jogador de verdade:**
+1. Authentication → Sign In / Providers → **Anonymous sign-ins: ligar** (o convidado).
+2. Authentication → **Manual linking: ligar** (o convidado vira conta Google depois).
+3. Project Settings → API Keys → **criar uma Secret key** para o servidor e guardar fora do projeto. No VPS ela vai
+   no arquivo de serviço (`Environment=` do systemd), nunca no repositório.
+4. (Recomendado antes de abrir para mais gente) CAPTCHA no login anônimo.
+
+**Código:** `game/scripts/account/` (`AccountConfig`, `JwtVerifier`, `JwkKey`, `HttpQueue`, `SupabaseApi`,
+`AccountService`, `AccountProfileStore`, `ServerAccounts`). O `ServerHost` só chama `ServerAccounts.install(self)`.
 
 ## Fluxos principais
 
@@ -176,4 +233,5 @@ Para mudar uma config: **Table Editor → game_config →** editar o `value`.
 - **`public_players` devolve todos** os jogadores que terminaram o cadastro. Quando crescer, paginar ou criar um ranking de verdade.
 - **Chaves:** a chave secreta e a senha do banco ficam fora do Git (como o `.chaves.env`). Se a chave secreta vazar,
   é só girar no painel (Settings → API Keys).
-- **O jogo ainda não usa nada disto.** Ligar o cliente e o servidor é o trabalho das etapas E1, E2, E4, E6 e E7 do plano.
+- **O jogo ainda não usa nada disto.** O servidor já sabe (T-454, desligado por padrão); falta a tela de login do jogo (E2 parte 2)
+  e as etapas E4, E6 e E7 do plano.

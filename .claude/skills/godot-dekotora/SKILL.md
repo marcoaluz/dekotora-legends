@@ -1963,3 +1963,17 @@ Armadilhas:
 - Armadilha 1: `load_threaded_request(..., true)` (com sub-threads) trava a thread principal: um `load()` feito durante a leitura espera a leitura inteira. No jogo, use sempre o 3º argumento `false`.
 - Armadilha 2: `queue_redraw` e `scale` não aparecem com `RenderingServer.force_draw` no meio de um `_ready`; para animar nesse caso use `position`.
 - Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=loading_t445` (5 testes).
+
+## Conta no servidor (T-454)
+
+- Código em `game/scripts/account/`. Interruptor `-- --server --account=on` (desligado = servidor antigo). Chaves só por
+  ambiente: `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (nunca imprimir, nunca em arquivo do projeto). Guia: `docs/conta/README.md`.
+- O `Crypto` do 4.7.2 confere **ES256** (P-256): o JWT traz a assinatura r||s (64 bytes) e o mbedTLS quer DER
+  (`JwkKey.ecdsa_raw_to_der`); a chave pública do JWK vira PEM por `JwkKey.from_jwk` (prefixo SPKI fixo). `Crypto.sign` com chave EC
+  devolve DER (testes: `JwkKey.ecdsa_der_to_raw`).
+- **Armadilha (HTTPRequest)**: só funciona com o nó DENTRO da árvore (`ERR_UNCONFIGURED`, "!is_inside_tree()"). Em script `-s`,
+  faça `root.add_child.call_deferred(no)` e comece as chamadas num `call_deferred`.
+- RPC: argumento novo no FIM com valor padrão (`c_hello(..., access_token := "")`, `s_welcome(..., account_json := "")`) continua
+  compatível com quem manda menos argumentos (conferido no `net_test`): não precisa subir o protocolo.
+- Testes `-- --only=t454` (Supabase falso pelo `HttpQueue.fake`, síncrono); rede `ACCOUNT=1 bash tools/net_test.sh` (linha `T454_REDE`);
+  Supabase real só leitura: `tools_dev/account_probe_t454.gd`. Chaves de teste descartáveis em `game/tests/fixtures/jwt_test_*`.
