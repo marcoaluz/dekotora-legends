@@ -183,6 +183,25 @@ static func cargo_line(res: Dictionary, won: bool) -> String:
 	return text
 
 
+## T-436: "As batidas custaram: 1.200 ¥ de carga + 2 peças na oficina (~1 h 30 min)" (economia nova, reparo_tempo).
+## "" sem res["eco_crash"] (economia desligada). Os numeros vem de EcoGame.note_crash_cost (o ¥ = a linha da carga do recibo).
+static func crash_line(res: Dictionary) -> String:
+	var c: Variant = res.get("eco_crash", null)
+	if not (c is Dictionary):
+		return ""
+	var bits: PackedStringArray = []
+	var cargo: int = int((c as Dictionary).get("cargo_yen", 0))
+	var n: int = int((c as Dictionary).get("parts", 0))
+	if cargo > 0:
+		bits.append(Tr.t("result.crash_cargo", [Tr.yen(cargo)]))
+	if n > 0:
+		var secs: int = roundi(float((c as Dictionary).get("minutes", 0.0)) * 60.0)
+		bits.append(Tr.t("result.crash_parts", [count(n, "result.crash_n"), EcoGame.wait_text(secs)]))
+	if bits.is_empty():
+		return Tr.t("result.crash_none")
+	return Tr.t("result.crash_cost", [" + ".join(bits)])
+
+
 ## Pecas quebradas/amassadas: quantas e o que fazer.
 static func parts_line(parts: Array) -> String:
 	var broken: int = 0

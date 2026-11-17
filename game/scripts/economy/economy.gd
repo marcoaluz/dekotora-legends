@@ -184,6 +184,21 @@ static func system_repair_cost(system: String, health: float, p: EconomyParams) 
 	return roundi(float(p.system_repair_price.get(system, 0)) * (1.0 - clampf(health, 0.0, 100.0) / 100.0))
 
 
+## T-436: what the crashes of one race cost in the free shop. `changes` = one entry per part (or mural) the race made
+## worse: [rarity, base_price, missing_before, missing_after] (0..1). Returns {parts, minutes}: how many parts go to
+## the shop and the free repair time of all of them (one mechanic: the times add up).
+static func crash_shop(changes: Array, p: EconomyParams) -> Dictionary:
+	var n: int = 0
+	var mins: float = 0.0
+	for c in changes:
+		var a: Array = c as Array
+		if float(a[3]) <= float(a[2]) + 0.0001:
+			continue
+		n += 1
+		mins += repair_minutes(String(a[0]), int(a[1]), float(a[3]), p)
+	return {"parts": n, "minutes": mins}
+
+
 ## Free road repair before a race: health below the floor goes up to it.
 static func road_repair(health: float, p: EconomyParams) -> float:
 	return maxf(health, p.road_repair_free_to)

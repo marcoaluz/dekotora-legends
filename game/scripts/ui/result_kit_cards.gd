@@ -156,6 +156,12 @@ static func damage(res: Dictionary, anim: Dictionary) -> VBoxContainer:
 	var wv: Array = _well(1)
 	box.add_child(wv[0])
 	var v: VBoxContainer = wv[1]
+	var crash: String = ResultText.crash_line(res)       # T-436: only with the new economy (reparo_tempo) on
+	if crash != "":
+		var cl: Label = KitPalette.label(crash, KitPalette.text(), 11, KitPalette.TEXT_DIM)
+		cl.name = "CrashCost"
+		cl.custom_minimum_size = Vector2(20, 0)
+		v.add_child(LabelFit.attach(cl, 9, true))
 	var damaged: Array = (res.get("parts", []) as Array).filter(func(p: Dictionary) -> bool: return String(p.get("state", "ok")) != "ok")
 	if damaged.is_empty():
 		var h := HBoxContainer.new()

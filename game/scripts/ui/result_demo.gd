@@ -1,7 +1,7 @@
 class_name ResultDemo
 extends RefCounted
 ## Fake results for screenshots/debug (`--demo=result|result_first|result_lose|result_timeout|result_zero|result_wreck|
-## result_long`). Never touches the profile. Moved out of ResultScreen in the T-328 (ResultScreen.demo_result calls it).
+## result_long|result_crash|result_clean`). Never touches the profile. Moved out of ResultScreen in the T-328 (ResultScreen.demo_result calls it).
 
 
 static func make(kind: String) -> Dictionary:
@@ -28,7 +28,7 @@ static func make(kind: String) -> Dictionary:
 			res.merge({"position": 1, "fame": 0, "overtakes": 0, "destaque": 0, "freight": 0, "position_bonus": 0, "pay": 0,
 				"cargo_loss": 0.0, "cargo_loss_yen": 0, "cargo_hits": 0, "cargo_touches": 0, "parts": [], "highlights": [],
 				"time_left": 0.0, "systems": {"engine": 100.0, "steering": 100.0, "cargo": 100.0}}, true)
-		"result_wreck":                          # T-310: many damaged parts, low systems, grade B
+		"result_wreck", "result_crash":         # T-310: many damaged parts, low systems, grade B (T-436: + the crash line)
 			var many: Array = []
 			for id in ["fb_wrap_chrome", "rb_chrome", "hub_chrome", "deck_painted_wings", "visor_v_chevron", "rocket_led"]:
 				many.append({"id": id, "state": "broken" if many.size() % 2 == 0 else "dent", "dur": 10.0 * many.size(), "max": 60.0})
@@ -41,7 +41,14 @@ static func make(kind: String) -> Dictionary:
 				long.append({"id": id, "state": "broken" if long.size() % 2 == 0 else "dent", "dur": 20.0, "max": 60.0})
 			res.merge({"parts": long, "highlights": [{"kind": "record_time", "old": 191.12, "new": 184.37},
 				{"kind": "destaque", "old": 136, "new": 142}]}, true)
-	return _money(res)
+	_money(res)
+	if kind == "result_crash":                   # T-436: the "as batidas custaram" line (new economy, repair shop)
+		res["eco_crash"] = {"cargo_yen": int(res.get("cargo_loss_yen", 0)), "parts": 6, "minutes": 425.0}
+	elif kind == "result_clean":                 # T-436: clean driving, nothing cost
+		res.merge({"cargo_loss": 0.0, "cargo_hits": 0, "cargo_touches": 0, "parts": [],
+			"eco_crash": {"cargo_yen": 0, "parts": 0, "minutes": 0.0}}, true)
+		_money(res)
+	return res
 
 
 ## T-328: the demo money follows the real rule (RaceRules), so the Financeiro lines add up like in a real race.

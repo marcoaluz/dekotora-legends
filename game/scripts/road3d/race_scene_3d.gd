@@ -1400,6 +1400,7 @@ func _show_result() -> void:
 	if rv_enc != null:                             # T-314: mais um encontro com este rival (escolhe o nivel da proxima)
 		print("RIVAL_T314 encontro %s = %d" % [rv_enc.id, RivalAppearance.record(gs.profile, String(rv_enc.id))])
 	EcoGame.settle(gs, res, EcoGame.race_ctx(gs, _eco_kind(), String(route.id) if route != null else "", int(sim.freight)))   # T-434
+	EcoGame.note_crash_cost(gs, res, sim.trucks[player])   # T-436: "as batidas custaram" (antes de gravar o dano no perfil)
 	gs.apply_race_result(res, String(route.id) if route != null and not _quick() else "", sim.trucks[player])   # T-354: rapida nao grava recorde
 	var stage: CampaignStageDef = _stage()
 	if stage != null:                             # T-313: progresso e premio da etapa; a Campanha mostra o dialogo de depois

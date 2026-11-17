@@ -240,6 +240,35 @@ static func settle(gs: Object, res: Dictionary, ctx: Dictionary) -> void:
 			String(res.get("outcome", "")), int(res.get("pay", 0)), now(gs))
 
 
+## T-436: "the crashes cost: ¥X of cargo + N parts in the shop (~Y)" on the result screen (reparo_tempo on).
+## Call AFTER settle (cargo_loss_yen = the receipt's cargo line) and BEFORE GameState.apply_race_result (the profile
+## still has the parts as they were before the race). Writes res["eco_crash"] = {cargo_yen, parts, minutes}.
+static func note_crash_cost(gs: Object, res: Dictionary, truck: TruckSim) -> void:
+	if not on("reparo_tempo") or truck == null:
+		return
+	var owned: Dictionary = gs.profile["owned"]
+	var changes: Array = []
+	for lp in truck.loadout:
+		var id: String = String(lp["id"])
+		var d: PartDef = gs.part(id)
+		var own: Variant = owned.get(id, null)
+		if d == null or not (own is Dictionary) or float(lp["max"]) <= 0.0 or d.durability <= 0.0:
+			continue
+		var before: float = 1.0 if bool((own as Dictionary).get("broken", false)) \
+				else clampf(1.0 - float((own as Dictionary).get("dur", d.durability)) / d.durability, 0.0, 1.0)
+		var after: float = 1.0 if bool(lp["broken"]) else clampf(1.0 - float(lp["dur"]) / float(lp["max"]), 0.0, 1.0)
+		changes.append([String(d.rarity), d.price, before, after])
+	var scuff: float = DamageModel.MURAL_SCRATCH_PER_HIT * truck.side_scuff   # same rule as apply_race_result
+	if scuff > 0.0:
+		for d in gs.installed_part_defs():
+			if d.durability <= 0.0 and owned.get(String(d.id), null) is Dictionary:
+				var s0: float = clampf(float((owned[String(d.id)] as Dictionary).get("scratch", 0.0)), 0.0, 1.0)
+				changes.append([String(d.rarity), d.price, s0, minf(s0 + scuff, 1.0)])
+	var shop: Dictionary = Economy.crash_shop(changes, params())
+	res["eco_crash"] = {"cargo_yen": maxi(int(res.get("cargo_loss_yen", 0)), 0), "parts": int(shop["parts"]),
+		"minutes": float(shop["minutes"])}
+
+
 ## Text "12 min" / "1 h 05 min" for a wait in seconds.
 static func wait_text(seconds: int) -> String:
 	var m: int = maxi(ceili(float(seconds) / 60.0), 0)
