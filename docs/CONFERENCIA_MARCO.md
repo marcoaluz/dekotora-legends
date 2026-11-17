@@ -1756,3 +1756,34 @@ Sugestão para qualquer uma das opções: mostrar no resultado "as batidas custa
 1. **Bônus do dia**: como no simulador, vale até a 4ª vitória do dia, inclusive derrotas que pagam 25%.
 2. **Prazo estourado paga 0** (`timeout_pay` em `game/data/economy/params.tres`).
 3. **Fama nova e Destaque mínimo de fase**, dentro de `curva_preco`.
+
+## T-436 (encosto lateral entre caminhões, sua opção a)
+
+O que mudou: o encosto de lado entre caminhões agora causa 8% do dano nas peças. A peça só quebra numa batida forte de
+verdade, ou se você insistir em bater várias vezes. Batidas de frente, de traseira e no trânsito continuam iguais.
+Vale para todos, inclusive online (protocolo de rede 34: para jogar online, gere um APK novo quando quiser).
+
+Como testar (PC ou celular):
+
+1. **Encostar de leve não quebra:** num duelo, deixe o rival fechar você de lado, ou troque de faixa encostando nele
+   com a mesma velocidade. No fim da corrida, as saias e os paralamas devem aparecer inteiros ou só amassados.
+2. **Bater forte quebra:** chegue bem mais rápido que o rival (uns 25 km/h a mais) e troque de faixa em cima dele.
+   A peça do lado deve quebrar.
+3. **Insistir quebra:** encoste de lado 5 ou 6 vezes seguidas. A saia acaba quebrando.
+4. **Linha nova no resultado** (só com a economia nova ligada: Opções > Avançado > "Economia nova (teste)", chave
+   "reparo com tempo"): no quadro DANOS aparece "As batidas custaram: 2.880 ¥ de carga + 2 peças na oficina
+   (~1 h 35 min)". O ¥ é o mesmo valor da linha "Perda de carga" do recibo. Sem batidas, aparece "Direção limpa: as
+   batidas não custaram nada". Para ver sem correr: `-- --demo=result_crash` ou `-- --demo=result_clean`.
+
+Números (30 duelos por linha, mesmas sementes): duelos com peça lateral quebrada caíram de **100%** para **40 a 53%**,
+e as peças quebradas por corrida caíram de **3,3** para **1,3 a 1,9**. O que ainda quebra vem das fechadas fortes do
+rival e das batidas no trânsito. Tabela completa em `docs/BALANCEAMENTO.md`, seção T-436.
+
+**Pergunta 1: o casual ficou um pouco rico demais.** Bater de lado também estragava a carga, e agora estraga menos.
+Com isso, o casual completa o caminhão em **51 dias** em vez de 58 (12% mais rápido; o limite combinado era 10%).
+- (a) Baixar o frete da economia nova de ×0,30 para **×0,27**: volta a ~56 dias. É só um número em
+  `game/data/economy/params.tres`. Eu NÃO apliquei.
+- (b) Deixar assim: ~7 semanas em vez de ~8.
+
+**Pergunta 2: os números do encosto estão bons?** Encosto = até 7 m/s, batida forte = a partir de 11 m/s, encosto
+com 8% do dano. Se no jogo as peças ainda quebrarem fácil demais (ou nunca), me diga, que eu ajusto.
