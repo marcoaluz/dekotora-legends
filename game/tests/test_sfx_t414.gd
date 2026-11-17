@@ -249,7 +249,8 @@ func test_signature_file() -> void:
 
 
 func test_nothing_replaced_or_playing_by_default() -> void:
-	# the signature is a ready resource: no script but its own class names it; the old sounds are still in the project
+	# the race only plays the signature with the debug key (since T-444 it is the opening of the main menu, see
+	# test_sound_choices_t444.gd); the old sounds are still in the project
 	var f: FileAccess = FileAccess.open("res://scripts/road3d/race_scene_3d.gd", FileAccess.READ)
 	var src: String = f.get_as_text() if f != null else ""
 	check(src.contains("--play-signature"), "so a chave de depuracao toca a assinatura")

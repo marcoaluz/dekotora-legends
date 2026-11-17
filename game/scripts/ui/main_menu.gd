@@ -5,7 +5,7 @@ extends Node3D
 ## leva a camera ao lugar dela na cena; confirmar toca o taiko e espera 0,3 s. Tocar no caminhao (ou H / botao X do
 ## controle) buzina e acende os farois. Dinheiro, fama e codigo nas placas do canto; progresso no radio do caminhao.
 ## Depuracao: --screen=options|market|campaign|newcareer|diary|quick, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
-## --menu-train, --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
+## --menu-train, --no-signature (sem a abertura sonora, T-444), --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
 
 ## Seconds without input before the camera goes back to the truck (attract mode).
 const IDLE_BACK_S: float = 9.0
@@ -18,7 +18,8 @@ var _idle: float = 0.0
 
 
 func _ready() -> void:
-	AudioBus.play_music("menu_citypop")
+	if not ChromeSignature.play_opening("menu_citypop"):     # T-444: abertura do jogo = assinatura 08 B, depois o menu
+		AudioBus.play_music("menu_citypop")
 	if not "--no-prefetch" in OS.get_cmdline_user_args():   # T-208: le a corrida em segundo plano (Continuar abre mais rapido)
 		get_tree().create_timer(1.0).timeout.connect(func() -> void: SceneFader.prefetch("res://scenes/race/race3d.tscn"))
 	get_node("/root/GameState").pending_contract = {}   # corrida abandonada nao leva o contrato adiante

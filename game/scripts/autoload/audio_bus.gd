@@ -266,14 +266,23 @@ func play_ui(name: String) -> void:
 			return
 
 
-## Musica de fundo com troca suave. `name` = arquivo em music/ (sem extensao).
-func play_music(name: String, fade: float = 0.8) -> void:
+## T-444: the music player and the name of the music asked for last (ChromeSignature chains the menu music after it).
+func music_player() -> AudioStreamPlayer:
+	return _music
+
+
+func music_name() -> String:
+	return _music_name
+
+
+## Musica de fundo com troca suave. `name` = arquivo em music/ (sem extensao). Devolve o Tween da troca (null se nada muda).
+func play_music(name: String, fade: float = 0.8) -> Tween:
 	if name == _music_name and _music.playing:
-		return
+		return null
 	_music_name = name
 	var s: AudioStream = stream(name)
 	if s == null:
-		return
+		return null
 	var tw := create_tween()
 	if _music.playing:
 		tw.tween_property(_music, "volume_db", -40.0, fade * 0.5)
@@ -282,6 +291,7 @@ func play_music(name: String, fade: float = 0.8) -> void:
 		_music.volume_db = -40.0
 		_music.play())
 	tw.tween_property(_music, "volume_db", -4.0, fade)
+	return tw
 
 
 func stop_music(fade: float = 0.6) -> void:
