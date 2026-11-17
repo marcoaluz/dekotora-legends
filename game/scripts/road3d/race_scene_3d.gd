@@ -113,7 +113,7 @@ var _cockpit: CockpitGlue               # T-325: camera de dentro da cabine (F /
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS     # recebe o botao de pausa mesmo pausado
-	LoadClock.mark("cena_carregada")            # T-208: cronometro do carregamento (LOAD_T208)
+	_built("cena_carregada", 0.06)            # T-208: cronometro do carregamento (LOAD_T208)
 	gs = get_node("/root/GameState")
 	RaceDemo.decorate_profile(gs, OS.get_cmdline_user_args())
 	route = gs.pending_route
@@ -173,7 +173,7 @@ func _ready() -> void:
 		road.bare = Vector2(zone.x, path.end_m() + 1.0)   # T-195: o TerrainPatch tambem cobre a continuacao
 	road.soft_spec = not UltraLook.active(q)        # T-195: sem pontos brilhantes no asfalto molhado
 	road.build(path, scenery, tod, tunnels)
-	LoadClock.mark("ceu_e_estrada")
+	_built("ceu_e_estrada", 0.2)
 	if not bridges.is_empty():
 		var structures := SectionStructures3D.new()  # T-153: pilares, longarinas e cabeceiras da ponte
 		add_child(structures)
@@ -182,12 +182,14 @@ func _ready() -> void:
 	add_child(furniture)
 	furniture.zone = zone
 	furniture.build(path, scenery, tod, tunnels, route.places if route != null else PackedStringArray())
+	_built("c_ponte_mobilia", 0.21)
 	var signs := RoadSigns.new()                  # T-130: limites, avisos, chevrons, km, saida, tunel, pedagio
 	add_child(signs)
 	signs.build(path, scenery, tod, tunnels, route.places if route != null else PackedStringArray(), String(route.id) if route != null else "")
 	var kit := KitProps3D.new()                   # T-146: outdoors e muros listrados nas bocas dos tuneis
 	add_child(kit)
 	kit.build(path, scenery, tod, tunnels)
+	_built("c_placas_kit", 0.22)
 	var events3d := TrackEvents3D.new()           # T-139: acidente, obras, estreitamento (mesma lista da simulacao)
 	add_child(events3d)
 	events3d.build(path, tod)
@@ -201,6 +203,7 @@ func _ready() -> void:
 	_world_env = world["env"] as Environment
 	add_child(_tunnel)
 	_tunnel.build(path, tunnels, scenery, world["sun"], world["env"])
+	_built("c_eventos_pedagio_tunel", 0.26)
 	var lane_signals := TunnelSignals3D.new()      # T-164: seta verde / X vermelho por faixa, ligados aos eventos
 	add_child(lane_signals)
 	lane_signals.build(path, tunnels, tod)
@@ -210,11 +213,13 @@ func _ready() -> void:
 	_rail = Railway3D.new()                        # T-154: ferrovia ao lado da pista, viadutos e trens (so visual)
 	add_child(_rail)
 	_rail.build(path, String(route.id) if route != null else "", scenery, tod)
+	_built("c_ferrovia", 0.31)
 	var rid: String = String(route.id) if route != null else ""
 	var over_out: Array = OverpassLayout.keep_out(path, rid) if Overpass3D.enabled() else []   # T-164
 	var over := Overpass3D.new()                   # T-164: viaduto rodoviario cruzando por cima (Ponte A)
 	add_child(over)
 	over.build(path, rid, tod, -1.2 - RoadMesh.deck_height(scenery), _rail.lines)
+	_built("c_viaduto", 0.33)
 	var uniq_z: float = -1.0                       # T-193: the "only one car" (parked once per race, scenery only)
 	if UniqueCar.enabled():
 		var busy: Array[Vector2] = []
@@ -234,9 +239,11 @@ func _ready() -> void:
 	var scenic := ScenicStretch.new()              # T-188: terreno, montanhas em camadas, quarteiroes, floresta
 	add_child(scenic)
 	scenic.build(path, rid, scenery, tod, zone, city.keep_out)
+	_built("c_scenic", 0.46)
 	city.zone = zone
 	add_child(city)
 	city.build(path, 21, scenery, tod)
+	_built("c_cidade", 0.47)
 	if scenery == &"city" and zone.y > zone.x:      # T-193: far block of towers (docs/Modelos/Cidade)
 		CityModels.add_skyline(scenic, path, tod, city.keep_out)
 	if uniq_z >= 0.0:
@@ -247,6 +254,7 @@ func _ready() -> void:
 	add_child(power)
 	power.keep_out = over_out
 	power.build(path, rid, scenery, tod, tunnels)
+	_built("c_postes", 0.48)
 	var side := Roadside3D.new()
 	add_child(side)
 	side.overpass_out = over_out
@@ -261,18 +269,20 @@ func _ready() -> void:
 		arrival.build(path, rid, scenery, tod, city.keep_out, side)
 	side.left_taken = signs._taken                 # T-217: the green signs that move left keep clear of these
 	side.build(path, scenery, tod, tunnels)
+	_built("c_beira_estrada", 0.54)
 	PeopleKit.populate(self, path, rid, tod)       # T-186: pessoas no pedagio e no viaduto
 	_amb = RouteAmbience.new()                     # T-217: outra pista com transito, muros de pedra, marcos da rota
 	add_child(_amb)
 	_amb.build(path, rid, scenery, tod, q, scenic.field, func() -> float: return _vis_t, road.soft_spec,
 		route.places if route != null else PackedStringArray(), tunnels)
+	_built("c_pessoas_ambiente", 0.67)
 	if MeshyProps3D.enabled():                     # T-427: Meshy signs and stage objects (after the rest: keeps clear of it)
 		var meshy := MeshyProps3D.new()
 		add_child(meshy)
 		meshy.build(path, self, {"route_id": rid, "kind": scenery, "tod": tod, "quality": q, "tunnels": tunnels,
 			"bridges": bridges, "field": scenic.field, "overpass_out": over_out + RailwayLayout.keep_out(_rail.lines),
 			"pole_runs": side.pole_runs, "wire_lane": side.wire_lane, "places": route.places if route != null else PackedStringArray()})
-	LoadClock.mark("cenario")
+	_built("cenario", 0.69)
 	if RaceLife.enabled():                         # T-189: vento, passaros, fumaca, insetos, sombras de nuvem
 		_life = RaceLife.new()
 		add_child(_life)
@@ -287,12 +297,13 @@ func _ready() -> void:
 	_traffic3d = Traffic3D.new()
 	add_child(_traffic3d)
 	_traffic3d.setup(path, sim.traffic, _plates)
+	_built("c_vida_fx_transito", 0.71)
 	if online:
 		_spawn_field_online()
 		_connect_net()
 	else:
 		_spawn_field()
-	LoadClock.mark("caminhoes_e_transito")
+	_built("caminhoes_e_transito", 0.86)
 	_impact = ImpactFx.new()
 	add_child(_impact)
 	var lens: Array[float] = []
@@ -456,6 +467,14 @@ func _ready() -> void:
 			Net.race_loaded(), CONNECT_ONE_SHOT)    # T-208: sem a abertura cheia, pronto no 1o quadro desenhado
 
 
+## T-445: stopwatch mark (LOAD_T208) + the loading bar of the fader. The fader draws a frame in the middle of _ready,
+## so only before the race camera exists (the half-built world is never drawn).
+func _built(step: String, fraction: float) -> void:
+	LoadClock.mark(step)
+	if _cam == null:
+		SceneFader.progress(get_tree(), fraction)
+
+
 ## Hora do dia e chuva (T-354: o "clima"): a da rota; a etapa da Campanha manda na hora (sem mudar nada); fora da
 ## Campanha vale o clima escolhido (corrida rapida, sala online, teste rapido do rival). --climate= / --time= depuram.
 func _resolve_time_of_day() -> TimeOfDay:
@@ -485,7 +504,7 @@ func _resolve_time_of_day() -> TimeOfDay:
 
 func _setup_audio() -> void:
 	if not "--no-warmup" in OS.get_cmdline_user_args():      # T-362: sons da corrida lidos em segundo plano (sem travadinha na 1a troca de marcha)
-		get_node("/root/AudioBus").warm(["sfx/truck/", "sfx/crash/", "sfx/ui/", "sfx/ambient/", "sfx/net/"] as Array[String])
+		get_node("/root/AudioBus").warm(AudioBus.RACE_WARM)   # T-445: usually already warmed in the menu
 	_audio = RaceAudio.new()
 	_audio.sim = sim                             # T-141: volume das batidas dos outros pela distancia
 	add_child(_audio)
@@ -714,6 +733,7 @@ func _spawn_field() -> void:
 		node.set_light_pattern(pattern)
 		_trucks.append(node)
 		_prev.append(Vector2(t.z, t.x))
+		_built("c_caminhao_%d" % i, 0.71 + 0.14 * float(i + 1) / float(n))
 
 
 ## T-314: caminhao do rival nesta corrida. Nivel pelo numero de ENCONTROS no save (1o = 1, 2o em diante = 2; T-375) ou

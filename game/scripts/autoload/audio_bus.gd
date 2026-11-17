@@ -5,6 +5,9 @@ extends Node
 
 const ROOT := "res://assets/audio/"
 const FOLDERS: Array[String] = ["engines/", "sfx/truck/", "sfx/crash/", "sfx/ambient/", "sfx/ui/", "sfx/net/", "music/"]
+## T-445: sound folders the race warms (`warm`). The menu asks for them after the race scene is read, so the race
+## setup and the first second of the duel opening no longer share the CPU with ~100 sound loads.
+const RACE_WARM: Array[String] = ["sfx/truck/", "sfx/crash/", "sfx/ui/", "sfx/ambient/", "sfx/net/"]
 const LOOP_HINTS: Array[String] = ["_loop", "_idle", "_low", "_mid", "_high", "_whine", "_layer", "_rattle", "jake_brake", "engine_damaged"]
 ## T-404: files whose name STARTS with one of these always loop (el_<voice>_<on|off>_<rpm>.ogg: an OGG has no loop chunk).
 const LOOP_PREFIXES: Array[String] = ["el_"]

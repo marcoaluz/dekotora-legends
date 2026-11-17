@@ -15,13 +15,18 @@ var home: MenuHome
 var _ui: Control
 var _panel: Control
 var _idle: float = 0.0
+var _warm_sounds: bool = false          # T-445: warm the race sounds once the race scene has been read
+
+const RACE_SCENE := "res://scenes/race/race3d.tscn"
 
 
 func _ready() -> void:
 	if not ChromeSignature.play_opening("menu_citypop"):     # T-444: abertura do jogo = assinatura 08 B, depois o menu
 		AudioBus.play_music("menu_citypop")
 	if not "--no-prefetch" in OS.get_cmdline_user_args():   # T-208: le a corrida em segundo plano (Continuar abre mais rapido)
-		get_tree().create_timer(1.0).timeout.connect(func() -> void: SceneFader.prefetch("res://scenes/race/race3d.tscn"))
+		get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			SceneFader.prefetch(RACE_SCENE)
+			_warm_sounds = not "--no-warmup" in OS.get_cmdline_user_args())
 	get_node("/root/GameState").pending_contract = {}   # corrida abandonada nao leva o contrato adiante
 	get_node("/root/GameState").rival_test = {}         # T-314: teste rapido do editor abandonado (pausa > menu)
 	for a in OS.get_cmdline_user_args():
@@ -263,6 +268,9 @@ func _swap_backdrop() -> void:
 
 
 func _process(delta: float) -> void:
+	if _warm_sounds and SceneFader.prefetch_done(RACE_SCENE):   # T-445: one load at a time on the worker threads
+		_warm_sounds = false
+		AudioBus.warm(AudioBus.RACE_WARM)
 	_idle += delta
 	if _idle > IDLE_BACK_S and home != null and stage.spot != "":
 		stage.focus_hero()

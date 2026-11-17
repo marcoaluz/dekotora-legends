@@ -95,12 +95,13 @@ static func mesh_far(id: String) -> Mesh:
 	return _load(p) if ResourceLoader.exists(p) else null
 
 
-## Starts loading the models of `ids` (and their LOD1) on a thread; mesh() picks them up later.
+## Starts loading the models of `ids` (and their LOD1) on a thread; mesh() picks them up later. T-445: no sub-threads
+## (with them a load() on the main thread could wait for the whole batch).
 static func prefetch(ids: Array[String]) -> void:
 	for id in ids:
 		for p in [dir_of(id) + id + ".glb", dir_of(id) + "lod/" + id + "_lod1.glb"]:
 			if not _meshes.has(p) and ResourceLoader.exists(p) 					and ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				ResourceLoader.load_threaded_request(p, "PackedScene", true)
+				ResourceLoader.load_threaded_request(p, "PackedScene", false)
 
 
 ## The mesh of a one-node .glb as imported (no copy: the T-420 models have one MeshInstance3D at the origin);

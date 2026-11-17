@@ -11,6 +11,10 @@ const FOG_AFTER_S: float = 0.2
 const FOG_IN_S: float = 0.35
 ## Cenas pesadas (montar leva segundos e a tela congela): fundo preto e neblina desde o clique, igual a abertura.
 const HEAVY: Array[String] = ["res://scenes/race/race3d.tscn"]
+## T-445: a corrida e montada num _ready so (segundos no celular, tela parada). `progress()` redesenha a tela de
+## carregamento no meio da montagem (neblina andando + barra fina), no maximo a cada PROGRESS_DRAW_MS.
+const PROGRESS_DRAW_MS: int = 200
+const BAR_H: float = 3.0
 
 static var _requested: Dictionary = {}          # path -> true: leitura em segundo plano pedida e ainda nao usada
 
@@ -18,6 +22,9 @@ var _root: Control
 var _fog: Control
 var _fog_a: float = 0.0
 var _wait: float = -1.0                         # s esperando a leitura (-1 = nao esta esperando)
+var _bar: Control                               # T-445: barra de progresso da montagem (so nas cenas pesadas)
+var _progress: float = 0.0
+var _drawn_ms: int = 0
 
 
 static func go(tree: SceneTree, path: String) -> void:
@@ -33,11 +40,40 @@ static func go(tree: SceneTree, path: String) -> void:
 
 
 ## T-208: comeca a ler `path` em segundo plano (sem travar a tela); o proximo go() para ela usa o resultado.
+## T-445: SEM sub-threads. Com sub-threads, qualquer load() da thread principal durante a leitura (ex.: a tela da
+## Campanha com o rival, 1 s depois de abrir o menu) esperava a corrida inteira: 15 s de tela parada no PC.
 static func prefetch(path: String) -> void:
 	if _requested.has(path) or ResourceLoader.has_cached(path):
 		return
-	if ResourceLoader.load_threaded_request(path, "PackedScene", true) == OK:
+	if ResourceLoader.load_threaded_request(path, "PackedScene", false) == OK:
 		_requested[path] = true
+
+
+## T-445: the heavy scene being built tells how far it is (0..1). The build runs inside one _ready (nothing is drawn
+## until it returns), so this draws one frame of the loading screen right here (fog moving + bar). Only the fader is
+## drawn: call it BEFORE the scene makes its camera. No fader (tests, --goto) = nothing happens.
+static func progress(tree: SceneTree, fraction: float) -> void:
+	var f: SceneFader = tree.root.get_node_or_null("SceneFader") as SceneFader if tree != null else null
+	if f != null:
+		f._show_progress(fraction)
+
+
+func _show_progress(fraction: float) -> void:
+	_progress = maxf(_progress, clampf(fraction, 0.0, 1.0))
+	var now: int = Time.get_ticks_msec()
+	if _bar == null or now - _drawn_ms < PROGRESS_DRAW_MS:
+		return
+	_drawn_ms = now
+	# Only positions here: a queue_redraw() / scale waits for the main loop (nothing would change on the screen).
+	_bar.position.x = -_bar.size.x * (1.0 - _progress)            # the full line slides in from the left
+	_fog.position.x = sin(float(now) / 1000.0 * 1.3) * 18.0      # the fog keeps drifting while the scene is built
+	if DisplayServer.get_name() != "headless" and DisplayServer.window_can_draw():
+		RenderingServer.force_draw(true, 0.0)
+
+
+## T-445: the background read of `path` is over (or was never asked for).
+static func prefetch_done(path: String) -> bool:
+	return not _requested.has(path) or ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
 
 
 func _run(path: String) -> void:
@@ -68,6 +104,16 @@ func _run(path: String) -> void:
 		logo.offset_right = -26.0
 		logo.offset_bottom = -20.0
 		_root.add_child(logo)
+		_root.add_child(_bar_back())
+		_bar = ColorRect.new()                         # T-445: progresso da montagem (a corrida chama progress())
+		_bar.name = "LoadingBar"
+		_bar.color = Color(UiTheme.GOLD, 0.85)
+		_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_bar.anchor_left = -1.0                        # one screen width, waiting off the screen at the left; drawn once
+		_bar.anchor_top = 1.0                          # now, later only its position changes (_show_progress)
+		_bar.anchor_bottom = 1.0
+		_bar.offset_top = -BAR_H
+		_root.add_child(_bar)
 	var tw: Tween = create_tween()
 	tw.tween_property(_root, "modulate:a", 1.0, FADE_S)
 	await tw.finished
@@ -102,3 +148,13 @@ func _process(delta: float) -> void:
 			_fog_a = minf(_fog_a + delta / FOG_IN_S, 1.0)
 	if _fog != null and _fog_a > 0.0:
 		_fog.queue_redraw()
+
+
+## T-445: the dim track of the progress line (bottom edge of the loading screen).
+func _bar_back() -> ColorRect:
+	var r := ColorRect.new()
+	r.color = Color(1, 1, 1, 0.06)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	r.offset_top = -BAR_H
+	return r
