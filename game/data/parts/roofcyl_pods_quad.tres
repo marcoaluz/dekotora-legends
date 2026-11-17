@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PartDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/part_def.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"roofcyl_pods_quad"
+display_key = "part.roofcyl_pods_quad"
+slot = &"roof_box"
+zones = PackedStringArray("roof")
+weight_kg = 75.0
+durability = 40.0
+fame = 21
+price = 25000
+fame_required = 0
+accessory_id = "roofcyl_pods_quad"
+rarity = &"incomum"
+fame_min = 20

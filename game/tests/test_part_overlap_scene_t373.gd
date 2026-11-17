@@ -38,8 +38,11 @@ const KNOWN: Dictionary = {
 ## T-389: o para-choque de fabrica (todo caminhao novo) no modelo da oficina. T-419: o bull-bar da Meshy (loja).
 ## T-423: as 4 pecas externas da Meshy da T-390 (loja); as montagens aleatorias delas ficam em test_meshy_parts_t423.
 ## T-429: os 5 degraus da oficina (encaixe `steps`; fora do sorteio das 20 montagens, que fica igual: test_steps_t429).
+## T-450: as 7 pecas novas da Segunda parte do teto (por cima/por baixo do deque: test_roofbox_t450).
 const ALL_CABS: Array[String] = ["fb_basic", "fb_bullbar_led", "wheel_spike_chrome", "stack_shield_chrome",
-	"grille_crest_chrome", "fb_fog_chrome", "kw_steps", "kw_steps_led", "step_lit_dx", "step_metal", "step_metal_led"]
+	"grille_crest_chrome", "fb_fog_chrome", "kw_steps", "kw_steps_led", "step_lit_dx", "step_metal", "step_metal_led",
+	"roofcyl_triple_chrome", "roofcyl_stand_row", "roofcyl_pods_quad", "roofcyl_horns", "roofbox_bulb_bar",
+	"roofbox_rack_lamps", "roofbox_kanji_sign"]
 ## "id@carga" -> motivo (nao mede so naquela carga): precisa medir o encaixe de novo no Blender (lista B da Parte 2).
 ## T-428 (opcoes b + c do Marco): o protetor perfurado da cacamba sai com escapamento alto (StackHide); o duplo de neon
 ## passou a caber em todas as cabines e o J na chata/HAYATE (test_dump_stack_t428). O que ainda encosta no escapamento

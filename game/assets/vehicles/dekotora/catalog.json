@@ -23119,6 +23119,458 @@
         3.0
       ],
       "replaces": "step_lit_dx"
+    },
+    {
+      "id": "roofcyl_triple_chrome",
+      "name": "Trio de cilindros cromados",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t450/roofcyl_triple_chrome.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 0.338,
+        "z": 0.934
+      },
+      "bounds_godot": [
+        [
+          -1.0,
+          0.0,
+          -0.934
+        ],
+        [
+          1.0,
+          0.338,
+          -0.0
+        ]
+      ],
+      "triangles": 3848,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t450_roofcyl_triple_chrome_day.png",
+      "license": "original (gerado por script; desenho nosso, T-450)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.0,
+      "default_color": "cromo_ciano",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-450, 2026-11-17)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.334,
+        "top_rect": [
+          -0.98,
+          0.98,
+          -0.894,
+          0.0
+        ]
+      },
+      "roofbox": "cylinder",
+      "deck_tail": false
+    },
+    {
+      "id": "roofcyl_stand_row",
+      "name": "Fileira de cilindros em pé",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t450/roofcyl_stand_row.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 0.363,
+        "z": 0.94
+      },
+      "bounds_godot": [
+        [
+          -1.0,
+          0.0,
+          -0.92
+        ],
+        [
+          1.0,
+          0.363,
+          0.02
+        ]
+      ],
+      "triangles": 3548,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t450_roofcyl_stand_row_day.png",
+      "license": "original (gerado por script; desenho nosso, T-450)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.0,
+      "default_color": "azul_cromo",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-450, 2026-11-17)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.359,
+        "top_rect": [
+          -0.98,
+          0.98,
+          -0.88,
+          0.0
+        ]
+      },
+      "roofbox": "cylinder",
+      "deck_tail": false
+    },
+    {
+      "id": "roofcyl_pods_quad",
+      "name": "Quatro canhões de luz",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t450/roofcyl_pods_quad.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 0.268,
+        "z": 0.901
+      },
+      "bounds_godot": [
+        [
+          -1.0,
+          0.0,
+          -0.901
+        ],
+        [
+          1.0,
+          0.268,
+          -0.0
+        ]
+      ],
+      "triangles": 1452,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t450_roofcyl_pods_quad_day.png",
+      "license": "original (gerado por script; desenho nosso, T-450)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.0,
+      "default_color": "preto_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-450, 2026-11-17)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.264,
+        "top_rect": [
+          -0.98,
+          0.98,
+          -0.861,
+          0.0
+        ]
+      },
+      "roofbox": "cylinder",
+      "deck_tail": false
+    },
+    {
+      "id": "roofcyl_horns",
+      "name": "Cornetas de teto",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t450/roofcyl_horns.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 0.24,
+        "z": 0.94
+      },
+      "bounds_godot": [
+        [
+          -1.0,
+          0.0,
+          -0.92
+        ],
+        [
+          1.0,
+          0.24,
+          0.02
+        ]
+      ],
+      "triangles": 2864,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t450_roofcyl_horns_day.png",
+      "license": "original (gerado por script; desenho nosso, T-450)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.0,
+      "default_color": "cromo_rosa",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-450, 2026-11-17)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.236,
+        "top_rect": [
+          -0.98,
+          0.98,
+          -0.88,
+          0.0
+        ]
+      },
+      "roofbox": "cylinder",
+      "deck_tail": false
+    },
+    {
+      "id": "roofbox_bulb_bar",
+      "name": "Caixa de lâmpadas",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t450/roofbox_bulb_bar.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.058,
+        "y": 0.312,
+        "z": 0.935
+      },
+      "bounds_godot": [
+        [
+          -1.029,
+          0.0,
+          -0.915
+        ],
+        [
+          1.029,
+          0.312,
+          0.02
+        ]
+      ],
+      "triangles": 2868,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t450_roofbox_bulb_bar_day.png",
+      "license": "original (gerado por script; desenho nosso, T-450)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.058,
+      "default_color": "dourado_ambar",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-450, 2026-11-17)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.308,
+        "top_rect": [
+          -1.009,
+          1.009,
+          -0.875,
+          0.0
+        ]
+      },
+      "roofbox": "box",
+      "deck_tail": true
+    },
+    {
+      "id": "roofbox_rack_lamps",
+      "name": "Bagageiro cromado com faróis",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t450/roofbox_rack_lamps.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 0.333,
+        "z": 0.94
+      },
+      "bounds_godot": [
+        [
+          -1.0,
+          0.0,
+          -0.92
+        ],
+        [
+          1.0,
+          0.333,
+          0.02
+        ]
+      ],
+      "triangles": 2576,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t450_roofbox_rack_lamps_day.png",
+      "license": "original (gerado por script; desenho nosso, T-450)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.0,
+      "default_color": "grafite_laranja",
+      "has_sign": false,
+      "sign_cell": -1,
+      "captures": "pedido do Marco (T-450, 2026-11-17)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.329,
+        "top_rect": [
+          -0.98,
+          0.98,
+          -0.88,
+          0.0
+        ]
+      },
+      "roofbox": "box",
+      "deck_tail": false
+    },
+    {
+      "id": "roofbox_kanji_sign",
+      "name": "Baú com letreiro aceso",
+      "category": "lighting",
+      "model": "res://assets/vehicles/dekotora/accessories/roof_t450/roofbox_kanji_sign.glb",
+      "mount_point": "SOCKET_andon",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": {
+        "x": 2.044,
+        "y": 0.403,
+        "z": 0.943
+      },
+      "bounds_godot": [
+        [
+          -1.022,
+          0.0,
+          -0.923
+        ],
+        [
+          1.022,
+          0.403,
+          0.02
+        ]
+      ],
+      "triangles": 2206,
+      "compatibility": [
+        "todos (encaixe por caminhão: truck/sockets/*.json)"
+      ],
+      "materials_used": [
+        "acrylic_sign",
+        "chrome",
+        "deco_body",
+        "deco_led",
+        "deco_neon",
+        "deco_trim"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "preview": "res://assets/vehicles/dekotora/previews/t450_roofbox_kanji_sign_day.png",
+      "license": "original (gerado por script; desenho nosso, T-450)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "style": "deco",
+      "socket": "andon",
+      "fit": "uniform",
+      "nominal_w": 2.044,
+      "default_color": "preto_vermelho",
+      "has_sign": true,
+      "sign_cell": 3,
+      "captures": "pedido do Marco (T-450, 2026-11-17)",
+      "pods": 0,
+      "stack": {
+        "kind": "roofbox",
+        "base": true,
+        "top_y": 0.399,
+        "top_rect": [
+          -1.002,
+          1.002,
+          -0.883,
+          0.0
+        ]
+      },
+      "roofbox": "box",
+      "deck_tail": true
     }
   ]
 }
