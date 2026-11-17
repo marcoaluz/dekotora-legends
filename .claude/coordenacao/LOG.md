@@ -1723,3 +1723,17 @@ Formato em `docs/AGENTES.md`.
 - Feito: docs da T-436 (STATUS: linha T-436 em "Economia nova (T-434)" e última atualização; SKILL godot-dekotora: seção "Dano lateral e linha das batidas (T-436)"; docs/economia/README: bullet em Limites); quadro com T-437 fechada e T-438 aberta (fila).
 - Arquivos: docs/STATUS.md, .claude/skills/godot-dekotora/SKILL.md, docs/economia/README.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
 - Observação: só documentação, sem código, dados, push ou APK. Nomes conferidos no código (SIDE_*_DV/MULT, note_crash_cost, result_crash/result_clean, side_scuff, timeout_pay, test_side_damage_t436.gd). Sem commit até o coordenador pedir. Diferença de atribuição: a tarefa pedia Co-Authored-By Sonnet 5.5; uso o Haiku 5.5 indicado no ambiente.
+
+## 2026-11-16 22:30 · T-439 · especialista · PRECISA DECISÃO
+- Feito: plano de conta, login e loja (só documento, sem código nem dados). Inclui: primeira abertura com as telas; convidado e migração para o Google; opções de login com a recomendação; tabelas SQL; compra, estorno e restauração no Play Billing; bloqueio no cliente e no servidor; catálogo grátis × pago; regras do Play, LGPD e ECA Digital; etapas E0–E10 com esforço; riscos; 17 perguntas.
+- Arquivos: docs/CONTA_LOJA.md (novo), docs/ROADMAP.md, docs/DECISOES.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
+- Validação: só documentação. Fatos do código conferidos:
+  - cabine não aparece em scripts/sim/; BodyDef tem capacidade, massa e agilidade;
+  - server_main._sanitize_loadout aceita a cabine do cliente; profile_store.sync_from_client adota o perfil do cliente com rev maior;
+  - body_owned libera com Settings.dev_unlock também no servidor;
+  - export Android sem Gradle; pacote com.marco.kaidobakuso.
+  Pesquisa na web: Play Billing (v8 mínimo desde 2026), plugin oficial godot-google-play-billing (Godot 4.2+, Gradle), Credential Manager, PGS, regra de exclusão de conta, ECA Digital.
+- Decisão pendente: as 17 perguntas da seção (j) de docs/CONTA_LOJA.md. Principais:
+  - americana paga e baú pequeno grátis e fixo no início (médio, longo e graneleira passariam a custar ¥: muda a economia);
+  - servidor opção A (Godot + SQLite) ou B (Python + PostgreSQL), que muda a stack;
+  - nome do pacote definitivo; licença dos modelos (T-115); público-alvo.

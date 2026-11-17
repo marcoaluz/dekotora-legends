@@ -219,3 +219,4 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 ## Fase 8 — Publicação (opcional)
 - [x] [P80] (guia docs/RELEASE_ANDROID.md; chave e AAB PRECISAM MARCO) Builds de release (AAB assinado, .exe)
 - [x] [P81] (docs/LOJA.md, docs/store/, docs/POLITICA_PRIVACIDADE.md) Ficha da Play Store / itch.io
+- [ ] [T-439] Conta, login e loja: plano em `docs/CONTA_LOJA.md` (PROPOSTA, aguardando o Marco aprovar e responder as 17 perguntas da seção j). Etapas E0–E10 na seção h: teste técnico no celular (Gradle, plugins de cobrança e login, SQLite, DTLS), contas no servidor, telas da primeira abertura, Google no Android, vínculo do PC, direitos e cadeado, auditoria da americana, Play Billing, estornos, exclusão de conta e teste fechado

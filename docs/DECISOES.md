@@ -3921,3 +3921,25 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   Destaque; Destaque mínimo por fase da Campanha (campo novo). Resultado: casual 58 dias (31 h), regular 43, intenso 26.
 - Anúncio, gemas e dinheiro de verdade: **só ganchos** (fonte `wait` / `yen` / `ad` / `gems`), nada ligado.
 - Perguntas abertas: seção 8 do `docs/ECONOMIA.md`.
+
+## 2026-11-16 · T-439 · Conta, login e loja (PROPOSTA, PENDENTE DO MARCO)
+
+- **Nada mudou no jogo.** Plano completo em `docs/CONTA_LOJA.md` (perguntas na seção j).
+- Proposta de login: convidado automático (segredo do aparelho) + Google no Android ("Sign in with Google" pelo
+  Credential Manager; plano B: Play Games Services) + "vincular com o celular" (código de 6 letras) no PC. Sem senha própria.
+  O código de jogador deixa de abrir o perfil e vira só código de amigo; sessão de 30 dias; ENet com DTLS.
+- Proposta de primeira abertura: nome (pode repetir, com #número) → personagem (picker da T-369) → cabine (5 grátis;
+  americana com cadeado) → caminhão (baú pequeno fixo) → cores → resumo → fase 1.
+- Proposta de item pago: **cabine americana** (só visual; cabine não entra na simulação). O baú pequeno é o primeiro
+  caminhão e é grátis (carroceria tem capacidade/massa = progresso, nunca vendida por dinheiro real). Antes de vender:
+  licença do modelo Kenworth (T-115), "trade dress" e auditoria de encaixe da americana.
+- Grátis × pago: dinheiro real só compra aparência (cabine americana, pinturas especiais, peles de mural sem Destaque,
+  luzes, buzinas, vozes, adesivos) e atalho de espera (gemas, com teto diário); passe só de aparência; VIP sem bônus de ¥/Fama;
+  nunca caixa-surpresa (ECA Digital). Cabines novas da Meshy para vender: esperar as vendas da americana.
+- Compra: Google Play Billing → servidor valida o recibo na Google Play Developer API → grava compra + direito (tabelas
+  `purchases` e `entitlements`) → reconhece → libera. Estorno pela consulta de compras anuladas a cada 6 h. PC não vende
+  por enquanto (usa os direitos da conta).
+- Servidor proposto: opção A (servidor Godot + SQLite via addon `godot-sqlite`), migrável para Python + PostgreSQL
+  (opção B, muda a stack: decisão do Marco) quando vier a assinatura VIP.
+- Pré-requisitos de segurança antes de vender: `ProfileStore.sync_from_client` deixa de adotar o perfil inteiro do cliente;
+  o servidor ignora `Settings.dev_unlock`; `_sanitize_loadout` só aceita cabine paga com direito ativo.
