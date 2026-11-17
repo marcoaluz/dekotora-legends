@@ -1134,6 +1134,12 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   (`RoofPos`, `Pos_top`/`Pos_under`); `buy_install` grava a posição vista.
 - Prints: `shot_t231.gd --pos=id:under --view=roof_stack` (vista pelo SOCKET_andon); garagem `--preview=ID --preview-pos=under`.
 - Armadilha (de novo): `var a: Array[String] = [x, y] if c else [y, x]` = SCRIPT ERROR; use `reverse()`.
+- T-450 (RoofPerch): deques de caixa com `base` = false (Deque com sobrancelhas neon, Capa de teto com 3 luzes) levam o baú
+  POR CIMA em 4 pés cromados, via `CrestStack.add_posts` (agora público). `RoofBox.why_not` devolve o motivo quando não cabe:
+  `no_deck`, `top_shape`, `too_tall` ou `under_shape` (textos em `garage.roof_pos.why.*`). A ficha mostra a posição real
+  (`GarageRoofBox.effective`). Sonda: `game/tools_dev/probe_roofbox_t450.gd -- --bodies= --cabs= --verbose`; teste
+  `-- --only=roofbox_t450`; capturas `bash tools/capture_t450.sh`. Peças novas (só troca/acrescenta as próprias entradas no
+  `catalog.json`): `blender -b --factory-startup -P blender/scripts/build_t450_parts.py -- [--only ids]`.
 
 ## T-283: cargas abertas (caçamba, graneleira, Lona verde)
 

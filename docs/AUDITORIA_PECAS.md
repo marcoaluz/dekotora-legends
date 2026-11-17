@@ -632,3 +632,13 @@ Feitas as fatias 1, 2 e 4 (commit 0f693297). Fatias 3 e 5 esperam o Marco (ver a
 - `probe_pairs_t408 -- --jobs=cab:carga:a+b`: um par específico numa combinação (`game/tools_dev/probe_pairs_t408.gd`).
 - Teste: `-- --only=mesh_t408` (6/6).
 - `probe_dump_t428 -- --jobs=cab:dump:peca;...` e teste `-- --only=dump_stack_t428`.
+
+## 11. Segunda parte do teto: 7 peças novas (T-450, 2026-11-17)
+
+- As 7 peças novas de teto (`roofbox_bulb_bar`, `roofcyl_horns`, `roofcyl_triple_chrome`, `roofcyl_stand_row`,
+  `roofcyl_pods_quad`, `roofbox_rack_lamps`, `roofbox_kanji_sign`) entraram no `ALL_CABS` do `test_part_overlap_scene_t373`,
+  então são medidas nas 7 cabines (por POR CIMA e POR BAIXO do deque, como na T-282).
+- Resultado (commit c160de25): `part_overlap_t373` 8/8. No `test_part_overlap_scene_t373` as 2 falhas são as antigas de
+  montagens aleatórias (mesmos itens da T-408/T-428); as 7 novas passam em todas as cabines.
+- Arquivo do teste: `game/tests/test_part_overlap_scene_t373.gd`. Preços e Destaques: `docs/BALANCEAMENTO.md`,
+  seção "Segunda parte do teto, leva 2 (T-450)".

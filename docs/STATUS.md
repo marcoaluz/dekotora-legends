@@ -39,6 +39,12 @@ Feito no commit 0f693297:
 
 Turbo e bolsa de ar esperam o Marco. Conferência: `docs/CONFERENCIA_MARCO.md` (T-423). Armadilhas e comandos extras: `.claude/skills/godot-dekotora/SKILL.md` (T-423).
 
+## T-450 (2026-11-17): segunda parte do teto por cima de verdade
+
+- O que mudou: nos deques sem face plana (Deque com sobrancelhas neon e Capa de teto com 3 luzes, `base` = false) o baú ou cilindro agora vai POR CIMA, em 4 pés cromados (`RoofPerch`, `game/scripts/truck/roof_perch.gd`). A ficha da garagem (`ui/garage_roof_box.gd`) acende a posição REAL e explica o motivo quando não cabe (`RoofBox.why_not`). 7 peças novas de teto (`blender/scripts/build_t450_parts.py`, catálogo `catalog.json` +7); protocolo de rede 35. Commits ce681dce (conserto), c160de25 (peças, textos, testes e capturas) e 04b3f056 (quadro/log).
+- Testes: `roofbox_t450` 6/6, `roofbox_t282` 6/6, `deck_stack` 7/7, `part_overlap_t373` 8/8, `export_listing` 2/2, `garage_t271` 8/8. Capturas em `docs/capturas_t450/`.
+- Preços e Destaques das 7 peças são PROPOSTA (`docs/BALANCEAMENTO.md`). Perguntas ao Marco em `docs/CONFERENCIA_MARCO.md`, seção T-450.
+
 ## T-446 (2026-11-17): pórtico de chegada novo
 
 T-446 (2026-11-17): pórtico de chegada novo (FinishGantry em `game/scripts/road3d/finish_gantry.gd` + `finish_gantry_look.gd` + `gantry_mesh.gd`, chamado por `ArrivalCity._gantry`); só visual; +4/+5 chamadas de desenho, ~6,7 mil triângulos; teste `-- --only=finish_gantry_t446`; capturas `bash tools/capture_t446.sh PASTA pc|cel [day night]` e folhas `python tools/sheet_t446.py` → `docs/capturas/novos/chegada_t446/` (brutas/ fora do Git).

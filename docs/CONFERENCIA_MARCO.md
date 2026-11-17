@@ -1844,3 +1844,21 @@ O pórtico de chegada ganhou torres de treliça cromada, andons ゴール, faixa
 **(b)** As lâmpadas em sequência andam sempre. Com "Reduzir efeitos" ligado, devem ficar paradas?
 
 **(c)** As cores (andon vermelho, neon rosa e ciano) podem mudar por rota ou por chefe?
+
+## T-450 — A DECIDIR (Segunda parte do teto, 2026-11-17)
+
+Nos deques sem face plana (Deque com sobrancelhas neon e Capa de teto com 3 luzes), o baú e os cilindros agora podem ir POR CIMA, em 4 pés cromados. A ficha mostra a posição real. Quando a posição não cabe, a opção fica apagada e o aviso explica o motivo. Ganhou 7 peças novas de teto.
+
+**Como testar** (no PC, com o Godot):
+
+1. Garagem > DECORAÇÃO > TETO > Segunda parte do teto.
+2. Escolha o Deque com sobrancelhas neon e um Baú com LED.
+3. Toque POR CIMA: o baú sobe em pés cromados. Toque POR BAIXO: o baú fica embaixo do deque.
+4. Role a lista para ver as 7 peças novas.
+5. "Ver no caminhão" não gasta nada.
+
+Capturas em `docs/capturas_t450/`. Preços e Destaques das 7 peças: `docs/BALANCEAMENTO.md`, seção "Segunda parte do teto, leva 2 (T-450)".
+
+**(1)** Os preços e os Destaques das 7 peças novas estão bons?
+
+**(2)** Na Capa de teto com 3 luzes, o baú em pés por cima ficou bom ou prefere só por baixo?

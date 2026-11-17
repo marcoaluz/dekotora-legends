@@ -957,3 +957,19 @@ ganho por corrida 30.656 → 34.292 ¥ (+12%); regular 43 → 36 dias; intenso 2
 Passa de 10% do alvo. Proposta (NÃO aplicada, esperando o Marco): frete × 0,30 → **× 0,27** (`calibrar.py`, 8
 sementes: casual 56 dias, ganho 30.828 ¥, intenso ÷ casual 0,41). Economia de hoje (interruptores desligados):
 reparo do casual 55.200 → 31.600 ¥ por corrida.
+
+## Segunda parte do teto, leva 2 (T-450) — PROPOSTA
+
+Sete peças novas de teto (encaixe `roof_box`, zona `roof`), para ir POR CIMA ou POR BAIXO do deque, como as da T-282.
+Preços e Destaques são PROPOSTA, não aprovados pelo Marco. A curva de preço pela raridade sai sozinha. Durabilidade 40
+(45 no bagageiro). Conferência: `docs/CONFERENCIA_MARCO.md`, seção T-450.
+
+| id | Nome | Encaixe | Zona | Peso | Durabilidade | Destaque | Preço | Fama sugerida | Raridade |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| roofbox_bulb_bar | Caixa de lâmpadas | roof_box | roof | 60 kg | 40 | 14 | 16.000 ¥ | 0 | comum |
+| roofcyl_horns | Cornetas de teto | roof_box | roof | 55 kg | 40 | 17 | 21.000 ¥ | 20 | incomum |
+| roofcyl_triple_chrome | Trio de cilindros cromados | roof_box | roof | 95 kg | 40 | 18 | 22.000 ¥ | 20 | incomum |
+| roofcyl_stand_row | Fileira de cilindros em pé | roof_box | roof | 65 kg | 40 | 20 | 24.000 ¥ | 20 | incomum |
+| roofcyl_pods_quad | Quatro canhões de luz | roof_box | roof | 75 kg | 40 | 21 | 25.000 ¥ | 20 | incomum |
+| roofbox_rack_lamps | Bagageiro cromado com faróis | roof_box | roof | 70 kg | 45 | 22 | 27.000 ¥ | 20 | incomum |
+| roofbox_kanji_sign | Baú com letreiro aceso | roof_box | roof | 80 kg | 40 | 28 | 36.000 ¥ | 60 | rara |
