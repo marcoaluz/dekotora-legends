@@ -131,7 +131,7 @@ mesmo antes do login), o catálogo ativo, os próprios direitos e o próprio sal
 ## Servidor Godot no modo conta (T-454, etapa E2 parte 1)
 
 **O que já existe:** o servidor dedicado sabe receber o token, conferir, carregar a conta e gravar o save no Supabase.
-**Ainda não existe:** a tela de login do jogo (parte 2). Por isso, hoje, só o teste automático entra no modo conta.
+**Desde a T-456** o jogo tem a tela de login e manda o token (ver "Login no jogo" abaixo).
 
 **Interruptor:** `--account=on` depois de `--`. Sem ele (o padrão), o servidor funciona exatamente como antes,
 com código de jogador e perfis em JSON. Com ele:
@@ -184,6 +184,59 @@ godot --headless --path game -- --server --account=on
 **Código:** `game/scripts/account/` (`AccountConfig`, `JwtVerifier`, `JwkKey`, `HttpQueue`, `SupabaseApi`,
 `AccountService`, `AccountProfileStore`, `ServerAccounts`). O `ServerHost` só chama `ServerAccounts.install(self)`.
 
+## Login no jogo (T-456, etapa E2 parte 2)
+
+**O que existe agora:** a primeira abertura do jogo pergunta "Entrar com Google" ou "Jogar como convidado" e depois faz o
+cadastro (nome, personagem, cabine, caminhão inicial, cores). **Nada disso é obrigatório para jogar:** sem configuração,
+sem internet ou sem resposta do Supabase, o jogo segue como convidado neste aparelho, igual a antes.
+
+**Configuração do jogo (só a chave PUBLICÁVEL, nunca a secreta):**
+1. Copie `game/data/account/client_config.example.json` para `game/data/account/client_config.json` (fica fora do Git,
+   mas entra no APK e no .exe, porque o export leva todo `*.json`).
+2. Preencha `url` (`https://<ref>.supabase.co`) e `publishable_key` (`sb_publishable_...`, em Project Settings → API Keys).
+   No PC também dá para usar as variáveis `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`. Uma chave **secreta** é recusada
+   pelo jogo (aviso no console) e o login fica desligado.
+3. Supabase → Authentication → **URL Configuration → Redirect URLs**: adicionar `http://127.0.0.1:47365/**` e
+   `http://127.0.0.1:47366/**` (a volta do navegador para o jogo; as portas podem mudar em `callback_ports`).
+4. Authentication → Sign In / Providers: **Anonymous sign-ins** ligado (convidado), **Manual linking** ligado
+   (convidado → Google) e **Google** ligado (Client ID e Secret do Google Cloud, tipo "Web application", com o endereço
+   `https://<ref>.supabase.co/auth/v1/callback` em "Authorized redirect URIs").
+5. Rodar `docs/conta/migracoes/002_start_bodies_bau_medio.sql` (aceita o baú médio como caminhão inicial).
+
+Conferir sem abrir o jogo: `godot --headless --path game -s res://tools_dev/account_client_probe_t456.gd` mostra se a
+configuração foi lida (sem mostrar a chave). Com `-- --create-guest` cria **um** convidado de verdade e renova o token
+uma vez (o convidado fica em Authentication → Users).
+
+**Como funciona:**
+- **Convidado** = usuário anônimo do Supabase, criado em segundo plano quando o jogador toca em "Jogar como convidado".
+  Sem internet, tenta de novo na próxima abertura ou na próxima conexão online.
+- **Google no PC** = o jogo abre o navegador na página do Supabase/Google com PKCE e espera a volta num servidorzinho
+  local em `127.0.0.1` (só a própria máquina; caminho com um código aleatório). O código + o segredo PKCE viram a sessão.
+- **Convidado → Google** ("Ligar ao Google" em Opções > Conta) usa o `linkIdentity` do Supabase: o id continua o mesmo.
+  Se esse Google **já tem** conta no jogo, o jogo avisa e o jogador continua convidado. **Pendente (TODO E4):** a tela
+  "qual progresso manter?" com `srv_merge_accounts` (precisa dos dois tokens).
+- **Google no Android:** hoje usa o mesmo caminho do navegador (`android_google: "browser"` no arquivo de configuração).
+  Depois de entrar, o jogador volta ao jogo. O caminho **nativo** (Credential Manager, `android_google: "native"`) está
+  isolado em `GoogleLogin` e responde "chega numa próxima versão": ele precisa do **nome do pacote definitivo**, da
+  impressão SHA-1 da chave de assinatura no Google Cloud (Client ID tipo Android), do build com Gradle e de um plugin.
+  A parte REST já existe (`SupabaseAuth.sign_in_id_token`, também para ligar convidado com `link_identity`).
+  `"off"` desliga o botão no celular.
+- **Sessão:** guardada **criptografada** em `user://account/session.dat` (senha derivada do id do aparelho + um sal
+  aleatório desta instalação). O token de 1 hora é renovado sozinho 5 minutos antes de vencer, ao voltar do segundo
+  plano e antes de cada conexão online. A renovação troca o refresh token (o novo é gravado na hora).
+- **Antes de cada conexão online** (`Net.hello_gate`), o jogo espera no máximo 3 s pela renovação e manda o `c_hello`
+  com o token **e também** o código e o perfil: o servidor com conta usa o token, o servidor sem conta usa o código.
+  Protocolo continua 35.
+- **Cadastro no servidor:** ao entrar num servidor com conta que diz "ainda sem cadastro", o jogo manda as escolhas pelo
+  `c_action` que já existe (`account_onboard`); o servidor confere o nome (`NameRules`), chama `srv_complete_onboarding`
+  e aplica personagem, cabine, caminhão e cores no perfil do servidor. Troca de nome depois: `account_rename` →
+  `srv_set_display_name` (regra dos 30 dias no banco).
+
+**Código:** `game/scripts/account/client/` (`AuthClientConfig`, `AuthSession`, `SessionStore`, `SupabaseAuth`, `Pkce`,
+`OAuthLoopback`, `GoogleLogin`, `AccountState`, `AccountServerSync`), `game/scripts/account/` (`NameRules`,
+`OnboardingChoice`, `AccountActions`), autoload `Account` (`game/scripts/autoload/account.gd`) e telas em
+`game/scripts/ui/account/`. Testes: `-- --only=t456`.
+
 ## Fluxos principais
 
 - **Primeira abertura (convidado):** login anônimo → o gatilho cria o perfil "Jogador #NNNN" → o jogador escolhe nome,
@@ -233,5 +286,5 @@ Para mudar uma config: **Table Editor → game_config →** editar o `value`.
 - **`public_players` devolve todos** os jogadores que terminaram o cadastro. Quando crescer, paginar ou criar um ranking de verdade.
 - **Chaves:** a chave secreta e a senha do banco ficam fora do Git (como o `.chaves.env`). Se a chave secreta vazar,
   é só girar no painel (Settings → API Keys).
-- **O jogo ainda não usa nada disto.** O servidor já sabe (T-454, desligado por padrão); falta a tela de login do jogo (E2 parte 2)
-  e as etapas E4, E6 e E7 do plano.
+- **O jogo já faz login (T-456)** e o servidor já sabe usar a conta (T-454, desligado por padrão). Faltam a tela
+  "qual progresso manter?", o Google nativo no Android (E4) e as etapas E6 e E7 do plano.

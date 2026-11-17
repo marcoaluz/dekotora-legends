@@ -1884,3 +1884,54 @@ godot --headless --path game -s res://tools_dev/account_probe_t454.gd
 ```
 
 Deve aparecer `JWKS: HTTP 200, 1 chave(s) usavel(is) ES256` e `srv_get_account(UUID inexistente): HTTP 200 -> no_profile`.
+
+## T-456 · tela de entrada e cadastro (2026-11-17) — A CONFERIR
+
+**O que mudou:** na primeira vez que o jogo abre, aparece "Entrar com Google" ou "Jogar como convidado". Depois vem o
+cadastro em 6 passos: nome (com o botão Sortear), personagem, cabine (a Americana aparece com cadeado e só diz
+"Disponível na loja depois do tutorial"), primeiro caminhão (baú pequeno ou baú médio, os dois grátis), cores e o resumo.
+"Para a estrada" abre a Campanha (a primeira corrida). **Nada disso é obrigatório para jogar:** sem internet ou sem a
+configuração do Supabase, "Jogar como convidado" sempre funciona e o jogo fica igual a antes.
+Quem já tinha perfil (você e os amigos) **não** passa pelo cadastro: aparece uma vez "Agora existem contas" com
+"Ligar ao Google" ou "Depois". Tudo dá para trocar depois: cabine, caminhão e cores na garagem; nome, personagem e a
+conta Google em **Opções > Conta**.
+
+**Como testar no PC sem mexer no seu perfil** (Git Bash, na raiz do projeto):
+
+```
+godot --path game -- --onboarding
+```
+
+Abre a primeira abertura num perfil de teste (o seu perfil, o seu nome e a sua conta não mudam). Para abrir direto num
+passo: `--onboarding=name`, `character`, `cab`, `body`, `colors` ou `summary`. O que você deve ver:
+1. Boas-vindas. Sem a configuração do Supabase, o botão do Google fica cinza com o aviso
+   "Login com Google indisponível nesta versão". Toque em "Jogar como convidado".
+2. Nome: "Seguir" com o campo vazio ou com palavrão mostra o motivo em amarelo; "Sortear" dá um apelido.
+3. Escolha o personagem. Na cabine, tocar na "Americana (loja)" só mostra a mensagem. As outras trocam o caminhão
+   à direita na hora.
+4. Baú pequeno e baú médio trocam o caminhão. Nas cores, as 4 combinações de branco e grafite.
+5. "Para a estrada" abre a Campanha.
+
+**No celular (APK de teste, quando o coordenador gerar):** como o seu celular já tem perfil, aparece só "Agora existem
+contas". Para ver o cadastro inteiro: Opções > Conta > "Ver o cadastro de novo (teste)" e volte ao menu inicial
+(isso troca cabine, caminhão e cores pelo que você escolher lá; dá para voltar na garagem).
+
+**Para o Google funcionar (passos no painel, uma vez):** estão em `docs/conta/README.md`, seção "Login no jogo
+(T-456)": criar `game/data/account/client_config.json` com a URL e a chave **publicável** (`sb_publishable_...`,
+nunca a secreta), pôr os 2 endereços de volta em Redirect URLs, ligar Anonymous sign-ins, Manual linking e Google
+(Client ID do Google Cloud) e rodar `docs/conta/migracoes/002_start_bodies_bau_medio.sql`. Depois disso, no PC,
+"Entrar com Google" abre o navegador; entre com a conta e volte ao jogo.
+
+**Perguntas:**
+
+**(1) Cores do cadastro.** O plano falava em 8 combinações prontas. Mas as cores dão Destaque e as raras pedem Fama
+(vermelho e azul 10, rosa e jade 30, dourado 60). Com Fama 0 só branco e grafite são liberados, então ficaram
+**4 combinações**. Prefere assim (as outras na garagem, com Fama) ou quer liberar algumas cores no cadastro (isso dá
+Destaque de graça no começo)?
+
+**(2) Baú pequeno × baú médio.** Hoje os dois têm a mesma massa e a mesma agilidade; só muda a carga (6 t × 12 t).
+Assim, quase todo mundo vai escolher o médio. Quer dar alguma vantagem ao pequeno (mais leve, mais ágil) ou está bom?
+
+**(3) Google no celular.** Hoje o "Entrar com Google" do celular usa o navegador (entra e volta ao jogo). O jeito nativo
+do Android (a janelinha do Google) precisa do **nome do pacote definitivo**, que você ainda vai informar. Pode seguir
+assim no teste?

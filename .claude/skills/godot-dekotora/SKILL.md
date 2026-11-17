@@ -1977,3 +1977,22 @@ Armadilhas:
   compatível com quem manda menos argumentos (conferido no `net_test`): não precisa subir o protocolo.
 - Testes `-- --only=t454` (Supabase falso pelo `HttpQueue.fake`, síncrono); rede `ACCOUNT=1 bash tools/net_test.sh` (linha `T454_REDE`);
   Supabase real só leitura: `tools_dev/account_probe_t454.gd`. Chaves de teste descartáveis em `game/tests/fixtures/jwt_test_*`.
+
+## Conta no jogo: login e cadastro (T-456)
+
+- Autoload `Account` (`scripts/autoload/account.gd`): convidado (anônimo do Supabase), Google pelo navegador com PKCE
+  (`GoogleLogin` + `OAuthLoopback` em `127.0.0.1:47365/47366`), sessão criptografada (`SessionStore`), renovação do token
+  e `Net.hello_gate` (renova antes do `c_hello`, espera no máximo 3 s). Fica inerte com `--server`, `--bot-client` e em
+  headless (sem rede automática). Testes usam uma instância própria com `manual = true` + `demo = true` + `setup(...)` com
+  `HttpQueue.fake` (nunca tocam `user://account/` nem o nome do Marco).
+- Telas: `scripts/ui/account/` (`AccountGate` decide no `main_menu`; `WelcomeScreen`, `OnboardingFlow`, `OnboardingSteps`,
+  `AccountOptions`). Abrir sem mexer no perfil: `-- --onboarding` ou `--onboarding=name|character|cab|body|colors|summary`
+  (perfil `user://demo_profile.json` e estado em `user://account/demo/`). Nunca aparece em headless, com `--shot=`,
+  `--screen=` etc. (exceto com `--onboarding`).
+- Testes: `-- --only=t456`. Sonda real do lado do jogo: `-s res://tools_dev/account_client_probe_t456.gd [-- --create-guest]`.
+- **Armadilha (Godot 4.7.2, Windows):** `StreamPeerTCP.get_available_bytes()` devolve 0 mesmo com bytes chegando; leia
+  com `get_partial_data(N)` direto (o resultado vazio é normal).
+- **Armadilha:** `PackedByteArray` dentro de `Dictionary` é cópia: `(d["buf"] as PackedByteArray).append_array(x)` não
+  muda o dicionário. Faça `var b: PackedByteArray = d["buf"]; b.append_array(x); d["buf"] = b`.
+- `--check-only` e os comandos desta skill precisam do executável: no PC do Marco é
+  `D:\DEV\Godot\Godot_v4.7.2-stable_win64_console.exe` (fora do PATH; `godot` sozinho não existe no Git Bash).
