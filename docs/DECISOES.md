@@ -3779,7 +3779,7 @@ Motivo: pedido do Marco (2026-11-14). Detalhes em `docs/STATUS.md` (seção "Pó
 
 **Decisão do Marco:** largada A, chegada B (3,0 s, pico de −2,4 dBFS mantido, `FinishSlam.HIT_S` = 1,26) e assinatura B (OGG estéreo 192 kbps).
 
-- A assinatura musical B é só recurso: não toca no jogo; ouve-se com `-- --play-signature`.
+- T-444 (2026-11-17): a assinatura B é a abertura do jogo: toca uma vez no 1º menu inicial da sessão (barramento Music, volume de Música), depois entra `menu_citypop`; voltar ao menu vai direto à música do menu; `-- --no-signature` pula; `-- --play-signature` continua para ouvir na corrida.
 - **O raio do duelo não faz som, só o trovão:** `duel_bolt_thunder.wav` (ElevenLabs, estalo em 3 ms + ronco) substitui `duel_thunder` na queda do raio. Motivo: `duel_thunder` abria com 0,5 s de chiado e zumbido de 200 Hz. `duel_thunder` continua para guardiões e chuva.
 - `BOLT_T409` desligado. Os arquivos da T-409 ficam de reserva, sem uso.
 - Candidatos do trovão em `docs/audio_t414/trovao/`. Conferência em `docs/CONFERENCIA_MARCO.md`.

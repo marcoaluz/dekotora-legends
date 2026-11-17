@@ -1773,3 +1773,7 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: game/scripts/audio/chrome_signature.gd, game/scripts/autoload/audio_bus.gd (music_player/music_name, play_music devolve o Tween), game/scripts/ui/main_menu.gd, game/tests/test_sound_choices_t444.gd (novo), game/tests/test_sfx_t414.gd (comentário). race_scene_3d.gd NÃO tocado (T-445).
 - Validação: --import ok; --only=t444 7/7 (com o main_menu.gd antigo o teste da cena falha: prova o defeito); t414 20/20, test_audio 4/4, t368 10/10, duel_intro 17/17, menu 25/25; --quit-after 60 sem erro de script ("resources still in use at exit" aparece ao acaso com e sem a mudança: pré-carregamento da corrida). Commit 455ee910 (Co-Authored-By Opus 5.5, modelo real; o pedido dizia Sonnet 5.5).
 - Decisão pendente: nenhuma bloqueante. Interpretação adotada: "antes de começar o jogo" = abertura do app (menu inicial). Se o Marco quiser em outro lugar (ex.: abertura do duelo), é troca pequena.
+## 2026-11-17 00:35 · T-448 · ajudante-rapido · CONCLUÍDA
+- Feito: docs da T-444 (assinatura 08 B na abertura do jogo): DECISOES, audio_t414/README, STATUS, ROADMAP, CONFERENCIA_MARCO; QUADRO e LOG.
+- Arquivos: docs/DECISOES.md, docs/audio_t414/README.md, docs/STATUS.md, docs/ROADMAP.md, docs/CONFERENCIA_MARCO.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
+- Observação: todas as frases encontradas exatamente; nada fora de docs/ e coordenacao tocado; game/ não mexido (T-445 em andamento). Co-Authored-By no commit: Haiku 5.5 (pelo lembrete de atribuição), o pedido dizia Sonnet 5.5.

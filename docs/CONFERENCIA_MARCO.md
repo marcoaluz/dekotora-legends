@@ -1605,7 +1605,7 @@ Resumo do que mudou: garagem de cima sem tela preta (T-405), HUD/pausa/resultado
 - Pasta `docs/audio_t414/trovao/`: ouvir o 00 (antigo) e o 1, 2 e 3 (novos).
 - No duelo: o trovão ao cair o raio (o raio em si não faz som).
 - Chegada B: ao cruzar a linha.
-- Assinatura: rodar o jogo com `-- --play-signature` para ouvir (só recurso, não toca no jogo).
+- Assinatura (T-444): fechar e abrir o jogo; no menu inicial toca a assinatura (~14 s) e depois a música do menu. Era isso que você queria, ou ela deveria tocar em outro momento (ex.: abertura do duelo)?
 - No celular: conferir a largada no VAI, sem chiado; testar mudo e volume.
 
 **(f) Capturas do HUD**

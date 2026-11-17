@@ -11,7 +11,7 @@ Sons ORIGINAIS gerados no ElevenLabs. Eu (Claude) NÃO ouço áudio: medi tudo p
   alta que a largada). O ataque do impacto grave + anel cromado mede em 1,26 s (`FinishSlam.HIT_S`; RMS de 10 ms na banda < 150 Hz sobe de -22 dB em 1,24 s
   para -9,7 dB em 1,26 s; pico de amostra em 1,32 s); a câmera lateral fica de frente para o caminhão em 1,267 s: 7 ms de diferença. O som dura 3,0 s e a tela de resultado
   abre em 2,6 s: a cauda restante (-37 dB) sobrevive à troca porque o `AudioBus` é autoload.
-- **Assinatura**: `08_assinatura_B_atmosfera_e_entrada` (14,05 s) virou `game/assets/audio/music/chrome_dynasty_signature.ogg` (OGG Vorbis estéreo 192 kbps, 312 KB; Blender `aud`).
+- **Assinatura**: `08_assinatura_B_atmosfera_e_entrada` (14,05 s) virou `game/assets/audio/music/chrome_dynasty_signature.ogg` (OGG Vorbis estéreo 192 kbps, 312 KB; Blender `aud`). Desde a T-444 toca na abertura do jogo (1º menu da sessão), depois a música do menu.
 - **Trovão do raio do duelo** (`trovao/`): o raio não faz som, só o trovão. O `duel_thunder` antigo abria com ~0,5 s de chiado claro e plano (centro de brilho
   ~6 kHz) e depois um zumbido fixo de 200 Hz: era o "som estranho". Gerados 3 trovões novos (ElevenLabs, ~110 créditos no total); o Marco ouviu e escolheu o `trovao_2_boom_sem_crack` (T-426; só trovão, sem estalo estranho no começo). Está no jogo como `duel_bolt_thunder.wav` (mono 44,1 kHz 16 bits, 3,28 s, mesmo volume médio (RMS) do antigo, rampa de entrada de 4 ms, saída suave de 250 ms), tocado no mesmo quadro do clarão (7,12 s). Alinhamento: o original `thunder_2` abre com 0,25 s de ronco baixo (-11 a -17 dB) e o estrondo forte entra em 0,25 s; foram aparados os primeiros 0,20 s (corte em cruzamento por zero), então o estrondo chega ~50 ms depois do clarão, sem atraso estranho e sem clique (o gatilho do `duel_intro.gd` não mudou). Pico -5,3 dBFS. O candidato 1 ficou de reserva: `trovao/trovao_1_ESCOLHIDO_crack_e_ronco_duel_bolt_thunder.wav` (WAV que estava no jogo) e `trovao/trovao_1_ESCOLHIDO_crack_e_ronco.mp3`. `duel_thunder` (mp3) continua para o ronco dos guardiões e para a chuva. Para trocar por outro candidato, converta o mp3 de `trovao/` em WAV mono 16 bits e substitua `duel_bolt_thunder.wav`.
 
@@ -46,7 +46,7 @@ poucas dezenas de créditos).
 | --- | --- | --- |
 | `game/assets/audio/sfx/ui/race_start.wav` | `RaceStartSound` (`scripts/audio/race_start_sound.gd`) | WAV 48 kHz 24 bits estéreo (igual à fonte) |
 | `game/assets/audio/sfx/ui/race_finish.wav` | `FinishSlam` (`scripts/audio/finish_slam.gd`, mesmo nome da T-409) | WAV 48 kHz 24 bits estéreo |
-| `game/assets/audio/music/chrome_dynasty_signature.ogg` | `ChromeSignature` (`scripts/audio/chrome_signature.gd`), só recurso | OGG Vorbis 192 kbps, 307 KB; a fonte WAV 24 bits é `07_assinatura_A_...wav` |
+| `game/assets/audio/music/chrome_dynasty_signature.ogg` | `ChromeSignature` (`scripts/audio/chrome_signature.gd`), abertura do jogo (`ChromeSignature.play_opening`, chamado por `scripts/ui/main_menu.gd`) | OGG Vorbis 192 kbps, 307 KB; a fonte WAV 24 bits é `08_assinatura_B_atmosfera_e_entrada.wav` |
 
 As pastas `sfx/ui` e `music` são as que o projeto já usa (o `AudioBus` procura o nome nas duas). O Godot converte o WAV 24 bits para 16 bits
 na importação; a fonte fica aqui.
@@ -61,7 +61,7 @@ na importação; a fonte fica aqui.
   cai quando a câmera fica de lado, que é `RaceCinema.finish_abeam_s()`. Uma vez por corrida, vitória ou derrota (derrota = chegar atrás;
   tempo esgotado não cruza a linha e não toca). O som dura 2,63 s e a tela de resultado abre em 2,6 s: ele sobrevive (o `AudioBus` é
   autoload) e acaba sozinho. Sem duck: o motor para na chegada (T-353) e a música do resultado só entra depois.
-- **Assinatura**: só existe. Para ouvir dentro do jogo: corrida com `-- --play-signature`.
+- **Assinatura**: abertura do jogo (T-444), no barramento Music, uma vez por sessão; `-- --no-signature` pula; na corrida, `-- --play-signature`.
 - O TAM TAM TAM da T-409 (`finish_slam_t409.wav`) e o raio (`duel_bolt_t409.wav`) continuam no projeto, sem uso.
 - Os dois canais (largada e chegada) passam por `AudioBus.play_sfx`: barramento SFX = volume de Efeitos das Opções e mudo.
 
@@ -104,3 +104,5 @@ disponível no plano Starter). Gerados: 10 largadas, 6 chegadas, 6 assinaturas, 
 duração/formato/pico/clipping/fades/loudness, OGG, barramento SFX e mudo) e `tests/test_race_sfx_scene_t414.gd` (cena real: largada no VAI,
 chegada na linha em vitória e derrota, corridas seguidas, resultado ainda tocando, tempo esgotado sem som). Substituem
 `test_sfx_t409.gd` e `test_finish_slam_scene_t409.gd` (apagados com o comportamento da T-409). `--only=duel` também passa.
+
+`--only=t444` (7 testes, `tests/test_sound_choices_t444.gd`): escolha -> arquivo -> gatilho.
