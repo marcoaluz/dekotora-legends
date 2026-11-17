@@ -91,3 +91,6 @@ docs/audio_falas_chefes_t422/takes/
 docs/capturas/novos/pecas_t421/
 # T-446: quadros brutos da placa de chegada (~100 MB; so as folhas JPEG vao para o Git)
 docs/capturas/novos/chegada_t446/brutas/
+
+# T-456: configuracao do Supabase do jogo (URL + chave PUBLICAVEL). Modelo: game/data/account/client_config.example.json
+game/data/account/client_config.json

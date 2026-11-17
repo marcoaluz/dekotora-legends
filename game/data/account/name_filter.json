@@ -1,0 +1,18 @@
+{
+  "_info": "T-456: filtro do nome do motorista (NameRules). words = palavra inteira (curtas ou que aparecem dentro de palavras normais); substrings = bloqueia em qualquer lugar, mesmo grudada ou com numeros no lugar de letras; reserved = nomes que parecem oficiais. Tudo comparado sem acento, minusculo e com 0=o 1=i 3=e 4=a 5=s 7=t. Lista inicial: o Marco pode aumentar.",
+  "words": [
+    "cu", "cuzao", "puta", "puto", "pau", "rola", "piroca", "pica", "fdp", "pqp", "vsf", "tnc", "bct", "xota", "xoxota",
+    "corno", "viado", "bicha", "otario", "babaca", "anus", "ass", "asshole", "fag", "cunt", "dick", "cock", "tits", "rape",
+    "anal", "sex", "sexo", "porno", "kys", "kkk", "nazi", "baka", "aho", "kuso", "piranha"
+  ],
+  "substrings": [
+    "caralho", "porra", "merda", "buceta", "boceta", "arrombad", "foder", "fodase", "fudid", "filhodaputa", "putaria",
+    "cacete", "punheta", "siririca", "vagabund", "escrot", "retardad", "macaco", "estupr", "pedofil",
+    "fuck", "shit", "bitch", "bastard", "whore", "slut", "nigger", "nigga", "faggot", "retard", "penis", "vagina",
+    "pussy", "porn", "hentai", "hitler", "nazista", "kkklan", "chinko", "chinpo", "manko", "kichigai"
+  ],
+  "reserved": [
+    "admin", "administrador", "moderador", "moderator", "suporte", "support", "chromedynasty", "sistema", "system",
+    "oficial", "official", "staff", "servidor", "server"
+  ]
+}

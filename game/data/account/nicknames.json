@@ -1,0 +1,17 @@
+{
+  "_info": "T-456: botao Sortear do nome (NameRules.random_name): apelido de estrada = palavra + lugar. Cada combinacao precisa caber em 16 letras (as maiores sao puladas).",
+  "pt-BR": {
+    "format": "%s de %s",
+    "words": ["Tigre", "Dragão", "Falcão", "Lobo", "Corvo", "Cometa", "Trovão", "Raio", "Samurai", "Ronin", "Lanterna",
+      "Neon", "Cromo", "Furacão", "Touro", "Leão", "Fênix", "Shogun", "Garça", "Carpa"],
+    "places": ["Osaka", "Tóquio", "Kobe", "Nagoya", "Sendai", "Kyoto", "Nara", "Hakata", "Sapporo", "Yokohama", "Chiba",
+      "Hiroshima", "Kanto", "Fuji", "Shibuya", "Ginza", "Niigata", "Okinawa"]
+  },
+  "en": {
+    "format": "%s of %s",
+    "words": ["Tiger", "Dragon", "Falcon", "Wolf", "Raven", "Comet", "Thunder", "Bolt", "Samurai", "Ronin", "Lantern",
+      "Neon", "Chrome", "Hurricane", "Bull", "Lion", "Phoenix", "Shogun", "Heron", "Koi"],
+    "places": ["Osaka", "Tokyo", "Kobe", "Nagoya", "Sendai", "Kyoto", "Nara", "Hakata", "Sapporo", "Yokohama", "Chiba",
+      "Hiroshima", "Kanto", "Fuji", "Shibuya", "Ginza", "Niigata", "Okinawa"]
+  }
+}

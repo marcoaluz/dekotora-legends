@@ -34,6 +34,8 @@ var player_name: String = "Jogador"
 ## of part 2 fills it). `account` = what that server answered in s_welcome (name, friend code, entitlements, gems).
 var access_token: String = ""
 var account: Dictionary = {}
+## T-456: runs before every c_hello with Callable(send): the Account autoload renews the token and then calls send.
+var hello_gate: Callable = Callable()
 var pending_setup: Dictionary = {}          # corrida online a montar (preenchido em s_race_setup)
 var pending_truck: int = -1
 var pending_setup_msec: int = 0             # T-156: when the setup arrived (clock of the face-to-face opening)
@@ -114,10 +116,23 @@ func _on_connected() -> void:
 	if not _gs_connected:
 		_gs_connected = true
 		gs.action_performed.connect(_on_local_action)
-	if access_token != "":                   # T-454: the account server ignores code/profile; only the token counts
-		rpc_id(1, "c_hello", Protocol.VERSION, "", player_name, "", access_token)
+	if hello_gate.is_valid():
+		hello_gate.call(_send_hello)
 	else:
-		rpc_id(1, "c_hello", Protocol.VERSION, String(gs.profile["player_code"]), player_name, JSON.stringify(gs.profile))
+		_send_hello()
+
+
+## T-456: with a token the hello carries code + profile too, so the same client works with servers in both modes
+## (the account server ignores code/profile; a server without accounts ignores the token).
+func _send_hello() -> void:
+	if peer == null:
+		return
+	var gs: Node = get_node("/root/GameState")
+	var code: String = String(gs.profile["player_code"])
+	if access_token != "":
+		rpc_id(1, "c_hello", Protocol.VERSION, code, player_name, JSON.stringify(gs.profile), access_token)
+	else:
+		rpc_id(1, "c_hello", Protocol.VERSION, code, player_name, JSON.stringify(gs.profile))
 
 
 func _on_server_disconnected() -> void:

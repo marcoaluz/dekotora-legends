@@ -27,6 +27,7 @@ GameState="*res://scripts/autoload/game_state.gd"
 Settings="*res://scripts/autoload/settings.gd"
 Net="*res://scripts/autoload/net.gd"
 AudioBus="*res://scripts/autoload/audio_bus.gd"
+Account="*res://scripts/autoload/account.gd"
 
 [display]
 
