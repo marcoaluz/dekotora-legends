@@ -39,6 +39,10 @@ Feito no commit 0f693297:
 
 Turbo e bolsa de ar esperam o Marco. Conferência: `docs/CONFERENCIA_MARCO.md` (T-423). Armadilhas e comandos extras: `.claude/skills/godot-dekotora/SKILL.md` (T-423).
 
+## T-446 (2026-11-17): pórtico de chegada novo
+
+T-446 (2026-11-17): pórtico de chegada novo (FinishGantry em `game/scripts/road3d/finish_gantry.gd` + `finish_gantry_look.gd` + `gantry_mesh.gd`, chamado por `ArrivalCity._gantry`); só visual; +4/+5 chamadas de desenho, ~6,7 mil triângulos; teste `-- --only=finish_gantry_t446`; capturas `bash tools/capture_t446.sh PASTA pc|cel [day night]` e folhas `python tools/sheet_t446.py` → `docs/capturas/novos/chegada_t446/` (brutas/ fora do Git).
+
 ## T-445 (2026-11-17): carregamentos
 
 T-445 (2026-11-17): Campanha (tela do rival) abria em 15 s no PC por causa da leitura da corrida em segundo plano com sub-threads; agora 0,6 s. Sons da corrida aquecidos no menu. Tela de carregamento da corrida com linha dourada de progresso (SceneFader.progress). Medidor: `bash tools/measure_t445.sh campaign|garage`. Falta medir no celular.

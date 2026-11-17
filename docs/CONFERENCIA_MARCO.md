@@ -1834,3 +1834,13 @@ A Campanha (tela do rival) abre em 0,6 s no PC e a corrida ganhou linha dourada 
 **(b)** Ler a garagem em segundo plano no menu (abre ~2 s mais rápido, usa mais memória no celular)?
 
 **(c)** Conferir no celular: a tela do rival da Campanha abre em ~1 s? A linha dourada sobe na tela de carregamento da corrida?
+
+## T-446 — A DECIDIR (pórtico de chegada, 2026-11-17)
+
+O pórtico de chegada ganhou torres de treliça cromada, andons ゴール, faixa xadrez, lâmpadas em sequência e, à noite, luz no chão. Folha principal das capturas: `docs/capturas/novos/chegada_t446/folha_t446_principal.jpg`. Três perguntas opcionais:
+
+**(a)** A palavra CHEGADA ficou um pouco menor de longe (ganhou o brasão e os xadrezes do lado). Aumentar?
+
+**(b)** As lâmpadas em sequência andam sempre. Com "Reduzir efeitos" ligado, devem ficar paradas?
+
+**(c)** As cores (andon vermelho, neon rosa e ciano) podem mudar por rota ou por chefe?

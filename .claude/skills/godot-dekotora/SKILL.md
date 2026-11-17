@@ -495,6 +495,8 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Prints: `bash tools/capture_t195.sh PASTA chegada|unico|serra|trem [day night]` (`Q=3` = Ultra); custo
   `bash tools/measure_t195.sh` (`MEASURE_EXTRA="--msaa=0 --no-arrival"` = antes). Um processo por vez (memória).
 
+- **T-446: o pórtico é `FinishGantry`** (`game/scripts/road3d/finish_gantry.gd`, aparência em `finish_gantry_look.gd`): 2 malhas (estrutura com shader de cromo falso/laca/pano e luzes sem sombreamento com sequência), 5 `Label3D`; luz do chão só à noite com qualidade ≥ 1. Cores de vértice em shader próprio precisam de `srgb_to_linear` (`GantryMesh._v`), senão a laca preta fica lilás. Capturas: `tools/capture_t446.sh` (`ROUTES='kanto_3_mountain'` limita a rota). Teste `-- --only=finish_gantry_t446`.
+
 ## Câmeras da corrida e retrovisor (T-198)
 
 - Só apresentação: `road3d/race_cam_rig.gd` (modos, limite pela geometria, blend, órbita), `race_cam_director.gd`
