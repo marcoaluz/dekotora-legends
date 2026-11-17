@@ -49,3 +49,4 @@ $GODOT --headless --path game -s res://tools_dev/measure_economy_t432.gd -- --se
 - O jogador simulado segue uma regra simples (encaixe vazio → mecânica → melhor peça de cada encaixe → o resto, da mais
   barata para a mais cara → modelos). Gente de verdade compra por gosto; o tempo até "a 1ª rara" é o que mais varia.
 - Uma corrida dura `prazo × 0,94` (medido) + 1 a 2 min de menus; a fase da Campanha soma 0,7 min de diálogo.
+- Desde a T-436, as medições trazem `hits` (batidas por tipo) e `side_scuff`; `medicao.py` usa `side_scuff` para o risco dos murais (medições antigas caem em `side_hits`). O simulador não modela prazo estourado (o jogo paga `timeout_pay` = 0).

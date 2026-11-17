@@ -1939,3 +1939,12 @@ Armadilhas:
 - Avançar `fake_now` sem avançar `fake_ticks` conta como "pulo" de relógio e não dá tempo.
 - Antes de `GameState.apply_race_result`, chame `EcoGame.settle(gs, res, ctx)` (`game/scripts/economy/eco_game.gd`).
 - `--check-only` não compila scripts que usam autoloads. Isso é normal e não é erro do código.
+
+## Dano lateral e linha das batidas (T-436)
+
+- Encosto lateral entre caminhões: constantes `SIDE_SOFT_DV`, `SIDE_HARD_DV` e `SIDE_SOFT_MULT` em `game/scripts/sim/collision.gd` (7 m/s, 11 m/s e 8%); a função é `Collision.side_damage_mult`.
+- O risco do mural usa `TruckSim.side_scuff` × `DamageModel.MURAL_SCRATCH_PER_HIT`, não `side_hits`.
+- `EcoGame.note_crash_cost(gs, res, truck)` deve ser chamado depois de `settle` e antes de `apply_race_result` (o perfil ainda tem as peças como estavam antes da corrida).
+- Demos da linha das batidas: `--demo=result_crash` (com a linha) e `--demo=result_clean` (nada custou).
+- `game/tools_dev/measure_economy_t432.gd` grava `hits` (por tipo, mais `side_log`) e `side_scuff`.
+- Teste: `godot --headless --path game -s res://tests/run_tests.gd -- --only=side_damage_t436`.
