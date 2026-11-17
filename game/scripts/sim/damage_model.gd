@@ -10,6 +10,7 @@ extends RefCounted
 
 const K_DAMAGE: float = 4.0                 # BALANCEAMENTO: k_dano
 const POINTS_PER_HEALTH: float = 10.0       # pontos de dano que tiram 1 de saude (0..100) de um sistema
+const MURAL_SCRATCH_PER_HIT: float = 0.1  # risco do mural (0..1) por batida lateral inteira (TruckSim.side_scuff)
 const ZONE_SYSTEM: Dictionary = {"front": "engine", "left": "steering", "right": "steering", "rear": "cargo"}
 
 
@@ -23,11 +24,13 @@ static func impact_damage(delta_v: float, other_mass: float) -> float:
 
 
 ## Aplica `amount` de dano na zona. Devolve a lista de ids de pecas que QUEBRARAM neste impacto.
-static func apply_impact(truck: TruckSim, zone: String, amount: float) -> Array[String]:
+## `scuff` (T-436): quanto esta batida lateral risca os murais (1 = batida inteira; encosto entre caminhoes: menos).
+static func apply_impact(truck: TruckSim, zone: String, amount: float, scuff: float = 1.0) -> Array[String]:
 	var broken: Array[String] = []
 	var remaining: float = amount
 	if zone == "left" or zone == "right":
 		truck.side_hits += 1
+		truck.side_scuff += scuff
 	for part in truck.loadout:      # ordem da lista = da mais externa para a mais interna
 		if remaining <= 0.0:
 			break

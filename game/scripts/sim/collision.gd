@@ -42,6 +42,16 @@ const SHOVE_DV: float = 2.5               # m/s laterais: batida assim empurra o
 const SHOVE_MASS_RATIO: float = 0.75      # quem empurra precisa de 75% da massa do outro; senao quica de volta
 const SHOVE_SMOKE_S: float = 0.9          # s de fumaca nos pneus de quem foi empurrado
 const BOUNCE_LAT_VEL: float = 0.35        # x/s de volta para quem quicou
+# T-436 (decisao do Marco, opcao a): ENCOSTO lateral caminhao x caminhao quase nao estraga peca; so batida forte de
+# verdade quebra. A forca do contato lateral (m/s) = entrada na faixa do outro + 0,15 x diferenca de velocidade (x M_X).
+# Uma troca de faixa normal encostando no outro da 3,5..7 m/s (a troca de faixa vai ate 6,8 m/s de lado); passa de
+# 11 m/s quem joga o caminhao em cima do outro com ~25 km/h de diferenca, ou os dois entrando ao mesmo tempo.
+# O dano das pecas (e o risco nos murais) e multiplicado por side_damage_mult(forca): SIDE_SOFT_MULT ate SIDE_SOFT_DV,
+# cheio a partir de SIDE_HARD_DV, linear entre os dois. Insistir ainda quebra (o dano pequeno vai somando).
+# Nao muda: o empurrao, a perda de carga (cargo_hit), batidas de frente/traseira e as batidas no transito.
+const SIDE_SOFT_DV: float = 7.0           # m/s: ate aqui e encosto (troca de faixa encostando no outro)
+const SIDE_HARD_DV: float = 11.0          # m/s: daqui para cima e batida forte, dano cheio
+const SIDE_SOFT_MULT: float = 0.08        # fracao do dano no encosto
 # T-152: penalidade arcade do caminhao na batida com o transito (fracao da velocidade antes da batida)
 const PEN_FRONT_MIN: float = 0.25         # de frente na traseira do carro, batida fraca
 const PEN_FRONT_MAX: float = 0.40         # ... batida forte
@@ -114,7 +124,8 @@ func _pair(a: TruckSim, b: TruckSim, ia: int, ib: int, key: String, dt: float, t
 		var right: TruckSim = b if left == a else a
 		var dv_lat: float = absf(left.lateral_vel - right.lateral_vel) + 0.15 * absf(left.speed - right.speed)
 		if started and dv_lat * M_X > MIN_EVENT_DV:
-			ev = _event(a, b, ia, ib, "right" if left == a else "left", "left" if left == a else "right", dv_lat * M_X)
+			ev = _event(a, b, ia, ib, "right" if left == a else "left", "left" if left == a else "right", dv_lat * M_X,
+				side_damage_mult(dv_lat * M_X))
 			if dv_lat * M_X > SHOVE_DV:
 				var res: Array = _shove(left, right, track)
 				var pushed: TruckSim = res[0]
@@ -162,14 +173,16 @@ func _shove(left: TruckSim, right: TruckSim, track: Track) -> Array:
 	return [null, pusher]
 
 
-func _event(a: TruckSim, b: TruckSim, ia: int, ib: int, zone_a: String, zone_b: String, dv: float) -> Dictionary:
+## `mult` (T-436): fraction of the part damage (side contact between trucks: side_damage_mult; front/rear: 1).
+func _event(a: TruckSim, b: TruckSim, ia: int, ib: int, zone_a: String, zone_b: String, dv: float,
+		mult: float = 1.0) -> Dictionary:
 	a.cargo_hit(dv)
 	b.cargo_hit(dv)
 	_last_event["%d:%d" % [ia, ib]] = _clock
-	var dmg_a: float = DamageModel.impact_damage(dv, b.mass)
-	var dmg_b: float = DamageModel.impact_damage(dv, a.mass)
-	var broken_a: Array[String] = DamageModel.apply_impact(a, zone_a, dmg_a)
-	var broken_b: Array[String] = DamageModel.apply_impact(b, zone_b, dmg_b)
+	var dmg_a: float = DamageModel.impact_damage(dv, b.mass) * mult
+	var dmg_b: float = DamageModel.impact_damage(dv, a.mass) * mult
+	var broken_a: Array[String] = DamageModel.apply_impact(a, zone_a, dmg_a, mult)
+	var broken_b: Array[String] = DamageModel.apply_impact(b, zone_b, dmg_b, mult)
 	return {"type": "truck", "a": ia, "b": ib, "zone_a": zone_a, "zone_b": zone_b, "force": dv,
 		"damage_a": dmg_a, "damage_b": dmg_b, "broken_a": broken_a, "broken_b": broken_b}
 
@@ -255,6 +268,12 @@ func resolve_traffic(truck: TruckSim, truck_id: int, traffic: TrafficSim) -> Arr
 		if not ev.is_empty():
 			ev["speed_after"] = truck.speed
 	return events
+
+
+## T-436: fraction of the part damage of a SIDE contact between two trucks with force `dv` (m/s): light contact
+## (lane change touching the other) SIDE_SOFT_MULT, strong hit 1.0.
+static func side_damage_mult(dv: float) -> float:
+	return lerpf(SIDE_SOFT_MULT, 1.0, clampf(inverse_lerp(SIDE_SOFT_DV, SIDE_HARD_DV, dv), 0.0, 1.0))
 
 
 ## T-152: fracao da velocidade que o caminhao perde na batida com um veiculo do transito de massa `car_mass`.

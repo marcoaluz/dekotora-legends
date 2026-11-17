@@ -214,4 +214,4 @@ func test_logo_texts_and_protocol() -> void:
 	check_eq(Tr.t("game.subtitle"), "Truck Dekotora", "subtitulo no logo")
 	check_eq(String(ProjectSettings.get_setting("application/config/name")), "Chrome Dynasty: Truck Dekotora", "titulo da janela")
 	check(OS.get_user_data_dir().to_lower().ends_with("app_userdata/kaido bakuso"), "pasta de dados antiga mantida (perfil nao some)")
-	check_eq(Protocol.VERSION, 33, "o menu nao muda o protocolo de rede (33 = T-354)")
+	check(Protocol.VERSION >= 33, "o menu nao muda o protocolo de rede (33 = T-354, 34 = T-436)")

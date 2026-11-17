@@ -68,7 +68,8 @@ var lane_changes: int = 0               # trocas executadas (testes/estatistica)
 var curve_ratio: float = 0.0            # velocidade / velocidade segura da curva (CurveGrip); > 1 = pneu raspando
 var skid: float = 0.0                   # 0..1 pneu cantando (apresentacao: som, fumaca, HUD)
 var escaping: bool = false              # passou de CurveGrip.ESCAPE_RATIO: perdeu a faixa
-var side_hits: int = 0                  # batidas laterais (riscam murais)
+var side_hits: int = 0                  # batidas laterais (contagem)
+var side_scuff: float = 0.0             # T-436: quanto as batidas laterais riscam os murais (encosto entre caminhoes conta pouco)
 var style_points: int = 0              # destaque da pintura e dos adesivos (somado ao das pecas)
 var cargo_trait: String = "normal"   # fragile | heavy | perishable | normal (muda a fisica/prazo)
 var cargo_penalty: float = 0.0          # perda de premio por contato/batida (fracao 0..MAX_CARGO_LOSS)

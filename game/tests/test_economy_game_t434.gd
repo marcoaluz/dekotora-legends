@@ -301,6 +301,8 @@ func _sim_pay(res: Dictionary, route_idx: int, base: int, runs: int, wins: int, 
 			+ float(res["overtakes"]) * float(cen["fama_por_ultrapassagem"]))
 		var combo: int = mini(int(res.get("style_best", 0)) * int(cen["combo_iene_por_ponto"]), int(cen["combo_teto"]))
 		return roundi(float(freight) * (1.0 - loss)) + roundi(float(freight) * float(cen["bonus_posicao_1"])) + fame * int(cen["fama_para_iene"]) + combo
+	if String(res["outcome"]) == "timeout":   # T-436: the simulator has no timeouts (they are rare); the game pays timeout_pay
+		return roundi(float(freight) * (1.0 - loss) * EconomyParams.current().timeout_pay)
 	return roundi(float(freight) * (1.0 - loss) * float(cen["pagamento_derrota"]))
 
 

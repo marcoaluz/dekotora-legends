@@ -1536,10 +1536,10 @@ func apply_race_result(res: Dictionary, route_id: String, truck: TruckSim) -> vo
 			own["broken"] = bool(p["broken"])
 	profile["systems"]["engine"] = float(truck.systems["engine"])
 	profile["systems"]["steering"] = float(truck.systems["steering"])
-	for d in installed_part_defs():          # murais (sem durabilidade) riscam a cada batida lateral
+	for d in installed_part_defs():          # murais (sem durabilidade) riscam a cada batida lateral (T-436: encosto risca pouco)
 		if d.durability <= 0.0:
 			var own2: Dictionary = profile["owned"][String(d.id)]
-			own2["scratch"] = minf(float(own2["scratch"]) + 0.1 * float(truck.side_hits), 1.0)
+			own2["scratch"] = minf(float(own2["scratch"]) + DamageModel.MURAL_SCRATCH_PER_HIT * truck.side_scuff, 1.0)
 	if route_id != "" and not bool(res.get("debug_start", false)):   # T-328: `--start=` runs are not records
 		var rec: Dictionary = (profile["routes_done"] as Dictionary).get(route_id, {})
 		var t: float = float(res["time"])
