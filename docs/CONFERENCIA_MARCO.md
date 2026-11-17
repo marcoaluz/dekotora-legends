@@ -1816,11 +1816,11 @@ As 17 perguntas abaixo são a seção (j) desse arquivo, copiadas sem mudança.
 16. **Atalhos com gemas:** teto por dia (encher o tanque 2 vezes, recuperar pagamento 1 vez) está bom?
 17. **Ordem:** começar pela E1 (teste técnico no seu celular) assim que você criar o app no Play Console? Ou quer primeiro as telas de cadastro (E3), que não dependem do Google?
 
-## T-441 (Supabase)
+## T-441 (Supabase) — RESPONDIDA pelo Marco em 2026-11-17
 
-Esquema da conta, save, loja e gemas em SQL, já pronto mas NÃO aplicado no banco: `docs/conta/` (leia `docs/conta/README.md`). Nada muda no jogo ainda. Três decisões pendentes:
+Esquema da conta, save, loja e gemas em SQL, pronto mas AINDA NÃO aplicado no banco: `docs/conta/` (leia `docs/conta/README.md`). Nada muda no jogo ainda. As três perguntas foram respondidas (decisões em `docs/DECISOES.md`, linha de 2026-11-17). Pendente: colar e rodar o SQL no painel do Supabase.
 
-1. **Opção B com Supabase no lugar do SQLite?** Ou seja, a conta e a loja ficam no Supabase (login Google, banco PostgreSQL com regras de acesso por linha), em vez de SQLite dentro do servidor Godot. Custo: plano pago do Supabase antes de vender. Aprova?
-2. **Prazo de exclusão de conta de 7 dias**, ok? (Depois do pedido, a conta espera 7 dias antes de ser apagada de vez; sugestão, a confirmar em `docs/conta/README.md`.)
-3. **Com Supabase, trocar "vincular com o celular" no PC por "entrar com Google pelo navegador"?** Assim o PC não depende do celular para entrar na conta. Aprova a troca?
+1. **Opção B com Supabase no lugar do SQLite?** **Respondida: APROVADO.** A conta e a loja ficam no Supabase (login Google, banco PostgreSQL com regras de acesso por linha); o servidor Godot continua fazendo a corrida e valida o login.
+2. **Prazo de exclusão de conta de 7 dias?** **Respondida: APROVADO** (o recomendado).
+3. **Trocar "vincular com o celular" no PC por "entrar com Google pelo navegador"?** **Respondida: APROVADO.** No PC, entrar com Google pelo navegador. No celular (Android), entrar com Google Play (Play Games) ou com a conta Google.
 

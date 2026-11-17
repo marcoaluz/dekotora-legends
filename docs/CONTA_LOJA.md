@@ -340,9 +340,12 @@ SELECT product_id, COUNT(*), SUM(price_micros) / 1e6 AS valor
 
 Backup: copiar o `.db` uma vez por dia para fora do VPS (o `.db` passa a guardar dinheiro de verdade).
 
-### Decisão: Supabase (T-441, 2026-11-16) — PROPOSTA, pendente do OK do Marco
+### Decisão: Supabase (T-441, aprovada pelo Marco em 2026-11-17)
 
-O Marco criou um projeto Supabase (PostgreSQL 17). A proposta é a **opção B com Supabase** no lugar de "Python + PostgreSQL próprio":
+O Marco criou um projeto Supabase (PostgreSQL 17) e **aprovou a opção B com Supabase** (2026-11-17) no lugar de "Python + PostgreSQL próprio". O servidor Godot continua fazendo a corrida e **valida o login** (confere o JWT do Supabase antes de agir).
+- **Exclusão de conta: 7 dias** (aprovado em 2026-11-17, o recomendado).
+- **Login:** no PC, entrar com Google pelo navegador (opção 6 da seção b), no lugar de "vincular com o celular" (opção 5), que sai do plano. No celular (Android), entrar com Google Play (Play Games) ou com a conta Google.
+
 - **Identidade:** fica com o Supabase Auth (`auth.users`), com o Google e o **convidado = login anônimo**, que depois
   vira Google com `linkIdentity` (o id não muda). Saem do plano as tabelas `accounts`, `identities`, `sessions` e `link_codes`.
 - **Tabelas em `public`:**
@@ -360,7 +363,7 @@ O Marco criou um projeto Supabase (PostgreSQL 17). A proposta é a **opção B c
 - **Arquivos:** `docs/conta/supabase_schema.sql`, `docs/conta/supabase_checagens.sql` e `docs/conta/README.md`.
   Ainda **não aplicado**: o coordenador aplica no painel.
 - **Muda no plano:**
-  - **Google no PC pelo navegador** (opção 6 da seção b) fica barato, porque o Supabase faz o OAuth. Isso pode substituir o "vincular com o celular" (opção 5);
+  - **Google no PC pelo navegador** (opção 6 da seção b) fica barato, porque o Supabase faz o OAuth. É o login do PC aprovado em 2026-11-17, no lugar do "vincular com o celular" (opção 5);
   - os **estornos em tempo real** (opção B da seção d) ficam possíveis com uma Edge Function, sem servidor web nosso;
   - o servidor Godot continua o mesmo (corrida, ENet), só que passa a guardar a conta no Supabase em vez do SQLite.
 - **Custo e risco:**

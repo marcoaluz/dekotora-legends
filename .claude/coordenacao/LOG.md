@@ -1762,3 +1762,8 @@ Formato em `docs/AGENTES.md`.
 - Feito: docs da T-441: linha T-441 em STATUS (abaixo de T-439); seção "T-441 (Supabase)" em CONFERENCIA_MARCO com as 3 perguntas; T-441 marcada como concluída (SQL pronto, não aplicado) em ROADMAP, apontando para docs/conta/README.md.
 - Arquivos: docs/STATUS.md, docs/CONFERENCIA_MARCO.md, docs/ROADMAP.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
 - Observação: só documentação, sem código, sem push, nada apagado; .chaves.env não foi aberto. Pedido para o commit dizia Co-Authored-By Sonnet 5.5; o ambiente exige Haiku 5.5 (usei Haiku, como na T-440). Os arquivos game/assets/textures/duel/guardians/*.import já modificados não foram tocados nem commitados.
+
+## 2026-11-17 00:13 · T-443 · ajudante-rapido · CONCLUÍDA
+- Feito: decisões do Marco de 2026-11-17 registradas (Supabase aprovado, exclusão de conta em 7 dias, login no PC pelo Google no navegador e no celular pelo Google Play ou conta Google); perguntas da T-441 marcadas como respondidas.
+- Arquivos: docs/DECISOES.md, docs/CONFERENCIA_MARCO.md, docs/CONTA_LOJA.md, docs/STATUS.md, docs/conta/README.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
+- Observação: pendente do Marco/coordenador: colar e rodar docs/conta/supabase_schema.sql no painel do Supabase. docs/CONTA_LOJA.md ainda tem o título e o resumo (itens 2 e 7, plano T-439) como proposta; só a seção Supabase foi atualizada. Commit com Co-Authored-By Haiku 5.5 (o ambiente exige; o pedido dizia Sonnet 5.5). Os .import de game/assets/textures/duel e os .uid não foram tocados.

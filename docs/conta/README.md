@@ -1,4 +1,4 @@
-# Conta, save e loja no Supabase (T-441) — PROPOSTA
+# Conta, save e loja no Supabase (T-441) — APROVADA pelo Marco em 2026-11-17 (SQL pendente de aplicar)
 
 Este é o banco de dados da conta do jogador, pensado para o projeto Supabase (PostgreSQL 17) que o Marco criou.
 Ele vem do plano `docs/CONTA_LOJA.md` (seção c), adaptado ao Supabase. **Nada disto está aplicado ainda.**
@@ -138,7 +138,7 @@ mesmo antes do login), o catálogo ativo, os próprios direitos e o próprio sal
 - **Compra:** Google Play → recibo → servidor confere no Google → `srv_record_purchase` → reconhece → `srv_mark_purchase`.
 - **Estorno:** a consulta periódica (ou o aviso em tempo real) → `srv_revoke_purchase`. A cabine volta para a padrão na próxima conexão.
 - **Exclusão:** o jogador toca em "Excluir conta" → `request_account_deletion` → o perfil fica `deletion_pending` →
-  depois do prazo (`account.deletion.grace_days`, sugestão de 7 dias, **a confirmar**) o servidor apaga o usuário pela
+  depois do prazo (`account.deletion.grace_days`, 7 dias, aprovado pelo Marco em 2026-11-17) o servidor apaga o usuário pela
   API de admin do Auth e chama `srv_mark_deletion_done`. As compras ficam guardadas **sem dono** (`user_id` vazio),
   por causa do registro fiscal. O prazo legal de guarda ainda precisa ser conferido com um contador.
 - **Perfis de teste de hoje:** cada um vira uma conta. O código de jogador antigo vai em `legacy_player_code`
@@ -155,7 +155,7 @@ mesmo antes do login), o catálogo ativo, os próprios direitos e o próprio sal
   - A americana só deve ser ligada depois da licença do Kenworth (T-115) e da auditoria de encaixe (E6b).
 - **O baú pequeno (`leve`) é grátis e é o caminhão inicial** (`onboarding.defaults`). Carroceria nunca é vendida.
 - **`store.enabled = false`:** a loja nasce fechada.
-- **`economy.flags`:** cópia dos 6 interruptores de `game/data/economy/flags.tres`, todos desligados. Proposta: o servidor
+- **`economy.flags`:** cópia dos 6 interruptores de `game/data/economy/flags.tres`, todos desligados. Próximo passo: o servidor
   online passa a ler daqui. Hoje o jogo não lê.
 
 Para mudar uma config: **Table Editor → game_config →** editar o `value`.
