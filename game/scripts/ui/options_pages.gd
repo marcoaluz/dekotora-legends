@@ -135,6 +135,7 @@ static func _audio(p: OptionsPanel, box: VBoxContainer) -> void:
 
 static func _account(p: OptionsPanel, box: VBoxContainer) -> void:
 	var gs: Node = p._gs
+	AccountOptions.build(p, box)                 # T-456: conta (Google/convidado), nome e personagem
 	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.code"))
 	OptionsKit.hint(g, Tr.t("options.code_hint"))
 	var f: Array = OptionsKit.field(g, String(gs.profile["player_code"]), "", Tr.t("options.use_code"), 12)

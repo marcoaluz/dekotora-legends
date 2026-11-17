@@ -69,6 +69,9 @@ func _ready() -> void:
 		"newcareer":
 			_show_main()
 			_confirm_new_career()
+		_ when AccountGate.wanted(OS.get_cmdline_user_args()):   # T-456: primeira abertura (nunca obrigatoria p/ jogar)
+			_clear_panel()
+			AccountGate.open(_panel, get_node("/root/GameState"), stage, OS.get_cmdline_user_args(), _show_campaign, _show_main)
 		_:
 			if not get_node("/root/GameState").campaign_outro.is_empty():   # T-313: volta de uma etapa: dialogo de depois
 				_show_campaign()
