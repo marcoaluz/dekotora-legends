@@ -1737,3 +1737,8 @@ Formato em `docs/AGENTES.md`.
   - americana paga e baú pequeno grátis e fixo no início (médio, longo e graneleira passariam a custar ¥: muda a economia);
   - servidor opção A (Godot + SQLite) ou B (Python + PostgreSQL), que muda a stack;
   - nome do pacote definitivo; licença dos modelos (T-115); público-alvo.
+
+## 2026-11-16 23:17 · T-440 · ajudante-rapido · CONCLUÍDA
+- Feito: docs da T-439: seção "T-439 (conta e loja)" em CONFERENCIA_MARCO com as 17 perguntas (cópia exata da seção j); linha T-439 em STATUS logo abaixo de "Economia nova (T-434)"; link para CONTA_LOJA em MULTIPLAYER ("Perfis e economia").
+- Arquivos: docs/CONFERENCIA_MARCO.md, docs/STATUS.md, docs/MULTIPLAYER.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
+- Observação: commit com Co-Authored-By Haiku 5.5 (o ambiente pediu Haiku; a tarefa pedia Sonnet 5.5). Cópia das perguntas conferida com diff (linhas 603-624 de CONTA_LOJA). Sem push.

@@ -106,7 +106,7 @@ leva `z`, `x`, **giro** (s16, milirradianos), **altura** (u8, 2 cm) — o carro 
 ## Perfis e economia
 
 - Cada jogador tem um **código de jogador** gerado na primeira abertura (salvo no aparelho).
-  Para usar o mesmo perfil no PC, o jogador digita esse código (MVP; login de verdade depois).
+  Para usar o mesmo perfil no PC, o jogador digita esse código (MVP; login de verdade depois). Plano de conta de verdade (convidado, Google, sessão, direitos de compra): docs/CONTA_LOJA.md (T-439, proposta).
 - O servidor guarda: dinheiro, Fama, peças possuídas, montagem atual, dano atual.
 - Compra e reparo passam pelo servidor quando online. Offline (campanha), salvam local e sincronizam ao conectar.
 - Regra de sala **Dano: Só na corrida** → o servidor não grava o dano no fim.

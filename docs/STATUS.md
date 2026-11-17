@@ -14,6 +14,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   - Falha antiga, não da economia: `test_t375_voices_rivals` (2 falhas). Espera "sem áudio" para o chefe_02, que ganhou voz na T-394.
 - Perguntas para o Marco: `docs/CONFERENCIA_MARCO.md`, seção T-434. Decisões: `docs/DECISOES.md` (T-434).
 - T-436 (2026-11-16): encosto lateral entre caminhões com 8% do dano até 7 m/s (cheio a partir de 11 m/s, `Collision.side_damage_mult`); linha 'as batidas custaram' no resultado com `reparo_tempo`; protocolo 34 (APK novo para o online); teste `-- --only=side_damage_t436`; pendente do Marco: frete ×0,27 (CONFERENCIA_MARCO, seção T-436).
+- T-439 (2026-11-16): plano de conta, login e loja em `docs/CONTA_LOJA.md`; nada no jogo; aguardando o Marco (17 perguntas na seção j)
 
 ## T-408 (2026-11-15): remodelagem autorizada pelo Marco (fatias 1, 2 e 4 feitas; 3 e 5 aguardam o Marco)
 

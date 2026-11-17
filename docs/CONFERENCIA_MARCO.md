@@ -1787,3 +1787,31 @@ Com isso, o casual completa o caminhão em **51 dias** em vez de 58 (12% mais r�
 
 **Pergunta 2: os números do encosto estão bons?** Encosto = até 7 m/s, batida forte = a partir de 11 m/s, encosto
 com 8% do dano. Se no jogo as peças ainda quebrarem fácil demais (ou nunca), me diga, que eu ajusto.
+
+## T-439 (conta e loja)
+
+Plano completo (proposta, nada no jogo ainda): `docs/CONTA_LOJA.md`.
+As 17 perguntas abaixo são a seção (j) desse arquivo, copiadas sem mudança.
+
+1. **Cabine paga = americana** (e o baú pequeno grátis, como primeiro caminhão)? Concorda com a justificativa da seção (f)?
+2. **Preços:** americana a R$ 9,99, pacote de pinturas a R$ 4,99, buzinas a R$ 2,99? Ou prefere outros valores?
+3. **Caminhão inicial:**
+   - (a) baú pequeno fixo, com médio, longo, graneleira e Canter comprados com ¥ e Fama (recomendado: muda a economia, hoje eles são grátis);
+   - (b) escolher entre os 4 grátis de hoje;
+   - (c) escolher entre baú pequeno e Canter.
+
+   E "baú pequeno" é o `leve` (baú curto de 6 t), certo?
+4. Na tela de escolher cabine, **mostrar a americana com cadeado** ou só mostrar na garagem depois do tutorial?
+5. Deixar o jogador **testar a americana numa corrida rápida** antes de comprar (sem ¥, sem Fama)?
+6. **Nome:** pode repetir (com `#4821`), troca grátis uma vez e depois uma vez a cada 30 dias? Algum nome proibido além dos palavrões?
+7. **Login:** aprova convidado + Google no Android + "vincular com o celular" no PC, **sem senha própria**?
+8. **Perfis de teste de hoje** (seu e dos amigos): viram contas `tester` (tudo pago liberado)? Quem não for testador e usava a americana ganha ela de presente (`legacy`)?
+9. **Servidor:** começar com tudo dentro do servidor Godot com SQLite (opção A, mesma stack) e só passar para Python + PostgreSQL (opção B) quando vier a assinatura VIP? Ou já começar na B?
+10. **Nome do pacote** no Google Play (não muda nunca depois do primeiro envio): manter `com.marco.kaidobakuso` ou trocar para algo como `com.<seu-estudio>.chromedynasty`?
+11. **Conta de desenvolvedor:** pessoa física ou MEI/CNPJ? (Afeta impostos e, possivelmente, o endereço exibido na loja.) Já tem a conta do Play Console?
+12. **Público-alvo** na Play: 13+? 16+? 18+? (Pesa nas regras de criança, anúncios e ECA Digital.)
+13. **PC:** confirma "não vender no PC por enquanto; o PC usa o que foi comprado no celular"?
+14. **Cabines novas da Meshy para vender:** concorda em esperar as vendas da americana antes de investir nisso? Em que plano da Meshy os modelos foram gerados (por causa da licença comercial)?
+15. **Licença dos modelos de terceiros** (T-115, inclusive o Kenworth da americana e o CF500 da cara chata): de onde vieram e qual licença? Sem isso, nem a venda nem a publicação são seguras.
+16. **Atalhos com gemas:** teto por dia (encher o tanque 2 vezes, recuperar pagamento 1 vez) está bom?
+17. **Ordem:** começar pela E1 (teste técnico no seu celular) assim que você criar o app no Play Console? Ou quer primeiro as telas de cadastro (E3), que não dependem do Google?
