@@ -89,3 +89,5 @@ docs/backup_retratos_*/
 # T-422: takes brutos das falas dos chefes (ElevenLabs, ~13 MB; so ficam no PC)
 docs/audio_falas_chefes_t422/takes/
 docs/capturas/novos/pecas_t421/
+# T-446: quadros brutos da placa de chegada (~100 MB; so as folhas JPEG vao para o Git)
+docs/capturas/novos/chegada_t446/brutas/

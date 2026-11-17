@@ -3,14 +3,13 @@ extends Node3D
 ## T-195: the destination city after the finish line (only drawn; ArrivalLayout has the data). The road itself, its
 ## barriers, the ground and the viaduct piers go on by themselves (RoadMesh / TerrainPatch / ViaductPiers3D read
 ## TrackPath.end_m()). Here:
-## - finish gantry at the line (two steel posts, checkered beam, "ゴール" + CHEGADA, lit at night);
+## - finish gantry at the line (FinishGantry, T-446: chrome towers, andons ゴール, checkered beam, sign of the language);
 ## - city blocks on both sides of the avenue (CityBlocks, the same lots, facades, neon and textured buildings of the
 ##   city route; coast: only the land side, the sea stays on the right);
 ## - lamps along the avenue (Roadside3D.extra_objects, the same lamps and light pools);
 ## - a gateway building straddling the avenue near the end of the drawn road (the avenue runs under it into the city),
 ##   the skyline of the city behind it and a wide ground disc under everything: no edge of the world, no black void.
 
-const GANTRY_H: float = 7.2
 const GATE_H: float = 46.0
 const GATE_SPAN: float = 34.0
 const APRON_IN: float = 340.0
@@ -19,6 +18,7 @@ const APRON_M: float = 2600.0
 var block_count: int = 0          # tests / log
 var skyline_count: int = 0
 var path: TrackPath
+var gantry: FinishGantry          # T-446
 var _boxes: Array = []            # [Transform3D, Color] facade boxes (CityLook.facade)
 var _dark: Array = []             # [Transform3D, Color] props colour (CityLook.props)
 
@@ -55,53 +55,11 @@ func build(path_: TrackPath, route_id: String, kind: StringName, tod: TimeOfDay,
 		skyline_count])
 
 
-## Finish gantry: 2 posts outside the barriers and a beam with a checkered band and the text.
+## T-446: finish gantry at the line (FinishGantry: chrome lattice towers, andons, checkered band, sign, bulbs).
 func _gantry(z: float, tod: TimeOfDay) -> void:
-	var b := Basis(Vector3.UP, path.yaw_at(z))
-	var half: float = RoadMesh.BARRIER_IN + 1.2
-	var steel := Color("#3a3d44")
-	for side in [-1.0, 1.0]:
-		var p: Vector3 = path.world_point(z, side * half / Track.ROAD_HALF_WIDTH_M, GANTRY_H * 0.5)
-		_dark.append([Transform3D(b * Basis.from_scale(Vector3(0.7, GANTRY_H, 0.7)), p), steel])
-	var beam: Vector3 = path.world_point(z, 0.0, GANTRY_H + 0.9)
-	_dark.append([Transform3D(b * Basis.from_scale(Vector3(half * 2.0 + 0.7, 1.9, 0.5)), beam), steel])
-	var band := MeshInstance3D.new()                         # checkered band on both faces of the beam
-	var q := QuadMesh.new()
-	q.size = Vector2(half * 2.0, 1.5)
-	band.mesh = q
-	band.material_override = _checker_material(tod)
-	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	band.transform = Transform3D(b, beam + b * Vector3(0.0, 0.0, 0.27))      # +Z local = toward the driver
-	add_child(band)
-	var day: bool = tod == null or tod.day_amount > 0.5
-	var col: Color = Color(1.0, 0.86, 0.35) if day else Color(1.0, 0.55, 0.2)
-	var top: Vector3 = beam + Vector3.UP * 2.75 + b * Vector3(0.0, 0.0, 0.3)
-	# T-199: dark sign board on the beam + bigger letters (by day the yellow neon on the bright sky read small/washed)
-	_dark.append([Transform3D(b * Basis.from_scale(Vector3(half * 1.9, 3.6, 0.35)), top + b * Vector3(0.0, 0.0, -0.3)), Color("#15171c")])
-	for sx in [-0.42, 0.42]:                                 # board struts on the beam
-		_dark.append([Transform3D(b * Basis.from_scale(Vector3(0.3, 1.0, 0.3)), beam + b * Vector3(sx * half * 1.4, 1.2, 0.0)), steel])
-	var t: Label3D = MenuBackdrop.neon(self, "ゴール  " + Tr.t("race.arrival_gate"), top, col, 0.05, 64, 0.0)
-	t.basis = b
-	t.outline_size = 8
-	if day:
-		t.modulate = col * 1.15
-		t.outline_modulate = Color(0.05, 0.04, 0.02, 0.9)
-
-
-static func _checker_material(tod: TimeOfDay) -> StandardMaterial3D:
-	var img := Image.create(32, 4, false, Image.FORMAT_RGB8)
-	for x in 32:
-		for y in 4:
-			img.set_pixel(x, y, Color.WHITE if (x + y) % 2 == 0 else Color(0.05, 0.05, 0.06))
-	var m := StandardMaterial3D.new()
-	m.albedo_texture = ImageTexture.create_from_image(img)
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var night: float = 1.0 - (tod.day_amount if tod != null else 1.0)
-	m.emission_enabled = night > 0.2
-	m.emission_texture = m.albedo_texture
-	m.emission_energy_multiplier = 0.9 * night
-	return m
+	gantry = FinishGantry.new()
+	add_child(gantry)
+	gantry.build(path, z, tod, int(Settings.quality))
 
 
 ## Gateway building over the avenue: two towers beside the road joined by a bridge block above it; dark recess under
