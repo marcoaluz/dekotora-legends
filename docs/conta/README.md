@@ -1,0 +1,179 @@
+# Conta, save e loja no Supabase (T-441) — PROPOSTA
+
+Este é o banco de dados da conta do jogador, pensado para o projeto Supabase (PostgreSQL 17) que o Marco criou.
+Ele vem do plano `docs/CONTA_LOJA.md` (seção c), adaptado ao Supabase. **Nada disto está aplicado ainda.**
+
+| Arquivo | Para quê |
+| --- | --- |
+| `supabase_schema.sql` | Cria tudo: tabelas, segurança, funções, gatilhos e dados iniciais. Um arquivo só, para colar no SQL Editor |
+| `supabase_checagens.sql` | Consultas **só de leitura**, cada uma com o resultado certo escrito do lado |
+| `README.md` | Este guia |
+
+## A ideia em 6 linhas
+
+1. **Quem é o jogador** fica com o Supabase Auth (`auth.users`). Ele cuida do login com Google e do convidado,
+   e nós não guardamos senha nem sessão.
+2. **Convidado** é um "login anônimo" do Supabase. Depois ele vira conta Google com "ligar identidade" (`linkIdentity`),
+   e o **id continua o mesmo**, então nada precisa ser copiado.
+3. Ao cadastrar (Google ou convidado), um **gatilho** cria o perfil com o nome provisório "Jogador", um #número e um código de amigo.
+4. O **jogo (cliente)** só **lê** o que é dele. Ele nunca escreve em tabela nenhuma.
+5. O **servidor Godot** escreve tudo (save, direitos, compras, gemas) com a chave secreta, pelas funções `srv_*`.
+   Cada chamada é uma transação: ou grava tudo, ou nada.
+6. A **leitura pública** se limita a nome, #número e personagem (view `public_players`), ao catálogo ativo e às configs públicas.
+
+## As tabelas
+
+| Tabela | O que guarda | Quem lê | Quem escreve |
+| --- | --- | --- | --- |
+| `player_profiles` | Nome + #número ("Tigre de Osaka #4821"), código de amigo, papel (`player`/`tester`/`admin`), situação, personagem, cabine e caminhão iniciais, quando terminou o cadastro | O dono | Servidor (e o gatilho de cadastro) |
+| `player_saves` | O save do jogo (o mesmo JSON do `GameState`), com `rev` (contador de versões) | O dono | Servidor, **depois de conferir** |
+| `products` | Catálogo da loja. O id é o mesmo do Google Play Console. Preço = só referência ("a_confirmar") | Todos, só os ativos | Marco/servidor |
+| `product_grants` | O que cada produto entrega (`cab:americana`, ou `gems` × 100) | Todos, só de produto ativo | Marco/servidor |
+| `purchases` | Uma linha por recibo do Google. O recibo é **único**: o mesmo recibo nunca vale duas vezes | O dono, **sem** o recibo e sem a resposta bruta do Google | Servidor |
+| `entitlements` | Direitos: "esta conta pode usar a cabine americana". **É isto que libera item pago** | O dono | Servidor |
+| `gem_ledger` | Extrato de gemas (+compra, −gasto, −estorno). Saldo = soma. Nunca se edita uma linha | O dono | Servidor |
+| `account_deletion_requests` | Pedidos de exclusão de conta (Google Play e LGPD) | O dono | O próprio jogador (pela função), e o servidor |
+| `audit_log` | Diário: cadastro, compra, estorno, troca de papel... Sem e-mail, IP nem recibo | **Ninguém** do cliente | Servidor e funções do banco |
+| `game_config` | Configuração chave/valor: manutenção, versão mínima, interruptores da economia, loja aberta, regras do nome, teto de gemas | Todos, só as `is_public` | Marco (Table Editor) |
+
+Views (consultas prontas, que respeitam a segurança de quem consulta):
+- `public_players`: nome, #número e personagem de quem terminou o cadastro. É a única leitura pública de jogadores.
+- `my_purchases`: as minhas compras, sem o recibo.
+- `my_gem_balance`: o meu saldo de gemas. Se a conta nunca teve gema, não aparece linha nenhuma.
+
+## Como aplicar (coordenador, no painel do Supabase)
+
+**Antes, no painel (Authentication):**
+1. **Sign In / Providers → Anonymous sign-ins: ligar.** O convidado depende disso.
+2. **Manual linking: ligar.** Sem isso, o convidado não consegue virar conta Google (`linkIdentity`).
+3. **Google: ligar.** Precisa do "Client ID" do Google Cloud: o tipo Web e o do Android (impressão SHA-1 da chave de assinatura).
+   Isso entra na etapa E1/E4 do plano e pode ficar para depois.
+4. **CAPTCHA (Cloudflare Turnstile) para o login anônimo:** o Supabase recomenda com ênfase, porque sem isso qualquer
+   um cria milhares de convidados. O limite padrão é de 30 por hora por IP.
+5. Não usamos e-mail e senha: dá para deixar o provedor "Email" desligado.
+
+**Aplicar o esquema:**
+1. **SQL Editor → New query**, colar o `supabase_schema.sql` inteiro e clicar em **Run**. O certo é aparecer "Success. No rows returned".
+2. Pode rodar de novo sem problema: o que já existe fica como está, e as edições feitas no catálogo e na config não são apagadas.
+3. Se der erro, **nada** fica pela metade (o arquivo roda numa transação só). Copie a mensagem de erro e ela serve para a correção.
+
+**Conferir:** abrir o `supabase_checagens.sql` e rodar **uma consulta de cada vez** (selecionar o trecho e usar "Run selected").
+Cada consulta diz qual é o resultado certo. As mais importantes:
+- **C2** e **C4** e **C5** e **C9** precisam voltar com **0 linhas**. Elas provam que existe RLS em todas as tabelas,
+  que nenhuma política deixa escrever e que o cliente não pode chamar as funções do servidor.
+- **C7**: o recibo e a resposta do Google ficam escondidos do cliente.
+- **C16**: o banco "finge" ser o jogo (primeiro sem login, depois logado como o primeiro usuário). Termina em ROLLBACK,
+  então não grava nada.
+
+**Teste de ponta a ponta (depois de ligar o login anônimo):** em Authentication → Users → "Add user" ainda não cria
+convidado. O jeito mais simples é o jogo (ou um `curl`) chamar `POST <URL>/auth/v1/signup` com `{}` e a chave
+publicável. Feito isso, a C13 deve dar 0 (o gatilho criou o perfil) e o perfil aparece em `player_profiles`.
+
+**Advisors (Database → Advisors):** é esperado um aviso do tipo "função SECURITY DEFINER executável por anon/authenticated"
+em `public_player_list`, `request_account_deletion`, `cancel_account_deletion` e `my_entitlement_keys`. Elas são assim
+de propósito: só usam `auth.uid()` ou só devolvem nome, #número e personagem. Qualquer **erro** (não aviso) de RLS
+desligada precisa ser corrigido.
+
+## Funções do servidor (`srv_*`, só com a chave secreta)
+
+Todas respondem `{"ok": true, ...}` ou `{"ok": false, "error": "<código>"}`. O Godot chama por HTTPS:
+`POST <URL>/rest/v1/rpc/<função>`, com o corpo em JSON e os parâmetros pelo nome.
+
+| Função | Quando o servidor chama |
+| --- | --- |
+| `srv_ensure_profile(user)` | Ao conectar, se por algum motivo o gatilho não criou o perfil |
+| `srv_get_account(user)` | Ao conectar: perfil, rev do save, direitos e gemas, tudo de uma vez (vira o `s_welcome`) |
+| `srv_complete_onboarding(user, nome, personagem, cabine, caminhão)` | Fim da primeira abertura. A cabine paga é recusada sem direito, e o caminhão inicial precisa estar em `onboarding.defaults.start_bodies` (hoje só `leve`) |
+| `srv_set_display_name(user, nome, forçar)` | Troca de nome: a primeira é grátis, depois uma a cada 30 dias (`name.rules`). O **filtro de palavrões fica no Godot**, antes desta chamada |
+| `srv_put_save(user, rev_base, versão, json)` | Gravar o save **já conferido**. Só grava se ninguém gravou no meio (`rev_conflict`). Joga fora qualquer `entitlements` que venha no JSON |
+| `srv_record_purchase(user, produto, recibo, estado, ...)` | Depois de conferir o recibo na API do Google. `pending` não libera nada, `verified` libera. Repetir é seguro |
+| `srv_mark_purchase(recibo, 'acknowledged' \| 'consumed')` | Depois de avisar o Google (reconhecer o item permanente, ou consumir as gemas) |
+| `srv_revoke_purchase(recibo, motivo)` | Estorno ou cancelamento: tira o direito e lança as gemas como negativas |
+| `srv_transfer_purchase(recibo, user)` | "Restaurar compras" de um recibo que estava em outra conta nossa (no máximo 3 vezes por ano) |
+| `srv_grant_entitlement` / `srv_revoke_entitlement` | Dar ou tirar direito sem compra: `tester`, `legacy`, `gift`, `pass`, `admin` |
+| `srv_set_role(user, papel)` | Transformar em `tester` (com o papel, todo item pago fica liberado) |
+| `srv_spend_gems(user, quantidade, motivo, chave_única)` | Atalho de espera. Confere o saldo e o teto do dia (`gems.rules`) |
+| `srv_merge_accounts(de, para, qual_save)` | Tela "qual progresso manter?". Compras, direitos e gemas vão juntos; ¥ e Fama **não somam** |
+| `srv_mark_deletion_done(pedido)` | Depois de apagar o usuário no Auth (a exclusão no Auth apaga o perfil, o save, os direitos e as gemas em cascata) |
+
+Funções que o **jogo** (cliente logado) pode chamar: `request_account_deletion('app'|'web')`, `cancel_account_deletion()`
+e `my_entitlement_keys()`. Elas sempre agem sobre a conta do próprio token, nunca sobre um id passado por parâmetro.
+
+## O que o servidor Godot faz com o JWT do Supabase
+
+O jogo faz login no Supabase e recebe um **access token**, um JWT que vale 1 hora e se renova com o "refresh token".
+O servidor **não confia no cliente** (P64), então segue estes passos:
+
+1. Pela conexão (ENet com DTLS, etapa E2), o cliente manda o access token, **nunca o id do usuário**.
+2. O servidor confere o token. Há duas formas:
+   - **Simples (recomendado para começar):** `GET <URL>/auth/v1/user` com os cabeçalhos `apikey: <chave publicável>`
+     e `Authorization: Bearer <token>`. Resposta 200 = token válido, e ela traz `id` e `is_anonymous`. Custa uma chamada HTTPS por login.
+   - **Local, sem chamada:** baixar as chaves públicas em `<URL>/auth/v1/.well-known/jwks.json` e conferir a assinatura,
+     além de `exp`, `aud = "authenticated"` e `iss = <URL>/auth/v1`. Atenção: até onde sei, a classe `Crypto` do Godot
+     só confere assinatura **RSA (RS256)**, e o Supabase recomenda ES256. Se formos por aqui, é preciso criar a chave
+     de assinatura como RS256. Conferir na etapa E1.
+3. O `sub` (id) do token conferido vira o `user` de todas as chamadas `srv_*` daquela conexão. Quando o token
+   expira, o cliente manda um novo e o servidor confere de novo.
+4. O servidor fala com o banco usando a **chave secreta** (`sb_secret_...`, ou a antiga `service_role`). Ela fica **só no VPS**,
+   numa variável de ambiente: nunca no APK, nunca no Git. O jogo usa só a **chave publicável** (`sb_publishable_...`),
+   que pode ir no APK porque a RLS protege tudo.
+5. Para juntar contas (o Google já tinha progresso), o servidor exige **os dois tokens**, o do convidado e o do Google,
+   antes de chamar `srv_merge_accounts`. Assim ninguém junta a conta de outra pessoa.
+6. Compra: o servidor confere o recibo na Google Play Developer API (pacote, produto, estado "comprado" e a conta
+   ofuscada igual ao hash do `user`) e **só então** chama `srv_record_purchase`. Depois reconhece no Google e chama
+   `srv_mark_purchase`. Se o reconhecimento falhar, uma tarefa repete: o Google devolve o dinheiro se a compra não for
+   reconhecida em 3 dias. Os recibos com `needs_ack` pendente aparecem no índice `purchases_open_idx`.
+
+O jogo pode ler direto do Supabase, com a chave publicável e o token, as configs públicas (manutenção e versão mínima,
+mesmo antes do login), o catálogo ativo, os próprios direitos e o próprio saldo. Para **mudar** qualquer coisa, sempre passa pelo servidor.
+
+## Fluxos principais
+
+- **Primeira abertura (convidado):** login anônimo → o gatilho cria o perfil "Jogador #NNNN" → o jogador escolhe nome,
+  personagem, cabine e cores → o servidor chama `srv_complete_onboarding`.
+- **Ligar ao Google:** `linkIdentity` com o Google. Se der certo, a conta é a mesma e nada muda no banco.
+  Se o Google **já tem** conta no jogo, o Supabase recusa (a identidade já existe). Aí o jogo entra com o Google,
+  mostra "qual progresso manter?" e o servidor chama `srv_merge_accounts` com os dois tokens conferidos.
+  O nome exato do erro e o jeito de ligar com o token nativo do Android ficam para conferir na E1/E4.
+- **Compra:** Google Play → recibo → servidor confere no Google → `srv_record_purchase` → reconhece → `srv_mark_purchase`.
+- **Estorno:** a consulta periódica (ou o aviso em tempo real) → `srv_revoke_purchase`. A cabine volta para a padrão na próxima conexão.
+- **Exclusão:** o jogador toca em "Excluir conta" → `request_account_deletion` → o perfil fica `deletion_pending` →
+  depois do prazo (`account.deletion.grace_days`, sugestão de 7 dias, **a confirmar**) o servidor apaga o usuário pela
+  API de admin do Auth e chama `srv_mark_deletion_done`. As compras ficam guardadas **sem dono** (`user_id` vazio),
+  por causa do registro fiscal. O prazo legal de guarda ainda precisa ser conferido com um contador.
+- **Perfis de teste de hoje:** cada um vira uma conta. O código de jogador antigo vai em `legacy_player_code`
+  (é o mesmo formato, então pode virar também o `friend_code`), o JSON vai por `srv_put_save` e o papel vira
+  `tester` por `srv_set_role`. Isso é tarefa da etapa E2.
+
+## Dados iniciais (seed)
+
+- **Produtos, todos DESLIGADOS (`active = false`) e com o preço "a_confirmar" pelo Marco:**
+  - cabine americana: R$ 9,99;
+  - pacote de pinturas: R$ 4,99;
+  - pacote de buzinas: R$ 2,99;
+  - 100 gemas: R$ 4,99.
+  - A americana só deve ser ligada depois da licença do Kenworth (T-115) e da auditoria de encaixe (E6b).
+- **O baú pequeno (`leve`) é grátis e é o caminhão inicial** (`onboarding.defaults`). Carroceria nunca é vendida.
+- **`store.enabled = false`:** a loja nasce fechada.
+- **`economy.flags`:** cópia dos 6 interruptores de `game/data/economy/flags.tres`, todos desligados. Proposta: o servidor
+  online passa a ler daqui. Hoje o jogo não lê.
+
+Para mudar uma config: **Table Editor → game_config →** editar o `value`.
+
+## Limites e cuidados
+
+- **Não foi rodado num banco de verdade.** A sintaxe foi conferida com o analisador oficial do PostgreSQL (libpg_query,
+  via `pglast`), incluindo todas as funções. Permissões do Supabase só aparecem ao aplicar, por exemplo o gatilho em
+  `auth.users`, que o Supabase ainda permite criar. Se der erro, ele aparece na hora e nada fica pela metade.
+- **Rodar de novo não altera tabela que já existe.** Coluna nova no futuro = um arquivo de migração novo
+  (`docs/conta/migracoes/002_...sql`), não uma edição deste.
+- **Plano grátis do Supabase:** o projeto é pausado depois de uma semana sem uso e não tem backup com volta no tempo.
+  Antes de vender, o plano pago entra na conta. Conferir o preço atual.
+- **Convidados abandonados:** a documentação do Supabase sugere apagar usuários anônimos antigos. **Não rodar isso
+  às cegas:** aqui o convidado é um jogador de verdade, com save. Uma regra própria fica para depois (exemplo: sem save
+  e sem compra há 90 dias).
+- **Filtro de palavrões e lista de letras do nome:** ficam no servidor Godot. O banco só barra o tamanho e os caracteres perigosos.
+- **`public_players` devolve todos** os jogadores que terminaram o cadastro. Quando crescer, paginar ou criar um ranking de verdade.
+- **Chaves:** a chave secreta e a senha do banco ficam fora do Git (como o `.chaves.env`). Se a chave secreta vazar,
+  é só girar no painel (Settings → API Keys).
+- **O jogo ainda não usa nada disto.** Ligar o cliente e o servidor é o trabalho das etapas E1, E2, E4, E6 e E7 do plano.
