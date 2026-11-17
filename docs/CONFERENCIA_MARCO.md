@@ -1818,7 +1818,7 @@ As 17 perguntas abaixo são a seção (j) desse arquivo, copiadas sem mudança.
 
 ## T-441 (Supabase) — RESPONDIDA pelo Marco em 2026-11-17
 
-Esquema da conta, save, loja e gemas em SQL, pronto mas AINDA NÃO aplicado no banco: `docs/conta/` (leia `docs/conta/README.md`). Nada muda no jogo ainda. As três perguntas foram respondidas (decisões em `docs/DECISOES.md`, linha de 2026-11-17). Pendente: colar e rodar o SQL no painel do Supabase.
+Esquema da conta, save, loja e gemas em SQL, APLICADO no banco em 2026-11-17 (T-453, conferido): `docs/conta/` (leia `docs/conta/README.md`). Nada muda no jogo ainda. As três perguntas foram respondidas (decisões em `docs/DECISOES.md`, linha de 2026-11-17). Pendente: colar e rodar o SQL no painel do Supabase.
 
 1. **Opção B com Supabase no lugar do SQLite?** **Respondida: APROVADO.** A conta e a loja ficam no Supabase (login Google, banco PostgreSQL com regras de acesso por linha); o servidor Godot continua fazendo a corrida e valida o login.
 2. **Prazo de exclusão de conta de 7 dias?** **Respondida: APROVADO** (o recomendado).

@@ -361,7 +361,7 @@ O Marco criou um projeto Supabase (PostgreSQL 17) e **aprovou a opção B com Su
 - **Segurança:** RLS em todas as tabelas. O cliente só lê o que é dele e o servidor Godot (chave secreta) escreve, pelas funções `srv_*`.
   O servidor confere o JWT do Supabase antes de agir.
 - **Arquivos:** `docs/conta/supabase_schema.sql`, `docs/conta/supabase_checagens.sql` e `docs/conta/README.md`.
-  Ainda **não aplicado**: o coordenador aplica no painel.
+  **Aplicado em 2026-11-17 (T-453)** no projeto Chrome Dynasty e conferido com as checagens.
 - **Muda no plano:**
   - **Google no PC pelo navegador** (opção 6 da seção b) fica barato, porque o Supabase faz o OAuth. É o login do PC aprovado em 2026-11-17, no lugar do "vincular com o celular" (opção 5);
   - os **estornos em tempo real** (opção B da seção d) ficam possíveis com uma Edge Function, sem servidor web nosso;
