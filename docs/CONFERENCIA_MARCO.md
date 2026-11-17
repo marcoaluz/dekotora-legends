@@ -1862,3 +1862,25 @@ Capturas em `docs/capturas_t450/`. Preços e Destaques das 7 peças: `docs/BALAN
 **(1)** Os preços e os Destaques das 7 peças novas estão bons?
 
 **(2)** Na Capa de teto com 3 luzes, o baú em pés por cima ficou bom ou prefere só por baixo?
+
+## T-454 · conta no servidor (2026-11-17)
+
+**O que mudou:** o servidor dedicado ganhou o modo conta (login pelo Supabase). Ele vem **desligado por padrão**. Com o modo desligado, nada muda no jogo: o servidor funciona como antes, com código de jogador e perfis em JSON. Para ligar o modo conta, use `--account=on` depois de `--`. O protocolo continua 35. Ainda não existe tela de login no jogo (isso é a parte 2).
+
+Para ligar no PC (Git Bash, na raiz do projeto): `godot --headless --path game -- --server --account=on`
+
+**Passos no painel do Supabase** (fazer uma vez só):
+
+1. Authentication → Sign In / Providers → **Anonymous sign-ins: ligar** (é o login do convidado).
+2. Authentication → **Manual linking: ligar** (o convidado depois vira conta Google).
+3. Project Settings → API Keys → **criar uma Secret key** para o servidor. Guarde a chave fora do projeto: nunca no Git, nunca no APK, nunca em arquivo do projeto.
+
+**Comando da sonda** (só leitura: não cria usuário e não grava nada). Rode no Git Bash, na raiz do projeto. Ponha as duas variáveis só no terminal, sem salvar em arquivo:
+
+```
+export SUPABASE_URL=https://<ref do projeto>.supabase.co
+export SUPABASE_SECRET_KEY='<cole a chave secreta aqui>'
+godot --headless --path game -s res://tools_dev/account_probe_t454.gd
+```
+
+Deve aparecer `JWKS: HTTP 200, 1 chave(s) usavel(is) ES256` e `srv_get_account(UUID inexistente): HTTP 200 -> no_profile`.
