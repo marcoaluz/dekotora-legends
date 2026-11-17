@@ -1815,3 +1815,12 @@ As 17 perguntas abaixo são a seção (j) desse arquivo, copiadas sem mudança.
 15. **Licença dos modelos de terceiros** (T-115, inclusive o Kenworth da americana e o CF500 da cara chata): de onde vieram e qual licença? Sem isso, nem a venda nem a publicação são seguras.
 16. **Atalhos com gemas:** teto por dia (encher o tanque 2 vezes, recuperar pagamento 1 vez) está bom?
 17. **Ordem:** começar pela E1 (teste técnico no seu celular) assim que você criar o app no Play Console? Ou quer primeiro as telas de cadastro (E3), que não dependem do Google?
+
+## T-441 (Supabase)
+
+Esquema da conta, save, loja e gemas em SQL, já pronto mas NÃO aplicado no banco: `docs/conta/` (leia `docs/conta/README.md`). Nada muda no jogo ainda. Três decisões pendentes:
+
+1. **Opção B com Supabase no lugar do SQLite?** Ou seja, a conta e a loja ficam no Supabase (login Google, banco PostgreSQL com regras de acesso por linha), em vez de SQLite dentro do servidor Godot. Custo: plano pago do Supabase antes de vender. Aprova?
+2. **Prazo de exclusão de conta de 7 dias**, ok? (Depois do pedido, a conta espera 7 dias antes de ser apagada de vez; sugestão, a confirmar em `docs/conta/README.md`.)
+3. **Com Supabase, trocar "vincular com o celular" no PC por "entrar com Google pelo navegador"?** Assim o PC não depende do celular para entrar na conta. Aprova a troca?
+

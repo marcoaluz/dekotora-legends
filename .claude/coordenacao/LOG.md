@@ -1757,3 +1757,8 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: docs/conta/supabase_schema.sql, docs/conta/supabase_checagens.sql, docs/conta/README.md, docs/CONTA_LOJA.md, docs/DECISOES.md, .claude/coordenacao/QUADRO.md
 - Validação: nenhum banco conectado (pedido). Sintaxe conferida com libpg_query (pglast 8.8, gramática PG 18) no scratchpad: schema 135 comandos + 22 corpos plpgsql + DO blocks, 0 erros; checagens 26 comandos, 0 erros. Semântica (permissões do Supabase, trigger em auth.users) só aparece ao aplicar; o arquivo roda em BEGIN/COMMIT, então erro não deixa nada pela metade.
 - Decisão pendente: Marco aprovar a opção B com Supabase (muda a stack; plano pago antes de vender); prazo de exclusão (7 dias sugerido) e preços (todos "a confirmar"). Aviso: o ID T-441 também foi usado para a arte do duelo (DECISOES, test_duel_guardians_t441.gd; no quadro virou T-441b).
+
+## 2026-11-16 23:55 · T-442 · ajudante-rapido · CONCLUÍDA
+- Feito: docs da T-441: linha T-441 em STATUS (abaixo de T-439); seção "T-441 (Supabase)" em CONFERENCIA_MARCO com as 3 perguntas; T-441 marcada como concluída (SQL pronto, não aplicado) em ROADMAP, apontando para docs/conta/README.md.
+- Arquivos: docs/STATUS.md, docs/CONFERENCIA_MARCO.md, docs/ROADMAP.md, .claude/coordenacao/QUADRO.md, .claude/coordenacao/LOG.md
+- Observação: só documentação, sem código, sem push, nada apagado; .chaves.env não foi aberto. Pedido para o commit dizia Co-Authored-By Sonnet 5.5; o ambiente exige Haiku 5.5 (usei Haiku, como na T-440). Os arquivos game/assets/textures/duel/guardians/*.import já modificados não foram tocados nem commitados.
