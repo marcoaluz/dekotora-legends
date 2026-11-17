@@ -1807,7 +1807,7 @@ As 17 perguntas abaixo são a seção (j) desse arquivo, copiadas sem mudança.
 7. **Login:** aprova convidado + Google no Android + "vincular com o celular" no PC, **sem senha própria**?
 8. **Perfis de teste de hoje** (seu e dos amigos): viram contas `tester` (tudo pago liberado)? Quem não for testador e usava a americana ganha ela de presente (`legacy`)?
 9. **Servidor:** começar com tudo dentro do servidor Godot com SQLite (opção A, mesma stack) e só passar para Python + PostgreSQL (opção B) quando vier a assinatura VIP? Ou já começar na B?
-10. **Nome do pacote** no Google Play (não muda nunca depois do primeiro envio): manter `com.marco.kaidobakuso` ou trocar para algo como `com.<seu-estudio>.chromedynasty`?
+10. ~~**Nome do pacote** no Google Play: manter o antigo ou trocar?~~ **Respondida em 2026-11-17 (T-457): `com.gdm.chromedynasty`** (estúdio GameDev.M / GDM).
 11. **Conta de desenvolvedor:** pessoa física ou MEI/CNPJ? (Afeta impostos e, possivelmente, o endereço exibido na loja.) Já tem a conta do Play Console?
 12. **Público-alvo** na Play: 13+? 16+? 18+? (Pesa nas regras de criança, anúncios e ECA Digital.)
 13. **PC:** confirma "não vender no PC por enquanto; o PC usa o que foi comprado no celular"?

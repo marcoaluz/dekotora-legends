@@ -94,3 +94,10 @@ docs/capturas/novos/chegada_t446/brutas/
 
 # T-456: configuracao do Supabase do jogo (URL + chave PUBLICAVEL). Modelo: game/data/account/client_config.example.json
 game/data/account/client_config.json
+
+# T-457: plugin Android do Google nativo (fonte em android_plugins/; o .aar pronto fica em game/addons/.../bin/)
+android_plugins/*/build/
+android_plugins/*/.gradle/
+android_plugins/*/local.properties
+# T-457: modelo de compilacao Android (Gradle) instalado pelo Godot; o tools/export_apk_clean.sh instala na copia limpa
+game/android/

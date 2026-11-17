@@ -31,7 +31,7 @@ Regra de rede (P64, `docs/MULTIPLAYER.md`): **o servidor não confia no cliente.
 | Cabine online | "Cabine é só visual: aceita a do cliente" | `server_main.gd:144` |
 | Modelos pagos com ¥ | `owned_bodies`; o modo de teste (`Settings.dev_unlock`) libera tudo, **inclusive se ligado no servidor** | `game_state.gd:476-480` |
 | Rede | ENet (UDP) **sem criptografia** | `net/` |
-| Android | Export sem Gradle (`use_gradle_build=false`); pacote `com.marco.kaidobakuso` | `game/export_presets.cfg` |
+| Android | Export com Gradle desde a T-457 (`use_gradle_build=true`, plugin do Google nativo); pacote `com.gdm.chromedynasty` (antes `com.marco.kaidobakuso`) | `game/export_presets.cfg` |
 | Ganchos | `AdProvider` e `GemProvider` existem e sempre respondem "indisponível" | `game/scripts/economy/` |
 | Nome e personagem | Nome em `Settings.player_name` ("Jogador"); protagonista homem/mulher já existe (`protagonist`, T-369) | `settings.gd`, `game_state.gd:1581` |
 
@@ -561,7 +561,7 @@ O Google fica com uma taxa: 15% no primeiro US$ 1 milhão por ano no programa de
 | **Biblioteca de cobrança** | Versão 8 é o mínimo para apps novos e atualizações desde 2026; prazo da 8: 31/08/2027. A cada ~2 anos é preciso atualizar | Versão usada pelo plugin escolhido |
 | **Conta de desenvolvedor** | Taxa única de US$ 25; verificação de identidade; contas pessoais novas precisam de um **teste fechado com pelo menos 12 testadores por 14 dias** antes de publicar | Regras atuais; se conta pessoal que vende tem o **endereço exibido** na loja (regra de "comerciante"); pessoa física ou MEI/CNPJ (pergunta 11) |
 | **Perfil de pagamentos** | Necessário para vender; dados bancários e fiscais | Impostos no Brasil (contador) |
-| **Nome do pacote** | `com.marco.kaidobakuso` **não muda depois do primeiro envio** ao Play | Escolher o definitivo antes (pergunta 10) |
+| **Nome do pacote** | `com.gdm.chromedynasty` (decidido pelo Marco em 2026-11-17, T-457) **não muda depois do primeiro envio** ao Play | Resolvido (pergunta 10) |
 | **Política de privacidade** | Já existe um rascunho (`docs/POLITICA_PRIVACIDADE.md`), que diz "não mostra anúncios"; precisa citar conta, Google, compras e servidor | Reescrever junto com a etapa E9 |
 | **Segurança dos dados** (formulário no Console) | Declarar o que coletamos: id da conta Google, nome exibido, progresso, compras, IP nos logs | Preencher certo; o Google confere |
 | **Exclusão de conta** | App que cria conta tem de oferecer **excluir a conta dentro do app** e por um **link na web** (pode ser formulário ou e-mail). Desativar não conta; tem de apagar os dados | Texto atual da regra |
@@ -644,7 +644,7 @@ Total até vender a americana (E1 a E9): **~20 a 33 sessões**, mais o calendár
 7. **Login:** aprova convidado + Google no Android + "vincular com o celular" no PC, **sem senha própria**?
 8. **Perfis de teste de hoje** (seu e dos amigos): viram contas `tester` (tudo pago liberado)? Quem não for testador e usava a americana ganha ela de presente (`legacy`)?
 9. **Servidor:** começar com tudo dentro do servidor Godot com SQLite (opção A, mesma stack) e só passar para Python + PostgreSQL (opção B) quando vier a assinatura VIP? Ou já começar na B?
-10. **Nome do pacote** no Google Play (não muda nunca depois do primeiro envio): manter `com.marco.kaidobakuso` ou trocar para algo como `com.<seu-estudio>.chromedynasty`?
+10. ~~**Nome do pacote** no Google Play: manter o antigo ou trocar?~~ **Respondida em 2026-11-17 (T-457): `com.gdm.chromedynasty`** (estúdio GameDev.M / GDM).
 11. **Conta de desenvolvedor:** pessoa física ou MEI/CNPJ? (Afeta impostos e, possivelmente, o endereço exibido na loja.) Já tem a conta do Play Console?
 12. **Público-alvo** na Play: 13+? 16+? 18+? (Pesa nas regras de criança, anúncios e ECA Digital.)
 13. **PC:** confirma "não vender no PC por enquanto; o PC usa o que foi comprado no celular"?

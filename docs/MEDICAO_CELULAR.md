@@ -51,8 +51,8 @@ Colar). Ou, no fim, em **OPÇÕES > Avançado > Copiar relatórios de desempenho
 
 Pelo PC (com o cabo), os arquivos saem assim:
 ```
-/d/DEV/android-tools/sdk/platform-tools/adb.exe shell run-as com.marco.kaidobakuso cat files/perf/resumo.txt > builds/perf_resumo.txt
-/d/DEV/android-tools/sdk/platform-tools/adb.exe shell run-as com.marco.kaidobakuso ls files/perf
+/d/DEV/android-tools/sdk/platform-tools/adb.exe shell run-as com.gdm.chromedynasty cat files/perf/resumo.txt > builds/perf_resumo.txt
+/d/DEV/android-tools/sdk/platform-tools/adb.exe shell run-as com.gdm.chromedynasty ls files/perf
 ```
 (cada corrida tem um `perf_<data>_<trecho>_<modo>.txt`; troque `resumo.txt` pelo nome para puxar um). O registro ao vivo
 também sai no `adb logcat -s godot` (linhas `PERF_T289`).

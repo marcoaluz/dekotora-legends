@@ -1203,7 +1203,7 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   HEAD; avisa se `game/` tem mudança sem commit). Instalar: `adb install -r builds/kaido-bakuso-debug.apk`.
 - Medidor: `PerfProbe` (`scripts/debug/perf_probe.gd`) criado pela `race_scene_3d` quando `PerfProbe.enabled()` (build de
   debug + Opções > Avançado, ou `-- --perf` no PC). Relatórios em `user://perf/` (no celular:
-  `adb shell run-as com.marco.kaidobakuso cat files/perf/resumo.txt`), logcat `PERF_T289`. Testes `-- --only=perf_probe`.
+  `adb shell run-as com.gdm.chromedynasty cat files/perf/resumo.txt`), logcat `PERF_T289`. Testes `-- --only=perf_probe`.
 - Armadilha: `PackedFloat32Array` dentro de um Dictionary é VALOR: `(d[k] as PackedFloat32Array).append(x)` não muda nada;
   pegue, mude e guarde de volta. `--only=` aceita um filtro só (lista com vírgula = 0 testes).
 - O print do menu `--screen=options` mostra "Parse Error ... race3d.tscn:6" ao sair (já acontecia no HEAD da T-288: a
