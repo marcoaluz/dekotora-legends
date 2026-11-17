@@ -754,6 +754,8 @@
  "part_state.ok": "inteira",
  "part_state.dent": "amassada",
  "part_state.broken": "quebrada",
+ "net.account_required": "Este servidor exige login com conta. Atualize o jogo e entre de novo.",
+ "net.account_refused": "Login recusado pelo servidor (%s).",
  "lobby.title": "ONLINE",
  "lobby.player_name": "Nome do jogador",
  "lobby.server": "Servidor (IP ou nome)",

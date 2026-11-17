@@ -10,6 +10,7 @@ var rooms: Dictionary = {}                 # codigo -> Room
 var peer_room: Dictionary = {}             # peer_id -> codigo
 var peer_player: Dictionary = {}           # peer_id -> {code, name}
 var store: ProfileStore
+var accounts: ServerAccounts = null          # T-454: account mode (--account=on); null = off, behaviour unchanged
 var _rng := RandomNumberGenerator.new()
 var _snap_acc: float = 0.0
 var _log_acc: float = 0.0
@@ -17,7 +18,8 @@ var _log_acc: float = 0.0
 
 func _ready() -> void:
 	_rng.randomize()
-	store = ProfileStore.new()
+	accounts = ServerAccounts.install(self)
+	store = accounts.store if accounts != null else ProfileStore.new()
 	Engine.max_fps = 60
 	print("[servidor] pronto; salas: 0")
 
@@ -32,9 +34,13 @@ func log_msg(text: String) -> void:
 
 # ---------------------------------------------------------------- conexao
 
-func on_hello(peer: int, version: int, player_code: String, name: String, profile_json: String) -> void:
+func on_hello(peer: int, version: int, player_code: String, name: String, profile_json: String,
+		access_token: String = "") -> void:
 	if version != Protocol.VERSION:
 		net().rpc_id(peer, "s_error", "versão incompatível (servidor %d, cliente %d)" % [Protocol.VERSION, version])
+		return
+	if accounts != null:                     # T-454: identity, name and profile come from Supabase, not from the client
+		accounts.on_hello(peer, access_token)
 		return
 	var code: String = store.clean_code(player_code)
 	if code == "":
@@ -63,6 +69,8 @@ func on_disconnect(peer: int) -> void:
 	if peer_player.has(peer):
 		log_msg("jogador %s saiu" % peer_player[peer]["name"])
 	peer_player.erase(peer)
+	if accounts != null:
+		accounts.forget(peer)
 
 
 # ---------------------------------------------------------------- salas
@@ -223,6 +231,8 @@ func on_action(peer: int, action: String, arg: String) -> void:
 	var ok: bool = gs.apply_action(action, arg)
 	if not ok:
 		net().rpc_id(peer, "s_error", "ação recusada: %s %s%s" % [action, arg, " (%s)" % why if why != "" else ""])
+	elif accounts != null:
+		accounts.mark_dirty(code)                # T-454: the database save follows the server profile
 	net().rpc_id(peer, "s_profile", JSON.stringify(gs.profile))
 
 
@@ -300,6 +310,8 @@ func _finish_room(room: Room) -> void:
 			gs.apply_race_result(res, String(room.rules["route"]), truck)
 		else:
 			_apply_money_only(gs, res)
+		if accounts != null:
+			accounts.mark_dirty(m.player_code)
 		if m.connected:
 			net().rpc_id(p, "s_race_end", res, JSON.stringify(gs.profile))
 

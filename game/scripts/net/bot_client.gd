@@ -82,6 +82,8 @@ func _ready() -> void:
 			_exhaust = a.substr(10)
 		elif a.begins_with("--load-delay="):
 			_load_delay = float(a.substr(13)) / 1000.0
+		elif a.begins_with("--token="):          # T-454: server in account mode (tools/net_test.sh with ACCOUNT=1)
+			Net.access_token = a.substr(8)
 	# perfil proprio e isolado para este bot (nao mexe no perfil real do Marco)
 	gs.save_path = "user://botclient_%s.json" % code
 	gs.new_profile()
@@ -90,6 +92,9 @@ func _ready() -> void:
 		gs.profile["body"] = _body      # testa outra carroceria na rede (ex.: graneleira)
 	Net.player_name = _name
 	Net.welcome.connect(_on_welcome)
+	Net.account_received.connect(func(acc: Dictionary) -> void:
+		print("[botclient %s] CONTA_T454: %s #%04d direitos=%s gemas=%d convidado=%s" % [_name, acc["display_name"],
+				int(acc["name_tag"]), str(acc["entitlements"]), int(acc["gems"]), str(acc["anonymous"])]))
 	Net.error_received.connect(func(m: String) -> void: print("[botclient %s] erro do servidor: %s" % [_name, m]))
 	Net.room_joined.connect(func(c: String) -> void: print("[botclient %s] entrou na sala %s" % [_name, c]))
 	Net.lobby_updated.connect(_on_lobby)

@@ -8,6 +8,7 @@ signal connected_to_server
 signal connection_failed
 signal disconnected_from_server
 signal welcome(profile: Dictionary)
+signal account_received(account: Dictionary)   # T-454: only from a server in account mode
 signal error_received(message: String)
 signal room_joined(code: String)
 signal lobby_updated(state: Dictionary)
@@ -29,6 +30,10 @@ var room_code: String = ""
 var lobby: Dictionary = {}
 var ping_ms: int = 0
 var player_name: String = "Jogador"
+## T-454: Supabase access token for a server in account mode ("" = old handshake by player code; the login screen
+## of part 2 fills it). `account` = what that server answered in s_welcome (name, friend code, entitlements, gems).
+var access_token: String = ""
+var account: Dictionary = {}
 var pending_setup: Dictionary = {}          # corrida online a montar (preenchido em s_race_setup)
 var pending_truck: int = -1
 var pending_setup_msec: int = 0             # T-156: when the setup arrived (clock of the face-to-face opening)
@@ -109,7 +114,10 @@ func _on_connected() -> void:
 	if not _gs_connected:
 		_gs_connected = true
 		gs.action_performed.connect(_on_local_action)
-	rpc_id(1, "c_hello", Protocol.VERSION, String(gs.profile["player_code"]), player_name, JSON.stringify(gs.profile))
+	if access_token != "":                   # T-454: the account server ignores code/profile; only the token counts
+		rpc_id(1, "c_hello", Protocol.VERSION, "", player_name, "", access_token)
+	else:
+		rpc_id(1, "c_hello", Protocol.VERSION, String(gs.profile["player_code"]), player_name, JSON.stringify(gs.profile))
 
 
 func _on_server_disconnected() -> void:
@@ -201,10 +209,11 @@ func _process(delta: float) -> void:
 
 # ================================================================ RPCs: cliente -> servidor
 
+## T-454: `access_token` is optional at the end (an old client sends 4 arguments; same protocol version).
 @rpc("any_peer", "reliable")
-func c_hello(version: int, player_code: String, name: String, profile_json: String) -> void:
+func c_hello(version: int, player_code: String, name: String, profile_json: String, access_token: String = "") -> void:
 	if is_server:
-		host.on_hello(multiplayer.get_remote_sender_id(), version, player_code, name, profile_json)
+		host.on_hello(multiplayer.get_remote_sender_id(), version, player_code, name, profile_json, access_token)
 
 
 @rpc("any_peer", "reliable")
@@ -281,14 +290,19 @@ func c_ping(t: int) -> void:
 
 # ================================================================ RPCs: servidor -> cliente
 
+## T-454: `account_json` only comes from a server in account mode (the others send 3 arguments).
 @rpc("authority", "reliable")
-func s_welcome(version: int, peer_id: int, profile_json: String) -> void:
+func s_welcome(version: int, peer_id: int, profile_json: String, account_json: String = "") -> void:
 	my_peer_id = peer_id
 	online = true
+	var acc: Variant = JSON.parse_string(account_json) if account_json != "" else null
+	account = acc if acc is Dictionary else {}
 	var parsed: Variant = JSON.parse_string(profile_json)
 	if parsed is Dictionary:
 		_adopt_profile(parsed)
 		welcome.emit(parsed)
+	if not account.is_empty():
+		account_received.emit(account)
 
 
 @rpc("authority", "reliable")

@@ -4,16 +4,32 @@
 # BODY=graneleira bash tools/net_test.sh  -> o cliente Beto corre com essa carroceria
 # T-208: LOAD_DELAY=4000 bash tools/net_test.sh -> o Beto demora 4 s para "montar a corrida"; a Ana espera e larga junto.
 # T-173: Beto corre com HORN (padrao horn_ship_deep) e EXH (padrao exh_stack); Ana precisa receber os dois no descritor.
+# T-454: ACCOUNT=1 bash tools/net_test.sh -> servidor no modo conta (--account=on) contra um Supabase FALSO local
+#        (tools/fake_supabase_t454.py, chaves de teste descartaveis); Ana e Beto entram com token. Sem rede externa.
+#        O banco falso ja tem um save com muito dinheiro/Fama (como uma conta tester), para as mesmas compras do teste.
 source "$(dirname "$0")/env.sh"
 LAT=${1:-0}; LOSS=${2:-0}
 HORN=${HORN:-horn_ship_deep}; EXH=${EXH:-exh_stack}
 PORT=$((24600 + RANDOM % 300))
 LOGDIR=${TMPDIR:-/tmp}/kb_nettest; mkdir -p "$LOGDIR"; rm -f "$LOGDIR"/*.log
 cd "$(dirname "$0")/.."
-"$GODOT" --headless --path game -- --server --port=$PORT > "$LOGDIR/server.log" 2>&1 &
+ACC_SERVER=""; ACC_ANA=""; ACC_BETO=""; FAKE=""
+if [ "${ACCOUNT:-0}" = "1" ]; then
+  FAKE_PORT=$((25000 + RANDOM % 300))
+  SEED=$(cygpath -m "$LOGDIR/seed_t454.json" 2>/dev/null || echo "$LOGDIR/seed_t454.json")
+  "$GODOT" --headless --path game -s res://tools_dev/mint_test_token_t454.gd -- --seed-out="$SEED" 2>/dev/null | grep '^SEED '
+  python -I tools/fake_supabase_t454.py $FAKE_PORT "$SEED" > "$LOGDIR/fake_supabase.log" 2>&1 &
+  FAKE=$!
+  export SUPABASE_URL="http://127.0.0.1:$FAKE_PORT" SUPABASE_SECRET_KEY="sb_secret_fake_local_test"
+  mint() { "$GODOT" --headless --path game -s res://tools_dev/mint_test_token_t454.gd -- --sub=$1 --iss-base=$SUPABASE_URL 2>/dev/null | grep '^TOKEN ' | awk '{print $2}'; }
+  ACC_SERVER="--account=on"
+  ACC_ANA="--token=$(mint aaaaaaaa-0000-4000-8000-00000000a7a7)"
+  ACC_BETO="--token=$(mint bbbbbbbb-0000-4000-8000-00000000b3b3)"
+fi
+"$GODOT" --headless --path game -- --server --port=$PORT $ACC_SERVER > "$LOGDIR/server.log" 2>&1 &
 SERVER=$!
 sleep 4
-"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Ana --code=ANA22222 --create --players=2 --bots=1 --latency=$LAT --loss=$LOSS > "$LOGDIR/ana.log" 2>&1 &
+"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Ana --code=ANA22222 --create --players=2 --bots=1 --latency=$LAT --loss=$LOSS $ACC_ANA > "$LOGDIR/ana.log" 2>&1 &
 ANA=$!
 CODE=""
 for i in $(seq 1 40); do
@@ -22,11 +38,12 @@ for i in $(seq 1 40); do
   sleep 0.5
 done
 echo "sala criada: $CODE"
-"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Beto --code=BETO3333 --join=$CODE --latency=$LAT --loss=$LOSS ${BODY:+--body=$BODY} --horn=$HORN --exhaust=$EXH --voice=anego_f30 ${LOAD_DELAY:+--load-delay=$LOAD_DELAY} > "$LOGDIR/beto.log" 2>&1 &
+"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Beto --code=BETO3333 --join=$CODE --latency=$LAT --loss=$LOSS ${BODY:+--body=$BODY} --horn=$HORN --exhaust=$EXH --voice=anego_f30 ${LOAD_DELAY:+--load-delay=$LOAD_DELAY} $ACC_BETO > "$LOGDIR/beto.log" 2>&1 &
 BETO=$!
 wait $ANA; RA=$?
 wait $BETO; RB=$?
 kill $SERVER 2>/dev/null
+[ -n "$FAKE" ] && kill $FAKE 2>/dev/null
 echo "--- servidor"; grep -E "^\[servidor\]" "$LOGDIR/server.log" | head -20
 echo "--- Ana (saida $RA)"; grep -E "RESULTADO|PRED:|LARGADA|abertura|erro_pred|erro do servidor|desconectado" "$LOGDIR/ana.log" | tail -9
 echo "--- Beto (saida $RB)"; grep -E "RESULTADO|PRED:|LARGADA|abertura|erro_pred|erro do servidor|desconectado" "$LOGDIR/beto.log" | tail -9
@@ -55,4 +72,11 @@ echo "--- vozes (T-276, protocolo 27: so (evento, fala, voz) no s_events; o Beto
 if grep -q "VOZ:.*voz=anego_f30" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/beto.log"; then echo "T276_REDE: OK (o servidor decidiu as falas, os dois receberam as do proprio botao e a Ana ouviu a voz do Beto)"; else echo "T276_REDE: FALHOU"; SOM_OK=1; fi
 echo "--- combo de estilo (T-321: o servidor conta e manda eventos combo/combo_break no s_events; campo novo, protocolo igual)"; grep -h "COMBO_REDE" "$LOGDIR/ana.log" "$LOGDIR/beto.log"
 if grep -qE "COMBO_REDE: eventos [1-9][0-9]*, melhor x[1-9][0-9]*.*style_best=[1-9]" "$LOGDIR/ana.log" "$LOGDIR/beto.log" && grep -q "COMBO_REDE:.*style_bonus=[0-9]" "$LOGDIR/ana.log" && grep -q "COMBO_REDE:.*style_bonus=[0-9]" "$LOGDIR/beto.log"; then echo "T321_REDE: OK (o combo veio do servidor e o melhor combo voltou no resultado)"; else echo "T321_REDE: FALHOU"; SOM_OK=1; fi
+if [ "${ACCOUNT:-0}" = "1" ]; then
+  echo "--- conta (T-454: modo conta, Supabase falso; token no c_hello, conta no s_welcome, save por srv_put_save)"
+  grep -h "conta:" "$LOGDIR/server.log" | head -4; grep -h "CONTA_T454" "$LOGDIR/ana.log" "$LOGDIR/beto.log"
+  NSAVE=$(grep -c "FAKE_SUPABASE_SAVE" "$LOGDIR/fake_supabase.log")
+  echo "saves gravados no Supabase falso: $NSAVE"
+  if grep -q "CONTA_T454: Teste aaaa #1234 direitos=\[\"cab:americana\"\] gemas=3" "$LOGDIR/ana.log" && grep -q "CONTA_T454: Teste bbbb" "$LOGDIR/beto.log" && grep -q "conectado; dinheiro 99000000, codigo TESTE234" "$LOGDIR/beto.log" && [ "$NSAVE" -ge 4 ]; then echo "T454_REDE: OK (os dois entraram por token; conta, direitos e gemas vieram do banco; saves gravados)"; else echo "T454_REDE: FALHOU"; SOM_OK=1; fi
+fi
 if [ $SOM_OK -eq 0 ] && grep -q BOTCLIENT_DONE "$LOGDIR/ana.log" && grep -q BOTCLIENT_DONE "$LOGDIR/beto.log"; then echo "NET_TEST: PASSOU"; exit 0; else echo "NET_TEST: FALHOU (logs em $LOGDIR)"; exit 1; fi

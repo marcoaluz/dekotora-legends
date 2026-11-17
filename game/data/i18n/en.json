@@ -754,6 +754,8 @@
  "part_state.ok": "intact",
  "part_state.dent": "dented",
  "part_state.broken": "broken",
+ "net.account_required": "This server requires an account login. Update the game and sign in again.",
+ "net.account_refused": "The server refused the login (%s).",
  "lobby.title": "ONLINE",
  "lobby.player_name": "Player name",
  "lobby.server": "Server (IP or name)",
