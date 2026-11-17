@@ -1479,6 +1479,7 @@ func _setup_intro(args: PackedStringArray) -> void:
 	var cards: Array[Dictionary] = []
 	var kind: String = DuelPlan.NONE
 	var figure: String = ""                      # T-301: figura 3D do rival na apresentacao (RivalDef.figure)
+	var guardians: Array[Dictionary] = DuelGuardians.classic()   # T-441: arte do guardiao de cada lado
 	if online:
 		kind = String(Net.pending_setup.get("intro", DuelPlan.NONE)) if forced == "" else forced
 		pair = DuelPlan.online_pair(Net.pending_setup["grid"], player)
@@ -1496,6 +1497,7 @@ func _setup_intro(args: PackedStringArray) -> void:
 			pair = [player, 1]
 			cards = [DuelCards.player(gs, hash(key)), DuelCards.rival(rv, sim.trucks[1])]
 			figure = rv.figure
+			guardians = DuelGuardians.pair(String(gs.protagonist()), String(rv.id))
 		var debug_off: bool = _countdown <= 0.0 or _demo.active() or "--no-intro" in args
 		kind = DuelPlan.pick_offline(rv != null, sim.trucks.size(), rematch, forced if forced != "" else (DuelPlan.NONE if debug_off else ""))
 		if kind != DuelPlan.NONE:
@@ -1517,6 +1519,7 @@ func _setup_intro(args: PackedStringArray) -> void:
 		if a.begins_with("--rival-figure="):
 			figure = "" if a.substr(15) == "none" else a.substr(15)
 	_intro.rival_figure = figure
+	_intro.guardians = guardians
 	_intro.finished.connect(_on_intro_finished)
 	if not online and bool(gs.rival_test.get("intro_only", false)):   # T-314: "Ver intro do duelo" volta ao editor
 		_intro.finished.connect(func() -> void: SceneFader.go(get_tree(), String(gs.rival_test.get("back", "res://scenes/menu/main_menu.tscn"))))

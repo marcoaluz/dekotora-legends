@@ -4,19 +4,19 @@ extends Node3D
 ## in view) with purple ground fog (DuelFog), a glossy black floor, a key light, two violet rim lights, the light of
 ## the strike, and the two guardians of our own art behind the trucks inside their flame auras: RAIJIN (thunder,
 ## ring of drums) behind the player on the left and FUJIN (wind, wind bag) behind the rival on the right.
+## T-441: each side can have its own guardian and aura colour (`guardians`, set before `build`; see DuelGuardians).
 ## The camera gets the studio Environment (black background, glow) while the opening runs; DuelIntro gives the
 ## race's own one back at the end. Cost: ~8 draw calls + the trucks; 4 lights.
 
 const ORIGIN := Vector3(0.0, -400.0, 0.0)
-const GOD_TEX: Array[String] = ["res://assets/textures/duel/raijin.png", "res://assets/textures/duel/fujin.png"]
 const AURA_TEX := "res://assets/textures/duel/aura.png"
-const AURA_TINT: Array[Color] = [Color(1.0, 0.72, 0.28), Color(0.3, 0.9, 1.0)]   # thunder gold / wind cyan
 const GOD_X: float = 9.0                 # guardians stand behind and outside the trucks
 const GOD_Z: float = -17.0
 const GOD_H: float = 13.0                # m (the art is 1024x1280)
 const GOD_BASE_Y: float = 1.0            # bottom of the cloud when fully risen (hidden by the trucks)
 
 var quality: int = 1
+var guardians: Array[Dictionary] = DuelGuardians.classic()   # [player, rival]: {"tex", "tint"}; set before build()
 var fog: DuelFog
 var _gods: Array[MeshInstance3D] = []
 var _auras: Array[MeshInstance3D] = []
@@ -103,7 +103,7 @@ func update(t: float, reduced: bool) -> void:
 		_auras[n].position = Vector3(side * GOD_X, y + GOD_H * 0.6, GOD_Z - 0.4)
 		var pulse: float = 1.0 + 0.05 * sin(t * 6.0 + float(n))
 		_auras[n].basis = Basis(Vector3.BACK, t * 0.35 * side).scaled(Vector3.ONE * lerpf(0.6, 1.0, rise) * pulse)
-		var tint: Color = AURA_TINT[n]
+		var tint: Color = guardians[n]["tint"] as Color
 		(_auras[n].material_override as StandardMaterial3D).albedo_color = Color(tint.r * 1.6, tint.g * 1.6, tint.b * 1.6, 0.85 * vis)
 	fog.update(t)
 	var bs: Vector2 = DuelPlan.bolt_state(t, reduced)
@@ -181,7 +181,7 @@ func _guardian(n: int) -> void:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	m.albedo_texture = load(GOD_TEX[n]) as Texture2D
+	m.albedo_texture = load(String(guardians[n]["tex"])) as Texture2D
 	m.disable_fog = true
 	god.material_override = m
 	god.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
