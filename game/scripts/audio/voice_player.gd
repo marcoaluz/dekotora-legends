@@ -77,6 +77,11 @@ func play(voice_id: String, line_id: String, place: int = Place.CLEAN) -> bool:
 	if _player.is_inside_tree():
 		_player.play()
 	played += 1
+	if OS.has_feature("android") and OS.is_debug_build():   # T-460 TEMP: bus state of each line (logcat of the test APK)
+		var bi: int = AudioServer.get_bus_index(_player.bus)
+		print("VOZ_T460 tocar %s bus=%s vol=%.1f dB mudo=%s master=%.1f dB tocando=%s dur=%.2f s" % [path, _player.bus,
+			AudioServer.get_bus_volume_db(bi), str(AudioServer.is_bus_mute(bi)), AudioServer.get_bus_volume_db(0),
+			str(_player.playing), s.get_length()])
 	return true
 
 

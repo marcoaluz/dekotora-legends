@@ -69,6 +69,8 @@ static func _load() -> void:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SUBS_EN))
 		if parsed is Dictionary:
 			_en = parsed
+	if OS.has_feature("android") and OS.is_debug_build():   # T-460 TEMP: what the phone found (logcat of the test APK)
+		print("VOZ_T460 banco falas=%d vozes=%d jogador=%d proprias=%d" % [_lines.size(), _voices.size(), _ids.size(), _own.size()])
 
 
 static func line(id: String) -> VoiceLineDef:

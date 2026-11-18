@@ -189,6 +189,9 @@ func _set_picture(player: bool, expr: String) -> void:
 
 
 func _play_voice(line_id: String, player: bool) -> void:
+	if OS.has_feature("android") and OS.is_debug_build() and not player:   # T-460 TEMP: logcat of the test APK
+		print("VOZ_T460 dialogo voz=%s fala=%s arquivo=%s" % [rival.voice if rival != null else "-", line_id,
+			VoiceBank.audio_path(rival.voice, line_id) if rival != null else ""])
 	if quiet or player or line_id == "" or rival == null or not VoiceBank.is_valid(rival.voice):
 		return
 	var path: String = VoiceBank.audio_path(rival.voice, line_id)

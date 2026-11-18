@@ -33,7 +33,8 @@ var _held: bool = false
 var _hold_t: float = 0.0
 var _cool_until_ms: int = 0              # online: local copy of the 4 s cooldown (the server enforces it)
 var _key_slot: int = -1
-var _log_print: bool = "--voice-log" in OS.get_cmdline_user_args()
+var _log_print: bool = "--voice-log" in OS.get_cmdline_user_args() \
+		or (OS.has_feature("android") and OS.is_debug_build())   # T-460 TEMP: VOZ lines in the logcat of the test APK
 var _demo_wheel: bool = "--voice-wheel" in OS.get_cmdline_user_args()
 var _demo_sub: bool = "--voice-sub-demo" in OS.get_cmdline_user_args()   # T-309 prints: a subtitle always on screen
 
