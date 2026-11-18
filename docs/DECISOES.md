@@ -4003,3 +4003,24 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Miyuki**: 美 no lado esquerdo e 雅 no direito, aprovado.
 - **Renji**: teto só com escamas, sem frente nem traseira, aprovado.
 - **Google nativo (T-459)**: `--account=on` no servidor dos amigos só liga depois que o teste do login nativo passar no celular.
+
+## 2026-11-18 · T-473 · tela de carregamento (pedido do Marco: "loading bonito e moderno")
+- **Uma porta só**: toda troca de cena continua em `SceneFader.go(...)` (as ~30 chamadas não mudaram); a abertura do jogo
+  (`main.gd`) também passou por ele. A tela é a cena `scenes/ui/TelaCarregamento.tscn` (`LoadingScreen`), criada pelo fader.
+- **Quando aparece**: só se a troca passar de 0,3 s (`LoadPlan.SHOW_AFTER_S`); antes disso fica só o escurecer de sempre.
+  Depois de aparecer, fica no mínimo 0,6 s (`MIN_SHOWN_S`) e mostra "Pronto" por 0,15 s. A corrida (cena pesada) mostra a
+  tela já antes de montar, porque a montagem sempre passa de 0,3 s (antes ficavam ~1,4 s de preto no PC).
+- **% real**: leitura em segundo plano da cena + do retrato do rival por `LoadJob` (status e progresso de
+  `load_threaded_get_status`, sem sub-threads, T-445) e a montagem informada pela própria cena (`SceneFader.progress`: a
+  corrida já informava; o menu passou a informar 2 pontos). Divisão da barra por cena em `LoadPlan.read_share` (corrida
+  25% leitura / 75% montagem; menu 35/65; garagem 65/35; outras 90/10), medida no PC.
+- **Durante a montagem** (um `_ready` longo, nada roda): a tela só muda `modulate`/`position` (LEDs são ColorRects, o %
+  é um odômetro de colunas de dígitos, as dicas e frases já nascem prontas com alpha 0) e é desenhada por
+  `RenderingServer.force_draw` a cada 200 ms; se já existe uma câmera 3D, o 3D é desligado só nesse quadro forçado.
+- **Leve**: nenhuma imagem nova (caminhão neon e brilhos por código; seigaiha = shader do menu); durante a leitura o 3D da
+  cena antiga fica desligado atrás da cortina opaca (`disable_3d`), o que deixou a leitura da garagem ~0,5 s mais rápida.
+- **Fontes**: o pedido citava Dela Gothic One / Chakra Petch, mas o kit (DIRECAO_UI) usa Saira ExtraCondensed, Barlow
+  Semi Condensed e Share Tech Mono; ficou o kit (nenhuma fonte nova no APK).
+- **Erro**: cena que não carrega mostra "Não deu para carregar. Voltando." e o jogo fica onde estava (nunca trava).
+- Textos: `loading.*` em pt-BR e en (30 dicas sobre controles, garagem, fretes, dano, chefes e vozes); as dicas seguem os
+  termos fixos (pedir passagem, embalo, online).

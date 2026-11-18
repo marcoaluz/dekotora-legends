@@ -2021,3 +2021,26 @@ Armadilhas:
 - **Armadilha:** script de teste não carrega `EditorPlugin` com segurança no executor de testes; leia o `.gd` como texto.
 - SHA-1 da chave de debug deste PC (para o Client ID Android): `keytool -list -v -keystore %APPDATA%\Godot\keystores\debug.keystore`
   com a senha das Configurações do Editor (nunca imprima a senha). Hoje: `1D:CB:6A:65:B8:5A:15:96:2B:CA:4B:09:90:EB:1D:2C:DA:03:67:06`.
+
+## Tela de carregamento (T-473)
+
+- Troca de cena: SEMPRE `SceneFader.go(get_tree(), "res://...tscn")` (também a abertura em `main.gd`). Ele lê a cena e o
+  retrato do rival com `LoadJob` (`scripts/ui/loading/load_job.gd`, progresso real, arquivo que falta = falha tratada) e abre
+  `scenes/ui/TelaCarregamento.tscn` (`LoadingScreen`) só se passar de 0,3 s; regras em `LoadPlan` (`load_plan.gd`).
+- Cena pesada que monta tudo num `_ready`: chame `SceneFader.progress(get_tree(), fração)` em alguns pontos (a corrida já
+  chama em `_built`; o menu chama 0,2 e 0,6). Sem fader (testes, cena aberta direto) não faz nada.
+- **Armadilha (força o quadro)**: dentro de um `_ready` longo só `modulate`, `position` e `visible` aparecem no
+  `RenderingServer.force_draw`; texto novo, `queue_redraw` e `scale` esperam o laço principal. Por isso a tela já nasce com
+  tudo pronto (dicas e frases com alpha 0, LEDs como ColorRects, % como odômetro de colunas de dígitos).
+- **Armadilha (headless)**: `--quit-after 90` termina o jogo no meio da leitura em segundo plano do menu e aparece um falso
+  `Parse Error: Failed ... main_menu.tscn:6`. Para conferir a abertura sem tela use `--quit-after 1500`.
+- O 3D da cena antiga fica desligado (`get_viewport().disable_3d`) enquanto a cortina opaca está na frente, e também no
+  quadro forçado quando já existe câmera 3D; volta antes de trocar a cena.
+- Linhas no console: `LOAD_T473 tela apareceu ...`, `LOAD_T473 <cena>: total N ms, tela X s`; marca `LOAD_T208 cena_montada`.
+- Prints: `bash tools/capture_t473.sh [PASTA]` (demo, 10 casos + `contact_sheet.png`); fluxo real com
+  `-- --loading-shot=ABS.png` (grava a tela no meio de uma troca de verdade, ex.: `tools_dev/measure_load_t445.gd --flow=campaign`).
+  Demo: `godot --path game res://scenes/ui/TelaCarregamento.tscn -- --loading-demo=0.42|anim --loading-stage=f05|none
+  --loading-kind=race|menu|garage --loading-tip=S [--lang=en] [--reduce-ui-fx]`.
+- Dicas: `loading.tip.01..NN` em todos os `data/i18n/*.json`; mudou a quantidade, mude `LoadingTips.COUNT`. No máximo
+  `LoadingTips.MAX_CHARS` letras; siga os termos fixos do `test_text_tone_t362` (pedir passagem, embalo, ONLINE).
+- Testes: `-- --only=loading` (`test_loading_screen_t473.gd` + `test_loading_t445.gd`).

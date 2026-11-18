@@ -27,27 +27,30 @@ func test_progress_without_fader_is_harmless() -> void:
 	check(true, "sem tela de carregamento nao quebra")
 
 
+## T-473: the bar is now the LED strip of the loading screen (LoadingScreen); same rules: never goes back, at most one
+## drawn frame every PROGRESS_DRAW_MS, values above 1 are cut. The race build share is LoadPlan.overall(RACE, 1, f).
 func test_progress_slides_the_bar() -> void:
 	var f := SceneFader.new()
 	f.name = "SceneFader"
-	f._bar = ColorRect.new()
-	f._fog = Control.new()
-	f.add_child(f._bar)
-	f.add_child(f._fog)
+	f._kind = LoadPlan.Kind.RACE
 	_root().add_child(f)
-	f._bar.size = Vector2(480, 3)
+	f._screen = (load(SceneFader.SCREEN_SCENE) as PackedScene).instantiate() as LoadingScreen
+	f.add_child(f._screen)
+	f._screen.setup({"kind": LoadPlan.Kind.RACE}, 3)
+	f._screen.reveal(true)
 	f._drawn_ms = -100000
 	SceneFader.progress(Engine.get_main_loop() as SceneTree, 0.25)
-	check_near(f._bar.position.x, -360.0, 0.01, "25 %: a linha entra um quarto da tela")
+	var at25: float = LoadPlan.overall(LoadPlan.Kind.RACE, 1.0, 0.25)
+	check_near(f._screen.fraction, at25, 0.001, "25 % da montagem: a barra anda a parte da montagem")
 	f._drawn_ms = -100000
 	SceneFader.progress(Engine.get_main_loop() as SceneTree, 0.1)
-	check_near(f._bar.position.x, -360.0, 0.01, "a barra nunca volta")
+	check_near(f._screen.fraction, at25, 0.001, "a barra nunca volta")
 	SceneFader.progress(Engine.get_main_loop() as SceneTree, 0.9)
-	check_near(f._bar.position.x, -360.0, 0.01, "no maximo um quadro a cada PROGRESS_DRAW_MS")
+	check_near(f._screen.fraction, at25, 0.001, "no maximo um quadro a cada PROGRESS_DRAW_MS")
 	check_near(f._progress, 0.9, 0.001, "o valor fica guardado para o proximo quadro")
 	f._drawn_ms = -100000
 	SceneFader.progress(Engine.get_main_loop() as SceneTree, 1.4)
-	check_near(f._bar.position.x, 0.0, 0.01, "100 % (valores acima sao cortados)")
+	check_near(f._screen.fraction, 1.0, 0.001, "100 % (valores acima sao cortados)")
 	_root().remove_child(f)
 	f.free()
 

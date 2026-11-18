@@ -39,6 +39,7 @@ func _ready() -> void:
 		elif a.begins_with("--campaign-demo="):            # T-304/T-313 capturas (perfil de teste): ver _campaign_demo
 			_campaign_demo(a.substr(16))
 	DebugShot.force_window(self)
+	SceneFader.progress(get_tree(), 0.2)          # T-473: the loading screen shows up here if the wait passed 0,3 s
 	stage = MenuBackdrop.create()
 	add_child(stage)
 	var layer := CanvasLayer.new()
@@ -90,6 +91,7 @@ func _ready() -> void:
 		tour.home = home
 	if "--menu-horn" in OS.get_cmdline_user_args():
 		get_tree().create_timer(0.6).timeout.connect(stage.honk)
+	SceneFader.progress(get_tree(), 0.6)          # T-473: menu built; the 1st frame (truck stop, shaders) comes next
 	DebugShot.arm(self)
 
 
