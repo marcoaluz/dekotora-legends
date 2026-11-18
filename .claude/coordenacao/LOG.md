@@ -1860,3 +1860,9 @@ Formato em `docs/AGENTES.md`.
 - Feito: docs atualizados com os valores atuais das pinturas do chefe Daigo (mural 90.000/+52, traseira 45.000/+30, teto 36.000/+24).
 - Arquivos: docs/BALANCEAMENTO.md, docs/DECISOES.md, .claude/coordenacao/LOG.md
 - Observação: nada. Sem push.
+
+## 2026-11-17 · T-459 · coordenador · CONCLUÍDA
+- Feito: T-458 fechada como aprovada (DECISOES, CONFERENCIA_MARCO, QUADRO). APK final gerado com Gradle, plugin Google nativo, client_config.json e pinturas dos chefes; assinatura SHA-1 1D:CB:6A... confere com o Client ID Android; config lida no PC; sem sb_secret_.
+- Corrigido: export_apk_clean.sh deixava o client_config.json (gitignored) fora do APK; agora copia e confere.
+- Arquivos: tools/export_apk_clean.sh, docs/STATUS.md, docs/DECISOES.md, docs/CONFERENCIA_MARCO.md, QUADRO e LOG. APK em builds/ (fora do Git).
+- Pendente: Marco testa no celular; só depois `--account=on`. Sem push.

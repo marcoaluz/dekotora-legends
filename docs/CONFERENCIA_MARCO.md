@@ -2023,3 +2023,18 @@ Avançado) ficam liberadas para experimentar no seu caminhão.
 
 O que pode dar errado: se uma pintura não aparecer no editor de rivais, confira o tipo de carga (o teto não existe na
 caçamba aberta nem no tanque). Para ver no celular é preciso um APK novo (+5 MB).
+
+## T-458 · APROVADA pelo Marco (2026-11-17)
+Preços mantidos (¥90.000/+52, ¥45.000/+30, ¥36.000/+24), Miyuki 美 esquerda / 雅 direita e teto de escamas do Renji aprovados. Nada mais a conferir.
+
+## T-459 · APK final com Google nativo (2026-11-17) — A CONFERIR NO CELULAR
+APK: `D:\DEV\dekotora-legends\dekotora-legendsuilds\chrome-dynasty-final-2026-11-17-gdm.apk` (386.859.738 bytes, protocolo 35, commit a48b97a1, SHA-256 `dfce932e59124fad0c1fb594e3b6b08788f51be59277a6b2ee710c5f7e88ad4c`).
+Instalar (app novo ao lado do antigo, pacote `com.gdm.chromedynasty`): copiar para o celular e abrir, ou com cabo e depuração USB:
+`D:\DEVndroid-tools\sdk\platform-toolsdb.exe install -r builds\chrome-dynasty-final-2026-11-17-gdm.apk`.
+Roteiro:
+1. Abrir o app: tela de entrada sem aviso de config. Tocar em "Entrar com Google": deve abrir a **janela nativa de contas do Android**, sem navegador. Escolher a conta: volta ao jogo logado.
+2. Se abrir o navegador: com cabo, `adb logcat -s godot` e mandar a linha `GOOGLE_NATIVE: <motivo> -> usando o navegador`.
+3. Tocar em Entrar com Google e **fechar a janela** (voltar): deve voltar ao jogo sem abrir o navegador e sem travar.
+4. Opções > Conta > Sair, e depois entrar de novo.
+5. Garagem: conferir as pinturas dos chefes (Miyuki, Ren, Renji).
+Servidor dos amigos: NÃO ligar `--account=on` até os passos 1 a 4 passarem.

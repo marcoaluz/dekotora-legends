@@ -3997,3 +3997,9 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   valores antigos). A tabela `lib/t299_murais.py` passou a ter esses valores também nas peças da T-337/T-397/T-398 (antes,
   rodar a ferramenta voltaria os .tres aos valores antigos).
 - Peso: ETC2 +5,04 MB (1,68 MB por chefe). Protocolo de rede não mudou (continua 35).
+
+## 2026-11-17 · T-458 aprovada pelo Marco (pinturas de Miyuki, Ren e Renji)
+- **Preços**: ficam os valores do código: mural ¥90.000 / +52, traseira ¥45.000 / +30, teto ¥36.000 / +24.
+- **Miyuki**: 美 no lado esquerdo e 雅 no direito, aprovado.
+- **Renji**: teto só com escamas, sem frente nem traseira, aprovado.
+- **Google nativo (T-459)**: `--account=on` no servidor dos amigos só liga depois que o teste do login nativo passar no celular.
