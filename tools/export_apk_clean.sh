@@ -24,6 +24,13 @@ fi
 mkdir -p "$COPY"
 [ -z "$(ls -A "$COPY" 2>/dev/null)" ] || { echo "ERRO: $COPY nao esta vazia"; exit 1; }
 git archive --format=tar HEAD game | tar -x -C "$COPY"
+# T-459: o client_config.json (Supabase + Google) esta fora do Git; copia para a copia limpa para ir dentro do APK.
+if [ -f game/data/account/client_config.json ]; then
+  cp game/data/account/client_config.json "$COPY/game/data/account/client_config.json"
+  echo "client_config.json copiado para a copia (vai dentro do APK)"
+else
+  echo "AVISO: game/data/account/client_config.json nao existe; o APK sai SEM Supabase/Google"
+fi
 PTR=$(grep -rl --include=*.ttf --include=*.mp3 --include=*.blend "^version https://git-lfs" "$COPY/game" 2>/dev/null | wc -l || true)
 echo "ponteiros do LFS na copia: $PTR (tem que ser 0)"
 [ "$PTR" = "0" ] || { echo "ERRO: arquivos do LFS vieram como ponteiro"; exit 1; }
@@ -46,4 +53,7 @@ JAVA_HOME="$(ls -d /d/DEV/android-tools/jdk/* | head -1)" "$BT/apksigner.bat" ve
 mkdir -p "$COPY/apk_dex" && unzip -o -q "$OUT" 'classes*.dex' -d "$COPY/apk_dex"
 echo "plugin do Google nativo no APK (GdmGoogleSignIn / Credential Manager): $(grep -l -a 'GdmGoogleSignIn' "$COPY"/apk_dex/*.dex | wc -l) / $(grep -l -a 'androidx/credentials/CredentialManager' "$COPY"/apk_dex/*.dex | wc -l) dex"
 sha256sum "$OUT"
+mkdir -p "$COPY/apk_cfg" && unzip -o -q "$OUT" 'assets/data/account/client_config.json' -d "$COPY/apk_cfg" 2>/dev/null || true
+echo "client_config.json dentro do APK: $(ls "$COPY"/apk_cfg/assets/data/account/client_config.json 2>/dev/null | wc -l) (1 = sim)"
+echo "sb_secret_ dentro do APK (dex/assets de conta): $(unzip -p "$OUT" 'assets/data/account/*' 2>/dev/null | grep -a -c 'sb_secret_' || true) (0 = ok)"
 echo "commit $REV  protocolo $(grep -oE 'const VERSION: int = [0-9]+' game/scripts/net/protocol.gd | grep -oE '[0-9]+$')"
