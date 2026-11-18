@@ -2038,3 +2038,49 @@ Roteiro:
 4. Opções > Conta > Sair, e depois entrar de novo.
 5. Garagem: conferir as pinturas dos chefes (Miyuki, Ren, Renji).
 Servidor dos amigos: NÃO ligar `--account=on` até os passos 1 a 4 passarem.
+
+## T-477 · pinturas do caminhão do Daichi Shirogane (2026-11-18) — A CONFERIR
+
+**O que entrou:** as suas 4 imagens da pasta `docs/Personagens/Daichi Shirogane - Yakuza/Pintura Caminha` viraram 3
+peças, no mesmo padrão das pinturas da Miyuki, do Ren e do Renji (T-458). O Mural é uma peça só, com um desenho em cada
+lado. Nenhuma imagem sobrou, nada foi espelhado nem cortado, e as suas imagens originais continuam na pasta.
+
+| Peça (nome na garagem) | Onde aparece no caminhão | Imagem |
+| --- | --- | --- |
+| "Shirogane · Samurai oni sob a lua (laterais)" | lado esquerdo do baú | "Samurai Oni sob a Lua Cheia" (kanji 鬼神) |
+| (a mesma peça) | lado direito do baú | "Samurai Oni Sob o Kanji Dourado" (kanji 修羅) |
+| "Shirogane · Máscara do Oni Rei (traseira)" | portas de trás | "Máscara do Oni Rei Sob a Lua" (kanji 鬼王) |
+| "Shirogane · Máscaras oni e o kanji do sangue (teto)" | teto do baú, em pé (a máscara de cima fica perto da cabine) | "Máscara Oni e Kanji do Sangue" (kanji 血) |
+
+Pela sua regra, são **lendárias** e vêm **de graça**. O Daichi aparece uma vez só na Campanha (fase 12), então as 3
+vêm na **1ª vitória** contra ele, como as do Renji. Valores: o padrão das pinturas de chefe (mural ¥90.000 / +52,
+traseira ¥45.000 / +30, teto ¥36.000 / +24). À noite, os olhos dourados do oni, a lua, as lanternas e os kanji
+dourados acendem um pouco, como nos outros murais.
+
+**Conferir as imagens** (pasta `docs/capturas_t477/`):
+- `contact_sheet.png`: tudo de uma vez (dia, noite, Canter, Lona verde, garagem).
+- `shirogane_caminhao_dia.png`: lado esquerdo, lado direito, traseira, teto e o Canter (caminhão menor).
+- `shirogane_caminhao_noite.png`: as 4 vistas à noite e o caminhão de Lona verde (a pintura vai na lona).
+- `shirogane_garagem.png`: na garagem, destravadas (dia e noite).
+- `garagem_travada.png`: sem a vitória, o cartão mostra o cadeado e "Vença Daichi Shirogane".
+
+**Como testar na garagem (no seu caminhão):**
+1. Abra o jogo e ligue o **Modo de teste** (OPÇÕES > Avançado): as pinturas de chefe ficam liberadas para experimentar.
+2. Entre na **Garagem** > **DECORAÇÃO** > **PEÇAS**.
+3. **LATERAIS > Mural**: toque no filtro **WALLPAPERS** (ou TODOS) e escolha "Shirogane · Samurai oni sob a lua".
+   Gire o caminhão: no lado esquerdo deve aparecer o kanji 鬼神 perto da cabine; no lado direito, o kanji 修羅 perto da cabine.
+4. **TRASEIRA > Pintura da traseira**: "Shirogane · Máscara do Oni Rei" (máscara de frente com 鬼王 embaixo).
+5. **TETO > Pintura do teto**: "Shirogane · Máscaras oni e o kanji do sangue" (o teto só existe em baú fechado, Lona
+   verde, graneleira e caçamba com lona).
+6. Sem o Modo de teste, as 3 aparecem nos mesmos lugares com cadeado e o texto "Vença Daichi Shirogane".
+
+**Montar o caminhão do Daichi (editor de rivais):** Modo Criador > editor de rivais > Daichi Shirogane > garagem do
+rival > os mesmos passos 2 a 5 (no editor elas aparecem liberadas). Salve o nível como sempre.
+
+**Decidir:**
+1. **Lados**: os nomes não diziam o lado. Pus "Samurai Oni sob a Lua Cheia" no **lado esquerdo** e "Samurai Oni Sob o
+   Kanji Dourado" no **lado direito**: nos dois lados o kanji fica perto da cabine e o samurai olha e aponta a espada
+   para a frente do caminhão. Quer trocar?
+
+O que pode dar errado: se uma pintura não aparecer, confira o tipo de carga (o teto não existe na caçamba aberta nem
+no tanque). Para ver no celular é preciso um APK novo (+1,7 MB).

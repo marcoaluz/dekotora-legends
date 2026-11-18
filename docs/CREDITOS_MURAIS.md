@@ -324,3 +324,20 @@ reduzida (1536x512, 768x640, 320x960), sem espelho e sem recorte. Lendárias de 
 | `Renji Kuroda - Homem com terno/Pintura_caminhao/Escamas de Dragão e Nuvens Douradas.png` | `wallroof_kuroda_escamas` (em pé) |
 
 - **Peso medido**: ETC2 **5,04 MB** (12 texturas + 12 emissões; 1,68 MB por chefe, igual à Reika Nakamura). Teste `test_paint_t458` segura < 5,4 MB.
+
+## T-477 · Pinturas do caminhão do Daichi Shirogane (arte do Marco)
+
+Imagens que o Marco fez para o caminhão do chefe Daichi Shirogane (`boss_oyabun`); uso por decisão dele. Ferramenta
+`python -I tools/import_murais_t299.py` (bloco T-477 de `blender/scripts/lib/t299_murais.py`), texturas em
+`game/assets/vehicles/dekotora/paint_t477/` (cor JPG + emissão PNG em 1/4). As originais (PNG 2172x724, 1374x1145, 724x2172)
+ficam onde estão; a textura é a imagem inteira reduzida (1536x512, 768x640, 320x960), sem espelho e sem recorte.
+Lendárias de chefe (1ª vitória, f12).
+
+| pasta / arquivo | uso no jogo |
+| --- | --- |
+| `Daichi Shirogane - Yakuza/Pintura Caminha/Samurai Oni sob a Lua Cheia.png` (kanji 鬼神) | `wall_shirogane_samurai`, lado esquerdo |
+| `Daichi Shirogane - Yakuza/Pintura Caminha/Samurai Oni Sob o Kanji Dourado.png` (kanji 修羅) | `wall_shirogane_samurai`, lado direito |
+| `Daichi Shirogane - Yakuza/Pintura Caminha/Máscara do Oni Rei Sob a Lua.png` (kanji 鬼王) | `wallrear_shirogane_oni` |
+| `Daichi Shirogane - Yakuza/Pintura Caminha/Máscara Oni e Kanji do Sangue.png` (kanji 血) | `wallroof_shirogane_sangue` (em pé) |
+
+- **Peso medido**: ETC2 **1,68 MB** (4 texturas + 4 emissões, igual a cada chefe da T-458). Teste `test_paint_t477` segura < 1,8 MB.

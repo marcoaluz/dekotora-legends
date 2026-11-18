@@ -207,6 +207,19 @@ Comandos (Git Bash, na raiz do projeto, depois de `source tools/env.sh`):
   (`boss_geisha`, f05 + f10); `wall_kurogane_fenix`, `wallrear_kurogane_fenix`, `wallroof_kurogane_fenix` (`boss_drift`, f04 + f09);
   `wall_kuroda_dragao`, `wallrear_kuroda_dragao`, `wallroof_kuroda_escamas` (`boss_suit`, f11, 1 vitória). Nenhum código novo:
   `reward_of` liga sozinho no `BossRewards` (T-397).
+## T-477 (2026-11-18): pinturas do Daichi Shirogane
+
+- 3 peças (grupo Wallpapers, lendárias, `reward_of = boss_oyabun`, vêm de graça na vitória da f12, 1 encontro):
+  `wall_shirogane_samurai` (esquerdo "Samurai Oni sob a Lua Cheia", 鬼神; direito "Samurai Oni Sob o Kanji Dourado", 修羅),
+  `wallrear_shirogane_oni` (鬼王), `wallroof_shirogane_sangue` (血, em pé). Nenhum código novo (padrão da T-458).
+- Dados: `python -I tools/import_murais_t299.py` (bloco T-477 de `blender/scripts/lib/t299_murais.py`; a pasta
+  "Pintura Caminha" entrou em `PERSON_PAINTS`). Texturas em `game/assets/vehicles/dekotora/paint_t477/`.
+  No PC do Marco o `python` do PATH (C:\Python314) está quebrado; use o Python 3.13 (`AppData/Local/Programs/Python/Python313`).
+- Valores: padrão das pinturas de chefe (90.000/+52, 45.000/+30, 36.000/+24).
+- Testes: `-- --only=paint_t477` (8/8; encaixe nos 56 modelos: 38 com laterais/traseira, 32 com teto). Capturas:
+  `bash tools/capture_t477.sh [prints|garagem|folhas|tudo]` (→ `docs/capturas_t477/`, com `contact_sheet.png`).
+- Peso: ETC2 +1,68 MB. As pinturas não mudam o protocolo de rede.
+
 - Dados: `python -I tools/import_murais_t299.py` (bloco T-458 de `blender/scripts/lib/t299_murais.py`; aceita também as pastas
   `Pintura_caminhao` e `pintura_Caminhão`). Texturas em `game/assets/vehicles/dekotora/paint_t458/`.
 - Valores: o padrão atual das pinturas de chefe (90.000/+52, 45.000/+30, 36.000/+24). A tabela da ferramenta foi alinhada
@@ -285,6 +298,7 @@ Comandos (Git Bash, na raiz do projeto, depois de `source tools/env.sh`):
 | Interior detalhado das cabines (T-348) | câmera de dentro da cabine (tecla F): interior sóbrio de fábrica com as peças enfeitadas por cima, mãos do Marco e volante novo; prints `bash tools/capture_t348.sh [PASTA] [casos]` (`_baixo` = olhar −12°); folhas `bash tools/sheet_t348.sh`; testes `-- --only=interior_t348` |
 | Modo das luzes por peça + neon de chão (T-340) | garagem → DECORAÇÃO > escolha uma peça com luz > ficha: **Modo das luzes** (Fixas/Sequencial/Alternado/Respirando); a seção LUZES saiu; neon de chão (`underglow_neon_dx`) troca de cor e tem modo; prints `bash tools/capture_t340.sh [PASTA] [1600x900 1200x540]`; testes `-- --only=light_modes_t340` |
 | Placas do teto da carga (T-339) | `-- --only=cargo_sign`; prints `bash tools/capture_t339.sh [PASTA] [1600x900 1200x540]`; encaixe `python -I tools/gen_t339_sockets.py [--check]`; dados `python -I tools/gen_t339_data.py`; modelos `blender -b --factory-startup -P blender/scripts/build_t339_parts.py` |
+| Pinturas do Daichi Shirogane (T-477) | garagem DECORAÇÃO > PEÇAS > LATERAIS > Mural / TRASEIRA / TETO, filtro Wallpapers, nomes "Shirogane · ..."; liberadas na vitória da f12; prints `bash tools/capture_t477.sh` (→ `docs/capturas_t477/`); testes `-- --only=paint_t477` |
 | 2º nível do deque na Segunda parte do teto (T-338; T-352: cartões normais) | garagem → DECORAÇÃO > TETO > Segunda parte do teto (com um deque de caixa ou de canhões instalado): os deques que cabem em cima aparecem como cartões normais depois dos baús/cilindros, sem seção própria; tocar = ver em cima do deque; ficha COMPRAR E INSTALAR / INSTALAR / REMOVER (tira de cima) / VENDER; prints antigos `docs/capturas_t338/` (seção que saiu); testes `-- --only=roofbox_t352`, `roofbox_t338` e `deck_stack` |
 | Mercado de fretes refeito com o kit de UI (T-334) | menu → FRETES (ou `godot --path game res://scenes/menu/main_menu.tscn -- --screen=market --demo-body=base`, perfil de demonstração; `--campaign-demo=novo|recusa`, `--market-demo=done`, `--market-scroll=end`, `--lang=en`, `--reduce-ui-fx`); prints `bash tools/capture_t334.sh [PASTA] [1920x1080 1366x768 2400x1080]` (`CASES="padrao ingles"`); testes `-- --only=freight_t334` |
 | Garagem refeita com o kit de UI (T-333) | menu → GARAGEM (ou `godot --path game res://scenes/garage/garage.tscn -- --demo`, perfil de demonstração; `--preview=fb_wrap_lamps`, `--deco=paint`, `--tab=model`, `--lang=en`, `--reduce-ui-fx`); prints `bash tools/capture_t333.sh [PASTA] [1920x1080 1366x768 2400x1080]` (`CASES="modelo previa"`); testes `-- --only=garage` (inclui `test_garage_t333.gd`) e `-- --only=t314` |

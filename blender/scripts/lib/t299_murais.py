@@ -571,6 +571,70 @@ PIECES += [
 ]
 
 
+# ------------------------------------------------------------------------------------------------ T-477
+# Pinturas que o Marco fez para o caminhao do Daichi Shirogane (chefe boss_oyabun, f12, um encontro so: reward_wins = 1),
+# pasta "docs/Personagens/Daichi Shirogane - Yakuza/Pintura Caminha" (sem o "o" final: entra em PERSON_PAINTS).
+# Mesmo padrao da T-458: 2 imagens 3:1 (2172x724, os dois lados), 1 de 1,2:1 (1374x1145, traseira) e 1 de 1:3 (724x2172,
+# teto EM PE: o alto da imagem vai na frente do caminhao). Nenhuma sobra. SEM espelho e SEM recorte nosso; kanji nunca
+# espelhado. Lado = regra do mural (cabeca/rosto para a FRENTE; no lado esquerdo a frente e a esquerda da imagem):
+#   "Samurai Oni sob a Lua Cheia" (kanji 鬼神 a esquerda, samurai e espada virados para a esquerda) = esquerdo;
+#   "Samurai Oni Sob o Kanji Dourado" (kanji 修羅 a direita, samurai e espada para a direita) = direito.
+#   Nos dois lados o kanji e o olhar do samurai ficam na frente do caminhao.
+PERSON_PAINTS += ("Pintura Caminha",)
+OUT_T477 = "game/assets/vehicles/dekotora/paint_t477"
+SRC_T477 = PERSON_DIR + "/Daichi Shirogane - Yakuza/Pintura Caminha"
+ONI_EYE = (1.0, 0.74, 0.22)             # olhos dourados acesos da mascara oni
+_SH = {"group": "Shirogane", "task": "T-477", "out": OUT_T477, "base": SRC_T477,
+       "origin": ("arte do Marco (pintura do caminhão do Daichi Shirogane, docs/Personagens/Daichi Shirogane - Yakuza), uso "
+                  "por decisão dele (grupo Wallpapers, T-477; ver docs/CREDITOS_MURAIS.md)")}
+SOURCES.update({
+    # samurai oni de armadura preta e ouro a direita (olhos dourados), kanji 鬼神 dourado a esquerda, templo com lanternas,
+    # lua cheia e pagoda acesa a direita, sakura roxa
+    "shirogane_samurai_l": dict(_SH, src="Samurai Oni sob a Lua Cheia.png", text=True, max=(1536, 512),
+                                focus=(0.61, 0.35), mural_fy=0.5,
+                                glow=[(0.604, 0.294, 0.025, 0.02, ONI_EYE, 0.36, 1.4),
+                                      (0.625, 0.294, 0.025, 0.02, ONI_EYE, 0.36, 1.4),
+                                      (0.168, 0.456, 0.46, 0.35, KGOLD, 0.34, 0.9),
+                                      (0.783, 0.159, 0.16, 0.16, None, None, 0.45),
+                                      (0.368, 0.477, 0.03, 0.04, WARM, 0.34, 1.1), (0.368, 0.635, 0.03, 0.04, WARM, 0.34, 1.0),
+                                      (0.415, 0.6, 0.06, 0.12, WARM, 0.34, 0.8), (0.865, 0.42, 0.1, 0.14, WARM, 0.34, 0.9)]),
+    # samurai oni a esquerda (olhos dourados), kanji 修羅 dourado a direita, templo com lanternas, lua e pagoda a esquerda,
+    # lanternas de pedra acesas nos cantos
+    "shirogane_samurai_r": dict(_SH, src="Samurai Oni Sob o Kanji Dourado.png", text=True, max=(1536, 512),
+                                focus=(0.37, 0.35), mural_fy=0.5,
+                                glow=[(0.350, 0.294, 0.025, 0.02, ONI_EYE, 0.36, 1.4),
+                                      (0.386, 0.294, 0.025, 0.02, ONI_EYE, 0.36, 1.4),
+                                      (0.829, 0.497, 0.44, 0.28, KGOLD, 0.34, 0.9),
+                                      (0.152, 0.083, 0.12, 0.12, None, None, 0.45),
+                                      (0.506, 0.442, 0.035, 0.05, WARM, 0.34, 1.1), (0.647, 0.366, 0.035, 0.05, WARM, 0.34, 1.1),
+                                      (0.032, 0.69, 0.04, 0.05, WARM, 0.34, 1.1), (0.96, 0.815, 0.04, 0.05, WARM, 0.34, 1.1)]),
+    # mascara do Oni Rei de frente (olhos dourados), kanji 鬼王 dourado embaixo, duas luas, lanternas de pedra nos cantos
+    "shirogane_oni_rear": dict(_SH, src="Máscara do Oni Rei Sob a Lua.png", text=True, max=(768, 640), focus=(0.5, 0.42),
+                               glow=[(0.429, 0.349, 0.04, 0.03, ONI_EYE, 0.36, 1.4),
+                                     (0.582, 0.349, 0.04, 0.03, ONI_EYE, 0.36, 1.4),
+                                     (0.495, 0.79, 0.375, 0.18, KGOLD, 0.34, 0.9),
+                                     (0.218, 0.114, 0.12, 0.12, None, None, 0.4), (0.779, 0.114, 0.12, 0.12, None, None, 0.4),
+                                     (0.033, 0.742, 0.04, 0.05, WARM, 0.34, 1.1), (0.96, 0.742, 0.04, 0.05, WARM, 0.34, 1.1)]),
+    # duas mascaras oni (em cima e embaixo) e o kanji 血 dourado com sangue no meio, nuvens douradas e cordas roxas
+    # (em pe: a mascara de cima na frente; o sangue escorre para tras)
+    "shirogane_sangue_top": dict(_SH, src="Máscara Oni e Kanji do Sangue.png", text=True, max=(320, 960),
+                                 roof_upright=True, roof_own_aspect=True, focus=(0.5, 0.5),
+                                 glow=[(0.525, 0.53, 0.15, 0.15, KGOLD, 0.34, 0.9),
+                                       (0.5, 0.5, 0.2, 0.55, KGOLD, 0.3, 0.35)]),
+})
+# price/fame: o padrao atual das pinturas de chefe (90.000/+52, 45.000/+30, 36.000/+24). Vem de graca na vitoria da f12.
+_Ws = {"group": "wallpapers", "task": "T-477", "rarity": "lendaria", "fame_min": 60, "reward_of": "boss_oyabun"}
+PIECES += [
+    dict(_Ws, id="wall_shirogane_samurai", kind="mural", name="Shirogane · Samurai oni sob a lua (laterais)",
+         name_en="Shirogane · Oni samurai under the moon (sides)",
+         R=("shirogane_samurai_r", False), L=("shirogane_samurai_l", False), price=90000, fame=52),
+    dict(_Ws, id="wallrear_shirogane_oni", kind="rear", name="Shirogane · Máscara do Oni Rei (traseira)",
+         name_en="Shirogane · Mask of the Oni King (rear)", src="shirogane_oni_rear", price=45000, fame=30),
+    dict(_Ws, id="wallroof_shirogane_sangue", kind="roof", name="Shirogane · Máscaras oni e o kanji do sangue (teto)",
+         name_en="Shirogane · Oni masks and the blood kanji (roof)", src="shirogane_sangue_top", price=36000, fame=24),
+]
+
+
 # ------------------------------------------------------------------------------------------------ contas (sem bpy)
 def src_rel(stem: str) -> str:
     """Caminho da imagem original relativo a raiz do projeto (T-337: `base` = outra pasta que nao docs/Murais)."""

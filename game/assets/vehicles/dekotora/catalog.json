@@ -24372,6 +24372,273 @@
         ],
         "task": "T-458"
       }
+    },
+    {
+      "id": "wall_shirogane_samurai",
+      "name": "Shirogane · Samurai oni sob a lua (laterais)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_mural_r",
+      "mount_point_left": "SOCKET_mural_l",
+      "mirror_for_left": true,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampas da graneleira/Lona verde (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Daichi Shirogane, docs/Personagens/Daichi Shirogane - Yakuza), uso por decisão dele (grupo Wallpapers, T-477; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "mural_r",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_r_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.37,
+              0.35
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_r.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_r_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.275,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.37,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ],
+        "L": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_l_emit.png",
+            "aspect": 3.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.61,
+              0.35
+            ],
+            "keep": 0.45
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_l.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_samurai_l_emit.png",
+            "aspect": 20.0,
+            "px": [
+              1536,
+              512
+            ],
+            "crop": [
+              0.0,
+              0.275,
+              1.0,
+              0.15
+            ],
+            "focus": [
+              0.61,
+              0.5
+            ],
+            "keep": 0.6
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Samurai Oni Sob o Kanji Dourado.png",
+          "Samurai Oni sob a Lua Cheia.png"
+        ],
+        "task": "T-477"
+      },
+      "socket_left": "mural_l"
+    },
+    {
+      "id": "wallrear_shirogane_oni",
+      "name": "Shirogane · Máscara do Oni Rei (traseira)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_rear_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "baús fechados, caçamba e tampa de trás da graneleira/Lona verde (retângulo medido por caminhão)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Daichi Shirogane, docs/Personagens/Daichi Shirogane - Yakuza), uso por decisão dele (grupo Wallpapers, T-477; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "rear_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_oni_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_oni_rear_emit.png",
+            "aspect": 1.17,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0125,
+              0.0,
+              0.975,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.42
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_oni_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_oni_rear_emit.png",
+            "aspect": 2.2,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.14727,
+              1.0,
+              0.54545
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_oni_rear.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_oni_rear_emit.png",
+            "aspect": 5.0,
+            "px": [
+              768,
+              640
+            ],
+            "crop": [
+              0.0,
+              0.3,
+              1.0,
+              0.24
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.7
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Máscara do Oni Rei Sob a Lua.png"
+        ],
+        "task": "T-477"
+      }
+    },
+    {
+      "id": "wallroof_shirogane_sangue",
+      "name": "Shirogane · Máscaras oni e o kanji do sangue (teto)",
+      "category": "paint",
+      "model": "",
+      "mount_point": "SOCKET_roof_paint",
+      "mount_point_left": null,
+      "mirror_for_left": false,
+      "dimensions_m": null,
+      "triangles": 2,
+      "compatibility": [
+        "só baú fechado (retângulo medido por caminhão: truck/sockets/*.json, rect)"
+      ],
+      "materials_used": [
+        "paint_art"
+      ],
+      "materials_available": {},
+      "customizable": null,
+      "license": "arte do Marco (pintura do caminhão do Daichi Shirogane, docs/Personagens/Daichi Shirogane - Yakuza), uso por decisão dele (grupo Wallpapers, T-477; ver docs/CREDITOS_MURAIS.md)",
+      "fit_warnings": [],
+      "tier": "oficina",
+      "socket": "roof_paint",
+      "fit": "paint",
+      "group": "wallpapers",
+      "paint": {
+        "R": [
+          {
+            "tex": "res://assets/vehicles/dekotora/paint_t477/shirogane_sangue_top.jpg",
+            "emit": "res://assets/vehicles/dekotora/paint_t477/shirogane_sangue_top_emit.png",
+            "aspect": 0.3333,
+            "px": [
+              320,
+              960
+            ],
+            "crop": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "keep": 0.45
+          }
+        ]
+      },
+      "t299": {
+        "src": [
+          "Máscara Oni e Kanji do Sangue.png"
+        ],
+        "task": "T-477"
+      }
     }
   ]
 }

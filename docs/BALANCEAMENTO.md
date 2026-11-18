@@ -847,6 +847,9 @@ Mesma conta das peças de chefe da T-313: cerca do dobro do preço e do Destaque
 | Kuroda · Dragão oriental entre as montanhas (laterais) `wall_kuroda_dragao` (T-458) | 90.000 | +52 | — |
 | Kuroda · Olhar do dragão na tempestade (traseira) `wallrear_kuroda_dragao` (T-458) | 45.000 | +30 | — |
 | Kuroda · Escamas de dragão e nuvens douradas (teto) `wallroof_kuroda_escamas` (T-458) | 36.000 | +24 | — |
+| Shirogane · Samurai oni sob a lua (laterais) `wall_shirogane_samurai` (T-477, Daichi `boss_oyabun`, 1 vitória) | 90.000 | +52 | — |
+| Shirogane · Máscara do Oni Rei (traseira) `wallrear_shirogane_oni` (T-477) | 45.000 | +30 | — |
+| Shirogane · Máscaras oni e o kanji do sangue (teto) `wallroof_shirogane_sangue` (T-477) | 36.000 | +24 | — |
 
 - Valores das pinturas de chefe subiram em 2026-11-15 (commit c4d72b3d: "valores mais altos por serem de chefe"):
   mural 90.000 / +52, traseira 45.000 / +30, teto 36.000 / +24 (antes 60.000 / +46, 30.000 / +26, 24.000 / +20). As do

@@ -1,0 +1,22 @@
+{
+ "shirogane_oni_rear": {
+  "src": "Máscara do Oni Rei Sob a Lua.png",
+  "md5": "1f2d3a065906294145c9845750e7e624",
+  "spec": "5505de377c9d"
+ },
+ "shirogane_samurai_l": {
+  "src": "Samurai Oni sob a Lua Cheia.png",
+  "md5": "fda246f1684f771c0557d76afa60d685",
+  "spec": "df5b2dac7715"
+ },
+ "shirogane_samurai_r": {
+  "src": "Samurai Oni Sob o Kanji Dourado.png",
+  "md5": "777925719d384571b8ea80b6e0589877",
+  "spec": "be212deae6ed"
+ },
+ "shirogane_sangue_top": {
+  "src": "Máscara Oni e Kanji do Sangue.png",
+  "md5": "c75393b442a39f783235c7d26a096a0f",
+  "spec": "3db073c71618"
+ }
+}

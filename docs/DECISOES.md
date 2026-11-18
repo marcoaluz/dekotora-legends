@@ -4024,3 +4024,18 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Erro**: cena que não carrega mostra "Não deu para carregar. Voltando." e o jogo fica onde estava (nunca trava).
 - Textos: `loading.*` em pt-BR e en (30 dicas sobre controles, garagem, fretes, dano, chefes e vozes); as dicas seguem os
   termos fixos (pedir passagem, embalo, online).
+
+## 2026-11-18 · T-477 · Pinturas do caminhão do Daichi Shirogane (pedido do Marco)
+
+- As 4 imagens de `docs/Personagens/Daichi Shirogane - Yakuza/Pintura Caminha` viraram 3 peças no mesmo sistema da
+  T-458 (grupo Wallpapers, lendárias, sem espelho e sem recorte nosso; nome começa pelo sobrenome "Shirogane ·"):
+  `wall_shirogane_samurai` (mural, um desenho por lado), `wallrear_shirogane_oni` (traseira), `wallroof_shirogane_sangue`
+  (teto, em pé). `reward_of = boss_oyabun`: o Daichi tem um encontro só (f12, `reward_wins = 1`), então vêm de graça na
+  1ª vitória contra ele. Nenhuma imagem sobrou (2 de 3:1, 1 de 1,2:1, 1 de 1:3).
+- **Qual imagem vai em qual lado (escolha do Claude, os nomes não dizem):** regra dos murais, cabeça/olhar para a FRENTE
+  do caminhão. "Samurai Oni sob a Lua Cheia" (kanji 鬼神 à esquerda, samurai e espada virados para a esquerda) = lado
+  esquerdo; "Samurai Oni Sob o Kanji Dourado" (修羅 à direita, samurai para a direita) = lado direito. Nos dois lados o
+  kanji e o olhar ficam na frente. Trocar = uma linha em `lib/t299_murais.py`.
+- **Valores**: o padrão das pinturas de chefe já aprovado (mural ¥90.000 / +52, traseira ¥45.000 / +30, teto ¥36.000 /
+  +24). Nada novo na economia.
+- Peso: ETC2 +1,68 MB. As pinturas não mudam o protocolo de rede (peça viaja pelo id, sem massa, fora dos bots).

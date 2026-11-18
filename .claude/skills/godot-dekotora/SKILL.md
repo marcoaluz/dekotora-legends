@@ -884,6 +884,9 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   (`base` = pasta do chefe, `reward_of`, `max`, `roof_upright`/`roof_own_aspect`, `name_en`); a pasta precisa estar em
   `PERSON_PAINTS` (comparado sem caixa, em NFC). Lado sem nome no arquivo: cabeça/rosto para a frente (esquerdo = a
   esquerda da imagem). Testes `-- --only=paint_t458`; prints `bash tools/capture_t458.sh`.
+  T-477 (Daichi Shirogane, pasta "Pintura Caminha"): um chefe só, `test_paint_t477` confere o encaixe nos 56 modelos
+  (`PF.models()` de `tests/test_part_fit.gd`, só os que têm a face medida). No PC do Marco o `python` do PATH (C:\Python314)
+  está quebrado: rode a ferramenta com o Python 3.13 de `AppData/Local/Programs/Python/Python313`.
 - **Armadilha (T-458)**: a ferramenta REGRAVA os .tres com `price`/`fame` da tabela. Mudou valor de pinturas de chefe à mão
   no .tres? Mude também na tabela, senão a próxima execução volta o valor antigo (aconteceu com o commit c4d72b3d).
 
