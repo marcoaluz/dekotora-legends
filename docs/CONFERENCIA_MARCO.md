@@ -2084,3 +2084,28 @@ rival > os mesmos passos 2 a 5 (no editor elas aparecem liberadas). Salve o nív
 
 O que pode dar errado: se uma pintura não aparecer, confira o tipo de carga (o teto não existe na caçamba aberta nem
 no tanque). Para ver no celular é preciso um APK novo (+1,7 MB).
+
+## T-461 · vozes no celular e escolha da voz (2026-11-18) — A CONFERIR NO CELULAR
+
+O que mudou: os chefes agora falam nos diálogos da Campanha (antes nenhum arquivo era achado), os bots só usam vozes que
+têm áudio, a voz do rival é lida durante a tela de carregamento, o chefe fala até 700 m de distância no duelo (com som de
+rádio), e há um passo novo no cadastro, "SUA VOZ NO RÁDIO", para escolher a sua voz (também na garagem, Mecânica >
+Buzina), com OUVIR e legenda.
+
+Teste no celular (APK novo; deixe Opções > Áudio > Volume das vozes alto):
+
+1. **Rival comum (corrida rápida)**: jogue uma corrida rápida e encoste nos outros caminhões. Deve ouvir os bots falando
+   em japonês, com a legenda embaixo.
+2. **Chefe na cutscene**: Campanha > CORRER. O diálogo antes da fase deve ter a voz do chefe em cada fala dele; na
+   abertura do duelo ele fala quando as faixas com os nomes entram; no fim (ganhando ou perdendo) ele fala de novo na
+   tela de resultado e no diálogo de depois.
+3. **Botão de voz**: na corrida, toque no botão VOZ (balão). Deve ouvir a SUA voz (a escolhida no cadastro/garagem).
+
+Perguntas:
+
+- **Na corrida, a legenda do rival aparece (nome + frase embaixo) mesmo quando você não ouve nada?** Se aparecer e não
+  tocar, mande o logcat (`adb logcat -s godot`): as linhas `VOZ_T461` dizem se o arquivo foi achado e o volume do
+  barramento.
+- As falas dos diálogos são frases japonesas do mesmo clima (provocação, vitória, derrota) e não a tradução exata da
+  legenda. Está bom assim, ou quer gravar falas próprias para cada diálogo no ElevenLabs?
+- Faltam gerar 6 vozes (141 falas, lista em `docs/VOZES_FALTANDO.md`). Quer gerar agora ou deixar essas vozes de fora?
