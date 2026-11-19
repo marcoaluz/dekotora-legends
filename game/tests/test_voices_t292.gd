@@ -31,9 +31,9 @@ func test_six_new_voices_with_their_own_register() -> void:
 
 
 func test_garage_shows_the_descriptive_name() -> void:
-	check_eq(GarageVoices.label(VoiceBank.voice("boss_m50")), "Sombrio, 50 anos", "nome do vilao na garagem")
-	check_eq(GarageVoices.label(VoiceBank.voice("gentle_f18")), "Tímida e gentil, 18 anos", "nome da timida")
-	check_eq(GarageVoices.label(VoiceBank.voice("yankii_m35")), "Yankii, 35 anos", "voz antiga continua com o arquetipo")
+	# T-484: the garage names a voice "Voz N · masculina/feminina" until Marco approves the names (never the id)
+	check_eq(GarageVoices.label(VoiceBank.voice("yankii_m35")), Tr.t("voice.pick.full_m", [Tr.t("voice.pick.number", [1])]), "voz 1 masculina")
+	check(GarageVoices.label(VoiceBank.voice("gentle_f18")).ends_with(Tr.t("voice.pick.full_f", [""]).strip_edges()), "timida na fileira feminina")
 	var names: Dictionary = {}
 	for vid in NEW:
 		var label: String = GarageVoices.label(VoiceBank.voice(vid))

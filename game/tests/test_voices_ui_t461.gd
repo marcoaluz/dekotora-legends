@@ -27,24 +27,29 @@ func _root() -> Window:
 
 
 func test_voice_list_only_complete_voices_with_listen() -> void:
+	# T-484: the list became the kit VoicePicker (rows MASCULINAS / FEMININAS, cards with ▶); same rules
 	var gs := FakeGs.new()
 	_root().add_child(gs)
 	var box := VBoxContainer.new()
 	_root().add_child(box)
-	var said: Label = VoicePickList.build(box, gs)
-	var rows: Array[Node] = box.find_children("VoiceRow_*", "HBoxContainer", true, false)
-	check_eq(rows.size(), VoiceReady.ids().size(), "uma linha por voz completa")
-	for r in rows:
-		var vid: String = String(r.name).trim_prefix("VoiceRow_")
-		check(VoiceReady.selectable(vid) and not vid.begins_with("chefe_"), "%s: voz do banco comum com audio" % vid)
-		check(r.find_child("Pick", true, false) is Button and r.find_child("Listen", true, false) is Button, "%s: escolher e OUVIR" % vid)
-	var row: Node = box.find_child("VoiceRow_aniki_m40", true, false)
-	(row.find_child("Listen", true, false) as Button).pressed.emit()
-	check(said.text.begins_with("\""), "OUVIR mostra a legenda da fala")
-	check_eq(gs.sets, 0, "OUVIR nao escolhe")
-	(row.find_child("Pick", true, false) as Button).pressed.emit()
+	var p: VoicePicker = VoicePicker.make(gs)
+	box.add_child(p)
+	var seen: int = 0
+	for g in VoicePicker.GENDERS:
+		p.show_tab(g)
+		for vid in p.cards:
+			seen += 1
+			check(VoiceReady.selectable(vid) and not String(vid).begins_with("chefe_"), "%s: voz do banco comum com audio" % vid)
+			check((p.cards[vid] as VoiceCard).play_key is Button, "%s: escolher e ouvir" % vid)
+	check_eq(seen, PlayerVoiceCatalog.pickable_all().size(), "um cartao por voz completa")
+	p.show_tab("m")
+	var card: VoiceCard = p.cards["aniki_m40"]
+	card.play_key.pressed.emit()
+	check(p.last_line.contains("“") and card.line.visible and card.line.text == p.last_line, "ouvir mostra a legenda no cartao")
+	check_eq(gs.sets, 0, "ouvir nao escolhe")
+	card.pressed.emit()
 	check_eq(gs.voice, "aniki_m40", "escolher grava a voz")
-	check(said.text != "", "escolher tambem toca e legenda")
+	check(p.last_line != "", "escolher tambem toca e legenda")
 	box.queue_free()
 	gs.queue_free()
 
@@ -55,8 +60,11 @@ func test_garage_uses_the_same_list() -> void:
 	var box := VBoxContainer.new()
 	_root().add_child(box)
 	GarageVoices.build(box, gs)
-	check_eq(box.find_children("VoiceRow_*", "HBoxContainer", true, false).size(), VoiceReady.ids().size(), "garagem: mesma lista")
-	check(box.find_child("VoiceRow_kozo_f18", true, false) == null, "garagem: voz sem audio fora")
+	var p: VoicePicker = box.find_child("VoicePicker", true, false) as VoicePicker
+	check(p != null, "garagem: mesmo componente")
+	if p != null:
+		p.show_tab("f")
+		check(not p.cards.has("kozo_f18"), "garagem: voz sem audio fora")
 	box.queue_free()
 	gs.queue_free()
 

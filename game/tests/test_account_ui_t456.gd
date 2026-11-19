@@ -85,7 +85,8 @@ func test_whole_signup() -> void:
 	check_eq(f.step_id(), "voice", "after the character: the voice (T-461)")
 	check_eq(String(_gs.protagonist()), "female_protagonist", "character saved")
 	check_eq(String(_gs.player_voice()), VoiceReady.default_for("f"), "Aiko without a choice: the female default voice")
-	check(f.content.find_children("VoiceRow_*", "HBoxContainer", true, false).size() == VoiceReady.ids().size(), "voice list")
+	var vp: VoicePicker = f.content.find_child("VoicePicker", true, false) as VoicePicker   # T-484: kit component
+	check(vp != null and vp.tab == "f" and vp.cards.has(VoiceReady.default_for("f")), "voice list (Aiko: female row open)")
 	f.go_next()
 	check_eq(f.step_id(), "cab", "then the cab")
 	var cab_before: String = String(_gs.profile.get("cab", ""))
