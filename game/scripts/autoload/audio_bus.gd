@@ -14,6 +14,8 @@ const LOOP_PREFIXES: Array[String] = ["el_"]
 
 var _streams: Dictionary = {}
 var _warming: Dictionary = {}       # T-362: name -> path being loaded in the background (see `warm`)
+var sync_loads: int = 0             # T-462: sounds read from the disk at the moment they were asked for (not warmed)
+var last_sync: String = ""         # T-462: the last of them (tests / LOAD_T462 log)
 var _music: AudioStreamPlayer
 var _music_name: String = ""
 var _sfx_pool: Array[AudioStreamPlayer] = []
@@ -213,6 +215,8 @@ func stream(name: String) -> AudioStream:
 			var path: String = ROOT + folder + name + ext
 			if ResourceLoader.exists(path):
 				found = load(path) as AudioStream
+				sync_loads += 1                     # T-462: counted (the race must not get here after its build)
+				last_sync = path
 				break
 		if found != null:
 			break

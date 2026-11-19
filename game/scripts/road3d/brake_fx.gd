@@ -30,6 +30,9 @@ var _puff_mat: StandardMaterial3D
 var _puff_mesh: QuadMesh
 var enabled: bool = true
 var _amount: int = 26
+## T-462: one smoke per truck made at the start (NodePool), not on the first hard braking in the middle of the race.
+const SMOKE_POOL: int = 4
+var smoke_pool: NodePool
 
 
 func _ready() -> void:
@@ -75,20 +78,24 @@ func _ready() -> void:
 	# short brake. With it, scale_amount and the curve work; the 1 m quad keeps the old average size (~2 m).
 	_puff_mat.billboard_keep_scale = true
 	_puff_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	smoke_pool = NodePool.new(self, _make_smoke)
 	_puff_mesh = QuadMesh.new()
 	_puff_mesh.size = Vector2(1.0, 1.0)
+	if enabled:
+		smoke_pool.prewarm(SMOKE_POOL)        # T-462: after the puff mesh/material exist
 
 
 ## Compila os shaders da fumaca e das marcas na largada (desenhados escondidos embaixo do asfalto, ver ImpactFx.warmup).
 func warmup(hidden_pos: Vector3) -> void:
 	if not enabled:
 		return
-	var p: CPUParticles3D = _make_smoke()
+	var p: CPUParticles3D = smoke_pool.take() as CPUParticles3D
+	p.visible = true
 	p.global_position = hidden_pos
 	p.emitting = true
 	_add_mark(hidden_pos, hidden_pos + Vector3(0, 0, 1))
 	get_tree().create_timer(0.4).timeout.connect(func() -> void:
-		p.queue_free()
+		smoke_pool.give(p)
 		if _next == 1 and _mm.visible_instance_count == 1:      # ninguem freou ainda: apaga a marca de aquecimento
 			_next = 0
 			_mm.visible_instance_count = 0
@@ -107,7 +114,7 @@ func update_truck(index: int, node: Node3D, t: TruckSim, cam_pos: Vector3, dt: f
 	var rear: float = -t.length * TrackPath.REAR_AXLE
 	var p: CPUParticles3D = _smoke.get(index)
 	if on and p == null:
-		p = _make_smoke()
+		p = smoke_pool.take() as CPUParticles3D
 		_smoke[index] = p
 	if p != null:
 		if on:

@@ -31,6 +31,11 @@ var _puff_mesh: QuadMesh
 var _fx: bool = true
 var _amount: int = 10
 var _smoke_off: Dictionary = {}           # car index -> s since the smoke stopped (free after SMOKE_LIFE)
+## T-462: smoke, warning triangles and lamp nodes made at the start and reused (NodePool), never mid-race.
+const POOL_KITS: int = 3
+var smoke_pool: NodePool
+var tri_pool: NodePool
+var lamp_pool: NodePool                   # MeshInstance3D for the lamps and the glow of a wreck (mesh set on take)
 
 
 func setup(path_: TrackPath) -> void:
@@ -54,6 +59,13 @@ func setup(path_: TrackPath) -> void:
 	_puff_mesh = QuadMesh.new()
 	_puff_mesh.size = Vector2(1.3, 1.3)        # x scale 1.3..2.2 x curve 0.4..1: same ~1.6 m average as before
 	_set_lit(true)
+	smoke_pool = NodePool.new(self, _make_smoke)
+	tri_pool = NodePool.new(self, _new_triangle)
+	lamp_pool = NodePool.new(self, _new_lamp)
+	if _fx:
+		smoke_pool.prewarm(POOL_KITS)
+	tri_pool.prewarm(POOL_KITS)
+	lamp_pool.prewarm(POOL_KITS * 2)
 
 
 func has_kit(i: int) -> bool:
@@ -78,6 +90,7 @@ func warmup(hidden_pos: Vector3) -> void:
 	if _fx:
 		var p: CPUParticles3D = _make_smoke()
 		p.global_position = hidden_pos
+		p.emitting = true
 		nodes.append(p)
 	get_tree().create_timer(0.4).timeout.connect(func() -> void:
 		for n in nodes:
@@ -115,10 +128,10 @@ func show_wreck(i: int, node: Node3D, model: String, c: TrafficSim.Car, dt: floa
 ## Car `i` is not a wreck anymore (it came back as a new car ahead): removes everything.
 func clear(i: int) -> void:
 	var kit: Dictionary = _kits.get(i, {})
-	for k in ["lamps", "glow", "smoke", "tri"]:
-		var n: Node = kit.get(k)
-		if n != null and is_instance_valid(n):
-			n.queue_free()
+	for k in ["lamps", "glow"]:
+		lamp_pool.give(kit.get(k))
+	smoke_pool.give(kit.get("smoke"))
+	tri_pool.give(kit.get("tri"))
 	_kits.erase(i)
 	_smoke_off.erase(i)
 
@@ -127,18 +140,8 @@ func _make_kit(node: Node3D, model: String) -> Dictionary:
 	if not _shapes.has(model):
 		var pts: PackedVector3Array = WreckProps.lamp_points(WreckProps.body_aabb(node))
 		_shapes[model] = [WreckProps.lamps_mesh(pts), WreckProps.glow_mesh(pts)]
-	var lamps := MeshInstance3D.new()
-	lamps.name = "wreck_lamps"
-	lamps.mesh = _shapes[model][0]
-	lamps.material_override = _lamp_mat
-	lamps.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	node.add_child(lamps)
-	var glow := MeshInstance3D.new()
-	glow.name = "wreck_glow"
-	glow.mesh = _shapes[model][1]
-	glow.material_override = _glow_mat
-	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	node.add_child(glow)
+	var lamps: MeshInstance3D = _lamp_on(node, _shapes[model][0], _lamp_mat)
+	var glow: MeshInstance3D = _lamp_on(node, _shapes[model][1], _glow_mat)
 	return {"lamps": lamps, "glow": glow, "smoke": null, "tri": null, "last_z": -1e9, "last_x": 0.0, "still_t": 0.0}
 
 
@@ -148,7 +151,8 @@ func _update_smoke(i: int, kit: Dictionary, node: Node3D, c: TrafficSim.Car, dt:
 	var p: CPUParticles3D = kit.get("smoke")
 	var on: bool = c.crash_t < SMOKE_S
 	if on and p == null:
-		p = _make_smoke()
+		p = smoke_pool.take() as CPUParticles3D
+		p.visible = true
 		kit["smoke"] = p
 	if p == null:
 		return
@@ -163,7 +167,7 @@ func _update_smoke(i: int, kit: Dictionary, node: Node3D, c: TrafficSim.Car, dt:
 	var off: float = float(_smoke_off.get(i, 0.0)) + dt
 	_smoke_off[i] = off
 	if off > SMOKE_LIFE:
-		p.queue_free()
+		smoke_pool.give(p)
 		kit["smoke"] = null
 		_smoke_off.erase(i)
 		kit["smoke_done"] = true
@@ -173,6 +177,7 @@ func _make_smoke() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.mesh = _puff_mesh
 	p.material_override = _puff_mat
+	p.emitting = false
 	p.amount = _amount
 	p.lifetime = SMOKE_LIFE
 	p.local_coords = false
@@ -204,12 +209,36 @@ func _make_smoke() -> CPUParticles3D:
 func _place_triangle(c: TrafficSim.Car) -> Node3D:
 	var z: float = Wreck.footprint(c).position.x - TRIANGLE_DIST
 	var x: float = clampf(c.x, -TRIANGLE_MAX_X, TRIANGLE_MAX_X)
+	var mi: MeshInstance3D = tri_pool.take() as MeshInstance3D
+	mi.visible = true
+	var fwd: Vector3 = path.forward_at(z)
+	mi.global_transform = Transform3D(Basis.looking_at(fwd, Vector3.UP) * Basis(Vector3.RIGHT, -0.18), path.world_point(z, x, 0.0))
+	return mi
+
+
+func _new_triangle() -> Node:
 	var mi := MeshInstance3D.new()
 	mi.name = "wreck_triangle"
 	mi.mesh = _tri_mesh
 	mi.material_override = _tri_mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
-	var fwd: Vector3 = path.forward_at(z)
-	mi.global_transform = Transform3D(Basis.looking_at(fwd, Vector3.UP) * Basis(Vector3.RIGHT, -0.18), path.world_point(z, x, 0.0))
+	return mi
+
+
+func _new_lamp() -> Node:
+	var mi := MeshInstance3D.new()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+
+## A pooled lamp node moved onto the wrecked car `node` with this mesh and material (as the old new nodes were).
+func _lamp_on(node: Node3D, mesh: Mesh, mat: Material) -> MeshInstance3D:
+	var mi: MeshInstance3D = lamp_pool.take() as MeshInstance3D
+	mi.get_parent().remove_child(mi)
+	mi.name = "wreck_lamps" if mat == _lamp_mat else "wreck_glow"
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.transform = Transform3D.IDENTITY
+	node.add_child(mi)
+	mi.visible = true
 	return mi
