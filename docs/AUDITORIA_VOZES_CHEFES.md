@@ -38,7 +38,7 @@ Antes × depois na corrida simulada (40 sorteios por evento; a tabela completa d
 
 | Fases (chefe) | Entrada curta | Vitória dele | Derrota dele | Vitória/derrota 2 s depois de outra fala | Chefe x rival comum na chegada |
 | --- | --- | --- | --- | --- | --- |
-| f01, f06 (Daigo), f02, f08 (Reika), f04, f09 (Ren) | 100% → 100% | 100% → 100% | 100% → 100% | ❌ cortada → ✅ na hora | ❌ cortada → ✅ na hora |
+| f01, f06 (Daigo), f02, f08 (Reika Nakamura), f04, f09 (Ren) | 100% → 100% | 100% → 100% | 100% → 100% | ❌ cortada → ✅ na hora | ❌ cortada → ✅ na hora |
 | f03, f07 (Takeshi), f05, f10 (Miyuki) | ⚠️ 83% → ✅ 100% | ⚠️ 83% → ✅ 100% | ⚠️ 83% → ✅ 100% | ❌ → ✅ | ❌ → ✅ |
 | f11 (Renji) | ⚠️ 73% → ✅ 100% | ⚠️ 73% → ✅ 100% | ⚠️ 73% → ✅ 100% | ❌ → ✅ | ❌ → ✅ |
 | f12 (Daichi) | ⚠️ 57% → ✅ 100% | ⚠️ 57% → ✅ 100% | ⚠️ 57% → ✅ 100% | ❌ → ✅ | ❌ → ✅ |
