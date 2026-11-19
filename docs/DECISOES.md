@@ -4159,3 +4159,28 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   parecida (`VoiceBank.MILD_FALLBACK`: provocação → aceleração → entrada). Caso real: as 3 provocações do Daigo são fortes.
 - A reação do chefe na tela de resultado para a fala que ainda estiver tocando da corrida.
 - `fx_pitch`/`fx_speed` dos chefes continuam valendo só na prévia do editor (o Marco aprovou as vozes como estão).
+
+## 2026-11-19 · T-484 · Escolha da voz do jogador sem nome técnico
+
+- **Uma tela só para escolher a voz**, componente do kit `VoicePicker` (`scenes/ui/kit/VoicePicker.tscn`): abas
+  MASCULINAS / FEMININAS (abre na aba da voz atual) e um cartão de vidro por voz (alto-falante desenhado, nome, ▶).
+  Usado no cadastro (passo "SUA VOZ NO RÁDIO"), na garagem (Mecânica > Buzina) e, depois, no Perfil (T-485).
+- **Ouvir (▶) não escolhe; tocar no cartão escolhe** (e também toca a amostra). A legenda da amostra aparece dentro do
+  cartão que tocou (na garagem a lista é longa e uma caixa embaixo ficaria fora da tela). A janela de rádio embaixo
+  da lista (T-461) saiu.
+- **Nunca aparece id nem nome de arquivo.** Até o Marco aprovar os nomes, o cartão diz "Voz N" (número fixo por aba,
+  guardado nos dados, que não muda quando uma voz nova fica pronta). Nomes propostos em `docs/NOMES_VOZES.md`;
+  `names_approved = true` em `game/data/voices/player_voices.tres` liga os nomes (o "Voz N" fica pequeno embaixo).
+  Fora do cartão (resumo do cadastro, Perfil) a voz aparece como "Voz 3 · masculina".
+- **Fonte = só o banco de vozes comuns** com todas as falas gravadas (`VoiceReady`), como na T-461. As 7 vozes de chefe
+  ficam numa **lista de bloqueio nos dados** (`blocked`), checada também em `VoiceReady.selectable` (GameState e
+  servidor): mesmo que um dia virem voz "jogador" por engano, não entram. Um teste falha se uma voz de chefe faltar na
+  lista ou aparecer para o jogador.
+- **Amostra = a fala 28** ("Abre caminho! Vou mostrar a alma do Dekotora!") em todas as vozes: mesma frase, dá para
+  comparar só o jeito. Não é fala forte. Trocável por voz (`sample_line`).
+- **Gênero**: todas as 17 vozes confirmadas (biblioteca do ElevenLabs marcada male/female + descrições). Voz nova sem
+  gênero claro entra com `gender_confirmed = false` e vai para a lista "a confirmar" do doc.
+- Padrão para quem não escolheu continua o da T-461 (Kaito = Voz 1 masculina, Aiko = Voz 1 feminina). Trocar a voz
+  vale na próxima corrida (o botão VOZ e a roda usam a voz do perfil). Multiplayer continua mandando só o id da voz:
+  **protocolo continua 36**. Chaves de i18n que ficaram sem uso saíram (`voice.label`, `voice.listen`, `voice.arch.*`,
+  `garage.voice_m/f`).

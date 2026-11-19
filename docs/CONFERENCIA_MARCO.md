@@ -2275,3 +2275,30 @@ com as fases abertas):
    vitória dele) e, uns segundos depois, a reação dele na tela de resultado também fala, sem as duas vozes juntas.
 
 O que pode dar errado: se a legenda aparece e não sai som, mande o logcat (`adb logcat -s godot`, linhas `VOZ_T461`).
+
+## T-484 · escolha da sua voz: abas MASCULINAS e FEMININAS (2026-11-19) — A CONFERIR (PC e celular)
+
+O que mudou: a lista de vozes do cadastro e da garagem virou cartões em duas abas, **MASCULINAS** e **FEMININAS**. Cada
+cartão tem um alto-falante, o nome "Voz 1, Voz 2…" e um triângulo (▶) para ouvir. Não aparece mais nenhum nome técnico
+e as 7 vozes dos chefes nunca aparecem para o jogador. Prints: `docs/capturas_t484/contact_sheet.png`.
+
+Teste de 5 minutos (no PC: rode o jogo pelo Godot, F5; no celular: APK novo):
+
+1. **Cadastro** (só para ver, não mexe no seu perfil): no PC rode
+   `D:\DEV\Godot\Godot_v4.7.2-stable_win64.exe --path game -- --onboarding=voice` na pasta do projeto. Abre o passo
+   "SUA VOZ NO RÁDIO" com a aba MASCULINAS aberta e a Voz 1 escolhida (lâmpada verde "SUA VOZ").
+2. **Ouvir**: toque no triângulo da Voz 3. Deve tocar "Abre caminho! Vou mostrar a alma do Dekotora!" em japonês, as
+   ondinhas do alto-falante acendem em âmbar e a legenda aparece dentro do cartão. Ouvir NÃO troca a sua voz.
+3. **Escolher masculina**: toque no meio do cartão da Voz 5. A moldura fica dourada, aparece "SUA VOZ" e ela fala.
+4. **Escolher feminina**: toque em FEMININAS, ouça 2 vozes no triângulo e toque no cartão da que gostar.
+5. **Garagem**: no jogo normal, Garagem > MECÂNICA > BUZINA, role a lista da esquerda até o fim ("Voz do piloto"): as
+   mesmas abas e cartões. Escolha uma voz, entre numa corrida e aperte o botão VOZ (tecla V no PC): fala com a voz nova.
+
+Para decidir (PRECISA MARCO):
+- **Nomes das vozes**: hoje só "Voz 1, Voz 2…". A proposta de nomes está em `docs/NOMES_VOZES.md` (ex.: "Rouco de
+  Kanto", "Serena") e o print `docs/capturas_t484/cadastro_nomes_1200.png` mostra como fica. Aprovar, trocar ou deixar só
+  os números?
+- **Gênero "a confirmar"**: nenhuma voz ficou nessa lista (todas tinham o gênero claro). Se ouvir alguma na aba errada, avise.
+
+O que pode dar errado: se a legenda aparece e não sai som, confira Opções > Áudio > Vozes; no celular mande o logcat
+(linhas `VOZ_T461`, onde = `amostra`).

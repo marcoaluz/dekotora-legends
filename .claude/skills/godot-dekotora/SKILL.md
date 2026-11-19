@@ -2125,3 +2125,20 @@ Armadilhas:
   `CampaignBriefing.reward_dialog`, `ProtagonistPicker.ask(pai, pode_cancelar)`.
 - Kanji do título só com `Dialogos.kanji_on = true` (desligado: regra T-309). Retrato = `BossPortrait` (id de CharacterDef).
 - Prints: `bash tools/capture_t466.sh` (`tools_dev/dialogos_demo_t466.tscn -- --dlg-case=...`, perfil de demonstração).
+
+## Escolha da voz do jogador (T-484)
+
+- Componente `VoicePicker` (`scripts/ui/kit/voice_picker.gd`, cena `scenes/ui/kit/VoicePicker.tscn`): `var p :=
+  VoicePicker.make(gs, px); box.add_child(p)`; `gs` precisa de `player_voice()` e `set_voice(id)` (GameState ou um
+  FakeGs nos testes). `p.show_tab("m"|"f")`, `p.cards[vid]` (`VoiceCard`: `play_key`, `line`, `on`), `p.last_line`.
+  Prints: `p.apply_debug_args()` lê `--voice-tab=f`, `--voice-listen=N`, `--voice-names`.
+- Dados: `PlayerVoiceCatalog.current()` (`data/voices/player_voices.tres`): `pickable(g)`, `number_of`, `gender_of`,
+  `sample_of`, `is_blocked`, `to_confirm`; `use(c)` troca nos testes (volte com `use(null)`). Voz nova do jogador =
+  uma `PlayerVoiceEntry` nova (próximo número da aba) + `voice.pick.name.<id>` em pt-BR e en (o teste cobra).
+- Nome na tela: `VoicePickList.short_name(vid)` ("Voz N" ou o nome aprovado) e `full_name(vid)` ("Voz 3 · masculina").
+  Nunca mostre `VoiceDef.id`, `display_name`, `elevenlabs_name` nem `timbre_pt` (tem "(biblioteca, T-295)").
+- **Armadilha**: `Button` não é contêiner: os filhos do cartão ficam num VBox ancorado (`PRESET_FULL_RECT`) e a altura
+  do cartão com a legenda é calculada à mão (`Font.get_multiline_string_size`) em `VoiceCard._fit_height`.
+- **Armadilha**: script `-s` que usa classes de UI não compila no `_initialize` (os autoloads `AudioBus`/`Settings` ainda
+  não existem); carregue o código num `process_frame` (`load(...).new().run(root)`), como faz o executor de testes.
+- Testes `-- --only=voice_picker_t484`; capturas `bash tools/capture_t484.sh`.
