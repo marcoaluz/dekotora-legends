@@ -105,7 +105,7 @@ func _loop(sound: String, db: float) -> AudioStreamPlayer:
 	var bus: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("AudioBus")
 	var p := AudioStreamPlayer.new()
 	p.stream = bus.call("stream", sound) if bus != null else null
-	p.bus = "SFX"
+	p.bus = AudioMixDef.ambient_bus()        # T-463: Ambient bus (under the effects, EQ)
 	p.volume_db = db
 	add_child(p)
 	if p.stream != null and p.is_inside_tree():

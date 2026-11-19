@@ -9,10 +9,9 @@ extends Node
 enum Place { CLEAN, RADIO, TUNNEL }
 const BUSES: Array[String] = ["Voice", "VoiceRadio", "VoiceTunnel"]
 const FADE_OUT_S: float = 0.08
-const DUCK_ATTACK: float = 0.12          # s to go down
-const DUCK_RELEASE: float = 0.45         # s to come back
+## T-463: softer ducking: at most AudioMixDef.duck_max_db (-4 dB), down in duck_attack_s, back in duck_release_s.
 
-var duck_db: float = -7.0
+var duck_db: float = -4.0
 var played: int = 0                      # lines that really played (tests / test scene)
 var _player: AudioStreamPlayer
 var _old: AudioStreamPlayer              # the line being cut (fading out)
@@ -120,8 +119,10 @@ func _process(dt: float) -> void:
 					_cache[path] = VoiceCache.prepared(s)
 			elif st != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 				_warming.erase(path)
-	var target: float = duck_db if speaking() else 0.0
-	var rate: float = absf(duck_db) / (DUCK_ATTACK if target < _duck else DUCK_RELEASE)
+	var mix: AudioMixDef = AudioMixDef.current()
+	var depth: float = AudioMixDef.clamp_duck(duck_db)
+	var target: float = depth if speaking() else 0.0
+	var rate: float = absf(depth) / maxf(mix.duck_attack_s if target < _duck else mix.duck_release_s, 0.01)
 	var before: float = _duck
 	_duck = move_toward(_duck, target, rate * dt)
 	if _duck != before:

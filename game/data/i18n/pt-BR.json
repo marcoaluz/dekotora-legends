@@ -543,6 +543,8 @@
  "options.tilt_invert": "Inverter a inclinação",
  "options.music": "Volume da música",
  "options.sfx": "Volume dos efeitos",
+ "options.engine_volume": "Volume do motor",
+ "options.volume_hint": "A música vem na frente. O ambiente (vento, estrada, chuva) segue o volume dos efeitos.",
  "options.engine_sound": "Som do motor",
  "options.engine_sound_default": "Padrão",
  "options.engine_sound_rec": "Gravação real",

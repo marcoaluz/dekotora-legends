@@ -118,9 +118,14 @@ static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:
 static func _audio(p: OptionsPanel, box: VBoxContainer) -> void:
 	var s: Node = p._s
 	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.volume"))
-	OptionsKit.slider(g, Tr.t("options.music"), s.music_volume, 0.0, 1.0, 0.05, func(v: float) -> void: s.music_volume = v, true)
-	OptionsKit.slider(g, Tr.t("options.sfx"), s.sfx_volume, 0.0, 1.0, 0.05, func(v: float) -> void: s.sfx_volume = v, true)
-	OptionsKit.slider(g, Tr.t("options.voices"), s.voice_volume, 0.0, 1.0, 0.05, func(v: float) -> void: s.voice_volume = v, true)   # T-276
+	# T-463: 4 separate sliders; moving one marks it (Settings.touch_audio), the others follow the factory value
+	for pair in [["options.music", "music_volume"], ["options.engine_volume", "engine_volume"], ["options.sfx", "sfx_volume"],
+			["options.voices", "voice_volume"]]:
+		var key: String = String(pair[1])
+		OptionsKit.slider(g, Tr.t(String(pair[0])), float(s.get(key)), 0.0, 1.0, 0.05, func(v: float) -> void:
+			s.set(key, v)
+			s.touch_audio(key), true)
+	OptionsKit.hint(g, Tr.t("options.volume_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.engine"))
 	var es: Array[String] = ["", "loops", "el", "rec", "synth", "mix", "old"]   # T-220/T-298/T-404: som do motor (comparar)
 	OptionsKit.choice(g, Tr.t("options.engine_sound"), es.map(func(k: String) -> String: return Tr.t("options.engine_sound_" + (k if k != "" else "default"))),

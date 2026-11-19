@@ -1,5 +1,5 @@
 extends Node
-## AudioBus (autoload): barramentos (Music / SFX / Engine / UI), carregamento de sons com loop,
+## AudioBus (autoload): barramentos (Music / SFX / Engine / UI / Ambient / Voice), carregamento de sons com loop,
 ## musica por tela com troca suave e efeitos pontuais. Volumes vem de Settings (Opcoes).
 ## Os arquivos ficam em game/assets/audio/ (gerados por tools/gen_audio.py, MP3).
 
@@ -76,6 +76,7 @@ func _setup_buses() -> void:
 		hp.resonance = 0.5
 		AudioServer.add_bus_effect(hpi, hp)
 	_setup_voice_buses()
+	MixBuses.setup(AudioMixDef.current())          # T-463: Ambient, EQ on Engine/Ambient, limiter on Master
 
 
 ## T-276: falas dos rivais e do jogador. "Voice" (volume das Opcoes) <- "VoiceRadio" (rival longe: radio de faixa
@@ -124,14 +125,13 @@ func _setup_voice_buses() -> void:
 
 
 func _duck_effect(bus: int) -> int:
-	for i in AudioServer.get_bus_effect_count(bus):
-		if AudioServer.get_bus_effect(bus, i).resource_name == "voice_duck":
-			return i
-	return -1
+	return MixBuses.tagged(bus, "voice_duck")
 
 
 ## T-276: abaixa motor e musica (dB <= 0) enquanto alguem fala. 0 = volta ao normal.
+## T-463: never deeper than AudioMixDef.duck_max_db (-4 dB).
 func set_duck(db: float) -> void:
+	db = AudioMixDef.clamp_duck(db)
 	for name in ["Music", "Engine"]:
 		var idx: int = AudioServer.get_bus_index(name)
 		var e: int = _duck_effect(idx) if idx >= 0 else -1
@@ -145,15 +145,15 @@ func apply_settings() -> void:
 		return
 	_set_bus("Music", float(s.music_volume))
 	_set_bus("SFX", float(s.sfx_volume))
-	_set_bus("Engine", float(s.sfx_volume))
+	_set_bus("Engine", float(s.engine_volume))                # T-463: own slider
 	_set_bus("UI", float(s.sfx_volume))
-	_set_bus("Voice", float(s.voice_volume))                 # T-276
+	_set_bus("Voice", float(s.voice_volume), AudioMixDef.current().voice_trim_db)   # T-276; T-463: + trim (clear over the music)
 
 
-func _set_bus(name: String, linear: float) -> void:
+func _set_bus(name: String, linear: float, trim_db: float = 0.0) -> void:
 	var idx: int = AudioServer.get_bus_index(name)
 	if idx >= 0:
-		AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(linear, 0.0001)))
+		AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(linear, 0.0001)) + trim_db)
 		AudioServer.set_bus_mute(idx, linear <= 0.001)
 
 
@@ -297,8 +297,13 @@ func play_music(name: String, fade: float = 0.8) -> Tween:
 		_music.stream = s
 		_music.volume_db = -40.0
 		_music.play())
-	tw.tween_property(_music, "volume_db", -4.0, fade)
+	tw.tween_property(_music, "volume_db", music_db(name), fade)
 	return tw
+
+
+## T-463: level of a music track in its player: AudioMixDef.music_player_db + the track gain (MusicGainDef).
+static func music_db(name: String) -> float:
+	return AudioMixDef.current().music_player_db + MusicGainDef.gain_db(name)
 
 
 func stop_music(fade: float = 0.6) -> void:
@@ -313,4 +318,4 @@ func stop_music(fade: float = 0.6) -> void:
 ## Jingle curto (vitoria/derrota): para a musica e toca uma vez.
 func play_jingle(name: String) -> void:
 	stop_music(0.3)
-	play_sfx(name, -2.0)
+	play_sfx(name, AudioMixDef.current().jingle_db + MusicGainDef.gain_db(name))     # T-463: was -2 dB

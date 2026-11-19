@@ -88,7 +88,8 @@ func test_opening_plays_the_signature_once_then_the_menu_music() -> void:
 	check(player.stream == bus.call("stream", ChromeSignature.SOUND), "o player da musica esta com a assinatura")
 	check(player.playing, "tocando")
 	check_eq(String(player.bus), "Music", "barramento da musica (volume de Musica das Opcoes)")
-	check_near(player.volume_db, -4.0, 0.01, "volume das musicas das telas")
+	check_near(player.volume_db, AudioMixDef.current().music_player_db + MusicGainDef.gain_db(ChromeSignature.SOUND), 0.01,
+			"volume das musicas das telas (T-463: player + ganho da faixa)")
 	player.finished.emit()                          # the 14 s ended
 	_step_tweens()
 	check_eq(String(bus.call("music_name")), "menu_citypop", "ao terminar, entra a musica do menu")

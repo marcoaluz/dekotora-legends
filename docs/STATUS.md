@@ -10,6 +10,17 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 - **Nenhuma tela usa ainda** (etapa 2 só depois do OK). Folha de contato e GIF: `docs/capturas_t479/` (refazer: `godot --path game -s res://tools_dev/boss_frames_sheet_t479.gd -- --out=ABS`, precisa de janela). Testes `-- --only=boss_frames_t479`.
 - PRECISA MARCO: aprovar as 12 molduras e os 7 kanji do selo (exceção à regra T-309; camada separada `BossFrames.show_kanji`). FPS no celular: a medir na etapa 2.
 
+## Música na frente (T-463, 2026-11-18): pronto, falta o Marco ouvir no PC e no celular
+
+- Ganho por faixa (EBU R128, alvo -14 LUFS, pico -1 dBTP) em `game/data/audio/music_gain.tres` (`MusicGainDef`); os arquivos
+  de música não mudam. Música nova: `D:/Blender/blender.exe -b --factory-startup -P tools/music_loudness_t463.py -- --write`
+  (~4 min) e `-P tools/music_mix_t463.py` (mistura + espectros). Medições: `docs/audio_t463/README.md`.
+- Mistura em `game/data/audio/audio_mix.tres` (`AudioMixDef`): fábrica Música 100%, Motor 75% (slider novo), Efeitos 85%,
+  Vozes 100% (+2 dB no barramento); player da música -2 dB; barramento `Ambient` (→ SFX, -3 dB); EQ6 no Motor e no Ambiente;
+  ducking das falas -4 dB (0,10 s / 0,25 s); limitador no Master (`MixBuses`, `scripts/audio/mix_buses.gd`).
+- Opções: 4 sliders (Música, Motor, Efeitos, Vozes); o arquivo guarda `mix_version` e `touched`; só quem nunca mexeu recebe
+  os valores novos. Ouvir o antes: `-- --mix=old`. Testes `-- --only=audio_mix_t463` (12).
+
 ## Vozes no celular e escolha da voz (T-461, 2026-11-18): pronto, falta APK novo e o Marco ouvir no celular
 
 - Diálogos da Campanha: cada fala do rival toca uma fala própria do chefe (`CampaignVoice`, ids gravados nos `data/campaign/fNN.tres` por `godot --headless --path game -s res://tools_dev/fill_campaign_voices_t461.gd`; `-- --check` só confere). Rodou `tools/gen_t313_campaign.py`? Rode a ferramenta T-461 depois.

@@ -36,7 +36,7 @@ func _player(sound: String, db: float, unit: float) -> AudioStreamPlayer3D:
 	var p := AudioStreamPlayer3D.new()
 	var bus: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("AudioBus")
 	p.stream = bus.call("stream", sound) if bus != null and RaceAudio.has_sound(sound) else null
-	p.bus = "SFX"
+	p.bus = AudioMixDef.ambient_bus()        # T-463: Ambient bus (under the effects, EQ)
 	p.volume_db = db
 	p.unit_size = unit
 	p.max_distance = 1400.0

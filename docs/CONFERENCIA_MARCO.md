@@ -2188,3 +2188,38 @@ Perguntas:
 
 Depois do seu OK a etapa 2 aplica as molduras nas telas (lista em `docs/MOLDURAS_CHEFES.md`, seção 7) e mede o FPS no
 celular.
+
+## T-463 · música na frente: "a música é a energia do jogo" (2026-11-18) — A CONFERIR (PC e celular)
+
+O que mudou: todas as músicas tocam no mesmo nível (os seus arquivos não mudaram; o jogo soma um ganho medido em cada
+faixa), a música da fase ficou ~5,5 dB mais alta, o motor ~4,5 dB mais baixo e com um "EQ" que tira só os médios-graves
+que cobriam a música, o vento/estrada foram para um barramento próprio mais baixo, e quando alguém fala a música abaixa
+só 4 dB (antes 7) e volta em 1/4 de segundo. Medições e gráficos: `docs/audio_t463/README.md`.
+
+**Como ouvir a diferença no PC (antes x depois):**
+
+1. Abra um terminal na pasta do projeto e rode o jogo com a mistura de ANTES:
+   `D:\DEV\Godot\Godot_v4.7.2-stable_win64.exe --path game -- --mix=old`
+   Jogue uma fase da Campanha (ex.: fase 1) por ~1 minuto depois do verde. Preste atenção na música.
+2. Feche e rode de novo SEM o `-- --mix=old` (a mistura nova):
+   `D:\DEV\Godot\Godot_v4.7.2-stable_win64.exe --path game`
+   Jogue a mesma fase.
+3. O que deve soar no depois:
+   - a música da fase na frente, com a batida e a melodia claras mesmo com o pé no fundo;
+   - o motor ainda presente (o ronco grave continua), mas atrás da música, sem "embolar" o meio do som;
+   - quando o rival fala, a música dá só uma leve abaixada e volta rápido (não some mais);
+   - o menu e a abertura do jogo (assinatura) no mesmo volume que as músicas das fases;
+   - nada "estourando" (chiado ou som rachado) nas batidas fortes com música alta.
+
+**No celular:** precisa de APK novo (não gerei). Teste o mesmo roteiro com o alto-falante do celular e com fone.
+
+**Opções > Áudio:** agora são 4 sliders: Música, Motor (novo), Efeitos, Vozes. Se você nunca mexeu neles, já
+começam nos valores novos (Música 100%, Motor 75%, Efeitos 85%, Vozes 100%). Se já tinha mexido em algum, ele fica
+como você deixou (o vento/estrada seguem o slider de Efeitos).
+
+**Perguntas para você:**
+
+1. A música da fase ficou no volume certo em relação ao motor? (Se quiser mais ou menos, eu mudo o padrão do Motor ou
+   da Música; é um número em `game/data/audio/audio_mix.tres`.)
+2. As falas dos rivais continuam fáceis de entender por cima da música?
+3. O motor perdeu "peso" demais? (Dá para cortar menos o 100 Hz/320 Hz.)

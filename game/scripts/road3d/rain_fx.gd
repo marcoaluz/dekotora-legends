@@ -27,7 +27,7 @@ func setup(trucks: Array, cam: Camera3D, tod: TimeOfDay, q: int) -> void:
 		var bus: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("AudioBus")
 		_sound = AudioStreamPlayer.new()
 		_sound.stream = bus.call("stream", SOUND) if bus != null else null
-		_sound.bus = "SFX"
+		_sound.bus = AudioMixDef.ambient_bus()        # T-463: Ambient bus (under the effects, EQ)
 		_sound.volume_db = -12.0
 		add_child(_sound)
 		if _sound.stream != null:

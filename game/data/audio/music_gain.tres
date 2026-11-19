@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MusicGainDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/music_gain_def.gd" id="1_mg"]
+
+[resource]
+script = ExtResource("1_mg")
+target_lufs = -14.0
+peak_dbtp = -1.0
+gains_db = {"boss_enka_rock": -3.5, "chrome_dynasty_signature": -2.9, "f01_daigo_n1": 1.7, "f02_reika_n1": 1.7, "f03_takeshi_n1": 1.9, "f04_ren_n1": 1.5, "f05_miyuki_n1": 2.3, "f06_daigo_n2": 1.3, "f07_takeshi_n2": 1.4, "f08_reika_n2": 1.3, "f09_ren_n2": 1.4, "f10_miyuki_n2": 2.1, "f11_renji": 1.4, "f12_daichi": 0.2, "garage_chill": 0.3, "lobby_wait": -0.2, "menu_citypop": -1.2, "race_day_rock": -3.6, "race_night_synthwave": -3.4, "results_lose": -0.8, "results_win": -2.3}

@@ -2078,3 +2078,17 @@ Armadilhas:
 - **Armadilha (old_names)**: a busca de nomes antigos confunde a palavra genérica com maiúscula no começo (o acento não conta como letra); escreva sempre em minúscula.
 - Glifo de kanji em SVG: `TextServer.font_get_glyph_contours` da NotoSansJP (`orn_c.gd`, `kanji_d`). GIF de revisão:
   `tools_dev/gif_writer.gd`. Testes `-- --only=boss_frames_t479`.
+
+## Mistura de áudio (T-463)
+
+- Números em `game/data/audio/audio_mix.tres` (`AudioMixDef`): volumes de fábrica dos 4 sliders (`music_volume`,
+  `engine_volume`, `sfx_volume`, `voice_volume`), `music_player_db`, `voice_trim_db`, EQ6 do Motor/Ambiente, ducking
+  (`duck_max_db` -4, `AudioMixDef.clamp_duck` em todo `AudioBus.set_duck`), teto do limitador do Master.
+- Barramentos montados por `MixBuses.setup` (`scripts/audio/mix_buses.gd`): `Ambient` → SFX (loop de ambiente novo:
+  `p.bus = AudioMixDef.ambient_bus()`), EQ "t463_eq" no começo de Engine/Ambient, limitador "t463_limiter" no Master.
+- Ganho por faixa: `MusicGainDef.gain_db(nome|caminho)` / `gain_of_stream(s)` (`data/audio/music_gain.tres`). Player de
+  música novo: `volume_db = AudioMixDef.current().music_player_db + MusicGainDef.gain_of_stream(s)`. Música nova:
+  `D:/Blender/blender.exe -b --factory-startup -P tools/music_loudness_t463.py -- --write` (~4 min) e depois
+  `-P tools/music_mix_t463.py` (tabela da mistura + espectros em `docs/audio_t463/`).
+- Opções: slider mexido chama `Settings.touch_audio(chave)`; o arquivo guarda `mix_version` e `touched`; não mexido
+  segue a fábrica (`AudioMixDef.read_saved`). Antes x depois: `-- --mix=old`. Testes `-- --only=audio_mix_t463`.

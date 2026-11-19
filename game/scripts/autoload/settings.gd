@@ -13,8 +13,10 @@ var _android_back: bool = false     # T-362: o "cancelar" que esta chegando veio
 var hint_races: int = 0             # T-362: em quantas corridas a dica de controles ja apareceu (ControlsHint.SHOW_RACES)
 var use_tilt: bool = false          # direcao por inclinacao (acelerometro)
 var tilt_invert: bool = false
-var music_volume: float = 0.8
-var sfx_volume: float = 1.0
+var music_volume: float = AudioMixDef.default_of("music_volume")     # T-463: factory values in data/audio/audio_mix.tres
+var engine_volume: float = AudioMixDef.default_of("engine_volume")   # T-463: own slider (the engine used to follow the effects)
+var sfx_volume: float = AudioMixDef.default_of("sfx_volume")
+var audio_touched: Array[String] = []   # T-463: sliders the player moved (the others follow the factory value)
 var language: String = "pt-BR"
 var player_name: String = "Jogador"
 var server_address: String = "127.0.0.1:24600"   # IP:porta do servidor (campo manual de depuracao)
@@ -43,7 +45,7 @@ var cockpit_sway: int = 0               # T-325: balanco da cabine 0 normal, 1 s
 var perf_probe: bool = false            # T-289: medidor de desempenho (so na build de debug; PerfProbe)
 var dev_unlock: bool = false            # modo de teste: dinheiro/Fama infinitos e tudo liberado (GameState.set_dev_unlock)
 var creator_code_hash: String = ""      # T-314: hash do codigo do Modo Criador (CreatorGate; o codigo nunca e gravado)
-var voice_volume: float = 0.9           # T-276: volume das falas (barramento Voice)
+var voice_volume: float = AudioMixDef.default_of("voice_volume")   # T-276: volume das falas (barramento Voice)
 var voice_strong: bool = true           # T-276: "Falas fortes" (desligado = so as educadas, de respeito e confiantes)
 var boss_difficulty: int = 1           # T-313: Campanha, chefes 0 facil, 1 normal, 2 dificil (BossTuning)
 var combo_hud: bool = true              # T-321: combo de estilo na tela da corrida (o combo e o bonus contam mesmo escondido)
@@ -159,10 +161,11 @@ func load_settings(path: String = PATH) -> void:
 	hint_races = maxi(int(cfg.get_value("controls", "hint_races", hint_races)), 0)
 	use_tilt = bool(cfg.get_value("controls", "use_tilt", use_tilt))
 	tilt_invert = bool(cfg.get_value("controls", "tilt_invert", tilt_invert))
-	music_volume = float(cfg.get_value("audio", "music_volume", music_volume))
-	sfx_volume = float(cfg.get_value("audio", "sfx_volume", sfx_volume))
+	var vol: Dictionary = AudioMixDef.read_saved(cfg)              # T-463: untouched sliders follow the factory value
+	for k in AudioMixDef.SLIDERS:
+		set(k, float(vol[k]))
+	audio_touched.assign(vol["touched"])
 	engine_sound = String(cfg.get_value("audio", "engine_sound", engine_sound))
-	voice_volume = float(cfg.get_value("audio", "voice_volume", voice_volume))
 	voice_strong = bool(cfg.get_value("audio", "voice_strong", voice_strong))
 	language = String(cfg.get_value("general", "language", language))
 	if not language in LANGUAGES:
@@ -217,7 +220,10 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("controls", "throttle_progressive", throttle_progressive)
 	cfg.set_value("controls", "hint_races", hint_races)
 	cfg.set_value("audio", "music_volume", music_volume)
+	cfg.set_value("audio", "engine_volume", engine_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
+	cfg.set_value("audio", "touched", audio_touched)
+	cfg.set_value("audio", "mix_version", AudioMixDef.VERSION)
 	cfg.set_value("audio", "engine_sound", engine_sound)
 	cfg.set_value("audio", "voice_volume", voice_volume)
 	cfg.set_value("audio", "voice_strong", voice_strong)
@@ -255,6 +261,12 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("camera", "cockpit_sway", cockpit_sway)
 	cfg.set_value("game", "boss_difficulty", boss_difficulty)
 	cfg.save(path)
+
+
+## T-463: the player moved this volume slider (from now on it keeps his value instead of the factory one).
+func touch_audio(key: String) -> void:
+	if key in AudioMixDef.SLIDERS and not key in audio_touched:
+		audio_touched.append(key)
 
 
 ## T-362: grava UMA chave no arquivo de opcoes sem tocar nas outras (contador da dica de controles: as demais

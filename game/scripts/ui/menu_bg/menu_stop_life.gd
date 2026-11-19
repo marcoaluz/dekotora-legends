@@ -56,7 +56,7 @@ func setup(quality: int, camera: Camera3D, tod: TimeOfDay) -> void:
 	if bus != null and RaceAudio.has_sound(RAIN_SOUND):
 		_sound = AudioStreamPlayer.new()
 		_sound.stream = bus.call("stream", RAIN_SOUND)
-		_sound.bus = "SFX"
+		_sound.bus = AudioMixDef.ambient_bus()        # T-463: Ambient bus (under the effects, EQ)
 		_sound.volume_db = -20.0
 		add_child(_sound)
 		if _sound.stream != null:

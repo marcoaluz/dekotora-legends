@@ -31,7 +31,8 @@ const CHOICES: Dictionary = {
 }
 const SLIDERS: Dictionary = {
 	"controls": {"options.touch_size": "touch_scale"},
-	"audio": {"options.music": "music_volume", "options.sfx": "sfx_volume", "options.voices": "voice_volume"},
+	"audio": {"options.music": "music_volume", "options.engine_volume": "engine_volume", "options.sfx": "sfx_volume",
+		"options.voices": "voice_volume"},   # T-463: + motor
 }
 
 

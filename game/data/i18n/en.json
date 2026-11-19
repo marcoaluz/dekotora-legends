@@ -543,6 +543,8 @@
  "options.tilt_invert": "Invert tilt",
  "options.music": "Music volume",
  "options.sfx": "Effects volume",
+ "options.engine_volume": "Engine volume",
+ "options.volume_hint": "Music comes first. Ambience (wind, road, rain) follows the effects volume.",
  "options.engine_sound": "Engine sound",
  "options.engine_sound_default": "Default",
  "options.engine_sound_rec": "Real recording",

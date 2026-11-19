@@ -59,7 +59,7 @@ func setup(scenery: StringName, tod: TimeOfDay) -> void:
 			continue
 		var p := AudioStreamPlayer.new()
 		p.stream = bus.call("stream", f)
-		p.bus = "SFX"
+		p.bus = AudioMixDef.ambient_bus()        # T-463: Ambient bus (under the effects, EQ)
 		p.volume_db = -80.0
 		add_child(p)
 		if p.stream != null:

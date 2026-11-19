@@ -304,6 +304,7 @@ func toggle_play(stage_id: String) -> void:
 		if s == null or s.stream() == null or quiet:
 			return
 		_player.stream = s.stream()
+		_player.volume_db = AudioMixDef.current().music_player_db + MusicGainDef.gain_of_stream(s.stream())   # T-463
 		_player.play()
 		_playing_id = stage_id
 	refresh()

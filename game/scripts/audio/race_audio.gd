@@ -23,8 +23,10 @@ var _music_over: bool = false
 var _ambient_up: float = 0.0           # 0 = por baixo da musica, 1 = ambiente sozinho
 const AMBIENT_UNDER_DB: float = -7.0   # ambiente por baixo da musica
 const AMBIENT_RISE_S: float = 6.0      # tempo para o ambiente assumir depois do fim da musica
+const AMBIENT_LOOPS: Array[String] = ["wind_speed_loop", "tyre_road_loop"]   # T-463: on the Ambient bus (EQ)
 const AMBIENT_BED: float = 0.22        # peso minimo do vento/estrada depois do verde (sempre um "leito" de som)
-const MUSIC_DB: float = -4.0
+## T-463: level of the stage music = AudioMixDef.music_player_db + the track gain (MusicGainDef, -14 LUFS). Was -4 dB.
+var music_db: float = -2.0
 var _duck_db: float = 0.0              # T-380: light ducking of the stage music (thunder), back to 0 by itself
 const DUCK_BACK_DB_S: float = 6.0      # dB per second the duck recovers
 var sim: RaceSim                       # T-141: para o volume das batidas dos outros pela distancia (null = so as do jogador)
@@ -49,7 +51,7 @@ func setup(truck: TruckSim, engine_spec: Dictionary, music_name: String, stage_s
 	player_engine.setup_spec(engine_spec, truck.engine.has_jake)
 	for n in ["wind_speed_loop", "tyre_road_loop", "tire_screech_loop", "tire_gravel_loop", "cargo_rattle_loop"]:
 		var p := AudioStreamPlayer.new()
-		p.bus = "SFX"
+		p.bus = AudioMixDef.ambient_bus() if n in AMBIENT_LOOPS else "SFX"     # T-463: wind and road on Ambient
 		p.stream = audio.stream(n)
 		p.volume_db = -80.0
 		add_child(p)
@@ -65,7 +67,8 @@ func setup(truck: TruckSim, engine_spec: Dictionary, music_name: String, stage_s
 		_stage_player = AudioStreamPlayer.new()
 		_stage_player.bus = "Music"
 		_stage_player.stream = stage_stream
-		_stage_player.volume_db = MUSIC_DB
+		music_db = AudioMixDef.current().music_player_db + MusicGainDef.gain_of_stream(stage_stream)
+		_stage_player.volume_db = music_db
 		add_child(_stage_player)
 		_stage_len = stage_stream.get_length()
 		audio.stop_music(0.6)
@@ -132,7 +135,7 @@ func _update_stage_music(dt: float, countdown: float) -> void:
 		if countdown <= 0.0 and not _music_over:
 			_music_started = true
 			_music_clock = 0.0
-			_stage_player.volume_db = MUSIC_DB
+			_stage_player.volume_db = music_db
 			_stage_player.play()
 		return
 	if _music_over:
@@ -147,7 +150,7 @@ func _update_stage_music(dt: float, countdown: float) -> void:
 	if absf(_stage_player.get_playback_position() - _music_clock) > 0.5:
 		_stage_player.seek(_music_clock)             # o relogio da corrida manda
 	_duck_db = minf(_duck_db + DUCK_BACK_DB_S * dt, 0.0)
-	_stage_player.volume_db = MUSIC_DB + _duck_db
+	_stage_player.volume_db = music_db + _duck_db
 
 
 ## T-380: the thunder lowers the stage music a little (`db` < 0), which comes back by itself in about a second.
@@ -258,7 +261,7 @@ func update_events(evs: TrackEvents, z: float) -> void:
 		if not has_sound("roadworks_loop"):
 			return
 		_works_loop = AudioStreamPlayer.new()
-		_works_loop.bus = "SFX"
+		_works_loop.bus = AudioMixDef.ambient_bus()
 		_works_loop.stream = get_node("/root/AudioBus").stream("roadworks_loop")
 		_works_loop.volume_db = -80.0
 		add_child(_works_loop)

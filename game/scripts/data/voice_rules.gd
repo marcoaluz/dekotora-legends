@@ -27,7 +27,7 @@ const MUST: Array[String] = ["duel_start", "win", "lose"]
 @export var mood_chance_mul: float = 1.6
 @export var pending_s: float = 1.5             # MUST lines wait this long for the channel
 @export var radio_m: float = 70.0              # presentation: farther than this = radio filter
-@export var duck_db: float = -7.0              # presentation: engine and music while someone talks
+@export var duck_db: float = -4.0              # presentation: engine and music while someone talks (T-463: was -7; AudioMixDef caps it)
 ## trigger -> chance (0..1) each time it fires (configurable; missing = 0.5)
 @export var chances: Dictionary = {}
 

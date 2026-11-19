@@ -4081,3 +4081,35 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   "Reduzir efeitos" desliga brilho, pulso e partículas; celular = metade das partículas, sem blur.
 - **Nome da cena**: `BossPortrait.tscn` em PascalCase porque foi o nome pedido (como `TelaCarregamento.tscn` da T-473);
   o resto do kit continua em snake_case.
+
+## 2026-11-18 · T-463 · "A música é a energia do jogo" (mistura de áudio)
+
+- **Loudness igual em todas as músicas sem mexer nos arquivos do Marco**: `tools/music_loudness_t463.py` (Python do
+  Blender: numpy + `aud`) mede cada faixa pela norma EBU R128 / ITU-R BS.1770-4 (LUFS integrado com portas, pico
+  real com 4x de sobreamostragem) e grava o ganho de cada uma em `game/data/audio/music_gain.tres` (`MusicGainDef`).
+  Alvo **-14 LUFS**, pico **-1 dBTP** (o ganho é cortado se o pico passar; arredondado para baixo em 0,1 dB).
+  Quem toca música soma o ganho (menu/telas, música da fase, jingle de vitória/derrota, editor de fases).
+  Faixa sem entrada (música nova, silêncio provisório) = 0 dB, nunca erro. Música nova: rodar a ferramenta de novo.
+  4 faixas ficam abaixo do alvo porque o pico manda: `f08_reika_n2`, `garage_chill`, `lobby_wait`, `menu_citypop`.
+- **Números da mistura num arquivo de dados** (`game/data/audio/audio_mix.tres`, `AudioMixDef`): volumes de fábrica
+  Música 100%, Motor 75%, Efeitos 85%, Vozes 100%; player da música -2 dB (era -4); Vozes +2 dB no barramento (as
+  falas continuam claras sobre a música mais alta); ducking das falas no máximo **-4 dB** (era -7), desce em 0,10 s e
+  volta em 0,25 s (era 0,45 s). Estimativa na corrida (velocidade de cruzeiro): música da fase -21,6 → -16,1 LUFS,
+  motor -14,4 → -19,0 LUFS (música passou de 7 LU abaixo para ~3 LU acima do motor); voz sobre a música abaixada +4,9 LU.
+- **Barramento novo "Ambient"** (manda para SFX, -3 dB fixo): vento, pneu na estrada, obras, chuva, vida do cenário,
+  trens e o som do posto no menu. Segue o slider de Efeitos (sem slider próprio).
+- **EQ leve em vez de abaixar tudo**: `AudioEffectEQ6` no começo dos barramentos Engine e Ambient. Motor: 100 Hz
+  -1,5, 320 Hz -4, 1 kHz -2,5, 3,2 kHz -1 dB; Ambiente: 100 Hz -2, 320 Hz -4, 1 kHz -1,5 dB; 32 Hz e 10 kHz intactos.
+  Medido: o motor cobria a música de 100 Hz a 4 kHz (até +15 dB em 250-630 Hz); depois da mistura nova sobra
+  cobertura só no pico de 1,6 kHz do motor (estreito demais para um EQ de 6 bandas) e no 100 Hz (o ronco do diesel,
+  cortado de leve de propósito). Custo: 2 EQ de 6 bandas + 1 limitador, código nativo.
+- **Limitador no Master** (`AudioEffectHardLimiter`, teto -0,5 dB): com a música mais alta, nada estoura quando tudo
+  toca junto.
+- **Sliders separados**: Música, Motor (novo; antes o motor seguia os Efeitos), Efeitos, Vozes.
+- **Migração das opções**: o arquivo guarda `[audio] mix_version = 2` e a lista `touched` (sliders que o jogador mexeu).
+  Slider não mexido segue o valor de fábrica (também se a fábrica mudar de novo); mexido mantém o valor dele. Arquivo
+  de antes da T-463: conta como "mexido" só o valor diferente do padrão antigo (Música 0,8, Efeitos 1,0, Vozes 0,9);
+  quem tinha mexido nos Efeitos fica com o Motor no mesmo valor (o motor seguia os Efeitos). Limitação: quem mexeu e
+  voltou exatamente ao padrão antigo é tratado como "não mexeu".
+- **Comparar antes x depois**: `-- --mix=old` volta a mistura de antes (sem ganho por faixa, player -4, sem EQ,
+  ducking -7) só naquela execução.
