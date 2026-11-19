@@ -114,12 +114,20 @@ func test_save_load_delete_in_saved_tab() -> void:
 	check(not (gs.profile["installed"] as Dictionary).has("visor"), "peca vendida nao entra")
 	scene._sel = "cab:Exposição"
 	scene._refresh()
+	Dialogos.fechar_todos()
 	var del: Button = scene._right.find_child("DeletePreset", true, false) as Button
 	del.pressed.emit()
 	check_eq(gs.presets("cab").size(), 1, "1o toque so pede confirmacao")
+	var dlg: DialogoDekotora = Dialogos.atual()            # T-466: confirmacao no DialogoDekotora
+	check(dlg != null and dlg.name == "PresetDelete", "confirmacao aberta")
+	if dlg != null:
+		(dlg.buttons["nao"] as Button).pressed.emit()
+	check_eq(gs.presets("cab").size(), 1, "CANCELAR nao apaga")
 	del = scene._right.find_child("DeletePreset", true, false) as Button
-	check(del.text == Tr.t("garage.presets.delete_confirm"), "botao pede o 2o toque")
 	del.pressed.emit()
+	dlg = Dialogos.atual()
+	if dlg != null:
+		(dlg.buttons["sim"] as Button).pressed.emit()
 	check_eq(gs.presets("cab").size(), 0, "apagou")
 	(fixed.find_child("Kind_body", true, false) as Button).pressed.emit()
 	check_eq(GaragePresets.kind, "body", "lista da carga")

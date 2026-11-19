@@ -148,6 +148,14 @@ static func make() -> Theme:
 	t.set_stylebox("hover", "PopupMenu", box(Color(0.16, 0.2, 0.36), CYAN, 0, 6, 6))
 	t.set_font_size("font_size", "PopupMenu", 20)
 	t.set_constant("v_separation", "PopupMenu", 10)
+	# T-466: dica do mouse (tooltip) no vidro escuro do kit, nunca o painel cinza padrao do Godot
+	var tip: KitStyle = KitStyle.make(KitStyle.Kind.GLASS, KitPalette.NIGHT)
+	tip.content_margin_left = 8.0
+	tip.content_margin_right = 8.0
+	t.set_stylebox("panel", "TooltipPanel", tip)
+	t.set_font("font", "TooltipLabel", KitPalette.text())
+	t.set_font_size("font_size", "TooltipLabel", 14)
+	t.set_color("font_color", "TooltipLabel", KitPalette.TEXT)
 	# barra de rolagem fina
 	var sb_track: StyleBoxFlat = box(Color(1, 1, 1, 0.04), Color(0, 0, 0, 0), 0, 4, 0)
 	var sb_grab: StyleBoxFlat = box(Color(1, 1, 1, 0.3), Color(0, 0, 0, 0), 0, 4, 0)

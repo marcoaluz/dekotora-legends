@@ -54,45 +54,21 @@ static func soon_button(source: String, text_key: String, args: Array = []) -> B
 	return b
 
 
-## Empty tank dialog: when it comes back, WAIT (close) or the free QUICK RACE; ad/gems as "coming soon" (switches).
-## Added on top of `parent`; `on_quick` opens the quick race. Returns the dialog (tests).
-static func fuel_notice(parent: Node, gs: Node, on_quick: Callable) -> Control:
+## Empty tank dialog (T-466: a DialogoDekotora): when it comes back, WAIT (close; also Esc / Back) or the free QUICK
+## RACE; ad/gems as "coming soon" (switches, disabled keys). Over `parent`; `on_quick` opens the quick race.
+## Returns the dialog (tests): answers "quick" or "wait".
+static func fuel_notice(parent: Node, gs: Node, on_quick: Callable) -> DialogoDekotora:
 	var fi: Dictionary = fuel_info(gs)
-	var dim := ColorRect.new()
-	dim.name = "FuelNotice"
-	dim.color = Color(0, 0, 0, 0.6)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	parent.add_child(dim)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var center := CenterContainer.new()
-	dim.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiTheme.box(Color("#1b1414"), KitPalette.GOLD, 2, 8, 16))
-	panel.custom_minimum_size = Vector2(420, 0)
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
-	v.add_child(UiTheme.label(Tr.t("eco.fuel_empty_title"), 22, KitPalette.LED_RED))
-	var msg: Label = UiTheme.label(Tr.t("eco.fuel_empty_text", [EcoGame.wait_text(int(fi.get("next_s", 0))),
-		EcoGame.wait_text(int(fi.get("full_s", 0)))]), 15)
-	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	msg.custom_minimum_size = Vector2(380, 0)
-	v.add_child(msg)
-	var quick: Button = UiTheme.button(Tr.t("eco.quick_free"), Vector2(0, 46))
-	quick.name = "Quick"
-	quick.pressed.connect(func() -> void:
-		dim.queue_free()
-		on_quick.call())
-	v.add_child(quick)
-	var wait: Button = UiTheme.button(Tr.t("eco.wait"), Vector2(0, 46))
-	wait.name = "Wait"
-	wait.pressed.connect(dim.queue_free)
-	v.add_child(wait)
-	for src in ["ad", "gems"]:
-		var b: Button = soon_button(src, "eco.refuel_" + src)
-		if b != null:
-			v.add_child(b)
-	wait.grab_focus.call_deferred()
-	return dim
+	var btns: Array = [{"id": "quick", "texto": Tr.t("eco.quick_free"), "estilo": "primario", "nome": "Quick"},
+		{"id": "wait", "texto": Tr.t("eco.wait"), "estilo": "cancelar", "nome": "Wait"}]
+	for src in ["ad", "gems"]:                         # same switches as soon_button (nothing is granted)
+		if EcoGame.on("ganchos_anuncio" if src == "ad" else "ganchos_gemas"):
+			btns.append({"id": "soon_" + src, "texto": Tr.t("eco.refuel_" + src), "estilo": "secundario",
+				"nome": "Soon_" + src, "desligado": true, "dica": Tr.t("eco.soon_hint")})
+	var dlg: DialogoDekotora = Dialogos.mostrar({"nome": "FuelNotice", "pai": parent, "titulo": Tr.t("eco.fuel_empty_title"),
+		"texto": Tr.t("eco.fuel_empty_text", [EcoGame.wait_text(int(fi.get("next_s", 0))), EcoGame.wait_text(int(fi.get("full_s", 0)))]),
+		"icone": "gauge", "tom": "perigo", "botoes": btns, "cancelar": "wait", "foco": "wait", "vertical": true})
+	dlg.answered.connect(func(id: String) -> void:
+		if id == "quick":
+			on_quick.call())
+	return dlg

@@ -54,8 +54,7 @@ static func _name_and_character(p: OptionsPanel, g: VBoxContainer, acc: Node) ->
 	var ch: Button = _key(g, Tr.t("account.change_char"), "user")
 	ch.name = "ChangeCharacter"
 	ch.pressed.connect(func() -> void:
-		var picker: ProtagonistPicker = ProtagonistPicker.make()
-		p.add_child(picker)
+		var picker: ProtagonistPicker = ProtagonistPicker.ask(p, true)       # T-466: DialogoDekotora; Esc / Back = keep the current one
 		picker.chosen.connect(func(id: String) -> void:
 			p._gs.set_protagonist(id)
 			msg.text = Tr.t("account.char_changed", [Tr.t("character.%s.name" % id)])))

@@ -28,7 +28,7 @@ var road_map: RoadMap
 var dialogue: DialogueBox
 var quiet: bool = false                   # tests: no voices
 var _gs: Node
-var _reward_box: Control
+var _reward_box: DialogoDekotora
 var picked_id: String = ""                # T-380: stage chosen in the list ("" = the current one)
 var stage_list: VBoxContainer
 
@@ -141,12 +141,8 @@ func _ask_protagonist() -> void:
 		if a.begins_with("--protagonist="):
 			_gs.call("set_protagonist", "%s_protagonist" % a.substr(14))
 			return
-	var picker: ProtagonistPicker = ProtagonistPicker.make()
+	var picker: ProtagonistPicker = ProtagonistPicker.ask(get_parent() if get_parent() != null else self)   # T-466: in a DialogoDekotora
 	picker.chosen.connect(func(id: String) -> void: _gs.call("set_protagonist", id))
-	if get_parent() != null:
-		get_parent().add_child(picker)
-	else:
-		add_child(picker)
 
 
 ## Right column: the stages of the chapter and the details of the current one.
@@ -315,53 +311,42 @@ func _outro(o: Dictionary) -> void:
 			_show_reward(rw), "outro_win" if won else "outro_lose")
 
 
-func _show_reward(rw: Dictionary) -> void:
-	var shade := ColorRect.new()
-	shade.name = "CampaignReward"
-	shade.color = Color(0, 0, 0, 0.6)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	_reward_box = shade
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.add_child(center)
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UiTheme.box(Color(0.08, 0.03, 0.04, 0.97), UiTheme.GOLD, 2, 10, 18))
-	p.custom_minimum_size = Vector2(420, 0)
-	center.add_child(p)
+## T-466: the prize of the first win as a DialogoDekotora (the full prize screen comes with T-467): money (LED amber),
+## Fame (cyan dot) and each part with its garage miniature, PEGAR O PRÊMIO as the neon (also Esc / Back: it only closes).
+static func reward_dialog(gs: Node, rw: Dictionary, parent: Node, quiet_: bool = false) -> DialogoDekotora:
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	p.add_child(v)
-	var t: Label = UiKit.heading(Tr.t("campaign.won_reward"), 24, UiTheme.GOLD)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	var money: Label = UiKit.heading("+ " + Tr.yen(int(rw.get("money", 0))), 22, UiTheme.TEXT)
-	money.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.name = "RewardBody"
+	v.add_theme_constant_override("separation", 6)
+	var money: Label = KitPalette.label("+ " + Tr.yen(int(rw.get("money", 0))), KitPalette.mono(), 26, KitPalette.LED_AMBER)
+	money.name = "Money"
 	v.add_child(money)
-	var fame: Label = UiKit.heading("+%d %s" % [int(rw.get("fame", 0)), Tr.t("result.fame")], 20, UiTheme.CYAN)
-	fame.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var fame: Label = KitPalette.label("+%d %s" % [int(rw.get("fame", 0)), Tr.t("result.fame")], KitPalette.display(), 20, KitPalette.CYAN)
+	fame.name = "Fame"
 	v.add_child(fame)
 	for pid in String(rw.get("part", "")).split(",", false):
-		var pd: PartDef = _gs.part(pid.strip_edges())
+		var pd: PartDef = gs.part(pid.strip_edges())
 		if pd != null:
 			var row := HBoxContainer.new()
-			row.alignment = BoxContainer.ALIGNMENT_CENTER
 			row.add_theme_constant_override("separation", 10)
 			var thumb: Control = PartThumbs.frame("parts", String(pd.id), "wrench", 54.0) if PartThumbs.has("parts", String(pd.id)) 				else UiKit.part_thumb(pd, Vector2(96, 54))       # T-271 miniature of the garage (the exclusive mural)
 			thumb.custom_minimum_size.x = 96.0
 			row.add_child(thumb)
-			var pl: Label = UiTheme.label(Tr.t("campaign.got_part", [Tr.t(pd.display_key)]), 15, UiTheme.GOLD)
+			var pl: Label = KitPalette.label(Tr.t("campaign.got_part", [Tr.t(pd.display_key)]), KitPalette.text(true), 15, KitPalette.GOLD)
 			pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			pl.custom_minimum_size = Vector2(260, 0)
+			pl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(pl)
 			v.add_child(row)
-	var ok: Button = UiKit.primary_button(Tr.t("campaign.collect"), "", Vector2(220, 44))
-	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	ok.pressed.connect(func() -> void:
-		shade.queue_free()
+	return Dialogos.aviso(Tr.t("campaign.won_reward"), "", Tr.t("campaign.collect"),
+			{"nome": "CampaignReward", "pai": parent, "icone": "laurel", "corpo": v, "som": not quiet_})
+
+
+func _show_reward(rw: Dictionary) -> void:
+	var dlg: DialogoDekotora = reward_dialog(_gs, rw, self, quiet)
+	_reward_box = dlg
+	dlg.answered.connect(func(_id: String) -> void:
 		_reward_box = null
-		main_button.grab_focus())
-	v.add_child(ok)
+		if is_instance_valid(main_button) and main_button.is_inside_tree():
+			main_button.grab_focus())
 	if not quiet and get_node_or_null("/root/AudioBus") != null:
 		AudioBus.play_sfx("record_sparkle")
-	ok.grab_focus.call_deferred()

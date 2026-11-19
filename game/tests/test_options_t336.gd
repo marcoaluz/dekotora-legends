@@ -240,11 +240,19 @@ func test_account_reset_two_presses_and_code() -> void:
 	check_eq((op.find_child("PlayerCode", true, false) as LineEdit).text, code, "codigo do jogador no visor")
 	var reset: SafetyKey = op.find_child("Reset", true, false) as SafetyKey
 	check(reset != null, "APAGAR PERFIL = tecla com tampa de seguranca")
+	Dialogos.fechar_todos()
 	reset.pressed.emit()
-	check(reset.text == Tr.t("options.reset_confirm") and changed.is_empty() and String(gs.profile["player_code"]) == code,
+	var dlg: DialogoDekotora = Dialogos.atual()          # T-466: o 2o toque e o SIM, APAGAR do DialogoDekotora
+	check(dlg != null and dlg.name == "ResetConfirm" and changed.is_empty() and String(gs.profile["player_code"]) == code,
 			"1o toque: so pede confirmacao (o perfil nao muda)")
+	if dlg != null:
+		(dlg.buttons["nao"] as Button).pressed.emit()
+	check(changed.is_empty() and reset.cover == 0.0, "CANCELAR: nada muda e a tampa fecha")
 	reset.pressed.emit()
-	check_eq(changed.size(), 1, "2o toque: novo perfil (como antes)")
+	dlg = Dialogos.atual()
+	if dlg != null:
+		(dlg.buttons["sim"] as Button).pressed.emit()
+	check_eq(changed.size(), 1, "2o toque (SIM, APAGAR): novo perfil (como antes)")
 	(op.find_child("PlayerCode", true, false) as LineEdit).text = "abc"
 	_press(op.find_child("UseCode", true, false) as Button)
 	check_eq(changed.size(), 1, "codigo curto nao e usado")

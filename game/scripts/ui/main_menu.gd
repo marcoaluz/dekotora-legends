@@ -234,15 +234,14 @@ func _back_to(id: String) -> Callable:
 			home.banner(id).grab_focus.call_deferred()
 
 
-## NOVA CARREIRA: confirmacao (T-335: no kit, CareerConfirm). `on_cancel` = o Diario fecha a tampa da tecla.
+## NOVA CARREIRA: confirmacao (T-466: DialogoDekotora pelo CareerConfirm). `on_cancel` = o Diario fecha a tampa da tecla.
 func _confirm_new_career(on_cancel: Callable = Callable()) -> void:
-	var dlg := CareerConfirm.make()
-	_panel.add_child(dlg)
-	dlg.cancelled.connect(func() -> void:
-		dlg.queue_free()
-		if on_cancel.is_valid():
-			on_cancel.call())
-	dlg.confirmed.connect(func() -> void:
+	var dlg: DialogoDekotora = CareerConfirm.ask(self)
+	dlg.answered.connect(func(id: String) -> void:
+		if id != CareerConfirm.YES:
+			if on_cancel.is_valid():
+				on_cancel.call()
+			return
 		var gs: Node = get_node("/root/GameState")
 		gs.new_profile()
 		stage.set_body(String(gs.profile.get("body", "base")))

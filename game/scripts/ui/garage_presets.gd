@@ -3,7 +3,7 @@ extends RefCounted
 ## T-273: MODELO > SALVOS da garagem. Modelos salvos separados de CABINE e de CARGA (ate ProfileBuilds.MAX_PRESETS de
 ## cada, com nome). Esquerda: CABINE / CARGA, o campo do nome e SALVAR MODELO (fixos) e os cartoes dos modelos da parte
 ## (rolagem). Direita: o modelo escolhido com o que vai entrar e o que falta (nao tem / nao cabe), CARREGAR MODELO e
-## APAGAR (toque duas vezes). Tudo passa pelo GameState (grava, avisa a rede e redesenha a tela).
+## APAGAR (confirmacao no DialogoDekotora, T-466). Tudo passa pelo GameState (grava, avisa a rede e redesenha a tela).
 
 ## Parte mostrada ("cab" | "body"). Fica entre um redesenho e outro.
 static var kind: String = "cab"
@@ -11,6 +11,12 @@ static var kind: String = "cab"
 static var drafts: Dictionary = {}
 ## Modelo esperando a confirmacao do APAGAR ("" = nenhum).
 static var confirm_delete: String = ""
+
+
+## T-466: "Apagar o modelo salvo?" (DialogoDekotora, perigo): answers "sim" / "nao" (Esc / Back = "nao").
+static func ask_delete(parent: Node, preset_name: String) -> DialogoDekotora:
+	return Dialogos.confirmar(Tr.t("garage.presets.delete_q"), Tr.t("garage.presets.delete_text", [preset_name]),
+			Tr.t("garage.presets.delete"), Tr.t("menu.cancel"), true, {"nome": "PresetDelete", "icone": "trash", "pai": parent})
 
 
 static func sel_id(k: String, name: String) -> String:
@@ -161,23 +167,20 @@ static func sheet(box: VBoxContainer, scr: Node, sel: String) -> void:
 		scr.flash(Tr.t("garage.presets.loaded", [String(res["name"]), (res["install"] as Dictionary).size()])
 				+ ("" if miss == 0 else "  " + Tr.t("garage.presets.loaded_missing", [miss]))))
 	box.add_child(GarageStyle.text(Tr.t("garage.presets.load_hint." + k, [current_name(gs, k)]), 11, GarageStyle.DIM))
-	var armed: bool = confirm_delete == sel
-	var db: Button = GarageSheet.secondary(box, Tr.t("garage.presets.delete_confirm") if armed else Tr.t("garage.presets.delete"), "trash")
+	var db: Button = GarageSheet.secondary(box, Tr.t("garage.presets.delete"), "trash")
 	db.name = "DeletePreset"
-	if armed:
-		db.add_theme_color_override("font_color", GarageStyle.BAD)
-	db.pressed.connect(func() -> void:
-		if confirm_delete != sel:
-			confirm_delete = sel
-			AudioBus.play_ui("ui_select")
-			scr._build_sheet()
-			return
-		confirm_delete = ""
-		if gs.delete_preset(k, sp[1]):
-			AudioBus.play_ui("ui_select")
-			scr.flash(Tr.t("garage.presets.deleted", [sp[1]]))
-			scr._sel = ""
-			scr._refresh())
+	db.pressed.connect(func() -> void:              # T-466: o 2o toque e o APAGAR do DialogoDekotora (antes: "toque de novo")
+		confirm_delete = sel
+		AudioBus.play_ui("ui_select")
+		ask_delete(scr, sp[1]).answered.connect(func(id: String) -> void:
+			confirm_delete = ""
+			if id != "sim" or not is_instance_valid(scr):
+				return
+			if gs.delete_preset(k, sp[1]):
+				AudioBus.play_ui("ui_select")
+				scr.flash(Tr.t("garage.presets.deleted", [sp[1]]))
+				scr._sel = ""
+				scr._refresh()))
 	var missing: Array = pl.get("missing", []) as Array
 	if not missing.is_empty():                       # o que falta primeiro (e o que o jogador precisa ver)
 		GarageSheet.section(box, "garage.presets.missing_title")

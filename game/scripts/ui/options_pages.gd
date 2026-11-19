@@ -153,19 +153,25 @@ static func _account(p: OptionsPanel, box: VBoxContainer) -> void:
 			gs.adopt_player_code(code)
 			p.profile_changed.emit())
 	g = OptionsKit.group(box, Tr.t("options.grp.profile"))
-	var reset: SafetyKey = SafetyKey.make(Tr.t("options.reset"), 44.0)   # tampa de seguranca: exige um segundo toque
+	var reset: SafetyKey = SafetyKey.make(Tr.t("options.reset"), 44.0)   # tampa de seguranca + confirmacao (2 toques)
 	reset.name = "Reset"
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	reset.custom_minimum_size.x = 280
-	var armed: Array = [false]
-	reset.opened.connect(func() -> void:
-		if not armed[0]:
-			armed[0] = true
-			reset.text = Tr.t("options.reset_confirm")
-			return
-		gs.new_profile()
-		p.profile_changed.emit())
+	reset.opened.connect(func() -> void:                 # T-466: o 2o toque e o SIM, APAGAR do DialogoDekotora
+		ask_reset(p).answered.connect(func(id: String) -> void:
+			if id != "sim":
+				if is_instance_valid(reset):
+					reset.close_cover()
+				return
+			gs.new_profile()
+			p.profile_changed.emit()))
 	g.add_child(reset)
+
+
+## T-466: "Apagar o perfil e recomeçar?" (DialogoDekotora, perigo): answers "sim" / "nao" (Esc / Back = "nao").
+static func ask_reset(parent: Node) -> DialogoDekotora:
+	return Dialogos.confirmar(Tr.t("options.reset_q"), "", Tr.t("options.reset_yes"), Tr.t("menu.cancel"), true,
+			{"nome": "ResetConfirm", "alerta": Tr.t("menu.new_career_warn"), "icone": "rotate-ccw", "pai": parent})
 
 
 static func _advanced(p: OptionsPanel, box: VBoxContainer) -> void:

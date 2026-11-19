@@ -49,7 +49,7 @@ static func make(rv: RivalDef, reaction: Array[Dictionary], group_: String = "re
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_theme_stylebox_override("panel", UiTheme.box(Color(0.07, 0.03, 0.04, 0.95), UiTheme.GOLD, 2, 8, 12))
+	add_theme_stylebox_override("panel", GarageKit.glass_box(KitPalette.NIGHT).pad(12, 10, 14, 10))   # T-466: kit glass, like Oyassan's box
 	var hb := HBoxContainer.new()
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_theme_constant_override("separation", 12)
@@ -69,13 +69,12 @@ func _ready() -> void:
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	head.add_theme_constant_override("separation", 8)
 	vb.add_child(head)
-	_name = UiTheme.label(RivalDef.shown_name(rival), 18, RED if rival != null and rival.boss else UiTheme.GOLD)
-	_name.add_theme_font_override("font", UiTheme.heading_font(true))
+	_name = KitPalette.label(RivalDef.shown_name(rival), KitPalette.display(true), 19, RED if rival != null and rival.boss else KitPalette.GOLD)
 	head.add_child(_name)
-	_title = UiTheme.label("" if rival == null or rival.title_key == "" else Tr.t(rival.title_key), 13, Color("#d8c39a"))
+	_title = KitPalette.label("" if rival == null or rival.title_key == "" else Tr.t(rival.title_key), KitPalette.text(), 13, KitPalette.TEXT_DIM)
 	_title.size_flags_vertical = Control.SIZE_SHRINK_END
 	head.add_child(_title)
-	_text = UiTheme.label("", 17, UiTheme.TEXT)
+	_text = KitPalette.label("", KitPalette.text(true), 17, KitPalette.TEXT)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE

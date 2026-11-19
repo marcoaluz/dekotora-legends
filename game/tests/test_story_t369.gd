@@ -108,8 +108,8 @@ func test_briefing_asks_once_and_shows_the_current_boss() -> void:
 	b._ask_protagonist()
 	var found: Array[Node] = _root().find_children("ProtagonistPicker", "", true, false)
 	check(not found.is_empty(), "primeira vez: escolhe o piloto")
-	for f in found:
-		f.queue_free()
+	check(Dialogos.atual() != null and Dialogos.atual().name == "ProtagonistDialog", "T-466: dentro de um DialogoDekotora")
+	Dialogos.fechar_todos()
 	gs.set_protagonist("male_protagonist")
 	b._ask_protagonist()
 	await_idle()

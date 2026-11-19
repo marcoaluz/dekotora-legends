@@ -85,9 +85,8 @@ func _ready() -> void:
 	_shirt = _rect()
 	_portrait.add_child(_shirt)
 	_box = PanelContainer.new()
-	var sb: StyleBoxFlat = UiTheme.box(Color(0.07, 0.03, 0.04, 0.95), UiTheme.GOLD, 2, 8, 14)
-	sb.shadow_color = Color(0, 0, 0, 0.6)
-	sb.shadow_size = 8
+	var sb: KitStyle = KitStyle.make(KitStyle.Kind.PLATE, Color(KitPalette.STEEL_DARK, 0.96))   # T-466: kit steel plate
+	sb.rivets = 6
 	_box.add_theme_stylebox_override("panel", sb)
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_box)
@@ -99,21 +98,21 @@ func _ready() -> void:
 	head.add_theme_constant_override("separation", 10)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(head)
-	_name = UiTheme.label("", 20, UiTheme.GOLD)
-	_name.add_theme_font_override("font", UiTheme.heading_font(true))
+	_name = KitPalette.label("", KitPalette.display(true), 22, KitPalette.GOLD)
 	head.add_child(_name)
-	_title = UiTheme.label("", 13, Color("#d8c39a"))
+	_title = KitPalette.label("", KitPalette.text(), 13, KitPalette.TEXT_DIM)
 	_title.size_flags_vertical = Control.SIZE_SHRINK_END
 	head.add_child(_title)
-	_text = UiTheme.label("", 19, UiTheme.TEXT)
+	_text = KitPalette.label("", KitPalette.text(true), 19, KitPalette.TEXT)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text.custom_minimum_size = Vector2(0, 58)
 	v.add_child(_text)
-	_hint = UiTheme.label(Tr.t("dialog.next"), 11, UiTheme.TEXT_DIM)
+	_hint = KitPalette.label(Tr.t("dialog.next"), KitPalette.text(), 11, KitPalette.TEXT_DIM)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	v.add_child(_hint)
-	_skip = UiTheme.button(Tr.t("dialog.skip"), Vector2(110, 36))
+	_skip = Keycap.make(Tr.t("dialog.skip"), "", Vector2(110, 38))
+	_skip.add_theme_font_size_override("font_size", 16)
 	_skip.focus_mode = Control.FOCUS_NONE
 	_skip.pressed.connect(finish)
 	add_child(_skip)
@@ -147,7 +146,7 @@ func _place_portrait() -> void:
 	var right: bool = _line().get("who", "rival") == "player"
 	var x: float = (size.x - PORTRAIT.x - 34.0) if right else 34.0
 	_portrait.position = Vector2(x, size.y - BOX_H - 22.0 - PORTRAIT.y + 26.0)
-	var sb: StyleBoxFlat = _box.get_theme_stylebox("panel") as StyleBoxFlat
+	var sb: StyleBox = _box.get_theme_stylebox("panel")
 	sb.content_margin_left = 14.0 if right else PORTRAIT.x + 36.0
 	sb.content_margin_right = PORTRAIT.x + 36.0 if right else 134.0       # T-320: room for SKIP (top right of the box)
 
@@ -170,7 +169,7 @@ func next() -> void:
 	var player: bool = String(ln.get("who", "rival")) == "player"
 	var expr: String = String(ln.get("expr", "confident"))
 	_name.text = (Tr.t("character.%s.name" % protagonist) if protagonist != "" else Tr.t("dialog.you")) if player else RivalDef.shown_name(rival)
-	_name.add_theme_color_override("font_color", UiTheme.CYAN if player else (RED if rival != null and rival.boss else UiTheme.GOLD))
+	_name.add_theme_color_override("font_color", KitPalette.CYAN if player else (RED if rival != null and rival.boss else KitPalette.GOLD))
 	_title.text = "" if player or rival == null or rival.title_key == "" else Tr.t(rival.title_key)
 	_text.text = Tr.t(String(ln.get("key", "")))
 	_text.visible_characters = 0

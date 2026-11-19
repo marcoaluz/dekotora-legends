@@ -18,8 +18,8 @@ func _ready() -> void:
 	name = "MenuMapTip"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	add_theme_stylebox_override("panel", UiTheme.box(Color(0.05, 0.06, 0.11, 0.9), Color(UiTheme.GOLD, 0.6), 1, 6, 8))
-	_label = UiTheme.label(Tr.t("menu.map_tip"), 18, UiTheme.GOLD)
+	add_theme_stylebox_override("panel", GarageKit.glass_box(KitPalette.NIGHT).pad(10, 5, 10, 5))   # T-466: kit glass tag
+	_label = KitPalette.label(Tr.t("menu.map_tip"), KitPalette.text(true), 17, KitPalette.GOLD)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_label)
 
