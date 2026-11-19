@@ -4184,3 +4184,28 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   vale na próxima corrida (o botão VOZ e a roda usam a voz do perfil). Multiplayer continua mandando só o id da voz:
   **protocolo continua 36**. Chaves de i18n que ficaram sem uso saíram (`voice.label`, `voice.listen`, `voice.arch.*`,
   `garage.voice_m/f`).
+
+## 2026-11-19 · T-485 · Menu de Perfil do jogador (foto, nome, voz, Carreira)
+
+- **Entrada**: a foto do jogador no canto de cima do menu principal (antes das placas de dinheiro e Fama). Tela no kit
+  (placa de aço, faixa PERFIL em ouro, abas FOTO / NOME / VOZ / CARREIRA, um neon só = TROCAR NOME). **Sem kanji** no
+  título (regra T-309; o kanji dos diálogos segue desligado esperando o Marco).
+- **Foto = avatar da galeria (dados) ou foto do aparelho.** Galeria em `game/data/profile/avatars.tres`: rostos dos 2
+  protagonistas + 12 bustos provisórios feitos por código (`tools/gen_avatars_t485.py`, sem Meshy). Arte própria entra
+  trocando o arquivo no `.tres` (o id fica). Sem escolha = rosto do protagonista. As cores de pele/cabelo dos bustos
+  são "arte do mundo" como os retratos (fora da paleta da interface, que vale para as peças do kit).
+- **A foto do aparelho nunca sai do aparelho**: seletor de arquivos nativo do sistema (`DisplayServer.file_dialog_show`,
+  sem plugin), corte quadrado, 256 px, `user://profile/avatar_photo.png`. No save só `perfil.photo = true`.
+  **Multiplayer: os outros veem só o avatar da galeria** (descritor `avatar` = id; servidor aceita só ids da galeria).
+  **Protocolo 37** (descritor + ação `set_avatar`). PRECISA MARCO se quiser liberar a foto própria online.
+- **Onde a foto aparece**: faixa do jogador na abertura do duelo (no lugar do piloto desenhado; bots continuam com o
+  desenhado), mapa da Campanha (em cima do caminhãozinho), fim da faixa do título da vitória/derrota (não aumenta a
+  altura da placa), menu e Perfil. O diálogo da Campanha continua com o retrato do personagem da história.
+- **Nome**: o mesmo filtro do cadastro (T-456). Primeira troca grátis; as seguintes custam só com o interruptor
+  `perfil_troca_nome_custo` (DESLIGADO) e um preço no stub `ProfileCoins` (0: economia congelada). PRECISA MARCO: preço.
+- **Carreira**: `profile.stats` com **versão própria** (`schema = 1`), sem subir `SAVE_VERSION` (continua 2): um
+  servidor antigo descartaria um save com versão maior. Save antigo: o histórico preenche o que dá (Campanha, últimos
+  10 fretes, peças pagas) e o resto começa em zero com "* contado desde a versão 0.1.0". "Perdido com danos" = quanto o
+  dano novo da corrida custa para consertar (não é cobrado ali; o reparo pago entra em "gasto"). Tempo de jogo só no
+  jogo com tela. Corrida online conta na cópia do servidor.
+- **Reservado**: `perfil.titulo_atual`, `perfil.titulos_ganhos`, `perfil.moldura_atual` (vazios, sem tela).

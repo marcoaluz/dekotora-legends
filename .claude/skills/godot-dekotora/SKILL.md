@@ -2142,3 +2142,30 @@ Armadilhas:
 - **Armadilha**: script `-s` que usa classes de UI não compila no `_initialize` (os autoloads `AudioBus`/`Settings` ainda
   não existem); carregue o código num `process_frame` (`load(...).new().run(root)`), como faz o executor de testes.
 - Testes `-- --only=voice_picker_t484`; capturas `bash tools/capture_t484.sh`.
+
+## Perfil do jogador (T-485)
+
+- Foto do jogador em qualquer tela: `AvatarDraw.local(gs)` (foto do aparelho se ligada, senão a galeria) →
+  `{id, tex, region, photo}`; outro jogador online: `AvatarDraw.of_loadout(desc)` (SÓ id da galeria). Desenhar:
+  `AvatarDraw.circle(ci, av, centro, r)` (polígono com UV = recorte redondo sem shader) ou `square(ci, av, rect)`;
+  peça do kit `AvatarBadge.make(av, px)` (`chosen` = aro dourado + lâmpada verde, `focused` = aro ciano).
+- Dados: `AvatarCatalog` (`data/profile/avatars.tres`, `AvatarEntry` id/gender/image/face_crop); perfil
+  `ProfileInfo` (`profile.perfil`: avatar, photo, renames, titulo_atual/titulos_ganhos/moldura_atual reservados);
+  `GameState.set_avatar(id)` (ação `set_avatar`, protocolo 37) e `set_avatar_photo(on)`. Arte nova dos bustos:
+  `python -I tools/gen_avatars_t485.py` → `--import`.
+- Foto própria: `AvatarPhoto.import_file(caminho)` / `save_image(img)` (quadrado 256 px; `AvatarPhoto.path` troca o
+  arquivo nos testes); sem `static var` com textura (vazaria na saída). Seletor do sistema:
+  `ProfileActions.pick_photo(titulo, done)` (`DisplayServer.file_dialog_show`; headless = `{"error": "no_picker"}`).
+  Não abra `FileAccess.file_exists` antes de ler: o Android pode devolver `content://`.
+- Nome: `ProfileActions.rename(gs, texto, settings, account)` (NameRules + `NameChange`: 1ª grátis, custo só com
+  `perfil_troca_nome_custo` e preço em `ProfileCoins`; testes `ProfileCoins.test_price`).
+- Carreira: `CareerStats` (`profile.stats`, `schema` próprio; NÃO suba `SAVE_VERSION`: servidor antigo descarta save
+  com versão maior). Ganchos já no `GameState` (compra, reparo, pintura, resultado, prêmio) e no
+  `ServerHost._apply_money_only`. Gasto novo = `CareerStats.note_spend(profile, "parts|trucks|repair|paint", valor)`.
+  Tempo de jogo só com `GameState.count_play_time` (jogo com tela).
+- **Armadilha (placa do resultado)**: a placa da vitória tem 540 de altura em qualquer 16:9/20:9 e o caso
+  `result_long` fica no limite: qualquer linha nova no `ResultHeader` estoura `test_result_t328` (a foto e o nome
+  foram para o fim da faixa do título, sem altura extra).
+- Prints: `bash tools/capture_t485.sh`; demo `-- --screen=profile --profile-demo [--profile-tab=...] [--profile-avatar=ID]
+  [--profile-photo=CAMINHO] [--profile-scroll=end]`; corrida `--decorated --profile-avatar=ID "--profile-name=NOME"`.
+  Testes `-- --only=profile_t485`.

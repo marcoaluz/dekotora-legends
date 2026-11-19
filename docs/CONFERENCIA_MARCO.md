@@ -2302,3 +2302,36 @@ Para decidir (PRECISA MARCO):
 
 O que pode dar errado: se a legenda aparece e não sai som, confira Opções > Áudio > Vozes; no celular mande o logcat
 (linhas `VOZ_T461`, onde = `amostra`).
+
+## T-485 · menu de PERFIL: foto, nome, voz e Carreira (2026-11-19) — A CONFERIR (PC e celular)
+
+O que mudou: no menu principal, no canto de cima, apareceu **a sua foto com o seu nome**. Tocar nela abre o PERFIL,
+com 4 abas: **FOTO** (galeria de avatares ou uma foto sua), **NOME**, **VOZ** e **CARREIRA** (seus números). A foto
+aparece também na abertura do duelo, no mapa da Campanha e na tela de vitória/derrota. Prints:
+`docs/capturas_t485/contact_sheet.png` e a galeria em `docs/capturas_t485/galeria_avatares.png`.
+
+Teste de 5 minutos (PC: Godot, F5; celular: APK novo):
+
+1. **Abrir**: no menu principal toque na foto do canto de cima (ao lado do DINHEIRO). Abre o PERFIL na aba FOTO.
+2. **Trocar a foto pela galeria**: toque num avatar (ex.: o de topete e óculos). Ele ganha o aro dourado e a lâmpada
+   verde, e a foto grande da esquerda muda na hora. VOLTAR: a foto do canto do menu também mudou.
+3. **Foto sua**: toque em "Usar foto do celular" (no PC, "Usar foto do PC"). Abre o seletor de arquivos do próprio
+   aparelho; escolha uma foto. Ela aparece cortada em círculo e escolhida. "Remover foto" volta para a galeria.
+   (Se o celular não abrir o seletor, aparece "Este aparelho não abriu o seletor de arquivos": me avise.)
+4. **Nome**: aba NOME, apague e escreva um nome novo, toque em TROCAR NOME. Deve dizer "Nome trocado". Tente um
+   palavrão ou só 2 letras: deve recusar e explicar por quê. A 2ª troca também é grátis (o custo está desligado).
+5. **Voz masculina e feminina**: aba VOZ, toque no triângulo para ouvir, toque no cartão de uma voz MASCULINA; depois
+   abra FEMININAS e escolha uma. Na próxima corrida o botão VOZ fala com ela.
+6. **Carreira**: aba CARREIRA. Os números contam até o valor. Os que o jogo ainda não guardava aparecem com `*` e a nota
+   "contado desde a versão 0.1.0". Faça uma corrida e volte: "Disputadas" sobe 1.
+7. **Duelo e resultado**: comece uma fase da Campanha: na faixa de baixo da abertura, o seu lado mostra a sua foto e
+   o seu nome; no fim, a faixa VITÓRIA/DERROTA mostra a sua foto e o nome.
+
+Para decidir (PRECISA MARCO):
+- **Custo da troca de nome** depois da primeira: quanto e em que moeda? (hoje desligado e preço 0)
+- **Foto própria no multiplayer**: hoje os outros veem só o avatar da galeria (a foto fica no aparelho). Liberar?
+- **Aprovar os avatares**: os 12 bustos são provisórios, feitos por código. Quer trocar por arte própria? Basta trocar o
+  arquivo em `game/data/profile/avatars.tres` (explicado em `docs/PERFIL.md`).
+
+O que pode dar errado: no celular o seletor de fotos pode devolver um arquivo que o jogo não consegue ler (aparece a
+mensagem e nada trava); protocolo de rede subiu para 37: PC e celular precisam da mesma versão para jogar online.
