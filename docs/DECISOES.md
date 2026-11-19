@@ -2110,7 +2110,7 @@ antigo era mais pesado), +0,7 MB de textura, FPS 147–161 contra 159–172 sem 
   leva `voice`. Cada cliente filtra "Falas fortes" sozinho (troca a fala por uma leve do mesmo gatilho). A fala da
   abertura cheia é calculada em cada cliente pela semente (todos ouvem a mesma).
 - **Som**: barramento "Voice" (volume próprio em Opções > Áudio > Volume das vozes), "VoiceRadio" (rival a mais de 70 m:
-  faixa estreita + leve saturação), "VoiceTunnel" (eco curto no túnel); motor e música abaixam 7 dB durante a fala.
+  faixa estreita + leve saturação), "VoiceTunnel" (eco curto no túnel); motor e música abaixam 7 dB durante a fala (T-463: agora no máximo 4 dB, voltando em 0,25 s; ver a entrada T-463).
   Sem arquivo = legenda e silêncio. Legenda: Português (padrão), + romaji, + japonês e romaji, ou desligada.
 - **Botão no celular**: VOZ entre a buzina e o olho, um pouco acima (nem a área de toque encosta em nenhum botão em nenhuma escala); toque curto =
   provocação padrão da voz; segurar 0,32 s abre a roda (cima provocar, direita educado, esquerda agradecer, baixo xingar),
