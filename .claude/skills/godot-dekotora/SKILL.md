@@ -2169,3 +2169,27 @@ Armadilhas:
 - Prints: `bash tools/capture_t485.sh`; demo `-- --screen=profile --profile-demo [--profile-tab=...] [--profile-avatar=ID]
   [--profile-photo=CAMINHO] [--profile-scroll=end]`; corrida `--decorated --profile-avatar=ID "--profile-name=NOME"`.
   Testes `-- --only=profile_t485`.
+
+## Desempenho: montagem em etapas, threads, aquecimento e pool (T-462)
+
+- Cena pesada: divida o `_ready` em etapas com `StagedBuild` (`add(nome, fração, Callable)`); `StagedBuild.wanted(tree,
+  online, args)` decide: com `SceneFader` + offline + flags da lista `STAGED_OK_FLAGS` = uma etapa por quadro (deixe a
+  raiz em `PROCESS_MODE_DISABLED` até acabar e exponha `is_building()`: o fader espera); senão `run_all()` (testes,
+  headless, online, capturas). Progresso sem forçar quadro: `SceneFader.report(tree, f)`.
+- Aquecer shaders atrás da tela: `await ShaderWarmup.warm_behind_screen(raiz_3d, de, ate)` (menu e garagem) ou
+  `_warm.load_mode = true` (corrida). Picos da abertura vinham do próprio aquecimento rodando durante ela.
+- Geometria pesada em thread: só arrays (`SurfaceTool.commit_to_arrays`) no `WorkerThreadPool`; nós e `ArrayMesh` na
+  thread principal (`RoadMesh/OppositeRoad3D/TerrainPatch.begin_build` + `finish_build`). Cache estático preguiçoso
+  (ex.: `PontesKit.profile()`) tem de ser preenchido antes na thread principal; `Settings` não pode ser lido na thread.
+  Confira a malha: `godot --headless --path game -s res://tools_dev/probe_road_build_t462.gd -- --route=ROTA` (hash igual).
+- **Armadilha (SurfaceTool.commit)**: com superfície vazia o `commit(mesh)` não adiciona nada e o
+  `surface_set_material(count-1)` seguinte pinta a superfície ANTERIOR. Quem trocar por `commit_to_arrays` precisa
+  repetir isso (`OppositeRoad3D._chunk_nodes`) para não mudar a aparência.
+- **Armadilha (saída com segfault)**: lambda conectada a sinal de servidor que nunca dispara no headless
+  (`RenderingServer.frame_pre_draw`) sobrevive ao script e derruba o Godot na saída. Use método (`_on_first_pre_draw`).
+- **Armadilha (`_exit_tree`)**: os filhos saem da árvore ANTES do pai; `is_inside_tree()` do filho já é falso no
+  `_exit_tree` do pai. Para "nunca entrou na árvore" use `get_parent() == null`.
+- Efeitos: `NodePool` (`prewarm` na montagem, `take()` esconde/mostra, `give()` devolve). Nada de `.new()` de nó, malha ou
+  partícula no meio da corrida. Som/fala lidos na hora contam em `AudioBus.sync_loads` / `VoiceCache.sync_loads`.
+- Medir: `bash tools/measure_t462.sh [rota] [quadros]` (corrida, picos e FPS) e `bash tools/measure_t445.sh campaign|garage`.
+  Teste: `-- --only=perf_t462` (9 testes, inclui a proibição de `load()` novo em código da corrida).

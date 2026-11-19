@@ -2335,3 +2335,26 @@ Para decidir (PRECISA MARCO):
 
 O que pode dar errado: no celular o seletor de fotos pode devolver um arquivo que o jogo não consegue ler (aparece a
 mensagem e nada trava); protocolo de rede subiu para 37: PC e celular precisam da mesma versão para jogar online.
+
+## T-462 · desempenho no celular: carregamento e travadinhas (2026-11-19) — A CONFERIR (celular)
+
+O que mudou para você ver (precisa do APK novo que o coordenador gera):
+
+1. **Tela de carregamento viva até o fim**: indo para a corrida, a barra anda de verdade e as dicas trocam o tempo todo
+   (antes a tela ficava parada vários segundos). No fim ela segura um pouco mais (é o jogo "aquecendo" os gráficos) e a
+   abertura do duelo começa **lisa**, sem as engasgadas do primeiro segundo.
+2. **Abrir o jogo e entrar na garagem**: a tela de carregamento não fica mais parada em 74%; ela segura até o menu (ou a
+   garagem) estar pronto para desenhar sem travar.
+3. **Batidas sem engasgo**: faíscas, pedaços, fumaça e o carro acidentado já estão prontos desde a largada.
+4. Nada mudou na aparência (mesma estrada, mesmas luzes e sombras). Se notar QUALQUER diferença visual, me avise.
+
+Roteiro de medição no celular: `docs/DIAG_CELULAR_2026-11.md`, seção 8 ("Desempenho (T-462)"), parte "Roteiro".
+
+Perguntas para você:
+- **P1**: indo para a corrida, a tela de carregamento anima o tempo todo? A abertura do duelo começa sem engasgar?
+- **P2**: quanto tempo (relógio do celular) do toque em CORRER no fim do diálogo até a abertura do duelo aparecer?
+  E de abrir o jogo até o menu? E do menu até a garagem?
+- **P3** (decisão, só se o celular ainda travar na corrida): aceita tirar, na qualidade **Média**, (a) a luz de farol
+  do RIVAL à noite (o farol dele continua aceso, só não ilumina o chão) e/ou (b) o brilho (glow) da tela? São as
+  candidatas mais prováveis no modo do celular (cada luz extra = mais uma passada nos objetos; o glow = uma tela cheia
+  a mais); o custo exato só o seu celular mostra. Hoje nada disso foi mexido.

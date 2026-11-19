@@ -4209,3 +4209,31 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   dano novo da corrida custa para consertar (não é cobrado ali; o reparo pago entra em "gasto"). Tempo de jogo só no
   jogo com tela. Corrida online conta na cópia do servidor.
 - **Reservado**: `perfil.titulo_atual`, `perfil.titulos_ganhos`, `perfil.moldura_atual` (vazios, sem tela).
+
+## 2026-11-19 · T-462 · Desempenho no celular (montagem em etapas, threads, aquecimento, pool)
+
+- **Montagem da corrida em etapas** (`StagedBuild`, `scripts/ui/loading/staged_build.gd`): o mesmo código e a mesma ordem
+  do `_ready` antigo, dividido em 18 etapas com nome (as marcas `LOAD_T208` continuam). Com a tela de carregamento
+  (`SceneFader`), offline e sem flag de depuração, roda **uma etapa por quadro**: a tela anima de verdade e a barra é o
+  progresso real. Testes, headless, servidor e **online** montam tudo de uma vez como antes (online: as mensagens da
+  rede não podem chegar numa corrida pela metade). Qualquer flag de captura/depuração fora da lista
+  `StagedBuild.STAGED_OK_FLAGS` = jeito antigo. `--sync-build` força o antigo, `--staged-build` força as etapas.
+- **Aquecimento dos shaders na tela de carregamento**: o `ShaderWarmup` (T-362) agora roda em "modo carga" atrás da
+  tela opaca, com lotes grandes, antes da abertura do duelo aparecer (corrida), e também no **menu na 1ª abertura** e na
+  **garagem** (`ShaderWarmup.warm_behind_screen`). Antes ele rodava durante a abertura e era ele que dava os picos de
+  100–145 ms do primeiro segundo. Limite de 10 s na tela (`LOAD_MAX_S`); o que sobrar continua na abertura em lotes
+  pequenos.
+- **Geometria da estrada, da outra pista e do terreno numa thread** (`BuildThreads`, `WorkerThreadPool`): a thread só
+  calcula arrays (nada de nó, RenderingServer ou cache estático); os nós são criados de volta na thread principal, na
+  mesma ordem. Conferido por hash: a malha é **idêntica** com e sem thread nas 3 rotas (`tools_dev/probe_road_build_t462.gd`).
+  `--no-build-threads` desliga para comparar.
+- **Pool de efeitos** (`NodePool`): faíscas, pedaços, clarões, fumaça do motor e da freada, pisca-alerta, fumaça e
+  triângulo do carro acidentado são criados na montagem e só mostrados/escondidos na corrida. O trânsito já era um
+  conjunto fixo (T-183). Pedaço quebrado = caixa de 1 m escalada (antes um `BoxMesh` novo por pedaço; mesma aparência).
+- **Sem leitura síncrona na corrida**: as vozes de TODOS os caminhões da corrida (antes só jogador e rival) são lidas em
+  segundo plano na montagem; `AudioBus.sync_loads` e `VoiceCache.sync_loads` contam qualquer leitura na hora; o teste
+  `test_perf_t462` corre 10 s com voz e batida e exige 0, e falha se aparecer `load()` novo em código da corrida fora
+  da lista de funções de montagem.
+- **Não mudou**: aparência (mesma malha, mesmos materiais), import das texturas (já ETC2 com mipmaps no 3D; UI sem
+  compressão de vídeo de propósito), luzes e sombras da Média (sol sem sombra na Média, farol só à noite) — propostas
+  para o Marco decidir em `docs/DIAG_CELULAR_2026-11.md`, seção 8. Protocolo continua 37.

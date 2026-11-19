@@ -317,3 +317,66 @@ Base: `docs/MEDICAO_CELULAR.md` (instalação, medidor e as 6 corridas). Para es
 
 Vozes que faltam gerar: `docs/VOZES_FALTANDO.md` (6 vozes, 141 falas). Causa só-Android: continua não reproduzida no PC;
 o logcat com `VOZ_T461` mostra cada tentativa (achou/tocou/volume do barramento) no APK de teste.
+
+## 8. Desempenho (T-462)
+
+PC = o mesmo da seção 3 (Windows 10, i3-8100 + Radeon RX 580), modo Compatibility, qualidade Média, sem vida do cenário,
+sem chuva, janela 1280×576. "Antes hoje" = o código de antes da T-462 (commit `33bf3980`) medido no mesmo dia e no mesmo
+PC, porque o PC mudou muito de um dia para o outro (a T-460 mediu com outro processo pesado rodando). Celular: **a medir
+pelo Marco** (roteiro abaixo); nenhum número de celular aqui.
+
+### O que mudou
+
+| Item do pedido | O que foi feito | Onde |
+| --- | --- | --- |
+| 1 Aquecer shaders na tela | O `ShaderWarmup` (T-362, 963 tipos de malha na corrida) roda atrás da tela de carregamento em lotes grandes, antes da abertura aparecer; menu (1ª abertura) e garagem também aquecem atrás da tela (1 passada) | `road3d/shader_warmup.gd` (`load_mode`, `warm_behind_screen`), `race_scene_3d.gd`, `ui/main_menu.gd`, `ui/garage_screen.gd` |
+| 2 Pool de objetos | Faíscas, pedaços, clarões, fumaça do motor e da freada, pisca-alerta, fumaça e triângulo do carro acidentado feitos na montagem e reaproveitados; o trânsito já era fixo (T-183) | `road3d/node_pool.gd`, `truck/fx_3d.gd`, `road3d/brake_fx.gd`, `road3d/wreck_fx.gd` |
+| 3 Sem `load()` na corrida | Vozes de todos os caminhões lidas em segundo plano na montagem (antes só jogador e rival: bots da corrida rápida liam na hora); contadores `AudioBus.sync_loads` / `VoiceCache.sync_loads`; teste que corre 10 s e exige 0 e que falha com `load()` novo no código da corrida | `race_scene_3d.gd` (`_setup_voices`), `autoload/audio_bus.gd`, `tests/test_perf_t462.gd` |
+| 4 Montagem em etapas | `_ready` da corrida = 18 etapas (`StagedBuild`), uma por quadro com a tela animando e progresso real; geometria da estrada, da outra pista e do terreno numa thread (malha idêntica, conferida por hash); online/testes/servidor/capturas montam de uma vez como antes | `ui/loading/staged_build.gd`, `road3d/build_threads.gd`, `road_mesh.gd`, `opposite_road_3d.gd`, `terrain_patch.gd`, `scene_fader.gd` |
+| 5 Texturas ETC2/ASTC | Conferido, **nada mudado**: as texturas grandes do cenário, caminhões, murais e guardiões já são VRAM (ETC2) com mipmaps (182 MB de fonte); UI em 2D sem compressão de vídeo de propósito (pixel art, 35 MB lossy + 24 MB lossless); as 485 texturas lossless do 3D somam só 1,1 MB de fonte | `assets/**/*.import` |
+| 6 Chamadas de desenho, luzes, sombras | Conferido, **nada mudado** (mudaria a aparência): na Média o sol não tem sombra (só na Alta, 2 cortes, 90 m), farol `SpotLight3D` por caminhão só à noite, luz do pedágio e do túnel, glow ligado. Propostas para o Marco decidir abaixo | `world_env.gd`, `truck/truck_node.gd` |
+
+### Antes / depois
+
+| Medida | Antes (T-460, 18/11) | Antes hoje (`33bf3980`) | Depois (T-462) | Celular |
+| --- | --- | --- | --- | --- |
+| Diálogo → corrida pronta (tela fecha) | 15,6 s | 8,46 s e 7,66 s | 7,22 s e 6,82 s | a medir no celular |
+| Diálogo → abertura do duelo começa | — | 8,94 s e 7,99 s | 7,36 s e 6,96 s | a medir no celular |
+| Etapa "céu e estrada" | 1.436 ms | 1.192 e 1.206 ms | 192 e 183 ms (thread) | a medir no celular |
+| Etapa "cenário distante" + "pessoas e ambiente" | 2.714 ms | 2.084 e 2.185 ms | 1.109 e 1.070 ms (terreno e outra pista em thread) | a medir no celular |
+| 1º quadro da corrida (render) | 1,2 s | 0,75 a 1,5 s, na frente da abertura | dentro da tela de carregamento (0,6 s) + aquecimento 0,7 s | a medir no celular |
+| Picos > 50 ms na abertura visível | 117 a 150 ms | 8 a 10 picos, até 145 ms | 1 pico de 51–53 ms (no fim do esmaecer) | a medir no celular |
+| Picos > 50 ms na corrida (Viaduto, ~75 s) | 54, 50, 128+67, 63 ms | 0 | 0 | a medir no celular |
+| FPS médio na corrida (Viaduto) | 46 a 50 | 55,6 a 69,3 | 56,7 a 69,2 (igual) | a medir no celular |
+| Chamadas de desenho (Viaduto) | 580 a 705 (pico 1.345) | 599 a 668 (pico 996) | 603 a 674 (pico 929) — igual, nada mudou no cenário | a medir no celular |
+| Triângulos / texturas | 310–440 mil / 98 MB | 463–530 mil / 85,4 MB | 464–525 mil / 85,4 MB (igual) | a medir no celular |
+| Abrir o jogo → tela fecha no menu | 6,9 s (sem a tela) | 6,46 e 6,56 s | 6,65 e 6,93 s (+0,2–0,4 s: aquecimento do menu atrás da tela) | a medir no celular |
+| Menu → garagem (tela fecha) | 8,8 s | 3,34 s | 3,50 s (+0,16 s: aquecimento atrás da tela) | a medir no celular |
+| Peso do APK | 386.862.481 bytes (APK T-460) | — | sem mudança de asset nem de import (+~40 KB de scripts): a confirmar no APK novo | — |
+
+Meta: **sem pico acima de 50 ms na corrida no PC = cumprida** (0 picos; o único que sobra, 51–53 ms, é no esmaecer da tela,
+antes do verde). **Load 30% mais rápido que o medido (14,4/15,6 s) = cumprida** (6,8–7,2 s, −54%). Contra o "antes hoje"
+no mesmo PC o ganho é de 11 a 19% (7,66–8,46 → 6,82–7,22 s) e a abertura do duelo passou a começar lisa. No celular o
+ganho das threads deve ser maior (8 núcleos, GDScript mais lento) e o aquecimento atrás da tela é o que mais conta na
+1ª corrida (sem cache de shader): **a confirmar pelo Marco**.
+
+### Propostas que mudam a aparência (NÃO feitas; decisão do Marco)
+
+| Proposta | Ganho esperado | O que muda na tela |
+| --- | --- | --- |
+| (a) Na Média, sem a luz de farol (`SpotLight3D`) do RIVAL à noite | No Compatibility cada luz extra é mais uma passada em cada objeto que ela toca (a 70 m) | O farol do rival continua aceso; só não ilumina o asfalto à frente dele |
+| (b) Na Média, sem o glow | Uma passada de tela cheia a menos por quadro | Luzes e neon sem halo (fica mais "chapado") |
+| (c) Próximo passo de carregamento (sem mudar a aparência): ferrovia, beira da estrada e cidade na thread | ~1 s a menos no PC | Nada (mesma malha) |
+
+### Roteiro de medição no celular (Marco)
+
+Base: `docs/MEDICAO_CELULAR.md` (instalação, medidor de desempenho e as 6 corridas). Com o APK novo:
+
+| Passo | O que fazer | O que mandar |
+| --- | --- | --- |
+| 1 | Depois de instalar, abrir o jogo **2 vezes** (a 1ª monta o cache de gráficos do celular): cronometrar do toque no ícone até o menu aparecer, nas duas | os 2 tempos |
+| 2 | Menu → GARAGEM: cronometrar até a garagem aparecer | o tempo |
+| 3 | Campanha → CORRER → passar o diálogo: cronometrar do último toque até a abertura do duelo começar. Reparar: a tela de carregamento anima o tempo todo? A abertura começa sem engasgar? | o tempo + sim/não |
+| 4 | OPÇÕES > Avançado > Medidor de desempenho: ligar; jogar a fase f01 até o fim, depois o Viaduto (Trecho 2) na Média | os relatórios (quadros > 50 ms e o "1% pior") |
+| 5 | Numa corrida, bater de propósito 3 ou 4 vezes (faíscas e pedaços) e frear forte | travou na batida? sim/não |
+| 6 | Opcional (com cabo): `adb logcat -s godot` durante o passo 3 e mandar as linhas `LOAD_T208` e `AQUECIMENTO_T362` | o arquivo |
