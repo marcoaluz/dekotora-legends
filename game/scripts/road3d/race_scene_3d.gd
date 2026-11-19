@@ -1448,6 +1448,11 @@ func _open_result(res: Dictionary, next_scene: String, stage: CampaignStageDef =
 	screen.show_result(res)
 	if stage != null:                            # T-369: o chefe reage (bravo e serio / debochando) no canto da tela
 		screen.add_reaction(stage, String(res.get("outcome", "win")) == "win" and int(res.get("position", 1)) == 1)
+		if screen.reaction != null and _voice != null and _voice.vplayer != null:   # T-483: the boss's reaction never
+			var vp: VoicePlayer = _voice.vplayer                                     # plays over his race line
+			screen.reaction.line_started.connect(func(i: int, _e: String) -> void:
+				if i == 0 and is_instance_valid(vp):
+					vp.stop())
 	screen.continue_pressed.connect(func() -> void: SceneFader.go(get_tree(), next_scene))
 
 

@@ -15,6 +15,9 @@ const AUDIO_DIR := "res://assets/audio/voices/"
 const AUDIO_EXTS: Array[String] = [".ogg", ".mp3", ".wav"]
 const SUBS_EN := "res://data/voices/subtitles_en.json"     # T-309: English subtitles (lines + per-voice wording)
 const PLAYER_DEFAULT := "yankii_m35"
+## T-483: a boss with "Falas fortes" off whose lines for a trigger are all strong says a mild line of a close situation
+## (Daigo's 3 taunts are strong: he answered nothing to a provocation).
+const MILD_FALLBACK: Dictionary = {"taunt": ["boost", "intro"], "win": ["pass"], "hit": ["passed"]}
 ## Player's wheel (hold the voice button): slot -> wanted lines, first one in the voice's profile wins.
 ## Missing in the profile = the fallbacks after "|" (so every voice can fill every slot).
 const WHEEL: Array[String] = ["provoke", "polite", "thanks", "insult"]
@@ -223,10 +226,25 @@ static func candidates(voice_id: String, trigger: String, allow_strong: bool) ->
 	if v == null:
 		return out
 	if has_own(voice_id):                      # T-394: a voice with own lines speaks only them (the bank is a reserve)
+		var strong_sits: Array[String] = []
 		for ol in own(voice_id).lines:
 			var l2: VoiceOwnLine = ol as VoiceOwnLine
 			if trigger in l2.triggers and (allow_strong or not l2.strong):
 				out.append(l2.id)
+			elif trigger in l2.triggers and not strong_sits.has(l2.situation):
+				strong_sits.append(l2.situation)
+		if out.is_empty() and not strong_sits.is_empty():   # T-483: "Falas fortes" off and only strong lines answer
+			var sits: Array[String] = strong_sits.duplicate()  # this trigger: a mild line of the same situation, else
+			for s in strong_sits:                              # of a close one (a taunt -> the battle cry, the challenge)
+				for alt in MILD_FALLBACK.get(s, []):
+					if not sits.has(String(alt)):
+						sits.append(String(alt))
+			for sit in sits:
+				for ol2 in own(voice_id).of_situation(sit):
+					if not ol2.strong and not ol2.triggers.is_empty():
+						out.append(ol2.id)
+				if not out.is_empty():
+					break
 		return out
 	for id in v.lines:
 		var l: VoiceLineDef = line(id)

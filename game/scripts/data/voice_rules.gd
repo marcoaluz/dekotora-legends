@@ -26,6 +26,9 @@ const MUST: Array[String] = ["duel_start", "win", "lose"]
 @export var mood_s: float = 6.0                # provoked: s of bad mood (more lines, stronger lines, BotDriver.provoke)
 @export var mood_chance_mul: float = 1.6
 @export var pending_s: float = 1.5             # MUST lines wait this long for the channel
+## T-483: a boss's start/win/lose waits this long (it also cuts a common rival's line and skips the 8 s rule): the
+## result screen comes 2.6 s after the finish, so a lost "you won" line would never be heard.
+@export var boss_pending_s: float = 6.0
 @export var radio_m: float = 70.0              # presentation: farther than this = radio filter
 @export var duck_db: float = -4.0              # presentation: engine and music while someone talks (T-463: was -7; AudioMixDef caps it)
 ## trigger -> chance (0..1) each time it fires (configurable; missing = 0.5)
