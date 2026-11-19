@@ -18,3 +18,5 @@ offset = Vector3(0, 0, 0)
 tri_budget = 0
 rival_id = "boss_kanto"
 notes = "Chefe das fases 1 e 6. Retrato = foto do 3D (T-301); docs/Personagens tem chefe1.png sem as expressões."
+frame_n1 = "res://assets/ui/boss_frames/daigo_tanaka_n1"
+frame_n2 = "res://assets/ui/boss_frames/daigo_tanaka_n2"

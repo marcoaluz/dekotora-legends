@@ -18,3 +18,4 @@ offset = Vector3(0, 0, 0)
 tri_budget = 0
 rival_id = "boss_oyabun"
 notes = "Último chefe (fase 12), nível único: o Oyabun."
+frame_n2 = "res://assets/ui/boss_frames/daichi_shirogane_n2"

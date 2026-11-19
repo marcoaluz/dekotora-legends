@@ -2165,3 +2165,26 @@ Perguntas:
 - As falas dos diálogos são frases japonesas do mesmo clima (provocação, vitória, derrota) e não a tradução exata da
   legenda. Está bom assim, ou quer gravar falas próprias para cada diálogo no ElevenLabs?
 - Faltam gerar 6 vozes (141 falas, lista em `docs/VOZES_FALTANDO.md`). Quer gerar agora ou deixar essas vozes de fora?
+
+## 2026-11-18 · T-479 · Molduras dos chefes — PRECISA MARCO (etapa 1, nada mudou nas telas ainda)
+
+O que olhar (abra no Windows, clicando duas vezes):
+
+1. `docs/capturas_t479/folha_contato.png` — as 12 molduras com o retrato de cada chefe: N1 ao lado da N2, redonda e
+   retangular, em fundo escuro e fundo claro. Última linha = moldura genérica (sem retrato).
+2. `docs/capturas_t479/folha_<chefe>.png` — cada chefe em tamanho grande.
+3. `docs/capturas_t479/animacao_n2.gif` — o brilho que passa e o detalhe que se mexe nas N2 (abra no navegador).
+
+Perguntas:
+
+- **A. Aprova as 12 molduras?** Diga por chefe o que trocar (ex.: "Takeshi N2 com menos lanternas", "dragão do Daichi
+  mais grosso"). Temas e motivos em `docs/MOLDURAS_CHEFES.md`, seção 3.
+- **B. Kanji no selo das N2 (鋼 鬼 祭 風 花 季 黒)?** A regra antiga (T-309) era "nenhum kanji na interface". Opções:
+  (1) aprovar como exceção, igual ao selo 爆走 do logo; (2) tirar o kanji e deixar o selo vazio. Se aprovar, os kanji
+  ainda precisam de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+- **C. Reika Nakamura**: a N1 ficou com chamas-fantasma ROSA (a cor dela), não azul-violeta (que é a cor do Ren). Ok?
+- **D. Campanha**: hoje a foto grande do chefe fica à ESQUERDA; você pediu o card do chefe à DIREITA. Na etapa 2 a da
+  esquerda sai ou fica?
+
+Depois do seu OK a etapa 2 aplica as molduras nas telas (lista em `docs/MOLDURAS_CHEFES.md`, seção 7) e mede o FPS no
+celular.

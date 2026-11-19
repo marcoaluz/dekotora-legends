@@ -2063,3 +2063,18 @@ Armadilhas:
 - Log: `VoiceLog.attempt(...)` imprime `VOZ_T461 ...` com `--voice-log`, tag `voice_log` ou debug no Android.
 - Lista de escolha: `VoicePickList.build(box, gs)` (cadastro passo "voice" e garagem). Vozes faltando:
   `tools_dev/voices_missing_t461.gd` → `docs/VOZES_FALTANDO.md`. Testes `-- --only=t461`.
+
+## Molduras dos chefes (T-479)
+
+- `BossFrames.para(personagem, fase)` (`scripts/ui/kit/boss_frames.gd`): 1-5 N1, 6-10 N2, 11-12 única; sem arquivo =
+  genérica. Dados em `CharacterDef.frame_n1/frame_n2` (prefixo). Componente `scenes/ui/kit/BossPortrait.tscn`
+  (`BossPortrait.make(id, fase, BossFrames.Shape.ROUND, px)`); animação pura `BossPortraitFx` (`apply_time(t)`).
+- Gerar: `-s res://tools_dev/gen_boss_frames_t479.gd` (sem janela) → `--import`; arquivo NOVO: `-- --patch-imports` +
+  `--import` de novo (liga mipmaps). Folhas/GIF (janela): `-s res://tools_dev/boss_frames_sheet_t479.gd -- --out=ABS`.
+- **Armadilha (headless)**: `get_viewport().get_final_transform()` vem com escala minúscula sem tela; o componente usa
+  no mínimo 1 para decidir a textura pequena.
+- **Armadilha (lambda)**: lambda do GDScript copia `int`/`float` locais; contador mudado dentro dela não volta (o
+  `gif_writer.gd` usa variáveis do objeto).
+- **Armadilha (old_names)**: a busca de nomes antigos confunde a palavra genérica com maiúscula no começo (o acento não conta como letra); escreva sempre em minúscula.
+- Glifo de kanji em SVG: `TextServer.font_get_glyph_contours` da NotoSansJP (`orn_c.gd`, `kanji_d`). GIF de revisão:
+  `tools_dev/gif_writer.gd`. Testes `-- --only=boss_frames_t479`.

@@ -281,3 +281,20 @@ caminhão, letreiro); a interface continua sem kanji. Fonte: `tools/gen_t370_dat
 Caminhões renomeados por conflito com nomes novos: `Naniwa Ryū-maru` → `Naniwa Tatsu-maru` (tatsu também é "dragão");
 `Kurogane-maru` (do Yakuza) → `Shirogane-maru` (Kurogane agora é o sobrenome do Ren). Romaji, sem kanji na interface.
 
+
+## T-479: kanji dos selos das molduras dos chefes (PENDENTE DE NATIVO)
+
+Proposta do Claude, **não conferida por falante nativo**. Aparece no selo redondo da moldura N2 (e da moldura única)
+de cada chefe (`game/assets/ui/boss_frames/<id>_kanji.svg`, desenho da fonte NotoSansJP). É um kanji sozinho, como
+emblema; fica numa camada separada (`BossFrames.show_kanji`) porque a interface não usa kanji (T-309) e o Marco ainda
+precisa aprovar a exceção (`docs/MOLDURAS_CHEFES.md`).
+
+| Chefe | Kanji | Leitura | Ideia (de onde veio) | Revisado por nativo? |
+| --- | --- | --- | --- | --- |
+| Daigo Tanaka | 鋼 | hagane | aço; da música 鋼の魂 | não |
+| Reika Nakamura | 鬼 | oni | demônio; das músicas 鬼火 e 紅蓮の牙 | não |
+| Takeshi Mori | 祭 | matsuri | festival de Shōnan | não |
+| Ren Kurogane | 風 | kaze | vento; da música 風を追い越して | não |
+| Miyuki Kanzaki | 花 | hana | flor; da música 花よ、もう一度 | não |
+| Renji Kuroda | 季 | ki | estação do ano; da música 帰らぬ季節 | não |
+| Daichi Shirogane | 黒 | kuro | preto; da música 黒い旅路 | não |

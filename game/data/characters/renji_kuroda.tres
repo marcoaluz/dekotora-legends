@@ -18,3 +18,4 @@ offset = Vector3(0, 0, 0)
 tri_budget = 0
 rival_id = "boss_suit"
 notes = "Último chefe (fase 11), nível único."
+frame_n2 = "res://assets/ui/boss_frames/renji_kuroda_n2"

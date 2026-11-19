@@ -49,6 +49,7 @@ CHARACTERS = [
     ("kaito", "Kaito", "", "海斗", "protagonist", "", PORT + "male_protagonist.png", "", "", "Protagonista (escolha do jogador). Voz a escolher."),
     ("aiko", "Aiko", "", "愛子", "protagonist", "", PORT + "female_protagonist.png", "", "", "Protagonista (escolha do jogador). Voz a escolher."),
 ]
+SINGLE_FRAME = ["renji_kuroda", "daichi_shirogane"]   # T-479: chefes de nível único (só frame_n2)
 OLD_CHARACTER_FILES = ["ryu", "reika", "gen", "yuma", "kikuno", "todo", "shishido"]   # T-380: viraram os ids novos
 OLD_STAGE_FILES = ["ch1_boss_ryu", "ch1_boss_punk", "ch1_boss_veteran", "ch1_boss_drift", "ch1_boss_geisha", "ch1_boss_suit",
                    "ch1_boss_oyabun"]
@@ -59,6 +60,13 @@ def char_tres(c):
     cid, name, nick, kanji, role, model, portrait, voice, rival, notes = c
     tri = 16511 if model else 0
     anims = '"comer", "mapa", "acenar"' if model else ""
+    # T-479: molduras dos chefes (BossFrames); Renji e Daichi só têm a N2 (nível único).
+    frames = ""
+    if role == "boss":
+        fdir = "res://assets/ui/boss_frames/"
+        if cid not in SINGLE_FRAME:
+            frames += f'frame_n1 = "{fdir}{cid}_n1"\n'
+        frames += f'frame_n2 = "{fdir}{cid}_n2"\n'
     return f'''[gd_resource type="Resource" script_class="CharacterDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/character_def.gd" id="1_cd"]
@@ -79,7 +87,7 @@ offset = Vector3(0, 0, 0)
 tri_budget = {tri}
 rival_id = "{rival}"
 notes = "{notes}"
-'''
+{frames}'''
 
 
 def _q(s):

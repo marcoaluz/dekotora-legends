@@ -18,3 +18,5 @@ offset = Vector3(0, 0, 0)
 tri_budget = 0
 rival_id = "boss_punk"
 notes = "Chefe das fases 2 e 8."
+frame_n1 = "res://assets/ui/boss_frames/reika_nakamura_n1"
+frame_n2 = "res://assets/ui/boss_frames/reika_nakamura_n2"

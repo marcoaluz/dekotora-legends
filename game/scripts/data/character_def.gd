@@ -25,6 +25,10 @@ extends Resource
 @export var tri_budget: int = 0                # triangles allowed on the phone (0 = no 3D model)
 @export var rival_id: String = ""              # RivalDef this character races as ("" = does not race)
 @export var notes: String = ""
+## T-479: portrait frames (BossFrames). Prefix of the frame set, e.g. "res://assets/ui/boss_frames/daigo_tanaka_n1"
+## (+ "_round.svg", "_rect.svg"...). "" = none (the generic kit frame). Single-level bosses only have frame_n2.
+@export var frame_n1: String = ""
+@export var frame_n2: String = ""
 
 
 func races() -> bool:

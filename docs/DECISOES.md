@@ -4061,3 +4061,23 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Abertura do duelo**: quando o rival fala na entrada das faixas, o 2º taiko (o mais baixo) não toca por cima.
 - **Log das vozes** (`VOZ_T461`): só com `--voice-log`, a tag de exportação `voice_log` ou build de debug no Android.
   Como hoje todo APK (inclusive o final) sai com `--export-debug`, o log aparece também no final; é só texto no logcat.
+
+## 2026-11-18 · T-479 · Molduras dos chefes (etapa 1, esperando o Marco)
+
+- **Molduras por nível**: fases 1-5 = N1 (simples, sem animação), 6-10 = N2 (mesma ideia evoluída, animada), 11 e 12 =
+  moldura única no padrão N2 (Renji Kuroda, Daichi Shirogane). Regra única em `BossFrames.para(personagem, fase)`.
+  Sem moldura ou arquivo faltando = moldura genérica do kit, sem erro. Detalhes: `docs/MOLDURAS_CHEFES.md`.
+- **Cor nova fora da paleta do kit**: ouro rosado `#e8a48a`, só na N2 da Miyuki Kanzaki (o pedido era "ouro rosado"; o
+  bronze do kit é laranja demais). O teste `test_boss_frames_t479` confere que todo SVG das molduras só usa a paleta
+  do kit + esta cor.
+- **Reika Nakamura, N1: chamas-fantasma rosa** (não azul-violeta como no pedido): azul-violeta é a cor do Ren Kurogane;
+  rosa-magenta é a cor dela (cabelo) e o neon do kit.
+- **Kanji no selo (A DECIDIR pelo Marco)**: o selo das N2 leva um kanji (鋼 鬼 祭 風 花 季 黒), o que vai contra a regra
+  T-309 (sem kanji na interface). Fica numa camada separada: `BossFrames.show_kanji = false` tira o kanji e o selo
+  continua vazio. Kanji pendentes de nativo em `docs/REVISAO_JAPONES.md`.
+- **Arquivos**: SVG grande (redonda 512x512, retangular 464x580) importado sem perda e com mipmaps (como os brasões do
+  kit; a interface do projeto não usa ETC2) + PNG pequeno de 192 px para mapa/cards. Partes animadas em camadas
+  separadas (brilho `_glow.svg`, sprite `_fx.svg`), animação por funções puras do tempo (`BossPortraitFx`).
+  "Reduzir efeitos" desliga brilho, pulso e partículas; celular = metade das partículas, sem blur.
+- **Nome da cena**: `BossPortrait.tscn` em PascalCase porque foi o nome pedido (como `TelaCarregamento.tscn` da T-473);
+  o resto do kit continua em snake_case.
