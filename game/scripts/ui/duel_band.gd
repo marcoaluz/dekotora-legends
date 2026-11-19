@@ -181,7 +181,13 @@ func _band(i: int, slide: float, w: float, h: float) -> void:
 	draw_rect(Rect2(r.position.x + (r.size.x - 4.0 if right else 0.0), r.position.y + 5, 4, r.size.y - 10), accent)
 	var col: Color = c.get("color", Color.WHITE)
 	var pc := Vector2(r.end.x - 25.0, r.position.y + 21.0) if right else Vector2(r.position.x + 25.0, r.position.y + 21.0)
-	_crest(pc, 15.0, col, String(c.get("crest", "")), accent, right, String(c.get("portrait", "")))
+	if c.get("avatar", null) is Dictionary and (c["avatar"] as Dictionary).get("tex", null) != null:   # T-485: Profile photo
+		var sq := Rect2(pc - Vector2(18, 18), Vector2(36, 36))
+		draw_rect(sq, Color(0, 0, 0, 0.6))
+		AvatarDraw.square(self, c["avatar"], sq.grow(-1.0))
+		draw_rect(sq, accent, false, 1.5)
+	else:
+		_crest(pc, 15.0, col, String(c.get("crest", "")), accent, right, String(c.get("portrait", "")))
 	var tx: float = r.position.x + (14.0 if right else 48.0)
 	var tw: float = bw - 62.0
 	var al: int = HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT

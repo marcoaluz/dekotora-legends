@@ -1520,6 +1520,8 @@ func _setup_intro(args: PackedStringArray) -> void:
 			for e in Net.pending_setup["grid"]:
 				if int(e["idx"]) == k:
 					cards.append(DuelCards.online(e, sim.trucks[k], int(Net.pending_setup["seed"])))
+					if k == player:               # T-485: on my screen, my own Profile photo (the others see the gallery one)
+						cards[-1]["avatar"] = AvatarDraw.local(gs)
 		if _net_racing:
 			kind = DuelPlan.NONE
 	else:

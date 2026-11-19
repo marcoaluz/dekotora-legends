@@ -155,6 +155,8 @@ func _sanitize_loadout(player_code: String, requested: Dictionary) -> Dictionary
 		desc["horn"] = String(requested["horn"])
 	if requested.has("voice") and VoiceReady.selectable(String(requested["voice"])):   # T-276: voz e so som (T-461: com audio)
 		desc["voice"] = String(requested["voice"])
+	if AvatarCatalog.has(String(requested.get("avatar", ""))):   # T-485: so um id da GALERIA (foto propria nunca chega aqui)
+		desc["avatar"] = String(requested["avatar"])
 	return desc
 
 
@@ -322,4 +324,5 @@ func _finish_room(room: Room) -> void:
 func _apply_money_only(gs: Node, res: Dictionary) -> void:
 	gs.profile["money"] = gs.money() + int(res["pay"])
 	gs.profile["fame"] = gs.fame() + int(res["fame"])
+	CareerStats.note_race(gs.profile, res)          # T-485: a corrida conta na Carreira (sem dano gravado)
 	gs.save_profile()
