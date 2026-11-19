@@ -38,20 +38,6 @@ audio_durations = {
 }
 uso = "chefe"
 status = "pronta"
-display_name = "Chefe 7 (rascunho)"
-design_pt = "Homem japonês de 62 anos, a voz mais grave e pesada do jogo, fala muito lenta, cada frase é uma sentença; patriarca (oyabun) da Dinastia Cromada. Sugestão: dialeto de Hiroshima (-jaken, -ken), a confirmar com o Marco."
-pitch = "grave"
-rhythm = "lento"
-dialect = "hiroshima"
-fx_pitch = 0.95
-fx_speed = 0.92
-exclusive_lines = {
-"boss_intro": "",
-"boss_defeat": "",
-"boss_win": ""
-}
-uso = "chefe"
-status = "escolhida"
 display_name = "Homem_voz_forte_centrada · Daichi Shirogane"
 design_pt = "Homem japonês maduro (uns 50 anos), a voz mais grave e escura do elenco, forte e centrada, lenta, com quedas fundas no fim das frases; no jogo é o Oyabun (washi, -ja), cada frase é uma sentença."
 pitch = "grave"

@@ -39,20 +39,6 @@ audio_durations = {
 }
 uso = "chefe"
 status = "pronta"
-display_name = "Chefe 2 (rascunho)"
-design_pt = "Mulher japonesa de 26 anos, voz média e brilhante com um leve rouco, sarcástica e teatral, gíria de rua de Tóquio rápida e segura; rainha de gangue que trata o viaduto como o palco dela."
-pitch = "medio"
-rhythm = "rapido"
-dialect = "padrao"
-fx_pitch = 1.03
-fx_speed = 1.05
-exclusive_lines = {
-"boss_intro": "",
-"boss_defeat": "",
-"boss_win": ""
-}
-uso = "chefe"
-status = "escolhida"
 display_name = "Mulher_jovem_animada · Reika Nakamura"
 design_pt = "Mulher japonesa jovem (uns 22 anos), voz aguda e brilhante, animada, ritmo médio com subidas teatrais; no jogo é a rainha gótica do viaduto (fala de Tóquio, atashi)."
 pitch = "agudo"

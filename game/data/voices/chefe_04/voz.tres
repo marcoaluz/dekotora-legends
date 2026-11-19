@@ -39,20 +39,6 @@ audio_durations = {
 }
 uso = "chefe"
 status = "pronta"
-display_name = "Chefe 4 (rascunho)"
-design_pt = "Rapaz japonês de 21 anos, tenor leve e aéreo, relaxado e zombeteiro, arrasta as palavras e de repente acelera, ri fácil; piloto de drift que desce a serra de lado à noite."
-pitch = "agudo"
-rhythm = "rapido"
-dialect = "padrao"
-fx_pitch = 1.04
-fx_speed = 1.06
-exclusive_lines = {
-"boss_intro": "",
-"boss_defeat": "",
-"boss_win": ""
-}
-uso = "chefe"
-status = "escolhida"
 display_name = "Homem_voz_energica_jovem · Ren Kurogane"
 design_pt = "Rapaz japonês jovem (uns 20 anos), voz aguda e enérgica, fala rápida e solta, muita melodia; no jogo é o piloto de drift convencido (ore, -ssho, maji)."
 pitch = "agudo"

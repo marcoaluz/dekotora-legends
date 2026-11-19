@@ -39,20 +39,6 @@ audio_durations = {
 }
 uso = "chefe"
 status = "pronta"
-display_name = "Chefe 3 (rascunho)"
-design_pt = "Homem japonês de 66 anos, voz grave e áspera de velho caminhoneiro do litoral, fala devagar com pausas, teimoso e bem-humorado, ri baixo; fala de velho (washi, -ja)."
-pitch = "grave"
-rhythm = "lento"
-dialect = "padrao"
-fx_pitch = 0.97
-fx_speed = 0.94
-exclusive_lines = {
-"boss_intro": "",
-"boss_defeat": "",
-"boss_win": ""
-}
-uso = "chefe"
-status = "escolhida"
 display_name = "Homem_Adulto_gord · Takeshi Mori"
 design_pt = "Homem japonês adulto (uns 45 anos), voz de altura média, redonda e calorosa, ritmo médio, bem-humorado; no jogo fala como velho caminhoneiro (washi, -ja, -nō)."
 pitch = "medio"

@@ -61,20 +61,6 @@ audio_durations = {
 }
 uso = "chefe"
 status = "pronta"
-display_name = "Chefe 6 (rascunho)"
-design_pt = "Homem japonês de 52 anos, voz média, nítida e cortante, keigo de negócios frio e preciso, frases curtas, nenhuma emoção sobrando; presidente de empresa de transporte."
-pitch = "medio"
-rhythm = "medio"
-dialect = "padrao"
-fx_pitch = 1.0
-fx_speed = 1.0
-exclusive_lines = {
-"boss_intro": "",
-"boss_defeat": "",
-"boss_win": ""
-}
-uso = "chefe"
-status = "escolhida"
 display_name = "Homem_Jovem_boa · Renji Kuroda"
 design_pt = "Homem japonês adulto jovem (uns 32 anos), voz grave, escura e macia, quase monótona, ritmo lento e controlado; no jogo é o Presidente de terno (keigo de negócios frio)."
 pitch = "grave"

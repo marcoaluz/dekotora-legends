@@ -39,20 +39,6 @@ audio_durations = {
 }
 uso = "chefe"
 status = "pronta"
-display_name = "Chefe 1 (rascunho)"
-design_pt = "Homem japonês de 34 anos de Osaka, barítono grave e rouco (fumante), fala kansai-ben alto e rápido, convencido e debochado, ri do peito; dono de dekotora que desceu de Naniwa para dominar a serra. Falante nativo de Kansai."
-pitch = "grave"
-rhythm = "rapido"
-dialect = "kansai"
-fx_pitch = 0.98
-fx_speed = 1.04
-exclusive_lines = {
-"boss_intro": "",
-"boss_defeat": "",
-"boss_win": ""
-}
-uso = "chefe"
-status = "escolhida"
 display_name = "Homem_Jovem_adulto_ch1 · Daigo Tanaka"
 design_pt = "Homem japonês jovem-adulto (uns 28 anos), voz mais aguda que a média masculina, clara e projetada, fala rápida e expressiva, sobe e desce muito; no jogo fala kansai-ben (dialeto de Osaka) de quem desceu de Naniwa."
 pitch = "agudo"

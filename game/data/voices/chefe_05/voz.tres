@@ -62,20 +62,6 @@ audio_durations = {
 }
 uso = "chefe"
 status = "pronta"
-display_name = "Chefe 5 (rascunho)"
-design_pt = "Mulher japonesa de 34 anos, voz suave, elegante e sem pressa, fala educada no dialeto de Kyoto (kyō-kotoba: -dosu, -haru, -okureyasu), sorriso na voz mas fria por dentro; gueixa de ouro do litoral."
-pitch = "medio"
-rhythm = "lento"
-dialect = "kyoto"
-fx_pitch = 0.99
-fx_speed = 0.93
-exclusive_lines = {
-"boss_intro": "",
-"boss_defeat": "",
-"boss_win": ""
-}
-uso = "chefe"
-status = "escolhida"
 display_name = "MUlher_voz_normal · Miyuki Kanzaki"
 design_pt = "Mulher japonesa adulta (uns 30 anos), voz de altura média e timbre escuro, calma e controlada; no jogo é a Gueixa de Ouro, educada e fria por trás do sorriso (fala de Kyoto leve: -dosu, -e, ōkini)."
 pitch = "medio"
