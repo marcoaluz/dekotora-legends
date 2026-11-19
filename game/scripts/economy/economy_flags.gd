@@ -9,7 +9,8 @@ extends Resource
 
 const PATH := "res://data/economy/flags.tres"
 const USER_PATH := "user://economy_flags.json"
-const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "estrelas", "ganchos_anuncio", "ganchos_gemas"]
+const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "estrelas", "ganchos_anuncio", "ganchos_gemas",
+		"perfil_troca_nome_custo"]
 
 @export var combustivel: bool = false        # fuel tank: freight/stage races spend 1, refill over real time
 @export var reparo_tempo: bool = false       # repair: free with a wait (queue) or paid now (cheaper factor)
@@ -17,6 +18,7 @@ const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "est
 @export var estrelas: bool = false           # truck level (stars): +6% freight per level, progress bar
 @export var ganchos_anuncio: bool = false    # shows the (stub) "watch an ad" buttons as "coming soon"
 @export var ganchos_gemas: bool = false      # shows the (stub) "use gems" buttons as "coming soon"
+@export var perfil_troca_nome_custo: bool = false   # T-485: name changes after the 1st cost coins (ProfileCoins stub, price 0)
 
 ## Tests: true = only flags.tres (or the instance given to use_for_tests); no user file, no command line.
 static var testing: bool = false

@@ -46,10 +46,30 @@ var campaign_outro: Dictionary = {}
 var rival_test: Dictionary = {}
 
 var _part_cache: Dictionary = {}
+## T-485: Carreira > tempo de jogo. Only the game on a screen counts (never the server's profiles nor the tests).
+var count_play_time: bool = false
+var _play_mark: int = -1
 
 
 func _ready() -> void:
+	count_play_time = DisplayServer.get_name() != "headless" and not "--server" in OS.get_cmdline_user_args()
+	_play_mark = Time.get_ticks_msec()
 	load_profile()
+
+
+## T-485: closing / leaving the app keeps the play time of this session (saved only when it is worth it).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
+		if count_play_time and _play_mark >= 0 and Time.get_ticks_msec() - _play_mark > 20000 and not profile.is_empty():
+			save_profile()
+
+
+func _fold_play_time() -> void:
+	if not count_play_time or _play_mark < 0:
+		return
+	var now: int = Time.get_ticks_msec()
+	CareerStats.add_play_time(profile, float(now - _play_mark) / 1000.0)
+	_play_mark = now
 
 
 # ---------------------------------------------------------------- perfil
@@ -77,6 +97,8 @@ func new_profile() -> void:
 		"player_code": _make_player_code(),
 	}
 	EcoProfile.ensure(profile)                         # T-434: tanque cheio, contadores do dia, relogio
+	ProfileInfo.ensure(profile)                        # T-485: avatar, trocas de nome, campos reservados
+	CareerStats.fresh(profile)                         # T-485: Carreira conta tudo desde o comeco
 	for id in DEFAULT_PARTS:
 		var d: PartDef = part(id)
 		if d != null:
@@ -115,6 +137,10 @@ func load_profile() -> void:
 func migrate_profile() -> bool:
 	var changed: bool = false
 	if EcoProfile.migrate(profile):                  # T-434: save v1 -> v2 (dinheiro, pecas e dano iguais; tanque cheio)
+		changed = true
+	if ProfileInfo.ensure(profile):                  # T-485: perfil (avatar, trocas de nome, titulo/moldura reservados)
+		changed = true
+	if CareerStats.migrate(profile):                 # T-485: Carreira (versao propria `stats.schema`; o resto parte do zero)
 		changed = true
 	if ProfileBuilds.migrate(profile):               # T-273: montagem por cabine/carga; a atual fica com as em uso
 		changed = true
@@ -310,6 +336,7 @@ func take_retired_notice() -> int:
 ## Escrita atomica: grava num arquivo temporario e renomeia (nao corrompe se o app fechar no meio).
 ## Cada gravacao incrementa `rev` (usada para sincronizar perfil offline/online).
 func save_profile() -> void:
+	_fold_play_time()                                # T-485: tempo de jogo desta sessao
 	profile["rev"] = int(profile.get("rev", 0)) + 1
 	var tmp: String = save_path + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -464,6 +491,8 @@ func buy(d: PartDef) -> bool:
 	profile["money"] = money() - price
 	add_owned(d)
 	(profile["owned"][String(d.id)] as Dictionary)["paid"] = price   # T-434: revenda = 50% do que pagou
+	CareerStats.note_spend(profile, "parts", price)   # T-485
+	CareerStats.note_part_bought(profile, String(d.rarity))
 	save_profile()
 	_act("buy_part", String(d.id))
 	profile_changed.emit()
@@ -500,6 +529,7 @@ func buy_body(id: String) -> bool:
 		return false
 	var bd: BodyDef = BodyDef.find(id)
 	profile["money"] = money() - EcoGame.body_price(bd.price)
+	CareerStats.note_spend(profile, "trucks", EcoGame.body_price(bd.price))   # T-485
 	if not profile.has("owned_bodies"):
 		profile["owned_bodies"] = {}
 	profile["owned_bodies"][id] = true
@@ -652,6 +682,23 @@ func set_voice(id: String) -> bool:
 	return true
 
 
+## T-485: avatar da galeria (Perfil > FOTO). E o unico dado de foto que vai ao servidor (so o id). Tira a foto propria.
+func set_avatar(id: String) -> bool:
+	if not ProfileInfo.set_avatar(profile, id):
+		return false
+	save_profile()
+	_act("set_avatar", id)
+	profile_changed.emit()
+	return true
+
+
+## T-485: mostra (ou nao) a foto do aparelho neste aparelho. A foto nunca vai ao servidor nem ao save.
+func set_avatar_photo(on: bool) -> void:
+	ProfileInfo.set_use_photo(profile, on)
+	save_profile()
+	profile_changed.emit()
+
+
 # ---------------------------------------------------------------- cor L/R e letreiro (T-211)
 
 ## Estilo de uma peca da oficina: {"color": id de DecoColorDef, "sign": celula do letreiro}; vazio = de fabrica.
@@ -699,6 +746,7 @@ func set_part_color(id: String, color: String) -> bool:
 	if money() < cost:
 		return false
 	profile["money"] = money() - cost
+	CareerStats.note_spend(profile, "paint", cost)     # T-485 (cor, luz, LED do retrovisor)
 	_style_of(id)["color"] = color
 	save_profile()
 	_act("set_part_color", "%s:%s" % [id, color])
@@ -804,6 +852,7 @@ func set_part_ledopt(id: String, on: bool) -> bool:
 	if money() < cost:
 		return false
 	profile["money"] = money() - cost
+	CareerStats.note_spend(profile, "paint", cost)     # T-485 (cor, luz, LED do retrovisor)
 	_style_of(id)["ledopt"] = 1 if on else 0
 	save_profile()
 	_act("set_part_ledopt", "%s:%d" % [id, 1 if on else 0])
@@ -843,6 +892,7 @@ func set_part_light(id: String, role: String, light: String) -> bool:
 	if money() < cost:
 		return false
 	profile["money"] = money() - cost
+	CareerStats.note_spend(profile, "paint", cost)     # T-485 (cor, luz, LED do retrovisor)
 	if light == _factory_light(id, role):
 		_style_of(id).erase(role)                   # de volta a luz de fabrica da cor
 	else:
@@ -1056,6 +1106,7 @@ func buy_mech(id: String) -> bool:
 	if can_buy_mech(id) != "":
 		return false
 	profile["money"] = money() - EcoGame.mech_price(int(mech_def(id).get("price")))
+	CareerStats.note_spend(profile, "parts", EcoGame.mech_price(int(mech_def(id).get("price"))))   # T-485
 	(profile["owned_mech"] as Dictionary)[id] = true
 	save_profile()
 	_act("buy_mech", id)
@@ -1136,6 +1187,7 @@ func truck_descriptor() -> Dictionary:
 		"body": _usable_body(), "cab": CabCatalog.normalize(profile.get("cab", "")),
 		"horn": installed_horn(),                                  # T-173: os outros ouvem a buzina certa (protocolo 7)
 		"voice": player_voice(),                                   # T-276: voz do botao de voz (protocolo 27)
+		"avatar": ProfileInfo.avatar(profile),                     # T-485: SO o id da galeria (nunca a foto; protocolo 37)
 		"systems": {"engine": float(profile["systems"]["engine"]), "steering": float(profile["systems"]["steering"])},
 	}.merged(Contracts.sim_fields(pending_contract))
 
@@ -1354,6 +1406,7 @@ func repair_part(id: String) -> bool:
 		return false
 	var d: PartDef = part(id)
 	profile["money"] = money() - c
+	CareerStats.note_spend(profile, "repair", c)      # T-485
 	(profile["owned"][id] as Dictionary).merge({"dur": d.durability, "broken": false, "scratch": 0.0}, true)   # T-434: guarda `paid`
 	save_profile()
 	_act("repair_part", id)
@@ -1366,6 +1419,7 @@ func repair_system(system: String) -> bool:
 	if c <= 0 or money() < c:
 		return false
 	profile["money"] = money() - c
+	CareerStats.note_spend(profile, "repair", c)      # T-485
 	profile["systems"][system] = 100.0
 	save_profile()
 	_act("repair_system", system)
@@ -1431,6 +1485,7 @@ func buy_new_replacement(id: String) -> bool:
 		return false
 	var price: int = EcoGame.part_price(d)
 	profile["money"] = money() - price
+	CareerStats.note_spend(profile, "parts", price)   # T-485: peca nova no lugar da quebrada
 	profile["owned"][id] = {"dur": d.durability, "broken": false, "scratch": 0.0, "paid": price}
 	save_profile()
 	_act("buy_new", id)
@@ -1477,6 +1532,8 @@ func apply_action(action: String, arg: String) -> bool:
 			return true
 		"set_voice":                                  # T-276
 			return set_voice(arg)
+		"set_avatar":                                 # T-485: so ids da galeria (AvatarCatalog)
+			return set_avatar(arg)
 		"set_part_color":                             # T-211: "id:cor"
 			var pc: PackedStringArray = arg.split(":")
 			return pc.size() == 2 and set_part_color(pc[0], pc[1])
@@ -1535,6 +1592,7 @@ func apply_action(action: String, arg: String) -> bool:
 func apply_race_result(res: Dictionary, route_id: String, truck: TruckSim) -> void:
 	res["grade"] = RaceGrade.of(res)                                  # T-308: grade and highlights for the result screen
 	res["highlights"] = RaceHighlights.apply(profile, res, route_id)  # (before the route record below is overwritten)
+	var stat_info: Dictionary = _race_stat_info(truck)                # T-485: Carreira (antes de gravar o dano)
 	profile["money"] = money() + int(res["pay"])
 	profile["fame"] = fame() + int(res["fame"])
 	for p in truck.loadout:
@@ -1571,9 +1629,25 @@ func apply_race_result(res: Dictionary, route_id: String, truck: TruckSim) -> vo
 			hist.resize(10)
 		refresh_contracts(false)
 		pending_contract = {}
+	stat_info["damage_yen"] = maxi(total_repair_cost() - int(stat_info["repair_before"]), 0)
+	CareerStats.note_race(profile, res, stat_info)                    # T-485
 	last_result = res
 	save_profile()
 	profile_changed.emit()
+
+
+## T-485: what the Carreira needs from a race, read BEFORE the profile gets the new damage: freight (a contract was
+## being delivered), km, top speed, crashes, parts that break now and the repair bill before (damage = the difference).
+func _race_stat_info(truck: TruckSim) -> Dictionary:
+	var broke: int = 0
+	if truck != null:
+		for p in truck.loadout:
+			var own: Variant = (profile["owned"] as Dictionary).get(String(p["id"]), null)
+			if bool(p["broken"]) and own is Dictionary and not bool((own as Dictionary).get("broken", false)):
+				broke += 1
+	return {"freight": not pending_contract.is_empty(), "broke": broke, "repair_before": total_repair_cost(),
+		"km_m": maxf(truck.z, 0.0) if truck != null else 0.0, "top_speed": truck.top_speed if truck != null else 0.0,
+		"crashes": truck.side_hits + truck.jolts if truck != null else 0}
 
 
 func route_unlocked(r: RouteDef) -> bool:
@@ -1678,6 +1752,7 @@ func apply_campaign_result(res: Dictionary) -> Dictionary:
 		rw["money"] = EcoGame.stage_reward_money(int(rw["money"]))   # T-434: premio x0,5 (o que a tela mostra = o creditado)
 		var key: String = "money_real" if profile.has("money_real") else "money"   # modo de teste: o premio e real
 		profile[key] = int(profile.get(key, 0)) + int(rw["money"])
+		CareerStats.note_earned(profile, int(rw["money"]))   # T-485
 		profile["fame"] = int(profile.get("fame", 0)) + int(rw["fame"])
 		for pid in String(rw["part"]).split(",", false):
 			var d: PartDef = part(pid.strip_edges())

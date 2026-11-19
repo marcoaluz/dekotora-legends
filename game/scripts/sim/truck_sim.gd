@@ -103,6 +103,7 @@ var shoved: int = 0                     # vezes que foi empurrado para outra fai
 var jolt_t: float = 0.0
 var jolt_side: int = 0                  # onde bateu: -1 esquerda, 0 frente, +1 direita (para que lado balanca)
 var jolts: int = 0                      # batidas que custaram velocidade (testes/estatistica)
+var top_speed: float = 0.0              # T-485: maior velocidade da corrida (m/s; so estatistica, nao muda a fisica)
 
 
 func set_mass(parts_kg: float = 0.0, cargo_kg_: float = DEFAULT_CARGO) -> void:
@@ -320,6 +321,7 @@ func step(dt: float, cmd: Commands, track: Track) -> void:
 	x = clampf(x, -1.6, 1.6)   # limite fisico (fora do acostamento)
 	# 4) avanco
 	z += speed * dt
+	top_speed = maxf(top_speed, speed)                     # T-485: Carreira (so leitura)
 	# 5) track events (T-139): cones, stopped vehicles and lane ends keep the truck out of the closed area
 	event_contact = {} if track.events.is_empty() else EventContact.truck(track.events, self, dt)
 	gear = engine.gear
