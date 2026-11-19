@@ -3,6 +3,7 @@ extends SceneTree
 ## Perfil de teste (user://test_profile_t445.json; nunca o do Marco), piloto ja escolhido, 1a etapa da Campanha.
 ##   --flow=campaign : menu -> Campanha (tela do rival) -> CORRER (dialogo) -> corrida (abertura) -> resultado -> menu
 ##   --flow=garage   : menu -> garagem -> menu
+##   --flow=opening  : T-462: abertura de verdade (SceneFader + tela de carregamento) ate a tela fechar
 ## Cada passo imprime o tempo do comando (ms), o tempo ate o 1o quadro desenhado depois dele e os quadros > 50 ms.
 ## Uso: godot --path game --rendering-method gl_compatibility --resolution 1280x576 -s res://tools_dev/measure_load_t445.gd
 ##          -- --flow=campaign --quality=1 --life=off [--menu-wait=3] [--no-prefetch] [--intro-wait=10]
@@ -22,6 +23,8 @@ var _prefetch_done: bool = false
 var _hold: Array = []                  # experiment: --hold=ABS_LIST preloads these resources in the menu
 var _hold_file: String = ""
 const RACE := "res://scenes/race/race3d.tscn"
+var _closed_ms: int = -1               # T-462 --flow=opening: when the loading screen closed
+var _last_spike_ms: int = 0
 
 
 func _initialize() -> void:
@@ -43,6 +46,9 @@ func _initialize() -> void:
 	RenderingServer.frame_post_draw.connect(_on_drawn)
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
 	_begin("abrir_menu")
+	if _flow == "opening":                         # T-462: the real opening (SceneFader + loading screen + warm-up)
+		(func() -> void: load("res://scripts/ui/components/scene_fader.gd").go(self, "res://scenes/menu/main_menu.tscn")).call_deferred()
+		return
 	change_scene_to_file("res://scenes/menu/main_menu.tscn")
 
 
@@ -83,6 +89,17 @@ func _process(delta: float) -> bool:
 	if cs != _scene_seen and cs != null:
 		_scene_seen = cs
 		print("FLOW_T445 cena nova: %s (%d ms depois do passo %s)" % [cs.scene_file_path, (Time.get_ticks_usec() - _step_usec) / 1000, _step])
+	if _flow == "opening":                      # T-462: screen closed, then 3 s more: when was the last frame > 50 ms
+		var now_ms: int = (Time.get_ticks_usec() - _boot_usec) / 1000
+		if delta > 0.05:
+			_last_spike_ms = now_ms
+		if _closed_ms < 0 and cs != null and cs.scene_file_path.ends_with("main_menu.tscn") and not root.has_node("SceneFader") 				and _step_t > 0.5:
+			_closed_ms = now_ms
+			print("FLOW_T445 abertura pronta (tela fechou) em %d ms" % _closed_ms)
+		if _closed_ms >= 0 and now_ms - _closed_ms > 3000:
+			print("FLOW_T445 menu liso (ultimo quadro > 50 ms) em %d ms" % maxi(_last_spike_ms, _closed_ms))
+			return true
+		return _t > 90.0
 	if _flow == "garage":
 		return _garage_flow(cs)
 	return _campaign_flow(cs)

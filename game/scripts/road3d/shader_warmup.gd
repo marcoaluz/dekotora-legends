@@ -34,6 +34,7 @@ var _kinds: Array[GeometryInstance3D] = []
 var _next: int = 0
 var _copies: Array[Node3D] = []
 var _pass: int = 0
+var passes: int = 2                       # T-462: 1 = only the plain pass (menu/garage: no omni light there to warm)
 var _lamp: OmniLight3D
 var _t0: int = 0
 var _batch: int = PER_FRAME
@@ -176,18 +177,19 @@ static func next_batch(batch: int, frame_ms: float, in_load: bool) -> int:
 func progress() -> float:
 	if total <= 0:
 		return 1.0
-	return clampf((float(_pass) * float(total) + float(_next)) / (2.0 * float(total)), 0.0, 1.0)
+	return clampf((float(_pass) * float(total) + float(_next)) / (float(passes) * float(total)), 0.0, 1.0)
 
 
 ## T-462: a scene that just built (the menu on the first opening, the garage) warms its shaders BEHIND the loading
 ## screen: the first frames (the slowest: every shader of the 3D scene) are drawn while the screen still covers
 ## everything, so the scene opens without the long frozen frame. Only with the fader running (StagedBuild.wanted).
 ## `from` / `to` = the bar of the screen during the warm-up. Await it; returns at once when there is nothing to do.
-static func warm_behind_screen(root: Node3D, from: float = 0.75, to: float = 0.99) -> void:
+static func warm_behind_screen(root: Node3D, from: float = 0.75, to: float = 0.99, passes_: int = 1) -> void:
 	var tree: SceneTree = root.get_tree()
 	var w: ShaderWarmup = start(root)
 	if w == null:
 		return
+	w.passes = passes_
 	w.load_mode = true
 	w.process_mode = Node.PROCESS_MODE_ALWAYS
 	SceneFader.report(tree, from)
@@ -203,7 +205,7 @@ static func warm_behind_screen(root: Node3D, from: float = 0.75, to: float = 0.9
 
 ## Still working? (the offline countdown holds while this is true, up to HOLD_MAX_S)
 func running() -> bool:
-	return _pass < 2
+	return _pass < passes
 
 
 func holding() -> bool:
@@ -217,7 +219,7 @@ func _process(delta: float) -> void:
 	for c in _copies:
 		c.queue_free()
 	_copies.clear()
-	if _pass >= 2:
+	if _pass >= passes:
 		return
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam == null:
@@ -225,7 +227,7 @@ func _process(delta: float) -> void:
 	if _next >= _kinds.size():
 		_pass += 1
 		_next = 0
-		if _pass == 1:                               # second pass: the same kinds lit by an omni light
+		if _pass == 1 and passes > 1:                # second pass: the same kinds lit by an omni light
 			_lamp = OmniLight3D.new()
 			_lamp.light_energy = 0.002
 			_lamp.omni_range = 4000.0
