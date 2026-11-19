@@ -55,11 +55,13 @@ static func name_step(f: OnboardingFlow, box: VBoxContainer) -> void:
 	edit.grab_focus.call_deferred()
 
 
-# ---------------------------------------------------------------- voice (T-461)
+# ---------------------------------------------------------------- voice (T-461; T-484: kit VoicePicker)
 
 static func voice_step(f: OnboardingFlow, box: VBoxContainer) -> void:
 	_hint(box, Tr.t("onboard.voice_hint"))
-	VoicePickList.build(box, f.gs, Callable(), 15)
+	var vp: VoicePicker = VoicePicker.make(f.gs, 15)
+	box.add_child(vp)
+	vp.apply_debug_args()
 
 
 # ---------------------------------------------------------------- cab
