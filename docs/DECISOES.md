@@ -4113,3 +4113,9 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   voltou exatamente ao padrão antigo é tratado como "não mexeu".
 - **Comparar antes x depois**: `-- --mix=old` volta a mistura de antes (sem ganho por faixa, player -4, sem EQ,
   ducking -7) só naquela execução.
+
+## 2026-11-18 · T-464 · vibração no celular
+- Diagnóstico (T-460): permissão VIBRATE ok e opção lida certo; pulsos de 14–28 ms eram curtos demais para muitos celulares.
+- Agora (`game/scripts/input/haptics.gd`): pulso mínimo 40 ms; amplitude proporcional à batida (0,3 a 1,0); no máximo 1 vibração a cada 150 ms; raspão (força < 1) não vibra; batida leve curta e fraca, pancada forte até 220 ms.
+- Novos gatilhos: contagem (1 toque por segundo), "largou" (200 ms), peça quebrada do jogador (150 ms), carimbo da vitória mais forte (80 ms). Opção "Vibração do celular" desligada = nenhum gatilho dispara (teste `haptics_t464`).
+- Teste manual no aparelho: ver docs/CONFERENCIA_MARCO.md, seção T-464.

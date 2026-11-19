@@ -142,12 +142,12 @@ func on_event(e: Dictionary) -> void:
 			_smoke(int(e["a"]))
 			_smoke(int(e["b"]))
 			if mine:
-				Haptics.pulse(clampf(40.0 + force * 10.0, 40.0, 160.0))
+				Haptics.pulse(Haptics.impact_ms(force, 1.0))   # T-464: scrape ~0, light tap short and weak, hard hit long and strong
 		"traffic", "event_obstacle":
 			mine = int(e["truck"]) == player
 			_smoke(int(e["truck"]))
 			if mine:
-				Haptics.pulse(clampf(30.0 + force * 8.0, 30.0, 140.0))
+				Haptics.pulse(Haptics.impact_ms(force, 0.8))
 		_:
 			return
 	if not mine:

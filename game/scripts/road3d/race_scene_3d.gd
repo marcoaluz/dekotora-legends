@@ -939,10 +939,13 @@ func _process(delta: float) -> void:
 			var left: float = float(Net.pending_setup["countdown_total"]) - _net_elapsed()   # mesmo relogio do servidor
 			_countdown = maxf(left, 0.0001) if left > -0.4 else 0.0     # espera o "largou" do servidor (ou 0,4 s a mais)
 		_intro_count_shots(before)
+		if ceilf(before) != ceilf(_countdown) and _countdown > 0.0:
+			Haptics.pulse(50.0)                      # T-464: one tick per countdown second
 		if before > RaceCinema.START_CUT_BEFORE and _countdown <= RaceCinema.START_CUT_BEFORE and not _result_shown:   # (T-310: --demo=result)
 			_cinema.start_cut("start", RaceCinema.START_CUT_S, _cut_side())      # corte lateral na largada
 		if before > 0.0 and _countdown <= 0.0:
 			_hud.show_banner(Tr.t("hud.go"), 1.3)
+			Haptics.pulse(200.0)                     # T-464: green light
 	_cinema.update_flash(dt)
 	var time_k: float = _dopamine.time_scale(dt) if _dopamine != null else 1.0   # T-321: pausa dramatica (online = 1)
 	if online:
@@ -1102,6 +1105,8 @@ func _handle_events(events: Array[Dictionary]) -> void:
 
 
 func _spawn_debris(truck_index: int, broken: Array, zone: String) -> void:
+	if truck_index == player and not broken.is_empty():
+		Haptics.pulse(150.0)                         # T-464: a part broke off the player truck: strong and long
 	if not _impact.enabled:
 		return
 	for id in broken:

@@ -2223,3 +2223,12 @@ como você deixou (o vento/estrada seguem o slider de Efeitos).
    da Música; é um número em `game/data/audio/audio_mix.tres`.)
 2. As falas dos rivais continuam fáceis de entender por cima da música?
 3. O motor perdeu "peso" demais? (Dá para cortar menos o 100 Hz/320 Hz.)
+
+## T-464 · vibração no celular (2026-11-18) — A CONFERIR NO CELULAR
+Precisa de APK novo. Em Opções > Controles, ligue "Vibração do celular", faça uma corrida e confira:
+1. Contagem: um toque curto por segundo e um toque forte e longo no "LARGOU".
+2. Encostar de leve num caminhão: toque curto e fraco. Raspar na lateral: quase nada.
+3. Batida forte: vibração longa e forte. Peça quebrando: vibração forte.
+4. Várias batidas seguidas: nunca vira zumbido contínuo (no máximo 1 a cada 150 ms).
+5. Desligue a opção: nenhuma vibração em lugar nenhum. Tela de vitória: carimbo vibra quando a opção está ligada.
+Pergunta: a força está boa, fraca ou forte demais? (Ajustes em `haptics.gd` e `haptic_strength`/`haptic_amplitude` do TruckFeel.)

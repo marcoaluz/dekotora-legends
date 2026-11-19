@@ -282,7 +282,7 @@ func _play(evs: Array[String]) -> void:
 			"stamp", "hanko":
 				if bus != null:
 					bus.play_sfx(SFX_STAMP, -2.0 if e == "stamp" else -5.0, 1.0 if e == "stamp" else 1.25)
-				Haptics.pulse(35.0 if e == "stamp" else 25.0)
+				Haptics.pulse(80.0 if e == "stamp" else 45.0)
 			"damage":
 				if bus != null:
 					bus.play_sfx(SFX_DAMAGE, -8.0, 0.8)
