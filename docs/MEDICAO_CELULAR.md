@@ -14,7 +14,7 @@ Roteiro curto para o Marco. Leva uns 30 minutos. Você precisa do celular Androi
    Tem que aparecer uma linha com um código e a palavra `device` (se aparecer `unauthorized`, olhe o celular e aceite).
 4. Instale (o `-r` mantém o seu progresso se o jogo já estava instalado):
    ```
-   /d/DEV/android-tools/sdk/platform-tools/adb.exe install -r builds/kaido-bakuso-debug.apk
+   /d/DEV/android-tools/sdk/platform-tools/adb.exe install -r builds/chrome-dynasty-teste-2026-11-18-t460.apk
    ```
    Deve terminar com `Success`. (Sem cabo: copie o `.apk` para o celular e abra pelo gerenciador de arquivos.)
 
@@ -28,6 +28,14 @@ Quando a corrida acaba (ou você sai dela pela pausa), o jogo grava o relatório
 transferência do celular.
 
 ## 3. O que correr
+
+**Log do celular (T-460):** antes da 1ª corrida, com o cabo ligado, deixe o log gravando num terminal do PC
+(só no APK de teste T-460; deixe rodando até o fim das corridas):
+```
+D:\DEV\android-tools\sdk\platform-tools\adb.exe logcat -s godot > builds\logcat_t460.txt
+```
+No Git Bash (barras normais): `/d/DEV/android-tools/sdk/platform-tools/adb.exe logcat -s godot > builds/logcat_t460.txt`.
+Para parar, aperte Ctrl+C e mande o arquivo `builds/logcat_t460.txt`.
 
 Faça as 6 corridas abaixo, sempre até o fim (cada uma leva 2–4 minutos). Antes de cada uma, troque o modo em
 **OPÇÕES > Gráficos > Qualidade gráfica**.
@@ -75,4 +83,4 @@ nenhum quadro acima de 50 ms.
 - `adb devices` vazio: troque o cabo (alguns só carregam) ou a porta USB; confira a Depuração USB.
 - `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: o jogo instalado veio de outra chave. Desinstale o antigo no celular (perde o
   progresso desse aparelho) e instale de novo.
-- Sem a opção "Medidor de desempenho": você está com um APK de loja/release; use o `builds/kaido-bakuso-debug.apk`.
+- Sem a opção "Medidor de desempenho": você está com um APK de loja/release; use o `builds/chrome-dynasty-teste-2026-11-18-t460.apk`.

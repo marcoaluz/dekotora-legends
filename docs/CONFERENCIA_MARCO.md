@@ -1816,6 +1816,62 @@ As 17 perguntas abaixo são a seção (j) desse arquivo, copiadas sem mudança.
 16. **Atalhos com gemas:** teto por dia (encher o tanque 2 vezes, recuperar pagamento 1 vez) está bom?
 17. **Ordem:** começar pela E1 (teste técnico no seu celular) assim que você criar o app no Play Console? Ou quer primeiro as telas de cadastro (E3), que não dependem do Google?
 
+## T-460 · diagnóstico do celular (2026-11-18) — A CONFERIR
+
+**O que mudou:** nada no jogo foi corrigido. Fizemos só o diagnóstico (`docs/DIAG_CELULAR_2026-11.md`) e um APK de
+teste (`builds/chrome-dynasty-teste-2026-11-18-t460.apk`) que escreve um log extra das vozes no logcat. Esse log é
+temporário: a T-461 tira.
+
+**Como testar no celular** (7 passos, com o cabo ligado no PC; mais detalhes em `docs/MEDICAO_CELULAR.md`):
+
+1. Instale `builds/chrome-dynasty-teste-2026-11-18-t460.apk` por cima do jogo atual (o save continua).
+2. No PC: `D:\DEV\android-tools\sdk\platform-tools\adb.exe logcat -c` e depois
+   `D:\DEV\android-tools\sdk\platform-tools\adb.exe logcat -s godot > builds\logcat_t460.txt` (deixe rodando).
+3. Cronometre (relógio do celular ou do PC): abrir o jogo até o menu; menu → garagem; menu → Campanha → CORRER → fim
+   do diálogo → abertura do duelo começar. Mande os 4 tempos.
+4. OPÇÕES > Avançado > Medidor de desempenho: ligue; jogue a fase f01 até o fim. Mande o relatório copiado (cole no WhatsApp).
+5. Durante a fase, toque no botão VOZ 3 vezes e veja se a legenda do rival aparece. Mande "legenda aparece? sim/não".
+6. Pare o logcat (Ctrl+C) e mande o arquivo `builds\logcat_t460.txt`.
+7. OPÇÕES > Áudio: anote Volume das vozes, Música, Efeitos e se "Falas fortes" está ligada. OPÇÕES > Controles: diga se
+   a Vibração do celular está ligada.
+
+**Perguntas:**
+
+1. **A legenda do rival aparece na corrida?** (nome + frase embaixo do rival). Sim = o jogo decide falar e o problema
+   é só o som. Não = o rival não está falando (distância, gatilhos ou dados).
+2. **Quais os valores de Volume das vozes, Música, Efeitos, Falas fortes e Vibração?** (anote o que aparece na tela de
+   OPÇÕES > Áudio e OPÇÕES > Controles).
+
+## T-473 · tela de carregamento (2026-11-18) — A CONFERIR
+
+**O que mudou:** existe uma tela de carregamento nova, com caminhão neon, rival da fase à direita, barra de progresso
+em porcentagem real e dicas do jogo que trocam a cada 4 segundos. Ela aparece antes do menu principal, na Campanha
+(antes da corrida, enquanto ela monta) e na Garagem e em "sair da corrida". A tela só aparece se a espera passar de
+0,3 s. Com a opção "Reduzir efeitos", a tela fica sem animação.
+
+**Como testar no PC** (com o Godot):
+
+1. Abra o jogo: a tela de carregamento aparece antes do menu.
+2. Vá em CAMPANHA > CORRER e passe o diálogo: a tela aparece com o rival da fase enquanto a corrida monta.
+3. Garagem e "sair da corrida" também passam por ela.
+
+**Ver a tela sem jogar** (Git Bash, na raiz do projeto):
+
+```
+/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/ui/TelaCarregamento.tscn -- --loading-demo=anim --loading-stage=f05
+```
+
+Acrescente `--lang=en` para ver em inglês, ou `--reduce-ui-fx` para o modo sem efeitos.
+
+Prints prontos em `docs/capturas_t473/`: `contact_sheet.png` (folha com os modos), `real_campanha_corrida.png` (tela real
+no meio da montagem da corrida) e `real_abertura_menu.png` (abertura do jogo).
+
+Observação: ainda não foi testado no celular. Para ver no celular é preciso um APK novo.
+
+**(a)** As 30 dicas estão boas? Quer trocar ou acrescentar alguma? (textos em `game/data/i18n/pt-BR.json`, chaves `loading.tip.01` a `loading.tip.30`)
+
+**(b)** A tela parada em 74% durante a montagem do menu na primeira abertura incomoda? (Resolver isso é a T-462.)
+
 ## T-441 (Supabase) — RESPONDIDA pelo Marco em 2026-11-17
 
 Esquema da conta, save, loja e gemas em SQL, APLICADO no banco em 2026-11-17 (T-453, conferido): `docs/conta/` (leia `docs/conta/README.md`). Nada muda no jogo ainda. As três perguntas foram respondidas (decisões em `docs/DECISOES.md`, linha de 2026-11-17). Pendente: colar e rodar o SQL no painel do Supabase.
