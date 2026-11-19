@@ -195,13 +195,13 @@ Diálogos da Campanha (sonda, igual no PC e no PCK exportado):
 | Fase | Chefe (voz) | Falas do rival nos diálogos | Com id de fala | Com arquivo |
 | --- | --- | --- | --- | --- |
 | f01 | Daigo (chefe_01) | 9 | 6 (07, 19, 20, 19, 25, 16) | 0 |
-| f02 | Reika (chefe_02) | 9 | 5 | 0 |
+| f02 | Reika Nakamura (chefe_02) | 9 | 5 | 0 |
 | f03 | Takeshi (chefe_03) | 9 | 4 | 0 |
 | f04 | Ren (chefe_04) | 9 | 5 | 0 |
 | f05 | Miyuki (chefe_05) | 9 | 3 | 0 |
 | f06 | Daigo (chefe_01) | 9 | 5 | 0 |
 | f07 | Takeshi (chefe_03) | 9 | 4 | 0 |
-| f08 | Reika (chefe_02) | 9 | 5 | 0 |
+| f08 | Reika Nakamura (chefe_02) | 9 | 5 | 0 |
 | f09 | Ren (chefe_04) | 9 | 5 | 0 |
 | f10 | Miyuki (chefe_05) | 9 | 3 | 0 |
 | f11 | Renji (chefe_06) | 9 | 3 | 0 |

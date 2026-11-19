@@ -1,5 +1,7 @@
 # AUDIO_VOZES — vozes dos rivais e do jogador (T-276)
 
+> Vozes sem áudio ficam fora da lista do jogador e dos bots desde a T-461. Lista: `docs/VOZES_FALTANDO.md`.
+
 > Gerado por `godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd` a partir de `game/data/voices/`
 > (textos em `tools/gen_voice_data_t276.py`). Não edite à mão: mude o gerador e rode os dois de novo. Planilha: `docs/audio_vozes.csv`.
 
