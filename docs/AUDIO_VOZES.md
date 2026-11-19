@@ -678,7 +678,7 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 ### `chefe_01` — Daigo Tanaka (Primeiro Chefe) · voz `Homem_Jovem_adulto_ch1`
 
-- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Daigo Tanaka.
+- **Estado:** pronta (áudio importado) · 19 falas novas · 19 com áudio no jogo. Quem usa: Daigo Tanaka.
 - **Voz no ElevenLabs:** `Homem_Jovem_adulto_ch1` · amostra: `docs/Personagens/Daigo Tanaka - Primeiro Chefe/Homem_Jovem_adulto_ch1.mp3`.
 - **Descrição curta:** Homem jovem-adulto, voz alta e clara, rápida e cheia de energia, melodia larga (grita e ri do peito).
 - **Faixa:** idade aparente ~28 · tom agudo · ritmo rápido · energia alta · fala Kansai (Osaka).
@@ -687,29 +687,29 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 | Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `intro_1.mp3` | entrada | [shouting] 浪速の龍が相手したるわ！ | 浪速の龍が相手したるわ！ | Naniwa no ryū ga aite shitaru wa! | O dragão de Naniwa vai te encarar! | duel_start | 2 | não | 1,9 s | apresentação de peito estufado, kansai rápido, termina rindo |
-| `intro_2.mp3` | entrada | [excited] これが男の道や、ついてこいや！ | これが男の道や、ついてこいや！ | Kore ga otoko no michi ya, tsuite koi ya! | Este é o caminho do homem, vem atrás! | duel_start | 2 | não | 2,3 s | orgulho e desafio, a frase da música com força |
-| `taunt_1.mp3` | provocação | [mockingly] なんや、そのへっぴり腰は！ | なんや、そのへっぴり腰は！ | Nan ya, sono heppirigoshi wa! | Que é isso, dirigindo com medo?! | behind_close pressing provoked | 2 | sim | 1,8 s | deboche alto, como quem ri na cara |
-| `taunt_2.mp3` | provocação | [laughing] 鋼の魂、見せたろか！ | 鋼の魂、見せたろか！ | Hagane no tamashii, misetaro ka! | Quer ver uma alma de aço? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | sim | 2,2 s | rindo no começo, firme no fim |
-| `taunt_3.mp3` | provocação | [mockingly] ほんま、ぬるい走りやなぁ！ | ほんま、ぬるい走りやなぁ！ | Honma, nurui hashiri ya nā! | Sério, que corrida mole! | lead_pressured crash_given rival_close_pass provoked | 1 | sim | 1,8 s | arrasta o nā do fim, desdém |
-| `boost_1.mp3` | acelerada | [shouting] いくでぇ、龍の咆哮や！ | いくでぇ、龍の咆哮や！ | Iku dē, ryū no hōkō ya! | Lá vou eu! O rugido do dragão! | boost rival_combo | 3 | não | 1,8 s | grito de guerra, o mais alto dele |
-| `pass_1.mp3` | ultrapassou | [laughs] お先ぃ！ほな、さいならー！ | お先ぃ！ほな、さいならー！ | Osakii! Hona, sainarā! | Vou na frente! Tchauzinho! | overtake retake | 2 | não | 2,1 s | passando rindo, cantado no sainarā |
-| `pass_2.mp3` | ultrapassou | [confident] よう見とけ、龍の背中や！ | よう見とけ、龍の背中や！ | Yō mitoke, ryū no senaka ya! | Olha bem as costas do dragão! | overtake retake given_way | 2 | não | 1,8 s | convencido, sem gritar |
-| `passed_1.mp3` | foi ultrapassado | [shouting] なんでやねん！待たんかい！ | なんでやねん！待たんかい！ | Nande ya nen! Matan kai! | Como assim?! Volta aqui! | overtaken | 3 | não | 1,7 s | indignado de verdade, kansai explosivo |
-| `passed_2.mp3` | foi ultrapassado | [surprised] ちょ、ウソやろ！？ | ちょ、ウソやろ！？ | Cho, uso yaro!? | Ei, tá brincando?! | overtaken | 2 | não | 0,9 s | susto curto, sobe no fim |
-| `hit_1.mp3` | dano/batida | [shouting] いったぁ！どこ見とんねん！ | いったぁ！どこ見とんねん！ | Ittā! Doko miton nen! | Ai! Olha por onde anda! | crash_suffered crash_side cut_suffered | 3 | não | 1,7 s | dor e raiva juntas |
-| `hit_2.mp3` | dano/batida | [angry] オレの龍に傷つけたな！ | オレの龍に傷つけたな！ | Ore no ryū ni kizu tsuketa na! | Arranhou o meu dragão! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,6 s | raiva crescente, ameaça |
-| `win_1.mp3` | vitória dele | [laughs] がはは！これが浪速の走りや！ | がはは！これが浪速の走りや！ | Gahaha! Kore ga Naniwa no hashiri ya! | Hahaha! Isso é correr à moda de Naniwa! | win | 2 | não | 2,4 s | gargalhada do peito e orgulho |
-| `win_2.mp3` | vitória dele | [mockingly] 十年早いわ、出直してこい！ | 十年早いわ、出直してこい！ | Jūnen hayai wa, denaoshite koi! | Dez anos cedo demais, volta depois! | win | 2 | sim | 2,1 s | desdém de quem nem suou |
-| `lose_1.mp3` | derrota dele | [sighs] くっそぉ…やるやんけ。 | くっそぉ…やるやんけ。 | Kussō… yaru yanke. | Droga... você manda bem. | lose | 1 | não | 1,6 s | raiva que vira respeito, mais baixo no fim |
-| `lose_2.mp3` | derrota dele | [frustrated] 覚えとけよ、次は負けへんで！ | 覚えとけよ、次は負けへんで！ | Oboetoke yo, tsugi wa makehen de! | Guarda essa, da próxima eu não perco! | lose | 2 | não | 2,0 s | promessa teimosa, firme |
-| `rematch_1.mp3` | REVANCHE (abertura) | [excited] 待っとったで！リベンジの時間や！ | 待っとったで！リベンジの時間や！ | Mattotta de! Ribenji no jikan ya! | Tava te esperando! Hora da revanche! | abertura do duelo | 3 | não | 2,2 s | empolgado, quase pulando |
-| `rematch_2.mp3` | REVANCHE (abertura) | [confident] 新しい爪や、今度は逃がさへん！ | 新しい爪や、今度は逃がさへん！ | Atarashii tsume ya, kondo wa nigasahen! | Garras novas: desta vez não escapa! | abertura do duelo | 2 | não | 2,4 s | ameaça confiante, o dragão voltou mais forte |
-| `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 夕焼けのうちに決着つけたる！ | 夕焼けのうちに決着つけたる！ | Yūyake no uchi ni kecchaku tsuketaru! | Vamos acertar as contas antes do sol se pôr! | abertura do duelo | 2 | não | 2,1 s | sério, olhando o entardecer (fase 6) |
+| `intro_1.mp3` | entrada | [shouting] 浪速の龍が相手したるわ！ | 浪速の龍が相手したるわ！ | Naniwa no ryū ga aite shitaru wa! | O dragão de Naniwa vai te encarar! | duel_start | 2 | não | 1,9 s (real 2,15) | apresentação de peito estufado, kansai rápido, termina rindo |
+| `intro_2.mp3` | entrada | [excited] これが男の道や、ついてこいや！ | これが男の道や、ついてこいや！ | Kore ga otoko no michi ya, tsuite koi ya! | Este é o caminho do homem, vem atrás! | duel_start | 2 | não | 2,3 s (real 2,38) | orgulho e desafio, a frase da música com força |
+| `taunt_1.mp3` | provocação | [mockingly] なんや、そのへっぴり腰は！ | なんや、そのへっぴり腰は！ | Nan ya, sono heppirigoshi wa! | Que é isso, dirigindo com medo?! | behind_close pressing provoked | 2 | sim | 1,8 s (real 2,00) | deboche alto, como quem ri na cara |
+| `taunt_2.mp3` | provocação | [laughing] 鋼の魂、見せたろか！ | 鋼の魂、見せたろか！ | Hagane no tamashii, misetaro ka! | Quer ver uma alma de aço? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | sim | 2,2 s (real 3,58) | rindo no começo, firme no fim |
+| `taunt_3.mp3` | provocação | [mockingly] ほんま、ぬるい走りやなぁ！ | ほんま、ぬるい走りやなぁ！ | Honma, nurui hashiri ya nā! | Sério, que corrida mole! | lead_pressured crash_given rival_close_pass provoked | 1 | sim | 1,8 s (real 2,06) | arrasta o nā do fim, desdém |
+| `boost_1.mp3` | acelerada | [shouting] いくでぇ、龍の咆哮や！ | いくでぇ、龍の咆哮や！ | Iku dē, ryū no hōkō ya! | Lá vou eu! O rugido do dragão! | boost rival_combo | 3 | não | 1,8 s (real 2,17) | grito de guerra, o mais alto dele |
+| `pass_1.mp3` | ultrapassou | [laughs] お先ぃ！ほな、さいならー！ | お先ぃ！ほな、さいならー！ | Osakii! Hona, sainarā! | Vou na frente! Tchauzinho! | overtake retake | 2 | não | 2,1 s (real 3,21) | passando rindo, cantado no sainarā |
+| `pass_2.mp3` | ultrapassou | [confident] よう見とけ、龍の背中や！ | よう見とけ、龍の背中や！ | Yō mitoke, ryū no senaka ya! | Olha bem as costas do dragão! | overtake retake given_way | 2 | não | 1,8 s (real 2,46) | convencido, sem gritar |
+| `passed_1.mp3` | foi ultrapassado | [shouting] なんでやねん！待たんかい！ | なんでやねん！待たんかい！ | Nande ya nen! Matan kai! | Como assim?! Volta aqui! | overtaken | 3 | não | 1,7 s (real 1,97) | indignado de verdade, kansai explosivo |
+| `passed_2.mp3` | foi ultrapassado | [surprised] ちょ、ウソやろ！？ | ちょ、ウソやろ！？ | Cho, uso yaro!? | Ei, tá brincando?! | overtaken | 2 | não | 0,9 s (real 1,24) | susto curto, sobe no fim |
+| `hit_1.mp3` | dano/batida | [shouting] いったぁ！どこ見とんねん！ | いったぁ！どこ見とんねん！ | Ittā! Doko miton nen! | Ai! Olha por onde anda! | crash_suffered crash_side cut_suffered | 3 | não | 1,7 s (real 2,12) | dor e raiva juntas |
+| `hit_2.mp3` | dano/batida | [angry] オレの龍に傷つけたな！ | オレの龍に傷つけたな！ | Ore no ryū ni kizu tsuketa na! | Arranhou o meu dragão! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,6 s (real 1,98) | raiva crescente, ameaça |
+| `win_1.mp3` | vitória dele | [laughs] がはは！これが浪速の走りや！ | がはは！これが浪速の走りや！ | Gahaha! Kore ga Naniwa no hashiri ya! | Hahaha! Isso é correr à moda de Naniwa! | win | 2 | não | 2,4 s (real 4,26) | gargalhada do peito e orgulho |
+| `win_2.mp3` | vitória dele | [mockingly] 十年早いわ、出直してこい！ | 十年早いわ、出直してこい！ | Jūnen hayai wa, denaoshite koi! | Dez anos cedo demais, volta depois! | win | 2 | sim | 2,1 s (real 2,42) | desdém de quem nem suou |
+| `lose_1.mp3` | derrota dele | [sighs] くっそぉ…やるやんけ。 | くっそぉ…やるやんけ。 | Kussō… yaru yanke. | Droga... você manda bem. | lose | 1 | não | 1,6 s (real 2,88) | raiva que vira respeito, mais baixo no fim |
+| `lose_2.mp3` | derrota dele | [frustrated] 覚えとけよ、次は負けへんで！ | 覚えとけよ、次は負けへんで！ | Oboetoke yo, tsugi wa makehen de! | Guarda essa, da próxima eu não perco! | lose | 2 | não | 2,0 s (real 2,60) | promessa teimosa, firme |
+| `rematch_1.mp3` | REVANCHE (abertura) | [excited] 待っとったで！リベンジの時間や！ | 待っとったで！リベンジの時間や！ | Mattotta de! Ribenji no jikan ya! | Tava te esperando! Hora da revanche! | abertura do duelo | 3 | não | 2,2 s (real 2,40) | empolgado, quase pulando |
+| `rematch_2.mp3` | REVANCHE (abertura) | [confident] 新しい爪や、今度は逃がさへん！ | 新しい爪や、今度は逃がさへん！ | Atarashii tsume ya, kondo wa nigasahen! | Garras novas: desta vez não escapa! | abertura do duelo | 2 | não | 2,4 s (real 2,52) | ameaça confiante, o dragão voltou mais forte |
+| `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 夕焼けのうちに決着つけたる！ | 夕焼けのうちに決着つけたる！ | Yūyake no uchi ni kecchaku tsuketaru! | Vamos acertar as contas antes do sol se pôr! | abertura do duelo | 2 | não | 2,1 s (real 1,98) | sério, olhando o entardecer (fase 6) |
 
 ### `chefe_02` — Reika Nakamura (Gótica) · voz `Mulher_jovem_animada`
 
-- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Reika Nakamura.
+- **Estado:** pronta (áudio importado) · 19 falas novas · 19 com áudio no jogo. Quem usa: Reika Nakamura.
 - **Voz no ElevenLabs:** `Mulher_jovem_animada` · amostra: `docs/Personagens/Reika Nakamura - Gotica/Mulher_jovem_animada.mp3`.
 - **Descrição curta:** Mulher jovem, voz aguda e animada, ritmo médio, teatral.
 - **Faixa:** idade aparente ~22 · tom agudo · ritmo médio · energia alta · fala padrão (Tóquio).
@@ -718,29 +718,29 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 | Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `intro_1.mp3` | entrada | [excited] ようこそ、あたしの舞台へ！ | ようこそ、あたしの舞台へ！ | Yōkoso, atashi no butai e! | Sobe no meu palco! | duel_start | 2 | não | 1,8 s | teatral, como quem abre a cortina |
-| `intro_2.mp3` | entrada | [mischievously] 鬼火みたいに燃やしてあげる！ | 鬼火みたいに燃やしてあげる！ | Onibi mitai ni moyashite ageru! | Vou te queimar como um fogo-fátuo! | duel_start | 2 | não | 1,9 s | sorriso perigoso, a palavra onibi bem marcada |
-| `taunt_1.mp3` | provocação | [laughs] ねえ、それで本気？ウケる！ | ねえ、それで本気？ウケる！ | Nē, sore de honki? Ukeru! | Ei, isso é sério? Que piada! | behind_close pressing provoked | 2 | sim | 2,1 s | risada pelo nariz, deboche cantado |
-| `taunt_2.mp3` | provocação | [mockingly] 黒薔薇のトゲ、痛いよ？ | 黒薔薇のトゲ、痛いよ？ | Kurobara no toge, itai yo? | Os espinhos da rosa negra doem, sabia? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 1,6 s | doce e venenosa, quase sussurrado |
-| `taunt_3.mp3` | provocação | [confident] 紅蓮の牙、見せてあげる！ | 紅蓮の牙、見せてあげる！ | Guren no kiba, misete ageru! | Vou te mostrar as presas carmesim! | lead_pressured crash_given rival_close_pass provoked | 2 | não | 1,8 s | ataque, sobe a energia |
-| `boost_1.mp3` | acelerada | [shouting] 燃えろ、鬼火！ | 燃えろ、鬼火！ | Moero, onibi! | Queima, fogo-fátuo! | boost rival_combo | 3 | não | 1,0 s | grito curto de show, cheio de fogo |
-| `pass_1.mp3` | ultrapassou | [laughs] バイバーイ！ネオンでも見てな！ | バイバーイ！ネオンでも見てな！ | Baibāi! Neon demo mitena! | Tchauzinho! Fica olhando o meu neon! | overtake retake | 2 | não | 2,3 s | passando e acenando, cantado |
-| `pass_2.mp3` | ultrapassou | [confident] 主役はあたし。わかった？ | 主役はあたし。わかった？ | Shuyaku wa atashi. Wakatta? | A estrela sou eu. Entendeu? | overtake retake given_way | 1 | não | 1,7 s | calma superior, pausa antes do wakatta |
-| `passed_1.mp3` | foi ultrapassado | [shouting] はぁ！？ちょっと、ふざけないで！ | はぁ！？ちょっと、ふざけないで！ | Hā!? Chotto, fuzakenaide! | Hã?! Ei, não brinca comigo! | overtaken | 3 | não | 2,0 s | indignação de diva |
-| `passed_2.mp3` | foi ultrapassado | [angry] あたしの前を走るなっての！ | あたしの前を走るなっての！ | Atashi no mae o hashiru natte no! | Não corre na minha frente! | overtaken | 2 | não | 1,9 s | irritada, entre os dentes |
-| `hit_1.mp3` | dano/batida | [annoyed] ちょっと！メイク崩れるじゃん！ | ちょっと！メイク崩れるじゃん！ | Chotto! Meiku kuzureru jan! | Ei! Vai borrar minha maquiagem! | crash_suffered crash_side cut_suffered | 2 | não | 1,8 s | bronca dramática, meio cômica |
-| `hit_2.mp3` | dano/batida | [angry] あたしの薔薇に触んないで！ | あたしの薔薇に触んないで！ | Atashi no bara ni sawannaide! | Não toca na minha rosa! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,8 s | raiva de verdade pelo caminhão |
-| `win_1.mp3` | vitória dele | [mockingly] アンコールはなし。じゃあね！ | アンコールはなし。じゃあね！ | Ankōru wa nashi. Jā ne! | Sem bis. Tchau! | win | 1 | não | 1,7 s | fecha a cortina com desdém |
-| `win_2.mp3` | vitória dele | [laughs] あはは！最高のショーだったでしょ？ | あはは！最高のショーだったでしょ？ | Ahaha! Saikō no shō datta desho? | Haha! Que show, hein? | win | 2 | não | 2,5 s | risada aberta, vaidosa |
-| `lose_1.mp3` | derrota dele | [quietly] うそ…あたしの舞台で…？ | うそ…あたしの舞台で…？ | Uso… atashi no butai de…? | Não... no meu palco...? | lose | 1 | não | 2,1 s | choque baixinho, voz quebra |
-| `lose_2.mp3` | derrota dele | [determined] …次はもっと派手に燃えてやる。 | …次はもっと派手に燃えてやる。 | …Tsugi wa motto hade ni moete yaru. | Da próxima eu queimo com mais estilo. | lose | 1 | não | 2,3 s | promessa fria depois do susto |
-| `rematch_1.mp3` | REVANCHE (abertura) | [dramatically] 雷が合図よ。第二幕！ | 雷が合図よ。第二幕！ | Kaminari ga aizu yo. Dainimaku! | O trovão é o sinal. Segundo ato! | abertura do duelo | 3 | não | 2,1 s | teatral ao máximo, fase 8 na tempestade |
-| `rematch_2.mp3` | REVANCHE (abertura) | [mischievously] 雨の夜はね、ネオンが映えるの。 | 雨の夜はね、ネオンが映えるの。 | Ame no yoru wa ne, neon ga haeru no. | Em noite de chuva, o neon brilha mais. | abertura do duelo | 1 | não | 2,1 s | sedutora e perigosa, devagar |
-| `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 今度は手加減なし。覚悟して！ | 今度は手加減なし。覚悟して！ | Kondo wa tekagen nashi. Kakugo shite! | Agora sem dó. Se prepara! | abertura do duelo | 2 | não | 2,2 s | séria, sem risada |
+| `intro_1.mp3` | entrada | [excited] ようこそ、あたしの舞台へ！ | ようこそ、あたしの舞台へ！ | Yōkoso, atashi no butai e! | Sobe no meu palco! | duel_start | 2 | não | 1,8 s (real 1,88) | teatral, como quem abre a cortina |
+| `intro_2.mp3` | entrada | [mischievously] 鬼火みたいに燃やしてあげる！ | 鬼火みたいに燃やしてあげる！ | Onibi mitai ni moyashite ageru! | Vou te queimar como um fogo-fátuo! | duel_start | 2 | não | 1,9 s (real 2,35) | sorriso perigoso, a palavra onibi bem marcada |
+| `taunt_1.mp3` | provocação | [laughs] ねえ、それで本気？ウケる！ | ねえ、それで本気？ウケる！ | Nē, sore de honki? Ukeru! | Ei, isso é sério? Que piada! | behind_close pressing provoked | 2 | sim | 2,1 s (real 3,27) | risada pelo nariz, deboche cantado |
+| `taunt_2.mp3` | provocação | [mockingly] 黒薔薇のトゲ、痛いよ？ | 黒薔薇のトゲ、痛いよ？ | Kurobara no toge, itai yo? | Os espinhos da rosa negra doem, sabia? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 1,6 s (real 2,34) | doce e venenosa, quase sussurrado |
+| `taunt_3.mp3` | provocação | [confident] 紅蓮の牙、見せてあげる！ | 紅蓮の牙、見せてあげる！ | Guren no kiba, misete ageru! | Vou te mostrar as presas carmesim! | lead_pressured crash_given rival_close_pass provoked | 2 | não | 1,8 s (real 2,08) | ataque, sobe a energia |
+| `boost_1.mp3` | acelerada | [shouting] 燃えろ、鬼火！ | 燃えろ、鬼火！ | Moero, onibi! | Queima, fogo-fátuo! | boost rival_combo | 3 | não | 1,0 s (real 1,27) | grito curto de show, cheio de fogo |
+| `pass_1.mp3` | ultrapassou | [laughs] バイバーイ！ネオンでも見てな！ | バイバーイ！ネオンでも見てな！ | Baibāi! Neon demo mitena! | Tchauzinho! Fica olhando o meu neon! | overtake retake | 2 | não | 2,3 s (real 2,73) | passando e acenando, cantado |
+| `pass_2.mp3` | ultrapassou | [confident] 主役はあたし。わかった？ | 主役はあたし。わかった？ | Shuyaku wa atashi. Wakatta? | A estrela sou eu. Entendeu? | overtake retake given_way | 1 | não | 1,7 s (real 1,99) | calma superior, pausa antes do wakatta |
+| `passed_1.mp3` | foi ultrapassado | [shouting] はぁ！？ちょっと、ふざけないで！ | はぁ！？ちょっと、ふざけないで！ | Hā!? Chotto, fuzakenaide! | Hã?! Ei, não brinca comigo! | overtaken | 3 | não | 2,0 s (real 2,17) | indignação de diva |
+| `passed_2.mp3` | foi ultrapassado | [angry] あたしの前を走るなっての！ | あたしの前を走るなっての！ | Atashi no mae o hashiru natte no! | Não corre na minha frente! | overtaken | 2 | não | 1,9 s (real 2,17) | irritada, entre os dentes |
+| `hit_1.mp3` | dano/batida | [annoyed] ちょっと！メイク崩れるじゃん！ | ちょっと！メイク崩れるじゃん！ | Chotto! Meiku kuzureru jan! | Ei! Vai borrar minha maquiagem! | crash_suffered crash_side cut_suffered | 2 | não | 1,8 s (real 2,50) | bronca dramática, meio cômica |
+| `hit_2.mp3` | dano/batida | [angry] あたしの薔薇に触んないで！ | あたしの薔薇に触んないで！ | Atashi no bara ni sawannaide! | Não toca na minha rosa! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,8 s (real 1,79) | raiva de verdade pelo caminhão |
+| `win_1.mp3` | vitória dele | [mockingly] アンコールはなし。じゃあね！ | アンコールはなし。じゃあね！ | Ankōru wa nashi. Jā ne! | Sem bis. Tchau! | win | 1 | não | 1,7 s (real 2,04) | fecha a cortina com desdém |
+| `win_2.mp3` | vitória dele | [laughs] あはは！最高のショーだったでしょ？ | あはは！最高のショーだったでしょ？ | Ahaha! Saikō no shō datta desho? | Haha! Que show, hein? | win | 2 | não | 2,5 s (real 3,52) | risada aberta, vaidosa |
+| `lose_1.mp3` | derrota dele | [quietly] うそ…あたしの舞台で…？ | うそ…あたしの舞台で…？ | Uso… atashi no butai de…? | Não... no meu palco...? | lose | 1 | não | 2,1 s (real 2,04) | choque baixinho, voz quebra |
+| `lose_2.mp3` | derrota dele | [determined] …次はもっと派手に燃えてやる。 | …次はもっと派手に燃えてやる。 | …Tsugi wa motto hade ni moete yaru. | Da próxima eu queimo com mais estilo. | lose | 1 | não | 2,3 s (real 2,04) | promessa fria depois do susto |
+| `rematch_1.mp3` | REVANCHE (abertura) | [dramatically] 雷が合図よ。第二幕！ | 雷が合図よ。第二幕！ | Kaminari ga aizu yo. Dainimaku! | O trovão é o sinal. Segundo ato! | abertura do duelo | 3 | não | 2,1 s (real 2,52) | teatral ao máximo, fase 8 na tempestade |
+| `rematch_2.mp3` | REVANCHE (abertura) | [mischievously] 雨の夜はね、ネオンが映えるの。 | 雨の夜はね、ネオンが映えるの。 | Ame no yoru wa ne, neon ga haeru no. | Em noite de chuva, o neon brilha mais. | abertura do duelo | 1 | não | 2,1 s (real 2,71) | sedutora e perigosa, devagar |
+| `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 今度は手加減なし。覚悟して！ | 今度は手加減なし。覚悟して！ | Kondo wa tekagen nashi. Kakugo shite! | Agora sem dó. Se prepara! | abertura do duelo | 2 | não | 2,2 s (real 2,46) | séria, sem risada |
 
 ### `chefe_03` — Takeshi Mori (Gordinho) · voz `Homem_Adulto_gord`
 
-- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Takeshi Mori.
+- **Estado:** pronta (áudio importado) · 19 falas novas · 19 com áudio no jogo. Quem usa: Takeshi Mori.
 - **Voz no ElevenLabs:** `Homem_Adulto_gord` · amostra: `docs/Personagens/Takeshi Mori - Gordinho/Homem_Adulto_gord.mp3`.
 - **Descrição curta:** Homem adulto, voz média e redonda, ritmo médio, bem-humorado.
 - **Faixa:** idade aparente ~45 · tom médio · ritmo médio · energia média · fala padrão (Tóquio).
@@ -749,29 +749,29 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 | Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `intro_1.mp3` | entrada | [warmly] 海風が呼んどる。行くぞ！ | 海風が呼んどる。行くぞ！ | Umikaze ga yondoru. Iku zo! | O vento do mar tá chamando. Vamos! | duel_start | 2 | não | 1,9 s | calmo no começo, decidido no iku zo |
-| `intro_2.mp3` | entrada | [confident] 鉄の龍は、まだ錆びとらんぞ！ | 鉄の龍は、まだ錆びとらんぞ！ | Tetsu no ryū wa, mada sabitoran zo! | O dragão de aço ainda não enferrujou! | duel_start | 2 | não | 2,1 s | orgulho de veterano |
-| `taunt_1.mp3` | provocação | [chuckles] 焦るな、道は逃げんわい。 | 焦るな、道は逃げんわい。 | Aseru na, michi wa nigen wai. | Calma, a estrada não foge. | behind_close pressing provoked | 1 | não | 2,1 s | risinho de avô, provocação mansa |
-| `taunt_2.mp3` | provocação | [laughs] この腹は経験の重さじゃ！ | この腹は経験の重さじゃ！ | Kono hara wa keiken no omosa ja! | Esta barriga é o peso da experiência! | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | não | 2,2 s | rindo de si mesmo, batendo na barriga |
-| `taunt_3.mp3` | provocação | [nostalgic] あの日のように、まだ走れるわい！ | あの日のように、まだ走れるわい！ | Ano hi no yō ni, mada hashireru wai! | Ainda corro como naquele dia! | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,2 s | saudade que vira força |
-| `boost_1.mp3` | acelerada | [shouting] 老いぼれの底力、見せたるわい！ | 老いぼれの底力、見せたるわい！ | Oibore no sokojikara, misetaru wai! | Vou mostrar a força escondida deste velho! | boost rival_combo | 3 | não | 2,3 s | grito rouco, esforço |
-| `pass_1.mp3` | ultrapassou | [chuckles] ほっほ、年寄りに抜かれたのう。 | ほっほ、年寄りに抜かれたのう。 | Hohho, toshiyori ni nukareta nō. | Ho-ho, um velho te passou, hein. | overtake retake | 1 | não | 2,4 s | risada curta e seca |
-| `pass_2.mp3` | ultrapassou | [calmly] お先に。潮風でも浴びとれ。 | お先に。潮風でも浴びとれ。 | Osaki ni. Shiokaze demo abitore. | Vou na frente. Aproveita a brisa do mar. | overtake retake given_way | 1 | não | 2,1 s | tranquilo, sem pressa |
-| `passed_1.mp3` | foi ultrapassado | [surprised] なんと！？こりゃ一本取られた！ | なんと！？こりゃ一本取られた！ | Nanto!? Korya ippon torareta! | O quê?! Essa foi boa! | overtaken | 2 | não | 2,2 s | surpresa sincera, quase admirado |
-| `passed_2.mp3` | foi ultrapassado | [firmly] 待たんかい、まだ終わっとらん！ | 待たんかい、まだ終わっとらん！ | Matan kai, mada owattoran! | Espera aí, ainda não acabou! | overtaken | 2 | não | 1,9 s | teimoso, firme |
-| `hit_1.mp3` | dano/batida | [grunts] おっとっと！腰にくるわい！ | おっとっと！腰にくるわい！ | Ottotto! Koshi ni kuru wai! | Opa! Essa doeu na coluna! | crash_suffered crash_side cut_suffered | 2 | não | 1,9 s | gemido cômico de velho |
-| `hit_2.mp3` | dano/batida | [angry] こら！鉄龍丸に何をする！ | こら！鉄龍丸に何をする！ | Kora! Tetsuryū-maru ni nani o suru! | Ei! Não mexe no Tetsuryū-maru! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 2,1 s | bronca de pai, alta |
-| `win_1.mp3` | vitória dele | [laughs] ほっほ！海はわしの味方じゃ！ | ほっほ！海はわしの味方じゃ！ | Hohho! Umi wa washi no mikata ja! | Ho-ho! O mar tá do meu lado! | win | 2 | não | 2,3 s | gargalhada farta |
-| `win_2.mp3` | vitória dele | [warmly] 修行が足らんのう。また来い。 | 修行が足らんのう。また来い。 | Shugyō ga taran nō. Mata koi. | Falta treino. Volta outra hora. | win | 1 | não | 2,0 s | conselho de mestre, sem desprezo |
-| `lose_1.mp3` | derrota dele | [sighs] まいった…いい走りじゃったわい。 | まいった…いい走りじゃったわい。 | Maitta… ii hashiri jatta wai. | Me rendo... que bela corrida. | lose | 1 | não | 2,3 s | suspiro, sorriso cansado |
-| `lose_2.mp3` | derrota dele | [softly] 月影の駅で、また会おうや。 | 月影の駅で、また会おうや。 | Tsukikage no eki de, mata aō ya. | A gente se vê na estação ao luar. | lose | 1 | não | 2,1 s | poético, bem baixo |
-| `rematch_1.mp3` | REVANCHE (abertura) | [confident] 新しい心臓じゃ。言い訳無用！ | 新しい心臓じゃ。言い訳無用！ | Atarashii shinzō ja. Iiwake muyō! | Coração novo. Sem desculpas! | abertura do duelo | 2 | não | 2,5 s | orgulho do motor novo (fase 7) |
-| `rematch_2.mp3` | REVANCHE (abertura) | [chuckles] 晴れじゃ。雨のせいにはできんぞ。 | 晴れじゃ。雨のせいにはできんぞ。 | Hare ja. Ame no sei ni wa dekin zo. | Tem sol. Não dá pra culpar a chuva. | abertura do duelo | 1 | não | 2,4 s | provocação mansa, risinho |
-| `rematch_3.mp3` | REVANCHE (abertura) | [laughs] 経験の分、重いぞ！ | 経験の分、重いぞ！ | Keiken no bun, omoi zo! | Tô mais pesado: é a experiência! | abertura do duelo | 2 | não | 2,0 s | piada com a própria barriga |
+| `intro_1.mp3` | entrada | [warmly] 海風が呼んどる。行くぞ！ | 海風が呼んどる。行くぞ！ | Umikaze ga yondoru. Iku zo! | O vento do mar tá chamando. Vamos! | duel_start | 2 | não | 1,9 s (real 1,72) | calmo no começo, decidido no iku zo |
+| `intro_2.mp3` | entrada | [confident] 鉄の龍は、まだ錆びとらんぞ！ | 鉄の龍は、まだ錆びとらんぞ！ | Tetsu no ryū wa, mada sabitoran zo! | O dragão de aço ainda não enferrujou! | duel_start | 2 | não | 2,1 s (real 2,13) | orgulho de veterano |
+| `taunt_1.mp3` | provocação | [chuckles] 焦るな、道は逃げんわい。 | 焦るな、道は逃げんわい。 | Aseru na, michi wa nigen wai. | Calma, a estrada não foge. | behind_close pressing provoked | 1 | não | 2,1 s (real 2,50) | risinho de avô, provocação mansa |
+| `taunt_2.mp3` | provocação | [laughs] この腹は経験の重さじゃ！ | この腹は経験の重さじゃ！ | Kono hara wa keiken no omosa ja! | Esta barriga é o peso da experiência! | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | não | 2,2 s (real 3,02) | rindo de si mesmo, batendo na barriga |
+| `taunt_3.mp3` | provocação | [nostalgic] あの日のように、まだ走れるわい！ | あの日のように、まだ走れるわい！ | Ano hi no yō ni, mada hashireru wai! | Ainda corro como naquele dia! | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,2 s (real 2,04) | saudade que vira força |
+| `boost_1.mp3` | acelerada | [shouting] 老いぼれの底力、見せたるわい！ | 老いぼれの底力、見せたるわい！ | Oibore no sokojikara, misetaru wai! | Vou mostrar a força escondida deste velho! | boost rival_combo | 3 | não | 2,3 s (real 2,37) | grito rouco, esforço |
+| `pass_1.mp3` | ultrapassou | [chuckles] ほっほ、年寄りに抜かれたのう。 | ほっほ、年寄りに抜かれたのう。 | Hohho, toshiyori ni nukareta nō. | Ho-ho, um velho te passou, hein. | overtake retake | 1 | não | 2,4 s (real 2,96) | risada curta e seca |
+| `pass_2.mp3` | ultrapassou | [calmly] お先に。潮風でも浴びとれ。 | お先に。潮風でも浴びとれ。 | Osaki ni. Shiokaze demo abitore. | Vou na frente. Aproveita a brisa do mar. | overtake retake given_way | 1 | não | 2,1 s (real 1,94) | tranquilo, sem pressa |
+| `passed_1.mp3` | foi ultrapassado | [surprised] なんと！？こりゃ一本取られた！ | なんと！？こりゃ一本取られた！ | Nanto!? Korya ippon torareta! | O quê?! Essa foi boa! | overtaken | 2 | não | 2,2 s (real 2,17) | surpresa sincera, quase admirado |
+| `passed_2.mp3` | foi ultrapassado | [firmly] 待たんかい、まだ終わっとらん！ | 待たんかい、まだ終わっとらん！ | Matan kai, mada owattoran! | Espera aí, ainda não acabou! | overtaken | 2 | não | 1,9 s (real 1,96) | teimoso, firme |
+| `hit_1.mp3` | dano/batida | [grunts] おっとっと！腰にくるわい！ | おっとっと！腰にくるわい！ | Ottotto! Koshi ni kuru wai! | Opa! Essa doeu na coluna! | crash_suffered crash_side cut_suffered | 2 | não | 1,9 s (real 2,12) | gemido cômico de velho |
+| `hit_2.mp3` | dano/batida | [angry] こら！鉄龍丸に何をする！ | こら！鉄龍丸に何をする！ | Kora! Tetsuryū-maru ni nani o suru! | Ei! Não mexe no Tetsuryū-maru! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 2,1 s (real 2,06) | bronca de pai, alta |
+| `win_1.mp3` | vitória dele | [laughs] ほっほ！海はわしの味方じゃ！ | ほっほ！海はわしの味方じゃ！ | Hohho! Umi wa washi no mikata ja! | Ho-ho! O mar tá do meu lado! | win | 2 | não | 2,3 s (real 3,06) | gargalhada farta |
+| `win_2.mp3` | vitória dele | [warmly] 修行が足らんのう。また来い。 | 修行が足らんのう。また来い。 | Shugyō ga taran nō. Mata koi. | Falta treino. Volta outra hora. | win | 1 | não | 2,0 s (real 2,06) | conselho de mestre, sem desprezo |
+| `lose_1.mp3` | derrota dele | [sighs] まいった…いい走りじゃったわい。 | まいった…いい走りじゃったわい。 | Maitta… ii hashiri jatta wai. | Me rendo... que bela corrida. | lose | 1 | não | 2,3 s (real 2,98) | suspiro, sorriso cansado |
+| `lose_2.mp3` | derrota dele | [softly] 月影の駅で、また会おうや。 | 月影の駅で、また会おうや。 | Tsukikage no eki de, mata aō ya. | A gente se vê na estação ao luar. | lose | 1 | não | 2,1 s (real 2,00) | poético, bem baixo |
+| `rematch_1.mp3` | REVANCHE (abertura) | [confident] 新しい心臓じゃ。言い訳無用！ | 新しい心臓じゃ。言い訳無用！ | Atarashii shinzō ja. Iiwake muyō! | Coração novo. Sem desculpas! | abertura do duelo | 2 | não | 2,5 s (real 2,36) | orgulho do motor novo (fase 7) |
+| `rematch_2.mp3` | REVANCHE (abertura) | [chuckles] 晴れじゃ。雨のせいにはできんぞ。 | 晴れじゃ。雨のせいにはできんぞ。 | Hare ja. Ame no sei ni wa dekin zo. | Tem sol. Não dá pra culpar a chuva. | abertura do duelo | 1 | não | 2,4 s (real 2,56) | provocação mansa, risinho |
+| `rematch_3.mp3` | REVANCHE (abertura) | [laughs] 経験の分、重いぞ！ | 経験の分、重いぞ！ | Keiken no bun, omoi zo! | Tô mais pesado: é a experiência! | abertura do duelo | 2 | não | 2,0 s (real 2,54) | piada com a própria barriga |
 
 ### `chefe_04` — Ren Kurogane (Jovem) · voz `Homem_voz_energica_jovem`
 
-- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Ren Kurogane.
+- **Estado:** pronta (áudio importado) · 19 falas novas · 19 com áudio no jogo. Quem usa: Ren Kurogane.
 - **Voz no ElevenLabs:** `Homem_voz_energica_jovem` · amostra: `docs/Personagens/Ren Kurogane - Jovem/Homem_voz_energica_jovem.mp3`.
 - **Descrição curta:** Rapaz jovem, voz aguda e enérgica, rápida, melodia larga.
 - **Faixa:** idade aparente ~20 · tom agudo · ritmo rápido · energia alta · fala padrão (Tóquio).
@@ -780,29 +780,29 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 | Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `intro_1.mp3` | entrada | [excited] 月が出たな。下りの時間だぜ！ | 月が出たな。下りの時間だぜ！ | Tsuki ga deta na. Kudari no jikan da ze! | A lua saiu. Hora da descida! | duel_start | 2 | não | 2,2 s | animado, arrasta o na e acelera no fim |
-| `intro_2.mp3` | entrada | [confident] 限界なんて、超えるためにあんだよ！ | 限界なんて、超えるためにあんだよ！ | Genkai nante, koeru tame ni an da yo! | Limite existe pra ser superado! | duel_start | 3 | não | 2,4 s | a frase da música, energia lá em cima |
-| `taunt_1.mp3` | provocação | [laughs] 遅っ！寝てんの？ | 遅っ！寝てんの？ | Osso! Neten no? | Que lerdeza! Tá dormindo? | behind_close pressing provoked | 2 | sim | 1,5 s | risada fácil, provoca cantando |
-| `taunt_2.mp3` | provocação | [mockingly] 横向きでも余裕で勝てるっしょ！ | 横向きでも余裕で勝てるっしょ！ | Yokomuki demo yoyū de kateru ssho! | Até de lado eu ganho fácil! | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | sim | 2,0 s | convencido, relaxado |
-| `taunt_3.mp3` | provocação | [excited] 風を追い越すぜ、ついてこれる？ | 風を追い越すぜ、ついてこれる？ | Kaze o oikosu ze, tsuite koreru? | Vou passar o vento. Consegue acompanhar? | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,0 s | a frase da música, rápido |
-| `boost_1.mp3` | acelerada | [shouting] 限界突破ァ！ | 限界突破ァ！ | Genkai toppaa! | Superando o limite! | boost rival_combo | 3 | não | 1,1 s | grito de anime, comprido no fim |
-| `pass_1.mp3` | ultrapassou | [laughs] はい、お疲れー！ | はい、お疲れー！ | Hai, otsukarē! | Pronto, valeu, falou! | overtake retake | 1 | não | 1,4 s | passando rindo, leve |
-| `pass_2.mp3` | ultrapassou | [confident] 見えた？今のが月光ドリフトだ！ | 見えた？今のが月光ドリフトだ！ | Mieta? Ima no ga gekkō dorifuto da! | Viu? Esse é o drift da lua! | overtake retake given_way | 2 | não | 2,3 s | exibido, orgulhoso |
-| `passed_1.mp3` | foi ultrapassado | [surprised] マジかよ！？今のアリ？ | マジかよ！？今のアリ？ | Maji ka yo!? Ima no ari? | Sério?! Isso vale? | overtaken | 2 | não | 1,6 s | incrédulo, agudo |
-| `passed_2.mp3` | foi ultrapassado | [frustrated] くっそ、次のコーナーで抜き返す！ | くっそ、次のコーナーで抜き返す！ | Kusso, tsugi no kōnā de nukikaesu! | Droga, eu passo de volta na próxima curva! | overtaken | 2 | não | 2,2 s | raiva rápida que vira plano |
-| `hit_1.mp3` | dano/batida | [shouting] うわっ！ボディ凹んだって！ | うわっ！ボディ凹んだって！ | Uwa! Bodi hekonda tte! | Uau! Amassou a lataria! | crash_suffered crash_side cut_suffered | 3 | não | 1,6 s | susto e reclamação |
-| `hit_2.mp3` | dano/batida | [angry] 痛ってぇ！今のわざとだろ！ | 痛ってぇ！今のわざとだろ！ | Ittē! Ima no wazato daro! | Ai! Isso foi de propósito! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,8 s | bravo, acusando |
-| `win_1.mp3` | vitória dele | [laughs] 余裕っしょ！月はオレの味方だ！ | 余裕っしょ！月はオレの味方だ！ | Yoyū ssho! Tsuki wa ore no mikata da! | Fácil! A lua tá do meu lado! | win | 2 | não | 2,5 s | risada solta, vitória fácil |
-| `win_2.mp3` | vitória dele | [mockingly] タイヤ替えてから出直しな！ | タイヤ替えてから出直しな！ | Taiya kaete kara denaoshi na! | Troca os pneus e volta depois! | win | 2 | sim | 1,7 s | deboche de garoto |
-| `lose_1.mp3` | derrota dele | [sighs] うわ、マジか…やるじゃん。 | うわ、マジか…やるじゃん。 | Uwa, maji ka… yaru jan. | Nossa, sério... você manda bem. | lose | 1 | não | 1,7 s | surpresa que vira respeito |
-| `lose_2.mp3` | derrota dele | [determined] 次は限界の先で待ってるぜ。 | 次は限界の先で待ってるぜ。 | Tsugi wa genkai no saki de matteru ze. | Da próxima te espero além do limite. | lose | 1 | não | 2,1 s | promessa calma, olhar longe |
-| `rematch_1.mp3` | REVANCHE (abertura) | [excited] 一か月、今夜のために走ってきた！ | 一か月、今夜のために走ってきた！ | Ikkagetsu, kon'ya no tame ni hashitte kita! | Treinei um mês inteiro só pra hoje! | abertura do duelo | 3 | não | 2,5 s | ansioso, quase sem fôlego (fase 9) |
-| `rematch_2.mp3` | REVANCHE (abertura) | [firmly] 今夜はコーナー一つも外さねえ！ | 今夜はコーナー一つも外さねえ！ | Kon'ya wa kōnā hitotsu mo hazusanee! | Hoje não erro nenhuma curva! | abertura do duelo | 2 | não | 2,2 s | sério pela primeira vez |
-| `rematch_3.mp3` | REVANCHE (abertura) | [confident] 今度は飛ぶぜ。見逃すなよ！ | 今度は飛ぶぜ。見逃すなよ！ | Kondo wa tobu ze. Minogasu na yo! | Agora eu voo. Não pisca! | abertura do duelo | 2 | não | 1,9 s | sorriso confiante |
+| `intro_1.mp3` | entrada | [excited] 月が出たな。下りの時間だぜ！ | 月が出たな。下りの時間だぜ！ | Tsuki ga deta na. Kudari no jikan da ze! | A lua saiu. Hora da descida! | duel_start | 2 | não | 2,2 s (real 2,80) | animado, arrasta o na e acelera no fim |
+| `intro_2.mp3` | entrada | [confident] 限界なんて、超えるためにあんだよ！ | 限界なんて、超えるためにあんだよ！ | Genkai nante, koeru tame ni an da yo! | Limite existe pra ser superado! | duel_start | 3 | não | 2,4 s (real 2,54) | a frase da música, energia lá em cima |
+| `taunt_1.mp3` | provocação | [laughs] 遅っ！寝てんの？ | 遅っ！寝てんの？ | Osso! Neten no? | Que lerdeza! Tá dormindo? | behind_close pressing provoked | 2 | sim | 1,5 s (real 2,73) | risada fácil, provoca cantando |
+| `taunt_2.mp3` | provocação | [mockingly] 横向きでも余裕で勝てるっしょ！ | 横向きでも余裕で勝てるっしょ！ | Yokomuki demo yoyū de kateru ssho! | Até de lado eu ganho fácil! | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | sim | 2,0 s (real 2,52) | convencido, relaxado |
+| `taunt_3.mp3` | provocação | [excited] 風を追い越すぜ、ついてこれる？ | 風を追い越すぜ、ついてこれる？ | Kaze o oikosu ze, tsuite koreru? | Vou passar o vento. Consegue acompanhar? | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,0 s (real 2,29) | a frase da música, rápido |
+| `boost_1.mp3` | acelerada | [shouting] 限界突破ァ！ | 限界突破ァ！ | Genkai toppaa! | Superando o limite! | boost rival_combo | 3 | não | 1,1 s (real 1,49) | grito de anime, comprido no fim |
+| `pass_1.mp3` | ultrapassou | [laughs] はい、お疲れー！ | はい、お疲れー！ | Hai, otsukarē! | Pronto, valeu, falou! | overtake retake | 1 | não | 1,4 s (real 2,25) | passando rindo, leve |
+| `pass_2.mp3` | ultrapassou | [confident] 見えた？今のが月光ドリフトだ！ | 見えた？今のが月光ドリフトだ！ | Mieta? Ima no ga gekkō dorifuto da! | Viu? Esse é o drift da lua! | overtake retake given_way | 2 | não | 2,3 s (real 2,57) | exibido, orgulhoso |
+| `passed_1.mp3` | foi ultrapassado | [surprised] マジかよ！？今のアリ？ | マジかよ！？今のアリ？ | Maji ka yo!? Ima no ari? | Sério?! Isso vale? | overtaken | 2 | não | 1,6 s (real 1,85) | incrédulo, agudo |
+| `passed_2.mp3` | foi ultrapassado | [frustrated] くっそ、次のコーナーで抜き返す！ | くっそ、次のコーナーで抜き返す！ | Kusso, tsugi no kōnā de nukikaesu! | Droga, eu passo de volta na próxima curva! | overtaken | 2 | não | 2,2 s (real 2,42) | raiva rápida que vira plano |
+| `hit_1.mp3` | dano/batida | [shouting] うわっ！ボディ凹んだって！ | うわっ！ボディ凹んだって！ | Uwa! Bodi hekonda tte! | Uau! Amassou a lataria! | crash_suffered crash_side cut_suffered | 3 | não | 1,6 s (real 1,95) | susto e reclamação |
+| `hit_2.mp3` | dano/batida | [angry] 痛ってぇ！今のわざとだろ！ | 痛ってぇ！今のわざとだろ！ | Ittē! Ima no wazato daro! | Ai! Isso foi de propósito! | traffic_hit heavy_damage blocked_traffic crash_side | 3 | não | 1,8 s (real 2,56) | bravo, acusando |
+| `win_1.mp3` | vitória dele | [laughs] 余裕っしょ！月はオレの味方だ！ | 余裕っしょ！月はオレの味方だ！ | Yoyū ssho! Tsuki wa ore no mikata da! | Fácil! A lua tá do meu lado! | win | 2 | não | 2,5 s (real 3,53) | risada solta, vitória fácil |
+| `win_2.mp3` | vitória dele | [mockingly] タイヤ替えてから出直しな！ | タイヤ替えてから出直しな！ | Taiya kaete kara denaoshi na! | Troca os pneus e volta depois! | win | 2 | sim | 1,7 s (real 1,84) | deboche de garoto |
+| `lose_1.mp3` | derrota dele | [sighs] うわ、マジか…やるじゃん。 | うわ、マジか…やるじゃん。 | Uwa, maji ka… yaru jan. | Nossa, sério... você manda bem. | lose | 1 | não | 1,7 s (real 2,81) | surpresa que vira respeito |
+| `lose_2.mp3` | derrota dele | [determined] 次は限界の先で待ってるぜ。 | 次は限界の先で待ってるぜ。 | Tsugi wa genkai no saki de matteru ze. | Da próxima te espero além do limite. | lose | 1 | não | 2,1 s (real 2,48) | promessa calma, olhar longe |
+| `rematch_1.mp3` | REVANCHE (abertura) | [excited] 一か月、今夜のために走ってきた！ | 一か月、今夜のために走ってきた！ | Ikkagetsu, kon'ya no tame ni hashitte kita! | Treinei um mês inteiro só pra hoje! | abertura do duelo | 3 | não | 2,5 s (real 2,50) | ansioso, quase sem fôlego (fase 9) |
+| `rematch_2.mp3` | REVANCHE (abertura) | [firmly] 今夜はコーナー一つも外さねえ！ | 今夜はコーナー一つも外さねえ！ | Kon'ya wa kōnā hitotsu mo hazusanee! | Hoje não erro nenhuma curva! | abertura do duelo | 2 | não | 2,2 s (real 2,49) | sério pela primeira vez |
+| `rematch_3.mp3` | REVANCHE (abertura) | [confident] 今度は飛ぶぜ。見逃すなよ！ | 今度は飛ぶぜ。見逃すなよ！ | Kondo wa tobu ze. Minogasu na yo! | Agora eu voo. Não pisca! | abertura do duelo | 2 | não | 1,9 s (real 2,15) | sorriso confiante |
 
 ### `chefe_05` — Miyuki Kanzaki (Gueixa) · voz `MUlher_voz_normal`
 
-- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 19 falas novas · 0 com áudio no jogo. Quem usa: Miyuki Kanzaki.
+- **Estado:** pronta (áudio importado) · 19 falas novas · 19 com áudio no jogo. Quem usa: Miyuki Kanzaki.
 - **Voz no ElevenLabs:** `MUlher_voz_normal` · amostra: `docs/Personagens/Miyuki Kanzaki - Queixa/MUlher_voz_normal.mp3`.
 - **Descrição curta:** Mulher adulta, voz média e escura, calma, sem pressa.
 - **Faixa:** idade aparente ~30 · tom médio · ritmo médio · energia média · fala Kyoto (kyō-kotoba leve).
@@ -811,29 +811,29 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 | Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `intro_1.mp3` | entrada | [softly] ほな、一曲踊りまひょか。 | ほな、一曲踊りまひょか。 | Hona, ikkyoku odorimahyo ka. | Então, vamos dançar uma música? | duel_start | 1 | não | 1,8 s | devagar e cortês, sorriso na voz |
-| `intro_2.mp3` | entrada | [calmly] 夕陽が沈むまで、お相手しますえ。 | 夕陽が沈むまで、お相手しますえ。 | Yūhi ga shizumu made, oaite shimasu e. | Danço com você até o sol se pôr. | duel_start | 1 | não | 2,5 s | elegante, o e do fim bem suave |
-| `taunt_1.mp3` | provocação | [sweetly] あら、足元がお留守どすえ。 | あら、足元がお留守どすえ。 | Ara, ashimoto ga orusu dosu e. | Ara, olha onde pisa. | behind_close pressing provoked | 1 | não | 2,0 s | doçura que machuca |
-| `taunt_2.mp3` | provocação | [teasing] 紅の恋路、ついて来れます？ | 紅の恋路、ついて来れます？ | Kurenai no koiji, tsuite koremasu? | Consegue seguir o caminho do amor carmesim? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 2,2 s | a frase da música, provocação delicada |
-| `taunt_3.mp3` | provocação | [coldly] 扇の風で、飛ばしてしまいますえ。 | 扇の風で、飛ばしてしまいますえ。 | Ōgi no kaze de, tobashite shimaimasu e. | Vou te soprar longe com o vento do meu leque. | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,5 s | fria, sem levantar a voz |
-| `boost_1.mp3` | acelerada | [softly] 舞いますえ。 | 舞いますえ。 | Maimasu e. | Agora eu danço. | boost rival_combo | 2 | não | 0,8 s | curto e firme, como quem abre o leque |
-| `pass_1.mp3` | ultrapassou | [politely] お先に失礼しますえ。 | お先に失礼しますえ。 | Osaki ni shitsurei shimasu e. | Com licença, vou na frente. | overtake retake | 1 | não | 1,7 s | educadíssima, ironia escondida |
-| `pass_2.mp3` | ultrapassou | [softly] 花は、散り際が一番きれいどす。 | 花は、散り際が一番きれいどす。 | Hana wa, chirigiwa ga ichiban kirei dosu. | A flor é mais bonita quando cai. | overtake retake given_way | 1 | não | 2,5 s | poético e cruel, devagar |
-| `passed_1.mp3` | foi ultrapassado | [surprised] まあ…やらはりますなぁ。 | まあ…やらはりますなぁ。 | Mā… yaraharimasu nā. | Ora... que ousadia. | overtaken | 1 | não | 1,8 s | surpresa contida, admirada |
-| `passed_2.mp3` | foi ultrapassado | [calmly] 堪忍え、すぐ返してもらいます。 | 堪忍え、すぐ返してもらいます。 | Kannin e, sugu kaeshite moraimasu. | Perdão, mas eu pego de volta já. | overtaken | 2 | não | 2,3 s | gentil e decidida |
-| `hit_1.mp3` | dano/batida | [pained] 痛っ…乱暴なお人やこと。 | 痛っ…乱暴なお人やこと。 | Ita'… ranbō na ohito ya koto. | Ai... que pessoa grosseira. | crash_suffered crash_side cut_suffered | 2 | não | 2,2 s | dor curta, desprezo educado |
-| `hit_2.mp3` | dano/batida | [annoyed] 着物が汚れてしまいますやろ！ | 着物が汚れてしまいますやろ！ | Kimono ga yogorete shimaimasu yaro! | Vai sujar o meu quimono! | traffic_hit heavy_damage blocked_traffic crash_side | 2 | não | 2,1 s | a única vez que sobe o tom |
-| `win_1.mp3` | vitória dele | [warmly] おおきに。ええ踊りどした。 | おおきに。ええ踊りどした。 | Ōkini. Ee odori doshita. | Obrigada. Foi uma bela dança. | win | 1 | não | 1,9 s | agradecimento elegante e superior |
-| `win_2.mp3` | vitória dele | [calmly] 道の声、まだ聞こえまへんか？ | 道の声、まだ聞こえまへんか？ | Michi no koe, mada kikoemahen ka? | Ainda não ouve a voz da estrada? | win | 1 | não | 2,1 s | conselho frio, devagar |
-| `lose_1.mp3` | derrota dele | [sighs] …見事どす。うちの負けどすな。 | …見事どす。うちの負けどすな。 | …Migoto dosu. Uchi no make dosu na. | Admirável. Eu perdi. | lose | 1 | não | 2,4 s | respeito, voz baixa |
-| `lose_2.mp3` | derrota dele | [softly] 花よ、もう一度…咲きますえ。 | 花よ、もう一度…咲きますえ。 | Hana yo, mō ichido… sakimasu e. | Flor, mais uma vez... vou florescer. | lose | 1 | não | 2,3 s | a frase da música, promessa suave |
-| `rematch_1.mp3` | REVANCHE (abertura) | [softly] 雨の舞も、乙なもんどすえ。 | 雨の舞も、乙なもんどすえ。 | Ame no mai mo, otsu na mon dosu e. | Dançar na chuva também tem seu charme. | abertura do duelo | 1 | não | 2,1 s | serena, fase 10 na chuva |
-| `rematch_2.mp3` | REVANCHE (abertura) | [sweetly] 濡れた道、お気をつけやす。 | 濡れた道、お気をつけやす。 | Nureta michi, okiotsukeyasu. | Estrada molhada... tome cuidado. | abertura do duelo | 1 | não | 1,8 s | conselho doce com ameaça por baixo |
-| `rematch_3.mp3` | REVANCHE (abertura) | [coldly] 扇は二度、開きますえ。 | 扇は二度、開きますえ。 | Ōgi wa nido, hirakimasu e. | O leque se abre duas vezes. | abertura do duelo | 2 | não | 1,8 s | fria e lenta, a frase mais ameaçadora dela |
+| `intro_1.mp3` | entrada | [softly] ほな、一曲踊りまひょか。 | ほな、一曲踊りまひょか。 | Hona, ikkyoku odorimahyo ka. | Então, vamos dançar uma música? | duel_start | 1 | não | 1,8 s (real 2,40) | devagar e cortês, sorriso na voz |
+| `intro_2.mp3` | entrada | [calmly] 夕陽が沈むまで、お相手しますえ。 | 夕陽が沈むまで、お相手しますえ。 | Yūhi ga shizumu made, oaite shimasu e. | Danço com você até o sol se pôr. | duel_start | 1 | não | 2,5 s (real 2,55) | elegante, o e do fim bem suave |
+| `taunt_1.mp3` | provocação | [sweetly] あら、足元がお留守どすえ。 | あら、足元がお留守どすえ。 | Ara, ashimoto ga orusu dosu e. | Ara, olha onde pisa. | behind_close pressing provoked | 1 | não | 2,0 s (real 2,71) | doçura que machuca |
+| `taunt_2.mp3` | provocação | [teasing] 紅の恋路、ついて来れます？ | 紅の恋路、ついて来れます？ | Kurenai no koiji, tsuite koremasu? | Consegue seguir o caminho do amor carmesim? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 2,2 s (real 2,26) | a frase da música, provocação delicada |
+| `taunt_3.mp3` | provocação | [coldly] 扇の風で、飛ばしてしまいますえ。 | 扇の風で、飛ばしてしまいますえ。 | Ōgi no kaze de, tobashite shimaimasu e. | Vou te soprar longe com o vento do meu leque. | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,5 s (real 2,57) | fria, sem levantar a voz |
+| `boost_1.mp3` | acelerada | [softly] 舞いますえ。 | 舞いますえ。 | Maimasu e. | Agora eu danço. | boost rival_combo | 2 | não | 0,8 s (real 0,90) | curto e firme, como quem abre o leque |
+| `pass_1.mp3` | ultrapassou | [politely] お先に失礼しますえ。 | お先に失礼しますえ。 | Osaki ni shitsurei shimasu e. | Com licença, vou na frente. | overtake retake | 1 | não | 1,7 s (real 2,15) | educadíssima, ironia escondida |
+| `pass_2.mp3` | ultrapassou | [softly] 花は、散り際が一番きれいどす。 | 花は、散り際が一番きれいどす。 | Hana wa, chirigiwa ga ichiban kirei dosu. | A flor é mais bonita quando cai. | overtake retake given_way | 1 | não | 2,5 s (real 2,73) | poético e cruel, devagar |
+| `passed_1.mp3` | foi ultrapassado | [surprised] まあ…やらはりますなぁ。 | まあ…やらはりますなぁ。 | Mā… yaraharimasu nā. | Ora... que ousadia. | overtaken | 1 | não | 1,8 s (real 2,09) | surpresa contida, admirada |
+| `passed_2.mp3` | foi ultrapassado | [calmly] 堪忍え、すぐ返してもらいます。 | 堪忍え、すぐ返してもらいます。 | Kannin e, sugu kaeshite moraimasu. | Perdão, mas eu pego de volta já. | overtaken | 2 | não | 2,3 s (real 2,38) | gentil e decidida |
+| `hit_1.mp3` | dano/batida | [pained] 痛っ…乱暴なお人やこと。 | 痛っ…乱暴なお人やこと。 | Ita'… ranbō na ohito ya koto. | Ai... que pessoa grosseira. | crash_suffered crash_side cut_suffered | 2 | não | 2,2 s (real 2,59) | dor curta, desprezo educado |
+| `hit_2.mp3` | dano/batida | [annoyed] 着物が汚れてしまいますやろ！ | 着物が汚れてしまいますやろ！ | Kimono ga yogorete shimaimasu yaro! | Vai sujar o meu quimono! | traffic_hit heavy_damage blocked_traffic crash_side | 2 | não | 2,1 s (real 2,31) | a única vez que sobe o tom |
+| `win_1.mp3` | vitória dele | [warmly] おおきに。ええ踊りどした。 | おおきに。ええ踊りどした。 | Ōkini. Ee odori doshita. | Obrigada. Foi uma bela dança. | win | 1 | não | 1,9 s (real 1,95) | agradecimento elegante e superior |
+| `win_2.mp3` | vitória dele | [calmly] 道の声、まだ聞こえまへんか？ | 道の声、まだ聞こえまへんか？ | Michi no koe, mada kikoemahen ka? | Ainda não ouve a voz da estrada? | win | 1 | não | 2,1 s (real 2,40) | conselho frio, devagar |
+| `lose_1.mp3` | derrota dele | [sighs] …見事どす。うちの負けどすな。 | …見事どす。うちの負けどすな。 | …Migoto dosu. Uchi no make dosu na. | Admirável. Eu perdi. | lose | 1 | não | 2,4 s (real 2,34) | respeito, voz baixa |
+| `lose_2.mp3` | derrota dele | [softly] 花よ、もう一度…咲きますえ。 | 花よ、もう一度…咲きますえ。 | Hana yo, mō ichido… sakimasu e. | Flor, mais uma vez... vou florescer. | lose | 1 | não | 2,3 s (real 2,63) | a frase da música, promessa suave |
+| `rematch_1.mp3` | REVANCHE (abertura) | [softly] 雨の舞も、乙なもんどすえ。 | 雨の舞も、乙なもんどすえ。 | Ame no mai mo, otsu na mon dosu e. | Dançar na chuva também tem seu charme. | abertura do duelo | 1 | não | 2,1 s (real 2,52) | serena, fase 10 na chuva |
+| `rematch_2.mp3` | REVANCHE (abertura) | [sweetly] 濡れた道、お気をつけやす。 | 濡れた道、お気をつけやす。 | Nureta michi, okiotsukeyasu. | Estrada molhada... tome cuidado. | abertura do duelo | 1 | não | 1,8 s (real 1,93) | conselho doce com ameaça por baixo |
+| `rematch_3.mp3` | REVANCHE (abertura) | [coldly] 扇は二度、開きますえ。 | 扇は二度、開きますえ。 | Ōgi wa nido, hirakimasu e. | O leque se abre duas vezes. | abertura do duelo | 2 | não | 1,8 s (real 2,35) | fria e lenta, a frase mais ameaçadora dela |
 
 ### `chefe_06` — Renji Kuroda (Homem de terno) · voz `Homem_Jovem_boa`
 
-- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 18 falas novas · 0 com áudio no jogo. Quem usa: Renji Kuroda.
+- **Estado:** pronta (áudio importado) · 18 falas novas · 18 com áudio no jogo. Quem usa: Renji Kuroda.
 - **Voz no ElevenLabs:** `Homem_Jovem_boa` · amostra: `docs/Personagens/Renji Kuroda - Homem com terno/Homem_Jovem_boa.mp3`.
 - **Descrição curta:** Homem adulto jovem, voz grave e escura, quase sem melodia, lenta e controlada.
 - **Faixa:** idade aparente ~32 · tom grave · ritmo lento · energia baixa · fala padrão (Tóquio).
@@ -842,28 +842,28 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 | Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `intro_1.mp3` | entrada | [calmly] 契約です。負けたら退場。 | 契約です。負けたら退場。 | Keiyaku desu. Maketara taijō. | É contrato: perdeu, tá fora. | duel_start | 1 | não | 2,0 s | seco, cada sílaba no lugar |
-| `intro_2.mp3` | entrada | [dryly] 時は金なり。手短に済ませましょう。 | 時は金なり。手短に済ませましょう。 | Toki wa kane nari. Temijika ni sumasemashō. | Tempo é dinheiro. Vamos ser breves. | duel_start | 1 | não | 2,5 s | olhando o relógio, entediado |
-| `taunt_1.mp3` | provocação | [dryly] その走り、赤字ですね。 | その走り、赤字ですね。 | Sono hashiri, akaji desu ne. | Essa corrida só dá prejuízo. | behind_close pressing provoked | 1 | sim | 1,6 s | desprezo educado |
-| `taunt_2.mp3` | provocação | [coldly] 無駄な動きが多すぎます。 | 無駄な動きが多すぎます。 | Muda na ugoki ga ōsugimasu. | Movimento desperdiçado demais. | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 1,7 s | crítica de auditor |
-| `taunt_3.mp3` | provocação | [calmly] このコースは、私の資産です。 | このコースは、私の資産です。 | Kono kōsu wa, watashi no shisan desu. | Esta pista é patrimônio meu. | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,1 s | posse tranquila, sem levantar a voz |
-| `boost_1.mp3` | acelerada | [firmly] 投資の時間です。 | 投資の時間です。 | Tōshi no jikan desu. | Hora de investir. | boost rival_combo | 2 | não | 1,2 s | decidido, frio |
-| `pass_1.mp3` | ultrapassou | [calmly] 計算どおりです。 | 計算どおりです。 | Keisan dōri desu. | Exatamente como calculei. | overtake retake | 1 | não | 1,2 s | sem emoção nenhuma |
-| `pass_2.mp3` | ultrapassou | [dryly] 追い越し車線は有料ですよ。 | 追い越し車線は有料ですよ。 | Oikoshi shasen wa yūryō desu yo. | A faixa de ultrapassagem é paga. | overtake retake given_way | 1 | não | 2,0 s | ironia de executivo |
-| `passed_1.mp3` | foi ultrapassado | [quietly] …想定外ですね。 | …想定外ですね。 | …Sōteigai desu ne. | ...Isso não estava previsto. | overtaken | 1 | não | 1,6 s | baixo, recalculando |
-| `passed_2.mp3` | foi ultrapassado | [firmly] 一時的な損失だ。取り返す。 | 一時的な損失だ。取り返す。 | Ichijiteki na sonshitsu da. Torikaesu. | Prejuízo temporário. Eu recupero já. | overtaken | 2 | não | 2,3 s | o keigo cai no fim: irritação escondida |
-| `hit_1.mp3` | dano/batida | [coldly] 修理費は、そちらに請求します。 | 修理費は、そちらに請求します。 | Shūrihi wa, sochira ni seikyū shimasu. | A conta do conserto vai pra você. | crash_suffered crash_side cut_suffered | 2 | não | 2,2 s | ameaça burocrática |
-| `hit_2.mp3` | dano/batida | [annoyed] スーツに埃が…不愉快ですね。 | スーツに埃が…不愉快ですね。 | Sūtsu ni hokori ga… fuyukai desu ne. | Poeira no meu terno... desagradável. | traffic_hit heavy_damage blocked_traffic crash_side | 2 | não | 2,3 s | nojo contido |
-| `win_1.mp3` | vitória dele | [dryly] 予定どおりの結果です。 | 予定どおりの結果です。 | Yotei dōri no kekka desu. | Resultado dentro do previsto. | win | 1 | não | 1,6 s | como quem fecha uma pasta |
-| `win_2.mp3` | vitória dele | [coldly] あなたの評価は、重要度なし。 | あなたの評価は、重要度なし。 | Anata no hyōka wa, jūyōdo nashi. | Sua avaliação: sem importância. | win | 2 | sim | 2,1 s | desprezo frio, devagar |
-| `lose_1.mp3` | derrota dele | [quietly] …これは予算外だ。 | …これは予算外だ。 | …Kore wa yosangai da. | ...Isso não estava no orçamento. | lose | 1 | não | 1,6 s | sem o keigo: a máscara cai |
-| `lose_2.mp3` | derrota dele | [softly] 過ぎた季節は戻らない、か。 | 過ぎた季節は戻らない、か。 | Sugita kisetsu wa modoranai, ka. | A estação que passou não volta, hein. | lose | 1 | não | 1,8 s | a frase da música, quase para si mesmo |
-| `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [coldly] あなたは、実に高くつく。 | あなたは、実に高くつく。 | Anata wa, jitsu ni takaku tsuku. | Você sai muito caro. | abertura do duelo | 2 | não | 1,7 s | último chefe: frio, avaliando o jogador |
-| `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [dryly] ここから先は、役員専用です。 | ここから先は、役員専用です。 | Koko kara saki wa, yakuin sen'yō desu. | Daqui pra frente, só a diretoria. | abertura do duelo | 2 | não | 2,3 s | último chefe: a porta do topo, ironia seca |
+| `intro_1.mp3` | entrada | [calmly] 契約です。負けたら退場。 | 契約です。負けたら退場。 | Keiyaku desu. Maketara taijō. | É contrato: perdeu, tá fora. | duel_start | 1 | não | 2,0 s (real 2,32) | seco, cada sílaba no lugar |
+| `intro_2.mp3` | entrada | [dryly] 時は金なり。手短に済ませましょう。 | 時は金なり。手短に済ませましょう。 | Toki wa kane nari. Temijika ni sumasemashō. | Tempo é dinheiro. Vamos ser breves. | duel_start | 1 | não | 2,5 s (real 2,63) | olhando o relógio, entediado |
+| `taunt_1.mp3` | provocação | [dryly] その走り、赤字ですね。 | その走り、赤字ですね。 | Sono hashiri, akaji desu ne. | Essa corrida só dá prejuízo. | behind_close pressing provoked | 1 | sim | 1,6 s (real 2,04) | desprezo educado |
+| `taunt_2.mp3` | provocação | [coldly] 無駄な動きが多すぎます。 | 無駄な動きが多すぎます。 | Muda na ugoki ga ōsugimasu. | Movimento desperdiçado demais. | lead_comfortable target_slow front_braking rival_crash rival_scrape | 1 | não | 1,7 s (real 1,87) | crítica de auditor |
+| `taunt_3.mp3` | provocação | [calmly] このコースは、私の資産です。 | このコースは、私の資産です。 | Kono kōsu wa, watashi no shisan desu. | Esta pista é patrimônio meu. | lead_pressured crash_given rival_close_pass provoked | 2 | não | 2,1 s (real 2,27) | posse tranquila, sem levantar a voz |
+| `boost_1.mp3` | acelerada | [firmly] 投資の時間です。 | 投資の時間です。 | Tōshi no jikan desu. | Hora de investir. | boost rival_combo | 2 | não | 1,2 s (real 1,16) | decidido, frio |
+| `pass_1.mp3` | ultrapassou | [calmly] 計算どおりです。 | 計算どおりです。 | Keisan dōri desu. | Exatamente como calculei. | overtake retake | 1 | não | 1,2 s (real 1,24) | sem emoção nenhuma |
+| `pass_2.mp3` | ultrapassou | [dryly] 追い越し車線は有料ですよ。 | 追い越し車線は有料ですよ。 | Oikoshi shasen wa yūryō desu yo. | A faixa de ultrapassagem é paga. | overtake retake given_way | 1 | não | 2,0 s (real 2,21) | ironia de executivo |
+| `passed_1.mp3` | foi ultrapassado | [quietly] …想定外ですね。 | …想定外ですね。 | …Sōteigai desu ne. | ...Isso não estava previsto. | overtaken | 1 | não | 1,6 s (real 1,47) | baixo, recalculando |
+| `passed_2.mp3` | foi ultrapassado | [firmly] 一時的な損失だ。取り返す。 | 一時的な損失だ。取り返す。 | Ichijiteki na sonshitsu da. Torikaesu. | Prejuízo temporário. Eu recupero já. | overtaken | 2 | não | 2,3 s (real 2,46) | o keigo cai no fim: irritação escondida |
+| `hit_1.mp3` | dano/batida | [coldly] 修理費は、そちらに請求します。 | 修理費は、そちらに請求します。 | Shūrihi wa, sochira ni seikyū shimasu. | A conta do conserto vai pra você. | crash_suffered crash_side cut_suffered | 2 | não | 2,2 s (real 2,23) | ameaça burocrática |
+| `hit_2.mp3` | dano/batida | [annoyed] スーツに埃が…不愉快ですね。 | スーツに埃が…不愉快ですね。 | Sūtsu ni hokori ga… fuyukai desu ne. | Poeira no meu terno... desagradável. | traffic_hit heavy_damage blocked_traffic crash_side | 2 | não | 2,3 s (real 2,84) | nojo contido |
+| `win_1.mp3` | vitória dele | [dryly] 予定どおりの結果です。 | 予定どおりの結果です。 | Yotei dōri no kekka desu. | Resultado dentro do previsto. | win | 1 | não | 1,6 s (real 1,67) | como quem fecha uma pasta |
+| `win_2.mp3` | vitória dele | [coldly] あなたの評価は、重要度なし。 | あなたの評価は、重要度なし。 | Anata no hyōka wa, jūyōdo nashi. | Sua avaliação: sem importância. | win | 2 | sim | 2,1 s (real 2,62) | desprezo frio, devagar |
+| `lose_1.mp3` | derrota dele | [quietly] …これは予算外だ。 | …これは予算外だ。 | …Kore wa yosangai da. | ...Isso não estava no orçamento. | lose | 1 | não | 1,6 s (real 1,47) | sem o keigo: a máscara cai |
+| `lose_2.mp3` | derrota dele | [softly] 過ぎた季節は戻らない、か。 | 過ぎた季節は戻らない、か。 | Sugita kisetsu wa modoranai, ka. | A estação que passou não volta, hein. | lose | 1 | não | 1,8 s (real 2,08) | a frase da música, quase para si mesmo |
+| `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [coldly] あなたは、実に高くつく。 | あなたは、実に高くつく。 | Anata wa, jitsu ni takaku tsuku. | Você sai muito caro. | abertura do duelo | 2 | não | 1,7 s (real 2,62) | último chefe: frio, avaliando o jogador |
+| `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [dryly] ここから先は、役員専用です。 | ここから先は、役員専用です。 | Koko kara saki wa, yakuin sen'yō desu. | Daqui pra frente, só a diretoria. | abertura do duelo | 2 | não | 2,3 s (real 2,47) | último chefe: a porta do topo, ironia seca |
 
 ### `chefe_07` — Daichi Shirogane (Yakuza) · voz `Homem_voz_forte_centrada`
 
-- **Estado:** escolhida pelo Marco, falas escritas, áudio a gravar · 18 falas novas · 0 com áudio no jogo. Quem usa: Daichi Shirogane.
+- **Estado:** pronta (áudio importado) · 18 falas novas · 18 com áudio no jogo. Quem usa: Daichi Shirogane.
 - **Voz no ElevenLabs:** `Homem_voz_forte_centrada` · amostra: `docs/Personagens/Daichi Shirogane - Yakuza/Homem_voz_forte_centrada.mp3`.
 - **Descrição curta:** Homem maduro, a voz mais grave e pesada, lenta, forte e centrada, desce muito no fim das frases.
 - **Faixa:** idade aparente ~50 · tom grave · ritmo lento · energia média · fala padrão (Tóquio).
@@ -872,24 +872,24 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 
 | Arquivo | Situação | Texto para colar (Eleven v3) | Japonês | Romaji | Legenda (pt-BR) | Gatilho | Int. | Forte | Dur. | Direção |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `intro_1.mp3` | entrada | [slowly] ここが、ワシの頂じゃ。 | ここが、ワシの頂じゃ。 | Koko ga, washi no itadaki ja. | Aqui é o meu topo. | duel_start | 1 | não | 1,8 s | lentíssimo, voz que pesa |
-| `intro_2.mp3` | entrada | [firmly] 仁義を通すなら、走りで語れ。 | 仁義を通すなら、走りで語れ。 | Jingi o tōsu nara, hashiri de katare. | Se tem honra, fala correndo. | duel_start | 2 | não | 2,4 s | sentença, sem pressa |
-| `taunt_1.mp3` | provocação | [coldly] 軽いのう。覚悟の重さが足らん。 | 軽いのう。覚悟の重さが足らん。 | Karui nō. Kakugo no omosa ga taran. | Leve demais. Falta peso na coragem. | behind_close pressing provoked | 1 | sim | 2,5 s | desprezo baixo |
-| `taunt_2.mp3` | provocação | [firmly] このシロガネ丸、止められるか？ | このシロガネ丸、止められるか？ | Kono Shirogane-maru, tomerareru ka? | Consegue parar o Shirogane-maru? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | não | 2,1 s | desafio tranquilo |
-| `taunt_3.mp3` | provocação | [slowly] 黒い旅路に、終わりはないんじゃ。 | 黒い旅路に、終わりはないんじゃ。 | Kuroi tabiji ni, owari wa nai n ja. | A viagem negra não tem fim. | lead_pressured crash_given rival_close_pass provoked | 1 | não | 2,3 s | a frase da música, quase sussurrada |
-| `boost_1.mp3` | acelerada | [firmly] 退け。王の道じゃ！ | 退け。王の道じゃ！ | Doke. Ō no michi ja! | Sai. É a estrada do rei! | boost rival_combo | 3 | não | 1,4 s | o único grito dele, curto e grave |
-| `pass_1.mp3` | ultrapassou | [calmly] 道を譲るのも、礼儀じゃ。 | 道を譲るのも、礼儀じゃ。 | Michi o yuzuru no mo, reigi ja. | Dar passagem também é educação. | overtake retake | 1 | não | 1,9 s | calma de quem manda |
-| `pass_2.mp3` | ultrapassou | [coldly] ワシの背中が、お前の限界じゃ。 | ワシの背中が、お前の限界じゃ。 | Washi no senaka ga, omae no genkai ja. | As minhas costas são o seu limite. | overtake retake given_way | 2 | não | 2,4 s | frio, ameaçador |
-| `passed_1.mp3` | foi ultrapassado | [quietly] ほう…やるのう。 | ほう…やるのう。 | Hō… yaru nō. | Hmm... nada mal. | overtaken | 1 | não | 1,3 s | interesse genuíno, grave |
-| `passed_2.mp3` | foi ultrapassado | [threatening] 調子に乗るなよ、若いの。 | 調子に乗るなよ、若いの。 | Chōshi ni noru na yo, wakai no. | Não se empolga, jovem. | overtaken | 2 | não | 1,9 s | ameaça baixa, devagar |
-| `hit_1.mp3` | dano/batida | [coldly] ワシに当てたな…ケジメじゃ。 | ワシに当てたな…ケジメじゃ。 | Washi ni ateta na… kejime ja. | Bateu em mim... vai pagar por isso. | crash_suffered crash_side cut_suffered | 2 | não | 2,0 s | frio como gelo, sem gritar |
-| `hit_2.mp3` | dano/batida | [chuckles] 傷は勲章じゃ。効かんのう。 | 傷は勲章じゃ。効かんのう。 | Kizu wa kunshō ja. Kikan nō. | Cicatriz é medalha. Nem senti. | traffic_hit heavy_damage blocked_traffic crash_side | 1 | não | 2,4 s | risada curta e grave |
-| `win_1.mp3` | vitória dele | [slowly] これが王の走りじゃ。帰れ。 | これが王の走りじゃ。帰れ。 | Kore ga ō no hashiri ja. Kaere. | Isso é correr como rei. Vai embora. | win | 2 | não | 2,1 s | veredito, pausa antes do kaere |
-| `win_2.mp3` | vitória dele | [dryly] キツネに言え。まだ早いとな。 | キツネに言え。まだ早いとな。 | Kitsune ni ie. Mada hayai to na. | Diz pra raposa: ainda é cedo. | win | 1 | não | 2,1 s | recado ao Oyassan, desdém |
-| `lose_1.mp3` | derrota dele | [quietly] 道は、誰にでも教えるんじゃのう。 | 道は、誰にでも教えるんじゃのう。 | Michi wa, dare ni demo oshieru n ja nō. | A estrada ensina qualquer um, hein. | lose | 1 | não | 2,4 s | reflexivo, baixo |
-| `lose_2.mp3` | derrota dele | [softly] 借りは返したと、伝えい。 | 借りは返したと、伝えい。 | Kari wa kaeshita to, tsutaei. | Diz a ele que a dívida tá paga. | lose | 1 | não | 1,9 s | respeito, quase sorrindo |
-| `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [slowly] 最後の王じゃ。覚悟はええか。 | 最後の王じゃ。覚悟はええか。 | Saigo no ō ja. Kakugo wa ee ka. | Sou o último rei. Está pronto? | abertura do duelo | 2 | não | 2,2 s | último chefe: solene, cada palavra pesa |
-| `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [firmly] 王朝は、ワシそのものじゃ。 | 王朝は、ワシそのものじゃ。 | Ōchō wa, washi sono mono ja. | A Dinastia sou eu. | abertura do duelo | 3 | não | 1,9 s | último chefe: a frase mais forte do jogo, grave e lenta |
+| `intro_1.mp3` | entrada | [slowly] ここが、ワシの頂じゃ。 | ここが、ワシの頂じゃ。 | Koko ga, washi no itadaki ja. | Aqui é o meu topo. | duel_start | 1 | não | 1,8 s (real 2,69) | lentíssimo, voz que pesa |
+| `intro_2.mp3` | entrada | [firmly] 仁義を通すなら、走りで語れ。 | 仁義を通すなら、走りで語れ。 | Jingi o tōsu nara, hashiri de katare. | Se tem honra, fala correndo. | duel_start | 2 | não | 2,4 s (real 2,50) | sentença, sem pressa |
+| `taunt_1.mp3` | provocação | [coldly] 軽いのう。覚悟の重さが足らん。 | 軽いのう。覚悟の重さが足らん。 | Karui nō. Kakugo no omosa ga taran. | Leve demais. Falta peso na coragem. | behind_close pressing provoked | 1 | sim | 2,5 s (real 2,46) | desprezo baixo |
+| `taunt_2.mp3` | provocação | [firmly] このシロガネ丸、止められるか？ | このシロガネ丸、止められるか？ | Kono Shirogane-maru, tomerareru ka? | Consegue parar o Shirogane-maru? | lead_comfortable target_slow front_braking rival_crash rival_scrape | 2 | não | 2,1 s (real 2,54) | desafio tranquilo |
+| `taunt_3.mp3` | provocação | [slowly] 黒い旅路に、終わりはないんじゃ。 | 黒い旅路に、終わりはないんじゃ。 | Kuroi tabiji ni, owari wa nai n ja. | A viagem negra não tem fim. | lead_pressured crash_given rival_close_pass provoked | 1 | não | 2,3 s (real 2,67) | a frase da música, quase sussurrada |
+| `boost_1.mp3` | acelerada | [firmly] 退け。王の道じゃ！ | 退け。王の道じゃ！ | Doke. Ō no michi ja! | Sai. É a estrada do rei! | boost rival_combo | 3 | não | 1,4 s (real 1,78) | o único grito dele, curto e grave |
+| `pass_1.mp3` | ultrapassou | [calmly] 道を譲るのも、礼儀じゃ。 | 道を譲るのも、礼儀じゃ。 | Michi o yuzuru no mo, reigi ja. | Dar passagem também é educação. | overtake retake | 1 | não | 1,9 s (real 2,11) | calma de quem manda |
+| `pass_2.mp3` | ultrapassou | [coldly] ワシの背中が、お前の限界じゃ。 | ワシの背中が、お前の限界じゃ。 | Washi no senaka ga, omae no genkai ja. | As minhas costas são o seu limite. | overtake retake given_way | 2 | não | 2,4 s (real 2,92) | frio, ameaçador |
+| `passed_1.mp3` | foi ultrapassado | [quietly] ほう…やるのう。 | ほう…やるのう。 | Hō… yaru nō. | Hmm... nada mal. | overtaken | 1 | não | 1,3 s (real 1,60) | interesse genuíno, grave |
+| `passed_2.mp3` | foi ultrapassado | [threatening] 調子に乗るなよ、若いの。 | 調子に乗るなよ、若いの。 | Chōshi ni noru na yo, wakai no. | Não se empolga, jovem. | overtaken | 2 | não | 1,9 s (real 2,02) | ameaça baixa, devagar |
+| `hit_1.mp3` | dano/batida | [coldly] ワシに当てたな…ケジメじゃ。 | ワシに当てたな…ケジメじゃ。 | Washi ni ateta na… kejime ja. | Bateu em mim... vai pagar por isso. | crash_suffered crash_side cut_suffered | 2 | não | 2,0 s (real 2,23) | frio como gelo, sem gritar |
+| `hit_2.mp3` | dano/batida | [chuckles] 傷は勲章じゃ。効かんのう。 | 傷は勲章じゃ。効かんのう。 | Kizu wa kunshō ja. Kikan nō. | Cicatriz é medalha. Nem senti. | traffic_hit heavy_damage blocked_traffic crash_side | 1 | não | 2,4 s (real 2,42) | risada curta e grave |
+| `win_1.mp3` | vitória dele | [slowly] これが王の走りじゃ。帰れ。 | これが王の走りじゃ。帰れ。 | Kore ga ō no hashiri ja. Kaere. | Isso é correr como rei. Vai embora. | win | 2 | não | 2,1 s (real 2,33) | veredito, pausa antes do kaere |
+| `win_2.mp3` | vitória dele | [dryly] キツネに言え。まだ早いとな。 | キツネに言え。まだ早いとな。 | Kitsune ni ie. Mada hayai to na. | Diz pra raposa: ainda é cedo. | win | 1 | não | 2,1 s (real 2,50) | recado ao Oyassan, desdém |
+| `lose_1.mp3` | derrota dele | [quietly] 道は、誰にでも教えるんじゃのう。 | 道は、誰にでも教えるんじゃのう。 | Michi wa, dare ni demo oshieru n ja nō. | A estrada ensina qualquer um, hein. | lose | 1 | não | 2,4 s (real 2,81) | reflexivo, baixo |
+| `lose_2.mp3` | derrota dele | [softly] 借りは返したと、伝えい。 | 借りは返したと、伝えい。 | Kari wa kaeshita to, tsutaei. | Diz a ele que a dívida tá paga. | lose | 1 | não | 1,9 s (real 2,26) | respeito, quase sorrindo |
+| `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [slowly] 最後の王じゃ。覚悟はええか。 | 最後の王じゃ。覚悟はええか。 | Saigo no ō ja. Kakugo wa ee ka. | Sou o último rei. Está pronto? | abertura do duelo | 2 | não | 2,2 s (real 2,48) | último chefe: solene, cada palavra pesa |
+| `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [firmly] 王朝は、ワシそのものじゃ。 | 王朝は、ワシそのものじゃ。 | Ōchō wa, washi sono mono ja. | A Dinastia sou eu. | abertura do duelo | 3 | não | 1,9 s (real 2,19) | último chefe: a frase mais forte do jogo, grave e lenta |
 
 ## ⏳ Vozes de rival comum — PROVISÓRIO (aguardando o Marco)
 
@@ -1057,7 +1057,6 @@ Tom = grave/médio/agudo **para o gênero**. "Parecidas" = mesmo gênero, mesmo 
 
 ## Quem usa cada voz hoje: avisos do elenco (provisório)
 
-- Daigo Tanaka: o personagem e o rival estão com vozes diferentes (a corrida usa a do rival, `aniki_m40`)
 - rival Dragão de Aço usa a voz de jogador `yankii_m35` (permitido; provisório)
 - rival Lua Cromada usa a voz de jogador `reigi_m30` (permitido; provisório)
 - rival Trovão Rosa usa a voz de jogador `anego_f30` (permitido; provisório)

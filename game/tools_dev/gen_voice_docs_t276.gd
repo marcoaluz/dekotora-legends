@@ -75,6 +75,7 @@ func _initialize() -> void:
 	var md: PackedStringArray = []
 	var csv: PackedStringArray = ["id_fala,voz,genero,idade,arquetipo,onda,texto_elevenlabs,japones,romaji,legenda_pt,tom,duracao_alvo_s,arquivo"]
 	md.append("# AUDIO_VOZES — vozes dos rivais e do jogador (T-276)\n")
+	md.append("> Vozes sem áudio ficam fora da lista do jogador e dos bots desde a T-461. Lista: `docs/VOZES_FALTANDO.md`.\n")
 	md.append("> Gerado por `godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd` a partir de `game/data/voices/`")
 	md.append("> (textos em `tools/gen_voice_data_t276.py`). Não edite à mão: mude o gerador e rode os dois de novo. Planilha: `docs/audio_vozes.csv`.\n")
 	md.append("## Como gerar no ElevenLabs\n")
