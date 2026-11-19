@@ -2092,3 +2092,23 @@ Armadilhas:
   `-P tools/music_mix_t463.py` (tabela da mistura + espectros em `docs/audio_t463/`).
 - Opções: slider mexido chama `Settings.touch_audio(chave)`; o arquivo guarda `mix_version` e `touched`; não mexido
   segue a fábrica (`AudioMixDef.read_saved`). Antes x depois: `-- --mix=old`. Testes `-- --only=audio_mix_t463`.
+
+## Diálogos (T-466)
+
+- Todo aviso/confirmação/escolha modal: `Dialogos.aviso(titulo, texto)`, `Dialogos.confirmar(titulo, texto, sim, nao, perigo)`
+  ("sim"/"nao"), `Dialogos.mostrar({...})` (spec completa no topo de `scripts/ui/kit/dialogos.gd` e em `docs/DIALOGOS.md`),
+  `Dialogos.vip_em_breve(nome)`. Resposta: `d.answered.connect(...)` ou `await d.answered`. **Nunca** `AcceptDialog`,
+  `ConfirmationDialog`, `PopupPanel`, `FileDialog`, `Popup.new`, `OS.alert` fora de `scripts/creator/` (o teste
+  `test_dialogos_t466` varre o projeto; lista suspensa nova = linha em `DROPDOWN_OK` com o motivo).
+- O diálogo é um `CanvasLayer` (80) filho de `pai` (padrão: a cena atual). Fila estática: só um na tela. Testes:
+  `Dialogos.fechar_todos()` no começo, `Dialogos.atual()` para achar o aberto, `(d.buttons[id] as Button).pressed.emit()`,
+  `d._input(InputEventAction ui_cancel)` para o Esc. Precisa `const IN_TREE := true` (no `_initialize` o root ainda não está
+  na árvore: o `_ready` não roda).
+- **Armadilha (fila presa)**: um diálogo aberto que não é respondido nem libertado deixa os próximos na fila. `queue_free()`
+  do PAI conta como fechado (o serviço olha os ancestrais), mas `queue_free()` de um filho (o corpo) não.
+- **Armadilha (foco adiado)**: `grab_focus.call_deferred()` num botão de diálogo que já fechou dá `!is_inside_tree()`;
+  use uma lambda que confere `is_inside_tree()`.
+- Funções prontas por diálogo: `CareerConfirm.ask`, `OptionsPages.ask_reset`, `GaragePresets.ask_delete`, `EcoUi.fuel_notice`,
+  `CampaignBriefing.reward_dialog`, `ProtagonistPicker.ask(pai, pode_cancelar)`.
+- Kanji do título só com `Dialogos.kanji_on = true` (desligado: regra T-309). Retrato = `BossPortrait` (id de CharacterDef).
+- Prints: `bash tools/capture_t466.sh` (`tools_dev/dialogos_demo_t466.tscn -- --dlg-case=...`, perfil de demonstração).

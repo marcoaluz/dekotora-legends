@@ -2232,3 +2232,27 @@ Precisa de APK novo. Em Opções > Controles, ligue "Vibração do celular", fa�
 4. Várias batidas seguidas: nunca vira zumbido contínuo (no máximo 1 a cada 150 ms).
 5. Desligue a opção: nenhuma vibração em lugar nenhum. Tela de vitória: carimbo vibra quando a opção está ligada.
 Pergunta: a força está boa, fraca ou forte demais? (Ajustes em `haptics.gd` e `haptic_strength`/`haptic_amplitude` do TruckFeel.)
+
+## T-466 · todas as caixas de diálogo no padrão do jogo (2026-11-18) — PRECISA MARCO (aprovação visual)
+
+Olhe primeiro a folha `docs/capturas_t466/contact_sheet.png` (cada diálogo no PC 960x540 e na largura do celular 1200x540,
+mais 3 no menu de verdade). Lista completa e regras: `docs/DIALOGOS.md`.
+
+Como ver cada um no jogo (abra pelo editor ou pelo APK; nada disso mexe no seu perfil se você CANCELAR):
+1. **NOVA CARREIRA**: menu > Diário de direção > levante a tampa vermelha de NOVA CARREIRA. Deve aparecer a placa de aço com
+   faixa vinho, fita zebrada, o aviso com lâmpada vermelha, CANCELAR (com o anel dourado do foco) e SIM, RECOMEÇAR (tecla vinho).
+   Toque CANCELAR: a tampa desce. Teste também Esc no PC e o Voltar do celular: deve cancelar.
+2. **APAGAR PERFIL**: Opções > Conta > APAGAR PERFIL. Mesmo diálogo ("Apagar o perfil e recomeçar?"). CANCELAR = nada muda.
+3. **APAGAR modelo salvo**: Garagem > Modelo > Salvos > escolha um modelo > APAGAR. Pergunta com o nome do modelo.
+4. **Tanque vazio**: só com a economia nova ligada (`-- --eco=combustivel`) e o tanque zerado. CORRIDA RÁPIDA em neon, ESPERAR.
+5. **Prêmio da Campanha**: vença uma fase pela 1ª vez; ao voltar, depois do diálogo, aparece PRÊMIO DA CAMPANHA (a tela
+   de prêmio completa vem na T-467).
+6. **Escolha do piloto**: Opções > Conta > Trocar personagem (Esc / Voltar fecha sem trocar). Na 1ª Campanha não tem como pular.
+7. **Diálogo da Campanha**: CORRER numa fase. A caixa de baixo agora é a placa de aço com rebites e PULAR é uma tecla.
+8. No celular: confira que nada fica embaixo do entalhe (notch) e que os botões têm bom tamanho para o dedo.
+9. Opções > Gráficos > Reduzir efeitos da interface ligado: o diálogo aparece só com um esmaecer (sem "crescer").
+
+Perguntas:
+- O visual dos diálogos está aprovado? (cores, tamanho do texto, posição dos botões)
+- **Kanji no título**: hoje não aparece (regra "sem japonês na interface", T-309). Quer liberar como exceção (junto com o
+  selo das molduras da T-479)? Veja `docs/capturas_t466/kanji_960.png`.

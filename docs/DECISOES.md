@@ -4119,3 +4119,28 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - Agora (`game/scripts/input/haptics.gd`): pulso mínimo 40 ms; amplitude proporcional à batida (0,3 a 1,0); no máximo 1 vibração a cada 150 ms; raspão (força < 1) não vibra; batida leve curta e fraca, pancada forte até 220 ms.
 - Novos gatilhos: contagem (1 toque por segundo), "largou" (200 ms), peça quebrada do jogador (150 ms), carimbo da vitória mais forte (80 ms). Opção "Vibração do celular" desligada = nenhum gatilho dispara (teste `haptics_t464`).
 - Teste manual no aparelho: ver docs/CONFERENCIA_MARCO.md, seção T-464.
+
+## 2026-11-18 · T-466 · Todas as caixas de diálogo no padrão do jogo
+- **Um componente e um serviço**: todo aviso/confirmação/escolha modal é `DialogoDekotora` (`game/scenes/ui/kit/DialogoDekotora.tscn`),
+  aberto só por `Dialogos.mostrar/aviso/confirmar/vip_em_breve` (classe estática, sem autoload: não mexe no `project.godot`).
+  Resposta pelo sinal `answered(id)` ou `await`. Lista e regras em `docs/DIALOGOS.md`.
+- **Visual pelo kit (T-328)**: placa de aço com rebites, `TitleBand` + `GoldText`, Barlow no texto, `NeonButton` só na
+  ação principal (um por diálogo), `Keycap` nas outras, ação que apaga = tecla vinho + faixa vinho + fita zebrada, nunca
+  neon. "Chakra Petch" (citada no pedido) não existe no projeto: ficaram as 3 fontes do kit.
+- **Kanji no título: opção pronta, DESLIGADA** (`Dialogos.kanji_on = false`) por causa da regra T-309 (sem japonês na
+  interface). Mesma situação do selo das molduras da T-479: o Marco decide as duas juntas.
+- **Retrato de quem fala** = `BossPortrait` da T-479 (sem mudar o componente); não-chefe usa a moldura genérica.
+- **Confirmações "toque de novo"** (APAGAR PERFIL, APAGAR modelo salvo) viraram o diálogo: o 2º toque é o botão do diálogo
+  (mesmo número de toques, mesmo resultado; cancelar não muda nada e fecha a tampa da tecla).
+- **Fila**: dois diálogos nunca aparecem juntos; o diálogo nasce na cena atual (some com a tela) em `CanvasLayer` 80.
+- **Esc / botão B / Voltar do Android** = botão de cancelar; sem cancelar (escolha do piloto da 1ª Campanha) o Voltar não
+  faz nada. Nas Opções, "Trocar personagem" ganhou Esc/Voltar = manter o atual (antes não tinha como sair sem escolher).
+- **Mantidos de propósito**: toasts da garagem (já no kit; virar janela pediria um toque a mais), telas de conta/cadastro,
+  linha de estado da sala online, HUD da corrida, pausa (DESISTIR continua sem confirmação), botões "em breve".
+- **Nativos que ficam**: `FileDialog`/`OptionButton` do Modo Criador (`scripts/creator/*`, fora do APK pelo `exclude_filter`)
+  e as listas suspensas da sala online (tema escuro) e da cena de teste de vozes. O teste `test_dialogos_t466` falha com
+  qualquer nativo novo fora dessa lista.
+- **Tooltips** das telas `UiTheme` passaram a usar o vidro escuro do kit (antes: painel cinza padrão do Godot).
+- **Restilizados no kit sem mudar a lógica**: diálogo da Campanha (`DialogueBox`: placa de aço, PULAR em tecla), reação do
+  chefe (`ReactionBox`: vidro, como o Oyassan), dica do mapa (`MenuMapTip`). Vozes e retratos não mudaram.
+- **Prêmio da Campanha**: por enquanto no diálogo (dinheiro em LED, Fama, miniaturas); a tela de prêmio nova é a T-467.
