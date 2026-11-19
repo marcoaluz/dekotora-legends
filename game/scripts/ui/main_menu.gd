@@ -4,7 +4,7 @@ extends Node3D
 ## Corrida rapida e as pequenas Configuracoes, Diario de direcao (recordes, nova carreira) e Sair. Focar uma faixa
 ## leva a camera ao lugar dela na cena; confirmar toca o taiko e espera 0,3 s. Tocar no caminhao (ou H / botao X do
 ## controle) buzina e acende os farois. Dinheiro, fama e codigo nas placas do canto; progresso no radio do caminhao.
-## Depuracao: --screen=options|market|campaign|newcareer|diary|quick, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
+## Depuracao: --screen=options|market|campaign|newcareer|diary|quick|profile, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
 ## --menu-train, --no-signature (sem a abertura sonora, T-444), --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
 
 ## Seconds without input before the camera goes back to the truck (attract mode).
@@ -38,6 +38,13 @@ func _ready() -> void:
 			gs.profile["body"] = a.substr(12)
 		elif a.begins_with("--campaign-demo="):            # T-304/T-313 capturas (perfil de teste): ver _campaign_demo
 			_campaign_demo(a.substr(16))
+		elif a == "--profile-demo":                       # T-485 capturas: carreira de exemplo (perfil de teste)
+			ProfileDemo.apply(get_node("/root/GameState"), get_node_or_null("/root/Settings"))
+	for a in OS.get_cmdline_user_args():               # T-485 capturas: avatar escolhido, so num perfil de teste
+		if a.begins_with("--profile-avatar=") and get_node("/root/GameState").save_path != GameState.SAVE_PATH:
+			ProfileInfo.set_avatar(get_node("/root/GameState").profile, a.substr(17))
+			if String(get_node("/root/GameState").profile.get("protagonist", "")) == "":   # (sem a escolha do piloto na frente)
+				get_node("/root/GameState").profile["protagonist"] = "male_protagonist"
 	DebugShot.force_window(self)
 	SceneFader.progress(get_tree(), 0.2)          # T-473: the loading screen shows up here if the wait passed 0,3 s
 	stage = MenuBackdrop.create()
@@ -67,6 +74,8 @@ func _ready() -> void:
 			_show_diary()
 		"quick":                                      # T-354: escolha de trecho e clima da corrida rapida
 			_quick_race()
+		"profile":                                    # T-485: tela do Perfil (capturas: --profile-tab=...)
+			_show_profile()
 		"newcareer":
 			_show_main()
 			_confirm_new_career()
@@ -162,6 +171,8 @@ func _choose(id: String) -> void:
 			_show_options()
 		"diary":
 			_show_diary()
+		"profile":                                    # T-485: foto do jogador no canto do menu
+			_show_profile()
 		"quit":
 			get_tree().quit()
 
@@ -223,6 +234,19 @@ func _show_diary() -> void:
 	d.new_career_pressed.connect(func() -> void: _confirm_new_career(d.career_closed))
 	_panel.add_child(d)
 	d.first_button.grab_focus.call_deferred()
+
+
+## T-485: Perfil (foto, nome, voz, Carreira). VOLTAR devolve o foco a foto do canto.
+func _show_profile() -> void:
+	_clear_panel()
+	stage.focus_hero()
+	var ps := ProfileScreen.new()
+	ps.setup(get_node("/root/GameState"), get_node_or_null("/root/Settings"), get_node_or_null("/root/Account"))
+	ps.back_pressed.connect(func() -> void:
+		_show_main()
+		if home != null and home.profile_chip != null:
+			home.profile_chip.grab_focus.call_deferred())
+	_panel.add_child(ps)
 
 
 ## Volta ao menu com o foco na faixa de onde veio.

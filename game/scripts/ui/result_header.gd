@@ -18,6 +18,8 @@ var plate: ResultGradePlate
 var highlight: ResultHighlight
 var level_slot: HBoxContainer                    # economy not made yet (level stars): ready, hidden by a flag
 var why: Label
+var driver_badge: AvatarBadge                    # T-485: Profile photo of the player (null without GameState)
+var driver_name: Label
 
 
 static func make(res: Dictionary, show_level_stars: bool = false) -> ResultHeader:
@@ -65,6 +67,35 @@ func _build(res: Dictionary, show_level_stars: bool) -> void:
 	add_child(why)
 
 
+## T-485: the player's Profile photo and name at the end of the title band ("VITÓRIA  (photo) Tigre de Osaka"): no
+## extra height (the band is as tall as the headline; the plate has 540 units in any 16:9/20:9 screen,
+## test_result_t328). Without a GameState (tools) nothing is added.
+func _driver_tag() -> Control:
+	var loop: SceneTree = Engine.get_main_loop() as SceneTree
+	var gs: Node = loop.root.get_node_or_null("GameState") if loop != null else null
+	if gs == null:
+		return null
+	var box := VBoxContainer.new()
+	box.name = "Driver"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	box.add_theme_constant_override("separation", 0)
+	driver_badge = AvatarBadge.make(AvatarDraw.local(gs), 28.0, KitPalette.GOLD if won else KitPalette.STEEL)
+	driver_badge.name = "DriverBadge"
+	driver_badge.chosen = won
+	driver_badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(driver_badge)
+	var st: Node = loop.root.get_node_or_null("Settings")
+	var nm: String = String(st.get("player_name")).strip_edges() if st != null else ""
+	driver_name = KitPalette.label(nm if nm != "" else Tr.t("lobby.default_name"), KitPalette.display(), 12,
+		KitPalette.GOLD if won else KitPalette.CHROME)
+	driver_name.name = "DriverName"
+	driver_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(driver_name)
+	return box
+
+
 ## The lacquer band with the crest and the metal headline. Long headlines (TEMPO ESGOTADO) get a smaller size.
 func _title(res: Dictionary, outcome: String) -> PopHolder:
 	var crest: String = "laurel" if won else ("clock" if outcome == "timeout" else "cracked")
@@ -75,6 +106,9 @@ func _title(res: Dictionary, outcome: String) -> PopHolder:
 	title_text = GoldText.make(txt, px, GoldText.Metal.GOLD if won else GoldText.Metal.RED)
 	title_text.name = "Headline"
 	band.row.add_child(title_text)
+	var tag: Control = _driver_tag()                           # T-485: Profile photo + name
+	if tag != null:
+		band.row.add_child(tag)
 	title_holder = PopHolder.wrap(band, "fade" if KitPalette.reduced_fx() else "impact")
 	return title_holder
 

@@ -127,6 +127,11 @@ static func decorate_profile(gs: Node, args: PackedStringArray) -> void:
 	gs.new_profile()
 	gs.profile["money"] = 900000
 	gs.profile["fame"] = 500
+	for a in args:                                   # T-485 capturas: foto e nome do Perfil (nome so na memoria)
+		if a.begins_with("--profile-avatar="):
+			ProfileInfo.set_avatar(gs.profile, a.substr(17))
+		elif a.begins_with("--profile-name="):
+			Settings.player_name = a.substr(15)
 	if "--noparts" in args:                          # caminhao de fabrica, branco e sem adesivos (comparar o bau, T-136)
 		for a in args:
 			if a.begins_with("--body="):

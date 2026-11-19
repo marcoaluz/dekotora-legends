@@ -29,6 +29,7 @@ var banners: Array[MenuBanner] = []
 var logo: ChromeLogo
 var plates: MenuPlates
 var radio: MenuRadio
+var profile_chip: MenuProfileChip           # T-485: the player's photo + name, opens the Profile
 
 
 func build(gs: Node) -> void:
@@ -70,9 +71,20 @@ func build(gs: Node) -> void:
 	var right := VBoxContainer.new()
 	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(right)
+	var top := HBoxContainer.new()
+	top.name = "TopRow"
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.alignment = BoxContainer.ALIGNMENT_END
+	top.add_theme_constant_override("separation", 6)
+	right.add_child(top)
+	profile_chip = MenuProfileChip.new()
+	profile_chip.build(gs, _driver_name())
+	profile_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	profile_chip.pressed.connect(func() -> void: chosen.emit("profile"))
+	top.add_child(profile_chip)
 	plates = MenuPlates.new()
 	plates.build(gs)
-	right.add_child(plates)
+	top.add_child(plates)
 	right.add_child(UiKit.spacer(true))
 	var rr := HBoxContainer.new()
 	rr.alignment = BoxContainer.ALIGNMENT_END
@@ -116,7 +128,12 @@ func _link_focus() -> void:
 			b.focus_neighbor_top = b.get_path_to(banners[n_main - 1])
 			b.focus_neighbor_bottom = b.get_path_to(banners[0])
 			b.focus_previous = b.get_path_to(left if k > 0 else banners[n_main - 1])
-			b.focus_next = b.get_path_to(right if k < SIDE_ITEMS.size() - 1 else banners[0])
+			b.focus_next = b.get_path_to(right if k < SIDE_ITEMS.size() - 1 else (profile_chip if profile_chip != null else banners[0]))
+	if profile_chip != null:                     # T-485: Tab from the last small banner reaches the Profile, then wraps
+		profile_chip.focus_next = profile_chip.get_path_to(banners[0])
+		profile_chip.focus_previous = profile_chip.get_path_to(banners[banners.size() - 1])
+		profile_chip.focus_neighbor_left = profile_chip.get_path_to(banners[0])
+		profile_chip.focus_neighbor_bottom = profile_chip.get_path_to(banners[0])
 
 
 ## Static shader/font caches die with the menu (no "resources still in use" when the game closes).
@@ -124,6 +141,12 @@ func _exit_tree() -> void:
 	JpPattern._shader = null
 	MenuBannerLook._shader = null
 	MenuBanner._kanji_font = null
+
+
+## T-485: the driver name of the options (the chip under the photo).
+static func _driver_name() -> String:
+	var n: String = String(Settings.player_name).strip_edges()
+	return n if n != "" else Tr.t("lobby.default_name")
 
 
 func banner(id: String) -> MenuBanner:

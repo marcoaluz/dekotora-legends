@@ -46,6 +46,7 @@ var player_at: Vector2 = Vector2.INF        # lon/lat where the truck stops
 var drive_from: Vector2 = Vector2.INF       # lon/lat where it starts driving (INF = no drive)
 var boss_at: Vector2 = Vector2.INF
 var boss_face: Texture2D
+var player_avatar: Dictionary = {}          # T-485: the Profile photo (AvatarDraw.local) in a round badge over the truck
 var zoom: float = 0.0                       # 0 = Japan view .. 1 = chapter view
 var want_chapter: bool = true
 var _t: float = 0.0
@@ -68,6 +69,7 @@ static func states(gs: Node, ch: CampaignChapterDef) -> Array[Dictionary]:
 func setup(gs: Node, ch: CampaignChapterDef, moved_from: String = "") -> void:
 	chapter = ch
 	stops = states(gs, ch)
+	player_avatar = AvatarDraw.local(gs) if gs.get("profile") is Dictionary else {}
 	future = CampaignDef.main().future_plates
 	var last_end: String = ""
 	for s in stops:
@@ -359,7 +361,16 @@ func _truck(p: Vector2) -> void:
 	draw_rect(Rect2(b + Vector2(5.0 * dir - 3.0, -3.0) * k, Vector2(6, 6) * k), UiTheme.CYAN.lightened(0.35))   # cab
 	draw_circle(b + Vector2(-5, 4) * k, 2.2 * k, Color(0.05, 0.05, 0.08))
 	draw_circle(b + Vector2(5, 4) * k, 2.2 * k, Color(0.05, 0.05, 0.08))
-	_label(b + Vector2(-30, -12.0 * k), Tr.t("briefing.you"), 11, UiTheme.CYAN, 60.0, HORIZONTAL_ALIGNMENT_CENTER)
+	if player_avatar.get("tex", null) != null:            # T-485: the Profile photo in a round badge over the truck
+		var ar: float = 11.0 * k
+		var below: bool = b.y - 37.0 * k < 16.0                    # near the top edge: the badge goes under the truck
+		var ac: Vector2 = b + Vector2(0, (22.0 if below else -22.0) * k)
+		draw_circle(ac + Vector2(0, 1.5), ar + 2.5, Color(0, 0, 0, 0.6))
+		AvatarDraw.circle(self, player_avatar, ac, ar)
+		draw_arc(ac, ar + 1.0, 0.0, TAU, 32, UiTheme.CYAN, 2.0, true)
+		_label(b + Vector2(-30, (44.0 if below else -37.0) * k), Tr.t("briefing.you"), 11, UiTheme.CYAN, 60.0, HORIZONTAL_ALIGNMENT_CENTER)
+	else:
+		_label(b + Vector2(-30, -12.0 * k), Tr.t("briefing.you"), 11, UiTheme.CYAN, 60.0, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 ## Small chip in the corner: which view is on (tap the map to switch).
