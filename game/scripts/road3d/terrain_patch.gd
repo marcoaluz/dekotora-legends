@@ -17,9 +17,20 @@ const SHORE_LATS: PackedFloat32Array = [350.0, 360.0, 370.0, 380.0, 400.0, 430.0
 var field: TerrainField
 var path: TrackPath
 var tri_count: int = 0                                 # tests / measures
+var _task: int = -1                                    # T-462: worker computing the strips (-1 = none)
+var _jobs: Array = []                                  # T-462: [za, zb, lats] of each strip, in order
+var _arrays: Array = []                                # T-462: arrays of each strip (filled by the worker)
+var _mat: Material
 
 
 func build(field_: TerrainField, tod: TimeOfDay) -> void:
+	begin_build(field_, tod, false)
+	finish_build()
+
+
+## T-462: the grid heights/colours (TerrainField noise, read-only) may be computed on a worker thread; finish_build()
+## makes the same MeshInstance3D nodes in the same order. Same geometry either way.
+func begin_build(field_: TerrainField, tod: TimeOfDay, threaded: bool = true) -> void:
 	field = field_
 	path = field.path
 	var z0: float = field.zone.x
@@ -29,6 +40,7 @@ func build(field_: TerrainField, tod: TimeOfDay) -> void:
 	if z1 <= z0:
 		return
 	var mat: ShaderMaterial = ScenicShaders.terrain(tod)
+	_mat = mat
 	var rows: int = int(ceil((z1 - z0) / ROW_M))
 	var r0: int = 0
 	while r0 < rows:
@@ -41,13 +53,44 @@ func build(field_: TerrainField, tod: TimeOfDay) -> void:
 				both.append(-LATS[k])
 			both.append(0.0)
 			both.append_array(LATS)
-			_strip(za, zb, both, mat)
+			_jobs.append([za, zb, both])
 		else:
-			_strip(za, zb, _negated(LATS), mat)
-			_strip(za, zb, field.sea_lats(SEA_LATS) if field.kind == &"coast" else _right_lats(), mat)
+			_jobs.append([za, zb, _negated(LATS)])
+			_jobs.append([za, zb, field.sea_lats(SEA_LATS) if field.kind == &"coast" else _right_lats()])
 			if field.kind == &"coast":
-				_strip(za, zb, SHORE_LATS, mat)
+				_jobs.append([za, zb, SHORE_LATS])
 		r0 = r1
+	if threaded and BuildThreads.enabled():
+		_task = WorkerThreadPool.add_task(_compute_all, false, "TerrainPatch T-462")
+	else:
+		_compute_all()
+
+
+func _compute_all() -> void:
+	for j in _jobs:
+		_arrays.append(_strip_arrays(float(j[0]), float(j[1]), j[2]))
+
+
+func finish_build() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+	for arr in _arrays:
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		var mi := MeshInstance3D.new()
+		mi.mesh = mesh
+		mi.material_override = _mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+	_arrays.clear()
+	_jobs.clear()
+
+
+func _exit_tree() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
 
 
 ## T-217: right-side columns; the other carriageway band gets an edge column at CLEAR (no slope under its barrier).
@@ -72,7 +115,7 @@ func _negated(lats: PackedFloat32Array) -> PackedFloat32Array:
 
 
 ## One grid from za to zb across the given laterals (sorted from left to right).
-func _strip(za: float, zb: float, lats: PackedFloat32Array, mat: Material) -> void:
+func _strip_arrays(za: float, zb: float, lats: PackedFloat32Array) -> Array:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var nz: int = int(ceil((zb - za) / ROW_M)) + 1
@@ -96,8 +139,4 @@ func _strip(za: float, zb: float, lats: PackedFloat32Array, mat: Material) -> vo
 				st.add_index(i)
 			tri_count += 2
 	st.generate_normals()
-	var mi := MeshInstance3D.new()
-	mi.mesh = st.commit()
-	mi.material_override = mat
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
+	return st.commit_to_arrays()

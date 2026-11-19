@@ -43,6 +43,9 @@ var _deck: float = 0.0
 var _used: Dictionary = {}                  # SurfaceTool com algum vertice neste pedaco
 var _prof: PackedVector3Array = PackedVector3Array()   # T-153: perfil da pista no inicio de cada segmento (LaneSections.profile)
 var _wr_until: int = -1                    # T-163: ultimo segmento ja coberto pelo guard-rail em W (anel a cada 4 m)
+var _q: int = 1                             # T-462: Settings.quality read on the main thread (the worker cannot)
+var _task: int = -1                         # T-462: WorkerThreadPool task computing the geometry (-1 = none)
+var _chunks: Array = []                     # T-462: per chunk [[material key, arrays], ...] waiting for finish_build
 var bare: Vector2 = ScenicZone.NONE         # T-188: trecho sem grama/areia (o TerrainPatch desenha o chao ali)
 var soft_spec: bool = false                  # T-195: sem Ultra, asfalto molhado sem textura de rugosidade (tira o "chuvisco"
                                             # de pontos brilhantes = aliasing especular; o Ultra tem o limitador do Forward+)
@@ -66,21 +69,64 @@ static func in_tunnel(z: float, list: Array[Vector2], margin: float = 0.0) -> bo
 
 
 func build(path_: TrackPath, kind_: StringName = &"city", tod_: TimeOfDay = null, tunnels_: Array[Vector2] = []) -> void:
+	begin_build(path_, kind_, tod_, tunnels_, false)
+	finish_build()
+
+
+## T-462: the geometry (pure arithmetic over the path, ~750 thousand vertices) can be computed on a worker thread
+## while the main thread builds the rest of the scenery; `finish_build()` waits for it and makes the nodes (same
+## meshes, same order, same materials: only WHEN changes). The thread only fills arrays: no node, no RenderingServer.
+func begin_build(path_: TrackPath, kind_: StringName = &"city", tod_: TimeOfDay = null, tunnels_: Array[Vector2] = [],
+		threaded: bool = true) -> void:
 	path = path_
 	kind = kind_
 	tod = tod_ if tod_ != null else TimeOfDay.by_id(&"night")
 	tunnels = tunnels_
 	_deck = deck_height(kind)
 	_make_materials()
+	_q = int(Engine.get_main_loop().root.get_node("Settings").quality)
+	PontesKit.profile()                                # lazy cache filled here, on the main thread
 	var total: int = path.seg_total()                  # T-195: + a continuacao depois da chegada (TrackPath.runout)
 	_prof.resize(total + 1)
 	for i in total + 1:
 		_prof[i] = LaneSections.profile(path.track.events, float(i) * Track.SEG_LEN)
+	_chunks.clear()
+	if threaded and BuildThreads.enabled():
+		_task = WorkerThreadPool.add_task(_compute_all, false, "RoadMesh T-462")
+	else:
+		_compute_all()
+
+
+func _compute_all() -> void:
+	var total: int = path.seg_total()
 	var start: int = 0
 	while start < total:
 		var end: int = mini(start + CHUNK_SEGS, total)
-		_build_chunk(start, end)
+		_chunks.append(_chunk_arrays(start, end))
 		start = end
+
+
+## Waits for the worker (if any) and adds one MeshInstance3D per chunk. Safe to call twice.
+func finish_build() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+	for surfaces in _chunks:
+		var mesh := ArrayMesh.new()
+		for e in surfaces:
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, e[1])
+			mesh.surface_set_material(mesh.get_surface_count() - 1, _mats[e[0]])
+		var mi := MeshInstance3D.new()
+		mi.mesh = mesh
+		mi.visibility_range_end = 520.0 if _q >= 1 else 380.0
+		add_child(mi)
+	_chunks.clear()
+
+
+func _exit_tree() -> void:
+	if _task >= 0:                                     # freed in the middle of the build: never leave the worker running
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
 
 
 func _tex(name: String) -> Texture2D:
@@ -296,7 +342,8 @@ func _hash(n: int) -> float:
 	return fmod(absf(sin(float(n) * 12.9898) * 43758.5453), 1.0)
 
 
-func _build_chunk(s0: int, s1: int) -> void:
+## Geometry of one chunk: [[material key, arrays], ...] in the drawing order (runs on the worker thread).
+func _chunk_arrays(s0: int, s1: int) -> Array:
 	var sts: Dictionary = {}
 	_used.clear()
 	for k in ["road", "troad", "line", "yline", "ground", "sand", "barrier", "tbarrier", "rail", "glass"]:
@@ -307,7 +354,7 @@ func _build_chunk(s0: int, s1: int) -> void:
 	var sh: float = half + RUMBLE_W
 	var gw: float = sh + SHOULDER_W
 	var coast: bool = kind == &"coast"
-	var q: int = int(Engine.get_main_loop().root.get_node("Settings").quality)
+	var q: int = _q
 	var bo: float = BARRIER_IN + BARRIER_W
 	var toll_lines: Vector2 = TollPaint.lines_span(path.track.toll) if TollPlaza3D.enabled(path.track) else Vector2(1, -1)
 	for i in range(s0, s1):
@@ -387,19 +434,14 @@ func _build_chunk(s0: int, s1: int) -> void:
 				_barrier(sts["barrier"], i, j, BARRIER_IN, 1.0)
 			if not _bare(z):
 				_strip(sts["ground"], i, j, BARRIER_IN, bo + GRASS_WIDTH)
-	var mesh := ArrayMesh.new()
+	var out: Array = []
 	for k in ["road", "troad", "line", "yline", "ground", "barrier", "tbarrier", "sand", "rail", "glass"]:
 		var st: SurfaceTool = sts[k]
 		if not _used.has(st):
 			continue                                                        # so as superficies usadas neste pedaco
 		st.generate_normals()
-		var arrays: Array = st.commit_to_arrays()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, _mats[k])
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.visibility_range_end = 520.0 if int(Engine.get_main_loop().root.get_node("Settings").quality) >= 1 else 380.0
-	add_child(mi)
+		out.append([k, st.commit_to_arrays()])
+	return out
 
 
 ## Faixa entre o acostamento e a mureta (l0 < l1; um dos lados e a mureta). T-195: sujeira acumulada no pe da mureta

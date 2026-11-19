@@ -16,6 +16,7 @@ const SCREEN_SCENE := "res://scenes/ui/TelaCarregamento.tscn"
 const HEAVY: Array[String] = ["res://scenes/race/race3d.tscn"]
 const PROGRESS_DRAW_MS: int = 200
 const ERROR_HOLD_S: float = 1.6
+const STAGED_MAX_S: float = 120.0               # T-462: a staged build longer than this opens anyway
 
 static var _requested: Dictionary = {}          # path -> true: background read asked and not used yet
 
@@ -60,6 +61,15 @@ static func progress(tree: SceneTree, fraction: float) -> void:
 	var f: SceneFader = tree.root.get_node_or_null("SceneFader") as SceneFader if tree != null else null
 	if f != null:
 		f._show_progress(fraction)
+
+
+## T-462: a scene built in steps (StagedBuild: the main loop runs between them) reports its progress here; nothing is
+## forced, the loading screen keeps animating by itself. No fader = nothing happens.
+static func report(tree: SceneTree, fraction: float) -> void:
+	var f: SceneFader = tree.root.get_node_or_null("SceneFader") as SceneFader if tree != null else null
+	if f != null:
+		f._phase = LoadPlan.Phase.BUILD
+		f._progress = maxf(f._progress, clampf(fraction, 0.0, 1.0))
 
 
 ## T-445: the background read of `path` is over (or was never asked for).
@@ -156,6 +166,7 @@ func _run(path: String) -> void:
 	get_viewport().disable_3d = _had_3d
 	get_tree().change_scene_to_packed(packed)
 	await get_tree().process_frame
+	await _wait_staged_build()
 	LoadClock.mark("cena_montada")
 	await get_tree().process_frame
 	_phase = LoadPlan.Phase.DONE
@@ -167,6 +178,19 @@ func _run(path: String) -> void:
 			"%.2f s" % _screen.shown_s() if _screen != null and _screen.revealed else "nao apareceu (rapido)"])
 	_job.release()
 	await _fade_all()
+
+
+## T-462: the new scene may build in steps (`is_building()`): wait for it with the screen animating; never forever.
+func _wait_staged_build() -> void:
+	var t0: int = Time.get_ticks_msec()
+	while true:
+		var cs: Node = get_tree().current_scene
+		if cs == null or not cs.has_method("is_building") or not bool(cs.call("is_building")):
+			return
+		if Time.get_ticks_msec() - t0 > int(STAGED_MAX_S * 1000.0):
+			push_warning("LOAD_T462 montagem em etapas passou de %.0f s: abrindo assim mesmo" % STAGED_MAX_S)
+			return
+		await get_tree().process_frame
 
 
 ## The scene could not be read: say so on the screen, stay on the current scene, never hang.
@@ -217,6 +241,9 @@ func _make_screen(info: Dictionary) -> LoadingScreen:
 
 
 func _process(_delta: float) -> void:
+	if _phase == LoadPlan.Phase.BUILD and _screen != null and _screen.revealed:   # T-462: staged build (loop running)
+		_screen.show_state(LoadPlan.state_at(_kind, _phase, _progress), LoadPlan.overall(_kind, 1.0, _progress))
+		return
 	if _phase != LoadPlan.Phase.READ or _job == null or _screen == null:
 		return
 	if not _screen.revealed and LoadPlan.should_show(_elapsed_s(Time.get_ticks_msec())):

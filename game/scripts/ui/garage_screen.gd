@@ -31,6 +31,9 @@ var _told_tabs: Dictionary = {}
 var _last_line_ms: int = -100000
 
 
+var _building: bool = false                         # T-462: shaders warming behind the loading screen
+
+
 func _ready() -> void:
 	AudioBus.play_music("garage_chill")
 	gs = get_node("/root/GameState")
@@ -64,6 +67,19 @@ func _ready() -> void:
 	var legacy: Dictionary = gs.take_legacy_notice()  # T-389: classicas viraram a versao da oficina (aviso uma vez)
 	if not legacy.is_empty():
 		flash(legacy_text(legacy))
+	if StagedBuild.wanted(get_tree(), false, OS.get_cmdline_user_args()) and ShaderWarmup.enabled():
+		_building = true                              # T-462: the 1st frames (shaders of the shed) behind the loading screen
+		_warm_behind_screen.call_deferred()
+
+
+func _warm_behind_screen() -> void:
+	await ShaderWarmup.warm_behind_screen(stage, 0.62, 0.99)
+	_building = false
+
+
+## T-462: the fader keeps the loading screen while this is true.
+func is_building() -> bool:
+	return _building
 
 
 ## T-389: texto do aviso das classicas (reembolso e/ou trocas; "" se nada).

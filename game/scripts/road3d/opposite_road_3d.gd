@@ -27,22 +27,55 @@ var chunks: int = 0
 var _r: Ribbon
 var _mats: Dictionary = {}
 var _q: int = 1
+var _task: int = -1                      # T-462: worker computing the chunk arrays (-1 = none)
+var _out: Array = []                     # T-462: per chunk {s0, surfaces: [[key, arrays]], lite: arrays or []}
 
 
 func build(layout_: OppositeLayout, tod_: TimeOfDay, q: int, soft_spec: bool) -> void:
+	begin_build(layout_, tod_, q, soft_spec, false)
+	finish_build()
+
+
+## T-462: like RoadMesh.begin_build: the chunk arrays may be computed on a worker thread; finish_build() makes the nodes.
+func begin_build(layout_: OppositeLayout, tod_: TimeOfDay, q: int, soft_spec: bool, threaded: bool = true) -> void:
 	layout = layout_
 	path = layout.path
 	tod = tod_
 	_q = q
 	_r = Ribbon.new(path)
 	_materials(soft_spec)
+	_out.clear()
+	if threaded and BuildThreads.enabled():
+		_task = WorkerThreadPool.add_task(_compute_all, false, "OppositeRoad3D T-462")
+	else:
+		_compute_all()
+
+
+func _compute_all() -> void:
 	var total: int = path.seg_total()
 	var s: int = 0
 	while s < total:
-		_chunk(s, mini(s + CHUNK_SEGS, total))
+		var c: Dictionary = _chunk_arrays(s, mini(s + CHUNK_SEGS, total))
+		if not c.is_empty():
+			_out.append(c)
 		s += CHUNK_SEGS
-	if layout.deck > 0.0 or not layout.bridges.is_empty():
+
+
+func finish_build() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+	for c in _out:
+		_chunk_nodes(c)
+	_out.clear()
+	if layout != null and (layout.deck > 0.0 or not layout.bridges.is_empty()):
 		_piers()
+
+
+func _exit_tree() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
 
 
 func _materials(soft_spec: bool) -> void:
@@ -81,7 +114,8 @@ func _deck_at(z: float) -> bool:
 	return layout.deck > 0.0 or layout.on_bridge(z, 2.0)
 
 
-func _chunk(s0: int, s1: int) -> void:
+## Arrays of one chunk (worker thread): {} when nothing of the other road is in it.
+func _chunk_arrays(s0: int, s1: int) -> Dictionary:
 	var sts: Dictionary = {}
 	for k in ["road", "troad", "line", "soil", "hedge", "rail", "concrete", "glass"]:
 		var st := SurfaceTool.new()
@@ -127,14 +161,34 @@ func _chunk(s0: int, s1: int) -> void:
 		used["rail"] = true
 		_outer(sts, i, j)
 		used["concrete"] = true
-	var mesh := ArrayMesh.new()
+	var surfaces: Array = []
 	for k in sts:
 		if not used.has(k):
 			continue
 		var st: SurfaceTool = sts[k]
 		st.generate_normals()
-		st.commit(mesh)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, _mats[k])
+		surfaces.append([k, st.commit_to_arrays()])
+	if surfaces.is_empty():
+		return {}
+	var lite_arrays: Array = []
+	if lite_used:
+		lite.generate_normals()
+		lite_arrays = lite.commit_to_arrays()
+	return {"s0": s0, "surfaces": surfaces, "lite": lite_arrays}
+
+
+## Nodes of one chunk (main thread): same meshes, names and ranges as before T-462.
+func _chunk_nodes(c: Dictionary) -> void:
+	var s0: int = int(c["s0"])
+	var mesh := ArrayMesh.new()
+	for e in c["surfaces"]:
+		var verts: Variant = (e[1] as Array)[Mesh.ARRAY_VERTEX] if not (e[1] as Array).is_empty() else null
+		if verts != null and not (verts as PackedVector3Array).is_empty():
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, e[1])
+		elif mesh.get_surface_count() == 0:
+			continue
+		# as before T-462 (SurfaceTool.commit skips an empty surface and the material then lands on the previous one)
+		mesh.surface_set_material(mesh.get_surface_count() - 1, _mats[e[0]])
 		tris += mesh.surface_get_array_len(mesh.get_surface_count() - 1) / 3
 	if mesh.get_surface_count() == 0:
 		return
@@ -147,9 +201,9 @@ func _chunk(s0: int, s1: int) -> void:
 	mi.visibility_range_end_margin = 10.0
 	add_child(mi)
 	chunks += 1
-	if lite_used:
-		lite.generate_normals()
-		var lm: ArrayMesh = lite.commit()
+	if not (c["lite"] as Array).is_empty():
+		var lm := ArrayMesh.new()
+		lm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, c["lite"])
 		lm.surface_set_material(0, _mats["lite"])
 		tris += lm.surface_get_array_len(0) / 3
 		var li := MeshInstance3D.new()

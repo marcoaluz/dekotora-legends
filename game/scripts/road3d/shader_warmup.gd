@@ -18,6 +18,14 @@ const SLOW_MS: float = 28.0
 const MARGIN: float = 16000.0
 const DEPTH: float = 400.0                # m below the camera (real size: a shrunk copy was not compiled)
 const HOLD_MAX_S: float = 6.0             # the offline countdown waits for the warm-up at most this long
+## T-462 load mode: the warm-up runs behind the opaque loading screen (before the duel opening is shown), so whole
+## batches can be drawn per frame; the screen only needs a few frames per second to keep moving.
+const LOAD_BATCH: int = 48                # first batch in load mode
+const LOAD_BATCH_MIN: int = 12
+const LOAD_BATCH_MAX: int = 512
+const LOAD_SLOW_MS: float = 250.0         # a frame slower than this halves the batch; under LOAD_FAST_MS it doubles
+const LOAD_FAST_MS: float = 100.0
+const LOAD_MAX_S: float = 10.0            # the loading screen waits at most this long; the rest goes on in the opening
 
 var total: int = 0                        # kinds found
 var frames: int = 0
@@ -29,6 +37,11 @@ var _pass: int = 0
 var _lamp: OmniLight3D
 var _t0: int = 0
 var _batch: int = PER_FRAME
+var load_mode: bool = false:              # T-462: set by the race while its loading screen still covers everything
+	set(v):
+		if v and not load_mode:
+			_batch = LOAD_BATCH
+		load_mode = v
 
 
 static func enabled() -> bool:
@@ -147,6 +160,47 @@ static func copy_of(g: GeometryInstance3D) -> GeometryInstance3D:
 	return out
 
 
+## T-462: size of the next batch from the last frame time (ms). Race: small while frames are slow (shaders being
+## built under the opening). Load mode: big batches, halved only when a frame stalls the loading screen.
+static func next_batch(batch: int, frame_ms: float, in_load: bool) -> int:
+	if in_load:
+		if frame_ms > LOAD_SLOW_MS:
+			return maxi(batch / 2, LOAD_BATCH_MIN)
+		if frame_ms < LOAD_FAST_MS:
+			return mini(batch * 2, LOAD_BATCH_MAX)
+		return batch
+	return PER_FRAME if frame_ms > SLOW_MS else mini(batch * 2, PER_FRAME_MAX)
+
+
+## T-462: 0..1 of both passes (the loading screen bar while the warm-up runs behind it).
+func progress() -> float:
+	if total <= 0:
+		return 1.0
+	return clampf((float(_pass) * float(total) + float(_next)) / (2.0 * float(total)), 0.0, 1.0)
+
+
+## T-462: a scene that just built (the menu on the first opening, the garage) warms its shaders BEHIND the loading
+## screen: the first frames (the slowest: every shader of the 3D scene) are drawn while the screen still covers
+## everything, so the scene opens without the long frozen frame. Only with the fader running (StagedBuild.wanted).
+## `from` / `to` = the bar of the screen during the warm-up. Await it; returns at once when there is nothing to do.
+static func warm_behind_screen(root: Node3D, from: float = 0.75, to: float = 0.99) -> void:
+	var tree: SceneTree = root.get_tree()
+	var w: ShaderWarmup = start(root)
+	if w == null:
+		return
+	w.load_mode = true
+	w.process_mode = Node.PROCESS_MODE_ALWAYS
+	SceneFader.report(tree, from)
+	while is_instance_valid(w) and w.running() and w.held_s < LOAD_MAX_S:
+		await tree.process_frame
+		if not is_instance_valid(w):
+			break
+		SceneFader.report(tree, lerpf(from, to, w.progress()))
+	if is_instance_valid(w):
+		w.load_mode = false                      # (cap reached: the rest goes on with small batches)
+	LoadClock.mark("aquecimento_na_tela")
+
+
 ## Still working? (the offline countdown holds while this is true, up to HOLD_MAX_S)
 func running() -> bool:
 	return _pass < 2
@@ -159,7 +213,7 @@ func holding() -> bool:
 func _process(delta: float) -> void:
 	frames += 1
 	held_s += delta
-	_batch = PER_FRAME if delta * 1000.0 > SLOW_MS else mini(_batch * 2, PER_FRAME_MAX)
+	_batch = next_batch(_batch, delta * 1000.0, load_mode)
 	for c in _copies:
 		c.queue_free()
 	_copies.clear()
@@ -178,7 +232,8 @@ func _process(delta: float) -> void:
 			_lamp.shadow_enabled = false
 			add_child(_lamp)
 		else:
-			print("AQUECIMENTO_T362 tipos=%d quadros=%d tempo=%.1f s" % [total, frames, (Time.get_ticks_msec() - _t0) / 1000.0])
+			print("AQUECIMENTO_T362 tipos=%d quadros=%d tempo=%.1f s%s" % [total, frames, (Time.get_ticks_msec() - _t0) / 1000.0,
+					" (na tela de carregamento)" if load_mode else ""])
 			queue_free()
 		return
 	if _lamp != null:

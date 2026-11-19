@@ -15,6 +15,7 @@ var walls: StoneWalls3D
 var landmarks: RouteLandmarks
 var danchi: Danchi3D
 var signs: SignsT217
+var pre_road: OppositeRoad3D             # T-462: started by the race with the road (geometry on a worker thread)
 
 
 static func prepare(path: TrackPath, route_id: String, kind: StringName, tunnels: Array[Vector2],
@@ -42,10 +43,15 @@ func build(path: TrackPath, route_id: String, kind: StringName, tod: TimeOfDay, 
 	opposite = OppositeLayout.of(path)
 	cuts = CutLayout.of(path)
 	if opposite != null and not "--no-opp-road" in OS.get_cmdline_user_args():
-		road = OppositeRoad3D.new()
-		road.name = "OppositeRoad"
-		add_child(road)
-		road.build(opposite, tod, q, soft_spec)
+		if pre_road != null:
+			road = pre_road
+			add_child(road)
+			road.finish_build()
+		else:
+			road = OppositeRoad3D.new()
+			road.name = "OppositeRoad"
+			add_child(road)
+			road.build(opposite, tod, q, soft_spec)
 		if not "--no-opp-traffic" in OS.get_cmdline_user_args():
 			traffic = OppositeTraffic3D.new()
 			traffic.name = "OppositeTraffic"

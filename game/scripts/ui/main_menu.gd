@@ -16,6 +16,7 @@ var _ui: Control
 var _panel: Control
 var _idle: float = 0.0
 var _warm_sounds: bool = false          # T-445: warm the race sounds once the race scene has been read
+var _building: bool = false             # T-462: shaders still warming behind the loading screen (the fader waits)
 
 const RACE_SCENE := "res://scenes/race/race3d.tscn"
 
@@ -102,6 +103,19 @@ func _ready() -> void:
 		get_tree().create_timer(0.6).timeout.connect(stage.honk)
 	SceneFader.progress(get_tree(), 0.6)          # T-473: menu built; the 1st frame (truck stop, shaders) comes next
 	DebugShot.arm(self)
+	if StagedBuild.wanted(get_tree(), false, OS.get_cmdline_user_args()) and ShaderWarmup.enabled():
+		_building = true                          # T-462: the 1st frames (the long one) behind the loading screen
+		_warm_behind_screen.call_deferred()
+
+
+func _warm_behind_screen() -> void:
+	await ShaderWarmup.warm_behind_screen(stage, 0.62, 0.99)
+	_building = false
+
+
+## T-462: the fader keeps the loading screen while this is true.
+func is_building() -> bool:
+	return _building
 
 
 ## T-304/T-313 (depuracao): perfil de teste em user://demo_profile.json no ponto pedido da campanha (nunca o perfil
