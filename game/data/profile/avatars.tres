@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="AvatarCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/profile/avatar_catalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/profile/avatar_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="e_av_kaito"]
+script = ExtResource("2_ent")
+id = "av_kaito"
+gender = "m"
+image = "res://assets/ui/portraits/male_protagonist.png"
+face_crop = true
+
+[sub_resource type="Resource" id="e_av_aiko"]
+script = ExtResource("2_ent")
+id = "av_aiko"
+gender = "f"
+image = "res://assets/ui/portraits/female_protagonist.png"
+face_crop = true
+
+[sub_resource type="Resource" id="e_av_m01"]
+script = ExtResource("2_ent")
+id = "av_m01"
+gender = "m"
+image = "res://assets/ui/avatars/av_m01.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_m02"]
+script = ExtResource("2_ent")
+id = "av_m02"
+gender = "m"
+image = "res://assets/ui/avatars/av_m02.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_m03"]
+script = ExtResource("2_ent")
+id = "av_m03"
+gender = "m"
+image = "res://assets/ui/avatars/av_m03.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_m04"]
+script = ExtResource("2_ent")
+id = "av_m04"
+gender = "m"
+image = "res://assets/ui/avatars/av_m04.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_m05"]
+script = ExtResource("2_ent")
+id = "av_m05"
+gender = "m"
+image = "res://assets/ui/avatars/av_m05.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_m06"]
+script = ExtResource("2_ent")
+id = "av_m06"
+gender = "m"
+image = "res://assets/ui/avatars/av_m06.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_f01"]
+script = ExtResource("2_ent")
+id = "av_f01"
+gender = "f"
+image = "res://assets/ui/avatars/av_f01.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_f02"]
+script = ExtResource("2_ent")
+id = "av_f02"
+gender = "f"
+image = "res://assets/ui/avatars/av_f02.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_f03"]
+script = ExtResource("2_ent")
+id = "av_f03"
+gender = "f"
+image = "res://assets/ui/avatars/av_f03.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_f04"]
+script = ExtResource("2_ent")
+id = "av_f04"
+gender = "f"
+image = "res://assets/ui/avatars/av_f04.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_f05"]
+script = ExtResource("2_ent")
+id = "av_f05"
+gender = "f"
+image = "res://assets/ui/avatars/av_f05.svg"
+face_crop = false
+
+[sub_resource type="Resource" id="e_av_f06"]
+script = ExtResource("2_ent")
+id = "av_f06"
+gender = "f"
+image = "res://assets/ui/avatars/av_f06.svg"
+face_crop = false
+
+[resource]
+script = ExtResource("1_cat")
+entries = Array[ExtResource("2_ent")]([SubResource("e_av_kaito"), SubResource("e_av_m01"), SubResource("e_av_m02"), SubResource("e_av_m03"), SubResource("e_av_m04"), SubResource("e_av_m05"), SubResource("e_av_m06"), SubResource("e_av_aiko"), SubResource("e_av_f01"), SubResource("e_av_f02"), SubResource("e_av_f03"), SubResource("e_av_f04"), SubResource("e_av_f05"), SubResource("e_av_f06")])
