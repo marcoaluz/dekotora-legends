@@ -50,9 +50,10 @@ static func ids() -> Array[String]:
 	return out if not out.is_empty() else VoiceBank.voice_ids()
 
 
-## A voice the player can pick today (the list of the sign-up and of the garage).
+## A voice the player can pick today (the list of the sign-up and of the garage). T-484: never a voice of the block
+## list (PlayerVoiceCatalog.blocked = the 7 boss voices), even if one day it becomes a "jogador" voice by mistake.
 static func selectable(voice_id: String) -> bool:
-	return VoiceBank.is_player_voice(voice_id) and ids().has(voice_id)
+	return VoiceBank.is_player_voice(voice_id) and ids().has(voice_id) and not PlayerVoiceCatalog.is_blocked(voice_id)
 
 
 ## The voice of a player who never picked one (or picked one without audio): by the protagonist's gender.

@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="PlayerVoiceCatalog" load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/player_voice_catalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/data/player_voice_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="e_yankii_m35"]
+script = ExtResource("2_ent")
+voice_id = "yankii_m35"
+number = 1
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_rookie_m18"]
+script = ExtResource("2_ent")
+voice_id = "rookie_m18"
+number = 2
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_reigi_m30"]
+script = ExtResource("2_ent")
+voice_id = "reigi_m30"
+number = 3
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_leader_m35"]
+script = ExtResource("2_ent")
+voice_id = "leader_m35"
+number = 4
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_aniki_m40"]
+script = ExtResource("2_ent")
+voice_id = "aniki_m40"
+number = 5
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_boss_m50"]
+script = ExtResource("2_ent")
+voice_id = "boss_m50"
+number = 6
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_oyaji_m60"]
+script = ExtResource("2_ent")
+voice_id = "oyaji_m60"
+number = 7
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_yankii_m20"]
+script = ExtResource("2_ent")
+voice_id = "yankii_m20"
+number = 8
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_kozo_m19"]
+script = ExtResource("2_ent")
+voice_id = "kozo_m19"
+number = 9
+gender = "m"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_cool_f30"]
+script = ExtResource("2_ent")
+voice_id = "cool_f30"
+number = 1
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_gentle_f18"]
+script = ExtResource("2_ent")
+voice_id = "gentle_f18"
+number = 2
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_anego_f30"]
+script = ExtResource("2_ent")
+voice_id = "anego_f30"
+number = 3
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_reigi_f32"]
+script = ExtResource("2_ent")
+voice_id = "reigi_f32"
+number = 4
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_fierce_f20"]
+script = ExtResource("2_ent")
+voice_id = "fierce_f20"
+number = 5
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_yankii_f22"]
+script = ExtResource("2_ent")
+voice_id = "yankii_f22"
+number = 6
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_kozo_f18"]
+script = ExtResource("2_ent")
+voice_id = "kozo_f18"
+number = 7
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[sub_resource type="Resource" id="e_oyaji_f60"]
+script = ExtResource("2_ent")
+voice_id = "oyaji_f60"
+number = 8
+gender = "f"
+gender_confirmed = true
+sample_line = "28"
+
+[resource]
+script = ExtResource("1_cat")
+names_approved = false
+blocked = PackedStringArray("chefe_01", "chefe_02", "chefe_03", "chefe_04", "chefe_05", "chefe_06", "chefe_07")
+entries = Array[ExtResource("2_ent")]([SubResource("e_yankii_m35"), SubResource("e_rookie_m18"), SubResource("e_reigi_m30"), SubResource("e_leader_m35"), SubResource("e_aniki_m40"), SubResource("e_boss_m50"), SubResource("e_oyaji_m60"), SubResource("e_yankii_m20"), SubResource("e_kozo_m19"), SubResource("e_cool_f30"), SubResource("e_gentle_f18"), SubResource("e_anego_f30"), SubResource("e_reigi_f32"), SubResource("e_fierce_f20"), SubResource("e_yankii_f22"), SubResource("e_kozo_f18"), SubResource("e_oyaji_f60")])
