@@ -2064,6 +2064,19 @@ Armadilhas:
 - Lista de escolha: `VoicePickList.build(box, gs)` (cadastro passo "voice" e garagem). Vozes faltando:
   `tools_dev/voices_missing_t461.gd` → `docs/VOZES_FALTANDO.md`. Testes `-- --only=t461`.
 
+## Vozes dos chefes: auditoria e prioridade (T-483)
+
+- Voz de chefe = `VoiceDef.uso == "chefe"` (`VoiceDirector._is_boss`). Nos MUST (`duel_start`, `win`, `lose`) o chefe
+  não sorteia, ignora `_next_talk` (8 s), na chegada ignora o alcance, corta fala de rival comum/a dele de corrida e espera
+  até `VoiceRules.boss_pending_s`. Rival comum segue as regras antigas (os testes da T-276 dependem disso).
+- **Armadilha**: `tests/test_voices_ui_t461.gd` mede o alcance com o `duel_start` do `chefe_01`: a largada continua com a
+  regra de 700/220 m; só `win`/`lose` do chefe ignoram a distância.
+- Corrida simulada sem mover nada: `tools_dev/boss_voice_sim_t483.gd` (sim de 2 caminhões, `rules.check_every` enorme,
+  relógio empurrado à mão, eventos `overtake`/`truck`/`traffic`/`finish` montados à mão). Relatório:
+  `tools_dev/audit_boss_voices_t483.gd` reescreve só o trecho entre `GERADO:INICIO`/`GERADO:FIM` do doc. Testes `-- --only=boss_voices_t483`.
+- **Armadilha**: `tools_dev/gen_voice_docs_t276.gd` hoje regrava `docs/AUDIO_VOZES.md` com diferenças além do assunto
+  (apaga a nota da T-461 no topo, muda tabelas, mexe no `REVISAO_JAPONES.md`): confira o `git diff` antes de commitar.
+
 ## Molduras dos chefes (T-479)
 
 - `BossFrames.para(personagem, fase)` (`scripts/ui/kit/boss_frames.gd`): 1-5 N1, 6-10 N2, 11-12 única; sem arquivo =

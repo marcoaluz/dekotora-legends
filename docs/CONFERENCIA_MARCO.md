@@ -2256,3 +2256,22 @@ Perguntas:
 - O visual dos diálogos está aprovado? (cores, tamanho do texto, posição dos botões)
 - **Kanji no título**: hoje não aparece (regra "sem japonês na interface", T-309). Quer liberar como exceção (junto com o
   selo das molduras da T-479)? Veja `docs/capturas_t466/kanji_960.png`.
+
+## T-483 · vozes dos 7 chefes: entrada e vitória sempre (2026-11-19) — A CONFERIR NO CELULAR
+
+O que mudou: os arquivos dos chefes já estavam todos certos; o que falhava era a regra de quando eles falam. Agora a fala
+de entrada, de vitória e de derrota do chefe toca SEMPRE (antes o Takeshi, a Miyuki, o Renji e o Daichi às vezes ficavam
+calados, e a fala de chegada sumia se o chefe tinha acabado de falar). Detalhes: `docs/AUDITORIA_VOZES_CHEFES.md`.
+
+Teste de 3 minutos no celular (APK novo; Opções > Áudio > Volume das vozes alto; modo de teste da Campanha ou save
+com as fases abertas):
+
+1. **Intro**: Campanha > escolha uma fase de cada chefe que você já tem aberta (1 Daigo, 2 Reika, 3 Takeshi, 4 Ren,
+   5 Miyuki, 11 Renji, 12 Daichi) > CORRER. Na abertura do duelo, quando as faixas com os nomes entram, o chefe fala.
+   Nas fases 6 a 10 ele fala uma frase de revanche; nas 11 e 12, de último chefe.
+2. **Entrada curta**: perca e entre de novo na MESMA fase logo em seguida (a abertura fica curta): o chefe tem de falar na
+   largada mesmo assim (era aqui que o Daichi e o Renji ficavam mudos).
+3. **Vitória e derrota**: termine uma corrida ganhando e outra perdendo. Na hora da chegada o chefe fala (derrota dele /
+   vitória dele) e, uns segundos depois, a reação dele na tela de resultado também fala, sem as duas vozes juntas.
+
+O que pode dar errado: se a legenda aparece e não sai som, mande o logcat (`adb logcat -s godot`, linhas `VOZ_T461`).

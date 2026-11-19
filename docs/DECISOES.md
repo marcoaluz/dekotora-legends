@@ -4144,3 +4144,18 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Restilizados no kit sem mudar a lógica**: diálogo da Campanha (`DialogueBox`: placa de aço, PULAR em tecla), reação do
   chefe (`ReactionBox`: vidro, como o Oyassan), dica do mapa (`MenuMapTip`). Vozes e retratos não mudaram.
 - **Prêmio da Campanha**: por enquanto no diálogo (dinheiro em LED, Fama, miniaturas); a tela de prêmio nova é a T-467.
+
+## 2026-11-19 · T-483 · Prioridade da fala do chefe (auditoria das vozes dos 7 chefes)
+
+- **Entrada, vitória e derrota do chefe tocam sempre.** Para voz de chefe (`VoiceDef.uso = "chefe"`), nesses 3 momentos
+  o `VoiceDirector` não sorteia (antes: chance × `chatty`, o Daichi pulava ~40%), ignora a regra "1 fala a cada 8 s",
+  corta a fala de um rival comum ou a fala de corrida do próprio chefe e, se o jogador estiver falando, espera até 6 s
+  (`VoiceRules.boss_pending_s`). Na chegada fala pelo rádio de qualquer distância (na largada vale a regra de 700 m da T-461).
+  O botão VOZ do jogador não corta a fala de chegada do chefe.
+- **Para todo o resto a regra de 8 s continua**, e rival comum, corrida rápida e online não mudaram (o servidor usa o
+  mesmo diretor e só manda ids: protocolo continua 36).
+- Fala de chefe ganha de fala de rival comum no mesmo instante (+5 na pontuação).
+- "Falas fortes" desligada: se todas as falas do chefe para um gatilho forem fortes, ele usa uma fala leve de situação
+  parecida (`VoiceBank.MILD_FALLBACK`: provocação → aceleração → entrada). Caso real: as 3 provocações do Daigo são fortes.
+- A reação do chefe na tela de resultado para a fala que ainda estiver tocando da corrida.
+- `fx_pitch`/`fx_speed` dos chefes continuam valendo só na prévia do editor (o Marco aprovou as vozes como estão).
