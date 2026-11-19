@@ -302,3 +302,18 @@ Base: `docs/MEDICAO_CELULAR.md` (instalação, medidor e as 6 corridas). Para es
 | Vozes na corrida (PC) | `--goto=res://scenes/race/race3d.tscn --route=kanto_1_coast --autoplay --voice-log` |
 | Níveis de áudio | Python do Blender (`aud` + numpy): RMS e pico de música, vozes e motor |
 | Tempos | `tools/measure_t445.sh` (2 rodadas) e corrida com `--fps-log` |
+
+## 7. Correção das vozes (T-461)
+
+| Causa (seção 1a) | O que mudou | Onde |
+| --- | --- | --- |
+| a1 Diálogos mudos (ids do banco nas vozes de chefe) | Cada fala do rival nos diálogos (intro, fim, reação) aponta para uma fala PRÓPRIA do chefe com arquivo, escolhida pelo momento (abertura/provocação/vitória/derrota; revanche e chefe final usam as falas `rematch_`/`final_`). Gravado nos `f01..f12.tres` por `tools_dev/fill_campaign_voices_t461.gd`; se o editor de fases trocar o rival, `CampaignVoice` escolhe na hora pela emoção. **110 de 110** falas tocam (antes 0 de 55) | `scripts/data/campaign_voice.gd`, `dialogue_box.gd`, `reaction_box.gd` |
+| a2 Bots com voz sem áudio | Bots e lista do jogador só usam vozes com TODAS as falas geradas (`VoiceReady`, pelos dados `audio_durations`, porque o servidor exporta sem `assets/audio/*`). Protocolo 36 | `scripts/sim/voice_ready.gd`, `voice_bank.gd` (`bot_voice`), `net/room.gd`, `net/server_main.gd` |
+| a2 Chefe a mais de 220 m fica mudo | Duelo 1 contra 1: o rival fala até 700 m (rádio) | `voice_rules.gd` (`duel_range_m`), `voice_director.gd` |
+| a2 Fala da abertura junto do taiko | Quando o rival fala na entrada das faixas, o 2º taiko não toca | `duel_intro.gd` (`voice_line`), `race_scene_3d.gd` |
+| e Leitura síncrona da fala | `VoiceCache` (filho do AudioBus): a tela de carregamento já lê em segundo plano a voz do jogador e a do rival; a Campanha lê a voz do chefe ao abrir; a corrida e os diálogos pegam da memória | `scripts/audio/voice_cache.gd`, `scene_fader.gd`, `load_plan.gd`, `campaign_briefing.gd` |
+| Instrumentação `T-460 TEMP` | Retirada. No lugar: `VOZ_T461 onde= quem= voz= fala= arquivo= achou= tocou=` (+ barramento), só com `--voice-log`, a tag `voice_log` ou build de debug no Android | `scripts/audio/voice_log.gd` |
+| `export_apk_clean.sh` não conferia `.ogg` | Confere `.ogg`/`.wav` como ponteiro do LFS | `tools/export_apk_clean.sh` |
+
+Vozes que faltam gerar: `docs/VOZES_FALTANDO.md` (6 vozes, 141 falas). Causa só-Android: continua não reproduzida no PC;
+o logcat com `VOZ_T461` mostra cada tentativa (achou/tocou/volume do barramento) no APK de teste.

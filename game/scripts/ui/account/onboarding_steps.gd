@@ -55,6 +55,13 @@ static func name_step(f: OnboardingFlow, box: VBoxContainer) -> void:
 	edit.grab_focus.call_deferred()
 
 
+# ---------------------------------------------------------------- voice (T-461)
+
+static func voice_step(f: OnboardingFlow, box: VBoxContainer) -> void:
+	_hint(box, Tr.t("onboard.voice_hint"))
+	VoicePickList.build(box, f.gs, Callable(), 15)
+
+
 # ---------------------------------------------------------------- cab
 
 static func cab_step(f: OnboardingFlow, box: VBoxContainer) -> void:
@@ -153,6 +160,7 @@ static func summary_step(f: OnboardingFlow, box: VBoxContainer) -> void:
 	var lines: Array = [
 		["onboard.summary_name", NameRules.clean(f.name_text)],
 		["onboard.summary_char", Tr.t("character.%s.name" % prot) if prot != "" else "-"],
+		["onboard.summary_voice", VoicePickList.label(VoiceBank.voice(String(f.gs.player_voice())))],   # T-461
 		["onboard.summary_cab", Tr.t("cab." + CabCatalog.normalize(f.gs.profile.get("cab", CabCatalog.DEFAULT)))],
 		["onboard.summary_body", Tr.t("onboard.body." + String(f.gs.profile.get("body", "base")))],
 	]

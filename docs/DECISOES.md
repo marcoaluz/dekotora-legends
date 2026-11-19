@@ -4039,3 +4039,25 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Valores**: o padrão das pinturas de chefe já aprovado (mural ¥90.000 / +52, traseira ¥45.000 / +30, teto ¥36.000 /
   +24). Nada novo na economia.
 - Peso: ETC2 +1,68 MB. As pinturas não mudam o protocolo de rede (peça viaja pelo id, sem massa, fora dos bots).
+
+## 2026-11-18 · T-461 · Vozes no celular, escolha da voz do jogador
+
+- **Diálogos da Campanha falam com a voz do chefe**: cada fala do rival nos diálogos (antes/depois da fase e reação no
+  resultado) toca uma fala PRÓPRIA do chefe (as 18-19 gravadas na T-394), escolhida pelo momento: abertura/provocação
+  antes da fase (revanche = `rematch_`, chefes finais = `final_`), derrota (`hit_`/`lose_`) quando o jogador ganha,
+  vitória/provocação quando o chefe ganha. Agora TODAS as 110 falas do rival têm voz (antes metade não tinha id). A
+  legenda continua sendo o texto do diálogo; o áudio é uma frase japonesa do mesmo clima (não é tradução literal).
+  Gravado nos dados (`data/campaign/fNN.tres`, campo `voice`) por `tools_dev/fill_campaign_voices_t461.gd`; quem
+  rodar de novo `tools/gen_t313_campaign.py` precisa rodar a ferramenta T-461 depois (o teste acusa).
+- **Só voz com áudio completo** entra na lista do jogador e no sorteio dos bots (`VoiceReady`, pelos dados
+  `audio_durations`; o servidor não tem os arquivos de áudio). Hoje: 11 vozes (7 masculinas, 4 femininas). As 6 vozes
+  sem áudio (kozo_f18, kozo_m19, oyaji_f60, yankii_f22, yankii_m20, fierce_f20) voltam sozinhas quando o Marco gerar as
+  falas (`docs/VOZES_FALTANDO.md`) e rodar `python tools/gen_voices.py --durations`. Protocolo 36.
+- **Voz padrão**: Kaito = `yankii_m35` (a de antes), Aiko = `cool_f30` (antes ela também ficava com a voz masculina).
+  Vale para quem nunca escolheu ou tinha escolhido uma voz sem áudio. O servidor troca voz sem áudio pela padrão.
+- **Escolha da voz**: passo novo "SUA VOZ NO RÁDIO" no cadastro (logo depois do personagem; 7 passos) e a mesma lista
+  na garagem (Mecânica > Buzina), com OUVIR e legenda em cada voz. Sem custo. Vozes de chefe nunca aparecem.
+- **Duelo**: no 1 contra 1 o rival fala até 700 m (com efeito de rádio); nas corridas com vários continua 220 m.
+- **Abertura do duelo**: quando o rival fala na entrada das faixas, o 2º taiko (o mais baixo) não toca por cima.
+- **Log das vozes** (`VOZ_T461`): só com `--voice-log`, a tag de exportação `voice_log` ou build de debug no Android.
+  Como hoje todo APK (inclusive o final) sai com `--export-debug`, o log aparece também no final; é só texto no logcat.

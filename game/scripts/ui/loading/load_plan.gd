@@ -87,10 +87,12 @@ static func hold_left(shown_s: float) -> float:
 	return maxf(MIN_SHOWN_S - shown_s, 0.0)
 
 
-## What the screen shows for a change to `path`: {kind, portrait (path or ""), rival_name, rival (bool), paint}.
+## What the screen shows for a change to `path`: {kind, portrait (path or ""), rival_name, rival (bool), paint,
+## voice (T-461: the rival's voice id, warmed in the background)}.
 ## Only a campaign stage or a freight race offline has a rival; anything missing = "" (seigaiha background).
 static func info_for(path: String, gs: Node, online: bool) -> Dictionary:
-	var out: Dictionary = {"kind": kind_of(path), "portrait": "", "rival_name": "", "rival": false, "paint": Color(0, 0, 0, 0)}
+	var out: Dictionary = {"kind": kind_of(path), "portrait": "", "rival_name": "", "rival": false, "paint": Color(0, 0, 0, 0),
+		"voice": ""}
 	if out["kind"] != Kind.RACE or gs == null or online:
 		return out
 	var rv: RivalDef = null
@@ -114,4 +116,5 @@ static func info_for(path: String, gs: Node, online: bool) -> Dictionary:
 	out["rival_name"] = RivalDef.shown_name(rv)
 	out["rival"] = true
 	out["paint"] = rv.paint
+	out["voice"] = rv.voice
 	return out

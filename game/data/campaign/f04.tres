@@ -19,7 +19,7 @@ to_city = "Kofu"
 intro = Array[Dictionary]([{
 "expr": "taunt",
 "key": "camp.f04.intro.1",
-"voice": "",
+"voice": "taunt_3",
 "who": "rival"
 }, {
 "expr": "talk",
@@ -29,29 +29,29 @@ intro = Array[Dictionary]([{
 }, {
 "expr": "taunt",
 "key": "camp.f04.intro.3",
-"voice": "29",
+"voice": "taunt_2",
 "who": "rival"
 }, {
 "expr": "confident",
 "key": "camp.f04.intro.4",
-"voice": "20",
+"voice": "intro_1",
 "who": "rival"
 }])
 reaction_win = Array[Dictionary]([{
 "expr": "angry",
 "key": "camp.f04.react_win.1",
-"voice": "25",
+"voice": "hit_2",
 "who": "rival"
 }, {
 "expr": "confident",
 "key": "camp.f04.react_win.2",
-"voice": "",
+"voice": "lose_1",
 "who": "rival"
 }])
 outro_win = Array[Dictionary]([{
 "expr": "confident",
 "key": "camp.f04.win.1",
-"voice": "",
+"voice": "lose_2",
 "who": "rival"
 }, {
 "expr": "talk",
@@ -61,19 +61,19 @@ outro_win = Array[Dictionary]([{
 }, {
 "expr": "confident",
 "key": "camp.f04.win.3",
-"voice": "",
+"voice": "lose_1",
 "who": "rival"
 }])
 reaction_lose = Array[Dictionary]([{
 "expr": "taunt",
 "key": "camp.f04.react_lose.1",
-"voice": "12",
+"voice": "taunt_1",
 "who": "rival"
 }])
 outro_lose = Array[Dictionary]([{
 "expr": "taunt",
 "key": "camp.f04.lose.1",
-"voice": "16",
+"voice": "taunt_2",
 "who": "rival"
 }])
 legacy_route = &""

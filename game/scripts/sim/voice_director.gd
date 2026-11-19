@@ -199,8 +199,9 @@ func _voice(truck: int) -> String:
 
 
 func _near_human(sim: RaceSim, k: int) -> bool:
+	var reach: float = maxf(rules.range_m, rules.duel_range_m) if sim.trucks.size() == 2 else rules.range_m   # T-461: duel
 	for h in sim.trucks.size():
-		if not sim.trucks[h].is_bot and absf(sim.trucks[h].z - sim.trucks[k].z) <= rules.range_m:
+		if not sim.trucks[h].is_bot and absf(sim.trucks[h].z - sim.trucks[k].z) <= reach:
 			return true
 	return false
 

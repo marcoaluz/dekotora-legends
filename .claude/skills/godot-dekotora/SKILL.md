@@ -2047,3 +2047,19 @@ Armadilhas:
 - Dicas: `loading.tip.01..NN` em todos os `data/i18n/*.json`; mudou a quantidade, mude `LoadingTips.COUNT`. No máximo
   `LoadingTips.MAX_CHARS` letras; siga os termos fixos do `test_text_tone_t362` (pedir passagem, embalo, ONLINE).
 - Testes: `-- --only=loading` (`test_loading_screen_t473.gd` + `test_loading_t445.gd`).
+
+## Vozes no celular (T-461)
+
+- Fala de diálogo da Campanha: `CampaignVoice.resolve/dialogue` (`scripts/data/campaign_voice.gd`): id do `.tres` se a
+  voz do rival tem o arquivo, senão uma fala própria do chefe pelo momento (grupo + expressão). Ids gravados por
+  `tools_dev/fill_campaign_voices_t461.gd` (`-- --check` só confere). **Armadilha**: `tools/gen_t313_campaign.py`
+  regrava os ids antigos do banco ("07"): rode a ferramenta T-461 depois.
+- "Tem áudio" = `VoiceReady` (`scripts/sim/voice_ready.gd`) pelos DADOS (`VoiceDef.audio_durations`), nunca pelo disco:
+  o preset Server exclui `assets/audio/*`. Lista do jogador e bots = `VoiceReady.ids()`; mudou o conjunto de vozes
+  completas = muda o sorteio dos bots = sobe o protocolo. Depois de gerar falas: `python tools/gen_voices.py --durations`.
+- Tocar fala fora da corrida: `VoiceOneShot.play(holder, player, voz, fala, onde, quem, quiet)`; leitura em segundo
+  plano: `VoiceCache.of().warm([...])` (nó filho do AudioBus; `VoiceCache.fetch(path)` nos testes sem AudioBus).
+  Não guarde `AudioStreamPlayer` em `static var` (recurso preso na saída); o "OUVIR" usa o nó `AudioBus/VoicePreview`.
+- Log: `VoiceLog.attempt(...)` imprime `VOZ_T461 ...` com `--voice-log`, tag `voice_log` ou debug no Android.
+- Lista de escolha: `VoicePickList.build(box, gs)` (cadastro passo "voice" e garagem). Vozes faltando:
+  `tools_dev/voices_missing_t461.gd` → `docs/VOZES_FALTANDO.md`. Testes `-- --only=t461`.

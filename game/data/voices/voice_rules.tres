@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_s")
+duel_range_m = 700.0
 chances = {
 "behind_close": 0.3,
 "blocked_traffic": 0.3,

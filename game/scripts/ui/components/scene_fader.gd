@@ -123,6 +123,7 @@ func _run(path: String) -> void:
 	var info: Dictionary = LoadPlan.info_for(path, get_tree().root.get_node_or_null("GameState"),
 			net != null and bool(net.get("online")))
 	_screen = _make_screen(info)
+	_warm_voices(info)                             # T-461: the race's voices read in the background with the scene
 	_job = LoadJob.new()
 	var portrait: String = String(info.get("portrait", ""))
 	_job.start(PackedStringArray([path, portrait]), PackedFloat32Array([1.0, 0.15]))
@@ -178,6 +179,21 @@ func _fail(path: String) -> void:
 		_screen.reveal(false)
 		await get_tree().create_timer(ERROR_HOLD_S, true).timeout
 	await _fade_all()
+
+
+## T-461: going to a race, the player's voice (voice button) and the rival's (opening, race lines) are read in the
+## background into the VoiceCache, so no line is read from the disk in the middle of the race.
+func _warm_voices(info: Dictionary) -> void:
+	var vc: VoiceCache = VoiceCache.of()
+	if vc == null or int(info.get("kind", -1)) != LoadPlan.Kind.RACE:
+		return
+	var ids: Array[String] = []
+	var gs: Node = get_tree().root.get_node_or_null("GameState")
+	if gs != null and gs.has_method("player_voice"):
+		ids.append(String(gs.call("player_voice")))
+	if String(info.get("voice", "")) != "":
+		ids.append(String(info["voice"]))
+	vc.warm(ids)
 
 
 func _fade_all() -> void:

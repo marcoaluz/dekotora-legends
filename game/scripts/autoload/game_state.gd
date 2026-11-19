@@ -627,14 +627,23 @@ func set_horn(id: String) -> void:
 	profile_changed.emit()
 
 
-## T-276: voz do jogador (botao de voz; VoiceBank, data/voices/voices/). Perfil "voice"; sem campo = a padrao.
+## T-276: voz do jogador (botao de voz; VoiceBank, data/voices/voices/). Perfil "voice".
+## T-461: so vale voz com todas as falas geradas (VoiceReady); sem escolha (ou voz sem audio) = a padrao do
+## protagonista (Kaito yankii_m35, Aiko cool_f30).
 func player_voice() -> String:
-	var v: String = String(profile.get("voice", VoiceBank.PLAYER_DEFAULT))
-	return v if VoiceBank.is_player_voice(v) else VoiceBank.PLAYER_DEFAULT
+	var v: String = String(profile.get("voice", ""))
+	if VoiceReady.selectable(v):
+		return v
+	return VoiceReady.default_for("f" if protagonist() == "female_protagonist" else "m")
+
+
+## T-461: o jogador ja escolheu a voz (cadastro ou garagem)?
+func voice_chosen() -> bool:
+	return VoiceReady.selectable(String(profile.get("voice", "")))
 
 
 func set_voice(id: String) -> bool:
-	if not VoiceBank.is_player_voice(id):
+	if not VoiceReady.selectable(id):
 		return false
 	profile["voice"] = id
 	save_profile()

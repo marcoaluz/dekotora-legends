@@ -31,7 +31,7 @@ if [ -f game/data/account/client_config.json ]; then
 else
   echo "AVISO: game/data/account/client_config.json nao existe; o APK sai SEM Supabase/Google"
 fi
-PTR=$(grep -rl --include=*.ttf --include=*.mp3 --include=*.blend "^version https://git-lfs" "$COPY/game" 2>/dev/null | wc -l || true)
+PTR=$(grep -rl --include=*.ttf --include=*.mp3 --include=*.ogg --include=*.wav --include=*.blend "^version https://git-lfs" "$COPY/game" 2>/dev/null | wc -l || true)
 echo "ponteiros do LFS na copia: $PTR (tem que ser 0)"
 [ "$PTR" = "0" ] || { echo "ERRO: arquivos do LFS vieram como ponteiro"; exit 1; }
 cp -r game/.godot "$COPY/game/.godot"

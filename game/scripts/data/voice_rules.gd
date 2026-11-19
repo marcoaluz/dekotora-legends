@@ -16,6 +16,9 @@ const MUST: Array[String] = ["duel_start", "win", "lose"]
 @export var gap_s: float = 0.35                # silence after a line before the next one may start
 @export var state_cooldown: float = 12.0       # s before the same rival repeats the same state trigger (behind_close...)
 @export var range_m: float = 220.0             # a rival only talks within this distance of a human
+## T-461: in a 1-on-1 duel (the Campaign) the only rival talks from farther (on the radio): a boss that pulled away
+## more than range_m used to go silent for the rest of the race.
+@export var duel_range_m: float = 700.0
 @export var check_every: float = 0.5           # s between the state checks (behind, leading, side by side...)
 @export var retort_chance: float = 0.55        # chance the provoked rival answers the player
 @export var retort_delay: float = 0.4          # s after the player's line ends

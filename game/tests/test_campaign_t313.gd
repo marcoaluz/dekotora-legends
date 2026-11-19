@@ -68,8 +68,8 @@ func test_chapter_one_data() -> void:
 				check(Tr.t(key) != key, "texto %s" % key)
 				check(String(ln.get("expr", "")) in EXPRS, "%s: expressao valida" % key)
 				var v: String = String(ln.get("voice", ""))
-				if v != "":
-					check(VoiceBank.line(v) != null, "%s: fala de voz %s existe" % [key, v])
+				if v != "":                                # T-461: a line OF THE RIVAL'S VOICE with a file (not just a bank id)
+					check(VoiceBank.audio_path(s.rival().voice, v) != "", "%s: fala de voz %s com arquivo na voz %s" % [key, v, s.rival().voice])
 		# T-369: ao ganhar o chefe fica BRAVO e depois SERIO; ao perder ele debocha
 		check(s.reaction_win.size() >= 2 and String(s.reaction_win[0]["expr"]) == "angry" and String(s.reaction_win[1]["expr"]) == "confident",
 			"%s: ganhou = chefe bravo e depois serio" % s.id)

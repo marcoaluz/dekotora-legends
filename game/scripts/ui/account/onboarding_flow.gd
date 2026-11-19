@@ -5,11 +5,12 @@ extends Control
 ## choice live (`truck_changed`). Every choice is a normal GameState change (same as the garage), so all of it can be
 ## changed later; the name goes to Settings and to the account server (Account.finish_onboarding).
 ## Emits `finished` at the end (the menu opens the Campaign = the first race).
-## Debug: -- --onboarding=name|character|cab|body|colors|summary opens on that step (demo profile, see AccountGate).
+## Debug: -- --onboarding=name|character|voice|cab|body|colors|summary opens on that step (demo profile, see AccountGate).
+## T-461: step "voice" = the player's voice (VoicePickList, OUVIR + subtitle); NEXT without touching = the default.
 
 signal finished
 
-const STEPS: Array[String] = ["name", "character", "cab", "body", "colors", "summary"]
+const STEPS: Array[String] = ["name", "character", "voice", "cab", "body", "colors", "summary"]   # T-461: + voice
 const PLATE_W: float = 420.0
 
 var gs: Node
@@ -64,7 +65,7 @@ func _ready() -> void:
 	title = KitPalette.label("", GoldText.tight_font(26, false), 26, KitPalette.GOLD)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(title)
-	var sc := ScrollContainer.new()
+	var sc: ScrollContainer = TouchScroll.new()         # T-461: the voice list is long (drag on the keys scrolls on the phone)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
@@ -114,6 +115,8 @@ func show_step(i: int) -> void:
 			OnboardingSteps.name_step(self, content)
 		"character":
 			_open_picker()
+		"voice":
+			OnboardingSteps.voice_step(self, content)
 		"cab":
 			OnboardingSteps.cab_step(self, content)
 		"body":
@@ -160,4 +163,4 @@ func _open_picker() -> void:
 	picker.chosen.connect(func(id: String) -> void:
 		gs.set_protagonist(id)
 		picker = null
-		show_step(STEPS.find("cab")))
+		show_step(STEPS.find("voice")))                  # T-461: then the voice of the chosen character

@@ -245,7 +245,18 @@ func test_listen_button_never_breaks_without_audio() -> void:
 	check(listen != null and not listen.disabled, "botao Ouvir")
 	listen.pressed.emit()
 	var cap: Label = box.find_child("VoiceCaption", true, false) as Label
-	check(cap.text.contains(Tr.t("creator.voice.no_audio")), "Ouvir sem arquivo: 'sem audio ainda'")
+	check(cap.text != "", "Ouvir mostra a legenda")
+	# T-461: the boss voices got their audio in T-394, so "no audio yet" is checked on a voice that still has none
+	# (rival_01, a draft "aguardando"); before, this test used chefe_02 and failed since T-394.
+	var rv0: RivalDef = RivalDef.new()
+	rv0.id = &"teste_voz_sem_audio"
+	rv0.voice = "rival_01"
+	var box0 := VBoxContainer.new()
+	host.add_child(box0)
+	RivalVoiceView.build(box0, host, rv0)
+	(box0.find_child("VoiceListen", true, false) as Button).pressed.emit()
+	check((box0.find_child("VoiceCaption", true, false) as Label).text.contains(Tr.t("creator.voice.no_audio")),
+		"Ouvir sem arquivo: 'sem audio ainda'")
 	var rows: Array = box.find_child("VoiceLines", true, false).get_children()
 	check_eq(rows.size(), VoiceBank.own_ids("chefe_02").size(), "lista das falas da voz (as proprias do chefe, T-394)")
 	check(rows.all(func(n: Node) -> bool: return (n.find_child("NoAudio", true, false) != null) == (VoiceBank.audio_path("chefe_02", String(n.name).trim_prefix("Line_")) == "")),
@@ -272,7 +283,7 @@ func test_voice_bank_screen_and_stage_voice() -> void:
 	check_eq(rows.size(), VoiceBank.all_ids().size(), "uma linha por voz")
 	check(bank.find_children("Warn_*", "", true, false).size() > 0, "avisos do elenco no topo")
 	check(rows.any(func(p: Node) -> bool: return p.has_meta("flag")), "destaque de vozes parecidas")
-	var r: Dictionary = bank.listen("chefe_04")
+	var r: Dictionary = bank.listen("rival_01")              # T-461: chefe_04 has audio since T-394; rival_01 has none
 	check(not r.is_empty() and not bool(r["ok"]), "Ouvir voz sem audio nao quebra")
 	bank.queue_free()
 	var ed: Control = (load("res://scenes/creator/stage_editor.tscn") as PackedScene).instantiate()

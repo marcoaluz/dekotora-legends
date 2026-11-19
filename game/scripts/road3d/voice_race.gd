@@ -33,8 +33,7 @@ var _held: bool = false
 var _hold_t: float = 0.0
 var _cool_until_ms: int = 0              # online: local copy of the 4 s cooldown (the server enforces it)
 var _key_slot: int = -1
-var _log_print: bool = "--voice-log" in OS.get_cmdline_user_args() \
-		or (OS.has_feature("android") and OS.is_debug_build())   # T-460 TEMP: VOZ lines in the logcat of the test APK
+var _log_print: bool = "--voice-log" in OS.get_cmdline_user_args()
 var _demo_wheel: bool = "--voice-wheel" in OS.get_cmdline_user_args()
 var _demo_sub: bool = "--voice-sub-demo" in OS.get_cmdline_user_args()   # T-309 prints: a subtitle always on screen
 
@@ -97,6 +96,8 @@ func on_event(e: Dictionary) -> void:
 	var trig: String = String(e.get("trigger", ""))
 	var lid: String = VoiceBank.substitute(vid, String(e["line"]), trig, bool(Settings.voice_strong))
 	if lid == "":
+		VoiceLog.attempt("corrida", names[truck] if truck >= 0 and truck < names.size() else str(truck), vid,
+			String(e["line"]), "", false, "pulada: falas_fortes_desligada")
 		return
 	say(truck, vid, lid, trig)
 
@@ -114,6 +115,10 @@ func say(truck: int, vid: String, lid: String, trig: String = "") -> void:
 	if subtitle != null:
 		subtitle.show_line(names[truck] if truck >= 0 and truck < names.size() else "", text, float(text["duration"]) + SUB_EXTRA_S, own)
 	log_lines.append({"truck": truck, "voice": vid, "line": lid, "trigger": trig, "audio": played, "place": place})
+	if VoiceLog.enabled():                             # T-461: test builds (logcat of the test APK)
+		VoiceLog.attempt("abertura" if trig == "duel_start" else "corrida",
+			names[truck] if truck >= 0 and truck < names.size() else str(truck), vid, lid, VoiceBank.audio_path(vid, lid),
+			played, "gatilho=%s lugar=%d %s" % [trig, place, VoiceLog.bus_state(VoicePlayer._bus(VoicePlayer.BUSES[place]))])
 	if _log_print:                                     # --voice-log: one console line per line said
 		print("VOZ t=%.1f caminhao=%d voz=%s fala=%s gatilho=%s audio=%s lugar=%d \"%s\"" % [sim.time if sim != null else 0.0,
 			truck, vid, lid, trig, str(played), place, String(text["pt"])])

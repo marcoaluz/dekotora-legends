@@ -56,6 +56,9 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 		stage = pk                                        # T-380: chosen in the stage select
 	rival = stage.rival() if stage != null else null
 	boss = rival                                          # T-369: the plate shows the CURRENT boss (7 bosses, no spoiler of the last one)
+	var vc: VoiceCache = VoiceCache.of()                  # T-461: the boss's lines read in the background for the dialogue
+	if vc != null and rival != null:
+		vc.warm([rival.voice])
 	theme = UiTheme.make()
 	add_theme_stylebox_override("panel", UiTheme.box(Color(0.05, 0.06, 0.11, 0.92), Color(UiTheme.GOLD, 0.35), 1, 12, 16))
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -278,14 +281,15 @@ func press_race() -> void:
 		return
 	_show_dialogue(stage.intro, func() -> void:
 		_gs.start_stage(stage)
-		race_pressed.emit())
+		race_pressed.emit(), "intro")
 
 
-func _show_dialogue(lines: Array[Dictionary], done: Callable) -> void:
+func _show_dialogue(lines: Array[Dictionary], done: Callable, group: String = "intro") -> void:
 	if lines.is_empty():
 		done.call()
 		return
-	dialogue = DialogueBox.make(stage.rival() if stage != null else rival, lines, Color(String(_gs.profile.get("paint", "#e9eef5"))))
+	dialogue = DialogueBox.make(stage.rival() if stage != null else rival, lines, Color(String(_gs.profile.get("paint", "#e9eef5"))),
+			group, CampaignVoice.context_of(stage))           # T-461: the boss's own line for each moment
 	dialogue.quiet = quiet
 	dialogue.finished.connect(func() -> void:
 		dialogue = null
@@ -308,7 +312,7 @@ func _outro(o: Dictionary) -> void:
 		stage = keep
 		var rw: Dictionary = o.get("reward", {}) as Dictionary
 		if bool(rw.get("first", false)):
-			_show_reward(rw))
+			_show_reward(rw), "outro_win" if won else "outro_lose")
 
 
 func _show_reward(rw: Dictionary) -> void:

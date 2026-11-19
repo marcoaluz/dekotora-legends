@@ -63,5 +63,6 @@ func test_bots_can_draw_the_new_voices() -> void:
 		for i in 6:
 			seen[VoiceBank.bot_voice(s, i)] = true
 	for vid in NEW:
-		check(seen.has(vid), "%s entra no sorteio dos bots" % vid)
+		# T-461: only voices with every line generated enter the bots' draw (fierce_f20 has 3 of 24 today)
+		check(seen.has(vid) == VoiceReady.complete(vid), "%s no sorteio dos bots so com o audio completo" % vid)
 	check(Protocol.VERSION >= 30, "protocolo 30 (sorteio das vozes dos bots mudou)")

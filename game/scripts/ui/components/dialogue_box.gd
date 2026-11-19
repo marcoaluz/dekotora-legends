@@ -5,7 +5,9 @@ extends Control
 ## (taunt / angry / confident: RivalFigure.EXPRESSIONS for the 3D figure, driver_base_<expr>.png for the drawn
 ## drivers) and his name plate; the player's lines show his drawn driver at the right. Each mood moves the portrait
 ## (taunt = tilted, bobbing; angry = shakes with a red flash; confident = still with a gold shine). A line can play an
-## EXISTING voice line of the rival's voice (VoiceBank) on the Voice bus. Tap / click / key: completes the line, then
+## EXISTING voice line of the rival's voice (VoiceBank) on the Voice bus. T-461: the line is chosen by CampaignVoice
+## (the boss's own lines; `group` = intro / outro_win / outro_lose, `context` = rematch / final) and played by
+## VoiceOneShot (VoiceCache, logged in test builds). Tap / click / key: completes the line, then
 ## the next one; SKIP ends everything. Texts from i18n (pt-BR / en; no Japanese script in the UI, T-309).
 
 signal finished
@@ -24,6 +26,9 @@ var player_paint: Color = Color("#e9eef5")
 var protagonist: String = ""
 var index: int = -1
 var quiet: bool = false                  # tests: no sound
+var group: String = "intro"              # T-461: CampaignVoice group of these lines
+var context: String = ""                 # T-461: CampaignVoice.context_of(stage)
+var voice_ids: Array[String] = []        # T-461: the audio line of each line ("" = silent), filled in _ready
 var _t_line: float = 0.0
 var _box: PanelContainer
 var _name: Label
@@ -39,12 +44,16 @@ var _voice: AudioStreamPlayer
 var _done: bool = false
 
 
-static func make(rv: RivalDef, dialogue: Array[Dictionary], paint: Color = Color("#e9eef5")) -> DialogueBox:
+static func make(rv: RivalDef, dialogue: Array[Dictionary], paint: Color = Color("#e9eef5"), group_: String = "intro",
+		context_: String = "") -> DialogueBox:
 	var d := DialogueBox.new()
 	d.name = "DialogueBox"
 	d.rival = rv
 	d.lines = dialogue
 	d.player_paint = paint
+	d.group = group_
+	d.context = context_
+	d.voice_ids = CampaignVoice.dialogue(rv.voice, dialogue, group_, context_) if rv != null else []
 	return d
 
 
@@ -54,6 +63,8 @@ func _ready() -> void:
 		protagonist = String(gs.call("protagonist")) if gs != null and gs.has_method("protagonist") else ""
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	if voice_ids.size() != lines.size():                # built without make(): resolve here
+		voice_ids = CampaignVoice.dialogue(rival.voice, lines, group, context) if rival != null else []
 	var shade := ColorRect.new()                       # the screen behind gets darker at the bottom
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0, 0, 0, 0.58)
@@ -166,7 +177,7 @@ func next() -> void:
 	_t_line = 0.0
 	_set_picture(player, expr)
 	_place_portrait()
-	_play_voice(String(ln.get("voice", "")), player)
+	_play_voice(voice_ids[index] if index < voice_ids.size() else "", player)
 
 
 ## Picture for the line: the rival's expression (3D figure portrait or drawn driver) or the player's drawn driver.
@@ -189,20 +200,11 @@ func _set_picture(player: bool, expr: String) -> void:
 
 
 func _play_voice(line_id: String, player: bool) -> void:
-	if OS.has_feature("android") and OS.is_debug_build() and not player:   # T-460 TEMP: logcat of the test APK
-		print("VOZ_T460 dialogo voz=%s fala=%s arquivo=%s" % [rival.voice if rival != null else "-", line_id,
-			VoiceBank.audio_path(rival.voice, line_id) if rival != null else ""])
-	if quiet or player or line_id == "" or rival == null or not VoiceBank.is_valid(rival.voice):
+	if player or rival == null:
 		return
-	var path: String = VoiceBank.audio_path(rival.voice, line_id)
-	if path == "":
-		return
-	if _voice == null:
-		_voice = AudioStreamPlayer.new()
-		_voice.bus = VoicePlayer._bus("Voice")
-		add_child(_voice)
-	_voice.stream = load(path) as AudioStream
-	_voice.play()
+	if _voice != null and is_instance_valid(_voice):
+		_voice.stop()                                     # the previous line never runs under the next one
+	_voice = VoiceOneShot.play(self, _voice, rival.voice, line_id, "dialogo", String(rival.id), quiet)
 
 
 ## Tap: completes the typing line, else goes to the next.

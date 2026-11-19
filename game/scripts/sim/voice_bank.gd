@@ -69,8 +69,6 @@ static func _load() -> void:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SUBS_EN))
 		if parsed is Dictionary:
 			_en = parsed
-	if OS.has_feature("android") and OS.is_debug_build():   # T-460 TEMP: what the phone found (logcat of the test APK)
-		print("VOZ_T460 banco falas=%d vozes=%d jogador=%d proprias=%d" % [_lines.size(), _voices.size(), _ids.size(), _own.size()])
 
 
 static func line(id: String) -> VoiceLineDef:
@@ -342,9 +340,10 @@ static func file_name(voice_id: String, line_id: String) -> String:
 	return "%s/%s_%s.ogg" % [voice_id, voice_id, line_id]
 
 
-## Voice of a bot (quick race and online): deterministic from the race seed and the grid slot.
+## Voice of a bot (quick race and online): deterministic from the race seed and the grid slot. T-461: only voices with
+## audio (VoiceReady; protocol 36: server and client draw from the same list).
 static func bot_voice(seed_: int, idx: int) -> String:
-	var ids: Array[String] = voice_ids()
+	var ids: Array[String] = VoiceReady.ids()
 	if ids.is_empty():
 		return PLAYER_DEFAULT
 	return ids[absi(seed_ * 31 + idx * 7) % ids.size()]

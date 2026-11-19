@@ -105,7 +105,7 @@ func add_reaction(stage: CampaignStageDef, won: bool, delay: float = REACTION_DE
 	var lines: Array[Dictionary] = stage.reaction_win if won else stage.reaction_lose
 	if rv == null or lines.is_empty():
 		return
-	reaction = ReactionBox.make(rv, lines)
+	reaction = ReactionBox.make(rv, lines, "reaction_win" if won else "reaction_lose")   # T-461: voz do momento
 	reaction.quiet = quiet
 	reaction.anchor_left = 0.0
 	reaction.anchor_right = 0.0

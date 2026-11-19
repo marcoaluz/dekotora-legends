@@ -566,6 +566,9 @@ func _setup_voices() -> void:
 	if full:
 		_voice.intro = _intro
 		_voice.intro_rival = _intro.pair[1] if _intro.pair.size() > 1 else -1
+		# T-461: the rival's opening line takes the place of the soft taiko (it was said under it and got lost)
+		_intro.voice_line = _voice.intro_rival >= 0 and _voice.intro_rival < voices.size() \
+				and sim.trucks[_voice.intro_rival].is_bot and VoiceReady.complete(voices[_voice.intro_rival])
 	if rv != null:                                   # T-394: revanche (nivel 2) ou ultimo chefe (nivel unico)
 		_voice.duel_context = RivalAppearance.duel_context(rv, _rival_wanted if _rival_wanted > 0
 			else RivalAppearance.wanted_level(gs.profile, rv, String(_stage().id) if _stage() != null else ""))

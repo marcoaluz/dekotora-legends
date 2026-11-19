@@ -37,6 +37,10 @@ func _ready() -> void:
 		u.bus = "UI"
 		add_child(u)
 		_ui_pool.append(u)
+	var vc := VoiceCache.new()                    # T-461: voice lines read in the background, kept between scenes
+	vc.name = "VoiceCache"
+	vc.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(vc)
 	apply_settings()
 
 

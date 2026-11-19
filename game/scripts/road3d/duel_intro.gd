@@ -45,6 +45,7 @@ const FIGURE_SCALE: float = 1.08          # a little taller than life: he reads 
 var demo: RaceDemo
 var sun: DirectionalLight3D             # the race's sun/moon: off while the studio is on screen
 var reduced: bool = false               # Settings.fx_reduce_flash (or --reduce-flash)
+var voice_line: bool = false            # T-461: the rival speaks when the bands come in (no second taiko over his line)
 var t: float = 0.0
 var skipped: bool = false
 var done: bool = false
@@ -307,7 +308,7 @@ func _sound(prev: float, dt: float) -> void:
 			bus.play_sfx(_thunder(), -15.0, 0.72)
 		if _crossed(prev, t, DuelPlan.phase_start("title")):
 			bus.play_sfx("vs_taiko_hit" if RaceAudio.has_sound("vs_taiko_hit") else "truck_body_slam", 0.0)
-		if _crossed(prev, t, DuelPlan.phase_start("bands")) and RaceAudio.has_sound("vs_taiko_hit"):
+		if _crossed(prev, t, DuelPlan.phase_start("bands")) and RaceAudio.has_sound("vs_taiko_hit") and not voice_line:
 			bus.play_sfx("vs_taiko_hit", -9.0, 1.12)
 		if _crossed(prev, t, DuelPlan.BOLT_AT):
 			bus.play_sfx(bolt_sound(), bolt_db(reduced))

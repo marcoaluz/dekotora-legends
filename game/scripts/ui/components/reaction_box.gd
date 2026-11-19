@@ -5,7 +5,8 @@ extends PanelContainer
 ## concept image of his expression (CharacterPortrait / RivalFigure.expression_path), name and title, the line typing in.
 ## `play(rival, lines)` with lines = CampaignStageDef.reaction_win / reaction_lose ({expr, key, voice}); each stays until it
 ## is read (time by text length), then the next; the last stays a few seconds more and fades. Optional voice: an existing
-## voice line of the rival (VoiceBank). Only visual/audio.
+## voice line of the rival (VoiceBank). Only visual/audio. T-461: chosen by CampaignVoice (`group` = reaction_win |
+## reaction_lose) and played by VoiceOneShot (VoiceCache, logged in test builds).
 
 signal line_started(index: int, expr: String)
 signal finished
@@ -22,6 +23,8 @@ var rival: RivalDef
 var lines: Array[Dictionary] = []
 var index: int = -1
 var quiet: bool = false                 # tests: no sound
+var group: String = "reaction_win"      # T-461: CampaignVoice group of these lines
+var voice_ids: Array[String] = []       # T-461: the audio line of each line ("" = silent)
 var shown_exprs: Array[String] = []
 var _pic: TextureRect
 var _name: Label
@@ -34,11 +37,13 @@ var _done: bool = false
 var _started: bool = false
 
 
-static func make(rv: RivalDef, reaction: Array[Dictionary]) -> ReactionBox:
+static func make(rv: RivalDef, reaction: Array[Dictionary], group_: String = "reaction_win") -> ReactionBox:
 	var b := ReactionBox.new()
 	b.name = "ReactionBox"
 	b.rival = rv
 	b.lines = reaction
+	b.group = group_
+	b.voice_ids = CampaignVoice.dialogue(rv.voice, reaction, group_) if rv != null else []
 	return b
 
 
@@ -113,22 +118,14 @@ func _next() -> void:
 	var fig: String = rival.figure if rival != null else ""
 	var path: String = RivalFigure.expression_path(fig, expr) if fig != "" else ""
 	_pic.texture = load(path) as Texture2D if path != "" else null
-	_play_voice(String(ln.get("voice", "")))
+	_play_voice(voice_ids[index] if index < voice_ids.size() else "")
 	line_started.emit(index, expr)
 
 
 func _play_voice(line_id: String) -> void:
-	if quiet or line_id == "" or rival == null or not VoiceBank.is_valid(rival.voice):
+	if rival == null:
 		return
-	var path: String = VoiceBank.audio_path(rival.voice, line_id)
-	if path == "":
-		return
-	if _voice == null:
-		_voice = AudioStreamPlayer.new()
-		_voice.bus = VoicePlayer._bus("Voice")
-		add_child(_voice)
-	_voice.stream = load(path) as AudioStream
-	_voice.play()
+	_voice = VoiceOneShot.play(self, _voice, rival.voice, line_id, "reacao", String(rival.id), quiet)
 
 
 func _process(delta: float) -> void:

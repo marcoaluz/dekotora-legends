@@ -1,62 +1,16 @@
 class_name GarageVoices
 extends RefCounted
-## T-276: garage, MECHANICS > HORN tab: the player's voice (the race voice button). Men and women, all ages;
-## pressing one picks it and plays its default taunt (only the subtitle when the file is not generated yet).
-
-static var _preview: AudioStreamPlayer
+## T-276: garage, MECHANICS > HORN tab: the player's voice (the race voice button). Men and women, all ages.
+## T-461: the list is VoicePickList (only voices with audio; each row = choose + OUVIR, subtitle under the list), the
+## same one of the sign-up.
 
 
 static func build(box: VBoxContainer, gs: Node) -> void:
 	box.add_child(GarageKit.engraved(Tr.t("garage.voice_title"), "bolt", 12))
 	box.add_child(GarageShop.wl(Tr.t("garage.voice_hint"), 12, UiTheme.TEXT_DIM))
-	var cur: String = gs.player_voice()
-	var said := GarageShop.wl("", 13, KitPalette.LED_AMBER)
-	for gender in ["m", "f"]:
-		box.add_child(GarageStyle.caption(Tr.t("garage.voice_" + gender), KitPalette.GOLD, 12))
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 6)
-		grid.add_theme_constant_override("v_separation", 6)
-		box.add_child(grid)
-		for vid in VoiceBank.voice_ids():
-			var v: VoiceDef = VoiceBank.voice(vid)
-			if v.gender != gender:
-				continue
-			var on: bool = vid == cur
-			var b: Button = GarageKeys.choice(label(v), on, 0.0, 36)
-			b.tooltip_text = v.timbre_pt
-			b.pressed.connect(func() -> void:
-				if not on:
-					gs.set_voice(vid)
-				said.text = preview(gs, vid))
-			grid.add_child(b)
-	box.add_child(said)
+	VoicePickList.build(box, gs, Callable(), 13)
 
 
-## "Yankii, 35 anos"; a voice with its own name in the i18n (`voice.name.<id>`, T-292) uses it: "Sombrio, 50 anos".
+## Kept for old callers: the label of a voice ("Yankii, 35 anos").
 static func label(v: VoiceDef) -> String:
-	var key: String = "voice.name." + v.id
-	var own: String = Tr.t(key)
-	return Tr.t("voice.label", [own if own != key else Tr.t("voice.arch." + v.archetype), v.age])
-
-
-## Plays the default taunt of `vid` (Voice bus) and returns the subtitle text shown under the list.
-static func preview(gs: Node, vid: String) -> String:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = Time.get_ticks_msec()
-	var lid: String = VoiceBank.wheel_line(vid, "tap", bool(Settings.voice_strong), rng)
-	if lid == "":
-		return ""
-	var text: Dictionary = VoiceBank.text(vid, lid)
-	var path: String = VoiceBank.audio_path(vid, lid)
-	var bus: Node = gs.get_node_or_null("/root/AudioBus")
-	if path != "" and bus != null:
-		if _preview == null or not is_instance_valid(_preview):
-			_preview = AudioStreamPlayer.new()
-			_preview.bus = VoicePlayer._bus("Voice")
-			bus.add_child(_preview)
-		_preview.stream = load(path) as AudioStream
-		_preview.play()
-	var subs: Array[String] = VoiceSubtitle.lines_for(text, Settings.sub_for(String(Settings.language)))   # T-309
-	var out: String = "\"%s\"" % (subs[0] if not subs.is_empty() else String(text["pt"]))
-	return out if path != "" else out + "  " + Tr.t("garage.voice_no_audio")
+	return VoicePickList.label(v)
