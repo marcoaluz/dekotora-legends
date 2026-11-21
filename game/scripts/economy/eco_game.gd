@@ -42,6 +42,8 @@ static func body_price(base: int) -> int:
 static func sell_value(gs: Object, d: PartDef) -> int:
 	if d == null:
 		return 0
+	if Wallet.part_from_gems(gs.profile, String(d.id)):   # T-489: gems never become yen (a gem part is not sold)
+		return 0
 	if not on("curva_preco"):
 		return int(float(d.price) * 0.5)
 	var own: Dictionary = (gs.profile["owned"] as Dictionary).get(String(d.id), {}) as Dictionary

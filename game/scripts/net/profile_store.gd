@@ -51,10 +51,13 @@ func get_profile(code: String) -> Node:
 
 ## Sincronizacao ao conectar: se o perfil do cliente tem `rev` maior (jogou offline depois da ultima
 ## sincronizacao), o servidor adota o dele; senao o servidor manda o seu. Devolve o perfil vencedor.
+## T-489: a carteira (gemas, historico, recibos, direitos) e SEMPRE a do servidor, mesmo adotando o resto do cliente.
+## (Pecas e dinheiro ainda seguem a regra antiga: CONTA_LOJA.md E2, antes de vender qualquer coisa.)
 func sync_from_client(code: String, client_profile: Dictionary) -> Node:
 	var gs: Node = get_profile(code)
 	if _looks_valid(client_profile) and int(client_profile.get("rev", 0)) > int(gs.profile.get("rev", 0)):
 		client_profile["player_code"] = code
+		Wallet.keep_server_copy(client_profile, gs.profile)   # T-489: gemas e historico nunca vem do cliente
 		gs.profile = client_profile
 		gs.migrate_profile()                     # cliente antigo pode mandar uma cabine retirada (T-129)
 		gs.save_profile()

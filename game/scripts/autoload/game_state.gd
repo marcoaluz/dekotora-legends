@@ -99,6 +99,7 @@ func new_profile() -> void:
 	EcoProfile.ensure(profile)                         # T-434: tanque cheio, contadores do dia, relogio
 	ProfileInfo.ensure(profile)                        # T-485: avatar, trocas de nome, campos reservados
 	CareerStats.fresh(profile)                         # T-485: Carreira conta tudo desde o comeco
+	Wallet.ensure(profile)                             # T-489: carteira (gemas 0, historico vazio)
 	for id in DEFAULT_PARTS:
 		var d: PartDef = part(id)
 		if d != null:
@@ -141,6 +142,8 @@ func migrate_profile() -> bool:
 	if ProfileInfo.ensure(profile):                  # T-485: perfil (avatar, trocas de nome, titulo/moldura reservados)
 		changed = true
 	if CareerStats.migrate(profile):                 # T-485: Carreira (versao propria `stats.schema`; o resto parte do zero)
+		changed = true
+	if Wallet.migrate(profile):                      # T-489: carteira de gemas (versao propria `wallet.schema`; 0 gemas)
 		changed = true
 	if ProfileBuilds.migrate(profile):               # T-273: montagem por cabine/carga; a atual fica com as em uso
 		changed = true
@@ -570,6 +573,8 @@ func can_install(id: String) -> String:
 
 ## Motivo, em pt-BR, de o servidor recusar uma acao (para a mensagem de erro; "" = sem motivo conhecido).
 func refusal_reason(action: String, arg: String) -> String:
+	if ShopActions.handles(action):                  # T-489: loja (gemas, kits) validada aqui no servidor
+		return ShopActions.reason(self, action, arg)
 	match action:
 		"buy_part":
 			var d: PartDef = part(arg)
@@ -608,7 +613,7 @@ func uninstall(slot: String) -> void:
 
 func sell(id: String) -> void:
 	var d: PartDef = part(id)
-	if d == null or not owns(id):
+	if d == null or not owns(id) or Wallet.part_from_gems(profile, id):   # T-489: peca de gema nao vira iene
 		return
 	profile["money"] = money() + EcoGame.sell_value(self, d)    # revenda a 50% (T-434: do que pagou)
 	(profile["owned"] as Dictionary).erase(id)
@@ -1495,6 +1500,8 @@ func buy_new_replacement(id: String) -> bool:
 
 ## Executa uma acao de perfil pelo nome (o servidor usa isto para validar compras/reparos online).
 func apply_action(action: String, arg: String) -> bool:
+	if ShopActions.handles(action):                  # T-489: o cliente so pede; preco e saldo sao os do servidor
+		return ShopActions.run(self, action, arg)
 	match action:
 		"buy_part":
 			var d: PartDef = part(arg)
