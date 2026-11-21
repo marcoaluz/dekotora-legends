@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/pass_def.gd" id="1_pass"]
+
+[resource]
+script = ExtResource("1_pass")
+id = &"s1"
+display_key = "shop.pass.s1"
+duration_days = 56
+levels = 50
+xp_per_level = 600
+daily_xp_cap = 700
+last_week_multiplier = 2
+xp_win = 100
+xp_loss = 50
+xp_quick = 20
+xp_first_win_of_day = 100
+bonus_level_yen = 2500
+premium_product_id = "pass_s1_premium"
+premium_usd_ref_cents = 799
+provisorio = true

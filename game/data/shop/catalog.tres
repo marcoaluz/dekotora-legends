@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="ShopCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/shop_catalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/shop/gem_pack_def.gd" id="2_pack"]
+[ext_resource type="Script" path="res://scripts/shop/kit_def.gd" id="3_kit"]
+[ext_resource type="Resource" path="res://data/shop/packs/gems_100.tres" id="4_p100"]
+[ext_resource type="Resource" path="res://data/shop/packs/gems_525.tres" id="5_p525"]
+[ext_resource type="Resource" path="res://data/shop/packs/gems_1100.tres" id="6_p1100"]
+[ext_resource type="Resource" path="res://data/shop/packs/gems_2875.tres" id="7_p2875"]
+[ext_resource type="Resource" path="res://data/shop/packs/gems_6000.tres" id="8_p6000"]
+[ext_resource type="Resource" path="res://data/shop/packs/gems_starter.tres" id="9_pstart"]
+[ext_resource type="Resource" path="res://data/shop/pass_s1.tres" id="10_pass"]
+[ext_resource type="Resource" path="res://data/shop/vip.tres" id="11_vip"]
+
+[resource]
+script = ExtResource("1_cat")
+provisorio = true
+gem_price_by_rarity = {
+"lendaria": 450,
+"rara": 250
+}
+gem_only_price_by_rarity = {
+"": 200,
+"comum": 120,
+"incomum": 200,
+"lendaria": 500,
+"rara": 300
+}
+rarity_alias = {
+"raro": "rara"
+}
+type_by_unlock_flag = {
+"interior_t391": "so_gema",
+"rare_roofs_t382": "passe",
+"wheels_t407": "passe"
+}
+hidden_type = "so_gema"
+refuel_gems = 40
+rush_repair_gems_by_rarity = {
+"comum": 10,
+"incomum": 20,
+"lendaria": 60,
+"rara": 40
+}
+gem_shortcuts_per_day = 2
+packs = Array[ExtResource("2_pack")]([ExtResource("4_p100"), ExtResource("5_p525"), ExtResource("6_p1100"), ExtResource("7_p2875"), ExtResource("8_p6000"), ExtResource("9_pstart")])
+kits = Array[ExtResource("3_kit")]([])
+season_pass = ExtResource("10_pass")
+vip = ExtResource("11_vip")

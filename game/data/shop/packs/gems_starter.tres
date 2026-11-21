@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GemPackDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/gem_pack_def.gd" id="1_pack"]
+
+[resource]
+script = ExtResource("1_pack")
+id = &"gems_starter"
+display_key = "shop.pack.gems_starter"
+store_product_id = "gems_starter"
+gems = 500
+bonus = 0
+usd_ref_cents = 199
+one_per_account = true
+hidden_for_minors = false
+provisorio = true

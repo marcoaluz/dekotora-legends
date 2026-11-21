@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VipDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/vip_def.gd" id="1_vip"]
+
+[resource]
+script = ExtResource("1_vip")
+product_id = "vip_monthly"
+usd_ref_cents_month = 299
+benefits = PackedStringArray("second_mechanic", "daily_repair_voucher", "extra_presets", "monthly_visual", "badge")
+extra_presets = 5
+provisorio = true

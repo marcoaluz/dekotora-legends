@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopFlags" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/shop_flags.gd" id="1_flags"]
+
+[resource]
+script = ExtResource("1_flags")
+loja_gemas = false
+loja_kits_chefes = false
+passe = false
+vip = false
+vagas_caminhao = false
+compra_real = false
