@@ -430,6 +430,8 @@ Repetir é seguro: se o celular manda o mesmo recibo duas vezes (internet caiu),
   - na próxima conexão a cabine volta para a cara chata, com o aviso "Compra estornada: a cabine americana voltou para a loja";
   - a montagem da americana **fica guardada** (se comprar de novo, volta como estava).
 - **Gemas estornadas:** o saldo pode ficar negativo. Nesse caso ele só bloqueia gastar gema até voltar a zero. Nada já usado é tomado de volta (tanque cheio, reparo feito).
+  **Substituído na T-488 (2026-11-19, por sugestão aplicada com o OK do Marco):** o item **comprado** com gema estornada
+  volta a ficar trancado (atalho de tempo já usado continua não sendo desfeito). Regra completa em `docs/LOJA_PROPOSTA.md`, seção 8.3.
 - Contas com muitos estornos são marcadas no `audit_log` para olhar com calma (não banir automaticamente).
 
 ### Restaurar compras

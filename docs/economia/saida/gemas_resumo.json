@@ -1,0 +1,201 @@
+{
+ "regras": {
+  "chefes": {
+   "boss_kanto": 30,
+   "boss_punk": 30,
+   "boss_veteran": 40,
+   "boss_drift": 40,
+   "boss_geisha": 50,
+   "boss_suit": 60,
+   "boss_oyabun": 100
+  },
+  "conquistas": [
+   [
+    "first_win",
+    "1a vitória",
+    10
+   ],
+   [
+    "wins_10",
+    "10 vitórias",
+    10
+   ],
+   [
+    "wins_50",
+    "50 vitórias",
+    20
+   ],
+   [
+    "wins_150",
+    "150 vitórias",
+    30
+   ],
+   [
+    "races_100",
+    "100 corridas",
+    15
+   ],
+   [
+    "days_7",
+    "jogou em 7 dias diferentes",
+    10
+   ],
+   [
+    "days_30",
+    "jogou em 30 dias diferentes",
+    20
+   ],
+   [
+    "first_rare",
+    "1a peça rara",
+    15
+   ],
+   [
+    "first_legend",
+    "1a peça lendária",
+    25
+   ],
+   [
+    "dest_100",
+    "Destaque 100",
+    10
+   ],
+   [
+    "dest_200",
+    "Destaque 200",
+    20
+   ],
+   [
+    "dest_300",
+    "Destaque 300",
+    30
+   ],
+   [
+    "all_slots",
+    "todos os encaixes com peça",
+    20
+   ],
+   [
+    "campaign",
+    "Campanha completa (12/12)",
+    50
+   ],
+   [
+    "full_truck",
+    "caminhão completo",
+    40
+   ]
+  ],
+  "passe": {
+   "dias": 56,
+   "niveis": 50,
+   "xp_nivel": 600,
+   "xp_vitoria": 100,
+   "xp_derrota": 50,
+   "xp_treino": 20,
+   "xp_1a_vitoria_dia": 100,
+   "teto_dia": 700,
+   "ultima_semana_mult": 2.0,
+   "gemas_gratis": {
+    "5": 10,
+    "10": 10,
+    "15": 10,
+    "20": 10,
+    "25": 15,
+    "30": 10,
+    "35": 10,
+    "40": 15,
+    "45": 10,
+    "50": 50
+   },
+   "gemas_premium": {
+    "3": 20,
+    "8": 20,
+    "13": 20,
+    "18": 30,
+    "23": 20,
+    "28": 30,
+    "33": 20,
+    "38": 30,
+    "43": 30,
+    "48": 30,
+    "50": 100
+   }
+  }
+ },
+ "sementes": 16,
+ "perfis": {
+  "casual": {
+   "dia_campanha_completa": 26.5,
+   "gemas_ate_fim_campanha": 535.0,
+   "gemas_fim_temporada_56d": 825.0,
+   "por_fonte_56d": {
+    "chefe": 350.0,
+    "conquista": 325.0,
+    "passe": 150.0
+   },
+   "nivel_passe_fim": 50.0,
+   "dia_passe_completo": 53.0,
+   "xp_medio_dia": 587.5,
+   "gemas_por_semana": [
+    260.0,
+    290.0,
+    335.0,
+    585.0,
+    645.0,
+    680.0,
+    725.0,
+    825.0
+   ],
+   "premium_gemas_se_comprasse": 350.0
+  },
+  "regular": {
+   "dia_campanha_completa": 19.0,
+   "gemas_ate_fim_campanha": 565.0,
+   "gemas_fim_temporada_56d": 825.0,
+   "por_fonte_56d": {
+    "chefe": 350.0,
+    "conquista": 325.0,
+    "passe": 150.0
+   },
+   "nivel_passe_fim": 50.0,
+   "dia_passe_completo": 43.0,
+   "xp_medio_dia": 773.3,
+   "gemas_por_semana": [
+    300.0,
+    335.0,
+    630.0,
+    667.5,
+    725.0,
+    775.0,
+    825.0,
+    825.0
+   ],
+   "premium_gemas_se_comprasse": 350.0
+  },
+  "intenso": {
+   "dia_campanha_completa": 11.0,
+   "gemas_ate_fim_campanha": 545.0,
+   "gemas_fim_temporada_56d": 825.0,
+   "por_fonte_56d": {
+    "chefe": 350.0,
+    "conquista": 325.0,
+    "passe": 150.0
+   },
+   "nivel_passe_fim": 50.0,
+   "dia_passe_completo": 42.0,
+   "xp_medio_dia": 787.5,
+   "gemas_por_semana": [
+    345.0,
+    620.0,
+    655.0,
+    720.0,
+    765.0,
+    775.0,
+    825.0,
+    825.0
+   ],
+   "premium_gemas_se_comprasse": 350.0
+  }
+ }
+}

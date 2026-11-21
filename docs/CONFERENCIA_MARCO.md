@@ -2358,3 +2358,59 @@ Perguntas para você:
   do RIVAL à noite (o farol dele continua aceso, só não ilumina o chão) e/ou (b) o brilho (glow) da tela? São as
   candidatas mais prováveis no modo do celular (cada luz extra = mais uma passada nos objetos; o glow = uma tela cheia
   a mais); o custo exato só o seu celular mostra. Hoje nada disso foi mexido.
+
+## T-487 + T-488 · loja, gemas, Passe, VIP, kits, termos legais e demo (2026-11-19) — PRECISA MARCO (só documentos)
+
+Nada mudou no jogo. São 3 documentos para ler e decidir (comece pelo resumo de cada um):
+- `docs/LOJA_PROPOSTA.md`: a proposta da loja. A seção **"Decisões do Marco"** (logo depois do resumo) mostra o que já ficou
+  decidido com as suas respostas; a **seção 9** tem o que falta.
+- `docs/TERMOS_LEGAIS.md`: todos os termos que o jogo precisa, os rascunhos dos textos e a **tela de idade com o termo de
+  autorização do responsável** que você pediu (seção 2). A seção 6 é a lista para levar ao advogado.
+- `docs/LOJA_LACUNAS_E_DEMO.md`: o que já existe no jogo, o que falta (com tamanho de cada parte) e a proposta da **demo**.
+- Rascunhos das telas da loja: abra `docs/loja_mockups/*.svg` no navegador.
+
+**Aplicado com as suas respostas:**
+- Acelerar automático: **grátis para todos, em todos os modos** (saiu do VIP; a T-465 muda de escopo).
+- Passe: quem terminou ganha **só iene** depois do nível 50 (proposta: 2.500 ¥ a cada 600 XP, mesmo teto diário). Nada que
+  foi ganho se perde; o Passe antigo continua aberto para quem não terminou.
+- Passe Premium: você respondeu "sim"; entendi **US$ 7,99 / R$ 39,90**, só com dinheiro real. **Confirme.**
+
+**Aplicado por sugestão (você disse "pode aplicar suas sugestões"; dá para desfazer):**
+- Estorno de um pacote de gemas **tranca de novo** os itens comprados com essas gemas (os mais recentes, até o saldo voltar a zero).
+- Gema **nunca** recupera o pagamento de uma corrida (só anúncio, quando houver): gema nunca vira iene.
+
+**Para você decidir (resumo):**
+- **D1 Destaque** (`LOJA_PROPOSTA.md` 1.3.1): regra "o que se ganha jogando pode passar do teto; o que se compra nunca".
+  Pinturas-prêmio ficam como estão (+2,6 de Fama por vitória); peças vendidas nos kits cortadas ao teto; itens só visuais
+  ganham o Destaque de uma peça parecida da loja (deques do Passe 30, rodas 16). Aprova?
+- **D2 Peças dos chefes 1–5** (2.4): recomendo a opção **D** (1 peça nova de verdade por chefe + 3 variantes com brasão;
+  ~1 tarefa difícil + 1 média; kit a 500 💎). Ou A (Blender), B (Meshy, espera os créditos de 10/12) ou C (só variantes)?
+- **D3 VIP** (6.1): no lugar do acelerar automático, **vale diário de oficina** (1 conserto na hora por dia, comum/incomum)?
+  Preço **US$ 2,99/mês (R$ 14,90)** em vez de US$ 4,99?
+- **D4 Menores** (`TERMOS_LEGAIS.md` 2 e 7): bloquear menores de 13; de 13 a 17, **online e compras desligados** até o
+  responsável autorizar na tela do termo (com um PIN). Concorda? Pessoa física ou MEI? Qual e-mail de suporte?
+- **D5 Demo** (`LOJA_LACUNAS_E_DEMO.md` b): recomendo **sem nenhuma compra com dinheiro real**, no mesmo app, com a loja de
+  ¥ inteira e **3 chefes com os 2 níveis** (para ganhar as pinturas). Com online ou offline? Economia nova sem combustível?
+
+Como conferir: só leitura (nada para rodar). Se quiser refazer as tabelas, use o Python 3.13 (o do PATH está quebrado):
+`"/c/Users/Marco Aurelio Luz/AppData/Local/Programs/Python/Python313/python" -I docs/economia/loja_catalogo.py`.
+
+## T-489 · loja no beta "Em breve" e telas da loja de teste (2026-11-21) — A CONFERIR
+
+Nada mudou no jogo de verdade: no beta o jogador vê só "Em breve". As telas da loja existem em modo de teste (o compra_real segue desligado).
+
+**Como abrir cada tela** (uma linha, na pasta do projeto):
+`D:\DEV\Godot\Godot_v4.7.2-stable_win64_console.exe --path game --resolution 960x540 res://tools_dev/dialogos_demo_t466.tscn -- --dlg-case=shop_loja`
+
+Troque `shop_loja` por: `shop_gemas`, `shop_kits`, `shop_passe`, `shop_vip`, `shop_vagas` ou `shop_confirm`.
+
+**O que ver:**
+- Porta "Em breve": só com o botão OK, sem preço.
+- `shop_confirm`: tela de confirmação com preço, conteúdo, a frase "Conteúdo fixo. Nada sorteado." e o foco no botão CANCELAR.
+
+**Perguntas para você:**
+1. Onde fica o botão LOJA no beta? (a) 4ª faixa pequena junto de Opções, Diário e Sair; (b) placa no topo junto do dinheiro e da Fama; ou (c) nenhum botão?
+2. Confirme as regras que eu escolhi (ou mude):
+   - (a) estorno revoga só compras feitas com gema paga; o resto sai das gemas grátis.
+   - (b) compra por gema respeita a Fama mínima.
+   - (c) item pago acima do teto da loja (peso, durabilidade ou Destaque) não ganha preço em gema.
