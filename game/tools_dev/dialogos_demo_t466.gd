@@ -2,7 +2,8 @@ extends Control
 ## T-466: prints of every DialogoDekotora of the game, the real code of each one, over a stand-in screen (a steel plate
 ## with keys, the way a screen of the game looks behind the shade). Opened by tools/capture_t466.sh:
 ##   godot --path game --resolution 960x540 res://tools_dev/dialogos_demo_t466.tscn -- --dlg-case=career --shot=ABS.png
-## Cases: career, reset, preset, fuel, reward, picker, vip, retrato, kanji, info. Works with --lang=en, --reduce-ui-fx.
+## Cases: career, reset, preset, fuel, reward, picker, vip, retrato, kanji, info; T-489: shop_loja, shop_gemas,
+## shop_kits, shop_passe, shop_vip, shop_vagas ("Em breve" of the shop) and shop_confirm. Works with --lang=en, --reduce-ui-fx.
 ## Uses a demo profile (user://demo_profile.json): the player's profile is never touched.
 
 var case_id: String = "career"
@@ -81,3 +82,8 @@ func _open(gs: Node) -> void:
 				"fase": 6, "falante": RivalDef.shown_name(st.rival()) if st != null else "", "kanji": String.chr(0x9244), "icone": "road"})
 		"info":
 			Dialogos.aviso(Tr.t("eco.fuel"), Tr.t("eco.soon_hint"), "", {"pai": self, "icone": "gauge"})
+		"shop_loja", "shop_gemas", "shop_kits", "shop_passe", "shop_vip", "shop_vagas":   # T-489: "Em breve" da loja
+			ShopEntry.open(case_id.substr(5), self)
+		"shop_confirm":                                # T-489: confirmacao de compra (ainda sem tela que a chame)
+			ShopConfirm.ask({"title": "Cromado envolvente", "contents": ["Para-choque dianteiro Cromado envolvente (lendária)"],
+				"gems": 450, "balance": 640}, self)

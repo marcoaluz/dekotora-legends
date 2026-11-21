@@ -2193,3 +2193,21 @@ Armadilhas:
   partícula no meio da corrida. Som/fala lidos na hora contam em `AudioBus.sync_loads` / `VoiceCache.sync_loads`.
 - Medir: `bash tools/measure_t462.sh [rota] [quadros]` (corrida, picos e FPS) e `bash tools/measure_t445.sh campaign|garage`.
   Teste: `-- --only=perf_t462` (9 testes, inclui a proibição de `load()` novo em código da corrida).
+
+## Loja fase 1: carteira, catálogo e compras (T-489)
+
+- Interruptores: `ShopFlags.is_on(nome)` (`scripts/shop/shop_flags.gd`, `data/shop/flags.tres`); `compra_real` SEMPRE falso
+  (`LOCKED_OFF`, nem `use_for_tests` liga). Testes: `ShopFlags.use_for_tests(ShopFlags.all_on())` e no fim `use_for_tests(null)`.
+  Linha de comando só em build de depuração: `-- --shop=all|off|loja_gemas,passe`.
+- Carteira = funções puras `Wallet` (`scripts/economy/wallet.gd`) sobre `profile.wallet` (schema próprio; NÃO suba
+  SAVE_VERSION). Iene continua `profile.money`. Nada na carteira escreve `money` (gema nunca vira ¥).
+- Compra = ação de servidor: `gs.apply_action("shop_buy", JSON {offer:"part:<id>"|"kit:<id>", pay:"gem"|"yen"})` ->
+  `ShopActions` (motivo em `gs.refusal_reason`). O cliente só pede (`ShopClient.request_buy`, offline = "offline").
+  Servidor de teste nos testes: `ProfileStore.new("user://test_profiles_xxx/").get_profile(codigo)` (mesmo do servidor).
+- Dinheiro real: `ShopPurchases.apply(gs, verificado)` com o retorno de `StubPurchaseProvider.verify(token)`; o stub
+  simula `next_state` (purchased/pending/cancelled/failed), `confirm_pending`, `simulate_renewal/expiry/refund`.
+- **Armadilha**: método `_set(...)` num RefCounted colide com `Object._set(StringName, Variant)` (Parse Error de
+  assinatura): use outro nome.
+- **Armadilha**: erro de script dentro de um `test_*` NÃO vira FALHA no executor (aparece "ok"): procure `SCRIPT ERROR` na saída.
+- Porta das telas: `ShopEntry.open(tipo, pai)` (sem tela = "Em breve"); confirmação `ShopConfirm.spec/ask`. Prints:
+  `tools_dev/dialogos_demo_t466.tscn -- --dlg-case=shop_loja|...|shop_confirm`. Testes `-- --only=shop_t489`.
