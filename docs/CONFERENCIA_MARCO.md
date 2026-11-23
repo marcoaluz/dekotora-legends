@@ -2415,15 +2415,14 @@ Troque `shop_loja` por: `shop_gemas`, `shop_kits`, `shop_passe`, `shop_vip`, `sh
    - (b) compra por gema respeita a Fama mínima.
    - (c) item pago acima do teto da loja (peso, durabilidade ou Destaque) não ganha preço em gema.
 
-## T-491 · suas respostas da loja aplicadas (2026-11-23) — 2 PERGUNTAS + SÓ VOCÊ PODE FAZER
+## T-491 · suas respostas da loja aplicadas (2026-11-23) — SÓ VOCÊ PODE FAZER (nenhuma pergunta aberta)
 
 Suas 17 respostas (blocos A a F) estão na tabela "Decisões do Marco (T-491)" no topo de `docs/LOJA_PROPOSTA.md` e em
 `docs/DECISOES.md`. Nada mudou no jogo que você joga: tudo continua desligado ("Em breve") e a compra com dinheiro real
 continua travada. Os números (Passe US$ 9,99, kits, vagas, limite dos menores, troca de nome 100 💎) já estão nos dados.
 
-**Ainda sem resposta (2 perguntas):**
-1. **Passe Premium em reais:** você decidiu US$ 9,99. Uso **R$ 49,90** (mesma régua redonda: US$ 4,99 = R$ 24,90)? Ou outro valor?
-2. **Preço do VIP:** fico com a proposta **US$ 2,99 por mês (R$ 14,90)**? Ou outro valor?
+**Preços que você fechou (2026-11-23):** Passe Premium **R$ 49,99** (US$ 9,99); VIP **R$ 14,99 por mês** (US$ 2,99 de
+referência). Já estão nos dados.
 
 **Leituras que adotei (confirme quando der, sem pressa):**
 - Troca de nome: depois da 1ª, **100 💎 também para o VIP**; o VIP só não espera os 30 dias (1 troca por semana).

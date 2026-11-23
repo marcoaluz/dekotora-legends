@@ -19,7 +19,7 @@ func test_pass_premium_is_real_money_only_at_9_99() -> void:
 	var ps: PassDef = cat.season_pass
 	check(ps != null, "Passe no catalogo")
 	check_eq(ps.premium_usd_ref_cents, 999, "Premium US$ 9,99 (Marco)")
-	check_eq(ps.premium_brl_ref_cents, 4990, "referencia R$ 49,90 (redondo, confirmar)")
+	check_eq(ps.premium_brl_ref_cents, 4999, "Premium R$ 49,99 (Marco)")
 	check_eq([ps.levels, ps.duration_days], [50, 56], "temporada 1: 50 niveis, 8 semanas")
 	check_eq(String(cat.product(ps.premium_product_id).get("kind", "")), "pass", "Premium e produto de dinheiro real")
 	for k in cat.kits:
@@ -90,8 +90,8 @@ func test_round_brl_references() -> void:
 		"gems_starter": 990}
 	for id in want:
 		check_eq(cat.pack(id).brl_ref_cents, int(want[id]), "R$ redondo de " + id)
-	check_eq(cat.vip.brl_ref_cents_month, 1490, "VIP R$ 14,90 (proposta, confirmar)")
-	check_eq(cat.vip.usd_ref_cents_month, 299, "VIP US$ 2,99 (proposta, confirmar)")
+	check_eq(cat.vip.brl_ref_cents_month, 1499, "VIP R$ 14,99 por mes (Marco)")
+	check_eq(cat.vip.usd_ref_cents_month, 299, "VIP US$ 2,99 de referencia (Marco)")
 
 
 func test_truck_slots_and_vip() -> void:

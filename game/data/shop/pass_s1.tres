@@ -18,5 +18,5 @@ xp_first_win_of_day = 100
 bonus_level_yen = 2500
 premium_product_id = "pass_s1_premium"
 premium_usd_ref_cents = 999
-premium_brl_ref_cents = 4990
+premium_brl_ref_cents = 4999
 provisorio = true

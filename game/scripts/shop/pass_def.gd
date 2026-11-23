@@ -20,7 +20,7 @@ extends Resource
 @export var bonus_level_yen: int = 0             # after the last level: fixed yen per level (no gems, no items)
 @export var premium_product_id: String = ""      # Play Console (one-time product)
 @export var premium_usd_ref_cents: int = 0       # reference only (Marco, T-491: US$ 9,99)
-@export var premium_brl_ref_cents: int = 0       # reference only (round R$ price, T-491: R$ 49,90 to confirm)
+@export var premium_brl_ref_cents: int = 0       # reference only (Marco, T-491: R$ 49,99)
 @export var free_track: Array[Dictionary] = []   # [{level, kind, id, amount}] (empty until Marco decides, 5.3)
 @export var premium_track: Array[Dictionary] = []
 @export var provisorio: bool = true

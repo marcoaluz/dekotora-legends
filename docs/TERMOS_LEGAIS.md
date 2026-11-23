@@ -375,7 +375,7 @@ preferir MEI/CNPJ ou endereço comercial. [ADVOGADO] [A CONFERIR]
 
 > - Cada temporada tem 50 níveis. Você ganha XP correndo: vitória 100, derrota 50, corrida rápida 20, 1ª vitória do dia +100.
 >   Máximo de 700 XP por dia (1.400 na última semana).
-> - **Grátis** para todos; **Premium** (R$ [49,90], US$ 9,99; só com dinheiro real) libera a 2ª faixa: só aparência e gemas. Comprou tarde? Recebe na hora
+> - **Grátis** para todos; **Premium** (R$ 49,99, US$ 9,99; só com dinheiro real) libera a 2ª faixa: só aparência e gemas. Comprou tarde? Recebe na hora
 >   tudo dos níveis que já fez.
 > - Todos os prêmios são fixos e aparecem antes. Nada é sorteado.
 > - **O Passe não vence:** depois da temporada você pode continuar o Passe antigo. Nada que você ganhou se perde.
@@ -383,7 +383,7 @@ preferir MEI/CNPJ ou endereço comercial. [ADVOGADO] [A CONFERIR]
 
 ### 4.7 Termos da assinatura VIP [ADVOGADO]
 
-> - VIP custa **R$ [14,90] por mês** e **renova sozinho** todo mês pelo Google Play até você cancelar.
+> - VIP custa **R$ 14,99 por mês** e **renova sozinho** todo mês pelo Google Play até você cancelar.
 > - Cancelar: Google Play > Pagamentos e assinaturas > Assinaturas > Chrome Dynasty > Cancelar. O VIP vale até o fim do
 >   mês já pago.
 > - O que o VIP dá: [+1 vaga de caminhão, acelerar automático nas corridas online, vale diário de oficina, troca de nome

@@ -7,9 +7,9 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 - 17 respostas (blocos A–F) em `docs/LOJA_PROPOSTA.md` ("Decisões do Marco (T-491)"), `docs/DECISOES.md`,
   `docs/TERMOS_LEGAIS.md` (advogado **antes de ligar qualquer compra**) e `docs/CONFERENCIA_MARCO.md` (seção T-491).
-- Dados (atrás dos interruptores; `compra_real` continua travado): `pass_s1.tres` US$ 9,99 (R$ 49,90 a confirmar);
+- Dados (atrás dos interruptores; `compra_real` continua travado): `pass_s1.tres` US$ 9,99 / R$ 49,99;
   `vip.tres` com os benefícios do Marco (+1 vaga, acelerar automático só online, vale diário, troca de nome semanal, modo
-  foto) e preço US$ 2,99 / R$ 14,90 (pendente); 9 kits em `game/data/shop/kits/` (chefes 1–5 a 500 💎 **sem peças**, não
+  foto) e preço R$ 14,99 por mês (US$ 2,99 de referência); 9 kits em `game/data/shop/kits/` (chefes 1–5 a 500 💎 **sem peças**, não
   vendem; Renji 1.200/900 e Daichi 1.300/1.000, **não vendem até o corte do Destaque/peso** das peças: `ShopRules.kit_block`);
   `catalog.tres` com vagas (1 grátis + 800/1.500 💎; `truck_slot_cap`), menores (13 / 18 / R$ 100 por mês;
   `ShopRules.real_money_refusal`, sem tela), troca de nome 100 💎 (`ProfileCoins.rename_price()` lê o catálogo; o
@@ -17,7 +17,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 - **Achado:** não existe acelerar automático em modo nenhum (só `--autoplay` de depuração): a T-465 faz offline grátis e
   online só VIP.
 - Tarefas na fila: T-493 vagas, T-494 prédio da Loja, T-495 peças dos chefes 1–5 (Meshy), T-496 VIP completo, T-465.
-- **PRECISA MARCO:** R$ do Passe, preço do VIP. **Só o Marco:** perfil de pagamentos no Play Console, plugin oficial de
+- Preços fechados pelo Marco (2026-11-23): Passe R$ 49,99, VIP R$ 14,99/mês. **Só o Marco:** perfil de pagamentos no Play Console, plugin oficial de
   cobrança, preços finais, 1ª temporada.
 - Testes: `-- --only=shop_t491` (7), `shop_t489` (14), `profile_t485` (10).
 
