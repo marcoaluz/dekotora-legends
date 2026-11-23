@@ -331,12 +331,25 @@ sai da lista de usos de gema e fica só para anúncio (quando houver anúncio). 
 | Cancelou o VIP | o jogador **escolhe qual caminhão fica trancado** (não some: volta ao assinar ou ao liberar uma vaga) | tarefa T-493 |
 
 Vaga é **organização** (quantos caminhões montados guardar), não desempenho: cada caminhão continua com as peças de ¥.
-Interruptor `vagas_caminhao` (desligado). Pendente de implementação: o que é "um caminhão" no save (cabine + carga + peças;
-hoje o jogo guarda montagens por cabine e por carga, T-273) é a primeira decisão técnica da T-493.
+Interruptor `vagas_caminhao` (desligado; **construído na T-493**, 2026-11-23).
+
+**O que é "um caminhão" (T-493):** um **modelo de carga numa vaga, com a cabine e a montagem dele** (a carga guarda a
+montagem por modelo da T-273; a cabine e a montagem da cabine vão junto com o caminhão). Um caminhão por modelo. O
+**principal** é o das corridas e o que se edita na garagem. Os modelos grátis (base, leve, longo, Canter, graneleira)
+servem a qualquer caminhão: trocar de modelo na lista de Carroceria troca o modelo do principal (como hoje).
+- **Migração:** o caminhão em uso + cada modelo pago já comprado viram caminhões; quem tem mais de 1 fica com todos
+  (as primeiras vagas ficam abertas como cortesia, para sempre).
+- **Vaga de gema:** comprada no servidor (`shop_buy` com a oferta `slot:truck`), em ordem (800 e depois 1.500), abre
+  **vazia**; o caminhão é outro passo (um modelo que já é seu entra de graça; um novo é comprado com ¥ e Fama).
+- **VIP acabou:** por padrão fica trancado o caminhão **usado há mais tempo**; a garagem pergunta qual o jogador quer
+  trancar. Trancado não vira principal e não some: volta ao assinar de novo ou ao liberar uma vaga.
+- **Tirar da vaga:** o modelo continua do jogador e a montagem fica guardada (pondo de volta, volta igual).
+- Código: `TruckFleet` (regra pura), `FleetOps` (ações), `GarageFleet`/`GarageFleetPick`/`FleetPlatform` (tela).
+  Teste: `-- --only=fleet_t493` (regra e servidor) e `-- --only=garage_fleet_t493` (garagem).
 
 **Tela das vagas na garagem (pedido do Marco, 2026-11-23):** "ele vai exibir os espaços do caminhão, você consegue ver
 eles dentro da garagem; visão dos caminhões; quando clica nele você vai no caminhão e pode selecionar como principal."
-Escopo da T-493 (não construído):
+**Construída na T-493** em MODELO > VAGAS (só com o interruptor; capturas em `docs/capturas_t493/`). Escopo:
 - Dentro da **garagem**, uma visão de **todas as vagas**: ocupada = o caminhão com miniatura; livre; vaga de gema com o
   preço em 💎 e cadeado; vaga extra do VIP com o selo VIP.
 - Tocar numa vaga ocupada **vai para aquele caminhão** (ver e editar na garagem), com o botão **"Definir como principal"**
@@ -653,8 +666,8 @@ aviso claro de renovação, preço, como cancelar (o Play exige) e **sem teste g
 
 - **Não perde nada já comprado ou já recebido** (itens do mês que já chegaram ficam).
 - **Vaga extra (T-491):** se tiver 4 caminhões, o jogo pede para **escolher qual fica trancado** (não some: a montagem
-  fica guardada e volta ao assinar de novo ou ao liberar uma vaga). O que acontece se o jogador não escolher é decisão
-  técnica da T-493 (proposta: fica trancado o usado há mais tempo).
+  fica guardada e volta ao assinar de novo ou ao liberar uma vaga). Sem escolher, fica trancado o usado há mais tempo
+  (T-493, construído).
 - Perde dali em diante: acelerar automático no online, 2º mecânico (a peça que estava com ele termina no tempo normal),
   vale diário de oficina, troca de nome semanal (volta a 1 a cada 30 dias), modo foto, selo.
 - Montagens salvas acima do limite ficam **só para ver e carregar** (não se apagam); não dá para criar novas até voltar ao limite.

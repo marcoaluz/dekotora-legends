@@ -2225,3 +2225,20 @@ Armadilhas:
   idade < 0 = desconhecida = tratada como menor. `cat.visible_packs(idade)` esconde `hidden_for_minors`.
 - Troca de nome: `ProfileCoins.rename_price()` lê `rename_gems` do catálogo; o interruptor `perfil_troca_nome_custo`
   continua desligado (troca grátis) e o stub não tem saldo (gema só no servidor). Testes `-- --only=shop_t491`.
+
+## Vagas de caminhão (T-493)
+
+- Atrás de `ShopFlags.is_on("vagas_caminhao")` (`TruckFleet.on()`). Desligado: nenhum código da frota escreve no perfil (o
+  teste `fleet_t493` confere que o perfil não ganha `fleet`). Gancho único no GameState: `FleetOps.ensure(gs)` (cria na 1ª
+  vez com cortesia e normaliza; sem interruptor não faz nada) em `migrate_profile`, `select_body`, `select_cab`, `buy_body`.
+- Regra pura em `TruckFleet` (`scripts/shop/truck_fleet.gd`): estado de cada vaga `state(p, i, cat, vip)` →
+  blocked/free/occupied/locked_truck; vagas de gema = itens `slot:truck:<n>` da carteira (`gem_slots`). Ações em `FleetOps`
+  (`fleet_main`, `fleet_add` "slot:modelo", `fleet_remove`, `fleet_lock`) pelo `apply_action`; na tela use
+  `gs.fleet_do(acao, arg)` (devolve "" ou a chave de `fleet.reason.*`; "!texto" = motivo já traduzido da garagem).
+  Comprar vaga: `ShopClient.request_buy(gs, TruckFleet.OFFER, "gem")` (só online, como toda gema).
+- O principal = campos de sempre do perfil. Caminhão de outra vaga no palco: `stage.set_fleet_view(FleetOps.view(gs, i))`
+  (`{}` volta ao perfil; a garagem limpa sozinha fora de MODELO > VAGAS). `GarageCategories.subs_of(tab)` em vez de
+  `SUBS` quando a lista depende do interruptor.
+- Testes ligam com `ShopFlags.use_for_tests(ShopFlags.all_on())` e voltam com `use_for_tests(null)`; servidor =
+  `ProfileStore`. Prints: `bash tools/capture_t493.sh` (`--demo --shop=vagas_caminhao,vip --t493=<caso>`).
+- **Armadilha**: perfil novo não tem a chave `body` (o padrão "base" vem de `get`); nos testes use `profile.get("body", "base")`.

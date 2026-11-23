@@ -2445,3 +2445,33 @@ E: marcar o **advogado antes de ligar qualquer compra** (lista em `docs/TERMOS_L
 chefes 1–5 (Meshy), T-496 VIP completo, T-465 acelerar automático.
 
 Como conferir agora: só leitura. Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=shop_t491`.
+
+## T-493 · vagas de caminhão na garagem (2026-11-23) — A CONFERIR (PC) + 1 confirmação
+
+**No jogo que você joga nada mudou:** as vagas estão atrás do interruptor `vagas_caminhao`, desligado. Sem ele a garagem é
+igual à de hoje (MODELO abre em Carroceria, sem a parte VAGAS).
+
+**Como ver no PC** (perfil de teste, nunca o seu): no Git Bash, na pasta do projeto,
+`bash tools/capture_t493.sh` gera as fotos em `docs/capturas_t493/` (960x540 e 2400x1080). Ou abra direto:
+`/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/garage/garage.tscn -- --demo --shop=vagas_caminhao,vip --t493=slots`
+(troque `slots` por `view`, `free`, `blocked`, `pick` ou `locked`).
+
+O que você deve ver em **MODELO > VAGAS**:
+1. **4 vagas** como plataformas: a 1 com o seu caminhão e **PRINCIPAL**; vaga de gema **bloqueada** (lona, correntes,
+   cadeado, preço **800/1.500 GEMAS**); vaga do VIP bloqueada com o **selo VIP**; vaga comprada **livre** (plataforma vazia
+   com "+" e **Adquirir caminhão**).
+2. Toque numa vaga com caminhão: ele aparece na plataforma do galpão, com **DEFINIR COMO PRINCIPAL** e **TIRAR DA VAGA**.
+   O principal é o que vai para as corridas.
+3. Vaga livre: **ESCOLHER CAMINHÃO** abre a lista de modelos; um que já é seu entra de graça, um novo é comprado com ¥ e
+   Fama. Ele **não** vira o principal sozinho.
+4. `--t493=locked`: o VIP acabou com 4 caminhões: a janela **O VIP ACABOU** pergunta qual fica trancado (sem escolher,
+   fica o usado há mais tempo). O trancado aparece com correntes e cadeado em cima.
+
+**Confirme quando der (decisões técnicas que eu tomei):**
+- "Um caminhão" = um **modelo de carga numa vaga** com a cabine e a montagem dele. Os modelos grátis (baú médio, leve,
+  longo, Canter, graneleira) servem a qualquer caminhão; quem já tinha caminhões de homenagem comprados ganha uma vaga para
+  cada um (cortesia, para sempre).
+- Para **editar** um caminhão, ele precisa ser o principal (o de outra vaga você vê na plataforma e define como principal).
+- O **motor, turbo e escape** continuam do perfil (iguais para todos os caminhões), como hoje.
+
+Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=fleet_t493` e `-- --only=garage_fleet_t493`.
