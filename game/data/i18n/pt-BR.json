@@ -2358,5 +2358,7 @@
  "fleet.choose.text": "Você tem %d caminhões e agora cabem %d. Escolha qual fica TRANCADO: ele não some, a montagem fica guardada e volta quando você assinar de novo ou liberar uma vaga. Sem escolher, fica trancado o usado há mais tempo (%s).",
  "fleet.choose.keep": "MANTER ASSIM",
  "fleet.locked_done": "%s ficou trancado.",
- "fleet.in_slot": "VAGA %d"
+ "fleet.in_slot": "VAGA %d",
+ "fleet.sheet.balance": "Suas gemas",
+ "fleet.card.free": "Vaga livre"
 }

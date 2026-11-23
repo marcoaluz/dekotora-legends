@@ -38,6 +38,8 @@ static func build_bodies(box: VBoxContainer, gs: Node, sel: String, on_tap: Call
 			"state": st, "price": EcoGame.body_price(bd.price) if bd != null else 0, "fame": bd.fame_required if bd != null else 0, "selected": String(k) == sel}
 		if st == GarageCards.State.INSTALLED:
 			info["status"] = Tr.t("garage.in_use")
+		elif TruckFleet.on() and TruckFleet.slot_of_body(gs.profile, String(k)) >= 0:   # T-493: ja e um caminhao de outra vaga
+			info["status"] = Tr.t("fleet.in_slot", [TruckFleet.slot_of_body(gs.profile, String(k)) + 1])
 		var c: PanelContainer = GarageCards.card(info, on_tap, on_accept)
 		g.add_child(c)
 		out[String(k)] = c

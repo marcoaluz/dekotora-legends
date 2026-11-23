@@ -33,12 +33,25 @@ const SPLIT: Dictionary = {"hubcaps": "wheels", "interior": "interior",
 const AREA_VIEW: Dictionary = {"front": "front", "roof": "roof", "side": "side", "rear": "rear", "wheels": "wheel", "interior": "front"}
 
 
+## T-493: VAGAS (as vagas de caminhao) entra como a 1a subcategoria de MODELO so com o interruptor `vagas_caminhao`.
+const FLEET_SUB: Array = ["slots", "garage.cat.slots", "truck"]
+
+
+## Subcategorias de uma aba como o jogo mostra agora (SUBS + VAGAS quando ligada).
+static func subs_of(tab: String) -> Array:
+	var subs: Array = SUBS.get(tab, [])
+	if tab == "model" and TruckFleet.on():
+		return [FLEET_SUB] + subs
+	return subs
+
+
 static func default_sub(tab: String) -> String:
-	return String((SUBS.get(tab, [[""]]) as Array)[0][0])
+	var subs: Array = subs_of(tab)
+	return String(subs[0][0]) if not subs.is_empty() else ""
 
 
 static func has_sub(tab: String, sub: String) -> bool:
-	for s in SUBS.get(tab, []):
+	for s in subs_of(tab):
 		if String(s[0]) == sub:
 			return true
 	return false
@@ -98,7 +111,7 @@ static func build_subs(grid: GridContainer, tab: String, current: String, on_pic
 	for n in grid.get_children():
 		grid.remove_child(n)
 		n.queue_free()
-	var subs: Array = SUBS.get(tab, [])
+	var subs: Array = subs_of(tab)
 	grid.columns = 3 if subs.size() > 3 else 2       # T-273: MODELO tem 3 (Carroceria, Cabine, Salvos): 2 colunas, sem cortar o nome
 	grid.visible = subs.size() > 1
 	for s in subs:

@@ -201,6 +201,7 @@ func _set_sub(s: String, sound: bool = true) -> void:
 	_sub = s
 	_sel = ""
 	_slot_list = false
+	GarageFleet.picking = -1                  # T-493: saiu da escolha do caminhao da vaga
 	preview.clear()
 	_slot = _first_slot(s) if _tab == "parts" and s in GarageCategories.AREA_SUBS else ""
 	if _tab == "parts" and GarageCategories.AREA_VIEW.has(s):
@@ -277,6 +278,8 @@ func _default_sel() -> String:
 		"model":
 			if _sub == "saved":                         # T-273: nenhum modelo salvo escolhido = ficha de ajuda
 				return ""
+			if _sub == "slots":                         # T-493: vagas de caminhao = a vaga do principal
+				return GarageFleet.default_sel(self)
 			return String(gs.profile.get("body", "base")) if _sub == "body" else CabCatalog.normalize(gs.profile.get("cab", ""))
 		"parts":
 			if _slot == RoofBox.SLOT and gs.installed_id(_slot) == "" and gs.stack_ok():   # T-352: deque no 2o nivel
@@ -290,7 +293,9 @@ func _default_sel() -> String:
 func _build_left() -> void:
 	match _tab:
 		"model":
-			if _sub == "cab":
+			if _sub == "slots":                         # T-493: vagas de caminhao (so com vagas_caminhao)
+				GarageFleet.build(_ui["left_fixed"], _left, self, _sel, _cards)
+			elif _sub == "cab":
 				GarageLists.build_cabs(_left, gs, _sel, _select, _focus_primary, _cards)
 			elif _sub == "saved":
 				GaragePresets.build(_ui["left_fixed"], _left, self, _sel, _cards)
@@ -320,9 +325,13 @@ func _build_slots() -> void:
 
 func _build_sheet() -> void:
 	_clear(_right)
+	if not (_tab == "model" and _sub == "slots"):
+		stage.set_fleet_view({})                     # T-493: fora das vagas o palco mostra sempre o principal
 	match _tab:
 		"model":
-			if _sub == "cab":
+			if _sub == "slots":
+				GarageFleet.sheet(_right, self, _sel)
+			elif _sub == "cab":
 				GarageSheetMore.cab(_right, self, _sel)
 			elif _sub == "saved":
 				GaragePresets.sheet(_right, self, _sel)
@@ -512,7 +521,9 @@ func pick_body(kind: String) -> void:
 		flash(Tr.t("garage.body_bought"))
 	AudioBus.play_ui("ui_select")
 	_sel = kind
-	gs.select_body(kind)                            # T-273: a carga que sai guarda a montagem dela; a nova volta como estava
+	if not gs.select_body(kind) and TruckFleet.on():   # T-273: a carga que sai guarda a montagem dela; a nova volta como estava
+		flash(Tr.t("fleet.reason.locked"))              # T-493: modelo de um caminhao trancado (o VIP acabou)
+		AudioBus.play_ui("ui_error")
 	_refresh()
 
 

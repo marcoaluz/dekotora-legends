@@ -178,11 +178,31 @@ func _spawn_mechanic() -> void:
 	mechanic.watch = truck_look
 
 
+## T-493: caminhao de OUTRA vaga mostrado na plataforma (FleetOps.view: body, cab, installed, paint, cab_paint, decals).
+## Vazio = o caminhao do perfil (o principal), como sempre. So visual: o perfil nao muda.
+var fleet_view: Dictionary = {}
+
+
+func set_fleet_view(v: Dictionary) -> void:
+	if JSON.stringify(v) == JSON.stringify(fleet_view):
+		return
+	fleet_view = v
+	refresh_truck()
+
+
+func _shown_body(prof: Dictionary) -> String:
+	return String(fleet_view["body"]) if not fleet_view.is_empty() else String(prof.get("body", "base"))
+
+
+func _shown_cab(prof: Dictionary) -> String:
+	return CabCatalog.normalize(fleet_view["cab"] if not fleet_view.is_empty() else prof.get("cab", ""))
+
+
 func _spawn_truck() -> void:
 	truck = TruckNode.new()
 	var prof: Dictionary = get_node("/root/GameState").profile
-	truck.body_kind = String(prof.get("body", "base"))
-	truck.cab_kind = CabCatalog.normalize(prof.get("cab", ""))
+	truck.body_kind = _shown_body(prof)
+	truck.cab_kind = _shown_cab(prof)
 	truck.chrome_mode = "day" if day else chrome
 	add_child(truck)
 	truck.position.y = floor_y - wheel_bottom(truck)   # pneus apoiados SOBRE a plataforma (T-171)
@@ -262,10 +282,13 @@ static func wheel_bottom(t: TruckNode) -> float:
 ## T-273: se o perfil mudou de carga/cabine (troca na garagem, perfil vindo do servidor), recria o caminhao antes.
 func refresh_truck() -> void:
 	var gs: Node = get_node("/root/GameState")
-	if truck == null or truck.body_kind != String(gs.profile.get("body", "base")) 			or truck.cab_kind != CabCatalog.normalize(gs.profile.get("cab", "")):
+	if truck == null or truck.body_kind != _shown_body(gs.profile) or truck.cab_kind != _shown_cab(gs.profile):
 		if truck != null:
 			truck.queue_free()
 		_spawn_truck()
+	if not fleet_view.is_empty():
+		_show_fleet_truck(gs)
+		return
 	var shown: Array[PartDef] = preview.loadout(gs) if preview != null else gs.installed_part_defs()
 	truck.apply_loadout(shown, preview.styles(gs) if preview != null else gs.part_styles())   # T-282: posicao em previa
 	if view == "inside":                                 # T-391: a cabine por dentro acompanha a previa e a troca de caminhao
@@ -280,6 +303,26 @@ func refresh_truck() -> void:
 			continue
 		var own: Dictionary = gs.profile["owned"][String(d.id)]
 		var st: String = "broken" if bool(own["broken"]) else ("dent" if d.durability > 0.0 and float(own["dur"]) < d.durability * 0.6 else "ok")
+		truck.set_part_state(String(d.id), st)
+
+
+## T-493: monta o caminhao de outra vaga (pecas que o jogador ainda tem, cores e adesivos dele, dano das pecas).
+func _show_fleet_truck(gs: Node) -> void:
+	var shown: Array[PartDef] = []
+	var inst: Dictionary = fleet_view.get("installed", {}) as Dictionary
+	for slot in inst:
+		var d: PartDef = gs.part(String(inst[slot]))
+		if d != null:
+			shown.append(d)
+	truck.apply_loadout(shown, gs.part_styles())
+	truck.set_paint_colors(Color(String(fleet_view.get("paint", ProfileBuilds.DEFAULT_PAINT))),
+			Color(String(fleet_view.get("cab_paint", ProfileBuilds.DEFAULT_PAINT))))
+	truck.apply_decals(fleet_view.get("decals", []) as Array)
+	for d in shown:
+		var own: Dictionary = (gs.profile["owned"] as Dictionary).get(String(d.id), {}) as Dictionary
+		if own.is_empty():
+			continue
+		var st: String = "broken" if bool(own.get("broken", false)) else ("dent" if d.durability > 0.0 and float(own.get("dur", 0.0)) < d.durability * 0.6 else "ok")
 		truck.set_part_state(String(d.id), st)
 
 

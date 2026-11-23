@@ -2358,5 +2358,7 @@
  "fleet.choose.text": "You have %d trucks and now %d fit. Choose which one stays LOCKED: it does not disappear, the build is kept and comes back when you subscribe again or free a slot. If you do not choose, the one used longest ago stays locked (%s).",
  "fleet.choose.keep": "KEEP IT",
  "fleet.locked_done": "%s is now locked.",
- "fleet.in_slot": "SLOT %d"
+ "fleet.in_slot": "SLOT %d",
+ "fleet.sheet.balance": "Your gems",
+ "fleet.card.free": "Free slot"
 }

@@ -175,6 +175,8 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			GarageShop.paint_filter = a.substr(15)
 		elif a.begins_with("--t273=") and "--demo" in args:   # T-273: troca de cabine/carga e modelos salvos (capturas)
 			out.merge(GarageDebugT273.run(a.substr(7), gs, stage), true)
+		elif a.begins_with("--t493=") and "--demo" in args:   # T-493: vagas de caminhao (com --shop=vagas_caminhao)
+			out.merge(GarageDebugT493.run(a.substr(7), gs), true)
 		elif a.begins_with("--slot="):
 			out["tab"] = "parts"
 			out["slot"] = a.substr(7)
