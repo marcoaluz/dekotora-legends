@@ -2414,3 +2414,35 @@ Troque `shop_loja` por: `shop_gemas`, `shop_kits`, `shop_passe`, `shop_vip`, `sh
    - (a) estorno revoga só compras feitas com gema paga; o resto sai das gemas grátis.
    - (b) compra por gema respeita a Fama mínima.
    - (c) item pago acima do teto da loja (peso, durabilidade ou Destaque) não ganha preço em gema.
+
+## T-491 · suas respostas da loja aplicadas (2026-11-23) — 2 PERGUNTAS + SÓ VOCÊ PODE FAZER
+
+Suas 17 respostas (blocos A a F) estão na tabela "Decisões do Marco (T-491)" no topo de `docs/LOJA_PROPOSTA.md` e em
+`docs/DECISOES.md`. Nada mudou no jogo que você joga: tudo continua desligado ("Em breve") e a compra com dinheiro real
+continua travada. Os números (Passe US$ 9,99, kits, vagas, limite dos menores, troca de nome 100 💎) já estão nos dados.
+
+**Ainda sem resposta (2 perguntas):**
+1. **Passe Premium em reais:** você decidiu US$ 9,99. Uso **R$ 49,90** (mesma régua redonda: US$ 4,99 = R$ 24,90)? Ou outro valor?
+2. **Preço do VIP:** fico com a proposta **US$ 2,99 por mês (R$ 14,90)**? Ou outro valor?
+
+**Leituras que adotei (confirme quando der, sem pressa):**
+- Troca de nome: depois da 1ª, **100 💎 também para o VIP**; o VIP só não espera os 30 dias (1 troca por semana).
+- A Loja (prédio novo) vende gemas, VIP, kits dos chefes e o Passe, e como extras: vagas de caminhão, itens só de gema
+  (pinturas especiais, buzinas, molduras), cabine americana e o histórico de compras. **As peças de ¥ continuam na
+  garagem** (lá dá para ver a peça no seu caminhão). Lista completa: `docs/LOJA_PROPOSTA.md`, seção 7.0.
+- Preços redondos que eu completei: pacote de 2.875 💎 = R$ 119,90; 6.000 💎 = R$ 249,90; estreia = R$ 9,90.
+
+**Achado:** o jogo ainda **não tem** o acelerar automático em modo nenhum (só uma opção de teste). A T-465 vai fazer a opção
+grátis nos modos offline e só VIP no online.
+
+**Só você pode fazer (sem isso nada é cobrado):**
+1. Criar o **perfil de pagamentos** no Play Console.
+2. Liberar o **plugin oficial de cobrança do Google Play** (com os produtos criados no Console).
+3. Definir os **preços finais** no Console (os daqui são referência).
+4. Decidir a **primeira temporada** do Passe (data de início e conteúdo).
+E: marcar o **advogado antes de ligar qualquer compra** (lista em `docs/TERMOS_LEGAIS.md`, seção 6).
+
+**Tarefas abertas para fazer isso tudo** (no quadro): T-493 vagas de caminhão, T-494 prédio da Loja, T-495 peças dos
+chefes 1–5 (Meshy), T-496 VIP completo, T-465 acelerar automático.
+
+Como conferir agora: só leitura. Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=shop_t491`.

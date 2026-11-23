@@ -2211,3 +2211,17 @@ Armadilhas:
 - **Armadilha**: erro de script dentro de um `test_*` NÃO vira FALHA no executor (aparece "ok"): procure `SCRIPT ERROR` na saída.
 - Porta das telas: `ShopEntry.open(tipo, pai)` (sem tela = "Em breve"); confirmação `ShopConfirm.spec/ask`. Prints:
   `tools_dev/dialogos_demo_t466.tscn -- --dlg-case=shop_loja|...|shop_confirm`. Testes `-- --only=shop_t489`.
+
+## Loja: decisões do Marco nos dados (T-491)
+
+- Números da loja ficam em `data/shop/catalog.tres` (vagas `truck_slots_free`/`truck_slot_gems`, menores `min_age`/
+  `adult_age`/`minor_monthly_limit_brl_cents`, troca de nome `rename_gems`/`rename_cooldown_days`), `vip.tres`
+  (`benefits` com ids de `VipDef.BENEFITS`, `extra_truck_slots`, `rename_cooldown_days`), `pass_s1.tres`
+  (`premium_usd_ref_cents`/`premium_brl_ref_cents`) e `brl_ref_cents` em cada pacote. Centavos = só referência: o preço
+  que o jogador vê vem do Google Play.
+- Kits: `data/shop/kits/*.tres`. `ShopRules.kit_block(kit)` diz por que um kit não vende ("empty" = peças ainda não feitas,
+  "above_shop:<id>" = peça acima do teto da loja de ¥); o servidor recusa qualquer kit bloqueado.
+- Menores: `ShopRules.real_money_refusal(cat, idade, responsavel_ligou, gasto_mes, preco, pacote)` (pura, sem tela);
+  idade < 0 = desconhecida = tratada como menor. `cat.visible_packs(idade)` esconde `hidden_for_minors`.
+- Troca de nome: `ProfileCoins.rename_price()` lê `rename_gems` do catálogo; o interruptor `perfil_troca_nome_custo`
+  continua desligado (troca grátis) e o stub não tem saldo (gema só no servidor). Testes `-- --only=shop_t491`.

@@ -3,6 +3,8 @@
 Status: **rascunho para o Marco e para o advogado.** Nada disto está no jogo. Eu não sou advogado: este documento junta o
 que a lei e o Google Play pedem (lido nas fontes oficiais em 2026-11-19, lista na seção 8) e propõe textos e telas.
 **Antes de publicar com compras, um advogado precisa revisar tudo que está marcado [ADVOGADO].**
+**T-491 (2026-11-23):** o Marco aprovou as regras de menores recomendadas (seção 2.1 e 3) e decidiu falar com o advogado
+**antes de ligar qualquer compra** (seção 6).
 
 Marcas usadas:
 - **[CONFIRMADO]** li na fonte oficial nesta data (lei no Planalto/Câmara, página do Google).
@@ -106,7 +108,7 @@ Ligações: `docs/LOJA_PROPOSTA.md` (loja, gemas, Passe, VIP), `docs/CONTA_LOJA.
 | **18+** | sinal do Google ou data digitada | joga tudo; aceita os Termos sozinho |
 | **16–17** e **13–15** | sinal do Google ou data digitada | precisa do **termo de autorização do responsável**. Até autorizar: Campanha, fretes e corrida rápida **liberados**; **online com amigos e compras desligados** (ECA Digital art. 21, parágrafo único: interação limitada por padrão; art. 18, II: compras restritas) |
 | 13–17 com **conta supervisionada (Family Link)** | sinal do Google com `ageRangeSource = TIER_B` | a supervisão do Google conta como a do responsável: online liberado; compras liberadas **com a aprovação do responsável no Google** (o Family Link pede); o nosso limite de gasto continua valendo [ADVOGADO: se basta] |
-| **menos de 13** | sinal do Google ou data digitada | **bloqueado** com tela neutra ("Este jogo é para 13 anos ou mais"); nada é salvo além da faixa [ADVOGADO: bloquear ou permitir com os pais] |
+| **menos de 13** | sinal do Google ou data digitada | **bloqueado** com tela neutra ("Este jogo é para 13 anos ou mais"); nada é salvo além da faixa. **Decidido pelo Marco (T-491)**; o advogado confere [ADVOGADO] |
 
 Regras do registro:
 - Guardar só a **faixa**, o **mês/ano** (para saber quando faz 13, 16 e 18 anos), a **origem** (`play_signal` ou
@@ -215,9 +217,9 @@ Para 13–17, quem aceita é o responsável na Tela 2b.
 | Dupla confirmação para dinheiro real, foco no CANCELAR | sim | sim |
 | Sem contagem regressiva, sem "compre agora" | sim | sim |
 | Loja nunca abre sozinha; sem notificação de oferta | sim | sim |
-| Compras com dinheiro real | ligadas | **desligadas até o responsável ligar** |
-| Limite de gasto por mês | — | sim (sugestão R$ 100; Marco decide) |
-| Pacote "Carga cheia" (R$ 250) | visível | **escondido** |
+| Compras com dinheiro real | ligadas (depois do advogado) | **desligadas até o responsável ligar** (Marco, T-491) |
+| Limite de gasto por mês | — | **R$ 100 por mês** (Marco, T-491) |
+| Pacote "Carga cheia" (R$ 250) | visível | **escondido** (Marco, T-491) |
 | VIP (assinatura) | sim | só com conta supervisionada ou com o responsável ligando no painel |
 | Online com amigos | sim | **desligado até autorizar** (proposta) |
 | Anúncio personalizado | não há anúncio | **nunca** (ECA Digital arts. 22 e 26) |
@@ -373,7 +375,7 @@ preferir MEI/CNPJ ou endereço comercial. [ADVOGADO] [A CONFERIR]
 
 > - Cada temporada tem 50 níveis. Você ganha XP correndo: vitória 100, derrota 50, corrida rápida 20, 1ª vitória do dia +100.
 >   Máximo de 700 XP por dia (1.400 na última semana).
-> - **Grátis** para todos; **Premium** (R$ [39,90]) libera a 2ª faixa: só aparência e gemas. Comprou tarde? Recebe na hora
+> - **Grátis** para todos; **Premium** (R$ [49,90], US$ 9,99; só com dinheiro real) libera a 2ª faixa: só aparência e gemas. Comprou tarde? Recebe na hora
 >   tudo dos níveis que já fez.
 > - Todos os prêmios são fixos e aparecem antes. Nada é sorteado.
 > - **O Passe não vence:** depois da temporada você pode continuar o Passe antigo. Nada que você ganhou se perde.
@@ -384,8 +386,10 @@ preferir MEI/CNPJ ou endereço comercial. [ADVOGADO] [A CONFERIR]
 > - VIP custa **R$ [14,90] por mês** e **renova sozinho** todo mês pelo Google Play até você cancelar.
 > - Cancelar: Google Play > Pagamentos e assinaturas > Assinaturas > Chrome Dynasty > Cancelar. O VIP vale até o fim do
 >   mês já pago.
-> - O que o VIP dá: [2º mecânico, vale diário de oficina, +5 montagens salvas, 1 visual por mês, selo]. **Não** dá iene,
->   Fama, gemas nem velocidade.
+> - O que o VIP dá: [+1 vaga de caminhão, acelerar automático nas corridas online, vale diário de oficina, troca de nome
+>   1 vez por semana, modo foto, 2º mecânico, +5 montagens salvas, 1 visual por mês, selo]. **Não** dá iene, Fama, gemas
+>   nem velocidade.
+> - Ao cancelar com 4 caminhões, você escolhe qual fica trancado; ele não é apagado e volta quando assinar de novo.
 > - Ao cancelar você **não perde nada que já recebeu**; perde só as conveniências dali em diante.
 > - Sem teste grátis que vira cobrança sem aviso. Mudança de preço é avisada antes, pelas regras do Google.
 
@@ -429,6 +433,11 @@ do banco já existem (`request_account_deletion`, `cancel_account_deletion`, `sr
 
 ## 6. O que precisa de advogado (levar esta lista)
 
+**Quando (decisão do Marco, T-491, 2026-11-23): ANTES de ligar qualquer compra** (gemas, Passe, VIP, americana, kits).
+Nenhum interruptor de compra liga sem a revisão desta lista; `compra_real` continua travado desligado no código até lá.
+Regras de menores já decididas pelo Marco (T-491), para o advogado conferir se bastam: menores de 13 bloqueados; 13–17 com
+compras desligadas até o responsável autorizar e, depois, limite de R$ 100 por mês; pacote de R$ 250 escondido para 13–17.
+
 1. A tela de idade com **data digitada** basta para um jogo 13+ com loja? Ou precisa sempre do sinal do Google/
    verificação mais forte (ECA Digital arts. 9º–15, guia da ANPD de aferição de idade)?
 2. **Bloquear menores de 13** é o certo, ou o jogo é de "acesso provável" por crianças e precisa aceitá-las com os pais?
@@ -449,12 +458,14 @@ do banco já existem (`request_account_deletion`, `cancel_account_deletion`, `sr
 
 ## 7. Perguntas para o Marco
 
-1. Concorda com **bloquear menores de 13**, e com **online e compras desligados** para 13–17 até o responsável autorizar?
+1. ✔ (T-491) Bloquear menores de 13 e compras desligadas para 13–17 até o responsável autorizar, limite R$ 100/mês,
+   pacote de R$ 250 escondido: **sim**. Advogado: antes de ligar qualquer compra. (Online desligado para 13–17 até
+   autorizar continua como proposta da seção 2.1.)
 2. Continua **pessoa física** (CPF e endereço podem aparecer) ou pensa em **MEI/CNPJ**?
 3. Qual **e-mail de suporte** usar nos termos e na página de exclusão?
 4. Onde hospedar as páginas (termos, privacidade, exclusão): GitHub Pages, site próprio, Google Sites?
 5. O **cigarro aceso** do chefe fica (pesa na classificação etária) ou sai?
-6. Tem advogado em vista? A lista da seção 6 é o que levar.
+6. Tem advogado em vista? A lista da seção 6 é o que levar (**antes de ligar qualquer compra**, Marco T-491).
 
 ---
 

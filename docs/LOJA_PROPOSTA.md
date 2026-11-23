@@ -4,6 +4,9 @@ Status: **PROPOSTA para o Marco decidir. Nada disto está no jogo.** Nenhum arqu
 **T-488 (2026-11-19, parte 2):** respostas do Marco aplicadas (seção **"Decisões do Marco"** logo abaixo do resumo). Os
 pontos ainda abertos continuam na seção 9. Documentos novos desta parte: `docs/TERMOS_LEGAIS.md` (todos os termos e a tela
 de idade/autorização) e `docs/LOJA_LACUNAS_E_DEMO.md` (o que já existe no jogo, o que falta e o que entra na demo).
+**T-489 (2026-11-21):** fase 1 no jogo, tudo desligado (carteira, catálogo em dados, compras simuladas; beta = "Em breve").
+**T-491 (2026-11-23):** respostas do Marco aos 17 itens (blocos A–F) aplicadas: seção **"Decisões do Marco (T-491)"**
+logo abaixo do resumo. Ficaram abertos só o **preço em R$ do Passe** e o **preço do VIP** (seção 9).
 
 **Avisos sobre o que esta tarefa pedia:**
 - `docs/PROMPT_28_LOJA_PASSE_VIP_GEMAS.md` e `docs/PLANO_DEMO_ECONOMIA_SITE_COMUNIDADE.md` **não existem** (procurei
@@ -36,25 +39,75 @@ Arquivos desta proposta (nenhum dentro de `game/`):
    **Destaque no máximo o teto do encaixe**. Hoje 54 exclusivas passam do teto (seção 1.3).
 4. **Kits dos chefes:** 9 kits (1 por chefe; Renji e Daichi têm também um kit alternativo). Renji e Daichi já têm as peças;
    os chefes 1 a 5 **só têm as pinturas**, que continuam **grátis** como prêmio. Faltam ~20 peças novas (4 por chefe).
-5. **Preço dos kits:** 600 💎 (chefes 1–5; 500 💎 se o Marco escolher a opção D da seção 2.4), 1.200/1.300 💎
-   (Renji/Daichi principal), 900/1.000 💎 (alternativos).
+5. **Preço dos kits (Marco, T-491):** 500 💎 (chefes 1–5, opção D da seção 2.4), 1.200/1.300 💎
+   (Renji/Daichi principal), 900/1.000 💎 (alternativos); peça avulsa 200 💎 só na tela do kit.
    Libera ao vencer o chefe pela 1ª vez; o do Daichi só com a Campanha 12/12.
 6. **Gemas jogando:** 350 (1ª vitória de cada chefe) + 325 (15 conquistas) + 150 (faixa grátis do Passe) = **825 💎 numa
    temporada**, para casual, regular e intenso (o teto diário de XP iguala os três). Compra **1 lendária + 1 rara** ou
    **1 kit de chefe**: ~3,6% do que a gema compra. Nada de gema por repetir fase.
 7. **Pacotes:** 100 / 525 / 1.100 / 2.875 / 6.000 💎 (bônus 0 / 5 / 10 / 15 / 20%) na régua do Marco (100 💎 = US$ 0,99),
-   pacote inicial único (500 💎 + pintura de estreia) e "Pacote do chefe" (kit + gemas). Faixas em R$ na seção 4.
+   pacote inicial único (500 💎 + pintura de estreia) e "Pacote do chefe" (kit + gemas). Preços em R$ **redondos**
+   (Marco, T-491) na seção 4.
 8. **Passe da temporada 1 "Festival das Lanternas":** 8 semanas, 50 níveis, 600 XP por nível, teto de 700 XP por dia.
-   Grátis: 150 💎, 75.000 ¥, 2 rodas, vales de tanque/oficina. Premium (**US$ 7,99 / R$ 39,90, a confirmar**): só visual
-   + 350 💎 (3 deques raros, 4 rodas...).
+   Grátis: 150 💎, 75.000 ¥, 2 rodas, vales de tanque/oficina. Premium (**US$ 9,99**, Marco T-491; **R$ 49,90 a
+   confirmar**), **só com dinheiro real**: só visual + 350 💎 (3 deques raros, 4 rodas...). Peças de cada temporada nova
+   feitas na Meshy.
 9. **O Passe não vence:** depois da temporada dá para continuar subindo de nível. Ninguém perde o que ganhou ou comprou.
    **Depois do nível 50 (decisão do Marco):** o XP vira só iene (nível de bônus = 2.500 ¥ fixos), sem gemas nem itens.
-10. **VIP (assinatura):** só conveniência: 2º mecânico, vale diário de oficina (proposta nova), +5 montagens salvas,
-    1 visual fixo por mês. Sem ¥, sem Fama, sem tanque extra. Preço revisto: **US$ 2,99/mês** (proposta). Cancelou: perde
-    só as conveniências. **Acelerar automático saiu do VIP: é grátis para todos, em todos os modos** (decisão do Marco).
-11. **Online sem pagar para ganhar:** o servidor confere direitos e gemas (P64); acelerar automático é de todos.
+10. **VIP (assinatura, Marco T-491):** só conveniência: +1 vaga de caminhão (4 ao todo), **acelerar automático no
+    online**, vale diário de oficina, troca de nome sem esperar (1 por semana), modo foto, 2º mecânico, +5 montagens
+    salvas, 1 visual por mês. Sem ¥, sem Fama, sem tanque extra. Preço: **US$ 2,99/mês** (proposta, **pendente**).
+    Cancelou: perde só as conveniências (e escolhe qual caminhão fica trancado).
+11. **Online sem pagar para ganhar:** o servidor confere direitos e gemas (P64). Acelerar automático: grátis nos modos
+    offline, só VIP no online (Marco, T-491; é conforto, não velocidade).
 12. **Antes de cobrar:** advogado (ECA Digital, Marco Legal dos Games, CDC: ver `docs/TERMOS_LEGAIS.md`), servidor sem
     "adotar perfil do cliente" (`CONTA_LOJA.md` E2) e os pontos que ainda faltam na seção 9.
+
+---
+
+## Decisões do Marco (T-491, 2026-11-23)
+
+Respostas do Marco à lista de 17 itens (blocos A–F). Legenda igual à da T-488 abaixo: **Marco** = decidido por ele;
+**recomendado** = ele mandou seguir a recomendação; **confirmar** = número meu sobre uma decisão dele; **pendente** = sem
+resposta. O que já está nos dados do jogo (T-491, tudo atrás dos interruptores, `compra_real` travado desligado) está na
+coluna "No jogo".
+
+| # | Assunto | Resposta do Marco | Como ficou | Onde no doc | No jogo (dados) |
+| --- | --- | --- | --- | --- | --- |
+| A1 | Vagas de caminhão: 1 vaga inicial grátis; quem já tem mais caminhões fica com todos (cortesia) | sim | **Marco** | 1.6 | `catalog.tres` `truck_slots_free = 1` |
+| A2 | 2 vagas compradas com gema, 1ª ~800 💎 e 2ª ~1.500 💎; teto de 3 caminhões sem VIP | sim ("3 caminhões sem VIP e 4 com VIP ao todo") | **Marco** | 1.6 | `truck_slot_gems = [800, 1500]` |
+| A3 | VIP dá +1 vaga (4 ao todo); ao cancelar, o jogador escolhe qual caminhão fica trancado | sim, exatamente | **Marco** | 1.6, 6.2 | `vip.tres` `extra_truck_slots = 1` |
+| B4 | Destaque: "o que se ganha jogando pode passar do teto; o que se compra nunca" (pinturas-prêmio ficam; kits do Renji/Daichi cortados ao teto; itens só visuais com Destaque típico: deques do Passe 30, rodas 16, banco/rádio 14) | sim | **Marco** (era a 9.1) | 1.3.1 | **falta** o corte nos `.tres` das peças (tarefa fácil, ver T-491 no LOG); até lá os kits do Renji e do Daichi **não vendem** (`ShopRules.kit_block`) |
+| C5 | Peças dos chefes 1–5: opção D (1 peça-assinatura nova por chefe + 3 variantes com brasão), kit a 500 💎 | opção D | **Marco** (era a 9.3) | 2.4 | kits `kit_daigo`…`kit_miyuki` a 500 💎, **sem peças** (não vendem até as peças existirem) |
+| C6 | Kit libera na 1ª vitória; pinturas continuam grátis na 2ª; Daichi só com a Campanha completa | ok | **Marco** | 2.1 | `unlock` de cada `KitDef` |
+| C7 | Preços 500–600 / ~1.200 Renji / ~1.300 Daichi; peça avulsa 200 💎 só na tela do kit | seguir o recomendado | **recomendado**: 1–5 = 500; Renji 1.200 (alternativo 900); Daichi 1.300 (alternativo 1.000); avulsa 200 | 2.2 | `game/data/shop/kits/*.tres` |
+| D8 | Passe Premium | **só com dinheiro real, US$ 9,99** (não 7,99) | **Marco**; em reais **R$ 49,90** = **confirmar** (Marco não deu o valor em R$) | 5.1, 5.6, 7.3 | `pass_s1.tres` `premium_usd_ref_cents = 999`, `premium_brl_ref_cents = 4990` |
+| D9 | Temporada 1 "Festival das Lanternas", 8 semanas, 50 níveis | aceito; "as peças do passe vamos construir no Meshy quando renovar" | **Marco**: cada temporada nova ganha peças novas feitas na Meshy (créditos renovam todo mês) | 5.2 | igual (já era assim) |
+| D10 | Gemas grátis 350 (chefes) + 325 (conquistas) + 150 (Passe) | ok | **Marco** (era a 9.14) | 3.1 | — (conquistas não existem ainda) |
+| D11 | Gema só em raras e lendárias, 250 / 450 💎 | sim | **Marco** (era a 9.2) | 1.2 | igual (já era assim) |
+| E12 | VIP | além do resto, **acelerar automático é benefício VIP só no modo ONLINE**; (a) vale diário de oficina = sim; (b) troca de nome sem esperar os 30 dias, **1 vez por semana** = benefício VIP; (c) modo foto do caminhão = sim | **Marco**. **Muda a decisão da T-488** (acelerar automático "grátis em todos os modos"): nos modos offline continua grátis para todos; no online só VIP | 6.1, 6.3 | `vip.tres` `benefits` + `rename_cooldown_days = 7` |
+| E13 | Preço do VIP | sem resposta | **pendente**: fica a proposta US$ 2,99 / R$ 14,90 | 6.1 | `vip.tres` (referência, `provisorio`) |
+| F14 | Menores 13–17: compras desligadas até o responsável autorizar; limite R$ 100/mês; pacote de R$ 250 escondido; menores de 13 bloqueados. Advogado | recomendado aceito; advogado **antes de ligar qualquer compra** | **Marco** | 8.5; `TERMOS_LEGAIS.md` 2, 3 e 6 | `catalog.tres` `min_age = 13`, `adult_age = 18`, `minor_monthly_limit_brl_cents = 10000`; `gems_6000` `hidden_for_minors`; regra `ShopRules.real_money_refusal` (não ligada a tela nenhuma) |
+| F15 | Preços em R$ redondos (4,99 / 24,90 / 39,90 / 49,90) | ok | **Marco**; o preço final continua sendo o do Play Console (PRECISA MARCO) | 4 | `brl_ref_cents` em cada pacote |
+| F16 | Onde fica a Loja | **um estabelecimento do lado de fora** (prédio no cenário/mapa) com gemas, VIP, peças/kits dos chefes e outras coisas | **Marco**; a lista do que mais vai lá é proposta minha (**confirmar**) | 7.0 | — (tarefa de construir o prédio aberta) |
+| F17 | Troca de nome | **1ª vez grátis, depois 100 💎** (VIP: sem esperar, 1 por semana) | **Marco**. Leitura adotada (**confirmar**): o preço de 100 💎 vale também para o VIP; sem VIP continua 1 troca a cada 30 dias (regra da T-456) | 1.4 | `catalog.tres` `rename_gems = 100`, `rename_cooldown_days = 30`; `ProfileCoins.rename_price()` lê o catálogo (o interruptor `perfil_troca_nome_custo` continua desligado: troca grátis hoje) |
+
+**Só o Marco pode fazer (PRECISA MARCO, sem isso nada é cobrado):** (1) criar o **perfil de pagamentos** no Play Console;
+(2) liberar o uso do **plugin oficial de cobrança do Google Play** (Play Billing, `godot-google-play-billing`) com os
+produtos criados no Console; (3) os **preços finais** (o Console mostra a conversão; as faixas aqui são referência);
+(4) a **primeira temporada** (data de início e o que entra nela).
+
+**Achado (T-491):** o jogo **ainda não tem** acelerar automático em modo nenhum (só a opção de depuração `--autoplay`).
+A T-465 continua necessária para os modos offline (grátis) e agora também cobre o online (só VIP). Fato técnico da 6.3:
+o servidor não diferencia um polegar segurando o pedal de um acelerador automático, então a trava do VIP no online é do
+cliente (um cliente modificado conseguiria acelerar sozinho; o ganho é pequeno, porque acelerar no fundo nas curvas perde
+tempo).
+
+**Tarefas de implementação abertas na T-491** (`.claude/coordenacao/QUADRO.md`, todas na fila): **T-493** vagas de
+caminhão (migração com cortesia, compra por gema, trava ao cancelar o VIP), **T-494** prédio da Loja no cenário,
+**T-495** peças dos chefes 1–5 (opção D, Meshy), **T-496** VIP completo (vale diário, troca de nome semanal, modo foto,
+2º mecânico, +5 montagens, visual do mês, selo) e a **T-465** com escopo novo (acelerar automático grátis offline, só VIP
+no online).
 
 ---
 
@@ -68,9 +121,9 @@ provável e ele confirma; **pendente** = continua pergunta (seção 9).
 | --- | --- | --- | --- | --- |
 | 9.1 | Destaque das exclusivas acima do teto e Destaque dos itens só visuais | "tenho que ver" | **pendente**, agora com recomendação em números e exemplos | seção 1.3.1 |
 | 9.3 | 20 peças novas dos chefes 1–5 ou variantes | "preciso ver isso ainda" | **pendente**, com comparação de custo e tempo (Blender, Meshy, variantes, misto) | seção 2.4 |
-| 9.5 | Preço do Passe Premium (manter US$ 29,99 ou ~US$ 7,99) | "sim" | **confirmar**: adotado **US$ 7,99 / R$ 39,90** (faixa 39,90–44,90). Sem opção de comprar o Premium com gemas (ver 5.6) | seções 5.1, 5.6, 7.3 |
+| 9.5 | Preço do Passe Premium (manter US$ 29,99 ou ~US$ 7,99) | "sim" | **substituído na T-491: US$ 9,99 (Marco)**. Na T-488 tinha sido adotado US$ 7,99 / R$ 39,90. Sem opção de comprar o Premium com gemas (ver 5.6) | seções 5.1, 5.6, 7.3 |
 | 9.6 | O que acontece depois do nível 50 e com quem não terminou | "quem terminou passa a ganhar só iene" | **Marco** (regra) + números meus (2.500 ¥ por nível de bônus, mesmo teto de XP) | seção 5.4 |
-| 9.8 | Acelerar automático | liberado para **todos, em todos os modos** (online também) | **Marco**: sai do VIP | seções 6.1, 6.3 |
+| 9.8 | Acelerar automático | liberado para **todos, em todos os modos** (online também) | **Marco**: sai do VIP (**substituído na T-491**: no online só VIP) | seções 6.1, 6.3 |
 | 9.9 | VIP: benefício no lugar do acelerar automático e preço | "reavalie" | **pendente** (escolha do benefício) com recomendação: vale diário de oficina; preço **US$ 2,99/mês** | seção 6.1 |
 | 9.10 | Estorno de pacote de gemas revoga o item comprado com elas | sem resposta → "pode aplicar suas sugestões" | **por sugestão**: revoga (as compras com gema mais recentes até o saldo voltar a zero) | seção 8.3 |
 | 9.11 | Tirar "recuperar pagamento" das gemas | sem resposta → "pode aplicar suas sugestões" | **por sugestão**: gema **nunca** recupera pagamento (gema nunca vira ¥); só anúncio | seção 1.5 |
@@ -99,7 +152,7 @@ Efeitos que o Marco precisa saber:
 | Compras reais só pelo Google Play Billing | Produtos no Play Console; PC fica com o `NoBillingProvider` (`CONTA_LOJA.md` seção e) |
 
 **Já decidido pelo Marco (T-456, `docs/DECISOES.md`):** americana US$ 4,99; pinturas US$ 1,99; buzinas US$ 0,99;
-**100 gemas US$ 0,99**; **Passe US$ 29,99** (trocado na T-488 para US$ 7,99, confirmar); teto de **2 atalhos de gema por dia**; público **13+**; pessoa física;
+**100 gemas US$ 0,99**; **Passe US$ 29,99** (trocado na T-488 para US$ 7,99 e na T-491 para **US$ 9,99**, Marco); teto de **2 atalhos de gema por dia**; público **13+**; pessoa física;
 PC não vende por enquanto; contas `tester` liberam o que é pago sem ¥ nem Fama extra.
 
 **Onde esta proposta muda o que estava escrito (o Marco precisa confirmar):**
@@ -108,8 +161,9 @@ PC não vende por enquanto; contas `tester` liberam o que é pago sem ¥ nem Fam
 | --- | --- | --- |
 | `CONTA_LOJA.md` (f): "peças de decoração: **nunca a peça**, só peles" | Raras e lendárias da loja também por gema (**a mesma peça**, como atalho de tempo) | Pedido da T-487 (tipo IENE_OU_GEMA). Fica dentro da regra "gema compra tempo" |
 | `CONTA_LOJA.md` (d): estorno de gema "nada já usado é tomado de volta" | O item comprado com a gema estornada **volta a ficar trancado** (**aplicado por sugestão, T-488**) | Pedido da T-487 ("retirar itens do save via servidor"), seção 8.3 |
-| T-456: Passe US$ 29,99 | **US$ 7,99 / R$ 39,90** (T-488, Marco respondeu "sim"; **confirmar**) | Ver seção 5.6 |
-| T-465: acelerar automático como recurso VIP | **Grátis para todos, em todos os modos** (Marco, T-488) | Ver seção 6.3 |
+| T-456: Passe US$ 29,99 | **US$ 9,99**, só dinheiro real (Marco, T-491); R$ 49,90 **confirmar** | Ver seção 5.6 |
+| T-465: acelerar automático como recurso VIP | T-488: grátis para todos em todos os modos → **T-491: grátis nos modos offline, só VIP no online** (Marco) | Ver seção 6.3 |
+| Loja de peças só na garagem (pergunta 9.13) | **A Loja é um prédio no cenário** (Marco, T-491); a garagem continua com as peças de ¥ | Ver seção 7.0 |
 
 ---
 
@@ -249,7 +303,7 @@ faixa e durabilidade ≤ a maior da loja; **prêmio grátis** com Destaque ≤ t
 | Acabamentos especiais de pintura (perolado, camaleão, cromo colorido) | não existe | **SO_GEMA** (a criar) | 200–400 💎 ou pacote US$ 1,99 | visual |
 | Buzinas melódicas novas | não existe | **SO_GEMA** (a criar) | 100 💎 cada ou pacote US$ 0,99 | só som |
 | Molduras de perfil, títulos, bustos de avatar extras | galeria grátis (T-485) | **SO_GEMA / PASSE** (a criar) | 100–200 💎 | visual |
-| Troca de nome antes dos 30 dias | 1ª grátis, depois 1 a cada 30 dias (T-456) | **atalho de tempo** | 100 💎 | pular a espera (pergunta 9.12) |
+| Troca de nome | 1ª grátis, depois 1 a cada 30 dias (T-456) | **Marco (T-491):** 1ª grátis, depois **100 💎** cada; VIP sem esperar os 30 dias, 1 por semana | 100 💎 | leitura adotada (confirmar): o VIP também paga os 100 💎; sem VIP continua 1 a cada 30 dias |
 
 ### 1.5 Atalhos de tempo (onde a gema "some")
 
@@ -263,6 +317,43 @@ Ganchos que já existem (`GemProvider.USES`, desligados). Teto do Marco: **2 ata
 
 "Recuperar pagamento" devolve ¥: com gema seria **gema virando iene**. **Decidido por sugestão (T-488):** o `recover_pay`
 sai da lista de usos de gema e fica só para anúncio (quando houver anúncio). Saiu na T-489.
+
+### 1.6 Vagas de caminhão (Marco, T-491)
+
+| Regra | Valor | Nos dados (`game/data/shop/catalog.tres`, `vip.tres`) |
+| --- | --- | --- |
+| Vaga inicial | **1 grátis** | `truck_slots_free = 1` |
+| Vagas compradas | **2 com gema**: a 1ª ~**800 💎**, a 2ª ~**1.500 💎** | `truck_slot_gems = [800, 1500]` |
+| Teto sem VIP | **3 caminhões** (1 + 2) | `ShopCatalog.truck_slot_cap(compradas, vip)` |
+| VIP | **+1 vaga** (4 ao todo) | `VipDef.extra_truck_slots = 1` |
+| Quem já tem mais caminhões | **fica com todos, como cortesia** (nada é tirado na migração) | tarefa T-493 |
+| Cancelou o VIP | o jogador **escolhe qual caminhão fica trancado** (não some: volta ao assinar ou ao liberar uma vaga) | tarefa T-493 |
+
+Vaga é **organização** (quantos caminhões montados guardar), não desempenho: cada caminhão continua com as peças de ¥.
+Interruptor `vagas_caminhao` (desligado). Pendente de implementação: o que é "um caminhão" no save (cabine + carga + peças;
+hoje o jogo guarda montagens por cabine e por carga, T-273) é a primeira decisão técnica da T-493.
+
+**Tela das vagas na garagem (pedido do Marco, 2026-11-23):** "ele vai exibir os espaços do caminhão, você consegue ver
+eles dentro da garagem; visão dos caminhões; quando clica nele você vai no caminhão e pode selecionar como principal."
+Escopo da T-493 (não construído):
+- Dentro da **garagem**, uma visão de **todas as vagas**: ocupada = o caminhão com miniatura; livre; vaga de gema com o
+  preço em 💎 e cadeado; vaga extra do VIP com o selo VIP.
+- Tocar numa vaga ocupada **vai para aquele caminhão** (ver e editar na garagem), com o botão **"Definir como principal"**
+  (o caminhão principal é o usado nas corridas).
+- Vaga trancada mostra **como destravar** (gema ou VIP).
+- Depois de cancelar o VIP: tela para **escolher qual caminhão fica trancado**.
+- **Estados da vaga (Marco, 2026-11-23):**
+
+  | Estado | Quando | Como aparece |
+  | --- | --- | --- |
+  | **Bloqueada** | não há espaço (vaga de gema não comprada, ou vaga do VIP sem VIP) | algo bloqueando a plataforma (cadeado, correntes ou lona sobre ela), com o preço em 💎 ou o selo VIP |
+  | **Livre** | o jogador comprou o espaço | plataforma **vazia**, convidando a comprar/adquirir um caminhão para ela |
+  | **Ocupada** | o jogador pôs um caminhão nela | o caminhão, com o botão "Definir como principal" |
+
+  Comprar o **espaço** e comprar o **caminhão** são **passos separados**: o espaço comprado fica vazio até o jogador
+  adquirir um caminhão (com ¥ e Fama, como hoje).
+- Textos pt-BR/en em `game/data/i18n/`, no estilo da garagem atual (kit de UI), teste automatizado e capturas em
+  960x540 e 2400x1080.
 
 ---
 
@@ -286,11 +377,11 @@ sai da lista de usos de gema e fica só para anúncio (quando houver anúncio). 
 
 | # | Chefe | Caminhão nos dados hoje | Exclusivas que existem | Falta criar | Kit e preço proposto | Libera |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Daigo Tanaka** (`boss_kanto`) | `nivel_2.tres` (cabine japonesa alta, baú médio): 25 peças da loja + 3 pinturas `*_ryu_t337` | 5 pinturas-prêmio (`mural/rearpaint_ryu_naniwa`, `mural/rearpaint/roofpaint_ryu_t337`) | 4 peças "dragão vermelho": para-choque, viseira, deque, saia | 4 peças + estilo: **600 💎** (avulsas 800) | 1ª vitória (f01) |
-| 2 | **Reika Nakamura** (`boss_punk`) | só a lista antiga (`rival.tres`, **cópia da lista do Daigo**) | 3 pinturas-prêmio (`wall_reika_gatos`, `wallrear/wallroof_reika_urso`) | caminhão N1/N2 no editor + 4 peças "ursinho punk" (deque, viseira de spikes, para-choque com rebites, calota) | **600 💎** | 1ª vitória (f02) |
-| 3 | **Takeshi Mori** (`boss_veteran`) | lista antiga, 6 peças da loja, caçamba | 3 pinturas-prêmio (`wall/wallrear/wallroof_mori_tigre`) | caminhão N1/N2 + 4 peças "tigre branco" (para-choque, viseira listrada, deque, chaminés) | **600 💎** | 1ª vitória (f03) |
-| 4 | **Ren Kurogane** (`boss_drift`) | lista antiga, 7 peças da loja, tanque | 3 pinturas-prêmio (`*_kurogane_fenix`) | caminhão N1/N2 + 4 peças "fênix azul" (para-choque asa, saia de penas neon, deque, neon de chão) | **600 💎** | 1ª vitória (f04) |
-| 5 | **Miyuki Kanzaki** (`boss_geisha`) | lista antiga, 13 peças da loja, baú rosa | 3 pinturas-prêmio (`wall_kanzaki_gueixa`, `wallrear_kanzaki_princesa`, `wallroof_kanzaki_jardim`) | caminhão N1/N2 + 4 peças "cerejeira" (para-choque leque, viseira de pétalas, deque de lanternas, calota flor) | **600 💎** | 1ª vitória (f05) |
+| 1 | **Daigo Tanaka** (`boss_kanto`) | `nivel_2.tres` (cabine japonesa alta, baú médio): 25 peças da loja + 3 pinturas `*_ryu_t337` | 5 pinturas-prêmio (`mural/rearpaint_ryu_naniwa`, `mural/rearpaint/roofpaint_ryu_t337`) | 4 peças "dragão vermelho": para-choque, viseira, deque, saia | 4 peças + estilo: **500 💎** (T-491; avulsas 200 cada) | 1ª vitória (f01) |
+| 2 | **Reika Nakamura** (`boss_punk`) | só a lista antiga (`rival.tres`, **cópia da lista do Daigo**) | 3 pinturas-prêmio (`wall_reika_gatos`, `wallrear/wallroof_reika_urso`) | caminhão N1/N2 no editor + 4 peças "ursinho punk" (deque, viseira de spikes, para-choque com rebites, calota) | **500 💎** (T-491) | 1ª vitória (f02) |
+| 3 | **Takeshi Mori** (`boss_veteran`) | lista antiga, 6 peças da loja, caçamba | 3 pinturas-prêmio (`wall/wallrear/wallroof_mori_tigre`) | caminhão N1/N2 + 4 peças "tigre branco" (para-choque, viseira listrada, deque, chaminés) | **500 💎** (T-491) | 1ª vitória (f03) |
+| 4 | **Ren Kurogane** (`boss_drift`) | lista antiga, 7 peças da loja, tanque | 3 pinturas-prêmio (`*_kurogane_fenix`) | caminhão N1/N2 + 4 peças "fênix azul" (para-choque asa, saia de penas neon, deque, neon de chão) | **500 💎** (T-491) | 1ª vitória (f04) |
+| 5 | **Miyuki Kanzaki** (`boss_geisha`) | lista antiga, 13 peças da loja, baú rosa | 3 pinturas-prêmio (`wall_kanzaki_gueixa`, `wallrear_kanzaki_princesa`, `wallroof_kanzaki_jardim`) | caminhão N1/N2 + 4 peças "cerejeira" (para-choque leque, viseira de pétalas, deque de lanternas, calota flor) | **500 💎** (T-491) | 1ª vitória (f05) |
 | 6 | **Renji Kuroda** (`boss_suit`) | lista antiga (**cópia da do Daigo**), alubox; **não usa as exclusivas dele** | 17 peças art déco (T-399/T-416/T-419/T-421) + 3 pinturas-prêmio (`*_kuroda_*`) | caminhão único (nível só 1) com as exclusivas montadas | **Principal** (10 peças: `deck_crown`, `fb_deco`, `grille_deco`, `hub_deco`, `rb_deco`, `rocket_deco`, `skirt_deco`, `stack_deco`, `underglow_deco`, `visor_deco`, todas `_renji`): **1.200 💎**. **Alternativo** (7: `deck_fan`, `fb_deco_sky`, `grille_neon`, `rb_deco_sky`, `rocket_deco_ship`, `visor_deco_sky`, `visor_deco_specs`): **900 💎** | 1ª vitória (f11) |
 | 7 | **Daichi Shirogane** (`boss_oyabun`) | lista antiga (**cópia da do Daigo**), baú longo; **não usa as exclusivas dele** | 19 peças do dragão + 3 pinturas-prêmio (`*_shirogane_*`) | caminhão único com as exclusivas montadas | **Principal** (11: `deck_oyabun`, `fb_ryu`, `grille_ryu`, `hub_ryu`, `rb_ryu`, `rocket_ryu`, `roofbox_ryu`, `skirt_ryu`, `stack_ryu`, `underglow_ryu`, `visor_ryu`, todas `_daichi`): **1.300 💎**. **Alternativo** (8: `deck_torii`, `fb_samurai`, `grille_ryujin`, `rb_uroko`, `rocket_ryu_missile`, `roofbox_shrine`, `visor_ryu_megane`, `visor_ryu_uroko`): **1.000 💎** | **Campanha 12/12** |
 
@@ -322,7 +413,8 @@ Precisa de 4 peças por chefe (Daigo, Reika Nakamura, Takeshi, Ren, Miyuki) = **
 | **C. Variantes** (mesmo modelo de uma peça da loja, material, cor das luzes, brasão e padrão de luz do chefe) | dados + texturas pequenas | 1 média | 2–3 dias | 0 | ~+0,5 MB | rápido e seguro (o encaixe já está medido) | o kit fica com cara de "a loja pintada de outra cor": quem paga 600 💎 pode achar pouco |
 | **D. Misto (recomendado)** | **1 peça-assinatura nova por chefe** (a mais visível: deque ou para-choque; 5 no total, Meshy para os temas de bicho/flor, Blender para o resto) **+ 3 variantes com brasão** por chefe (15) | 1 difícil + 1 média | ~1–2 semanas | ~150–230 | ~+2,5 MB | cada kit tem uma peça que não existe em lugar nenhum; o resto combina | baixo |
 
-**Recomendação: D**, com o preço dos kits 1–5 em **500 💎** (em vez de 600), porque 3 das 4 peças são variantes. Ordem:
+**Decidido pelo Marco (T-491): opção D**, com o preço dos kits 1–5 em **500 💎**, porque 3 das 4 peças são variantes.
+Tarefa **T-495** (Meshy para as 5 peças-assinatura; os créditos renovam em 2026-12-10). Ordem:
 primeiro o caminhão de verdade de cada chefe nos dados (seção 2.3, sem arte nova), depois as 5 peças-assinatura, depois as
 variantes. Nenhuma dessas peças é necessária para a demo (ver `docs/LOJA_LACUNAS_E_DEMO.md`).
 
@@ -376,19 +468,21 @@ A chance de vitória e o tempo de cada corrida são as estimativas da T-432 (`do
 
 ## 4. Pacotes de gemas
 
-Régua do Marco (T-456): **100 💎 = US$ 0,99**. O preço em R$ quem define é o Marco no Play Console (o Console sugere a
-conversão; as faixas abaixo são só referência, **Marco decide**).
+Régua do Marco (T-456): **100 💎 = US$ 0,99**. **T-491: preços em R$ redondos** (Marco: R$ 4,99 / 24,90 / 39,90 /
+49,90...). O preço final quem define é o Marco no Play Console (PRECISA MARCO); a coluna "R$ redondo" está nos dados
+(`brl_ref_cents`) só como referência. Os valores redondos de 2.875 💎 (R$ 119,90), 6.000 💎 (R$ 249,90) e da estreia
+(R$ 9,90) são meus, no mesmo padrão.
 
-| Pacote | Gemas | Bônus | Total | US$ | R$ (faixa sugerida) | Observação |
+| Pacote | Gemas | Bônus | Total | US$ | R$ redondo (T-491) | Observação |
 | --- | --- | --- | --- | --- | --- | --- |
-| Punhado | 100 | — | 100 | 0,99 | 4,99 – 5,99 | |
-| Bolso | 500 | +25 (5%) | 525 | 4,99 | 24,90 – 27,90 | |
-| Maleta | 1.000 | +100 (10%) | 1.100 | 9,99 | 49,90 – 54,90 | |
-| Baú | 2.500 | +375 (15%) | 2.875 | 24,99 | 119,90 – 139,90 | |
-| Carga cheia | 5.000 | +1.000 (20%) | 6.000 | 49,99 | 249,90 – 279,90 | **escondido para menores** (seção 8.5) |
-| **Pacote de estreia** (1 vez por conta) | 500 + pintura "Cromo perolado de estreia" (SÓ_GEMA, a criar) + moldura | — | 500 | 1,99 | 9,90 – 11,90 | aparece **depois da 1ª vitória contra um chefe** (nunca no cadastro), **sem contagem regressiva**, fica até ser comprado |
-| **Pacote do chefe** (1 por chefe) | kit do chefe (600 💎) + 300 💎 | — | — | 4,99 | 24,90 – 27,90 | só aparece **depois de vencer o chefe**; para quem já tem o kit vira só gemas |
-| **Pacote do chefe final** (Renji / Daichi) | kit principal (1.200 / 1.300 💎) + 500 💎 | — | — | 9,99 | 49,90 – 54,90 | idem |
+| Punhado | 100 | — | 100 | 0,99 | **4,99** | |
+| Bolso | 500 | +25 (5%) | 525 | 4,99 | **24,90** | |
+| Maleta | 1.000 | +100 (10%) | 1.100 | 9,99 | **49,90** | |
+| Baú | 2.500 | +375 (15%) | 2.875 | 24,99 | **119,90** | |
+| Carga cheia | 5.000 | +1.000 (20%) | 6.000 | 49,99 | **249,90** | **escondido para menores** (Marco, T-491) |
+| **Pacote de estreia** (1 vez por conta) | 500 + pintura "Cromo perolado de estreia" (SÓ_GEMA, a criar) + moldura | — | 500 | 1,99 | **9,90** | aparece **depois da 1ª vitória contra um chefe** (nunca no cadastro), **sem contagem regressiva**, fica até ser comprado |
+| **Pacote do chefe** (1 por chefe) | kit do chefe (500 💎) + 300 💎 | — | — | 4,99 | **24,90** | só aparece **depois de vencer o chefe**; para quem já tem o kit vira só gemas |
+| **Pacote do chefe final** (Renji / Daichi) | kit principal (1.200 / 1.300 💎) + 500 💎 | — | — | 9,99 | **49,90** | idem |
 
 Regras de vitrine: preço sempre em reais vindo do Google; "você recebe" lista tudo; nada de "oferta acaba em 5 minutos";
 sem pacote "misterioso"; bônus em gemas, nunca em ¥.
@@ -406,7 +500,7 @@ sem pacote "misterioso"; bônus em gemas, nunca em ¥.
 | XP por corrida | vitória (frete ou fase) **100** · derrota **50** · corrida rápida **20** · **1ª vitória do dia +100** |
 | Teto diário | **700 XP** por dia (dia do servidor, horário de Brasília); **última semana em dobro** (teto 1.400) |
 | Grátis | 150 💎, 75.000 ¥, 2 rodas, 6 vales de tanque, 4 vales de oficina, adesivos, bustos, título |
-| Premium | **só visual + 350 💎**: 3 deques raros, 4 rodas, pinturas especiais, padrões de luz, buzinas, molduras, títulos. **US$ 7,99 / R$ 39,90** (T-488, confirmar), só com dinheiro real |
+| Premium | **só visual + 350 💎**: 3 deques raros, 4 rodas, pinturas especiais, padrões de luz, buzinas, molduras, títulos. **US$ 9,99** (Marco, T-491) / **R$ 49,90 (confirmar)**, só com dinheiro real |
 | Depois do nível 50 | **níveis de bônus**: cada 600 XP = **2.500 ¥ fixos**, sem gemas nem itens (T-488, regra do Marco) |
 | Comprou o Premium tarde | recebe na hora tudo da faixa Premium dos níveis já feitos |
 | Vales | contam no teto de 2 atalhos por dia; não acumulam mais que 5 de cada |
@@ -415,6 +509,10 @@ O ¥ da faixa grátis é pouco de propósito (75.000 ¥ na temporada ≈ 1,7 vit
 A faixa Premium **não tem ¥, Fama nem XP extra**.
 
 ### 5.2 Tema da temporada 1: "Festival das Lanternas" (matsuri de verão em Kanto)
+
+**Aceito pelo Marco (T-491):** tema, 8 semanas e 50 níveis. **Regra nova:** as peças do Passe de cada temporada nova são
+feitas na **Meshy** quando a temporada renova (os créditos da Meshy renovam todo mês). A data de início e o conteúdo final
+da 1ª temporada são do Marco (PRECISA MARCO).
 
 Junta o que já existe e está fora da loja: os 3 deques raros da T-382 (**torii dourado com lanternas, pagode, leque de
 ondas**) e as 6 rodas da T-407. O resto (adesivos, padrões de luz, buzina taiko, pinturas) é a criar, com sistemas que
@@ -511,72 +609,70 @@ casual** (~44.000 ¥, T-432). Não muda a economia; é um "obrigado por continua
 o XP fica pendente no `offline_log` e o servidor credita ao sincronizar, respeitando o teto do dia em que a corrida foi
 feita (seção 8.4).
 
-### 5.6 Preço do Premium (T-488: US$ 7,99, confirmar)
+### 5.6 Preço do Premium (Marco, T-491: US$ 9,99, só com dinheiro real)
 
-Na T-456 o Marco tinha decidido **US$ 29,99**. Na T-487 recomendei rever (o Premium traz 3 deques e 4 rodas que já existem,
-~25 visuais pequenos e 350 💎; a cabine americana inteira custa US$ 4,99; passes de celular costumam ficar entre US$ 4,99 e
-9,99; público 13+). Na T-488 o Marco respondeu **"sim"** à pergunta "manter US$ 29,99 ou baixar para ~US$ 7,99". Adotei:
+Histórico: T-456 = US$ 29,99; T-488 = US$ 7,99 ("sim" lido como "baixar"); **T-491 = US$ 9,99, decisão do Marco.**
 
-- **US$ 7,99**; em reais **R$ 39,90** (régua das outras faixas: US$ 4,99 → R$ 24,90; US$ 9,99 → R$ 49,90). Faixa aceitável
-  R$ 39,90–44,90. **Confirmar com o Marco.**
-- **Só com dinheiro real** (sai a opção "800 💎" da T-487). Motivo: as gemas grátis da 1ª temporada (825) pagariam o Premium,
-  que devolve 350 💎; a conta da seção 3 ("as gemas grátis compram 1 ou 2 itens") deixaria de valer. Se o Marco quiser
-  o Premium por gema, o preço justo seria **1.000 💎** (acima das 825 grátis).
-- Comparação: o Premium custa **1,6 americana** e entrega ~25 itens + 350 💎 (≈ US$ 3,50 em gemas). Fica abaixo do
-  "pacote do chefe final" (US$ 9,99).
+- **US$ 9,99.** Em reais o Marco não deu o valor; pela régua redonda das outras faixas (US$ 4,99 → R$ 24,90; US$ 9,99 →
+  R$ 49,90) a referência é **R$ 49,90 (confirmar)**. O preço final é o do Play Console (PRECISA MARCO).
+- **Só com dinheiro real**, nunca com gemas (Marco). Motivo que já estava aqui: as gemas grátis da temporada (825)
+  pagariam o Premium, que devolve 350 💎, e a conta da seção 3 ("as gemas grátis compram 1 ou 2 itens") deixaria de valer.
+- Comparação: o Premium custa **2 americanas** e entrega ~25 itens + 350 💎 (≈ US$ 3,50 em gemas); igual ao "pacote do
+  chefe final" (US$ 9,99). Continua dentro da faixa comum dos passes de celular (US$ 4,99 a 9,99).
 
 ---
 
 ## 6. VIP (assinatura mensal)
 
-### 6.1 Benefícios (só conveniência)
+### 6.1 Benefícios (só conveniência; Marco, T-491)
 
-**T-488:** o acelerar automático **saiu do VIP** (o Marco liberou para todos, em todos os modos). No lugar entra um
-benefício de conveniência novo (pergunta 9.9; recomendação marcada).
+| Benefício | Estado | Por que não é desempenho |
+| --- | --- | --- |
+| **+1 vaga de caminhão** (4 em vez de 3) | **Marco (T-491)** | organização (seção 1.6) |
+| **Acelerar automático no modo ONLINE** | **Marco (T-491)**; nos modos offline é grátis para todos | conforto: acelerar no fundo perde tempo nas curvas (`CurveGrip`); o servidor não diferencia o polegar do automático (seção 6.3) |
+| **Vale diário de oficina:** 1 "terminar conserto agora" por dia, para peça **comum ou incomum**; conta no teto de **2 atalhos por dia** | **Marco (T-491, a)** | tempo; vale 10–20 💎 por dia |
+| **Troca de nome sem esperar os 30 dias**, no máximo **1 por semana** (custa os mesmos 100 💎 depois da 1ª: leitura adotada, confirmar) | **Marco (T-491, b)** | identidade |
+| **Modo foto do caminhão** em alta resolução, sem marca, com cartão para compartilhar | **Marco (T-491, c)** | visual (sistema novo, tarefa média dentro da T-496) |
+| **2º mecânico na oficina** (2 peças consertando ao mesmo tempo) | proposta da T-487, mantida | tempo; a oficina grátis continua existindo |
+| **+5 vagas de montagem salva** (presets: 15 de cabine e 15 de carga em vez de 10) | proposta, mantida | organização |
+| **1 item visual por mês**, fixo e anunciado no começo do mês | proposta, mantida | visual |
+| Selo VIP no perfil (pode esconder) | proposta, mantida | visual |
+| Prêmio do anúncio sem ver o anúncio | **vazio**: o jogo não tem anúncio | — |
 
-| Benefício | Por que não é desempenho |
-| --- | --- |
-| ~~Acelerar automático~~ | **saiu: grátis para todos** (seção 6.3) |
-| **2º mecânico na oficina** (2 peças consertando ao mesmo tempo) | tempo; a oficina grátis continua existindo |
-| **Vale diário de oficina (novo, recomendado):** 1 "terminar conserto agora" por dia, para peça **comum ou incomum**; conta no teto de **2 atalhos por dia** | tempo; vale 10–20 💎 por dia (~300–600 💎 por mês); não deixa o VIP passar do teto de atalhos |
-| **+5 vagas de montagem salva** (presets: 15 de cabine e 15 de carga em vez de 10) | organização |
-| **Prêmio do anúncio sem ver o anúncio** (só quando houver anúncio), com o mesmo teto | tempo. **Hoje o jogo não tem anúncio**, então este benefício está vazio |
-| **1 item visual por mês**, fixo e anunciado no começo do mês | visual |
-| Selo VIP no perfil (pode esconder) | visual |
-
-Outras opções para o lugar do acelerar automático (se o Marco não quiser o vale diário):
-- (b) **Troca de nome sem esperar os 30 dias** (1 por mês): barato de fazer (`NameChange` já existe), mas vale pouco.
-- (c) **Modo foto do caminhão** em alta resolução, sem marca, com cartão para compartilhar: visual e bom de divulgar, mas é
-  um sistema novo (tarefa média).
+Nos dados: `game/data/shop/vip.tres` (`benefits`, `extra_truck_slots = 1`, `rename_cooldown_days = 7`), lista de ids em
+`VipDef.BENEFITS`. Nada disso está construído (tarefa **T-496**; vagas na **T-493**; acelerar na **T-465**).
 
 **Fora do VIP, de propósito:** ¥ ou Fama extra, XP extra do Passe (aceleraria gemas), tanque maior ou recarga mais
-rápida (mais corridas pagas por dia = mais ¥), gemas diárias, acelerar automático (é de todos).
+rápida (mais corridas pagas por dia = mais ¥), gemas diárias.
 
-**Preço revisto (T-488, proposta):** sem o acelerar automático e sem anúncio no jogo, o VIP fica com 2º mecânico, vale
-diário, +5 montagens, 1 visual por mês e selo. Recomendo **US$ 2,99 por mês (R$ 14,90)**, e não US$ 4,99. Quando houver
-anúncio, o mesmo preço passa a valer mais (não subir o preço: no Play, mudar o preço de assinatura exige avisar e, em
-alguns casos, o aceite de cada assinante). Marco decide. Assinatura no Google Play com aviso claro de renovação, preço,
-como cancelar (o Play exige) e **sem teste grátis que vira cobrança sem aviso**.
+**Preço (pendente, T-491 sem resposta):** fica a proposta **US$ 2,99 por mês (R$ 14,90)**. Não subir o preço depois (no
+Play, mudar preço de assinatura exige avisar e, em alguns casos, o aceite de cada assinante). Assinatura no Google Play com
+aviso claro de renovação, preço, como cancelar (o Play exige) e **sem teste grátis que vira cobrança sem aviso**.
 
 ### 6.2 Cancelou ou não renovou
 
 - **Não perde nada já comprado ou já recebido** (itens do mês que já chegaram ficam).
-- Perde dali em diante: 2º mecânico (a peça que estava com ele termina no tempo normal), vale diário de oficina, prêmio sem
-  anúncio, selo. (O acelerar automático não se perde: é de todos.)
+- **Vaga extra (T-491):** se tiver 4 caminhões, o jogo pede para **escolher qual fica trancado** (não some: a montagem
+  fica guardada e volta ao assinar de novo ou ao liberar uma vaga). O que acontece se o jogador não escolher é decisão
+  técnica da T-493 (proposta: fica trancado o usado há mais tempo).
+- Perde dali em diante: acelerar automático no online, 2º mecânico (a peça que estava com ele termina no tempo normal),
+  vale diário de oficina, troca de nome semanal (volta a 1 a cada 30 dias), modo foto, selo.
 - Montagens salvas acima do limite ficam **só para ver e carregar** (não se apagam); não dá para criar novas até voltar ao limite.
 - Volta a assinar: tudo volta como estava.
 
-### 6.3 Acelerar automático: grátis para todos, em todos os modos (decisão do Marco, T-488)
+### 6.3 Acelerar automático: grátis offline, só VIP no online (Marco, T-491; muda a T-488)
 
-- **Decidido:** opção em Opções > Controles para **todo jogador**, na Campanha, nos fretes, na corrida rápida e no online.
-  Freio continua manual. Não é VIP.
-- Fato técnico que apoia a decisão: o comando do cliente já manda "acelerador 1"; o servidor **não consegue diferenciar**
-  um polegar segurando o pedal de um acelerador automático. Não muda nada na simulação nem no protocolo.
-- Também é um recurso de **acessibilidade** (um dedo livre no celular).
-- Consequência no quadro: a **T-465** ("acelerar automático VIP, `VipProvider` stub, flag `vip_auto_acelerar`") muda de
-  escopo: sem `VipProvider` e sem flag de VIP.
-- Vale ainda medir com os bots (`tools_dev/measure_economy_t432.gd`) se "acelerador sempre no fundo" perde tempo nas
-  curvas (o `CurveGrip` pode punir quem não alivia). Se perder, a opção é um conforto e não um atalho, o que está ótimo.
+- **T-488:** grátis para todos em todos os modos. **T-491 (Marco):** "vai ter também o acelerar automático com VIP, apenas
+  no modo online". Fica: **opção em Opções > Controles, grátis para todos na Campanha, nos fretes e na corrida rápida;
+  no online, só para quem tem VIP.** Freio continua manual.
+- **Achado:** hoje o jogo **não tem** essa opção em modo nenhum (só `--autoplay`, de depuração). A T-465 constrói as duas
+  partes.
+- Fato técnico: o comando do cliente já manda "acelerador 1"; o servidor **não consegue diferenciar** um polegar segurando
+  o pedal de um acelerador automático. A trava do VIP no online é do **cliente** (pelo direito `vip` que o servidor manda);
+  um cliente modificado conseguiria acelerar sozinho, mas o ganho é pequeno (acelerar no fundo nas curvas perde tempo).
+  Não muda a simulação nem o protocolo.
+- Também é **acessibilidade** (um dedo livre no celular). Por isso offline continua de todos.
+- Vale medir com os bots (`tools_dev/measure_economy_t432.gd`) se "acelerador sempre no fundo" perde tempo nas curvas.
 
 ---
 
@@ -587,7 +683,29 @@ painel de LED, **um neon por tela** (a ação principal, embaixo à direita), ma
 topo, sem kanji na interface. Rascunhos abríveis no navegador: `docs/loja_mockups/loja_pecas.svg`, `loja_kit_chefe.svg`,
 `loja_passe.svg`, `loja_confirmacao.svg` (e os `.png` iguais ao lado). São só rascunho, fora de `game/`.
 
+### 7.0 A Loja é um prédio no cenário (Marco, T-491)
+
+O Marco decidiu (item 16): a Loja é um **estabelecimento do lado de fora**, um prédio no cenário do menu (o pátio do posto
+da T-300/T-323/T-329), com câmera própria ao focar, como a Garagem e a casinha de Fretes. Construir: tarefa **T-494**.
+
+**O que fica em cada lugar** (leitura adotada, **confirmar**):
+
+| Lugar | O que vende |
+| --- | --- |
+| **Garagem** (como hoje) | todas as peças de ¥, mecânica, carrocerias e cores. Raras e lendárias mostram "ou 250/450 💎" na ficha (a MESMA peça, atalho de tempo). Nada muda para quem joga sem gema |
+| **Loja (prédio novo)** | 1. **Gemas** (5 pacotes + estreia + pacote do chefe); 2. **VIP**; 3. **Kits dos chefes** ("Monte o caminhão igual ao do chefe", seção 7.2, com peça avulsa a 200 💎); 4. **Passe da temporada** (as duas faixas, compra do Premium) |
+| **Loja: extras recomendados (lista curta, confirmar)** | 5. **Vagas de caminhão** (800 / 1.500 💎, seção 1.6); 6. **Itens só de gema**: acabamentos de pintura (perolado, camaleão, cromo colorido), buzinas melódicas, molduras de perfil (seção 1.4); 7. **Cabine americana** (US$ 4,99 ou 500 💎, T-456); 8. **Histórico de compras e "Restaurar compras"** (transparência; ver `TERMOS_LEGAIS.md`) |
+
+Por que as peças de ¥ ficam na garagem: lá o jogador vê a peça no caminhão dele, com a prévia que já existe; levar tudo
+para a Loja duplicaria a tela de peças e esconderia do jogador sem gema o que ele compra jogando. A Loja pode ter um atalho
+"ver peças na garagem".
+
+Beta: o prédio pode existir com a porta "Em breve" (`ShopEntry`, T-489) até os interruptores ligarem.
+
 ### 7.1 Loja, aba PEÇAS (as outras abas: KITS DOS CHEFES, GEMAS, PASSE, VIP)
+
+**T-491:** a aba PEÇAS sai da Loja (as peças ficam na garagem, seção 7.0); o rascunho abaixo vale para a ficha da peça na
+garagem com o preço em gema ao lado.
 
 ```
 +--------------------------------------------------------------------------------------------+
@@ -618,8 +736,8 @@ topo, sem kanji na interface. Rascunhos abríveis no navegador: `docs/loja_mocku
 | |   vencido   | | [vidro: estilo do chefe: preto/vermelho · LED | |  Saia             200◆   | |
 | |(o) Ren      | |  [PROVAR NO MEU CAMINHÃO] (prévia, não grava) | |  Estilo (1 toque) incluso| |
 | |   trancado  | |  Peças da loja no caminhão dele: 25 (¥)       | |  Pinturas (3)   já sua   | |
-| |(o) Daichi   | |  Prêmio grátis já ganho: 3 pinturas ]         | |  Kit 600◆ (avulsas 800◆)]| |
-| | após Campanha| +----------------------------------------------+ | [ COMPRAR KIT · 600 ◆ ]  | |
+| |(o) Daichi   | |  Prêmio grátis já ganho: 3 pinturas ]         | |  Kit 500◆ (avulsas 800◆)]| |
+| | após Campanha| +----------------------------------------------+ | [ COMPRAR KIT · 500 ◆ ]  | |
 | +-------------+                                                  | [VOLTAR]                 | |
 +--------------------------------------------------------------------------------------------+
 ```
@@ -638,7 +756,7 @@ topo, sem kanji na interface. Rascunhos abríveis no navegador: `docs/loja_mocku
 | | PREMIUM [deque🔒][adesivo🔒][luz🔒] [20◆ 🔒] [avatar] [perolado] [adesivo] [roda] [30◆]  |   |
 | | Premium: só visual + 350 ◆. Comprou tarde? recebe na hora os níveis já feitos.         |   |
 | | XP: vitória 100 · derrota 50 · rápida 20 · 1ª vitória do dia +100 · teto 700/dia        |   |
-| | [VOLTAR]                                   [LISTA COMPLETA] [ PREMIUM · R$ 39,90 ] neon |   |
+| | [VOLTAR]                                   [LISTA COMPLETA] [ PREMIUM · R$ 49,90 ] neon |   |
 +--------------------------------------------------------------------------------------------+
 ```
 - A faixa rola de lado (`TouchScroll`); o nível atual tem a borda ciano; níveis futuros ficam apagados.
@@ -728,8 +846,11 @@ O que a lei e a Play pedem, até onde dá para saber **sem advogado** (marcado o
 
 Proposta do jogo (vai além do mínimo, para reduzir risco):
 1. **Idade no cadastro** (faixa: menos de 18 / 18 ou mais), conferida de novo antes da 1ª compra.
-2. Menor de 18: **limite de gasto por mês** (sugestão R$ 100, Marco decide), pacote "Carga cheia" escondido, VIP só com
-   conta supervisionada (Family Link) ou maior.
+2. **Decidido pelo Marco (T-491):** menores de 13 **bloqueados**; 13–17 com **compras desligadas até o responsável
+   autorizar**, depois **limite de R$ 100 por mês**; pacote "Carga cheia" (R$ 250) **escondido**; VIP só com conta
+   supervisionada (Family Link) ou com o responsável ligando. **Advogado antes de ligar qualquer compra.** Nos dados:
+   `catalog.tres` (`min_age`, `adult_age`, `minor_monthly_limit_brl_cents`) e a regra pura
+   `ShopRules.real_money_refusal` (ainda sem tela).
 3. Dupla confirmação para dinheiro real, foco no CANCELAR, sem contagem regressiva, histórico de compras visível.
 4. Nenhuma notificação "compre agora"; a loja nunca abre sozinha.
 
@@ -751,38 +872,30 @@ O que mudou depois de ler o texto oficial da lei (2026-11-19):
 
 ## 9. Perguntas abertas para o Marco
 
-Estado na T-488: ✔ = respondida (ver "Decisões do Marco" no topo); ✔* = aplicada **por sugestão** (o Marco pode desfazer);
-? = confirmar; **ABERTA** = continua pergunta.
+Estado na **T-491 (2026-11-23)**: ✔ = respondida (ver "Decisões do Marco (T-491)" e "(T-488)" no topo); ✔* = aplicada
+**por sugestão** na T-488 (o Marco pode desfazer); ? = leitura adotada, confirmar quando der; **ABERTA** = sem resposta.
 
-1. **ABERTA. Destaque (seção 1.3.1):** aprova a regra "o que se ganha jogando pode passar do teto; o que se compra nunca"?
-   Ou seja: pinturas-prêmio ficam como estão (+26 por caminhão); kits do Renji/Daichi cortados ao teto (~25 arquivos);
-   itens só visuais com o Destaque típico do encaixe (deques do Passe 30, rodas 16, banco e rádio 14). Ou prefere cortar
-   tudo (a antiga), ou deixar como está?
-2. **ABERTA. IENE_OU_GEMA só em raras e lendárias** (50 peças), comuns e incomuns só ¥? Preço 250 💎 (rara) e 450 💎 (lendária)?
-3. **ABERTA. Peças novas dos chefes 1–5 (seção 2.4):** opção D (recomendada: 1 peça-assinatura nova por chefe + 3 variantes
-   com brasão, ~1 tarefa difícil + 1 média, ~150–230 créditos Meshy, kit a 500 💎), A (Blender, 2 tarefas), B (Meshy, 2–3
-   tarefas e ~600–900 créditos) ou C (só variantes, 1 tarefa média)?
-4. **ABERTA. Kit:** liberar na 1ª vitória (pinturas continuam na 2ª)? Preços 500–600 / 1.200–1.300 / 900–1.000 💎? Pode
-   comprar peça avulsa (200 💎) na tela do kit?
-5. **? Passe Premium:** adotado **US$ 7,99 / R$ 39,90, só com dinheiro real** (o "sim" foi lido como "sim, baixar"). Confirma?
-6. ✔ Passe não vence; depois do nível 50 só ¥ (regra do Marco; 2.500 ¥ por nível de bônus é número meu, seção 5.4).
-   **ABERTA** a parte que sobrou: os itens Premium voltam à loja de gemas depois de quantas temporadas (ou nunca)? E o
-   Premium de uma temporada antiga continua à venda (recomendo: sim, para sempre, sem pressa)?
-7. **ABERTA. Tema da temporada 1 "Festival das Lanternas"** com os deques torii/pagode/leque e as rodas da Meshy? Duração 8 semanas, 50 níveis?
-8. ✔ Acelerar automático: grátis para todos, em todos os modos (Marco). A T-465 muda de escopo.
-9. **ABERTA. VIP (seção 6.1):** no lugar do acelerar automático, aprova o **vale diário de oficina** (1 conserto na hora por
-   dia, comum/incomum, dentro do teto de 2 atalhos)? Ou (b) troca de nome sem espera, ou (c) modo foto? Preço
-   **US$ 2,99/mês (R$ 14,90)** recomendado (era US$ 4,99).
+1. ✔ Destaque: "o que se ganha jogando pode passar do teto; o que se compra nunca" (B4). Falta só o corte nos dados.
+2. ✔ IENE_OU_GEMA só em raras e lendárias, 250 / 450 💎 (D11).
+3. ✔ Peças novas dos chefes 1–5: opção D, kit a 500 💎 (C5). Tarefa T-495.
+4. ✔ Kit libera na 1ª vitória, pinturas na 2ª, Daichi com a Campanha; preços recomendados; avulsa 200 💎 (C6, C7).
+5. ✔ Passe Premium **US$ 9,99**, só dinheiro real (D8). **ABERTA: o valor em R$** (referência R$ 49,90).
+6. ✔ Passe não vence; depois do nível 50 só ¥. **Sem resposta, fica a recomendação:** itens Premium não voltam à loja
+   de gemas antes de 2 temporadas; o Premium antigo continua à venda.
+7. ✔ Tema "Festival das Lanternas", 8 semanas, 50 níveis; peças de cada temporada na Meshy (D9).
+8. ✔ Acelerar automático: grátis offline, **só VIP no online** (E12; muda a T-488). T-465 reescopada.
+9. ✔ VIP: vale diário, troca de nome semanal, modo foto, +1 vaga, acelerar no online (E12, A3). **ABERTA: o preço do VIP**
+   (fica a proposta US$ 2,99 / R$ 14,90).
 10. ✔* Estorno de gema revoga o item comprado com ela (seção 8.3).
 11. ✔* "Recuperar pagamento" só por anúncio; gema nunca vira ¥ (seção 1.5).
-12. **ABERTA. Troca de nome antes dos 30 dias** por 100 💎 (atalho de tempo) ou só esperar? (Ligada à T-485: custo da troca de nome.)
-13. **ABERTA. Loja de peças:** fica dentro da garagem (como hoje, com o preço em gema ao lado) e a Loja nova só tem Kits, Gemas,
-    Passe e VIP? Ou a Loja nova repete as peças?
-14. **ABERTA. Gemas grátis:** 350 dos chefes + 325 das conquistas + 150 do Passe está bom (825 por conta na 1ª temporada)?
-15. **ABERTA. Menores (`docs/TERMOS_LEGAIS.md`):** compras desligadas por padrão para 13–17 até o responsável autorizar,
-    limite por mês (R$ 100?), esconder o pacote de R$ 250, bloquear menores de 13? E **quando** falamos com o advogado
-    (recomendo: antes de ligar qualquer compra, e com a lista da seção 6 do TERMOS_LEGAIS)?
-16. **ABERTA. Preços em R$:** usar a conversão do Play Console a partir do dólar ou escolher preços "redondos" em real (R$ 4,99 / 24,90 / 39,90 / 49,90...)?
+12. ✔ Troca de nome: 1ª grátis, depois 100 💎; VIP sem esperar, 1 por semana (F17). ? O VIP também paga os 100 💎.
+13. ✔ A Loja é um prédio no cenário (F16). ? A lista do que vai lá (seção 7.0) e as peças de ¥ ficarem na garagem.
+14. ✔ Gemas grátis 825 por conta na 1ª temporada (D10).
+15. ✔ Menores (F14); advogado antes de ligar qualquer compra (`TERMOS_LEGAIS.md` seção 6).
+16. ✔ Preços em R$ redondos (F15). ? Os redondos de 2.875 💎 (R$ 119,90), 6.000 💎 (R$ 249,90) e da estreia (R$ 9,90).
+
+**Só o Marco pode fazer (não são perguntas, são passos dele):** perfil de pagamentos no Play Console; plugin oficial de
+cobrança do Google Play com os produtos criados; preços finais; primeira temporada (data e conteúdo).
 
 ---
 

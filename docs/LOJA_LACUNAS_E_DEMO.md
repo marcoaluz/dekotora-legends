@@ -79,10 +79,10 @@ sessões, especialista). 1 sessão ≈ 2 a 4 horas de trabalho do Claude (régua
 | G3 | Gemas grátis | 1ª vitória de cada chefe (conferida pelo servidor), **sistema de conquistas (não existe)**, pendentes de corrida offline (**`offline_log` não existe**) | M a G | B1, B5 |
 | G4 | Itens só de gema novos | acabamentos de pintura, buzinas melódicas, molduras, títulos | M por lote | arte |
 | **Kits dos chefes** |||||
-| K1 | Dados do kit | `KitDef` (chefe, peças, preço, condição), direito `kit:<chefe>`, peças avulsas | M | G1 |
+| K1 | Dados do kit | **feito na T-491**: 9 `KitDef` em `game/data/shop/kits/` (preço, avulsa 200, condição); falta o direito `kit:<chefe>` no Supabase | P | G1 |
 | K2 | Caminhões reais dos chefes 2–7 | montar no editor de rivais (hoje Reika Nakamura, Renji e Daichi usam a lista do Daigo) | M | — |
-| K3 | 20 peças dos chefes 1–5 | ver `LOJA_PROPOSTA.md` 2.4 (opção D: 1 difícil + 1 média) | G | decisão do Marco (9.3) |
-| K4 | Corte de Destaque e peso | ~25 arquivos (se o Marco aprovar a regra 1.3.1) | P | decisão do Marco (9.1) |
+| K3 | 20 peças dos chefes 1–5 | **opção D decidida (T-491)**: 5 peças-assinatura (Meshy) + 15 variantes com brasão; tarefa T-495 | G | créditos Meshy (renovam 2026-12-10) |
+| K4 | Corte de Destaque e peso | ~25 arquivos (regra 1.3.1 **aprovada na T-491**); até lá os kits do Renji/Daichi não vendem | P | — |
 | K5 | Tela "Monte igual ao chefe" | prévia, lista de peças da loja com atalho, compra do kit | M | K1, K2, L1 |
 | **Passe** |||||
 | P1 | Sistema do Passe | XP por corrida, teto diário pela hora do servidor, temporadas, faixas, recolher, níveis de bônus em ¥, compra tardia | G | B1, G1, C2 |
@@ -90,7 +90,7 @@ sessões, especialista). 1 sessão ≈ 2 a 4 horas de trabalho do Claude (régua
 | P3 | Conteúdo da temporada 1 | ~25 itens visuais novos (adesivos, padrões de luz, buzinas, molduras, bustos, pinturas) | G (vários lotes) | arte, decisão 9.7 |
 | **VIP** |||||
 | V1 | Assinatura | produto de assinatura no Play, estado da assinatura no servidor (avisos em tempo real), renovação e cancelamento | G | C2, C3 |
-| V2 | Benefícios | 2º mecânico (hoje a oficina tem 1: `RepairQueue`), vale diário de oficina, +5 montagens, visual do mês, selo | M | V1 |
+| V2 | Benefícios | **T-491:** +1 vaga de caminhão, acelerar automático no online, vale diário de oficina, troca de nome 1 por semana, modo foto, 2º mecânico (hoje a oficina tem 1: `RepairQueue`), +5 montagens, visual do mês, selo; tarefa T-496 | M a G | V1 |
 | **Termos, idade e menores (`TERMOS_LEGAIS.md`)** |||||
 | T1 | Tela de idade e autorização | mês/ano, bloqueio de menor de 13, termo do responsável (13–17), padrão "online e compras desligados" | M | textos (T4) |
 | T2 | Painel do responsável | PIN, compras, limite por mês, online, tempo de jogo | M | T1 |
@@ -99,7 +99,9 @@ sessões, especialista). 1 sessão ≈ 2 a 4 horas de trabalho do Claude (régua
 | T5 | Excluir conta no jogo | Opções > Conta > Excluir conta (as funções do banco já existem) | P | B1 |
 | T6 | Denunciar nome | botão no nome do jogador + fila para o Marco olhar | M | B1 |
 | **Outros** |||||
-| O1 | Acelerar automático para todos | opção em Opções > Controles (T-465 com escopo novo: sem VIP) | P | — |
+| O1 | Acelerar automático | opção em Opções > Controles: **grátis nos modos offline, só VIP no online** (T-491; T-465). Hoje não existe em modo nenhum | P a M | V1 (parte online) |
+| O3 | Vagas de caminhão | 1 grátis + 800/1.500 💎, teto 3 (VIP 4), cortesia para quem já tem mais, trava ao cancelar o VIP (T-491; T-493) | M a G | G1 |
+| O4 | Prédio da Loja no cenário | estabelecimento do lado de fora no pátio do menu, câmera própria, porta "Em breve" no beta (T-491; T-494) | G | — |
 | O2 | Play Console | Segurança dos dados, classificação (IARC), público-alvo, teste fechado 12 × 14 dias | P (+ calendário) | Marco |
 
 ### a.3 Ordem sugerida
