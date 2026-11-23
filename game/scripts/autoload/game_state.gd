@@ -189,6 +189,8 @@ func migrate_profile() -> bool:
 			if c is Dictionary and not (c as Dictionary).has("needs"):
 				(c as Dictionary)["needs"] = String(Contracts.needs_of(c))
 				changed = true
+	if FleetOps.ensure(self):                        # T-493: vagas de caminhao (so com vagas_caminhao; desligado nao mexe)
+		changed = true
 	return changed
 
 
@@ -531,6 +533,22 @@ func buy_body(id: String) -> bool:
 	if can_buy_body(id) != "":
 		return false
 	var bd: BodyDef = BodyDef.find(id)
+	FleetOps.ensure(self)                           # T-493: a frota (se ligada) existe ANTES da troca
+	pay_body(id)
+	# T-273: a carga nova comeca de fabrica (cor de fabrica + pecas de fabrica); a montagem da carga que sai fica guardada.
+	# T-240: vem com a cabine de fabrica (a montagem guardada dela, ou de fabrica); depois troca na garagem.
+	BuildOps.switch_to(self, id, bd.factory_cab if bd.factory_cab != "" else String(profile.get("cab", CabCatalog.DEFAULT)), true)
+	FleetOps.ensure(self)                           # T-493 (so com vagas_caminhao): o principal passa a ser este modelo
+	save_profile()
+	_act("buy_body", id)
+	profile_changed.emit()
+	return true
+
+
+## T-493: a parte do pagamento da compra do modelo (dinheiro, Carreira, posse, pecas de fabrica), sem trocar o caminhao.
+## Usada por buy_body e pela vaga de caminhao (FleetOps: comprar o modelo direto para uma vaga livre). Nao confere nem grava.
+func pay_body(id: String) -> void:
+	var bd: BodyDef = BodyDef.find(id)
 	profile["money"] = money() - EcoGame.body_price(bd.price)
 	CareerStats.note_spend(profile, "trucks", EcoGame.body_price(bd.price))   # T-485
 	if not profile.has("owned_bodies"):
@@ -546,13 +564,6 @@ func buy_body(id: String) -> bool:
 		var fd: PartDef = part(pid)
 		if fd != null and not owns(pid):
 			add_owned(fd)
-	# T-273: a carga nova comeca de fabrica (cor de fabrica + pecas de fabrica); a montagem da carga que sai fica guardada.
-	# T-240: vem com a cabine de fabrica (a montagem guardada dela, ou de fabrica); depois troca na garagem.
-	BuildOps.switch_to(self, id, bd.factory_cab if bd.factory_cab != "" else String(profile.get("cab", CabCatalog.DEFAULT)), true)
-	save_profile()
-	_act("buy_body", id)
-	profile_changed.emit()
-	return true
 
 
 func installed_id(slot: String) -> String:
@@ -575,6 +586,8 @@ func can_install(id: String) -> String:
 func refusal_reason(action: String, arg: String) -> String:
 	if ShopActions.handles(action):                  # T-489: loja (gemas, kits) validada aqui no servidor
 		return ShopActions.reason(self, action, arg)
+	if FleetOps.handles(action):                     # T-493: vagas de caminhao
+		return FleetOps.reason(self, action, arg)
 	match action:
 		"buy_part":
 			var d: PartDef = part(arg)
@@ -1203,9 +1216,13 @@ func truck_descriptor() -> Dictionary:
 func select_body(id: String) -> bool:
 	if BodyDef.find(id) == null or not body_owned(id):
 		return false
+	var fleet: String = FleetOps.select_body(self, id) if TruckFleet.on() else "pass"   # T-493: modelo de outra vaga
+	if fleet != "" and fleet != "pass":
+		return false                                 # caminhao trancado (o VIP acabou): nao vira o principal
 	_grant_factory_parts()                           # T-283: tampas de fabrica da graneleira (gratis) antes da 1a vez nela
-	if id != String(profile.get("body", "base")):
+	if fleet == "pass" and id != String(profile.get("body", "base")):
 		BuildOps.switch_to(self, id, String(profile.get("cab", CabCatalog.DEFAULT)))
+	FleetOps.ensure(self)                            # T-493: o caminhao principal acompanha o modelo novo
 	save_profile()
 	_act("select_body", id)
 	profile_changed.emit()
@@ -1217,7 +1234,9 @@ func select_cab(id: String) -> bool:
 	if not CabCatalog.is_valid(id):
 		return false
 	if id != CabCatalog.normalize(profile.get("cab", "")):
+		FleetOps.ensure(self)                        # T-493 (so ligado): a frota existe antes da troca
 		BuildOps.switch_to(self, String(profile.get("body", "base")), id)
+	FleetOps.ensure(self)                            # T-493: o principal guarda a cabine nova
 	save_profile()
 	_act("select_cab", id)
 	profile_changed.emit()
@@ -1301,6 +1320,24 @@ func delete_preset(kind: String, name: String) -> bool:
 	save_profile()
 	_act("delete_preset", "%s:%s" % [kind, ProfileBuilds.clean_name(name)])
 	profile_changed.emit()
+	return true
+
+
+## T-493: acao de vaga de caminhao (FleetOps.NAMES). Devolve "" (feito, gravado e avisado a rede) ou a chave do motivo.
+func fleet_do(action: String, arg: String) -> String:
+	var why: String = FleetOps.run(self, action, arg)
+	if why == "":
+		save_profile()
+		_act(action, arg)
+		profile_changed.emit()
+	return why
+
+
+## T-493: cria/acerta a frota (VIP que venceu, vaga estornada) e grava se mudou. Desligado: nao faz nada.
+func fleet_refresh() -> bool:
+	if not FleetOps.ensure(self):
+		return false
+	save_profile()
 	return true
 
 
@@ -1502,6 +1539,8 @@ func buy_new_replacement(id: String) -> bool:
 func apply_action(action: String, arg: String) -> bool:
 	if ShopActions.handles(action):                  # T-489: o cliente so pede; preco e saldo sao os do servidor
 		return ShopActions.run(self, action, arg)
+	if FleetOps.handles(action):                     # T-493: vagas de caminhao (servidor confere com as mesmas regras)
+		return fleet_do(action, arg) == ""
 	match action:
 		"buy_part":
 			var d: PartDef = part(arg)

@@ -10,6 +10,8 @@ extends RefCounted
 ## Returns {ok, reason}: reason "sent" | "soon" (switch off) | "offline".
 static func request_buy(gs: Node, offer: String, pay: String) -> Dictionary:
 	var flag: String = "loja_kits_chefes" if offer.begins_with("kit:") else ("loja_gemas" if pay == "gem" else "")
+	if offer.begins_with("slot:"):                   # T-493: truck slots have their own switch
+		flag = "vagas_caminhao"
 	if flag != "" and not ShopFlags.is_on(flag):
 		return {"ok": false, "reason": "soon"}
 	if not online():

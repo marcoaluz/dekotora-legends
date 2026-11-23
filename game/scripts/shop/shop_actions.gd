@@ -5,7 +5,7 @@ extends RefCounted
 ## the result back in s_profile. Nothing the client sends is trusted except WHAT it wants: the price comes from the
 ## catalog and the balance from the server's wallet (a "price" or "balance" field in the request is ignored).
 ##
-##   shop_buy      {"offer": "part:<id>" | "kit:<id>", "pay": "gem" | "yen"}
+##   shop_buy      {"offer": "part:<id>" | "kit:<id>" | "slot:truck" (T-493), "pay": "gem" | "yen"}
 ##   shop_receipt  {"token", "product"}   real money (Google Play): refused while `compra_real` is off (always, now)
 ##
 ## Mechanics and bodies are not offers (they stay in the garage, yen only). Yen buys keep the garage rule
@@ -40,10 +40,17 @@ static func run(gs: Node, action: String, arg: String) -> bool:
 		return true
 	var price_g: int = int(c["price"])
 	var item: String = "%s:%s" % [kind, id]
+	if kind == "slot":                              # T-493: one item per gem slot ("slot:truck:<n>", n unique)
+		item = TruckFleet.ITEM_PREFIX + str(int(Wallet.ensure(gs.profile)["next"]))
 	var r: Dictionary = Wallet.spend_gems(gs.profile, price_g, "shop", item)
 	if not bool(r["ok"]):
 		return false
 	var tx: Dictionary = r["tx"]
+	if kind == "slot":                              # the space opens empty; buying the truck is a separate step
+		FleetOps.ensure(gs)
+		gs.save_profile()
+		gs.profile_changed.emit()
+		return true
 	var ids: Array[String] = []
 	if kind == "part":
 		ids.append(id)
@@ -109,6 +116,9 @@ static func _check(gs: Node, action: String, arg: String) -> Dictionary:
 		out["why"] = _kit_refusal(gs, cat, id, pay)
 		var k: KitDef = cat.kit(id)
 		out["price"] = k.gems_price if k != null else 0
+	elif kind == "slot":                            # T-493: the next truck slot (gems only, in order)
+		out["why"] = _slot_refusal(gs, cat, id, pay)
+		out["price"] = cat.next_truck_slot_gems(TruckFleet.gem_slots(gs.profile))
 	else:                                           # mech:..., body:..., yen:..., anything else: not sold here
 		out["why"] = Tr.t("shop.reason.bad_offer")
 	if String(out["why"]) == "" and pay == "gem":
@@ -133,6 +143,18 @@ static func _kit_refusal(gs: Node, cat: ShopCatalog, id: String, pay: String) ->
 	return ""
 
 
+## T-493: why the next truck slot cannot be bought with gems ("" = can). Switch `vagas_caminhao`, gems only, and there
+## must be one left (1st 800, 2nd 1.500: catalog.tres). Courtesy slots do not make the gem ones free or cheaper.
+static func _slot_refusal(gs: Node, cat: ShopCatalog, id: String, pay: String) -> String:
+	if not TruckFleet.on():
+		return Tr.t("shop.reason.soon")
+	if id != "truck" or pay != "gem":
+		return Tr.t("shop.reason.bad_offer")
+	if cat.next_truck_slot_gems(TruckFleet.gem_slots(gs.profile)) <= 0:
+		return Tr.t("fleet.reason.all_bought")
+	return ""
+
+
 ## Takes revoked items out of the profile (after a refund): the part leaves `owned` and the slot where it was
 ## installed; the truck, the body, the cab, the other parts, the colours and the saved builds stay as they are (a
 ## build that used the part keeps it written down: buying it again puts it back).
@@ -148,7 +170,8 @@ static func apply_revocations(gs: Node, revoked_tx: Array) -> Array[String]:
 		for pid in ids:
 			if _take_part(gs, String(pid)):
 				taken.append(String(pid))
-	if not taken.is_empty():
+	var fleet_changed: bool = FleetOps.ensure(gs)   # T-493: a refunded gem slot closes (its truck is locked, never deleted)
+	if not taken.is_empty() or fleet_changed:
 		gs.save_profile()
 		gs.profile_changed.emit()
 	return taken
