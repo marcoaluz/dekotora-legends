@@ -144,3 +144,15 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - Opções (T-336): painel elétrico da cabine: abas em teclas numa placa de aço, grupos com plaquinha de latão sobre vidro,
   interruptor de metal para liga/desliga, barra de LED com - / + para volume, blocos de LED para nível, teclas para as
   outras escolhas; LED só como luz (o bloco é vidro escuro, só a lente acende); sem neon.
+
+## Vagas de caminhão (T-493)
+
+- Desenho da vaga: `game/scripts/ui/fleet_platform.gd` (`FleetPlatform`, plataforma de garagem vista de frente). Cartão e
+  texto: `game/scripts/ui/garage_fleet.gd`. Cores **só de `KitPalette`**.
+- **Bloqueada**: lona azul-marinho (`NAVY_LIGHT`, contorno `NIGHT`) sobre a plataforma, duas correntes de aço cruzadas e
+  cadeado dourado. Vaga de gema: marca de gema ciano (`CYAN`) no canto esquerdo de cima. Vaga VIP: selo dourado com "VIP".
+- **Livre**: plataforma vazia com listras de aro (`GOLD`, alternadas) e "+" em LED âmbar (`LED_AMBER`). Atenção: as listras
+  são dourado, não amarelo vivo; se o Marco pedir amarelo, mude na paleta, não no desenho.
+- **Trancada** (VIP acabou): miniatura do caminhão apagada (escurecida) com correntes e cadeado por cima.
+- Estado nunca só por cor: sempre um texto embaixo do desenho (linha de estado do cartão).
+- Desenho estático: nada pisca, então "Reduzir efeitos" não tem o que desligar.

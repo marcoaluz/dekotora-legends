@@ -99,7 +99,7 @@ static func card(gs: Node, st: Dictionary, selected: bool, on_tap: Callable, on_
 				txt = Tr.t("fleet.state.vip")
 				col = KitPalette.GOLD
 			else:
-				txt = Tr.t("fleet.state.gems", [int(st["gems"])])
+				txt = Tr.t("fleet.state.gems", [Tr.num(int(st["gems"]))])
 				col = KitPalette.CYAN if bool(st["next"]) else KitPalette.TEXT_DIM
 	var c := PanelContainer.new()
 	c.name = "Slot_%d" % i
@@ -173,7 +173,7 @@ static func _blocked(box: VBoxContainer, scr: Node, st: Dictionary) -> void:
 		vb.pressed.connect(func() -> void: ShopEntry.open("vip", scr))
 		return
 	var gems: int = int(st["gems"])
-	box.add_child(GarageStyle.text(Tr.t("fleet.sheet.blocked_gem", [gems]), 12, GarageStyle.DIM))
+	box.add_child(GarageStyle.text(Tr.t("fleet.sheet.blocked_gem", [Tr.num(gems)]), 12, GarageStyle.DIM))
 	GarageSheet.stat(box, "star", Tr.t("fleet.sheet.balance"), str(Wallet.gems(gs.profile)))
 	var ub: Button = GarageSheet.primary(box, Tr.t("fleet.sheet.unlock"), "lock")
 	ub.name = "Primary"

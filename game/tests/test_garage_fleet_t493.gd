@@ -86,7 +86,7 @@ func test_slots_view_shows_the_three_states() -> void:
 	for i in 4:
 		var c: Control = scene._cards.get(GarageFleet.sel_slot(i))
 		check(c != null and String(c.get_meta("fleet_state", "")) == String(want[i]), "estado da vaga %d" % (i + 1))
-	check(_texts(grid).contains(Tr.t("fleet.state.gems", [1500])), "vaga de gema com o preco")
+	check(_texts(grid).contains(Tr.t("fleet.state.gems", [Tr.num(1500)])), "vaga de gema com o preco")
 	check(_texts(grid).contains(Tr.t("fleet.state.vip")), "vaga do VIP com o selo")
 	check(_texts(grid).contains(Tr.t("fleet.state.main")), "o principal marcado")
 	scene._select(GarageFleet.sel_slot(2))

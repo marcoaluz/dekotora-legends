@@ -39,6 +39,18 @@ static func language() -> String:
 	return String(settings.language) if settings != null else "pt-BR"
 
 
+## Numero com separador de milhar: 1500 -> "1.500" (pt-BR) / "1,500" (en). T-499.
+static func num(v: int) -> String:
+	var en: bool = language() == "en"
+	var s: String = str(absi(v))
+	var out: String = ""
+	for i in s.length():
+		if i > 0 and (s.length() - i) % 3 == 0:
+			out += "," if en else "."
+		out += s[i]
+	return ("-" if v < 0 else "") + out
+
+
 ## Texto formatado de dinheiro: 12345 -> "12.345 ¥" (pt-BR) / "¥12,345" (en, T-309).
 static func yen(v: int) -> String:
 	var en: bool = language() == "en"
