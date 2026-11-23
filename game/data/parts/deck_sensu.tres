@@ -12,5 +12,6 @@ weight_kg = 70.0
 durability = 30.0
 accessory_id = "deck_sensu"
 rarity = &"rara"
+fame = 30
 shop_hidden = true
 unlock_flag = &"rare_roofs_t382"

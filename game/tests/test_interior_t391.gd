@@ -48,7 +48,8 @@ func test_parts_load_off_the_shop_and_only_in_the_editor() -> void:
 		check(InteriorParts.is_interior(d) and InteriorParts.has_model(id), "%s: peca de interior com modelo" % id)
 		check(d.shop_hidden and String(d.unlock_flag) == InteriorParts.FLAG, "%s: fora da loja (shop_hidden + flag)" % id)
 		check(InteriorParts.FLAG in PartUnlocks.EDITOR_FLAGS, "flag ligada pelo editor de rivais")
-		check(d.price == 0 and d.fame == 0 and d.fame_required == 0 and d.fame_min == 0, "%s: sem preco nem ganho" % id)
+		var want_fame: int = 14 if id in ["int_seat_t390", "int_cb_radio_t390"] else 0  # T-497: banco e radio so visuais, Fama 14
+		check(d.price == 0 and d.fame == want_fame and d.fame_required == 0 and d.fame_min == 0, "%s: sem preco nem ganho (Fama so visual)" % id)
 		check(d.reward_of == "" and d.factory_of == "" and d.accessory_id == "", "%s: sem forma de obter, nada por fora" % id)
 		check(String(d.rarity) == "comum" and not GarageCards.NEON_RARITIES.has(String(d.rarity)), "%s: raridade padrao, sem moldura" % id)
 		check(not (id in listed), "%s nao aparece na loja" % id)

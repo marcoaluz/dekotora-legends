@@ -991,3 +991,33 @@ Preços e Destaques são PROPOSTA, não aprovados pelo Marco. A curva de preço 
 | roofcyl_pods_quad | Quatro canhões de luz | roof_box | roof | 75 kg | 40 | 21 | 25.000 ¥ | 20 | incomum |
 | roofbox_rack_lamps | Bagageiro cromado com faróis | roof_box | roof | 70 kg | 45 | 22 | 27.000 ¥ | 20 | incomum |
 | roofbox_kanji_sign | Baú com letreiro aceso | roof_box | roof | 80 kg | 40 | 28 | 36.000 ¥ | 60 | rara |
+
+## Corte dos kits Renji/Daichi e itens só visuais ao teto da loja (T-497, 2026-11-23) — aplicado
+
+Regra B4 do Marco: o que se compra nunca passa do teto da loja de ¥ (Fama ≤ 40 e peso dentro do corte). Valores exatos
+pedidos pelo Marco, em `game/data/parts/*.tres` (só `fame` e `weight_kg`; `mural_*`, `rearpaint_*`, `roofpaint_*` e `wall*` intactos):
+
+- Fama 50/48/42 → **40** (kits, sem alterar peso exceto abaixo): `deck_oyabun_daichi`, `fb_deco_renji`, `fb_deco_sky_renji`,
+  `fb_ryu_daichi`, `fb_samurai_daichi`, `rb_deco_renji`, `rb_deco_sky_renji`, `rb_ryu_daichi`, `rb_uroko_daichi`.
+- Deque: `deck_crown_renji` (peso 130 → 120, fama 50 → 40), `deck_fan_renji` (125 → 120, fama 48 → 40), `deck_torii_daichi`
+  (125 → 120, fama 48 → 40).
+- Fama 16: `grille_deco_renji`, `grille_neon_renji`, `grille_ryu_daichi`, `grille_ryujin_daichi` (era 22).
+- Fama 22: `hub_deco_renji`, `hub_ryu_daichi`, `underglow_deco_renji`, `underglow_ryu_daichi`, `visor_deco_renji`,
+  `visor_deco_sky_renji`, `visor_deco_specs_renji`, `visor_ryu_daichi`, `visor_ryu_megane_daichi`, `visor_ryu_uroko_daichi`.
+- Fama 24: `skirt_deco_renji`, `skirt_ryu_daichi`. Fama 20: `stack_deco_renji`, `stack_ryu_daichi`.
+- `roofbox_shrine_daichi`: fama 30 → 28, peso 110 → 95.
+- Só visuais (sem preço, `shop_hidden`): `deck_torii`, `deck_pagoda`, `deck_sensu` → fama 30. `wheel_chrome_spokes`, `wheel_deep_dish`,
+  `wheel_neon`, `wheel_rusty_work`, `wheel_star`, `wheel_turbine` → fama 16; pesos `wheel_deep_dish` 55 → 52 e
+  `wheel_rusty_work` 60 → 52. `int_seat_t390` e `int_cb_radio_t390` → fama 14 (campo criado, antes ausente = 0).
+
+Testes ajustados ao novo valor (só o que exigia `fame == 0`): `test_interior_t391.gd` (14 no banco e no rádio, 0 no resto),
+`test_rare_roofs_t382.gd` (30), `test_wheels_t407.gd` (16).
+
+Conferência: `ShopRules.kit_block` dos 4 kits (`kit_renji`, `kit_renji_alt`, `kit_daichi`, `kit_daichi_alt`) dá vazio
+(sonda temporária, fora do repositório). Os 4 deques dão `neutral = true`.
+
+Testes (`godot --headless --path game -s res://tests/run_tests.gd -- --only=...`): shop_t491 7/7, boss_parts_t399 12/12,
+meshy_parts_t416 10/10, meshy_parts_t419 8/8, meshy_parts_t421 8/8, interior_t391 11/11, rare_roofs_t382 9/9,
+wheels_t407 7/7. **shop_t489 13/14**: falha `test_nothing_with_performance_is_sold_for_gems` em `test_shop_t489.gd:109`
+(afirma que o deque do Renji "passa do teto"; com fama 40 ele está no teto e agora é vendável). Esse teto de 40 é o da regra B4.
+Aguardando decisão de como atualizar esse teste (não alterado nesta tarefa).

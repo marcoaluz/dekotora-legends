@@ -12,5 +12,6 @@ weight_kg = 45.0
 durability = 50.0
 accessory_id = "wheel_neon"
 rarity = &"comum"
+fame = 16
 shop_hidden = true
 unlock_flag = &"wheels_t407"

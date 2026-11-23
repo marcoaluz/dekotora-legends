@@ -37,7 +37,7 @@ func test_resources_load_rare_and_hidden() -> void:
 		check(d.shop_hidden, "%s fora da loja" % id)
 		check_eq(String(d.unlock_flag), "rare_roofs_t382", "%s flag do editor" % id)
 		check(String(d.unlock_flag) in PartUnlocks.EDITOR_FLAGS, "%s: a flag e uma das do editor de rivais" % id)
-		check(d.price == 0 and d.fame == 0 and d.fame_required == 0 and d.fame_min == 0, "%s sem preco/ganho/Fama" % id)
+		check(d.price == 0 and d.fame == 30 and d.fame_required == 0 and d.fame_min == 0, "%s sem preco/ganho (Fama 30 so visual)" % id)
 		check(d.reward_of == "" and d.factory_of == "", "%s sem forma de obter (nem premio, nem fabrica)" % id)
 		check_eq(d.rival_exclusive, "", "%s ainda sem dono (decisao do Marco)" % id)
 		var e: Dictionary = _cat().entry(d.accessory_id)

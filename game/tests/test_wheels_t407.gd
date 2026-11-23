@@ -55,7 +55,7 @@ func test_resources_and_catalog() -> void:
 		check_eq(String(d.slot), "hubcaps", "%s: encaixe das rodas/calotas" % id)
 		check_eq(String(d.rarity), "comum", "%s: raridade padrao" % id)
 		check(d.shop_hidden and String(d.unlock_flag) == FLAG, "%s: fora da loja, flag %s" % [id, FLAG])
-		check(d.price == 0 and d.fame == 0 and d.fame_required == 0 and d.fame_min == 0, "%s: sem preco nem Fama" % id)
+		check(d.price == 0 and d.fame == 16 and d.fame_required == 0 and d.fame_min == 0, "%s: sem preco, Fama so visual (16)" % id)
 		check(d.reward_of == "" and d.factory_of == "" and d.rival_exclusive == "", "%s: sem forma de obter nem dono" % id)
 		check(d.weight_kg > 0.0 and d.durability > 0.0 and "wheels" in d.zones, "%s: peso, durabilidade e zona" % id)
 		var e: Dictionary = _cat().entry(d.accessory_id)

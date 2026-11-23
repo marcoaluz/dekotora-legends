@@ -12,5 +12,6 @@ weight_kg = 50.0
 durability = 55.0
 accessory_id = "wheel_turbine"
 rarity = &"comum"
+fame = 16
 shop_hidden = true
 unlock_flag = &"wheels_t407"

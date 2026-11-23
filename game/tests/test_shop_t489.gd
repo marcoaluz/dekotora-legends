@@ -96,7 +96,8 @@ func test_nothing_with_performance_is_sold_for_gems() -> void:
 		check(not gs.apply_action("shop_buy", _buy_arg(offer, "gem")), "servidor recusa oferta " + offer)
 	check_eq(gs.profile["engine"], "eng_i6_std", "motor nao mudou")
 	check_eq(Wallet.gems(gs.profile), 5000, "nenhuma gema gasta")
-	# a boss exclusive above the yen shop (Renji's deque 50 > cap 40) can never be sold, not even inside a kit
+	# after the T-497 cut (rule B4) Renji's deque is at the yen-shop cap, so it can be sold inside a kit; the
+	# refusal rule for parts above the cap itself is covered by shop_t491 (ShopRules.kit_block)
 	var c2: ShopCatalog = (ShopCatalog.main().duplicate() as ShopCatalog)
 	var kit := KitDef.new()
 	kit.id = &"test_renji"
@@ -106,9 +107,9 @@ func test_nothing_with_performance_is_sold_for_gems() -> void:
 	c2.kits = [kit]
 	ShopCatalog.use_for_tests(c2)
 	(gs.profile["campaign"]["stages"] as Dictionary)["f01"] = {"won": true}
-	check(not ShopRules.neutral(gs.part("deck_crown_renji"), c2), "deque do Renji passa do teto (achado da T-487)")
-	check(not gs.apply_action("shop_buy", _buy_arg("kit:test_renji", "gem")), "kit com peca acima da loja nao vende")
-	check(not gs.owns("deck_crown_renji"), "nada entregue")
+	check(ShopRules.neutral(gs.part("deck_crown_renji"), c2), "deque do Renji cortado ao teto da loja (T-497)")
+	check(gs.apply_action("shop_buy", _buy_arg("kit:test_renji", "gem")), "kit dentro do teto vende")
+	check(gs.owns("deck_crown_renji"), "peca entregue")
 	_end(store)
 
 

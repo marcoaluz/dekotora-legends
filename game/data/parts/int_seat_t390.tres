@@ -8,5 +8,6 @@ id = &"int_seat_t390"
 display_key = "part.int_seat_t390"
 slot = &"int_seat"
 rarity = &"comum"
+fame = 14
 shop_hidden = true
 unlock_flag = &"interior_t391"

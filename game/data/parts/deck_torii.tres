@@ -12,5 +12,6 @@ weight_kg = 90.0
 durability = 40.0
 accessory_id = "deck_torii"
 rarity = &"rara"
+fame = 30
 shop_hidden = true
 unlock_flag = &"rare_roofs_t382"

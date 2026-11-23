@@ -12,5 +12,6 @@ weight_kg = 110.0
 durability = 45.0
 accessory_id = "deck_pagoda"
 rarity = &"rara"
+fame = 30
 shop_hidden = true
 unlock_flag = &"rare_roofs_t382"
