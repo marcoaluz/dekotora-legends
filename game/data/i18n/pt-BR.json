@@ -2085,7 +2085,7 @@
  "profile.name.button": "TROCAR NOME",
  "profile.name.free_first": "A primeira troca é grátis.",
  "profile.name.free": "Troca grátis.",
- "profile.name.cost": "Esta troca custa %d moedas (em breve).",
+ "profile.name.cost": "Esta troca custa %d gemas (em breve).",
  "profile.name.done": "Nome trocado: %s",
  "profile.name.why.same": "Esse já é o seu nome.",
  "profile.name.why.no_coins": "A troca paga ainda não está disponível.",
@@ -2285,5 +2285,14 @@
  "shop.pack.gems_2875": "Baú de gemas",
  "shop.pack.gems_6000": "Carga cheia de gemas",
  "shop.pack.gems_starter": "Pacote de estreia",
- "shop.pass.s1": "Festival das Lanternas"
+ "shop.pass.s1": "Festival das Lanternas",
+ "shop.kit.kit_daigo": "Kit do Daigo Tanaka",
+ "shop.kit.kit_reika": "Kit da Reika Nakamura",
+ "shop.kit.kit_takeshi": "Kit do Takeshi Mori",
+ "shop.kit.kit_ren": "Kit do Ren Kurogane",
+ "shop.kit.kit_miyuki": "Kit da Miyuki Kanzaki",
+ "shop.kit.kit_renji": "Kit do Renji Kuroda",
+ "shop.kit.kit_renji_alt": "Kit alternativo do Renji Kuroda",
+ "shop.kit.kit_daichi": "Kit do Daichi Shirogane",
+ "shop.kit.kit_daichi_alt": "Kit alternativo do Daichi Shirogane"
 }

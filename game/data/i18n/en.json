@@ -2085,7 +2085,7 @@
  "profile.name.button": "CHANGE NAME",
  "profile.name.free_first": "The first change is free.",
  "profile.name.free": "Free change.",
- "profile.name.cost": "This change costs %d coins (coming soon).",
+ "profile.name.cost": "This change costs %d gems (coming soon).",
  "profile.name.done": "Name changed: %s",
  "profile.name.why.same": "That is already your name.",
  "profile.name.why.no_coins": "Paid changes are not available yet.",
@@ -2285,5 +2285,14 @@
  "shop.pack.gems_2875": "Chest of gems",
  "shop.pack.gems_6000": "Full load of gems",
  "shop.pack.gems_starter": "Starter pack",
- "shop.pass.s1": "Lantern Festival"
+ "shop.pass.s1": "Lantern Festival",
+ "shop.kit.kit_daigo": "Daigo Tanaka kit",
+ "shop.kit.kit_reika": "Reika Nakamura kit",
+ "shop.kit.kit_takeshi": "Takeshi Mori kit",
+ "shop.kit.kit_ren": "Ren Kurogane kit",
+ "shop.kit.kit_miyuki": "Miyuki Kanzaki kit",
+ "shop.kit.kit_renji": "Renji Kuroda kit",
+ "shop.kit.kit_renji_alt": "Renji Kuroda alternative kit",
+ "shop.kit.kit_daichi": "Daichi Shirogane kit",
+ "shop.kit.kit_daichi_alt": "Daichi Shirogane alternative kit"
 }
