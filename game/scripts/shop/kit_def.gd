@@ -1,8 +1,11 @@
 class_name KitDef
 extends Resource
-## T-489: a boss kit (docs/LOJA_PROPOSTA.md section 2). STRUCTURE ONLY: no kit is filled in yet (the parts of bosses
-## 1-5 and the prices wait for Marco, questions 9.3 / 9.4). Fixed content listed piece by piece before buying; a kit
-## part is never sold loose in the common shop. The boss paints stay a free prize (they are not in `parts`).
+## T-489: a boss kit (docs/LOJA_PROPOSTA.md section 2). Fixed content listed piece by piece before buying; a kit part
+## is never sold loose in the common shop (a single part, 200 gems, only on the kit screen). The boss paints stay a free
+## prize (2nd win on bosses 1-5) and are not in `parts`. Marco (T-491): option D for bosses 1-5 (1 new signature part +
+## 3 crest variants each, kit 500 gems; the parts are still to be made, so those kits have no `parts` and are never
+## sold); Renji 1.200 / 900 (alternative), Daichi 1.300 / 1.000; the kit opens on the 1st win, Daichi's with the whole
+## Campaign. A kit with no parts, or with a part above the yen shop (Destaque / weight / durability), is never sold.
 
 const UNLOCK_FIRST_WIN := "first_win"                  # beat the boss once in the Campaign
 const UNLOCK_CAMPAIGN := "campaign_complete"           # whole Campaign done (Daichi)

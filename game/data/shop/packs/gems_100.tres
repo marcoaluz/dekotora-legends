@@ -11,5 +11,6 @@ gems = 100
 bonus = 0
 usd_ref_cents = 99
 one_per_account = false
+brl_ref_cents = 499
 hidden_for_minors = false
 provisorio = true

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="KitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/kit_def.gd" id="1_kit"]
+
+[resource]
+script = ExtResource("1_kit")
+id = &"kit_daigo"
+display_key = "shop.kit.kit_daigo"
+boss = "boss_kanto"
+parts = PackedStringArray()
+gems_price = 500
+single_part_gems = 200
+unlock = "first_win"
+alternative = false
+provisorio = true

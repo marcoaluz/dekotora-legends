@@ -3,9 +3,10 @@ extends RefCounted
 ## T-485: price of changing the driver name in the Profile. Economy frozen (docs/ECONOMIA.md): no real price.
 ##  - The first change is always free.
 ##  - The next ones cost something ONLY with the switch `perfil_troca_nome_custo` ON (data/economy/flags.tres, OFF) and
-##    a price above zero in the coin stub (ProfileCoins.RENAME_PRICE = 0 today). Switch off = always free.
+##    a price above zero (ProfileCoins.rename_price = ShopCatalog.rename_gems, 100 gems, Marco T-491). Switch off =
+##    always free.
 ##  - With a price, the payment goes through the coin stub, which today never has coins: the change is refused with
-##    "em breve" (nothing is charged). PRECISA MARCO: decide the price and the currency.
+##    "em breve" (nothing is charged).
 ## The account server keeps its own rule (1 free, then 1 every 30 days, T-456) when the account is on.
 
 const FLAG := "perfil_troca_nome_custo"

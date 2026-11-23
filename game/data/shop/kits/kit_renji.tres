@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="KitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/kit_def.gd" id="1_kit"]
+
+[resource]
+script = ExtResource("1_kit")
+id = &"kit_renji"
+display_key = "shop.kit.kit_renji"
+boss = "boss_suit"
+parts = PackedStringArray("deck_crown_renji", "fb_deco_renji", "grille_deco_renji", "hub_deco_renji", "rb_deco_renji", "rocket_deco_renji", "skirt_deco_renji", "stack_deco_renji", "underglow_deco_renji", "visor_deco_renji")
+gems_price = 1200
+single_part_gems = 200
+unlock = "first_win"
+alternative = false
+provisorio = true

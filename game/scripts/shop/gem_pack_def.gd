@@ -10,8 +10,9 @@ extends Resource
 @export var gems: int = 0                       # base gems
 @export var bonus: int = 0                      # bonus gems (always gems, never yen)
 @export var usd_ref_cents: int = 0              # reference only (Marco's scale: 100 gems = US$ 0,99)
+@export var brl_ref_cents: int = 0              # reference only: round R$ price (Marco, T-491); the final one is the Play's
 @export var one_per_account: bool = false       # starter pack
-@export var hidden_for_minors: bool = false     # docs/LOJA_PROPOSTA.md 8.5 (the R$ 250 pack)
+@export var hidden_for_minors: bool = false     # never shown to 13-17 (Marco, T-491: the R$ 250 pack)
 @export var extra_items: PackedStringArray = [] # fixed items that come with it (part ids; none exist yet)
 @export var provisorio: bool = true
 

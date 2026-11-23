@@ -127,7 +127,9 @@ func test_rename_is_free_with_the_switch_off() -> void:
 	check(not bool(r3["ok"]) and String(r3["why"]) == "no_coins", "sem moeda: troca recusada")
 	check_eq(fs.player_name, "Lua de Nagoya", "nome continua")
 	ProfileCoins.test_price = -1
-	check_eq(NameChange.cost(gs.profile), 0, "economia congelada: preco 0 = gratis mesmo ligado")
+	check_eq(NameChange.cost(gs.profile), 100, "T-491: preco do catalogo = 100 gemas (Marco)")
+	var r4: Dictionary = ProfileActions.rename(gs, "Raio de Kobe", fs)
+	check(not bool(r4["ok"]) and String(r4["why"]) == "no_coins", "gemas so no servidor: stub recusa, nada cobrado")
 	EconomyFlags.use_for_tests(null)
 	EconomyFlags.reset_cache()
 	check(EconomyFlags.NAMES.has(NameChange.FLAG), "interruptor listado nas Opcoes > Avancado")

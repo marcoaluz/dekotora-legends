@@ -1,16 +1,17 @@
 class_name ProfileCoins
 extends RefCounted
-## T-485: HOOK ONLY (stub), like GemProvider. The coin a name change would cost after the first one (switch
-## `perfil_troca_nome_custo`). Economy frozen: no price (0) and no balance; spend() always answers "unavailable".
-## PRECISA MARCO: price and currency (yen? gems?) before turning the switch on.
+## T-485: HOOK ONLY (stub), like GemProvider. What a name change costs after the first one (switch
+## `perfil_troca_nome_custo`, OFF). Marco (T-491): the currency is GEMS and the price is ShopCatalog.rename_gems (100);
+## the 1st change stays free. The gems live on the server (Wallet + ShopActions), so this stub still has no balance and
+## spend() always answers "unavailable": with the switch on the change is refused, nothing is charged. Wiring it to
+## the server wallet (and the VIP weekly change) is the VIP task, not this hook.
 
-const RENAME_PRICE: int = 0                 # placeholder: 0 = not priced yet (the change stays free)
-## Tests: force a price (-1 = use RENAME_PRICE).
+## Tests: force a price (-1 = the catalog's rename_gems).
 static var test_price: int = -1
 
 
 static func rename_price() -> int:
-	return test_price if test_price >= 0 else RENAME_PRICE
+	return test_price if test_price >= 0 else maxi(ShopCatalog.main().rename_gems, 0)
 
 
 static func balance() -> int:

@@ -77,7 +77,10 @@ func test_nothing_with_performance_is_sold_for_gems() -> void:
 	check(n_gem > 0, "ha pecas com preco em gema no catalogo (proposta)")
 	for id in ["eng_v8", "eng_i6_tuned", "turbo_twin", "turbo_single", "exh_straight", "exh_stack", "jake_brake", "sport_tires"]:
 		check_eq(ShopCatalog.mech_sale_type(id), ShopCatalog.SO_IENE, "mecanica so com iene: " + id)
-	for k in cat.kits:
+	for k in cat.kits:                              # T-491: a kit is sold only when every part is inside the yen shop
+		var block: String = ShopRules.kit_block(k, cat)
+		if block != "":
+			continue                                    # not sellable (tested in test_shop_t491)
 		for pid in k.parts:
 			var kd: PartDef = load("res://data/parts/%s.tres" % pid) as PartDef
 			check(kd != null and ShopRules.neutral(kd, cat), "peca do kit %s dentro da loja de iene: %s" % [k.id, pid])
@@ -508,7 +511,8 @@ func test_catalog_is_data_and_provisional() -> void:
 		totals.append(p.total_gems())
 	check_eq(totals, [100, 525, 1100, 2875, 6000, 500], "pacotes da proposta (secao 4)")
 	check(cat.pack("gems_6000").hidden_for_minors, "pacote grande escondido para menores")
-	check(cat.kits.is_empty(), "kits ainda sem conteudo (esperam o Marco)")
+	for k in cat.kits:
+		check(k.provisorio, "kit provisorio: " + String(k.id))
 	var gs: Node = GAME_STATE_SCRIPT.new()
 	var tests: Dictionary = {"int_seat_t390": ShopCatalog.SO_GEMA, "deck_torii": ShopCatalog.PASSE,
 		"deck_crown_renji": ShopCatalog.KIT_CHEFE, "mural_ryu_t337": ShopCatalog.KIT_CHEFE, "fb_basic": ShopCatalog.SO_IENE}

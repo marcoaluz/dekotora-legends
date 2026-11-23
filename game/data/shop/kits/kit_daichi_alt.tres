@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="KitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/shop/kit_def.gd" id="1_kit"]
+
+[resource]
+script = ExtResource("1_kit")
+id = &"kit_daichi_alt"
+display_key = "shop.kit.kit_daichi_alt"
+boss = "boss_oyabun"
+parts = PackedStringArray("deck_torii_daichi", "fb_samurai_daichi", "grille_ryujin_daichi", "rb_uroko_daichi", "rocket_ryu_missile_daichi", "roofbox_shrine_daichi", "visor_ryu_megane_daichi", "visor_ryu_uroko_daichi")
+gems_price = 1000
+single_part_gems = 200
+unlock = "campaign_complete"
+alternative = true
+provisorio = true

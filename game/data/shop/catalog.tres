@@ -11,6 +11,15 @@
 [ext_resource type="Resource" path="res://data/shop/packs/gems_starter.tres" id="9_pstart"]
 [ext_resource type="Resource" path="res://data/shop/pass_s1.tres" id="10_pass"]
 [ext_resource type="Resource" path="res://data/shop/vip.tres" id="11_vip"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_daigo.tres" id="12_kit_daigo"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_reika.tres" id="13_kit_reika"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_takeshi.tres" id="14_kit_takeshi"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_ren.tres" id="15_kit_ren"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_miyuki.tres" id="16_kit_miyuki"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_renji.tres" id="17_kit_renji"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_renji_alt.tres" id="18_kit_renji_alt"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_daichi.tres" id="19_kit_daichi"]
+[ext_resource type="Resource" path="res://data/shop/kits/kit_daichi_alt.tres" id="20_kit_daichi_alt"]
 
 [resource]
 script = ExtResource("1_cat")
@@ -43,7 +52,14 @@ rush_repair_gems_by_rarity = {
 "rara": 40
 }
 gem_shortcuts_per_day = 2
+rename_gems = 100
+rename_cooldown_days = 30
+truck_slots_free = 1
+truck_slot_gems = PackedInt32Array(800, 1500)
+min_age = 13
+adult_age = 18
+minor_monthly_limit_brl_cents = 10000
 packs = Array[ExtResource("2_pack")]([ExtResource("4_p100"), ExtResource("5_p525"), ExtResource("6_p1100"), ExtResource("7_p2875"), ExtResource("8_p6000"), ExtResource("9_pstart")])
-kits = Array[ExtResource("3_kit")]([])
+kits = Array[ExtResource("3_kit")]([ExtResource("12_kit_daigo"), ExtResource("13_kit_reika"), ExtResource("14_kit_takeshi"), ExtResource("15_kit_ren"), ExtResource("16_kit_miyuki"), ExtResource("17_kit_renji"), ExtResource("18_kit_renji_alt"), ExtResource("19_kit_daichi"), ExtResource("20_kit_daichi_alt")])
 season_pass = ExtResource("10_pass")
 vip = ExtResource("11_vip")

@@ -37,6 +37,21 @@ const YEN_TYPES: Array[String] = [SO_IENE, IENE_OU_GEMA]
 @export var refuel_gems: int = 0
 @export var rush_repair_gems_by_rarity: Dictionary = {}
 @export var gem_shortcuts_per_day: int = 0               # Marco (T-456): 2 per day
+## Name change (Marco, T-491): the 1st is free, the next ones cost `rename_gems`; without VIP 1 per `rename_cooldown_days`
+## (the account server's 30-day rule, T-456); VIP: VipDef.rename_cooldown_days (1 per week).
+@export var rename_gems: int = 0
+@export var rename_cooldown_days: int = 0
+## Truck slots (Marco, T-491): `truck_slots_free` slot(s) to start, then one gem slot per price in `truck_slot_gems`
+## (cap = free + gem slots = 3; VIP adds VipDef.extra_truck_slots = 4). Players who already own more trucks keep all of
+## them as a courtesy (the migration is the truck-slot task, not here).
+@export var truck_slots_free: int = 0
+@export var truck_slot_gems: PackedInt32Array = []
+## Minors (Marco, T-491; docs/TERMOS_LEGAIS.md section 2): under `min_age` the game is blocked; from `min_age` to
+## `adult_age - 1` real-money purchases are OFF until the guardian turns them on, and then capped at
+## `minor_monthly_limit_brl_cents` per month; packs with hidden_for_minors are never shown to them.
+@export var min_age: int = 0
+@export var adult_age: int = 0
+@export var minor_monthly_limit_brl_cents: int = 0
 @export var packs: Array[GemPackDef] = []
 @export var kits: Array[KitDef] = []
 @export var season_pass: PassDef = null
@@ -136,6 +151,31 @@ func product(product_id: String) -> Dictionary:
 	if vip != null and vip.product_id == product_id:
 		return {"kind": "vip", "def": vip}
 	return {}
+
+
+## Packs a player of this age may see (13-17: no hidden_for_minors pack). age < 0 = unknown: treated as a minor.
+func visible_packs(age: int) -> Array[GemPackDef]:
+	var minor: bool = age < 0 or age < adult_age
+	var out: Array[GemPackDef] = []
+	for p in packs:
+		if p != null and not (minor and p.hidden_for_minors):
+			out.append(p)
+	return out
+
+
+## Truck slots this player may use: the free ones + the gem slots bought (never above the list) + VIP's.
+func truck_slot_cap(gem_slots_bought: int, vip_active: bool) -> int:
+	var n: int = truck_slots_free + clampi(gem_slots_bought, 0, truck_slot_gems.size())
+	if vip_active and vip != null:
+		n += vip.extra_truck_slots
+	return n
+
+
+## Gems of the NEXT truck slot (0 = none left to buy).
+func next_truck_slot_gems(gem_slots_bought: int) -> int:
+	if gem_slots_bought < 0 or gem_slots_bought >= truck_slot_gems.size():
+		return 0
+	return truck_slot_gems[gem_slots_bought]
 
 
 ## Gems of a time shortcut (GemProvider.cost). 0 = not priced.

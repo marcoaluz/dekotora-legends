@@ -122,16 +122,14 @@ static func _kit_refusal(gs: Node, cat: ShopCatalog, id: String, pay: String) ->
 	if not ShopFlags.is_on("loja_kits_chefes"):
 		return Tr.t("shop.reason.soon")
 	var k: KitDef = cat.kit(id)
-	if k == null or k.gems_price <= 0 or pay != "gem":
+	if k == null or pay != "gem":
 		return Tr.t("shop.reason.bad_offer")
 	if (Wallet.ensure(gs.profile)["items"] as Dictionary).has("kit:" + id):
 		return Tr.t("reason.owned")
 	if not ShopRules.kit_unlocked(gs.profile, k):
 		return Tr.t("shop.reason.kit_locked")
-	for pid in k.parts:
-		var d: PartDef = gs.part(String(pid))
-		if d == null or RetiredParts.has(String(pid)) or not ShopRules.neutral(d, cat):
-			return Tr.t("shop.reason.bad_offer")      # a kit part above the yen shop is never sold (LOJA_PROPOSTA 1.3)
+	if ShopRules.kit_block(k, cat) != "":
+		return Tr.t("shop.reason.bad_offer")          # no price, parts not made yet (T-491) or above the yen shop (1.3)
 	return ""
 
 

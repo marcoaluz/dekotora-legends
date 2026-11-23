@@ -6,6 +6,9 @@
 script = ExtResource("1_vip")
 product_id = "vip_monthly"
 usd_ref_cents_month = 299
-benefits = PackedStringArray("second_mechanic", "daily_repair_voucher", "extra_presets", "monthly_visual", "badge")
+brl_ref_cents_month = 1490
+benefits = PackedStringArray("extra_truck_slot", "auto_throttle_online", "daily_repair_voucher", "weekly_rename", "photo_mode", "second_mechanic", "extra_presets", "monthly_visual", "badge")
 extra_presets = 5
+extra_truck_slots = 1
+rename_cooldown_days = 7
 provisorio = true

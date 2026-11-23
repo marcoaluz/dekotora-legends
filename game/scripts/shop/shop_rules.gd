@@ -86,6 +86,48 @@ static func gem_part_refusal(gs: Object, d: PartDef, cat: ShopCatalog = null) ->
 	return ""
 
 
+## Why a REAL-MONEY purchase is refused for this player ("" = the age rules allow it). Marco's rules (T-491,
+## docs/TERMOS_LEGAIS.md section 3): under 13 blocked; 13-17 off until the guardian turns purchases on, then at most
+## `minor_monthly_limit_brl_cents` per month and never a hidden_for_minors pack. age < 0 = unknown: treated as a minor.
+## Codes: "under_age" | "needs_guardian" | "hidden_for_minors" | "monthly_limit". Not wired to any screen yet, and it
+## never turns anything on: `compra_real` stays locked off (ShopFlags) whatever this answers.
+static func real_money_refusal(cat: ShopCatalog, age: int, guardian_on: bool, spent_month_brl_cents: int,
+		price_brl_cents: int, pack: GemPackDef = null) -> String:
+	if age >= 0 and age < cat.min_age:
+		return "under_age"
+	if age >= 0 and age >= cat.adult_age:
+		return ""
+	if not guardian_on:
+		return "needs_guardian"
+	if pack != null and pack.hidden_for_minors:
+		return "hidden_for_minors"
+	if spent_month_brl_cents + maxi(price_brl_cents, 0) > cat.minor_monthly_limit_brl_cents:
+		return "monthly_limit"
+	return ""
+
+
+## Can this kit be sold at all? "" = yes; "no_price" | "empty" (parts not made yet: bosses 1-5, T-491) |
+## "missing:<id>" | "retired:<id>" | "above_shop:<id>" (a part over the yen shop's cap: docs/LOJA_PROPOSTA.md 1.3.1).
+static func kit_block(k: KitDef, cat: ShopCatalog = null) -> String:
+	if cat == null:
+		cat = ShopCatalog.main()
+	if k == null or k.gems_price <= 0:
+		return "no_price"
+	if k.parts.is_empty():
+		return "empty"
+	for pid in k.parts:
+		var id: String = String(pid)
+		if RetiredParts.has(id):
+			return "retired:" + id
+		var path: String = PARTS_DIR + id + ".tres"
+		var d: PartDef = load(path) as PartDef if ResourceLoader.exists(path) else null
+		if d == null:
+			return "missing:" + id
+		if not neutral(d, cat):
+			return "above_shop:" + id
+	return ""
+
+
 ## Is the kit open for this profile? (beaten its boss once, or the whole Campaign for UNLOCK_CAMPAIGN)
 static func kit_unlocked(profile: Dictionary, k: KitDef) -> bool:
 	if k == null:
