@@ -203,6 +203,11 @@ static func fill_chips(chips: HBoxContainer, gs: Node) -> void:
 	for extra in [EcoUi.level_plate(gs), EcoUi.fuel_plate(gs)]:   # T-434: nivel e combustivel (so com os interruptores)
 		if extra != null:
 			chips.add_child(extra)
+	if TruckFleet.on() and TruckFleet.exists(gs.profile):   # T-500: qual caminhao esta em edicao (e se e o principal)
+		var es: int = TruckFleet.edit_slot(gs.profile)
+		var main: bool = es == TruckFleet.main_slot(gs.profile)
+		chips.add_child(GarageKitBars.plate("editing", "wheel", Tr.t("fleet.chip.editing"),
+			Tr.t("fleet.chip.main" if main else "fleet.chip.slot", [es + 1]), KitPalette.CHROME if main else KitPalette.LED_AMBER))
 
 
 ## Liga os botoes da barra de baixo a tela `scr` (garage_screen.gd): VOLTAR, vistas, rodas e dia/noite.

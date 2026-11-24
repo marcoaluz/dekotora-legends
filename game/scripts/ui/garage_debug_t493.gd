@@ -3,8 +3,8 @@ extends RefCounted
 ## Captures of T-493 (only with --demo, test profile, and the switch on: `--shop=vagas_caminhao` or `--shop=all`):
 ## `--t493=<case>` builds a fleet with the game's own functions (GameState.fleet_do) and opens MODELO > VAGAS.
 ## Cases: slots (overview: principal, free slot, gem slot 1.500, VIP slot), view (tap the pink box: it shows on the
-## platform with SET AS MAIN), free (free slot: CHOOSE TRUCK), blocked (gem slot: UNLOCK), pick (choosing the truck of
-## the free slot), locked (the VIP ended: which truck stays locked). Script of the prints: tools/capture_t493.sh.
+## platform with EDIT / SET AS MAIN, T-500), free (free slot: CHOOSE TRUCK), blocked (gem slot: UNLOCK), pick (choosing the
+## box of the free slot), locked (the VIP ended: which truck stays locked). Script of the prints: tools/capture_t493.sh.
 
 
 static func run(step: String, gs: Node) -> Dictionary:

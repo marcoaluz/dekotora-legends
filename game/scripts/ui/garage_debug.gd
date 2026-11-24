@@ -177,6 +177,8 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			out.merge(GarageDebugT273.run(a.substr(7), gs, stage), true)
 		elif a.begins_with("--t493=") and "--demo" in args:   # T-493: vagas de caminhao (com --shop=vagas_caminhao)
 			out.merge(GarageDebugT493.run(a.substr(7), gs), true)
+		elif a.begins_with("--t500=") and "--demo" in args:   # T-500: cabine + bau, editar qualquer caminhao, mecanica por caminhao
+			out.merge(GarageDebugT500.run(a.substr(7), gs), true)
 		elif a.begins_with("--slot="):
 			out["tab"] = "parts"
 			out["slot"] = a.substr(7)

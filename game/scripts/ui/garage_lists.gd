@@ -18,7 +18,7 @@ static func _grid(box: VBoxContainer) -> GridContainer:
 static func body_state(gs: Node, kind: String) -> int:
 	if String(gs.profile.get("body", "base")) == kind:
 		return GarageCards.State.INSTALLED
-	if gs.body_owned(kind):
+	if gs.body_owned(kind) and not FleetOps.needs_unit(gs, TruckUnits.BODY, kind):   # T-500: baú pago em outro caminhao = comprar
 		return GarageCards.State.OWNED
 	var bd: BodyDef = BodyDef.find(kind)
 	if bd != null and gs.fame() < bd.fame_required:
@@ -38,8 +38,8 @@ static func build_bodies(box: VBoxContainer, gs: Node, sel: String, on_tap: Call
 			"state": st, "price": EcoGame.body_price(bd.price) if bd != null else 0, "fame": bd.fame_required if bd != null else 0, "selected": String(k) == sel}
 		if st == GarageCards.State.INSTALLED:
 			info["status"] = Tr.t("garage.in_use")
-		elif TruckFleet.on() and TruckFleet.slot_of_body(gs.profile, String(k)) >= 0:   # T-493: ja e um caminhao de outra vaga
-			info["status"] = Tr.t("fleet.in_slot", [TruckFleet.slot_of_body(gs.profile, String(k)) + 1])
+		else:
+			unit_status(gs, TruckUnits.BODY, String(k), info)   # T-500: peca paga em outro caminhao / unidades livres
 		var c: PanelContainer = GarageCards.card(info, on_tap, on_accept)
 		g.add_child(c)
 		out[String(k)] = c
@@ -58,9 +58,28 @@ static func build_cabs(box: VBoxContainer, gs: Node, sel: String, on_tap: Callab
 		var info: Dictionary = {"id": String(k), "name": Tr.t("cab." + String(k)), "kind": "cabs", "fallback": "cabs",
 			"state": GarageCards.State.INSTALLED if on else GarageCards.State.OWNED, "selected": String(k) == sel,
 			"status": Tr.t("garage.in_use") if on else Tr.t("garage.free")}
+		if not on and TruckFleet.on() and TruckUnits.is_paid(TruckUnits.CAB, String(k)):   # T-500: cabine paga (hoje nenhuma)
+			info["price"] = TruckUnits.price(TruckUnits.CAB, String(k))
+			info.erase("status")
+			if FleetOps.needs_unit(gs, TruckUnits.CAB, String(k)):
+				info["state"] = GarageCards.State.BUY if gs.money() >= int(info["price"]) else GarageCards.State.NO_MONEY
+			unit_status(gs, TruckUnits.CAB, String(k), info)
 		var c: PanelContainer = GarageCards.card(info, on_tap, on_accept)
 		g.add_child(c)
 		out[String(k)] = c
+
+
+## T-500 (vagas ligadas): linha de estado de uma cabine/baú PAGO que nao esta no caminhao em edicao: "EM USO NA VAGA 2"
+## (todas as unidades em outros caminhoes: comprar outra) ou "LIVRE (1)" (unidades suas sem caminhao).
+static func unit_status(gs: Node, kind: String, id: String, info: Dictionary) -> void:
+	if not TruckFleet.on() or not TruckUnits.is_paid(kind, id):
+		return
+	if FleetOps.needs_unit(gs, kind, id):
+		var who: String = FleetOps.users_text(gs, kind, id)
+		if who != "":
+			info["status"] = Tr.t("fleet.used_in", [who])
+	elif kind == TruckUnits.CAB or gs.body_owned(id):
+		info["status"] = Tr.t("fleet.units_spare", [FleetOps.spare(gs, kind, id, TruckFleet.edit_slot(gs.profile))])
 
 
 # ---------------------------------------------------------------- mecanica

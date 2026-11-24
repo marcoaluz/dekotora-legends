@@ -107,17 +107,21 @@ func test_tap_truck_shows_it_and_set_as_main() -> void:
 	_sort(scene)
 	check_eq(String(scene.stage.fleet_view.get("body", "")), "graneleira", "tocar na vaga leva ao caminhao dela")
 	check_eq(scene.stage.truck.body_kind, "graneleira", "o palco montou a graneleira")
-	var b: Button = _primary(scene)
+	var b: Button = scene._right.find_child("SetMain", true, false) as Button
 	check(b != null and b.text == Tr.t("fleet.sheet.set_main"), "botao Definir como principal")
 	check(scene._right.find_child("RemoveTruck", true, false) != null, "e Tirar da vaga")
+	check_eq(_primary(scene).text, Tr.t("fleet.sheet.edit"), "T-500: a acao principal e EDITAR (qualquer caminhao)")
 	b.pressed.emit()
-	check_eq(String(gs.profile.get("body", "")), "graneleira", "virou o principal (o das corridas)")
-	check(scene.stage.fleet_view.is_empty(), "o principal e o caminhao do perfil")
+	check_eq(String(gs.truck_descriptor().get("body", "")), "graneleira", "virou o principal (o das corridas)")
+	check_eq(String(gs.profile.get("body", "base")), "base", "T-500: so a corrida mudou; a edicao continua na vaga 1")
 	check_eq(scene.stage.truck.body_kind, "graneleira", "continua na plataforma")
+	check(scene._right.find_child("SetMain", true, false) == null, "no principal nao ha Definir como principal")
 	var eb: Button = _primary(scene)
-	check(eb != null and eb.text == Tr.t("fleet.sheet.edit"), "no principal: EDITAR ESTE CAMINHAO")
-	scene.set_tab("parts")
-	check(scene.stage.fleet_view.is_empty(), "fora das vagas sempre o principal")
+	check(eb != null and eb.text == Tr.t("fleet.sheet.edit"), "EDITAR ESTE CAMINHAO")
+	eb.pressed.emit()
+	check_eq(String(gs.profile.get("body", "")), "graneleira", "agora a garagem mexe na graneleira")
+	check_eq(scene._tab, "parts", "foi para PECAS")
+	check(scene.stage.fleet_view.is_empty(), "fora das vagas o palco mostra o caminhao em edicao")
 	_close(scene)
 
 
@@ -133,7 +137,7 @@ func test_choose_truck_for_free_slot() -> void:
 	check_eq(GarageFleet.picking, 1, "escolhendo o caminhao da vaga 2")
 	check(scene._left.find_child("FleetModels", true, false) != null, "lista de modelos")
 	scene._select(GarageFleetPick.sel_body("base"))
-	check(_primary(scene).disabled, "o modelo do principal ja esta numa vaga")
+	check(not _primary(scene).disabled, "T-500: baú gratis entra mesmo que outro caminhao tenha um")
 	scene._select(GarageFleetPick.sel_body("alubox"))
 	check_eq(_primary(scene).text, Tr.t("fleet.pick.buy_put"), "modelo novo: COMPRAR E POR NA VAGA")
 	check_eq(String(scene.stage.fleet_view.get("body", "")), "alubox", "a plataforma mostra o modelo de fabrica")
@@ -169,10 +173,11 @@ func test_vip_ended_asks_which_truck_stays_locked() -> void:
 	var locked: Array = TruckFleet.data(gs.profile)["locked"]
 	check_eq(locked.size(), 1, "um trancado por padrao")
 	if d != null:
-		var other: String = "longo" if not locked.has("longo") else "leve"
-		check(d.buttons.has(other), "opcao de trancar outro")
-		(d.buttons[other] as Button).pressed.emit()
-		check_eq(Array(TruckFleet.data(gs.profile)["locked"]), [other], "trancou o escolhido")
+		var other: int = 1 if not locked.has(1) else 2
+		var who: String = String(TruckFleet.truck_at(gs.profile, other)["body"])
+		check(d.buttons.has(str(other)), "opcao de trancar outro")
+		(d.buttons[str(other)] as Button).pressed.emit()
+		check_eq(String(TruckFleet.truck_at(gs.profile, int(TruckFleet.data(gs.profile)["locked"][0]))["body"]), who, "trancou o escolhido")
 		check(not bool(TruckFleet.data(gs.profile)["pending"]), "escolha feita")
 	var c: Control = scene._cards.get(GarageFleet.sel_slot(3))
 	check(c != null and String(c.get_meta("fleet_state", "")) == TruckFleet.LOCKED_TRUCK, "trancado aparece na vaga do VIP")

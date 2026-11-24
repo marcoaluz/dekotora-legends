@@ -77,6 +77,15 @@ func _warm_behind_screen() -> void:
 	_building = false
 
 
+## T-500: saindo da garagem, o caminhao em edicao volta a ser o principal (o das corridas). Sem o redesenho: a tela ja
+## esta saindo da arvore.
+func _exit_tree() -> void:
+	if gs != null and gs.profile_changed.is_connected(_refresh):
+		gs.profile_changed.disconnect(_refresh)
+	if gs != null:
+		gs.fleet_end_edit()
+
+
 ## T-462: the fader keeps the loading screen while this is true.
 func is_building() -> bool:
 	return _building
@@ -508,8 +517,9 @@ func _preview_buy_install() -> void:
 
 
 ## Escolhe o modelo; se ainda nao foi comprado, compra (preco e Fama do BodyDef, T-218) ou avisa o que falta.
+## T-500 (vagas ligadas): baú pago que esta em outro caminhao = comprar mais um (a cabine fica).
 func pick_body(kind: String) -> void:
-	if not gs.body_owned(kind):
+	if not gs.body_owned(kind) or FleetOps.needs_unit(gs, TruckUnits.BODY, kind):
 		var why: String = gs.can_buy_body(kind)
 		if why != "":
 			flash(why)
@@ -522,15 +532,26 @@ func pick_body(kind: String) -> void:
 	AudioBus.play_ui("ui_select")
 	_sel = kind
 	if not gs.select_body(kind) and TruckFleet.on():   # T-273: a carga que sai guarda a montagem dela; a nova volta como estava
-		flash(Tr.t("fleet.reason.locked"))              # T-493: modelo de um caminhao trancado (o VIP acabou)
+		flash(gs.refusal_reason("select_body", kind))   # T-500: baú pago em outro caminhao
 		AudioBus.play_ui("ui_error")
 	_refresh()
 
 
 func pick_cab(kind: String) -> void:
-	AudioBus.play_ui("ui_select")
 	_sel = kind
-	gs.select_cab(kind)                             # T-273: idem para a cabine
+	if FleetOps.needs_unit(gs, TruckUnits.CAB, kind):   # T-500: cabine paga em outro caminhao = comprar outra
+		var why: String = gs.fleet_do("fleet_buy", "cab:" + kind)
+		if why != "":
+			flash(FleetOps.text(why))
+			AudioBus.play_ui("ui_error")
+		else:
+			AudioBus.play_ui("ui_buy")
+		_refresh()
+		return
+	AudioBus.play_ui("ui_select")
+	if not gs.select_cab(kind) and TruckFleet.on():  # T-273: idem para a cabine
+		flash(gs.refusal_reason("select_cab", kind))
+		AudioBus.play_ui("ui_error")
 	_refresh()
 
 

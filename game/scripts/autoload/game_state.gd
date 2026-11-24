@@ -191,6 +191,8 @@ func migrate_profile() -> bool:
 				changed = true
 	if FleetOps.ensure(self):                        # T-493: vagas de caminhao (so com vagas_caminhao; desligado nao mexe)
 		changed = true
+	if TruckFleet.on() and TruckFleet.editing_other(profile):   # T-500: ao carregar, o caminhao em edicao volta a ser o principal
+		changed = TruckSwap.swap_edit(profile, TruckFleet.main_slot(profile)) or changed
 	return changed
 
 
@@ -519,7 +521,7 @@ func can_buy_body(id: String) -> String:
 	var bd: BodyDef = BodyDef.find(id)
 	if bd == null:
 		return "?"
-	if body_owned(id):
+	if body_owned(id) and not FleetOps.needs_unit(self, TruckUnits.BODY, id):   # T-500: baú pago em outro caminhao = comprar outro
 		return Tr.t("reason.owned")
 	if fame() < bd.fame_required:
 		return Tr.t("garage.body_need_fame", [bd.fame_required])
@@ -537,8 +539,11 @@ func buy_body(id: String) -> bool:
 	pay_body(id)
 	# T-273: a carga nova comeca de fabrica (cor de fabrica + pecas de fabrica); a montagem da carga que sai fica guardada.
 	# T-240: vem com a cabine de fabrica (a montagem guardada dela, ou de fabrica); depois troca na garagem.
-	BuildOps.switch_to(self, id, bd.factory_cab if bd.factory_cab != "" else String(profile.get("cab", CabCatalog.DEFAULT)), true)
-	FleetOps.ensure(self)                           # T-493 (so com vagas_caminhao): o principal passa a ser este modelo
+	var cab: String = bd.factory_cab if bd.factory_cab != "" else String(profile.get("cab", CabCatalog.DEFAULT))
+	if TruckFleet.on():                             # T-500: trocar so o baú (o tamanho) mantem a cabine do caminhao
+		cab = String(profile.get("cab", CabCatalog.DEFAULT))
+	BuildOps.switch_to(self, id, cab, true)
+	FleetOps.ensure(self)                           # T-500 (so com vagas_caminhao): o caminhao em edicao leva o baú novo
 	save_profile()
 	_act("buy_body", id)
 	profile_changed.emit()
@@ -553,6 +558,8 @@ func pay_body(id: String) -> void:
 	CareerStats.note_spend(profile, "trucks", EcoGame.body_price(bd.price))   # T-485
 	if not profile.has("owned_bodies"):
 		profile["owned_bodies"] = {}
+	if TruckFleet.on():                             # T-500: mais uma unidade do baú pago (peca unica por caminhao)
+		TruckUnits.add_unit(profile, TruckUnits.BODY, id, bool((profile["owned_bodies"] as Dictionary).get(id, false)))
 	profile["owned_bodies"][id] = true
 	if not profile.has("factory_granted"):
 		profile["factory_granted"] = {}
@@ -594,6 +601,14 @@ func refusal_reason(action: String, arg: String) -> String:
 			return Tr.t("reason.unavailable") if d == null else can_buy(d)
 		"install":
 			return can_install(arg)
+	if TruckFleet.on():                              # T-500: baú/cabine paga em outro caminhao (desligado: como antes)
+		match action:
+			"select_body":
+				return FleetOps.text(FleetOps.piece_block(self, TruckUnits.BODY, arg)) if body_owned(arg) else Tr.t("reason.not_owned")
+			"select_cab":
+				return FleetOps.text(FleetOps.piece_block(self, TruckUnits.CAB, arg))
+			"buy_body":
+				return can_buy_body(arg)
 	return ""
 
 
@@ -1187,7 +1202,18 @@ func preview(changes: Dictionary) -> Dictionary:
 
 
 ## Descritor do caminhao do jogador (para TruckConfig.apply e para o servidor).
+## T-500: com outro caminhao em edicao (vagas_caminhao), o descritor e sempre o do PRINCIPAL (o das corridas).
 func truck_descriptor() -> Dictionary:
+	if TruckFleet.on() and TruckFleet.editing_other(profile):
+		var backup: Dictionary = profile
+		profile = TruckSwap.as_principal(backup)
+		var d: Dictionary = _descriptor()
+		profile = backup
+		return d
+	return _descriptor()
+
+
+func _descriptor() -> Dictionary:
 	var parts: Array = []
 	for d in installed_part_defs():
 		var own: Dictionary = profile["owned"][String(d.id)]
@@ -1216,13 +1242,12 @@ func truck_descriptor() -> Dictionary:
 func select_body(id: String) -> bool:
 	if BodyDef.find(id) == null or not body_owned(id):
 		return false
-	var fleet: String = FleetOps.select_body(self, id) if TruckFleet.on() else "pass"   # T-493: modelo de outra vaga
-	if fleet != "" and fleet != "pass":
-		return false                                 # caminhao trancado (o VIP acabou): nao vira o principal
+	if FleetOps.piece_block(self, TruckUnits.BODY, id) != "":
+		return false                                 # T-500: baú pago que esta em outro caminhao (compre outro)
 	_grant_factory_parts()                           # T-283: tampas de fabrica da graneleira (gratis) antes da 1a vez nela
-	if fleet == "pass" and id != String(profile.get("body", "base")):
+	if id != String(profile.get("body", "base")):
 		BuildOps.switch_to(self, id, String(profile.get("cab", CabCatalog.DEFAULT)))
-	FleetOps.ensure(self)                            # T-493: o caminhao principal acompanha o modelo novo
+	FleetOps.ensure(self)                            # T-500: o caminhao em edicao acompanha o baú novo
 	save_profile()
 	_act("select_body", id)
 	profile_changed.emit()
@@ -1233,10 +1258,12 @@ func select_body(id: String) -> bool:
 func select_cab(id: String) -> bool:
 	if not CabCatalog.is_valid(id):
 		return false
+	if FleetOps.piece_block(self, TruckUnits.CAB, id) != "":
+		return false                                 # T-500: cabine paga que esta em outro caminhao (compre outra)
 	if id != CabCatalog.normalize(profile.get("cab", "")):
 		FleetOps.ensure(self)                        # T-493 (so ligado): a frota existe antes da troca
 		BuildOps.switch_to(self, String(profile.get("body", "base")), id)
-	FleetOps.ensure(self)                            # T-493: o principal guarda a cabine nova
+	FleetOps.ensure(self)                            # T-500: o caminhao em edicao guarda a cabine nova
 	save_profile()
 	_act("select_cab", id)
 	profile_changed.emit()
@@ -1331,6 +1358,14 @@ func fleet_do(action: String, arg: String) -> String:
 		_act(action, arg)
 		profile_changed.emit()
 	return why
+
+
+## T-500: ao sair da garagem, o caminhao em edicao volta a ser o principal (acao de rede, o servidor faz igual).
+## Devolve true se trocou. Desligado ou ja no principal: nao faz nada.
+func fleet_end_edit() -> bool:
+	if not TruckFleet.on() or not TruckFleet.editing_other(profile):
+		return false
+	return fleet_do("fleet_edit", str(TruckFleet.main_slot(profile))) == ""
 
 
 ## T-493: cria/acerta a frota (VIP que venceu, vaga estornada) e grava se mudou. Desligado: nao faz nada.

@@ -30,13 +30,17 @@ static func body(box: VBoxContainer, scr: Node, kind: String) -> void:
 		GarageSheet.stat(box, "coins", Tr.t("garage.price"), Tr.yen(EcoGame.body_price(bd.price)), GarageStyle.GOLD)
 		GarageSheet.stat(box, "star", Tr.t("garage.fame_needed"), str(bd.fame_required),
 				GarageStyle.BAD if gs.fame() < bd.fame_required else GarageStyle.TEXT)
+	fleet_users(box, gs, TruckUnits.BODY, kind)       # T-500: em que outros caminhoes esta este baú
 	GarageSheet.section(box, "garage.sheet_actions")
-	if gs.body_owned(kind):
+	var need: bool = FleetOps.needs_unit(gs, TruckUnits.BODY, kind)
+	if gs.body_owned(kind) and not need:
 		var b: Button = GarageSheet.primary(box, Tr.t("garage.use_body"), "check")
 		b.pressed.connect(func() -> void: scr.pick_body(kind))
 	else:
 		var why: String = gs.can_buy_body(kind)
-		var bb: Button = GarageSheet.primary(box, Tr.t("garage.buy"), "coins")
+		if need and gs.body_owned(kind):              # T-500: o seu esta em outro caminhao: comprar mais um (a cabine fica)
+			GarageSheet.note(box, Tr.t("fleet.need_unit_body"), KitPalette.LED_AMBER)
+		var bb: Button = GarageSheet.primary(box, Tr.t("fleet.buy_another" if need and gs.body_owned(kind) else "garage.buy"), "coins")
 		bb.disabled = why != ""
 		bb.pressed.connect(func() -> void: scr.pick_body(kind))
 		GarageSheet.reason(box, why)
@@ -49,12 +53,30 @@ static func cab(box: VBoxContainer, scr: Node, kind: String) -> void:
 	var desc: String = Tr.t("cab.desc." + kind)
 	if desc != "cab.desc." + kind:
 		box.add_child(GarageStyle.text(desc, 12, GarageStyle.DIM))
-	GarageSheet.price(box, GarageCards.State.INSTALLED if kind == cur else GarageCards.State.OWNED, 0, 0,
-			Tr.t("garage.in_use") if kind == cur else Tr.t("garage.free"))
+	var need: bool = FleetOps.needs_unit(gs, TruckUnits.CAB, kind)   # T-500: cabine paga em outro caminhao (hoje nenhuma)
+	if need:
+		GarageSheet.price(box, GarageCards.State.BUY, TruckUnits.price(TruckUnits.CAB, kind), 0)
+	else:
+		GarageSheet.price(box, GarageCards.State.INSTALLED if kind == cur else GarageCards.State.OWNED, 0, 0,
+				Tr.t("garage.in_use") if kind == cur else Tr.t("garage.free"))
+	fleet_users(box, gs, TruckUnits.CAB, kind)
 	GarageSheet.section(box, "garage.sheet_actions")
-	var b: Button = GarageSheet.primary(box, Tr.t("garage.use_cab"), "check")
-	b.disabled = kind == cur
+	if need:
+		GarageSheet.note(box, Tr.t("fleet.need_unit_cab"), KitPalette.LED_AMBER)
+	var b: Button = GarageSheet.primary(box, Tr.t("fleet.buy_another") if need else Tr.t("garage.use_cab"), "coins" if need else "check")
+	var why: String = FleetOps.text(FleetOps.buy_block(gs, TruckUnits.CAB, kind)) if need else ""
+	b.disabled = kind == cur or why != ""
+	GarageSheet.reason(box, why)
 	b.pressed.connect(func() -> void: scr.pick_cab(kind))
+
+
+## T-500 (vagas ligadas): "Em outros caminhões: vaga 2, 3" para uma cabine/baú (grátis pode estar em vários; pago, em um).
+static func fleet_users(box: VBoxContainer, gs: Node, kind: String, id: String) -> void:
+	if not TruckFleet.on() or not TruckFleet.exists(gs.profile):
+		return
+	var who: String = FleetOps.users_text(gs, kind, id)
+	if who != "":
+		GarageSheet.stat(box, "truck", Tr.t("fleet.other_trucks"), Tr.t("fleet.slots_list", [who]))
 
 
 # ---------------------------------------------------------------- mecanica

@@ -46,6 +46,10 @@ const YEN_TYPES: Array[String] = [SO_IENE, IENE_OU_GEMA]
 ## them as a courtesy (the migration is the truck-slot task, not here).
 @export var truck_slots_free: int = 0
 @export var truck_slot_gems: PackedInt32Array = []
+## T-500: yen price of each cab (cab id -> base price, scaled like the models by EcoGame.body_price). Empty = every cab is
+## free (today): a free cab can be on any number of trucks; a PAID one is one unit per truck (TruckUnits). Only counts
+## with `vagas_caminhao` on (switch off = cabs free, as always).
+@export var truck_cab_yen: Dictionary = {}
 ## Minors (Marco, T-491; docs/TERMOS_LEGAIS.md section 2): under `min_age` the game is blocked; from `min_age` to
 ## `adult_age - 1` real-money purchases are OFF until the guardian turns them on, and then capped at
 ## `minor_monthly_limit_brl_cents` per month; packs with hidden_for_minors are never shown to them.

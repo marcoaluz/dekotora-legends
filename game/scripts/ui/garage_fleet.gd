@@ -1,9 +1,10 @@
 class_name GarageFleet
 extends RefCounted
-## T-493: MODELO > VAGAS da garagem (only with the `vagas_caminhao` switch). Left: every slot as a platform card
+## T-493 + T-500: MODELO > VAGAS da garagem (only with the `vagas_caminhao` switch). Left: every slot as a platform card
 ## (FleetPlatform: blocked with tarp/chains/padlock and the gem price or the VIP seal -> free, empty platform -> the
-## truck). Right: the chosen slot (how to unlock it, CHOOSE TRUCK, or the truck with SET AS MAIN). Centre: the truck of
-## the chosen slot on the shed platform (GarageStage.fleet_view; the principal = the profile as always).
+## truck). Right: the chosen slot (how to unlock it, CHOOSE TRUCK, or the truck with EDIT THIS TRUCK and SET AS MAIN).
+## Centre: the truck of the chosen slot on the shed platform (GarageStage.fleet_view; the truck in editing = the profile).
+## T-500: EDIT works on ANY truck without making it the principal; SET AS MAIN only picks the race truck.
 ## Buying the SPACE (gems, server: shop_buy "slot:truck") and getting the TRUCK (a model owned, or bought with yen and
 ## Fame) are separate steps. Everything goes through GameState.fleet_do (saves, tells the network, redraws).
 
@@ -21,7 +22,7 @@ static func slot_of_sel(sel: String) -> int:
 
 
 static func default_sel(scr: Node) -> String:
-	return "" if picking >= 0 else sel_slot(TruckFleet.main_slot(scr.gs.profile))
+	return "" if picking >= 0 else sel_slot(TruckFleet.edit_slot(scr.gs.profile))
 
 
 static func truck_name(t: Dictionary) -> String:
@@ -50,7 +51,7 @@ static func build(fixed: VBoxContainer, box: VBoxContainer, scr: Node, sel: Stri
 	if picking >= 0:
 		GarageFleetPick.build(fixed, box, scr, sel, out)
 		return
-	var used: int = TruckFleet.trucks(gs.profile).size() - (TruckFleet.data(gs.profile).get("locked", []) as Array).size()
+	var used: int = TruckFleet.trucks(gs.profile).size() - TruckFleet.locked(gs.profile).size()
 	fixed.add_child(GarageKit.engraved(Tr.t("fleet.title"), "cargo", 12))
 	var cnt: Label = GarageStyle.text(Tr.t("fleet.count", [used, TruckFleet.cap(gs.profile, c, FleetOps.vip(gs))]), 11, GarageStyle.DIM)
 	cnt.name = "FleetCount"
@@ -85,6 +86,9 @@ static func card(gs: Node, st: Dictionary, selected: bool, on_tap: Callable, on_
 			if bool(st["main"]):
 				cs = GarageCards.State.INSTALLED
 				txt = Tr.t("fleet.state.main")
+			elif bool(st["edit"]):                         # T-500: em edicao sem ser o principal
+				txt = Tr.t("fleet.state.editing")
+				col = KitPalette.LED_AMBER
 		TruckFleet.LOCKED_TRUCK:
 			cs = GarageCards.State.LOCKED
 			txt = Tr.t("fleet.state.locked_truck")
@@ -107,6 +111,7 @@ static func card(gs: Node, st: Dictionary, selected: bool, on_tap: Callable, on_
 	c.set_meta("item_id", sel_slot(i))
 	c.set_meta("state", cs)
 	c.set_meta("fleet_state", s)
+	c.set_meta("fleet_edit", bool(st["edit"]))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 3)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -201,8 +206,9 @@ static func _truck(box: VBoxContainer, scr: Node, st: Dictionary) -> void:
 	var t: Dictionary = st["truck"]
 	var body: String = String(t["body"])
 	GarageSheet.section(box, "garage.sheet_data")
-	GarageSheet.stat(box, "truck", Tr.t("fleet.sheet.model"), truck_name(t))
-	GarageSheet.stat(box, "car_front", Tr.t("fleet.sheet.cab"), Tr.t("cab." + String(t.get("cab", ""))))
+	GarageSheet.stat(box, "truck", Tr.t("fleet.sheet.box"), truck_name(t))
+	GarageSheet.stat(box, "car_front", Tr.t("fleet.sheet.cab"), Tr.t("cab." + String(TruckNode.FIXED_CAB.get(body, t.get("cab", "")))))
+	GarageSheet.stat(box, "gauge", Tr.t("fleet.sheet.engine"), GarageLists.mech_name("engine", String(FleetOps.mech_of(gs, i).get("engine", ""))))
 	GarageSheet.stat(box, "wrench", Tr.t("fleet.sheet.parts"), str(FleetOps.parts_count(gs, i)))
 	GarageSheet.stat(box, "package", Tr.t("garage.capacity"), "%d t" % roundi(Contracts.capacity_t(body)))
 	if i < TruckFleet.courtesy(gs.profile) and TruckFleet.slot_kind(i, FleetOps.cat()) != TruckFleet.KIND_FREE:
@@ -214,18 +220,33 @@ static func _truck(box: VBoxContainer, scr: Node, st: Dictionary) -> void:
 		lb.name = "Primary"
 		lb.pressed.connect(func() -> void: ask_lock(scr))
 		return
-	if bool(st["main"]):
-		box.add_child(GarageStyle.text(Tr.t("fleet.sheet.main"), 12, GarageStyle.DIM))
-		var eb: Button = GarageSheet.primary(box, Tr.t("fleet.sheet.edit"), "paintbrush")
-		eb.name = "Primary"
-		eb.pressed.connect(func() -> void: scr.set_tab("parts"))
+	var main: bool = bool(st["main"])
+	var edit: bool = bool(st["edit"])
+	var say: String = Tr.t("fleet.sheet.main")
+	if edit and not main:
+		say = Tr.t("fleet.sheet.editing", [TruckFleet.main_slot(gs.profile) + 1])
+	elif not main:
+		say = Tr.t("fleet.sheet.parked")
+	box.add_child(GarageStyle.text(say, 12, GarageStyle.DIM))
+	var eb: Button = GarageSheet.primary(box, Tr.t("fleet.sheet.edit"), "paintbrush")
+	eb.name = "Primary"
+	eb.pressed.connect(func() -> void:          # T-500: editar qualquer caminhao, sem trocar o principal
+		if not edit:
+			var why: String = gs.fleet_do("fleet_edit", str(i))
+			if why != "":
+				_done(scr, why, "")
+				return
+			AudioBus.play_ui("ui_select")
+			scr.flash(Tr.t("fleet.edit_done", [i + 1, truck_name(t)]))
+		scr.set_tab("parts"))
+	if main:
 		return
-	box.add_child(GarageStyle.text(Tr.t("fleet.sheet.parked"), 12, GarageStyle.DIM))
-	var mb: Button = GarageSheet.primary(box, Tr.t("fleet.sheet.set_main"), "check")
-	mb.name = "Primary"
+	var mb: Button = GarageSheet.secondary(box, Tr.t("fleet.sheet.set_main"), "check")
+	mb.name = "SetMain"
 	mb.pressed.connect(func() -> void:
 		var why: String = gs.fleet_do("fleet_main", str(i))
 		_done(scr, why, Tr.t("fleet.main_done", [truck_name(t)])))
+	GarageSheet.note(box, Tr.t("fleet.sheet.main_hint"), KitPalette.TEXT_DIM)
 	var rb: Button = GarageSheet.secondary(box, Tr.t("fleet.sheet.remove"), "trash")
 	rb.name = "RemoveTruck"
 	rb.pressed.connect(func() -> void:
@@ -238,7 +259,7 @@ static func _truck(box: VBoxContainer, scr: Node, st: Dictionary) -> void:
 static func _done(scr: Node, why: String, ok_text: String) -> void:
 	if why != "":
 		AudioBus.play_ui("ui_error")
-		scr.flash(Tr.t("fleet.reason." + why) if not why.begins_with("!") else why.substr(1))
+		scr.flash(FleetOps.text(why))
 		return
 	AudioBus.play_ui("ui_buy")
 	scr.flash(ok_text)
@@ -249,18 +270,18 @@ static func _done(scr: Node, why: String, ok_text: String) -> void:
 static func ask_lock(scr: Node) -> DialogoDekotora:
 	var gs: Node = scr.gs
 	var p: Dictionary = gs.profile
-	var locked: Array = TruckFleet.data(p).get("locked", []) as Array
+	var locked: Array = TruckFleet.locked(p)
 	if locked.is_empty():
 		return null
 	var btns: Array = []
 	for t in TruckFleet.trucks(p):
-		var b: String = String(t["body"])
-		if int(t["slot"]) != TruckFleet.main_slot(p) and not locked.has(b):
-			btns.append({"id": b, "texto": Tr.t("body." + b), "estilo": "secundario", "nome": "Lock_" + b})
+		var s: int = int(t["slot"])
+		if s != TruckFleet.main_slot(p) and not locked.has(s):
+			btns.append({"id": str(s), "texto": slot_truck(t), "estilo": "secundario", "nome": "Lock_%d" % s})
 	btns.append({"id": "keep", "texto": Tr.t("fleet.choose.keep"), "estilo": "primario", "nome": "Keep"})
 	var names: PackedStringArray = []
-	for b2 in locked:
-		names.append(Tr.t("body." + String(b2)))
+	for s2 in locked:
+		names.append(slot_truck(TruckFleet.truck_at(p, int(s2))))
 	var c: ShopCatalog = FleetOps.cat()
 	var d: DialogoDekotora = Dialogos.mostrar({"nome": "FleetLockChoice", "titulo": Tr.t("fleet.choose.title"), "icone": "lock",
 		"texto": Tr.t("fleet.choose.text", [TruckFleet.trucks(p).size(), TruckFleet.cap(p, c, FleetOps.vip(gs)), ", ".join(names)]),
@@ -268,6 +289,12 @@ static func ask_lock(scr: Node) -> DialogoDekotora:
 	d.answered.connect(func(id: String) -> void:
 		if not is_instance_valid(scr):
 			return
-		var who: String = String(locked[0]) if id == "keep" else id
-		_done(scr, gs.fleet_do("fleet_lock", who), Tr.t("fleet.locked_done", [Tr.t("body." + who)])))
+		var who: int = int(locked[0]) if id == "keep" else int(id)
+		var nm: String = slot_truck(TruckFleet.truck_at(gs.profile, who))
+		_done(scr, gs.fleet_do("fleet_lock", str(who)), Tr.t("fleet.locked_done", [nm])))
 	return d
+
+
+## "VAGA 2 · Baú de alumínio" (the dialog buttons: two trucks may have the same box).
+static func slot_truck(t: Dictionary) -> String:
+	return "%s · %s" % [Tr.t("fleet.slot_n", [int(t.get("slot", 0)) + 1]), truck_name(t)]

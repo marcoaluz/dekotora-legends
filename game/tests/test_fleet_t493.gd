@@ -1,6 +1,7 @@
 extends TestCase
-## T-493: truck slots behind `vagas_caminhao` (docs/LOJA_PROPOSTA.md 1.6). One truck = one cargo model on a slot with
-## its cab and its build; the principal is the profile's usual truck (races). Switch off = the game exactly as before.
+## T-493: truck slots behind `vagas_caminhao` (docs/LOJA_PROPOSTA.md 1.6). T-500 revised what a truck is (cab + box,
+## principal = race truck only, any truck editable, mechanics per truck): these tests follow the T-500 rules; the new
+## ones are in test_fleet_t500.gd. Switch off = the game exactly as before.
 ## Run: godot --headless --path game -s res://tests/run_tests.gd -- --only=fleet_t493
 
 const GAME_STATE_SCRIPT := preload("res://scripts/autoload/game_state.gd")
@@ -37,6 +38,11 @@ func _buy_slot(gs: Node) -> bool:
 	return gs.apply_action("shop_buy", JSON.stringify({"offer": TruckFleet.OFFER, "pay": "gem", "price": 1}))
 
 
+func _slot_of(gs: Node, body: String) -> int:
+	var u: Array[int] = TruckUnits.users(gs.profile, TruckUnits.BODY, body)
+	return u[0] if not u.is_empty() else -1
+
+
 func test_switch_off_changes_nothing() -> void:
 	ShopFlags.use_for_tests(ShopFlags.new())
 	var store: ProfileStore = _store()
@@ -49,6 +55,7 @@ func test_switch_off_changes_nothing() -> void:
 	check(gs.select_cab("jac"), "troca de cabine como sempre")
 	check(not gs.profile.has(TruckFleet.KEY), "sem campo de frota no perfil")
 	check(not gs.apply_action("fleet_add", "1:base"), "acao de vaga recusada")
+	check(not gs.apply_action("fleet_edit", "0"), "T-500: editar outra vaga recusado")
 	check_eq(gs.refusal_reason("fleet_main", "1"), Tr.t("fleet.reason.off"), "motivo: desligado")
 	Wallet.credit_gems(gs.profile, 5000, false, "test")
 	check(not _buy_slot(gs), "vaga de gema nao vende desligada")
@@ -72,6 +79,7 @@ func test_migration_keeps_every_truck_as_courtesy() -> void:
 	check_eq(TruckFleet.trucks(gs.profile).size(), 3, "3 caminhoes: o atual + os 2 comprados")
 	check_eq(String(TruckFleet.truck_at(gs.profile, 0)["body"]), "base", "o atual e o principal, vaga 1")
 	check_eq(TruckFleet.main_slot(gs.profile), 0, "principal na vaga 1")
+	check_eq(TruckFleet.edit_slot(gs.profile), 0, "T-500: o principal e tambem o caminhao em edicao")
 	check_eq(TruckFleet.courtesy(gs.profile), 3, "3 vagas de cortesia")
 	check_eq(TruckFleet.cap(gs.profile, cat, false), 3, "cabem os 3 sem pagar nada")
 	check(TruckFleet.data(gs.profile)["locked"].is_empty(), "nenhum trancado")
@@ -90,7 +98,7 @@ func test_new_player_slot_states() -> void:
 	var cat: ShopCatalog = ShopCatalog.main()
 	check_eq(TruckFleet.slot_count(gs.profile, cat), 4, "4 vagas na tela (1 + 2 de gema + 1 VIP)")
 	var s0: Dictionary = TruckFleet.state(gs.profile, 0, cat, false)
-	check_eq([s0["state"], s0["main"]], [TruckFleet.OCCUPIED, true], "vaga 1 ocupada pelo principal")
+	check_eq([s0["state"], s0["main"], s0["edit"]], [TruckFleet.OCCUPIED, true, true], "vaga 1 ocupada pelo principal")
 	var s1: Dictionary = TruckFleet.state(gs.profile, 1, cat, false)
 	check_eq([s1["state"], s1["kind"], s1["gems"], s1["next"]], [TruckFleet.BLOCKED, "gem", 800, true], "vaga 2: 800, a proxima")
 	var s2: Dictionary = TruckFleet.state(gs.profile, 2, cat, false)
@@ -141,11 +149,14 @@ func test_add_truck_principal_and_independent_cabs() -> void:
 	check(not gs.apply_action("fleet_add", "1:leve"), "vaga ocupada recusa")
 	check_eq(gs.truck_descriptor()["body"], "base", "a corrida usa o principal")
 	check(gs.apply_action("fleet_main", "1"), "Definir como principal")
-	check_eq(String(gs.profile.get("body", "base")), "graneleira", "agora o principal e a graneleira")
 	check_eq(gs.truck_descriptor()["body"], "graneleira", "a corrida usa o novo principal")
+	check_eq(String(gs.profile.get("body", "base")), "base", "T-500: o caminhao em edicao continua o da vaga 1")
+	check(gs.apply_action("fleet_edit", "1"), "T-500: editar a graneleira")
+	check_eq(String(gs.profile.get("body", "base")), "graneleira", "agora a garagem mexe na graneleira")
 	check(gs.installed_id("visor") == "", "a cabine do caminhao 2 nao tem a viseira do 1 (mesma cabine, montagem propria)")
-	check(gs.apply_action("fleet_main", "0"), "volta ao 1")
+	check(gs.apply_action("fleet_edit", "0"), "volta a editar o 1")
 	check_eq(gs.installed_id("visor"), "visor_single_line", "a viseira do caminhao 1 voltou")
+	check(gs.apply_action("fleet_main", "0"), "o 1 volta a ser o principal")
 	check(not gs.apply_action("fleet_remove", "0"), "nao tira o principal da vaga")
 	store.release_all()
 	_off()
@@ -198,18 +209,19 @@ func test_vip_ends_player_picks_locked_truck() -> void:
 	gs.fleet_refresh()
 	var f: Dictionary = TruckFleet.data(gs.profile)
 	check_eq(TruckFleet.trucks(gs.profile).size(), 4, "nenhum caminhao some")
-	check_eq(Array(f["locked"]), ["leve"], "fica trancado o usado ha mais tempo (padrao)")
+	check_eq(Array(f["locked"]), [3], "fica trancado um caminhao, na vaga do VIP")
+	check_eq(String(TruckFleet.truck_at(gs.profile, 3).get("body", "")), "leve", "o usado ha mais tempo (padrao)")
 	check(bool(f["pending"]), "a tela pede a escolha do jogador")
 	check_eq(String(TruckFleet.state(gs.profile, 3, cat, false)["state"]), TruckFleet.LOCKED_TRUCK, "trancado fica na vaga do VIP")
-	check(not gs.select_body("leve"), "trancado nao vira principal pela lista de modelos")
-	check(not gs.apply_action("fleet_main", str(TruckFleet.slot_of_body(gs.profile, "leve"))), "nem pela vaga")
-	check(not gs.apply_action("fleet_lock", "base"), "o principal nunca fica trancado")
-	check(gs.apply_action("fleet_lock", "graneleira"), "o jogador escolhe a graneleira")
-	check_eq(Array(TruckFleet.data(gs.profile)["locked"]), ["graneleira"], "agora a graneleira e a trancada")
+	check(not gs.apply_action("fleet_main", "3"), "trancado nao vira principal")
+	check(not gs.apply_action("fleet_edit", "3"), "T-500: nem e editado")
+	check(not gs.apply_action("fleet_lock", "0"), "o principal nunca fica trancado")
+	check(gs.apply_action("fleet_lock", str(_slot_of(gs, "graneleira"))), "o jogador escolhe a graneleira")
+	check_eq(String(TruckFleet.truck_at(gs.profile, 3).get("body", "")), "graneleira", "agora a graneleira e a trancada")
 	check(not bool(TruckFleet.data(gs.profile)["pending"]), "escolha feita")
-	check(gs.select_body("leve"), "o leve voltou a poder ser principal")
-	check(gs.select_body("base"), "e volta ao base")
-	check(gs.apply_action("fleet_remove", str(TruckFleet.slot_of_body(gs.profile, "longo"))), "liberou uma vaga")
+	check(gs.apply_action("fleet_main", str(_slot_of(gs, "leve"))), "o leve voltou a poder ser principal")
+	check(gs.apply_action("fleet_main", "0"), "e volta ao base")
+	check(gs.apply_action("fleet_remove", str(_slot_of(gs, "longo"))), "liberou uma vaga")
 	check(TruckFleet.data(gs.profile)["locked"].is_empty(), "liberar uma vaga destranca a graneleira")
 	Wallet.set_entitlement(gs.profile, VipDef.ENTITLEMENT, "active", TimeProvider.now() + 86400)
 	check(gs.apply_action("fleet_add", "%d:longo" % TruckFleet.first_free(gs.profile, cat, true)), "assinou de novo: cabe o longo")
@@ -224,18 +236,20 @@ func test_select_body_and_parked_truck_comes_back() -> void:
 	Wallet.credit_gems(gs.profile, 800, false, "test")
 	_buy_slot(gs)
 	gs.apply_action("fleet_add", "1:leve")
-	check(gs.select_body("leve"), "escolher na lista um modelo de outra vaga = esse caminhao vira principal")
-	check_eq(TruckFleet.main_slot(gs.profile), 1, "principal na vaga 2")
-	check_eq(TruckFleet.trucks(gs.profile).size(), 2, "continua com 2 caminhoes")
+	check(gs.apply_action("fleet_edit", "1"), "edita o caminhao da vaga 2")
 	check(gs.buy(gs.part("visor_single_line")) and gs.install("visor_single_line"), "viseira no leve")
-	check(gs.select_body("longo"), "modelo fora da frota: troca o modelo do principal (como hoje)")
+	check(gs.select_body("longo"), "trocar o baú do caminhao em edicao (o tamanho)")
 	check_eq(String(TruckFleet.truck_at(gs.profile, 1)["body"]), "longo", "a vaga 2 agora tem o longo")
-	check_eq(gs.installed_id("visor"), "visor_single_line", "a cabine continua a mesma (so a carga trocou)")
-	gs.select_body("base")
-	check(gs.apply_action("fleet_remove", "1"), "tira o longo da vaga")
+	check_eq(gs.installed_id("visor"), "visor_single_line", "a cabine continua a mesma (so o baú trocou)")
+	check(gs.select_body("base"), "T-500: baú gratis pode estar em mais de um caminhao")
+	check_eq(TruckUnits.users(gs.profile, TruckUnits.BODY, "base").size(), 2, "dois caminhoes com o baú medio")
+	gs.select_body("longo")
+	check(gs.apply_action("fleet_remove", "1"), "tira o longo da vaga (estava em edicao)")
+	check_eq(TruckFleet.edit_slot(gs.profile), 0, "a edicao volta ao principal")
 	check_eq(TruckFleet.trucks(gs.profile).size(), 1, "vaga livre")
+	check(gs.installed_id("visor") == "", "o principal nunca teve a viseira")
 	check(gs.apply_action("fleet_add", "1:longo"), "poe de volta")
-	check(gs.apply_action("fleet_main", "1"), "principal")
+	check(gs.apply_action("fleet_edit", "1"), "edita")
 	check_eq(gs.installed_id("visor"), "visor_single_line", "voltou como estava (nada se perde)")
 	store.release_all()
 	_off()
@@ -252,7 +266,8 @@ func test_refund_of_gem_slot_locks_never_deletes() -> void:
 	ShopActions.apply_revocations(gs, r.get("revoked_tx", []) as Array)
 	check_eq(TruckFleet.gem_slots(gs.profile), 0, "vaga estornada")
 	check_eq(TruckFleet.trucks(gs.profile).size(), 2, "o caminhao continua guardado")
-	check_eq(Array(TruckFleet.data(gs.profile)["locked"]), ["leve"], "trancado")
+	var locked: Array = TruckFleet.data(gs.profile)["locked"]
+	check(locked.size() == 1 and String(TruckFleet.truck_at(gs.profile, int(locked[0])).get("body", "")) == "leve", "trancado")
 	store.release_all()
 	_off()
 
