@@ -1,7 +1,7 @@
 class_name MenuHome
 extends Control
 ## T-300: the main menu screen over the living yard: the chrome logo, a column of painted banners (Campaign, Freight,
-## Garage, Multiplayer, Quick race; T-311: the name alone, no icon), a row of three small banners (Settings, Driving
+## Garage, Multiplayer, Quick race, T-494 Shop; T-311: the name alone, no icon), a row of three small banners (Settings, Driving
 ## diary, Quit) with a gold icon over the name (T-309: no Japanese script in the UI), the money / fame / code plates at the top right and the CB radio at the bottom
 ## right. Behind the column a folding-screen panel painted with seigaiha (navy), a kumo band (wine) and gold edges.
 ## Signals: `spotlight(id)` when a banner gets focus, `chosen(id)` after its confirm animation.
@@ -17,6 +17,7 @@ const MAIN_ITEMS: Array = [
 	["garage", "menu.garage", ""],
 	["multiplayer", "menu.multiplayer", ""],
 	["quick", "menu.race_quick", ""],
+	["shop", "menu.shop", "", "menu.shop_sub"],       # T-494: the shop building of the yard (beta: "em breve")
 ]
 const SIDE_ITEMS: Array = [
 	["settings", "menu.settings", "settings"],
@@ -101,6 +102,8 @@ func _banner(it: Array, small: bool) -> MenuBanner:
 	var b := MenuBanner.new(id, Tr.t(String(it[1])), String(it[2]), MenuBannerLook.look_of(id), small)
 	if it.size() > 3 and String(it[3]) != "":
 		b.sub_text = Tr.t(String(it[3]))
+	if id == "shop" and not ShopEntry.is_open("loja"):   # T-494: beta = no promise of gems / VIP, only "em breve"
+		b.sub_text = Tr.t("menu.shop_sub_soon")
 	b.spotlight.connect(func(bid: String) -> void: spotlight.emit(bid))
 	b.confirmed.connect(func(bid: String) -> void: chosen.emit(bid))
 	banners.append(b)

@@ -167,6 +167,11 @@ func map_hit(_screen_pos: Vector2) -> bool:
 	return false
 
 
+## T-494: true when the screen point falls on the shop building (opens the shop door). None here.
+func shop_hit(_screen_pos: Vector2) -> bool:
+	return false
+
+
 func _input(event: InputEvent) -> void:
 	var vs: Vector2 = get_viewport().get_visible_rect().size
 	if event is InputEventMouseMotion and not OS.has_feature("mobile"):

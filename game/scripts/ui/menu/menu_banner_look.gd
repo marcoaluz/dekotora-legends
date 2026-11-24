@@ -13,6 +13,7 @@ const LOOKS: Dictionary = {
 	"freight": {"style": PLATE_WOOD, "pattern": JpPattern.Kind.ASANOHA, "cloth": Color("#3b2214"), "motif": Color("#6e4528"), "cell": 20.0},
 	"garage": {"style": PLATE_STEEL, "pattern": JpPattern.Kind.KIKKO, "cloth": Color("#1b2233"), "motif": Color("#33405c"), "cell": 16.0},
 	"multiplayer": {"style": ANDON, "pattern": JpPattern.Kind.KUMO, "cloth": Color("#f3e3c0"), "motif": Color("#d9b77c"), "cell": 24.0},
+	"shop": {"style": PLATE_WOOD, "pattern": JpPattern.Kind.KIKKO, "cloth": Color("#24100a"), "motif": Color("#6b4a1c"), "cell": 18.0},   # T-494
 	"quick": {"style": NOREN, "pattern": JpPattern.Kind.SAKURA, "cloth": Color("#0f1c44"), "motif": Color("#3d5a9e"), "cell": 22.0},
 	"settings": {"style": PLATE_STEEL, "pattern": JpPattern.Kind.ASANOHA, "cloth": Color("#151b2a"), "motif": Color("#2b3550"), "cell": 14.0},
 	"diary": {"style": NOREN, "pattern": JpPattern.Kind.SEIGAIHA, "cloth": Color("#14234a"), "motif": Color("#2f4a86"), "cell": 14.0},

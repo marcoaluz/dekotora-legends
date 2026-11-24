@@ -5,7 +5,8 @@ extends MenuBackdrop
 ## puffs, the engine murmurs; puddles reflect the neon, steam rises, moths circle the lamps, cars run on the
 ## expressway and a train passes now and then. Each menu banner has a place here (`spot_frame`): Campaign = the map on
 ## the terrace table, Freight = the freight counter, Garage = the workshop (T-329 garage; doors roll up), Multiplayer = the yard
-## with two parked rivals, plus the truck itself for Quick race / Settings / Diary. Pieces: MenuStopBuild (static
+## with two parked rivals, Shop = the shop building (T-494, MenuStopShop: its glass doors slide open), plus the truck
+## itself for Quick race / Settings / Diary. Pieces: MenuStopBuild (static
 ## props), MenuStopGround (wet ground), MenuStopLife (moving things). Quality: Settings.quality (phone = Media).
 
 const HEADLIGHT_S: float = 6.0          # headlights stay on after the horn
@@ -42,6 +43,8 @@ var bldg: Dictionary = {}
 var garage: Dictionary = {}
 ## T-392: props of the Campaign "office" (wall clock with the real time, our Japan map on the glass, mug...); null without.
 var office: PropDecor
+## T-494: the SHOP building (MenuStopShop: sliding doors, LOJA sign, turning gem); empty with --no-t494.
+var loja: Dictionary = {}
 
 
 func _build_scene() -> void:
@@ -74,6 +77,8 @@ func _build_scene() -> void:
 		door = ws["door"]
 		_inside = ws["inside"]
 		ground.add_light(Vector3(MenuStopBuild.WORKSHOP_X - 0.25, 6.4, MenuStopBuild.DOOR_Z), MenuStopBuild.NEON_CYAN, 0.9, 2.5)
+	if MenuStopShop.enabled():
+		loja = MenuStopShop.build(self, q)
 	var tower: Label3D = MenuStopBuild.tower(self)
 	var posts: Array[Vector3] = [Vector3(6.2, 0, -2.0), Vector3(-6.2, 0, 5.0), Vector3(6.2, 0, -24.0), Vector3(-7.0, 0, -22.0)]
 	var heads: Array[Vector3] = MenuStopBuild.lamps(self, posts, 2 if q <= 1 else 3)
@@ -144,11 +149,15 @@ func spot_frame(id: String) -> Dictionary:
 			return {"target": Vector3(0.9, 2.4, -10.4), "dist": 6.8, "az": 52.0, "el": 11.0, "shift": 0.12}
 		"quit":
 			return {"target": Vector3(0.0, 2.0, -2.0), "dist": 34.0, "az": 48.0, "el": 20.0, "shift": 0.1, "len_k": 0.0}
+		"shop":                                          # T-494: the shop front, sign and sliding doors
+			return MenuStopShop.spot_frame() if not loja.is_empty() else {}
 	return {}
 
 
 func _spot_changed(id: String) -> void:
 	_door_goal = 1.0 if id == "garage" else 0.0
+	if not loja.is_empty():
+		loja["goal"] = 1.0 if id == "shop" else 0.0
 	if mechanic != null:                             # T-368: he looks up from the map, waves, and goes back to it
 		if id == "campaign":
 			mechanic.interrupt("wave", 2.8)
@@ -249,6 +258,11 @@ func map_hit(screen_pos: Vector2) -> bool:
 	return office != null and office.map_hit(cam, screen_pos)
 
 
+## T-494: the front of the shop building is clickable (opens the shop door).
+func shop_hit(screen_pos: Vector2) -> bool:
+	return MenuStopShop.hit(loja, cam, screen_pos)
+
+
 ## T-323: a screen opened over the scene ("market" = the freight market: the clerk bows).
 func on_screen(id: String) -> void:
 	if id == "market" and clerk != null:
@@ -288,6 +302,8 @@ func _animate(delta: float) -> void:
 			truck.set_headlights(false)
 	ground.set_light(_head_light, 1.6 if _head_t > 0.0 else 0.0)
 	_animate_t323(delta)
+	if not loja.is_empty():
+		MenuStopShop.animate(loja, delta, _t)
 	door_open = move_toward(door_open, _door_goal, delta / DOOR_OPEN_S)
 	var k: float = door_open * door_open * (3.0 - 2.0 * door_open)
 	if not garage.is_empty():

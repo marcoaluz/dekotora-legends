@@ -37,7 +37,7 @@ func test_items_texts_and_looks() -> void:
 		var txt: String = Tr.t(String(it[1]))
 		check(txt != String(it[1]) and txt.strip_edges() != "", "texto pt-BR de %s" % it[0])
 		check(MenuBannerLook.LOOKS.has(String(it[0])), "visual da faixa %s" % it[0])
-	check_eq(ids, ["campaign", "freight", "garage", "multiplayer", "quick", "settings", "diary", "quit"], "ordem das faixas")
+	check_eq(ids, ["campaign", "freight", "garage", "multiplayer", "quick", "shop", "settings", "diary", "quit"], "ordem das faixas (T-494: LOJA no fim da coluna)")
 	for it in MenuHome.MAIN_ITEMS:                               # T-311: faixas grandes so com o nome
 		check_eq(String(it[2]), "", "faixa grande %s sem icone" % it[0])
 	for it in MenuHome.SIDE_ITEMS:                               # T-309: icone no lugar do kanji (so nas pequenas)
@@ -72,6 +72,8 @@ func test_first_focus_is_quiet_and_keyboard_moves_down_and_wraps() -> void:
 		_root().push_input(down)
 	check(h.banner("quick").has_focus(), "desce ate Corrida rapida")
 	_root().push_input(down)
+	check(h.banner("shop").has_focus(), "T-494: depois da Corrida rapida vem a LOJA")
+	_root().push_input(down)
 	check(h.banner("settings").has_focus(), "da ultima faixa grande para a fileira pequena")
 	var right := InputEventAction.new()
 	right.action = "ui_right"
@@ -85,7 +87,7 @@ func test_first_focus_is_quiet_and_keyboard_moves_down_and_wraps() -> void:
 	up.action = "ui_up"
 	up.pressed = true
 	_root().push_input(up)
-	check(h.banner("quick").has_focus(), "seta para cima volta para Corrida rapida")
+	check(h.banner("shop").has_focus(), "seta para cima volta para a ultima faixa grande (LOJA)")
 	_free(h)
 
 

@@ -6,7 +6,7 @@ extends Node
 ## Maker) the same run becomes the video. Created by main_menu only when the argument is present.
 
 const SETTLE_S: float = 3.2
-const IDS: Array[String] = ["campaign", "freight", "garage", "multiplayer", "quick", "settings", "diary", "quit"]
+const IDS: Array[String] = ["campaign", "freight", "garage", "multiplayer", "quick", "shop", "settings", "diary", "quit"]   # T-494: shop
 
 var home: MenuHome
 var dir: String = ""
