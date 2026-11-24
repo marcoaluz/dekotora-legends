@@ -1742,7 +1742,7 @@
  "garage.presets.empty.body": "Nenhum modelo de carga salvo ainda. Monte a carga, dê um nome e toque em SALVAR MODELO.",
  "garage.presets.card_parts": "%d peças",
  "garage.presets.card_missing": "faltam %d",
- "garage.presets.help": "Um modelo salvo guarda as peças, a cor e os adesivos de uma cabine ou de uma carga. Até 10 de cada, com nome. Carregue depois em qualquer caminhão.",
+ "garage.presets.help": "Um modelo salvo guarda as peças, a cor e os adesivos de uma cabine ou de uma carga. Até %d de cada, com nome. Carregue depois em qualquer caminhão.",
  "garage.presets.help2": "Ao carregar, entram só as peças que você tem e que cabem no caminhão atual; o que faltar aparece na lista. Trocar de cabine ou de carga não leva as peças junto: cada uma guarda a sua montagem.",
  "garage.presets.sheet_sub.cab": "Modelo de cabine · salvo na %s",
  "garage.presets.sheet_sub.body": "Modelo de carga · salvo no %s",

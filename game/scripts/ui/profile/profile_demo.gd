@@ -44,4 +44,7 @@ static func apply(gs: Node, settings: Node) -> void:
 		AvatarPhoto.remove()
 	if settings != null:
 		settings.set("player_name", name_)
+	VipUi.apply_debug_args(gs)                       # T-496: --vip=on (com --shop=vip): VIP de teste da loja falsa
+	if "--t496-renamed" in OS.get_cmdline_user_args():   # T-496: trocou o nome ha 3 dias (aba Nome mostra a espera)
+		VipPerks.note_rename(p, name_, TimeProvider.now() - 3 * NameChange.DAY_S)
 	gs.save_profile()

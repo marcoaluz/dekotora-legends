@@ -1742,7 +1742,7 @@
  "garage.presets.empty.body": "No cargo builds saved yet. Build the cargo, give it a name and tap SAVE BUILD.",
  "garage.presets.card_parts": "%d parts",
  "garage.presets.card_missing": "%d missing",
- "garage.presets.help": "A saved build keeps the parts, color and decals of a cab or a cargo body. Up to 10 of each, with a name. Load it later on any truck.",
+ "garage.presets.help": "A saved build keeps the parts, color and decals of a cab or a cargo body. Up to %d of each, with a name. Load it later on any truck.",
  "garage.presets.help2": "When loading, only the parts you own that fit the current truck go in; whatever is missing shows in the list. Switching cab or cargo doesn't carry the parts over: each one keeps its own build.",
  "garage.presets.sheet_sub.cab": "Cab build · saved on the %s",
  "garage.presets.sheet_sub.body": "Cargo build · saved on the %s",

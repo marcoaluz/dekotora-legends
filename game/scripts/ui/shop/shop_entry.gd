@@ -18,12 +18,14 @@ const KINDS: Dictionary = {
 }
 const ICONS: Dictionary = {"loja": "coins", "gemas": "star", "kits": "trophy", "passe": "flag", "vip": "star",
 	"vagas": "truck"}
-## kind -> scene of its screen. EMPTY on purpose: no shop screen exists in this phase.
+## kind -> scene of its screen (a scene change). None yet (the shop building is T-494).
 const SCREENS: Dictionary = {}
+## T-496: kinds whose screen opens OVER the current one (overlay class with `static func open(pai, focus)`).
+const OVERLAYS: Array[String] = ["vip"]
 
 
 static func is_open(kind: String) -> bool:
-	if not SCREENS.has(kind):
+	if not SCREENS.has(kind) and not kind in OVERLAYS:
 		return false
 	for f in KINDS.get(kind, []):
 		if ShopFlags.is_on(String(f)):
@@ -31,8 +33,12 @@ static func is_open(kind: String) -> bool:
 	return false
 
 
-## Opens the kind's screen, or the "Em breve" dialog (returned; null when a real screen opened).
-static func open(kind: String, pai: Node = null) -> DialogoDekotora:
+## Opens the kind's screen, or the "Em breve" dialog (returned; null when a real screen opened). `focus` = the item
+## that brought the player (VIP: the benefit row to point at).
+static func open(kind: String, pai: Node = null, focus: String = "") -> DialogoDekotora:
+	if is_open(kind) and kind == "vip":
+		VipScreen.open(pai, focus)
+		return null
 	if is_open(kind):
 		var tree: SceneTree = Engine.get_main_loop() as SceneTree
 		SceneFader.go(tree, String(SCREENS[kind]))

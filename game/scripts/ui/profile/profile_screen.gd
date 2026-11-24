@@ -82,10 +82,17 @@ func _ready_tree() -> void:
 		return
 	_tree_ready = true
 	get_viewport().size_changed.connect(_fit_margins)
+	if gs.has_signal("profile_changed") and not gs.profile_changed.is_connected(refresh_identity):
+		gs.profile_changed.connect(refresh_identity)   # T-496: nome aceito pelo servidor, selo VIP ligado/desligado
 	(_tabs[current] as Button).grab_focus.call_deferred()
 	GarageKitBars.intro.call_deferred(ui)
 	if "--profile-scroll=end" in OS.get_cmdline_user_args():   # capturas: o fim da aba
 		get_tree().create_timer(0.8).timeout.connect(func() -> void: (ui["scroll"] as ScrollContainer).scroll_vertical = 100000)
+
+
+func _exit_tree() -> void:
+	if gs != null and gs.has_signal("profile_changed") and gs.profile_changed.is_connected(refresh_identity):
+		gs.profile_changed.disconnect(refresh_identity)
 
 
 ## 18 / 12 units + the phone's safe area (notch, rounded corners), never less than the kit's 14 px border.
@@ -135,6 +142,11 @@ func _rail() -> PanelContainer:
 	code.name = "Code"
 	code.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(code)
+	var vipbox := CenterContainer.new()                # T-496: selo VIP (so com o interruptor, VIP ativo e nao escondido)
+	vipbox.name = "VipBadgeBox"
+	v.add_child(vipbox)
+	ui["vip_box"] = vipbox
+	_fill_vip_badge()
 	v.add_child(GarageKit.groove())
 	for t in TABS:
 		var id: String = String(t[0])
@@ -148,8 +160,29 @@ func _rail() -> PanelContainer:
 		b.add_to_group("profile_tab")
 		v.add_child(b)
 		_tabs[id] = b
+	if VipState.on():                                  # T-496: a tela do VIP (beneficios, preco, selo)
+		var vk: Button = GarageKeys.key(Tr.t("vip.title"), "star", false, TAB_H, 17, false)
+		vk.name = "VipKey"
+		vk.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		vk.add_theme_constant_override("icon_max_width", 18)
+		vk.pressed.connect(func() -> void: ShopEntry.open("vip", self, "badge"))
+		v.add_child(vk)
+		ui["vip_key"] = vk
 	ui.merge({"left_panel": rail, "badge": badge, "name": nm, "code": code})
 	return rail
+
+
+func _fill_vip_badge() -> void:
+	var box: Control = ui.get("vip_box") as Control
+	if box == null:
+		return
+	for c in box.get_children():
+		box.remove_child(c)
+		c.queue_free()
+	var b: Control = VipUi.badge(gs.profile)
+	box.visible = b != null
+	if b != null:
+		box.add_child(b)
 
 
 func _content_plate() -> PanelContainer:
@@ -223,6 +256,7 @@ func show_tab(id: String) -> void:
 func refresh_identity() -> void:
 	(ui["badge"] as AvatarBadge).set_avatar(AvatarDraw.local(gs))
 	(ui["name"] as GoldText).text = _player_name()
+	_fill_vip_badge()
 
 
 func _player_name() -> String:

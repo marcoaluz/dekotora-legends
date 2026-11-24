@@ -22,10 +22,14 @@ static func summary(box: VBoxContainer, scr: Node) -> void:
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm.custom_minimum_size = Vector2(40, 0)
 		row.add_child(nm)
+		var bt: String = VipRepairUi.bay_tag(j)            # T-496: peca com o 2o mecanico (VIP)
+		if bt != "":
+			row.add_child(KitPalette.label(bt, KitPalette.mono(), 10, KitPalette.GOLD))
 		var cd: EcoCountdown = EcoCountdown.make(gs, int(j["ready_at"]), "eco.ready_in", 12, KitPalette.LED_AMBER)
 		cd.done.connect(func() -> void: gs.profile_changed.emit())   # the part is back on the truck
 		row.add_child(cd)
 		w.add_child(row)
+	VipRepairUi.add(box, scr, jobs)                      # T-496: vale diario e 2o mecanico (so com o interruptor vip)
 	var damaged: Array[String] = EcoGame.damaged_parts(gs)
 	var free_btn: Button = GarageSheet.primary(box, Tr.t("eco.repair_all_free", [damaged.size()]), "wrench")
 	free_btn.name = "RepairAllFree"

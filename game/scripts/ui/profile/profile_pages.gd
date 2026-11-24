@@ -143,7 +143,12 @@ static func name_page(s: ProfileScreen, box: VBoxContainer) -> void:
 	box.add_child(go)
 	var apply := func() -> void:
 		var r: Dictionary = ProfileActions.rename(s.gs, edit.text, s.settings, s.account)
-		if bool(r["ok"]):
+		if String(r.get("why", "")) == "online" and VipUi.debug_keys_allowed():   # T-496: teste no PC, sem servidor
+			r = _rename_local_test(s, edit.text)
+		if bool(r["ok"]) and String(r.get("why", "")) == "sent":
+			msg.text = Tr.t("profile.name.why.sent")
+			cost_l.text = cost_text(s.gs.profile)
+		elif bool(r["ok"]):
 			msg.text = Tr.t("profile.name.done", [s._player_name()])
 			now.text = Tr.t("profile.name.now", [s._player_name()])
 			cost_l.text = cost_text(s.gs.profile)
@@ -154,22 +159,53 @@ static func name_page(s: ProfileScreen, box: VBoxContainer) -> void:
 	edit.text_submitted.connect(func(_t: String) -> void: apply.call())
 
 
-## Line under the field: first free / free / priced (only with the switch on and a price).
+## Line under the field: first free / free / priced (only with the switch on and a price). T-496 (server flow): the
+## wait (30 days; VIP 1 per week) and the price in the server's gems.
 static func cost_text(profile: Dictionary) -> String:
 	var c: int = NameChange.cost(profile)
-	if c > 0:
-		return Tr.t("profile.name.cost", [c])
-	return Tr.t("profile.name.free_first" if ProfileInfo.renames(profile) == 0 else "profile.name.free")
+	if not NameChange.server_flow():
+		if c > 0:
+			return Tr.t("profile.name.cost", [c])
+		return Tr.t("profile.name.free_first" if ProfileInfo.renames(profile) == 0 else "profile.name.free")
+	var first: bool = VipPerks.renames(profile) == 0
+	var out: String = Tr.t("profile.name.cost_gems", [c]) if c > 0 else Tr.t("profile.name.free_first" if first else "profile.name.free")
+	var w: int = NameChange.wait_s(profile)
+	if w > 0:
+		out = "%s %s" % [Tr.t("profile.name.wait", [days_text(w)]), out]
+	var days: int = VipState.rename_cooldown_days(profile)
+	return "%s %s" % [out, Tr.t("profile.name.rule_vip" if VipState.has(profile, "weekly_rename") else "profile.name.rule", [days])]
+
+
+## "3 dias" / "1 dia" / "5 h 10 min" for a wait in seconds.
+static func days_text(s: int) -> String:
+	if s < NameChange.DAY_S:
+		return EcoGame.wait_text(s)
+	var d: int = ceili(float(s) / float(NameChange.DAY_S))
+	return Tr.t("profile.name.days_one") if d == 1 else Tr.t("profile.name.days", [d])
 
 
 static func _cost_lamp(profile: Dictionary) -> Color:
-	return KitPalette.LED_AMBER if NameChange.cost(profile) > 0 else KitPalette.LED_GREEN
+	return KitPalette.LED_AMBER if NameChange.cost(profile) > 0 or NameChange.wait_s(profile) > 0 else KitPalette.LED_GREEN
 
 
 static func why_text(why: String) -> String:
-	if why in ["same", "no_coins"]:
+	if why in ["same", "no_coins", "wait", "online", "sent", "debt"]:
 		return Tr.t("profile.name.why." + why)
 	return Tr.t("account.name_why." + why)
+
+
+## T-496: debug build offline with the test VIP: the server's own code renames on the local profile (VipUi.ask).
+static func _rename_local_test(s: ProfileScreen, raw: String) -> Dictionary:
+	var clean: String = NameRules.clean(raw)
+	var r: Dictionary = VipUi.ask(s.gs, "name_change", JSON.stringify({"name": clean}))
+	if not bool(r["ok"]):
+		var why: String = String(r["reason"])
+		return {"ok": false, "why": why, "cost": NameChange.cost(s.gs.profile)}
+	if s.settings != null:
+		s.settings.set("player_name", clean)
+		if s.settings.has_method("save_settings"):
+			s.settings.call("save_settings")
+	return {"ok": true, "why": "", "cost": 0}
 
 
 # ---------------------------------------------------------------- VOZ

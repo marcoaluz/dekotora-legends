@@ -196,6 +196,11 @@ static func _bottom(vb: VBoxContainer, ui: Dictionary) -> void:
 	day.add_theme_font_size_override("font_size", 13)
 	day.tooltip_text = Tr.t("garage.daynight_tip")
 	ctrl.add_child(day)
+	if VipState.on():                                 # T-496: modo foto (VIP; sem VIP abre a tela do VIP)
+		var photo: Button = GarageKeys.key(Tr.t("photo.key"), "camera", false, 30, 13)
+		photo.name = "Photo"
+		ctrl.add_child(photo)
+		ui["photo"] = photo
 	row.add_child(UiKit.spacer())
 	ui["back"] = back
 	ui["views"] = views
@@ -242,6 +247,8 @@ static func wire_bottom(scr: Node) -> void:
 		var id: String = String(v)
 		(ui["views"][v] as Button).pressed.connect(func() -> void: stage.focus_view(id))
 	(ui["spin"] as Button).pressed.connect(func() -> void: stage.toggle_wheel_spin())
+	if ui.has("photo"):                              # T-496
+		(ui["photo"] as Button).pressed.connect(func() -> void: PhotoMode.open_from_garage(scr))
 	(ui["day"] as Button).toggled.connect(func(on: bool) -> void:
 		if on == stage.day:                    # interruptor ligado = NOITE
 			AudioBus.play_ui("ui_select")

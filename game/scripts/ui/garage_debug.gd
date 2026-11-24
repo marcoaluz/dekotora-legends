@@ -179,6 +179,10 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			out.merge(GarageDebugT493.run(a.substr(7), gs), true)
 		elif a.begins_with("--t500=") and "--demo" in args:   # T-500: cabine + bau, editar qualquer caminhao, mecanica por caminhao
 			out.merge(GarageDebugT500.run(a.substr(7), gs), true)
+		elif a.begins_with("--t496=") and "--demo" in args:   # T-496: VIP (tela, oficina, modelos, modo foto; --shop=vip)
+			out.merge(GarageDebugT496.run(a.substr(7), gs, screen), true)
+		elif a.begins_with("--vip=") and "--demo" in args:    # T-496: VIP de teste ligado/encerrado (loja falsa)
+			VipUi.apply_debug_args(gs)
 		elif a.begins_with("--slot="):
 			out["tab"] = "parts"
 			out["slot"] = a.substr(7)

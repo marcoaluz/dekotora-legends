@@ -47,7 +47,7 @@ static func build(fixed: VBoxContainer, box: VBoxContainer, scr: Node, sel: Stri
 	for k in ProfileBuilds.KINDS:
 		var kk: String = String(k)
 		var n: int = gs.presets(kk).size()
-		var b: Button = GarageStyle.chip_button("%s %d/%d" % [Tr.t("garage.presets.kind." + kk).to_upper(), n, ProfileBuilds.MAX_PRESETS],
+		var b: Button = GarageStyle.chip_button("%s %d/%d" % [Tr.t("garage.presets.kind." + kk).to_upper(), n, ProfileBuilds.max_presets(gs.profile)],
 				"car_front" if kk == ProfileBuilds.CAB else "package", kk == kind, 32)
 		GarageKeys.fit(b, 12, 9)
 		b.name = "Kind_" + kk
@@ -88,8 +88,10 @@ static func build(fixed: VBoxContainer, box: VBoxContainer, scr: Node, sel: Stri
 	var update_hint := func(t: String) -> void:
 		var nm: String = t if ProfileBuilds.clean_name(t) != "" else suggestion
 		var why: String = ProfileBuilds.save_block(gs.profile, kind, nm)
-		hint.text = Tr.t("garage.presets.full", [ProfileBuilds.MAX_PRESETS]) if why == "full" else (Tr.t("garage.presets.replace")
+		hint.text = Tr.t("garage.presets.full", [ProfileBuilds.max_presets(gs.profile)]) if why == "full" else (Tr.t("garage.presets.replace")
 				if ProfileBuilds.find_preset(gs.profile, kind, nm) >= 0 else "")
+		if why == "full" and VipState.on():                     # T-496: o VIP guarda +5 (so com o interruptor)
+			hint.text += " " + VipUi.presets_note(gs.profile)
 		hint.add_theme_color_override("font_color", GarageStyle.BAD if why == "full" else GarageStyle.DIM)
 		hint.visible = hint.text != ""
 		sb.disabled = why != ""
@@ -104,7 +106,7 @@ static func build(fixed: VBoxContainer, box: VBoxContainer, scr: Node, sel: Stri
 		var why: String = gs.save_preset(kind, nm)
 		if why != "":
 			AudioBus.play_ui("ui_error")
-			scr.flash(Tr.t("garage.presets.full", [ProfileBuilds.MAX_PRESETS]) if why == "full" else Tr.t("garage.presets.no_name"))
+			scr.flash(Tr.t("garage.presets.full", [ProfileBuilds.max_presets(gs.profile)]) if why == "full" else Tr.t("garage.presets.no_name"))
 			return
 		drafts.erase(kind)
 		AudioBus.play_ui("ui_buy")
@@ -144,7 +146,7 @@ static func sheet(box: VBoxContainer, scr: Node, sel: String) -> void:
 	var sp: PackedStringArray = ProfileBuilds.split_arg(sel)
 	if sel == "" or not ProfileBuilds.is_kind(sp[0]) or ProfileBuilds.find_preset(gs.profile, sp[0], sp[1]) < 0:
 		box.add_child(GarageKit.engraved(Tr.t("garage.presets.title"), "book", 12))
-		box.add_child(GarageStyle.text(Tr.t("garage.presets.help"), 12, GarageStyle.DIM))
+		box.add_child(GarageStyle.text(Tr.t("garage.presets.help", [ProfileBuilds.max_presets(scr.gs.profile)]), 12, GarageStyle.DIM))
 		box.add_child(GarageStyle.text(Tr.t("garage.presets.help2"), 12, GarageStyle.DIM))
 		return
 	var k: String = sp[0]
