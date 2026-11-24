@@ -29,7 +29,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   `ui/fleet_platform.gd`; palco mostra o caminhão de outra vaga (`GarageStage.fleet_view`).
 - Ver no PC (build de depuração): `godot --path game res://scenes/garage/garage.tscn -- --demo --shop=vagas_caminhao,vip
   --t493=slots|view|free|blocked|pick|locked`; prints `bash tools/capture_t493.sh` → `docs/capturas_t493/`.
-- Testes: `-- --only=fleet_t493` (10) e `-- --only=garage_fleet_t493` (5). Comprar vaga com gema só online (regra da T-489).
+- Testes: `-- --only=fleet` (27: T-493 + T-500). Comprar vaga com gema só online (regra da T-489).
 
 ## Loja: respostas do Marco (T-491, 2026-11-23): docs + dados, tudo DESLIGADO
 

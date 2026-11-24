@@ -2475,6 +2475,7 @@ O que você deve ver em **MODELO > VAGAS**:
 - O **motor, turbo e escape** continuam do perfil (iguais para todos os caminhões), como hoje.
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=fleet_t493` e `-- --only=garage_fleet_t493`.
+Revisto na T-500: ver a seção T-500 (caminhão = cabine + baú, editar qualquer caminhão, mecânica por caminhão).
 
 ## T-500 · caminhão = cabine + baú, editar qualquer caminhão, mecânica por caminhão (2026-11-24) — A CONFERIR (PC)
 
