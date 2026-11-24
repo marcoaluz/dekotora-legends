@@ -2546,3 +2546,43 @@ nos dados). Na cena de teste do motor (`game/scenes/tools/engine_audio_test.tscn
 
 **Diga:** quais cabines ficaram boas, quais estão exageradas ou fracas demais (cada som é ajustado por números, sem
 regravar), e se a **cara chata** pode ficar abafada ou deve voltar ao som de hoje (é a cabine de quem começa o jogo).
+
+## T-496 · VIP completo (2026-11-24) — A CONFERIR (PC) + 2 confirmações
+
+**No jogo que você joga nada mudou:** tudo está atrás do interruptor `vip`, desligado, e a cobrança de verdade
+(`compra_real`) continua travada. Sem o interruptor não aparece nenhuma tecla nova (nem FOTO, nem VIP, nem o vale).
+
+**Ver as fotos sem abrir o jogo:** `docs/capturas_t496/` (960x540 = PC, 2400x1080 = celular). Para refazer, no Git Bash na
+pasta do projeto: `bash tools/capture_t496.sh`.
+
+**Testar no PC** (perfil de teste, nunca o seu; a assinatura é a da **loja falsa**, sem cobrança):
+`/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/garage/garage.tscn -- --demo --shop=vip --eco=reparo_tempo`
+1. **Tela do VIP:** na barra de baixo, toque **FOTO**. Sem VIP abre a tela do VIP (a linha do modo foto acesa em ciano),
+   com os 9 benefícios, **R$ 14,99 por mês** e **ASSINAR** (só avisa que a cobrança ainda não existe). Toque **LIGAR VIP DE
+   TESTE**: a assinatura fica **ATIVA ATÉ dd/mm** e as lâmpadas ficam verdes (o acelerar automático fica âmbar: é a T-465).
+2. **Visual do mês:** com o VIP ligado o botão neon vira **RECEBER VISUAL DO MÊS** (em novembro: o banco do interior). Depois
+   vira **COMO CANCELAR**, que explica o cancelamento pelo Google Play.
+3. **Modo foto:** feche a tela do VIP e toque **FOTO** de novo. A interface some; gire o caminhão com o dedo/mouse e toque
+   **TIRAR FOTO**. Aparece o **cartão** (foto, seu nome, o caminhão, Destaque, Fama, selo VIP). **SALVAR** grava a foto em
+   alta resolução e o cartão (a mensagem mostra a pasta); **COMPARTILHAR** abre o "salvar como" do Windows/Android.
+4. **Oficina:** estrague peças numa corrida (ou use `--t496=repair`) e mande 3 para a oficina grátis em **REPARO**: duas
+   consertam **ao mesmo tempo** (uma com "MEC. 2"). O botão **VALE VIP · TERMINAR AGORA** devolve na hora a peça comum ou
+   incomum que mais demoraria; no mesmo dia ele fica desligado ("O vale de hoje já foi usado").
+5. **Montagens:** MODELO > SALVOS mostra **x/15** com VIP (10 sem).
+6. **Cancelar:** na tela do VIP toque **ENCERRAR TESTE**: tudo volta ao normal (1 mecânico, 10 montagens, FOTO abre a tela
+   do VIP). O banco recebido continua seu e não pode ser vendido.
+7. **Perfil:** `/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/menu/main_menu.tscn -- --shop=vip --vip=on --screen=profile --profile-demo`:
+   o **selo VIP** embaixo do nome e a tecla **VIP** no fim da coluna. Aba **NOME**: "VIP: 1 troca a cada 7 dias" (sem VIP,
+   30 dias) e, com o preço ligado, "Esta troca custa 100 gemas".
+
+Online (com o servidor) as mesmas ações vão para o servidor, que confere o VIP e os contadores na carteira dele. Offline,
+na versão final, o vale, o visual do mês e a 2ª troca de nome em diante pedem para conectar.
+
+**Confirme quando der:**
+- **O VIP também paga os 100 gemas** na troca de nome (o VIP só não espera os 30 dias)? Foi o que eu adotei.
+- **Visual do mês:** pus como proposta os 6 itens de interior que só se compram com gema (banco, volante, rádio, painel
+  digital, console, painel híbrido), um por mês de nov/2026 a abr/2027. Quer outros itens (pinturas, rodas, adesivos)?
+- "**Sem marca**" no modo foto: entendi como "sem marca d'água e sem a interface". Quem não é VIP não tem modo foto
+  (a tecla abre a tela do VIP). Se preferir, dá para dar a foto comum (menor e com a marca do jogo) a todos.
+
+Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=vip_t496` (16).

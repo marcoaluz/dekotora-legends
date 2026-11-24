@@ -8,6 +8,7 @@ de idade/autorização) e `docs/LOJA_LACUNAS_E_DEMO.md` (o que já existe no jog
 **T-491 (2026-11-23):** respostas do Marco aos 17 itens (blocos A–F) aplicadas: seção **"Decisões do Marco (T-491)"**
 logo abaixo do resumo. No mesmo dia o Marco fechou os 2 preços que faltavam: **Passe Premium R$ 49,99** e **VIP R$ 14,99
 por mês**. Nada de preço em aberto (os preços finais são lançados por ele no Play Console).
+**T-496 (2026-11-24):** VIP construído no jogo, atrás do interruptor `vip` (desligado; `compra_real` travado): seção 6.1 (coluna "No jogo") e 6.2. Com o interruptor desligado nada muda.
 
 **Avisos sobre o que esta tarefa pedia:**
 - `docs/PROMPT_28_LOJA_PASSE_VIP_GEMAS.md` e `docs/PLANO_DEMO_ECONOMIA_SITE_COMUNIDADE.md` **não existem** (procurei
@@ -662,8 +663,27 @@ Histórico: T-456 = US$ 29,99; T-488 = US$ 7,99 ("sim" lido como "baixar"); **T-
 | Selo VIP no perfil (pode esconder) | proposta, mantida | visual |
 | Prêmio do anúncio sem ver o anúncio | **vazio**: o jogo não tem anúncio | — |
 
-Nos dados: `game/data/shop/vip.tres` (`benefits`, `extra_truck_slots = 1`, `rename_cooldown_days = 7`), lista de ids em
-`VipDef.BENEFITS`. Nada disso está construído (tarefa **T-496**; vagas na **T-493**; acelerar na **T-465**).
+Nos dados: `game/data/shop/vip.tres` (`benefits`, `extra_truck_slots = 1`, `rename_cooldown_days = 7`, `mechanics = 2`,
+`vouchers_per_day = 1`, `voucher_rarities`, `monthly_items`), lista de ids em `VipDef.BENEFITS`.
+
+**No jogo (T-496, 2026-11-24, atrás de `vip`, desligado):**
+
+| Benefício | Como ficou | Onde |
+| --- | --- | --- |
+| +1 vaga | T-493/T-500 (já estava) | garagem > MODELO > VAGAS |
+| Acelerar automático online | **não construído** (T-465); a tela do VIP mostra com lâmpada âmbar | — |
+| Vale diário | ação de servidor `vip_voucher`: 1 por dia, comum/incomum, conta no teto de 2 atalhos (`wallet.perks`) | ficha REPARO: VALE VIP · TERMINAR AGORA |
+| Troca de nome semanal | servidor conta as trocas e a espera (30 dias, VIP 7) e cobra 100 💎 da carteira dele (`name_change`); preço atrás de `perfil_troca_nome_custo` | Perfil > NOME |
+| Modo foto | foto 3840 px sem interface + cartão 1920x1080 (nome, caminhão, Destaque, Fama, selo); SALVAR em `user://photos/`, COMPARTILHAR = "salvar como" do sistema | garagem > FOTO |
+| 2º mecânico | fila por mecânico (`RepairQueue`, campo `bay`) | ficha REPARO (MEC. 2) |
+| +5 montagens | `ProfileBuilds.max_presets` = 15 | MODELO > SALVOS |
+| Visual do mês | `vip.tres` `monthly_items` (**proposta**: os 6 interiores só de gema, nov/2026 a abr/2027; Marco escolhe); `vip_monthly` no servidor; nunca se vende | tela do VIP: RECEBER VISUAL DO MÊS |
+| Selo | no Perfil, chave MOSTRAR SELO na tela do VIP; não vai para os outros jogadores | Perfil |
+
+Tela do VIP: `ShopEntry.open("vip")` abre por cima da tela atual (garagem, Perfil; depois o prédio da T-494). ASSINAR só
+explica que a cobrança ainda não existe (`compra_real` travado). Versão de depuração offline: LIGAR / ENCERRAR VIP DE
+TESTE (loja falsa, sem cobrança). Código: `VipState` (regras), `VipPerks` (contadores do servidor), `VipActions` (ações
+de servidor), `VipScreen`/`VipUi`/`VipRepairUi`, `PhotoMode`/`PhotoCapture`/`PhotoCard`. Testes `-- --only=vip_t496`.
 
 **Fora do VIP, de propósito:** ¥ ou Fama extra, XP extra do Passe (aceleraria gemas), tanque maior ou recarga mais
 rápida (mais corridas pagas por dia = mais ¥), gemas diárias.
@@ -682,6 +702,10 @@ aviso claro de renovação, preço, como cancelar (o Play exige) e **sem teste g
   vale diário de oficina, troca de nome semanal (volta a 1 a cada 30 dias), modo foto, selo.
 - Montagens salvas acima do limite ficam **só para ver e carregar** (não se apagam); não dá para criar novas até voltar ao limite.
 - Volta a assinar: tudo volta como estava.
+- **Como ficou no jogo (T-496):** o direito expira e cada benefício confere o VIP na hora (servidor e cliente com as
+  mesmas regras): 2º mecânico (a peça dele termina no tempo normal; as que esperavam vão para o fim da fila do 1º), vale,
+  troca semanal (volta aos 30 dias), modo foto (a tecla FOTO abre a tela do VIP), selo e +5 montagens param; o visual do mês
+  já recebido e as montagens acima do limite ficam.
 
 ### 6.3 Acelerar automático: grátis offline, só VIP no online (Marco, T-491; muda a T-488)
 

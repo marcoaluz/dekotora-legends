@@ -2270,3 +2270,22 @@ Armadilhas:
   `TruckFleet.slot_of_body` não existe mais (use `TruckUnits.users`).
 - Prints `bash tools/capture_t500.sh` (`--demo --shop=vagas_caminhao,vip --t500=slots|editing|mech|in_use|pick`).
   Testes `-- --only=fleet_t500`, `-- --only=garage_fleet_t500` (+ os da T-493).
+
+## VIP (T-496)
+
+- Atrás de `ShopFlags.is_on("vip")` (`VipState.on()`). VIP de verdade = `VipState.active(p)` (interruptor + direito `vip`
+  na carteira, que só o servidor escreve); benefício = `VipState.has(p, id)`; números em `data/shop/vip.tres`.
+- Contadores do servidor em `wallet.perks` (`VipPerks`): atalhos e vale do dia, trocas de nome, visual do mês. Ações de
+  servidor `vip_voucher "<peça>"`, `vip_monthly ""`, `name_change {"name"}` (`VipActions`, pelo `apply_action`; motivo
+  `VipActions.text(refusal)`). Na tela use `VipUi.ask(gs, acao, arg)` (online = servidor; depuração offline = local).
+- Ligar/desligar o VIP nos testes: `StubPurchaseProvider.purchase("vip_monthly")` + `ShopPurchases.apply(gs, stub.verify(tok))`;
+  cancelar = `stub.simulate_expiry(tok)` + apply. Na tela de depuração: `VipUi.debug_subscribe(gs)` / `debug_cancel(gs)`
+  (guarda o stub em meta do GameState: limpe `vip_test_store`/`vip_test_token` no fim do teste).
+- `RepairQueue.enqueue(..., mechanics)` com fila por mecânico (`bay`; sem chave = bay 0, save igual ao de antes);
+  `fit_mechanics` quando o VIP acaba. `ProfileBuilds.max_presets(p)` no lugar de `MAX_PRESETS`.
+- Troca de nome: `NameChange.server_flow()` (vip ou loja_gemas) muda tudo para o servidor; o cliente marca o pedido
+  (`mark_waiting`) e `Net._adopt_profile` aplica o nome aceito (`on_server_profile`).
+- Modo foto: `PhotoCapture.shoot(no_3d, tamanho)` (SubViewport com o mesmo World3D e câmera copiada; headless = null),
+  `PhotoCard.layout/render`. **Armadilha**: `CanvasLayer` não é `CanvasItem` (array tipado `Array[CanvasItem]` não aceita).
+  **Armadilha**: lambda com `call_deferred` que captura um nó já liberado dá "Lambda capture at index 0 was freed": use método.
+- Prints `bash tools/capture_t496.sh`; testes `-- --only=vip_t496`.
