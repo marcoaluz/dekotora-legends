@@ -57,6 +57,7 @@ func _ready() -> void:
 	stage.wheel_spin_changed.connect(func(_on: bool) -> void: _update_controls())
 	stage.view_changed.connect(func(_v: String) -> void: _update_controls())
 	var dbg: Dictionary = GarageDebug.apply(self, gs, stage, layer)
+	dbg.merge(ShopScreen.take_garage_jump(gs), true)   # T-494: a Loja pediu MODELO > VAGAS
 	_apply_debug(dbg)
 	gs.profile_changed.connect(_refresh)               # depois da depuracao: montar o caminhao demo nao conta como "roda nova"
 	_refresh()

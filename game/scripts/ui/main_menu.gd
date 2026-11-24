@@ -4,7 +4,8 @@ extends Node3D
 ## Corrida rapida e as pequenas Configuracoes, Diario de direcao (recordes, nova carreira) e Sair. Focar uma faixa
 ## leva a camera ao lugar dela na cena; confirmar toca o taiko e espera 0,3 s. Tocar no caminhao (ou H / botao X do
 ## controle) buzina e acende os farois. Dinheiro, fama e codigo nas placas do canto; progresso no radio do caminhao.
-## Depuracao: --screen=options|market|campaign|newcareer|diary|quick|profile, --menu-focus=ID (foco + camera numa faixa), --menu-horn,
+## T-494: LOJA = predio no patio (porta "Em breve" no beta; com --shop=... a tela da Loja).
+## Depuracao: --screen=options|market|campaign|newcareer|diary|quick|profile|shop [--shop-tab=gems|vip|kits|pass|extras], --menu-focus=ID (foco + camera numa faixa), --menu-horn,
 ## --menu-train, --no-signature (sem a abertura sonora, T-444), --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
 
 ## Seconds without input before the camera goes back to the truck (attract mode).
@@ -17,6 +18,7 @@ var _panel: Control
 var _idle: float = 0.0
 var _warm_sounds: bool = false          # T-445: warm the race sounds once the race scene has been read
 var _building: bool = false             # T-462: shaders still warming behind the loading screen (the fader waits)
+var _shop_layer: Node = null            # T-494: the shop screen open over the menu (the camera stays on the building)
 
 const RACE_SCENE := "res://scenes/race/race3d.tscn"
 
@@ -77,6 +79,10 @@ func _ready() -> void:
 			_quick_race()
 		"profile":                                    # T-485: tela do Perfil (capturas: --profile-tab=...)
 			_show_profile()
+		"shop":                                       # T-494: a Loja (porta "Em breve" ou a tela; --shop-tab=gems|vip|...)
+			_show_main("shop")
+			ShopScreen.apply_debug_args(get_node("/root/GameState"))   # --t494-buy=... (so perfil de demonstracao)
+			_show_shop.call_deferred(_arg("--shop-tab="))
 		"newcareer":
 			_show_main()
 			_confirm_new_career()
@@ -187,8 +193,44 @@ func _choose(id: String) -> void:
 			_show_diary()
 		"profile":                                    # T-485: foto do jogador no canto do menu
 			_show_profile()
+		"shop":                                       # T-494: o predio da Loja no patio
+			_show_shop()
 		"quit":
 			get_tree().quit()
+
+
+## T-494: a Loja e o predio do patio: a camera fica nele (portas abertas) e abre a porta da loja por cima do menu. Com
+## os interruptores desligados (beta) = "Em breve" (ShopEntry); ligados = a tela da Loja (ShopScreen). Ao fechar, o
+## foco volta para a faixa LOJA. `tab` = aba pedida (capturas).
+func _show_shop(tab: String = "") -> void:
+	if home == null:
+		_show_main("shop")
+	stage.focus_spot("shop")
+	_idle = 0.0
+	var dlg: DialogoDekotora = ShopEntry.open("loja", self, tab)
+	_shop_layer = null
+	if dlg == null:
+		for c in get_children():
+			if c is ShopScreen:
+				_shop_layer = c
+		if _shop_layer != null:
+			(_shop_layer as ShopScreen).closed.connect(_shop_closed)
+	else:
+		dlg.closed.connect(_shop_closed)
+
+
+func _shop_closed() -> void:
+	_shop_layer = null
+	if home != null and home.banner("shop") != null:
+		home.banner("shop").quiet = true
+		home.banner("shop").grab_focus.call_deferred()
+
+
+func _arg(prefix: String) -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with(prefix):
+			return a.substr(prefix.length())
+	return ""
 
 
 ## T-354: CORRIDA RAPIDA abre a escolha de trecho e clima (QuickRacePicker); CORRER prepara o GameState e vai.
@@ -314,6 +356,8 @@ func _process(delta: float) -> void:
 		_warm_sounds = false
 		AudioBus.warm(AudioBus.RACE_WARM)
 	_idle += delta
+	if _shop_layer != null and is_instance_valid(_shop_layer):   # T-494: inside the shop the camera stays on it
+		_idle = 0.0
 	if _idle > IDLE_BACK_S and home != null and stage.spot != "":
 		stage.focus_hero()
 
@@ -342,3 +386,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif pos != Vector2.INF and stage.map_hit(pos):           # T-392: the route map on the shop glass opens the Campaign
 		get_viewport().set_input_as_handled()
 		_show_campaign()
+	elif pos != Vector2.INF and stage.spot == "shop" and stage.shop_hit(pos):   # T-494: tocar no predio da Loja abre a porta
+		get_viewport().set_input_as_handled()
+		_show_shop()

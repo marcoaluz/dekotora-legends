@@ -2,14 +2,14 @@ class_name ShopEntry
 extends RefCounted
 ## T-489: the one door to the shop (Loja, Gemas, Kits dos chefes, Passe, VIP, Vagas). Marco (2026-11-21): in the BETA
 ## they only appear as "Em breve": with the switch off (ShopFlags) the door opens the "Em breve" DialogoDekotora, with no
-## price and no buy key. The screens are not built yet (they wait for Marco): even with a switch on, a kind without a
-## screen in SCREENS still shows "Em breve".
+## price and no buy key. A kind without a screen still shows "Em breve" even with its switch on ("vagas": the slots
+## screen is in the garage, MODELO > VAGAS).
 ##
-##   ShopEntry.open("loja", self)      # e.g. from a menu banner (where the LOJA banner goes is Marco's call)
+##   ShopEntry.open("loja", self)      # the LOJA banner / the shop building of the menu yard (T-494)
 
-## kind -> the switches that open it (any of them).
+## kind -> the switches that open it (any of them). T-494: the shop building also opens for the truck slots (EXTRAS).
 const KINDS: Dictionary = {
-	"loja": ["loja_gemas", "loja_kits_chefes", "passe", "vip"],
+	"loja": ["loja_gemas", "loja_kits_chefes", "passe", "vip", "vagas_caminhao"],
 	"gemas": ["loja_gemas"],
 	"kits": ["loja_kits_chefes"],
 	"passe": ["passe"],
@@ -18,10 +18,13 @@ const KINDS: Dictionary = {
 }
 const ICONS: Dictionary = {"loja": "coins", "gemas": "star", "kits": "trophy", "passe": "flag", "vip": "star",
 	"vagas": "truck"}
-## kind -> scene of its screen (a scene change). None yet (the shop building is T-494).
+## kind -> scene of its screen (a scene change). None: every shop screen opens over the current one (OVERLAYS).
 const SCREENS: Dictionary = {}
 ## T-496: kinds whose screen opens OVER the current one (overlay class with `static func open(pai, focus)`).
-const OVERLAYS: Array[String] = ["vip"]
+## T-494: the shop building's screen (ShopScreen) for the shop, gems, kits and Pass; VIP keeps its own screen.
+const OVERLAYS: Array[String] = ["vip", "loja", "gemas", "kits", "passe"]
+## T-494: kind -> the tab of ShopScreen it opens on ("" = the first tab that is on).
+const SHOP_TABS: Dictionary = {"loja": "", "gemas": "gems", "kits": "kits", "passe": "pass"}
 
 
 static func is_open(kind: String) -> bool:
@@ -38,6 +41,9 @@ static func is_open(kind: String) -> bool:
 static func open(kind: String, pai: Node = null, focus: String = "") -> DialogoDekotora:
 	if is_open(kind) and kind == "vip":
 		VipScreen.open(pai, focus)
+		return null
+	if is_open(kind) and SHOP_TABS.has(kind):
+		ShopScreen.open(pai, String(SHOP_TABS[kind]) if focus == "" else focus)
 		return null
 	if is_open(kind):
 		var tree: SceneTree = Engine.get_main_loop() as SceneTree
