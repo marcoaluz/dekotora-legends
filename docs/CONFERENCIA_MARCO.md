@@ -2619,3 +2619,44 @@ lâmpada do "Acelerar automático no online" agora acende igual às outras (ante
 **Medida com bots (pé no fundo perde tempo nas curvas?):** **não perde tempo**. Nos duelos da Campanha (3 rotas, 6 corridas cada, o computador dirigindo), segurar o acelerador no fundo e **nunca frear** chegou em média **25 s antes** e venceu 17 de 18 (dirigindo com cuidado: 8 de 18). O preço é a **carga**: sobraram só 9–19% (com cuidado, 57–90%) e houve o dobro de batidas, ou seja, frete mal pago e mais conserto. O automático freando nas horas certas ficou igual a dirigir no manual. Como qualquer um pode segurar o pedal com o dedo, o automático no online **não dá vantagem** a quem é VIP: é só conforto. Se você quiser que as curvas custem **tempo** (e não só carga), é outra tarefa de equilíbrio, que muda o jogo para todo mundo: me diga.
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=auto_throttle_t465` (12).
+
+## T-494 · prédio da LOJA no pátio do menu (2026-11-24) — A CONFERIR (PC) + 3 confirmações
+
+**O que é:** a Loja virou um **estabelecimento do lado de fora**, como você pediu: um prédio no pátio do menu, à esquerda,
+logo depois da loja de conveniência. Tem letreiro neon **LOJA**, portas de vidro, lanternas vermelhas (o tema do Passe 1),
+uma gema azul girando no telhado e, pela vitrine, os expositores de gema, o balcão VIP e os cartazes dos kits. As peças
+de ¥ continuam na garagem.
+
+**Ver as fotos sem abrir o jogo:** `docs/capturas_t494/` (`pc_960x540_*` = PC, `celular_2400x1080_*` = celular). Para
+refazer, no Git Bash na pasta do projeto: `bash tools/capture_t494.sh`.
+
+**Testar no PC (como o jogo está hoje, beta):**
+1. Abra o jogo. Na coluna de faixas, a última grande agora é **LOJA** (com "em breve" do lado).
+2. Passe o mouse (ou desça com a seta) até **LOJA**: a câmera vai até o prédio e as **portas de vidro se abrem**. Na
+   porta há uma plaquinha **EM BREVE**.
+3. Clique em **LOJA** (ou toque no prédio): aparece a caixa "A loja chega em breve. Nesta versão nada é vendido." com OK.
+   OK volta para o menu com a faixa LOJA escolhida.
+
+**Testar a Loja por dentro (só teste, perfil de demonstração, nada é cobrado):**
+`/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/menu/main_menu.tscn -- --profile-demo --shop=all --screen=shop`
+- Abas no topo: **GEMAS · VIP · KITS DOS CHEFES · PASSE · EXTRAS**. Dinheiro e gemas nas plaquinhas de madeira em cima.
+- **GEMAS:** 5 pacotes em folhas de papel com o preço em R$ (o de R$ 250 fica escondido até existir a tela de idade).
+  COMPRAR mostra a confirmação (preço, "Conteúdo fixo. Nada sorteado.", foco no CANCELAR); PAGAR faz uma **compra de
+  TESTE** (loja falsa, sem cobrança) e as gemas aparecem no saldo.
+- **VIP:** os benefícios e o preço; o neon **VER O VIP** abre a tela do VIP da T-496.
+- **KITS DOS CHEFES:** os 9 kits com o motivo de ainda não venderem (vença o chefe / peças em criação / ajuste das peças).
+- **PASSE:** temporada 1 "Festival das Lanternas", 50 níveis, 8 semanas; o neon **PREMIUM · R$ 49,99** faz a compra de teste.
+- **EXTRAS:** vagas de caminhão (**VER VAGAS NA GARAGEM** abre MODELO > VAGAS), itens só de gema e cabine americana
+  ("em breve"), **histórico de compras** e **RESTAURAR COMPRAS** (explica que precisa do Google Play).
+- **PEÇAS NA GARAGEM** (embaixo) leva para a garagem. **VOLTAR** (ou Esc) fecha a Loja.
+
+**Peso e velocidade:** nenhum modelo nem textura nova (APK com menos de 0,05 MB a mais). No PC simulando o celular o menu
+não ficou mais lento, e a câmera parada na Loja é o lugar mais leve do menu (`docs/capturas_t494/medidas.txt`). Falta
+medir no celular: no APK de teste, Opções > Avançado > Medidor de desempenho, abrir o menu e parar na faixa LOJA.
+
+**Confirme (eu escolhi, troca rápido):**
+1. **Lugar do prédio:** à esquerda do pátio, depois da loja de conveniência. Prefere outro lugar?
+2. **Faixa LOJA no fim da coluna grande** (depois de Corrida rápida). Prefere logo depois de Garagem?
+3. **EXTRAS:** vagas, itens só de gema, cabine americana e histórico. Tira ou põe alguma coisa?
+
+Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=shop_t494` (11).

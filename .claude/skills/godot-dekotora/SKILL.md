@@ -2305,3 +2305,19 @@ Armadilhas:
   corrida offline). **Armadilha**: em `-s` (SceneTree) o `AutoThrottle` não compila (depende de `VipState` → `UiTheme` →
   autoload `AudioBus`); ferramentas copiam a regra (`tools_dev/measure_auto_throttle_t465.gd`).
 - Prints `bash tools/capture_t465.sh`; testes `-- --only=auto_throttle_t465`.
+
+## Prédio da Loja e tela da Loja (T-494)
+
+- Prédio: `MenuStopShop` (`scripts/ui/menu_bg/menu_stop_shop.gd`), montado por `MenuBgTruckStop` em `loja` (dict: node,
+  doors, open/goal, sign, board, lights). Lugar da câmera `spot_frame("shop")`; `_spot_changed` põe `loja.goal`;
+  `MenuStopShop.animate` corre as portas. `-- --no-t494` tira. Tocar: `stage.shop_hit(pos)` (só com `stage.spot == "shop"`).
+- **Prop estático barato:** `BoxBatch` (`scripts/ui/menu_bg/box_batch.gd`) junta caixas coloridas numa malha com até 4
+  superfícies (SOLID / LIT unshaded / GLOW unshaded x3 / GLASS), cor por vértice, sem textura. Use em vez de 1 `box()` por peça.
+- **Armadilha (memória de vídeo):** cada tamanho de fonte (e cada `outline_size`) de `Label3D` cria um cache de letras;
+  4 letreiros com tamanhos diferentes custaram +13 MB de vídeo. Use UM `font_size` e varie o `pixel_size`.
+- **Armadilha:** `GarageKit.well()` já tem um VBox dentro (`get_meta("inner")`): ponha o conteúdo nele, nunca `w.add_child`
+  (fica por cima). `Object.get_meta(nome, null)` sem a chave imprime ERROR: use `has_meta` antes.
+- Tela: `ShopEntry.open("loja"|"gemas"|"kits"|"passe", pai, aba)` → `ShopScreen` (CanvasLayer 65, VIP 70 por cima).
+  Abas = interruptores (`ShopScreen.tabs_on()`), conteúdo `ShopTabs`/`ShopTabExtras`. Dinheiro real: `ShopTestStore.buy`
+  (loja falsa só em depuração offline). Garagem abre MODELO > VAGAS pelo meta `ShopScreen.JUMP_META`.
+- Prints `bash tools/capture_t494.sh`; medidas `bash tools/measure_t494.sh cel pc baixa`; testes `-- --only=shop_t494`.

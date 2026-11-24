@@ -101,7 +101,7 @@ sessões, especialista). 1 sessão ≈ 2 a 4 horas de trabalho do Claude (régua
 | **Outros** |||||
 | O1 | Acelerar automático | opção em Opções > Controles: **grátis nos modos offline, só VIP no online** (T-491; T-465). Hoje não existe em modo nenhum | P a M | V1 (parte online) |
 | O3 | Vagas de caminhão | **construído (T-493, 2026-11-23)**, atrás do interruptor `vagas_caminhao` (**desligado**): 1 grátis + 800/1.500 💎, teto 3 (VIP 4), cortesia para quem já tem mais, trava ao cancelar o VIP. Regras em `docs/LOJA_PROPOSTA.md` seção 1.6 (T-491; T-493) | M a G | G1 |
-| O4 | Prédio da Loja no cenário | estabelecimento do lado de fora no pátio do menu, câmera própria, porta "Em breve" no beta (T-491; T-494) | G | — |
+| O4 | Prédio da Loja no cenário | **construído (T-494, 2026-11-24)**: prédio no pátio do menu, câmera própria, portas que correm, porta "Em breve" no beta; com os interruptores, tela da Loja (GEMAS, VIP, KITS, PASSE, EXTRAS) | G | — |
 | O2 | Play Console | Segurança dos dados, classificação (IARC), público-alvo, teste fechado 12 × 14 dias | P (+ calendário) | Marco |
 
 ### a.3 Ordem sugerida

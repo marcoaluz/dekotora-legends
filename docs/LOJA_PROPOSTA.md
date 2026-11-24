@@ -757,6 +757,16 @@ para a Loja duplicaria a tela de peças e esconderia do jogador sem gema o que e
 
 Beta: o prédio pode existir com a porta "Em breve" (`ShopEntry`, T-489) até os interruptores ligarem.
 
+**Construído na T-494 (2026-11-24).** Prédio à esquerda do pátio, logo depois da loja de conveniência, frente para o
+pátio: letreiro neon LOJA, portas de vidro que correm quando a faixa **LOJA** (a última da coluna grande) ganha o foco,
+lanternas vermelhas, gema girando no telhado, plaquinha EM BREVE / ABERTO. Porta: interruptores desligados = "Em breve"
+(beta, como antes); ligados = tela da Loja com as abas **GEMAS · VIP · KITS DOS CHEFES · PASSE · EXTRAS** (uma por
+interruptor; EXTRAS sempre: vagas → garagem MODELO > VAGAS, itens só de gema e americana "em breve", histórico de
+compras + RESTAURAR). Dinheiro real continua travado: na versão de depuração offline, compra de TESTE pela loja falsa.
+Código: `scripts/ui/menu_bg/menu_stop_shop.gd` (+ `box_batch.gd`), `scripts/ui/shop/shop_screen.gd`, `shop_tabs.gd`,
+`shop_tab_extras.gd`, `shop_test_store.gd`. Capturas `docs/capturas_t494/`, medidas `docs/capturas_t494/medidas.txt`,
+teste `-- --only=shop_t494`. Ainda a confirmar pelo Marco: lugar do prédio, faixa no fim da coluna e a lista de EXTRAS.
+
 ### 7.1 Loja, aba PEÇAS (as outras abas: KITS DOS CHEFES, GEMAS, PASSE, VIP)
 
 **T-491:** a aba PEÇAS sai da Loja (as peças ficam na garagem, seção 7.0); o rascunho abaixo vale para a ficha da peça na

@@ -156,3 +156,11 @@ Sempre proponha 2 ou 3 variações lado a lado na folha de contato, em vez de um
 - **Trancada** (VIP acabou): miniatura do caminhão apagada (escurecida) com correntes e cadeado por cima.
 - Estado nunca só por cor: sempre um texto embaixo do desenho (linha de estado do cartão).
 - Desenho estático: nada pisca, então "Reduzir efeitos" não tem o que desligar.
+
+## Prédio da Loja (T-494)
+
+- Estabelecimento de rua japonês noturno, nosso: andar de cima laqueado (vinho quase preto) com frisos dourados, caixa
+  de letreiro preta com neon rosa em volta e ciano embaixo, texto **LOJA** dourado com contorno vinho; vitrine de vidro
+  com interior quente; lanternas vermelhas na beira do toldo (tema do Passe 1); gema ciano no telhado.
+- Letreiros só de texto próprio (LOJA/SHOP, GEMAS · VIP · KITS · PASSE, VIP, EM BREVE/ABERTO); nunca marca real.
+- Brilho: neon (GLOW) só em tubos, lâmpadas e gema; dourado com GLOW vira branco: frisos em `GOLD * 0.36` ou LIT.
