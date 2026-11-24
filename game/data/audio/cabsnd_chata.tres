@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CabSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/cab_sound_def.gd" id="1_csd"]
+
+[resource]
+script = ExtResource("1_csd")
+id = &"chata"
+note = "Flat nose cab-over: engine under the cab, muffled and full-bodied, little top end."
+pitch_top_st = -0.5
+boom_db = 1.5
+body_db = 2.5
+bark_db = -2.5
+air_db = -3.0
+lp_mul = 0.55
+lp_res_add = 0.05
+off_db = 0.5
+open_db = -2.0
+turbo_db = -1.5
+gain_db = 1.0

@@ -68,6 +68,9 @@ static func cab(box: VBoxContainer, scr: Node, kind: String) -> void:
 	b.disabled = kind == cur or why != ""
 	GarageSheet.reason(box, why)
 	b.pressed.connect(func() -> void: scr.pick_cab(kind))
+	var lb: Button = GarageSheet.secondary(box, Tr.t("garage.listen"), "volume-2")   # T-501: cada cabine tem o seu som
+	lb.name = "Listen"
+	lb.pressed.connect(func() -> void: GarageHorns.preview_engine(gs, {"cab": kind}))
 
 
 ## T-500 (vagas ligadas): "Em outros caminhões: vaga 2, 3" para uma cabine/baú (grátis pode estar em vários; pago, em um).

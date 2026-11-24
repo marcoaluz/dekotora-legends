@@ -28,3 +28,6 @@ extends Resource
 ## synthesized .wav). Off on phones until measured there (`el_rivals_mobile`).
 @export var el_rivals: bool = true
 @export var el_rivals_mobile: bool = false
+## T-501: each cab colours the main engine sound (CabSound, data/audio/cabsnd_<cab>.tres). false = every cab sounds like
+## before (`-- --cab-sound=off` does the same for one run, to compare by ear).
+@export var cab_sounds: bool = true

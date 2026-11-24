@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CabSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/cab_sound_def.gd" id="1_csd"]
+
+[resource]
+script = ExtResource("1_csd")
+id = &"jac"
+note = "Japanese high modern cab: thin, quick and clean, the pitch climbs with the revs, turbo whine more present."
+pitch_idle_st = 0.5
+pitch_top_st = 2.5
+boom_db = -2.0
+body_db = -1.5
+bark_db = 1.5
+air_db = 2.0
+lp_mul = 1.2
+off_db = -1.5
+turbo_db = 2.0

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CabSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/cab_sound_def.gd" id="1_csd"]
+
+[resource]
+script = ExtResource("1_csd")
+id = &"canter"
+note = "Canter short cab: light and buzzy, the highest pitch, a tinny cab resonance and some hiss on top."
+pitch_idle_st = 1.5
+pitch_top_st = 3.5
+boom_db = -4.0
+body_db = 1.5
+bark_db = 0.5
+air_db = 3.0
+lp_mul = 1.05
+lp_res_add = 0.15
+drive = 0.04
+off_db = -1.0
+gain_db = 0.5

@@ -9,6 +9,8 @@ extends Control
 ##   Godot grava o som exato em X.wav (tools/render_t197_audio.sh, tools/render_t220_audio.sh).
 ## T-347: linha "Escapamento alto (peça)" (som proprio de cada peça do encaixe exhaust_stacks, somado ao escape) e
 ##   "Dentro de um túnel" (eco). --cfg aceita 2 campos a mais: ...:out|cab:PECA|-[:tunnel] (tools/render_t347_audio.sh).
+## T-501: linha "Cabine" (cada cabine tem o seu som, derivado do principal; CabSound). `--cab=ID` (chata, jac, curta,
+##   americana, flat_wide, flat_quad, canter; "-" = nenhuma, o som de antes). tools/render_t501_audio.sh.
 
 ## T-298: a cena abre no modo padrao do jogo (data/audio/engine_audio.tres; hoje "el", desde a T-418).
 const MODES: Array = [["old", "Antigo (ElevenLabs)"], ["rec", "Gravação real"], ["loops", "Loops (antigo)"], ["el", "Novo (ElevenLabs afinado, padrão)"], ["synth", "Sintetizador"], ["mix", "Mistura"]]
@@ -32,6 +34,7 @@ var _turbo: String = "turbo_none"
 var _exhaust: String = "exh_std"
 var _outlet: String = ""               # T-347: escapamento alto (peca do encaixe exhaust_stacks), "" = nenhum
 var _tunnel: bool = false
+var _cab: String = ""                  # T-501: cabine do som ("" = nenhuma, som de antes)
 var _jake: bool = false
 var _auto: bool = false
 var _auto_t: float = 0.0
@@ -104,6 +107,11 @@ func _build_left(v: VBoxContainer) -> void:
 	for oid in ExhaustSound.outlet_ids():
 		outs.append([oid, Tr.t("part." + oid)])
 	_row(v, "Escapamento alto (peça, soma ao escape)", outs, func(id: String) -> void: _outlet = id)
+	var cabs: Array = [["", "Nenhuma (antes)"]]       # T-501: som de cada cabine (data/audio/cabsnd_*.tres)
+	for cid in CabSound.all_ids():
+		cabs.append([cid, Tr.t("cab." + cid)])
+	_row(v, "Cabine (T-501: cada uma com o seu som)", cabs.slice(0, 4), func(id: String) -> void: _cab = id)
+	_row(v, "", cabs.slice(4), func(id: String) -> void: _cab = id)
 	_row(v, "Turbina", [["turbo_none", "Sem turbo"], ["turbo_single", "Simples"], ["turbo_twin", "Duplo"]], func(id: String) -> void: _turbo = id)
 	_row(v, "Som (T-220/T-298/T-404: compare)", MODES, func(id: String) -> void:
 		_mode = id
@@ -215,6 +223,8 @@ func _read_cmdline() -> void:
 				_outlet = "" if f[7] == "-" else f[7]
 			if f.size() >= 9:
 				_tunnel = f[8] == "tunnel"
+		elif a.begins_with("--cab="):
+			_cab = "" if a.substr(6) == "-" else a.substr(6)
 		elif a.begins_with("--mode="):
 			_mode = a.substr(7)
 			_legacy = _mode == "old"
@@ -334,7 +344,8 @@ func _rebuild() -> void:
 	_audio.interior = _interior
 	_audio.mode_override = "" if _legacy else _mode
 	add_child(_audio)
-	var s: Dictionary = EngineSounds.spec(_engine_id, _turbo, _exhaust, true, _body, _legacy, _outlet)
+	var cab: String = CabSound.cab_of({"cab": _cab, "body": _body}) if _cab != "" else ""   # T-501 (Leve = cabine do Canter)
+	var s: Dictionary = EngineSounds.spec(_engine_id, _turbo, _exhaust, true, _body, _legacy, _outlet, cab)
 	_audio.setup_spec(s, _jake)
 	_audio.set_tunnel(_tunnel)
 	if _audio.proc != null and _voice_tune != null and String(s.get("voice", "")) == "i6":
@@ -346,8 +357,8 @@ func _rebuild() -> void:
 		mode_txt += " (sem gravação real para este motor: loops sintetizados)"
 	if not _legacy and _mode == "el" and _audio.loop_source() != "el":   # T-404
 		mode_txt += " (sem loops novos do ElevenLabs para este motor: loops sintetizados)"
-	_info.text = "Som: %s  |  arquivos: %s  |  loops: %s  |  escape: %s%s" % [mode_txt, String(s["set"]), _audio.loop_source(),
-		_exhaust, (" + " + _outlet) if _outlet != "" else ""]
+	_info.text = "Som: %s  |  arquivos: %s  |  loops: %s  |  escape: %s%s  |  cabine: %s" % [mode_txt, String(s["set"]),
+		_audio.loop_source(), _exhaust, (" + " + _outlet) if _outlet != "" else "", _audio.cab_id() if _audio.cab_id() != "" else "nenhuma"]
 	_spec_view.cylinders = 8 if _engine_id == "eng_v8" else (4 if _body == "canter" else 6)
 
 

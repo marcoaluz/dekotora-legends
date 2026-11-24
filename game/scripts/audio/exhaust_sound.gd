@@ -126,6 +126,8 @@ static func key_of(p: Dictionary) -> String:
 	var k: String = String(p.get("id", ""))
 	if String(p.get("outlet", "")) != "":
 		k += "+" + String(p["outlet"])
+	if String(p.get("cab", "")) != "":                 # T-501: a cabine tambem muda o som
+		k += "+c_" + String(p["cab"])
 	return k
 
 

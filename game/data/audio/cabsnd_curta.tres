@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CabSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/cab_sound_def.gd" id="1_csd"]
+
+[resource]
+script = ExtResource("1_csd")
+id = &"curta"
+note = "Japanese short cab: nervous and nasal, high note with a mid-range honk, light on the overrun."
+pitch_idle_st = 1.5
+pitch_top_st = 3.0
+boom_db = -3.5
+body_db = 1.0
+bark_db = 3.5
+air_db = 0.5
+lp_res_add = 0.2
+drive = 0.06
+on_db = 0.5
+off_db = -2.5
+open_db = 1.0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CabSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/cab_sound_def.gd" id="1_csd"]
+
+[resource]
+script = ExtResource("1_csd")
+id = &"americana"
+note = "American long-nose: deep and raspy, low note, rasp on the pipe and a sub-octave rumble underneath."
+pitch_idle_st = -2.5
+pitch_top_st = -1.0
+boom_db = 4.0
+body_db = 1.0
+bark_db = 1.0
+air_db = -1.5
+lp_mul = 0.9
+lp_res_add = 0.05
+drive = 0.22
+on_db = 1.0
+open_db = 2.0
+turbo_db = -1.0
+gain_db = -0.5
+sub_db = -6.0
+sub_hz = 150.0

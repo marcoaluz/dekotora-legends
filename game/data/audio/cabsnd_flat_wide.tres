@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CabSoundDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/cab_sound_def.gd" id="1_csd"]
+
+[resource]
+script = ExtResource("1_csd")
+id = &"flat_wide"
+note = "Wide flat cab: round and broad, full highway bass, no rasp, a light low rumble."
+pitch_idle_st = -1.0
+pitch_top_st = -0.5
+boom_db = 2.5
+body_db = 3.0
+bark_db = -1.5
+air_db = -1.0
+lp_mul = 0.8
+lp_res_add = -0.05
+off_db = 1.0
+open_db = -1.0
+gain_db = 0.5
+sub_db = -13.0
+sub_hz = 110.0
