@@ -2032,3 +2032,8 @@ Formato em `docs/AGENTES.md`.
 - Validação: --import ok; vip_t496 16/16, shop 21, profile 16, economy 23, garage 39, net 10, server 4, i18n 11, fleet 27, t273 18, t434 23, account 31, t436 10, builds 14, dialogos 10, retired 10, old_names 2 (todas 0 falhas, sem SCRIPT ERROR). Capturas conferidas a olho (960x540 e 2400x1080).
 - Achado (não é da T-496): `godot --headless --path game --quit-after 120` dá "Parse Error: Failed [main_menu.tscn:6]" também com o código de antes da T-496 (testei voltando os arquivos); com janela o menu abre normal. Provável carga em thread da tela de carregamento no modo sem tela. Vale uma tarefa para investigar.
 - Decisão pendente: nenhuma bloqueante. Confirmar com o Marco: VIP também paga 100 💎 na troca de nome; lista do visual do mês; "sem marca" = sem marca d'água/interface e modo foto só VIP.
+
+## 2026-11-24 19:51 · T-503 · ajudante-rapido · CONCLUÍDA
+- Feito: VIP marcado em LOJA_LACUNAS_E_DEMO.md (linha VIP, aponta para LOJA_PROPOSTA 6.1); capturas da ficha da cabine com OUVIR em 960x540 e 2400x1080, sem corte.
+- Arquivos: docs/LOJA_LACUNAS_E_DEMO.md, docs/capturas_t501/pc_960x540_cabine.png, docs/capturas_t501/celular_2400x1080_cabine.png
+- Observação: a cabine selecionada foi a em uso (Japonesa alta, USAR desativado), porque o modo de teste não escolhe outra; OUVIR aparece abaixo do botão nos dois tamanhos.
