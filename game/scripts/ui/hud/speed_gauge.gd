@@ -28,6 +28,8 @@ var jolted: bool = false
 var curve_safe_kmh: float = -1.0            # safe speed of the curve ahead (shown only with a curve warning)
 var limit_kmh: float = -1.0                 # works limit beside the truck / ahead
 var fancy: bool = true
+var auto_throttle: bool = false             # T-465: green AUTO tag at the top left (dim while the brake lifts it)
+var auto_lifted: bool = false
 var needle := GaugeNeedle.new()
 var _was_jolted: bool = false
 var _tq: Array = []                          # T-410: text queue (drawn after the shapes, see HudStyle.qtext)
@@ -55,6 +57,8 @@ func _draw() -> void:
 	_bottom_readout(c, back)
 	_needle(c)
 	_cap(c, back)
+	if auto_throttle:
+		_auto_tag()
 	HudStyle.flush(self, _tq)
 	if fancy:
 		_glass(c)
@@ -165,6 +169,18 @@ func _cap(c: Vector2, back: Color) -> void:
 	var ring: Color = HudStyle.PINK if passing_active else Color(KitPalette.GOLD, 0.7)
 	draw_arc(c, 7.4, 0.0, TAU, 24, ring, 0.9)
 	HudStyle.qtext(_tq, HudStyle.heading(), c + Vector2(-8.0, 4.0), GaugeNeedle.cap_letter(speed_ms, gear), 11, back, HORIZONTAL_ALIGNMENT_CENTER, 16.0)
+
+
+## T-465: AUTO tag in the free corner at the top left of the dial (outside the bezel circle): auto-throttle on.
+## Dim while the brake is held (the automatic throttle let go).
+func _auto_tag() -> void:
+	var r := Rect2(-6.0, -1.0, 25.0, 9.0)
+	var col: Color = Color(KitPalette.LED_GREEN, 0.45 if auto_lifted else 1.0)
+	draw_rect(r, Color(0.03, 0.05, 0.09, 0.88))
+	draw_rect(r, Color(col, 0.8), false, 0.8)
+	draw_line(Vector2(r.position.x + 1.5, r.end.y - 1.2), Vector2(r.end.x - 1.5, r.end.y - 1.2), Color(col, 0.6), 0.8)
+	HudStyle.qtext(_tq, HudStyle.heading(), Vector2(r.position.x, r.position.y + 7.0), Tr.t("hud.auto_tag"), 7, col,
+			HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 
 
 ## Glass: faint sheen over the face, a crescent reflection on the top left and a small highlight.

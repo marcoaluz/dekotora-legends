@@ -10,6 +10,7 @@ extends Control
 ##  - CAMERA and PAUSE are taps (signal `tapped`); holding CAMERA = view from the cab (signal `held`).
 ## Shown only when the last device used was touch (InputDevice), or always / never by Opções > Controles.
 ## Options: size 70-130%, left-handed (mirrored), safe area (notch), short vibration on press, progressive throttle.
+## Auto-throttle (T-465): the throttle pedal is drawn held with an AUTO plate (the brake lifts it); touching it changes nothing.
 
 signal tapped(id: String)
 signal held(id: String)
@@ -323,6 +324,11 @@ func _draw() -> void:
 		var pr: float = float(_press.get(id, 0.0))
 		if String(b["shape"]) == "pedal":
 			var thr: bool = id == "throttle"
+			if thr and auto_on():                      # T-465: the automatic throttle holds the pedal (brake lifts it)
+				var held: float = 0.0 if _is_held("brake") else 1.0
+				TouchDraw.pedal(self, b["rect"], maxf(pr, held * 0.6), held, LED_THROTTLE)
+				_draw_auto_tag(b["rect"], held)
+				continue
 			TouchDraw.pedal(self, b["rect"], pr, pr, LED_THROTTLE if thr else LED_BRAKE, _throttle_amt if thr and prog else -1.0)
 			continue
 		var c: Vector2 = b["center"]
@@ -333,6 +339,24 @@ func _draw() -> void:
 			draw_arc(c, r - 2.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - target.voice_cooldown), 32, Color("#21e6ff"), 2.0, true)
 		if id == "look" and _look_finger >= 0:
 			_draw_look(c, r)
+
+
+## T-465: auto-throttle on in this race (the race sets LocalInput.auto_throttle).
+func auto_on() -> bool:
+	return target != null and target.auto_throttle
+
+
+## T-465: "AUTO" plate on the throttle pedal (green LED text; dim while the brake lifts the throttle).
+func _draw_auto_tag(r: Rect2, lit: float) -> void:
+	var text: String = Tr.t("hud.auto_tag")
+	var px: int = 8
+	var sz: Vector2 = _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
+	var c := Vector2(r.get_center().x, r.position.y + r.size.y * 0.30)
+	var box := Rect2(c - Vector2(sz.x * 0.5 + 3.0, 6.0), Vector2(sz.x + 6.0, 11.0))
+	var col: Color = Color(LED_THROTTLE, 0.45 + 0.55 * lit)
+	draw_rect(box, Color(0.03, 0.05, 0.09, 0.85))
+	draw_rect(box, Color(col, 0.8), false, 1.0)
+	draw_string(_font, Vector2(box.position.x + 3.0, c.y + 3.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, col)
 
 
 ## T-241: while the eye is held, the three choices around it (left · back above · right), the chosen one lit.

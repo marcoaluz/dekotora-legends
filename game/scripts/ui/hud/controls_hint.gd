@@ -35,6 +35,7 @@ var buttons: Dictionary = {}                 # touch: TouchLayout entries in HUD
 var bottom_inset: float = 0.0
 var left_inset: float = 0.0
 var count_on_close: bool = false             # race: +1 in Settings.hint_races when it leaves (never in captures/tests)
+var auto_throttle: bool = false              # T-465: the throttle row says AUTO (auto-throttle on in this race)
 var _alpha: float = 0.0
 var _closing: bool = false
 var _age: float = 0.0
@@ -69,6 +70,7 @@ static func for_race(hud_layer: CanvasLayer, touch: TouchControls, debug_race: b
 	h.follow_device = forced < 0
 	h.count_on_close = forced < 0
 	h.visible = false
+	h.auto_throttle = touch != null and touch.auto_on()
 	hud_layer.add_child(h)
 	h._take_layout(touch)
 	return h
@@ -264,8 +266,12 @@ static func _pairs(l: Array[String], r: Array[String]) -> Array[String]:
 	return out
 
 
-static func label(row: String) -> String:
-	return Tr.t("hint." + row)
+static func label(row: String, auto: bool = false) -> String:
+	return Tr.t("hint.throttle_auto") if auto and row == "throttle" else Tr.t("hint." + row)
+
+
+func _label(row: String) -> String:
+	return label(row, auto_throttle)
 
 
 # ---------------------------------------------------------------- drawing
@@ -298,7 +304,7 @@ func _group_w(kind_: int, row: Array) -> float:
 	var w: float = 0.0
 	for l in (row[1] as Array):
 		w += _legend_w(kind_, String(l)) + 2.0
-	return w + 2.0 + _text_w(label(String(row[0])), LABEL_PX)
+	return w + 2.0 + _text_w(_label(String(row[0])), LABEL_PX)
 
 
 ## Width of the whole strip for a scheme (tests: it must fit beside the HUD cluster).
@@ -334,7 +340,7 @@ func _draw_strip(rows: Array) -> void:
 				_keycap(Rect2(x, cy - KEY * 0.5 - 0.5, lw, KEY), String(l))
 			x += lw + 2.0
 		x += 2.0
-		var txt: String = label(String(rows[i][0]))
+		var txt: String = _label(String(rows[i][0]))
 		draw_string(_font, Vector2(x, cy + LABEL_PX * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_PX, KitPalette.TEXT)
 		x += _text_w(txt, LABEL_PX)
 
@@ -399,7 +405,7 @@ func _pad_button(c: Vector2, legend: String) -> void:
 ## Tag position for a touch row: Rect2 of the tag + the point it points at (tests: tags stay on the screen and never
 ## cover a control). Pedals: right above the plate; horn / camera: above the button; steering: under the two arrows.
 func touch_tag(row: String) -> Dictionary:
-	var txt: String = label(row)
+	var txt: String = _label(row)
 	var tw: float = _text_w(txt, 8) + 8.0
 	var th: float = 11.0
 	var ids: Array = []

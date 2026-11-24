@@ -39,6 +39,20 @@ static func _controls(p: OptionsPanel, box: VBoxContainer) -> void:
 	OptionsKit.level(g, Tr.t("options.boss_difficulty"), [Tr.t("options.boss_diff.0"), Tr.t("options.boss_diff.1"), Tr.t("options.boss_diff.2")],
 			clampi(int(s.boss_difficulty), 0, 2), set_diff, diff_cols)
 	OptionsKit.hint(g, Tr.t("options.boss_difficulty_hint"))
+	OptionsKit.toggle(g, Tr.t("options.auto_throttle"), s.auto_throttle, func(on: bool) -> void: s.auto_throttle = on)   # T-465
+	var gsn: Node = p.get_node_or_null("/root/GameState")
+	var prof: Dictionary = gsn.get("profile") if gsn != null and gsn.get("profile") is Dictionary else {}
+	var ah_key: String = AutoThrottle.options_hint_key(prof)
+	var ah: Label = OptionsKit.hint(g, Tr.t(ah_key))
+	ah.name = "AutoThrottleHint"
+	if ah_key == "options.auto_throttle_hint_locked":                  # online blocked without VIP: amber warning
+		ah.add_theme_color_override("font_color", KitPalette.LED_AMBER)
+		var vk: Button = GarageKeys.key(Tr.t("options.auto_throttle_vip_key"), "", false, OptionsKit.ROW_H, 15, false)
+		vk.name = "AutoThrottleVip"
+		vk.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		vk.custom_minimum_size.x = 260
+		g.add_child(vk)
+		vk.pressed.connect(func() -> void: ShopEntry.open("vip", p, AutoThrottle.BENEFIT))
 	g = OptionsKit.group(box, Tr.t("options.grp.touch"))
 	OptionsKit.choice(g, Tr.t("options.touch_overlay"), [Tr.t("options.touch_overlay_0"), Tr.t("options.touch_overlay_1"),
 			Tr.t("options.touch_overlay_2")], clampi(int(s.touch_overlay), 0, 2), func(i: int) -> void: s.touch_overlay = i)   # T-362

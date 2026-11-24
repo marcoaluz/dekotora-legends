@@ -550,6 +550,7 @@ func _b_camera_hud() -> void:
 	get_viewport().size_changed.connect(func() -> void: _camv.layout(get_viewport().get_visible_rect().size.x / 2.0))
 	_setup_cockpit(q, world["env"])
 	_build_pause_menu()
+	_setup_auto_throttle(args)                      # T-465: before the hint (it says AUTO on the throttle row)
 	_hint = ControlsHint.for_race(layer, _touch, _debug_start or _demo.active() or "--autoplay" in args)
 	_warm = ShaderWarmup.start(self)
 	_fps_log = "--fps-log" in args
@@ -988,6 +989,7 @@ func _pause_options() -> void:
 	var op := OptionsPanel.new()
 	op.back_pressed.connect(func() -> void:
 		op.queue_free()
+		_refresh_auto_throttle()                     # T-465: the option changed in the pause counts at once
 		_pause_first.grab_focus())
 	op.language_changed.connect(func() -> void:     # T-309: reabre no idioma novo
 		op.queue_free()
@@ -1153,6 +1155,32 @@ func _process(delta: float) -> void:
 		if _over_time >= _end_delay():
 			_result_shown = true
 			_show_result()
+
+
+## T-465: acelerar automatico (Opcoes > Controles): offline para todos; online so VIP (o cliente confere o direito `vip`
+## que veio do servidor; interruptor `vip` desligado = o online nao oferece). So muda o comando local (LocalInput).
+## Aviso na contagem (junto do aviso da carga). Depuracao: `--opt=auto_throttle=true` liga sem gravar as opcoes;
+## `--auto-throttle-as=online_vip|online_off` mostra o aviso do online bloqueado numa corrida offline (prints).
+func _setup_auto_throttle(args: PackedStringArray) -> void:
+	var want: bool = bool(Settings.auto_throttle)
+	var on: bool = AutoThrottle.active(want, online, gs.profile)
+	var key: String = AutoThrottle.notice_key(want, online, gs.profile)
+	if OS.is_debug_build():
+		for a in args:
+			if a.begins_with("--auto-throttle-as="):
+				on = false
+				key = "hud.auto_throttle_vip" if a.substr(19) == AutoThrottle.ONLINE_VIP else "hud.auto_throttle_offline_only"
+	input.auto_throttle = on
+	_hud.auto_throttle = on
+	if key != "":
+		_cargo_notice.append(Tr.t(key))
+
+
+## T-465: Opcoes abertas na pausa (so offline): liga/desliga na hora.
+func _refresh_auto_throttle() -> void:
+	var on: bool = AutoThrottle.active(bool(Settings.auto_throttle), online, gs.profile)
+	input.auto_throttle = on
+	_hud.auto_throttle = on
 
 
 func _process_online(dt: float) -> void:

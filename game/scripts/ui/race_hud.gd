@@ -21,6 +21,7 @@ var amber: float = 0.0                   # gauge backlight: 0 day .. 1 night / t
 var tunnel: float = 0.0                  # inside a tunnel 0..1 (radar turns amber)
 var headlights: bool = false             # headlight lamp (race scene: night or tunnel)
 var touch_layout: bool = false           # phone layout (touch buttons on screen)
+var auto_throttle: bool = false          # T-465: auto-throttle on in this race (AUTO tag on the gauge)
 var cam_button: Control                  # T-198 camera icon (placed by the layout)
 var mirror: Control                      # T-198 rear mirror (top centre)
 var event_hud: EventHud                  # T-139 warnings (placed by the layout)
@@ -154,6 +155,8 @@ func _feed(t: TruckSim) -> void:
 	gauge.passing_active = t.passing_active
 	gauge.draft = t.draft
 	gauge.jolted = t.jolted()
+	gauge.auto_throttle = auto_throttle
+	gauge.auto_lifted = t.brake_held
 	gauge.curve_safe_kmh = -1.0
 	if racing and sim.track != null and t.curve_warning(sim.track) > 0.0:
 		gauge.curve_safe_kmh = _curve_ahead_safe_kmh(t)

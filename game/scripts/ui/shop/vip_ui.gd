@@ -3,8 +3,9 @@ extends RefCounted
 ## T-496: small pieces of interface of the VIP (texts of the benefits, status, the badge, the debug keys of the fake
 ## store). Only the screens call this; the rules are VipState / VipPerks. Texts in i18n (vip.*).
 
-## Benefits listed in vip.tres that are built in another task (shown with an amber lamp: "coming").
-const PENDING: Array[String] = ["auto_throttle_online"]          # T-465
+## Benefits listed in vip.tres that are built in another task (shown with an amber lamp: "coming"). Empty since the
+## T-465 built the auto-throttle online (AutoThrottle): its lamp is green / lit like the others.
+const PENDING: Array[String] = []
 const ICONS: Dictionary = {"extra_truck_slot": "truck", "auto_throttle_online": "gauge", "daily_repair_voucher": "wrench",
 	"weekly_rename": "user", "photo_mode": "camera", "second_mechanic": "wrench", "extra_presets": "save",
 	"monthly_visual": "star", "badge": "star"}

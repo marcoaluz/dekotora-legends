@@ -9,6 +9,7 @@ var touch_lefty: bool = false       # T-362: canhoto (pedais na esquerda, setas 
 var touch_safe: bool = true         # T-362: controles respeitam a area segura (entalhe)
 var touch_click: bool = false       # T-362: vibracao curta (15 ms) ao apertar um controle
 var throttle_progressive: bool = false   # T-362: a altura do dedo no pedal da 50-100% do acelerador
+var auto_throttle: bool = false     # T-465: acelerar automatico (offline para todos; online so VIP: AutoThrottle)
 var _android_back: bool = false     # T-362: o "cancelar" que esta chegando veio do Voltar do Android (BackNav)
 var hint_races: int = 0             # T-362: em quantas corridas a dica de controles ja apareceu (ControlsHint.SHOW_RACES)
 var use_tilt: bool = false          # direcao por inclinacao (acelerometro)
@@ -158,6 +159,7 @@ func load_settings(path: String = PATH) -> void:
 	touch_safe = bool(cfg.get_value("controls", "touch_safe", touch_safe))
 	touch_click = bool(cfg.get_value("controls", "touch_click", touch_click))
 	throttle_progressive = bool(cfg.get_value("controls", "throttle_progressive", throttle_progressive))
+	auto_throttle = bool(cfg.get_value("controls", "auto_throttle", auto_throttle))
 	hint_races = maxi(int(cfg.get_value("controls", "hint_races", hint_races)), 0)
 	use_tilt = bool(cfg.get_value("controls", "use_tilt", use_tilt))
 	tilt_invert = bool(cfg.get_value("controls", "tilt_invert", tilt_invert))
@@ -218,6 +220,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("controls", "touch_safe", touch_safe)
 	cfg.set_value("controls", "touch_click", touch_click)
 	cfg.set_value("controls", "throttle_progressive", throttle_progressive)
+	cfg.set_value("controls", "auto_throttle", auto_throttle)
 	cfg.set_value("controls", "hint_races", hint_races)
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "engine_volume", engine_volume)
