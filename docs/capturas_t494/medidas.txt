@@ -1,0 +1,32 @@
+T-494 - predio da LOJA no patio do menu (estabelecimento do lado de fora) e a tela da Loja
+Medido no PC do Marco em 2026-11-24 com o medidor T-289 (-- --perf), SEM vsync (--disable-vsync), percorrendo as 9
+faixas do menu (MenuTour sem gravar quadros) com o perfil de demonstracao. "antes" = a mesma cena com -- --no-t494 (sem
+o predio; a faixa LOJA cai na vitrine). PC: Intel i3-8100, Radeon RX 580. Comando: bash tools/measure_t494.sh cel pc baixa
+O "1% pior" inclui o carregamento das cenas de cada lugar.
+
+Simulacao do celular NO PC (Compatibility, qualidade Media, 2400x1080):
+  depois  FPS medio 284,4 | pior segundo 180,8 | 301 chamadas por quadro (pico 497) | 101 mil triangulos | video 136 MB
+  antes   FPS medio 303,5 | pior segundo 239,8 | 319 chamadas por quadro (pico 500) | 115 mil triangulos | video 135 MB
+  (1a rodada, antes de juntar as fontes dos letreiros: depois 285,2 x antes 289,5; a diferenca entre rodadas e ruido de
+   ~5%: o medio de chamadas e triangulos CAI porque a camera parada na Loja ve menos coisas)
+  so a Loja (camera parada no predio): FPS medio 362,3 | 212 chamadas | 41 mil triangulos = o lugar mais leve do menu
+PC Ultra (Forward+, qualidade 3), 1920x1080:
+  depois  FPS medio 74,6 | pior segundo 58,6 | 569 chamadas | 287 mil triangulos | video 993 MB
+  antes   FPS medio 74,5 | pior segundo 60,3 | 684 chamadas | 354 mil triangulos | video 991 MB
+  so a Loja: FPS medio 90,5 | 322 chamadas | 127 mil triangulos
+Simulacao da Baixa NO PC (Compatibility, qualidade 0, 2400x1080):
+  depois  FPS medio 355,7 | pior segundo 235,9 | 230 chamadas | 73 mil triangulos | video 126 MB
+  antes   FPS medio 346,0 | pior segundo 260,8 | 246 chamadas | 85 mil triangulos | video 124 MB
+  so a Loja: FPS medio 424,6 | 186 chamadas | 30 mil triangulos
+
+Isto e a GPU do PC, NAO e numero de celular. Nenhum aparelho conectado: no celular, medir com o APK de teste
+(Opcoes > Avancado > Medidor de desempenho) abrindo o menu e parando na faixa LOJA; o relatorio sai em files/perf/.
+
+O predio em si (teste test_shop_t494::test_budget_and_no_new_texture): 1 malha com 4 superficies (BoxBatch: solida,
+acesa, neon, vidro) + 2 portas (2 superficies cada) + lanternas (1 MultiMesh) + gema + 4 letreiros = 14 chamadas de
+desenho; ~1,5 mil triangulos; 1 luz na Media e no Ultra, 0 na Baixa; nenhuma textura. Video +1 MB (os 4 letreiros usam
+o MESMO tamanho de fonte: antes de juntar eram +13 MB de cache de letras).
+
+Peso no APK: nenhum arquivo de arte novo (0 MB de modelo/textura). So scripts e textos: 6 scripts novos com 47,5 KB de
+codigo-fonte (o APK guarda o GDScript compactado em tokens: ~15-20 KB) + 73 linhas de texto em cada idioma (~9 KB).
+Total estimado: menos de 0,05 MB.
