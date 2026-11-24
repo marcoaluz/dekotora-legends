@@ -88,7 +88,7 @@ sessões, especialista). 1 sessão ≈ 2 a 4 horas de trabalho do Claude (régua
 | P1 | Sistema do Passe | XP por corrida, teto diário pela hora do servidor, temporadas, faixas, recolher, níveis de bônus em ¥, compra tardia | G | B1, G1, C2 |
 | P2 | Tela do Passe | as duas faixas com rolagem (`TouchScroll`) | M | P1 |
 | P3 | Conteúdo da temporada 1 | ~25 itens visuais novos (adesivos, padrões de luz, buzinas, molduras, bustos, pinturas) | G (vários lotes) | arte, decisão 9.7 |
-| **VIP** |||||
+| **VIP** | construído na T-496, atrás do interruptor `vip` (desligado); ver `docs/LOJA_PROPOSTA.md` seção 6.1 (tabela "No jogo") ||||
 | V1 | Assinatura | produto de assinatura no Play, estado da assinatura no servidor (avisos em tempo real), renovação e cancelamento | G | C2, C3 |
 | V2 | Benefícios | **T-491:** +1 vaga de caminhão, acelerar automático no online, vale diário de oficina, troca de nome 1 por semana, modo foto, 2º mecânico (hoje a oficina tem 1: `RepairQueue`), +5 montagens, visual do mês, selo; tarefa T-496 | M a G | V1 |
 | **Termos, idade e menores (`TERMOS_LEGAIS.md`)** |||||
