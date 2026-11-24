@@ -94,10 +94,11 @@ static func find_tx(profile: Dictionary, tx_id: String) -> Dictionary:
 	return {}
 
 
-## The part is held because gems paid for it (it cannot be sold: gems never become yen).
+## The part is held because gems paid for it (it cannot be sold: gems never become yen). T-496: the VIP monthly visual
+## ("vip_gift") is not sold either (the VIP never turns into yen).
 static func part_from_gems(profile: Dictionary, part_id: String) -> bool:
 	var own: Variant = (profile.get("owned", {}) as Dictionary).get(part_id, null)
-	return own is Dictionary and (own as Dictionary).has("gems_tx")
+	return own is Dictionary and ((own as Dictionary).has("gems_tx") or (own as Dictionary).has("vip_gift"))
 
 
 # ---------------------------------------------------------------- gems in / out

@@ -237,6 +237,8 @@ func on_action(peer: int, action: String, arg: String) -> void:
 		net().rpc_id(peer, "s_error", "ação recusada: %s %s%s" % [action, arg, " (%s)" % why if why != "" else ""])
 	elif accounts != null:
 		accounts.mark_dirty(code)                # T-454: the database save follows the server profile
+		if action == "name_change":              # T-496: name accepted here (wait + gems): the account follows
+			accounts.force_rename(peer, VipActions.accepted_name(arg))
 	net().rpc_id(peer, "s_profile", JSON.stringify(gs.profile))
 
 

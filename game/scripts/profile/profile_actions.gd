@@ -9,7 +9,10 @@ extends RefCounted
 ##    AvatarPhoto.import_file. done.call({ok, error}); error "no_picker" = the system has no native picker (stub).
 
 
-static func rename(gs: Object, raw: String, settings: Object, account: Object = null) -> Dictionary:
+## T-496 (server flow, NameChange.server_flow): online the change is ASKED to the server (action "name_change"; the
+## server checks the wait, charges its gems and the name goes to Settings when its answer comes: why "sent"); offline
+## only the first change (free) is done here, the next ones answer why "online". `online` -1 = ask Net.
+static func rename(gs: Object, raw: String, settings: Object, account: Object = null, online: int = -1) -> Dictionary:
 	var why: String = NameRules.check(raw)
 	if why != "":
 		return {"ok": false, "why": why, "cost": 0}
@@ -17,6 +20,9 @@ static func rename(gs: Object, raw: String, settings: Object, account: Object = 
 	var cur: String = String(settings.get("player_name")) if settings != null else ""
 	if clean == cur:
 		return {"ok": false, "why": "same", "cost": 0}
+	var on: bool = ShopClient.online() if online < 0 else online == 1
+	if NameChange.needs_server(gs.get("profile"), on):
+		return _ask_server(gs, clean, on)
 	var paid: Dictionary = NameChange.pay(gs.get("profile"))
 	if not bool(paid["ok"]):
 		return {"ok": false, "why": String(paid["reason"]), "cost": int(paid["cost"])}
@@ -34,6 +40,21 @@ static func rename(gs: Object, raw: String, settings: Object, account: Object = 
 	if gs.has_signal("profile_changed"):
 		gs.emit_signal("profile_changed")
 	return {"ok": true, "why": "", "cost": int(paid["cost"])}
+
+
+static func _ask_server(gs: Object, clean: String, on: bool) -> Dictionary:
+	var p: Dictionary = gs.get("profile")
+	var chk: Dictionary = NameChange.check(p)
+	if not on:
+		return {"ok": false, "why": "online", "cost": int(chk["cost"])}
+	if not bool(chk["ok"]):
+		return {"ok": false, "why": String(chk["reason"]), "cost": int(chk["cost"]), "wait_s": int(chk.get("wait_s", 0))}
+	NameChange.mark_waiting(p, clean)
+	if gs.has_method("save_profile"):
+		gs.call("save_profile")
+	if gs.has_method("_act"):
+		gs.call("_act", "name_change", JSON.stringify({"name": clean}))
+	return {"ok": true, "why": "sent", "cost": int(chk["cost"])}
 
 
 ## True when this system offers a native file picker the game can open.

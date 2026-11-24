@@ -11,4 +11,15 @@ benefits = PackedStringArray("extra_truck_slot", "auto_throttle_online", "daily_
 extra_presets = 5
 extra_truck_slots = 1
 rename_cooldown_days = 7
+mechanics = 2
+vouchers_per_day = 1
+voucher_rarities = PackedStringArray("comum", "incomum")
+monthly_items = {
+"2026-11": "int_seat_t390",
+"2026-12": "int_steer_t390",
+"2027-01": "int_cb_radio_t390",
+"2027-02": "int_cluster_digital_t390",
+"2027-03": "int_console_t390",
+"2027-04": "int_cluster_hybrid_t390"
+}
 provisorio = true

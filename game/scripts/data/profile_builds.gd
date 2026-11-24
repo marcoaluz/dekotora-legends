@@ -26,6 +26,8 @@ const CAB_SLOTS: Array[String] = ["front_bumper", "front_lip", "grille", "front_
 ## Lugares de adesivo da cabine (DecalCatalog.SLOTS); laterais e traseira sao da carga.
 const CAB_DECALS: Array[String] = ["cab"]
 const MAX_PRESETS: int = 10
+## T-496: VIP +5 (VipState.extra_presets). Cancelled: the saved ones above the limit stay to see and load; new ones
+## only after going back under the limit (a save with the SAME name replaces and still works).
 const NAME_MAX: int = 24
 const DEFAULT_PAINT := "#e9eef5"
 
@@ -160,13 +162,18 @@ static func find_preset(p: Dictionary, kind: String, name: String) -> int:
 	return -1
 
 
+## T-496: quantos modelos de cada parte o perfil pode guardar (10; VIP 15).
+static func max_presets(p: Dictionary) -> int:
+	return MAX_PRESETS + VipState.extra_presets(p)
+
+
 ## Motivo para nao poder salvar ("" = pode). Mesmo nome = substitui (nao conta no limite).
 static func save_block(p: Dictionary, kind: String, name: String) -> String:
 	if not is_kind(kind):
 		return "kind"
 	if clean_name(name) == "":
 		return "name"
-	if find_preset(p, kind, name) < 0 and presets(p, kind).size() >= MAX_PRESETS:
+	if find_preset(p, kind, name) < 0 and presets(p, kind).size() >= max_presets(p):
 		return "full"
 	return ""
 

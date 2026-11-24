@@ -191,7 +191,14 @@ static func repair_free(gs: Object, id: String) -> int:
 	var mins: float = repair_minutes(gs, id)
 	if mins <= 0.0:
 		return 0
-	return RepairQueue.enqueue(gs.profile["owned"], id, mins, d.durability, now(gs))
+	var n: int = mechanics(gs)                       # T-496: VIP = 2nd mechanic (1 without: the T-434 queue)
+	RepairQueue.fit_mechanics(gs.profile["owned"], n, now(gs))
+	return RepairQueue.enqueue(gs.profile["owned"], id, mins, d.durability, now(gs), n)
+
+
+## T-496: mechanics working in the free shop for this profile (VIP 2, otherwise 1).
+static func mechanics(gs: Object) -> int:
+	return VipState.mechanics(gs.profile)
 
 
 ## Damaged parts not yet in the shop, shortest job first.
@@ -210,6 +217,7 @@ static func shop_jobs(gs: Object) -> Array:
 		return []
 	var t: int = now(gs)
 	RepairQueue.collect(gs.profile["owned"], t)
+	RepairQueue.fit_mechanics(gs.profile["owned"], mechanics(gs), t)   # T-496: the VIP ended = 1 mechanic again
 	return RepairQueue.jobs(gs.profile["owned"], t)
 
 

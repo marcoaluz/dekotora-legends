@@ -146,6 +146,13 @@ func on_action(peer: int, action: String, arg: String) -> bool:
 	return true
 
 
+## T-496: the game server accepted a name change (VipActions): the database follows, without its 30-day rule.
+func force_rename(peer: int, name: String) -> void:
+	if _actions == null:
+		_actions = AccountActions.new(self)
+	_actions.force_rename(peer, name)
+
+
 func forget(peer: int) -> void:
 	_pending.erase(peer)
 	_peer_user.erase(peer)

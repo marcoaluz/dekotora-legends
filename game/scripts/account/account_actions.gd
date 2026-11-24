@@ -44,6 +44,16 @@ func run(peer: int, action: String, arg: String) -> void:
 			_on_renamed.bind(peer, user, name))
 
 
+## T-496: a name change the GAME server already accepted (VipActions "name_change": the wait of 30 days / VIP 7 days and
+## the gems were checked against its profile) goes to the database without the database's own 30-day rule (p_force).
+func force_rename(peer: int, name: String) -> void:
+	var user: String = acc.user_of(peer)
+	if user == "" or NameRules.check(name) != "":
+		return
+	acc.service.api.call_srv("srv_set_display_name", {"p_user": user, "p_name": name, "p_force": true},
+			_on_renamed.bind(peer, user, name))
+
+
 func _name_ok(peer: int, name: String) -> bool:
 	var why: String = NameRules.check(name)
 	if why == "":

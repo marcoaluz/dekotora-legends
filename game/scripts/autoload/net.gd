@@ -405,6 +405,9 @@ func s_pong(t: int) -> void:
 ## O servidor e a fonte da verdade: o perfil local passa a ser um cache do que ele mandou.
 func _adopt_profile(p: Dictionary) -> void:
 	var gs: Node = get_node("/root/GameState")
+	var renamed: String = NameChange.on_server_profile(gs.profile, p, get_node_or_null("/root/Settings"))   # T-496
+	if renamed != "":
+		player_name = renamed
 	gs.profile = p
 	gs.save_profile_cache_only()
 	gs.profile_changed.emit()

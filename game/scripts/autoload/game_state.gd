@@ -593,6 +593,8 @@ func can_install(id: String) -> String:
 func refusal_reason(action: String, arg: String) -> String:
 	if ShopActions.handles(action):                  # T-489: loja (gemas, kits) validada aqui no servidor
 		return ShopActions.reason(self, action, arg)
+	if VipActions.handles(action):                   # T-496: vale da oficina, visual do mes, troca de nome (servidor)
+		return VipActions.reason(self, action, arg)
 	if FleetOps.handles(action):                     # T-493: vagas de caminhao
 		return FleetOps.reason(self, action, arg)
 	match action:
@@ -1574,6 +1576,8 @@ func buy_new_replacement(id: String) -> bool:
 func apply_action(action: String, arg: String) -> bool:
 	if ShopActions.handles(action):                  # T-489: o cliente so pede; preco e saldo sao os do servidor
 		return ShopActions.run(self, action, arg)
+	if VipActions.handles(action):                   # T-496: VIP e troca de nome (o servidor confere com a carteira dele)
+		return VipActions.run(self, action, arg)
 	if FleetOps.handles(action):                     # T-493: vagas de caminhao (servidor confere com as mesmas regras)
 		return fleet_do(action, arg) == ""
 	match action:
