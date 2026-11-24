@@ -69,6 +69,7 @@ func test_switch_off_garage_as_today() -> void:
 	check(scene._ui["subs"].find_child("Sub_slots", true, false) == null, "sem a subcategoria VAGAS")
 	check_eq(scene._ui["subs"].get_child_count(), 3, "Carroceria, Cabine, Salvos")
 	check(not _gs().profile.has(TruckFleet.KEY), "perfil sem frota")
+	check(not (scene._ui["fleet_tag"] as Label).visible, "T-500: sem a placa EDITANDO")
 	_close(scene)
 
 

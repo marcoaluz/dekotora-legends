@@ -265,6 +265,7 @@ func _refresh() -> void:
 	stage.refresh_truck()
 	_check_new_wheels()
 	GarageLayout.fill_chips(_ui["chips"], gs)
+	GarageLayout.fill_fleet_tag(_ui, gs)                 # T-500: qual caminhao esta em edicao
 	GarageCategories.build_tabs(_ui["tabs"], _tab, func(t: String) -> void:
 		if t != _tab:
 			set_tab(t), _tab_buttons)

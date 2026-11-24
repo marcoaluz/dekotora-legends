@@ -124,6 +124,17 @@ static func _center(mid: HBoxContainer, ui: Dictionary) -> void:
 	tag.add_theme_stylebox_override("normal", ts)
 	tag.visible = false
 	center.add_child(tag)
+	var ed: Label = KitPalette.label("", KitPalette.display(), 13, KitPalette.LED_AMBER)   # T-500: "EDITANDO · VAGA 2"
+	ed.name = "FleetEditTag"
+	ed.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ed.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var es: GarageKitStyle = GarageKit.glass_box(KitPalette.NIGHT).pad(12, 3, 22, 3)
+	es.led = KitPalette.LED_AMBER
+	es.led_on = true
+	ed.add_theme_stylebox_override("normal", es)
+	ed.visible = false
+	center.add_child(ed)
+	ui["fleet_tag"] = ed
 	center.add_child(UiKit.spacer(true))
 	var msg: Label = KitPalette.label("", KitPalette.text(true), 15, KitPalette.LED_AMBER)
 	msg.name = "Flash"
@@ -203,11 +214,21 @@ static func fill_chips(chips: HBoxContainer, gs: Node) -> void:
 	for extra in [EcoUi.level_plate(gs), EcoUi.fuel_plate(gs)]:   # T-434: nivel e combustivel (so com os interruptores)
 		if extra != null:
 			chips.add_child(extra)
-	if TruckFleet.on() and TruckFleet.exists(gs.profile):   # T-500: qual caminhao esta em edicao (e se e o principal)
-		var es: int = TruckFleet.edit_slot(gs.profile)
-		var main: bool = es == TruckFleet.main_slot(gs.profile)
-		chips.add_child(GarageKitBars.plate("editing", "wheel", Tr.t("fleet.chip.editing"),
-			Tr.t("fleet.chip.main" if main else "fleet.chip.slot", [es + 1]), KitPalette.CHROME if main else KitPalette.LED_AMBER))
+
+
+## T-500 (so com vagas_caminhao): placa no alto do centro dizendo qual caminhao a garagem esta editando ("EDITANDO ·
+## VAGA 2", ambar) ou "EDITANDO · VAGA 1 · PRINCIPAL" (cromo). Fora da barra de cima: ela ja esta cheia em 960x540.
+static func fill_fleet_tag(ui: Dictionary, gs: Node) -> void:
+	var ed: Label = ui.get("fleet_tag") as Label
+	if ed == null:
+		return
+	ed.visible = TruckFleet.on() and TruckFleet.exists(gs.profile)
+	if not ed.visible:
+		return
+	var es: int = TruckFleet.edit_slot(gs.profile)
+	var main: bool = es == TruckFleet.main_slot(gs.profile)
+	ed.text = "%s · %s" % [Tr.t("fleet.chip.editing"), Tr.t("fleet.chip.main" if main else "fleet.chip.slot", [es + 1])]
+	ed.add_theme_color_override("font_color", KitPalette.CHROME if main else KitPalette.LED_AMBER)
 
 
 ## Liga os botoes da barra de baixo a tela `scr` (garage_screen.gd): VOLTAR, vistas, rodas e dia/noite.

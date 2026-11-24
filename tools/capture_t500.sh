@@ -34,9 +34,9 @@ for size in $SIZES; do
 		case "$c" in
 			vagas) shot "$tag" "$c" "$size" --t500=slots ;;
 			editando) shot "$tag" "$c" "$size" --t500=editing ;;
-			mecanica) shot "$tag" "$c" "$size" --t500=mech ;;
-			em_uso) shot "$tag" "$c" "$size" --t500=in_use ;;
-			escolher) shot "$tag" "$c" "$size" --t500=pick ;;
+			mecanica) shot "$tag" "$c" "$size" --t500=mech --left-scroll=end ;;
+			em_uso) shot "$tag" "$c" "$size" --t500=in_use --left-scroll=end ;;
+			escolher) shot "$tag" "$c" "$size" --t500=pick --left-scroll=end ;;
 			ingles) shot "$tag" "$c" "$size" --t500=slots --lang=en ;;
 		esac
 	done

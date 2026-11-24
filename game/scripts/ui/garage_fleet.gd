@@ -205,6 +205,7 @@ static func _truck(box: VBoxContainer, scr: Node, st: Dictionary) -> void:
 	var i: int = int(st["slot"])
 	var t: Dictionary = st["truck"]
 	var body: String = String(t["body"])
+	_truck_actions(box, scr, st)                    # T-500: as acoes primeiro (EDITAR fica a vista em 960x540)
 	GarageSheet.section(box, "garage.sheet_data")
 	GarageSheet.stat(box, "truck", Tr.t("fleet.sheet.box"), truck_name(t))
 	GarageSheet.stat(box, "car_front", Tr.t("fleet.sheet.cab"), Tr.t("cab." + String(TruckNode.FIXED_CAB.get(body, t.get("cab", "")))))
@@ -213,6 +214,12 @@ static func _truck(box: VBoxContainer, scr: Node, st: Dictionary) -> void:
 	GarageSheet.stat(box, "package", Tr.t("garage.capacity"), "%d t" % roundi(Contracts.capacity_t(body)))
 	if i < TruckFleet.courtesy(gs.profile) and TruckFleet.slot_kind(i, FleetOps.cat()) != TruckFleet.KIND_FREE:
 		GarageSheet.note(box, Tr.t("fleet.sheet.courtesy"), KitPalette.GOLD)
+
+
+static func _truck_actions(box: VBoxContainer, scr: Node, st: Dictionary) -> void:
+	var gs: Node = scr.gs
+	var i: int = int(st["slot"])
+	var t: Dictionary = st["truck"]
 	GarageSheet.section(box, "garage.sheet_actions")
 	if String(st["state"]) == TruckFleet.LOCKED_TRUCK:
 		box.add_child(GarageStyle.text(Tr.t("fleet.sheet.locked"), 12, GarageStyle.DIM))
