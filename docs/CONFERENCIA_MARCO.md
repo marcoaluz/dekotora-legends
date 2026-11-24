@@ -2559,7 +2559,7 @@ pasta do projeto: `bash tools/capture_t496.sh`.
 `/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/garage/garage.tscn -- --demo --shop=vip --eco=reparo_tempo`
 1. **Tela do VIP:** na barra de baixo, toque **FOTO**. Sem VIP abre a tela do VIP (a linha do modo foto acesa em ciano),
    com os 9 benefícios, **R$ 14,99 por mês** e **ASSINAR** (só avisa que a cobrança ainda não existe). Toque **LIGAR VIP DE
-   TESTE**: a assinatura fica **ATIVA ATÉ dd/mm** e as lâmpadas ficam verdes (o acelerar automático fica âmbar: é a T-465).
+   TESTE**: a assinatura fica **ATIVA ATÉ dd/mm** e todas as lâmpadas ficam verdes (o acelerar automático online foi feito na T-465).
 2. **Visual do mês:** com o VIP ligado o botão neon vira **RECEBER VISUAL DO MÊS** (em novembro: o banco do interior). Depois
    vira **COMO CANCELAR**, que explica o cancelamento pelo Google Play.
 3. **Modo foto:** feche a tela do VIP e toque **FOTO** de novo. A interface some; gire o caminhão com o dedo/mouse e toque

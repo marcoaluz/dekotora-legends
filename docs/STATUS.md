@@ -93,8 +93,8 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   `ShopRules.real_money_refusal`, sem tela), troca de nome 100 💎 (`ProfileCoins.rename_price()` lê o catálogo; o
   interruptor `perfil_troca_nome_custo` continua desligado = troca grátis); `brl_ref_cents` redondos nos pacotes.
 - **Achado:** não existe acelerar automático em modo nenhum (só `--autoplay` de depuração): a T-465 faz offline grátis e
-  online só VIP.
-- Tarefas na fila: T-493 vagas, T-494 prédio da Loja, T-495 peças dos chefes 1–5 (Meshy), T-496 VIP completo, T-465.
+  online só VIP. (feito na T-465, 2026-11-24)
+- Tarefas na fila: T-493 vagas, T-494 prédio da Loja, T-495 peças dos chefes 1–5 (Meshy), T-496 VIP completo, T-465 (feito na T-465, 2026-11-24).
 - Preços fechados pelo Marco (2026-11-23): Passe R$ 49,99, VIP R$ 14,99/mês. **Só o Marco:** perfil de pagamentos no Play Console, plugin oficial de
   cobrança, preços finais, 1ª temporada.
 - Testes: `-- --only=shop_t491` (7), `shop_t489` (14), `profile_t485` (10).
