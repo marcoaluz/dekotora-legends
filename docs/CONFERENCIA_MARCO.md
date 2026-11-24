@@ -2586,3 +2586,36 @@ na versão final, o vale, o visual do mês e a 2ª troca de nome em diante pedem
   (a tecla abre a tela do VIP). Se preferir, dá para dar a foto comum (menor e com a marca do jogo) a todos.
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=vip_t496` (16).
+
+## T-465 · acelerar automático (2026-11-24) — A CONFERIR (PC e celular)
+
+**O que é:** uma opção nova em **Opções > Controles > Geral: Acelerar automático** (vem desligada). Ligada, o caminhão
+acelera sozinho; você só **freia** e **troca de faixa**. Ao frear, o acelerador solta sozinho (como o piloto automático de
+um carro); soltou o freio, ele volta ao fundo. Vale no toque, no teclado e no controle.
+- **Campanha, fretes e corrida rápida:** grátis para todos.
+- **Online:** só para VIP. Como o VIP ainda está desligado (interruptor `vip`), no online ele **não liga** e a largada
+  avisa "ACELERAR AUTOMÁTICO: SÓ NO OFFLINE".
+
+**Ver as fotos sem abrir o jogo:** `docs/capturas_t465/` (960x540 = PC, 2400x1080 = celular). Para refazer, no Git Bash na
+pasta do projeto: `bash tools/capture_t465.sh`.
+
+**Testar no PC:**
+1. Abra o jogo, vá em **Opções > Controles**. No grupo **Geral**, embaixo da dificuldade dos chefes, ligue **Acelerar
+   automático**. O texto embaixo explica onde vale.
+2. Faça uma **corrida rápida**. Na largada aparece "ACELERAR AUTOMÁTICO · VOCÊ SÓ FREIA". No velocímetro, no canto de
+   cima à esquerda, aparece a plaquinha verde **AUTO**. Solte o teclado: o caminhão acelera sozinho. Segure o freio (S ou
+   seta para baixo): a plaquinha AUTO fica mais apagada e o caminhão freia de verdade; solte e ele volta a acelerar.
+3. Pause a corrida, abra **Opções**, desligue e volte: o caminhão para de acelerar sozinho na hora.
+
+**Testar no celular:** com a opção ligada, o pedal do acelerador aparece **apertado, com a placa AUTO**; tocar nele não
+muda nada. Encostar no freio solta o acelerador.
+
+**Como fica com o VIP (só teste, perfil de demonstração):**
+`/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/menu/main_menu.tscn -- --profile-demo --shop=vip --screen=options --options-tab=controls`
+O texto da opção fica **âmbar**, "No online: só VIP", com a tecla **CONHECER O VIP** (abre a tela do VIP no item do
+acelerar). Com `--vip=on` no fim do comando, o texto vira "no online também, porque você é VIP". Na tela do VIP, a
+lâmpada do "Acelerar automático no online" agora acende igual às outras (antes era âmbar, "em breve").
+
+**Medida com bots (pé no fundo perde tempo nas curvas?):** **não perde tempo**. Nos duelos da Campanha (3 rotas, 6 corridas cada, o computador dirigindo), segurar o acelerador no fundo e **nunca frear** chegou em média **25 s antes** e venceu 17 de 18 (dirigindo com cuidado: 8 de 18). O preço é a **carga**: sobraram só 9–19% (com cuidado, 57–90%) e houve o dobro de batidas, ou seja, frete mal pago e mais conserto. O automático freando nas horas certas ficou igual a dirigir no manual. Como qualquer um pode segurar o pedal com o dedo, o automático no online **não dá vantagem** a quem é VIP: é só conforto. Se você quiser que as curvas custem **tempo** (e não só carga), é outra tarefa de equilíbrio, que muda o jogo para todo mundo: me diga.
+
+Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=auto_throttle_t465` (12).

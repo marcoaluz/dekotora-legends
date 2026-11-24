@@ -653,7 +653,7 @@ Histórico: T-456 = US$ 29,99; T-488 = US$ 7,99 ("sim" lido como "baixar"); **T-
 | Benefício | Estado | Por que não é desempenho |
 | --- | --- | --- |
 | **+1 vaga de caminhão** (4 em vez de 3) | **Marco (T-491)** | organização (seção 1.6) |
-| **Acelerar automático no modo ONLINE** | **Marco (T-491)**; nos modos offline é grátis para todos | conforto: acelerar no fundo perde tempo nas curvas (`CurveGrip`); o servidor não diferencia o polegar do automático (seção 6.3) |
+| **Acelerar automático no modo ONLINE** | **Marco (T-491)**; nos modos offline é grátis para todos | conforto: é o mesmo que segurar o pedal com o polegar (o servidor não diferencia, seção 6.3); medido na T-465: não frear não perde tempo, perde carga e bate mais |
 | **Vale diário de oficina:** 1 "terminar conserto agora" por dia, para peça **comum ou incomum**; conta no teto de **2 atalhos por dia** | **Marco (T-491, a)** | tempo; vale 10–20 💎 por dia |
 | **Troca de nome sem esperar os 30 dias**, no máximo **1 por semana** (custa os mesmos 100 💎 depois da 1ª: leitura adotada, confirmar) | **Marco (T-491, b)** | identidade |
 | **Modo foto do caminhão** em alta resolução, sem marca, com cartão para compartilhar | **Marco (T-491, c)** | visual (sistema novo, tarefa média dentro da T-496) |
@@ -671,7 +671,7 @@ Nos dados: `game/data/shop/vip.tres` (`benefits`, `extra_truck_slots = 1`, `rena
 | Benefício | Como ficou | Onde |
 | --- | --- | --- |
 | +1 vaga | T-493/T-500 (já estava) | garagem > MODELO > VAGAS |
-| Acelerar automático online | **não construído** (T-465); a tela do VIP mostra com lâmpada âmbar | — |
+| Acelerar automático online | **T-465 (2026-11-24):** a opção de Opções > Controles vale no online só com VIP (o cliente confere o direito `vip` do servidor); offline é de todos; lâmpada da tela do VIP ativa como as outras | Opções > Controles > Geral |
 | Vale diário | ação de servidor `vip_voucher`: 1 por dia, comum/incomum, conta no teto de 2 atalhos (`wallet.perks`) | ficha REPARO: VALE VIP · TERMINAR AGORA |
 | Troca de nome semanal | servidor conta as trocas e a espera (30 dias, VIP 7) e cobra 100 💎 da carteira dele (`name_change`); preço atrás de `perfil_troca_nome_custo` | Perfil > NOME |
 | Modo foto | foto 3840 px sem interface + cartão 1920x1080 (nome, caminhão, Destaque, Fama, selo); SALVAR em `user://photos/`, COMPARTILHAR = "salvar como" do sistema | garagem > FOTO |
@@ -712,14 +712,22 @@ aviso claro de renovação, preço, como cancelar (o Play exige) e **sem teste g
 - **T-488:** grátis para todos em todos os modos. **T-491 (Marco):** "vai ter também o acelerar automático com VIP, apenas
   no modo online". Fica: **opção em Opções > Controles, grátis para todos na Campanha, nos fretes e na corrida rápida;
   no online, só para quem tem VIP.** Freio continua manual.
-- **Achado:** hoje o jogo **não tem** essa opção em modo nenhum (só `--autoplay`, de depuração). A T-465 constrói as duas
-  partes.
+- **Construído (T-465, 2026-11-24):** opção **Acelerar automático** em Opções > Controles > Geral (desligada por padrão).
+  O freio solta o acelerador (freio ≥ 5% = acelerador 0); soltou, volta ao fundo. Com o interruptor `vip` desligado, o
+  online não oferece (aviso "só no offline" na largada); ligado e sem VIP, a dica das Opções fica âmbar ("No online: só
+  VIP") com a tecla CONHECER O VIP. Código: `AutoThrottle` (regra pura), `LocalInput.auto_throttle`.
 - Fato técnico: o comando do cliente já manda "acelerador 1"; o servidor **não consegue diferenciar** um polegar segurando
   o pedal de um acelerador automático. A trava do VIP no online é do **cliente** (pelo direito `vip` que o servidor manda);
-  um cliente modificado conseguiria acelerar sozinho, mas o ganho é pequeno (acelerar no fundo nas curvas perde tempo).
+  um cliente modificado conseguiria acelerar sozinho, mas não ganha nada além do que um polegar no pedal já dá (medida
+  abaixo).
   Não muda a simulação nem o protocolo.
 - Também é **acessibilidade** (um dedo livre no celular). Por isso offline continua de todos.
-- Vale medir com os bots (`tools_dev/measure_economy_t432.gd`) se "acelerador sempre no fundo" perde tempo nas curvas.
+- **Medido (T-465, `tools_dev/measure_auto_throttle_t465.gd`, duelo da Campanha, 3 rotas × 6 sementes, bot difícil
+  dirigindo):** acelerador no fundo e **nunca frear** NÃO perde tempo nas curvas: chega em média 25,6 s antes (−17,8 /
+  −32,4 / −26,4 s) e vence 17/18 (bot cuidadoso 8/18), porque acima da velocidade segura o pneu só raspa e o caminhão
+  padrão não escapa da faixa. O custo é **carga** (sobram 9–19% contra 57–90%) e **batidas** (6–9 contra 2–6 por
+  corrida). Automático freando como o bot = igual ao manual (+3,0 s; 7/18). Já era assim desde a T-132. Fazer a curva
+  custar tempo seria uma tarefa de equilíbrio separada (muda o jogo para todos).
 
 ---
 

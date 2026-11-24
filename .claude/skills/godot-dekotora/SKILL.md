@@ -2289,3 +2289,19 @@ Armadilhas:
   `PhotoCard.layout/render`. **Armadilha**: `CanvasLayer` não é `CanvasItem` (array tipado `Array[CanvasItem]` não aceita).
   **Armadilha**: lambda com `call_deferred` que captura um nó já liberado dá "Lambda capture at index 0 was freed": use método.
 - Prints `bash tools/capture_t496.sh`; testes `-- --only=vip_t496`.
+
+## Acelerar automático (T-465)
+
+- Regra pura `AutoThrottle` (`scripts/input/auto_throttle.gd`): `access(online, profile)` = "ok" | "online_vip" (online,
+  `vip` ligado, sem VIP) | "online_off" (online com `vip` desligado: não oferece); `active(opção, online, perfil)`;
+  `throttle(pedal, freio, on)` = 1 no fundo, 0 com freio >= `BRAKE_LIFT` (o freio solta o acelerador).
+- Só a ENTRADA muda: `LocalInput.auto_throttle` (a corrida liga em `_setup_auto_throttle`; Opções na pausa reaplicam em
+  `_refresh_auto_throttle`). Simulação, `Commands` e protocolo iguais; o servidor não diferencia (trava = cliente, pelo
+  direito `vip` que veio do servidor: `Wallet.keep_server_copy`).
+- Tela: `Settings.auto_throttle` (grupo Geral de Opções > Controles, dica muda pelo VIP; sem VIP com `vip` ligado = aviso
+  âmbar + CONHECER O VIP), pedal da tela com placa AUTO (`TouchControls.auto_on`), tag AUTO no velocímetro
+  (`SpeedGauge.auto_throttle`), linha ACELERA = AUTO na dica de controles, aviso na contagem (junto do aviso da carga).
+- Depuração: `--opt=auto_throttle=true` (não grava), `--auto-throttle-as=online_vip|online_off` (aviso do online numa
+  corrida offline). **Armadilha**: em `-s` (SceneTree) o `AutoThrottle` não compila (depende de `VipState` → `UiTheme` →
+  autoload `AudioBus`); ferramentas copiam a regra (`tools_dev/measure_auto_throttle_t465.gd`).
+- Prints `bash tools/capture_t465.sh`; testes `-- --only=auto_throttle_t465`.

@@ -1021,3 +1021,18 @@ meshy_parts_t416 10/10, meshy_parts_t419 8/8, meshy_parts_t421 8/8, interior_t39
 wheels_t407 7/7. **shop_t489 13/14**: falha `test_nothing_with_performance_is_sold_for_gems` em `test_shop_t489.gd:109`
 (afirma que o deque do Renji "passa do teto"; com fama 40 ele está no teto e agora é vendável). Esse teto de 40 é o da regra B4.
 Aguardando decisão de como atualizar esse teste (não alterado nesta tarefa).
+
+## Acelerar automático: pé no fundo × curvas (T-465, medido)
+
+`tools_dev/measure_auto_throttle_t465.gd` (duelo da Campanha, jogador = bot difícil com o caminhão decorado de teste, 6
+sementes por rota; a direção é sempre a do bot, só os pedais mudam). Médias por corrida:
+
+| Rota | Manual (bot) | Automático (freia como o bot) | Fundo (nunca freia) |
+| --- | --- | --- | --- |
+| Litoral | 237,1 s · 6/6 · carga 83% · 3,3 batidas | +5,6 s · 4/6 · 73% · 3,8 | −17,8 s · 5/6 · 19% · 6,2 |
+| Viaduto | 304,2 s · 1/6 · 57% · 5,7 (2 fora do prazo) | +4,8 s · 1/6 · 65% · 5,0 (2 fora) | −32,4 s · 6/6 · 11% · 8,5 |
+| Montanha | 214,3 s · 1/6 · 90% · 1,7 | −1,4 s · 2/6 · 53% · 7,8 | −26,4 s · 6/6 · 9% · 9,2 |
+
+- Pneu raspando (`curve_ratio > 1`): manual 5–42 s por corrida, fundo 16–88 s; **escapar da faixa: 0 s** nos três (o
+  caminhão padrão não passa de +30% da velocidade segura). Conclusão: não frear **não custa tempo**, custa carga e conserto.
+- Rodar: `godot --headless --path game -s res://tools_dev/measure_auto_throttle_t465.gd -- --seeds=6 [--solo]`.
