@@ -2242,3 +2242,21 @@ Armadilhas:
 - Testes ligam com `ShopFlags.use_for_tests(ShopFlags.all_on())` e voltam com `use_for_tests(null)`; servidor =
   `ProfileStore`. Prints: `bash tools/capture_t493.sh` (`--demo --shop=vagas_caminhao,vip --t493=<caso>`).
 - **Armadilha**: perfil novo não tem a chave `body` (o padrão "base" vem de `get`); nos testes use `profile.get("body", "base")`.
+
+## Caminhão = cabine + baú, editar qualquer um, mecânica por caminhão (T-500)
+
+- Revê a T-493 (a definição "modelo de carga = caminhão" saiu). Frota `schema` 2 (`TruckFleetMigrate.upgrade` migra a 1).
+- **Dois ponteiros**: `main` = caminhão da corrida; `edit` = o caminhão nos campos de sempre do perfil (body, cab,
+  installed, paint, cab_paint, decals + mecânica `TruckSwap.MECH_FIELDS`). Toda ação da garagem mexe no caminhão em edição
+  sem mudar nada (cliente e servidor). Trocar: `fleet_edit "<vaga>"` (`TruckSwap.swap_edit`). `fleet_main` só muda a corrida.
+- **Nunca leia o "principal" pelos campos do perfil quando a frota está ligada**: use `gs.truck_descriptor()` (faz
+  `TruckSwap.as_principal` numa cópia). A cena da corrida lê os campos direto, por isso a garagem chama
+  `gs.fleet_end_edit()` no `_exit_tree` e o `migrate_profile` (carregar / servidor adotar) volta a edição ao principal.
+- Peças únicas: `TruckUnits` (`owned/users/spare`, chave "body:<id>"/"cab:<id>" em `fleet.units`); preço de cabine em
+  `ShopCatalog.truck_cab_yen` (vazio = todas grátis). Na garagem: `FleetOps.needs_unit(gs, kind, id)` (precisa comprar mais
+  um), `FleetOps.piece_block` (motivo), `fleet_buy "cab:<id>"`; baú usa o `buy_body` de sempre (paga mais uma unidade e
+  mantém a cabine com a frota ligada). Canter não usa unidade de cabine.
+- Trancado agora é por vaga (`fleet.locked = [vaga]`, `fleet_lock "<vaga>"`). Dois caminhões podem ter o mesmo baú grátis:
+  `TruckFleet.slot_of_body` não existe mais (use `TruckUnits.users`).
+- Prints `bash tools/capture_t500.sh` (`--demo --shop=vagas_caminhao,vip --t500=slots|editing|mech|in_use|pick`).
+  Testes `-- --only=fleet_t500`, `-- --only=garage_fleet_t500` (+ os da T-493).

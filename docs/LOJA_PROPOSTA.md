@@ -333,12 +333,22 @@ sai da lista de usos de gema e fica só para anúncio (quando houver anúncio). 
 Vaga é **organização** (quantos caminhões montados guardar), não desempenho: cada caminhão continua com as peças de ¥.
 Interruptor `vagas_caminhao` (desligado; **construído na T-493**, 2026-11-23).
 
-**O que é "um caminhão" (T-493):** um **modelo de carga numa vaga, com a cabine e a montagem dele** (a carga guarda a
-montagem por modelo da T-273; a cabine e a montagem da cabine vão junto com o caminhão). Um caminhão por modelo. O
-**principal** é o das corridas e o que se edita na garagem. Os modelos grátis (base, leve, longo, Canter, graneleira)
-servem a qualquer caminhão: trocar de modelo na lista de Carroceria troca o modelo do principal (como hoje).
-- **Migração:** o caminhão em uso + cada modelo pago já comprado viram caminhões; quem tem mais de 1 fica com todos
-  (as primeiras vagas ficam abertas como cortesia, para sempre).
+**O que é "um caminhão" (T-500, Marco 2026-11-24; substitui a definição da T-493):** uma **CABINE + um BAÚ** numa vaga,
+cada um com seu tamanho/tipo (o baú é o modelo de carga: médio, leve, longo, Canter, graneleira, homenagens), com as
+montagens dele e a **mecânica dele** (motor, turbo, escape, freio-motor, pneus, buzina).
+- **Peças únicas por vaga (regra do Marco):** cada cabine **paga** e cada baú **pago** fica em **um** caminhão por vez;
+  os **grátis são ilimitados**. Hoje todas as cabines são grátis (preço em `catalog.tres` `truck_cab_yen`, vazio), então
+  só os baús de homenagem contam. Para 2 caminhões com o mesmo baú pago, compram-se 2 baús.
+- **Trocar só o tamanho** = outro baú, a cabine fica. **Trocar a cabine** = outra cabine, o baú fica. **Compatibilidade:**
+  qualquer cabine em qualquer baú, menos o Canter (a cabine vem com ele e não conta como cabine).
+- **Principal** = só o caminhão das **corridas** (DEFINIR COMO PRINCIPAL). **Editar** = qualquer caminhão (EDITAR ESTE
+  CAMINHÃO), sem trocar o principal; a barra de cima da garagem mostra **EDITANDO VAGA N**. Ao sair da garagem, a edição
+  volta ao principal. O servidor monta a corrida sempre com o principal.
+- Na lista de Carroceria/Cabine, peça paga que está em outro caminhão aparece **EM USO NA VAGA N** com **COMPRAR MAIS UM**;
+  uma sua sem caminhão aparece **LIVRE (n)**.
+- **Migração:** o caminhão em uso + cada modelo pago já comprado viram caminhões (1 baú cada); quem tem mais de 1 fica com
+  todos (as primeiras vagas ficam abertas como cortesia, para sempre). A mecânica do perfil fica no principal e os outros
+  ganham uma cópia (cada um anda como andava); caminhão novo depois disso sai de fábrica.
 - **Vaga de gema:** comprada no servidor (`shop_buy` com a oferta `slot:truck`), em ordem (800 e depois 1.500), abre
   **vazia**; o caminhão é outro passo (um modelo que já é seu entra de graça; um novo é comprado com ¥ e Fama).
 - **VIP acabou:** por padrão fica trancado o caminhão **usado há mais tempo**; a garagem pergunta qual o jogador quer

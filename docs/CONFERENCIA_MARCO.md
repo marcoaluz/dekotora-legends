@@ -2475,3 +2475,42 @@ O que você deve ver em **MODELO > VAGAS**:
 - O **motor, turbo e escape** continuam do perfil (iguais para todos os caminhões), como hoje.
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=fleet_t493` e `-- --only=garage_fleet_t493`.
+
+## T-500 · caminhão = cabine + baú, editar qualquer caminhão, mecânica por caminhão (2026-11-24) — A CONFERIR (PC)
+
+**No jogo que você joga nada mudou:** continua tudo atrás do interruptor `vagas_caminhao`, desligado.
+
+**O que mudou em relação à T-493 (as suas 3 respostas):**
+1. **Caminhão = cabine + baú.** Cada cabine paga e cada baú pago fica em **um** caminhão por vez (os grátis, ilimitados).
+   Hoje todas as cabines são grátis, então só os baús de homenagem (alumínio, lona, rosa, tanque, caçamba) contam.
+   Trocar o baú mantém a cabine; trocar a cabine mantém o baú. O Canter já vem com a cabine dele.
+2. **Editar qualquer caminhão** sem torná-lo principal. **Principal** agora quer dizer só "o caminhão da corrida".
+3. **Mecânica de cada caminhão** (motor, turbo, escape, freio-motor, pneus, buzina).
+
+**Como ver no PC** (perfil de teste, nunca o seu): no Git Bash, na pasta do projeto,
+`bash tools/capture_t500.sh` gera as fotos em `docs/capturas_t500/` (960x540 e 2400x1080). Ou abra direto:
+`/d/DEV/Godot/Godot_v4.7.2-stable_win64.exe --path game res://scenes/garage/garage.tscn -- --demo --shop=vagas_caminhao,vip --t500=slots`
+(troque `slots` por `editing`, `mech`, `in_use` ou `pick`). No caso de teste, a vaga 1 tem o baú rosa com V8 (principal) e
+a vaga 2 um baú médio de fábrica.
+
+O que você deve ver:
+1. `slots`: **MODELO > VAGAS**, a vaga 2 marcada **EDITANDO**; na ficha, **EDITAR ESTE CAMINHÃO** (o botão aceso),
+   **DEFINIR COMO PRINCIPAL** ("só escolhe o caminhão das corridas") e **TIRAR DA VAGA**. Os dados mostram baú, cabine,
+   motor e peças daquele caminhão.
+2. `editing`: aba PEÇAS editando a vaga 2. Na barra de cima, a placa **EDITANDO · VAGA 2** (no principal ela diz
+   **VAGA 1 · PRINCIPAL**). O caminhão na plataforma é o da vaga 2.
+3. `mech`: MECÂNICA > Motor da vaga 2: motor de fábrica instalado; o V8 aparece como seu (está no outro caminhão).
+4. `in_use`: MODELO > Carroceria da vaga 2: o **baú rosa** diz **EM USO NA VAGA 1** e a ficha oferece **COMPRAR MAIS UM**
+   (a cabine fica).
+5. `pick`: vaga livre escolhendo o baú: o rosa **EM USO NA VAGA 1**, os grátis entram de graça.
+6. Ao **sair da garagem**, a edição volta sozinha para o principal (a corrida usa sempre o principal).
+
+**Decisões técnicas que eu tomei (confirme quando der):**
+- **Compatibilidade:** qualquer cabine serve em qualquer baú, menos o Canter (cabine própria, não conta como cabine).
+- **Migração da mecânica:** o principal fica com a mecânica de hoje e os outros caminhões criados na migração ganham uma
+  **cópia** (até hoje a mecânica era uma só, então cada caminhão anda igual a ontem); caminhão novo sai de fábrica.
+- **Motor comprado** continua seu, como as peças: o mesmo V8 pode ir em mais de um caminhão (só cabine e baú pagos são
+  "um por caminhão", como você pediu). A saúde do motor/direção continua uma só.
+- Ao sair da garagem, o caminhão em edição volta a ser o principal (a garagem sempre abre no principal).
+
+Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=fleet_t500` e `-- --only=garage_fleet_t500`.
