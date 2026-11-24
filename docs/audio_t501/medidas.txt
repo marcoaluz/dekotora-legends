@@ -1,0 +1,40 @@
+T-501: medidas das amostras por cabine (som real do jogo, modo el, 6 cil. turbina simples escape padrao;
+Canter = motor leve sem turbo). Refazer: "$BLENDER" -b -P tools/audio_t501_measure.py
+
+arquivo        trecho        RMS dB   centro   grave%  brilho%   dif. p/ antes
+antes_6cil     lenta          -30.3      454     56.8      2.2   
+antes_6cil     acelerando     -22.0     1290     28.8     15.0   
+antes_6cil     soltando       -23.5     4415     10.1     64.7   
+
+cab_chata      lenta          -29.4      297     65.8      0.5    +1.0 dB  centro  -156 Hz  grave  +9.0  brilho  -1.7
+cab_chata      acelerando     -22.4     1041     34.8     10.8    -0.4 dB  centro  -248 Hz  grave  +6.0  brilho  -4.3
+cab_chata      soltando       -23.6     4331     12.0     62.0    -0.1 dB  centro   -83 Hz  grave  +1.9  brilho  -2.7
+
+cab_jac        lenta          -31.7      668     42.9      4.7    -1.4 dB  centro  +214 Hz  grave -13.9  brilho  +2.5
+cab_jac        acelerando     -21.3     1647     19.0     23.1    +0.7 dB  centro  +357 Hz  grave  -9.7  brilho  +8.0
+cab_jac        soltando       -23.3     4392      9.4     65.5    +0.2 dB  centro   -22 Hz  grave  -0.8  brilho  +0.8
+
+cab_curta      lenta          -33.6      791     31.0      6.8    -3.3 dB  centro  +336 Hz  grave -25.8  brilho  +4.5
+cab_curta      acelerando     -21.7     1548     17.0     21.9    +0.3 dB  centro  +258 Hz  grave -11.8  brilho  +6.8
+cab_curta      soltando       -23.4     4418      9.1     65.7    +0.2 dB  centro    +3 Hz  grave  -1.0  brilho  +1.0
+
+cab_americana  lenta          -30.7      291     72.0      0.9    -0.4 dB  centro  -163 Hz  grave +15.2  brilho  -1.3
+cab_americana  acelerando     -22.3     1076     38.2     11.7    -0.3 dB  centro  -213 Hz  grave  +9.4  brilho  -3.3
+cab_americana  soltando       -23.6     4361     11.6     62.8    -0.1 dB  centro   -53 Hz  grave  +1.5  brilho  -1.9
+
+cab_flat_wide  lenta          -29.2      293     68.1      0.6    +1.2 dB  centro  -160 Hz  grave +11.3  brilho  -1.6
+cab_flat_wide  acelerando     -22.6     1166     32.2     12.5    -0.6 dB  centro  -124 Hz  grave  +3.4  brilho  -2.5
+cab_flat_wide  soltando       -23.4     4352     10.8     64.1    +0.1 dB  centro   -63 Hz  grave  +0.6  brilho  -0.6
+
+cab_flat_quad  lenta          -30.9      684     45.5      5.7    -0.6 dB  centro  +230 Hz  grave -11.2  brilho  +3.5
+cab_flat_quad  acelerando     -22.1     1582     19.9     20.6    -0.1 dB  centro  +292 Hz  grave  -8.9  brilho  +5.6
+cab_flat_quad  soltando       -23.4     4390      9.4     64.9    +0.1 dB  centro   -24 Hz  grave  -0.7  brilho  +0.2
+
+antes_leve     lenta          -29.4      405     56.2      1.1   
+antes_leve     acelerando     -22.3      826     33.5      8.7   
+antes_leve     soltando       -29.4      685     25.4      5.3   
+
+cab_canter     lenta          -31.3      639     37.4      3.7    -1.9 dB  centro  +234 Hz  grave -18.8  brilho  +2.6
+cab_canter     acelerando     -22.5     1187     19.0     16.5    -0.1 dB  centro  +361 Hz  grave -14.5  brilho  +7.8
+cab_canter     soltando       -29.5      717     23.7      6.2    -0.1 dB  centro   +31 Hz  grave  -1.7  brilho  +0.9
+

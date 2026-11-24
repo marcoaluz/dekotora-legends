@@ -373,6 +373,16 @@ por `tools/el_engine_t404.py` para a frequência exata das explosões em cada po
 Total da T-404: **2140 créditos** em 22 gerações (10 créditos por segundo de som).
 <!-- T-404:FIM -->
 
+## 13. Som do motor de cada cabine — T-501 (2026-11-24, sem ElevenLabs)
+
+Nenhum clipe novo, nenhum crédito, modelo Fable não usado. Cada uma das 7 cabines deriva o seu som do **som principal**
+(os loops da seção 12) em tempo de execução: tom por faixa de giro, cor somada ao equalizador do escape, abafador e
+ressonância, aspereza, mistura das camadas e ronco grave uma oitava abaixo (americana e plana larga). Dados:
+`game/data/audio/cabsnd_<cabine>.tres` (fonte `tools/gen_t501_cab_sounds.py`); código `scripts/audio/cab_sound.gd` +
+`EngineSounds` / `EngineAudio`. Quadro dos 7 perfis: `docs/audio_t501/perfis.md`; amostras para ouvir e medidas:
+`docs/audio_t501/README.md`. Pacote Android: +0 MB de áudio. Desligar: `cab_sounds = false` em `data/audio/engine_audio.tres`
+ou `-- --cab-sound=off`.
+
 ## Vozes dos rivais e do jogador (T-276)
 
 Falas em japonês (11 vozes, 30 falas, 24 por voz): textos exatos, prompts de Voice Design, nomes dos arquivos e direção em

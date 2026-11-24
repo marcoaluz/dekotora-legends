@@ -2515,3 +2515,34 @@ O que você deve ver:
 - Ao sair da garagem, o caminhão em edição volta a ser o principal (a garagem sempre abre no principal).
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=fleet_t500` e `-- --only=garage_fleet_t500`.
+
+## T-501 · som do motor de cada cabine (2026-11-24) — A CONFERIR (ouvir, PC e celular)
+
+Cada uma das 7 cabines agora tem o **seu som de motor**, feito a partir do som principal (o da T-404). Nada novo foi
+gerado no ElevenLabs e o Fable não foi usado. O APK não cresce.
+
+**Ouvir sem abrir o jogo:** na pasta `docs/audio_t501/`, toque primeiro `antes_6cil.wav` (o som de hoje) e depois os
+`cab_*.wav`, um de cada cabine (26 s cada: lenta, pé no fundo trocando marchas, solta, freia). O Canter tem o seu par:
+`antes_leve.wav` e `cab_canter.wav`. O que cada uma deveria parecer está em `docs/audio_t501/README.md`.
+
+**Ouvir no jogo (PC ou celular):**
+1. Garagem > MODELO > **Cabine** > toque numa cabine: na ficha, aperte **OUVIR**. Você ouve o motor do caminhão em edição
+   com aquela cabine, sem precisar trocar.
+2. Troque a cabine do caminhão e faça uma corrida: o som da corrida é o da cabine do caminhão **principal**.
+3. Os rivais também soam pela cabine que mostram (a americana de um rival soa grave e rouca).
+
+**O que você deve ouvir:**
+- **Cara chata** (a padrão): mais abafada e encorpada que antes.
+- **Japonesa alta**: mais fina, o tom sobe mais com o giro, turbina mais clara.
+- **Curta japonesa**: aguda e anasalada.
+- **Americana**: bem mais grave e rouca, com um rugido grave por baixo.
+- **Plana larga**: grave cheio e redondo, sem aspereza.
+- **Plana de 4 faróis**: metálica, rouca no médio, cano que "canta".
+- **Curta do Canter**: a mais aguda, leve e zunida.
+
+**Para comparar com o som de antes:** rode o jogo com `-- --cab-sound=off` (ou me peça para desligar: um interruptor
+nos dados). Na cena de teste do motor (`game/scenes/tools/engine_audio_test.tscn`, F6) a linha **Cabine** tem
+"Nenhuma (antes)".
+
+**Diga:** quais cabines ficaram boas, quais estão exageradas ou fracas demais (cada som é ajustado por números, sem
+regravar), e se a **cara chata** pode ficar abafada ou deve voltar ao som de hoje (é a cabine de quem começa o jogo).

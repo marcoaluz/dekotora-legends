@@ -16,6 +16,6 @@ lp_mul = 0.8
 lp_res_add = -0.05
 off_db = 1.0
 open_db = -1.0
-gain_db = 0.5
+gain_db = 1.0
 sub_db = -13.0
 sub_hz = 110.0

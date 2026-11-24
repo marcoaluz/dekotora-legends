@@ -14,4 +14,4 @@ lp_mul = 1.15
 lp_res_add = 0.22
 drive = 0.12
 open_db = 3.0
-gain_db = -0.5
+gain_db = 0.6

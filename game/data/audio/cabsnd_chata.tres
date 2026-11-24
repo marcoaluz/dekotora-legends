@@ -16,4 +16,4 @@ lp_res_add = 0.05
 off_db = 0.5
 open_db = -2.0
 turbo_db = -1.5
-gain_db = 1.0
+gain_db = 1.5

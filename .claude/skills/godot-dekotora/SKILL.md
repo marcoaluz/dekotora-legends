@@ -1852,6 +1852,16 @@ Armadilhas:
 - Testes que precisam dos sintetizados devem fixar `mode_override = "loops"` (ver `tests/test_t197_audio.gd`).
 - Refazer uma voz do el: `python -P tools/el_engine_t404.py --voices v8`. Depois de regerar, voltar com `git checkout` os `.ogg` que não mudaram (a codificação OGG não sai byte a byte igual) e rodar `--measure --voices v8` para o relatório bater com os md5.
 
+## Som do motor de cada cabine (T-501)
+
+- Perfil por cabine: `game/data/audio/cabsnd_<cabine>.tres` (`CabSoundDef`); fonte = tabela de `tools/gen_t501_cab_sounds.py` (`python -I`). Nunca edite o .tres à mão sem levar a mudança para o script.
+- Regras puras em `scripts/audio/cab_sound.gd`: `cab_of(desc)` (body `canter` = cabine `canter`; sem `cab` = ""), `merge_fx` (soma na cor do escape `exh_fx`), `frame_fx` / `pitch_mul` (tom por giro), `problems`, `distance`.
+- `EngineSounds.spec(..., outlet, cab)` e `from_descriptor` (lê `cab`/`body` do descritor). Todo lugar que monta um descritor à mão para o som (garagem, menu, rivais offline) precisa passar `cab` e `body`.
+- Ronco grave: camadas `sub:<camada>` no barramento `EngineSub` (só o caminhão do jogador). `_add_layer(..., key)` permite tocar o mesmo som duas vezes.
+- Fallback: `cab_sounds = false` em `engine_audio.tres` ou `-- --cab-sound=off`; modo "old" não usa cabine. Rivais: chave do barramento compartilhado inclui `+c_<cabine>`.
+- Amostras: `source tools/env.sh && bash tools/render_t501_audio.sh` (janela, Movie Maker) e medidas `"$BLENDER" -b -P tools/audio_t501_measure.py`. O Python do sistema NÃO tem numpy: conversão de WAV só com a biblioteca padrão, medidas no Python do Blender.
+- Teste: `-- --only=cab_sound_t501`.
+
 ## Peças da Meshy do lote 2 (T-419)
 
 - Peças (Blender, a partir da raiz; ID = id da peça, vários separados por vírgula): `"$BLENDER" -b --factory-startup -P blender/scripts/build_t419_parts.py -- --only ID[,ID] [--no-preview]`
