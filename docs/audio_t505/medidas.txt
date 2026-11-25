@@ -1,0 +1,32 @@
+T-505: amostras por cabine com os loops proprios (som real do jogo, modo el, 6 cil. turbina simples escape
+padrao; Canter = motor leve sem turbo). Refazer: "$BLENDER" -b -P tools/audio_t505_samples.py
+
+cabine         trecho       RMS dB  centro  grave% brilho%   dif. p/ chata (padrao)                       dif. p/ a mesma cabine na T-501
+chata          lenta         -30.3     454    56.8     2.2                                                 -1.0 dB centro  +156 Hz grave  -9.0 brilho  +1.7
+chata          acelerando    -22.0    1288    28.9    14.8                                                 +0.4 dB centro  +246 Hz grave  -5.9 brilho  +4.1
+chata          soltando      -23.3    4348     9.9    64.6                                                 +0.3 dB centro   +16 Hz grave  -2.1 brilho  +2.6
+
+jac            lenta         -30.4     631    33.7     3.9    -0.1 dB centro  +176 Hz grave -23.1 brilho  +1.6  +1.3 dB centro   -37 Hz grave  -9.2 brilho  -0.9
+jac            acelerando    -22.2    1496    18.1    21.6    -0.2 dB centro  +207 Hz grave -10.8 brilho  +6.8  -0.9 dB centro  -151 Hz grave  -0.9 brilho  -1.5
+jac            soltando      -23.4    4379    10.2    64.6    -0.1 dB centro   +31 Hz grave  +0.3 brilho  +0.0  -0.1 dB centro   -12 Hz grave  +0.8 brilho  -0.9
+
+curta          lenta         -30.4     572    42.1     3.7    -0.0 dB centro  +118 Hz grave -14.6 brilho  +1.4  +3.3 dB centro  -218 Hz grave +11.2 brilho  -3.1
+curta          acelerando    -21.1    1161    28.1    13.7    +0.9 dB centro  -127 Hz grave  -0.9 brilho  -1.2  +0.6 dB centro  -387 Hz grave +11.1 brilho  -8.2
+curta          soltando      -23.6    4391    10.4    63.7    -0.3 dB centro   +42 Hz grave  +0.5 brilho  -0.9  -0.2 dB centro   -27 Hz grave  +1.3 brilho  -2.0
+
+americana      lenta         -29.5     207    85.4     0.7    +0.8 dB centro  -246 Hz grave +28.6 brilho  -1.6  +1.2 dB centro   -83 Hz grave +13.3 brilho  -0.3
+americana      acelerando    -22.1     903    60.0    10.5    -0.1 dB centro  -385 Hz grave +31.0 brilho  -4.4  +0.2 dB centro  -172 Hz grave +21.8 brilho  -1.3
+americana      soltando      -23.3    4359    10.9    64.8    -0.0 dB centro   +10 Hz grave  +1.0 brilho  +0.2  +0.3 dB centro    -2 Hz grave  -0.7 brilho  +1.9
+
+flat_wide      lenta         -29.5     187    86.8     0.2    +0.8 dB centro  -266 Hz grave +30.0 brilho  -2.0  -0.3 dB centro  -106 Hz grave +18.7 brilho  -0.4
+flat_wide      acelerando    -22.1    1010    45.8    11.1    -0.1 dB centro  -278 Hz grave +16.8 brilho  -3.7  +0.5 dB centro  -155 Hz grave +13.6 brilho  -1.4
+flat_wide      soltando      -23.4    4348    11.0    64.4    -0.1 dB centro    +0 Hz grave  +1.1 brilho  -0.2  +0.0 dB centro    -3 Hz grave  +0.3 brilho  +0.2
+
+flat_quad      lenta         -30.0     459    55.5     3.1    +0.3 dB centro    +4 Hz grave  -1.3 brilho  +0.8  +1.0 dB centro  -225 Hz grave +10.0 brilho  -2.7
+flat_quad      acelerando    -21.9    1023    46.5    11.6    +0.2 dB centro  -264 Hz grave +17.6 brilho  -3.3  +0.2 dB centro  -558 Hz grave +26.6 brilho  -9.0
+flat_quad      soltando      -23.5    4403     9.9    64.4    -0.2 dB centro   +54 Hz grave  -0.0 brilho  -0.2  -0.1 dB centro   +13 Hz grave  +0.5 brilho  -0.5
+
+canter         lenta         -29.8     452    64.5     2.4    +0.5 dB centro    -2 Hz grave  +7.7 brilho  +0.2  +1.5 dB centro  -187 Hz grave +27.1 brilho  -1.3
+canter         acelerando    -22.3    1004    29.3    15.2    -0.3 dB centro  -283 Hz grave  +0.3 brilho  +0.4  +0.2 dB centro  -182 Hz grave +10.3 brilho  -1.2
+canter         soltando      -29.3     676    28.0     5.2    -6.0 dB centro -3672 Hz grave +18.0 brilho -59.4  +0.2 dB centro   -41 Hz grave  +4.3 brilho  -1.0
+

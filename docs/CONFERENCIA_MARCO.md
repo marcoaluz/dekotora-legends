@@ -2660,3 +2660,26 @@ medir no celular: no APK de teste, Opções > Avançado > Medidor de desempenho,
 3. **EXTRAS:** vagas, itens só de gema, cabine americana e histórico. Tira ou põe alguma coisa?
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=shop_t494` (11).
+
+## T-505 · som do motor RECRIADO para cada cabine (2026-11-25) — A CONFERIR (ouvir, PC e celular)
+
+Agora é o que você pediu: o som do motor padrão foi **recriado no ElevenLabs para cada cabine** (gravações próprias, afinadas
+pelo giro como o som padrão). A cara chata continua com o som padrão. Custo: 1.980 créditos; a reserva das vozes dos chefes
+está intacta. O APK cresce cerca de 1,8 MB.
+
+**Ouvir sem abrir o jogo:** na pasta `docs/audio_t505/`, toque primeiro `cab_chata.wav` (o som padrão) e depois os outros
+`cab_*.wav`, um por cabine (26 s cada: lenta, pé no fundo trocando marchas, solta, freia). Para comparar com o ajuste antigo
+(T-501), os arquivos de mesmo nome estão em `docs/audio_t501/`. O que cada uma deveria parecer: `docs/audio_t505/README.md`.
+
+**Ouvir no jogo (PC ou celular):**
+1. Garagem > MODELO > **Cabine** > toque numa cabine: na ficha, aperte **OUVIR**.
+2. Troque a cabine do caminhão principal e faça uma corrida: o som é o da cabine dele.
+3. No PC os rivais também tocam o som da cabine que mostram (no celular, ainda o ajuste antigo, mais leve).
+
+**Atenção:** o som recriado vale com o **motor padrão** (e o leve do Canter). Se você comprou o **6 cil. preparado** ou o **V8**,
+ouve o som desse motor (com o ajuste antigo da cabine por cima). E vale com Opções > Áudio > Som do motor no padrão
+("Novo (ElevenLabs afinado)").
+
+**Diga:** (1) quais cabines ficaram boas e quais refazer (cada refação de uma cabine custa ~260 créditos; ajustar o tom sem
+gerar de novo é grátis); (2) se a curta e a plana de 4 faróis ficaram com o caráter certo (as medidas dizem que saíram mais
+escuras do que o nome sugere); (3) se quer o som da cabine também com o 6 cil. preparado e o V8 (mais ~3.000 créditos).

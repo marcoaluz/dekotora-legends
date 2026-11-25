@@ -375,6 +375,8 @@ Total da T-404: **2140 créditos** em 22 gerações (10 créditos por segundo de
 
 ## 13. Som do motor de cada cabine — T-501 (2026-11-24, sem ElevenLabs)
 
+> **T-505:** este ajuste virou **reserva**. O som de cada cabine agora vem de loops próprios recriados no ElevenLabs (seção 14).
+
 Nenhum clipe novo, nenhum crédito, modelo Fable não usado. Cada uma das 7 cabines deriva o seu som do **som principal**
 (os loops da seção 12) em tempo de execução: tom por faixa de giro, cor somada ao equalizador do escape, abafador e
 ressonância, aspereza, mistura das camadas e ronco grave uma oitava abaixo (americana e plana larga). Dados:
@@ -382,6 +384,58 @@ ressonância, aspereza, mistura das camadas e ronco grave uma oitava abaixo (ame
 `EngineSounds` / `EngineAudio`. Quadro dos 7 perfis: `docs/audio_t501/perfis.md`; amostras para ouvir e medidas:
 `docs/audio_t501/README.md`. Pacote Android: +0 MB de áudio. Desligar: `cab_sounds = false` em `data/audio/engine_audio.tres`
 ou `-- --cab-sound=off`.
+
+## 14. Motor RECRIADO para cada cabine, ElevenLabs afinado pelo giro — T-505 (2026-11-25)
+
+Pedido do Marco: "pegar o som do motor padrão e a gente recriar para as outras cabines para cada um ter o seu próprio som".
+O ajuste por código da T-501 (seção 13) **não** era isso: agora cada cabine tem **loops próprios**, gerados no ElevenLabs
+no mesmo método da seção 12 (clipes longos de lenta, carga e pé fora, afinados pelo giro e emendados). Modelo Fable não usado.
+
+- Conta antes de gerar (2026-11-25): plano **Starter**, 6.166 de 30.000 usados, restavam 23.834 (8.834 acima da reserva
+  de 15.000 das vozes dos chefes). Renova em 2026-12-10.
+- Estimativa por escrito antes de gerar: 6 cabines x (10 + 8 + 8 s) = 156 s = **1.560 créditos** (10 por segundo), ~2.200
+  com refações. Teto da tarefa: 4.000. Prova primeiro (americana, 260), depois as outras 5.
+- Gasto real: **1.980 créditos** em 23 gerações (18 usadas, 5 rejeitadas). Saldo depois: 8.146 usados, restam 21.854
+  (6.854 acima da reserva, intacta).
+- A cara chata (padrão) **não** foi gerada: ela usa os loops do som padrão da seção 12 (`el_i6_*`), agora sem ajuste por cima.
+- Gerar: `python -P tools/gen_engine_t505.py --batch N` (guarda de teto e reserva; `--list`, `--saldo`, `--tabela`).
+  Os mp3 (escolhidos e rejeitados) ficam em `audio_backup/t505_fontes/` com o registro `lotes.json` (coluna "Usado").
+- Loops: `"$BLENDER_PY" -P tools/el_cab_t505.py` (Python do Blender, tem numpy) → `game/assets/audio/engines/el_cab_<cabine>_<on|off>_<rpm>.ogg`
+  (60 arquivos, 1,65 MB, OGG 72 kbps como na T-404), relatório `game/data/audio/el_cab_t505.json`; depois
+  `tools/audio_t505_compare.py` (distância entre as cabines). Ouvir: `docs/audio_t505/README.md`.
+- Prompts: cada cabine descreve o caminhão e o escape dela (americana V8 de capô comprido com chaminés, japonesa alta
+  6 cil. turbo moderna, curta de escape curto anasalado, plana larga de estrada redonda, plana de 4 faróis de obra com cano
+  que canta, Canter 4 cil. leve de cabine de lata).
+
+<!-- T-505:LOTES -->
+| Lote | Id | Duração | Créditos | Usado | Prompt |
+| --- | --- | --- | --- | --- | --- |
+| 1 | americana_idle_a | 10 s | 100 | sim | American long-nose conventional semi truck, huge big-bore V8 diesel engine with tall chrome stacks idling, deep rough rumbling lope, gravelly hoarse throaty exhaust pulses, steady constant RPM, no revving, every combustion knock clearly audible, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 1 | americana_on_a | 8 s | 80 | sim | American long-nose conventional semi truck, huge big-bore V8 diesel engine with tall chrome stacks pulling a heavy trailer at steady medium-high RPM, deep hoarse growling roar, heavy thumping exhaust pulses in a regular rhythm, one constant low pitch, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 1 | americana_off_a | 8 s | 80 | sim | American long-nose conventional semi truck, huge big-bore V8 diesel engine with tall chrome stacks driver's foot off the accelerator, engine braking at medium RPM, deep gurgling hoarse burble from the tall stacks, regular rhythm, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | jac_idle_a | 10 s | 0 | sim | Modern Japanese high-roof cab-over heavy truck, refined smooth 13-liter inline-six turbo diesel engine idling, quick light clean diesel tick, tight and refined, faint turbo whistle, steady constant RPM, no revving, every combustion knock clearly audible, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | jac_on_a | 8 s | 180 | sim | Modern Japanese high-roof cab-over heavy truck, refined smooth 13-liter inline-six turbo diesel engine held at high RPM under full power, fast smooth buzzing diesel with a clean higher-pitched tone, crisp quick staccato knock, turbo whistle on top, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | jac_off_a | 8 s | 80 | sim | Modern Japanese high-roof cab-over heavy truck, refined smooth 13-liter inline-six turbo diesel engine driver's foot off the accelerator, engine braking at medium RPM, light clean fluttering exhaust pulses, soft hollow whirr, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | curta_idle_a | 10 s | 100 | sim | Short-wheelbase Japanese cab-over truck, small high-revving inline-six diesel with a short nasal exhaust pipe idling, nervous fast nasal diesel chatter, hollow honking midrange from the short pipe, steady constant RPM, no revving, every combustion knock clearly audible, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | curta_on_a | 8 s | 80 | sim | Short-wheelbase Japanese cab-over truck, small high-revving inline-six diesel with a short nasal exhaust pipe revving high at steady RPM under load, nasal honking buzzy snarl, quick sharp staccato knock, urgent, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | curta_off_a | 8 s | 80 | nao: mais escuro que o curta_off_b | Short-wheelbase Japanese cab-over truck, small high-revving inline-six diesel with a short nasal exhaust pipe driver's foot off the accelerator at medium RPM, quick nasal popping burble, fast hollow exhaust pulses, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | flat_wide_idle_a | 10 s | 100 | sim | Wide flat-faced Japanese long-haul highway truck, big smooth low-revving inline-six diesel engine idling, deep round mellow diesel thrum, smooth even pulses, no rattle, steady constant RPM, no revving, every combustion knock clearly audible, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | flat_wide_on_a | 8 s | 80 | nao: so grave (centro 80 Hz, nada acima de 250 Hz) | Wide flat-faced Japanese long-haul highway truck, big smooth low-revving inline-six diesel engine cruising under load at steady high RPM, deep round smooth roar, full warm bass drone with even pulses, no rasp, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | flat_wide_off_a | 8 s | 80 | sim | Wide flat-faced Japanese long-haul highway truck, big smooth low-revving inline-six diesel engine driver's foot off the accelerator at medium RPM, soft deep round burble, smooth even exhaust pulses, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | flat_quad_idle_a | 10 s | 100 | sim | Old 1970s Japanese flat-nose construction dump truck, worn inline-six diesel engine with a ringing steel exhaust pipe idling, rattly metallic diesel clatter, loose valve tick, tinny ringing pipe resonance, steady constant RPM, no revving, every combustion knock clearly audible, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | flat_quad_on_a | 8 s | 80 | sim | Old 1970s Japanese flat-nose construction dump truck, worn inline-six diesel engine with a ringing steel exhaust pipe at steady high RPM under full load, harsh metallic raspy midrange growl, ringing singing exhaust pipe, mechanical clatter, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | flat_quad_off_a | 8 s | 0 | sim | Old 1970s Japanese flat-nose construction dump truck, worn inline-six diesel engine with a ringing steel exhaust pipe driver's foot off the accelerator at medium RPM, metallic hollow rattling burble, the exhaust pipe ringing, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | canter_idle_a | 10 s | 180 | sim | Small Japanese light-duty cab-over delivery truck, little 4-cylinder diesel engine under a thin tin cab idling, light buzzy whirring small diesel, thin tin cab rattle, slight hiss on top, steady constant RPM, no revving, every combustion knock clearly audible, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | canter_on_a | 8 s | 80 | sim | Small Japanese light-duty cab-over delivery truck, little 4-cylinder diesel engine under a thin tin cab revving high at steady RPM, buzzing zippy small diesel, thin tinny drone with a whine, hissy top, fast staccato knock, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 2 | canter_off_a | 8 s | 80 | nao: so grave (centro 67 Hz), como os i4_off da T-404 | Small Japanese light-duty cab-over delivery truck, little 4-cylinder diesel engine under a thin tin cab driver's foot off the accelerator at medium RPM, light whirring buzz, soft quick fluttering exhaust pulses, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 3 | flat_wide_on_b | 8 s | 80 | sim | Wide flat-faced Japanese long-haul highway truck, big inline-six diesel engine cruising under load at steady high RPM, full round warm growl with clearly audible fast even combustion pulses, smooth mellow mid-range engine roar, no rasp, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 3 | curta_idle_b | 10 s | 100 | nao: mais escuro (centro 134 Hz) que o curta_idle_a | Short-wheelbase Japanese cab-over truck, small inline-six diesel with a short straight exhaust, idling fast and nervous, bright nasal honking exhaust tone, quick crisp combustion ticks, tinny midrange, steady constant RPM, no revving, every combustion knock clearly audible, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 3 | curta_on_b | 8 s | 80 | nao: mais escuro (centro 245 Hz) que o curta_on_a | Short-wheelbase Japanese cab-over truck, small inline-six diesel with a short straight exhaust revving high at steady RPM, nasal honking midrange snarl like a trumpet, fast sharp staccato combustion knock like a machine gun, bright and urgent, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 3 | curta_off_b | 8 s | 80 | sim | Short-wheelbase Japanese cab-over truck, small inline-six diesel with a short straight exhaust, driver's foot off the accelerator at medium-high RPM, quick nasal crackling exhaust pops, fast hollow bub bub bub burble, bright, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+| 4 | canter_off_b | 8 s | 80 | sim | Small four-cylinder diesel delivery truck engine decelerating in gear with the throttle closed at medium RPM, light buzzy overrun whirr, quick fluttering exhaust pulses, tinny cab rattle, no deep bass, no hum, constant RPM, no revving, no gear changes, real recording, close microphone near the engine and exhaust, dry, no music, no voices, no wind, no road noise |
+
+Total da T-505: **1980 créditos** em 23 gerações (10 créditos por segundo de som).
+<!-- T-505:FIM -->
 
 ## Vozes dos rivais e do jogador (T-276)
 
