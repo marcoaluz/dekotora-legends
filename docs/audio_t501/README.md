@@ -2,6 +2,8 @@
 
 **T-505 (2026-11-25):** este ajuste virou reserva; o som de cada cabine agora vem de loops próprios recriados no ElevenLabs. Ouça `docs/audio_t505/README.md`.
 
+**T-506 (2026-11-25):** a cabine não escolhe mais o som: todo caminhão toca o padrão e 5 destes perfis viraram sons de motor para comprar (garagem, MECÂNICA > SOM). O OUVIR da ficha da cabine saiu.
+
 Cada uma das 7 cabines tem agora o **seu próprio som de motor**, feito a partir do **som principal** (os loops do
 ElevenLabs afinados pelo giro, da T-404). **Nenhum áudio novo**: nada foi pedido ao ElevenLabs, o modelo Fable não foi
 usado, e o pacote Android **não cresce** (só 7 arquivos de dados, ~5 KB no total).

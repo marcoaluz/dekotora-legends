@@ -2661,7 +2661,7 @@ medir no celular: no APK de teste, Opções > Avançado > Medidor de desempenho,
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=shop_t494` (11).
 
-## T-505 · som do motor RECRIADO para cada cabine (2026-11-25) — A CONFERIR (ouvir, PC e celular)
+## T-505 · som do motor RECRIADO para cada cabine (2026-11-25) — virou a T-506 (sons para comprar; confira lá)
 
 Agora é o que você pediu: o som do motor padrão foi **recriado no ElevenLabs para cada cabine** (gravações próprias, afinadas
 pelo giro como o som padrão). A cara chata continua com o som padrão. Custo: 1.980 créditos; a reserva das vozes dos chefes
@@ -2683,3 +2683,34 @@ ouve o som desse motor (com o ajuste antigo da cabine por cima). E vale com Opç
 **Diga:** (1) quais cabines ficaram boas e quais refazer (cada refação de uma cabine custa ~260 créditos; ajustar o tom sem
 gerar de novo é grátis); (2) se a curta e a plana de 4 faróis ficaram com o caráter certo (as medidas dizem que saíram mais
 escuras do que o nome sugere); (3) se quer o som da cabine também com o 6 cil. preparado e o V8 (mais ~3.000 créditos).
+
+## T-506 · sons de motor para COMPRAR, todo caminhão com o som padrão (2026-11-25) — A CONFERIR (PC e celular)
+
+Como você pediu: **todos os caminhões tocam o som padrão** (trocar de cabine não muda mais o som). Os sons recriados viraram
+**5 sons novos para comprar**, e cada caminhão usa o que você escolher. A **curta não entrou** (os arquivos ficaram guardados,
+só não tocam e não vão no APK).
+
+| Na loja | Era a cabine | Como soa |
+| --- | --- | --- |
+| **Trovão V8** | americana | o mais grave, rouco, rugindo |
+| **Seda Turbo** | japonesa alta | fino, limpo e rápido, o mais brilhante |
+| **Estradeiro** | plana larga | redondo e cheio, sem aspereza |
+| **Cano Cantor** | plana de 4 faróis | metálico e rouco no médio, cano que canta |
+| **Marimbondo** | Canter | leve e zunido |
+
+**Como testar (PC ou celular):**
+1. Garagem > **MECÂNICA** > **SOM** (o alto-falante, entre Extras e Buzina). A lista tem **Padrão** (em uso) e os 5 sons.
+2. Toque num som: a ficha mostra como ele soa e o preço. Aperte **OUVIR** para ouvir o motor do seu caminhão com aquele som
+   (não precisa comprar para ouvir).
+3. Aperte **COMPRAR**: o dinheiro sai e o som já fica **EM USO** neste caminhão. Toque em **Padrão** > **USAR ESTE SOM** para
+   voltar; o som comprado continua seu (aparece **POSSUI**).
+4. Faça uma corrida: o seu caminhão toca o som escolhido. Troque a cabine na garagem e veja que o som **não muda**.
+5. Se usa vagas de caminhão: cada caminhão escolhe o seu som (comprou uma vez, vale para todos).
+6. Prints prontos: `docs/capturas_t506/` (960x540 e 2400x1080, pt e en).
+
+**Bom saber:** o som comprado toca com **qualquer motor** (até o V8 pode ter o Marimbondo); a força continua a do motor
+comprado. Ele vale no modo padrão de Opções > Áudio > Som do motor ("Novo (ElevenLabs afinado)").
+
+**Diga (PRECISA DECISÃO):** o **preço**. Proposta: **30.000 ¥** cada hoje (240.000 ¥ quando a curva de preços nova ligar), ou
+**250 gemas** quando a loja de gemas abrir (mesmo preço das peças raras). Outra opção: só por gemas (100–200), mas aí hoje
+ninguém conseguiria comprar e quem não tem gema nunca teria. E diga se algum nome não ficou bom.

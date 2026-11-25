@@ -1,5 +1,11 @@
 # Som do motor RECRIADO para cada cabine (T-505): o que ouvir
 
+**T-506 (2026-11-25):** estes sons agora são **itens para comprar** na garagem (MECÂNICA > SOM), um por caminhão; sem comprar,
+todo caminhão toca o padrão (`cab_chata.wav`). Nomes na loja: americana = Trovão V8, japonesa alta = Seda Turbo, plana larga =
+Estradeiro, plana de 4 faróis = Cano Cantor, Canter = Marimbondo. A **curta não entra no jogo** (o arquivo `cab_curta.wav` fica
+aqui só como registro). As instruções "como ouvir no jogo" abaixo são da T-505 (pela cabine) e não valem mais: veja
+`docs/CONFERENCIA_MARCO.md`, T-506.
+
 Você pediu: "pegar o som do motor padrão e recriar para as outras cabines, para cada um ter o seu próprio som". Agora
 é isso: cada cabine tem **gravações próprias**, geradas no ElevenLabs e afinadas pelo giro, no mesmo método do som padrão
 (T-404). Não é mais um filtro por cima do mesmo som (o ajuste da T-501 virou só reserva).

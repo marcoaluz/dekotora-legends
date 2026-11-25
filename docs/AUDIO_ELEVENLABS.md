@@ -387,6 +387,12 @@ ou `-- --cab-sound=off`.
 
 ## 14. Motor RECRIADO para cada cabine, ElevenLabs afinado pelo giro — T-505 (2026-11-25)
 
+> **T-506 (2026-11-25):** a cabine **não escolhe mais o som**. Todo caminhão toca o som padrão (seção 12); 5 destes conjuntos
+> viraram **sons de motor para comprar** na garagem (MECÂNICA > SOM), escolhidos por caminhão: americana = **Trovão V8**,
+> jac = **Seda Turbo**, flat_wide = **Estradeiro**, flat_quad = **Cano Cantor**, canter = **Marimbondo**. A **curta não entra**
+> (Marco: "ficou muito estranho"): os 10 `el_cab_curta_*.ogg` ficam no projeto (nada apagado), mas não tocam e saem do pacote
+> por filtro de exportação (−0,28 MB). Nenhum crédito gasto na T-506. Regras e preço: `docs/LOJA_PROPOSTA.md` 1.4.1 e `docs/DECISOES.md`.
+
 Pedido do Marco: "pegar o som do motor padrão e a gente recriar para as outras cabines para cada um ter o seu próprio som".
 O ajuste por código da T-501 (seção 13) **não** era isso: agora cada cabine tem **loops próprios**, gerados no ElevenLabs
 no mesmo método da seção 12 (clipes longos de lenta, carga e pé fora, afinados pelo giro e emendados). Modelo Fable não usado.

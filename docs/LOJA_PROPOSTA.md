@@ -304,8 +304,38 @@ faixa e durabilidade ≤ a maior da loja; **prêmio grátis** com Destaque ≤ t
 | Cabine americana | dinheiro real (T-456) | **compra direta** ou **500 💎** | US$ 4,99 | só visual (cabine não entra na sim) |
 | Acabamentos especiais de pintura (perolado, camaleão, cromo colorido) | não existe | **SO_GEMA** (a criar) | 200–400 💎 ou pacote US$ 1,99 | visual |
 | Buzinas melódicas novas | não existe | **SO_GEMA** (a criar) | 100 💎 cada ou pacote US$ 0,99 | só som |
+| **Sons de motor (T-506, 5 itens)** | no jogo, comprados na garagem | **IENE_OU_GEMA** (rara) — **confirmar** | **30.000 ¥** hoje (curva ×8 = 240.000 ¥) **ou 250 💎** | só som (Destaque 0, peso 0); seção 1.4.1 |
 | Molduras de perfil, títulos, bustos de avatar extras | galeria grátis (T-485) | **SO_GEMA / PASSE** (a criar) | 100–200 💎 | visual |
 | Troca de nome | 1ª grátis, depois 1 a cada 30 dias (T-456) | **Marco (T-491):** 1ª grátis, depois **100 💎** cada; VIP sem esperar os 30 dias, 1 por semana | 100 💎 | leitura adotada (confirmar): o VIP também paga os 100 💎; sem VIP continua 1 a cada 30 dias |
+
+#### 1.4.1 Sons de motor (T-506, 2026-11-25): catálogo
+
+Pedido do Marco: todos os caminhões tocam o **som padrão**; os sons recriados na T-505 viram **itens para comprar**, escolhidos
+**por caminhão** (garagem, MECÂNICA > **SOM**). A `cab_curta` não entra (Marco: "ficou muito estranho"). Dados:
+`game/data/engine_sounds/<id>.tres` (`EngineSoundItem`); regras: `game/scripts/shop/engine_sound_shop.gd`.
+
+**Classificação proposta (confirmar): IENE_OU_GEMA, raridade rara.** Uma linha de motivo: o som é o visual mais "presente" da
+corrida (toca o tempo todo) e não dá Destaque nem peso, então entra como meta longa de ¥ (rara, 5 a 9 vitórias na curva nova)
+com o atalho de gema da mesma tabela das raras (250 💎, D11); o jogador sem gema nunca fica de fora (8.1). Alternativa:
+SO_GEMA a 100–200 💎 como as "buzinas melódicas" — mas aí hoje (gemas desligadas) ninguém compraria, e o jogador sem gema
+nunca teria.
+
+| Id | Nome (pt-BR / en) | Como soa (das medidas da T-505) | Tipo | ¥ hoje | ¥ curva nova | 💎 |
+| --- | --- | --- | --- | --- | --- | --- |
+| — | **Padrão** / Standard | o motor de fábrica do caminhão (6 cil., preparado, V8; o leve do Canter) | grátis | — | — | — |
+| `americana` | **Trovão V8** / V8 Thunder | o mais grave: V8 diesel de capô comprido com chaminés, rouco e rugindo | IENE_OU_GEMA | 30.000 | 240.000 | 250 |
+| `jac` | **Seda Turbo** / Silk Turbo | fino, limpo e rápido: 6 cil. turbo moderno, o mais brilhante | IENE_OU_GEMA | 30.000 | 240.000 | 250 |
+| `flat_wide` | **Estradeiro** / Long Hauler | redondo e cheio, sem aspereza: 6 cil. grande e macio de estrada | IENE_OU_GEMA | 30.000 | 240.000 | 250 |
+| `flat_quad` | **Cano Cantor** / Singing Pipe | metálico e rouco no médio: caminhão de obra antigo, cano que canta | IENE_OU_GEMA | 30.000 | 240.000 | 250 |
+| `canter` | **Marimbondo** / Hornet | leve e zunido: 4 cil. pequeno debaixo de cabine de lata | IENE_OU_GEMA | 30.000 | 240.000 | 250 |
+| `curta` | (não entra) | — | não vende | — | — | — |
+
+- Comprado uma vez, é do jogador; **cada caminhão escolhe o seu** (com vagas de caminhão, a escolha vai no registro de cada
+  um, como a buzina). Caminhão novo sai com o padrão.
+- O som comprado toca em **qualquer motor**; o desempenho continua o do motor comprado (V8, turbo etc.).
+- ¥: ação `buy_engine_sound` (servidor confere). 💎: `shop_buy {"offer": "esnd:<id>", "pay": "gem"}`, só com `loja_gemas`;
+  estorno do pacote revoga o som (item `esnd:<id>` da carteira). Compra com dinheiro real: travada (`compra_real`).
+- Preço em ¥ com a curva nova: escala como uma peça rara (`price_mult_rarity.rara = 8`).
 
 ### 1.5 Atalhos de tempo (onde a gema "some")
 

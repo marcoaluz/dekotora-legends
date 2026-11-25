@@ -1861,6 +1861,24 @@ Armadilhas:
 - Fallback: `cab_sounds = false` em `engine_audio.tres` ou `-- --cab-sound=off`; modo "old" não usa cabine. Rivais: chave do barramento compartilhado inclui `+c_<cabine>`.
 - Amostras: `source tools/env.sh && bash tools/render_t501_audio.sh` (janela, Movie Maker) e medidas `"$BLENDER" -b -P tools/audio_t501_measure.py`. O Python do sistema NÃO tem numpy: conversão de WAV só com a biblioteca padrão, medidas no Python do Blender.
 - Teste: `-- --only=cab_sound_t501`.
+- **T-506: a cabine NÃO escolhe mais o som.** `cab_of` saiu; `CabSound.sound_of(desc)` lê `desc["engine_sound"]` (só os ids de
+  `EngineSoundShop.IDS`; curta/chata/desconhecido = ""). Descritor montado à mão para o som: passe `body` (Canter = motor leve)
+  e `engine_sound` (`EngineSoundShop.playing(gs.profile, gs.dev_unlock())`), nunca `cab`.
+
+## Sons de motor compráveis (T-506)
+
+- Itens: `game/data/engine_sounds/<id>.tres` (`EngineSoundItem`: ordem, tipo de venda, raridade, ¥, cor da miniatura). Regras puras
+  (servidor roda igual): `scripts/shop/engine_sound_shop.gd` (`owns`, `usable`, `playing`, `buy_yen`, `equip`, `grant_gems`,
+  `take_back`, `sanitize`, ações `buy_engine_sound` / `set_engine_sound` via `GameState.apply_action`/`refusal_reason`).
+- Perfil: `engine_sounds` {id: {paid|gems_tx, at}} (do jogador) e `engine_sound` (do caminhão em edição; está em
+  `TruckSwap.MECH_FIELDS`, então cada caminhão da frota guarda o seu). Comprado com gema só vale com `esnd:<id>` na carteira.
+- Gema: `shop_buy {"offer": "esnd:<id>", "pay": "gem"|"yen"}` (ShopActions, `loja_gemas`). Estorno: `apply_revocations` tira.
+- Áudio: o som comprado toca `el_cab_<id>_*` em QUALQUER voz (`CabSound.own_loops` não confere mais a voz); volume pela
+  voz medida nos loops (`gain_db_own` usa `CabSoundDef.loops_voice`).
+- Garagem: `ui/garage_sounds.gd` (MECÂNICA > SOM, sub `sound`); miniaturas = forma de onda real
+  (`godot --headless --path game -s res://tools_dev/make_sound_thumbs_t506.gd`, depois `--import`).
+  Captura: `--demo --t506=flat_quad,jac:americana` (compra os dois, usa o 1º, abre a ficha da americana) + `--shot=...`.
+- Teste: `-- --only=engine_sound_shop` (9). Protocolo 38.
 
 ## Peças da Meshy do lote 2 (T-419)
 
