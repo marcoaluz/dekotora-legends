@@ -9,4 +9,4 @@ order = 4
 sale_type = "iene_ou_gema"
 rarity = "rara"
 yen = 30000
-accent = Color(0.72, 0.78, 0.86, 1)
+accent = Color(0.82, 0.52, 1.0, 1)
