@@ -2516,7 +2516,7 @@ O que você deve ver:
 
 Testes: `godot --headless --path game -s res://tests/run_tests.gd -- --only=fleet_t500` e `-- --only=garage_fleet_t500`.
 
-## T-501 · som do motor de cada cabine (2026-11-24) — A CONFERIR (ouvir, PC e celular)
+## T-501 · som do motor de cada cabine (2026-11-24) — SUBSTITUÍDA pela T-505 (ouça a T-505)
 
 Cada uma das 7 cabines agora tem o **seu som de motor**, feito a partir do som principal (o da T-404). Nada novo foi
 gerado no ElevenLabs e o Fable não foi usado. O APK não cresce.

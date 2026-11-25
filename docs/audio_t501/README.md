@@ -1,5 +1,7 @@
 # Som do motor de cada cabine (T-501): o que ouvir
 
+**T-505 (2026-11-25):** este ajuste virou reserva; o som de cada cabine agora vem de loops próprios recriados no ElevenLabs. Ouça `docs/audio_t505/README.md`.
+
 Cada uma das 7 cabines tem agora o **seu próprio som de motor**, feito a partir do **som principal** (os loops do
 ElevenLabs afinados pelo giro, da T-404). **Nenhum áudio novo**: nada foi pedido ao ElevenLabs, o modelo Fable não foi
 usado, e o pacote Android **não cresce** (só 7 arquivos de dados, ~5 KB no total).
