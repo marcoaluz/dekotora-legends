@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EngineSoundItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/engine_sound_item.gd" id="1_esi"]
+
+[resource]
+script = ExtResource("1_esi")
+id = &"flat_quad"
+order = 4
+sale_type = "iene_ou_gema"
+rarity = "rara"
+yen = 30000
+accent = Color(0.72, 0.78, 0.86, 1)

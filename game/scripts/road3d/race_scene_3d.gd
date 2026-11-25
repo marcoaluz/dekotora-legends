@@ -667,9 +667,7 @@ func _setup_audio() -> void:
 			# T-347: offline, o escapamento alto que o rival mostra (pecas montadas no caminhao) tambem e o que se ouve
 			var lo: Dictionary = _sound_loadouts.get(k, EngineSounds.with_visible_outlet(EngineSounds.rival_loadout(_sound_seed(k)),
 				_trucks[k]._acc_nodes.keys()))
-			if not lo.has("cab"):                    # T-501: offline, a cabine que o rival mostra da o som dela
-				lo = lo.duplicate()
-				lo["cab"] = _trucks[k].shown_cab()
+			# T-506: a cabine nao escolhe mais o som (T-501 saiu); online o descritor traz o som comprado de cada um
 			_rival_audio.append(_audio.make_rival_engine(_trucks[k], EngineSounds.from_descriptor(lo), not online))
 		var sfx := TruckSfx.new()
 		var horn: String = gs.installed_horn() if k == player and not online else (_horns[k] if k < _horns.size() else "")

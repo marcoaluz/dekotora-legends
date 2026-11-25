@@ -9,6 +9,11 @@ extends RefCounted
 ## `cab_sounds = false` in data/audio/engine_audio.tres or `-- --cab-sound=off` (to compare by ear).
 ## T-505: a cab can have its OWN loops (CabSoundDef.loops, the standard engine recreated in ElevenLabs); when they play
 ## (mode "el" and all 10 files there) the colouring above drops to own_fx_scale (EngineSounds "exh_fx_own"/"cab_fx_own").
+## T-506 (Marco): the CAB NO LONGER PICKS THE SOUND. Every truck plays the standard sound; 5 of these profiles (americana,
+## jac, flat_wide, flat_quad, canter) are ENGINE SOUNDS to buy (EngineSoundShop), equipped per truck: the descriptor
+## field "engine_sound" names the profile (sound_of). "curta" and "chata" stay as files but are never played. A bought
+## sound plays its own loops on ANY engine (6 cyl., tuned, V8, the Canter's light one); the colouring above is only the
+## reserve when those loops cannot play (another mode in Options > Audio, rivals on phones, a missing file).
 
 const PATH: String = "res://data/audio/cabsnd_%s.tres"
 ## Limits a profile must respect (tests; also clamped when merged).
@@ -40,17 +45,12 @@ static func enabled(args: PackedStringArray = OS.get_cmdline_user_args()) -> boo
 	return EngineSoundMode.config().cab_sounds
 
 
-## The cab a descriptor shows ("" = the descriptor has no cab: fallback, the sound of before). Pure.
-static func cab_of(desc: Dictionary) -> String:
-	var body: String = String(desc.get("body", ""))
-	if TruckNode.FIXED_CAB.has(body):
-		return String(TruckNode.FIXED_CAB[body])
-	var c: String = String(desc.get("cab", ""))
-	if c == "":
-		return ""
-	if c in all_ids():
-		return c
-	return CabCatalog.normalize(c)
+## T-506: the engine sound a descriptor plays ("" = the standard sound). Only the sounds sold (EngineSoundShop.IDS):
+## the cab and the body no longer choose it, and an unknown / retired id (e.g. "curta") is the standard. Pure.
+static func sound_of(desc: Dictionary) -> String:
+	var v: Variant = desc.get("engine_sound", "")
+	var id: String = String(v) if v is String else ""
+	return id if EngineSoundShop.is_item(id) else ""
 
 
 ## Profile of a cab (null = none: fallback).
@@ -110,10 +110,10 @@ static func has_sub(cab_fx: Dictionary) -> bool:
 	return float(cab_fx.get("sub_db", -80.0)) > -60.0
 
 
-## T-505: loop set of the cab's own recreated loops for this engine voice ("" = none: the colouring is the sound).
-## Only the voice the set replaces (i6 = standard engine, i4 = light truck). Pure (does not look for the files).
+## T-505: loop set of the profile's own recreated loops ("" = none: the colouring is the sound). T-506: a bought sound
+## replaces the loops of ANY engine voice (`voice` only says the spec is a diesel one). Pure (does not look for files).
 static func own_loops(d: CabSoundDef, voice: String) -> String:
-	if d == null or d.loops == "" or d.loops_voice != voice:
+	if d == null or d.loops == "" or voice == "":
 		return ""
 	return d.loops
 

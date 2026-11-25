@@ -5,7 +5,8 @@ extends RefCounted
 ## the result back in s_profile. Nothing the client sends is trusted except WHAT it wants: the price comes from the
 ## catalog and the balance from the server's wallet (a "price" or "balance" field in the request is ignored).
 ##
-##   shop_buy      {"offer": "part:<id>" | "kit:<id>" | "slot:truck" (T-493), "pay": "gem" | "yen"}
+##   shop_buy      {"offer": "part:<id>" | "kit:<id>" | "slot:truck" (T-493) | "esnd:<id>" (T-506, engine sound),
+##                  "pay": "gem" | "yen"}
 ##   shop_receipt  {"token", "product"}   real money (Google Play): refused while `compra_real` is off (always, now)
 ##
 ## Mechanics and bodies are not offers (they stay in the garage, yen only). Yen buys keep the garage rule
@@ -30,6 +31,12 @@ static func run(gs: Node, action: String, arg: String) -> bool:
 	var cat: ShopCatalog = ShopCatalog.main()
 	var kind: String = String(c["kind"])
 	var id: String = String(c["id"])
+	if kind == EngineSoundShop.OFFER_KIND and String(req["pay"]) == "yen":   # T-506: same rule as the garage purchase
+		if not EngineSoundShop.buy_yen(gs, id):
+			return false
+		Wallet.note_yen(gs.profile, int(gs.profile[EngineSoundShop.OWN_KEY][id]["paid"]), "shop", item_key(kind, id))
+		gs.save_profile()
+		return true
 	if kind == "part" and String(req["pay"]) == "yen":
 		var d: PartDef = gs.part(id)
 		var price: int = EcoGame.part_price(d)
@@ -48,6 +55,12 @@ static func run(gs: Node, action: String, arg: String) -> bool:
 	var tx: Dictionary = r["tx"]
 	if kind == "slot":                              # the space opens empty; buying the truck is a separate step
 		FleetOps.ensure(gs)
+		gs.save_profile()
+		gs.profile_changed.emit()
+		return true
+	if kind == EngineSoundShop.OFFER_KIND:          # T-506: the sound is the player's while the wallet holds the item
+		EngineSoundShop.grant_gems(gs.profile, id, String(tx["id"]))
+		tx["grants"] = [item]
 		gs.save_profile()
 		gs.profile_changed.emit()
 		return true
@@ -119,6 +132,9 @@ static func _check(gs: Node, action: String, arg: String) -> Dictionary:
 	elif kind == "slot":                            # T-493: the next truck slot (gems only, in order)
 		out["why"] = _slot_refusal(gs, cat, id, pay)
 		out["price"] = cat.next_truck_slot_gems(TruckFleet.gem_slots(gs.profile))
+	elif kind == EngineSoundShop.OFFER_KIND:        # T-506: engine sound (yen = the garage rule; gems = loja_gemas)
+		out["why"] = _sound_refusal(gs, cat, id, pay)
+		out["price"] = EngineSoundShop.gem_price(id, cat) if pay == "gem" else 0
 	else:                                           # mech:..., body:..., yen:..., anything else: not sold here
 		out["why"] = Tr.t("shop.reason.bad_offer")
 	if String(out["why"]) == "" and pay == "gem":
@@ -155,6 +171,26 @@ static func _slot_refusal(gs: Node, cat: ShopCatalog, id: String, pay: String) -
 	return ""
 
 
+## T-506: why an engine sound cannot be bought this way ("" = can).
+static func _sound_refusal(gs: Node, cat: ShopCatalog, id: String, pay: String) -> String:
+	if not EngineSoundShop.is_item(id):
+		return Tr.t("reason.unavailable")
+	if pay == "yen":
+		return EngineSoundShop.buy_refusal(gs, id)
+	if not ShopFlags.is_on("loja_gemas"):
+		return Tr.t("shop.reason.soon")
+	if EngineSoundShop.owns(gs.profile, id):
+		return Tr.t("reason.owned")
+	if EngineSoundShop.gem_price(id, cat) <= 0:
+		return Tr.t("shop.reason.not_for_gems")
+	return ""
+
+
+## Wallet item key of an offer ("esnd:americana").
+static func item_key(kind: String, id: String) -> String:
+	return "%s:%s" % [kind, id]
+
+
 ## Takes revoked items out of the profile (after a refund): the part leaves `owned` and the slot where it was
 ## installed; the truck, the body, the cab, the other parts, the colours and the saved builds stay as they are (a
 ## build that used the part keeps it written down: buying it again puts it back).
@@ -168,8 +204,12 @@ static func apply_revocations(gs: Node, revoked_tx: Array) -> Array[String]:
 			if item.begins_with("part:"):
 				ids = [item.substr(5)]
 		for pid in ids:
-			if _take_part(gs, String(pid)):
-				taken.append(String(pid))
+			var ps: String = String(pid)
+			if ps.begins_with(EngineSoundShop.OFFER_KIND + ":"):   # T-506: a sound bought with gems leaves
+				if EngineSoundShop.take_back(gs.profile, ps.substr(EngineSoundShop.OFFER_KIND.length() + 1)):
+					taken.append(ps)
+			elif _take_part(gs, ps):
+				taken.append(ps)
 	var fleet_changed: bool = FleetOps.ensure(gs)   # T-493: a refunded gem slot closes (its truck is locked, never deleted)
 	if not taken.is_empty() or fleet_changed:
 		gs.save_profile()

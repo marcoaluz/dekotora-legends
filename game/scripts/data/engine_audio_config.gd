@@ -30,4 +30,6 @@ extends Resource
 @export var el_rivals_mobile: bool = false
 ## T-501: each cab colours the main engine sound (CabSound, data/audio/cabsnd_<cab>.tres). false = every cab sounds like
 ## before (`-- --cab-sound=off` does the same for one run, to compare by ear).
+## T-506: now the switch of the ENGINE SOUNDS BOUGHT (EngineSoundShop): false = every truck plays the standard sound,
+## even with a sound equipped (the garage still sells and equips them).
 @export var cab_sounds: bool = true

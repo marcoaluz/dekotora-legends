@@ -18,6 +18,9 @@ extends RefCounted
 ## The descriptor already carries "cab" and "body" (no protocol change).
 ## T-505: + "cab_loops" (the cab's own recreated loop set, "" = none) and the lighter "exh_fx_own" / "cab_fx_own" that
 ## EngineAudio uses instead of "exh_fx" / "cab_fx" when those loops really play.
+## T-506: the profile is no longer the cab's: it is the ENGINE SOUND BOUGHT for that truck (descriptor "engine_sound",
+## CabSound.sound_of; "" = the standard sound for everyone). Its own loops play on any engine voice; the level follows
+## the voice the loops were matched to (CabSoundDef.loops_voice), not the truck's.
 
 const ENGINE_SETS: Dictionary = {"eng_i6_std": "i6_std", "eng_i6_tuned": "i6_tuned", "eng_v8": "v8"}
 ## Engine character on top of an exhaust profile (the profile replaces the engine loops).
@@ -110,7 +113,8 @@ static func redline_of(engine_id: String) -> float:
 ## Spec for an engine/turbo/exhaust combination. `check_files` = false skips the file fallback (pure tests).
 ## T-197: synthesized diesel by default; `legacy` = the ElevenLabs loops (also used when the synth files are missing).
 ## T-347: `outlet` = part id of the visible exhaust (slot exhaust_stacks; "" = none): adds its own sound on top.
-## T-501: `cab` = cab id ("" = none: the sound of before); only the synthesized diesel specs use it.
+## T-501: `cab` = sound profile id ("" = none: the standard sound); only the synthesized diesel specs use it.
+## T-506: it is the engine sound bought (EngineSoundShop), no longer the cab.
 static func spec(engine_id: String, turbo_id: String, exhaust_id: String, check_files: bool = true, body: String = "",
 		legacy: bool = legacy_default, outlet: String = "", cab: String = "") -> Dictionary:
 	var voice: String = voice_for(engine_id, body)
@@ -166,7 +170,7 @@ static func synth_spec(engine_id: String, turbo_id: String, exhaust_id: String, 
 		out["cab_loops"] = own
 		out["exh_fx_own"] = CabSound.merge_fx(exhaust_fx(exhaust_id, outlet), light)
 		out["cab_fx_own"] = CabSound.frame_fx(light)
-		out["gain_db_own"] = float(out["exh_fx_own"]["gain_db"]) + float(SYN_VOICE_DB.get(voice, 0.0))
+		out["gain_db_own"] = float(out["exh_fx_own"]["gain_db"]) + float(SYN_VOICE_DB.get(cdef.loops_voice, 0.0))   # T-506
 		out["open_db_own"] = float(out["exh_fx_own"]["open_db"])
 	if turbo_id == "turbo_single" or turbo_id == "turbo_twin":
 		out["turbo"] = "turbo_twin_whine" if turbo_id == "turbo_twin" else "turbo_single_whine"
@@ -192,11 +196,11 @@ static func exhaust_fx(exhaust_id: String, outlet: String = "") -> Dictionary:
 
 ## Spec from a truck descriptor (GameState.truck_descriptor / online loadout).
 ## T-347: the visible exhaust part in desc["parts"] (slot exhaust_stacks) adds its own sound.
-## T-501: the cab the truck shows (desc "cab" / "body") gives the engine its own personality.
+## T-506: the engine sound bought for the truck (desc "engine_sound"; "" = the standard sound). The cab no longer counts.
 static func from_descriptor(desc: Dictionary, legacy: bool = legacy_default) -> Dictionary:
 	return spec(String(desc.get("engine", "eng_i6_std")), String(desc.get("turbo", "turbo_none")),
 		String(desc.get("exhaust", "exh_std")), true, String(desc.get("body", "")), legacy,
-		ExhaustSound.outlet_in_parts(desc.get("parts", []) as Array), CabSound.cab_of(desc))
+		ExhaustSound.outlet_in_parts(desc.get("parts", []) as Array), CabSound.sound_of(desc))
 
 
 ## Sound-only draw for an offline rival (the simulation is not changed): engine, turbo and exhaust by seed.

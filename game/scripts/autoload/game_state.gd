@@ -189,6 +189,8 @@ func migrate_profile() -> bool:
 			if c is Dictionary and not (c as Dictionary).has("needs"):
 				(c as Dictionary)["needs"] = String(Contracts.needs_of(c))
 				changed = true
+	if EngineSoundShop.sanitize(profile):            # T-506: som de motor que nao existe nesta versao = o padrao
+		changed = true
 	if FleetOps.ensure(self):                        # T-493: vagas de caminhao (so com vagas_caminhao; desligado nao mexe)
 		changed = true
 	if TruckFleet.on() and TruckFleet.editing_other(profile):   # T-500: ao carregar, o caminhao em edicao volta a ser o principal
@@ -597,6 +599,8 @@ func refusal_reason(action: String, arg: String) -> String:
 		return VipActions.reason(self, action, arg)
 	if FleetOps.handles(action):                     # T-493: vagas de caminhao
 		return FleetOps.reason(self, action, arg)
+	if EngineSoundShop.handles(action):              # T-506: sons de motor
+		return EngineSoundShop.reason(self, action, arg)
 	match action:
 		"buy_part":
 			var d: PartDef = part(arg)
@@ -1232,6 +1236,7 @@ func _descriptor() -> Dictionary:
 		"cab_paint": paint_of(ProfileBuilds.CAB),                  # T-273: cor da cabine (protocolo 24; sem campo = a da carga)
 		"body": _usable_body(), "cab": CabCatalog.normalize(profile.get("cab", "")),
 		"horn": installed_horn(),                                  # T-173: os outros ouvem a buzina certa (protocolo 7)
+		"engine_sound": EngineSoundShop.playing(profile, dev_unlock()),   # T-506: som de motor comprado ("" = padrao; protocolo 38)
 		"voice": player_voice(),                                   # T-276: voz do botao de voz (protocolo 27)
 		"avatar": ProfileInfo.avatar(profile),                     # T-485: SO o id da galeria (nunca a foto; protocolo 37)
 		"systems": {"engine": float(profile["systems"]["engine"]), "steering": float(profile["systems"]["steering"])},
@@ -1580,6 +1585,8 @@ func apply_action(action: String, arg: String) -> bool:
 		return VipActions.run(self, action, arg)
 	if FleetOps.handles(action):                     # T-493: vagas de caminhao (servidor confere com as mesmas regras)
 		return fleet_do(action, arg) == ""
+	if EngineSoundShop.handles(action):              # T-506: sons de motor (compra com iene e escolha por caminhao)
+		return EngineSoundShop.run(self, action, arg)
 	match action:
 		"buy_part":
 			var d: PartDef = part(arg)

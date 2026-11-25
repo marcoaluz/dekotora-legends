@@ -1,7 +1,7 @@
 class_name TruckSwap
 extends RefCounted
 ## T-500: the truck IN EDITING lives in the profile's usual fields (body, cab, installed, paint, cab_paint, decals and the
-## mechanics engine/turbo/exhaust/jake_brake/sport_tires/horn), so every garage action (buy, install, paint, decals,
+## mechanics engine/turbo/exhaust/jake_brake/sport_tires/horn/engine_sound), so every garage action (buy, install, paint, decals,
 ## mechanics, cab/box switch...) works on it unchanged, on the client and on the server (same code, P64). Every other
 ## truck keeps those fields in its fleet record: cab_build, body_build (ProfileBuilds build) and mech.
 ## Swapping the truck in editing = the fields go into the old record, the new record goes into the fields.
@@ -10,14 +10,15 @@ extends RefCounted
 ## Mechanics of each truck (Marco, T-500 answer 3: "motor, turbo, escape etc. pertencem a cada caminhão"). The items
 ## bought (owned_mech) stay the player's, like the decoration parts: an engine bought once may be installed on more than
 ## one truck. The engine/steering HEALTH (systems) stays the player's (repair and race result as before).
-const MECH_FIELDS: Array[String] = ["engine", "turbo", "exhaust", "jake_brake", "sport_tires", "horn"]
+## T-506: + "engine_sound" (the engine sound bought, EngineSoundShop; "" = standard): one choice per truck too.
+const MECH_FIELDS: Array[String] = ["engine", "turbo", "exhaust", "jake_brake", "sport_tires", "horn", "engine_sound"]
 const UPGRADE_OF: Dictionary = {"jake_brake": "jake_brake", "sport_tires": "tires_sport"}   # field -> owned_mech id
 
 
 ## Factory mechanics (the ones every new profile starts with, always owned).
 static func factory_mech() -> Dictionary:
 	return {"engine": "eng_i6_std", "turbo": "turbo_none", "exhaust": "exh_std", "jake_brake": false, "sport_tires": false,
-		"horn": HornCatalog.AUTO}
+		"horn": HornCatalog.AUTO, "engine_sound": EngineSoundShop.STANDARD}
 
 
 static func capture_mech(p: Dictionary) -> Dictionary:
@@ -41,6 +42,8 @@ static func put_mech(p: Dictionary, m: Dictionary) -> void:
 				p[k] = bool(v) and own.has(String(UPGRADE_OF[k]))
 			"horn":
 				p[k] = String(v) if v is String and (String(v) == HornCatalog.AUTO or HornCatalog.is_valid(String(v))) else HornCatalog.AUTO
+			"engine_sound":                        # T-506: only a sound the player still owns (else the standard)
+				p[k] = EngineSoundShop.keep_value(p, v)
 
 
 # ---------------------------------------------------------------- builds
