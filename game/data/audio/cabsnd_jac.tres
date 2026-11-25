@@ -16,3 +16,5 @@ lp_mul = 1.2
 off_db = -1.5
 turbo_db = 2.0
 gain_db = 0.8
+loops = "cab_jac"
+loops_voice = "i6"

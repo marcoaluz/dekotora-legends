@@ -146,10 +146,12 @@ func test_descriptor_and_garage_carry_the_cab() -> void:
 	check_eq(String(sc["voice"]), "i4", "Canter continua com o motor leve (4 cil.)")
 
 
+## T-505: no modo "el" a americana agora toca os loops PROPRIOS (test_cab_loops_t505.gd) e a cor fica quase toda de fora;
+## a cor da T-501 continua inteira como reserva (outro modo, outro motor, arquivo faltando): aqui, no modo "loops".
 func test_engine_audio_applies_the_cab() -> void:
 	(_bus() as Node).call("_setup_buses")
 	var e := EngineAudio.new()
-	e.mode_override = "el"
+	e.mode_override = "loops"
 	e.setup_spec(EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std", true, "", false, "", "americana"), false)
 	check_eq(e.cab_id(), "americana", "jogador: cabine em uso")
 	check_eq(e.sub_bus(), EngineAudio.SUB_BUS, "americana: barramento do ronco grave")
@@ -181,7 +183,7 @@ func test_engine_audio_applies_the_cab() -> void:
 	e.free()
 	# mesma cena sem cabine: tom de antes
 	var b := EngineAudio.new()
-	b.mode_override = "el"
+	b.mode_override = "loops"
 	b.setup_spec(EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std", true, "", false, "", ""), false)
 	for i in 40:
 		b.update(1.0 / 30.0, 0.5, 1.0, 0.0, 1.0, 15.0)

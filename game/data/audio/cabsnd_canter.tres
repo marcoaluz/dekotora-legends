@@ -17,3 +17,5 @@ lp_res_add = 0.15
 drive = 0.04
 off_db = -1.0
 gain_db = 1.2
+loops = "cab_canter"
+loops_voice = "i4"

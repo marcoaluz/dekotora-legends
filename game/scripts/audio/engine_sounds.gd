@@ -16,6 +16,8 @@ extends RefCounted
 ## T-501: + the cab (CabSound, data/audio/cabsnd_<cab>.tres): merged into "exh_fx" (EQ, muffler, rasp, levels) and its
 ## per-frame numbers in "cab_fx" (pitch by rpm, on/off balance, sub rumble); "cab" = the cab id ("" = fallback, as before).
 ## The descriptor already carries "cab" and "body" (no protocol change).
+## T-505: + "cab_loops" (the cab's own recreated loop set, "" = none) and the lighter "exh_fx_own" / "cab_fx_own" that
+## EngineAudio uses instead of "exh_fx" / "cab_fx" when those loops really play.
 
 const ENGINE_SETS: Dictionary = {"eng_i6_std": "i6_std", "eng_i6_tuned": "i6_tuned", "eng_v8": "v8"}
 ## Engine character on top of an exhaust profile (the profile replaces the engine loops).
@@ -156,10 +158,22 @@ static func synth_spec(engine_id: String, turbo_id: String, exhaust_id: String, 
 		"gain_db": float(fx["gain_db"]) + float(SYN_VOICE_DB.get(voice, 0.0)),
 		"open_near_only": bool(fx["open_near_only"]), "exh_fx": fx, "outlet": outlet if String(fx["outlet"]) != "" else "",
 		"cab": String(cdef.id) if cdef != null else "", "cab_fx": CabSound.frame_fx(cdef)}
+	# T-505: the cab's own recreated loops (EngineAudio uses them in the "el" mode when all 10 files exist; then the
+	# colouring drops to own_fx_scale: "exh_fx_own" / "cab_fx_own"). Otherwise the whole colouring above (fallback).
+	var own: String = CabSound.own_loops(cdef, voice)
+	if own != "":
+		var light: CabSoundDef = CabSound.scaled(cdef, cdef.own_fx_scale)
+		out["cab_loops"] = own
+		out["exh_fx_own"] = CabSound.merge_fx(exhaust_fx(exhaust_id, outlet), light)
+		out["cab_fx_own"] = CabSound.frame_fx(light)
+		out["gain_db_own"] = float(out["exh_fx_own"]["gain_db"]) + float(SYN_VOICE_DB.get(voice, 0.0))
+		out["open_db_own"] = float(out["exh_fx_own"]["open_db"])
 	if turbo_id == "turbo_single" or turbo_id == "turbo_twin":
 		out["turbo"] = "turbo_twin_whine" if turbo_id == "turbo_twin" else "turbo_single_whine"
 		out["turbo_pitch"] = 1.0
 		out["turbo_db"] = float(SYN_TURBO_DB.get(turbo_id, 0.0)) + float(fx["turbo_db"])
+		if own != "":
+			out["turbo_db_own"] = float(SYN_TURBO_DB.get(turbo_id, 0.0)) + float(out["exh_fx_own"]["turbo_db"])
 	return out
 
 

@@ -22,6 +22,9 @@ extends Node
 ## T-501: cada cabine tem o seu som, derivado deste (CabSound): a cor vem pelo barramento do escape (spec "exh_fx") e o
 ## spec "cab_fx" da o tom por faixa de giro, o equilibrio acelerando/soltando e o ronco grave uma oitava abaixo (so o
 ## caminhao do jogador, barramento EngineSub). Sem cabine = igual a antes.
+## T-505: cabine com loops PROPRIOS (o motor padrao recriado no ElevenLabs, spec "cab_loops"): no modo "el", com os 10
+## arquivos, eles tocam no lugar dos loops da voz (el_cab_<cabine>_*) e a cor da T-501 cai para "exh_fx_own"/"cab_fx_own"
+## (quase nada). Faltou arquivo, outro modo ou rival sem "el" = loops da voz + a cor inteira (reserva).
 
 const BANDS: Array[String] = ["idle", "low", "mid", "high"]
 const CENTERS: Array[float] = [0.0, 0.3, 0.62, 0.95]       # rpm normalizado (0..1) onde cada camada e mais forte
@@ -95,6 +98,9 @@ var _cab_on_db: float = 0.0
 var _cab_off_db: float = 0.0
 var _sub_db: float = -80.0
 var _sub_bus: String = ""
+# T-505
+var _loop_voice: String = ""          # conjunto dos loops ON/OFF (= _voice, ou o da cabine: "cab_jac"...)
+var _own_cab: bool = false            # loops proprios da cabine tocando (a cor da T-501 reduzida)
 ## T-347: estalos e pssh da troca tocados (conferencia: cena de teste com --synth-log imprime EXH_EVENTOS).
 var pops_fired: int = 0
 var shift_blowoffs: int = 0
@@ -162,13 +168,22 @@ func setup_spec(s: Dictionary, jake: bool = false) -> void:
 	_players.clear()
 	_lazy.clear()
 	_voice = String(s.get("voice", ""))
+	_loop_voice = _voice
+	_own_cab = false
 	_fx = s.get("exh_fx", {}) as Dictionary
+	_cab_fx = s.get("cab_fx", {}) as Dictionary
+	var own: String = own_cab_loops(s, _diesel_mode(), positional)
+	if own != "":
+		_own_cab = true                                       # T-505: loops proprios da cabine; a cor da T-501 vira reserva
+		_loop_voice = own
+		_fx = s.get("exh_fx_own", _fx) as Dictionary
+		_cab_fx = s.get("cab_fx_own", _cab_fx) as Dictionary
+		_turbo_db = float(s.get("turbo_db_own", _turbo_db))
 	_ev = EngineEvents.new()
 	_ev.setup(_fx, hash(_voice + String(s.get("exhaust", ""))) + get_instance_id())
 	_exh = null
 	_exh_bus = ""
 	_pop_names = []
-	_cab_fx = s.get("cab_fx", {}) as Dictionary
 	_cab_on_db = float(_cab_fx.get("on_db", 0.0))
 	_cab_off_db = float(_cab_fx.get("off_db", 0.0))
 	_sub_db = -80.0
@@ -189,17 +204,15 @@ func setup_spec(s: Dictionary, jake: bool = false) -> void:
 
 func _setup_diesel(s: Dictionary) -> void:
 	_redline = float(s.get("redline", 2400.0))
-	_open_db = float(s.get("open_db", -80.0))
-	_gain_db = float(s.get("gain_db", 0.0)) + DIESEL_DB
+	_open_db = float(s.get("open_db_own" if _own_cab else "open_db", s.get("open_db", -80.0)))
+	_gain_db = float(s.get("gain_db_own" if _own_cab else "gain_db", s.get("gain_db", 0.0))) + DIESEL_DB
 	_pops = bool(s.get("pops", false))
 	_pop_rng.seed = hash(_voice) + get_instance_id()
 	_setup_exhaust_bus()
-	var m: String = mode_override if mode_override in EngineSoundMode.MODES else EngineSoundMode.current()
-	if m == "old":                                      # T-298: spec do diesel (rival, ou faltou o arquivo antigo)
-		m = "loops"
+	var m: String = _diesel_mode()
 	# T-260: gravacoes reais (rec_*) em todo modo menos "loops" (= os sintetizados da T-197, para comparar)
 	_src = "rec" if m != "loops" and m != "el" and recordings_complete(_voice) else "syn"
-	if m == "el" and el_allowed(positional) and source_complete(_voice, "el"):   # T-404; faltou arquivo = sintetizados
+	if m == "el" and el_allowed(positional) and source_complete(_loop_voice, "el"):   # T-404; faltou arquivo = sintetizados
 		_src = "el"
 	sound_mode = _src if _src != "syn" else "loops"
 	var vdef: EngineVoiceDef = null
@@ -210,19 +223,19 @@ func _setup_diesel(s: Dictionary) -> void:
 	var loop_bus: String = "EngineLoopsHP" if sound_mode == "mix" and AudioServer.get_bus_index("EngineLoopsHP") >= 0 else ""
 	if sound_mode != "synth":
 		for r in DieselMix.RPM_POINTS:
-			_add_layer(DieselMix.layer(_voice, "on", r, _src), true, loop_bus, true)
-			_add_layer(DieselMix.layer(_voice, "off", r, _src), true, loop_bus, true)
+			_add_layer(DieselMix.layer(_loop_voice, "on", r, _src), true, loop_bus, true)
+			_add_layer(DieselMix.layer(_loop_voice, "off", r, _src), true, loop_bus, true)
 		if not positional and CabSound.has_sub(_cab_fx):     # T-501: ronco grave da cabine (uma oitava abaixo)
 			_setup_sub_bus(float(_cab_fx.get("sub_hz", 140.0)))
 			_sub_db = float(_cab_fx["sub_db"])
 			for r in DieselMix.RPM_POINTS:
-				var n: String = DieselMix.layer(_voice, "on", r, _src)
+				var n: String = DieselMix.layer(_loop_voice, "on", r, _src)
 				_add_layer(n, true, _sub_bus, false, SUB_PREFIX + n)
 	if sound_mode == "synth" or sound_mode == "mix":
 		_add_proc(vdef)
 	if not positional and "--synth-log" in OS.get_cmdline_user_args():
-		print("ENGINE_SOUND voz=%s modo=%s fonte=%s cabine=%s ronco=%s" % [_voice, sound_mode, _src,
-			String(_cab_fx.get("cab", "-")), str(_sub_bus != "")])
+		print("ENGINE_SOUND voz=%s modo=%s fonte=%s cabine=%s ronco=%s loops=%s" % [_voice, sound_mode, _src,
+			String(_cab_fx.get("cab", "-")), str(_sub_bus != ""), _loop_voice])
 	if _open_db > -60.0 and positional and bool(s.get("open_near_only", false)):
 		_open_db = -80.0                                 # T-298: ronco leve do escape padrao so no caminhao do jogador
 	if _open_db > -60.0:
@@ -274,6 +287,26 @@ func _setup_sub_bus(hz: float) -> void:
 		send = _exh_bus
 	AudioServer.set_bus_send(idx, send if AudioServer.get_bus_index(send) >= 0 else "Master")
 	_sub_bus = SUB_BUS
+
+
+## Modo do diesel deste motor (sobrescrito pela cena de teste; "old" com spec do diesel = "loops", T-298).
+func _diesel_mode() -> String:
+	var m: String = mode_override if mode_override in EngineSoundMode.MODES else EngineSoundMode.current()
+	return "loops" if m == "old" else m
+
+
+## T-505: conjunto de loops proprios da cabine que este spec toca ("" = nenhum: loops da voz + cor da T-501). So no modo
+## "el", com o "el" liberado para este caminhao e os 10 arquivos do conjunto presentes.
+static func own_cab_loops(s: Dictionary, mode: String, other_truck: bool) -> String:
+	var own: String = String(s.get("cab_loops", ""))
+	if own == "" or String(s.get("voice", "")) == "" or mode != "el" or not el_allowed(other_truck):
+		return ""
+	return own if source_complete(own, "el") else ""
+
+
+## T-505: conjunto dos loops ON/OFF em uso (a voz, ou o da cabine: "cab_jac"...).
+func loop_voice() -> String:
+	return _loop_voice
 
 
 ## T-501: cabine do som ("" = nenhuma, som de antes) e numeros dela por quadro (testes / cena de teste).
@@ -521,10 +554,10 @@ func _update_diesel(dt: float, throttle: float, speed: float) -> void:
 	for i in DieselMix.RPM_POINTS.size():
 		var r: float = DieselMix.RPM_POINTS[i]
 		var p: float = DieselMix.point_pitch(rpm, r) * _pitch_mul * wob
-		_set_layer(DieselMix.layer(_voice, "on", r, _src), pw[i] * lw.x, p, _gain_db + on_db)
-		_set_layer(DieselMix.layer(_voice, "off", r, _src), pw[i] * lw.y * (1.0 - _jake), p, _gain_db + _cab_off_db)
+		_set_layer(DieselMix.layer(_loop_voice, "on", r, _src), pw[i] * lw.x, p, _gain_db + on_db)
+		_set_layer(DieselMix.layer(_loop_voice, "off", r, _src), pw[i] * lw.y * (1.0 - _jake), p, _gain_db + _cab_off_db)
 		if _sub_bus != "":                               # T-501: ronco grave forte puxando, mais leve na lenta / soltando
-			_set_layer(SUB_PREFIX + DieselMix.layer(_voice, "on", r, _src), pw[i] * (lw.x + 0.45 * lw.y) * (1.0 - _jake),
+			_set_layer(SUB_PREFIX + DieselMix.layer(_loop_voice, "on", r, _src), pw[i] * (lw.x + 0.45 * lw.y) * (1.0 - _jake),
 				p * 0.5, _gain_db + _sub_db + on_db - _cab_on_db)
 	if proc != null:                                     # T-220: diesel procedural segue o RPM continuo
 		proc.target_rpm = rpm * wob

@@ -18,3 +18,5 @@ on_db = 0.5
 off_db = -2.5
 open_db = 1.0
 gain_db = 1.2
+loops = "cab_curta"
+loops_voice = "i6"

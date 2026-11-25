@@ -7,6 +7,8 @@ extends RefCounted
 ##   - the cab's own numbers EngineAudio reads every frame ("cab_fx": pitch by rpm, on/off balance, sub rumble)
 ## Fallback = the sound of before (nothing merged, "cab" = ""): no cab in the descriptor, unknown cab, missing file,
 ## `cab_sounds = false` in data/audio/engine_audio.tres or `-- --cab-sound=off` (to compare by ear).
+## T-505: a cab can have its OWN loops (CabSoundDef.loops, the standard engine recreated in ElevenLabs); when they play
+## (mode "el" and all 10 files there) the colouring above drops to own_fx_scale (EngineSounds "exh_fx_own"/"cab_fx_own").
 
 const PATH: String = "res://data/audio/cabsnd_%s.tres"
 ## Limits a profile must respect (tests; also clamped when merged).
@@ -108,6 +110,29 @@ static func has_sub(cab_fx: Dictionary) -> bool:
 	return float(cab_fx.get("sub_db", -80.0)) > -60.0
 
 
+## T-505: loop set of the cab's own recreated loops for this engine voice ("" = none: the colouring is the sound).
+## Only the voice the set replaces (i6 = standard engine, i4 = light truck). Pure (does not look for the files).
+static func own_loops(d: CabSoundDef, voice: String) -> String:
+	if d == null or d.loops == "" or d.loops_voice != voice:
+		return ""
+	return d.loops
+
+
+## T-505: the profile with only `k` of its colouring (0 = none, 1 = whole), for when the own loops play: every number
+## scales down (pitch, tone, muffler, rasp, layer levels, overall level, rumble); 0 = the exhaust's sound alone. Pure.
+static func scaled(d: CabSoundDef, k: float) -> CabSoundDef:
+	if d == null:
+		return null
+	var s: CabSoundDef = d.duplicate() as CabSoundDef
+	k = clampf(k, 0.0, 1.0)
+	for f in ["pitch_idle_st", "pitch_top_st", "boom_db", "body_db", "bark_db", "air_db", "lp_res_add", "drive", "on_db",
+			"off_db", "open_db", "turbo_db", "gain_db"]:
+		s.set(f, float(d.get(f)) * k)
+	s.lp_mul = pow(d.lp_mul, k)
+	s.sub_db = d.sub_db + linear_to_db(k) if k > 0.0 and d.sub_db > -60.0 else -80.0
+	return s
+
+
 ## Problems of a profile ([] = valid). Pure (tests).
 static func problems(d: CabSoundDef) -> Array[String]:
 	var out: Array[String] = []
@@ -133,6 +158,8 @@ static func problems(d: CabSoundDef) -> Array[String]:
 		out.append("sub_db acima de %.0f dB" % SUB_DB_MAX)
 	if d.sub_db > -60.0 and (d.sub_hz < 60.0 or d.sub_hz > 300.0):
 		out.append("sub_hz fora de 60..300 Hz")
+	if d.loops != "" and not d.loops_voice in ["i6", "i4"]:
+		out.append("loops_voice %s nao e i6 nem i4" % d.loops_voice)
 	return out
 
 

@@ -4,6 +4,8 @@ Gerado por `python -I tools/gen_t501_cab_sounds.py` (a tabela do script é a fon
 motor (T-404, loops do ElevenLabs afinados pelo giro) com o escapamento de cada caminhão por cima (T-347).
 Nenhum áudio novo: a cabine só muda tom, filtro, mistura e efeitos em tempo de execução.
 
+**T-505 (2026-11-25):** cada cabine ganhou loops PRÓPRIOS (o motor padrão recriado no ElevenLabs, `docs/audio_t505/README.md`). Com eles tocando (modo "el", motor padrão ou o leve do Canter), este ajuste vira **reserva**: só entra quando faltam os arquivos, em outro modo do som, com o 6 cil. preparado ou o V8, e nos rivais do celular. A cara chata usa os loops do som padrão (T-404) sem ajuste por cima.
+
 | Cabine | Personalidade | Tom lenta → corte | Grave / corpo / latido / brilho | Abafador | Aspereza | Ronco grave | Outros |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Cara chata** (`chata`) | Abafada e encorpada: o motor fica debaixo da cabine, o som sai por baixo, cheio no corpo e sem brilho. | 0 → -0,5 st | +1,5 / +2,5 / -2,5 / -3,0 dB | x0,55, resson. +0,1 | — | — | soltando +0,5 dB, escape aberto -2,0 dB, turbina -1,5 dB, volume +1,5 dB |

@@ -39,3 +39,11 @@ extends Resource
 ## Sub-octave rumble level (dB; <= -60 = none) and its low-pass (Hz).
 @export var sub_db: float = -80.0
 @export var sub_hz: float = 140.0
+## T-505: the cab's OWN engine loops (the standard engine recreated in ElevenLabs for this cab, tools/el_cab_t505.py):
+## loop set "el_<loops>_<on|off>_<rpm>" ("" = none: the colouring above is the cab's sound). They replace the loops of
+## `loops_voice` only (the standard engine i6, or the light truck i4); the tuned 6 cyl. and the V8 keep their own.
+@export var loops: String = ""
+@export var loops_voice: String = "i6"
+## T-505: share of the colouring above still applied on top of the own loops (0 = none: the loops already carry the
+## character). Missing loops / other mode / other engine = the whole colouring (fallback).
+@export_range(0.0, 1.0) var own_fx_scale: float = 0.0

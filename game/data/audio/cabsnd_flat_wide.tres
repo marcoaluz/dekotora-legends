@@ -19,3 +19,5 @@ open_db = -1.0
 gain_db = 1.0
 sub_db = -13.0
 sub_hz = 110.0
+loops = "cab_flat_wide"
+loops_voice = "i6"

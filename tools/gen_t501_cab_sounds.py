@@ -20,6 +20,14 @@ DOC = os.path.join(ROOT, "docs", "audio_t501", "perfis.md")
 FIELDS = ["pitch_idle_st", "pitch_top_st", "boom_db", "body_db", "bark_db", "air_db", "lp_mul", "lp_res_add", "drive",
           "on_db", "off_db", "open_db", "turbo_db", "gain_db", "sub_db", "sub_hz"]
 DEFAULTS = {"lp_mul": 1.0, "sub_db": -80.0, "sub_hz": 140.0}
+# T-505: loops PROPRIOS de cada cabine (o motor padrao recriado no ElevenLabs, tools/gen_engine_t505.py +
+# tools/el_cab_t505.py). cabine: (conjunto de loops "el_<conjunto>_<on|off>_<rpm>", voz que ele substitui). A cara chata
+# (padrao) usa os loops da T-404 (el_i6_*). Com os loops proprios tocando, a cor da T-501 (tabela CABS) vira reserva:
+# so OWN_FX_SCALE dela continua por cima (0 = nada: a cara chata soa exatamente como o som padrao).
+LOOPS = {"chata": ("i6", "i6"), "jac": ("cab_jac", "i6"), "curta": ("cab_curta", "i6"),
+         "americana": ("cab_americana", "i6"), "flat_wide": ("cab_flat_wide", "i6"),
+         "flat_quad": ("cab_flat_quad", "i6"), "canter": ("cab_canter", "i4")}
+OWN_FX_SCALE = {}
 
 # id, nome na garagem, personalidade (pt-BR, para o quadro), nota (inglês, no .tres), números
 CABS = [
@@ -73,6 +81,11 @@ def tres(cid, note, d):
         v = val(d, k)
         if v != DEFAULTS.get(k, 0.0):
             lines.append("%s = %s" % (k, repr(round(v, 3))))
+    if cid in LOOPS:
+        lines.append('loops = "%s"' % LOOPS[cid][0])
+        lines.append('loops_voice = "%s"' % LOOPS[cid][1])
+    if OWN_FX_SCALE.get(cid, 0.0):
+        lines.append("own_fx_scale = %s" % repr(round(OWN_FX_SCALE[cid], 3)))
     return "\n".join(lines) + "\n"
 
 
@@ -104,6 +117,10 @@ def doc():
            "Gerado por `python -I tools/gen_t501_cab_sounds.py` (a tabela do script é a fonte). Base = o som principal do",
            "motor (T-404, loops do ElevenLabs afinados pelo giro) com o escapamento de cada caminhão por cima (T-347).",
            "Nenhum áudio novo: a cabine só muda tom, filtro, mistura e efeitos em tempo de execução.", "",
+           "**T-505 (2026-11-25):** cada cabine ganhou loops PRÓPRIOS (o motor padrão recriado no ElevenLabs, "
+           "`docs/audio_t505/README.md`). Com eles tocando (modo \"el\", motor padrão ou o leve do Canter), este ajuste "
+           "vira **reserva**: só entra quando faltam os arquivos, em outro modo do som, com o 6 cil. preparado ou o V8, "
+           "e nos rivais do celular. A cara chata usa os loops do som padrão (T-404) sem ajuste por cima.", "",
            "| Cabine | Personalidade | Tom lenta → corte | Grave / corpo / latido / brilho | Abafador | Aspereza | Ronco grave | Outros |",
            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for cid, name, pers, _note, d in CABS:
