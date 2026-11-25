@@ -1,8 +1,8 @@
 class_name ShopTabExtras
 extends RefCounted
 ## T-494: the EXTRAS tab of the shop building (docs/LOJA_PROPOSTA.md 7.0, the short list Marco is to confirm): truck
-## slots (T-493/T-500: the slots screen is in the garage, MODELO > VAGAS), gem-only items (finishes, melodic horns,
-## profile frames: not made yet), the American cab (US$ 4,99 or 500 gems: not sold yet, T-456) and the purchase history
+## slots (T-493/T-500: the slots screen is in the garage, MODELO > VAGAS), engine sounds (T-507: a card to the garage,
+## MECANICA > SOM), the American cab (US$ 4,99 or 500 gems: not sold yet, T-456) and the purchase history
 ## with RESTAURAR COMPRAS (needs Google Play: explains). Glass cards in a 2-column grid.
 
 const HISTORY_ROWS: int = 8
@@ -19,7 +19,7 @@ static func fill(scr: ShopScreen, body: VBoxContainer) -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	body.add_child(grid)
 	grid.add_child(_slots(scr, slots_on))
-	grid.add_child(_card("GemItems", "sticker", Tr.t("shop.screen.gem_items"), [Tr.t("shop.screen.gem_items_line")], Tr.t("shop.screen.soon")))
+	grid.add_child(_sounds(scr))
 	grid.add_child(_card("American", "truck", Tr.t("shop.screen.american"), [Tr.t("shop.screen.american_line")], Tr.t("shop.screen.soon")))
 	grid.add_child(_history(scr))
 
@@ -65,6 +65,17 @@ static func _slots(scr: ShopScreen, on: bool) -> PanelContainer:
 	lines.append(Tr.t("shop.screen.slots_next", [ShopTabs.gems_text(next)]) if next > 0 else Tr.t("shop.screen.slots_all"))
 	lines.append(Tr.t("shop.screen.slots_rules"))
 	return _card("Slots", "truck", Tr.t("shop.screen.slots"), lines, "")
+
+
+## Engine sounds: a card that leads to the garage (MECANICA > SOM). The card has its own button, because the neon
+## of the tab is already the slots card's (VER VAGAS NA GARAGEM). Same button style as RESTAURAR COMPRAS.
+static func _sounds(scr: ShopScreen) -> PanelContainer:
+	var w: PanelContainer = _card("Sounds", "volume-2", Tr.t("shop.screen.sounds"), [Tr.t("shop.screen.sounds_line")], "")
+	var k: Button = GarageKeys.key(Tr.t("shop.screen.sounds_see"), "volume-2", false, 32.0, 12, false)
+	k.name = "SeeSounds"
+	k.pressed.connect(func() -> void: scr.go_garage({"tab": "mech", "cat": "sound"}))
+	(w.get_meta("inner") as VBoxContainer).add_child(k)
+	return w
 
 
 ## History: the last gem / shop movements of the wallet and the real-money receipts, newest first.
