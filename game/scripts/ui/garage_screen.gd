@@ -297,6 +297,8 @@ func _default_sel() -> String:
 				return gs.top_id()
 			return gs.installed_id(_slot) if _slot != "" else ""
 		"mech":
+			if _sub == "sound":                         # T-506: som de motor que o caminhao em edicao toca
+				return GarageSounds.current_card(gs)
 			return GarageLists.installed_mech(gs, _sub) if _sub != "horn" else ""
 	return ""
 
@@ -323,6 +325,8 @@ func _build_left() -> void:
 		"mech":
 			if _sub == "horn":
 				GarageHorns.build(_left, gs)
+			elif _sub == "sound":                       # T-506: sons de motor compraveis
+				GarageSounds.build(_ui["left_fixed"], _left, gs, _sel, _select, _focus_primary, _cards)
 			else:
 				_left.add_child(GarageStyle.text(Tr.t("garage.mech_hint"), 12, GarageStyle.DIM))
 				GarageLists.build_mech(_left, gs, _sub, _sel, _select, _focus_primary, _cards)
@@ -367,6 +371,8 @@ func _build_sheet() -> void:
 			if _sub == "horn":
 				_right.add_child(GarageKit.engraved(Tr.t("garage.horn_title"), "bolt", 12))
 				_right.add_child(GarageStyle.text(Tr.t("garage.horn_hint"), 12, GarageStyle.DIM))
+			elif _sub == "sound":
+				GarageSounds.sheet(_right, self, _sel)
 			else:
 				GarageSheetMore.mech(_right, self, _sub, _sel)
 		"repair":
@@ -406,6 +412,9 @@ func _shown_installed(d: PartDef) -> bool:
 
 ## Rola a lista ate o cartao escolhido (ex.: a peca instalada fica la embaixo da lista do encaixe).
 func _reveal_selected() -> void:
+	await get_tree().process_frame                   # T-506: com o layout assentado (antes rolava a lista pela altura da dica)
+	if not is_inside_tree():
+		return
 	var c: Control = (_cards if _tab != "parts" else shop.cards).get(_sel)
 	var sc: ScrollContainer = _left.get_parent() as ScrollContainer
 	if c != null and is_instance_valid(c) and c.is_inside_tree() and sc != null:

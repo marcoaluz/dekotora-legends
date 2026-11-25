@@ -5,7 +5,8 @@ extends RefCounted
 ##              nao e escolha separada no jogo (vem com o modelo).
 ##  DECORACAO > Frente, Teto, Lateral, Traseira, Rodas, Interior (encaixes de GarageDecoNav.AREAS) + Pintura e
 ##              Adesivos (as secoes de antes). T-340: Luzes saiu: o modo das luzes e de cada peca (ficha da peca).
-##  MECANICA  > Motor, Turbo, Escapamento, Extras (freio-motor, pneus esportivos), Buzina. Nao ha cambio nem suspensao.
+##  MECANICA  > Motor, Turbo, Escapamento, Extras (freio-motor, pneus esportivos), Som (T-506: sons de motor para
+##              comprar, so som), Buzina. Nao ha cambio nem suspensao.
 ##  REPARO    > Tudo (pecas danificadas + motor/direcao).
 ## Tocar numa categoria troca as subcategorias e a lista na hora (sem janela).
 
@@ -22,7 +23,7 @@ const SUBS: Dictionary = {
 		["rear", "garage.cat.rear", "rear"], ["wheels", "garage.cat.wheels", "wheel"], ["interior", "garage.cat.interior", "seat"],
 		["paint", "garage.cat.paint", "paintbrush"], ["decals", "garage.cat.decals", "sticker"]],   # T-340: LUZES saiu (modo na ficha da peca)
 	"mech": [["engine", "garage.cat.engine", "cog"], ["turbo", "garage.cat.turbo", "zap"], ["exhaust", "garage.cat.exhaust", "waves"],
-		["upgrade", "garage.cat.upgrade", "wrench"], ["horn", "garage.cat.horn", "horn"]],
+		["upgrade", "garage.cat.upgrade", "wrench"], ["sound", "garage.cat.sound", "volume-2"], ["horn", "garage.cat.horn", "horn"]],
 	"repair": [["all", "garage.cat.repair_all", "hammer"]],
 }
 ## Subcategorias de DECORACAO que sao lugares do caminhao -> encaixes (rodas e interior sairam de "side"/"front").

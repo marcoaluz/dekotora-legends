@@ -181,6 +181,8 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			out.merge(GarageDebugT500.run(a.substr(7), gs), true)
 		elif a.begins_with("--t496=") and "--demo" in args:   # T-496: VIP (tela, oficina, modelos, modo foto; --shop=vip)
 			out.merge(GarageDebugT496.run(a.substr(7), gs, screen), true)
+		elif a.begins_with("--t506=") and "--demo" in args:   # T-506: sons de motor "comprados[,..][:cartao]" (o 1o fica em uso)
+			out.merge(_t506(a.substr(7), gs), true)
 		elif a.begins_with("--vip=") and "--demo" in args:    # T-496: VIP de teste ligado/encerrado (loja falsa)
 			VipUi.apply_debug_args(gs)
 		elif a.begins_with("--slot="):
@@ -211,3 +213,19 @@ static func _take_shot(screen: Node, path: String) -> void:
 		screen.get_viewport().get_texture().get_image().save_png(p2)
 		print("CAPTURA: ", p2)
 	screen.get_tree().quit()
+
+
+## T-506: perfil de teste com sons de motor comprados ("flat_quad,jac:americana" = compra os dois, usa o 1o e abre a
+## ficha da americana). Abre MECANICA > SOM.
+static func _t506(v: String, gs: Node) -> Dictionary:
+	var parts: PackedStringArray = v.split(":")
+	var owned: PackedStringArray = parts[0].split(",", false)
+	gs.profile["money"] = maxi(int(gs.profile.get("money", 0)), 900000)   # sobra para o COMPRAR aparecer aceso
+	for id in owned:
+		EngineSoundShop.buy_yen(gs, id)
+	if not owned.is_empty():
+		EngineSoundShop.equip(gs, owned[0])
+	var out: Dictionary = {"tab": "mech", "cat": "sound"}
+	if parts.size() > 1:
+		out["sel"] = GarageSounds.card_id(parts[1] if parts[1] != "standard" else "")
+	return out

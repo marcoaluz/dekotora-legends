@@ -8,7 +8,8 @@ const DIR := "res://assets/ui/thumbs/"
 ## Icone de reserva por lugar do caminhao (GarageDecoNav.area_of) ou tipo de item.
 const FALLBACK_ICON: Dictionary = {"front": "car_front", "roof": "roof", "side": "side", "rear": "rear", "wheels": "wheel",
 	"interior": "seat", "other": "wrench", "bodies": "truck", "cabs": "car_front", "engine": "cog", "turbo": "zap",
-	"exhaust": "waves", "upgrade": "wrench", "engine_sys": "gauge", "steering": "shield"}
+	"exhaust": "waves", "upgrade": "wrench", "engine_sys": "gauge", "steering": "shield",
+	"sound": "volume-2"}                         # T-506: sons de motor (sem miniatura: o alto-falante)
 
 static var _cache: Dictionary = {}
 
