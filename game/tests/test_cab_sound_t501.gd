@@ -4,6 +4,8 @@ extends TestCase
 ## diferentes entre si, o descritor leva a cabine ao som (o Canter sempre com a dele), as regras de mistura com o escape,
 ## o tom por faixa de giro, o ronco grave so no caminhao do jogador, e o FALLBACK (sem cabine / cabine sem arquivo /
 ## interruptor desligado = exatamente o som de antes). Nenhum arquivo de audio novo (pacote Android).
+## T-506: a CABINE NAO ESCOLHE MAIS O SOM. Os perfis continuam (5 deles sao os sons de motor compraveis, EngineSoundShop);
+## o descritor leva o som comprado em "engine_sound" (CabSound.sound_of) e sem compra todo caminhao toca o padrao.
 
 const SEVEN: Array[String] = ["chata", "jac", "curta", "americana", "flat_wide", "flat_quad", "canter"]
 ## Distancia minima entre dois perfis (CabSound.distance: 1 = claramente diferente). Medido: 1,62.
@@ -81,12 +83,16 @@ func test_personalities_point_the_right_way() -> void:
 	check_near(CabSound.pitch_mul({}, 0.7), 1.0, 1e-6, "sem cabine: tom de antes")
 
 
-func test_cab_of_descriptor() -> void:
-	check_eq(CabSound.cab_of({"cab": "americana", "body": "base"}), "americana", "cabine do descritor")
-	check_eq(CabSound.cab_of({"cab": "americana", "body": "canter"}), "canter", "Canter: sempre a cabine dele")
-	check_eq(CabSound.cab_of({"cab": "aero"}), "jac", "id antigo cai na cabine nova (CabCatalog.LEGACY)")
-	check_eq(CabSound.cab_of({"engine": "eng_v8"}), "", "descritor sem cabine (rival antigo): som de antes")
-	check_eq(CabSound.cab_of({"cab": "canter"}), "canter", "id da cabine fixa vale direto")
+## T-506: o som vem do item comprado ("engine_sound"), nunca da cabine; a curta e a chata nao sao itens.
+func test_sound_of_descriptor() -> void:
+	check_eq(CabSound.sound_of({"cab": "americana", "body": "base"}), "", "cabine americana sem compra: som padrao")
+	check_eq(CabSound.sound_of({"cab": "chata", "body": "canter"}), "", "Canter sem compra: som padrao (o leve)")
+	check_eq(CabSound.sound_of({"engine_sound": "americana", "cab": "chata"}), "americana", "som comprado vale em qualquer cabine")
+	check_eq(CabSound.sound_of({"engine_sound": "canter", "body": "base"}), "canter", "som do Canter num caminhao grande")
+	check_eq(CabSound.sound_of({"engine_sound": "curta"}), "", "curta nao entra no jogo (Marco): padrao")
+	check_eq(CabSound.sound_of({"engine_sound": "chata"}), "", "chata = o padrao, nao e item")
+	check_eq(CabSound.sound_of({"engine_sound": 7}), "", "valor estranho: padrao")
+	check_eq(CabSound.sound_of({"engine": "eng_v8"}), "", "descritor sem o campo (cliente antigo): padrao")
 
 
 func test_fallback_is_the_sound_of_before() -> void:
@@ -128,22 +134,27 @@ func test_merge_rules() -> void:
 	check(float(m2["lp_open_hz"]) >= float(m2["lp_closed_hz"]), "abafador aberto >= fechado")
 
 
+## T-506: trocar de cabine nao muda o som; o descritor leva "engine_sound" ("" sem compra).
 func test_descriptor_and_garage_carry_the_cab() -> void:
 	var gs: Node = Engine.get_main_loop().root.get_node("GameState")
 	gs.new_profile()
 	gs.select_cab("americana")
 	var desc: Dictionary = gs.truck_descriptor()
-	check(desc.has("cab") and desc.has("body"), "descritor da corrida tem cabine e carroceria (sem protocolo novo)")
+	check(desc.has("engine_sound"), "descritor da corrida tem o som do motor (protocolo 38)")
+	check_eq(String(desc["engine_sound"]), "", "cabine americana sem compra: som padrao")
 	var sd: Dictionary = EngineSounds.from_descriptor(desc, false)
-	check_eq(String(sd.get("cab", "")), CabSound.cab_of(desc), "corrida: som da cabine do caminhao (%s)" % CabSound.cab_of(desc))
+	check_eq(String(sd.get("cab", "")), "", "corrida: som padrao (a cabine nao conta)")
 	gs.new_profile()
 	var s: Dictionary = EngineSounds.from_descriptor({"engine": "eng_i6_std", "turbo": "turbo_none", "exhaust": "exh_std",
 		"cab": "flat_quad", "body": "alubox"}, false)
-	check_eq(String(s["cab"]), "flat_quad", "descritor -> som da cabine")
+	check_eq(String(s["cab"]), "", "cabine flat_quad sem compra: padrao")
 	var sc: Dictionary = EngineSounds.from_descriptor({"engine": "eng_i6_std", "turbo": "turbo_none", "exhaust": "exh_std",
 		"cab": "chata", "body": "canter"}, false)
-	check_eq(String(sc["cab"]), "canter", "Canter -> cabine do Canter")
+	check_eq(String(sc["cab"]), "", "Canter sem compra: padrao")
 	check_eq(String(sc["voice"]), "i4", "Canter continua com o motor leve (4 cil.)")
+	var sb: Dictionary = EngineSounds.from_descriptor({"engine": "eng_i6_std", "turbo": "turbo_none", "exhaust": "exh_std",
+		"cab": "chata", "body": "base", "engine_sound": "flat_quad"}, false)
+	check_eq(String(sb["cab"]), "flat_quad", "som comprado -> perfil dele")
 
 
 ## T-505: no modo "el" a americana agora toca os loops PROPRIOS (test_cab_loops_t505.gd) e a cor fica quase toda de fora;

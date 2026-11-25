@@ -6,6 +6,9 @@ extends TestCase
 ## relatorio da ferramenta (linha no giro certo, md5 do arquivo do jogo), sao DIFERENTES entre si (arquivos e medida de
 ## som), o jogo toca os loops da cabine no modo "el" com a cor da T-501 reduzida, e o FALLBACK (outro modo, outro motor,
 ## arquivo faltando = loops da voz + cor inteira da T-501). Peso no APK.
+## T-506: os perfis sao agora SONS COMPRAVEIS (a cabine nao conta); o som comprado toca os loops dele em QUALQUER motor
+## (6 cil., preparado, V8, leve), com o volume do motor para o qual os loops foram medidos. A curta tem os arquivos mas
+## nao e item (test_engine_sound_shop_t506.gd).
 
 const OWN: Array[String] = ["jac", "curta", "americana", "flat_wide", "flat_quad", "canter"]
 const DIR: String = "res://assets/audio/engines/"
@@ -213,16 +216,26 @@ func test_fallback_keeps_t501() -> void:
 	check_eq(lp.cab_fx(), s["cab_fx"], "modo loops: cor inteira da T-501")
 	check_eq(lp.sub_bus(), EngineAudio.SUB_BUS, "modo loops: ronco grave da americana (T-501)")
 	lp.free()
-	# outro motor (V8 / 6 cil. preparado): o som do motor comprado, com a cor da T-501
+	# T-506: outro motor (V8 / 6 cil. preparado / leve): o som COMPRADO toca os loops dele em qualquer motor
 	for eng in ["eng_v8", "eng_i6_tuned"]:
 		var sv: Dictionary = EngineSounds.spec(eng, "turbo_none", "exh_std", true, "", false, "", "americana")
-		check_eq(String(sv.get("cab_loops", "")), "", "%s: sem loops da cabine (o motor comprado manda)" % eng)
+		check_eq(String(sv.get("cab_loops", "")), "cab_americana", "%s: loops do som comprado" % eng)
 		var v := EngineAudio.new()
 		v.mode_override = "el"
 		v.setup_spec(sv, false)
-		check_eq(v.loop_voice(), String(sv["voice"]), "%s: loops do motor" % eng)
-		check_eq(v.cab_fx(), sv["cab_fx"], "%s: cor da T-501 inteira" % eng)
+		check_eq(v.loop_voice(), "cab_americana", "%s: toca o som comprado" % eng)
+		check_eq(v.cab_fx(), sv["cab_fx_own"], "%s: cor reduzida (loops proprios)" % eng)
 		v.free()
+	var ca: Dictionary = EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std", true, "canter", false, "", "americana")
+	check_eq(String(ca["voice"]), "i4", "Canter: motor leve")
+	check_eq(String(ca.get("cab_loops", "")), "cab_americana", "Canter com o Trovao V8: loops da americana")
+	var big: Dictionary = EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std", true, "", false, "", "canter")
+	var light: Dictionary = EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std", true, "canter", false, "", "canter")
+	check_eq(String(big.get("cab_loops", "")), "cab_canter", "caminhao grande com o Marimbondo: loops do Canter")
+	check_near(float(big["gain_db_own"]), float(light["gain_db_own"]), 1e-4,
+		"volume segue o motor medido nos loops (i4), nao o do caminhao")
+	var am6: Dictionary = EngineSounds.spec("eng_i6_std", "turbo_none", "exh_std", true, "", false, "", "americana")
+	check_near(float(ca["gain_db_own"]), float(am6["gain_db_own"]), 1e-4, "americana no Canter: mesmo volume da americana no 6 cil.")
 	# arquivo faltando: o conjunto nao esta completo = loops da voz + cor inteira
 	var miss: Dictionary = s.duplicate()
 	miss["cab_loops"] = "cab_nao_existe"
