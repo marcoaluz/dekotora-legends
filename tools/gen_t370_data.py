@@ -27,7 +27,7 @@ CSV_PATH = os.path.join(HERE, "musicas.csv")
 # id, nome, apelido (pasta de docs/Personagens), kanji (só no mundo; chefes = PROPOSTA pendente de nativo), papel, modelo,
 # retrato, voz (VoiceDef; "" = a escolher), rival, notas
 CHARACTERS = [
-    ("daigo_tanaka", "Daigo Tanaka", "Primeiro Chefe", "田中大悟", "boss", "", PORT + "rival1.png", "aniki_m40", "boss_kanto",
+    ("daigo_tanaka", "Daigo Tanaka", "Primeiro Chefe", "田中大悟", "boss", "", PORT + "rival1.png", "aniki_m40", "boss_kanto_02",
      "Chefe das fases 1 e 6. Retrato = foto do 3D (T-301); docs/Personagens tem chefe1.png sem as expressões."),
     ("reika_nakamura", "Reika Nakamura", "Gótica", "中村麗華", "boss", "", PORT + "boss_punk_goth.png", "yankii_f22", "boss_punk",
      "Chefe das fases 2 e 8."),

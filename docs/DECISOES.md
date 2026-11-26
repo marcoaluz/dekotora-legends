@@ -4292,3 +4292,10 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   marca) tira a cor guardada nessas 3 peças antes da T-510 e devolve o preço dela (a de fábrica não); `RivalDef.styles_for`
   e `RivalLevelDef.from_legacy` não passam a cor única do rival antigo para elas. Níveis salvos no editor com estilo por
   peça não mudam. Protocolo igual (o servidor roda a mesma migração ao adotar o perfil).
+
+## 2026-11-26 · T-511 · Chefe 1 passa a ser o rival `boss_kanto_02`
+
+- O chefe 1 (Daigo Tanaka) passou a ser o rival `boss_kanto_02` (a pasta do Marco).
+- Apontam para ele: f01, f06, `daigo_tanaka`, a rota `kanto_3_mountain`, as pinturas *ryu* e o kit `kit_daigo`.
+- `IdAliases.RIVALS` mantém `"boss_kanto"` -> `"boss_kanto_02"`: saves antigos e chamadas com o id velho continuam achando o chefe.
+- Rival ausente (apagado ou renomeado sem alias) vira bot genérico com aviso, via `RivalCatalog.find_or_stub(id, onde)`; o menu não quebra.

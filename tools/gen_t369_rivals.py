@@ -4,7 +4,7 @@
 Uso (raiz do projeto, Python do sistema, só biblioteca padrão):  python -I tools/gen_t369_rivals.py
 Idempotente. FONTE dos chefes novos: para trocar nome, título, fala de recusa, cor ou peça, mude aqui e rode de novo.
 Os 3 caminhões "legados" (sem arquivos de nível, T-314) usam o que está aqui; o Modo Criador pode refinar depois.
-Daigo Tanaka (boss_kanto) é o chefe 1 e já existia; aqui só se ajusta a Fama exigida (começa a Campanha sem exigir nada).
+Daigo Tanaka (boss_kanto_02) é o chefe 1 e já existia; aqui só se ajusta a Fama exigida (começa a Campanha sem exigir nada).
 T-380: nomes novos (Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi
 Shirogane), etapas f01..f12 e "levels": 1 nos dois últimos chefes. Um rival.tres que JÁ EXISTE não é mais regravado inteiro
 (o Modo Criador mexe nele): só as linhas de nome, letra do brasão, etapa planejada e níveis são trocadas.
@@ -126,7 +126,7 @@ def patch_existing(path, b):
 
 def patch_ryu():
     """O chefe 1 (Daigo Tanaka) abre a Campanha: não exige Fama nem Destaque; planned_stage = a etapa dele."""
-    p = os.path.join(OUT, "boss_kanto", "rival.tres")
+    p = os.path.join(OUT, "boss_kanto_02", "rival.tres")
     s = open(p, encoding="utf-8").read()
     s = re.sub(r"^min_fame = .*$", "min_fame = 0", s, flags=re.M)
     s = re.sub(r"^min_destaque = .*$", "min_destaque = 0", s, flags=re.M)

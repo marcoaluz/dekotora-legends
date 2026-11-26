@@ -1680,6 +1680,7 @@ Armadilhas T-381:
 - Ids antigos → novos em `IdAliases` (`scripts/data/id_aliases.gd`); `CharacterRegistry`/`StageCatalog`/`CampaignDef.stage` aceitam o id antigo;
   `CampaignProgress.upgrade_ids` renomeia as chaves do save uma vez (`campaign.ids = 2`). Em teste que monta save antigo à mão depois de
   `data()`, apague `d["ids"]` para simular o save velho.
+- Rival apagado/renomeado: `RivalCatalog.find_or_stub(id, onde)` dá bot genérico com aviso; teste `-- --only=rival_refs_t511` lista referências a rival inexistente (linhas RIVAL_AUSENTE_T511); ids renomeados em `IdAliases.RIVALS`.
 - Trocar música: linha em `tools/musicas.csv` + `bash tools/recalibrar_tudo.sh`. Duração SEMPRE lida (`AudioStream.get_length()`).
 - `RouteStretch` corta a pista antes de um EVENTO fixo (some daquela fase), nunca antes de túnel/ponte/trecho de 2 faixas.
 - Climas só da Campanha: `day_rain`, `dusk_rain` (`RaceClimate.CAMPAIGN_IDS`); `RaceClimate.IDS` (lobby/corrida rápida) continua com 4.

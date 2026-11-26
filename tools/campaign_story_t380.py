@@ -31,7 +31,7 @@ ROUTE_COAST = "kanto_1_coast"
 
 # personagem (id do registro) -> rival (data/rivals/<id>/) que corre por ele
 CHARACTER_RIVAL = {
-    "daigo_tanaka": "boss_kanto", "reika_nakamura": "boss_punk", "takeshi_mori": "boss_veteran", "ren_kurogane": "boss_drift",
+    "daigo_tanaka": "boss_kanto_02", "reika_nakamura": "boss_punk", "takeshi_mori": "boss_veteran", "ren_kurogane": "boss_drift",
     "miyuki_kanzaki": "boss_geisha", "renji_kuroda": "boss_suit", "daichi_shirogane": "boss_oyabun",
 }
 

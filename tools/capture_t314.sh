@@ -17,10 +17,10 @@ for C in "${CASES[@]}"; do
   SCENE=""
   case "$C" in
     lista)         ARGS="$ED --editor-select=rival_coast" ;;
-    ficha)         ARGS="$ED --editor-select=boss_kanto" ;;
-    niveis)        ARGS="$ED --editor-select=boss_kanto --editor-view=levels" ;;
-    comparar)      ARGS="$ED --editor-select=boss_kanto --editor-view=compare" ;;
-    garagem)       SCENE="res://scenes/creator/rival_garage.tscn"; ARGS="$GA --editor-select=boss_kanto --editor-level=1" ;;
+    ficha)         ARGS="$ED --editor-select=boss_kanto_02" ;;
+    niveis)        ARGS="$ED --editor-select=boss_kanto_02 --editor-view=levels" ;;
+    comparar)      ARGS="$ED --editor-select=boss_kanto_02 --editor-view=compare" ;;
+    garagem)       SCENE="res://scenes/creator/rival_garage.tscn"; ARGS="$GA --editor-select=boss_kanto_02 --editor-level=1" ;;
     garagem_pecas) SCENE="res://scenes/creator/rival_garage.tscn"; ARGS="$GA --editor-select=rival_coast --editor-level=2 --tab=parts --slot=visor" ;;
     opcoes)        ARGS="--window=1920x1080 --screen=options --options-tab=advanced --options-scroll=end --shot-delay=4" ;;
     *) echo "caso desconhecido: $C"; continue ;;

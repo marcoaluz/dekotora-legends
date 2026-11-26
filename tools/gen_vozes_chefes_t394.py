@@ -7,7 +7,7 @@ Grava, para os 7 chefes:
   game/data/voices/chefe_0N/falas.tres   as falas novas (tools/falas_chefes_t394.py): japonês, romaji, pt, en,
                                          gatilho, intensidade, texto para colar e arquivo esperado
   game/data/characters/<chefe>.tres      voice_id = chefe_0N (só essa linha muda)
-  game/data/rivals/boss_*/rival.tres     voice = chefe_0N (só essa linha; boss_kanto fica de fora: alteração do Marco)
+  game/data/rivals/boss_*/rival.tres     voice = chefe_0N (só essa linha; boss_kanto_02 fica de fora: alteração do Marco)
   docs/audio_falas_chefes_t394.csv       id, voz, texto, gatilho, arquivo (uma linha por fala)
 PRESERVA o que o importador grava (status "pronta" e audio_durations): rodar de novo não apaga nada.
 A descrição de cada voz vem das amostras medidas por tools/analisar_amostras_vozes_t394.py (tools/amostras_vozes_t394.json).
@@ -33,13 +33,13 @@ GAME = os.path.join(ROOT, "game")
 MEASURED = os.path.join(HERE, "amostras_vozes_t394.json")
 CSV_OUT = os.path.join(ROOT, "docs", "audio_falas_chefes_t394.csv")
 # Rival que NÃO é tocado aqui (alteração do Marco em andamento): fica listado no relatório como pendência.
-PROTECTED_RIVALS = {"boss_kanto"}
+PROTECTED_RIVALS = {"boss_kanto_02"}
 
 # voz, personagem, rival, pasta em docs/Personagens, nome no ElevenLabs (= arquivo sem .mp3), gênero, idade aparente,
 # faixa, arquétipo, dialeto, energia, fx_pitch, fx_speed, falante (chatty), provocação padrão,
 # descrição curta (pt), descrição (pt), descrição (en), direção geral (pt)
 VOICES = [
-    ("chefe_01", "daigo_tanaka", "boss_kanto", "Daigo Tanaka - Primeiro Chefe", "Homem_Jovem_adulto_ch1", "m", 28, "adult",
+    ("chefe_01", "daigo_tanaka", "boss_kanto_02", "Daigo Tanaka - Primeiro Chefe", "Homem_Jovem_adulto_ch1", "m", 28, "adult",
      "durona", "kansai", "alta", 0.96, 1.0, 1.1, "taunt_1",
      "Homem jovem-adulto, voz alta e clara, rápida e cheia de energia, melodia larga (grita e ri do peito).",
      "Homem japonês jovem-adulto (uns 28 anos), voz mais aguda que a média masculina, clara e projetada, fala rápida e "

@@ -275,7 +275,7 @@ PIECES += [
 
 
 # ------------------------------------------------------------------------------------------------ T-337
-# Pinturas EXCLUSIVAS do Chefe 1 (Daigo Tanaka, boss_kanto): as 4 imagens que o Marco fez para o caminhao dele
+# Pinturas EXCLUSIVAS do Chefe 1 (Daigo Tanaka, boss_kanto_02): as 4 imagens que o Marco fez para o caminhao dele
 # (docs/Referencias/chefe_01/Chefe1 - Imagens do Caminhão). Premio da 1a vitoria contra o chefe (`reward_of`), como as
 # da T-313. As laterais sao 3:2 e o bau e 3,5-4:1: um recorte simples cortaria o kanji ao meio. Por isso as duas
 # laterais sao COMPOSTAS (`compose`, pixels em lib/t337_compose.py; geometria em COMPOSE abaixo):
@@ -315,7 +315,7 @@ SOURCES.update({
                            (0.5, 0.82, 0.16, 0.11, KGOLD, 0.34, 1.2)]),
 })
 # reward_of/price/fame/rarity/fame_min: PROPOSTA (docs/BALANCEAMENTO.md, T-337), no padrao das pecas do chefe da T-313
-_R = {"group": "pinturas", "task": "T-337", "reward_of": "boss_kanto", "rarity": "lendaria", "fame_min": 60}
+_R = {"group": "pinturas", "task": "T-337", "reward_of": "boss_kanto_02", "rarity": "lendaria", "fame_min": 60}
 PIECES += [
     dict(_R, id="mural_ryu_t337", kind="mural", name="Mural: Dragão de Daigo e Determinação (exclusivo)",
          R=("ryu_mural_r", False), L=("ryu_mural_l", False), price=90000, fame=52),
