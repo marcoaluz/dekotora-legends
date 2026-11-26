@@ -78,6 +78,11 @@ const DETAIL_ORM := "res://assets/vehicles/dekotora/textures/deco_detail_orm.png
 static var _detail_cache: Dictionary = {}
 
 
+## Cor base de um material da tabela (amostras da garagem, T-509); fora da tabela = cinza do aco.
+static func color_of(name: String) -> Color:
+	return Color(String((DEFS.get(name, DEFS["steel"]) as Dictionary)["c"]))
+
+
 static func make(name: String) -> StandardMaterial3D:
 	if _cache.has(name):
 		return _cache[name]

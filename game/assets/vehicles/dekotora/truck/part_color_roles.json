@@ -1,0 +1,896 @@
+{
+  "version": 1,
+  "tool": "tools_dev/audit_color_t509.gd --write-roles",
+  "parts": {
+    "aux_cannon": {
+      "deco_trim": 0.0401,
+      "deco_led": 0.0919,
+      "deco_neon": 0.1866
+    },
+    "aux_led_bar": {
+      "deco_trim": 0.6928,
+      "deco_led": 0.1188
+    },
+    "aux_round_lamps_pair": {
+      "deco_body": 0.6811,
+      "deco_trim": 0.0503,
+      "deco_led": 0.1369
+    },
+    "aux_square_pair": {
+      "deco_body": 0.6333,
+      "deco_trim": 0.0538,
+      "deco_led": 0.1306,
+      "deco_neon": 0.0158
+    },
+    "aux_twin_round": {
+      "deco_body": 0.7179,
+      "deco_trim": 0.0518,
+      "deco_led": 0.1091
+    },
+    "boxlight_block_l": {
+      "deco_body": 0.4907,
+      "deco_led": 0.1369
+    },
+    "boxlight_block_r": {
+      "deco_body": 0.4907,
+      "deco_led": 0.1369
+    },
+    "boxlight_block_rear": {
+      "deco_body": 0.4903,
+      "deco_led": 0.1379
+    },
+    "boxlight_block_top": {
+      "deco_body": 0.4904,
+      "deco_led": 0.1376
+    },
+    "boxlight_bulb_l": {
+      "deco_body": 0.6955,
+      "deco_led": 0.0816
+    },
+    "boxlight_bulb_r": {
+      "deco_body": 0.6955,
+      "deco_led": 0.0816
+    },
+    "boxlight_bulb_rear": {
+      "deco_body": 0.6919,
+      "deco_led": 0.0829
+    },
+    "boxlight_bulb_top": {
+      "deco_body": 0.6929,
+      "deco_led": 0.0825
+    },
+    "boxlight_dash_l": {
+      "deco_trim": 0.6977,
+      "deco_led": 0.3023
+    },
+    "boxlight_dash_r": {
+      "deco_trim": 0.6977,
+      "deco_led": 0.3023
+    },
+    "boxlight_dash_rear": {
+      "deco_trim": 0.6977,
+      "deco_led": 0.3023
+    },
+    "boxlight_dash_top": {
+      "deco_trim": 0.6978,
+      "deco_led": 0.3022
+    },
+    "boxlight_neon_l": {
+      "deco_trim": 0.3675,
+      "deco_neon": 0.2154
+    },
+    "boxlight_neon_r": {
+      "deco_trim": 0.3675,
+      "deco_neon": 0.2154
+    },
+    "boxlight_neon_rear": {
+      "deco_trim": 0.3675,
+      "deco_neon": 0.2156
+    },
+    "boxlight_neon_top": {
+      "deco_trim": 0.3675,
+      "deco_neon": 0.2155
+    },
+    "bumper_extension_lip": {
+      "deco_trim": 0.553
+    },
+    "csign_arch": {
+      "deco_body": 0.4049,
+      "deco_trim": 0.0703,
+      "deco_neon": 0.1466
+    },
+    "csign_classic": {
+      "deco_body": 0.3783,
+      "deco_led": 0.0251
+    },
+    "csign_marquee": {
+      "deco_body": 0.4086,
+      "deco_trim": 0.1211,
+      "deco_led": 0.1146
+    },
+    "csign_neon": {
+      "deco_body": 0.414,
+      "deco_neon": 0.2124
+    },
+    "csign_triple": {
+      "deco_body": 0.3812,
+      "deco_led": 0.028,
+      "deco_neon": 0.0757
+    },
+    "deck_art_band": {
+      "deco_body": 0.5376,
+      "deco_trim": 0.3224,
+      "deco_neon": 0.0447
+    },
+    "deck_cap_trio": {
+      "deco_body": 0.4618,
+      "deco_trim": 0.4634,
+      "deco_led": 0.0194
+    },
+    "deck_crown_renji": {
+      "deco_body": 0.4196,
+      "deco_trim": 0.1788,
+      "deco_neon": 0.047
+    },
+    "deck_cyan_frame": {
+      "deco_body": 0.4876,
+      "deco_trim": 0.3682,
+      "deco_led": 0.0288,
+      "deco_neon": 0.0764
+    },
+    "deck_eyebrow": {
+      "deco_body": 0.4692,
+      "deco_trim": 0.4249,
+      "deco_led": 0.0501,
+      "deco_neon": 0.0321
+    },
+    "deck_fan_renji": {
+      "deco_body": 0.4238,
+      "deco_trim": 0.0249,
+      "deco_neon": 0.0739
+    },
+    "deck_kanji_rail": {
+      "deco_body": 0.5271,
+      "deco_trim": 0.3523
+    },
+    "deck_lace": {
+      "deco_body": 0.4702,
+      "deco_trim": 0.4159,
+      "deco_led": 0.0294,
+      "deco_neon": 0.0144
+    },
+    "deck_led_box": {
+      "deco_body": 0.505,
+      "deco_trim": 0.4113,
+      "deco_led": 0.0356
+    },
+    "deck_led_columns": {
+      "deco_body": 0.4947,
+      "deco_trim": 0.4072,
+      "deco_led": 0.0354,
+      "deco_neon": 0.0282
+    },
+    "deck_led_cyan": {
+      "deco_body": 0.486,
+      "deco_trim": 0.3753,
+      "deco_led": 0.0294,
+      "deco_neon": 0.0764
+    },
+    "deck_led_panel": {
+      "deco_body": 0.4756,
+      "deco_trim": 0.4539,
+      "deco_led": 0.0337
+    },
+    "deck_oyabun_daichi": {
+      "deco_body": 0.4593,
+      "deco_trim": 0.0465,
+      "deco_neon": 0.0133
+    },
+    "deck_pagoda": {
+      "deco_body": 0.321,
+      "deco_trim": 0.5248,
+      "deco_neon": 0.0602
+    },
+    "deck_painted_wings": {
+      "deco_body": 0.4791,
+      "deco_trim": 0.3663,
+      "deco_led": 0.0316
+    },
+    "deck_pillars": {
+      "deco_body": 0.5111,
+      "deco_trim": 0.3865,
+      "deco_led": 0.0231,
+      "deco_neon": 0.031
+    },
+    "deck_pods_five": {
+      "deco_body": 0.6008,
+      "deco_trim": 0.0992,
+      "deco_led": 0.0109,
+      "deco_neon": 0.055
+    },
+    "deck_pods_long": {
+      "deco_body": 0.4575,
+      "deco_trim": 0.0659,
+      "deco_neon": 0.2332
+    },
+    "deck_pods_round": {
+      "deco_body": 0.4858,
+      "deco_trim": 0.0774,
+      "deco_neon": 0.1516
+    },
+    "deck_pods_square": {
+      "deco_body": 0.5293,
+      "deco_trim": 0.0709,
+      "deco_neon": 0.1382
+    },
+    "deck_sensu": {
+      "deco_body": 0.232,
+      "deco_trim": 0.3015,
+      "deco_neon": 0.1449
+    },
+    "deck_torii": {
+      "deco_body": 0.2101,
+      "deco_trim": 0.647,
+      "deco_neon": 0.0848
+    },
+    "deck_torii_daichi": {
+      "deco_body": 0.3387,
+      "deco_trim": 0.0218,
+      "deco_neon": 0.0314
+    },
+    "deck_triple_sign": {
+      "deco_body": 0.4951,
+      "deco_trim": 0.4299,
+      "deco_led": 0.0326
+    },
+    "fb_box_amber": {
+      "deco_body": 0.2959,
+      "deco_trim": 0.2048,
+      "deco_neon": 0.0173
+    },
+    "fb_box_steps": {
+      "deco_body": 0.3494,
+      "deco_trim": 0.1571
+    },
+    "fb_bullbar_led": {},
+    "fb_deck_checker": {
+      "deco_body": 0.2703,
+      "deco_trim": 0.0775
+    },
+    "fb_deck_neon": {
+      "deco_body": 0.2708,
+      "deco_trim": 0.0251,
+      "deco_neon": 0.078
+    },
+    "fb_deco_renji": {
+      "deco_body": 0.3577,
+      "deco_trim": 0.0248,
+      "deco_neon": 0.0208
+    },
+    "fb_deco_sky_renji": {
+      "deco_neon": 0.038
+    },
+    "fb_fan_amber": {
+      "deco_body": 0.3256,
+      "deco_trim": 0.1096
+    },
+    "fb_fan_chrome": {
+      "deco_trim": 0.111
+    },
+    "fb_fan_gold": {
+      "deco_body": 0.3327,
+      "deco_trim": 0.1019
+    },
+    "fb_fan_plate": {
+      "deco_body": 0.3543,
+      "deco_trim": 0.1081
+    },
+    "fb_fan_red": {
+      "deco_body": 0.3733,
+      "deco_trim": 0.108
+    },
+    "fb_fan_stripe": {
+      "deco_body": 0.3477,
+      "deco_trim": 0.0857,
+      "deco_led": 0.0055
+    },
+    "fb_ryu_daichi": {
+      "deco_body": 0.3366,
+      "deco_trim": 0.0278,
+      "deco_neon": 0.0239
+    },
+    "fb_samurai_daichi": {},
+    "fb_smooth_chrome": {
+      "deco_trim": 0.0565
+    },
+    "fb_wrap_chrome": {
+      "deco_trim": 0.1485,
+      "deco_neon": 0.0026
+    },
+    "fb_wrap_deck4": {
+      "deco_body": 0.3575,
+      "deco_trim": 0.0976,
+      "deco_neon": 0.0568
+    },
+    "fb_wrap_deck_wide": {
+      "deco_body": 0.2913,
+      "deco_trim": 0.1862,
+      "deco_neon": 0.1181
+    },
+    "fb_wrap_lamps": {
+      "deco_body": 0.3769,
+      "deco_trim": 0.1566,
+      "deco_neon": 0.0586
+    },
+    "fb_wrap_tower": {
+      "deco_body": 0.4394,
+      "deco_trim": 0.0518,
+      "deco_led": 0.0039,
+      "deco_neon": 0.1546
+    },
+    "fender_checker_led": {
+      "deco_body": 0.0431,
+      "deco_trim": 0.542,
+      "deco_led": 0.0069
+    },
+    "fender_chrome_ribs": {
+      "deco_trim": 0.5666
+    },
+    "fender_extension": {
+      "deco_body": 0.3988,
+      "deco_trim": 0.5485
+    },
+    "fender_led_dots": {
+      "deco_body": 0.3898,
+      "deco_trim": 0.5911,
+      "deco_led": 0.0079
+    },
+    "fender_neon_line": {
+      "deco_body": 0.3972,
+      "deco_trim": 0.5464,
+      "deco_neon": 0.0153
+    },
+    "front_trim_set": {},
+    "gate_paint_l": {
+      "deco_body": 1.0
+    },
+    "gate_paint_r": {
+      "deco_body": 1.0
+    },
+    "gate_paint_rear": {
+      "deco_body": 1.0
+    },
+    "grille_bars_led": {
+      "deco_body": 0.1677,
+      "deco_trim": 0.6119,
+      "deco_led": 0.0374,
+      "deco_neon": 0.0121
+    },
+    "grille_deco_renji": {
+      "deco_trim": 0.6342,
+      "deco_neon": 0.0262
+    },
+    "grille_honey_sun": {
+      "deco_trim": 0.5135,
+      "deco_led": 0.0387,
+      "deco_neon": 0.0145
+    },
+    "grille_neon_renji": {
+      "deco_trim": 0.1862,
+      "deco_neon": 0.3278
+    },
+    "grille_panel_louver": {
+      "deco_body": 0.1728,
+      "deco_trim": 0.5245,
+      "deco_led": 0.0247,
+      "deco_neon": 0.0039
+    },
+    "grille_panel_neon": {
+      "deco_trim": 0.5007,
+      "deco_led": 0.0042,
+      "deco_neon": 0.0596
+    },
+    "grille_rad_chrome": {
+      "deco_body": 0.0379,
+      "deco_trim": 0.5365,
+      "deco_led": 0.0071,
+      "deco_neon": 0.0035
+    },
+    "grille_ryu_daichi": {
+      "deco_trim": 0.5614,
+      "deco_led": 0.0174,
+      "deco_neon": 0.0243
+    },
+    "grille_ryujin_daichi": {
+      "deco_trim": 0.5662,
+      "deco_led": 0.0176,
+      "deco_neon": 0.0294
+    },
+    "grille_slats_neon": {
+      "deco_body": 0.1232,
+      "deco_trim": 0.6609,
+      "deco_led": 0.0268,
+      "deco_neon": 0.0226
+    },
+    "horn_ship": {
+      "deco_body": 0.209,
+      "deco_trim": 0.3426
+    },
+    "horn_triple": {
+      "deco_body": 0.1569,
+      "deco_trim": 0.392
+    },
+    "horn_twin_long": {
+      "deco_body": 0.1686,
+      "deco_trim": 0.4152
+    },
+    "hub_deco_renji": {
+      "deco_body": 0.6392,
+      "deco_neon": 0.0605
+    },
+    "hub_led_ring": {
+      "deco_body": 0.0761,
+      "deco_trim": 0.0483,
+      "deco_led": 0.0222
+    },
+    "hub_neon_spinner": {
+      "deco_neon": 0.2221
+    },
+    "hub_ryu_daichi": {
+      "deco_body": 0.5702,
+      "deco_neon": 0.0683
+    },
+    "hub_star_gold": {
+      "deco_body": 0.0128,
+      "deco_trim": 0.4495
+    },
+    "ladder_chrome": {
+      "deco_body": 0.0583,
+      "deco_trim": 0.3282,
+      "deco_led": 0.016
+    },
+    "ladder_green": {
+      "deco_body": 0.8013,
+      "deco_trim": 0.0297,
+      "deco_led": 0.0796
+    },
+    "ladder_neon": {
+      "deco_body": 0.7761,
+      "deco_trim": 0.0339,
+      "deco_led": 0.0224,
+      "deco_neon": 0.0758
+    },
+    "lip_checker_step": {
+      "deco_body": 0.2751,
+      "deco_trim": 0.5072,
+      "deco_led": 0.015
+    },
+    "lip_gold_bar": {
+      "deco_trim": 0.2963
+    },
+    "lip_led_wing": {
+      "deco_body": 0.3686,
+      "deco_trim": 0.5534,
+      "deco_led": 0.0265
+    },
+    "lip_neon_splitter": {
+      "deco_body": 0.3648,
+      "deco_trim": 0.5371,
+      "deco_neon": 0.0982
+    },
+    "mirror_stay_box": {
+      "deco_body": 0.1825,
+      "deco_trim": 0.0154
+    },
+    "mirror_stay_chain": {
+      "deco_body": 0.2782,
+      "deco_trim": 0.0235
+    },
+    "mirror_stay_frame": {
+      "deco_body": 0.2688,
+      "deco_trim": 0.0227
+    },
+    "mirror_stay_grand": {
+      "deco_body": 0.2198,
+      "deco_trim": 0.0118,
+      "deco_neon": 0.035
+    },
+    "mirror_stay_l": {
+      "deco_body": 0.3544,
+      "deco_trim": 0.0299
+    },
+    "mirror_stay_truss": {
+      "deco_body": 0.248,
+      "deco_trim": 0.021
+    },
+    "plate_bulbs_front": {
+      "deco_trim": 0.3341,
+      "deco_led": 0.0849
+    },
+    "plate_bulbs_rear": {
+      "deco_trim": 0.3341,
+      "deco_led": 0.0849
+    },
+    "plate_chrome_front": {
+      "deco_trim": 0.6451
+    },
+    "plate_led_front": {
+      "deco_body": 0.339,
+      "deco_trim": 0.4321,
+      "deco_led": 0.0942
+    },
+    "plate_led_rear": {
+      "deco_body": 0.339,
+      "deco_trim": 0.4321,
+      "deco_led": 0.0942
+    },
+    "plate_wing_front": {
+      "deco_body": 0.1324,
+      "deco_trim": 0.3549,
+      "deco_led": 0.035,
+      "deco_neon": 0.0515
+    },
+    "plate_wing_rear": {
+      "deco_body": 0.1324,
+      "deco_trim": 0.3549,
+      "deco_led": 0.035,
+      "deco_neon": 0.0515
+    },
+    "rb_bullet": {
+      "deco_body": 0.4444,
+      "deco_trim": 0.099,
+      "deco_neon": 0.0169
+    },
+    "rb_deco_renji": {
+      "deco_body": 0.4527,
+      "deco_trim": 0.0352,
+      "deco_neon": 0.0008
+    },
+    "rb_deco_sky_renji": {
+      "deco_neon": 0.0147
+    },
+    "rb_double_deck": {
+      "deco_body": 0.483,
+      "deco_trim": 0.0421
+    },
+    "rb_grand_panel": {
+      "deco_body": 0.4417,
+      "deco_trim": 0.0853
+    },
+    "rb_neon_plate": {
+      "deco_body": 0.4024,
+      "deco_trim": 0.0696,
+      "deco_neon": 0.0799
+    },
+    "rb_neon_rows": {
+      "deco_body": 0.3932,
+      "deco_trim": 0.0751,
+      "deco_neon": 0.054
+    },
+    "rb_round_grid": {
+      "deco_body": 0.4545,
+      "deco_trim": 0.0873
+    },
+    "rb_round_twin": {
+      "deco_body": 0.4556,
+      "deco_trim": 0.0856,
+      "deco_neon": 0.0269
+    },
+    "rb_ryu_daichi": {
+      "deco_body": 0.4782,
+      "deco_trim": 0.04,
+      "deco_neon": 0.0214
+    },
+    "rb_square_grid": {
+      "deco_body": 0.4107,
+      "deco_trim": 0.0778,
+      "deco_neon": 0.0065
+    },
+    "rb_square_row": {
+      "deco_body": 0.3989,
+      "deco_trim": 0.0447
+    },
+    "rb_target": {
+      "deco_body": 0.425,
+      "deco_trim": 0.1429
+    },
+    "rb_torpedo": {
+      "deco_body": 0.4377,
+      "deco_trim": 0.0464,
+      "deco_neon": 0.036
+    },
+    "rb_uroko_daichi": {},
+    "rear_plate_custom": {
+      "deco_trim": 0.6451
+    },
+    "rocket_deco_renji": {
+      "deco_body": 0.4777,
+      "deco_neon": 0.11
+    },
+    "rocket_deco_ship_renji": {
+      "deco_neon": 0.3397
+    },
+    "rocket_flat_neon": {
+      "deco_body": 0.5131,
+      "deco_trim": 0.4094,
+      "deco_neon": 0.0775
+    },
+    "rocket_frame": {
+      "deco_body": 0.6438,
+      "deco_neon": 0.081
+    },
+    "rocket_led": {
+      "deco_body": 0.5636,
+      "deco_trim": 0.4006,
+      "deco_led": 0.0321,
+      "deco_neon": 0.0037
+    },
+    "rocket_neon_dash": {
+      "deco_body": 0.4862,
+      "deco_trim": 0.4026,
+      "deco_neon": 0.1051
+    },
+    "rocket_round": {
+      "deco_body": 0.5163,
+      "deco_trim": 0.41,
+      "deco_neon": 0.005
+    },
+    "rocket_ryu_daichi": {
+      "deco_body": 0.4214,
+      "deco_trim": 0.3235,
+      "deco_neon": 0.0961
+    },
+    "rocket_ryu_missile_daichi": {
+      "deco_neon": 0.0943
+    },
+    "rocket_square": {
+      "deco_body": 0.5717,
+      "deco_trim": 0.3736,
+      "deco_neon": 0.0042
+    },
+    "rocket_twin": {
+      "deco_body": 0.5978,
+      "deco_trim": 0.3629,
+      "deco_neon": 0.0042
+    },
+    "roofbox_bulb_bar": {
+      "deco_body": 0.4344,
+      "deco_trim": 0.3751,
+      "deco_led": 0.058
+    },
+    "roofbox_chrome": {
+      "deco_body": 0.4754,
+      "deco_trim": 0.3914
+    },
+    "roofbox_kanji_sign": {
+      "deco_body": 0.4364,
+      "deco_trim": 0.4234,
+      "deco_led": 0.0292,
+      "deco_neon": 0.0258
+    },
+    "roofbox_led": {
+      "deco_body": 0.4303,
+      "deco_trim": 0.4589,
+      "deco_led": 0.0451,
+      "deco_neon": 0.0245
+    },
+    "roofbox_rack_lamps": {
+      "deco_body": 0.2728,
+      "deco_trim": 0.5198,
+      "deco_led": 0.0131,
+      "deco_neon": 0.0432
+    },
+    "roofbox_ryu_daichi": {
+      "deco_body": 0.7056,
+      "deco_trim": 0.0604,
+      "deco_neon": 0.0374
+    },
+    "roofbox_shrine_daichi": {
+      "deco_body": 0.5389,
+      "deco_trim": 0.0391,
+      "deco_neon": 0.07
+    },
+    "roofcyl_chrome": {
+      "deco_body": 0.3168,
+      "deco_trim": 0.5799
+    },
+    "roofcyl_horns": {
+      "deco_body": 0.1205,
+      "deco_trim": 0.6407,
+      "deco_neon": 0.0739
+    },
+    "roofcyl_pods_quad": {
+      "deco_body": 0.3069,
+      "deco_trim": 0.4776,
+      "deco_led": 0.0502,
+      "deco_neon": 0.0319
+    },
+    "roofcyl_stand_row": {
+      "deco_body": 0.522,
+      "deco_trim": 0.0954,
+      "deco_neon": 0.1021
+    },
+    "roofcyl_triple_chrome": {
+      "deco_body": 0.0362,
+      "deco_trim": 0.4881,
+      "deco_neon": 0.0201
+    },
+    "roofcyl_twin_led": {
+      "deco_body": 0.332,
+      "deco_trim": 0.5171,
+      "deco_led": 0.0341,
+      "deco_neon": 0.0405
+    },
+    "skirt_chrome_rails": {},
+    "skirt_deco_renji": {
+      "deco_body": 0.8713,
+      "deco_neon": 0.0172
+    },
+    "skirt_neon_arch": {
+      "deco_body": 0.8677,
+      "deco_neon": 0.0596
+    },
+    "skirt_neon_arrows": {
+      "deco_body": 0.8811,
+      "deco_led": 0.0045,
+      "deco_neon": 0.0406
+    },
+    "skirt_neon_dash": {
+      "deco_body": 0.881,
+      "deco_neon": 0.0451
+    },
+    "skirt_neon_diamond": {
+      "deco_body": 0.8902,
+      "deco_trim": 0.0107,
+      "deco_neon": 0.0245
+    },
+    "skirt_neon_gems": {
+      "deco_body": 0.8886,
+      "deco_led": 0.019,
+      "deco_neon": 0.0179
+    },
+    "skirt_neon_green": {
+      "deco_body": 0.8581,
+      "deco_led": 0.0128,
+      "deco_neon": 0.0572
+    },
+    "skirt_neon_twin": {
+      "deco_body": 0.8642,
+      "deco_neon": 0.0634
+    },
+    "skirt_ryu_daichi": {
+      "deco_body": 0.8496,
+      "deco_neon": 0.0255
+    },
+    "stack_deco_renji": {
+      "deco_body": 0.5415,
+      "deco_neon": 0.0057
+    },
+    "stack_j_amber": {
+      "deco_body": 0.2481
+    },
+    "stack_neon_twin": {
+      "deco_body": 0.0738,
+      "deco_neon": 0.0884
+    },
+    "stack_ryu_daichi": {
+      "deco_body": 0.1392,
+      "deco_neon": 0.0156
+    },
+    "stack_side_triple": {
+      "deco_body": 0.2497,
+      "deco_neon": 0.1499
+    },
+    "step_t429_chrome_led": {
+      "deco_led": 0.0321
+    },
+    "step_t429_metal_led": {
+      "deco_led": 0.0176
+    },
+    "trim_chrome_triple": {},
+    "trim_led_band": {
+      "deco_body": 0.3695,
+      "deco_led": 0.065
+    },
+    "underglow_dash": {
+      "deco_body": 0.0668,
+      "deco_neon": 0.0486
+    },
+    "underglow_deco_renji": {
+      "deco_neon": 0.0485
+    },
+    "underglow_led": {
+      "deco_led": 0.0054
+    },
+    "underglow_ryu_daichi": {
+      "deco_neon": 0.0528
+    },
+    "underglow_tube": {
+      "deco_body": 0.0836,
+      "deco_neon": 0.0585
+    },
+    "underglow_twin": {
+      "deco_body": 0.0924,
+      "deco_neon": 0.0794
+    },
+    "visor_chrome_louver": {
+      "deco_body": 0.2732
+    },
+    "visor_chrome_v": {
+      "deco_body": 0.9127
+    },
+    "visor_dash_long": {
+      "deco_body": 0.9072,
+      "deco_neon": 0.0708
+    },
+    "visor_dash_short": {
+      "deco_body": 0.9441,
+      "deco_neon": 0.033
+    },
+    "visor_deco_renji": {
+      "deco_body": 0.909,
+      "deco_neon": 0.0189
+    },
+    "visor_deco_sky_renji": {
+      "deco_body": 0.4491,
+      "deco_neon": 0.018
+    },
+    "visor_deco_specs_renji": {
+      "deco_body": 0.4484,
+      "deco_neon": 0.0575
+    },
+    "visor_lamp_row": {
+      "deco_body": 0.8699,
+      "deco_neon": 0.0481
+    },
+    "visor_morse": {
+      "deco_body": 0.909,
+      "deco_neon": 0.069
+    },
+    "visor_neon_frame": {
+      "deco_body": 0.9071,
+      "deco_led": 0.0124,
+      "deco_neon": 0.0585
+    },
+    "visor_ryu_daichi": {
+      "deco_body": 0.8457,
+      "deco_neon": 0.0715
+    },
+    "visor_ryu_megane_daichi": {
+      "deco_body": 0.5551,
+      "deco_neon": 0.0727
+    },
+    "visor_ryu_uroko_daichi": {
+      "deco_body": 0.476,
+      "deco_neon": 0.0105
+    },
+    "visor_single_line": {
+      "deco_body": 0.8969,
+      "deco_neon": 0.0814
+    },
+    "visor_split_bars": {
+      "deco_body": 0.8866,
+      "deco_neon": 0.0919
+    },
+    "visor_twin_line": {
+      "deco_body": 0.9023,
+      "deco_neon": 0.0758
+    },
+    "visor_v_band": {
+      "deco_body": 0.8708,
+      "deco_neon": 0.1085
+    },
+    "visor_v_chevron": {
+      "deco_body": 0.8219,
+      "deco_neon": 0.1586
+    },
+    "visor_v_split": {
+      "deco_body": 0.9061,
+      "deco_neon": 0.0724
+    },
+    "visor_v_step": {
+      "deco_body": 0.9026,
+      "deco_neon": 0.076
+    }
+  }
+}

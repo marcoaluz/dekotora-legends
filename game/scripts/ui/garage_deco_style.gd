@@ -46,35 +46,13 @@ static func build(v: VBoxContainer, gs: Node, d: PartDef, flash: Callable) -> vo
 			mode_row(v, gs, id)
 		return
 	var cur: String = gs.part_color(id)
-	v.add_child(GarageKit.engraved("%s: %s" % [Tr.t("garage.color_lr"), Tr.t("deco_color." + cur)], "", 11))
-	var grid := GridContainer.new()
-	grid.name = "Colors_" + id
-	grid.columns = 4                               # T-272 e3: 5 x 54 px alargava a ficha (286 px > painel da direita)
-	grid.add_theme_constant_override("h_separation", 4)
-	grid.add_theme_constant_override("v_separation", 4)
-	v.add_child(grid)
-	for cd in DecoColorDef.all():
-		var cid: String = String(cd.id)
-		var price: int = gs.color_price(id, cid)
-		var sel: bool = cid == cur
-		var b: Button = GarageKeys.swatch(cd.swatch_a, sel, Vector2(44, 40), cd.swatch_b)   # amostra L/R (faixa = 2a cor)
-		b.name = "Color_" + cid
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.text = "" if sel else ("0" if price == 0 else "%dk" % int(price / 1000))
-		b.tooltip_text = "%s · %s" % [Tr.t("deco_color." + cid), Tr.yen(price)]
-		b.disabled = sel or gs.money() < price
-		b.pressed.connect(func() -> void:
-			if gs.set_part_color(id, cid):
-				AudioBus.play_ui("ui_buy" if price > 0 else "ui_select")
-				flash.call(Tr.t("garage.color_paid", [Tr.t("deco_color." + cid), Tr.yen(price)]))
-			else:
-				AudioBus.play_ui("ui_error"))
-		grid.add_child(b)
-	var used: Array = entry.get("materials_used", [])
+	var style: Dictionary = gs.part_style(id)
+	_color_grid(v, gs, id, entry, cur, style, flash)
 	for role in DecoLightDef.ROLES:                   # T-214: cor das luzes separada da estrutura
-		if "deco_" + role in used or (role == "led" and MirrorLed.is_on(gs.part_style(id)) and MirrorLed.has_option(entry)):
+		# T-509: so com o papel montado de verdade (antes a grade aparecia pela lista do catalogo e nao mudava nada)
+		if PartColorRoles.has_role(entry, "deco_" + role) or (role == "led" and MirrorLed.is_on(style) and MirrorLed.has_option(entry)):
 			_light_grid(v, gs, id, role, flash)
-	if PartLights.has_lights(entry, gs.part_style(id)):
+	if PartLights.has_lights(entry, style):
 		mode_row(v, gs, id)
 	_lot5_options(v, gs, id, entry)
 	if not bool(entry.get("has_sign", false)):
@@ -94,6 +72,42 @@ static func build(v: VBoxContainer, gs: Node, d: PartDef, flash: Callable) -> vo
 			if gs.set_part_sign(id, k):
 				AudioBus.play_ui("ui_select"))
 		sg.add_child(sb)
+
+
+## Grade da cor L/R. T-509: so as cores que mudam algo nesta peca (PartColorRoles.offered), amostra com a cor que
+## aparece de verdade; peca sem nada pintavel = aviso "cor fixa" no lugar da grade.
+static func _color_grid(v: VBoxContainer, gs: Node, id: String, entry: Dictionary, cur: String, style: Dictionary,
+		flash: Callable) -> void:
+	if not PartColorRoles.paintable(entry):
+		var fixed: Control = GarageKit.engraved(Tr.t("garage.color_fixed"), "", 11)
+		fixed.name = "ColorFixed_" + id
+		v.add_child(fixed)
+		return
+	v.add_child(GarageKit.engraved("%s: %s" % [Tr.t("garage.color_lr"), Tr.t("deco_color." + cur)], "", 11))
+	var grid := GridContainer.new()
+	grid.name = "Colors_" + id
+	grid.columns = 4                               # T-272 e3: 5 x 54 px alargava a ficha (286 px > painel da direita)
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	v.add_child(grid)
+	for cd in PartColorRoles.offered(entry, cur, style):
+		var cid: String = String(cd.id)
+		var price: int = gs.color_price(id, cid)
+		var sel: bool = cid == cur
+		var sw: Array[Color] = PartColorRoles.swatch(entry, cd, style)
+		var b: Button = GarageKeys.swatch(sw[0], sel, Vector2(44, 40), sw[1])   # amostra = cor que a peca mostra (faixa = 2a cor)
+		b.name = "Color_" + cid
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.text = "" if sel else ("0" if price == 0 else "%dk" % int(price / 1000))
+		b.tooltip_text = "%s · %s" % [Tr.t("deco_color." + cid), Tr.yen(price)]
+		b.disabled = sel or gs.money() < price
+		b.pressed.connect(func() -> void:
+			if gs.set_part_color(id, cid):
+				AudioBus.play_ui("ui_buy" if price > 0 else "ui_select")
+				flash.call(Tr.t("garage.color_paid", [Tr.t("deco_color." + cid), Tr.yen(price)]))
+			else:
+				AudioBus.play_ui("ui_error"))
+		grid.add_child(b)
 
 
 ## Grade de cores de luz (LED ou neon) com preco; a luz de fabrica da cor da peca e de graca.

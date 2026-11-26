@@ -1411,6 +1411,7 @@
  "garage.see_night": "SEE AT NIGHT (lights on)",
  "garage.see_day": "SEE BY DAY",
  "garage.color_lr": "Color (L/R)",
+ "garage.color_fixed": "Fixed color: this part can't be repainted",
  "garage.color_paid": "Color %s applied (%s)",
  "garage.sign_pick": "Sign (ready-made names, free)",
  "deco_color.rosa_branco": "Pink + white",

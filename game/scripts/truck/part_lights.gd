@@ -19,7 +19,10 @@ static func has_lights(entry: Dictionary, style: Dictionary = {}) -> bool:
 		return false
 	for m in entry.get("materials_used", []):
 		var n: String = String(m)
-		if n == "deco_led" or n == "deco_neon" or LightPatterns.is_animated(n):
+		if n == "deco_led" or n == "deco_neon":
+			if PartColorRoles.has_role(entry, n):      # T-509: so o LED/neon montado de verdade (o catalogo lista a mais)
+				return true
+		elif LightPatterns.is_animated(n):
 			return true
 	return MirrorLed.has_option(entry) and MirrorLed.is_on(style)
 
