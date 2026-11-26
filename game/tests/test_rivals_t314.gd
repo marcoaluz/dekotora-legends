@@ -59,7 +59,12 @@ func test_rivals_live_in_folders() -> void:
 		check(ResourceLoader.exists(RivalCatalog.def_path(id)), "%s/rival.tres" % id)
 		check(RivalCatalog.has_levels(id), "%s com nivel_1..2.tres (T-375)" % id)
 		check(not FileAccess.file_exists(RivalCatalog.DIR + id + ".tres"), "arquivo solto antigo de %s saiu" % id)
-	check_eq(ids.slice(0, 4), ["boss_kanto_02", "rival_coast", "rival_urban", "rival_mountain"], "ordem da lista (slot): o chefe 1 primeiro, depois os rivais comuns")
+	var prev: int = -1                                       # T-511: the order follows RivalDef.slot (the Marco edits it)
+	for id in ids:
+		var rv_s: RivalDef = RivalCatalog.find(id)
+		var sl: int = rv_s.slot if rv_s != null and rv_s.slot > 0 else 999
+		check(sl >= prev, "ordem da lista pelo slot (%s = %d)" % [id, sl])
+		prev = sl
 	for st in CampaignDef.main().all_stages():
 		check(st.rival() != null, "etapa %s acha o rival" % st.id)
 	var boss: RivalDef = RivalCatalog.find("boss_kanto_02")

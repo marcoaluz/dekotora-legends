@@ -64,11 +64,11 @@ func test_list_sheet_and_actions() -> void:
 	check_eq(ed.find_children("Free_*", "", true, false).size(), maxi(RivalCatalog.START_SPACES, n0) - n0, "comeca com 20 espacos (ou mais)")
 	var boss_row: Node = ed.find_child("Row_boss_kanto_02", true, false)
 	var coast_row: Node = ed.find_child("Row_rival_coast", true, false)
-	check(String(boss_row.find_child("Dot1", true, false).get_meta("status")) in ["incomplete", "empty"], "semaforo do nivel 1 do chefe nao esta verde (T-369: o chefe 1 esta sendo refeito no Criador)")
+	check(String(boss_row.find_child("Dot1", true, false).get_meta("status")) in ["ready", "incomplete", "empty"], "semaforo do nivel 1 do chefe (T-511: o Marco monta o chefe 1 no Criador)")
 	check(String(coast_row.find_child("Dot2", true, false).get_meta("status")) == "ready", "semaforo verde")
 	check(coast_row.find_child("Dot3", true, false) == null, "T-375: so 2 niveis no semaforo")
 	var name_edit: LineEdit = ed.find_child("F_name", true, false) as LineEdit
-	check(name_edit != null and name_edit.text == "Daigo Tanaka", "ficha do rival escolhido")
+	check(name_edit != null and name_edit.text == RivalCatalog.find("boss_kanto_02").display_name, "ficha do rival escolhido")
 	for f in ["F_kanji", "F_crest", "F_figure", "F_voice", "F_difficulty", "F_aggression", "F_boss", "F_boss_rank", "F_planned", "F_levels", "StageLevel_f01"]:
 		check(ed.find_child(f, true, false) != null, "campo %s" % f)
 	ed.new_rival()

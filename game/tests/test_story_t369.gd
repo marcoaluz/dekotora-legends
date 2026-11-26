@@ -194,9 +194,10 @@ func test_every_boss_has_faces_and_texts() -> void:
 		for ex in ["angry", "confident", "taunt", "talk", "win", "lose"]:
 			var p: String = RivalFigure.expression_path(rv.figure, ex)
 			check(p != "" and ResourceLoader.exists(p), "%s: rosto %s" % [id, ex])
-		for k in ["name", "title", "truck", "taunt", "refuse"]:
-			var key: String = "rival.%s.%s" % [id, k]
-			check(pt.has(key) and en.has(key), "texto " + key)
+		# T-511: the name key follows the id (RivalDef.shown_name); the other texts are the keys the rival points to
+		# (a renamed/copied rival, e.g. boss_kanto_02, keeps the texts of boss_kanto)
+		for key in ["rival.%s.name" % id, rv.title_key, rv.truck_key, rv.taunt_key, rv.refuse_key]:
+			check(key != "" and pt.has(key) and en.has(key), "%s: texto %s" % [id, key])
 	for s in _stages():
 		for lines in [s.intro, s.outro_win, s.outro_lose, s.reaction_win, s.reaction_lose]:
 			for ln in lines:
