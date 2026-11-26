@@ -128,10 +128,10 @@ NEON, LED, TRIM, CHROME = "deco_neon", "deco_led", "deco_trim", "chrome"
 PARTS = [
     _p("skirt_chrome_rails", "Trilhos cromados", "086-087",
        {"rail_chrome": lambda m, n: rail(n, 0.019, m["chrome"]), "post_chrome": lambda m, n: post(n, 0.04, m["chrome"])},
-       {"panel": False, "trim": CHROME,
-        "rows": [{"k": "rail", "t": t, "h": 0.038, "o": "rail_chrome", "m": CHROME, "x": -0.034, "gap_arch": 0.03,
+       {"panel": False, "trim": "deco_body", "motif_m": "deco_body",   # T-510: pintavel (cor de fabrica cromo/ciano = cromo)
+        "rows": [{"k": "rail", "t": t, "h": 0.038, "o": "rail_chrome", "m": "deco_body", "x": -0.034, "gap_arch": 0.03,
                   "end": 0.0} for t in (0.80, 0.55, 0.30)],
-        "posts": {"o": "post_chrome", "m": CHROME, "pitch": 1.0, "w": 0.04, "x": -0.034, "bottom": 0.10}},
+        "posts": {"o": "post_chrome", "m": "deco_body", "pitch": 1.0, "w": 0.04, "x": -0.034, "bottom": 0.10}},
        color="cromo_ciano"),
     _p("skirt_neon_twin", "Neon de 2 linhas", "088", {},
        {"rows": [{"k": "bar", "t": [0.60, 0.665], "m": NEON}, {"k": "bar", "t": [0.38, 0.445], "m": NEON}]}),

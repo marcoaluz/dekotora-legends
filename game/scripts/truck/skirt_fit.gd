@@ -46,6 +46,9 @@ static func apply(node: Node3D, s: Dictionary, entry: Dictionary, sx: float) -> 
 		c.queue_free()
 	node.scale = Vector3(sx, 1, 1)
 	var spec: Dictionary = entry.get("skirt", {})
+	if spec.has("motif_m"):                         # T-510: enfeite do .glb (cromo) pintado pelo papel do catalogo
+		for key in motifs:
+			motifs[key][1] = String(spec["motif_m"])
 	var full := SkirtMesh.new()
 	var lod := SkirtMesh.new()
 	var a: Vector3 = _anchor(s)

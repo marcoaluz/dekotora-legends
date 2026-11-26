@@ -350,7 +350,9 @@
       "deco_trim": 0.5464,
       "deco_neon": 0.0153
     },
-    "front_trim_set": {},
+    "front_trim_set": {
+      "deco_body": 1.0
+    },
     "gate_paint_l": {
       "deco_body": 1.0
     },
@@ -721,7 +723,9 @@
       "deco_led": 0.0341,
       "deco_neon": 0.0405
     },
-    "skirt_chrome_rails": {},
+    "skirt_chrome_rails": {
+      "deco_body": 1.0
+    },
     "skirt_deco_renji": {
       "deco_body": 0.8713,
       "deco_neon": 0.0172
@@ -787,7 +791,9 @@
     "step_t429_metal_led": {
       "deco_led": 0.0176
     },
-    "trim_chrome_triple": {},
+    "trim_chrome_triple": {
+      "deco_body": 1.0
+    },
     "trim_led_band": {
       "deco_body": 0.3695,
       "deco_led": 0.065

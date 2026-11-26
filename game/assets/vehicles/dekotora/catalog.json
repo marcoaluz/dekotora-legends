@@ -586,7 +586,7 @@
           {
             "h": 0.04,
             "d": 0.016,
-            "mat": "chrome"
+            "mat": "deco_body"
           }
         ]
       },
@@ -7907,7 +7907,8 @@
         "todos (encaixe por caminhão: truck/sockets/*.json; montada no jogo, SkirtFit)"
       ],
       "materials_used": [
-        "chrome"
+        "chrome",
+        "deco_body"
       ],
       "materials_available": {},
       "customizable": null,
@@ -7931,14 +7932,14 @@
       },
       "skirt": {
         "panel": false,
-        "trim": "chrome",
+        "trim": "deco_body",
         "rows": [
           {
             "k": "rail",
             "t": 0.8,
             "h": 0.038,
             "o": "rail_chrome",
-            "m": "chrome",
+            "m": "deco_body",
             "x": -0.034,
             "gap_arch": 0.03,
             "end": 0.0
@@ -7948,7 +7949,7 @@
             "t": 0.55,
             "h": 0.038,
             "o": "rail_chrome",
-            "m": "chrome",
+            "m": "deco_body",
             "x": -0.034,
             "gap_arch": 0.03,
             "end": 0.0
@@ -7958,7 +7959,7 @@
             "t": 0.3,
             "h": 0.038,
             "o": "rail_chrome",
-            "m": "chrome",
+            "m": "deco_body",
             "x": -0.034,
             "gap_arch": 0.03,
             "end": 0.0
@@ -7966,12 +7967,13 @@
         ],
         "posts": {
           "o": "post_chrome",
-          "m": "chrome",
+          "m": "deco_body",
           "pitch": 1.0,
           "w": 0.04,
           "x": -0.034,
           "bottom": 0.1
-        }
+        },
+        "motif_m": "deco_body"
       },
       "broken_tilt": [
         0.0,
@@ -11396,7 +11398,7 @@
           {
             "h": 0.024,
             "d": 0.013,
-            "mat": "chrome",
+            "mat": "deco_body",
             "bevel": 0.3
           }
         ]

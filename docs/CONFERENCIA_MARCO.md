@@ -2747,3 +2747,18 @@ Agora a grade de cada peça só mostra cores que deixam a peça diferente, e a a
    cor fixa (A) ou fazemos máscara de pintura no Blender (B, trabalho de arte).
 4. **Luzes âmbar fixas** (chaminé J âmbar, buzina de navio, leque âmbar, barra dourada, bull-bar): continuam âmbar (A) ou
    viram LED com cor escolhível (B).
+
+## T-510 · frisos e trilhos cromados agora aceitam cor (2026-11-26) — A CONFERIR (PC e celular)
+
+Suas decisões da T-509 aplicadas: só-painel continua com 5 cores, as 3 da Meshy com cor fixa, âmbar continua âmbar e
+**Frisos frontais, Frisos cromados triplos e Trilhos cromados agora trocam de cor** (13 cores). De fábrica continuam
+cromados, iguais a antes.
+
+**Como testar:**
+1. Garagem > DECORAÇÃO > FRENTE > **Frisos frontais** (ou **Frisos cromados triplos**): a ficha mostra a grade com 13 cores
+   (antes "Cor fixa"). Escolha preto/vermelho, rosa/branco ou dourado: as linhas acima da grade mudam de cor. Cromo/ciano
+   volta ao cromo.
+2. LATERAL > Saias laterais > **Trilhos cromados**: a mesma coisa nos trilhos e postes da saia.
+3. Se você já tinha posto outra cor nessas peças antes (ela não fazia nada), elas continuam cromadas e o valor pago voltou.
+4. Prints: `docs/capturas_t509/depois/folha_t510_frisos.png`, `folha_t510_frisos_triplos.png`, `folha_t510_trilhos.png`
+   (em cima antes, embaixo depois).

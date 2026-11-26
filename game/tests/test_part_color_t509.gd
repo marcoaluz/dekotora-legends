@@ -131,9 +131,15 @@ func test_every_offered_color_and_light_changes_the_part() -> void:
 
 func test_grid_dedupes_and_hides_what_does_not_change() -> void:
 	var cat: AccessoryCatalog = AccessoryCatalog.get_instance()
-	# frisos/trilhos todo de cromo e para-choques da Meshy com textura: nada pintavel (sem grade)
-	for id in ["front_trim_set", "trim_chrome_triple", "skirt_chrome_rails", "fb_bullbar_led", "fb_samurai_daichi", "rb_uroko_daichi"]:
+	# para-choques da Meshy com textura: nada pintavel (sem grade; decisao do Marco na T-510)
+	for id in ["fb_bullbar_led", "fb_samurai_daichi", "rb_uroko_daichi"]:
 		check(not PartColorRoles.paintable(cat.entry(id)), "%s sem nada pintavel" % id)
+	# T-510: frisos e trilhos cromados viraram pintaveis (corpo), 13 cores de estrutura, fabrica cromo
+	for id in ChromePaint.IDS:
+		var e: Dictionary = cat.entry(id)
+		check(PartColorRoles.paintable(e), "%s pintavel (T-510)" % id)
+		check_eq(PartColorRoles.offered(e, "").size(), 13, "%s: 13 cores" % id)
+		check_eq(DecoColorDef.find(DecoStyle.default_color(e)).body, "chrome", "%s: cor de fabrica com corpo cromo" % id)
 	# deque/viseira com neon: as 18 cores mudam algo
 	check_eq(PartColorRoles.offered(cat.entry("visor_v_chevron"), "").size(), 18, "viseira com neon: 18 cores")
 	# viseira sem luz: as 4 pretas (que so mudam a luz) viram uma so
@@ -160,15 +166,22 @@ func test_grid_dedupes_and_hides_what_does_not_change() -> void:
 func test_garage_sheet_shows_fixed_color_note() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
-	var d: PartDef = gs.part("front_trim_set")
+	var d: PartDef = gs.part("fb_samurai_daichi")
 	gs.add_owned(d)
 	var v := VBoxContainer.new()
 	GarageDecoStyle.build(v, gs, d, func(_m: String) -> void: pass)
-	check(v.find_child("ColorFixed_front_trim_set", true, false) != null, "frisos de cromo: aviso de cor fixa")
-	check(v.find_child("Colors_front_trim_set", true, false) == null, "frisos de cromo: sem grade de cor")
-	check(v.find_child("Lights_led_front_trim_set", true, false) == null, "frisos de cromo: sem grade de LED (nao tem LED)")
-	check(v.find_child("LightMode_front_trim_set", true, false) == null, "frisos de cromo: sem modo das luzes (nao tem luz)")
+	check(v.find_child("ColorFixed_fb_samurai_daichi", true, false) != null, "para-choque da Meshy: aviso de cor fixa")
+	check(v.find_child("Colors_fb_samurai_daichi", true, false) == null, "para-choque da Meshy: sem grade de cor")
 	v.free()
+	var d3: PartDef = gs.part("front_trim_set")
+	gs.add_owned(d3)
+	var v3 := VBoxContainer.new()
+	GarageDecoStyle.build(v3, gs, d3, func(_m: String) -> void: pass)
+	var g3: Node = v3.find_child("Colors_front_trim_set", true, false)
+	check(g3 != null and g3.get_child_count() == 13, "frisos (T-510): grade com 13 cores")
+	check(v3.find_child("Lights_led_front_trim_set", true, false) == null, "frisos: sem grade de LED (nao tem LED)")
+	check(v3.find_child("LightMode_front_trim_set", true, false) == null, "frisos: sem modo das luzes (nao tem luz)")
+	v3.free()
 	var d2: PartDef = gs.part("fender_chrome_ribs")
 	gs.add_owned(d2)
 	var v2 := VBoxContainer.new()
@@ -177,3 +190,25 @@ func test_garage_sheet_shows_fixed_color_note() -> void:
 	check(grid != null and grid.get_child_count() == 5, "para-lama so com painel: grade com 5 cores")
 	v2.free()
 	gs.new_profile()
+
+
+## T-510: quem ja tinha a peca nao perde o cromo (cor antiga sai uma vez, com o preco de volta); rival antigo idem.
+func test_chrome_paint_migration_keeps_the_old_look() -> void:
+	var p: Dictionary = {"money": 1000, "part_style": {"front_trim_set": {"color": "preto_vermelho", "sign": 2},
+			"skirt_chrome_rails": {"color": "cromo_ciano"}, "deck_lace": {"color": "rosa_branco"}}}
+	check(ChromePaint.migrate(p), "perfil antigo migra")
+	check(not (p["part_style"]["front_trim_set"] as Dictionary).has("color"), "frisos: cor antiga sai (volta ao cromo)")
+	check_eq(int(p["part_style"]["front_trim_set"]["sign"]), 2, "o resto do estilo fica")
+	check_eq(int(p["money"]), 1000 + DecoColorDef.find("preto_vermelho").price, "preco da cor antiga devolvido (fabrica nao)")
+	check_eq(String(p["part_style"]["deck_lace"]["color"]), "rosa_branco", "outras pecas nao mudam")
+	p["part_style"]["front_trim_set"]["color"] = "rosa_branco"     # escolhida depois da T-510
+	check(not ChromePaint.migrate(p), "roda uma vez so")
+	check_eq(String(p["part_style"]["front_trim_set"]["color"]), "rosa_branco", "cor nova fica")
+	var gs: Node = _gs()
+	gs.new_profile()
+	check_eq(int(gs.profile.get(ChromePaint.KEY, 0)), 1, "perfil novo ja nasce migrado")
+	var rv := RivalDef.new()
+	rv.part_style = {"color": "grafite_violeta"}
+	var st: Dictionary = rv.styles_for(PackedStringArray(["skirt_chrome_rails", "visor_twin_line"]))
+	check(not (st["skirt_chrome_rails"] as Dictionary).has("color"), "rival antigo: trilhos continuam cromo")
+	check_eq(String(st["visor_twin_line"]["color"]), "grafite_violeta", "rival antigo: as outras pecas com a cor dele")

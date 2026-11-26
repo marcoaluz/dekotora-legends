@@ -87,7 +87,7 @@ static func from_legacy(rv: RivalDef, n: int = 1, body_: String = "") -> RivalLe
 			lv.installed[String(d.slot)] = String(id)
 	if not rv.part_style.is_empty():
 		for id in rv.part_ids:
-			lv.part_style[String(id)] = rv.part_style.duplicate(true)
+			lv.part_style[String(id)] = ChromePaint.strip(String(id), rv.part_style.duplicate(true))   # T-510
 	lv.paint = "#" + rv.paint.to_html(false)
 	lv.cab_paint = lv.paint
 	lv.light_pattern = LightPatterns.IDS[1]

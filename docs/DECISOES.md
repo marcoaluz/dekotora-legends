@@ -4280,3 +4280,15 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   como antes) e protocolo. `PartLights.has_lights` passou a usar a tabela (o servidor recusa modo das luzes em peça sem luz).
 - **Pendente (Marco)**: painel das peças sem corpo usar a cor principal; cromo pintável em frisos/trilhos/para-choques
   cromados; máscara de pintura nas 3 peças da Meshy sem nada pintável (Blender); âmbar fixo virar LED da peça.
+
+## 2026-11-26 · T-510 · Decisões do Marco sobre a cor das peças (T-509)
+
+- Peças só com painel ficam com 5 cores; as 3 peças da Meshy sem nada pintável ficam com cor fixa; lâmpadas âmbar
+  fixas continuam âmbar.
+- **Frisos frontais, Frisos cromados triplos e Trilhos cromados são pintáveis**: catálogo `mat`/`m`/`trim` = `deco_body`
+  (trilhos: `motif_m` pinta o enfeite do .glb, nova opção do `SkirtFit`); geradores `front_t272.py`/`skirt_t265.py`
+  iguais. Cor de fábrica cromo/ciano = cromo (visual de fábrica igual).
+- **Ninguém perde o visual**: `ChromePaint.migrate` (uma vez por perfil, `chrome_paint_t510`; perfil novo já nasce com a
+  marca) tira a cor guardada nessas 3 peças antes da T-510 e devolve o preço dela (a de fábrica não); `RivalDef.styles_for`
+  e `RivalLevelDef.from_legacy` não passam a cor única do rival antigo para elas. Níveis salvos no editor com estilo por
+  peça não mudam. Protocolo igual (o servidor roda a mesma migração ao adotar o perfil).

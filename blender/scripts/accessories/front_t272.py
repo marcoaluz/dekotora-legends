@@ -336,10 +336,10 @@ def _trim(pid, name, spec, color):
 
 
 TRIMS = [
-    _trim("front_trim_set", "Frisos frontais", {"lines": [0, 1], "strips": [{"h": 0.04, "d": 0.016, "mat": "chrome"}]},
+    _trim("front_trim_set", "Frisos frontais", {"lines": [0, 1], "strips": [{"h": 0.04, "d": 0.016, "mat": "deco_body"}]},   # T-510: pintavel (fabrica cromo)
           "cromo_ciano"),
     _trim("trim_chrome_triple", "Frisos cromados triplos",
-          {"lines": [0, 1, 2], "strips": [{"h": 0.024, "d": 0.013, "mat": "chrome", "bevel": 0.3}]}, "cromo_ciano"),
+          {"lines": [0, 1, 2], "strips": [{"h": 0.024, "d": 0.013, "mat": "deco_body", "bevel": 0.3}]}, "cromo_ciano"),   # T-510
     _trim("trim_led_band", "Friso largo com LED",
           {"lines": [0], "strips": [{"h": 0.036, "d": 0.012, "mat": "deco_body", "bevel": 0.15},
                                     {"h": 0.008, "d": 0.018, "mat": "chrome", "dy": 0.021, "bevel": 0.3},

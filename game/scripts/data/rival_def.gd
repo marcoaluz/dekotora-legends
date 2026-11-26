@@ -60,7 +60,7 @@ func styles_for(ids: PackedStringArray) -> Dictionary:
 	if part_style.is_empty():
 		return out
 	for id in ids:
-		out[id] = part_style.duplicate()
+		out[id] = ChromePaint.strip(String(id), part_style.duplicate())   # T-510: frisos/trilhos cromados ficam cromo
 	return out
 
 

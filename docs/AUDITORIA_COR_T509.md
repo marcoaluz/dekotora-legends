@@ -46,7 +46,20 @@ Como funciona: a tabela `game/assets/vehicles/dekotora/truck/part_color_roles.js
 tabela e a garagem (`GarageDecoStyle`) usa. O teste `tests/test_part_color_t509.gd` monta todas as peças e falha se uma
 cor oferecida não mudar nada, se uma grade de luz não mudar nada ou se a tabela ficar velha.
 
-## O que sobrou (decisão do Marco)
+## Decisões do Marco (T-510, 2026-11-26)
+
+1. Peças só com painel: **ficam com 5 cores** (como está).
+2. **Frisos frontais, Frisos cromados triplos e Trilhos cromados viraram pintáveis**: o cromo deles passou a ser o papel
+   "corpo" no catálogo (sem Blender). A cor de fábrica (cromo/ciano) tem corpo cromo, então de fábrica continuam iguais
+   (0,00% de pixels diferentes nas capturas); as outras cores pintam (13 opções). Quem tinha guardado outra cor nessas
+   peças (antes ela não fazia nada) volta ao cromo uma vez e recebe o preço de volta (`ChromePaint.migrate`); rival antigo
+   com cor única no caminhão também mantém essas peças cromadas (`ChromePaint.strip`). Capturas:
+   `docs/capturas_t509/depois/folha_t510_*.png` (linha de cima antes, de baixo depois; cromo, preto/vermelho, rosa/branco,
+   dourado/âmbar).
+3. As 3 peças da Meshy ficam com **cor fixa**.
+4. Lâmpadas âmbar **continuam âmbar**.
+
+## O que sobrou na T-509 (decidido na T-510, acima)
 
 - **Peças só com painel** (27; as 8 sem luz ficam com 5 cores): hoje a grade dá as 5 cores de painel que existem.
   Opção: o painel dessas peças passar a usar a cor principal (13 cores). Custo: o visual de fábrica de várias muda (o
@@ -69,10 +82,10 @@ cor oferecida não mudar nada, se uma grade de luz não mudar nada ou se a tabel
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `fb_bullbar_led` | Para-choque bull-bar de LED | front_bumper | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa | sem grade (aviso "cor fixa") |
 | `fb_samurai_daichi` | Para-choque do samurai de ouro | front_bumper | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa | sem grade (aviso "cor fixa") |
-| `front_trim_set` | Frisos frontais | front_trim | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa; grade de LED/neon sem LED/neon montado | sem grade (aviso "cor fixa") |
-| `trim_chrome_triple` | Frisos cromados triplos | front_trim | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa; grade de LED/neon sem LED/neon montado | sem grade (aviso "cor fixa") |
+| `front_trim_set` | Frisos frontais | front_trim | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa; grade de LED/neon sem LED/neon montado | T-510: pintável, 13 cores (fábrica continua cromo) |
+| `trim_chrome_triple` | Frisos cromados triplos | front_trim | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa; grade de LED/neon sem LED/neon montado | T-510: pintável, 13 cores (fábrica continua cromo) |
 | `rb_uroko_daichi` | Para-choque traseiro das escamas de dragão | rear_bumper | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa | sem grade (aviso "cor fixa") |
-| `skirt_chrome_rails` | Trilhos cromados | side_skirts | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa | sem grade (aviso "cor fixa") |
+| `skirt_chrome_rails` | Trilhos cromados | side_skirts | nenhum | 0% | 1/18 | nao | nada pintavel: cromo/textura fixa | T-510: pintável, 13 cores (fábrica continua cromo) |
 | `stack_neon_twin` | Chaminé dupla com ponta neon | exhaust_stacks | corpo 7%, neon | 16% | 18/18 | pouco | area pintavel pequena (7%; resto 84% fixo) | 18 cores + grade neon |
 | `stack_ryu_daichi` | Chaminé do dragão subindo | exhaust_stacks | corpo 14%, neon | 15% | 18/18 | pouco | area pintavel pequena (14%; resto 85% fixo) | 18 cores + grade neon |
 | `fender_chrome_ribs` | Para-lama cromado com nervuras | fenders | painel 57% | 57% | 5/18 | pouco | so painel: 13 das 18 cores tem painel preto (iguais) | 5 cores |

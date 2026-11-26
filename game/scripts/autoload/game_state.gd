@@ -95,6 +95,7 @@ func new_profile() -> void:
 		"routes_done": {},                             # id -> {best_time, best_position}
 		"campaign": {"stages": {}, "rewarded": {}, "migrated": 1},   # T-313: CampaignProgress (nada a migrar)
 		"player_code": _make_player_code(),
+		ChromePaint.KEY: 1,                            # T-510: frisos/trilhos cromados ja nascem pintaveis (nada a migrar)
 	}
 	EcoProfile.ensure(profile)                         # T-434: tanque cheio, contadores do dia, relogio
 	ProfileInfo.ensure(profile)                        # T-485: avatar, trocas de nome, campos reservados
@@ -166,6 +167,8 @@ func migrate_profile() -> bool:
 	if _retire_old_parts():                          # T-215: pecas antigas de teto sairam do jogo
 		changed = true
 	if _migrate_light_modes():                       # T-340: o padrao das luzes passou a ser de cada peca
+		changed = true
+	if ChromePaint.migrate(profile):                 # T-510: cor antiga nos frisos/trilhos cromados sai (devolvida)
 		changed = true
 	if _grant_factory_parts():                       # T-272: mural da gueixa para quem ja tinha o baú rosa
 		changed = true
