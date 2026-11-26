@@ -2715,3 +2715,35 @@ comprado. Ele vale no modo padrão de Opções > Áudio > Som do motor ("Novo (E
 **250 gemas** quando a loja de gemas abrir (mesmo preço das peças raras). Outra opção: só por gemas (100–200), mas aí hoje
 ninguém conseguiria comprar e quem não tem gema nunca teria. E diga se algum nome não ficou bom.
 - T-508: editor de rivais e Fases cabem em 960x540 e no celular largo; conferir abrindo o Modo Criador numa janela 16:9; capturas em docs/capturas_t508/
+
+## T-509 · cor das peças: a grade só mostra cores que mudam a peça (2026-11-26) — A CONFERIR (PC e celular) + 4 decisões
+
+Você tinha razão: em muitas peças a cor "não mudava nada". A pintura funcionava, mas a grade oferecia **18 cores em toda
+peça**, e várias só mudam partes que aquela peça não tem. Exemplos: o para-lama cromado com nervuras só tem "painel", e o
+painel é preto em 13 das 18 cores; as 4 cores pretas (com ciano, rosa, verde, vermelho) só diferem na luz, então numa peça
+sem luz eram iguais (a preto/vermelho custava 8.000 ¥ e ficava igual à preto/ciano); os frisos cromados não têm nada
+pintável; e alguns foguetes, lábios e faróis mostravam "cor do neon" sem ter neon.
+
+Agora a grade de cada peça só mostra cores que deixam a peça diferente, e a amostra mostra a cor que vai aparecer.
+
+**Como testar (PC ou celular):**
+1. Garagem > DECORAÇÃO > LATERAL > **Para-lamas** > instale o **Para-lama cromado com nervuras**. Desça a ficha: a grade
+   tem **5 cores** (antes 18). Toque em cada uma: todas mudam o para-lama.
+2. TETO > **Viseira** > **Viseira cromada de lâminas** (sem luz): **13 cores**, só uma preta. Antes eram 18 com 4 pretas iguais.
+3. FRENTE > **Frisos frontais**: no lugar da grade aparece "Cor fixa: esta peça não troca de cor" (e não aparece mais
+   "Modo das luzes", que ela não tem).
+4. Uma viseira ou deque com neon/LED continua com as 18 (ou 17) cores, e a grade da luz continua lá.
+5. Se você já tinha pago uma cor que agora é igual a outra, ela continua sua e aparece marcada.
+6. Prints antes/depois: `docs/capturas_t509/antes` e `docs/capturas_t509/depois`. Tabela de todas as peças:
+   `docs/AUDITORIA_COR_T509.md`.
+
+**Diga (PRECISA DECISÃO), nada disso trava o jogo:**
+1. **Peças só com painel** (para-lama cromado com nervuras, placas com moldura cromada, lábio do para-choque...): ficam com
+   5 cores (A) ou o painel passa a pegar a cor principal e ganha as 13 (B, mas o visual de fábrica de algumas muda: o
+   painel preto vira cromo/dourado).
+2. **Frisos frontais, frisos triplos e trilhos cromados**: ficam só cromo (A) ou viram pintáveis com cromo de fábrica (B,
+   sem Blender).
+3. **3 peças da Meshy sem nada pintável** (para-choque bull-bar, para-choque do samurai, traseiro das escamas): ficam com
+   cor fixa (A) ou fazemos máscara de pintura no Blender (B, trabalho de arte).
+4. **Luzes âmbar fixas** (chaminé J âmbar, buzina de navio, leque âmbar, barra dourada, bull-bar): continuam âmbar (A) ou
+   viram LED com cor escolhível (B).

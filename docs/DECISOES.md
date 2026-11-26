@@ -4264,3 +4264,19 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   8. Lugar do prédio da Loja, posição da faixa LOJA no menu e lista de EXTRAS como propostos.
   9. Nomes dos 5 sons de motor: Trovão V8, Seda Turbo, Estradeiro, Cano Cantor, Marimbondo (preço 250 💎).
   Ainda aberto (precisa ouvir): quais cabines do T-505 refazer e se preparado/V8 recebem sons da cabine.
+
+## 2026-11-26 · T-509 · A grade de cor só oferece o que muda a peça
+
+- Auditoria (`docs/AUDITORIA_COR_T509.md`): a cor L/R **era aplicada** em todas as peças da oficina, mas a grade oferecia
+  18 cores em toda peça, e muitas só mudavam papéis que a peça não tem (548 das 3.690 opções iguais a outra; 6 peças sem
+  nada pintável; 15 grades de LED/neon em peças sem LED/neon montado).
+- **Regra nova (só garagem)**: a grade de cor mostra uma opção por visual diferente NESTA peça (do grupo igual fica a cor
+  atual, senão a de fábrica, senão a mais barata); a amostra mostra o papel de maior área (painel quando não há corpo) e
+  a faixa = luz de fábrica da cor ou 2a cor; cromo sem 2a cor ganha faixa escura. Grade de LED/neon e "Modo das luzes" só
+  com LED/neon montado. Peça sem corpo nem painel = aviso "Cor fixa" (a grade de luz continua se houver luz).
+- Fonte: tabela medida `game/assets/vehicles/dekotora/truck/part_color_roles.json` (`PartColorRoles`), refeita por
+  `tools_dev/audit_color_t509.gd -- --write-roles`; o teste `part_color_t509` acusa tabela velha.
+- **Não mudou**: montagem/material das peças, corrida, perfis (cor já comprada continua), servidor (aceita qualquer cor,
+  como antes) e protocolo. `PartLights.has_lights` passou a usar a tabela (o servidor recusa modo das luzes em peça sem luz).
+- **Pendente (Marco)**: painel das peças sem corpo usar a cor principal; cromo pintável em frisos/trilhos/para-choques
+  cromados; máscara de pintura nas 3 peças da Meshy sem nada pintável (Blender); âmbar fixo virar LED da peça.

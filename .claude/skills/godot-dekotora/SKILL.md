@@ -2345,3 +2345,20 @@ Armadilhas:
   Abas = interruptores (`ShopScreen.tabs_on()`), conteúdo `ShopTabs`/`ShopTabExtras`. Dinheiro real: `ShopTestStore.buy`
   (loja falsa só em depuração offline). Garagem abre MODELO > VAGAS pelo meta `ShopScreen.JUMP_META`.
 - Prints `bash tools/capture_t494.sh`; medidas `bash tools/measure_t494.sh cel pc baixa`; testes `-- --only=shop_t494`.
+
+## Cor das peças: o que a grade oferece (T-509)
+
+- A cor L/R (`DecoStyle.apply`) pinta só os papéis `deco_body`/`deco_trim`/`deco_led`/`deco_neon` que a peça TEM montada.
+  A garagem usa a tabela medida `assets/vehicles/dekotora/truck/part_color_roles.json` (`PartColorRoles`): `offered()`
+  (uma cor por visual diferente; fica a atual, senão a de fábrica, senão a mais barata), `swatch()` (papel de maior área +
+  faixa), `has_role()` (grade de LED/neon e `PartLights.has_lights`), `paintable()` (sem corpo nem painel = "Cor fixa").
+- **Mudou peça, fit que gera malha ou criou peça da oficina**: `godot --headless --path game -s res://tools_dev/audit_color_t509.gd -- --write-roles`
+  (~1,5 min; `--only=id1,id2` refaz só essas, `--out=ABS.json` grava a medida). Teste `-- --only=part_color_t509` (~1 min)
+  acusa tabela velha, cor oferecida igual a outra e grade de luz que não muda nada.
+- `materials_used` do catálogo lista papéis a mais (ex.: frisos de cromo com `deco_led`/`deco_neon`): não use para decidir
+  o que a peça mostra; use `PartColorRoles`.
+- Comparar capturas sem olho: `-s res://tools_dev/pixel_diff_t509.gd -- A.png B.png ...` (sem tela; % de pixels diferentes).
+- **Armadilha (teste que monta centenas de peças num quadro)**: o executor não roda quadros, então o que a montagem manda
+  apagar com `queue_free` (setas, placas, assentos) fica na árvore e cada `apply_loadout` varre mais nós (15 min em vez de
+  1). Tire a peça e apague na hora o que estiver `is_queued_for_deletion()` (`_flush` em `tests/test_part_color_t509.gd`).
+- **Armadilha (heredoc)**: texto com crases num `<<EOF` sem aspas vira comando do bash. Use `<<'EOF'` ou a ferramenta Write.
