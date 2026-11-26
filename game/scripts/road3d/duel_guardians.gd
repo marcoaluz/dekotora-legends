@@ -19,7 +19,6 @@ const PLAYER: Dictionary = {
 
 ## Rival id (RivalDef.id) -> [texture file, aura colour].
 const RIVAL: Dictionary = {
-	"boss_kanto": ["boss1_dragon", Color(1.0, 0.45, 0.12)],
 	"boss_kanto_02": ["boss1_dragon", Color(1.0, 0.45, 0.12)],
 	"boss_punk": ["boss2_bear", Color(1.0, 0.18, 0.53)],
 	"boss_veteran": ["boss3_tiger", Color(0.75, 0.88, 1.0)],

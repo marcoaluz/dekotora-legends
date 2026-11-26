@@ -56,13 +56,13 @@ func _press(ed: Node, node_name: String) -> void:
 func test_list_sheet_and_actions() -> void:
 	_root_copy()
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
-	RivalSession.current_id = "boss_kanto"
+	RivalSession.current_id = "boss_kanto_02"
 	var ed: Node = (load(CreatorGate.EDITOR_SCENE) as PackedScene).instantiate()
 	tree.root.add_child(ed)
 	var n0: int = RivalCatalog.ids().size()                  # T-369: os chefes novos entraram na lista (nao conte "4" fixo)
 	check_eq(_rows(ed).size(), n0, "todos os rivais na lista")
 	check_eq(ed.find_children("Free_*", "", true, false).size(), maxi(RivalCatalog.START_SPACES, n0) - n0, "comeca com 20 espacos (ou mais)")
-	var boss_row: Node = ed.find_child("Row_boss_kanto", true, false)
+	var boss_row: Node = ed.find_child("Row_boss_kanto_02", true, false)
 	var coast_row: Node = ed.find_child("Row_rival_coast", true, false)
 	check(String(boss_row.find_child("Dot1", true, false).get_meta("status")) in ["incomplete", "empty"], "semaforo do nivel 1 do chefe nao esta verde (T-369: o chefe 1 esta sendo refeito no Criador)")
 	check(String(coast_row.find_child("Dot2", true, false).get_meta("status")) == "ready", "semaforo verde")
@@ -73,7 +73,7 @@ func test_list_sheet_and_actions() -> void:
 		check(ed.find_child(f, true, false) != null, "campo %s" % f)
 	ed.new_rival()
 	var nid: String = RivalSession.current_id
-	check(nid != "boss_kanto" and RivalCatalog.exists(nid), "novo rival")
+	check(nid != "boss_kanto_02" and RivalCatalog.exists(nid), "novo rival")
 	check_eq(_rows(ed).size(), n0 + 1, "aparece na lista")
 	ed.change_rival(func(r: RivalDef) -> void: r.display_name = "Corvo")
 	check_eq(RivalCatalog.find(nid).display_name, "Corvo", "grava na hora")
@@ -95,9 +95,9 @@ func test_list_sheet_and_actions() -> void:
 			with_boss += 1
 	check_eq(_rows(ed).size(), with_boss, "busca")
 	RivalSession.search = ""
-	ed.select("boss_kanto")
+	ed.select("boss_kanto_02")
 	_press(ed, "CopyPrev2")                         # T-375: boss 1's level 1 is empty -> nothing copied
-	check(not RivalCatalog.level("boss_kanto", 2).is_empty() or RivalCatalog.level("boss_kanto", 1).is_empty(), "copiar de nivel vazio nao apaga o 2")
+	check(not RivalCatalog.level("boss_kanto_02", 2).is_empty() or RivalCatalog.level("boss_kanto_02", 1).is_empty(), "copiar de nivel vazio nao apaga o 2")
 	ed.select("rival_coast")
 	_press(ed, "Clear2")
 	check(RivalCatalog.level("rival_coast", 2).is_empty(), "limpar nivel 2")
@@ -106,11 +106,11 @@ func test_list_sheet_and_actions() -> void:
 	_press(ed, "CopyPrev2")
 	check(RivalCatalog.level("rival_coast", 2).same_as(RivalCatalog.level("rival_coast", 1)), "copiar do nivel anterior")
 	check_eq(RivalCatalog.level("rival_coast", 2).level, 2, "copia fica no nivel 2")
-	ed.select("boss_kanto")
+	ed.select("boss_kanto_02")
 	RivalLevelsView.test_level = 2
 	RivalLevelsView.test_time = 0
 	check(RivalLevelsView.prepare_test(ed.gs, true), "teste rapido prepara a corrida")
-	check_eq(String(ed.gs.rival_test["rival"]), "boss_kanto", "rival do teste")
+	check_eq(String(ed.gs.rival_test["rival"]), "boss_kanto_02", "rival do teste")
 	check_eq([int(ed.gs.rival_test["level"]), String(ed.gs.rival_test["time"]), bool(ed.gs.rival_test["intro_only"])], [2, "day", true], "nivel, hora e so a abertura")
 	check(ed.gs.pending_stage == null and ed.gs.last_duel_key == "", "sem etapa, abertura cheia")
 	ed.gs.rival_test = {}
@@ -182,12 +182,12 @@ func test_race_uses_the_level_of_the_encounter_and_the_quick_test() -> void:
 	check_eq(RivalAppearance.encounters(gs.profile, "rival_coast"), 2, "fim da corrida = mais um encontro")
 	race.free()                                      # now (queue_free would leave it in the tree for the next IN_TREE tests)
 	var money: int = gs.money()
-	gs.rival_test = {"rival": "boss_kanto", "level": 2, "time": "day", "intro_only": false, "back": CreatorGate.EDITOR_SCENE}
+	gs.rival_test = {"rival": "boss_kanto_02", "level": 2, "time": "day", "intro_only": false, "back": CreatorGate.EDITOR_SCENE}
 	var test: Node = _race(gs, "kanto_1_coast")
 	check_eq(test._trucks[1].body_kind, "base", "teste rapido: rival escolhido (chefe 1)")
 	check(test.tod.day_amount > 0.5, "hora escolhida (dia)")
 	test._show_result()
-	check_eq(RivalAppearance.encounters(gs.profile, "boss_kanto"), 0, "teste nao conta encontro")
+	check_eq(RivalAppearance.encounters(gs.profile, "boss_kanto_02"), 0, "teste nao conta encontro")
 	check_eq(gs.money(), money, "teste nao mexe no dinheiro")
 	gs.rival_test = {}
 	test.free()

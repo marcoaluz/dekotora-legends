@@ -6,7 +6,7 @@
 script = ExtResource("1_kit")
 id = &"kit_daigo"
 display_key = "shop.kit.kit_daigo"
-boss = "boss_kanto"
+boss = "boss_kanto_02"
 parts = PackedStringArray()
 gems_price = 500
 single_part_gems = 200

@@ -12,7 +12,7 @@ const UNLOCK_CAMPAIGN := "campaign_complete"           # whole Campaign done (Da
 
 @export var id: StringName = &""
 @export var display_key: String = ""
-@export var boss: String = ""                          # RivalDef id (boss_kanto, boss_suit...)
+@export var boss: String = ""                          # RivalDef id (boss_kanto_02, boss_suit...)
 @export var parts: PackedStringArray = []              # part ids granted by the kit
 @export var gems_price: int = 0                        # whole kit, in gems (0 = not for sale)
 @export var single_part_gems: int = 0                  # one part alone, only on the kit screen (0 = not allowed)

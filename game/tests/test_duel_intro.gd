@@ -348,7 +348,7 @@ func test_cards_use_real_data() -> void:
 	var p: Dictionary = DuelCards.player(gs, 3)
 	check(String(p["driver"]) != "" and String(p["line"]) != "" and not String(p["line"]).begins_with("intro."), "faixa do jogador com nome e fala")
 	check_eq(int(p["destaque"]), int(gs.destaque()), "destaque do jogador = o da garagem")
-	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto"]:
+	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto_02"]:
 		var rv: RivalDef = RivalCatalog.find(String(id))
 		var t := TruckSim.new()
 		var parts: Array[Dictionary] = []

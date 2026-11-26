@@ -53,21 +53,21 @@ func test_apk_weight_budget() -> void:
 
 
 func test_boss_uses_the_figure_others_the_drawn_driver() -> void:
-	check_eq(_rival("boss_kanto").figure, "rival1", "o chefe usa o Rival1")
+	check_eq(_rival("boss_kanto_02").figure, "rival1", "o chefe usa o Rival1")
 	check(RivalFigure.portrait_path("rival1") != "", "retrato do Rival1")
-	var boss := RivalPortrait.make(_rival("boss_kanto"), "x")
+	var boss := RivalPortrait.make(_rival("boss_kanto_02"), "x")
 	_root().add_child(boss)
 	check(boss.uses_figure and boss.picture.texture != null, "foto do Rival1 na placa do chefe")
 	var coast := RivalPortrait.make(_rival("rival_coast"), "x")
 	_root().add_child(coast)
 	check(not coast.uses_figure and coast.picture.texture != null, "rival sem figura: desenho do piloto")
-	var small := RivalPortrait.make(_rival("boss_kanto"), "x", 0.0, true)
+	var small := RivalPortrait.make(_rival("boss_kanto_02"), "x", 0.0, true)
 	_root().add_child(small)
 	check(small.picture.texture is AtlasTexture, "placa pequena mostra o rosto (recorte)")
 	for n in [boss, coast, small]:
 		_root().remove_child(n)
 		n.free()
-	var card: Dictionary = DuelCards.rival(_rival("boss_kanto"), TruckSim.new())
+	var card: Dictionary = DuelCards.rival(_rival("boss_kanto_02"), TruckSim.new())
 	check_eq(String(card.get("portrait", "")), RivalFigure.portrait_path("rival1"), "faixa do duelo com a foto")
 	check_eq(String(DuelCards.rival(_rival("rival_coast"), TruckSim.new()).get("portrait", "")), "", "outros rivais: desenho")
 

@@ -34,7 +34,7 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 				var d: PartDef = gs.part(id)
 				if d != null and gs.buy(d):
 					gs.install(id)
-	var won_boss: String = "boss_kanto" if "--boss-won" in args else ""   # T-337: perfil de teste que ja venceu o Chefe 1
+	var won_boss: String = "boss_kanto_02" if "--boss-won" in args else ""   # T-337: perfil de teste que ja venceu o Chefe 1
 	for a in args:                                    # T-397: --boss-won=<rival> (ex.: boss_punk = Reika Nakamura), todas as fases dele
 		if a.begins_with("--boss-won="):
 			won_boss = a.substr(11)

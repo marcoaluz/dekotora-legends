@@ -60,14 +60,16 @@ func stage_def() -> StageDef:
 func rival() -> RivalDef:
 	var sd: StageDef = stage_def()
 	if sd != null and sd.character_id != "":
-		var cr: RivalDef = CharacterRegistry.rival_of(sd.character_id)
+		var cr: RivalDef = CharacterRegistry.rival_of(sd.character_id, "fase %s (personagem %s)" % [id, sd.character_id])
 		if cr != null:
 			return cr
 	var rid: String = String(rival_id)
+	var where: String = "fase %s" % id
 	if rid == "":
 		var r: RouteDef = route()
 		rid = String(r.rival_id) if r != null else ""
-	return RivalCatalog.find(rid)                       # T-314: data/rivals/<id>/rival.tres
+		where = "fase %s (rota %s)" % [id, race_route_id()]
+	return RivalCatalog.find_or_stub(rid, where)        # T-314: data/rivals/<id>/rival.tres; T-511: missing = generic bot
 
 
 ## Time of day id of the race (the stage's or the route's).

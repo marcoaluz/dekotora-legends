@@ -1672,7 +1672,7 @@ func _route_rival() -> RivalDef:
 		return _stage().rival()
 	if route == null or String(route.rival_id) == "":
 		return null
-	return RivalCatalog.find(String(route.rival_id))
+	return RivalCatalog.find_or_stub(String(route.rival_id), "rota %s" % route.id)   # T-511: rival apagado = bot generico
 
 
 # ---------------------------------------------------------------- T-156: abertura "frente a frente"

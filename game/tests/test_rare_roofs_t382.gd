@@ -250,11 +250,11 @@ func test_rival_exclusive_label_and_collisions() -> void:
 	var a := PartDef.new()
 	a.id = &"x_a"
 	a.slot = &"andon"
-	a.rival_exclusive = "boss_kanto"
+	a.rival_exclusive = "boss_kanto_02"
 	var b := PartDef.new()
 	b.id = &"x_b"
 	b.slot = &"andon"
-	b.rival_exclusive = "boss_kanto"
+	b.rival_exclusive = "boss_kanto_02"
 	var c := PartDef.new()
 	c.id = &"x_c"
 	c.slot = &"visor"
@@ -267,8 +267,8 @@ func test_rival_exclusive_label_and_collisions() -> void:
 	mine.level = 1
 	mine.body = "base"
 	mine.installed = {"andon": "x_b"}
-	var ws: Array[Dictionary] = RivalExclusive.collisions([a, b, c], {"rival_coast": [null, lv], "boss_kanto": [mine]},
-			["boss_kanto", "rival_coast"])
+	var ws: Array[Dictionary] = RivalExclusive.collisions([a, b, c], {"rival_coast": [null, lv], "boss_kanto_02": [mine]},
+			["boss_kanto_02", "rival_coast"])
 	var codes: Array = ws.map(func(w: Dictionary) -> String: return String(w["code"]))
 	check("same_slot" in codes, "duas exclusivas do mesmo rival no mesmo encaixe: aviso")
 	check("unknown" in codes, "rival que nao existe: aviso")
@@ -281,7 +281,7 @@ func test_rival_exclusive_label_and_collisions() -> void:
 			check_eq(int(w["level"]), 2, "aviso diz o nivel")
 			check_eq(String(w["rival"]), "rival_coast", "aviso diz quem usa")
 	check_eq(RivalExclusive.for_rival(ws, "rival_coast").size(), 1, "filtro por rival (quem usa)")
-	check(RivalExclusive.for_rival(ws, "boss_kanto").size() >= 2, "filtro por rival (dono)")
-	var rv: RivalDef = RivalCatalog.find("boss_kanto")
+	check(RivalExclusive.for_rival(ws, "boss_kanto_02").size() >= 2, "filtro por rival (dono)")
+	var rv: RivalDef = RivalCatalog.find("boss_kanto_02")
 	check(RivalExclusive.label(a).contains(RivalDef.shown_name(rv)), "rotulo: Exclusiva de <rival> (%s)" % RivalExclusive.label(a))
 	check_eq(RivalExclusive.label(PartDef.new()), "", "peca comum sem rotulo")

@@ -4,7 +4,7 @@ extends SceneTree
 
 func _initialize() -> void:
 	var gs: Node = root.get_node_or_null("GameState")
-	for id in ["boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun", "boss_kanto"]:
+	for id in ["boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun", "boss_kanto_02"]:
 		var rv: RivalDef = RivalCatalog.find(id)
 		if rv == null:
 			print("FIT ", id, " nao existe")

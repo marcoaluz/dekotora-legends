@@ -131,7 +131,7 @@ func test_single_level_rival_never_asks_for_level_two() -> void:
 	check_eq(int(RivalAppearance.choose({}, rv, "", 2)["wanted"]), 1, "forcar nivel 2 cai no unico")
 	check_eq(RivalValidator.statuses("boss_suit").size(), 1, "semaforo com 1 nivel so")
 	check(RivalTruck.ladder_warnings({}).is_empty(), "sem aviso de nivel 2 mais fraco")
-	check(RivalCatalog.find("boss_kanto").level_count() == 2, "os outros continuam com 2")
+	check(RivalCatalog.find("boss_kanto_02").level_count() == 2, "os outros continuam com 2")
 
 
 ## A chuva/raios/gotas ficam so na apresentacao: a simulacao nao le nenhuma opcao de clima e da o mesmo tempo.

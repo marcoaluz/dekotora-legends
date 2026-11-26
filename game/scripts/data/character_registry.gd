@@ -67,9 +67,9 @@ static func of_rival(rival_id: String) -> CharacterDef:
 	return null
 
 
-static func rival_of(id: String) -> RivalDef:
+static func rival_of(id: String, where: String = "") -> RivalDef:
 	var c: CharacterDef = find(id)
-	return c.rival() if c != null else null
+	return c.rival(where) if c != null else null
 
 
 ## Portrait texture path of the character ("" = drawn driver / none), expression optional.

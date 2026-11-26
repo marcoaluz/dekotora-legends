@@ -220,7 +220,7 @@ func test_reika_rematch_is_the_one_that_unlocks() -> void:
 	check_eq(BossRewards.key_of("part:wall_reika_gatos"), MURAL, "part: vira o id da peca")
 	check_eq([BossRewards.kind_of("mech:turbo_twin"), BossRewards.id_of("mech:turbo_twin")], ["mech", "turbo_twin"], "mech:")
 	check_eq(BossRewards.kind_of(MURAL), "part", "sem tipo = peca")
-	for rid in ["boss_kanto", "boss_veteran", "boss_drift", "boss_geisha"]:
+	for rid in ["boss_kanto_02", "boss_veteran", "boss_drift", "boss_geisha"]:
 		check_eq(BossRewards.wins_needed(rid), 2, "%s: 2 vitorias (padrao)" % rid)
 
 

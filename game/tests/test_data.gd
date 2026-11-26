@@ -80,7 +80,7 @@ func test_routes_build_tracks_and_rivals_exist() -> void:
 		check(rival != null, "%s: rival %s existe" % [rd.id, rd.rival_id])
 	freights.sort()
 	check_eq(freights, [30000, 45000, 67500], "fretes do BALANCEAMENTO (T-354: +50%)")
-	var boss: RivalDef = RivalCatalog.find("boss_kanto")
+	var boss: RivalDef = RivalCatalog.find("boss_kanto_02")
 	check(boss.boss, "rival do trecho 3 e o chefe")
 
 

@@ -31,14 +31,58 @@ static func exists(id: String) -> bool:
 	return id != "" and (ResourceLoader.exists(def_path(id)) or ResourceLoader.exists(legacy_path(id)))
 
 
-## The rival sheet (folder first, then the loose legacy file); null = no such rival.
+## The rival sheet (folder first, then the loose legacy file); null = no such rival. T-511: an old renamed id
+## (IdAliases.RIVALS, e.g. "boss_kanto") finds the current rival when no rival with the old id exists any more.
 static func find(id: String) -> RivalDef:
 	if id == "":
 		return null
 	for p in [def_path(id), legacy_path(id)]:
 		if ResourceLoader.exists(p):
 			return load(p) as RivalDef
-	return null
+	var cur: String = IdAliases.rival(id)
+	return find(cur) if cur != id else null
+
+
+## T-511: generic bot rivals that stand in for a missing one (id -> RivalDef) and the warnings already given.
+static var _stubs: Dictionary = {}
+static var _warned: Dictionary = {}
+
+
+## The rival `id`, or (if it does not exist: deleted/renamed in the rival editor) a GENERIC BOT rival with a warning
+## naming the id and `where` (stage / character / route...), once per session. "" = null (no rival). Use this where a
+## rival is REQUIRED (campaign stage, character, route, menu yard): the game never crashes on a deleted rival.
+static func find_or_stub(id: String, where: String = "") -> RivalDef:
+	if id == "":
+		return null
+	var rv: RivalDef = find(id)
+	if rv != null:
+		return rv
+	var key: String = id + "|" + where
+	if not _warned.has(key):
+		_warned[key] = true
+		push_warning("RivalCatalog: o rival '%s' nao existe em %s (usado em: %s). A corrida usa um rival generico de bot (sem chefe, sem pecas). Corrija o rival_id ou recrie o rival no editor de rivais." \
+				% [id, root, where if where != "" else "?"])
+	return stub(id)
+
+
+## The generic bot rival standing in for `id` (same object for the same id): no boss, normal AI, white truck with no
+## parts and the model drawn per race (body ""), no levels (the race uses the legacy truck).
+static func stub(id: String) -> RivalDef:
+	if _stubs.has(id):
+		return _stubs[id] as RivalDef
+	var rv := RivalDef.new()
+	rv.id = StringName(id)
+	rv.display_name = id
+	rv.difficulty = 1                                # BotDriver.Difficulty.NORMAL
+	rv.boss = false
+	rv.set_meta("missing_rival", true)
+	_stubs[id] = rv
+	return rv
+
+
+## Is `rv` a stand-in for a missing rival (find_or_stub)?
+static func is_stub(rv: RivalDef) -> bool:
+	return rv != null and rv.has_meta("missing_rival")
 
 
 ## Truck of level `n` (1..LEVELS); null = the rival has no file for it (legacy rival).

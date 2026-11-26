@@ -39,6 +39,9 @@ func is_boss() -> bool:
 	return role == &"boss"
 
 
-## The RivalDef of this character (null if it does not race or the rival is missing).
-func rival() -> RivalDef:
-	return RivalCatalog.find(rival_id) if rival_id != "" else null
+## The RivalDef of this character (null if it does not race). T-511: a missing rival (deleted in the editor) gives a
+## generic bot rival and a warning (RivalCatalog.find_or_stub); `where` = who asks (the stage), for the warning.
+func rival(where: String = "") -> RivalDef:
+	if rival_id == "":
+		return null
+	return RivalCatalog.find_or_stub(rival_id, where if where != "" else "personagem %s" % id)

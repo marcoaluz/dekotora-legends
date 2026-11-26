@@ -12,7 +12,13 @@ const KEY := "rival_encounters"                    # profile: {rival_id: races f
 
 static func encounters(profile: Dictionary, id: String) -> int:
 	var d: Variant = profile.get(KEY, null)
-	return int((d as Dictionary).get(id, 0)) if d is Dictionary else 0
+	if not d is Dictionary:
+		return 0
+	var n: int = int((d as Dictionary).get(id, 0))
+	for old in IdAliases.RIVALS:                     # T-511: races against the rival under its old id still count
+		if String(IdAliases.RIVALS[old]) == id and old != id:
+			n += int((d as Dictionary).get(old, 0))
+	return n
 
 
 ## Level for the encounter number `done` (races already finished against him): 0 -> 1, 1+ -> 2 (`max_level` = 1 for a
@@ -92,6 +98,10 @@ static func record(profile: Dictionary, id: String) -> int:
 		return 0
 	if not (profile.get(KEY, null) is Dictionary):
 		profile[KEY] = {}
-	var n: int = int((profile[KEY] as Dictionary).get(id, 0)) + 1
-	(profile[KEY] as Dictionary)[id] = n
+	var d: Dictionary = profile[KEY] as Dictionary
+	var n: int = encounters(profile, id) + 1
+	for old in IdAliases.RIVALS:                     # T-511: the old id's count moves to the current id
+		if String(IdAliases.RIVALS[old]) == id and old != id:
+			d.erase(old)
+	d[id] = n
 	return n

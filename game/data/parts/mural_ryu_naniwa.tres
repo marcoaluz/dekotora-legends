@@ -13,4 +13,4 @@ price = 90000
 accessory_id = "mural_ryu_naniwa"
 rarity = &"lendaria"
 fame_min = 60
-reward_of = "boss_kanto"
+reward_of = "boss_kanto_02"

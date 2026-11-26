@@ -71,7 +71,7 @@ sections = Array[Dictionary]([{
 "length": 200.0
 }])
 scenery = &"mountain"
-rival_id = &"boss_kanto"
+rival_id = &"boss_kanto_02"
 fame_required = 60
 deadline_s = 228.0
 events = Array[Dictionary]([{"kind": "works", "z": 2450.0, "length": 170.0, "lanes": [3]}, {"kind": "accident", "z": 3320.0, "length": 110.0, "lanes": [1]}])

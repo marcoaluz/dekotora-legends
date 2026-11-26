@@ -25,7 +25,7 @@ func _stages() -> Array[CampaignStageDef]:
 
 
 const EXPRS: Array[String] = ["taunt", "angry", "confident", "talk", "win", "lose"]
-const BOSSES: Array[String] = ["boss_kanto", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_kanto", "boss_veteran",
+const BOSSES: Array[String] = ["boss_kanto_02", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_kanto_02", "boss_veteran",
 	"boss_punk", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]   # T-380: 5 chefes, as 5 revanches e os 2 ultimos
 
 
@@ -43,11 +43,11 @@ func test_chapter_one_data() -> void:
 	check(b != null and b == ch.stages[0], "o 1o chefe e o Daigo Tanaka")
 	check_eq(String(b.route_id), "kanto_3_mountain", "duelo do Daigo na montanha")
 	check_eq(String(b.time_id()), "night", "a noite")
-	check(b.rival() != null and b.rival().boss and String(b.rival().id) == "boss_kanto", "o chefe e o boss_kanto")
+	check(b.rival() != null and b.rival().boss and String(b.rival().id) == "boss_kanto_02", "o chefe e o boss_kanto_02")
 	check(ch.final_stage() == ch.stages.back() and String(ch.final_stage().rival_id) == "boss_oyabun", "o ultimo e o Oyabun")
 	# T-397: as 5 pinturas do Daigo sairam do premio da f01: pintura de chefe so na 2a vitoria (f06, BossRewards)
 	check(b.reward_parts().is_empty(), "f01 sem pecas no premio (pinturas do chefe na revanche)")
-	check_eq(BossRewards.paints_of("boss_kanto"), ["mural_ryu_naniwa", "mural_ryu_t337", "rearpaint_ryu_naniwa", "rearpaint_ryu_t337",
+	check_eq(BossRewards.paints_of("boss_kanto_02"), ["mural_ryu_naniwa", "mural_ryu_t337", "rearpaint_ryu_naniwa", "rearpaint_ryu_t337",
 		"roofpaint_ryu_t337"], "as 5 pinturas do Daigo seguem a regra das pinturas de chefe")
 	var fame_prev: int = -1
 	var money_prev: int = 0
@@ -116,10 +116,10 @@ func test_boss_prize_gives_exclusive_parts() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
 	var st: Array[CampaignStageDef] = _stages()
-	var paints: Array[String] = BossRewards.paints_of("boss_kanto")
+	var paints: Array[String] = BossRewards.paints_of("boss_kanto_02")
 	for pid in paints:
 		var d: PartDef = gs.part(pid)
-		check(d != null and d.reward_of == "boss_kanto", "%s exclusiva do chefe" % pid)
+		check(d != null and d.reward_of == "boss_kanto_02", "%s exclusiva do chefe" % pid)
 		check(gs.can_buy(d) != "", "%s nao se compra na loja" % pid)
 	gs.pending_stage = st[0]
 	gs.apply_campaign_result({"outcome": "win", "position": 1, "time": 180.0})
@@ -256,7 +256,7 @@ func test_map_states_textures_and_truck() -> void:
 
 
 func test_boss_truck_and_ai() -> void:
-	var rv: RivalDef = RivalCatalog.find("boss_kanto")
+	var rv: RivalDef = RivalCatalog.find("boss_kanto_02")
 	check_eq(RivalDef.shown_name(rv), "Daigo Tanaka", "nome do chefe (T-380)")
 	check(Tr.t(rv.title_key).contains("Naniwa"), "O Homem de Naniwa")
 	check(rv.paint.v < 0.1, "caminhao preto")

@@ -4,7 +4,7 @@ extends TestCase
 ## sem escrita japonesa e os rostos de todos os chefes.
 
 const IN_TREE := true
-const BOSSES: Array[String] = ["boss_kanto", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]
+const BOSSES: Array[String] = ["boss_kanto_02", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]
 
 
 func _root() -> Node:
@@ -113,7 +113,7 @@ func test_briefing_asks_once_and_shows_the_current_boss() -> void:
 	gs.set_protagonist("male_protagonist")
 	b._ask_protagonist()
 	await_idle()
-	check(String(b.rival.id) == "boss_kanto" and b.boss == b.rival, "a placa mostra o chefe ATUAL (o 1o)")
+	check(String(b.rival.id) == "boss_kanto_02" and b.boss == b.rival, "a placa mostra o chefe ATUAL (o 1o)")
 	b.queue_free()
 	# tudo vencido: revanche com o ULTIMO chefe
 	var gs2: Node = _gs()

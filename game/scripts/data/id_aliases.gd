@@ -3,7 +3,7 @@ extends RefCounted
 ## T-380: OLD ids -> NEW ids, so a save (and any data the Marco edited before) keeps loading after the bosses were renamed
 ## and the campaign became 12 stages (f01..f12). Pure (no scene tree). The source table of the stages is also in
 ## tools/campaign_story_t380.py (STAGE_ALIASES); test_campaign_t380 checks both are equal.
-## Rival ids (boss_kanto, boss_punk...) did NOT change: they are folder names, not character names.
+## Rival ids are folder names, not character names. T-511: the 1st boss folder became "boss_kanto_02" (RIVALS below).
 
 ## Campaign stage ids (profile["campaign"]["stages"/"rewarded"], RivalDef.stage_levels/planned_stage, pending stage).
 ## The old 6th and 7th bosses (the suit and the Yakuza) are now the last two stages (f11, f12).
@@ -17,6 +17,15 @@ const CHARACTERS: Dictionary = {
 	"ryu": "daigo_tanaka", "reika": "reika_nakamura", "gen": "takeshi_mori", "yuma": "ren_kurogane",
 	"kikuno": "miyuki_kanzaki", "todo": "renji_kuroda", "shishido": "daichi_shirogane",
 }
+
+
+## T-511: rival ids (RivalDef.id = folder of data/rivals/) that were renamed: old -> current. RivalCatalog.find and the
+## encounter count (RivalAppearance) still find the rival by the old id (old saves, data edited before the rename).
+const RIVALS: Dictionary = {"boss_kanto": "boss_kanto_02"}
+
+
+static func rival(id: String) -> String:
+	return String(RIVALS.get(id, id))
 
 
 static func stage(id: String) -> String:

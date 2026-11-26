@@ -54,16 +54,16 @@ func _codes(lv: RivalLevelDef) -> Array:
 func test_rivals_live_in_folders() -> void:
 	RivalCatalog.root = RivalCatalog.DIR
 	var ids: Array[String] = RivalCatalog.ids()
-	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto"]:
+	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto_02"]:
 		check(id in ids, "rival %s no catalogo" % id)
 		check(ResourceLoader.exists(RivalCatalog.def_path(id)), "%s/rival.tres" % id)
 		check(RivalCatalog.has_levels(id), "%s com nivel_1..2.tres (T-375)" % id)
 		check(not FileAccess.file_exists(RivalCatalog.DIR + id + ".tres"), "arquivo solto antigo de %s saiu" % id)
-	check_eq(ids.slice(0, 4), ["boss_kanto", "rival_coast", "rival_urban", "rival_mountain"], "ordem da lista (slot): o chefe 1 primeiro, depois os rivais comuns")
+	check_eq(ids.slice(0, 4), ["boss_kanto_02", "rival_coast", "rival_urban", "rival_mountain"], "ordem da lista (slot): o chefe 1 primeiro, depois os rivais comuns")
 	for st in CampaignDef.main().all_stages():
 		check(st.rival() != null, "etapa %s acha o rival" % st.id)
-	var boss: RivalDef = RivalCatalog.find("boss_kanto")
-	check(boss.boss and boss.boss_rank == 1, "boss_kanto = caminhao do chefe 1 (Daigo Tanaka)")
+	var boss: RivalDef = RivalCatalog.find("boss_kanto_02")
+	check(boss.boss and boss.boss_rank == 1, "boss_kanto_02 = caminhao do chefe 1 (Daigo Tanaka)")
 
 
 ## The migrated levels bring the SAME truck the T-313 race built from RivalDef (parts that fit, colours, cab, lights).
@@ -106,7 +106,7 @@ func test_encounter_rule_picks_the_level() -> void:
 		RivalAppearance.record(p, "rival_coast")
 	check_eq(seen, [1, 2, 2, 2], "encontros no save escolhem o nivel")
 	check_eq(RivalAppearance.encounters(p, "rival_coast"), 4, "contador por rival no save")
-	check_eq(RivalAppearance.encounters(p, "boss_kanto"), 0, "outro rival nao conta")
+	check_eq(RivalAppearance.encounters(p, "boss_kanto_02"), 0, "outro rival nao conta")
 	var p2: Dictionary = {RivalAppearance.KEY: {"rival_coast": 1}}
 	check_eq(RivalAppearance.choose(p2, rv)["wanted"], 2, "mesmo save = mesmo nivel (deterministico)")
 	check_eq(RivalAppearance.choose(p2, rv, "", 1)["wanted"], 1, "nivel forcado (teste rapido)")
@@ -194,17 +194,17 @@ func test_profile_round_trip_and_copy_from_my_truck() -> void:
 
 func test_json_store_undo_redo_backup() -> void:
 	_sandbox_root()
-	var d: Variant = RivalJson.to_dict("boss_kanto")
+	var d: Variant = RivalJson.to_dict("boss_kanto_02")
 	check(RivalJson.check(d) == "", "JSON do rival valido")
 	var path: String = TMP + "export/boss.json"
-	check_eq(RivalJson.export_file("boss_kanto", path), OK, "exporta")
+	check_eq(RivalJson.export_file("boss_kanto_02", path), OK, "exporta")
 	var r: Dictionary = RivalJson.read_file(path)
 	check(bool(r["ok"]), "le o JSON")
 	var nid: String = RivalJson.write(r["data"], "boss_copia")
 	check_eq(nid, "boss_copia", "importa com outro id")
-	var a: Dictionary = RivalJson.to_dict("boss_kanto")
+	var a: Dictionary = RivalJson.to_dict("boss_kanto_02")
 	var b: Dictionary = RivalJson.to_dict("boss_copia")
-	(b["rival"] as Dictionary)["id"] = "boss_kanto"
+	(b["rival"] as Dictionary)["id"] = "boss_kanto_02"
 	check_eq(JSON.stringify(a, "", true), JSON.stringify(b, "", true), "JSON ida e volta igual")
 	check_eq(RivalJson.check({"format": "outro"}), "creator.json.format", "JSON de outra coisa recusado")
 	RivalStore.clear_history()
@@ -227,7 +227,7 @@ func test_json_store_undo_redo_backup() -> void:
 	check(RivalCatalog.exists(dup), "desfazer traz o excluido de volta")
 	RivalStore.backup_root = TMP + "backups/"
 	var made: String = RivalStore.daily_backup("2026-11-06")
-	check(made != "" and FileAccess.file_exists(made + "boss_kanto.json"), "backup do dia")
+	check(made != "" and FileAccess.file_exists(made + "boss_kanto_02.json"), "backup do dia")
 	check_eq(RivalStore.daily_backup("2026-11-06"), "", "um backup por dia")
 	check(not RivalStore.valid_id("Com Espaco") and RivalStore.valid_id("rival_07"), "id so com minusculas, numeros e _")
 	_done()

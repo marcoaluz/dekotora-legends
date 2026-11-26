@@ -2,7 +2,7 @@ extends TestCase
 ## T-337: as 4 imagens que o Marco fez para o caminhao do Chefe 1 (docs/Referencias/chefe_01) viram 3 pecas de pintura
 ## EXCLUSIVAS do chefe 1 (Daigo Tanaka) (mural com um desenho por lado, traseira e teto), pela ferramenta da T-299/T-303.
 ## T-397 (regra do Marco): pintura de chefe e lendaria e fica travada ate a 2a vitoria contra ele (f01 + revanche f06;
-## PartDef.reward_of = "boss_kanto", BossRewards); dada uma vez so. Kanji nunca espelhado; dragao olhando para a frente.
+## PartDef.reward_of = "boss_kanto_02", BossRewards); dada uma vez so. Kanji nunca espelhado; dragao olhando para a frente.
 
 const IN_TREE := true
 const MURAL := "mural_ryu_t337"
@@ -50,7 +50,7 @@ func test_pieces_are_exclusive_boss_paints() -> void:
 		if d == null:
 			continue
 		check_eq(String(d.slot), String(slots[id]), "%s: encaixe" % id)
-		check_eq(d.reward_of, "boss_kanto", "%s: premio do chefe 1 (Daigo)" % id)
+		check_eq(d.reward_of, "boss_kanto_02", "%s: premio do chefe 1 (Daigo)" % id)
 		check_eq(String(d.rarity), "lendaria", "%s: lendaria" % id)
 		check(d.price > 0 and d.fame > 0 and d.weight_kg == 0.0, "%s: valor/Destaque, peso 0" % id)
 		check_eq(String(e["t299"]["task"]), "T-337", "%s: tarefa" % id)

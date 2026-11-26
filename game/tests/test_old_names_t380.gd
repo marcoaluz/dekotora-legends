@@ -84,7 +84,7 @@ func test_data_uses_the_new_names_and_kanji() -> void:
 	for rv in RivalCatalog.all():
 		check(not rv.kanji in old_kanji, "%s: kanji do rival" % rv.id)
 	var names: Array[String] = []
-	for id in ["boss_kanto", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]:
+	for id in ["boss_kanto_02", "boss_punk", "boss_veteran", "boss_drift", "boss_geisha", "boss_suit", "boss_oyabun"]:
 		names.append(RivalDef.shown_name(RivalCatalog.find(id)))
 	check_eq(names, ["Daigo Tanaka", "Reika Nakamura", "Takeshi Mori", "Ren Kurogane", "Miyuki Kanzaki", "Renji Kuroda", "Daichi Shirogane"],
 		"nomes na tela (i18n)")

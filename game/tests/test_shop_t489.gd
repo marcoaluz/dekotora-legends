@@ -101,7 +101,7 @@ func test_nothing_with_performance_is_sold_for_gems() -> void:
 	var c2: ShopCatalog = (ShopCatalog.main().duplicate() as ShopCatalog)
 	var kit := KitDef.new()
 	kit.id = &"test_renji"
-	kit.boss = "boss_kanto"
+	kit.boss = "boss_kanto_02"
 	kit.parts = PackedStringArray(["deck_crown_renji"])
 	kit.gems_price = 600
 	c2.kits = [kit]
@@ -253,7 +253,7 @@ func test_free_gems_are_spent_before_paid_ones() -> void:
 	_begin()
 	var p: Dictionary = {"money": 1000}
 	Wallet.ensure(p)
-	Wallet.credit_gems(p, 100, false, "boss_first_win:boss_kanto")
+	Wallet.credit_gems(p, 100, false, "boss_first_win:boss_kanto_02")
 	Wallet.credit_gems(p, 525, true, "pack:gems_525", "tok-a")
 	var r: Dictionary = Wallet.spend_gems(p, 250, "shop", "part:x")
 	check(bool(r["ok"]), "gasta")

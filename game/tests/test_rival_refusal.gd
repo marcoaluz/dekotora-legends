@@ -7,7 +7,7 @@ func _gs() -> Node:
 
 
 func test_every_rival_has_requirements_and_a_line() -> void:
-	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto"]:
+	for id in ["rival_coast", "rival_urban", "rival_mountain", "boss_kanto_02"]:
 		var rv: RivalDef = RivalCatalog.find(String(id))
 		check(rv.refuse_key != "", id + " tem fala de recusa")
 		check(Tr.t(rv.refuse_key) != rv.refuse_key, id + ": a fala esta traduzida")

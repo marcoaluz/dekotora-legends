@@ -21,7 +21,7 @@ extends Resource
 ## T-272 (P5 do Marco): peca de fabrica de um modelo (id de BodyDef, ex.: "pinkbox"): vem de graca e instalada ao comprar
 ## o modelo (BodyDef.factory_parts), so cabe/aparece nele e so pode ser pega de novo (de graca) por quem tem o modelo.
 @export var factory_of: String = ""
-## T-313: peca EXCLUSIVA, premio da Campanha (id de RivalDef do chefe que a da, ex.: "boss_kanto"): nao se compra na
+## T-313: peca EXCLUSIVA, premio da Campanha (id de RivalDef do chefe que a da, ex.: "boss_kanto_02"): nao se compra na
 ## loja; vem de graca na primeira vitoria contra ele (CampaignStageDef.reward_part). O chefe tambem a usa no caminhao dele.
 @export var reward_of: String = ""
 ## T-272 etapa 3: cabines (CabCatalog, "canter" no Canter) e modelos (BodyDef) onde a peca cabe; vazio = todos. A regra

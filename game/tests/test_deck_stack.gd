@@ -143,7 +143,7 @@ func test_retired_roof_parts_refund_once() -> void:
 	for s in RetiredParts.SLOTS:
 		check(not (s in gs.slots()), "encaixe %s fora da garagem" % s)
 	check(gs.can_buy(gs.part("andon_kanji")) != "", "fora de linha nao se compra")
-	for r in ["boss_kanto", "rival_urban"]:
+	for r in ["boss_kanto_02", "rival_urban"]:
 		var rd: RivalDef = RivalCatalog.find(r)
 		for id in RivalCatalog.all_part_ids(rd):
 			check(not RetiredParts.has(String(id)), "rival %s sem peca antiga (%s)" % [r, id])

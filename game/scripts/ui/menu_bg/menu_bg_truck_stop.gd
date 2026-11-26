@@ -12,7 +12,7 @@ extends MenuBackdrop
 const HEADLIGHT_S: float = 6.0          # headlights stay on after the horn
 const DOOR_OPEN_S: float = 1.1
 const IDLE_RPM: float = 0.05
-const YARD_RIVALS: Array[String] = ["boss_kanto", "rival_coast"]
+const YARD_RIVALS: Array[String] = ["boss_kanto_02", "rival_coast"]
 
 var q: int = 1
 var tod: TimeOfDay
@@ -233,7 +233,7 @@ func _spawn_yard() -> void:
 	var n: int = 0 if q <= 0 else (1 if q == 1 else 2)
 	var gs: Node = get_node("/root/GameState")
 	for i in n:
-		var r: RivalDef = RivalCatalog.find(String(YARD_RIVALS[i]))
+		var r: RivalDef = RivalCatalog.find_or_stub(String(YARD_RIVALS[i]), "patio do menu (YARD_RIVALS)")   # T-511: never null
 		var t := TruckNode.new()
 		t.body_kind = r.body if r.body != "" else "base"
 		t.cab_kind = BodyDef.default_cab(t.body_kind, CabCatalog.DEFAULT)

@@ -105,7 +105,7 @@ static func info_for(path: String, gs: Node, online: bool) -> Dictionary:
 		if sd != null and sd.character_id != "":
 			pic = CharacterRegistry.portrait_of(sd.character_id)
 	elif route != null and not bool(gs.get("pending_quick")) and String(route.rival_id) != "":
-		rv = RivalCatalog.find(String(route.rival_id))
+		rv = RivalCatalog.find_or_stub(String(route.rival_id), "rota %s" % route.id)   # T-511
 	if rv == null:
 		return out
 	if pic == "" and rv.figure != "":
