@@ -4252,3 +4252,15 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   para o Marco decidir em `docs/DIAG_CELULAR_2026-11.md`, seção 8. Protocolo continua 37.
 
 - **Preço dos 5 sons de motor (T-506, 2026-11-26)**: o Marco confirmou **250 💎** (raro, IENE_OU_GEMA: também 30.000 ¥ hoje). Os 5 `.tres` já estavam assim; nomes ainda por aprovar.
+
+- **Decisões da loja aprovadas pelo Marco ("aprovado tudo", 2026-11-26)** — valem como a proposta de `docs/LOJA_PROPOSTA.md`:
+  1. Preços em R$ com asterisco: baú 119,90; carga cheia 249,90; estreia 9,90.
+  2. Qualquer cabine serve em qualquer baú, exceto a Canter; motor comprado vale em mais de um caminhão.
+  3. Na migração, a mecânica é copiada para os caminhões existentes.
+  4. Cabines continuam todas grátis por enquanto.
+  5. O VIP também paga os 100 💎 da troca de nome.
+  6. Visual do mês do VIP: lista de 6 itens de interior (nov/2026 a abr/2027).
+  7. Modo foto só para VIP.
+  8. Lugar do prédio da Loja, posição da faixa LOJA no menu e lista de EXTRAS como propostos.
+  9. Nomes dos 5 sons de motor: Trovão V8, Seda Turbo, Estradeiro, Cano Cantor, Marimbondo (preço 250 💎).
+  Ainda aberto (precisa ouvir): quais cabines do T-505 refazer e se preparado/V8 recebem sons da cabine.
