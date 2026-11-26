@@ -1391,6 +1391,12 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - **Armadilha**: o `ResourceSaver` grava as chaves de Dictionary em ordem alfabética (a ordem de inserção some ao recarregar).
 - **Armadilha (layout)**: `ScrollContainer` com rolagem horizontal desligada tem a largura mínima do conteúdo: um caption/Label sem
   quebra ou um GridContainer de 4 colunas alarga a tela inteira. `--editor-sizes` lista os controles mais largos.
+- **T-508 (telas do Criador cabendo em 960x540)**: use `EditorLayout` (`scripts/creator/editor_layout.gd`): `toolbar()`/`tools()`
+  (botões que quebram linha), `flow()` para linhas longas, `slim(ob)` em OptionButton de itens longos (`fit_to_longest_item`
+  alargava a tela: nomes de voz) e `keep_text(b)` em `GarageStyle.chip_button` com texto. **Armadilha**: `chip_button` usa
+  reticências (`OVERRUN_TRIM_ELLIPSIS`) e então a largura mínima ignora o texto: tecla com ícone aparecia SÓ com o ícone;
+  `clip_text = false` não basta. E sem desligar o `GarageKeys.fit` a fonte encolhe um passo por redimensionamento até o mínimo.
+  Prints: `--creator --window=960x540 --editor-select=boss_kanto --editor-view=list|levels|voice --shot=ABS.png` (e 1200x540).
 
 ## Garagem no kit de UI (T-333)
 

@@ -23,13 +23,11 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	var pr := HBoxContainer.new()
 	pr.add_theme_constant_override("separation", 4)
 	hv.add_child(pr)
-	var imp: Button = GarageStyle.chip_button(Tr.t("creator.btn.portrait"), "folder-open", false, 26)
+	var imp: Button = EditorLayout.keep_text(GarageStyle.chip_button(Tr.t("creator.btn.portrait"), "folder-open", false, 26))
 	imp.name = "ImportPortrait"
-	imp.clip_text = false
 	imp.pressed.connect(func() -> void: _pick_portrait(ed))
 	pr.add_child(imp)
-	var none: Button = GarageStyle.chip_button(Tr.t("creator.btn.no_portrait"), "", false, 26)
-	none.clip_text = false
+	var none: Button = EditorLayout.keep_text(GarageStyle.chip_button(Tr.t("creator.btn.no_portrait"), "", false, 26))
 	none.pressed.connect(func() -> void: ed.change_rival(func(r: RivalDef) -> void: r.portrait = "", true))
 	pr.add_child(none)
 	box.add_child(_section("creator.sec.sheet"))
@@ -109,6 +107,7 @@ static func _appears(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 		for o in opts:
 			ob.add_item(String(o))
 		ob.selected = clampi(int(rv.stage_levels.get(sid, 0)), 0, rv.level_count())
+		EditorLayout.slim(ob, 120.0)
 		ob.item_selected.connect(func(i: int) -> void: ed.change_rival(func(r: RivalDef) -> void:
 			var d: Dictionary = r.stage_levels.duplicate()
 			if i == 0:
@@ -154,6 +153,7 @@ static func _choice(g: GridContainer, ed: Node, key: String, names: Array, selec
 		ob.add_item(String(n))
 	ob.selected = selected
 	ob.custom_minimum_size = Vector2(110, 26)
+	EditorLayout.slim(ob)
 	ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ob.item_selected.connect(func(i: int) -> void: ed.change_rival(func(r: RivalDef) -> void: apply.call(r, i)))
 	g.add_child(ob)
@@ -194,6 +194,8 @@ static func _voice_choice(g: GridContainer, ed: Node, rv: RivalDef) -> void:
 		ob.add_item(RivalVoiceView.voice_label(String(v)))
 	ob.selected = maxi(voices.find(rv.voice), 0)
 	ob.custom_minimum_size = Vector2(110, 26)
+	EditorLayout.slim(ob)                                     # T-508: the long voice names widened the whole editor
+	ob.tooltip_text = ob.get_item_text(ob.selected)
 	ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ob.item_selected.connect(func(i: int) -> void:
 		var vid: String = String(voices[i])

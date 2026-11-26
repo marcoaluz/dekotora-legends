@@ -15,37 +15,38 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	var vid: String = rv.voice
 	var v: VoiceDef = VoiceBank.voice(vid)
 	var ev: EditorVoice = EditorVoice.of(ed)
-	var head := HBoxContainer.new()
+	var head: HFlowContainer = EditorLayout.flow()              # T-508: 4 keys + volume wrap (they pushed the sheet off the window)
 	head.name = "VoiceBlock"
-	head.add_theme_constant_override("separation", 6)
 	box.add_child(head)
 	var listen: Button = GarageStyle.chip_button(Tr.t("creator.voice.listen"), "", false, 26)   # text only: an icon hides the text
 	listen.name = "VoiceListen"
-	listen.clip_text = false
-	listen.custom_minimum_size.x = 150.0
+	EditorLayout.keep_text(listen)
+	listen.custom_minimum_size.x = 120.0
 	listen.disabled = v == null
 	head.add_child(listen)
 	var open: Button = GarageStyle.chip_button(Tr.t("creator.voice.lines", [EditorVoice.lines_of(vid).size()]), "", false, 26)
 	open.name = "VoiceLinesToggle"
-	open.clip_text = false
-	open.custom_minimum_size.x = 150.0
+	EditorLayout.keep_text(open)
+	open.custom_minimum_size.x = 120.0
 	open.disabled = v == null
 	head.add_child(open)
 	var sample: Button = GarageStyle.chip_button(Tr.t("creator.voice.sample"), "", false, 26)   # T-394: timbre (ElevenLabs mp3)
 	sample.name = "VoiceSample"
-	sample.clip_text = false
-	sample.custom_minimum_size.x = 150.0
+	EditorLayout.keep_text(sample)
+	sample.custom_minimum_size.x = 120.0
 	sample.disabled = EditorVoice.sample_file(vid) == ""
 	sample.tooltip_text = Tr.t("creator.voice.sample_hint", [v.elevenlabs_name if v != null and v.elevenlabs_name != "" else "-"])
 	head.add_child(sample)
 	var bank: Button = GarageStyle.chip_button(Tr.t("creator.voice.bank"), "", false, 26)
 	bank.name = "VoiceBank"
-	bank.clip_text = false
-	bank.custom_minimum_size.x = 150.0
+	EditorLayout.keep_text(bank)
+	bank.custom_minimum_size.x = 120.0
 	bank.pressed.connect(func() -> void: SceneFader.go(ed.get_tree(), BANK_SCENE))
 	head.add_child(bank)
-	head.add_child(UiKit.spacer())
-	volume_slider(head)
+	var vol := HBoxContainer.new()
+	vol.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+	head.add_child(vol)
+	volume_slider(vol)
 	var info: Label = _cap(status_text(vid), GarageStyle.DIM, 10)
 	info.name = "VoiceInfo"
 	box.add_child(info)

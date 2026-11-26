@@ -114,7 +114,7 @@ static func _card(ed: Node, rv: RivalDef, n: int, st: Dictionary) -> PanelContai
 static func _small(v: VBoxContainer, key: String, cb: Callable, node_name: String) -> void:
 	var b: Button = GarageStyle.chip_button(Tr.t(key), "", false, 24)
 	b.name = node_name
-	b.clip_text = false
+	EditorLayout.keep_text(b)
 	b.add_theme_font_size_override("font_size", 11)
 	b.pressed.connect(cb)
 	v.add_child(b)
@@ -142,6 +142,7 @@ static func _other_copy(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 				keys.append([String(other.id), n])
 				src.add_item("%s · %s %d" % [RivalDef.shown_name(other), Tr.t("creator.level"), n])
 	src.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	EditorLayout.slim(src, 120.0)                            # T-508: a long rival name never widens the sheet
 	row.add_child(src)
 	var to := OptionButton.new()
 	to.name = "CopyTarget"
@@ -150,7 +151,7 @@ static func _other_copy(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	row.add_child(to)
 	var go: Button = GarageStyle.chip_button(Tr.t("creator.btn.copy"), "", false, 26)
 	go.name = "CopyOther"
-	go.clip_text = false
+	EditorLayout.keep_text(go)
 	go.disabled = keys.is_empty()
 	go.pressed.connect(func() -> void:
 		var k: Array = keys[src.selected]
@@ -160,8 +161,7 @@ static func _other_copy(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 
 static func _quick_test(box: VBoxContainer, ed: Node) -> void:
 	box.add_child(UiKit.heading(Tr.t("creator.sec.test").to_upper(), 14, GarageStyle.CYAN))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+	var row: HFlowContainer = EditorLayout.flow()            # T-508: rows of the test wrap on a narrow window
 	box.add_child(row)
 	_opt(row, "TestRoute", ROUTES.map(func(r: String) -> String: return Tr.t("route." + r)), test_route, func(i: int) -> void: test_route = i)
 	_opt(row, "TestTime", TIMES.map(func(t: String) -> String: return Tr.t("creator.time." + t)), test_time, func(i: int) -> void: test_time = i)
@@ -172,8 +172,7 @@ static func _quick_test(box: VBoxContainer, ed: Node) -> void:
 		lv_names.append(Tr.t("creator.level_n", [n]))
 	test_level = clampi(test_level, 1, count)
 	_opt(row, "TestLevel", lv_names, test_level - 1, func(i: int) -> void: test_level = i + 1)
-	var row2 := HBoxContainer.new()
-	row2.add_theme_constant_override("separation", 6)
+	var row2: HFlowContainer = EditorLayout.flow()
 	box.add_child(row2)
 	var race: Button = UiKit.primary_button(Tr.t("creator.btn.test_race"), "flag", Vector2(0, 30))
 	race.name = "TestRace"
@@ -182,12 +181,12 @@ static func _quick_test(box: VBoxContainer, ed: Node) -> void:
 	row2.add_child(race)
 	var intro: Button = GarageStyle.chip_button(Tr.t("creator.btn.test_intro"), "play", false, 30)
 	intro.name = "TestIntro"
-	intro.clip_text = false
+	EditorLayout.keep_text(intro)
 	intro.pressed.connect(func() -> void: test_race(ed, true))
 	row2.add_child(intro)
 	var cmp: Button = GarageStyle.chip_button(Tr.t("creator.btn.compare"), "eye", false, 30)
 	cmp.name = "Compare"
-	cmp.clip_text = false
+	EditorLayout.keep_text(cmp)
 	cmp.pressed.connect(func() -> void:
 		var tbl: Node = box.find_child("CompareTable", false, false)
 		if tbl != null:
@@ -198,7 +197,7 @@ static func _quick_test(box: VBoxContainer, ed: Node) -> void:
 	box.add_child(_cap(Tr.t("creator.test_hint"), GarageStyle.DIM, 10))
 
 
-static func _opt(row: HBoxContainer, node_name: String, names: Array, sel: int, cb: Callable) -> void:
+static func _opt(row: Container, node_name: String, names: Array, sel: int, cb: Callable) -> void:
 	var ob := OptionButton.new()
 	ob.name = node_name
 	for n in names:

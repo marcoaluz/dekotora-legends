@@ -114,11 +114,8 @@ func _args() -> void:
 
 
 func _toolbar() -> HBoxContainer:
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 4)
-	h.add_child(UiKit._icon_rect("users", 16, UiTheme.PINK))
-	h.add_child(UiKit.heading(Tr.t("creator.title"), 17))
-	h.add_child(UiKit.spacer())
+	var bar: HBoxContainer = EditorLayout.toolbar("users", Tr.t("creator.title"))   # T-508: the keys wrap (never off the window)
+	var h: HFlowContainer = EditorLayout.tools(bar)
 	_tool(h, "creator.btn.new", "plus", new_rival, "Novo")
 	_tool(h, "creator.btn.duplicate", "box", duplicate_rival, "Duplicar")
 	_del_btn = _tool(h, "creator.btn.delete", "trash", delete_rival, "Excluir")
@@ -130,13 +127,12 @@ func _toolbar() -> HBoxContainer:
 	_tool(h, "creator.tab.stages", "flag", func() -> void: SceneFader.go(get_tree(), "res://scenes/creator/stage_editor.tscn"), "Stages")   # T-370
 	_tool(h, "creator.voice.bank", "volume-2", func() -> void: SceneFader.go(get_tree(), RivalVoiceView.BANK_SCENE), "Voices").tooltip_text = Tr.t("creator.voice.bank")   # T-375
 	_tool(h, "creator.btn.menu", "house", func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"), "Menu")
-	return h
+	return bar
 
 
 func _tool(parent: Control, key: String, icon_name: String, cb: Callable, node_name: String) -> Button:
-	var b: Button = GarageStyle.chip_button(Tr.t(key) if key != "" else "", icon_name, false, 24)
+	var b: Button = EditorLayout.keep_text(GarageStyle.chip_button(Tr.t(key) if key != "" else "", icon_name, false, 24))
 	b.name = node_name
-	b.clip_text = false
 	b.pressed.connect(cb)
 	parent.add_child(b)
 	return b

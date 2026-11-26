@@ -53,7 +53,7 @@ func _toolbar() -> HBoxContainer:
 			["creator.btn.menu", "house", "res://scenes/menu/main_menu.tscn", "Menu"]]:
 		var b: Button = GarageStyle.chip_button(Tr.t(String(t[0])), String(t[1]), false, 24)
 		b.name = String(t[3])
-		b.clip_text = false
+		EditorLayout.keep_text(b)                                # T-508: an icon key showed no text
 		var scene: String = String(t[2])
 		b.pressed.connect(func() -> void: SceneFader.go(get_tree(), scene))
 		h.add_child(b)

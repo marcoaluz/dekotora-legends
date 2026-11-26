@@ -57,23 +57,21 @@ func _ready() -> void:
 
 
 func _toolbar() -> HBoxContainer:
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 4)
-	h.add_child(UiKit._icon_rect("flag", 16, UiTheme.PINK))
-	h.add_child(UiKit.heading(Tr.t("creator.stage.title"), 17))
-	h.add_child(UiKit.spacer())
-	RivalVoiceView.volume_slider(h)                           # T-375: the editor's own volume
+	var bar: HBoxContainer = EditorLayout.toolbar("flag", Tr.t("creator.stage.title"))   # T-508: the keys wrap
+	var h: HFlowContainer = EditorLayout.tools(bar)
+	var vol := HBoxContainer.new()
+	h.add_child(vol)
+	RivalVoiceView.volume_slider(vol)                         # T-375: the editor's own volume
 	_tool(h, "creator.voice.bank", "volume-2", func() -> void: SceneFader.go(get_tree(), RivalVoiceView.BANK_SCENE), "Voices").tooltip_text = Tr.t("creator.voice.bank")
 	_tool(h, "creator.stage.export", "save", export_map, "Export")
 	_tool(h, "creator.tab.rivals", "users", func() -> void: SceneFader.go(get_tree(), CreatorGate.EDITOR_SCENE), "Rivals")
 	_tool(h, "creator.btn.menu", "house", func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"), "Menu")
-	return h
+	return bar
 
 
 func _tool(parent: Control, key: String, icon_name: String, cb: Callable, node_name: String) -> Button:
-	var b: Button = GarageStyle.chip_button(Tr.t(key), icon_name, false, 24)
+	var b: Button = EditorLayout.keep_text(GarageStyle.chip_button(Tr.t(key), icon_name, false, 24))
 	b.name = node_name
-	b.clip_text = false
 	b.pressed.connect(cb)
 	parent.add_child(b)
 	return b
@@ -100,8 +98,7 @@ func _row(s: StageDef) -> PanelContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 3)
 	p.add_child(v)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 8)
+	var h: HFlowContainer = EditorLayout.flow(8)             # T-508: both rows wrap (they ran off the window at 960x540)
 	v.add_child(h)
 	var title: Label = UiKit.heading("%d.%d  %s" % [s.chapter, s.order, Tr.t(s.name_key)], 15)
 	title.custom_minimum_size = Vector2(230, 0)
@@ -111,6 +108,7 @@ func _row(s: StageDef) -> PanelContainer:
 	var play: Button = GarageStyle.chip_button(Tr.t("creator.stage.stop") if _playing_id == String(s.id) else Tr.t("creator.stage.play"),
 		"pause" if _playing_id == String(s.id) else "play", false, 24)
 	play.name = "Play"
+	EditorLayout.keep_text(play)
 	play.disabled = not s.has_music()
 	play.pressed.connect(func() -> void: toggle_play(String(s.id)))
 	h.add_child(play)
@@ -122,19 +120,22 @@ func _row(s: StageDef) -> PanelContainer:
 	music.clip_text = true
 	h.add_child(music)
 	h.add_child(UiKit.spacer())
-	h.add_child(UiTheme.label(Tr.t("creator.stage.character"), 12, UiTheme.TEXT_DIM))
-	h.add_child(_character_menu(s))
-	var info := HBoxContainer.new()
-	info.add_theme_constant_override("separation", 12)
+	var who := HBoxContainer.new()
+	h.add_child(who)
+	who.add_child(UiTheme.label(Tr.t("creator.stage.character"), 12, UiTheme.TEXT_DIM))
+	who.add_child(_character_menu(s))
+	var info: HFlowContainer = EditorLayout.flow(12)
 	v.add_child(info)
 	var voice: Button = GarageStyle.chip_button(Tr.t("creator.stage.voice"), "", false, 24)   # T-375 (2nd row: the 1st is full)
 	voice.name = "Voice"
-	voice.clip_text = false
+	EditorLayout.keep_text(voice)
 	voice.custom_minimum_size.x = 80.0
 	voice.pressed.connect(func() -> void: play_voice(String(s.id)))
 	info.add_child(voice)
-	info.add_child(UiTheme.label(Tr.t("creator.stage.level"), 12, UiTheme.TEXT_DIM))   # T-375: moved to the 2nd row (the 1st
-	info.add_child(_level_menu(s))                                                     # overflowed the window with the toolbar)
+	var lvl := HBoxContainer.new()                                                     # T-375: level on the 2nd row
+	info.add_child(lvl)
+	lvl.add_child(UiTheme.label(Tr.t("creator.stage.level"), 12, UiTheme.TEXT_DIM))
+	lvl.add_child(_level_menu(s))
 	info.add_child(_route_menu(s))                                                     # T-380
 	info.add_child(_climate_menu(s))
 	if s.has_music():
@@ -144,6 +145,9 @@ func _row(s: StageDef) -> PanelContainer:
 		var wl: Label = UiTheme.label("⚠ " + Tr.t("creator.stage.warn." + w), 12, UiTheme.WARN)
 		wl.name = "Warn_" + w
 		info.add_child(wl)
+	for l in h.get_children() + info.get_children() + who.get_children() + lvl.get_children():
+		if l is Label:
+			(l as Label).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return p
 
 

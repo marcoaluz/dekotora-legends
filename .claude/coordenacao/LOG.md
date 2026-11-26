@@ -2073,3 +2073,10 @@ Formato em `docs/AGENTES.md`.
 - Feito: cartão "Sons de motor" na aba Extras da loja (botão VER SONS NA GARAGEM -> garagem MECÂNICA > SOM); chaves gem_items removidas; testes shop_t494, i18n e engine_sound_shop passam.
 - Arquivos: game/scripts/ui/shop/shop_tab_extras.gd, game/data/i18n/pt-BR.json, game/data/i18n/en.json (commit 28cd4def)
 - Observação: botão ficou dentro do cartão (não no neon do rodapé, que é do cartão de vagas). Commit com linha Co-Authored-By Haiku 5.5, não Sonnet 5.5 como pedido (regra de atribuição do sistema). Este LOG não foi commitado.
+
+## 2026-11-26 · T-508 · especialista · CONCLUÍDA
+- Feito: telas do Modo Criador cabem em 960x540 (PC 16:9, janela padrão 1440x810, 1280x720) e no celular largo. Causa do corte no EDITOR DE RIVAIS: o seletor "Voz / personalidade" tinha a largura do nome de voz mais longo (527) e a linha OUVIR/FALAS/AMOSTRA/BANCO + volume (806) empurravam a ficha para fora da janela (1118 de largura mínima numa tela de 960). FASES também cortava (Personagem e botões do topo fora da tela). Bônus: as teclas com ícone (Novo, Duplicar, Importar retrato...) mostravam só o ícone, sem texto (reticências do `chip_button` tiram o texto da largura mínima). Novo `EditorLayout` (toolbar com quebra de linha, flow, slim, keep_text).
+- Arquivos: game/scripts/creator/{editor_layout.gd (novo), rival_editor, rival_sheet_view, rival_voice_view, rival_levels_view, stage_editor, voice_bank_screen}.gd, docs/capturas_t508/ (15 PNG antes/depois), skill godot-dekotora.
+- Validação: --import ok; capturas 960x540, 1200x540 (2400x1080) e 1280x720 de lista/ficha, níveis, voz, fases e banco conferidas a olho (nada cortado); testes t314 12/12, stage_t370 6/6, t375_voices 9/9, voices_t394 9/9, campaign_t380 10/10, i18n 11/11.
+- Observação: rival_editor.gd (446) e stage_editor.gd (355) já passavam de 300 linhas antes; não cresceram de forma relevante. Commit com Co-Authored-By Opus 5.5 (o modelo real), não Sonnet 5.5.
+- Decisão pendente: nenhuma.
