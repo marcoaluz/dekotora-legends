@@ -4250,3 +4250,5 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Não mudou**: aparência (mesma malha, mesmos materiais), import das texturas (já ETC2 com mipmaps no 3D; UI sem
   compressão de vídeo de propósito), luzes e sombras da Média (sol sem sombra na Média, farol só à noite) — propostas
   para o Marco decidir em `docs/DIAG_CELULAR_2026-11.md`, seção 8. Protocolo continua 37.
+
+- **Preço dos 5 sons de motor (T-506, 2026-11-26)**: o Marco confirmou **250 💎** (raro, IENE_OU_GEMA: também 30.000 ¥ hoje). Os 5 `.tres` já estavam assim; nomes ainda por aprovar.

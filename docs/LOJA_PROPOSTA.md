@@ -304,7 +304,7 @@ faixa e durabilidade ≤ a maior da loja; **prêmio grátis** com Destaque ≤ t
 | Cabine americana | dinheiro real (T-456) | **compra direta** ou **500 💎** | US$ 4,99 | só visual (cabine não entra na sim) |
 | Acabamentos especiais de pintura (perolado, camaleão, cromo colorido) | não existe | **SO_GEMA** (a criar) | 200–400 💎 ou pacote US$ 1,99 | visual |
 | Buzinas melódicas novas | não existe | **SO_GEMA** (a criar) | 100 💎 cada ou pacote US$ 0,99 | só som |
-| **Sons de motor (T-506, 5 itens)** | no jogo, comprados na garagem | **IENE_OU_GEMA** (rara) — **confirmar** | **30.000 ¥** hoje (curva ×8 = 240.000 ¥) **ou 250 💎** | só som (Destaque 0, peso 0); seção 1.4.1 |
+| **Sons de motor (T-506, 5 itens)** | no jogo, comprados na garagem | **IENE_OU_GEMA** (rara) — **confirmado pelo Marco (2026-11-26)** | **30.000 ¥** hoje (curva ×8 = 240.000 ¥) **ou 250 💎** | só som (Destaque 0, peso 0); seção 1.4.1 |
 | Molduras de perfil, títulos, bustos de avatar extras | galeria grátis (T-485) | **SO_GEMA / PASSE** (a criar) | 100–200 💎 | visual |
 | Troca de nome | 1ª grátis, depois 1 a cada 30 dias (T-456) | **Marco (T-491):** 1ª grátis, depois **100 💎** cada; VIP sem esperar os 30 dias, 1 por semana | 100 💎 | leitura adotada (confirmar): o VIP também paga os 100 💎; sem VIP continua 1 a cada 30 dias |
 
