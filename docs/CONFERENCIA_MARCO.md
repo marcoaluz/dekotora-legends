@@ -2714,3 +2714,4 @@ comprado. Ele vale no modo padrão de Opções > Áudio > Som do motor ("Novo (E
 **Diga (PRECISA DECISÃO):** o **preço**. Proposta: **30.000 ¥** cada hoje (240.000 ¥ quando a curva de preços nova ligar), ou
 **250 gemas** quando a loja de gemas abrir (mesmo preço das peças raras). Outra opção: só por gemas (100–200), mas aí hoje
 ninguém conseguiria comprar e quem não tem gema nunca teria. E diga se algum nome não ficou bom.
+- T-508: editor de rivais e Fases cabem em 960x540 e no celular largo; conferir abrindo o Modo Criador numa janela 16:9; capturas em docs/capturas_t508/
