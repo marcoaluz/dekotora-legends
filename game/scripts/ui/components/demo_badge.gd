@@ -1,7 +1,7 @@
 class_name DemoBadge
 extends PanelContainer
 ## T-519: the small, clear notice of the demo ("Demo: chefes 1 a 4"): a dark pill with a gold rim. `make()` returns null in
-## the full game (GameEdition), so callers just skip it. Used in the main menu (top centre) and in the Campaign header.
+## the full game (GameEdition), so callers just skip it. Used on the title screen (top centre), the main menu home (bottom centre) and the Campaign header.
 
 const SIZE: int = 13
 
@@ -21,13 +21,31 @@ static func make() -> DemoBadge:
 	return b
 
 
-## Main menu: the notice at the top centre of the screen, above the menu art (does not take clicks).
+## Main menu / title: the notice at the top centre of the screen (does not take clicks). A full-width row centres it, so it
+## stays centred whatever the parent's size is when it is added (the title screen has no size yet at that moment).
 static func attach_top(parent: Control) -> DemoBadge:
+	return _attach(parent, false)
+
+
+## Main menu home: bottom centre (the top has the logo and the plates; the bottom middle is free on PC and phone).
+static func attach_bottom(parent: Control) -> DemoBadge:
+	return _attach(parent, true)
+
+
+static func _attach(parent: Control, bottom: bool) -> DemoBadge:
 	var b: DemoBadge = make()
 	if b == null or parent == null:
 		return null
-	parent.add_child(b)
-	b.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	b.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	b.offset_top = 10.0
+	var row := HBoxContainer.new()
+	row.name = "DemoBadgeRow"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.anchor_left = 0.0
+	row.anchor_right = 1.0
+	row.anchor_top = 1.0 if bottom else 0.0
+	row.anchor_bottom = row.anchor_top
+	row.offset_top = -34.0 if bottom else 8.0
+	row.offset_bottom = -12.0 if bottom else 30.0
+	row.add_child(b)
+	parent.add_child(row)
 	return b

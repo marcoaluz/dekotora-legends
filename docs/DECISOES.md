@@ -4400,6 +4400,34 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Aprovações do Marco (2026-11-27)**: cores das peças (T-509/T-510) aprovadas como ficaram; sons de motor (T-505/T-506)
   aprovados: só `cab_curta` fora do jogo (já aplicado) e os outros 5 à venda.
 
+## 2026-11-27 · T-519 · APK completo e APK DEMO (pedido do Marco: "vamos gerar um APK completo do jogo e outro para DEMO")
+- **Conteúdo da demo (decisão do Marco)**: 4 chefes só no nível 1 = fases **f01–f04** (Daigo Tanaka, Reika Nakamura, Takeshi
+  Mori, Ren Kurogane). Sem revanche/nível 2 (f06–f10), sem Miyuki (f05), Renji (f11) e Daichi (f12). Nada sai do jogo completo.
+  Sem compra com dinheiro real (`compra_real` continua travada no código) e **economia congelada** (só `data/economy/flags.tres`,
+  todos desligados; Opções > Avançado e `--eco=` não valem na demo).
+- **Como (escolha do Claude, orientada a dados, sem forkar código)**: a demo é a MESMA build com a feature tag de exportação
+  `demo` (preset **"Android Demo"**, `custom_features="demo"`). A tag liga `data/edition/demo.tres` (`EditionDef`: lista de
+  fases, chaves de texto, `freeze_economy`), lido por `GameEdition` (`scripts/data/game_edition.gd`). No PC: `-- --edition=demo`.
+  Sem a tag = `EditionDef.new()` = jogo completo, igual a antes.
+  - `CampaignProgress`: fase fora da edição = "locked" com o motivo **"No jogo completo"** (mesmo se um save do completo a
+    venceu); `next_stage` só olha as fases da edição (demo vencida = `null`); `counts` = x/4 na demo.
+  - Aviso **"Demo: chefes 1 a 4"** (`DemoBadge`): no topo da tela de título (T-521, que mostra "Versão 0.1.0-demo"), embaixo
+    no meio do menu inicial (o topo tem o logo e as placas) e no cabeçalho da Campanha.
+  - Tela da Campanha: com os 4 vencidos
+    a revanche é com o chefe 4 (Ren, f04), nunca a f12; ao vencer a f04 pela 1ª vez, depois do prêmio, abre a caixa **"Fim da
+    demo"** (o que o jogo completo traz; OK fecha e o jogo continua: fretes, garagem, corrida rápida e revanches).
+  - Fretes, corrida rápida, garagem, loja de ¥ e online: iguais ao completo (o Marco não pediu corte).
+- **Save compatível**: a edição só esconde/tranca; nunca escreve no perfil. Um save do completo aberto na demo volta intacto
+  ao completo (teste `test_full_save_opened_in_demo_is_not_changed`). SAVE_VERSION e protocolo não mudaram.
+- **Pacote e login (escolha do Claude, menor risco)**: **mesmo pacote `com.gdm.chromedynasty`**, mesma chave de debug, mesmo
+  `version/code` (1); só mudam o nome do app ("Chrome Dynasty Demo") e a versão ("0.1.0-demo"). Por quê: o Client ID Android
+  do Google é por pacote + SHA-1; com o mesmo pacote o login Google que já está cadastrado funciona na demo sem nada no
+  Google Cloud, e a conta e o save são os mesmos (o `user://` é por pacote). Contra: demo e completo **não ficam instalados
+  lado a lado** (instalar um substitui o outro, mantendo o save). Pacote separado `com.gdm.chromedynasty.demo` exigiria o
+  Marco cadastrar outro Client ID Android (pacote novo + SHA-1) e daria save separado: não feito.
+- **Tamanho da demo**: a demo leva os mesmos arquivos do completo. Os arquivos dos chefes 5–7 somam ~30 MB (de ~387 MB) e
+  tirá-los quebraria um save do completo aberto na demo (pinturas/peças exclusivas instaladas sem o arquivo); não compensa.
+
 ## 2026-11-27 · T-521 · Tela de título em toda abertura (pedido do Marco: "a tela de login com aquela imagem que selecionamos, e toda vez que entrar no aplicativo...")
 - **Decisão do Marco**: tela inicial em TODA abertura com `game/assets/ui/title/title_truck_pc.png` e botão de entrar; a
   sessão fica lembrada (um toque entra, nunca pedir Google de novo); convidado continua (login obrigatório NÃO); "Entrar com

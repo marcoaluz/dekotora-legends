@@ -60,7 +60,6 @@ func _ready() -> void:
 	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_ui)
-	DemoBadge.attach_top(_ui)                     # T-519: "Demo: chefes 1 a 4" (nada no jogo completo)
 	var screen: String = ""
 	var focus: String = ""
 	for a in OS.get_cmdline_user_args():
@@ -124,6 +123,7 @@ func _show_title(focus: String) -> void:
 	add_child(layer)
 	var t: TitleScreen = TitleScreen.make()
 	layer.add_child(t)
+	DemoBadge.attach_top(t)                       # T-519: o aviso da demo tambem na tela de titulo
 	t.entered.connect(func() -> void: _open_start(focus))
 	t.tree_exited.connect(layer.queue_free)
 
@@ -193,6 +193,7 @@ func _show_main(focus: String = "") -> void:
 		stage.focus_spot(id))
 	home.chosen.connect(_choose)
 	_panel.add_child(home)
+	DemoBadge.attach_bottom(_panel)               # T-519: "Demo: chefes 1 a 4" embaixo, no meio (nada no jogo completo)
 	if focus != "" and home.banner(focus) != null:
 		home.banner(focus).grab_focus.call_deferred()
 	else:

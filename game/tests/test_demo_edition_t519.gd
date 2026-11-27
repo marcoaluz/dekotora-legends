@@ -154,3 +154,20 @@ func test_android_presets_demo_and_full() -> void:
 		check_eq(cfg.get_value(dop, k), cfg.get_value(fo, k), "igual ao completo: %s" % k)
 	check(String(cfg.get_value(dop, "version/name", "")).ends_with("-demo"), "versao com -demo")
 	check(String(cfg.get_value(dop, "package/name", "")).contains("Demo"), "nome do app com Demo")
+
+
+func test_title_version_and_badges() -> void:
+	GameEdition.use_for_tests(null)
+	var v: String = TitleScreen.version()
+	check(not v.ends_with("-demo"), "completo: versao sem -demo")
+	var holder := Control.new()
+	check(DemoBadge.attach_top(holder) == null and holder.get_child_count() == 0, "completo: nenhum aviso")
+	GameEdition.use_for_tests(_demo())
+	check_eq(TitleScreen.version(), (v + "-demo") if v != "" else "", "demo: versao com -demo no titulo")
+	var top: DemoBadge = DemoBadge.attach_top(holder)
+	var bottom: DemoBadge = DemoBadge.attach_bottom(holder)
+	check(top != null and bottom != null and holder.get_child_count() == 2, "demo: aviso no topo (titulo) e embaixo (menu)")
+	check(bottom != null and (bottom.get_parent() as Control).anchor_top == 1.0, "aviso do menu ancorado embaixo")
+	check(top != null and (top.get_node("Text") as Label).text == "Demo: chefes 1 a 4", "texto do aviso")
+	holder.free()
+	GameEdition.use_for_tests(null)

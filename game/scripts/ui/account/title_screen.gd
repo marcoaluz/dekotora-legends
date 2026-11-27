@@ -119,9 +119,11 @@ func _line(px: int, col: Color, bold: bool) -> Label:
 
 
 ## App version (Project Settings > Application > Config > Version, `config/version` in project.godot; keep it equal
-## to the "Version Name" of the export presets). "" = not set: the line is hidden.
+## to the "Version Name" of the export presets). "" = not set: the line is hidden. T-519: the demo (feature tag "demo" or
+## `-- --edition=demo`, GameEdition) shows "<version>-demo", like the "Android Demo" preset.
 static func version() -> String:
-	return String(ProjectSettings.get_setting("application/config/version", ""))
+	var v: String = String(ProjectSettings.get_setting("application/config/version", ""))
+	return v + "-demo" if v != "" and GameEdition.is_demo() else v
 
 
 ## "new" (first opening: welcome comes next) | "guest" | "local" | "google".
