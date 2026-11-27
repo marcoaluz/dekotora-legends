@@ -104,11 +104,9 @@ Tabela completa (arquivo, o que mostra, roteiro, resolução, duração, tamanho
 | `play-night-1600/960.webp`, `play-cockpit-960.webp`, `menu-1600/960.webp`, `result-1600/960.webp`, `freight-1600/960.webp` | 30–200 KB | mesmos nomes e tamanhos de antes, sem FPS, HUD e nomes atuais | a01, a06, m01, a12, m02 |
 | `boss-truck-NN-nX.webp` (+ `-960`, `-4x3`) | 2,9 MB os 36 | 1600x900 / 960x540 / 1200x900 | fotos dos chefes (aprovação) |
 
-**Ainda NÃO refeitas** (o lote foi parado pelo sistema por falta de memória antes delas; precisam de uma janela do Godot
-por vez): `play-day-pt/en-1600/960` (roteiro `c01_dia_costa_hud.json`, gravar com e sem `--set 'lang="en"' --suffix _en`) e
-`play-mobile-960` (`a01_noite_costa.json --res 2400x1080 --set 'args=["--touch"]' --set duration_s=8 --suffix _celular`).
-Depois: `deliver.py stills`. Também regravar `g01_montagem` (o roteiro já tem `zoom 0.82` para a câmera não passar atrás de
-um móvel no giro final) e rodar `deliver.py clips`.
+Refeitas depois (2026-11-27, com o OK do Marco): `play-day-pt/en-1600/960` (roteiro `c01_dia_costa_hud`, PT e EN),
+`play-mobile-960` (controles na tela, 2400x1080 → 960x432) e `g01_montagem` regravado (zoom no giro final);
+`clip-build*` gerados de novo.
 
 ### O que mudar no `index.html` (para a T-517)
 
@@ -122,3 +120,25 @@ um móvel no giro final) e rodar `deliver.py clips`.
   (`-4x3.webp`) para cartão pequeno. Nomes e donos conferidos com o site (iguais).
 - Trailer e pôster: mesmos nomes (`trailer-pt.mp4`, `trailer-en.mp4`, `trailer-poster.webp`) depois da aprovação do roteiro.
 - `m-*.mp3`: não mexidos (T-517 decide; regra: música só mencionada).
+
+## 7. Trailer (montado em 2026-11-27, roteiro aprovado)
+
+Montagem: `"$PY" -I tools/cinema/trailer.py titles|full|short|vertical|poster|qc [--lang pt|en] [--h 1080|1440]` (planos no
+topo do arquivo; letreiros PNG pelo Godot com as fontes do jogo; música `f12_daichi` 0:00–0:08,5 + 2:05–3:13 com fusão de 1 s,
+som do jogo a 40% por baixo, `loudnorm` −14 LUFS / pico −1,5 dBTP). Os cortes seguem o roteiro; **não foram alinhados por
+detecção automática de batida** (ajuste fino na tabela FULL, se o Marco quiser).
+
+| Arquivo | Onde | Tamanho | Formato |
+| --- | --- | --- | --- |
+| `trailer-pt.mp4`, `trailer-en.mp4` (mestres) | `video/work/` (fora do Git) | 165 MB cada | 1920x1080 60 fps H.264 CRF 18 +faststart, AAC 192k, 75,0 s |
+| `trailer-pt-1440.mp4`, `trailer-en-1440.mp4` | `video/work/` | 320 MB cada | 2560x1440 60 fps CRF 18 |
+| `trailer-pt.mp4`, `trailer-en.mp4` (site, mesmos nomes) | `a/` | 40,2 MB cada | 1080p60, CRF 23 com teto de 5 Mbit/s |
+| `trailer-pt-15s.mp4`, `trailer-en-15s.mp4` | `a/` (+ mestre em `video/work/`) | 8,2 MB cada | 15 s |
+| `trailer-pt-vertical.mp4`, `trailer-en-vertical.mp4` | `a/` (+ mestre) | 11,1 MB cada | 1080x1920, 20 s |
+| `trailer-poster.webp` (mesmo nome) | `a/` | 77 KB | 1280x720: caminhão herói na garagem com o logo |
+
+QC (`trailer.py qc`): folhas `video/work/trailer-*_qc.png` (1 quadro a cada 2 s; a do PT está em `docs/capturas_t515/`).
+Quadros pretos só nas cartelas de propósito (41–44 s "7 chefes. 12 fases."; fim da vertical). Volume: 75 s = −13,5 LUFS,
+pico −1,5 dBFS; 15 s = −14,9 LUFS; vertical = −14,2 LUFS. Sem FPS/depuração; textos inteiros. Duração exata 75,0 / 15,0 / 20,0 s.
+Pontos fracos conhecidos: letreiros do terço de baixo caem perto da legenda de fala do rival em 2 tomadas; a batida acontece
+um pouco de lado; o letreiro "KAIDO GARAGE" aparece no giro da garagem (fica, decisão do Marco).

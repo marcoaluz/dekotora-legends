@@ -1,4 +1,10 @@
-# Roteiro do trailer (T-515, parte C) — ESPERANDO APROVAÇÃO DO MARCO
+# Roteiro do trailer (T-515, parte C) — APROVADO (Marco, 2026-11-27)
+
+Decisões: música **A (`f12_daichi`)**; todas as músicas do jogo são do Marco (Suno, assinatura paga: `docs/LICENCAS.md`);
+multiplayer simulado com a marca discreta "imagem ilustrativa" / "illustrative footage" no canto; caminhão herói do
+clipe nas corridas; textos PT/EN como abaixo; letreiro "KAIDO GARAGE" do galpão **fica** ("aceito o nome"). Montagem:
+`tools/cinema/trailer.py` (planos FULL/SHORT/VERTICAL no topo do arquivo). Na montagem a cena final (1:08–1:13) usa o giro
+de 360° do caminhão herói na garagem com o neon aceso, no lugar da órbita do entardecer (que foi gravada com HUD).
 
 Trailer de **75 s** em português e inglês (mesmas imagens, só os letreiros mudam). Feito só com gravações do jogo de
 verdade (modo cinema, `tools/cinema/shots/`), 1080p60 H.264 (CRF 18, `+faststart`) e cópia 1440p.
@@ -6,9 +12,7 @@ Nada de preço, data de lançamento, carga preciosa, temporadas futuras ou recur
 
 ## Música (precisa da escolha do Marco)
 
-Regra: só trilha do jogo com licença confirmada. Hoje só as 12 músicas da Campanha têm registro (`docs/LICENCAS.md`:
-Suno, plano pago, direitos afirmados pelo Marco). Fretes (T-513), as músicas do ElevenLabs (menu, garagem, corrida,
-chefe) e a assinatura estão **a confirmar**: não entram.
+Atualizado: o Marco declarou que todas as músicas do jogo são dele (Suno, assinatura paga). Escolhida a opção A.
 
 | Opção | Faixa | Trecho | Por quê |
 | --- | --- | --- | --- |

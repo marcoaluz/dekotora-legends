@@ -69,7 +69,13 @@ func _label(text: String, font_path: String, px: int, col: Color, outline: int) 
 
 
 func _build(d: Dictionary) -> void:
-	var k: float = _size.y / 1080.0
+	var k: float = minf(_size.y / 1080.0, _size.x / 1920.0 * 1.6)
+	if d.has("small"):                              # marca discreta no canto (ex.: imagem ilustrativa)
+		var sm := _label(String(d["small"]), "res://assets/fonts/BarlowSemiCondensed-Medium.ttf", int(26 * k), Color(0.91, 0.93, 0.96, 0.8), int(5 * k))
+		sm.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		sm.size = Vector2(_size.x - 40 * k, 40 * k)
+		sm.position = Vector2(0, _size.y - 64 * k)
+		_vp.add_child(sm)
 	var title: String = String(d.get("title", ""))
 	var line: String = String(d.get("line", ""))
 	var y: float = _size.y * (0.70 if String(d.get("pos", "low")) == "low" else 0.40)

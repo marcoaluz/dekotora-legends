@@ -2127,3 +2127,9 @@ Formato em `docs/AGENTES.md`.
 - Achados: (1) `--resolution` é ignorado (override 1440 do projeto) → `game/override.cfg` temporário + janela sem borda; (2) `andon_ichiban_dx`, `andon_kanji`, `andon_big_panel` estão fora de linha; (3) o galpão da garagem ainda mostra o letreiro "KAIDO GARAGE" (nome antigo, na malha `hall_neon_pink`).
 - Pendente (o lote foi parado pelo sistema por pouca memória; não reiniciei sozinho): gravar `c01_dia_costa_hud` (PT e EN) → play-day-*, `a01 ... _celular` → play-mobile, regravar `g01_montagem` (zoom no giro); comandos em VIDEO_PRODUCAO seção 6.
 - Decisão pendente: roteiro do trailer (música A f12_daichi / B f05_miyuki / C f11_renji; multiplayer simulado com bots; textos PT/EN; letreiro KAIDO GARAGE; caminhão herói) e aprovação das fotos dos chefes.
+
+## 2026-11-27 11:40 · T-515 · especialista · CONCLUÍDA
+- Feito: licenças (todas as músicas do jogo = do Marco, Suno pago, declaração dele); roteiro aprovado registrado (música A f12_daichi, multiplayer simulado com "imagem ilustrativa", letreiro KAIDO GARAGE fica, fotos dos chefes aprovadas); gravadas as 3 pendentes (c01 dia PT/EN, a01 celular, g01 com zoom) uma por vez; capturas play-day-pt/en e play-mobile refeitas; trailer PT e EN 75 s (mestres 1080p60 CRF 18 e 1440p em video/work, versões do site no a/), versão 15 s, vertical 9:16 20 s, pôster.
+- Arquivos: docs/LICENCAS.md, game/assets/LICENCAS.md, docs/{VIDEO_PRODUCAO,TRAILER_ROTEIRO,DECISOES,ROADMAP,STATUS}.md, tools/cinema/{trailer,deliver}.py, game/tools_dev/video_titles_t515.gd, site a/ (trailer-*, play-day-*, play-mobile-960, clip-build*), docs/capturas_t515/.
+- Validação: QC do trailer.py (folhas 1 quadro/2 s, blackdetect só nas cartelas de propósito, −13,5 LUFS / pico −1,5 dBFS no 75 s; durações exatas); folhas conferidas a olho.
+- Decisão pendente: nenhuma. Observação: os MP4 do site (~120 MB no total) vão para o Git normal (não há LFS para .mp4).
