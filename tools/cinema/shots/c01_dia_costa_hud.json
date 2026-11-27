@@ -1,0 +1,33 @@
+{
+ "name": "c01_dia_costa_hud",
+ "scene": "race",
+ "title": "Captura do site: dia na costa com HUD (PT e EN)",
+ "route": "kanto_1_coast",
+ "climate": "day",
+ "truck": "hero",
+ "hud": true,
+ "seed": 7,
+ "no_events": true,
+ "start_m": 700,
+ "start_speed": 24,
+ "duration_s": 10,
+ "pre_s": 0.0,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  }
+ ],
+ "events": [
+  {
+   "at": 2,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 5,
+   "do": "passing",
+   "dur": 1.0
+  }
+ ]
+}

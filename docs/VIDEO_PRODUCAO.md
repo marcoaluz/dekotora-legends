@@ -86,3 +86,43 @@ Novos (T-515): `boss-truck-NN-nX.webp` (1600x900), `-960.webp` (960x540) e `-4x3
 | `chrome_dynasty_signature` (assinatura, T-421) | não registrada em `LICENCAS.md` | **Não** (a confirmar) |
 
 As gravações brutas têm a música que o jogo toca na hora (inclusive as "a confirmar"); a montagem troca a trilha.
+
+## 6. Gravações feitas (2026-11-27) e entrega ao site
+
+Tabela completa (arquivo, o que mostra, roteiro, resolução, duração, tamanho, tempo para gravar): `video/raw/INDEX.md`
+(gerada por `tools/cinema/deliver.py index`; os AVI ficam fora do Git, ~13 GB no total).
+
+- **19 gravações brutas em 2560x1440 60 fps, sem música do jogo**: a01 noite na costa (com e sem HUD), a02 dia na montanha
+  (com e sem HUD), a03 entardecer/ponte, a04 chuva no viaduto e túnel (com e sem HUD), a05 chuva na montanha/túnel, a06 cabine,
+  a07/a08/a09 duelos com Daigo Tanaka, Miyuki Kanzaki e Daichi Shirogane (abertura cheia, guardiões, placas, largada),
+  a10 quatro caminhões (**simulação com bots**), a11 frete r03, a12 resultado com recibo, g01 montagem na garagem,
+  m01 menu (parada 24h), m02 mercado de fretes, m03 diálogo da Campanha. Tempo de gravação: 1 min 40 s a 5 min 20 s cada.
+- **Nada ficou abaixo de 1440p.** O 4K não foi usado (ver seção 2).
+
+| Arquivo novo em `a/` | Tamanho | Formato | De onde |
+| --- | --- | --- | --- |
+| `clip-lanes.mp4` + `.webp` | 4,3 MB / 191 KB | H.264 1280x720 30 fps, 12,5 s, AAC (som do jogo, sem música) | a01, HUD atual |
+| `clip-crash.mp4` + `.webp` | 4,0 MB / 101 KB | idem, 11,5 s | a01 (batida, peças, dano no HUD) |
+| `clip-build.mp4` / `.webm` + `.webp` | 7,1 / 6,6 MB / 78 KB | H.264 e VP9 1280x720, 38 s, sem legenda | g01 inteiro |
+| `clip-build-loop.mp4` / `.webm` + `.webp` | 3,2 / 2,7 MB / 67 KB | 12 s, sem som (giro de 360° com o neon aceso) | g01 26–38 s |
+| `play-night-1600/960.webp`, `play-cockpit-960.webp`, `menu-1600/960.webp`, `result-1600/960.webp`, `freight-1600/960.webp` | 30–200 KB | mesmos nomes e tamanhos de antes, sem FPS, HUD e nomes atuais | a01, a06, m01, a12, m02 |
+| `boss-truck-NN-nX.webp` (+ `-960`, `-4x3`) | 2,9 MB os 36 | 1600x900 / 960x540 / 1200x900 | fotos dos chefes (aprovação) |
+
+**Ainda NÃO refeitas** (o lote foi parado pelo sistema por falta de memória antes delas; precisam de uma janela do Godot
+por vez): `play-day-pt/en-1600/960` (roteiro `c01_dia_costa_hud.json`, gravar com e sem `--set 'lang="en"' --suffix _en`) e
+`play-mobile-960` (`a01_noite_costa.json --res 2400x1080 --set 'args=["--touch"]' --set duration_s=8 --suffix _celular`).
+Depois: `deliver.py stills`. Também regravar `g01_montagem` (o roteiro já tem `zoom 0.82` para a câmera não passar atrás de
+um móvel no giro final) e rodar `deliver.py clips`.
+
+### O que mudar no `index.html` (para a T-517)
+
+- `clip-lanes` / `clip-crash`: mesmos nomes; agora 1280x720 (trocar `width="854" height="480"` por `1280`/`720`).
+- Clipe de montagem: laço sem som no lugar de destaque da garagem
+  `<video autoplay muted loop playsinline poster="a/clip-build-loop.webp"><source src="a/clip-build-loop.webm" type="video/webm"><source src="a/clip-build-loop.mp4" type="video/mp4"></video>`
+  e a versão inteira com `controls` (`clip-build.webm`/`.mp4`, pôster `clip-build.webp`).
+- Caminhões dos chefes: em cada `<article class="boss">`, uma faixa com as fotos
+  `<img src="a/boss-truck-01-n1-960.webp" srcset="a/boss-truck-01-n1-960.webp 960w, a/boss-truck-01-n1.webp 1600w">`
+  e legenda "Nível 1" / "Nível 2" (chefes 1 a 5); chefes 6 (Renji Kuroda) e 7 (Daichi Shirogane) só `-n1`. Recorte 4:3
+  (`-4x3.webp`) para cartão pequeno. Nomes e donos conferidos com o site (iguais).
+- Trailer e pôster: mesmos nomes (`trailer-pt.mp4`, `trailer-en.mp4`, `trailer-poster.webp`) depois da aprovação do roteiro.
+- `m-*.mp3`: não mexidos (T-517 decide; regra: música só mencionada).

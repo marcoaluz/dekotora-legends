@@ -19,8 +19,8 @@ FFMPEG = os.environ.get("FFMPEG", r"C:\Program Files\DownloadHelper CoApp\ffmpeg
 # (gravacao, segundo, nome no site sem extensao, [(largura, altura), ...])
 STILLS = [
     ("a01_noite_costa", 4.0, "play-night", [(1600, 900), (960, 540)]),
-    ("a02_dia_montanha", 8.0, "play-day-pt", [(1600, 900), (960, 540)]),
-    ("a02_dia_montanha_en", 8.0, "play-day-en", [(1600, 900), (960, 540)]),
+    ("c01_dia_costa_hud", 6.0, "play-day-pt", [(1600, 900), (960, 540)]),
+    ("c01_dia_costa_hud_en", 6.0, "play-day-en", [(1600, 900), (960, 540)]),
     ("a06_cabine", 5.0, "play-cockpit", [(960, 540)]),
     ("a01_noite_costa_celular", 4.0, "play-mobile", [(960, 432)]),
     ("m01_menu_parada", 2.0, "menu", [(1600, 900), (960, 540)]),
@@ -74,11 +74,11 @@ def clips(dry):
         common = [FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-ss", "%.3f" % a, "-i", s, "-t", "%.3f" % dur,
                   "-vf", "scale=1280:720:flags=lanczos,fps=30"]
         audio = ["-an"] if o.get("mute") else ["-c:a", "aac", "-b:a", "128k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
-        run(common + ["-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+        run(common + ["-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "2500k", "-bufsize", "5000k", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
             + audio + [base + ".mp4"], dry)
         if o.get("webm"):
             aw = ["-an"] if o.get("mute") else ["-c:a", "libopus", "-b:a", "96k"]
-            run(common + ["-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-row-mt", "1", "-deadline", "good",
+            run(common + ["-c:v", "libvpx-vp9", "-crf", "36", "-b:v", "2000k", "-row-mt", "1", "-deadline", "good",
                           "-cpu-used", "4"] + aw + [base + ".webm"], dry)
         pt = a + float(o.get("poster", 1.0))
         run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-ss", "%.3f" % pt, "-i", s, "-frames:v", "1",
@@ -95,7 +95,7 @@ def index(dry):
                 d = json.loads(line)
             except ValueError:
                 continue
-            if d["name"].endswith("_teste"):
+            if d["name"].endswith("_teste") or not os.path.exists(os.path.join(RAW, d["name"] + ".avi")):
                 continue
             rows[d["name"]] = d                            # a ultima gravacao de cada nome vale
     lines = ["# Gravacoes brutas (T-515, modo cinema)", "",

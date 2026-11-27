@@ -2400,3 +2400,22 @@ Armadilhas:
 - Testes `-- --only=freight_routes_t513` (11; o da calibração roda o bot nas 10 rotas, ~1 min), `freight_t334`, `test_contracts`.
 - Editor: `scenes/creator/freight_editor.tscn` (aba "Rotas de frete" a partir de FASES); `stage_editor.gd write_map()` põe as rotas
   no `docs/MAPA_FASES_PERSONAGENS.md`.
+
+## Modo cinema: gravar vídeo e fotos (T-515)
+
+- Porta única `CinemaHook.create(owner, "race"|"garage"|"menu")` (`scripts/debug/cinema_hook.gd`): só em build de depuração
+  com `-- --cinema=ABS.json`; o código fica em `scripts/cinema/` (fora dos 3 presets: `exclude_filter`). Nunca cite classes de
+  `scripts/cinema/` no código do jogo (chame por `call()`), como o Modo Criador.
+- Gravar: `"$PY" -I tools/cinema/record.py tools/cinema/shots/<roteiro>.json [--res WxH] [--set chave=json] [--suffix _x]`
+  (Movie Maker com JANELA; `game/override.cfg` temporário impõe a resolução porque `window_width_override=1440` do projeto
+  ignora o `--resolution`; corta nas marcas `CINEMA_MARK`; música do jogo mutada por padrão `--opt=music_volume=0.0`).
+  Folha: `tools/cinema/sheet.py`; entrega ao site: `tools/cinema/deliver.py`. Guia das chaves: `tools/cinema/README.md`.
+- 2560x1440 grava a ~7% do tempo real (40 s ≈ 10 min); 4K a 4% e 49 MB/s. Uma gravação por vez (Godot ~4 GB).
+- ffmpeg do PC: `C:\Program Files\DownloadHelper CoApp\ffmpeg.exe` (n6.0, sem `drawtext`/libass: textos de vídeo saem do
+  Godot em PNG e entram com `overlay`).
+- **Armadilha**: `--check-only -s` em script que usa autoload (Settings, AudioBus, Net) acusa "Identifier not found" falso;
+  valide rodando a cena. Class_name nova em `scripts/cinema/` precisa de `--import` antes (senão "not declared in scope").
+- **Armadilha**: janela/`root.size` maior que o monitor não muda a tempo num `-s`; para imagem de tamanho exato use uma
+  `SubViewport` (`tools_dev/labeled_sheet_t515.gd`, folha com legenda).
+- **Armadilha**: o galpão da garagem (`garage_hall.glb`) tem o letreiro "KAIDO GARAGE" juntado na malha `hall_neon_pink`
+  (não dá para esconder só ele); nas fotos dos chefes a câmera alta (el 13°) deixa o letreiro fora do quadro.
