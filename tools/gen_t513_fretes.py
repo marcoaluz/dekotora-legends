@@ -30,10 +30,11 @@ CSV_FIELDS = ["fase", "pasta_origem", "arquivo_original", "arquivo_final", "dura
 MUSIC_RES = "res://assets/audio/music/frete/"
 SRC_FOLDER = "Fretes"                         # docs/Fretes/ (cópia dos .mp3 do Marco, fora do jogo)
 
+# Nomes sem "Shōnan" e "Hakone": esses já são das fases dos chefes (Costa de Shōnan, Serra de Hakone).
 # id, trecho, hora, clima ("" = seco), trânsito (0 leve, 1 normal, 2 pesado), kanji (só mundo), nome pt, nome en,
 # arquivo original (docs/Fretes/), título original
 ROUTES = [
-    ("r01", "kanto_1_coast", "night", "", 0, "湘南海岸", "Litoral de Shōnan", "Shōnan Coast",
+    ("r01", "kanto_1_coast", "night", "", 0, "茅ヶ崎海岸", "Praia de Chigasaki", "Chigasaki Beach",
      "1 - 夢桜 — Yumezakura.mp3", "夢桜 — Yumezakura"),
     ("r02", "kanto_1_coast", "night", "", 1, "小田原港", "Porto de Odawara", "Odawara Harbor",
      "4 - 涙の港 — Namida no Minato.mp3", "涙の港 — Namida no Minato"),
@@ -49,7 +50,7 @@ ROUTES = [
      "8 - 青春の残響 (Seishun no Zankyō).mp3", "青春の残響 (Seishun no Zankyō)"),
     ("r08", "kanto_3_mountain", "day", "", 0, "富士五湖", "Lagos do Fuji", "Fuji Lakes",
      "9 - 風の行方 — Kaze no Yukue.mp3", "風の行方 — Kaze no Yukue"),
-    ("r09", "kanto_3_mountain", "day", "", 1, "箱根", "Serra de Hakone", "Hakone Range",
+    ("r09", "kanto_3_mountain", "day", "", 1, "富士宮", "Estrada de Fujinomiya", "Fujinomiya Road",
      "7 - 蒼炎 — Sōen.mp3", "蒼炎 — Sōen"),
     ("r10", "kanto_3_mountain", "day", "", 2, "御殿場", "Subida de Gotemba", "Gotemba Climb",
      "10 - 鬼神の宴 — Kishin no Utage.mp3", "鬼神の宴 — Kishin no Utage"),
