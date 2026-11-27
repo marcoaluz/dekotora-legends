@@ -69,7 +69,7 @@ func test_resolver_falls_back_by_mood_and_never_breaks() -> void:
 
 func test_every_rival_and_boss_has_a_complete_voice() -> void:
 	var rivals: Array[RivalDef] = _all_rivals()
-	check(rivals.size() >= 11, "8 chefes + 3 rivais comuns")
+	check(rivals.size() >= 10, "7 chefes + 3 rivais comuns (boss_kanto saiu no editor, cf6aefee)")
 	for rv in rivals:
 		check(VoiceBank.voice(rv.voice) != null, "%s: voz %s existe" % [rv.id, rv.voice])
 		check(VoiceReady.complete(rv.voice), "%s: voz %s com todas as falas da corrida (faltam %s)" % [rv.id, rv.voice,
