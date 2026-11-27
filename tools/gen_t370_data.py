@@ -2,7 +2,8 @@
 """T-370 / T-380: o REGISTRO DE PERSONAGENS (game/data/characters/<id>.tres) e as FASES (game/data/stages/<id>.tres).
 
 Uso (raiz do projeto, só biblioteca padrão):  python -I tools/gen_t370_data.py
-- Personagens: regrava sempre (esta tabela é a fonte). T-380: chefes renomeados (ids novos; os antigos ficam em
+- Personagens: T-513: só cria os que faltam; `--characters` regrava todos desta tabela (CUIDADO: a tabela está mais velha
+  que os .tres: retratos T-420 e vozes T-483 foram mudados direto neles). T-380: chefes renomeados (ids novos; os antigos ficam em
   game/scripts/data/id_aliases.gd para o save antigo continuar carregando) e os arquivos antigos saem.
 - Fases: as 12 da Campanha oficial (tools/campaign_story_t380.py). Cria as que faltam. Numa fase que já existe SÓ troca as linhas
   da música (`music`, `music_title`, `music_source`, `music_provisional`, `music_note`, lidas de tools/musicas.csv): o personagem,
@@ -170,8 +171,14 @@ def read_csv():
 def main():
     os.makedirs(CHARS_DIR, exist_ok=True)
     os.makedirs(STAGES_DIR, exist_ok=True)
+    import sys
     for c in CHARACTERS:
-        with open(os.path.join(CHARS_DIR, c[0] + ".tres"), "w", encoding="utf-8", newline="\n") as f:
+        # T-513: só cria o que falta (ou com --characters). Retratos e vozes mudaram depois nos .tres (T-420, T-483...) e
+        # esta tabela ficou velha: regravar sempre desfazia isso a cada "recalibrar tudo".
+        cp = os.path.join(CHARS_DIR, c[0] + ".tres")
+        if os.path.exists(cp) and "--characters" not in sys.argv:
+            continue
+        with open(cp, "w", encoding="utf-8", newline="\n") as f:
             f.write(char_tres(c))
         print("T370_PERSONAGEM", c[0])
     for old in OLD_CHARACTER_FILES:
