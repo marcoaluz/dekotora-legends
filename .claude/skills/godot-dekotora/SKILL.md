@@ -2434,3 +2434,7 @@ Armadilhas:
   `SubViewport` (`tools_dev/labeled_sheet_t515.gd`, folha com legenda).
 - **Armadilha**: o galpão da garagem (`garage_hall.glb`) tem o letreiro "KAIDO GARAGE" juntado na malha `hall_neon_pink`
   (não dá para esconder só ele); nas fotos dos chefes a câmera alta (el 13°) deixa o letreiro fora do quadro.
+
+## Tela de título (T-521)
+
+Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENTRAR / TOQUE PARA JOGAR. Flags: `-- --title` (forçar), `--no-title` (pular), `--title-account=` (simular conta), `--touch`, `--title-enter-after=` (entra sozinho, para captura). Capturas: `tools/capture_t521.sh`. Teste: `-- --only=title_screen_t521`.
