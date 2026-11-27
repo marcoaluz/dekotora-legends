@@ -2762,3 +2762,21 @@ cromados, iguais a antes.
 3. Se você já tinha posto outra cor nessas peças antes (ela não fazia nada), elas continuam cromadas e o valor pago voltou.
 4. Prints: `docs/capturas_t509/depois/folha_t510_frisos.png`, `folha_t510_frisos_triplos.png`, `folha_t510_trilhos.png`
    (em cima antes, embaixo depois).
+
+## T-514 · visão de dentro da cabine no celular (2026-11-26) — A CONFERIR (celular)
+
+Antes, no celular, a visão de dentro só ligava **segurando** o botão da câmera (ninguém descobre) ou pela opção "Começar a
+corrida dentro da cabine". Agora há um **botão com um volante**, logo acima do botão da câmera.
+
+**Como testar no celular:**
+1. Comece qualquer corrida (Campanha, frete, corrida rápida ou online). À direita, acima do botão da câmera, aparece o botão
+   redondo com o volante.
+2. Toque nele uma vez: a câmera vai para dentro da cabine, o botão fica **dourado** e aparece "VISÃO DE DENTRO" no alto.
+   Os pedais, as setas e os outros botões continuam no mesmo lugar e funcionando (dá para tocar com o acelerador apertado).
+3. Toque de novo (ou toque na câmera): volta para fora e o botão apaga. A próxima corrida começa onde você parou.
+4. Se o botão atrapalhar: Opções > Controles > Toque > desligue "Botão da visão de dentro" (segurar a câmera continua valendo).
+5. Canhoto (Opções > Controles > Canhoto): o botão vai junto para o lado esquerdo, acima da câmera.
+6. Prints: `docs/capturas_t514/` (20x9 = 2400x1080, 16x9 = 960x540; dentro/fora, dia/noite, Baixa, canhoto).
+
+**Diga se quiser outro lugar para o botão** (hoje: acima da câmera). Outras opções: virar mais uma câmera no botão da câmera,
+ou ficar no alto, ao lado da pausa.

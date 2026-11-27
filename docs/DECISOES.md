@@ -4299,3 +4299,23 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - Apontam para ele: f01, f06, `daigo_tanaka`, a rota `kanto_3_mountain`, as pinturas *ryu* e o kit `kit_daigo`.
 - `IdAliases.RIVALS` mantém `"boss_kanto"` -> `"boss_kanto_02"`: saves antigos e chamadas com o id velho continuam achando o chefe.
 - Rival ausente (apagado ou renomeado sem alias) vira bot genérico com aviso, via `RivalCatalog.find_or_stub(id, onde)`; o menu não quebra.
+
+## 2026-11-26 · T-514 · Visão de dentro da cabine também no celular (botão do volante)
+
+- **Antes**: no celular a 1ª pessoa (T-325) só ligava segurando o botão CÂMERA por 0,45 s (gesto escondido) ou por
+  Opções > Gráficos > "Começar a corrida dentro da cabine". O ícone do volante ao lado do ícone de câmera existe só no PC:
+  desde a T-362 o HUD do celular não mostra esses ícones.
+- **Agora**: botão redondo com o **volante**, logo **acima do botão CÂMERA** (mesma coluna, lado dos pedais; no modo canhoto
+  ele vai junto para o outro lado). Um toque liga ou desliga a visão de dentro. O botão fica aceso em dourado enquanto você
+  está dentro. Segurar a CÂMERA continua funcionando, e tocar na CÂMERA lá dentro volta para fora (igual à tecla C).
+  A escolha continua gravada (`Settings.cockpit_view`): a próxima corrida começa onde você parou.
+- **Opção nova**: Opções > Controles > Toque > "Botão da visão de dentro" (`Settings.touch_cockpit`, ligado por padrão).
+  Desligada, o botão some e o HUD se reorganiza na hora.
+- **Escolha do Claude (posição)**: acima da CÂMERA porque fica no alcance do polegar direito, longe do caminhão e das faixas,
+  sem cobrir os pedais, as setas nem o painel (o velocímetro grande do HUD já some dentro da cabine no celular). Outras
+  posições possíveis: (B) virar mais uma câmera no ciclo do botão CÂMERA (sem botão novo, mas são até 6 toques para chegar),
+  (C) no canto de cima, ao lado da PAUSA (longe do polegar). Para trocar: `TouchLayout.build` em
+  `game/scripts/input/touch_layout.gd` (bloco `out["cockpit"]`); os testes `touch_t362`, `hud_t202` e `touch_cockpit_t514`
+  conferem que nada se sobrepõe.
+- **Só visual local**: nada na simulação nem na rede, online funciona igual, **protocolo não mudou**. Sem `load()` novo: a
+  cabine já é montada no carregamento (T-325).

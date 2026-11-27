@@ -2363,3 +2363,16 @@ Armadilhas:
   apagar com `queue_free` (setas, placas, assentos) fica na árvore e cada `apply_loadout` varre mais nós (15 min em vez de
   1). Tire a peça e apague na hora o que estiver `is_queued_for_deletion()` (`_flush` em `tests/test_part_color_t509.gd`).
 - **Armadilha (heredoc)**: texto com crases num `<<EOF` sem aspas vira comando do bash. Use `<<'EOF'` ou a ferramenta Write.
+
+## Visão de dentro no celular: botão do volante (T-514)
+
+- Botão `cockpit` em `TouchLayout.build(hud, s, insets, lefty, cockpit=true)`: logo acima da CAMERA (mesma coluna, áreas de toque
+  a 1 unidade). Está em `TouchLayout.TAPS` (vale ao soltar perto do botão). `TouchControls.tapped("cockpit")` →
+  `race_scene_3d._on_touch_tap` → `CockpitGlue.toggle()`; `CockpitGlue.toggled(wanted)` acende o botão (`TouchControls.set_lit`).
+- Toda tecla/botão que entra ou sai da cabine passa por `CockpitGlue.toggle()` (F, ícone do PC, segurar CAMERA, C dentro,
+  botão da tela); nunca escreva `wanted` direto, senão a luz do botão da tela fica errada.
+- Opção `Settings.touch_cockpit` entra em `TouchControls.layout_key()` (o HUD refaz o layout). Botão novo nos controles na tela:
+  rode `touch_t362`, `hud_t202`, `combo_scene_t321` (o combo embaixo dos relógios no 20:9 tem só ~1 unidade de folga acima
+  do volante) e `hint_t362`.
+- `--touch-lefty` força o canhoto sem gravar (capturas). Prints `bash tools/capture_t514.sh [PASTA] [casos]`; teste
+  `-- --only=touch_cockpit_t514`.
