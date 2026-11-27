@@ -1,7 +1,7 @@
 # Roadmap futuro — Chrome Dynasty - Truck Dekotora
 
 Documento de produto (o que vem depois da demo). Não confundir com `ROADMAP.md`, que é o plano de construção por fases.
-Atualizado em 2026-11-26. Itens marcados "em estudo" dependem de teste e podem mudar. A mesma lista está na seção
+Atualizado em 2026-11-27 (aplicada na T-517). Itens marcados "em estudo" dependem de teste e podem mudar. A mesma lista está na seção
 Roadmap do site (`site/chrome-dynasty-site-v3/chrome-dynasty-site/index.html`).
 
 ## Plataformas
