@@ -1712,6 +1712,8 @@ func apply_race_result(res: Dictionary, route_id: String, truck: TruckSim) -> vo
 		if won:
 			rec["won"] = true
 		(profile["routes_done"] as Dictionary)[route_id] = rec
+	if String(pending_contract.get("froute", "")) != "":   # T-513: a rota feita agora nao volta no proximo sorteio
+		contracts_state()["last_froute"] = String(pending_contract["froute"])
 	if not pending_contract.is_empty() and String(res.get("outcome", "win")) != "win":
 		pending_contract = {}                     # derrota: o contrato continua no quadro para tentar de novo
 	if not pending_contract.is_empty():           # contrato concluido: historico + quadro novo
@@ -1809,6 +1811,10 @@ func start_stage(stage: CampaignStageDef) -> void:
 		if String(c["route"]) == String(stage.race_route_id()) and contract_block_reason_for_stage(c) == "":
 			if pending_contract.is_empty() or int(c["reward"]) > int(pending_contract["reward"]):
 				pending_contract = (c as Dictionary).duplicate()
+	if pending_contract.has("froute"):            # T-513: a fase corre a pista e o prazo DELA (a rota de frete e so do Mercado)
+		pending_contract.erase("froute")
+		pending_contract["deadline_s"] = roundf(pending_route.deadline() * (Contracts.PERISHABLE_DEADLINE
+			if String(pending_contract.get("trait", "")) == "perishable" else 1.0)) if pending_route != null else 0.0
 
 
 ## Como contract_block_reason, mas sem a recusa do rival da ROTA (na etapa o rival e o da etapa).
@@ -1882,9 +1888,18 @@ func contracts_state() -> Dictionary:
 ## liberado: trocar de bau para graneleira na garagem, por exemplo, sorteia um quadro novo; T-145).
 func contract_board() -> Array:
 	var st: Dictionary = contracts_state()
-	if (st["list"] as Array).is_empty() or not board_serves_body(st["list"]):
+	if (st["list"] as Array).is_empty() or not board_serves_body(st["list"]) or _board_needs_froutes(st["list"]):
 		refresh_contracts(false)
 	return st["list"]
+
+
+## T-513: quadro salvo antes das rotas de frete (contrato sem "froute" num trecho que tem rotas): sorteia de novo uma vez.
+func _board_needs_froutes(list: Array) -> bool:
+	var pool: Dictionary = Contracts.freight_pool()
+	for c in list:
+		if not (c as Dictionary).has("froute") and pool.has(String((c as Dictionary).get("route", ""))):
+			return true
+	return false
 
 
 ## Todo trecho que aparece no quadro tem pelo menos um contrato que o modelo atual leva (peso e tipo de carroceria)?
@@ -1904,7 +1919,8 @@ func board_serves_body(list: Array) -> bool:
 func refresh_contracts(save: bool = true) -> void:
 	var st: Dictionary = contracts_state()
 	st["seed"] = (int(st["seed"]) * 1103515245 + 12345) % 2147483647
-	st["list"] = Contracts.generate(int(st["seed"]), FreightMarket.all_routes(), route_unlocked, String(profile.get("body", "base")))
+	st["list"] = Contracts.generate(int(st["seed"]), FreightMarket.all_routes(), route_unlocked, String(profile.get("body", "base")),
+		String(st.get("last_froute", "")))        # T-513: a rota recem-feita fica fora deste sorteio
 	if save:
 		save_profile()
 		profile_changed.emit()

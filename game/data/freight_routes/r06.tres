@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 2
+id = &"r06"
+name_key = "froute.r06.name"
+kanji = "首都高環状線"
+order = 6
+route_id = &"kanto_2_viaduct"
+time_of_day = &"day"
+music = "res://assets/audio/music/frete/frete_06.ogg"
+music_title = "突き抜けろ (Tsukinukero)"
+music_source = "docs/Fretes/6 - 突き抜けろ (Tsukinukero).mp3"
+margin_s = 2.0
+extra_length_m = -1964.7
+calibrated_duration = 229.04
+calibrated_time_s = 231.17000000000002
+calibrated_length_m = 5185.3

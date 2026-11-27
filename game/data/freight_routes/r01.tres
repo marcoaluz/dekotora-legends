@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 0
+id = &"r01"
+name_key = "froute.r01.name"
+kanji = "湘南海岸"
+route_id = &"kanto_1_coast"
+time_of_day = &"night"
+music = "res://assets/audio/music/frete/frete_01.ogg"
+music_title = "夢桜 — Yumezakura"
+music_source = "docs/Fretes/1 - 夢桜 — Yumezakura.mp3"
+margin_s = 2.0
+extra_length_m = 7.1000000000000005
+calibrated_duration = 231.6
+calibrated_time_s = 233.57
+calibrated_length_m = 6257.1

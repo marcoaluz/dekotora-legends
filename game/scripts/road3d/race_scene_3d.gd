@@ -29,6 +29,7 @@ var _fx: Fx3D
 var _autoplay: bool = false
 var _countdown: float = 3.0
 var _stage_def: StageDef = null                  # T-370: a fase (musica, duracao, pista calibrada); null fora da campanha
+var _froute: FreightRouteDef = null              # T-513: a rota de frete do contrato (musica, hora/clima, transito, pista calibrada)
 var _steer_smooth: float = 0.0
 var _cargo_notice: Array[String] = []
 var _lights_state: bool = true
@@ -139,6 +140,9 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--route="):
 			route = load("res://data/routes/%s.tres" % a.substr(8)) as RouteDef
+	var demo_fr: RouteDef = RaceDemo.fake_freight_route(OS.get_cmdline_user_args(), gs)   # T-513: --froute=rNN
+	if demo_fr != null:
+		route = demo_fr
 	online = not Net.pending_setup.is_empty() and Net.online
 	if online:
 		route = load("res://data/routes/%s.tres" % Net.pending_setup["rules"]["route"]) as RouteDef
@@ -150,6 +154,13 @@ func _ready() -> void:
 		_stage_def = _load_stage_def()                  # T-370: campanha = pista calibrada para a musica da fase
 		if _stage_def != null:
 			route = RouteStretch.extended(route, _stage_def.extra_length_m, _stage_def.time_limit())
+		else:
+			_froute = FreightRace.route_for(gs, route, _quick())   # T-513: frete = pista calibrada para a musica da rota
+			if _froute != null:
+				route = _froute.race_route()
+				print("FRETE_T513 rota=%s trecho=%s km=%.2f musica=%s (%s) clima=%s transito=%d" % [_froute.id, _froute.route_id,
+					route.length_m() / 1000.0, _froute.music.get_file() if _froute.has_music() else "-", _froute.stage_time_text(),
+					_froute.climate_id(), route.traffic])
 		var track: Track = route.build_track() if route != null else Track.make_test_track()
 		if "--no-sections" in OS.get_cmdline_user_args():  # T-153 depuracao: pista sem os trechos de 2 faixas (medir custo)
 			track.set_lane_sections([])
@@ -623,6 +634,8 @@ func _resolve_time_of_day() -> TimeOfDay:
 	var cl: String = RaceClimate.of_route(route)
 	if _stage() != null:                          # T-313: etapa da Campanha (o chefe de Kanto corre a noite)
 		cl = _stage().climate_id()                # T-380: hora + chuva da fase (f03 dia com chuva, f08, f10)
+	elif _froute != null:
+		cl = _froute.climate_id()                 # T-513: hora + chuva da rota de frete
 	elif online:
 		var oc: String = RaceClimate.sanitize((Net.pending_setup.get("rules", {}) as Dictionary).get("climate", ""))
 		if oc != "":
@@ -658,7 +671,7 @@ func _setup_audio() -> void:
 		elif not tod.headlights:
 			music = "race_day_rock"
 	_audio.setup(sim.trucks[player], EngineSounds.from_descriptor(gs.truck_descriptor(), EngineSounds.player_legacy()), music,
-		_stage_def.stream() if _stage_def != null else null)   # T-298: "old" = ElevenLabs; T-370: musica da fase = relogio da corrida
+		_stage_def.stream() if _stage_def != null else FreightRace.stream_of(_froute))   # T-298; T-513: musica do frete (sem = a de antes): "old" = ElevenLabs; T-370: musica da fase = relogio da corrida
 	for k in range(_trucks.size()):
 		if k != player:
 			if not online:

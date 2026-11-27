@@ -57,6 +57,23 @@ func _init(args: PackedStringArray) -> void:
 
 
 ## `--contract=ceramica`: contrato de teste com esse tipo de carga (para ver o aviso, o prazo e a perda de carga sem passar pelo Mercado).
+## T-513 (depuracao/capturas): `--froute=r03` corre a rota de frete r03 como se o contrato dela tivesse sido aceito (trecho,
+## hora/clima, transito, pista calibrada e musica). Devolve o trecho base (null = sem a flag ou rota inexistente).
+static func fake_freight_route(args: PackedStringArray, gs: Node) -> RouteDef:
+	for a in args:
+		if a.begins_with("--froute="):
+			var fr: FreightRouteDef = FreightRouteCatalog.find(a.substr(9))
+			if fr == null or fr.route() == null:
+				return null
+			var base: RouteDef = load("res://data/routes/%s.tres" % fr.route_id) as RouteDef
+			gs.set("pending_stage", null)
+			gs.set("pending_contract", {"id": "demo_froute", "froute": String(fr.id), "route": String(fr.route_id), "origin": "Origem",
+				"destination": "Destino", "cargo": "madeira", "weight_t": 4.0, "reward": base.freight, "fragility": 1.0, "trait": "normal",
+				"needs": "any", "deadline_s": fr.deadline()})
+			return base
+	return null
+
+
 static func fake_contract(args: PackedStringArray, route: RouteDef) -> Dictionary:
 	for a in args:
 		if a.begins_with("--contract="):

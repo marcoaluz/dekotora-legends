@@ -2,7 +2,8 @@
 """T-380: copia as músicas das fases de docs/Personagens/ para game/assets/audio/music/, convertidas para .ogg (Vorbis).
 
 Uso (raiz do projeto, Git Bash):  "$BLENDER" -b --factory-startup --python tools/converter_musicas_t380.py [-- --force]
-Lê tools/musicas.csv (fase, pasta_origem, arquivo_original, arquivo_final, ...). Roda dentro do Blender só pelo módulo `aud`
+Lê tools/musicas.csv (fase, pasta_origem, arquivo_original, arquivo_final, ...). T-513: linhas rNN = rotas de frete (origem
+docs/<pasta_origem>/ = docs/Fretes/, final "frete/frete_NN.ogg" dentro de game/assets/audio/music/). Roda dentro do Blender só pelo módulo `aud`
 (ffmpeg embutido: lê MP3 e grava OGG Vorbis, sem instalar nada). Pula o arquivo final que já existe e é mais novo que a origem
 (`--force` converte tudo de novo). A duração NÃO é escrita aqui: o Godot lê do .ogg (AudioStream.get_length()) e o
 tools_dev/calibrar_pista.gd grava a coluna duracao_s. Depois rode `bash tools/recalibrar_tudo.sh`.
@@ -28,7 +29,10 @@ def main():
     for row in rows:
         sid = row["fase"].strip()
         src = os.path.join(SRC, row["pasta_origem"], row["arquivo_original"])
+        if sid.startswith("r"):                       # T-513: rotas de frete (r01..): origem em docs/Fretes/, final em music/frete/
+            src = os.path.join(ROOT, "docs", row["pasta_origem"], row["arquivo_original"])
         dst = os.path.join(DST, row["arquivo_final"])
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
         if not os.path.exists(src):
             print("MUSICA %s: FALTA a origem %s" % (sid, src))
             bad += 1

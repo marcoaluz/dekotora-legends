@@ -64,6 +64,7 @@ func _toolbar() -> HBoxContainer:
 	RivalVoiceView.volume_slider(vol)                         # T-375: the editor's own volume
 	_tool(h, "creator.voice.bank", "volume-2", func() -> void: SceneFader.go(get_tree(), RivalVoiceView.BANK_SCENE), "Voices").tooltip_text = Tr.t("creator.voice.bank")
 	_tool(h, "creator.stage.export", "save", export_map, "Export")
+	_tool(h, "creator.tab.freight", "truck", func() -> void: SceneFader.go(get_tree(), "res://scenes/creator/freight_editor.tscn"), "Freight")   # T-513
 	_tool(h, "creator.tab.rivals", "users", func() -> void: SceneFader.go(get_tree(), CreatorGate.EDITOR_SCENE), "Rivals")
 	_tool(h, "creator.btn.menu", "house", func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"), "Menu")
 	return bar
@@ -341,16 +342,23 @@ static func map_markdown() -> String:
 		L.append("| %s | %s | %s (música %s) | %s | %s | %s | %s · %s | %s |" % ["**%s**" % s.id if s.boss else String(s.id), Tr.t(s.name_key),
 			s.stage_time_text() if s.has_music() else "—", s.duration_text() if s.has_music() else "—", mus,
 			c.display_name if c != null else "—", lv, Tr.t("route." + String(s.route_id)), Tr.t(RaceClimate.key(cl)), voice])
+	L.append("")
+	L.append(load("res://scripts/creator/freight_editor.gd").map_section())   # T-513: as rotas de frete no mesmo mapa
 	return "\n".join(L) + "\n"
 
 
 func export_map() -> String:
+	var path: String = write_map()
+	say(Tr.t("creator.stage.exported", [path]) if path != "" else "?")
+	return path
+
+
+## Writes docs/MAPA_FASES_PERSONAGENS.md (stages + T-513 freight routes); "" = could not write.
+static func write_map() -> String:
 	var path: String = ProjectSettings.globalize_path(MAP_DOC)
 	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
-		say("?")
 		return ""
 	f.store_string(map_markdown())
 	f.close()
-	say(Tr.t("creator.stage.exported", [path]))
 	return path

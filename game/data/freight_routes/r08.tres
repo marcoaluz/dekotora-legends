@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 0
+id = &"r08"
+name_key = "froute.r08.name"
+kanji = "富士五湖"
+order = 8
+route_id = &"kanto_3_mountain"
+time_of_day = &"day"
+music = "res://assets/audio/music/frete/frete_08.ogg"
+music_title = "風の行方 — Kaze no Yukue"
+music_source = "docs/Fretes/9 - 風の行方 — Kaze no Yukue.mp3"
+margin_s = 2.0
+extra_length_m = 2341.4
+calibrated_duration = 299.36
+calibrated_time_s = 301.07
+calibrated_length_m = 6741.4000000000005

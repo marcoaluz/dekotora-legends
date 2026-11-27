@@ -40,6 +40,7 @@ func test_music_gains_are_sane_and_point_to_real_tracks() -> void:
 		var found: bool = false
 		for ext in [".ogg", ".mp3", ".wav"]:
 			found = found or ResourceLoader.exists(MUSIC_DIR + String(k) + ext)
+			found = found or ResourceLoader.exists(MUSIC_DIR + "frete/" + String(k) + ext)   # T-513: musicas dos fretes
 		check(found, "%s: a faixa existe em assets/audio/music" % k)
 	for n in range(1, 13):                                   # as 12 musicas das fases estao todas la
 		var has: bool = false

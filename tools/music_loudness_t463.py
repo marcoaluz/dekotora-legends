@@ -306,7 +306,9 @@ def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--self-test" in args:
         self_test()
-    files = sorted(f for f in glob.glob(os.path.join(MUSIC_DIR, "*")) if os.path.splitext(f)[1] in (".mp3", ".ogg", ".wav"))
+    # T-513: + the freight route tracks (music/frete/frete_NN.ogg; the gain key is the file name, as for the stages)
+    files = sorted(f for f in glob.glob(os.path.join(MUSIC_DIR, "*")) + glob.glob(os.path.join(MUSIC_DIR, "frete", "*"))
+                   if os.path.splitext(f)[1] in (".mp3", ".ogg", ".wav"))
     rows = []
     gains = {}
     for f in files:

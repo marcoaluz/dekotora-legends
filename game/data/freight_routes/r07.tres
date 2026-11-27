@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 1
+id = &"r07"
+name_key = "froute.r07.name"
+kanji = "品川"
+order = 7
+route_id = &"kanto_2_viaduct"
+time_of_day = &"dusk"
+climate = "dusk_rain"
+music = "res://assets/audio/music/frete/frete_07.ogg"
+music_title = "青春の残響 (Seishun no Zankyō)"
+music_source = "docs/Fretes/8 - 青春の残響 (Seishun no Zankyō).mp3"
+margin_s = 2.0
+extra_length_m = -1708.5
+calibrated_duration = 228.6
+calibrated_time_s = 230.5
+calibrated_length_m = 5441.5

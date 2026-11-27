@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 0
+id = &"r03"
+name_key = "froute.r03.name"
+kanji = "真鶴岬"
+order = 3
+route_id = &"kanto_1_coast"
+time_of_day = &"night"
+climate = "night_rain"
+music = "res://assets/audio/music/frete/frete_03.ogg"
+music_title = "最後の灯 — Saigo no Akari"
+music_source = "docs/Fretes/3 - 最後の灯 — Saigo no Akari.mp3"
+margin_s = 2.0
+extra_length_m = 266.40000000000003
+calibrated_duration = 244.0
+calibrated_time_s = 245.8
+calibrated_length_m = 6516.4000000000005

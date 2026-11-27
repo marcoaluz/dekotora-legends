@@ -4,7 +4,9 @@ extends SceneTree
 ## que o bot de referência (caminhão médio, comportamento neutro, o MESMO para todas as fases) leve esse tempo, com erro de ±2 s.
 ## Grava o resultado na fase (extra_length_m...: por FASE, o RouteDef compartilhado não muda), escreve docs/CALIBRACAO_PISTAS.md
 ## e a coluna duracao_s de tools/musicas.csv (lida do arquivo, nunca digitada).
-## Uso (raiz do projeto): godot --headless --path game -s res://tools_dev/calibrar_pista.gd -- [--only=id1,id2] [--dry]
+## T-513: também as 10 ROTAS DE FRETE (data/freight_routes/rNN.tres, FreightRouteDef): referência = música + 2 s (a margem
+## delas), mesmo bot, mesma tolerância. `--only=r03` calibra só uma rota de frete; `--freight` só as rotas de frete.
+## Uso (raiz do projeto): godot --headless --path game -s res://tools_dev/calibrar_pista.gd -- [--only=id1,id2] [--freight] [--dry]
 ## Tudo de uma vez depois de trocar músicas ("recalibrar tudo"): bash tools/recalibrar_tudo.sh
 
 const DOC := "res://../docs/CALIBRACAO_PISTAS.md"
@@ -14,15 +16,22 @@ const CSV := "res://../tools/musicas.csv"
 func _initialize() -> void:
 	var only: PackedStringArray = PackedStringArray()
 	var dry: bool = false
+	var freight_only: bool = false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--only="):
 			only = a.substr(7).split(",")
 		elif a == "--dry":
 			dry = true
+		elif a == "--freight":
+			freight_only = true
 	StageDef.clear_cache()
 	var rows: Array[Dictionary] = []
 	var bad: int = 0
-	for s in StageCatalog.all():
+	var all: Array[StageDef] = []
+	if not freight_only:
+		all.append_array(StageCatalog.all())
+	all.append_array(FreightRouteCatalog.all())          # T-513: as rotas de frete, depois das fases
+	for s in all:
 		if not only.is_empty() and not only.has(String(s.id)):
 			continue
 		if not s.has_music() or s.route() == null:
@@ -42,14 +51,14 @@ func _initialize() -> void:
 			print("CALIBRA %s: AVISO duração %s fora de 2:30 a 6:00" % [s.id, s.duration_text()])
 		if not dry:
 			StageCalibrator.apply(s, res)
-			var err: int = StageCatalog.save(s)
+			var err: int = FreightRouteCatalog.save(s as FreightRouteDef) if s is FreightRouteDef else StageCatalog.save(s)
 			if err != OK:
 				push_error("não gravou a fase %s (erro %d)" % [s.id, err])
 		rows.append({"stage": s, "res": res})
-	if only.is_empty():
+	if only.is_empty() and not freight_only:
 		_write_doc(rows)
-		if not dry:
-			_write_csv_durations()
+	if not dry:
+		_write_csv_durations()
 	print("CALIBRA fim: %d fase(s), %d fora da tolerância%s" % [rows.size(), bad, " (modo --dry: nada gravado)" if dry else ""])
 	quit(1 if bad > 0 else 0)
 
@@ -75,7 +84,8 @@ func _write_csv_durations() -> void:
 		if ln.strip_edges() == "":
 			continue
 		var cols: Array = _csv_split(ln)
-		var s: StageDef = StageCatalog.find(String(cols[i_id]))
+		var sid: String = String(cols[i_id])
+		var s: StageDef = FreightRouteCatalog.find(sid) if sid.begins_with("r") else StageCatalog.find(sid)   # T-513
 		if s != null and s.has_music() and cols.size() > i_dur:
 			cols[i_dur] = "%.2f" % s.duration()
 		out.append(",".join(cols.map(func(c: Variant) -> String:
@@ -114,6 +124,31 @@ static func _csv_split(line: String) -> Array:
 	return out
 
 
+## T-513: the freight routes table (reference = music + 2 s; the traffic of each route counts in the bot's time).
+func _freight_doc(L: PackedStringArray, rows: Array[Dictionary]) -> void:
+	L.append("## Rotas de frete (T-513): música + 2 s")
+	L.append("")
+	L.append("Cada rota de frete (`game/data/freight_routes/rNN.tres`) dura a sua música **+ 2 s** (margem só dos fretes, `margin_s`; as fases dos chefes continuam com 5 s). Mesmo bot de referência, mesma tolerância de ±2 s. A carga do contrato (pesada, frágil) não muda o comprimento: o bot é sempre o mesmo. O trânsito da rota entra no tempo do bot. Prazo do contrato = referência × 1,2 (perecível × 0,8).")
+	L.append("")
+	L.append("| Rota | Nome | Música | Duração | Referência (música + 2 s) | Trecho base | Hora/clima | Trânsito | Rota base (km) | Comprimento (km) | Acréscimo (m) | Tempo do bot | Erro |")
+	L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+	for r in rows:
+		var fr: FreightRouteDef = r["stage"] as FreightRouteDef
+		if fr == null:
+			continue
+		var res: Dictionary = r["res"]
+		var head: String = "| %s | %s | %s | %s |" % [fr.id, Tr.t(fr.name_key), fr.music.get_file() if fr.music != "" else "—",
+			("%s (%.2f s)" % [fr.duration_text(), fr.duration()]) if fr.has_music() else "—"]
+		var place: String = " %s | %s | %s |" % [Tr.t("route." + String(fr.route_id)), Tr.t(RaceClimate.key(fr.climate_id())),
+			Tr.t("froute.traffic.%d" % fr.traffic_level())]
+		if res.is_empty():
+			L.append(head + " — |" + place + " — | — | — | — | sem música ou sem rota |")
+			continue
+		L.append(head + " %s |" % StageDef.mmss(float(res["ref_s"])) + place + " %.2f | %.2f | %+.0f | %s (%.2f s) | %+.2f s%s |" % [
+			float(res["base_length_m"]) / 1000.0, float(res["length_m"]) / 1000.0, float(res["extra_m"]), StageDef.mmss(float(res["time_s"])),
+			float(res["time_s"]), float(res["error_s"]), "" if bool(res["ok"]) else " (fora de ±2 s)"])
+
+
 func _write_doc(rows: Array[Dictionary]) -> void:
 	var L: PackedStringArray = PackedStringArray()
 	L.append("# Calibração das pistas (T-370, refeita na T-380)")
@@ -129,6 +164,8 @@ func _write_doc(rows: Array[Dictionary]) -> void:
 	for r in rows:
 		var s: StageDef = r["stage"]
 		var res: Dictionary = r["res"]
+		if s is FreightRouteDef:
+			continue
 		if res.is_empty():
 			L.append("| %s | %s | — | — | — | — | — | — | sem música ou sem rota |" % [s.id, s.music.get_file() if s.music != "" else "—"])
 			continue
@@ -136,6 +173,8 @@ func _write_doc(rows: Array[Dictionary]) -> void:
 			" (provisória)" if s.music_provisional else "", s.duration_text(), s.duration(), StageDef.mmss(float(res["ref_s"])),
 			float(res["base_length_m"]) / 1000.0, float(res["length_m"]) / 1000.0, float(res["extra_m"]), StageDef.mmss(float(res["time_s"])),
 			float(res["time_s"]), float(res["error_s"]), "" if bool(res["ok"]) else " (fora de ±2 s)"])
+	L.append("")
+	_freight_doc(L, rows)
 	L.append("")
 	L.append("## Quanto cada rota aguenta")
 	L.append("")
@@ -154,6 +193,8 @@ func _write_doc(rows: Array[Dictionary]) -> void:
 		var tm: float = ReferenceBot.time_for(RouteStretch.extended(rt, mn - rt.length_m()))
 		L.append("| %s | %.2f | %s | %.2f | %s | %s |" % [rt.id, rt.length_m() / 1000.0, StageDef.mmss(tn), mn / 1000.0, StageDef.mmss(tm),
 			StageDef.mmss(maxf(tm - StageDef.DEFAULT_MARGIN_S, 0.0))])
+	L.append("")
+	L.append("Nas rotas de frete a música mínima é o bot na rota mínima **menos 2 s** (a margem dos fretes).")
 	L.append("")
 	L.append("Aviso de duração: só quando a música fica fora de 2:30 a 6:00. Tempo limite da corrida de cada fase = tempo de referência × 1,25 (configuração da fase, `time_limit_mult`; não liga a nenhuma regra de economia).")
 	var path: String = ProjectSettings.globalize_path(DOC)

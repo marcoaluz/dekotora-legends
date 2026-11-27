@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 1
+id = &"r02"
+name_key = "froute.r02.name"
+kanji = "小田原港"
+order = 2
+route_id = &"kanto_1_coast"
+time_of_day = &"night"
+music = "res://assets/audio/music/frete/frete_02.ogg"
+music_title = "涙の港 — Namida no Minato"
+music_source = "docs/Fretes/4 - 涙の港 — Namida no Minato.mp3"
+margin_s = 2.0
+extra_length_m = -661.4000000000001
+calibrated_duration = 230.0
+calibrated_time_s = 232.27
+calibrated_length_m = 5588.6

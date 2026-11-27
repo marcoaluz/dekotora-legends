@@ -10,6 +10,9 @@ extends Control
 ## (FreightSheet) com ACEITAR em neon (o unico neon da tela). Tocar/clicar numa etiqueta escolhe; Enter/A numa etiqueta
 ## (foco do teclado/controle ja escolhe) aceita direto, como o ACEITAR da linha antiga; o neon aceita a escolhida.
 ## Barra de baixo: VOLTAR e ATUALIZAR em teclas, a placa do chefe (T-301) e o ultimo frete entregue num visor.
+## T-513: cada contrato aponta para uma das 10 ROTAS DE FRETE (FreightRouteDef): a etiqueta mostra o nome e a hora/clima
+## dela; a folha mostra o nome, a duracao (musica + 2 s) na placa de aco, hora/clima, transito e OUVIR (10 s de previa,
+## MusicPreview; a musica do menu abaixa enquanto toca).
 
 signal back_pressed
 signal contract_chosen(contract: Dictionary)
@@ -26,10 +29,15 @@ var selected: Dictionary = {}
 var _sel_info: Dictionary = {}
 var _sel_row: HBoxContainer
 var _rows: Array[HBoxContainer] = []
+var preview: MusicPreview                                   # T-513: the 10 s preview of the route's music
 
 
 func _ready() -> void:
 	_gs = get_node("/root/GameState")
+	preview = MusicPreview.new()
+	preview.name = "MusicPreview"
+	add_child(preview)
+	preview.changed.connect(_on_preview_changed)        # the key turns OUVIR/PARAR (also when the 10 s end by themselves)
 	FreightDebug.before(_gs)                           # --market-demo=... (so no perfil de demonstracao)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = GarageKit.theme()                          # fontes do kit (sem reserva japonesa, T-309)
@@ -254,11 +262,34 @@ func _select(row: HBoxContainer, animate: bool) -> void:
 	_sel_row = row
 	selected = row.get_meta("contract")
 	_sel_info = row.get_meta("info")
+	if preview != null:
+		preview.stop()
 	for r in _rows:
 		FreightKit.mark(r, r == row)
-	var neon: NeonButton = FreightSheet.build(ui["sheet"], ui["sheet_foot"], _sel_info, animate)
+	_show_sheet(animate)
+
+
+## The sheet of the chosen contract (again after OUVIR/PARAR: same sheet, the key changes).
+func _show_sheet(animate: bool) -> void:
+	var fid: String = String((_sel_info.get("froute", {}) as Dictionary).get("id", ""))
+	var listening: bool = preview != null and fid != "" and preview.playing_id == fid
+	var neon: NeonButton = FreightSheet.build(ui["sheet"], ui["sheet_foot"], _sel_info, animate, listen, listening)
 	neon.pressed.connect(func() -> void: _accept(selected))
 	ui["accept"] = neon
+	ui["listen"] = (ui["sheet"] as Node).find_child("Listen", true, false)
+
+
+## T-513: OUVIR = 10 s of the chosen contract's route music (again = stop). Returns true if it started.
+func listen() -> bool:
+	var fr: FreightRouteDef = _sel_info.get("froute_def") as FreightRouteDef
+	if fr == null or preview == null:
+		return false
+	return preview.toggle(String(fr.id), FreightRace.stream_of(fr))
+
+
+func _on_preview_changed(_id: String) -> void:
+	if is_instance_valid(_sel_row) and is_inside_tree():
+		_show_sheet.call_deferred(false)
 
 
 ## Aceita o contrato (so se puder: o neon apagado e as etiquetas bloqueadas nao fazem nada).

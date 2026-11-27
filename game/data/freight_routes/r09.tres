@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 1
+id = &"r09"
+name_key = "froute.r09.name"
+kanji = "箱根"
+order = 9
+route_id = &"kanto_3_mountain"
+time_of_day = &"day"
+music = "res://assets/audio/music/frete/frete_09.ogg"
+music_title = "蒼炎 — Sōen"
+music_source = "docs/Fretes/7 - 蒼炎 — Sōen.mp3"
+margin_s = 2.0
+extra_length_m = 1718.1000000000001
+calibrated_duration = 272.0
+calibrated_time_s = 274.03000000000003
+calibrated_length_m = 6118.1

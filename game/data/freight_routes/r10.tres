@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FreightRouteDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/freight_route_def.gd" id="1_fr"]
+
+[resource]
+script = ExtResource("1_fr")
+traffic = 2
+id = &"r10"
+name_key = "froute.r10.name"
+kanji = "御殿場"
+order = 10
+route_id = &"kanto_3_mountain"
+time_of_day = &"day"
+music = "res://assets/audio/music/frete/frete_10.ogg"
+music_title = "鬼神の宴 — Kishin no Utage"
+music_source = "docs/Fretes/10 - 鬼神の宴 — Kishin no Utage.mp3"
+margin_s = 2.0
+extra_length_m = 838.5
+calibrated_duration = 242.92
+calibrated_time_s = 244.70000000000002
+calibrated_length_m = 5238.5

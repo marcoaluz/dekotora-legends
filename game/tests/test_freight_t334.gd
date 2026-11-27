@@ -78,7 +78,9 @@ func test_plates_labels_and_one_neon() -> void:
 	var neons: Array = fm.find_children("*", "NeonButton", true, false)
 	check_eq(neons.size(), 1, "um neon por tela (ACEITAR)")
 	var buttons: Array = fm.find_children("*", "Button", true, false)
-	check_eq(buttons.size(), 3, "so 3 botoes: VOLTAR, ATUALIZAR e o neon (as etiquetas nao sao botoes)")
+	# T-513: + a tecla de ouvir a musica da rota na folha (10 s de previa)
+	check_eq(buttons.size(), 4, "so 4 botoes: VOLTAR, ATUALIZAR, o neon e OUVIR (as etiquetas nao sao botoes)")
+	check(fm.find_child("Listen", true, false) is Button, "folha com a tecla de ouvir a musica da rota (T-513)")
 	var row: HBoxContainer = fm._rows[0]
 	var slip: PanelContainer = row.get_meta("slip")
 	var sb2: StyleBox = slip.get_theme_stylebox("panel")

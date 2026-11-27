@@ -60,7 +60,9 @@ static func info(gs: Node, c: Dictionary) -> Dictionary:
 		trait_kind = "normal"
 	var need: StringName = Contracts.needs_of(c)                 # T-145: so bau / so graneleira
 	var dl: int = int(Contracts.deadline_of(c) if c.has("deadline_s") else r.deadline())   # T-354: contrato antigo
+	var fr: Dictionary = FreightRace.info(c)                    # T-513: a rota de frete (nome, musica, hora/clima)
 	return {
+		"froute": fr, "froute_def": Contracts.freight_route_of(c),
 		"key": "%s|%s|%s|%s" % [c["route"], c["cargo"], str(c["weight_t"]), str(c["reward"])],
 		"cargo": Tr.t("cargo." + String(c["cargo"])), "weight": FreightMarket._num(float(c["weight_t"])),
 		"heavy": float(c["weight_t"]) > gs.capacity_t(), "icon": cargo.icon if cargo else "package",
@@ -69,7 +71,7 @@ static func info(gs: Node, c: Dictionary) -> Dictionary:
 		"route": Tr.t("route." + String(c["route"])), "scenery": Tr.t("scenery." + String(r.scenery)),
 		"kamon": String(SCENERY_KAMON.get(String(r.scenery), "road")), "reward": EcoGame.contract_value(gs, c),
 		"fatigue": EcoGame.route_fatigue(gs, String(c["route"])),   # T-434: valor na economia nova (x0,3, cansaco)
-		"km": FreightMarket._km(r), "deadline": "%d:%02d" % [dl / 60, dl % 60],
+		"km": String(fr["km"]) if not fr.is_empty() else FreightMarket._km(r), "deadline": "%d:%02d" % [dl / 60, dl % 60],
 		"reason": gs.contract_block_reason(c), "refusal": gs.rival_refusal(String(c["route"])),
 		"fame": int(gs.fame()), "destaque": int(gs.destaque()),
 	}
@@ -165,9 +167,13 @@ static func slip_row(inf: Dictionary) -> HBoxContainer:
 	v.add_child(LabelFit.attach(t, 12))
 	v.add_child(route_line(String(inf["origin"]), String(inf["destination"]), 14, ink, KitPalette.text(true)))
 	var sub: String = "%s · %s" % [inf["route"], inf["scenery"]]
+	var fri: Dictionary = inf.get("froute", {})
+	if not fri.is_empty():                             # T-513: the freight route and its time/climate
+		sub = "%s · %s" % [fri["name"], fri["climate"]]
 	if String(inf["need"]) != "":
 		sub += " · " + String(inf["need"])
-	var sl: Label = KitPalette.label(sub, KitPalette.mono(), 11, INK_DIM)
+	var sl: Label = KitPalette.label(sub, KitPalette.text() if not fri.is_empty() else KitPalette.mono(), 11, INK_DIM)   # T-513: names with ō
+	sl.name = "Sub"
 	sl.clip_text = true
 	sl.custom_minimum_size = Vector2(40, 0)
 	v.add_child(LabelFit.attach(sl, 9))
