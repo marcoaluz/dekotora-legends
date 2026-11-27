@@ -13,6 +13,9 @@ Depois: converter (Blender) + calibrar = bash tools/recalibrar_tudo.sh.
 Regras da escolha (T-513): nenhuma rota repete a combinação trecho + hora + clima de uma fase de chefe; chuva em 2 rotas;
 sem chuva os chefes deixam livres só costa à noite, viaduto de dia e montanha de dia, por isso o TRÂNSITO (leve, normal,
 pesado) separa as rotas do mesmo trecho e hora (docs/DECISOES.md, T-513).
+T-518 (Marco liberou o AMANHECER, "dawn", só nas rotas de frete): r01, r05 e r08 de amanhecer, r10 dia com chuva. Só a costa
+à noite repete (r02 x r04, trânsito normal x pesado): os chefes deixam só 3 combinações livres na costa (noite, noite com
+chuva, amanhecer) para 4 rotas, e "Noite de Atami" pede a noite.
 """
 import csv
 import json
@@ -34,7 +37,7 @@ SRC_FOLDER = "Fretes"                         # docs/Fretes/ (cópia dos .mp3 do
 # id, trecho, hora, clima ("" = seco), trânsito (0 leve, 1 normal, 2 pesado), kanji (só mundo), nome pt, nome en,
 # arquivo original (docs/Fretes/), título original
 ROUTES = [
-    ("r01", "kanto_1_coast", "night", "", 0, "茅ヶ崎海岸", "Praia de Chigasaki", "Chigasaki Beach",
+    ("r01", "kanto_1_coast", "dawn", "", 0, "茅ヶ崎海岸", "Praia de Chigasaki", "Chigasaki Beach",
      "1 - 夢桜 — Yumezakura.mp3", "夢桜 — Yumezakura"),
     ("r02", "kanto_1_coast", "night", "", 1, "小田原港", "Porto de Odawara", "Odawara Harbor",
      "4 - 涙の港 — Namida no Minato.mp3", "涙の港 — Namida no Minato"),
@@ -42,17 +45,17 @@ ROUTES = [
      "3 - 最後の灯 — Saigo no Akari.mp3", "最後の灯 — Saigo no Akari"),
     ("r04", "kanto_1_coast", "night", "", 2, "熱海", "Noite de Atami", "Atami Night",
      "5 - 男の背中 — Otoko no Senaka.mp3", "男の背中 — Otoko no Senaka"),
-    ("r05", "kanto_2_viaduct", "day", "", 1, "東京湾", "Baía de Tóquio", "Tokyo Bay",
+    ("r05", "kanto_2_viaduct", "dawn", "", 1, "東京湾", "Baía de Tóquio", "Tokyo Bay",
      "2 - 明日へ咲く花 — Ashita e Saku Hana.mp3", "明日へ咲く花 — Ashita e Saku Hana"),
     ("r06", "kanto_2_viaduct", "day", "", 2, "首都高環状線", "Anel do Shutokō", "Shutokō Loop",
      "6 - 突き抜けろ (Tsukinukero).mp3", "突き抜けろ (Tsukinukero)"),
     ("r07", "kanto_2_viaduct", "dusk", "dusk_rain", 1, "品川", "Pontes de Shinagawa", "Shinagawa Bridges",
      "8 - 青春の残響 (Seishun no Zankyō).mp3", "青春の残響 (Seishun no Zankyō)"),
-    ("r08", "kanto_3_mountain", "day", "", 0, "富士五湖", "Lagos do Fuji", "Fuji Lakes",
+    ("r08", "kanto_3_mountain", "dawn", "", 0, "富士五湖", "Lagos do Fuji", "Fuji Lakes",
      "9 - 風の行方 — Kaze no Yukue.mp3", "風の行方 — Kaze no Yukue"),
     ("r09", "kanto_3_mountain", "day", "", 1, "富士宮", "Estrada de Fujinomiya", "Fujinomiya Road",
      "7 - 蒼炎 — Sōen.mp3", "蒼炎 — Sōen"),
-    ("r10", "kanto_3_mountain", "day", "", 2, "御殿場", "Subida de Gotemba", "Gotemba Climb",
+    ("r10", "kanto_3_mountain", "day", "day_rain", 2, "御殿場", "Subida de Gotemba", "Gotemba Climb",
      "10 - 鬼神の宴 — Kishin no Utage.mp3", "鬼神の宴 — Kishin no Utage"),
 ]
 

@@ -15,6 +15,10 @@ const DUSK_RAIN := "dusk_rain"
 ## Order shown on the screens (lobby, quick race, rival tester).
 const IDS: Array[String] = [NIGHT, NIGHT_RAIN, DAY, DUSK]
 const CAMPAIGN_IDS: Array[String] = [NIGHT, NIGHT_RAIN, DAY, DAY_RAIN, DUSK, DUSK_RAIN]
+## T-518: dawn (data/time/dawn.tres, dry only) is used by some FREIGHT ROUTES (the Marco freed it for variety); the boss
+## stages, the lobby and the quick race do not offer it.
+const DAWN := "dawn"
+const FREIGHT_IDS: Array[String] = [NIGHT, NIGHT_RAIN, DAY, DAY_RAIN, DUSK, DUSK_RAIN, DAWN]
 
 
 static func valid(c: String) -> bool:
@@ -45,4 +49,4 @@ static func sanitize(c: Variant) -> String:
 
 ## i18n key of the climate name ("climate.night", ...).
 static func key(c: String) -> String:
-	return "climate." + (c if c in CAMPAIGN_IDS else "route")
+	return "climate." + (c if c in FREIGHT_IDS else "route")

@@ -38,15 +38,17 @@ func _draw() -> void:
 				draw_line(c + Vector2.from_angle(a) * r * 1.35, c + Vector2.from_angle(a) * r * 1.85, gold, maxf(s * 0.06, 1.0), true)
 			draw_circle(c, r, gold)
 			draw_arc(c, r, 0.0, TAU, 24, dark, maxf(s * 0.04, 1.0), true)
-		"dusk":
+		"dusk", "dawn":                                          # T-518: dawn = the same sun, pale rays and a cool horizon
+			var dawn: bool = time_id == "dawn"
 			var hz: float = o.y + s * (0.50 if rain else 0.62)
 			var c2 := Vector2(o.x + s * 0.5, hz)
 			var r2: float = s * 0.24
-			draw_arc(c2, r2, PI, TAU, 24, gold, r2, false)            # half sun (filled by a thick arc)
+			draw_arc(c2, r2, PI, TAU, 24, Color("#ffe08a") if dawn else gold, r2, false)   # half sun (filled by a thick arc)
 			for i in 5:
 				var a2: float = PI + PI * (float(i) + 0.5) / 5.0
-				draw_line(c2 + Vector2.from_angle(a2) * r2 * 1.25, c2 + Vector2.from_angle(a2) * r2 * 1.7, Color("#cf8a4c"), maxf(s * 0.05, 1.0), true)
-			draw_line(Vector2(o.x + s * 0.1, hz), Vector2(o.x + s * 0.9, hz), Color("#a8343f"), maxf(s * 0.06, 1.0), true)
+				draw_line(c2 + Vector2.from_angle(a2) * r2 * 1.25, c2 + Vector2.from_angle(a2) * r2 * (1.95 if dawn else 1.7),
+					Color("#ffd27a") if dawn else Color("#cf8a4c"), maxf(s * 0.05, 1.0), true)
+			draw_line(Vector2(o.x + s * 0.1, hz), Vector2(o.x + s * 0.9, hz), Color("#7fb2e0") if dawn else Color("#a8343f"), maxf(s * 0.06, 1.0), true)
 		_:
 			var c3: Vector2 = o + Vector2(s * 0.40, s * 0.38) if rain else o + Vector2(s * 0.48, s * 0.48)
 			var r3: float = s * (0.18 if rain else 0.24)

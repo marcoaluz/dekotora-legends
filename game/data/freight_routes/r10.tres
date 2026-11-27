@@ -11,6 +11,7 @@ kanji = "御殿場"
 order = 10
 route_id = &"kanto_3_mountain"
 time_of_day = &"day"
+climate = "day_rain"
 music = "res://assets/audio/music/frete/frete_10.ogg"
 music_title = "鬼神の宴 — Kishin no Utage"
 music_source = "docs/Fretes/10 - 鬼神の宴 — Kishin no Utage.mp3"

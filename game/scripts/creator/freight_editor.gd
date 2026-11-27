@@ -154,12 +154,12 @@ func _route_menu(r: FreightRouteDef) -> OptionButton:
 func _climate_menu(r: FreightRouteDef) -> OptionButton:
 	var ob := OptionButton.new()
 	ob.name = "Climate"
-	for i in RaceClimate.CAMPAIGN_IDS.size():
-		ob.add_item(Tr.t(RaceClimate.key(RaceClimate.CAMPAIGN_IDS[i])), i)
-	ob.selected = RaceClimate.CAMPAIGN_IDS.find(r.climate_id())
+	for i in RaceClimate.FREIGHT_IDS.size():
+		ob.add_item(Tr.t(RaceClimate.key(RaceClimate.FREIGHT_IDS[i])), i)
+	ob.selected = RaceClimate.FREIGHT_IDS.find(r.climate_id())
 	ob.tooltip_text = Tr.t("creator.stage.climate")
 	EditorLayout.slim(ob, 140.0)
-	ob.item_selected.connect(func(idx: int) -> void: set_climate(String(r.id), RaceClimate.CAMPAIGN_IDS[idx]))
+	ob.item_selected.connect(func(idx: int) -> void: set_climate(String(r.id), RaceClimate.FREIGHT_IDS[idx]))
 	return ob
 
 
@@ -190,7 +190,7 @@ func set_route(id: String, route_id: String) -> bool:
 ## Time of day + rain ("day_rain" = day with rain...). Does not change the reference bot's time (no recalibration).
 func set_climate(id: String, climate: String) -> bool:
 	var r: FreightRouteDef = FreightRouteCatalog.find(id)
-	if r == null or not climate in RaceClimate.CAMPAIGN_IDS:
+	if r == null or not climate in RaceClimate.FREIGHT_IDS:
 		return false
 	r.time_of_day = RaceClimate.time_id(climate)
 	r.climate = climate if RaceClimate.rain(climate) else ""

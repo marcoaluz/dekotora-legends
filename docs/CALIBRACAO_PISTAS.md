@@ -27,16 +27,16 @@ Cada rota de frete (`game/data/freight_routes/rNN.tres`) dura a sua música **+ 
 
 | Rota | Nome | Música | Duração | Referência (música + 2 s) | Trecho base | Hora/clima | Trânsito | Rota base (km) | Comprimento (km) | Acréscimo (m) | Tempo do bot | Erro |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| r01 | Praia de Chigasaki | frete_01.ogg | 3:52 (231.60 s) | 3:54 | Trecho 1 · Rodovia costeira | Noite | trânsito leve | 6.25 | 6.26 | +7 | 3:54 (233.57 s) | -0.03 s |
+| r01 | Praia de Chigasaki | frete_01.ogg | 3:52 (231.60 s) | 3:54 | Trecho 1 · Rodovia costeira | Amanhecer | trânsito leve | 6.25 | 6.26 | +7 | 3:54 (233.57 s) | -0.03 s |
 | r02 | Porto de Odawara | frete_02.ogg | 3:50 (230.00 s) | 3:52 | Trecho 1 · Rodovia costeira | Noite | trânsito normal | 6.25 | 5.59 | -661 | 3:52 (232.27 s) | +0.27 s |
 | r03 | Cabo de Manazuru | frete_03.ogg | 4:04 (244.00 s) | 4:06 | Trecho 1 · Rodovia costeira | Noite com chuva | trânsito leve | 6.25 | 6.52 | +266 | 4:06 (245.80 s) | -0.20 s |
 | r04 | Noite de Atami | frete_04.ogg | 4:02 (241.60 s) | 4:04 | Trecho 1 · Rodovia costeira | Noite | trânsito pesado | 6.25 | 5.93 | -319 | 4:03 (243.20 s) | -0.40 s |
-| r05 | Baía de Tóquio | frete_05.ogg | 3:58 (238.40 s) | 4:00 | Trecho 2 · Viaduto urbano | Dia | trânsito normal | 7.15 | 5.65 | -1502 | 4:00 (240.33 s) | -0.07 s |
+| r05 | Baía de Tóquio | frete_05.ogg | 3:58 (238.40 s) | 4:00 | Trecho 2 · Viaduto urbano | Amanhecer | trânsito normal | 7.15 | 5.65 | -1502 | 4:00 (240.33 s) | -0.07 s |
 | r06 | Anel do Shutokō | frete_06.ogg | 3:49 (229.04 s) | 3:51 | Trecho 2 · Viaduto urbano | Dia | trânsito pesado | 7.15 | 5.19 | -1965 | 3:51 (231.17 s) | +0.13 s |
 | r07 | Pontes de Shinagawa | frete_07.ogg | 3:49 (228.60 s) | 3:51 | Trecho 2 · Viaduto urbano | Entardecer com chuva | trânsito normal | 7.15 | 5.44 | -1709 | 3:50 (230.50 s) | -0.10 s |
-| r08 | Lagos do Fuji | frete_08.ogg | 4:59 (299.36 s) | 5:01 | Trecho 3 · Montanha (chefe) | Dia | trânsito leve | 4.40 | 6.74 | +2341 | 5:01 (301.07 s) | -0.29 s |
+| r08 | Lagos do Fuji | frete_08.ogg | 4:59 (299.36 s) | 5:01 | Trecho 3 · Montanha (chefe) | Amanhecer | trânsito leve | 4.40 | 6.74 | +2341 | 5:01 (301.07 s) | -0.29 s |
 | r09 | Estrada de Fujinomiya | frete_09.ogg | 4:32 (272.00 s) | 4:34 | Trecho 3 · Montanha (chefe) | Dia | trânsito normal | 4.40 | 6.12 | +1718 | 4:34 (274.03 s) | +0.03 s |
-| r10 | Subida de Gotemba | frete_10.ogg | 4:03 (242.92 s) | 4:05 | Trecho 3 · Montanha (chefe) | Dia | trânsito pesado | 4.40 | 5.24 | +838 | 4:05 (244.70 s) | -0.22 s |
+| r10 | Subida de Gotemba | frete_10.ogg | 4:03 (242.92 s) | 4:05 | Trecho 3 · Montanha (chefe) | Dia com chuva | trânsito pesado | 4.40 | 5.24 | +838 | 4:05 (244.70 s) | -0.22 s |
 
 ## Quanto cada rota aguenta
 
