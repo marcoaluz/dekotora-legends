@@ -96,7 +96,7 @@ static func _read_user() -> Dictionary:
 
 static func _build() -> EconomyFlags:
 	var f: EconomyFlags = _base()
-	if testing:
+	if testing or GameEdition.current().freeze_economy:   # T-519: the demo runs flags.tres only (economy frozen)
 		return f
 	var d: Dictionary = _read_user()
 	for n in NAMES:

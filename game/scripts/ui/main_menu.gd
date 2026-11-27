@@ -60,6 +60,7 @@ func _ready() -> void:
 	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_ui)
+	DemoBadge.attach_top(_ui)                     # T-519: "Demo: chefes 1 a 4" (nada no jogo completo)
 	var screen: String = ""
 	var focus: String = ""
 	for a in OS.get_cmdline_user_args():

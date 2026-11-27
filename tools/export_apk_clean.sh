@@ -3,7 +3,8 @@
 # + cache game/.godot (import rapido). Desde a T-457 a exportacao usa o GRADLE (o plugin do Google nativo precisa):
 # o modelo de compilacao Android e instalado na copia, Min SDK 26 / Target SDK 36 valem como estao no preset.
 # Confere tamanho, assinatura, pacote/SDK (aapt2), o plugin dentro do APK e os ponteiros do LFS.
-# Uso (raiz do projeto, Git Bash): [APK_OUT=builds/x.apk] bash tools/export_apk_clean.sh [PASTA_DA_COPIA]
+# Uso (raiz do projeto, Git Bash): [APK_OUT=builds/x.apk] [APK_PRESET="Android Demo"] bash tools/export_apk_clean.sh [PASTA_DA_COPIA]
+#   T-519: APK_PRESET escolhe o preset (padrao "Android" = jogo completo; "Android Demo" = demo, tag "demo").
 #   padrao: copia em D:/DEV/tmp_claude/apk_<commit>; APK em builds/chrome-dynasty-teste-<AAAA-MM-DD>.apk
 #   (se ja existir, o anterior vira <nome>_anterior.apk).
 # So gera quando o Marco pedir (regra "APK so sob pedido"). A copia (~2 GB) fica no disco: apague com o OK do Marco.
@@ -14,6 +15,8 @@ SDK=/d/DEV/android-tools/sdk
 REV="$(git rev-parse --short HEAD)"
 COPY="${1:-/d/DEV/tmp_claude/apk_$REV}"
 OUT="$(pwd)/${APK_OUT:-builds/chrome-dynasty-teste-$(date +%F).apk}"
+PRESET="${APK_PRESET:-Android}"
+echo "preset: $PRESET"
 # Gradle: cache e temporarios no D: (o C: do PC do Marco esta quase cheio).
 export GRADLE_USER_HOME="D:/DEV/android-tools/gradle-home"
 mkdir -p /d/DEV/tmp_claude/gradle_tmp
@@ -42,7 +45,7 @@ if [ -f "$OUT" ]; then
   echo "APK anterior com o mesmo nome guardado em $PREV"
 fi
 "$GODOT" --headless --path "$COPY/game" --import > "$COPY/import.log" 2>&1 || true
-"$GODOT" --headless --path "$COPY/game" --install-android-build-template --export-debug "Android" "$OUT" \
+"$GODOT" --headless --path "$COPY/game" --install-android-build-template --export-debug "$PRESET" "$OUT" \
   > "$COPY/export.log" 2>&1 || true
 grep -E "ERROR|SCRIPT ERROR|FAILED|BUILD SUCCESSFUL|DONE" "$COPY/export.log" | tail -12 || true
 [ -f "$OUT" ] || { echo "ERRO: o APK nao foi gerado (ver $COPY/export.log)"; exit 1; }
@@ -56,4 +59,4 @@ sha256sum "$OUT"
 mkdir -p "$COPY/apk_cfg" && unzip -o -q "$OUT" 'assets/data/account/client_config.json' -d "$COPY/apk_cfg" 2>/dev/null || true
 echo "client_config.json dentro do APK: $(ls "$COPY"/apk_cfg/assets/data/account/client_config.json 2>/dev/null | wc -l) (1 = sim)"
 echo "sb_secret_ dentro do APK (dex/assets de conta): $(unzip -p "$OUT" 'assets/data/account/*' 2>/dev/null | grep -a -c 'sb_secret_' || true) (0 = ok)"
-echo "commit $REV  protocolo $(grep -oE 'const VERSION: int = [0-9]+' game/scripts/net/protocol.gd | grep -oE '[0-9]+$')"
+echo "preset $PRESET  commit $REV  protocolo $(grep -oE 'const VERSION: int = [0-9]+' game/scripts/net/protocol.gd | grep -oE '[0-9]+$')"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EditionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/edition_def.gd" id="1_ed"]
+
+[resource]
+script = ExtResource("1_ed")
+id = &"demo"
+stages = PackedStringArray("f01", "f02", "f03", "f04")
+banner_key = "demo.banner"
+end_title_key = "demo.end_title"
+end_text_key = "demo.end_text"
+all_done_key = "demo.all_done"
+locked_key = "demo.stage_locked"
+freeze_economy = true

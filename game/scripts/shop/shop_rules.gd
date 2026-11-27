@@ -135,7 +135,7 @@ static func kit_unlocked(profile: Dictionary, k: KitDef) -> bool:
 	var camp: CampaignDef = CampaignDef.main()
 	if k.unlock == KitDef.UNLOCK_CAMPAIGN:
 		var n: Vector2i = CampaignProgress.counts(profile, camp)
-		return n.y > 0 and n.x >= n.y
+		return n.y > 0 and n.x >= n.y and not GameEdition.is_demo()   # T-519: the demo counts only f01-f04
 	return BossRewards.wins(profile, k.boss, camp) >= 1
 
 

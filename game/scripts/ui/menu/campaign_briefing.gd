@@ -51,6 +51,8 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 	all_done = nxt == null
 	chapter = camp.chapter_of(String(nxt.id)) if nxt != null else (camp.chapters.back() if not camp.chapters.is_empty() else null)
 	stage = nxt if nxt != null else (chapter.stages.back() if chapter != null and not chapter.stages.is_empty() else null)   # T-369: all won = rematch with the LAST boss
+	if nxt == null and GameEdition.is_demo():             # T-519: demo all won = rematch with the last DEMO boss (f04)
+		stage = GameEdition.last_allowed(chapter)
 	var pk: CampaignStageDef = camp.stage(picked_id) if picked_id != "" else null
 	if pk != null and gs.campaign_status(pk) != "locked":
 		stage = pk                                        # T-380: chosen in the stage select
@@ -80,6 +82,10 @@ func build(gs: Node, _legacy: Variant = null) -> void:
 	sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(sub)
 	head.add_child(UiKit.spacer())
+	var demo_tag: Control = DemoBadge.make()              # T-519: "Demo: chefes 1 a 4" (null in the full game)
+	if demo_tag != null:
+		demo_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(demo_tag)
 	if chapter != null:
 		var ch: Label = UiKit.heading(Tr.t(chapter.name_key), 18, UiTheme.GOLD)
 		ch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -176,7 +182,8 @@ func _info(gs: Node) -> Control:
 		scroll.ensure_control_visible.call_deferred(sel_card)
 	info.add_child(UiKit.divider())
 	if all_done:
-		var ad: Label = UiKit.heading(Tr.t("campaign.all_done"), 15, UiTheme.GOOD)
+		var done_key: String = GameEdition.current().all_done_key if GameEdition.is_demo() else ""   # T-519
+		var ad: Label = UiKit.heading(Tr.t(done_key if done_key != "" else "campaign.all_done"), 15, UiTheme.GOOD)
 		ad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info.add_child(ad)
 	var r: RouteDef = stage.route()
@@ -307,8 +314,28 @@ func _outro(o: Dictionary) -> void:
 	_show_dialogue(s.outro_win if won else s.outro_lose, func() -> void:
 		stage = keep
 		var rw: Dictionary = o.get("reward", {}) as Dictionary
+		var demo_end: bool = won and bool(rw.get("first", false)) and demo_finished(_gs)   # T-519: the last demo boss
 		if bool(rw.get("first", false)):
-			_show_reward(rw), "outro_win" if won else "outro_lose")
+			_show_reward(rw, demo_end)
+		elif demo_end:
+			show_demo_end(), "outro_win" if won else "outro_lose")
+
+
+## T-519: in the demo, is every demo stage won? (false in the full game)
+static func demo_finished(gs: Node) -> bool:
+	return GameEdition.is_demo() and gs != null and CampaignProgress.next_stage(gs.profile, gs.campaign()) == null
+
+
+## T-519: the "end of the demo" box (after the 4th boss): what the full game brings; OK closes it (the game goes on:
+## freights, garage, quick race and rematches stay open).
+func show_demo_end() -> DialogoDekotora:
+	var ed: EditionDef = GameEdition.current()
+	var dlg: DialogoDekotora = Dialogos.aviso(GameEdition.text(ed.end_title_key), GameEdition.text(ed.end_text_key), "",
+			{"nome": "DemoEnd", "pai": self, "icone": "laurel", "som": not quiet})
+	dlg.answered.connect(func(_id: String) -> void:
+		if is_instance_valid(main_button) and main_button.is_inside_tree():
+			main_button.grab_focus())
+	return dlg
 
 
 ## T-466: the prize of the first win as a DialogoDekotora (the full prize screen comes with T-467): money (LED amber),
@@ -341,12 +368,14 @@ static func reward_dialog(gs: Node, rw: Dictionary, parent: Node, quiet_: bool =
 			{"nome": "CampaignReward", "pai": parent, "icone": "laurel", "corpo": v, "som": not quiet_})
 
 
-func _show_reward(rw: Dictionary) -> void:
+func _show_reward(rw: Dictionary, then_demo_end: bool = false) -> void:
 	var dlg: DialogoDekotora = reward_dialog(_gs, rw, self, quiet)
 	_reward_box = dlg
 	dlg.answered.connect(func(_id: String) -> void:
 		_reward_box = null
-		if is_instance_valid(main_button) and main_button.is_inside_tree():
+		if then_demo_end:                                 # T-519: after the prize of the 4th boss, the end of the demo
+			show_demo_end()
+		elif is_instance_valid(main_button) and main_button.is_inside_tree():
 			main_button.grab_focus())
 	if not quiet and get_node_or_null("/root/AudioBus") != null:
 		AudioBus.play_sfx("record_sparkle")

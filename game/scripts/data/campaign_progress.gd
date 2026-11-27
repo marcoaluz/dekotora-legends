@@ -42,10 +42,11 @@ static func won(profile: Dictionary, stage_id: String) -> bool:
 	return st is Dictionary and bool(((st as Dictionary).get(IdAliases.stage(stage_id), {}) as Dictionary).get("won", false))
 
 
-## First stage not won (null = the whole campaign is won).
+## First stage not won (null = the whole campaign is won). T-519: only the stages of the edition (demo: f01-f04; null =
+## every demo stage won).
 static func next_stage(profile: Dictionary, campaign: CampaignDef) -> CampaignStageDef:
 	for s in campaign.all_stages():
-		if not won(profile, String(s.id)):
+		if GameEdition.stage_allowed(String(s.id)) and not won(profile, String(s.id)):
 			return s
 	return null
 
@@ -61,7 +62,10 @@ static func missing_required(profile: Dictionary, stage: CampaignStageDef) -> Ar
 
 ## "won" | "current" (can race now) | "fame" (current, but needs more Fame) | "locked" (an earlier one is not won, or
 ## T-380: one of `requires` is not won: stages 11 and 12 need ALL of 1 to 10).
+## T-519: a stage outside the edition (demo) is "locked" even if a full-game save won it (the save is not touched).
 static func status(profile: Dictionary, fame: int, stage: CampaignStageDef, campaign: CampaignDef) -> String:
+	if not GameEdition.stage_allowed(String(stage.id)):
+		return "locked"
 	if won(profile, String(stage.id)):
 		return "won"
 	var nxt: CampaignStageDef = next_stage(profile, campaign)
@@ -77,6 +81,8 @@ static func lock_reason(profile: Dictionary, fame: int, stage: CampaignStageDef,
 		return {"key": "briefing.locked", "args": [stage.fame_required, fame]}
 	if st != "locked":
 		return {"key": "", "args": []}
+	if not GameEdition.stage_allowed(String(stage.id)):   # T-519: "no jogo completo"
+		return {"key": GameEdition.current().locked_key, "args": []}
 	if not stage.requires.is_empty():
 		return {"key": "campaign.stage_locked_all", "args": []}
 	return {"key": "campaign.stage_locked_prev", "args": [maxi(stage.number - 1, 1)]}
@@ -175,11 +181,14 @@ static func migrate(profile: Dictionary, campaign: CampaignDef) -> Array[String]
 	return parts
 
 
-## Counts for the menu radio / diary: [won, total].
+## Counts for the menu radio / diary: [won, total]. T-519: only the stages of the edition (demo: x/4).
 static func counts(profile: Dictionary, campaign: CampaignDef) -> Vector2i:
-	var all: Array[CampaignStageDef] = campaign.all_stages()
 	var n: int = 0
-	for s in all:
+	var total: int = 0
+	for s in campaign.all_stages():
+		if not GameEdition.stage_allowed(String(s.id)):
+			continue
+		total += 1
 		if won(profile, String(s.id)):
 			n += 1
-	return Vector2i(n, all.size())
+	return Vector2i(n, total)
