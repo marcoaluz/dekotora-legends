@@ -121,6 +121,11 @@ Refeitas depois (2026-11-27, com o OK do Marco): `play-day-pt/en-1600/960` (rote
 - Trailer e pôster: mesmos nomes (`trailer-pt.mp4`, `trailer-en.mp4`, `trailer-poster.webp`) depois da aprovação do roteiro.
 - `m-*.mp3`: não mexidos (T-517 decide; regra: música só mencionada).
 
+**Aplicado na T-517 (2026-11-27)**: os itens acima estão no `index.html` novo (clipes 1280x720, laço da montagem no
+destaque da Garagem com a montagem inteira no mesmo quadro, fotos dos chefes com "Nível 1"/"Nível 2" e "Duelo único"
+nos chefes 6 e 7, trailer 75 s / 15 s / vertical no topo). Os `m-*.mp3` saíram do site para
+`site/chrome-dynasty-site-v3/musicas-fora-do-site/`. Detalhes: `docs/SITE_ANALISE_T517.md`.
+
 ## 7. Trailer (montado em 2026-11-27, roteiro aprovado)
 
 Montagem: `"$PY" -I tools/cinema/trailer.py titles|full|short|vertical|poster|qc [--lang pt|en] [--h 1080|1440]` (planos no
