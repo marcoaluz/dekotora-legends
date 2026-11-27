@@ -1,0 +1,139 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_hhcm3"]
+
+[resource]
+script = ExtResource("1_hhcm3")
+body = "alubox"
+cab = "jac"
+installed = {
+"andon": "deck_cyan_frame",
+"andon_top": "deck_pods_five",
+"box_light_l": "boxlight_dash_l",
+"box_light_r": "boxlight_dash_r",
+"box_light_rear": "boxlight_dash_rear",
+"box_light_top": "boxlight_dash_top",
+"cargo_sign": "csign_neon",
+"exhaust_stacks": "stack_deco_renji",
+"fenders": "fender_checker_led",
+"front_bumper": "fb_deco_sky_renji",
+"front_lip": "lip_led_wing",
+"grille": "grille_deco_renji",
+"horn": "horn_ship",
+"hubcaps": "hub_deco_renji",
+"interior": "interior_tufted",
+"ladder": "ladder_neon",
+"mirror_stay": "mirror_stay_grand",
+"mural": "wall_kuroda_dragao",
+"plate": "plate_led_rear",
+"rear_bumper": "rb_deco_sky_renji",
+"rear_paint": "wallrear_kuroda_dragao",
+"rocket": "rocket_deco_ship_renji",
+"roof_paint": "wallroof_kuroda_escamas",
+"side_skirts": "skirt_deco_renji",
+"steps": "step_lit_dx",
+"underglow": "underglow_twin",
+"visor": "visor_deco_specs_renji"
+}
+part_style = {
+"boxlight_dash_l": {
+"color": "azul_cromo",
+"led": "verde",
+"pattern": "alternate"
+},
+"boxlight_dash_r": {
+"color": "azul_cromo",
+"led": "verde",
+"pattern": "alternate"
+},
+"boxlight_dash_rear": {
+"color": "azul_cromo",
+"led": "verde"
+},
+"boxlight_dash_top": {
+"color": "azul_cromo",
+"led": "verde",
+"pattern": "alternate"
+},
+"csign_neon": {
+"color": "verde_dourado",
+"neon": "verde",
+"pos": "front",
+"sign": 1
+},
+"deck_cyan_frame": {
+"color": "preto_verde",
+"led": "ambar",
+"pattern": "sequential",
+"sign": 0
+},
+"deck_pods_five": {
+"color": "preto_ciano",
+"led": "verde",
+"neon": "verde",
+"pattern": "sequential"
+},
+"fb_deco_sky_renji": {
+"neon": "verde",
+"pattern": "sequential"
+},
+"fender_checker_led": {
+"color": "verde_dourado",
+"pattern": "alternate"
+},
+"grille_deco_renji": {
+"art": 12,
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"horn_ship": {
+"color": "verde_dourado",
+"pattern": "sequential"
+},
+"hub_deco_renji": {
+"color": "dourado_ambar",
+"neon": "verde",
+"pattern": "sequential"
+},
+"ladder_neon": {
+"neon": "amarelo",
+"pattern": "sequential"
+},
+"lip_led_wing": {
+"color": "dourado_ambar",
+"led": "verde",
+"pattern": "sequential"
+},
+"mirror_stay_grand": {
+"color": "prata_marinho",
+"ledopt": 1,
+"neon": "verde",
+"pattern": "sequential"
+},
+"rb_deco_sky_renji": {
+"neon": "verde",
+"pattern": "sequential"
+},
+"rocket_deco_ship_renji": {
+"neon": "ambar",
+"pattern": "sequential"
+},
+"skirt_deco_renji": {
+"color": "dourado_ambar",
+"neon": "verde",
+"pattern": "sequential"
+},
+"stack_deco_renji": {
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"step_lit_dx": {
+"pattern": "sequential"
+},
+"visor_deco_specs_renji": {
+"neon": "verde",
+"pattern": "sequential"
+}
+}
+paint = "#1fa37a"
+cab_paint = "#f0b83a"

@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_hn0aa"]
+
+[resource]
+script = ExtResource("1_hn0aa")
+level = 2
+body = "leve"
+cab = "curta"
+installed = {
+"andon": "deck_led_panel",
+"aux_lights": "aux_twin_round",
+"box_light_l": "boxlight_block_l",
+"box_light_r": "boxlight_block_r",
+"box_light_rear": "boxlight_block_rear",
+"cargo_sign": "csign_neon",
+"exhaust_stacks": "stack_side_triple",
+"fenders": "fender_extension",
+"front_bumper": "fb_wrap_lamps",
+"front_lip": "lip_led_wing",
+"grille": "grille_slats_neon",
+"horn": "horn_twin_long",
+"hubcaps": "hub_chrome_pink",
+"interior": "interior_curtain",
+"ladder": "ladder_neon",
+"mirror_stay": "mirror_stay_box",
+"mural": "wall_reika_gatos",
+"plate_front": "plate_wing_front",
+"rear_bumper": "rb_neon_plate",
+"rear_paint": "wallrear_reika_urso",
+"rocket": "rocket_flat_neon",
+"roof_box": "roofbox_rack_lamps",
+"roof_paint": "wallroof_reika_urso",
+"side_skirts": "skirt_neon_dash",
+"steps": "step_metal_led",
+"underglow": "underglow_ryu_daichi",
+"visor": "visor_morse"
+}
+part_style = {
+"aux_twin_round": {
+"color": "rosa_branco",
+"pattern": "breathing"
+},
+"boxlight_block_l": {
+"color": "roxo_rosa",
+"pattern": "alternate"
+},
+"boxlight_block_r": {
+"color": "roxo_rosa",
+"pattern": "alternate"
+},
+"boxlight_block_rear": {
+"color": "roxo_rosa",
+"pattern": "alternate"
+},
+"deck_led_panel": {
+"color": "rosa_branco",
+"led": "violeta",
+"pattern": "alternate"
+},
+"fb_wrap_lamps": {
+"color": "preto_rosa",
+"pattern": "sequential"
+},
+"grille_slats_neon": {
+"art": 15,
+"color": "cromo_rosa",
+"pattern": "sequential"
+},
+"horn_twin_long": {
+"color": "rosa_branco"
+},
+"hub_chrome_pink": {
+"pattern": "breathing"
+},
+"ladder_neon": {
+"color": "cromo_rosa",
+"pattern": "breathing"
+},
+"mirror_stay_box": {
+"color": "rosa_branco",
+"led": "rosa",
+"ledopt": 1,
+"pattern": "sequential"
+},
+"rb_neon_plate": {
+"color": "rosa_branco",
+"pattern": "sequential"
+},
+"rocket_flat_neon": {
+"color": "rosa_branco",
+"neon": "violeta",
+"pattern": "sequential"
+},
+"roofbox_rack_lamps": {
+"color": "cromo_rosa",
+"neon": "violeta",
+"pattern": "sequential"
+},
+"skirt_neon_dash": {
+"color": "rosa_branco",
+"pattern": "sequential"
+},
+"step_metal_led": {
+"led": "rosa",
+"pattern": "sequential"
+},
+"underglow_ryu_daichi": {
+"neon": "violeta"
+},
+"visor_morse": {
+"color": "rosa_branco",
+"neon": "violeta",
+"pattern": "sequential"
+}
+}
+cab_paint = "#ff2e88"
+decals = [{
+"color": "#111111",
+"id": "estrela",
+"size": 0.55,
+"slot": "cab",
+"x": 0.54,
+"y": 0.04000000000000003
+}]

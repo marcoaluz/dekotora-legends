@@ -1,0 +1,150 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_d5ulv"]
+
+[resource]
+script = ExtResource("1_d5ulv")
+level = 2
+body = "longo"
+cab = "jac"
+installed = {
+"andon": "deck_fan_renji",
+"box_light_l": "boxlight_neon_l",
+"box_light_r": "boxlight_neon_r",
+"box_light_rear": "boxlight_neon_rear",
+"box_light_top": "boxlight_neon_top",
+"cargo_sign": "csign_marquee",
+"exhaust_stacks": "stack_neon_twin",
+"fenders": "fender_neon_line",
+"front_bumper": "fb_deco_renji",
+"front_lip": "lip_gold_bar",
+"grille": "grille_neon_renji",
+"horn": "horn_twin_long",
+"hubcaps": "wheel_star",
+"interior": "interior_chandelier",
+"ladder": "ladder_green",
+"mirror_stay": "mirror_stay_truss",
+"mural": "wall_kanzaki_gueixa",
+"plate": "plate_bulbs_rear",
+"plate_front": "plate_bulbs_front",
+"rear_bumper": "rb_torpedo",
+"rear_paint": "wallrear_kanzaki_princesa",
+"rocket": "rocket_round",
+"roof_box": "roofbox_led",
+"roof_paint": "wallroof_kanzaki_jardim",
+"side_skirts": "skirt_neon_gems",
+"steps": "kw_steps_led",
+"underglow": "underglow_led",
+"visor": "visor_v_split"
+}
+part_style = {
+"boxlight_neon_l": {
+"color": "perola_dourado",
+"neon": "amarelo",
+"pattern": "alternate"
+},
+"boxlight_neon_r": {
+"color": "perola_dourado",
+"neon": "amarelo",
+"pattern": "alternate"
+},
+"boxlight_neon_rear": {
+"color": "perola_dourado",
+"neon": "amarelo",
+"pattern": "alternate"
+},
+"boxlight_neon_top": {
+"color": "laranja_ambar",
+"pattern": "alternate"
+},
+"csign_marquee": {
+"color": "laranja_ambar",
+"led": "amarelo",
+"pos": "rear"
+},
+"deck_fan_renji": {
+"color": "laranja_ambar",
+"neon": "amarelo"
+},
+"fb_deco_renji": {
+"color": "laranja_ambar",
+"neon": "amarelo",
+"pattern": "alternate"
+},
+"fender_neon_line": {
+"color": "laranja_ambar",
+"pattern": "alternate"
+},
+"grille_neon_renji": {
+"art": 14,
+"color": "perola_dourado",
+"pattern": "sequential"
+},
+"horn_twin_long": {
+"color": "laranja_ambar"
+},
+"kw_steps_led": {
+"led": "amarelo",
+"pattern": "breathing"
+},
+"ladder_green": {
+"color": "laranja_ambar",
+"led": "amarelo",
+"pattern": "alternate"
+},
+"lip_gold_bar": {
+"color": "perola_dourado",
+"pattern": "sequential"
+},
+"mirror_stay_truss": {
+"color": "laranja_ambar",
+"led": "amarelo",
+"ledopt": 1,
+"pattern": "sequential"
+},
+"plate_bulbs_front": {
+"color": "verde_dourado",
+"pattern": "sequential"
+},
+"plate_bulbs_rear": {
+"color": "verde_dourado",
+"led": "amarelo"
+},
+"rb_torpedo": {
+"color": "laranja_ambar",
+"neon": "amarelo",
+"pattern": "alternate"
+},
+"rocket_round": {
+"color": "laranja_ambar",
+"neon": "amarelo",
+"pattern": "sequential"
+},
+"roofbox_led": {
+"color": "laranja_ambar",
+"led": "amarelo",
+"pattern": "sequential"
+},
+"skirt_neon_gems": {
+"color": "laranja_ambar",
+"led": "amarelo",
+"pattern": "sequential"
+},
+"stack_neon_twin": {
+"color": "laranja_ambar",
+"pattern": "alternate"
+},
+"underglow_led": {
+"pattern": "breathing"
+},
+"visor_v_split": {
+"color": "laranja_ambar",
+"neon": "amarelo",
+"pattern": "alternate"
+}
+}
+cab_paint = "#f0b83a"
+horn = "horn_ship_deep"
+engine = "eng_i6_std"
+turbo = "turbo_none"
+exhaust = "exh_stack"

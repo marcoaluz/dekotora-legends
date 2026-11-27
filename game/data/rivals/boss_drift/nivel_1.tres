@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_gnf5h"]
+
+[resource]
+script = ExtResource("1_gnf5h")
+body = "canter"
+cab = "chata"
+installed = {
+"exhaust_stacks": "stack_side_triple",
+"front_bumper": "fb_wrap_deck_wide",
+"mural": "wall_kurogane_fenix",
+"rear_bumper": "rb_neon_rows",
+"rear_paint": "wallrear_kurogane_fenix",
+"roof_paint": "wallroof_kurogane_fenix",
+"visor": "visor_v_step"
+}
+part_style = {
+"fb_wrap_deck_wide": {
+"color": "azul_cromo",
+"neon": "ciano",
+"pattern": "sequential"
+},
+"rb_neon_rows": {
+"pattern": "sequential"
+},
+"stack_side_triple": {
+"color": "preto_ciano",
+"pattern": "sequential"
+},
+"visor_v_step": {
+"color": "preto_ciano",
+"pattern": "sequential"
+}
+}
+paint = "#2b2f3a"
+cab_paint = "#2b2f3a"

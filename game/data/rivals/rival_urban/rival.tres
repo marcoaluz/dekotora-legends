@@ -16,4 +16,5 @@ min_destaque = 40
 refuse_key = "rival.rival_urban.refuse"
 body = "dump"
 voice = "yankii_m35"
-slot = 3
+slot = 10
+win_rewards = PackedStringArray()

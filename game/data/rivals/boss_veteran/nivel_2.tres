@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_q5o2o"]
+
+[resource]
+script = ExtResource("1_q5o2o")
+level = 2
+body = "graneleira"
+cab = "chata"
+installed = {
+"andon": "deck_cap_trio",
+"aux_lights": "aux_round_lamps_pair",
+"box_light_l": "boxlight_neon_l",
+"box_light_r": "boxlight_neon_r",
+"box_light_rear": "boxlight_neon_rear",
+"exhaust_stacks": "stack_deco_renji",
+"fenders": "fender_chrome_ribs",
+"front_bumper": "fb_fan_chrome",
+"front_lip": "bumper_extension_lip",
+"gate_l": "gate_paint_l",
+"gate_r": "gate_paint_r",
+"gate_rear": "gate_paint_rear",
+"grille": "grille_bars_led",
+"horn": "horn_triple",
+"hubcaps": "wheel_spike_chrome",
+"interior": "interior_chandelier",
+"mirror_stay": "mirror_stay_chain",
+"mural": "wall_mori_tigre",
+"plate": "plate_led_rear",
+"rear_bumper": "rb_grand_panel",
+"rear_paint": "wallrear_mori_tigre",
+"roof_paint": "wallroof_mori_tigre",
+"side_skirts": "skirt_chrome_rails",
+"steps": "step_metal",
+"visor": "visor_chrome_louver"
+}
+part_style = {
+"aux_round_lamps_pair": {
+"color": "perola_dourado"
+},
+"boxlight_neon_l": {
+"color": "azul_cromo",
+"pattern": "sequential"
+},
+"boxlight_neon_r": {
+"color": "azul_cromo",
+"pattern": "sequential"
+},
+"boxlight_neon_rear": {
+"color": "azul_cromo"
+},
+"bumper_extension_lip": {
+"color": "azul_cromo",
+"pattern": "sequential"
+},
+"deck_cap_trio": {
+"pattern": "sequential"
+},
+"fb_fan_chrome": {
+"color": "branco_azul",
+"pattern": "sequential"
+},
+"grille_bars_led": {
+"art": 13,
+"color": "preto_ciano",
+"led": "branco",
+"neon": "amarelo",
+"pattern": "sequential"
+},
+"horn_triple": {
+"color": "cromo_ciano"
+},
+"mirror_stay_chain": {
+"color": "grafite_laranja",
+"ledopt": 0
+},
+"plate_led_rear": {
+"color": "branco_azul",
+"pattern": "sequential"
+},
+"rb_grand_panel": {
+"color": "azul_cromo"
+},
+"stack_deco_renji": {
+"color": "azul_cromo"
+},
+"visor_chrome_louver": {
+"color": "prata_marinho"
+}
+}
+paint = "#1d3f8a"
+cab_paint = "#1d3f8a"
+decals = [{
+"color": "#f5cc5a",
+"id": "decal_frase_02",
+"size": 0.44999999999999996,
+"slot": "cab",
+"x": -0.020000000000000018,
+"y": -0.14
+}]

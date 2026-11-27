@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_q2dm7"]
+
+[resource]
+script = ExtResource("1_q2dm7")
+body = "graneleira"
+cab = "chata"
+installed = {
+"front_bumper": "fb_fan_chrome",
+"gate_l": "gate_paint_l",
+"gate_r": "gate_paint_r",
+"gate_rear": "gate_paint_rear",
+"rear_bumper": "rb_square_row",
+"visor": "visor_chrome_louver"
+}
+part_style = {
+"fb_fan_chrome": {
+"color": "cromo_ciano"
+},
+"visor_chrome_louver": {
+"color": "prata_marinho"
+}
+}
+cab_paint = "#1d3f8a"

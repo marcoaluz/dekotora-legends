@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_gtwi4"]
+
+[resource]
+script = ExtResource("1_gtwi4")
+level = 2
+body = "canter"
+cab = "chata"
+installed = {
+"andon": "deck_pods_five",
+"aux_lights": "aux_twin_round",
+"box_light_l": "boxlight_bulb_l",
+"box_light_r": "boxlight_bulb_r",
+"box_light_rear": "boxlight_bulb_rear",
+"box_light_top": "boxlight_bulb_top",
+"exhaust_stacks": "stack_side_triple",
+"fenders": "fender_checker_led",
+"front_bumper": "fb_wrap_deck_wide",
+"front_lip": "lip_neon_splitter",
+"grille": "grille_honey_sun",
+"horn": "horn_triple",
+"hubcaps": "wheel_neon",
+"interior": "interior_tufted",
+"mural": "wall_kurogane_fenix",
+"plate": "plate_bulbs_rear",
+"rear_bumper": "rb_neon_rows",
+"rear_paint": "wallrear_kurogane_fenix",
+"rocket": "rocket_neon_dash",
+"roof_box": "roofbox_led",
+"roof_paint": "wallroof_kurogane_fenix",
+"side_skirts": "skirt_neon_arch",
+"steps": "step_metal_led",
+"underglow": "underglow_deco_renji",
+"visor": "visor_v_step"
+}
+part_style = {
+"aux_twin_round": {
+"color": "preto_ciano",
+"led": "ciano",
+"pattern": "breathing"
+},
+"boxlight_bulb_l": {
+"color": "azul_cromo",
+"led": "ciano",
+"pattern": "sequential"
+},
+"boxlight_bulb_r": {
+"color": "azul_cromo",
+"led": "ciano",
+"pattern": "sequential"
+},
+"boxlight_bulb_rear": {
+"color": "azul_cromo",
+"led": "ciano",
+"pattern": "sequential"
+},
+"boxlight_bulb_top": {
+"color": "azul_cromo",
+"led": "ciano",
+"pattern": "sequential"
+},
+"deck_pods_five": {
+"led": "ciano",
+"pattern": "sequential"
+},
+"fb_wrap_deck_wide": {
+"color": "azul_cromo",
+"neon": "ciano",
+"pattern": "sequential"
+},
+"fender_checker_led": {
+"led": "ciano",
+"pattern": "sequential"
+},
+"grille_honey_sun": {
+"art": 15,
+"color": "prata_marinho",
+"led": "ciano",
+"neon": "ciano",
+"pattern": "sequential"
+},
+"lip_neon_splitter": {
+"color": "prata_marinho",
+"neon": "ciano",
+"pattern": "sequential"
+},
+"plate_bulbs_rear": {
+"color": "prata_marinho",
+"led": "ciano",
+"pattern": "sequential"
+},
+"rb_neon_rows": {
+"pattern": "sequential"
+},
+"rocket_neon_dash": {
+"color": "preto_ciano",
+"pattern": "sequential"
+},
+"roofbox_led": {
+"color": "preto_ciano",
+"led": "ciano",
+"pattern": "sequential",
+"pos": "under"
+},
+"skirt_neon_arch": {
+"pattern": "sequential"
+},
+"stack_side_triple": {
+"color": "preto_ciano",
+"pattern": "sequential"
+},
+"step_metal_led": {
+"led": "ciano",
+"pattern": "sequential"
+},
+"underglow_deco_renji": {
+"pattern": "sequential"
+},
+"visor_v_step": {
+"pattern": "sequential"
+},
+"wheel_neon": {
+"pattern": "sequential"
+}
+}
+paint = "#2b2f3a"
+cab_paint = "#2b2f3a"
+decals = [{
+"color": "#21e6ff",
+"id": "raio",
+"size": 0.35,
+"slot": "cab",
+"x": 0.52,
+"y": -0.42000000000000004
+}]

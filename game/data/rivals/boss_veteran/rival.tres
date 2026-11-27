@@ -6,7 +6,6 @@
 script = ExtResource("1_rv")
 id = &"boss_veteran"
 display_name = "Takeshi Mori"
-difficulty = 1
 paint = Color(0.12, 0.17, 0.3, 1)
 part_ids = PackedStringArray("fb_box_amber", "mirror_stay_box", "deck_cap_trio", "rb_torpedo", "visor_lamp_row", "underglow_dash")
 boss = true
@@ -25,6 +24,11 @@ part_style = {
 "led": "ambar",
 "neon": "ambar"
 }
-slot = 7
+slot = 4
 boss_rank = 3
 planned_stage = "f03"
+stage_levels = {
+"f03": 1,
+"f07": 2
+}
+win_rewards = PackedStringArray()

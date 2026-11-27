@@ -25,8 +25,9 @@ part_style = {
 "led": "vermelho",
 "neon": "ambar"
 }
-slot = 11
+slot = 8
 boss_rank = 7
 planned_stage = "f12"
 levels = 1
 reward_wins = 1
+win_rewards = PackedStringArray()

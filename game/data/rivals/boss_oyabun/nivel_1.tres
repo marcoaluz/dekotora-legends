@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_gmee7"]
+
+[resource]
+script = ExtResource("1_gmee7")
+body = "alubox"
+cab = "jac"
+installed = {
+"andon": "deck_pillars",
+"box_light_l": "boxlight_block_l",
+"box_light_r": "boxlight_block_r",
+"box_light_rear": "boxlight_block_rear",
+"box_light_top": "boxlight_block_top",
+"cargo_sign": "csign_neon",
+"exhaust_stacks": "stack_ryu_daichi",
+"fenders": "fender_neon_line",
+"front_bumper": "fb_ryu_daichi",
+"front_lip": "lip_neon_splitter",
+"grille": "grille_ryujin_daichi",
+"horn": "horn_triple",
+"hubcaps": "wheel_star",
+"interior": "interior_chandelier",
+"ladder": "ladder_green",
+"mirror_stay": "mirror_stay_grand",
+"mural": "wall_shirogane_samurai",
+"plate": "plate_wing_rear",
+"rear_bumper": "rb_ryu_daichi",
+"rear_paint": "wallrear_shirogane_oni",
+"rocket": "rocket_ryu_missile_daichi",
+"roof_box": "roofbox_shrine_daichi",
+"roof_paint": "wallroof_shirogane_sangue",
+"side_skirts": "skirt_ryu_daichi",
+"steps": "kw_steps_led",
+"underglow": "underglow_ryu_daichi",
+"visor": "visor_ryu_uroko_daichi"
+}
+part_style = {
+"boxlight_block_l": {
+"color": "vermelho_amarelo",
+"pattern": "sequential"
+},
+"boxlight_block_r": {
+"color": "vermelho_amarelo",
+"pattern": "sequential"
+},
+"boxlight_block_rear": {
+"color": "vermelho_amarelo",
+"pattern": "sequential"
+},
+"boxlight_block_top": {
+"color": "vermelho_amarelo",
+"pattern": "sequential"
+},
+"csign_neon": {
+"color": "vermelho_amarelo",
+"pattern": "sequential",
+"pos": "rear"
+},
+"deck_pillars": {
+"color": "preto_vermelho",
+"led": "amarelo",
+"pattern": "sequential"
+},
+"fb_ryu_daichi": {
+"pattern": "sequential"
+},
+"fender_neon_line": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"grille_ryujin_daichi": {
+"art": 13,
+"pattern": "sequential"
+},
+"kw_steps_led": {
+"led": "vermelho",
+"pattern": "sequential"
+},
+"ladder_green": {
+"color": "vermelho_amarelo",
+"pattern": "sequential"
+},
+"lip_neon_splitter": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"mirror_stay_grand": {
+"led": "vermelho",
+"ledopt": 1,
+"neon": "ambar",
+"pattern": "sequential"
+},
+"plate_wing_rear": {
+"color": "preto_vermelho",
+"pattern": "sequential"
+},
+"rb_ryu_daichi": {
+"pattern": "sequential"
+},
+"skirt_ryu_daichi": {
+"pattern": "sequential"
+},
+"stack_ryu_daichi": {
+"pattern": "sequential"
+},
+"underglow_ryu_daichi": {
+"pattern": "sequential"
+}
+}
+paint = "#c8202f"
+cab_paint = "#c8202f"
+decals = [{
+"color": "#ff8a1f",
+"id": "decal_frase_05",
+"size": 0.29000000000000004,
+"slot": "cab",
+"x": 0.15999999999999992,
+"y": 1.0
+}]
+horn = "horn_ship_deep"
+engine = "eng_v8"
+turbo = "turbo_none"
+exhaust = "exh_std"

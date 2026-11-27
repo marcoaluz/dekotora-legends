@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_sr1rs"]
+
+[resource]
+script = ExtResource("1_sr1rs")
+body = "longo"
+cab = "jac"
+installed = {
+"andon": "deck_fan_renji",
+"front_bumper": "fb_deco_renji",
+"mural": "wall_kanzaki_gueixa",
+"rear_bumper": "rb_torpedo",
+"rear_paint": "wallrear_kanzaki_princesa",
+"roof_paint": "wallroof_kanzaki_jardim",
+"visor": "visor_v_split"
+}
+part_style = {
+"deck_fan_renji": {
+"color": "laranja_ambar",
+"neon": "amarelo"
+},
+"fb_deco_renji": {
+"color": "laranja_ambar",
+"neon": "amarelo",
+"pattern": "alternate"
+},
+"rb_torpedo": {
+"color": "laranja_ambar",
+"neon": "amarelo",
+"pattern": "alternate"
+},
+"visor_v_split": {
+"color": "laranja_ambar",
+"neon": "amarelo",
+"pattern": "alternate"
+}
+}
+cab_paint = "#f0b83a"

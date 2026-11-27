@@ -4,3 +4,23 @@
 
 [resource]
 script = ExtResource("1_a4v6v")
+body = "leve"
+cab = "jac"
+installed = {
+"front_bumper": "fb_wrap_tower",
+"mural": "mural_ryu_t337",
+"rear_bumper": "rb_double_deck",
+"rear_paint": "rearpaint_ryu_t337",
+"roof_paint": "roofpaint_ryu_t337",
+"visor": "visor_neon_frame"
+}
+part_style = {
+"fb_wrap_tower": {
+"color": "preto_vermelho"
+},
+"visor_neon_frame": {
+"color": "preto_vermelho"
+}
+}
+paint = "#2b2f3a"
+cab_paint = "#2b2f3a"

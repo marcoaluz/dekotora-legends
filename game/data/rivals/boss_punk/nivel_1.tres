@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="RivalLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_level_def.gd" id="1_yaxx4"]
+
+[resource]
+script = ExtResource("1_yaxx4")
+body = "leve"
+cab = "curta"
+installed = {
+"andon": "deck_led_panel",
+"front_bumper": "fb_wrap_lamps",
+"front_lip": "lip_led_wing",
+"mural": "wall_reika_gatos",
+"rear_bumper": "rb_neon_plate",
+"rear_paint": "wallrear_reika_urso",
+"roof_paint": "wallroof_reika_urso"
+}
+part_style = {
+"deck_led_panel": {
+"color": "rosa_branco",
+"led": "violeta",
+"pattern": "breathing"
+},
+"fb_wrap_lamps": {
+"color": "rosa_branco",
+"pattern": "breathing"
+},
+"lip_led_wing": {
+"pattern": "sequential"
+},
+"rb_neon_plate": {
+"color": "rosa_branco",
+"pattern": "sequential"
+}
+}
+cab_paint = "#ff2e88"
