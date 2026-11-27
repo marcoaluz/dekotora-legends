@@ -2780,3 +2780,44 @@ corrida dentro da cabine". Agora há um **botão com um volante**, logo acima do
 
 **Diga se quiser outro lugar para o botão** (hoje: acima da câmera). Outras opções: virar mais uma câmera no botão da câmera,
 ou ficar no alto, ao lado da pausa.
+
+## T-513 · músicas dos fretes: 10 rotas de frete (2026-11-26) — A CONFERIR (PC e celular) + decisões
+
+Cada frete agora tem a sua rota e a sua música; a pista dura a música + 2 s.
+
+| Rota | Nome (kanji só no dado) | Música (título original) | Música | Rota (+2 s) | Trecho | Hora/clima | Trânsito | km | Erro do bot |
+|---|---|---|---|---|---|---|---|---|---|
+| r01 | Praia de Chigasaki · 茅ヶ崎海岸 | 夢桜 — Yumezakura | 3:52 | 3:54 | Costa | Noite | leve | 6,26 | -0,03 s |
+| r02 | Porto de Odawara · 小田原港 | 涙の港 — Namida no Minato | 3:50 | 3:52 | Costa | Noite | normal | 5,59 | +0,27 s |
+| r03 | Cabo de Manazuru · 真鶴岬 | 最後の灯 — Saigo no Akari | 4:04 | 4:06 | Costa | Noite com chuva | leve | 6,52 | -0,20 s |
+| r04 | Noite de Atami · 熱海 | 男の背中 — Otoko no Senaka | 4:02 | 4:04 | Costa | Noite | pesado | 5,93 | -0,40 s |
+| r05 | Baía de Tóquio · 東京湾 | 明日へ咲く花 — Ashita e Saku Hana | 3:58 | 4:00 | Viaduto | Dia | normal | 5,65 | -0,07 s |
+| r06 | Anel do Shutokō · 首都高環状線 | 突き抜けろ (Tsukinukero) | 3:49 | 3:51 | Viaduto | Dia | pesado | 5,19 | +0,13 s |
+| r07 | Pontes de Shinagawa · 品川 | 青春の残響 (Seishun no Zankyō) | 3:49 | 3:51 | Viaduto | Entardecer com chuva | normal | 5,44 | -0,10 s |
+| r08 | Lagos do Fuji · 富士五湖 | 風の行方 — Kaze no Yukue | 4:59 | 5:01 | Montanha | Dia | leve | 6,74 | -0,29 s |
+| r09 | Estrada de Fujinomiya · 富士宮 | 蒼炎 — Sōen | 4:32 | 4:34 | Montanha | Dia | normal | 6,12 | +0,03 s |
+| r10 | Subida de Gotemba · 御殿場 | 鬼神の宴 — Kishin no Utage | 4:03 | 4:05 | Montanha | Dia | pesado | 5,24 | -0,22 s |
+
+Como testar:
+1. Menu > **Fretes**. Cada etiqueta mostra, na 3ª linha, o **nome da rota e a hora/clima** (ex.: "Porto de Odawara · Noite").
+2. Escolha uma etiqueta: na folha da direita aparecem o nome da rota, a **placa de aço com a duração** (ex.: 3:52), a linha
+   "Noite · trânsito normal · 5,6 km" e a tecla **▶**. Toque no ▶: tocam 10 s da música (a música do menu abaixa e volta).
+   Toque de novo para parar.
+3. ACEITAR e correr: a música da rota começa no **verde** e acompanha a corrida. Se acabar antes de chegar, fica só o som da
+   estrada (sem repetir). Chegando antes, a música desce suave para a tela de resultado.
+4. Depois de entregar, o quadro novo **não traz de novo a rota que você acabou de fazer**, e os contratos de um mesmo trecho
+   vêm em rotas diferentes.
+5. PC: Modo Criador > Fases > **Rotas de frete**: as 10 rotas, Ouvir, trecho, hora/clima, trânsito e avisos. Mudou trecho ou
+   trânsito? Aparece o aviso para recalibrar (`bash tools/recalibrar_tudo.sh`).
+6. Prints: `docs/capturas_t513/` (PC 1920x1080 e celular 2400x1080; editor 960x540).
+
+**Decisões a confirmar:**
+- **Nomes** das 10 rotas (tabela acima; evitei "Shōnan" e "Hakone", que já são nomes de fases). Troque à vontade em
+  `tools/gen_t513_fretes.py` (ou me diga os nomes).
+- **Variedade**: os chefes já ocupam quase todas as combinações trecho + hora/clima; sem chuva só sobram costa à noite,
+  viaduto de dia e montanha de dia. Usei o **trânsito** (leve/normal/pesado) para as rotas não se repetirem. Quer mais
+  variedade? (A) liberar o **amanhecer** (já pronto, nunca usado) em algumas rotas; (B) aceitar repetir a hora/clima de um
+  chefe (a música e o comprimento já são outros); (C) deixar como está.
+- **Sorteio x escolha livre**: hoje a rota de cada contrato é sorteada. Prefere escolher a rota/música livremente?
+- **Origem das músicas** dos fretes (Suno, plano pago?): `docs/LICENCAS.md` está como "a confirmar".
+- Os `.mp3` originais saíram de `game/` e estão em `docs/Fretes/` (cópia conferida): o APK leva só os `.ogg`.

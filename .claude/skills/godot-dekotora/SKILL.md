@@ -2376,3 +2376,27 @@ Armadilhas:
   do volante) e `hint_t362`.
 - `--touch-lefty` força o canhoto sem gravar (capturas). Prints `bash tools/capture_t514.sh [PASTA] [casos]`; teste
   `-- --only=touch_cockpit_t514`.
+
+## Rotas de frete com música (T-513)
+
+- `FreightRouteDef` (`scripts/data/freight_route_def.gd`) **estende `StageDef`**: duração lida do .ogg, `ref_time()` = música +
+  `margin_s` (2 s nos fretes, 5 nas fases), `StageCalibrator`/`warnings()` iguais. Extra: `traffic` (-1 = do trecho), `race_route()`
+  (trecho + trânsito + `extra_length_m`), `climate_id()`, `deadline(perishable)` = ref × `deadline_mult` (1,2).
+  Catálogo `FreightRouteCatalog` (`data/freight_routes/rNN.tres`, `root` trocável nos testes como o `StageCatalog`).
+- Contrato: `route` = trecho base (NÃO mude: Fama, rival, cidades, cansaço, recordes, saves), `froute` = rota de frete.
+  `Contracts.generate(..., last_froute, pool)` sorteia as cargas como antes e depois `assign_routes` (fluxo de RNG separado).
+  `Contracts.deadline_of` usa a rota; `start_stage` tira o `froute` (fase corre a pista dela).
+- Corrida: `FreightRace.route_for(gs, route, quick, online)` (null na Campanha, rápida, teste de rival, online, outro trecho);
+  música = `FreightRace.stream_of(fr)` no mesmo parâmetro da música da fase do `RaceAudio.setup` (null = música de antes).
+  Depuração `-- --froute=r03` (linha `FRETE_T513`).
+- Prévia de música em tela: `MusicPreview` (nó; `toggle(id, stream)`, 10 s a partir de 30%, abaixa o player do `AudioBus`;
+  sem janela só muda o estado). Folha do frete: `FreightSheet.build(..., on_listen, listening)`.
+- Fonte das rotas: `python -I tools/gen_t513_fretes.py` (cria rota/CSV/textos; rota existente só troca as linhas da música).
+  `bash tools/recalibrar_tudo.sh` já inclui. Música nova de frete: loudness `music_loudness_t463.py -- --write` (mede `music/frete/`).
+- **Armadilha (heredoc)**: em `bash` use SEMPRE `<<'EOF'` (com aspas) para texto com crases; `<<EOF` executa o que está entre
+  crases (na T-513 isso rodou `bash tools/recalibrar_tudo.sh` sem querer). Para editar docs prefira a ferramenta Edit.
+- **Armadilha (folha que não cabe)**: `tests/test_freight_t334.gd` exige a folha inteira sem rolar em 960x540 (324 px). Tecla
+  do kit dentro da folha: afine o stylebox (`content_margin_top/bottom` = 2) ou ela pede 27 px de altura.
+- Testes `-- --only=freight_routes_t513` (11; o da calibração roda o bot nas 10 rotas, ~1 min), `freight_t334`, `test_contracts`.
+- Editor: `scenes/creator/freight_editor.tscn` (aba "Rotas de frete" a partir de FASES); `stage_editor.gd write_map()` põe as rotas
+  no `docs/MAPA_FASES_PERSONAGENS.md`.

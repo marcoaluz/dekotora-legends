@@ -4319,3 +4319,38 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   conferem que nada se sobrepõe.
 - **Só visual local**: nada na simulação nem na rede, online funciona igual, **protocolo não mudou**. Sem `load()` novo: a
   cabine já é montada no carregamento (T-325).
+
+## 2026-11-26 · T-513 · Músicas dos fretes: 10 rotas de frete, cada uma com a sua música
+
+- **10 rotas de frete** (`game/data/freight_routes/r01..r10.tres`, `FreightRouteDef`, que É um `StageDef`: duração, referência,
+  calibração e avisos do editor são o mesmo código das fases). Fonte única: `tools/gen_t513_fretes.py` (cria as rotas, as
+  linhas r01..r10 do `tools/musicas.csv` e os nomes pt/en; numa rota que já existe só troca as linhas da música).
+- **Duração = música + 2 s** (`margin_s` da rota, padrão `FreightRouteDef.FREIGHT_MARGIN_S` = 2; as fases dos chefes
+  continuam com 5 s). Mesma calibração (bot de referência, ±2 s): `tools_dev/calibrar_pista.gd` calibra fases + rotas
+  (`--freight` só as rotas; `--only=r03` uma). A carga não muda a pista. O trânsito da rota entra no tempo do bot.
+- **Prazo do frete** = referência da rota × 1,2 (`deadline_mult`; perecível × 0,8), igual à folga de antes (`RouteDef.DEADLINE_SLACK`).
+- **Música no frete** = a regra das fases (`RaceAudio`): começa no verde, segue o relógio, sem repetir, sem punição; chegou
+  antes = crossfade para o resultado. Sem arquivo = a música de antes (`FreightRace.stream_of` = null).
+- **Mercado**: o contrato continua com `route` = trecho base (Fama, rival, cidades, cansaço, recordes e saves antigos
+  não mudam) e ganha `froute` = a rota de frete. O sorteio das CARGAS é o mesmo da T-145 (mesma semente); a rota sai de um
+  fluxo de sorteio separado: por trecho, rotas embaralhadas, uma diferente por contrato, sem a última feita
+  (`contracts.last_froute`, gravada ao fim de todo frete, ganho ou perdido). Quadro salvo antes da T-513 é sorteado de novo
+  uma vez. Continua 2 contratos por trecho liberado (sem mudança de economia). Fase da Campanha tira o `froute` do contrato
+  (corre a pista e o prazo da fase).
+- **Escolha do Claude (variedade)**: as fases dos chefes já usam 9 das combinações trecho + hora/clima e, sem chuva, só
+  sobram costa à noite, viaduto de dia e montanha de dia. Com chuva em só 2 rotas, 10 rotas diferentes só fecham com mais
+  uma diferença: o **trânsito** (leve, normal, pesado; `FreightRouteDef.traffic`). Nenhuma rota repete combinação de chefe;
+  nenhuma repete outra rota (trecho + hora/clima + trânsito). Resultado: costa 4 (noite ×3, noite com chuva), viaduto 3
+  (dia ×2, entardecer com chuva), montanha 3 (dia ×3). Alternativas para o Marco: liberar o **amanhecer** (`dawn`, já existe e
+  nunca foi usado) ou aceitar repetir hora/clima de chefe (música e comprimento já são outros). O Modo Criador troca trecho,
+  hora/clima e trânsito de cada rota.
+- **Arquivos**: `.ogg` em `game/assets/audio/music/frete/frete_NN.ogg` (número da ROTA, não da faixa original; a tabela está no
+  CSV). Os 10 `.mp3` originais foram MOVIDOS para `docs/Fretes/` (cópia conferida por md5 antes de tirar de `game/`; fora do
+  Git como `docs/Personagens/`): o APK não leva o mesmo áudio duas vezes. Volume: ganho no jogo para -14 LUFS
+  (`music_gain.tres`, T-463; `music_loudness_t463.py` agora mede também `music/frete/`).
+- **Prévia de 10 s** na folha do frete (`MusicPreview`: começa a 30% da faixa, abaixa a música do menu e devolve no fim).
+- Interface: o nome da rota aparece sem kanji (T-309); o kanji fica só no dado (`kanji`, dica no editor). Nomes sem "Shōnan"
+  e "Hakone" (já são das fases dos chefes).
+- **Correção no "recalibrar tudo"**: `tools/gen_t370_data.py` regravava SEMPRE `game/data/characters/*.tres` com uma tabela
+  velha (desfazia as vozes `chefe_0N` da T-483 e o retrato `chefe1` da T-420). Agora só cria o personagem que falta;
+  `--characters` regrava todos (use só se a tabela for atualizada).
