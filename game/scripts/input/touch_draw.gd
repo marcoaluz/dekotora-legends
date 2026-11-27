@@ -96,7 +96,7 @@ static func round_base(ci: CanvasItem, c: Vector2, r: float, press: float, accen
 
 ## T-410: the icons come from HudIcons (one drawing for the HUD and the touch buttons); only the CB-radio balloon is local.
 const HUD_ICON: Dictionary = {"left": "left", "right": "right", "horn": "horn", "camera": "camera", "look": "eye", "passing": "chevrons",
-		"pause": "pause"}
+		"pause": "pause", "cockpit": "wheel"}                      # T-514: steering wheel = view from the cab
 
 
 static func icon(ci: CanvasItem, id: String, c: Vector2, r: float, col: Color = ICON) -> void:

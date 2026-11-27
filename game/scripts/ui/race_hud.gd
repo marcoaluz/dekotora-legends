@@ -100,7 +100,7 @@ func _apply_layout() -> void:
 	layout.touch = touch_layout
 	layout.want_scale = sc
 	layout.buttons = TouchControls.live_layout(size) if touch_layout else {}
-	layout.lefty = touch_layout and bool(Settings.touch_lefty)
+	layout.lefty = touch_layout and TouchControls.live_lefty()
 	layout.compute()
 	_place(clocks, layout.clocks_at, layout.clocks_s)
 	_place(gauge, layout.gauge_at, layout.cluster_s)

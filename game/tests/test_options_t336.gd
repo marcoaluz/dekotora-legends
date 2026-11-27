@@ -13,7 +13,8 @@ const TEST_CFG := "user://test_settings_t336.cfg"
 const TOGGLES: Dictionary = {
 	"controls": {"options.haptics": "haptics", "options.touch_lefty": "touch_lefty", "options.touch_safe": "touch_safe",
 		"options.throttle_progressive": "throttle_progressive", "options.tilt": "use_tilt", "options.tilt_invert": "tilt_invert",
-		"options.touch_click": "touch_click", "options.auto_throttle": "auto_throttle"},   # T-465
+		"options.touch_click": "touch_click", "options.auto_throttle": "auto_throttle",   # T-465
+		"options.touch_cockpit": "touch_cockpit"},   # T-514
 	"graphics": {"options.show_fps": "show_fps", "options.fx_speed": "fx_speed", "options.fx_reflections": "fx_reflections",
 		"options.fx_trails": "fx_trails", "options.fx_rain": "fx_rain", "options.fx_impact": "fx_impact", "options.fx_life": "fx_life",
 		"options.combo_hud": "combo_hud", "options.fx_drama": "fx_drama", "options.fx_reduce_flash": "fx_reduce_flash",

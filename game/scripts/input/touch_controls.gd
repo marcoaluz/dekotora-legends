@@ -8,6 +8,8 @@ extends Control
 ##  - a finger that landed on nothing can still slide onto a pedal (thumb resting on the glass);
 ##  - LOOK (T-241) and VOICE (T-276) keep their finger until it lifts (the slide picks a side / a wheel slot);
 ##  - CAMERA and PAUSE are taps (signal `tapped`); holding CAMERA = view from the cab (signal `held`).
+##  - T-514: the steering wheel above CAMERA is a tap too (`tapped("cockpit")`) = view from the cab on/off; it stays lit
+##    (gold) while inside (`set_lit`). Opções > Controles can hide it (Settings.touch_cockpit); holding CAMERA still works.
 ## Shown only when the last device used was touch (InputDevice), or always / never by Opções > Controles.
 ## Options: size 70-130%, left-handed (mirrored), safe area (notch), short vibration on press, progressive throttle.
 ## Auto-throttle (T-465): the throttle pedal is drawn held with an AUTO plate (the brake lifts it); touching it changes nothing.
@@ -24,7 +26,7 @@ const LED_THROTTLE := Color("#3fe07a")
 const LED_BRAKE := Color("#ff3b30")
 const ACCENT: Dictionary = {"left": Color("#3cff7a"), "right": Color("#3cff7a"), "horn": Color("#f5cc5a"),
 	"passing": Color("#21e6ff"), "voice": Color("#21e6ff"), "look": Color("#e3e8f2"), "camera": Color("#e3e8f2"),
-	"pause": Color("#ffb347")}
+	"pause": Color("#ffb347"), "cockpit": Color("#f5cc5a")}
 
 var target: LocalInput
 var force: int = -1                       # InputDevice.Overlay forced by the race (--touch / --no-touch); -1 = setting
@@ -47,9 +49,11 @@ var _cam_fired: bool = false
 var _throttle_amt: float = 1.0
 var _key: String = ""
 var _seen_changes: int = -1
+var _lit: Dictionary = {}                 # T-514: toggle buttons drawn on (id -> true): the cockpit wheel while inside
 static var _args_read: bool = false
 static var _scale_override: float = -1.0
 static var _safe_override := Rect2(-1, -1, -1, -1)
+static var _lefty_override: bool = false     # T-514 screenshots: --touch-lefty (never saved)
 
 
 func _ready() -> void:
@@ -93,7 +97,13 @@ static func button_layout(hud_size: Vector2, s: float, insets: Rect2 = Rect2(), 
 ## The layout in use for a HUD of `hud_size` units: size option x screen size (dp), safe area, left-handed.
 ## The race HUD calls it too, so both always agree.
 static func live_layout(hud_size: Vector2) -> Dictionary:
-	return button_layout(hud_size, live_scale(), live_insets(hud_size), bool(Settings.touch_lefty))
+	return TouchLayout.build(hud_size, live_scale(), live_insets(hud_size), live_lefty(), bool(Settings.touch_cockpit))
+
+
+## Left-handed layout in use: Opções > Controles > Canhoto, or `--touch-lefty` (screenshots, not saved).
+static func live_lefty() -> bool:
+	_read_args()
+	return _lefty_override or bool(Settings.touch_lefty)
 
 
 static func _read_args() -> void:
@@ -103,6 +113,8 @@ static func _read_args() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--touch-scale="):             # screenshots: control size without the options
 			_scale_override = float(a.substr(14))
+		elif a == "--touch-lefty":
+			_lefty_override = true
 		elif a.begins_with("--safe-area="):             # screenshots: notch insets in HUD units "L,T,R,B"
 			var p: PackedStringArray = a.substr(12).split(",")
 			if p.size() == 4:
@@ -128,7 +140,8 @@ static func live_insets(hud_size: Vector2) -> Rect2:
 
 ## Changes when an option that moves the controls changes (the HUD uses it to redo its own layout).
 static func layout_key() -> String:
-	return "%.2f|%s|%s" % [float(Settings.touch_scale), bool(Settings.touch_lefty), bool(Settings.touch_safe)]
+	return "%.2f|%s|%s|%s" % [float(Settings.touch_scale), bool(Settings.touch_lefty), bool(Settings.touch_safe),
+			bool(Settings.touch_cockpit)]
 
 
 ## Overlay wanted now? (race flag > Opções > last device)
@@ -220,8 +233,8 @@ func _finger_up(i: int, p: Vector2) -> void:
 		_cam_finger = -1
 		if not _cam_fired and _near(id, p):
 			tapped.emit("camera")
-	elif id == "pause" and _near(id, p):
-		tapped.emit("pause")
+	elif (id == "pause" or id == "cockpit") and _near(id, p):
+		tapped.emit(id)
 
 
 func _finger_move(i: int, p: Vector2) -> void:
@@ -237,7 +250,7 @@ func _finger_move(i: int, p: Vector2) -> void:
 			target.touch_voice_offset = p - _voice_from
 		return
 	var grp: String = String(_group.get(i, ""))
-	if grp == "":                                      # horn, passing, camera, pause: nothing to slide onto
+	if grp == "":                                      # horn, passing, camera, pause, cockpit: nothing to slide onto
 		_apply()                                       # (far from the button = released; back = pressed again)
 		return
 	var ids: Array = TouchLayout.PEDALS if grp == "pedal" else TouchLayout.STEER
@@ -333,12 +346,24 @@ func _draw() -> void:
 			continue
 		var c: Vector2 = b["center"]
 		var r: float = b["radius"]
-		TouchDraw.round_base(self, c, r, pr, ACCENT.get(id, Color.WHITE))
-		TouchDraw.icon(self, id, c, r)
+		var lit: bool = bool(_lit.get(id, false))
+		TouchDraw.round_base(self, c, r, maxf(pr, 0.8) if lit else pr, ACCENT.get(id, Color.WHITE))
+		TouchDraw.icon(self, id, c, r, ACCENT[id] if lit else TouchDraw.ICON)
 		if id == "voice" and target != null and target.voice_cooldown > 0.0:   # T-276: recharge ring
 			draw_arc(c, r - 2.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - target.voice_cooldown), 32, Color("#21e6ff"), 2.0, true)
 		if id == "look" and _look_finger >= 0:
 			_draw_look(c, r)
+
+
+## T-514: draws a toggle button on/off (the cockpit wheel lit gold while the camera is inside the cab).
+func set_lit(id: String, on: bool) -> void:
+	if bool(_lit.get(id, false)) != on:
+		_lit[id] = on
+		queue_redraw()
+
+
+func is_lit(id: String) -> bool:
+	return bool(_lit.get(id, false))
 
 
 ## T-465: auto-throttle on in this race (the race sets LocalInput.auto_throttle).

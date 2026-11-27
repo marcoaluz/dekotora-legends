@@ -1015,6 +1015,9 @@ func _on_touch_tap(id: String) -> void:
 				_camv.button.pressed.emit()
 		"pause":
 			_toggle_pause()
+		"cockpit":                                   # T-514: botao do volante = visao de dentro (igual a tecla F)
+			if _cockpit != null:
+				_cockpit.toggle()
 
 
 ## Segurar a CAMERA = visao de dentro da cabine (o mesmo que o icone do volante / tecla F).
@@ -1435,6 +1438,9 @@ func _setup_cockpit(q: int, env: Environment) -> void:
 	_cockpit.setup(_trucks[player], interior, q, env, sim.trucks[player].engine.redline_rpm, _camv.button, fit)
 	_cockpit.set_pitch_add(CockpitView.TOUCH_PITCH_DEG if _hud.touch_layout else 0.0)
 	_camv.cockpit = _cockpit
+	if _touch != null:                               # T-514: o botao do volante na tela acende enquanto estiver dentro
+		_touch.set_lit("cockpit", _cockpit.wanted)
+		_cockpit.toggled.connect(func(on: bool) -> void: _touch.set_lit("cockpit", on))
 	_cockpit.changed.connect(func(inside: bool) -> void:
 		_camv.in_cab = inside
 		# Marco (2026-11-06): on the phone the big HUD speedometer covered the wheel/dash; the dash already shows speed

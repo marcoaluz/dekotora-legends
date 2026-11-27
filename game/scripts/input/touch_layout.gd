@@ -2,7 +2,8 @@ class_name TouchLayout
 extends RefCounted
 ## T-362: where every on-screen control goes, in HUD units (270 tall on a 16:9 / 20:9 phone; 1 unit = 1,6 dp on a
 ## 6,5" phone). Pure and tested. Right hand: throttle PEDAL in the bottom-right corner (~15% of the height), a smaller
-## brake pedal on its left, PASSING above the throttle, CAMERA above the brake. Left hand: the two arrows (64 dp),
+## brake pedal on its left, PASSING above the throttle, CAMERA above the brake and (T-514) the steering wheel = view
+## from the cab above CAMERA (off in Opções > Controles: `cockpit` false). Left hand: the two arrows (64 dp),
 ## HORN, VOICE and LOOK in an arc above them. PAUSE in the top-left corner. `lefty` mirrors left and right.
 ## Every control: {center, radius, shape "round"|"pedal", rect (what is drawn), hit (what a finger can touch)}.
 ## The touch area is bigger than the drawing (round: radius x HIT_MUL; pedals: `hit` reaches the screen edges).
@@ -11,7 +12,7 @@ const HIT_MUL: float = 1.25
 const PEDALS: Array[String] = ["throttle", "brake"]
 const STEER: Array[String] = ["left", "right"]
 const HOLD: Array[String] = ["look", "voice"]          # a finger only takes these by landing on them
-const TAPS: Array[String] = ["camera", "pause"]        # one-shot buttons (signal on press)
+const TAPS: Array[String] = ["camera", "pause", "cockpit"]   # one-shot buttons (signal on release, near the button)
 const EDGE: float = 10.0                               # from the screen / safe-area edge (does not scale)
 const BOTTOM: float = 8.0
 const THROTTLE := Vector2(34, 42)                      # visible plate at scale 1 (42 / 270 = 15,5% of the height)
@@ -27,7 +28,8 @@ const SCALE_MAX: float = 1.3
 
 
 ## `insets` = safe area as Rect2(left, top, right, bottom) in HUD units (RaceHud / SafeArea).
-static func build(hud: Vector2, s: float, insets: Rect2 = Rect2(), lefty: bool = false) -> Dictionary:
+## `cockpit` = show the steering-wheel button (T-514, Settings.touch_cockpit).
+static func build(hud: Vector2, s: float, insets: Rect2 = Rect2(), lefty: bool = false, cockpit: bool = true) -> Dictionary:
 	var w: float = hud.x
 	var h: float = hud.y
 	var il: float = insets.size.x if lefty else insets.position.x      # canonical frame: steering left, pedals right
@@ -45,6 +47,10 @@ static func build(hud: Vector2, s: float, insets: Rect2 = Rect2(), lefty: bool =
 	out["brake"] = _pedal(brk, brk_hit)
 	out["passing"] = _round(Vector2(thr.get_center().x, thr_hit.position.y - 3.0 - (SMALL_R + 1.0) * s * HIT_MUL), (SMALL_R + 1.0) * s)
 	out["camera"] = _round(Vector2(brk.get_center().x - 4.0 * s, brk_hit.position.y - 3.0 - SMALL_R * s * HIT_MUL), (SMALL_R - 1.0) * s)
+	if cockpit:                                          # T-514: right above CAMERA (same column, clear of PASSING);
+		var cam: Dictionary = out["camera"]              # touch areas 1 unit apart (drawn rims ~13 dp apart), so the
+		var cr: float = (SMALL_R - 1.0) * s              # style combo under the clocks keeps its full size on 20:9
+		out["cockpit"] = _round((cam["center"] as Vector2) - Vector2(0.0, float(cam["radius"]) * HIT_MUL + 1.0 + cr * HIT_MUL), cr)
 	# --- steering (left)
 	var ar: float = ARROW_R * s
 	var lc := Vector2(il + EDGE + 2.0 + ar, y0 - EDGE - 2.0 - ar)

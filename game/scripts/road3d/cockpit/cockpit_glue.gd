@@ -1,13 +1,15 @@
 class_name CockpitGlue
 extends Node
 ## T-325: glue between the race scene and the first-person cab (presentation only, local; never online state).
-## F key / D-pad up / the steering-wheel icon next to the camera icon = inside the cab on/off (remembered in
+## F key / D-pad up / the steering-wheel icon next to the camera icon / the touch wheel button above CAMERA (T-514) =
+## inside the cab on/off (remembered in
 ## Settings.cockpit_view; `--cockpit` / `--no-cockpit` force it for screenshots without saving). C inside the cab
 ## goes back to the outside camera. The cab is only used while the race camera is in charge: the duel opening, the
 ## start / finish / result cuts, the demo cameras and the free camera keep their own shots (RaceScene3D calls
 ## `apply` only in the chase branch). Engine sound goes through the "EngineCab" bus while inside.
 
 signal changed(inside: bool)
+signal toggled(wanted: bool)               # T-514: the player switched (F / wheel icon / touch wheel / hold CAMERA)
 
 var view: CockpitView
 var wanted: bool = false                   # the player's choice
@@ -58,6 +60,7 @@ func toggle() -> void:
 	if button != null:
 		button.set_cockpit(wanted)
 		button.show_name(Tr.t("cam.cockpit" if wanted else "cam.outside"))
+	toggled.emit(wanted)
 	if _save:
 		Settings.cockpit_view = wanted
 		Settings.save_settings()

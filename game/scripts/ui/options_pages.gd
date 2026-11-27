@@ -65,6 +65,7 @@ static func _controls(p: OptionsPanel, box: VBoxContainer) -> void:
 	OptionsKit.toggle(tg, Tr.t("options.tilt"), s.use_tilt, func(on: bool) -> void: s.use_tilt = on)
 	OptionsKit.toggle(tg, Tr.t("options.tilt_invert"), s.tilt_invert, func(on: bool) -> void: s.tilt_invert = on)
 	OptionsKit.toggle(tg, Tr.t("options.touch_click"), s.touch_click, func(on: bool) -> void: s.touch_click = on)
+	OptionsKit.toggle(tg, Tr.t("options.touch_cockpit"), s.touch_cockpit, func(on: bool) -> void: s.touch_cockpit = on)   # T-514
 	OptionsKit.hint(g, Tr.t("options.throttle_progressive_hint"))
 	OptionsKit.toggle(g, Tr.t("options.haptics"), s.haptics, func(on: bool) -> void: s.haptics = on)   # T-219
 	OptionsKit.hint(g, Tr.t("options.lane_hint"))

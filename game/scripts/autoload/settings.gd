@@ -8,6 +8,7 @@ var touch_overlay: int = 0          # T-362: controles na tela 0 auto (so quando
 var touch_lefty: bool = false       # T-362: canhoto (pedais na esquerda, setas na direita)
 var touch_safe: bool = true         # T-362: controles respeitam a area segura (entalhe)
 var touch_click: bool = false       # T-362: vibracao curta (15 ms) ao apertar um controle
+var touch_cockpit: bool = true      # T-514: botao do volante (visao de dentro da cabine) nos controles na tela
 var throttle_progressive: bool = false   # T-362: a altura do dedo no pedal da 50-100% do acelerador
 var auto_throttle: bool = false     # T-465: acelerar automatico (offline para todos; online so VIP: AutoThrottle)
 var _android_back: bool = false     # T-362: o "cancelar" que esta chegando veio do Voltar do Android (BackNav)
@@ -158,6 +159,7 @@ func load_settings(path: String = PATH) -> void:
 	touch_lefty = bool(cfg.get_value("controls", "touch_lefty", touch_lefty))
 	touch_safe = bool(cfg.get_value("controls", "touch_safe", touch_safe))
 	touch_click = bool(cfg.get_value("controls", "touch_click", touch_click))
+	touch_cockpit = bool(cfg.get_value("controls", "touch_cockpit", touch_cockpit))
 	throttle_progressive = bool(cfg.get_value("controls", "throttle_progressive", throttle_progressive))
 	auto_throttle = bool(cfg.get_value("controls", "auto_throttle", auto_throttle))
 	hint_races = maxi(int(cfg.get_value("controls", "hint_races", hint_races)), 0)
@@ -219,6 +221,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("controls", "touch_lefty", touch_lefty)
 	cfg.set_value("controls", "touch_safe", touch_safe)
 	cfg.set_value("controls", "touch_click", touch_click)
+	cfg.set_value("controls", "touch_cockpit", touch_cockpit)
 	cfg.set_value("controls", "throttle_progressive", throttle_progressive)
 	cfg.set_value("controls", "auto_throttle", auto_throttle)
 	cfg.set_value("controls", "hint_races", hint_races)
