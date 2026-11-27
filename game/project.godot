@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Chrome Dynasty: Truck Dekotora"
 config/description="Chrome Dynasty: Truck Dekotora (nome de trabalho antigo: Kaido Bakuso)"
+config/version="0.1.0"
 run/main_scene="res://scenes/main.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="godot/app_userdata/Kaido Bakuso"

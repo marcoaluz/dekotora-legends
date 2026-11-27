@@ -92,6 +92,11 @@ func kind() -> String:
 	return "guest" if session != null else "local"
 
 
+## T-521: name shown on the title screen for a Google account ("" = guest or unknown: the title uses the driver name).
+func display_name() -> String:
+	return session.display_name if is_google() else ""
+
+
 ## The first opening is still pending (a sign-up left in the middle comes back at its first step, without the welcome).
 func needs_welcome() -> bool:
 	return not state.onboarding_done
@@ -247,6 +252,8 @@ func _flush(ok: bool) -> void:
 
 
 func _set_session(s: AuthSession) -> void:
+	if session != null and s.display_name == "" and s.user_id == session.user_id and not s.anonymous:
+		s.display_name = session.display_name      # T-521: a refresh answer without the profile keeps the shown name
 	session = s
 	store.save(s)
 	state.mode = "guest" if s.anonymous else "google"

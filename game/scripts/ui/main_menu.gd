@@ -6,7 +6,7 @@ extends Node3D
 ## controle) buzina e acende os farois. Dinheiro, fama e codigo nas placas do canto; progresso no radio do caminhao.
 ## T-494: LOJA = predio no patio (porta "Em breve" no beta; com --shop=... a tela da Loja).
 ## Depuracao: --screen=options|market|campaign|newcareer|diary|quick|profile|shop [--shop-tab=gems|vip|kits|pass|extras], --menu-focus=ID (foco + camera numa faixa), --menu-horn,
-## --menu-train, --no-signature (sem a abertura sonora, T-444), --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
+## --menu-train, --no-signature (sem a abertura sonora, T-444), --title / --no-title (tela de titulo T-521), --menu-tour=PASTA (MenuTour), --shot=ARQUIVO.png [--shot-delay=S], --demo-body=graneleira (perfil de teste user://demo_profile.json).
 
 ## Seconds without input before the camera goes back to the truck (attract mode).
 const IDLE_BACK_S: float = 9.0
@@ -88,14 +88,11 @@ func _ready() -> void:
 		"newcareer":
 			_show_main()
 			_confirm_new_career()
-		_ when AccountGate.wanted(OS.get_cmdline_user_args()):   # T-456: primeira abertura (nunca obrigatoria p/ jogar)
+		_ when TitleScreen.wanted(OS.get_cmdline_user_args()):   # T-521: tela de titulo em toda abertura do jogo
 			_clear_panel()
-			AccountGate.open(_panel, get_node("/root/GameState"), stage, OS.get_cmdline_user_args(), _show_campaign, _show_main)
+			_show_title(focus)
 		_:
-			if not get_node("/root/GameState").campaign_outro.is_empty():   # T-313: volta de uma etapa: dialogo de depois
-				_show_campaign()
-			else:
-				_show_main(focus)
+			_open_start(focus)
 	if PerfProbe.enabled():                       # T-289 no menu: Opcoes > Avancado (build de teste) ou -- --perf
 		var probe := PerfProbe.new()
 		probe.route_id = "menu_principal"
@@ -117,6 +114,29 @@ func _ready() -> void:
 	if StagedBuild.wanted(get_tree(), false, OS.get_cmdline_user_args()) and ShaderWarmup.enabled():
 		_building = true                          # T-462: the 1st frames (the long one) behind the loading screen
 		_warm_behind_screen.call_deferred()
+
+
+## T-521: the title screen over the menu (on its own layer, below the loading screen); ENTRAR opens the start.
+func _show_title(focus: String) -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "TitleLayer"
+	layer.layer = 10
+	add_child(layer)
+	var t: TitleScreen = TitleScreen.make()
+	layer.add_child(t)
+	t.entered.connect(func() -> void: _open_start(focus))
+	t.tree_exited.connect(layer.queue_free)
+
+
+## What the menu opens first: the first opening (welcome + sign-up, T-456), the after-race dialogue or the menu.
+func _open_start(focus: String) -> void:
+	if AccountGate.wanted(OS.get_cmdline_user_args()):        # T-456: primeira abertura (nunca obrigatoria p/ jogar)
+		_clear_panel()
+		AccountGate.open(_panel, get_node("/root/GameState"), stage, OS.get_cmdline_user_args(), _show_campaign, _show_main)
+	elif not get_node("/root/GameState").campaign_outro.is_empty():   # T-313: volta de uma etapa: dialogo de depois
+		_show_campaign()
+	else:
+		_show_main(focus)
 
 
 func _warm_behind_screen() -> void:

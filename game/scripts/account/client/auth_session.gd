@@ -10,6 +10,9 @@ var expires_at: float = 0.0              # unix seconds
 var user_id: String = ""
 var anonymous: bool = true
 var provider: String = ""                # "anonymous" | "google" | ...
+## T-521: what the title screen shows for a Google account (full name of the Google profile, else the e-mail). Plain
+## text kept inside the encrypted session; "" for a guest or an old session file (the title falls back to the driver name).
+var display_name: String = ""
 
 
 ## From a GoTrue token answer. null if it is not a usable session.
@@ -46,6 +49,12 @@ func _read_user(u: Dictionary) -> void:
 			provider = "google"
 	if anonymous:
 		provider = "anonymous"
+		return
+	var um: Variant = u.get("user_metadata", {})
+	if um is Dictionary:
+		display_name = String((um as Dictionary).get("full_name", (um as Dictionary).get("name", ""))).strip_edges()
+	if display_name == "":
+		display_name = String(u.get("email", "")).strip_edges()
 
 
 func expires_in(now_unix: float) -> float:
@@ -54,7 +63,7 @@ func expires_in(now_unix: float) -> float:
 
 func to_dict() -> Dictionary:
 	return {"access_token": access_token, "refresh_token": refresh_token, "expires_at": expires_at,
-			"user_id": user_id, "anonymous": anonymous, "provider": provider}
+			"user_id": user_id, "anonymous": anonymous, "provider": provider, "display_name": display_name}
 
 
 static func from_dict(d: Variant) -> AuthSession:
@@ -67,6 +76,7 @@ static func from_dict(d: Variant) -> AuthSession:
 	s.user_id = String(d.get("user_id", ""))
 	s.anonymous = bool(d.get("anonymous", true))
 	s.provider = String(d.get("provider", ""))
+	s.display_name = String(d.get("display_name", ""))
 	if s.refresh_token == "" or not JwtVerifier.is_uuid(s.user_id):
 		return null
 	return s
