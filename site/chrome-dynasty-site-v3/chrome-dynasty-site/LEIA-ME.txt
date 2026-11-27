@@ -1,0 +1,18 @@
+Chrome Dynasty - site
+=====================
+Esta pasta é o site completo. Não precisa instalar nada nem compilar.
+
+- index.html  = a página
+- a/          = imagens, vídeos e músicas (tem que ficar ao lado do index.html)
+
+Para ver no seu computador: dê dois cliques no index.html.
+Para colocar na internet: envie a pasta inteira (index.html + a/) para Netlify, Cloudflare Pages ou GitHub Pages.
+
+Quando tiver o link de download da demo, abra o index.html num editor de texto,
+procure por  var DEMO_URL = "";  e coloque o link entre as aspas.
+
+Hero (topo da página)
+---------------------
+O topo mostra 4 cenas do jogo que trocam sozinhas. Para trocar uma cena (por exemplo, pelo seu novo caminhão),
+abra o index.html, procure por  class="slide"  e mude o arquivo em src= (e em srcset=, se houver).
+Coloque o arquivo novo dentro da pasta a/. Para mudar o tempo de cada cena, procure por  DWELL = 6000  (milissegundos).
