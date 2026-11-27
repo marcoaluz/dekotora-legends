@@ -2860,3 +2860,21 @@ Como testar (PC e celular):
 
 Seu save: as rotas que você já entregou depois da T-513 (as últimas 10 entregas) já aparecem como FEITA ao abrir (contagem a
 partir do histórico; sem melhor tempo, porque o histórico não guardava o tempo). Nada mais muda no save.
+
+## T-521 · tela de título com a imagem escolhida, em TODA abertura (2026-11-27) — A CONFERIR (PC e celular)
+
+O que mudou: toda vez que o jogo abre aparece a imagem do caminhão com o logo CHROME DYNASTY e o botão neon
+**ENTRAR** (no celular: **TOQUE PARA JOGAR**). Um toque/clique em qualquer lugar entra. Embaixo à esquerda: como você
+está jogando ("Jogando como convidado" ou "Conta Google: seu nome") e a versão. Fotos: `docs/capturas_t521/`.
+
+- [ ] PC: abra o jogo. Aparece a tela de título (não o menu direto). Clique em ENTRAR (ou aperte Enter): o menu aparece na hora.
+- [ ] PC: abra de novo e clique em qualquer lugar da imagem: entra também. Vá a uma corrida e volte ao menu: o título NÃO aparece de novo.
+- [ ] Celular: abra o app. A imagem enche a tela sem esticar, o caminhão e o logo inteiros, o botão no canto de baixo à
+      direita longe do entalhe/barra de gestos. Toque em qualquer lugar: entra.
+- [ ] Já entrou com Google antes? Embaixo aparece "Conta Google: <seu nome>" e ENTRAR entra direto, sem pedir o Google.
+      (Se a sessão for antiga, pode aparecer o nome do piloto em vez do nome do Google até o próximo login: normal.)
+- [ ] Convidado: aparece "Jogando como convidado" e a tecla "Ligar ao Google" (opcional; ENTRAR funciona sem ela).
+- [ ] Sem internet (modo avião): o título abre e ENTRAR entra igual.
+- [ ] Opções > Controles > Idioma = English: o título mostra START / TAP TO PLAY e "Playing as a guest".
+- Pergunta: a imagem tem placas em japonês (スピード, 伝説) pintadas no cenário. Pela regra da T-309 isso é "mundo" (placa
+  neon), então ficou. Se preferir uma versão sem elas, gere/peça uma variante da imagem.

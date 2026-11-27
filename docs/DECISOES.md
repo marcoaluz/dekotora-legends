@@ -4399,3 +4399,25 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   (`kanto_3_mountain`, rival = chefe 1) não são mais recusados pelo rival (o trecho continua pedindo Fama 60), como antes da T-511.
 - **Aprovações do Marco (2026-11-27)**: cores das peças (T-509/T-510) aprovadas como ficaram; sons de motor (T-505/T-506)
   aprovados: só `cab_curta` fora do jogo (já aplicado) e os outros 5 à venda.
+
+## 2026-11-27 · T-521 · Tela de título em toda abertura (pedido do Marco: "a tela de login com aquela imagem que selecionamos, e toda vez que entrar no aplicativo...")
+- **Decisão do Marco**: tela inicial em TODA abertura com `game/assets/ui/title/title_truck_pc.png` e botão de entrar; a
+  sessão fica lembrada (um toque entra, nunca pedir Google de novo); convidado continua (login obrigatório NÃO); "Entrar com
+  Google" / "Ligar ao Google" opcional na tela; 1ª abertura mantém a boas-vindas/cadastro da T-456 depois do título.
+- **Escolhas do Claude**:
+  - O título é uma camada POR CIMA do menu (`main_menu.gd`, CanvasLayer 10, abaixo da tela de carregamento): o pátio 3D
+    carrega e aquece atrás, então ENTRAR mostra o menu na hora (sem segunda tela de carregamento). "Toda abertura" = 1º
+    menu da sessão (voltar da corrida não mostra de novo; voltar do segundo plano no Android não é abertura).
+  - Botão principal = neon (1 por tela) no canto de baixo à direita (DIRECAO_UI, polegar); texto ENTRAR no PC e TOQUE PARA
+    JOGAR no celular (en: START / TAP TO PLAY); tocar em qualquer lugar da imagem também entra.
+  - Conta discreta embaixo à esquerda: "Jogando como convidado" / "Conta Google: <nome>". O nome vem do perfil Google
+    (`full_name`, senão `name`, senão e-mail), guardado num campo NOVO e aditivo da sessão criptografada
+    (`AuthSession.display_name`); sessão antiga sem o campo mostra o nome do piloto. Nada mudou no save nem na rede.
+  - A tecla do Google NÃO aparece na 1ª abertura (a boas-vindas pergunta logo depois: sem pergunta dupla e sem o caso
+    "jogador antigo liga o Google antes de responder a boas-vindas"), nem para conta Google, nem sem o `client_config.json`.
+  - Versão = `application/config/version` ("0.1.0", novo no `project.godot`), mostrada como "Versão 0.1.0".
+  - Enquadramento: só existe a imagem de PC (16:9, 1672x941). 16:9 = imagem inteira; telas mais largas (20:9) = a imagem
+    fica até ~5 % menor que "cobrir" para o topo do caminhão e o logo ficarem acima dos botões, e as faixas finas dos
+    lados mostram uma cópia escurecida da própria imagem com a emenda suavizada. Nunca estica. Mipmaps ligados na
+    importação da imagem (fica nítida reduzida em 960x540).
+  - As placas スピード / 伝説 pintadas na imagem são "mundo" (letreiro neon do cenário) pela regra da T-309: ficaram.
