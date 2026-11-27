@@ -4425,7 +4425,7 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   Google Cloud, e a conta e o save são os mesmos (o `user://` é por pacote). Contra: demo e completo **não ficam instalados
   lado a lado** (instalar um substitui o outro, mantendo o save). Pacote separado `com.gdm.chromedynasty.demo` exigiria o
   Marco cadastrar outro Client ID Android (pacote novo + SHA-1) e daria save separado: não feito.
-- **Tamanho da demo**: a demo leva os mesmos arquivos do completo. Os arquivos dos chefes 5–7 somam ~30 MB (de ~387 MB) e
+- **Tamanho da demo**: a demo leva os mesmos arquivos do completo. Os arquivos dos chefes 5–7 somam ~30 MB (de ~447 MB) e
   tirá-los quebraria um save do completo aberto na demo (pinturas/peças exclusivas instaladas sem o arquivo); não compensa.
 
 ## 2026-11-27 · T-521 · Tela de título em toda abertura (pedido do Marco: "a tela de login com aquela imagem que selecionamos, e toda vez que entrar no aplicativo...")

@@ -7,6 +7,17 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-519 · APK completo e APK DEMO (2026-11-27) — A CONFERIR NO CELULAR
+
+Guia completo: `docs/APK_T519.md` (caminhos, tamanhos, instalação e roteiro).
+1. Instale o **completo** (`builds/chrome-dynasty-completo-2026-11-27.apk`): menu sem aviso de demo, 12 fases, login Google.
+2. Instale a **demo** por cima (`builds/chrome-dynasty-demo-2026-11-27.apk`): "Demo: chefes 1 a 4" no título e no menu,
+   "Versão 0.1.0-demo", fases 5 a 12 com cadeado "No jogo completo", "Fim da demo" depois de vencer o Ren (chefe 4).
+3. Reinstale o completo: o progresso continua igual.
+Perguntas: (a) o texto do aviso e da caixa "Fim da demo" está bom? (b) a demo deve ter online com os amigos (precisa do
+servidor novo, protocolo 38) ou ficar só offline? (c) quer a demo instalável AO LADO do completo (outro pacote + outro Client
+ID Android no Google Cloud, save separado)?
+
 ## T-520 · Login com Google: conferência (2026-11-27)
 
 Veja `docs/AUDITORIA_LOGIN_GOOGLE_T520.md` (seções 5 e 6). Pergunta: depois do teste 5 (conta de outra pessoa que nunca foi usuária de teste), entrou sem aviso? Mande a linha `GOOGLE_NATIVE` do logcat se abriu o navegador.

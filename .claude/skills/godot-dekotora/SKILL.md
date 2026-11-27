@@ -2438,3 +2438,18 @@ Armadilhas:
 ## Tela de título (T-521)
 
 Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENTRAR / TOQUE PARA JOGAR. Flags: `-- --title` (forçar), `--no-title` (pular), `--title-account=` (simular conta), `--touch`, `--title-enter-after=` (entra sozinho, para captura). Capturas: `tools/capture_t521.sh`. Teste: `-- --only=title_screen_t521`.
+
+## Edição DEMO e APK da demo (T-519)
+
+- Demo = a MESMA build com a feature tag `demo` (preset **"Android Demo"**, `custom_features="demo"`; mesmo pacote
+  `com.gdm.chromedynasty`, mesmo login/save). No PC: `-- --edition=demo`. Dados: `game/data/edition/demo.tres` (`EditionDef`:
+  `stages` f01–f04, chaves de texto `demo.*`, `freeze_economy`); quem lê: `GameEdition` (`scripts/data/game_edition.gd`).
+- Regras: `CampaignProgress.status` devolve "locked" (motivo `demo.stage_locked`) para fase fora da edição, mesmo vencida num
+  save do completo; `next_stage`/`counts` só olham as fases da edição; `EconomyFlags` ignora user file e `--eco=` com
+  `freeze_economy`; a edição NUNCA escreve no perfil. Aviso `DemoBadge` (título topo, menu embaixo, cabeçalho da Campanha);
+  `TitleScreen.version()` ganha "-demo"; caixa "Fim da demo" em `CampaignBriefing.show_demo_end()`.
+- Testes forçam a edição com `GameEdition.use_for_tests(GameEdition.demo_def())` e voltam com `use_for_tests(null)` (o
+  `TestCase` não tem before/after). Teste `-- --only=demo_edition_t519`.
+- APK: `APK_OUT=builds/x.apk APK_PRESET="Android Demo" bash tools/export_apk_clean.sh /d/DEV/tmp_claude/<pasta_vazia>`
+  (sem `APK_PRESET` = "Android", completo). Um export por vez. A tag aparece no `assets/project.binary` do APK.
+- Fase nova na demo = só editar `stages` do `demo.tres`. Arquivos dos chefes fora da demo continuam no APK (save compatível).
