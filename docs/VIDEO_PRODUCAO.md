@@ -1,0 +1,88 @@
+# Produção de vídeo e fotos (T-515)
+
+Como o jogo é gravado para o trailer, os clipes do site e as fotos. Ferramentas em `tools/cinema/` (ver o README de lá).
+
+## 1. Ambiente (descoberta, 2026-11-27)
+
+| Item | Resultado |
+| --- | --- |
+| Movie Maker do Godot 4.7.2 | **Funciona com janela** (`--write-movie X.avi --fixed-fps 60`): grava imagem (MJPEG) e áudio (PCM 16 bits, 48 kHz, estéreo) em tempo fixo, sempre sincronizados (o jogo anda 1/60 s por quadro, por mais lento que o PC desenhe). Sem janela (`--headless`) não grava imagem. |
+| Placa de vídeo | AMD Radeon RX 580 (Forward+ / Ultra funcionando) |
+| Memória | 16 GB (cerca de 7 GB livres); o Godot gravando usa ~4 GB. **Uma gravação por vez.** |
+| Disco | D: com ~110 GB livres. 1 s de vídeo bruto 1440p ≈ 25–30 MB; 4K ≈ 49 MB. |
+| ffmpeg | **Não está no PATH.** Achado em `C:\Program Files\DownloadHelper CoApp\ffmpeg.exe` (n6.0, estático, junto com `ffprobe.exe`): tem libx264, libvpx-vp9, libwebp, libopus, aac, `xfade`, `loudnorm`, `ebur128`, `overlay`. **Não tem** `drawtext` nem `subtitles/ass` (compilado sem freetype/libass). Os scripts usam esse caminho (variável `FFMPEG` troca). |
+| Textos do trailer | Como o ffmpeg não escreve texto, os letreiros saem do **próprio Godot** (PNG transparente com as fontes do jogo: Saira ExtraCondensed, Barlow Semi Condensed, Share Tech Mono) e entram no vídeo com `overlay`. Fica até melhor: fonte e cor iguais às do jogo. |
+
+## 2. Testes de resolução
+
+| Teste | Resolução gravada | Duração | Tempo para gravar | Tamanho | Áudio | Efeitos |
+| --- | --- | --- | --- | --- | --- | --- |
+| Corrida noite com chuva, `--resolution 1920x1080` | **1440x810** (o `--resolution` é ignorado: `window_width_override=1440` do projeto manda) | 20 s | 2 min 59 s (11% do tempo real, com ~20 s de carregamento) | 251 MB | sim, média −14,1 dB, pico −0,5 dB, sincronizado (tempo fixo) | chuva, brilho (glow), reflexo do asfalto molhado, faróis: todos presentes |
+| A mesma, com `game/override.cfg` 3840x2160 | **3840x2160** | 15 s | 5 min 56 s (4% do tempo real) | 738 MB | igual (−14,2 dB) | todos presentes; a imagem 1:1 fica macia (o FSR2 nativo do Ultra é um antisserrilhado temporal e as texturas são pensadas para o celular: o 4K não ganha detalhe) |
+| Modo cinema 1280x720 (teste do roteiro) | 1280x720 | 15 s | 1 min 34 s (18%) | 155 MB | sim | todos |
+
+**Escolha: 2560x1440 (QHD) a 60 quadros/s** como gravação bruta. Motivo: dá a cópia 1440p pedida e um 1080p bem nítido
+(reduzido), grava em ~2x menos tempo e espaço que o 4K, e o 4K não mostra mais detalhe (texturas do celular + FSR2).
+O tamanho é imposto por um `game/override.cfg` temporário (o `record.py` escreve antes e apaga depois, mesmo com erro;
+o arquivo está no `.gitignore`). Qualidade do MJPEG 0,92.
+
+## 3. Comandos exatos
+
+```bash
+# Git Bash, na raiz do projeto
+PY="/c/Users/Marco Aurelio Luz/AppData/Local/Programs/Python/Python313/python"   # o python do PATH está quebrado
+"$PY" -I tools/cinema/record.py tools/cinema/shots/<roteiro>.json [--res 2560x1440] [--set hud=false --suffix _semhud] [--keep] [--preview]
+bash tools/cinema/record_all.sh [prefixos...] [-- opções do record.py]
+"$PY" -I tools/cinema/sheet.py video/raw/<nome>.avi --every 2          # folha de contato (1 quadro a cada 2 s)
+```
+
+Por baixo, o `record.py` roda (exemplo de corrida):
+
+```
+godot --path game --write-movie video/raw/<nome>_full.avi --fixed-fps 60 --quit-after <seguranca>
+      res://scenes/race/race3d.tscn -- --cinema=<roteiro.json> --opt=show_fps=false --quality=3 --route=... --climate=...
+      --no-cockpit --mirror=on [--nohud] --event-seed=11 --no-intro|--intro=full [--start=M --start-speed=V]
+```
+
+e depois corta o filme nas marcas `CINEMA_MARK start/end` sem recomprimir (`ffmpeg -ss T -i full.avi -frames:v N -c copy`).
+
+O que fica desligado em TODA gravação: contador de FPS (`--opt=show_fps=false`, não grava nas opções), modo de teste
+do Marco (desligado só na memória), "Toque para pular" da abertura do duelo, câmera de dentro salva nas opções
+(`--no-cockpit`), perfil real (perfil descartável `user://cinema_profile.json`). O cursor do mouse não aparece: o Movie
+Maker grava só a imagem do jogo. A dica "1 TOQUE: SETA · 2 TOQUES: TROCA DE FAIXA" da contagem é do HUD do jogo e fica
+nas versões COM HUD.
+
+## 4. O que existe hoje em `site/.../a/` (81 arquivos; o que vai ser substituído mantém o MESMO nome)
+
+| Arquivo | Bytes | Formato | Situação |
+| --- | --- | --- | --- |
+| `clip-lanes.mp4` / `clip-lanes.webp` | 2.291.341 / 40.558 | H.264 854x480, 13,0 s, AAC / pôster | **substituir** (HUD antigo) |
+| `clip-crash.mp4` / `clip-crash.webp` | 2.101.285 / 34.626 | H.264 854x480, 11,0 s, AAC / pôster | **substituir** (HUD antigo) |
+| `trailer-pt.mp4` / `trailer-en.mp4` | 3.869.038 / 3.874.376 | H.264 1280x720, 25,1 s, AAC | **substituir** depois do roteiro aprovado (C) |
+| `trailer-poster.webp` | 52.740 | 1280x720 | **substituir** com o trailer |
+| `play-night-1600/960.webp` | 214.846 / 100.074 | 1600x900 / 960x540 | **refazer** (mostra "FPS 75") |
+| `play-day-pt-1600/960.webp`, `play-day-en-1600/960.webp` | 178.392 / 83.346, 177.398 / 82.784 | 1600x900 / 960x540 | **refazer** (contador FPS ao lado de POSIÇÃO) |
+| `play-cockpit-960.webp` | 83.288 | 960x540 | **refazer** ("FPS 75") |
+| `play-mobile-960.webp` | 81.612 | 960x432 (20:9) | **refazer** ("FPS 75") |
+| `menu-1600/960.webp` | 159.146 / 77.856 | 1600x900 / 960x540 | **refazer** (dinheiro do modo de teste 100.024.533 ¥ e "4 de 4 etapas") |
+| `freight-1600/960.webp` | 102.886 / 54.380 | 1600x900 / 960x540 | **refazer** (mercado antigo: 2 contratos, "Rival: Ryū", sem as rotas da T-513) |
+| `result-1600/960.webp` | 107.674 / 54.792 | 1600x900 / 960x540 | refazer junto (pedido do item 9) |
+| `boss-day-1440.webp`, `boss-night-1440.webp`, `boss-night-960.webp` | 69.454 / 74.212 / 39.868 | 1440x810, 960x540 | manter (comparação dia/noite; sem FPS) |
+| `g-cab-1600/960`, `g-int-day-1600/960`, `g-int-night-1600/960`, `g-mech-1600/960`, `g-slots-1600/960`, `g-tarp-960` | 56–139 KB | 1600x900 / 960x540 | manter (garagem atual, sem FPS); `g-cab`, `g-int-*`, `g-mech`, `g-tarp` não são usados pelo `index.html` hoje |
+| `neon-cyan-1600`, `neon-pink-1600/960` | 66.792 / 66.532 / 33.600 | 1600x900 / 960x540 | manter (sem FPS); não usados pelo `index.html` hoje |
+| `r-coast-*`, `r-mountain-*`, `r-viaduct-*` (13 arquivos) | 28–90 KB | 1280x720, 960x540, 736x414 | manter (cenário sem HUD/FPS); só `r-mountain-day-1280/960` e `r-viaduct-night-1280/960` são usados |
+| `e-*-512.webp` (9), `p-*-512.webp` (11) | 34–108 KB | 512x640 | manter (brasões e retratos) |
+| `m-boss_enka_rock.mp3`, `m-f01.mp3`, `m-f02.mp3`, `m-f12.mp3`, `m-garage_chill.mp3`, `m-menu_citypop.mp3`, `m-race_day_rock.mp3`, `m-race_night_synthwave.mp3`, `m-signature.mp3` | 197.530 a 1.401.095 | MP3 (14 s a 1:40) | **NÃO apagar** (músicas tocáveis do site: assunto da T-517; regra do Marco: no site as músicas só são mencionadas) |
+
+Novos (T-515): `boss-truck-NN-nX.webp` (1600x900), `-960.webp` (960x540) e `-4x3.webp` (1200x900), 36 arquivos, 2,9 MB.
+
+## 5. Músicas que o vídeo pode usar (regra do Marco: só trilha do jogo com licença confirmada)
+
+| Música | Origem / licença | Pode no trailer? |
+| --- | --- | --- |
+| `f01`..`f12` (Campanha) | Suno, plano pago; direitos **afirmados pelo Marco** (2026-11-13); termos do Suno não conferidos pelo Claude | **Sim** (licença registrada em `docs/LICENCAS.md`) |
+| `frete_01`..`frete_10` (T-513) | **a confirmar** (`docs/LICENCAS.md`) | **Não** (até o Marco confirmar) |
+| `menu_citypop`, `garage_chill`, `race_night_synthwave`, `race_day_rock`, `boss_enka_rock`, `lobby_wait`, `results_*` | ElevenLabs Music; o doc de áudio diz "plano gratuito = não comercial; para publicar, gerar de novo num plano pago" e não registra em que plano foram feitas | **Não** (a confirmar) |
+| `chrome_dynasty_signature` (assinatura, T-421) | não registrada em `LICENCAS.md` | **Não** (a confirmar) |
+
+As gravações brutas têm a música que o jogo toca na hora (inclusive as "a confirmar"); a montagem troca a trilha.
