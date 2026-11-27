@@ -76,14 +76,10 @@ nas versões COM HUD.
 
 Novos (T-515): `boss-truck-NN-nX.webp` (1600x900), `-960.webp` (960x540) e `-4x3.webp` (1200x900), 36 arquivos, 2,9 MB.
 
-## 5. Músicas que o vídeo pode usar (regra do Marco: só trilha do jogo com licença confirmada)
+## 5. Músicas que o vídeo pode usar
 
-| Música | Origem / licença | Pode no trailer? |
-| --- | --- | --- |
-| `f01`..`f12` (Campanha) | Suno, plano pago; direitos **afirmados pelo Marco** (2026-11-13); termos do Suno não conferidos pelo Claude | **Sim** (licença registrada em `docs/LICENCAS.md`) |
-| `frete_01`..`frete_10` (T-513) | **a confirmar** (`docs/LICENCAS.md`) | **Não** (até o Marco confirmar) |
-| `menu_citypop`, `garage_chill`, `race_night_synthwave`, `race_day_rock`, `boss_enka_rock`, `lobby_wait`, `results_*` | ElevenLabs Music; o doc de áudio diz "plano gratuito = não comercial; para publicar, gerar de novo num plano pago" e não registra em que plano foram feitas | **Não** (a confirmar) |
-| `chrome_dynasty_signature` (assinatura, T-421) | não registrada em `LICENCAS.md` | **Não** (a confirmar) |
+**Todas as músicas do jogo** (declaração do Marco, T-515, 2026-11-27: "todas as músicas do jogo são minhas, pago pro Suno";
+registro em `docs/LICENCAS.md`). Trailer: `f12_daichi` (opção A do roteiro). No site as músicas continuam só mencionadas.
 
 As gravações brutas têm a música que o jogo toca na hora (inclusive as "a confirmar"); a montagem troca a trilha.
 

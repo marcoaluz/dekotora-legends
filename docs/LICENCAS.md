@@ -22,8 +22,8 @@ A música da fase 3 (`f03_takeshi_n1.ogg`) é **o mesmo arquivo** da fase 1 (pro
 
 | Item | Registro |
 | --- | --- |
-| Origem | **A confirmar.** Os 10 MP3 foram colocados pelo Marco em `game/assets/audio/music/frete/` (2026-11-26). Pelo formato (MP3 48 kHz ~185 kbps, títulos japoneses com romaji, mesmo padrão das faixas das fases) parecem geradas no Suno como as das fases, mas o Marco não informou |
-| Direitos | **A confirmar** com o Marco (plano pago? mesma conta das músicas das fases?) |
+| Origem | Geradas pelo **Marco no Suno, assinatura paga** (declaração do Marco, T-515, 2026-11-27). Os 10 MP3 foram colocados por ele em `game/assets/audio/music/frete/` (2026-11-26) |
+| Direitos | **Do Marco** (declaração do Marco, T-515: "todas as músicas do jogo são minhas, pago pro Suno") |
 | Termos do Suno | **Não verificados pelo Claude** |
 | Arquivos originais | Movidos (cópia conferida byte a byte) para `docs/Fretes/<n> - <título>.mp3`, fora do jogo e fora do Git (como `docs/Personagens/`); a tabela rota → arquivo está em `tools/musicas.csv` (linhas r01..r10) |
 | Conversão | MP3 → OGG Vorbis 128 kbps, 48 kHz, pelo Blender (`tools/converter_musicas_t380.py`); duração idêntica à do MP3. Volume: ganho no jogo para -14 LUFS (`game/data/audio/music_gain.tres`, T-463); o arquivo não é alterado |
@@ -40,6 +40,19 @@ A música da fase 3 (`f03_takeshi_n1.ogg`) é **o mesmo arquivo** da fase 1 (pro
 | r08 | frete_08.ogg | 9 - 風の行方 — Kaze no Yukue | 4:59 |
 | r09 | frete_09.ogg | 7 - 蒼炎 — Sōen | 4:32 |
 | r10 | frete_10.ogg | 10 - 鬼神の宴 — Kishin no Utage | 4:03 |
+
+## Todas as músicas do jogo (declaração do Marco, T-515, 2026-11-27)
+
+O Marco declarou: **"todas as músicas do jogo são minhas, pago pro Suno"**. Vale para TODA música em
+`game/assets/audio/music/` (Campanha `f01`–`f12`, fretes `frete_01`–`frete_10`, `menu_citypop`, `garage_chill`,
+`race_night_synthwave`, `race_day_rock`, `boss_enka_rock`, `lobby_wait`, `results_win/lose`, `chrome_dynasty_signature`).
+Com isso nenhuma música do jogo está mais "a confirmar": qualquer uma pode entrar no trailer e nos vídeos de divulgação.
+
+- Não há contrato ou licença escrita além dessa declaração; os termos do Suno **não foram conferidos pelo Claude**.
+  Guarde o comprovante da assinatura paga do Suno da época de cada geração.
+- Atenção (só registro, sem mudar nada): `docs/AUDIO_ELEVENLABS.md` (seção 7) lista as músicas do menu, garagem, corrida,
+  chefe, lobby e resultado com prompts do ElevenLabs Music. Vale a declaração do Marco acima; se alguma delas tiver sido
+  feita no ElevenLabs, o que conta é o plano pago da conta na data da geração.
 
 ## Sons da chuva (T-380: `game/assets/audio/sfx/ambient/amb_rain_loop.wav`, `rain_tyre_water_loop.wav`, `wiper_swish.wav`, `storm_thunder_far.wav`)
 
