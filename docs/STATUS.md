@@ -365,6 +365,8 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 ## APK final com Google nativo (T-459, 2026-11-17): gerado, falta testar no celular
 
+- T-520 (2026-11-27): auditoria em docs/AUDITORIA_LOGIN_GOOGLE_T520.md; login Google ainda nunca testado de verdade; versão da Play precisa do SHA-1 do Play App Signing (P1).
+
 - **APK atual:** `builds/chrome-dynasty-final-2026-11-17-gdm.apk` (fora do Git), **386.859.738 bytes**, commit `a48b97a1` (com as pinturas dos chefes), **protocolo 35**, pacote `com.gdm.chromedynasty`, Min 26 / Target 36, arm64, SHA-256 `dfce932e59124fad0c1fb594e3b6b08788f51be59277a6b2ee710c5f7e88ad4c`.
 - Assinado com a debug keystore do Godot (SHA-1 `1D:CB:6A:65:B8:5A:15:96:2B:CA:4B:09:90:EB:1D:2C:DA:03:67:06`, igual ao do Client ID Android). Plugin `GdmGoogleSignIn`/Credential Manager dentro; `client_config.json` dentro (0 `sb_secret_` no APK, no repositório e no `.chaves.env`).
 - `tools/export_apk_clean.sh` agora copia o `client_config.json` (fora do Git) para a cópia limpa e confere que ele entrou no APK. Antes o APK saía sem Supabase.

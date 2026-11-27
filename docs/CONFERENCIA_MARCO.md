@@ -7,6 +7,10 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-520 · Login com Google: conferência (2026-11-27)
+
+Veja `docs/AUDITORIA_LOGIN_GOOGLE_T520.md` (seções 5 e 6). Pergunta: depois do teste 5 (conta de outra pessoa que nunca foi usuária de teste), entrou sem aviso? Mande a linha `GOOGLE_NATIVE` do logcat se abriu o navegador.
+
 ## 1. Preços e pesos das etapas 4a e 4b (APROVADOS pelo Marco em 2026-11-04: "aprovo tudo")
 
 ### 1a. Peças novas

@@ -329,3 +329,5 @@ Para mudar uma config: **Table Editor → game_config →** editar o `value`.
   é só girar no painel (Settings → API Keys).
 - **O jogo já faz login (T-456)** e o servidor já sabe usar a conta (T-454, desligado por padrão). Faltam a tela
   "qual progresso manter?" e as etapas E6 e E7 do plano. O Google nativo no Android foi feito na T-457 (falta testar no celular).
+
+> **Atenção (T-520):** o jogo ainda não envia CAPTCHA; se ligar, o convidado e o login com Google no celular param de funcionar. Deixe desligado até existir suporte no jogo.
