@@ -1,0 +1,5 @@
+Músicas que o site antigo tocava (player de rádio). Saíram da página na T-517 (2026-11-27).
+
+Regra do Marco: no site as músicas do jogo só são MENCIONADAS (nomes/créditos); não tocam e não têm player.
+Por isso estes arquivos ficam aqui, FORA da pasta do site (chrome-dynasty-site/), para não serem enviados
+para a internet junto com ele. Não foram apagados. Os originais das músicas estão em game/assets/audio/music/.
