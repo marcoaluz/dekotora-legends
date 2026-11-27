@@ -10,9 +10,13 @@ extends Control
 ## (FreightSheet) com ACEITAR em neon (o unico neon da tela). Tocar/clicar numa etiqueta escolhe; Enter/A numa etiqueta
 ## (foco do teclado/controle ja escolhe) aceita direto, como o ACEITAR da linha antiga; o neon aceita a escolhida.
 ## Barra de baixo: VOLTAR e ATUALIZAR em teclas, a placa do chefe (T-301) e o ultimo frete entregue num visor.
-## T-513: cada contrato aponta para uma das 10 ROTAS DE FRETE (FreightRouteDef): a etiqueta mostra o nome e a hora/clima
-## dela; a folha mostra o nome, a duracao (musica + 2 s) na placa de aco, hora/clima, transito e OUVIR (10 s de previa,
-## MusicPreview; a musica do menu abaixa enquanto toca).
+## T-513: cada frete corre numa das 10 ROTAS DE FRETE (FreightRouteDef): a folha mostra o nome, a duracao (musica + 2 s)
+## na placa de aco, hora/clima, transito e OUVIR (10 s de previa, MusicPreview; a musica do menu abaixa enquanto toca).
+## T-518: ESCOLHA LIVRE da rota (antes sorteada). A placa da esquerda lista as 10 rotas por trecho (FreightRouteCard:
+## nome, hora/clima, transito, km, duracao, OUVIR e o carimbo FEITA xN com o melhor tempo; rotas de trecho bloqueado em
+## vidro, so OUVIR). Tocar numa rota abre embaixo dela as cargas do trecho (as etiquetas de sempre, ja com a rota
+## escolhida: Contracts.with_route); tocar numa carga mostra a folha; ACEITAR corre a carga na rota escolhida. As cargas,
+## as regras de carroceria/peso/rival e os valores sao os mesmos (o quadro continua 2 contratos por trecho).
 
 signal back_pressed
 signal contract_chosen(contract: Dictionary)
@@ -24,11 +28,13 @@ var _gs: Node
 ## Pieces of the screen (tests, entrance, debug): root, left_panel, right_panel, chips, back, refresh, list, scroll,
 ## sheet, accept.
 var ui: Dictionary = {}
-## Contract shown on the sheet (a dictionary of the board) and its printed info (FreightKit.info).
+## Contract shown on the sheet (a board contract with the chosen route: Contracts.with_route) and its printed info.
 var selected: Dictionary = {}
 var _sel_info: Dictionary = {}
 var _sel_row: HBoxContainer
-var _rows: Array[HBoxContainer] = []
+var _rows: Array[HBoxContainer] = []                        # cargo labels of the open route (under its card)
+var cards: Dictionary = {}                                  # T-518: route id -> FreightRouteCard row
+var open_route: String = ""                                 # T-518: the route the player chose (its loads are open)
 var preview: MusicPreview                                   # T-513: the 10 s preview of the route's music
 
 
@@ -52,100 +58,18 @@ func _ready() -> void:
 	root.add_theme_constant_override("separation", 8)
 	margin.add_child(root)
 	ui = {"root": self}
-	root.add_child(_header())
+	root.add_child(FreightMarketLayout.header(_gs, ui))
 	var body := HBoxContainer.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 12)
 	root.add_child(body)
-	body.add_child(_board_plate())
-	body.add_child(_sheet_plate())
+	body.add_child(FreightMarketLayout.board_plate(ui))
+	body.add_child(FreightMarketLayout.sheet_plate(ui))
 	root.add_child(_footer())
 	_fill_board(false)
 	GarageKitBars.intro.call_deferred(ui)
 	FreightDebug.after(self)                           # --market-scroll=end
-
-
-func _header() -> HBoxContainer:
-	var head := HBoxContainer.new()
-	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	head.add_child(GarageKitBars.title(Tr.t("market.title").to_upper(), "coin"))
-	head.add_child(UiKit.spacer())
-	var chips := HBoxContainer.new()
-	chips.name = "Chips"
-	chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chips.add_theme_constant_override("separation", 6)
-	chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var body: String = Tr.t("body." + String(_gs.profile.get("body", "base")))
-	chips.add_child(GarageKitBars.plate("truck", "cargo", Tr.t("market.truck"), "%s · %s %d t" % [body, Tr.t("market.capacity"), roundi(_gs.capacity_t())], KitPalette.CHROME))
-	chips.add_child(GarageKitBars.plate("money", "coin", Tr.t("garage.money"), Tr.yen(_gs.money()), KitPalette.GOLD))
-	chips.add_child(GarageKitBars.plate("fame", "star", Tr.t("garage.fame"), str(_gs.fame()), KitPalette.CHROME))
-	var fuel: Control = EcoUi.fuel_plate(_gs)             # T-434: combustivel (so com o interruptor)
-	if fuel != null:
-		chips.add_child(fuel)
-	head.add_child(chips)
-	ui["chips"] = chips
-	return head
-
-
-## Left steel plate: QUADRO DE FRETES (engraved) + count, a groove, the labels in a touch list.
-func _board_plate() -> PanelContainer:
-	var plate: PanelContainer = GarageKit.plate(8)
-	plate.name = "Board"
-	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	plate.size_flags_stretch_ratio = 1.9
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	plate.add_child(v)
-	var top := HBoxContainer.new()
-	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top.add_child(GarageKit.engraved(Tr.t("market.board"), "cargo"))
-	top.add_child(UiKit.spacer())
-	var count: Label = KitPalette.label("", KitPalette.mono(), 12, KitPalette.TEXT_DIM)
-	count.name = "Count"
-	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top.add_child(count)
-	v.add_child(top)
-	v.add_child(GarageKit.groove())
-	var scroll := TouchScroll.new()                    # rola arrastando sobre as etiquetas (T-165/T-177)
-	scroll.name = "BoardScroll"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.name = "BoardList"
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 9)
-	scroll.add_child(list)
-	ui.merge({"left_panel": plate, "list": list, "scroll": scroll, "count": count})
-	return plate
-
-
-## Right steel plate: the freight sheet of the chosen contract (filled by FreightSheet on every choice).
-func _sheet_plate() -> PanelContainer:
-	var plate: PanelContainer = GarageKit.plate(8)
-	plate.name = "SheetPlate"
-	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	plate.size_flags_stretch_ratio = 1.0
-	plate.custom_minimum_size = Vector2(286, 0)
-	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 8)
-	plate.add_child(outer)
-	var scroll := TouchScroll.new()                    # a long rival line scrolls here instead of pushing the screen
-	scroll.name = "SheetScroll"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	outer.add_child(scroll)
-	var v := VBoxContainer.new()
-	v.name = "SheetBox"
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 7)
-	scroll.add_child(v)
-	var foot := VBoxContainer.new()                    # ACEITAR at the bottom, where the thumb is
-	foot.name = "SheetFoot"
-	outer.add_child(foot)
-	ui.merge({"right_panel": plate, "sheet": v, "sheet_scroll": scroll, "sheet_foot": foot})
-	return plate
 
 
 func _footer() -> HBoxContainer:
@@ -190,55 +114,168 @@ func _boss_board(parent: Control) -> void:
 	parent.add_child(plate)
 
 
-## Depois de ATUALIZAR: so o quadro muda (as etiquetas novas sao presas uma a uma); o foco fica no ATUALIZAR.
+## Depois de ATUALIZAR: so as cargas mudam (as etiquetas novas sao presas uma a uma); a rota aberta continua aberta.
 func _rebuild() -> void:
 	_fill_board(true)
 
 
-## (Re)builds the board: the contracts (labels) and then the routes still locked. Chooses the first contract that
-## can be taken (or the first one) and gives it the keyboard focus on the first build.
+## (Re)builds the list: per stretch (in the order of the progression) its routes; a stretch still locked by Fame shows
+## its dark glass window and its routes in glass. Opens a route: the one already open (after ATUALIZAR) or the first
+## route not played yet that has a load, else the first open one; the keyboard focus goes to its first load.
 func _fill_board(refreshed: bool) -> void:
 	var list: VBoxContainer = ui["list"]
 	for c in list.get_children():
 		list.remove_child(c)
 		c.queue_free()
 	_rows.clear()
+	cards.clear()
 	selected = {}
 	_sel_row = null
-	var first: HBoxContainer = null
-	var first_ok: HBoxContainer = null
-	for c in _gs.contract_board():
-		var row: HBoxContainer = _contract_row(list, c)
-		if first == null:
-			first = row
-		if first_ok == null and String((row.get_meta("info") as Dictionary)["reason"]) == "":
-			first_ok = row
-	var locked: Array[RouteDef] = []
-	for r in all_routes():                            # trechos ainda bloqueados aparecem no fim
-		if not _gs.route_unlocked(r):
-			locked.append(r)
-	if not locked.is_empty():
-		var cap: HBoxContainer = GarageKit.engraved(Tr.t("market.locked_routes"), "road")
-		cap.name = "LockedCaption"
-		list.add_child(cap)
-		for r in locked:
-			_row(list, r)
-	(ui["count"] as Label).text = Tr.t("market.count", [_rows.size()])
-	var pick: HBoxContainer = first_ok if first_ok != null else first
-	if pick != null:
-		_select(pick, false)
+	_ensure_board()
+	var ids: Array = []
+	var first_new: String = ""
+	var first_ok: String = ""
+	for r in all_routes():
+		var locked: bool = not _gs.route_unlocked(r)
+		var frs: Array[FreightRouteDef] = FreightRouteCatalog.of_stretch(String(r.id))
+		if locked:
+			_row(list, r)                                  # vidro com cadeado e a Fama que o trecho pede
+		elif not frs.is_empty():
+			var cap: HBoxContainer = GarageKit.engraved(Tr.t("route." + String(r.id)), String(FreightKit.SCENERY_KAMON.get(String(r.scenery), "road")))
+			cap.name = "Stretch_" + String(r.id)
+			list.add_child(cap)
+		for fr in frs:
+			var id: String = String(fr.id)
+			ids.append(id)
+			var card: HBoxContainer = FreightRouteCard.make(_gs, fr, locked, preview != null and preview.playing_id == id,
+				func() -> void: _listen_route(id))
+			if not locked:                                 # tappable BEFORE entering the list (TouchScroll, T-334)
+				FreightKit.tappable(card.get_meta("slip"), func() -> void: _open(id, true), func() -> void: _open_and_focus(id))
+			list.add_child(card)
+			cards[id] = card
+			if not locked and not _contracts_of(fr).is_empty():
+				if first_ok == "":
+					first_ok = id
+				if first_new == "" and not FreightPlays.played(_gs.profile, id):
+					first_new = id
+	(ui["count"] as Label).text = Tr.t("market.routes_count", [FreightPlays.played_count(_gs.profile, ids), ids.size()])
+	var want: String = ""
+	if refreshed and cards.has(open_route) and not bool((cards[open_route] as Node).get_meta("locked")):
+		want = open_route
+	if want == "":
+		want = first_new if first_new != "" else first_ok
+	open_route = ""
+	if want != "":
+		_open(want, false)
+		if not refreshed and _sel_row != null:
+			_focus.call_deferred(_sel_row.get_meta("slip"))
 		if not refreshed:
-			_focus.call_deferred(pick.get_meta("slip"))
+			_reveal(want)
 	if refreshed and DisplayServer.get_name() != "headless":
 		for i in list.get_child_count():               # the new labels are pinned one by one (a short fade)
 			var n: Control = list.get_child(i) as Control
 			n.modulate.a = 0.0
-			n.create_tween().tween_property(n, "modulate:a", 1.0, 0.14).set_delay(0.04 * float(i))
+			n.create_tween().tween_property(n, "modulate:a", 1.0, 0.14).set_delay(0.03 * float(i))
+
+
+## A board saved before a stretch was unlocked has no load there: draw a new board (as ATUALIZAR; same rules).
+func _ensure_board() -> void:
+	var have: Dictionary = {}
+	for c in _gs.contract_board():
+		have[String((c as Dictionary).get("route", ""))] = true
+	for r in all_routes():
+		if _gs.route_unlocked(r) and not have.has(String(r.id)) and not FreightRouteCatalog.of_stretch(String(r.id)).is_empty():
+			_gs.refresh_contracts(false)
+			return
+
+
+## The loads of the board for route `fr`: its stretch's contracts, each one with this route (and its deadline).
+func _contracts_of(fr: FreightRouteDef) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for c in _gs.contract_board():
+		if String((c as Dictionary).get("route", "")) == String(fr.route_id):
+			out.append(Contracts.with_route(c, String(fr.id)))
+	return out
+
+
+## Opens route `id`: its card lit and pulled out, its loads pinned right under it (the loads of the route open before
+## are taken away) and the first load that can be taken on the sheet. `animate` = the player chose it.
+func _open(id: String, animate: bool) -> void:
+	if not cards.has(id) or bool((cards[id] as Node).get_meta("locked")) or (id == open_route and _sel_row != null):
+		return
+	var fr: FreightRouteDef = FreightRouteCatalog.find(id)
+	if fr == null:
+		return
+	if preview != null and preview.playing_id != "" and preview.playing_id != id:
+		preview.stop()                                 # outra rota: a previa dela para (a desta continua)
+	open_route = id
+	var list: VBoxContainer = ui["list"]
+	for r in _rows:
+		list.remove_child(r)
+		r.queue_free()
+	_rows.clear()
+	var old_cap: Node = list.get_node_or_null("LoadsCaption")
+	if old_cap != null:
+		list.remove_child(old_cap)
+		old_cap.queue_free()
+	_sel_row = null
+	for k in cards:
+		FreightRouteCard.mark(cards[k], k == id)
+	var at: int = (cards[id] as Node).get_index() + 1
+	var cap: HBoxContainer = GarageKit.engraved(Tr.t("market.loads_caption"), "", 10)
+	var cap_pad := MarginContainer.new()               # same indent as the loads
+	cap_pad.name = "LoadsCaption"
+	cap_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap_pad.add_theme_constant_override("margin_left", 26)
+	cap_pad.add_child(cap)
+	list.add_child(cap_pad)
+	list.move_child(cap_pad, at)
+	at += 1
+	for c in _contracts_of(fr):
+		var row: HBoxContainer = _contract_row(list, c)
+		list.move_child(row, at)
+		at += 1
+	var pick: HBoxContainer = null
+	for row in _rows:
+		if pick == null and String((row.get_meta("info") as Dictionary)["reason"]) == "":
+			pick = row
+	if pick == null and not _rows.is_empty():
+		pick = _rows[0]
+	if pick != null:
+		_select(pick, animate)
+
+
+## The list scrolls so the open route card (and its loads) can be seen (the first route not played yet may be far down).
+func _reveal(id: String) -> void:
+	if not is_inside_tree() or DisplayServer.get_name() == "headless":
+		return
+	for i in 2:                                        # the list has its sizes after a frame
+		await get_tree().process_frame
+	if not is_instance_valid(self) or not cards.has(id) or not is_instance_valid(cards[id]):
+		return
+	var sc: ScrollContainer = ui.get("scroll") as ScrollContainer
+	if sc == null:
+		return
+	var card: Control = cards[id]
+	if card.position.y + card.size.y > float(sc.scroll_vertical) + sc.size.y or card.position.y < float(sc.scroll_vertical):
+		sc.scroll_vertical = maxi(int(card.position.y) - 6, 0)   # the card on top, its loads under it
+
+
+## Enter/A on a route card: open it and put the keyboard focus on its first load (Enter again = ACEITAR).
+func _open_and_focus(id: String) -> void:
+	_open(id, true)
+	if _sel_row != null:
+		_focus.call_deferred(_sel_row.get_meta("slip"))
 
 
 func _contract_row(list: VBoxContainer, c: Dictionary) -> HBoxContainer:
 	var row: HBoxContainer = FreightKit.slip_row(FreightKit.info(_gs, c))
 	row.set_meta("contract", c)
+	var indent := Control.new()                        # the loads hang under their route card
+	indent.custom_minimum_size = Vector2(14, 0)
+	indent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(indent)
+	row.move_child(indent, 0)
 	var slip: Control = row.get_meta("slip")
 	# tappable BEFORE entering the list: the TouchScroll turns the STOP into PASS when the label enters (drag scrolls)
 	FreightKit.tappable(slip, func() -> void: _select(row, true), func() -> void: _accept(c))
@@ -262,8 +299,6 @@ func _select(row: HBoxContainer, animate: bool) -> void:
 	_sel_row = row
 	selected = row.get_meta("contract")
 	_sel_info = row.get_meta("info")
-	if preview != null:
-		preview.stop()
 	for r in _rows:
 		FreightKit.mark(r, r == row)
 	_show_sheet(animate)
@@ -287,7 +322,18 @@ func listen() -> bool:
 	return preview.toggle(String(fr.id), FreightRace.stream_of(fr))
 
 
+## T-518: the play key of a route card (any route, also a locked one): 10 s of its music (again = stop).
+func _listen_route(id: String) -> bool:
+	var fr: FreightRouteDef = FreightRouteCatalog.find(id)
+	if fr == null or preview == null:
+		return false
+	return preview.toggle(id, FreightRace.stream_of(fr))
+
+
 func _on_preview_changed(_id: String) -> void:
+	for k in cards:                                    # the play key of every card follows the preview
+		if is_instance_valid(cards[k]):
+			FreightRouteCard.set_listening(cards[k], preview.playing_id == String(k))
 	if is_instance_valid(_sel_row) and is_inside_tree():
 		_show_sheet.call_deferred(false)
 

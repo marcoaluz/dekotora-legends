@@ -3,6 +3,7 @@ extends TestCase
 ## de papel com o carimbo, UM neon por tela (ACEITAR, apagado quando nao pode), escolher sem aceitar (toque/clique) e
 ## aceitar com Enter na etiqueta ou no neon, a logica intacta (o mesmo contrato do quadro chega ao sinal), lista com
 ## rolagem por toque, so as fontes do kit sem caractere faltando nas 2 linguas, cabe em 960x540 e "Reduzir efeitos".
+## T-518: a lista e das 10 ROTAS (escolha livre); as etiquetas de carga sao as do trecho da rota aberta, ja com a rota.
 
 const IN_TREE := true
 
@@ -78,8 +79,8 @@ func test_plates_labels_and_one_neon() -> void:
 	var neons: Array = fm.find_children("*", "NeonButton", true, false)
 	check_eq(neons.size(), 1, "um neon por tela (ACEITAR)")
 	var buttons: Array = fm.find_children("*", "Button", true, false)
-	# T-513: + a tecla de ouvir a musica da rota na folha (10 s de previa)
-	check_eq(buttons.size(), 4, "so 4 botoes: VOLTAR, ATUALIZAR, o neon e OUVIR (as etiquetas nao sao botoes)")
+	# T-513: + a tecla de ouvir a musica da rota na folha (10 s de previa); T-518: + OUVIR em cada cartao de rota
+	check_eq(buttons.size(), 4 + fm.cards.size(), "VOLTAR, ATUALIZAR, o neon, OUVIR da folha e OUVIR de cada rota (etiquetas nao sao botoes)")
 	check(fm.find_child("Listen", true, false) is Button, "folha com a tecla de ouvir a musica da rota (T-513)")
 	var row: HBoxContainer = fm._rows[0]
 	var slip: PanelContainer = row.get_meta("slip")
@@ -95,12 +96,18 @@ func test_board_lists_contracts_and_locked_routes() -> void:
 	var fm: FreightMarket = _open(0, false)
 	var gs: Node = _gs()
 	var board: Array = gs.contract_board()
-	check_eq(fm._rows.size(), board.size(), "uma etiqueta por contrato do quadro")
-	check_eq((fm.ui["count"] as Label).text, Tr.t("market.count", [board.size()]), "contagem do quadro")
-	for i in board.size():
-		var c: Dictionary = board[i]
+	var mine: Array = []                                  # T-518: as cargas do trecho da rota aberta
+	var fr: FreightRouteDef = FreightRouteCatalog.find(fm.open_route)
+	check(fr != null, "uma rota aberta")
+	for c in board:
+		if fr != null and String((c as Dictionary)["route"]) == String(fr.route_id):
+			mine.append(c)
+	check_eq(fm._rows.size(), mine.size(), "uma etiqueta por carga do trecho da rota aberta")
+	check_eq((fm.ui["count"] as Label).text, Tr.t("market.routes_count", [0, fm.cards.size()]), "contagem de rotas feitas")
+	for i in mine.size():
+		var c: Dictionary = mine[i]
 		var row: HBoxContainer = fm._rows[i]
-		check(row.get_meta("contract") == c, "etiqueta %d = o mesmo contrato do quadro" % i)
+		check(row.get_meta("contract") == Contracts.with_route(c, fm.open_route), "etiqueta %d = o mesmo contrato do quadro, com a rota" % i)
 		var rw: Label = row.find_child("Reward", true, false) as Label
 		check(rw != null and rw.text == Tr.yen(int(c["reward"])), "valor em numero de painel")
 		var inf: Dictionary = row.get_meta("info")
@@ -111,8 +118,12 @@ func test_board_lists_contracts_and_locked_routes() -> void:
 			locked += 1
 	var rows: Array = (fm.ui["list"] as Node).get_children().filter(func(n: Node) -> bool: return n.has_meta("locked_route"))
 	check(locked > 0, "perfil novo tem trecho com cadeado")
-	check_eq(rows.size(), locked, "trechos bloqueados em vidro escuro, no fim")
-	check(fm.find_child("LockedCaption", true, false) != null, "placa gravada TRECHOS BLOQUEADOS")
+	check_eq(rows.size(), locked, "trechos bloqueados em vidro escuro")
+	var glass: int = 0
+	for id in fm.cards:
+		if bool((fm.cards[id] as Node).get_meta("locked")):
+			glass += 1
+	check(glass >= locked * 3, "rotas dos trechos bloqueados em vidro (%d)" % glass)
 	for f in DirAccess.get_files_at("res://data/cargo/"):   # toda carga especial tem o texto "SO ..." (faltava o tanque)
 		var cd: CargoDef = load("res://data/cargo/" + f.trim_suffix(".remap")) as CargoDef
 		if cd != null and cd.needs != &"any":
@@ -182,6 +193,8 @@ func test_touch_list() -> void:
 	var slip: Control = (fm._rows[0] as Node).get_meta("slip")
 	check(TouchScroll.of(slip) == fm.ui["scroll"], "etiqueta dentro da lista")
 	check(slip.mouse_filter == Control.MOUSE_FILTER_PASS, "etiqueta deixa o arraste passar (rola por toque)")
+	var card: Control = (fm.cards[fm.open_route] as Node).get_meta("slip")   # T-518: o cartao da rota tambem
+	check(card.mouse_filter == Control.MOUSE_FILTER_PASS, "cartao de rota deixa o arraste passar")
 	_close(fm)
 
 
@@ -192,7 +205,9 @@ func test_refresh_new_board() -> void:
 	(fm.ui["refresh"] as Button).pressed.emit()
 	_settle(fm)
 	check(int(gs.contracts_state()["seed"]) != seed0, "ATUALIZAR sorteia outro quadro")
-	check_eq(fm._rows.size(), (gs.contract_board() as Array).size(), "quadro novo nas etiquetas")
+	var fr: FreightRouteDef = FreightRouteCatalog.find(fm.open_route)
+	var n: int = (gs.contract_board() as Array).filter(func(c: Dictionary) -> bool: return String(c["route"]) == String(fr.route_id)).size()
+	check_eq(fm._rows.size(), n, "quadro novo nas etiquetas da rota aberta")
 	check(not fm.selected.is_empty() and fm.find_child("Sheet", true, false) != null, "folha do quadro novo")
 	check_eq(fm.find_children("*", "NeonButton", true, false).size(), 1, "continua um neon")
 	_close(fm)

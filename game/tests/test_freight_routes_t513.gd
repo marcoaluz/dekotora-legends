@@ -1,9 +1,10 @@
 extends TestCase
 ## T-513: as 10 ROTAS DE FRETE com as musicas dos fretes. Confere: duracao LIDA do arquivo (bate com o .ogg e com o
 ## tools/musicas.csv), referencia = musica + 2 s, calibracao dentro de +-2 s (bot de referencia de verdade nas 10), nenhuma
-## repete a combinacao trecho + hora + clima de uma fase de chefe, o mercado nunca poe todos os contratos na mesma rota e a
-## rota recem-feita nao volta no sorteio seguinte, a corrida usa a rota do contrato (e so fora da Campanha), sem musica cai
-## na musica de antes sem erro, as musicas dos chefes nunca aparecem nos fretes e a aba do editor.
+## repete a combinacao trecho + hora + clima de uma fase de chefe, a corrida usa a rota do contrato (e so fora da Campanha),
+## sem musica cai na musica de antes sem erro, as musicas dos chefes nunca aparecem nos fretes e a aba do editor.
+## T-518: amanhecer liberado nas rotas; ESCOLHA LIVRE da rota (o quadro nao sorteia mais), rotas ja jogadas no perfil e a
+## tela com as 10 rotas (no lugar dos testes "nunca todos na mesma rota" e "rota recem-feita nao volta").
 
 const IN_TREE := true
 const TMP := "user://t513_froutes/"
@@ -93,6 +94,8 @@ func test_variety_and_never_a_boss_combination() -> void:
 		var cl: String = s.climate if s.climate != "" else String(s.time_of_day)
 		boss["%s|%s" % [s.route_id, cl]] = String(s.id)
 	var seen: Dictionary = {}
+	var pairs: Dictionary = {}
+	var repeats: int = 0
 	var rain: int = 0
 	var times: Dictionary = {}
 	var stretches: Dictionary = {}
@@ -102,54 +105,92 @@ func test_variety_and_never_a_boss_combination() -> void:
 		var full: String = "%s|%d" % [key, fr.traffic_level()]
 		check(not seen.has(full), "%s: diferente das outras rotas (%s)" % [fr.id, full])
 		seen[full] = true
+		if pairs.has(key):
+			repeats += 1
+		pairs[key] = true
 		if RaceClimate.rain(fr.climate_id()):
 			rain += 1
 		times[String(RaceClimate.time_id(fr.climate_id()))] = true
 		stretches[String(fr.route_id)] = int(stretches.get(String(fr.route_id), 0)) + 1
-	check(rain >= 1 and rain <= 2, "chuva em 1 ou 2 rotas (%d)" % rain)
-	check(times.has("day") and times.has("dusk") and times.has("night"), "dia, entardecer e noite entre as rotas")
+		check(fr.climate_id() in RaceClimate.FREIGHT_IDS, "%s: clima conhecido (%s)" % [fr.id, fr.climate_id()])
+		check(Tr.t(RaceClimate.key(fr.climate_id())) != Tr.t("climate.route"), "%s: nome do clima na tela" % fr.id)
+	# T-518: com o amanhecer so a costa a noite repete (4 rotas na costa, 3 combinacoes livres; "Noite de Atami" e noite)
+	check(repeats <= 1, "trecho + hora/clima repete no maximo uma vez (%d)" % repeats)
+	check(rain >= 1 and rain <= 3, "chuva em 1 a 3 rotas (%d)" % rain)
+	for t in ["day", "dusk", "night", "dawn"]:
+		check(times.has(t), "%s entre as rotas" % t)
+	check(not RaceClimate.rain("dawn") and RaceClimate.time_id("dawn") == &"dawn", "amanhecer: seco, hora dawn")
+	check(not "dawn" in RaceClimate.IDS and not "dawn" in RaceClimate.CAMPAIGN_IDS, "amanhecer so nos fretes (sala/corrida rapida/fases iguais)")
+	check(TimeOfDay.by_id(&"dawn") != null and String(TimeOfDay.by_id(&"dawn").id) == "dawn", "data/time/dawn.tres existe")
 	for rid in ["kanto_1_coast", "kanto_2_viaduct", "kanto_3_mountain"]:
-		check(int(stretches.get(rid, 0)) >= 3, "%s: 3+ rotas (sorteio espalha e evita a ultima)" % rid)
+		check(int(stretches.get(rid, 0)) >= 3, "%s: 3+ rotas para escolher" % rid)
 
 
-func test_market_spreads_routes_and_skips_the_last_one() -> void:
+## T-518: a rota nao e mais sorteada. O quadro traz so as cargas (mesma semente, mesmas cargas); o jogador escolhe a rota
+## e `Contracts.with_route` poe a rota e o prazo dela numa COPIA (o quadro salvo nunca muda).
+func test_board_has_no_drawn_route_and_takes_the_chosen_one() -> void:
 	var routes: Array[RouteDef] = FreightMarket.all_routes()
-	var only_coast := func(r: RouteDef) -> bool: return String(r.id) == "kanto_1_coast"
 	var all := func(_r: RouteDef) -> bool: return true
-	for seed_ in range(1, 160):
-		for unlocked in [only_coast, all]:
-			var last: String = ["", "r01", "r02", "r05", "r08"][seed_ % 5]
-			var board: Array[Dictionary] = Contracts.generate(seed_, routes, unlocked, "base", last)
-			var ids: Dictionary = {}
-			for c in board:
-				var fr: FreightRouteDef = Contracts.freight_route_of(c)
-				check(fr != null and String(fr.route_id) == String(c["route"]), "semente %d: contrato aponta para uma rota do seu trecho" % seed_)
-				check(String(c.get("froute", "")) != last, "semente %d: a rota recem-feita (%s) nao volta" % [seed_, last])
-				ids[String(c.get("froute", ""))] = true
-			check(board.size() < 2 or ids.size() >= 2, "semente %d: nunca todos na mesma rota (%d rotas)" % [seed_, ids.size()])
-			var again: Array[Dictionary] = Contracts.generate(seed_, routes, unlocked, "base", last)
-			check_eq(JSON.stringify(again), JSON.stringify(board), "semente %d: mesmo quadro" % seed_)
+	for seed_ in range(1, 60):
+		var board: Array[Dictionary] = Contracts.generate(seed_, routes, all, "base")
+		check_eq(JSON.stringify(Contracts.generate(seed_, routes, all, "base")), JSON.stringify(board), "semente %d: mesmo quadro" % seed_)
+		for c in board:
+			check(not c.has("froute"), "semente %d: o quadro nao sorteia a rota" % seed_)
+			var frs: Array[FreightRouteDef] = FreightRouteCatalog.of_stretch(String(c["route"]))
+			check(frs.size() >= 3, "semente %d: %s tem rotas para escolher" % [seed_, c["route"]])
+			for fr in frs:
+				var w: Dictionary = Contracts.with_route(c, String(fr.id))
+				check_eq(String(w.get("froute", "")), String(fr.id), "semente %d: contrato com a rota escolhida" % seed_)
+				check_near(float(w["deadline_s"]), fr.deadline(String(c.get("trait", "")) == "perishable"), 0.01, "prazo da rota %s" % fr.id)
+				for k in ["route", "cargo", "weight_t", "reward", "origin", "destination", "trait", "needs"]:
+					check(w[k] == c[k], "semente %d: %s igual ao do quadro" % [seed_, k])
+			check(not c.has("froute"), "o contrato do quadro nao muda")
+	var coast: Dictionary = {"route": "kanto_1_coast", "cargo": "madeira", "weight_t": 3.0, "reward": 100, "trait": "normal", "froute": "r01"}
+	check(not Contracts.with_route(coast, "r08").has("froute"), "rota de outro trecho: nao vale")
+	check(not Contracts.with_route(coast, "r99").has("froute"), "rota que nao existe: nao vale")
+	check_eq(String(Contracts.with_route(coast, "r03")["froute"]), "r03", "quadro antigo (com rota sorteada): a escolhida manda")
 
 
-func test_finished_freight_route_is_not_drawn_again() -> void:
+## T-518: rotas ja jogadas no perfil (FreightPlays): contagem de corridas, entregas e melhor tempo da entrega; corrida de
+## depuracao nao conta; save antigo sem a chave = nada jogado, e o historico de entregas (com "froute") vira contagem.
+func test_played_routes_saved_in_the_profile() -> void:
 	var gs: Node = _gs()
 	gs.new_profile()
-	for k in 6:
-		var board: Array = gs.contract_board()
-		var c: Dictionary = board[0]
-		check(c.has("froute"), "contrato do quadro tem rota de frete")
+	for fr in FreightRouteCatalog.all():
+		check_eq(FreightPlays.count(gs.profile, String(fr.id)), 0, "%s: perfil novo nao jogou" % fr.id)
+	var r02: FreightRouteDef = FreightRouteCatalog.find("r02")
+	var runs: Array = [["win", 240.0], ["lose", 100.0], ["win", 260.0], ["win", 236.5]]
+	for run in runs:
+		var c: Dictionary = {}
+		for b in gs.contract_board():
+			if String((b as Dictionary)["route"]) == "kanto_1_coast" and gs.contract_block_reason(b) == "":
+				c = Contracts.with_route(b, "r02")
+				break
+		check(not c.is_empty(), "um frete da costa para a rota r02")
 		gs.accept_contract(c)
 		var t := TruckSim.new()
 		gs.configure_truck(t)
-		gs.apply_race_result({"pay": 1000, "fame": 1, "time": 200.0, "position": 1}, String(c["route"]), t)
-		check_eq(String(gs.contracts_state().get("last_froute", "")), String(c["froute"]), "a rota feita fica guardada")
-		for n in gs.contract_board():
-			check(String((n as Dictionary).get("froute", "")) != String(c["froute"]), "quadro novo sem a rota %s" % c["froute"])
+		gs.apply_race_result({"pay": 1000, "fame": 1, "time": float(run[1]), "position": 1, "outcome": String(run[0])}, "kanto_1_coast", t)
 		gs.pending_route = null
-	var old: Dictionary = {"seed": 7, "list": [{"route": "kanto_1_coast", "cargo": "madeira", "weight_t": 3.0, "reward": 100,
-		"origin": "Atami", "destination": "Odawara", "needs": "any"}], "done": []}
-	gs.profile["contracts"] = old
-	check((gs.contract_board()[0] as Dictionary).has("froute"), "quadro salvo antes da T-513 e sorteado de novo, com rotas")
+	check_eq(FreightPlays.count(gs.profile, "r02"), 4, "4 corridas na r02 (ganhou ou nao)")
+	check_eq(int(FreightPlays.entry(gs.profile, "r02").get("won", 0)), 3, "3 entregas")
+	check_near(FreightPlays.best(gs.profile, r02), 236.5, 0.01, "melhor tempo = a entrega mais rapida (a derrota nao conta)")
+	check_eq(FreightPlays.played_count(gs.profile, ["r01", "r02", "r03"]), 1, "1 de 3 rotas jogada")
+	check(not FreightPlays.note(gs.profile, {"froute": "r02"}, {"outcome": "win", "time": 200.0, "debug_start": true}), "--start= nao conta")
+	check(not FreightPlays.note(gs.profile, {"route": "kanto_1_coast"}, {"outcome": "win", "time": 200.0}), "sem rota (Campanha): nao conta")
+	gs.save_profile()
+	gs.load_profile()
+	check_eq(FreightPlays.count(gs.profile, "r02"), 4, "gravado no perfil (salvar e abrir)")
+	(gs.profile[FreightPlays.KEY]["routes"]["r02"] as Dictionary)["len"] = 10.0
+	check_eq(FreightPlays.best(gs.profile, r02), -1.0, "tempo de outra pista (musica nova) fica escondido")
+	var old: Dictionary = {"version": 2, "contracts": {"seed": 3, "list": [], "done": [
+		{"route": "kanto_2_viaduct", "froute": "r05", "paid": 100}, {"route": "kanto_2_viaduct", "froute": "r05", "paid": 100},
+		{"route": "kanto_1_coast", "paid": 100}]}}
+	check_eq(FreightPlays.count(old, "r05"), 0, "save antigo sem a chave: nada jogado (sem erro)")
+	check(FreightPlays.migrate(old), "save antigo: migra uma vez")
+	check_eq(FreightPlays.count(old, "r05"), 2, "entregas do historico viram FEITA x2")
+	check(not FreightPlays.migrate(old), "nao migra de novo")
+	check(not FreightPlays.migrate(gs.profile), "perfil novo ja nasce migrado")
 	gs.new_profile()
 
 
@@ -262,3 +303,94 @@ func test_editor_tab_lists_routes_and_exports_them() -> void:
 	check_eq(FreightRouteCatalog.find("r01").traffic, src.traffic, "dados do jogo intactos")
 	_root().remove_child(holder)
 	holder.free()
+
+
+func _market(fame: int) -> FreightMarket:
+	var gs: Node = _gs()
+	gs.new_profile()
+	gs.profile["fame"] = fame
+	var holder := Control.new()
+	holder.size = Vector2(960, 540)
+	_root().add_child(holder)
+	var fm := FreightMarket.new()
+	holder.add_child(fm)
+	return fm
+
+
+func _close_market(fm: FreightMarket) -> void:
+	var holder: Node = fm.get_parent()
+	_root().remove_child(holder)
+	holder.free()
+	_gs().new_profile()
+
+
+## T-518: escolha livre. As 10 rotas na lista (nome, hora/clima, duracao, OUVIR); tocar numa abre as cargas do trecho dela
+## com a rota escolhida; ACEITAR manda o contrato com a rota e o prazo dela; o carimbo FEITA xN e o melhor tempo aparecem
+## nas rotas ja jogadas; a primeira rota ainda nao jogada abre sozinha.
+func test_market_free_choice_and_played_seal() -> void:
+	var fm: FreightMarket = _market(500)
+	var gs: Node = _gs()
+	check_eq(fm.cards.size(), FreightRouteCatalog.all().size(), "uma rota por cartao (10)")
+	for id in fm.cards:
+		var card: Node = fm.cards[id]
+		for part in ["RouteName", "Climate", "DurationPlate", "Listen"]:
+			check(card.find_child(part, true, false) != null, "%s: cartao tem %s" % [id, part])
+		check(card.find_child("Played", true, false) == null, "%s: perfil novo sem carimbo" % id)
+	check_eq(fm.open_route, "r01", "abre a primeira rota ainda nao jogada")
+	var got: Array = []
+	fm.contract_chosen.connect(func(c: Dictionary) -> void: got.append(c))
+	fm._open("r03", true)
+	check_eq(fm.open_route, "r03", "tocar na rota abre as cargas dela")
+	var coast: int = 0
+	for c in gs.contract_board():
+		if String((c as Dictionary)["route"]) == "kanto_1_coast":
+			coast += 1
+	check_eq(fm._rows.size(), coast, "as cargas do trecho da rota (quadro igual)")
+	for row in fm._rows:
+		check_eq(String((row.get_meta("contract") as Dictionary).get("froute", "")), "r03", "carga com a rota escolhida")
+	var nm: Label = fm.find_child("Sheet", true, false).find_child("RouteName", true, false) as Label
+	check(nm != null and nm.text == Tr.t("froute.r03.name"), "folha mostra a rota escolhida")
+	(fm.ui["accept"] as NeonButton).pressed.emit()
+	var r03: FreightRouteDef = FreightRouteCatalog.find("r03")
+	check(got.size() == 1 and String(got[0].get("froute", "")) == "r03", "ACEITAR: o frete corre na rota escolhida")
+	if got.size() == 1:
+		check_near(float(got[0]["deadline_s"]), r03.deadline(String(got[0].get("trait", "")) == "perishable"), 0.01, "prazo da rota escolhida")
+		check_near(Contracts.deadline_of(got[0]), float(got[0]["deadline_s"]), 0.01, "o prazo da corrida e o mesmo")
+	FreightPlays.note(gs.profile, {"froute": "r03"}, {"outcome": "win", "time": 250.0})
+	FreightPlays.note(gs.profile, {"froute": "r01"}, {"outcome": "lose", "time": 99.0})
+	fm._rebuild()
+	var seal: Node = (fm.cards["r03"] as Node).find_child("Played", true, false)
+	check(seal != null, "rota jogada: carimbo")
+	var stamp: Hanko = seal.find_child("DoneStamp", true, false) as Hanko if seal != null else null
+	check(stamp != null and stamp.words[0] == Tr.t("market.route_done", [1]).to_upper(), "carimbo FEITA x1")
+	for ch in Tr.t("market.route_done", [1]).to_upper():
+		check(KitPalette.display(true).has_char(ch.unicode_at(0)), "carimbo: a fonte tem '%s'" % ch)
+	var best: Label = seal.find_child("Best", true, false) as Label if seal != null else null
+	check(best != null and best.text.contains(StageDef.mmss(250.0)), "melhor tempo da rota")
+	var s01: Node = (fm.cards["r01"] as Node).find_child("Played", true, false)
+	check(s01 != null and s01.find_child("Best", true, false) == null, "jogada sem entrega: so FEITA (sem tempo)")
+	check_eq(fm.open_route, "r03", "ATUALIZAR mantem a rota aberta")
+	check_eq((fm.ui["count"] as Label).text, Tr.t("market.routes_count", [2, 10]), "contagem 2/10 feitas")
+	_close_market(fm)
+	fm = _market(500)
+	FreightPlays.note(gs.profile, {"froute": "r01"}, {"outcome": "win", "time": 240.0})
+	fm._rebuild()
+	fm._fill_board(false)
+	check_eq(fm.open_route, "r02", "r01 ja feita: abre a r02")
+	check(fm._listen_route("r08"), "OUVIR no cartao de outra rota")
+	check_eq(fm.preview.playing_id, "r08", "previa da rota do cartao")
+	check(bool((fm.cards["r08"] as Node).get_meta("listen").get_meta("kit_on")), "tecla do cartao acesa enquanto toca")
+	fm._open("r05", true)
+	check_eq(fm.preview.playing_id, "", "abrir outra rota para a previa")
+	_close_market(fm)
+	fm = _market(0)
+	var locked: int = 0
+	for id in fm.cards:
+		var card: Node = fm.cards[id]
+		if bool(card.get_meta("locked")):
+			locked += 1
+			check(not (card.get_meta("listen") as Button).disabled, "%s: trecho bloqueado ainda deixa ouvir" % id)
+			fm._open(String(id), true)
+			check(fm.open_route != String(id), "%s: trecho bloqueado nao abre" % id)
+	check(locked > 0, "perfil novo: rotas de trecho bloqueado em vidro")
+	_close_market(fm)
