@@ -5,7 +5,7 @@ def race(name, **k):
     d = {"name": name, "scene": "race", "hud": True, "seed": 7, "event_seed": 11, "pre_s": 0.0}
     d.update(k); S[name] = d
 race("a01_noite_costa", title="Corrida noturna na costa: combo, ultrapassagens, farol alto, buzina e batida com dano",
-     route="kanto_1_coast", climate="night", truck="hero", start_m=1400, start_speed=24, duration_s=32,
+     route="kanto_1_coast", climate="night", truck="hero", start_m=1400, start_speed=24, duration_s=32, no_events=True,
      cameras=[{"at":0,"cam":"chase"},{"at":5,"cam":"tele_rear","side":1},{"at":9,"cam":"chase"},
               {"at":13,"cam":"front_low","side":1},{"at":20,"cam":"side_low","side":1},{"at":24,"cam":"drone","side":-1,"blend":1.0},
               {"at":28,"cam":"chase","blend":0.8}],
@@ -66,7 +66,7 @@ S["g01_montagem"] = {"name":"g01_montagem","scene":"garage","title":"Clipe: mont
       {"at":3.0,"do":"sub","sub":"body"},{"at":3.9,"do":"body","id":"longo"},
       {"at":5.4,"do":"tab","tab":"parts","sub":"paint"},{"at":6.2,"do":"paint","part":"body","hex":"#1d3f8a"},
       {"at":7.0,"do":"paint","part":"cab","hex":"#e9eef5"},
-      {"at":8.2,"do":"slot","slot":"andon"},{"at":8.8,"do":"preview","id":"andon_ichiban_dx"},{"at":9.6,"do":"buy","id":"andon_ichiban_dx"},
+      {"at":8.2,"do":"slot","slot":"andon"},{"at":8.8,"do":"preview","id":"deck_cyan_frame"},{"at":9.6,"do":"buy","id":"deck_cyan_frame"},
       {"at":10.6,"do":"slot","slot":"visor"},{"at":11.2,"do":"preview","id":"visor_chrome_louver"},{"at":12.0,"do":"buy","id":"visor_chrome_louver"},
       {"at":13.0,"do":"slot","slot":"front_bumper"},{"at":13.6,"do":"preview","id":"fb_deck_neon"},{"at":14.4,"do":"buy","id":"fb_deck_neon"},
       {"at":15.4,"do":"slot","slot":"underglow"},{"at":16.0,"do":"preview","id":"underglow_tube"},{"at":16.8,"do":"buy","id":"underglow_tube"},

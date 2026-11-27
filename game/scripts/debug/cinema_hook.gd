@@ -28,7 +28,22 @@ static func create(owner: Node, kind: String) -> Object:
 	if not ResourceLoader.exists(scr):
 		push_warning("CINEMA: %s nao existe (build sem o modo cinema)" % scr)
 		return null
+	_force_window(owner)
 	var o: Object = (load(scr) as GDScript).new()
 	if not bool(o.call("setup", owner, path)):
 		return null
 	return o
+
+
+## The recording size (window override of the temporary game/override.cfg written by tools/cinema/record.py) can be
+## bigger than the monitor: Windows shrinks a bordered window and the HUD was laid out for the smaller one (cut on the
+## right of the 1440p movie). Borderless + no max size keeps the window exactly the size of the movie (like --window=).
+static func _force_window(owner: Node) -> void:
+	var w: int = int(ProjectSettings.get_setting("display/window/size/window_width_override", 0))
+	var h: int = int(ProjectSettings.get_setting("display/window/size/window_height_override", 0))
+	if w <= 0 or h <= 0:
+		return
+	var win: Window = owner.get_tree().root
+	win.max_size = Vector2i(8000, 8000)
+	win.borderless = true
+	win.size = Vector2i(w, h)

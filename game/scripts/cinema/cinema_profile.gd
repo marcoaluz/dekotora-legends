@@ -39,7 +39,7 @@ static func apply(gs: Node, shot: CinemaShot) -> void:
 
 ## The HERO truck of the trailer: the same truck the garage clip (g01_montagem) builds from zero, so the video shows the
 ## player driving what was just built. Bought with the normal GameState functions (same rules as the garage).
-const HERO_PARTS: Array[String] = ["andon_ichiban_dx", "visor_chrome_louver", "fb_deck_neon", "underglow_tube",
+const HERO_PARTS: Array[String] = ["deck_cyan_frame", "visor_chrome_louver", "fb_deck_neon", "underglow_tube",
 		"stack_neon_twin", "mural_hoo"]
 
 

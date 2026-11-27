@@ -90,5 +90,6 @@
    "do": "horn",
    "dur": 1.2
   }
- ]
+ ],
+ "no_events": true
 }

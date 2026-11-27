@@ -36,6 +36,10 @@ def godot_args(shot, shot_path):
     scene = shot.get("scene", "race")
     a = [SCENES.get(scene, scene), "--", "--cinema=" + shot_path.replace("\\", "/"),
          "--opt=show_fps=false", "--quality=%d" % int(shot.get("quality", 3))]
+    if not shot.get("music", False):
+        # sem a musica do jogo: o trailer poe a trilha com licenca confirmada por cima, e no site as musicas
+        # nunca tocam (regra do Marco). Motor, buzina, batidas, chuva e vozes ficam.
+        a.append("--opt=music_volume=0.0")
     if shot.get("lang"):
         a.append("--lang=" + shot["lang"])
     if scene == "race":
