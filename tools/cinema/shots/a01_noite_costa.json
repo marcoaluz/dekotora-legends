@@ -1,0 +1,94 @@
+{
+ "name": "a01_noite_costa",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Corrida noturna na costa: combo, ultrapassagens, farol alto, buzina e batida com dano",
+ "route": "kanto_1_coast",
+ "climate": "night",
+ "truck": "hero",
+ "start_m": 1400,
+ "start_speed": 24,
+ "duration_s": 32,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  },
+  {
+   "at": 5,
+   "cam": "tele_rear",
+   "side": 1
+  },
+  {
+   "at": 9,
+   "cam": "chase"
+  },
+  {
+   "at": 13,
+   "cam": "front_low",
+   "side": 1
+  },
+  {
+   "at": 20,
+   "cam": "side_low",
+   "side": 1
+  },
+  {
+   "at": 24,
+   "cam": "drone",
+   "side": -1,
+   "blend": 1.0
+  },
+  {
+   "at": 28,
+   "cam": "chase",
+   "blend": 0.8
+  }
+ ],
+ "events": [
+  {
+   "at": 1,
+   "do": "horn",
+   "dur": 1.0
+  },
+  {
+   "at": 3,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 6,
+   "do": "lane",
+   "to": "right"
+  },
+  {
+   "at": 8,
+   "do": "lane",
+   "to": "right"
+  },
+  {
+   "at": 10,
+   "do": "passing",
+   "dur": 2.0
+  },
+  {
+   "at": 14,
+   "do": "crash",
+   "ahead_m": 70,
+   "dur": 5.5
+  },
+  {
+   "at": 23,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 26,
+   "do": "horn",
+   "dur": 1.2
+  }
+ ]
+}

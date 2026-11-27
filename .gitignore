@@ -103,3 +103,8 @@ android_plugins/*/.gradle/
 android_plugins/*/local.properties
 # T-457: modelo de compilacao Android (Gradle) instalado pelo Godot; o tools/export_apk_clean.sh instala na copia limpa
 game/android/
+
+# T-515: gravacoes brutas e intermediarias do video (AVI de varios GB): so scripts e JSON vao para o Git
+video/raw/
+video/work/
+game/override.cfg

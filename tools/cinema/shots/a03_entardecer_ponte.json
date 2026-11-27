@@ -1,0 +1,48 @@
+{
+ "name": "a03_entardecer_ponte",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Entardecer na costa, ponte",
+ "route": "kanto_1_coast",
+ "climate": "dusk",
+ "truck": "hero",
+ "start_m": 2150,
+ "start_speed": 24,
+ "duration_s": 22,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "side_low",
+   "side": 1
+  },
+  {
+   "at": 7,
+   "cam": "drone",
+   "side": 1
+  },
+  {
+   "at": 13,
+   "cam": "chase"
+  },
+  {
+   "at": 17,
+   "cam": "orbit",
+   "speed": 1.2
+  }
+ ],
+ "events": [
+  {
+   "at": 3,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 9,
+   "do": "horn",
+   "dur": 1.0
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "name": "g01_montagem",
+ "scene": "garage",
+ "title": "Clipe: montando um caminhao do zero na garagem",
+ "truck": "factory",
+ "money": 3000000,
+ "fame": 400,
+ "duration_s": 38,
+ "settle_s": 1.0,
+ "quiet_mechanic": true,
+ "events": [
+  {
+   "at": 0.3,
+   "do": "tab",
+   "tab": "model",
+   "sub": "cab"
+  },
+  {
+   "at": 1.4,
+   "do": "cab",
+   "id": "flat_wide"
+  },
+  {
+   "at": 3.0,
+   "do": "sub",
+   "sub": "body"
+  },
+  {
+   "at": 3.9,
+   "do": "body",
+   "id": "longo"
+  },
+  {
+   "at": 5.4,
+   "do": "tab",
+   "tab": "parts",
+   "sub": "paint"
+  },
+  {
+   "at": 6.2,
+   "do": "paint",
+   "part": "body",
+   "hex": "#1d3f8a"
+  },
+  {
+   "at": 7.0,
+   "do": "paint",
+   "part": "cab",
+   "hex": "#e9eef5"
+  },
+  {
+   "at": 8.2,
+   "do": "slot",
+   "slot": "andon"
+  },
+  {
+   "at": 8.8,
+   "do": "preview",
+   "id": "andon_ichiban_dx"
+  },
+  {
+   "at": 9.6,
+   "do": "buy",
+   "id": "andon_ichiban_dx"
+  },
+  {
+   "at": 10.6,
+   "do": "slot",
+   "slot": "visor"
+  },
+  {
+   "at": 11.2,
+   "do": "preview",
+   "id": "visor_chrome_louver"
+  },
+  {
+   "at": 12.0,
+   "do": "buy",
+   "id": "visor_chrome_louver"
+  },
+  {
+   "at": 13.0,
+   "do": "slot",
+   "slot": "front_bumper"
+  },
+  {
+   "at": 13.6,
+   "do": "preview",
+   "id": "fb_deck_neon"
+  },
+  {
+   "at": 14.4,
+   "do": "buy",
+   "id": "fb_deck_neon"
+  },
+  {
+   "at": 15.4,
+   "do": "slot",
+   "slot": "underglow"
+  },
+  {
+   "at": 16.0,
+   "do": "preview",
+   "id": "underglow_tube"
+  },
+  {
+   "at": 16.8,
+   "do": "buy",
+   "id": "underglow_tube"
+  },
+  {
+   "at": 17.8,
+   "do": "slot",
+   "slot": "exhaust_stacks"
+  },
+  {
+   "at": 18.4,
+   "do": "preview",
+   "id": "stack_neon_twin"
+  },
+  {
+   "at": 19.2,
+   "do": "buy",
+   "id": "stack_neon_twin"
+  },
+  {
+   "at": 20.2,
+   "do": "slot",
+   "slot": "mural"
+  },
+  {
+   "at": 20.8,
+   "do": "preview",
+   "id": "mural_hoo"
+  },
+  {
+   "at": 21.6,
+   "do": "buy",
+   "id": "mural_hoo"
+  },
+  {
+   "at": 23.0,
+   "do": "night",
+   "on": true
+  },
+  {
+   "at": 24.0,
+   "do": "view",
+   "view": "default"
+  },
+  {
+   "at": 25.0,
+   "do": "ui",
+   "on": false
+  },
+  {
+   "at": 26.0,
+   "do": "spin",
+   "speed": 30.0
+  }
+ ]
+}

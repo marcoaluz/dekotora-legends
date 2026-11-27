@@ -1,0 +1,47 @@
+{
+ "name": "a05_chuva_montanha_tunel",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Noite com chuva na montanha, tunel",
+ "route": "kanto_3_mountain",
+ "climate": "night_rain",
+ "truck": "hero",
+ "start_m": 1800,
+ "start_speed": 22,
+ "duration_s": 22,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "drone",
+   "side": 1
+  },
+  {
+   "at": 7,
+   "cam": "chase"
+  },
+  {
+   "at": 12,
+   "cam": "side_low",
+   "side": -1
+  },
+  {
+   "at": 18,
+   "cam": "chase"
+  }
+ ],
+ "events": [
+  {
+   "at": 4,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 10,
+   "do": "horn",
+   "dur": 1.2
+  }
+ ]
+}

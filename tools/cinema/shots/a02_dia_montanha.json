@@ -1,0 +1,64 @@
+{
+ "name": "a02_dia_montanha",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Dia na montanha, entrada do tunel com buzina",
+ "route": "kanto_3_mountain",
+ "climate": "day",
+ "truck": "hero",
+ "start_m": 450,
+ "start_speed": 22,
+ "duration_s": 26,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "roadside",
+   "ahead": 80,
+   "side": 1,
+   "h": 1.3
+  },
+  {
+   "at": 6,
+   "cam": "chase"
+  },
+  {
+   "at": 11,
+   "cam": "crane",
+   "side": -1
+  },
+  {
+   "at": 15,
+   "cam": "chase"
+  },
+  {
+   "at": 21,
+   "cam": "hero",
+   "side": 1
+  }
+ ],
+ "events": [
+  {
+   "at": 2,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 7,
+   "do": "lane",
+   "to": "right"
+  },
+  {
+   "at": 14.5,
+   "do": "horn",
+   "dur": 1.5
+  },
+  {
+   "at": 18,
+   "do": "passing",
+   "dur": 1.5
+  }
+ ]
+}

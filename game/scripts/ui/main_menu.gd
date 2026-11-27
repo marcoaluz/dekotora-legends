@@ -48,6 +48,7 @@ func _ready() -> void:
 			ProfileInfo.set_avatar(get_node("/root/GameState").profile, a.substr(17))
 			if String(get_node("/root/GameState").profile.get("protagonist", "")) == "":   # (sem a escolha do piloto na frente)
 				get_node("/root/GameState").profile["protagonist"] = "male_protagonist"
+	var cine: Object = CinemaHook.create(self, "menu")   # T-515: gravacao de video (null no jogo normal)
 	DebugShot.force_window(self)
 	SceneFader.progress(get_tree(), 0.2)          # T-473: the loading screen shows up here if the wait passed 0,3 s
 	stage = MenuBackdrop.create()
@@ -105,6 +106,9 @@ func _ready() -> void:
 		var tour := MenuTour.new()
 		add_child(tour)
 		tour.home = home
+	if cine != null:
+		cine.set("home", home)
+		add_child(cine as Node)
 	if "--menu-horn" in OS.get_cmdline_user_args():
 		get_tree().create_timer(0.6).timeout.connect(stage.honk)
 	SceneFader.progress(get_tree(), 0.6)          # T-473: menu built; the 1st frame (truck stop, shaders) comes next

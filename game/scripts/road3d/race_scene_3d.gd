@@ -42,6 +42,7 @@ var _debug_start: bool = false         # T-328: corrida de depuracao com --start
 const END_SCREEN_DELAY: float = 2.6    # tempo do corte e do banner de chegada antes da tela de resultado
 var _hud_layer: CanvasLayer             # HUD + botoes de toque (some na pausa para o menu nao ficar por cima deles)
 var _demo: RaceDemo                    # capturas/depuracao (--demo=, --shots=)
+var _cine: Object                      # T-515: modo cinema (so build de depuracao com --cinema=; CinemaHook)
 var _over_time: float = 0.0          # tempo desde que a corrida acabou (atrasa a tela de tempo esgotado)
 const TIMEOUT_SCREEN_DELAY: float = 1.8
 var _shake: float = 0.0
@@ -136,6 +137,9 @@ func _ready() -> void:
 	_built("cena_carregada", 0.06)            # T-208: cronometro do carregamento (LOAD_T208)
 	gs = get_node("/root/GameState")
 	RaceDemo.decorate_profile(gs, OS.get_cmdline_user_args())
+	_cine = CinemaHook.create(self, "race")          # T-515: gravacao de video (null no jogo normal)
+	if _cine != null:
+		_cine.call("prepare", gs)
 	route = gs.pending_route
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--route="):
@@ -562,7 +566,7 @@ func _b_camera_hud() -> void:
 	_setup_cockpit(q, world["env"])
 	_build_pause_menu()
 	_setup_auto_throttle(args)                      # T-465: before the hint (it says AUTO on the throttle row)
-	_hint = ControlsHint.for_race(layer, _touch, _debug_start or _demo.active() or "--autoplay" in args)
+	_hint = ControlsHint.for_race(layer, _touch, _debug_start or _demo.active() or "--autoplay" in args or _cine != null)
 	_warm = ShaderWarmup.start(self)
 	_fps_log = "--fps-log" in args
 	if PerfProbe.enabled():                      # T-289: medidor de desempenho (APK de teste; so le o motor)
@@ -1066,6 +1070,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if get_tree().paused or (_freecam != null and _freecam.active):   # T-181: camera livre congela a corrida
 		return
+	if _cine != null:
+		_cine.call("tick", delta)                    # T-515: marcas de inicio/fim da gravacao
 	if _fps_log:                                 # depuracao: media de FPS a cada 5 s no terminal
 		_fps_t += delta
 		_fps_n += 1
@@ -1126,6 +1132,8 @@ func _process(delta: float) -> void:
 			cmd = Commands.make(0.0, 1.0, 0.0)
 		if _demo.active():
 			cmd = _demo.command(sim.time)
+		if _cine != null:
+			cmd = _cine.call("command", delta)          # T-515: bot de referencia + eventos do roteiro
 		if sim.is_over():
 			cmd = Commands.make(0.0, 0.0, 0.35)          # passou da linha: deixa o caminhao frear sozinho
 		sim.set_command(player, cmd)
@@ -1390,6 +1398,9 @@ func _update_camera_base(dt: float) -> void:
 	var racing: bool = _countdown <= 0.0 and not _result_shown
 	var ext: bool = _demo.cam_mode != "" or _cinema.active()
 	_update_cam_view(dt, racing, ext)
+	if _cine != null and racing and bool(_cine.call("camera", dt, _cam)):   # T-515: camera do roteiro
+		_speed_fx.update(t.speed, dt)
+		return
 	if _demo.camera(_cam, path, _player_z(), _player_x(), t.length):
 		return
 	if _align_camera():

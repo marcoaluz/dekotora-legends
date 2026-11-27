@@ -1,0 +1,28 @@
+{
+ "name": "a08_duelo_chefe5",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Duelo com o chefe 5 (Miyuki Kanzaki): abertura, guardiao, largada",
+ "stage": "f05",
+ "route": "kanto_1_coast",
+ "truck": "hero",
+ "intro": "full",
+ "start": "open",
+ "duration_s": 19,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  }
+ ],
+ "events": [
+  {
+   "at": 2,
+   "do": "horn",
+   "dur": 1.0
+  }
+ ]
+}

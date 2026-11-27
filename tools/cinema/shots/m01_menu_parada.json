@@ -1,0 +1,42 @@
+{
+ "name": "m01_menu_parada",
+ "scene": "menu",
+ "title": "Menu principal: parada 24h com a camera passeando",
+ "truck": "boss_geisha:2",
+ "duration_s": 28,
+ "settle_s": 2.5,
+ "args": [
+  "--no-signature"
+ ],
+ "events": [
+  {
+   "at": 1,
+   "do": "horn"
+  },
+  {
+   "at": 4,
+   "do": "focus",
+   "id": "campaign"
+  },
+  {
+   "at": 9,
+   "do": "focus",
+   "id": "freight"
+  },
+  {
+   "at": 14,
+   "do": "focus",
+   "id": "garage"
+  },
+  {
+   "at": 19,
+   "do": "focus",
+   "id": "multiplayer"
+  },
+  {
+   "at": 24,
+   "do": "focus",
+   "id": "quick"
+  }
+ ]
+}

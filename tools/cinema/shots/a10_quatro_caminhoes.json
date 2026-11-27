@@ -1,0 +1,46 @@
+{
+ "name": "a10_quatro_caminhoes",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 2.0,
+ "title": "Corrida com 4 caminhoes (SIMULACAO com bots: o multiplayer real precisa de 2 janelas + servidor)",
+ "route": "kanto_1_coast",
+ "climate": "night",
+ "quick": true,
+ "truck": "hero",
+ "duration_s": 20,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  },
+  {
+   "at": 6,
+   "cam": "drone",
+   "side": 1
+  },
+  {
+   "at": 12,
+   "cam": "tele_rear",
+   "side": -1
+  },
+  {
+   "at": 16,
+   "cam": "chase"
+  }
+ ],
+ "events": [
+  {
+   "at": 4,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 9,
+   "do": "passing",
+   "dur": 1.5
+  }
+ ]
+}

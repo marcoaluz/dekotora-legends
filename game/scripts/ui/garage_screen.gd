@@ -37,6 +37,7 @@ var _building: bool = false                         # T-462: shaders warming beh
 func _ready() -> void:
 	AudioBus.play_music("garage_chill")
 	gs = get_node("/root/GameState")
+	var cine: Object = CinemaHook.create(self, "garage")   # T-515: gravacao de video (null no jogo normal)
 	shop = GarageShop.new(gs, stats, flash)
 	stage = GarageStage.new()
 	stage.preview = preview
@@ -62,6 +63,8 @@ func _ready() -> void:
 	gs.profile_changed.connect(_refresh)               # depois da depuracao: montar o caminhao demo nao conta como "roda nova"
 	_refresh()
 	_frame_truck.call_deferred()
+	if cine != null:
+		add_child(cine as Node)
 	var refund: int = gs.take_retired_notice()       # T-215: pecas antigas de teto sairam (aviso uma vez)
 	if refund > 0:
 		flash(Tr.t("garage.retired_refund", [Tr.yen(refund)]))

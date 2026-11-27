@@ -1,0 +1,65 @@
+{
+ "name": "a04_chuva_viaduto_tunel",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Noite com chuva e raios no viaduto, tunel",
+ "route": "kanto_2_viaduct",
+ "climate": "night_rain",
+ "truck": "hero",
+ "start_m": 650,
+ "start_speed": 22,
+ "duration_s": 30,
+ "args": [
+  "--strike-at=4.5"
+ ],
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  },
+  {
+   "at": 6,
+   "cam": "tele_rear",
+   "side": -1
+  },
+  {
+   "at": 11,
+   "cam": "roadside",
+   "ahead": 90,
+   "side": -1,
+   "h": 1.4
+  },
+  {
+   "at": 16,
+   "cam": "chase"
+  },
+  {
+   "at": 23,
+   "cam": "cockpit"
+  },
+  {
+   "at": 27,
+   "cam": "chase"
+  }
+ ],
+ "events": [
+  {
+   "at": 2,
+   "do": "lane",
+   "to": "right"
+  },
+  {
+   "at": 8,
+   "do": "passing",
+   "dur": 1.5
+  },
+  {
+   "at": 15.5,
+   "do": "horn",
+   "dur": 1.2
+  }
+ ]
+}

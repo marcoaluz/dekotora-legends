@@ -1,0 +1,13 @@
+{
+ "name": "m02_mercado_fretes",
+ "scene": "menu",
+ "title": "Mercado de fretes (10 rotas, folha com recibo)",
+ "truck": "boss_geisha:2",
+ "duration_s": 10,
+ "settle_s": 3.0,
+ "args": [
+  "--no-signature",
+  "--screen=market"
+ ],
+ "events": []
+}

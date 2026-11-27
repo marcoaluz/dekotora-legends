@@ -1,0 +1,18 @@
+{
+ "name": "a12_resultado",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Tela de resultado (vitoria, recibo do frete)",
+ "route": "kanto_1_coast",
+ "climate": "dusk",
+ "truck": "hero",
+ "start": "open",
+ "duration_s": 11,
+ "args": [
+  "--demo=result"
+ ],
+ "cameras": []
+}

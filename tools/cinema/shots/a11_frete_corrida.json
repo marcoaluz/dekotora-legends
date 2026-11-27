@@ -1,0 +1,37 @@
+{
+ "name": "a11_frete_corrida",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 2.0,
+ "title": "Frete: corrida da rota r03 (prazo no HUD)",
+ "route": "kanto_2_viaduct",
+ "truck": "hero",
+ "args": [
+  "--froute=r03"
+ ],
+ "duration_s": 16,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  },
+  {
+   "at": 8,
+   "cam": "side_low",
+   "side": 1
+  },
+  {
+   "at": 12,
+   "cam": "chase"
+  }
+ ],
+ "events": [
+  {
+   "at": 5,
+   "do": "lane",
+   "to": "left"
+  }
+ ]
+}

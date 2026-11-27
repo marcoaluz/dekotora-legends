@@ -1,0 +1,15 @@
+{
+ "name": "m03_campanha_dialogo",
+ "scene": "menu",
+ "title": "Campanha: dialogo antes do chefe",
+ "truck": "keep",
+ "duration_s": 12,
+ "settle_s": 2.5,
+ "args": [
+  "--no-signature",
+  "--screen=campaign",
+  "--campaign-demo=chefe",
+  "--campaign-dialog=intro"
+ ],
+ "events": []
+}

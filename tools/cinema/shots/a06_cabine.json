@@ -1,0 +1,43 @@
+{
+ "name": "a06_cabine",
+ "scene": "race",
+ "hud": true,
+ "seed": 7,
+ "event_seed": 11,
+ "pre_s": 0.0,
+ "title": "Dentro da cabine com o painel, noite no viaduto",
+ "route": "kanto_2_viaduct",
+ "climate": "night",
+ "truck": "hero",
+ "start_m": 300,
+ "start_speed": 22,
+ "duration_s": 20,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "cockpit"
+  }
+ ],
+ "events": [
+  {
+   "at": 3,
+   "do": "lane",
+   "to": "left"
+  },
+  {
+   "at": 7,
+   "do": "horn",
+   "dur": 1.0
+  },
+  {
+   "at": 10,
+   "do": "lane",
+   "to": "right"
+  },
+  {
+   "at": 14,
+   "do": "passing",
+   "dur": 1.5
+  }
+ ]
+}
