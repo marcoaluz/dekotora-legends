@@ -4357,3 +4357,45 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Correção no "recalibrar tudo"**: `tools/gen_t370_data.py` regravava SEMPRE `game/data/characters/*.tres` com uma tabela
   velha (desfazia as vozes `chefe_0N` da T-483 e o retrato `chefe1` da T-420). Agora só cria o personagem que falta;
   `--characters` regrava todos (use só se a tabela for atualizada).
+
+## 2026-11-27 · T-518 · Fretes com escolha livre da rota, amanhecer nas rotas, chefe 1 aceita perfil novo, aprovações
+
+- **Nomes das 10 rotas de frete**: aprovados pelo Marco como estão (T-513).
+- **Variedade (decisão do Marco: liberar o amanhecer)**: o amanhecer (`dawn`, `data/time/dawn.tres`, só seco) passa a
+  existir nas rotas de frete (`RaceClimate.DAWN` e `RaceClimate.FREIGHT_IDS`, a lista do editor das rotas). A sala online, a
+  corrida rápida e as fases dos chefes continuam sem ele (`IDS` e `CAMPAIGN_IDS` iguais). Rotas novas: r01 Praia de Chigasaki,
+  r05 Baía de Tóquio e r08 Lagos do Fuji **de amanhecer**; r10 Subida de Gotemba **dia com chuva** (escolha do Claude, para
+  equilibrar as horas). Ficam: costa 4 (amanhecer, noite ×2, noite com chuva), viaduto 3 (amanhecer, dia, entardecer com
+  chuva), montanha 3 (amanhecer, dia, dia com chuva). Por hora: amanhecer 3, noite 3, dia 3, entardecer 1. Nenhuma rota repete
+  combinação de chefe. **Só uma repetição entre rotas**: r02 Porto de Odawara e r04 Noite de Atami são costa à noite (trânsito
+  normal × pesado). Não dá para evitar sem trocar trecho ou nome: os chefes deixam só 3 combinações livres na costa (noite,
+  noite com chuva, amanhecer) para 4 rotas, e "Noite de Atami" pede a noite. A hora/clima não muda o tempo do bot: a
+  calibração das 22 pistas deu os mesmos números (conferido rodando tudo; erro ≤ 0,47 s).
+- **Escolha livre da rota (decisão do Marco; desenho do Claude)**: a rota deixa de ser sorteada. O quadro continua o
+  mesmo (2 contratos por trecho liberado, mesma semente, mesmas cargas e valores: economia congelada) e o jogador escolhe a
+  rota: a placa da esquerda do Mercado lista as **10 rotas por trecho** (nome, hora/clima com ícone, trânsito, km, duração
+  m:ss, ▶ prévia de 10 s e o carimbo **FEITA ×N** com o melhor tempo); tocar numa rota abre **embaixo dela as cargas do
+  trecho** (as etiquetas de sempre, já com a rota escolhida) e a folha da direita mostra a carga escolhida; ACEITAR corre a
+  carga na rota escolhida (`Contracts.with_route`: cópia do contrato com `froute` e o prazo da rota; o quadro salvo nunca
+  muda). Por que assim: é o menor desenho que mantém cargas, regras de carroceria/peso/rival, valores e a folha da T-334
+  exatamente iguais (contratos fixos por rota seriam 10 cargas no quadro em vez de 6: mais escolha = mais dinheiro). Rotas de
+  trecho bloqueado aparecem em vidro (não abrem, mas a prévia toca). Ao abrir o Mercado, abre sozinha a **primeira rota ainda
+  não jogada** que tem carga (e a lista rola até ela). Trecho liberado sem carga no quadro salvo = quadro novo (como ATUALIZAR).
+- **Rotas já jogadas no perfil**: `profile.freight_routes` = `{"v": 1, "routes": {"r03": {"n", "won", "best", "len"}}}`
+  (`FreightPlays`). `n` = corridas terminadas na rota (entregou ou não; `--start=` não conta), `won` = entregas, `best` = melhor
+  tempo de uma ENTREGA e `len` = comprimento da pista em que foi feito (música nova esconde o tempo velho, como o recorde dos
+  trechos). Carimbo "FEITA ×N" conta as corridas; o melhor tempo só aparece com entrega. **SAVE_VERSION continua 2** (chave nova
+  só acrescenta; save antigo lê "nada jogado" e migra uma vez a partir do histórico das 10 últimas entregas, que trazem
+  `froute` desde a T-513). Sai `contracts.last_froute` (fica no save antigo, ninguém lê). **Protocolo de rede não mudou.**
+- **Testes trocados**: "nunca todos na mesma rota" e "rota recém-jogada não volta" saíram; entraram "o quadro não sorteia rota
+  e a escolhida vale (prazo da rota)", "rotas jogadas no perfil (salvar/abrir, derrota, depuração, migração)" e "tela com as
+  10 rotas, carimbo e melhor tempo". Continuam: música do frete e prazo seguem a rota.
+- **Chefe 1 (Daigo Tanaka, `boss_kanto_02`) aceita perfil novo**: Fama e Destaque mínimos **0 / 0** (as duas linhas saíram do
+  `rival.tres`, padrão 0, igual ao `boss_kanto` antigo desde a T-431). Por quê: a fase 1 é a porta de entrada (`fame_required`
+  0) e o requisito do rival vale para TODAS as fases dele (f01 e f06); a curva dos outros chefes é "Fama do rival = Fama da
+  1ª fase dele, Destaque um pouco acima" (Reika 15/25 na f02 de Fama 15, Takeshi 35/50, Ren 60/80, Miyuki 90/110, Renji
+  130/140, Daichi 180/180). A revanche f06 continua pedindo Fama 100 pela própria fase. O 60/140 de antes travava a fase 1
+  num perfil novo (testes `campaign_t313` e `rival_figure_t301` falhavam). Efeito extra: os fretes da montanha
+  (`kanto_3_mountain`, rival = chefe 1) não são mais recusados pelo rival (o trecho continua pedindo Fama 60), como antes da T-511.
+- **Aprovações do Marco (2026-11-27)**: cores das peças (T-509/T-510) aprovadas como ficaram; sons de motor (T-505/T-506)
+  aprovados: só `cab_curta` fora do jogo (já aplicado) e os outros 5 à venda.

@@ -23,14 +23,14 @@ Duração da rota = música + 2 s (margem só dos fretes). Prazo do contrato = r
 
 | Rota | Nome | Duração da rota | Música (arquivo · título original) | Trecho | Hora/clima | Trânsito | Comprimento | Avisos |
 |---|---|---|---|---|---|---|---|---|
-| r01 | Praia de Chigasaki (茅ヶ崎海岸) | 3:54 (música 3:52) | frete_01.ogg · 夢桜 — Yumezakura | Trecho 1 · Rodovia costeira | Noite | trânsito leve | 6.26 km | — |
+| r01 | Praia de Chigasaki (茅ヶ崎海岸) | 3:54 (música 3:52) | frete_01.ogg · 夢桜 — Yumezakura | Trecho 1 · Rodovia costeira | Amanhecer | trânsito leve | 6.26 km | — |
 | r02 | Porto de Odawara (小田原港) | 3:52 (música 3:50) | frete_02.ogg · 涙の港 — Namida no Minato | Trecho 1 · Rodovia costeira | Noite | trânsito normal | 5.59 km | — |
 | r03 | Cabo de Manazuru (真鶴岬) | 4:06 (música 4:04) | frete_03.ogg · 最後の灯 — Saigo no Akari | Trecho 1 · Rodovia costeira | Noite com chuva | trânsito leve | 6.52 km | — |
 | r04 | Noite de Atami (熱海) | 4:04 (música 4:02) | frete_04.ogg · 男の背中 — Otoko no Senaka | Trecho 1 · Rodovia costeira | Noite | trânsito pesado | 5.93 km | — |
-| r05 | Baía de Tóquio (東京湾) | 4:00 (música 3:58) | frete_05.ogg · 明日へ咲く花 — Ashita e Saku Hana | Trecho 2 · Viaduto urbano | Dia | trânsito normal | 5.65 km | — |
+| r05 | Baía de Tóquio (東京湾) | 4:00 (música 3:58) | frete_05.ogg · 明日へ咲く花 — Ashita e Saku Hana | Trecho 2 · Viaduto urbano | Amanhecer | trânsito normal | 5.65 km | — |
 | r06 | Anel do Shutokō (首都高環状線) | 3:51 (música 3:49) | frete_06.ogg · 突き抜けろ (Tsukinukero) | Trecho 2 · Viaduto urbano | Dia | trânsito pesado | 5.19 km | — |
 | r07 | Pontes de Shinagawa (品川) | 3:51 (música 3:49) | frete_07.ogg · 青春の残響 (Seishun no Zankyō) | Trecho 2 · Viaduto urbano | Entardecer com chuva | trânsito normal | 5.44 km | — |
-| r08 | Lagos do Fuji (富士五湖) | 5:01 (música 4:59) | frete_08.ogg · 風の行方 — Kaze no Yukue | Trecho 3 · Montanha (chefe) | Dia | trânsito leve | 6.74 km | — |
+| r08 | Lagos do Fuji (富士五湖) | 5:01 (música 4:59) | frete_08.ogg · 風の行方 — Kaze no Yukue | Trecho 3 · Montanha (chefe) | Amanhecer | trânsito leve | 6.74 km | — |
 | r09 | Estrada de Fujinomiya (富士宮) | 4:34 (música 4:32) | frete_09.ogg · 蒼炎 — Sōen | Trecho 3 · Montanha (chefe) | Dia | trânsito normal | 6.12 km | — |
-| r10 | Subida de Gotemba (御殿場) | 4:05 (música 4:03) | frete_10.ogg · 鬼神の宴 — Kishin no Utage | Trecho 3 · Montanha (chefe) | Dia | trânsito pesado | 5.24 km | — |
+| r10 | Subida de Gotemba (御殿場) | 4:05 (música 4:03) | frete_10.ogg · 鬼神の宴 — Kishin no Utage | Trecho 3 · Montanha (chefe) | Dia com chuva | trânsito pesado | 5.24 km | — |
 

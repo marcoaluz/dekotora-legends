@@ -2684,7 +2684,7 @@ ouve o som desse motor (com o ajuste antigo da cabine por cima). E vale com Opç
 gerar de novo é grátis); (2) se a curta e a plana de 4 faróis ficaram com o caráter certo (as medidas dizem que saíram mais
 escuras do que o nome sugere); (3) se quer o som da cabine também com o 6 cil. preparado e o V8 (mais ~3.000 créditos).
 
-## T-506 · sons de motor para COMPRAR, todo caminhão com o som padrão (2026-11-25) — A CONFERIR (PC e celular)
+## T-506 · sons de motor para COMPRAR, todo caminhão com o som padrão (2026-11-25) — APROVADO pelo Marco (2026-11-27: `cab_curta` fora, os outros 5 à venda)
 
 Como você pediu: **todos os caminhões tocam o som padrão** (trocar de cabine não muda mais o som). Os sons recriados viraram
 **5 sons novos para comprar**, e cada caminhão usa o que você escolher. A **curta não entrou** (os arquivos ficaram guardados,
@@ -2716,7 +2716,7 @@ comprado. Ele vale no modo padrão de Opções > Áudio > Som do motor ("Novo (E
 ninguém conseguiria comprar e quem não tem gema nunca teria. E diga se algum nome não ficou bom.
 - T-508: editor de rivais e Fases cabem em 960x540 e no celular largo; conferir abrindo o Modo Criador numa janela 16:9; capturas em docs/capturas_t508/
 
-## T-509 · cor das peças: a grade só mostra cores que mudam a peça (2026-11-26) — A CONFERIR (PC e celular) + 4 decisões
+## T-509 · cor das peças: a grade só mostra cores que mudam a peça (2026-11-26) — APROVADO pelo Marco (2026-11-27, como ficou)
 
 Você tinha razão: em muitas peças a cor "não mudava nada". A pintura funcionava, mas a grade oferecia **18 cores em toda
 peça**, e várias só mudam partes que aquela peça não tem. Exemplos: o para-lama cromado com nervuras só tem "painel", e o
@@ -2781,7 +2781,7 @@ corrida dentro da cabine". Agora há um **botão com um volante**, logo acima do
 **Diga se quiser outro lugar para o botão** (hoje: acima da câmera). Outras opções: virar mais uma câmera no botão da câmera,
 ou ficar no alto, ao lado da pausa.
 
-## T-513 · músicas dos fretes: 10 rotas de frete (2026-11-26) — A CONFERIR (PC e celular) + decisões
+## T-513 · músicas dos fretes: 10 rotas de frete (2026-11-26) — decisões respondidas (2026-11-27), confira na T-518
 
 Cada frete agora tem a sua rota e a sua música; a pista dura a música + 2 s.
 
@@ -2811,7 +2811,9 @@ Como testar:
    trânsito? Aparece o aviso para recalibrar (`bash tools/recalibrar_tudo.sh`).
 6. Prints: `docs/capturas_t513/` (PC 1920x1080 e celular 2400x1080; editor 960x540).
 
-**Decisões a confirmar:**
+**Decisões (respondidas pelo Marco em 2026-11-27, aplicadas na T-518):** nomes aprovados; amanhecer liberado; escolha
+livre da rota no lugar do sorteio; músicas do Marco (Suno pago, T-515). A tabela acima é a de antes da T-518 (hora/clima
+de r01, r05, r08 e r10 mudou: veja a T-518). Texto original:
 - **Nomes** das 10 rotas (tabela acima; evitei "Shōnan" e "Hakone", que já são nomes de fases). Troque à vontade em
   `tools/gen_t513_fretes.py` (ou me diga os nomes).
 - **Variedade**: os chefes já ocupam quase todas as combinações trecho + hora/clima; sem chuva só sobram costa à noite,
@@ -2821,3 +2823,36 @@ Como testar:
 - **Sorteio x escolha livre**: hoje a rota de cada contrato é sorteada. Prefere escolher a rota/música livremente?
 - **Origem das músicas** dos fretes (Suno, plano pago?): `docs/LICENCAS.md` está como "a confirmar".
 - Os `.mp3` originais saíram de `game/` e estão em `docs/Fretes/` (cópia conferida): o APK leva só os `.ogg`.
+
+## T-518 · fretes com ESCOLHA LIVRE da rota + amanhecer + chefe 1 para perfil novo (2026-11-27) — A CONFERIR (PC e celular)
+
+O que mudou:
+- **Você escolhe a rota.** Menu > **Fretes**: a placa da esquerda agora lista as **10 rotas** por trecho (Trecho 1 costa,
+  Trecho 2 viaduto, Trecho 3 montanha). Cada rota mostra: o ícone do céu (sol, lua, amanhecer, chuva), nome, hora/clima,
+  trânsito, km, a placa com a duração (m:ss) e a tecla ▶ (10 s da música).
+- **Rota já feita** ganha o carimbo vermelho **FEITA ×N** (N = quantas vezes você terminou um frete nela) e, se você
+  entregou, o **melhor tempo** embaixo ("Melhor 3:56"). No alto: "3/10 feitas".
+- Tocar numa rota abre **embaixo dela as cargas** do trecho ("CARGAS PARA ESTA ROTA": as mesmas 2 etiquetas de antes, agora
+  com a rota escolhida). Tocar numa carga mostra a folha à direita; **ACEITAR** corre essa carga nessa rota (música, hora/clima,
+  trânsito e prazo da rota). As cargas, os valores, o baú/graneleira e o peso não mudaram.
+- Ao abrir o Mercado, já vem aberta a **primeira rota que você ainda não fez** (a lista rola até ela).
+- Rotas de trecho ainda bloqueado ficam em **vidro escuro**: não abrem, mas a ▶ toca (para ouvir antes).
+- **Amanhecer** liberado: r01 Praia de Chigasaki, r05 Baía de Tóquio e r08 Lagos do Fuji são de amanhecer; r10 Subida de
+  Gotemba virou dia com chuva. Só r02 e r04 continuam iguais entre si (costa à noite, trânsito normal × pesado): a costa só tem
+  3 combinações livres dos chefes para 4 rotas, e "Noite de Atami" pede a noite. A duração das pistas não mudou.
+- **Daigo Tanaka (chefe 1)**: Fama/Destaque mínimos **0/0** (antes 60/140): perfil novo corre a fase 1 da Campanha.
+- No PC, Modo Criador > Fases > **Rotas de frete**: o menu de hora/clima tem "Amanhecer".
+
+Como testar (PC e celular):
+1. Menu > **Fretes**. Veja a lista das rotas; role com o dedo. Toque na ▶ de uma rota qualquer: tocam 10 s da música dela
+   (a tecla fica acesa). Toque em outra rota: a prévia para.
+2. Toque numa rota (ex.: Lagos do Fuji, se o Trecho 3 estiver liberado): as cargas aparecem embaixo dela e a folha mostra
+   "Lagos do Fuji · Amanhecer". ACEITAR e correr: céu de amanhecer (laranja) e a música da rota.
+3. Volte ao Mercado depois de entregar: a rota ganhou **FEITA ×1** e o melhor tempo; a contagem subiu ("1/10 feitas").
+4. Perdeu (prazo ou rival)? Conta como "FEITA" (você correu a rota), mas sem melhor tempo. Desistir pela pausa não conta.
+5. Campanha num perfil novo: o Daigo aceita o desafio da fase 1.
+6. Prints: `docs/capturas_t518/` (PC 1920x1080 e celular 2400x1080: com rotas feitas, montanha aberta, perfil novo, inglês;
+   editor 960x540; uma corrida de amanhecer).
+
+Seu save: as rotas que você já entregou depois da T-513 (as últimas 10 entregas) já aparecem como FEITA ao abrir (contagem a
+partir do histórico; sem melhor tempo, porque o histórico não guardava o tempo). Nada mais muda no save.

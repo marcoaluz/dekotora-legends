@@ -2384,7 +2384,7 @@ Armadilhas:
   (trecho + trânsito + `extra_length_m`), `climate_id()`, `deadline(perishable)` = ref × `deadline_mult` (1,2).
   Catálogo `FreightRouteCatalog` (`data/freight_routes/rNN.tres`, `root` trocável nos testes como o `StageCatalog`).
 - Contrato: `route` = trecho base (NÃO mude: Fama, rival, cidades, cansaço, recordes, saves), `froute` = rota de frete.
-  `Contracts.generate(..., last_froute, pool)` sorteia as cargas como antes e depois `assign_routes` (fluxo de RNG separado).
+  T-518: a rota é escolhida pelo jogador (`Contracts.with_route`); `assign_routes`/`last_froute` saíram.
   `Contracts.deadline_of` usa a rota; `start_stage` tira o `froute` (fase corre a pista dela).
 - Corrida: `FreightRace.route_for(gs, route, quick, online)` (null na Campanha, rápida, teste de rival, online, outro trecho);
   música = `FreightRace.stream_of(fr)` no mesmo parâmetro da música da fase do `RaceAudio.setup` (null = música de antes).
@@ -2400,6 +2400,21 @@ Armadilhas:
 - Testes `-- --only=freight_routes_t513` (11; o da calibração roda o bot nas 10 rotas, ~1 min), `freight_t334`, `test_contracts`.
 - Editor: `scenes/creator/freight_editor.tscn` (aba "Rotas de frete" a partir de FASES); `stage_editor.gd write_map()` põe as rotas
   no `docs/MAPA_FASES_PERSONAGENS.md`.
+
+## Fretes com escolha livre da rota (T-518)
+
+- O quadro (`Contracts.generate`) NÃO põe mais `froute`; a rota vem da escolha: `Contracts.with_route(c, "r03")` = cópia com
+  `froute` + prazo da rota (rota de outro trecho/sem música = cópia sem rota). O quadro salvo nunca muda.
+- Mercado: `FreightMarket.cards` (id -> `FreightRouteCard` row; metas `froute`, `slip`, `listen`, `locked`, `played`),
+  `open_route`, `_open(id, animate)` (cargas do trecho entram logo abaixo do cartão), `_listen_route(id)`, `_reveal(id)` (rola
+  até o cartão; não roda sem tela). `_rows` = só as etiquetas da rota aberta. Partes fixas em `FreightMarketLayout`.
+- Rotas jogadas: `FreightPlays` (`profile.freight_routes`: n, won, best, len; `note(profile, contract, res)` no
+  `apply_race_result`; `migrate` uma vez do `contracts.done`). Melhor tempo escondido se `len` ≠ pista calibrada de hoje.
+- Amanhecer: `RaceClimate.DAWN` / `FREIGHT_IDS` (editor das rotas, `key()`); `IDS`/`CAMPAIGN_IDS` sem ele. `WeatherIcon`
+  desenha "dawn" (sol meio nascido, horizonte azul). No papel, o ícone vai num disco azul-noite (a lua é cortada com #0b1222).
+- Depuração: `--market-route=r08`, `--market-demo=played` (perfil de demonstração). Prints `bash tools/capture_t518.sh`.
+- Armadilha: um botão dentro de um cartão `make_tappable` não dispara o toque do cartão (`_on_button`); a tecla ▶ do cartão
+  só toca a prévia. Abrir outra rota para a prévia só se for de outra rota.
 
 ## Modo cinema: gravar vídeo e fotos (T-515)
 
