@@ -1,18 +1,42 @@
-Chrome Dynasty - site
-=====================
+Chrome Dynasty - Truck Dekotora - site
+======================================
 Esta pasta é o site completo. Não precisa instalar nada nem compilar.
 
-- index.html  = a página
-- a/          = imagens, vídeos e músicas (tem que ficar ao lado do index.html)
+- index.html  = a página (HTML, CSS e JavaScript num arquivo só)
+- a/          = imagens, vídeos, logo e fontes (tem que ficar ao lado do index.html)
+- a/fonts/    = as fontes da interface do jogo (Saira Extra Condensed, Barlow Semi Condensed, Share Tech Mono),
+                embutidas em fonts.css, com as licenças SIL OFL ao lado
 
-Para ver no seu computador: dê dois cliques no index.html.
+Para ver no seu computador: dê dois cliques no index.html (funciona direto do disco, sem internet).
 Para colocar na internet: envie a pasta inteira (index.html + a/) para Netlify, Cloudflare Pages ou GitHub Pages.
 
+Link da demo
+------------
 Quando tiver o link de download da demo, abra o index.html num editor de texto,
 procure por  var DEMO_URL = "";  e coloque o link entre as aspas.
+Os botões "Sobre a demo" passam a se chamar "Baixe a demo" e abrem o link.
 
-Hero (topo da página)
----------------------
-O topo mostra 4 cenas do jogo que trocam sozinhas. Para trocar uma cena (por exemplo, pelo seu novo caminhão),
-abra o index.html, procure por  class="slide"  e mude o arquivo em src= (e em srcset=, se houver).
-Coloque o arquivo novo dentro da pasta a/. Para mudar o tempo de cada cena, procure por  DWELL = 6000  (milissegundos).
+Endereço do site (para a prévia no WhatsApp, Facebook, X)
+---------------------------------------------------------
+Quando o site tiver endereço, procure no index.html por  a/og-image.jpg  (aparece 2 vezes no topo) e troque por
+https://SEU-ENDERECO/a/og-image.jpg . As redes sociais só mostram a imagem com o endereço completo.
+
+Trailer (topo da página)
+------------------------
+O trailer fica no monitor do topo. Arquivos: a/trailer-pt.mp4 e a/trailer-en.mp4 (75 s), a/trailer-pt-15s.mp4 e
+a/trailer-en-15s.mp4 (15 s), a/trailer-pt-vertical.mp4 e a/trailer-en-vertical.mp4 (vertical), pôster
+a/trailer-poster.webp. O idioma escolhido no topo da página escolhe o arquivo PT ou EN.
+Nada carrega e nada toca sozinho: o vídeo só baixa e só toca (com som) quando o visitante aperta o play.
+Para trocar o trailer, substitua os arquivos mantendo os MESMOS nomes.
+
+Músicas
+-------
+Regra do Marco: no site as músicas do jogo só são mencionadas (nomes), nunca tocam e não têm player.
+Os MP3 que o site antigo tocava foram guardados em ../musicas-fora-do-site/ (fora desta pasta, para não irem
+para a internet). A lista de nomes fica na seção "Música e som" do index.html (procure por  class="setlist" ).
+
+Fundo do topo e logo
+--------------------
+- a/hero-rain-1920.webp / -960.webp: quadro da gravação a04 (chuva no viaduto, sem HUD).
+- a/logo-seal-*.webp, a/logo-480.webp, a/brand-cd-128.webp: o logo do jogo e a marca "CD", desenhados pelo próprio
+  jogo (Godot) com fundo transparente. favicon-64.png = marca CD; icon-180.png = ícone do app.

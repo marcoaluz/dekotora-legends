@@ -6,45 +6,55 @@
 <title>Chrome Dynasty - Truck Dekotora</title>
 <meta name="description" content="Chrome Dynasty - Truck Dekotora: corrida arcade de caminhões Dekotora decorados para Android e PC. Garagem com 275 peças, sete chefes, três trechos de Kantō e multiplayer cruzado. Demo em desenvolvimento.">
 <meta name="theme-color" content="#07080c">
+<!-- Quando o site tiver endereço, troque "a/og-image.jpg" pela URL completa (https://SEU-SITE/a/og-image.jpg) e preencha og:url. -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Chrome Dynasty - Truck Dekotora">
 <meta property="og:title" content="Chrome Dynasty - Truck Dekotora">
 <meta property="og:description" content="Corrida arcade de caminhões decorados. Cromo, neon e diesel nas estradas de Kantō. Demo em desenvolvimento para Android e PC.">
-<meta property="og:image" content="a/play-night-1600.webp">
+<meta property="og:image" content="a/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Chrome Dynasty - Truck Dekotora sobre um caminhão Dekotora iluminado">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;700;800;900&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Chrome Dynasty - Truck Dekotora","genre":["Racing","Arcade"],"gamePlatform":["Android","Windows"],"playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["pt-BR","en"],"description":"Corrida arcade de caminhões Dekotora decorados, com garagem de personalização, campanha contra sete chefes e multiplayer cruzado entre celular e PC."}</script>
+<link rel="icon" type="image/png" href="a/favicon-64.png">
+<link rel="apple-touch-icon" href="a/icon-180.png">
+<link rel="stylesheet" href="a/fonts/fonts.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="a/fonts/fonts.css"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Chrome Dynasty - Truck Dekotora","genre":["Racing","Arcade"],"gamePlatform":["Android","Windows"],"playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["pt-BR","en"],"image":"a/og-image.jpg","description":"Corrida arcade de caminhões Dekotora decorados, com garagem de personalização, campanha contra sete chefes e multiplayer cruzado entre celular e PC."}</script>
 <style>
-/* Layout: uma rodovia de Kantō à noite. O topo é um pórtico de sinalização; cada seção abre com uma placa de aço
-   com letreiro em LED âmbar; faixas pintadas do asfalto separam as seções; números aparecem no LED do painel.
-   Cores e fontes vêm do kit de interface do próprio jogo (docs/DIRECAO_UI.md). */
+/* Identidade do jogo (docs/DIRECAO_UI.md): cada bloco é um objeto do mundo do caminhoneiro — placa de aço rebitada,
+   faixa laqueada com ouro, vidro de LCD, papel de recibo, madeira laqueada, placa de rodovia, tubo de neon.
+   Fontes do kit do jogo (SIL OFL) em a/fonts/fonts.css (embutidas, funcionam também abrindo o arquivo do disco). Um neon aceso por tela; ouro OU neon por grupo; ciano só em pontos. */
 :root{
   color-scheme:dark;
-  --night:#07080c; --navy:#0b1222; --navy-2:#14234a; --steel:#1b2233; --steel-2:#232c42; --line:#2d3754;
-  --chrome:#e3e8f2; --text:#e9eef5; --mute:#9aa3c0; --steel-txt:#8a93a8;
-  --gold:#f5cc5a; --gold-lt:#fff1b8; --gold-dk:#8a5a12;
+  --night:#07080c; --navy:#0b1222; --navy-2:#14234a; --wine:#5a0f22; --wine-lt:#a8343f; --lacquer:#2a120c; --wood:#6e4528;
+  --steel:#1b2233; --steel-txt:#8a93a8; --line:#2d3754; --chrome:#e3e8f2; --text:#e9eef5; --mute:#9aa3c0;
+  --gold:#f5cc5a; --gold-lt:#fff1b8; --gold-dk:#8a5a12; --bronze:#cf8a4c;
   --pink:#ff2e88; --pink-core:#ffe1ef; --cyan:#21e6ff; --amber:#ffb347; --green:#3fe07a; --red:#ff3b30;
-  --paper:#f1e8d2; --ink:#2b2a33; --stamp:#c8202f; --lacquer:#2a120c;
+  --paper:#f1e8d2; --ink:#2b2a33; --stamp:#c8202f;
   --f-display:"Saira Extra Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --f-text:"Barlow Semi Condensed","Segoe UI","Roboto",system-ui,sans-serif;
   --f-mono:"Share Tech Mono","Consolas","Menlo",monospace;
   --wrap:1200px; --gut-l:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+  --rivet:radial-gradient(circle,#fff1b8 0 1px,#e0ad48 1.7px,#7a4e12 3.3px,rgba(0,0,0,.65) 4.1px,transparent 4.9px);
+  --sg-night:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cdefs%3E%3Cg id='w'%3E%3Ccircle r='27' fill='%2307080c' stroke='%23131b31' stroke-width='1.2'/%3E%3Ccircle r='20' fill='none' stroke='%23131b31' stroke-width='1.2'/%3E%3Ccircle r='13' fill='none' stroke='%23131b31' stroke-width='1.2'/%3E%3Ccircle r='6' fill='none' stroke='%23131b31' stroke-width='1.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23w'/%3E%3Cuse href='%23w' x='56'/%3E%3Cuse href='%23w' x='28' y='14'/%3E%3Cuse href='%23w' y='28'/%3E%3Cuse href='%23w' x='56' y='28'/%3E%3C/svg%3E");
+  --sg-wine:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cdefs%3E%3Cg id='w'%3E%3Ccircle r='13.5' fill='%235a0f22' stroke='%23a8343f' stroke-opacity='.55'/%3E%3Ccircle r='9.5' fill='none' stroke='%23a8343f' stroke-opacity='.55'/%3E%3Ccircle r='5.5' fill='none' stroke='%23a8343f' stroke-opacity='.55'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23w'/%3E%3Cuse href='%23w' x='28'/%3E%3Cuse href='%23w' x='14' y='7'/%3E%3Cuse href='%23w' y='14'/%3E%3Cuse href='%23w' x='28' y='14'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--sg-night) 0 0/56px 28px,var(--night);color:var(--text);font:500 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--night)}
 img,video{display:block;max-width:100%;height:auto}
 a{color:var(--cyan)}
 button{font:inherit;color:inherit}
+b,strong{font-weight:700}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
-h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:.95;margin:0;text-transform:uppercase;text-wrap:balance;letter-spacing:.01em}
-h2{font-size:clamp(2.5rem,6vw,4.4rem);color:var(--chrome)}
-h3{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:700;color:var(--gold);letter-spacing:.02em}
+.kmn{width:1em;height:1em;flex:none;fill:currentColor;stroke:currentColor}
 p{margin:0;max-width:65ch}
 .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--text)}
 .mute{color:var(--mute)}
@@ -52,362 +62,370 @@ p{margin:0;max-width:65ch}
 .skip{position:absolute;left:12px;top:-60px;z-index:90;background:var(--gold);color:var(--night);padding:10px 14px;font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
 
-/* ---------- pórtico (cabeçalho) ---------- */
-.gantry{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(7,8,12,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.gantry::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dk),transparent)}
-.gantry .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
-.brand{flex:none;text-decoration:none;font:900 1.45rem/1 var(--f-display);letter-spacing:.06em;color:var(--chrome);background:linear-gradient(180deg,#fff 0%,#c3cadb 46%,#5d6680 52%,#e3e8f2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.gantry nav{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-.gantry nav::-webkit-scrollbar{display:none}
-.gantry nav a{font:600 .82rem/1 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:10px 9px;white-space:nowrap;border-bottom:2px solid transparent}
-.gantry nav a:hover,.gantry nav a[aria-current="true"]{color:var(--chrome);border-color:var(--gold)}
-.lang{flex:none;display:flex;border:1px solid var(--line);background:var(--steel)}
-.lang button{border:0;background:transparent;padding:7px 9px;font:600 .78rem/1 var(--f-mono);letter-spacing:.08em;color:var(--mute);cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--amber);color:var(--night)}
+/* ---------- títulos: faixa laqueada + letras de cromo (o mesmo cromo do logo) ---------- */
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font:900 clamp(2.5rem,6vw,4.5rem)/.94 var(--f-display);text-transform:uppercase;letter-spacing:.01em;filter:drop-shadow(0 2px 0 #070a1a) drop-shadow(0 -1px 0 #070a1a) drop-shadow(2px 0 0 #070a1a) drop-shadow(-2px 0 0 #070a1a) drop-shadow(0 0 1px rgba(245,204,90,.9)) drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+h2>span{background:linear-gradient(180deg,#f7fcff 0%,#b7d3fa 26%,#73a8f2 44%,#eef6ff 48%,#1a1230 51%,#6b3a3e 58%,#db7a4f 76%,#ffe6ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
+h3{font:800 clamp(1.45rem,2.6vw,1.85rem)/1 var(--f-display);text-transform:uppercase;color:var(--gold);letter-spacing:.03em}
+.band{position:relative;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;padding:8px 20px 8px 12px;background:linear-gradient(180deg,rgba(255,241,184,.16),transparent 38%,rgba(0,0,0,.28)),var(--sg-wine) 0 0/28px 14px,var(--wine);border-block:2px solid var(--gold);box-shadow:0 0 0 1px #24050d,inset 0 1px 0 rgba(255,241,184,.35),0 8px 20px rgba(0,0,0,.45);font:800 1.02rem/1.1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 0 #24050d,0 0 10px rgba(0,0,0,.6)}
+.band .kmn{font-size:1.6rem;color:var(--gold);filter:drop-shadow(0 1px 0 #24050d)}
+.head{display:flex;flex-direction:column;gap:18px;margin-bottom:clamp(32px,5vw,48px)}
+.engraved{font:800 .9rem/1 var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--steel-txt);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.12)}
 
-/* ---------- botões ---------- */
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font:800 1.2rem/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:15px 22px;border:0;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.btn svg{width:18px;height:18px;flex:none}
-.btn-neon{color:#fff;background:var(--pink);box-shadow:inset 0 0 0 2px var(--pink-core),0 0 26px rgba(255,46,136,.6)}
-.btn-neon:hover{background:#ff4c9b}
-.btn-steel{color:var(--gold);background:linear-gradient(180deg,#2a3450,#1b2233);box-shadow:inset 0 0 0 1px var(--gold-dk)}
-.btn-steel:hover{color:var(--gold-lt);box-shadow:inset 0 0 0 1px var(--gold)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;background:radial-gradient(70% 70% at 70% 60%,rgba(255,46,136,.16),transparent 70%),radial-gradient(40% 40% at 10% 10%,rgba(33,230,255,.08),transparent 70%),var(--night);isolation:isolate}
-.hero-art{position:absolute;inset:0 0 0 22%;z-index:-2;will-change:transform}
-.reel{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 16%,#000 40%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 16%,#000 40%)}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;opacity:0;transition:opacity 1.1s ease}
-.slide.on{opacity:1;animation:kb 9s ease-out both}
-@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
-.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--night) 0,rgba(7,8,12,.86) 30%,rgba(7,8,12,.3) 58%,transparent 80%),linear-gradient(0deg,var(--night) 0,transparent 26%)}
-.hero-sweep{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,241,184,.07) 48%,transparent 56%);background-size:250% 100%;animation:sweep 9s ease-in-out infinite}
-@keyframes sweep{0%,30%{background-position:120% 0}70%,100%{background-position:-60% 0}}
-.hero .wrap{min-height:700px;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:72px 112px}
-.eyebrow{font:600 .86rem/1.3 var(--f-text);letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
-.logo{font:900 clamp(3.6rem,11vw,9rem)/.84 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:0;width:fit-content;max-width:100%;overflow-wrap:normal;background:linear-gradient(180deg,#fff 0%,#d3d9e6 36%,#6a7490 49%,#1b2233 51%,#aab3c8 66%,#fff1b8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(245,204,90,.5)) drop-shadow(0 0 30px rgba(33,230,255,.16))}
-.sub{align-self:flex-start;font:700 clamp(1rem,2.2vw,1.4rem)/1 var(--f-display);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);padding:7px 0 6px;border-block:2px solid var(--gold)}
-.hero .lead{max-width:46ch;text-shadow:0 1px 12px rgba(0,0,0,.8)}
-.hero-note{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.92rem;color:var(--mute)}
-.badge{font:600 .78rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--night);background:var(--amber);padding:6px 9px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-.reel-ui{position:absolute;left:max(var(--gut-l),calc((100% - var(--wrap)) / 2 + var(--gut-l)));bottom:24px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.reel-cap{font:500 .72rem/1.4 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--steel-txt)}
-.reel-row{display:flex;gap:8px;align-items:stretch}
-.chip{position:relative;display:flex;flex-direction:column;gap:4px;min-width:124px;padding:9px 12px 12px;border:1px solid var(--line);background:rgba(11,18,34,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--mute);text-align:left;cursor:pointer;overflow:hidden}
-.chip .cn{font:400 .72rem/1 var(--f-mono);letter-spacing:.14em;color:var(--steel-txt)}
-.chip .cl{font:600 .76rem/1.15 var(--f-text);letter-spacing:.08em;text-transform:uppercase}
-.chip i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.chip:hover{color:var(--chrome)}
-.chip[aria-current="true"]{color:var(--chrome);border-color:var(--amber)}
-.chip[aria-current="true"] i{animation:fill var(--dur,6s) linear forwards}
-.hero.hold .chip i{animation-play-state:paused}
-.hero.manual .chip[aria-current="true"] i{animation:none;width:100%}
-@keyframes fill{to{width:100%}}
-.rbtn{width:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:rgba(11,18,34,.78);color:var(--chrome);cursor:pointer}
-.rbtn:hover{border-color:var(--gold);color:var(--gold)}
-.rbtn svg{width:18px;height:18px}
-.markers{height:10px;background-image:radial-gradient(circle at 5px 5px,var(--amber) 0 3px,transparent 3.5px);background-size:22px 10px;filter:drop-shadow(0 0 4px var(--amber));animation:run 1.2s steps(2) infinite}
-.markers.pink{background-image:radial-gradient(circle at 5px 5px,var(--pink) 0 3px,transparent 3.5px);filter:drop-shadow(0 0 5px var(--pink))}
-@keyframes run{to{background-position:22px 0}}
-
-/* painel de números */
-.dash{background:var(--navy);border-bottom:1px solid var(--line)}
-.dash ul{list-style:none;margin:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
-.dash li{padding:18px 10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:5px;min-width:0}
-.dash li:first-child{border-left:0;padding-left:0}
-.dash b{font:400 2rem/1 var(--f-mono);color:var(--amber);text-shadow:0 0 12px rgba(255,179,71,.45)}
-.dash span{font:600 .74rem/1.25 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-
-/* ---------- seções ---------- */
-section{padding-block:clamp(64px,9vw,104px);position:relative}
-.alt{background:linear-gradient(180deg,var(--navy),#0a0f1c)}
-.lane{height:6px;background:repeating-linear-gradient(90deg,var(--chrome) 0 46px,transparent 46px 92px);opacity:.14}
-.head{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(32px,5vw,48px)}
-.plate{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;background:linear-gradient(180deg,#2a3450,#1b2233);border:1px solid var(--line);font:400 .9rem/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);text-shadow:0 0 8px rgba(255,179,71,.55);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
-.plate::before{content:"";width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1b8,var(--gold-dk));box-shadow:0 0 0 2px #10141f}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px);align-items:center}
-.cols.top{align-items:start}
-.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+/* ---------- materiais ---------- */
+.steel{position:relative;background:var(--rivet) left 5px top 5px/12px 12px no-repeat,var(--rivet) right 5px top 5px/12px 12px no-repeat,var(--rivet) left 5px bottom 5px/12px 12px no-repeat,var(--rivet) right 5px bottom 5px/12px 12px no-repeat,repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),linear-gradient(180deg,#29344f,#1b2233 30%,#151b2a);border:1px solid #33405f;box-shadow:inset 0 1px 0 rgba(227,232,242,.24),inset 0 -2px 0 rgba(0,0,0,.45),0 22px 50px rgba(0,0,0,.55)}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.045),transparent 30%),#08101c;border:1px solid #1f2b42;box-shadow:inset 0 0 18px rgba(0,0,0,.75)}
+.shot{margin:0;padding:12px 12px 0;min-width:0}
+.shot>img,.shot>video,.shot .media{width:100%;border:1px solid #0b0f18;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+.shot figcaption{font:500 .86rem/1.4 var(--f-text);color:var(--mute);padding:10px 10px 12px}
+.shot figcaption::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px var(--amber);vertical-align:1px}
 figure{margin:0;position:relative;min-width:0}
-.shot{background:var(--steel);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.shot img,.shot video{width:100%}
-.shot figcaption{font:500 .8rem/1.4 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:10px 12px;border-top:1px solid var(--line);background:var(--night)}
 .reveal{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.pre{transform:translateY(22px)}
 
+/* ---------- botões: neon de tubo (ação principal) e teclas de painel ---------- */
+.neon{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:13px 26px;border-radius:12px;border:3px solid #ff5aa2;background:radial-gradient(120% 160% at 50% 50%,#2c0719,#110209);color:var(--pink-core);font:900 1.3rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-shadow:0 0 4px #fff,0 0 10px var(--pink),0 0 20px rgba(255,46,136,.8);box-shadow:0 0 0 1px #4a0a1c,0 0 14px rgba(255,46,136,.8),0 0 36px rgba(255,46,136,.35),inset 0 0 14px rgba(255,46,136,.55);animation:ignite 1.6s linear 1 both .4s}
+.neon svg{width:18px;height:18px;flex:none;filter:drop-shadow(0 0 4px var(--pink))}
+.neon:hover{border-color:#ff7cb6;box-shadow:0 0 0 1px #4a0a1c,0 0 18px rgba(255,46,136,.95),0 0 46px rgba(255,46,136,.5),inset 0 0 18px rgba(255,46,136,.7)}
+@keyframes ignite{0%{opacity:.35}6%{opacity:1}9%{opacity:.45}13%{opacity:1}17%{opacity:.6}21%,100%{opacity:1}}
+.keycap{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 18px 12px;border:1px solid #3c4870;border-bottom:4px solid #0b0f19;border-radius:7px;background:linear-gradient(180deg,#36425f,#232c44 52%,#1b2233);box-shadow:inset 0 1px 0 rgba(227,232,242,.28),0 4px 10px rgba(0,0,0,.45);color:var(--chrome);font:800 1.02rem/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.keycap:hover{color:var(--gold-lt);border-color:#56638f}
+.keycap:active,.keycap[aria-pressed="true"],.keycap[aria-selected="true"]{transform:translateY(2px);border-bottom-width:2px;color:var(--gold);background:linear-gradient(180deg,#1f2740,#283350)}
+.keycap svg{width:18px;height:18px;flex:none}
+.lamp{width:9px;height:9px;flex:none;border-radius:50%;background:#1d2a23;box-shadow:inset 0 1px 1px rgba(0,0,0,.7),0 0 0 1px #0b0f19}
+[aria-pressed="true"]>.lamp,[aria-selected="true"]>.lamp,[aria-current="true"]>.lamp{background:var(--green);box-shadow:0 0 8px var(--green),0 0 0 1px #0b0f19}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.badge{font:400 .8rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--night);background:var(--amber);padding:6px 9px;border-radius:3px;box-shadow:0 0 12px rgba(255,179,71,.35)}
+
+/* ---------- topo ---------- */
+.gantry{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:linear-gradient(180deg,rgba(27,34,51,.97),rgba(13,17,28,.96));border-bottom:1px solid #33405f;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.gantry::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:linear-gradient(90deg,transparent,var(--gold-dk) 20%,var(--gold) 50%,var(--gold-dk) 80%,transparent)}
+.gantry .wrap{display:flex;align-items:center;gap:14px;padding-block:8px}
+.brand{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.brand img:first-child{width:40px;height:40px}
+.brand img+img{width:168px;height:auto}
+.gantry nav{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.gantry nav::-webkit-scrollbar{display:none}
+.gantry nav a{font:800 .98rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:15px 9px 13px;white-space:nowrap;border-bottom:2px solid transparent}
+.gantry nav a:hover,.gantry nav a[aria-current="true"]{color:var(--gold);border-color:var(--gold)}
+.lang{flex:none;display:flex;gap:6px}
+.lang .keycap{min-height:44px;min-width:58px;padding:8px 10px 9px;font-size:.95rem;gap:7px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid #1b2440}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-3;filter:saturate(1.1) brightness(.72);transform:scale(1.02)}
+.hero-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,12,.96) 0,rgba(7,8,12,.86) 34%,rgba(7,8,12,.45) 62%,rgba(7,8,12,.55) 100%),linear-gradient(0deg,var(--night) 0,transparent 30%),radial-gradient(60% 70% at 78% 55%,rgba(255,46,136,.18),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(760px,calc(100svh - 72px));padding-block:56px 64px}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.logo{margin:0 0 4px -6px;line-height:0}
+.logo img{width:100%;max-width:600px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+.hero .lead{max-width:44ch;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-note{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:.95rem;color:var(--mute)}
+/* monitor do trailer */
+.screen{padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.screen-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
+.versions{display:flex;gap:6px;flex-wrap:wrap}
+.versions .keycap{min-height:44px;padding:8px 12px 9px;font-size:.98rem;gap:8px;text-transform:none}
+.tv{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #05070b;background:#000}
+.tv video{width:100%;height:100%;object-fit:contain;background:#000}
+.screen.vertical .tv{aspect-ratio:auto;height:min(72vh,640px)}
+.tv-play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;background:radial-gradient(40% 50% at 50% 50%,rgba(7,8,12,.15),rgba(7,8,12,.45));cursor:pointer}
+.tv-play span{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid #ff5aa2;background:radial-gradient(circle,#2c0719,#110209);box-shadow:0 0 0 1px #4a0a1c,0 0 18px rgba(255,46,136,.85),0 0 46px rgba(255,46,136,.4),inset 0 0 16px rgba(255,46,136,.6);transition:transform .2s}
+.tv-play svg{width:38px;height:38px;margin-left:6px;fill:var(--pink-core);filter:drop-shadow(0 0 6px var(--pink))}
+.tv-play:hover span{transform:scale(1.06)}
+.screen.on .tv-play{display:none}
+.tv-note{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--mute);padding:0 6px}
+.tv-note .lamp{margin-top:6px}
+
+/* luzes de marcação (fileira de lâmpadas do caminhão) */
+.markers{height:12px;background:radial-gradient(circle at 6px 6px,#fff1b8 0 1.3px,var(--amber) 2px 3.2px,transparent 3.8px) 0 0/24px 12px,#090c14;filter:drop-shadow(0 0 4px rgba(255,179,71,.7));animation:run 1.4s steps(2) infinite}
+.markers.pink{background:radial-gradient(circle at 6px 6px,#ffe1ef 0 1.3px,var(--pink) 2px 3.2px,transparent 3.8px) 0 0/24px 12px,#090c14;filter:drop-shadow(0 0 5px rgba(255,46,136,.7))}
+@keyframes run{to{background-position:24px 0}}
+
+/* painel de números (LED) */
+.dash{background:linear-gradient(180deg,#1b2233,#121827);border-bottom:1px solid #2d3754}
+.dash ul{list-style:none;margin-block:0;padding-block:14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.dash li{padding:12px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dash b{font:400 2rem/1 var(--f-mono);color:var(--amber);text-shadow:0 0 12px rgba(255,179,71,.55)}
+.dash span{font:800 .8rem/1.2 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--steel-txt)}
+
+/* ---------- seções ---------- */
+section{padding-block:clamp(64px,9vw,104px);position:relative}
+.alt{background:linear-gradient(180deg,rgba(11,18,34,.93),rgba(10,15,28,.97)),var(--sg-night) 0 0/56px 28px}
+.lane{height:6px;background:repeating-linear-gradient(90deg,var(--chrome) 0 46px,transparent 46px 92px);opacity:.16}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px);align-items:center}
+.cols.top{align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+
 /* jogabilidade */
-.play-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
-.play-grid .side{display:grid;gap:16px;min-width:0}
-.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 26px;margin-top:44px}
-.feat li{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:2px solid var(--line);font-size:.98rem;color:var(--mute);min-width:0}
-.feat b{font:700 1.3rem/1.05 var(--f-display);letter-spacing:.03em;text-transform:uppercase;color:var(--chrome)}
-.feat li:hover{border-color:var(--pink)}
-.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
-.clip-note{font-size:.9rem;color:var(--mute);margin-top:12px}
-.tablebox{overflow-x:auto;border:1px solid var(--line);background:var(--night)}
+.play-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.play-grid .side{display:grid;gap:18px;min-width:0}
+.feat{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feat li{display:flex;flex-direction:column;gap:6px;padding:16px 16px 18px;font-size:.98rem;color:var(--mute);min-width:0}
+.feat b{font:800 1.3rem/1.05 var(--f-display);letter-spacing:.03em;text-transform:uppercase;color:var(--chrome)}
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.tablebox{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:.96rem}
-th{font:600 .76rem/1.2 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:left;padding:12px 14px;border-bottom:1px solid var(--gold-dk);background:var(--lacquer)}
-td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:800 .86rem/1.2 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:left;padding:12px 14px;border-bottom:1px solid var(--gold-dk);background:linear-gradient(180deg,#341710,#2a120c)}
+td{padding:11px 14px;border-bottom:1px solid #1d2840;vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.k{color:var(--mute)}
-kbd{font:400 .82rem/1 var(--f-mono);padding:3px 6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--steel);color:var(--chrome)}
+kbd{display:inline-block;min-width:28px;text-align:center;font:400 .84rem/1 var(--f-mono);padding:5px 7px 6px;border:1px solid #3c4870;border-bottom:3px solid #0b0f19;border-radius:5px;background:linear-gradient(180deg,#36425f,#1b2233);color:var(--chrome)}
 
-/* garagem: galeria */
+/* garagem */
 .garage-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.mini-stats{display:grid;grid-template-columns:repeat(4,auto);gap:0;border:1px solid var(--line);background:var(--night)}
-.mini-stats div{padding:12px 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.mini-stats{display:grid;grid-template-columns:repeat(4,auto);gap:0}
+.mini-stats div{padding:12px 18px;border-left:1px solid #1d2840;display:flex;flex-direction:column;gap:4px}
 .mini-stats div:first-child{border-left:0}
-.mini-stats b{font:400 1.7rem/1 var(--f-mono);color:var(--amber)}
-.mini-stats span{font:600 .7rem/1.2 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mini-stats b{font:400 1.7rem/1 var(--f-mono);color:var(--amber);text-shadow:0 0 10px rgba(255,179,71,.5)}
+.mini-stats span{font:800 .78rem/1.2 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--steel-txt)}
+.build{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:56px}
+.build .media{aspect-ratio:16/9;object-fit:cover}
+.build .underglow{position:absolute;left:12%;right:12%;bottom:-14px;height:10px;border-radius:50%;background:var(--pink);filter:blur(10px);opacity:.55;pointer-events:none}
 .gallery{display:flex;flex-direction:column;gap:12px}
-.stage{position:relative;aspect-ratio:16/9;background:var(--steel);border:1px solid var(--line);overflow:hidden;touch-action:pan-y;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;touch-action:pan-y}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
 .stage .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,transparent,rgba(7,8,12,.92));display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.stage .cap p{font:600 1.05rem/1.3 var(--f-text);color:var(--chrome)}
-.stage .count{font:400 .9rem/1 var(--f-mono);color:var(--amber);flex:none}
-.navbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(11,18,34,.82);color:var(--chrome);cursor:pointer}
-.navbtn:hover{border-color:var(--gold);color:var(--gold)}
-.navbtn svg{width:20px;height:20px}
+.stage .cap p{font:700 1.05rem/1.3 var(--f-text);color:var(--chrome)}
+.stage .count{font:400 .95rem/1 var(--f-mono);color:var(--amber);flex:none}
+.navbtn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;padding:0}
+.navbtn:active{transform:translateY(calc(-50% + 2px))}
 .navbtn.prev{left:10px}.navbtn.next{right:10px}
 .thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.thumbs button{padding:0;border:2px solid transparent;background:var(--steel);cursor:pointer;aspect-ratio:16/9;overflow:hidden;opacity:.6;transition:opacity .2s}
+.thumbs button{padding:0;border:2px solid #1d2840;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden;opacity:.6;transition:opacity .2s}
 .thumbs button img{width:100%;height:100%;object-fit:cover}
-.thumbs button[aria-current="true"]{border-color:var(--amber);opacity:1}
+.thumbs button[aria-current="true"]{border-color:var(--gold);opacity:1}
 .thumbs button:hover{opacity:1}
-/* comparador */
-.compare-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.key{font:600 .8rem/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;padding:11px 14px;background:var(--steel);color:var(--mute);border:1px solid var(--line);border-bottom-width:3px;cursor:pointer}
-.key:hover{color:var(--chrome)}
-.key[aria-pressed="true"],.key[aria-selected="true"]{color:var(--night);background:var(--amber);border-color:var(--amber);box-shadow:0 0 18px rgba(255,179,71,.4)}
-.compare{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:var(--steel);--pos:50%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.compare{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;--pos:50%}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .compare .top{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .compare .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--gold);box-shadow:0 0 12px var(--gold);pointer-events:none}
-.compare .knob{position:absolute;top:50%;left:var(--pos);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--night);border:2px solid var(--gold);display:grid;place-items:center;pointer-events:none;color:var(--gold)}
+.compare .knob{position:absolute;top:50%;left:var(--pos);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#36425f,#141a28);border:2px solid var(--gold);display:grid;place-items:center;pointer-events:none;color:var(--gold)}
 .compare .knob svg{width:22px;height:22px}
 .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .compare input:focus-visible ~ .knob{outline:2px solid var(--cyan);outline-offset:3px}
-.compare .tag{position:absolute;top:12px;font:600 .74rem/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;background:rgba(7,8,12,.82);border:1px solid var(--line);color:var(--chrome);pointer-events:none}
+.compare .tag{position:absolute;top:12px;font:800 .82rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;background:rgba(7,8,12,.84);border:1px solid #2d3754;color:var(--chrome);pointer-events:none}
 .compare .tag.l{left:12px}.compare .tag.r{right:12px}
-.trade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--night)}
-.trade div{padding:16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.trade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.trade div{padding:16px;border-left:1px solid #1d2840;display:flex;flex-direction:column;gap:4px}
 .trade div:first-child{border-left:0}
-.trade b{font:600 .82rem/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase}
+.trade b{font:800 .95rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase}
 .up{color:var(--green)}.dn{color:var(--red)}
 .trade span{font-size:.93rem;color:var(--mute)}
 .slots{display:flex;flex-wrap:wrap;gap:6px}
-.slots span{font:500 .78rem/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;padding:7px 9px;border:1px solid var(--line);color:var(--mute)}
+.slots span{font:800 .84rem/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border:1px solid #3a4566;border-radius:4px;background:linear-gradient(180deg,#232c42,#181f30);color:var(--chrome);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 
-/* chefes: carrossel */
+/* chefes: placas de madeira laqueada com moldura dourada */
 .story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:end;margin-bottom:36px}
 .carousel{position:relative}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(340px,82%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--gold-dk) transparent;overscroll-behavior-x:contain}
-.boss{scroll-snap-align:start;display:flex;flex-direction:column;background:linear-gradient(180deg,#140b0d,#0c0d14);border:1px solid var(--gold-dk);min-width:0;position:relative}
-.boss .art{position:relative;aspect-ratio:4/4.3;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,var(--aura,rgba(255,46,136,.35)),transparent 70%),linear-gradient(180deg,#15192a,#07080c)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(350px,84%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 20px;scrollbar-width:thin;scrollbar-color:var(--gold-dk) transparent;overscroll-behavior-x:contain}
+.boss{scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;position:relative;background:linear-gradient(180deg,rgba(255,241,184,.07),transparent 18%),repeating-linear-gradient(97deg,rgba(110,69,40,.13) 0 2px,transparent 2px 11px),linear-gradient(180deg,#371a12,#2a120c 45%,#170906);border:2px solid var(--gold);box-shadow:inset 0 0 0 3px #170906,inset 0 0 0 4px rgba(245,204,90,.4),0 18px 40px rgba(0,0,0,.55)}
+.boss .art{position:relative;aspect-ratio:4/4.1;overflow:hidden;margin:7px 7px 0;background:radial-gradient(70% 60% at 50% 45%,var(--aura,rgba(255,46,136,.35)),transparent 70%),linear-gradient(180deg,#15192a,#07080c)}
 .boss .emb{position:absolute;inset:-6% -12% auto;width:124%;max-width:none;opacity:.42;filter:saturate(1.1)}
 .boss .por{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:84%;max-width:none}
-.boss .num{position:absolute;top:12px;left:12px;font:400 .82rem/1 var(--f-mono);letter-spacing:.14em;color:var(--amber);background:rgba(7,8,12,.8);padding:6px 8px;border:1px solid var(--line)}
-.boss .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--gold-dk);flex:1}
-.boss .name{font:800 1.9rem/1 var(--f-display);text-transform:uppercase;color:var(--chrome);letter-spacing:.02em}
-.boss .title{font:600 .86rem/1.2 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
-.boss q{display:block;font:500 1.04rem/1.45 var(--f-text);color:var(--text);quotes:"\201C" "\201D";padding-left:12px;border-left:2px solid var(--pink)}
-.boss dl{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem;padding-top:8px;border-top:1px dashed var(--line)}
-.boss dt{font:600 .72rem/1.6 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--steel-txt)}
+.boss .num{position:absolute;top:10px;left:10px;font:400 .86rem/1 var(--f-mono);letter-spacing:.14em;color:var(--amber);background:rgba(7,8,12,.86);padding:6px 8px;border:1px solid #2d3754}
+.boss .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.boss .name{font:900 1.95rem/1 var(--f-display);text-transform:uppercase;color:var(--chrome);letter-spacing:.02em;text-shadow:0 2px 0 #170906}
+.boss .title{font:800 .95rem/1.2 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.boss q{display:block;font:500 1.03rem/1.45 var(--f-text);color:var(--text);quotes:"\201C" "\201D";padding-left:12px;border-left:2px solid var(--pink)}
+.trucks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.truck{position:relative;margin:0;padding:0;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--gold-dk);background:#07080c;cursor:zoom-in;display:block;width:100%}
+.truck img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.truck:hover img{transform:scale(1.05)}
+.truck span{position:absolute;left:6px;bottom:6px;font:800 .82rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#1a0d02;background:linear-gradient(180deg,var(--gold-lt),var(--gold) 55%,#d9a443);padding:5px 7px 4px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.truck.none{cursor:default;display:grid;place-items:center;text-align:center;padding:8px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),linear-gradient(180deg,#232c42,#151b2a);border-color:#3a4566}
+.truck.none span{position:static;background:none;box-shadow:none;padding:0;color:var(--steel-txt);font-size:.82rem;line-height:1.25}
+.boss dl{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.93rem;padding-top:10px;border-top:1px dashed rgba(245,204,90,.35)}
+.boss dt{font:800 .8rem/1.6 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#c9a57a}
 .boss dd{margin:0;color:var(--chrome)}
 .car-ui{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
 .car-ui .btns{display:flex;gap:8px}
-.car-ui button.arrow{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);background:var(--steel);color:var(--chrome);cursor:pointer}
-.car-ui button.arrow:hover{border-color:var(--gold);color:var(--gold)}
-.car-ui button.arrow svg{width:20px;height:20px}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dots button{width:30px;height:30px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}
+.car-ui .keycap{width:50px;padding:0}
+.dots{display:flex;gap:2px;flex-wrap:wrap}
+.dots button{width:36px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:#2a3450;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
 .dots button[aria-current="true"]::before{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.pilots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
-.pilot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px;background:var(--night);border:1px solid var(--line)}
-.pilot .pic{position:relative;width:96px;height:120px;overflow:hidden;background:linear-gradient(180deg,#15192a,#07080c)}
+.pilots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.pilot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px}
+.pilot .pic{position:relative;width:96px;height:120px;overflow:hidden;background:linear-gradient(180deg,#15192a,#07080c);border:1px solid var(--gold-dk)}
 .pilot .pic img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:110%;max-width:none}
 .pilot .pic .emb{width:150%;top:-10%;bottom:auto;opacity:.38}
-.pilot b{display:block;font:800 1.45rem/1 var(--f-display);text-transform:uppercase;color:var(--chrome)}
-.pilot small{display:block;font:600 .72rem/1.3 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin:4px 0 6px}
+.pilot b{display:block;font:900 1.5rem/1 var(--f-display);text-transform:uppercase;color:var(--chrome)}
+.pilot small{display:block;font:800 .8rem/1.3 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:4px 0 6px}
 .pilot p{font-size:.93rem;color:var(--mute)}
 
-/* rotas */
-.routes{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
-.route-list{display:flex;flex-direction:column;gap:8px}
-.route-btn{text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--night);border:1px solid var(--line);border-left:4px solid var(--line);cursor:pointer}
-.route-btn b{font:800 1.55rem/1 var(--f-display);text-transform:uppercase;color:var(--chrome);letter-spacing:.02em}
-.route-btn span{font-size:.92rem;color:var(--mute)}
-.route-btn[aria-selected="true"]{border-left-color:var(--amber);background:linear-gradient(90deg,rgba(255,179,71,.1),var(--night) 70%)}
-.route-btn:hover b{color:var(--gold)}
+/* rotas: placas de rodovia */
+.routes{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
+.route-list{display:flex;flex-direction:column;gap:10px}
+.sign{background:linear-gradient(180deg,#1a2c5c,#14234a);border:3px solid #e3e8f2;border-radius:9px;box-shadow:0 0 0 3px #14234a,0 10px 24px rgba(0,0,0,.5);color:#fff}
+.route-btn{text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px 16px;margin:3px;cursor:pointer;position:relative}
+.route-btn b{display:flex;align-items:center;gap:10px;font:900 1.55rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.route-btn>span{font-size:.93rem;color:#c9d3ea}
+.route-btn[aria-selected="true"] .lamp{background:var(--green);box-shadow:0 0 8px var(--green),0 0 0 1px #0b0f19}
+.route-btn[aria-selected="true"]{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(245,204,90,.35),0 10px 24px rgba(0,0,0,.5)}
+.route-btn:hover{border-color:var(--gold-lt)}
 .route-view{display:flex;flex-direction:column;gap:12px;min-width:0}
-.route-view .stage{aspect-ratio:16/9}
-.conds{display:flex;flex-wrap:wrap;gap:6px}
+.conds{display:flex;flex-wrap:wrap;gap:8px}
 .climates{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.95rem;color:var(--mute)}
-.climates b{color:var(--chrome);font-weight:600}
+.climates b{color:var(--chrome)}
 
-/* fretes */
-.receipt{background:var(--paper);color:var(--ink);padding:20px 22px 26px;font-family:var(--f-mono);position:relative;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),96% 100%,92% calc(100% - 8px),88% 100%,84% calc(100% - 8px),80% 100%,76% calc(100% - 8px),72% 100%,68% calc(100% - 8px),64% 100%,60% calc(100% - 8px),56% 100%,52% calc(100% - 8px),48% 100%,44% calc(100% - 8px),40% 100%,36% calc(100% - 8px),32% 100%,28% calc(100% - 8px),24% 100%,20% calc(100% - 8px),16% 100%,12% calc(100% - 8px),8% 100%,4% calc(100% - 8px),0 100%)}
-.receipt h4{margin:0 0 12px;font:800 1.25rem/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px dashed var(--ink);padding-bottom:10px}
+/* fretes: papel de recibo */
+.paper{background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 12%),var(--paper);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.receipt{padding:22px 22px 30px;font-family:var(--f-mono);position:relative;transform:rotate(-.6deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),96% 100%,92% calc(100% - 8px),88% 100%,84% calc(100% - 8px),80% 100%,76% calc(100% - 8px),72% 100%,68% calc(100% - 8px),64% 100%,60% calc(100% - 8px),56% 100%,52% calc(100% - 8px),48% 100%,44% calc(100% - 8px),40% 100%,36% calc(100% - 8px),32% 100%,28% calc(100% - 8px),24% 100%,20% calc(100% - 8px),16% 100%,12% calc(100% - 8px),8% 100%,4% calc(100% - 8px),0 100%)}
+.receipt h4{margin:0 0 12px;min-height:62px;display:flex;align-items:center;padding-right:96px;font:900 1.3rem/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px dashed var(--ink)}
 .receipt dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:7px 16px;font-size:.95rem;font-variant-numeric:tabular-nums}
 .receipt dt,.receipt dd{margin:0}.receipt dd{text-align:right}
 .receipt .tot{border-top:1px dashed var(--ink);padding-top:9px;font-size:1.1rem}
-.stampmark{position:absolute;right:18px;top:16px;font:800 1.2rem/1 var(--f-display);letter-spacing:.1em;color:var(--stamp);border:3px solid var(--stamp);border-radius:50%;width:76px;height:76px;display:grid;place-items:center;transform:rotate(-14deg);opacity:.8}
-.bar{display:inline-block;height:8px;width:80px;background:var(--line);vertical-align:middle;margin-right:8px}
-.bar i{display:block;height:100%;background:var(--green)}
-.bar.mid i{background:var(--amber)}.bar.hi i{background:var(--red)}
+.stampmark{position:absolute;right:20px;top:10px;font:900 1.2rem/1 var(--f-display);letter-spacing:.1em;color:var(--stamp);border:3px solid var(--stamp);border-radius:50%;width:66px;height:66px;display:grid;place-items:center;transform:rotate(-14deg);opacity:.82;mix-blend-mode:multiply}
+.bar{display:inline-block;height:9px;width:84px;background:#0b0f18;vertical-align:middle;margin-right:8px;border:1px solid #1d2840}
+.bar i{display:block;height:100%;background:var(--green);box-shadow:0 0 6px var(--green)}
+.bar.mid i{background:var(--amber);box-shadow:0 0 6px var(--amber)}.bar.hi i{background:var(--red);box-shadow:0 0 6px var(--red)}
 .progress{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
 .progress li{padding-left:14px;border-left:2px solid var(--gold-dk);font-size:.96rem;color:var(--mute)}
-.progress b{display:block;font:600 .86rem/1.3 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--chrome)}
-.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--gold-dk);background:rgba(245,204,90,.06);font-size:.94rem;color:var(--mute)}
-.notice svg{flex:none;width:20px;height:20px;color:var(--gold);margin-top:2px}
+.progress b{display:block;font:800 .98rem/1.3 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--chrome)}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:.94rem;color:var(--mute)}
+.notice .lamp{margin-top:7px;background:var(--amber);box-shadow:0 0 8px var(--amber)}
 
 /* multiplayer */
-.mp-steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
-.mp-steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.mp-steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s}
+.mp-steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid #1d2840}
 .mp-steps li:first-child{border-top:0}
-.mp-steps li::before{content:counter(s);font:400 1.6rem/1 var(--f-mono);color:var(--amber);text-shadow:0 0 10px rgba(255,179,71,.5)}
-.mp-steps b{display:block;font:700 1.25rem/1.1 var(--f-display);text-transform:uppercase;color:var(--chrome);letter-spacing:.03em}
+.mp-steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;font:400 1.6rem/1 var(--f-mono);color:var(--amber);text-shadow:0 0 10px rgba(255,179,71,.6);background:#08101c;border:1px solid #1f2b42;box-shadow:inset 0 0 10px rgba(0,0,0,.8)}
+.mp-steps b{display:block;font:800 1.3rem/1.1 var(--f-display);text-transform:uppercase;color:var(--chrome);letter-spacing:.03em}
 .mp-steps span{font-size:.95rem;color:var(--mute)}
-.code{display:inline-flex;gap:4px;margin-top:6px}
-.code i{font:400 1.4rem/1 var(--f-mono);font-style:normal;color:var(--amber);background:var(--night);border:1px solid var(--line);padding:6px 7px;text-shadow:0 0 8px rgba(255,179,71,.5)}
+.code{display:inline-flex;gap:4px;margin-top:8px}
+.code i{font:400 1.4rem/1 var(--f-mono);font-style:normal;color:var(--amber);background:#08101c;border:1px solid #1f2b42;padding:6px 7px;text-shadow:0 0 8px rgba(255,179,71,.6)}
 
-/* som: rádio */
-.radio{background:linear-gradient(180deg,#1d2438,#121726);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column}
-.lcd{margin:16px;padding:16px;background:#0a0f0b;border:1px solid #1f2a22;box-shadow:inset 0 0 24px rgba(0,0,0,.8);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
-.lcd .now{font:400 1.15rem/1.3 var(--f-mono);color:var(--amber);text-shadow:0 0 8px rgba(255,179,71,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.lcd .sub2{font:500 .86rem/1.3 var(--f-text);color:#b98a4c;grid-column:1}
-.lcd .time{font:400 1rem/1 var(--f-mono);color:var(--amber);grid-row:1/3;grid-column:2;text-align:right}
-.eq{display:flex;gap:3px;align-items:flex-end;height:22px;grid-column:1/3}
-.eq i{flex:1;background:var(--amber);opacity:.35;height:20%;transition:height .2s}
-.radio.playing .eq i{opacity:.9;animation:eq 1s ease-in-out infinite alternate}
-.eq i:nth-child(3n){animation-delay:-.3s}.eq i:nth-child(4n){animation-delay:-.6s}.eq i:nth-child(5n){animation-delay:-.15s}
-@keyframes eq{0%{height:15%}50%{height:90%}100%{height:40%}}
-.transport{display:flex;align-items:center;gap:10px;padding:0 16px 14px}
-.transport button{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-bottom-width:3px;background:var(--steel);color:var(--chrome);cursor:pointer;flex:none}
-.transport button.main{width:58px;height:58px;background:var(--pink);border-color:var(--pink-core);color:#fff;box-shadow:0 0 20px rgba(255,46,136,.5)}
-.transport svg{width:20px;height:20px}
-.seek{flex:1;min-width:0;accent-color:var(--amber);height:28px}
-.playlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.playlist button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:11px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;color:var(--text)}
-.playlist li:last-child button{border-bottom:0}
-.playlist button:hover{background:rgba(255,255,255,.03)}
-.playlist .n{font:400 .9rem/1 var(--f-mono);color:var(--steel-txt)}
-.playlist .t{min-width:0}
-.playlist .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.playlist .t small{color:var(--mute);font-size:.84rem}
-.playlist .d{font:400 .86rem/1 var(--f-mono);color:var(--steel-txt)}
-.playlist button[aria-current="true"]{background:rgba(255,179,71,.08)}
-.playlist button[aria-current="true"] .n,.playlist button[aria-current="true"] b{color:var(--amber)}
+/* música e som: lista impressa (só nomes, nada toca) */
+.setlist{padding:22px 22px 26px;transform:rotate(.5deg)}
+.setlist h4{margin:0 0 4px;font:900 1.35rem/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase}
+.setlist .sub2{font:400 .82rem/1.3 var(--f-mono);color:#5d5a66;margin-bottom:12px;letter-spacing:.04em}
+.setlist ol{list-style:none;margin:0;padding:0;border-top:1px dashed var(--ink)}
+.setlist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed rgba(43,42,51,.35)}
+.setlist .n{font:400 .9rem/1 var(--f-mono);color:var(--stamp)}
+.setlist .tt{font:700 1.02rem/1.25 var(--f-text);color:var(--ink);min-width:0}
+.setlist .tt small{display:block;font:500 .86rem/1.3 var(--f-text);color:#5d5a66}
+.setlist .d{font:400 .9rem/1 var(--f-mono);color:var(--ink)}
+.setlist .more{margin-top:14px;font-size:.92rem;color:#4a4752}
 .sound-feat{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .sound-feat li{padding-left:16px;border-left:2px solid var(--pink);font-size:.97rem;color:var(--mute)}
-.sound-feat b{display:block;font:600 .9rem/1.3 var(--f-text);letter-spacing:.08em;text-transform:uppercase;color:var(--chrome)}
+.sound-feat b{display:block;font:800 1.05rem/1.3 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--chrome)}
 
 /* demo */
 .state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.box{border:1px solid var(--line);background:var(--night);padding:24px;display:flex;flex-direction:column;gap:16px}
+.box{padding:26px;display:flex;flex-direction:column;gap:16px}
 .box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .box li{position:relative;padding-left:22px;font-size:.98rem}
-.box li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%}
+.box li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
 .ok li::before{background:var(--green);box-shadow:0 0 8px var(--green)}
 .warn li::before{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.demo-how{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 24px;border:1px solid var(--pink);background:linear-gradient(90deg,rgba(255,46,136,.1),transparent 70%)}
-
-/* roadmap */
-.road{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:repeating-linear-gradient(90deg,var(--chrome) 0 18px,transparent 18px 36px);opacity:.28}
-.exit{position:relative;padding-top:34px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.exit::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:4px solid var(--night)}
-.done::before{background:var(--green);box-shadow:0 0 12px var(--green)}
-.now::before{background:var(--pink);box-shadow:0 0 14px var(--pink)}
-.next::before{background:var(--amber);box-shadow:0 0 10px var(--amber)}
-.later::before{background:var(--line)}
-.exit small{font:600 .76rem/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase}
-.done small{color:var(--green)}.now small{color:var(--pink)}.next small{color:var(--amber)}.later small{color:var(--mute)}
-.exit ul{margin:0;padding-left:18px;color:var(--mute);font-size:.95rem;display:flex;flex-direction:column;gap:5px}
-
-.ahead{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
 .box p{font-size:.98rem;color:var(--mute)}
+.demo-how{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px}
+
+/* roadmap: placas da estrada */
+.road{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-top:30px}
+.road::before{content:"";position:absolute;left:0;right:0;top:8px;height:5px;background:repeating-linear-gradient(90deg,var(--chrome) 0 22px,transparent 22px 44px);opacity:.3}
+.exit{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px 20px 22px;min-width:0}
+.exit::before{content:"";position:absolute;left:50%;top:-29px;width:6px;height:26px;margin-left:-3px;background:linear-gradient(90deg,#5b6684,#c3cadb,#5b6684)}
+.exit h3{color:#fff;font-size:clamp(1.7rem,2.6vw,2.1rem)}
+.exit small{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font:800 .86rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px 5px;border-radius:4px;background:rgba(7,8,12,.55)}
+.exit small .lamp{width:8px;height:8px}
+.st-now{color:var(--pink-core)} .st-now .lamp{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.st-ok{color:#c9f7d8} .st-ok .lamp{background:var(--green);box-shadow:0 0 8px var(--green)}
+.st-later{color:#c9d3ea}
+.exit ul{margin:0;padding-left:18px;color:#dbe3f5;font-size:.97rem;display:flex;flex-direction:column;gap:6px}
+.exit ul b{color:#fff}
+.ahead{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.study{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:400 .8rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--night);background:var(--amber);padding:6px 9px;border-radius:3px}
+.box.precious{border-color:#ff5aa2;box-shadow:inset 0 1px 0 rgba(227,232,242,.24),0 0 0 1px #4a0a1c,0 0 22px rgba(255,46,136,.25),0 22px 50px rgba(0,0,0,.55)}
+
 /* chamada final */
 .final{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(80px,12vw,140px);text-align:center}
 .final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2}
-.final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 50% 50%,rgba(7,8,12,.55),rgba(7,8,12,.94))}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 50% 50%,rgba(7,8,12,.5),rgba(7,8,12,.95))}
 .final .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+.final .band{align-self:center}
 .final h2{font-size:clamp(3rem,8vw,6rem)}
 .final .cta{justify-content:center}
 
-footer{background:var(--night);border-top:1px solid var(--line);padding-block:36px;font-size:.9rem;color:var(--mute)}
+footer{background:linear-gradient(180deg,#121827,#07080c);border-top:1px solid #2d3754;padding-block:36px 44px;font-size:.92rem;color:var(--mute)}
 footer .wrap{display:flex;flex-direction:column;gap:12px}
+footer .brand img+img{width:200px}
 
-/* modal do trailer */
-.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) var(--gut-r) max(16px,env(safe-area-inset-bottom,0px)) var(--gut-l);background:rgba(4,5,8,.9)}
-.modal-box{width:min(1100px,100%);display:flex;flex-direction:column;gap:10px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.modal-head b{font:800 1.5rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:var(--chrome)}
-.close{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--steel);color:var(--chrome);cursor:pointer}
-.close svg{width:20px;height:20px}
-.modal video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
-.modal p{font-size:.88rem;color:var(--mute)}
+/* imagem grande (caminhões dos chefes) */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) var(--gut-r) max(16px,env(safe-area-inset-bottom,0px)) var(--gut-l);background:rgba(4,5,8,.92)}
+.modal-box{width:min(1180px,100%);display:flex;flex-direction:column;gap:10px;padding:14px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px}
+.modal-head b{font:900 1.4rem/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:var(--chrome)}
+.modal-head .keycap{width:48px;padding:0}
+.modal img{width:100%;max-height:78vh;object-fit:contain;background:#000;border:1px solid #05070b}
 
 @media (max-width:1000px){
   .dash ul{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .dash li:nth-child(5){border-left:0;padding-left:0}
-  .dash li:nth-child(n+5){border-top:1px solid var(--line)}
   .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
-  .road::before{display:none}
+  .road{grid-template-columns:minmax(0,1fr)}
+  .road::before,.exit::before{display:none}
   .pilots{grid-template-columns:minmax(0,1fr)}
+  .brand img+img{width:136px}
 }
-@media (max-width:860px){
-  .hero-art{inset:0;opacity:.6}
-  .reel-ui{left:var(--gut-l);right:auto;align-items:stretch}
-  .reel-row{flex-wrap:nowrap}
-  .chip{flex:1;min-width:0}
-  .hero .wrap{min-height:0;padding-block:56px 112px}
-  .cols,.play-grid,.story,.routes,.state,.garage-top,.ahead{grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:40px 48px;gap:28px}
+  .hero-bg{object-position:70% 50%}
+  .hero-shade{background:linear-gradient(180deg,rgba(7,8,12,.6) 0,rgba(7,8,12,.88) 46%,var(--night) 100%)}
+  .cols,.play-grid,.story,.routes,.state,.garage-top,.ahead,.build{grid-template-columns:minmax(0,1fr)}
   .play-grid .side{grid-template-columns:repeat(2,minmax(0,1fr))}
   .clips{grid-template-columns:minmax(0,1fr)}
-  .thumbs{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto}
-  .route-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}
-  .route-btn{flex:0 0 min(240px,70%)}
+  .thumbs{grid-template-columns:repeat(7,minmax(80px,1fr));overflow-x:auto}
+  .route-list{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+  .route-btn{flex:0 0 min(250px,72%)}
   .demo-how{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .brand img+img{display:none}
+  .gantry .wrap{gap:8px}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .brand{font-size:1.2rem}
-  .chip .cl{display:none}
-  .chip{padding:10px 8px 12px;align-items:center}
+  .dash ul{gap:0;padding-block:6px}
+  .dash li{padding:10px 6px}
   .dash b{font-size:1.5rem}
-  .dash li{padding:14px 6px}
-  .dash span{font-size:.62rem;letter-spacing:.04em}
+  .dash span{font-size:.75rem;letter-spacing:.06em}
   .stage .cap{padding:26px 12px 10px}
-  .stage .cap p{font-size:.9rem}
-  .logo{font-size:clamp(3.2rem,15vw,4.6rem)}
-  .feat,.progress,.road,.trade{grid-template-columns:minmax(0,1fr)}
-  .trade div{border-left:0;border-top:1px solid var(--line)}.trade div:first-child{border-top:0}
+  .stage .cap p{font-size:.92rem}
+  .feat,.progress,.trade{grid-template-columns:minmax(0,1fr)}
+  .trade div{border-left:0;border-top:1px solid #1d2840}.trade div:first-child{border-top:0}
   .play-grid .side{grid-template-columns:minmax(0,1fr)}
   .mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mini-stats div:nth-child(3){border-left:0}.mini-stats div:nth-child(n+3){border-top:1px solid var(--line)}
-  .navbtn{width:40px;height:40px}
-  .sub{letter-spacing:.28em}
+  .mini-stats div:nth-child(3){border-left:0}.mini-stats div:nth-child(n+3){border-top:1px solid #1d2840}
+  .navbtn{width:44px;height:44px}
+  .band{font-size:.9rem;letter-spacing:.12em;padding:7px 14px 7px 10px}
+  .neon{font-size:1.15rem;padding:12px 20px}
+  .cta>*{flex:1 1 auto}
+  .tv-play span{width:78px;height:78px}
+  h2{filter:drop-shadow(0 2px 0 #070a1a) drop-shadow(1px 0 0 #070a1a) drop-shadow(-1px 0 0 #070a1a) drop-shadow(0 -1px 0 #070a1a) drop-shadow(0 0 1px rgba(245,204,90,.8))}
+  .dots button{width:30px}
+  .screen{padding:10px 10px 10px}
+  .shot{padding:8px 8px 0}
+  .box{padding:20px}
+  .setlist{padding:18px 16px 22px}
+  .setlist li{grid-template-columns:38px minmax(0,1fr) auto}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .markers,.hero-sweep,.radio.playing .eq i,.slide.on,.chip[aria-current="true"] i{animation:none}
-  .slide{transition:none}
-  .chip[aria-current="true"] i{width:100%}
+  .markers,.neon{animation:none}
   .reveal,.reveal.pre{transform:none;transition:none}
-  .stage img{transition:none}
+  .stage img,.truck img,.tv-play span{transition:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#jogo" data-i18n="skip">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!-- brasões (kamon) do jogo: game/assets/ui/kamon/*_l.svg --><symbol id="k-bolt" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <polygon points="56,16 30,54 47,54 40,84 70,42 52,42 60,16" fill="currentColor"/> <polygon points="55,22 37,50 48,50" fill="currentColor" opacity="0"/> <polygon points="54,24 38,48 46,48" fill="#000000" opacity="0.25"/></symbol><symbol id="k-gauge" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <path d="M23.69 65.58 A28 28 0 1 1 76.31 65.58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/> <line x1="31.21" y1="62.84" x2="26.51" y2="64.55" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="30.17" y1="53.39" x2="25.21" y2="52.74" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/> <line x1="33.62" y1="44.53" x2="29.52" y2="41.66" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="40.77" y1="38.26" x2="38.46" y2="33.82" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/> <line x1="50" y1="36" x2="50" y2="31" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="59.23" y1="38.26" x2="61.54" y2="33.82" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/> <line x1="66.38" y1="44.53" x2="70.48" y2="41.66" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="69.83" y1="53.39" x2="74.79" y2="52.74" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/> <line x1="68.79" y1="62.84" x2="73.49" y2="64.55" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="50" y1="56" x2="68.39" y2="40.57" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <circle cx="50" cy="56" r="5" fill="currentColor"/></symbol><symbol id="k-wheel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="9" fill="currentColor"/> <line x1="59" y1="50" x2="79" y2="50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="56.36" y1="56.36" x2="70.51" y2="70.51" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="50" y1="59" x2="50" y2="79" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="43.64" y1="56.36" x2="29.49" y2="70.51" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="41" y1="50" x2="21" y2="50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="43.64" y1="43.64" x2="29.49" y2="29.49" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="50" y1="41" x2="50" y2="21" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="56.36" y1="43.64" x2="70.51" y2="29.49" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <circle cx="50" cy="35" r="2.2" fill="currentColor" opacity="0.6"/> <circle cx="64.27" cy="45.36" r="2.2" fill="currentColor" opacity="0.6"/> <circle cx="58.82" cy="62.14" r="2.2" fill="currentColor" opacity="0.6"/> <circle cx="41.18" cy="62.14" r="2.2" fill="currentColor" opacity="0.6"/> <circle cx="35.73" cy="45.36" r="2.2" fill="currentColor" opacity="0.6"/> <line x1="83" y1="50" x2="86.5" y2="50" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="80.49" y1="62.63" x2="83.72" y2="63.97" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="73.33" y1="73.33" x2="75.81" y2="75.81" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="62.63" y1="80.49" x2="63.97" y2="83.72" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="50" y1="83" x2="50" y2="86.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="37.37" y1="80.49" x2="36.03" y2="83.72" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="26.67" y1="73.33" x2="24.19" y2="75.81" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="19.51" y1="62.63" x2="16.28" y2="63.97" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="17" y1="50" x2="13.5" y2="50" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="19.51" y1="37.37" x2="16.28" y2="36.03" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="26.67" y1="26.67" x2="24.19" y2="24.19" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="37.37" y1="19.51" x2="36.03" y2="16.28" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="50" y1="17" x2="50" y2="13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="62.63" y1="19.51" x2="63.97" y2="16.28" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="73.33" y1="26.67" x2="75.81" y2="24.19" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/> <line x1="80.49" y1="37.37" x2="83.72" y2="36.03" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" opacity="0.55"/></symbol><symbol id="k-laurel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <circle cx="50" cy="47" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/> <circle cx="50" cy="47" r="4" fill="currentColor"/> <line x1="54" y1="47" x2="62" y2="47" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="52" y1="50.46" x2="56" y2="57.39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="48" y1="50.46" x2="44" y2="57.39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="46" y1="47" x2="38" y2="47" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="48" y1="43.54" x2="44" y2="36.61" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <line x1="52" y1="43.54" x2="56" y2="36.61" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/> <ellipse cx="38.39" cy="78.74" rx="7.5" ry="3.4" transform="rotate(230 38.39 78.74)" fill="currentColor"/> <ellipse cx="61.61" cy="78.74" rx="7.5" ry="3.4" transform="rotate(-50 61.61 78.74)" fill="currentColor"/> <ellipse cx="29.26" cy="73.04" rx="7.5" ry="3.4" transform="rotate(250 29.26 73.04)" fill="currentColor"/> <ellipse cx="70.74" cy="73.04" rx="7.5" ry="3.4" transform="rotate(-70 70.74 73.04)" fill="currentColor"/> <ellipse cx="22.63" cy="64.55" rx="7.5" ry="3.4" transform="rotate(270 22.63 64.55)" fill="currentColor"/> <ellipse cx="77.37" cy="64.55" rx="7.5" ry="3.4" transform="rotate(-90 77.37 64.55)" fill="currentColor"/> <ellipse cx="19.3" cy="54.31" rx="7.5" ry="3.4" transform="rotate(290 19.3 54.31)" fill="currentColor"/> <ellipse cx="80.7" cy="54.31" rx="7.5" ry="3.4" transform="rotate(-110 80.7 54.31)" fill="currentColor"/> <ellipse cx="19.68" cy="43.55" rx="7.5" ry="3.4" transform="rotate(310 19.68 43.55)" fill="currentColor"/> <ellipse cx="80.32" cy="43.55" rx="7.5" ry="3.4" transform="rotate(-130 80.32 43.55)" fill="currentColor"/> <ellipse cx="23.71" cy="33.57" rx="7.5" ry="3.4" transform="rotate(330 23.71 33.57)" fill="currentColor"/> <ellipse cx="76.29" cy="33.57" rx="7.5" ry="3.4" transform="rotate(-150 76.29 33.57)" fill="currentColor"/> <path d="M40.42 79.48 A31 31 0 0 1 24.3 32.67" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> <path d="M75.7 32.67 A31 31 0 0 1 59.58 79.48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> <polygon points="44,76 50,70 56,76 50,82" fill="currentColor"/></symbol><symbol id="k-road" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <polygon points="41,18 59,18 82,80 18,80" fill="currentColor"/> <polygon points="47,22 53,22 70,76 30,76" fill="#000000" opacity="0.0"/> <polygon points="48.56,22 51.44,22 51.92,30 48.08,30" fill="#000000" opacity="0.6"/> <polygon points="47.72,36 52.28,36 53,48 47,48" fill="#000000" opacity="0.6"/> <polygon points="46.64,54 53.36,54 54.44,72 45.56,72" fill="#000000" opacity="0.6"/></symbol><symbol id="k-cargo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <path d="M24 36 L50 24 L76 36 L76 66 L50 78 L24 66 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M24 36 L50 48 L76 36 M50 48 L50 78" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M37 30 L63 42 L63 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></symbol><symbol id="k-star" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <polygon points="50,18 57.64,39.48 80.43,40.11 62.36,54.02 68.81,75.89 50,63 31.19,75.89 37.64,54.02 19.57,40.11 42.36,39.48" fill="currentColor"/> <polygon points="50,31 54.7,43.53 68.07,44.13 57.61,52.47 61.17,65.37 50,58 38.83,65.37 42.39,52.47 31.93,44.13 45.3,43.53" fill="currentColor" opacity="0"/> <polygon points="50,33 54.11,44.34 66.17,44.75 56.66,52.16 59.99,63.75 50,57 40.01,63.75 43.34,52.16 33.83,44.75 45.89,44.34" fill="#000000" opacity="0.3"/> <line x1="59.4" y1="37.06" x2="69.4" y2="23.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/> <line x1="65.22" y1="54.94" x2="81.38" y2="60.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/> <line x1="50" y1="66" x2="50" y2="83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/> <line x1="34.78" y1="54.94" x2="18.62" y2="60.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/> <line x1="40.6" y1="37.06" x2="30.6" y2="23.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/></symbol><symbol id="k-wave" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <clipPath id="c"><circle cx="50" cy="50" r="40"/></clipPath><g clip-path="url(#c)"> <path d="M28 62 A22 22 0 0 1 72 62" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M35 62 A15 15 0 0 1 65 62" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> <path d="M42 62 A8 8 0 0 1 58 62" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> <path d="M10 74 A22 22 0 0 1 54 74" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M17 74 A15 15 0 0 1 47 74" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> <path d="M24 74 A8 8 0 0 1 40 74" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> <path d="M46 74 A22 22 0 0 1 90 74" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M53 74 A15 15 0 0 1 83 74" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> <path d="M60 74 A8 8 0 0 1 76 74" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> <path d="M28 86 A22 22 0 0 1 72 86" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/> <path d="M35 86 A15 15 0 0 1 65 86" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> <path d="M42 86 A8 8 0 0 1 58 86" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/> </g></symbol><symbol id="k-wrench" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <polygon points="35.58,30.48 69.52,64.42 64.42,69.52 30.48,35.58" fill="currentColor"/> <polygon points="42.93,28.79 33.74,19.59 29.14,24.19 34.09,29.14 29.14,34.09 24.19,29.14 19.59,33.74 28.79,42.93" fill="currentColor"/> <polygon points="71.21,57.07 80.41,66.26 75.81,70.86 70.86,65.91 65.91,70.86 70.86,75.81 66.26,80.41 57.07,71.21" fill="currentColor"/> <polygon points="30.48,64.42 64.42,30.48 69.52,35.58 35.58,69.52" fill="currentColor"/> <polygon points="28.79,57.07 19.59,66.26 24.19,70.86 29.14,65.91 34.09,70.86 29.14,75.81 33.74,80.41 42.93,71.21" fill="currentColor"/> <polygon points="57.07,28.79 66.26,19.59 70.86,24.19 65.91,29.14 70.86,34.09 75.81,29.14 80.41,33.74 71.21,42.93" fill="currentColor"/> <circle cx="50" cy="50" r="4" fill="currentColor"/> <circle cx="50" cy="50" r="2" fill="#000000" opacity="0.4"/></symbol><symbol id="k-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/> <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/> <circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="4"/> <line x1="50" y1="27" x2="50" y2="21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="63" y1="27.48" x2="64.5" y2="24.89" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="72.52" y1="37" x2="75.11" y2="35.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="73" y1="50" x2="79" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="72.52" y1="63" x2="75.11" y2="64.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="63" y1="72.52" x2="64.5" y2="75.11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="50" y1="73" x2="50" y2="79" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="37" y1="72.52" x2="35.5" y2="75.11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="27.48" y1="63" x2="24.89" y2="64.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="27" y1="50" x2="21" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="27.48" y1="37" x2="24.89" y2="35.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="37" y1="27.48" x2="35.5" y2="24.89" stroke="currentColor" stroke-width="3" stroke-linecap="round"/> <line x1="50" y1="50" x2="50" y2="30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <line x1="50" y1="50" x2="63" y2="56" stroke="currentColor" stroke-width="4" stroke-linecap="round"/> <circle cx="50" cy="50" r="4" fill="currentColor"/></symbol></svg>
 
 <header class="gantry">
   <div class="wrap">
-    <a class="brand" href="#topo">CHROME DYNASTY</a>
+    <a class="brand" href="#topo" aria-label="Chrome Dynasty - Truck Dekotora"><img src="a/brand-cd-128.webp" width="128" height="128" alt=""><img src="a/logo-480.webp" width="480" height="80" alt=""></a>
     <nav aria-label="Seções" data-i18n-aria="nav">
       <a href="#jogo" data-i18n="n.play">Jogo</a>
       <a href="#garagem" data-i18n="n.garage">Garagem</a>
@@ -415,62 +433,62 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
       <a href="#rotas" data-i18n="n.routes">Rotas</a>
       <a href="#fretes" data-i18n="n.freight">Fretes</a>
       <a href="#multiplayer">Multiplayer</a>
-      <a href="#som" data-i18n="n.sound">Som</a>
+      <a href="#som" data-i18n="n.sound">Música</a>
       <a href="#demo">Demo</a>
       <a href="#roadmap">Roadmap</a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" id="lang-pt" aria-pressed="true" lang="pt-BR">PT</button>
-      <button type="button" id="lang-en" aria-pressed="false" lang="en">EN</button>
+      <button class="keycap" type="button" id="lang-pt" aria-pressed="true" lang="pt-BR"><span class="lamp"></span>PT</button>
+      <button class="keycap" type="button" id="lang-en" aria-pressed="false" lang="en"><span class="lamp"></span>EN</button>
     </div>
   </div>
 </header>
 
 <main id="topo">
 
-<!-- 1. HERO -->
+<!-- 1. HERO: logo do jogo + trailer -->
 <div class="hero">
-  <div class="hero-art" id="heroArt"><div class="reel" id="reel">
-    <img class="slide on" src="a/play-night-1600.webp" srcset="a/play-night-960.webp 960w, a/play-night-1600.webp 1600w" sizes="(max-width:860px) 100vw, 78vw" width="1600" height="900" alt="Corrida noturna na costa, com ônibus, caminhão de carga, combo de estilo ×10 e velocímetro" data-i18n-alt="hero.a1" fetchpriority="high">
-    <img class="slide" src="a/play-cockpit-960.webp" width="960" height="540" loading="lazy" alt="Corrida à noite vista de dentro da cabine, com cortina, painel e volante" data-i18n-alt="hero.a2">
-    <img class="slide" src="a/play-day-pt-1600.webp" srcset="a/play-day-pt-960.webp 960w, a/play-day-pt-1600.webp 1600w" sizes="(max-width:860px) 100vw, 78vw" width="1600" height="900" loading="lazy" alt="Corrida de dia na costa, com combo ×5" data-i18n-alt="hero.a3">
-    <img class="slide" src="a/menu-1600.webp" srcset="a/menu-960.webp 960w, a/menu-1600.webp 1600w" sizes="(max-width:860px) 100vw, 78vw" width="1600" height="900" loading="lazy" alt="Menu principal numa parada de estrada 24 horas, com caminhão estacionado sob neon e chuva" data-i18n-alt="hero.a4">
-  </div></div>
+  <img class="hero-bg" src="a/hero-rain-1920.webp" srcset="a/hero-rain-960.webp 960w, a/hero-rain-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
   <div class="hero-shade" aria-hidden="true"></div>
-  <div class="hero-sweep" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow" data-i18n="hero.eyebrow">Corrida arcade de caminhões Dekotora · Android e PC</span>
-    <h1 class="logo">Chrome Dynasty</h1>
-    <span class="sub">Truck Dekotora</span>
-    <p class="lead" data-i18n="hero.lead">Cromo, neon e diesel nas estradas de Kantō. Pegue o frete, vença o rival no meio do trânsito e transforme o seu caminhão numa obra de arte sobre rodas.</p>
-    <div class="cta">
-      <a class="btn btn-neon" href="#demo" data-demo-link><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.play">Jogue a demo</span></a>
-      <button class="btn btn-steel" type="button" data-trailer><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
+    <div class="hero-copy">
+      <h1 class="logo"><img src="a/logo-seal-1640.webp" srcset="a/logo-seal-820.webp 820w, a/logo-seal-1640.webp 1640w" sizes="(max-width:900px) 92vw, 600px" width="1643" height="342" alt="Chrome Dynasty - Truck Dekotora"></h1>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-bolt"/></svg><span data-i18n="hero.eyebrow">Corrida arcade de caminhões Dekotora · Android e PC</span></span>
+      <p class="lead" data-i18n="hero.lead">Cromo, neon e diesel nas estradas de Kantō. Pegue o frete, vença o rival no meio do trânsito e transforme o seu caminhão numa obra de arte sobre rodas.</p>
+      <div class="cta">
+        <button class="keycap" type="button" data-trailer><svg viewBox="0 0 24 24" fill="var(--pink)" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
+        <a class="keycap" href="#demo" data-demo-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.demo" data-demo-label>Sobre a demo</span></a>
+      </div>
+      <p class="hero-note"><span class="badge" data-i18n="hero.badge">Demo 0.1</span><span data-i18n="hero.note">Em desenvolvimento · ainda sem download público</span></p>
     </div>
-    <div class="hero-note"><span class="badge" data-i18n="hero.badge">Demo 0.1</span><span data-i18n="hero.note">Em desenvolvimento · ainda sem download público</span></div>
-  </div>
-  <div class="reel-ui" id="reelUi">
-    <span class="reel-cap" data-i18n="hero.cap">Capturas do jogo</span>
-    <div class="reel-row" role="group" aria-label="Cenas do jogo" data-i18n-aria="hero.reel">
-      <button class="chip" type="button" data-slide="0" aria-current="true"><span class="cn">01</span><span class="cl" data-i18n="hero.l1">Corrida à noite</span><i></i></button>
-      <button class="chip" type="button" data-slide="1" aria-current="false"><span class="cn">02</span><span class="cl" data-i18n="hero.l2">Dentro da cabine</span><i></i></button>
-      <button class="chip" type="button" data-slide="2" aria-current="false"><span class="cn">03</span><span class="cl" data-i18n="hero.l3">Corrida de dia</span><i></i></button>
-      <button class="chip" type="button" data-slide="3" aria-current="false"><span class="cn">04</span><span class="cl" data-i18n="hero.l4">Parada 24 horas</span><i></i></button>
-      <button class="rbtn" type="button" id="heroToggle" aria-label="Pausar a apresentação" data-i18n-aria="hero.pause"><svg id="heroIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+    <div class="screen steel" id="trailer">
+      <div class="screen-head">
+        <span class="engraved" data-i18n="tr.h">Trailer</span>
+        <div class="versions" role="group" aria-label="Versão do trailer" data-i18n-aria="tr.ver">
+          <button class="keycap" type="button" data-tv="full" aria-pressed="true"><span class="lamp"></span><span data-i18n="tr.full">75 s</span></button>
+          <button class="keycap" type="button" data-tv="s15" aria-pressed="false"><span class="lamp"></span><span data-i18n="tr.short">15 s</span></button>
+          <button class="keycap" type="button" data-tv="vert" aria-pressed="false"><span class="lamp"></span><span data-i18n="tr.vert">Vertical</span></button>
+        </div>
+      </div>
+      <div class="tv">
+        <video id="trailerVid" playsinline preload="none" poster="a/trailer-poster.webp" width="1920" height="1080" data-video="a/trailer-pt.mp4"></video>
+        <button class="tv-play" type="button" id="tvPlay" aria-label="Assistir ao trailer (com som)" data-i18n-aria="tr.play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+      </div>
+      <p class="tv-note"><span class="lamp"></span><span data-i18n="tr.note">Imagens do jogo, com a música da última fase da Campanha. O vídeo só carrega, e só toca com som, quando você aperta o play.</span></p>
     </div>
   </div>
 </div>
 <div class="markers" aria-hidden="true"></div>
 <div class="dash" aria-label="Números da demo" data-i18n-aria="dash.aria">
   <ul class="wrap">
-    <li><b>275</b><span data-i18n="d.parts">peças na loja</span></li>
-    <li><b>40</b><span data-i18n="d.slots">encaixes</span></li>
-    <li><b>10</b><span data-i18n="d.bodies">carrocerias</span></li>
-    <li><b>7</b><span data-i18n="d.cabs">cabines</span></li>
-    <li><b>7</b><span data-i18n="d.bosses">chefes</span></li>
-    <li><b>12</b><span data-i18n="d.stages">fases na Campanha</span></li>
-    <li><b>3</b><span data-i18n="d.routes">trechos de Kantō</span></li>
-    <li><b>2–4</b><span data-i18n="d.players">jogadores online</span></li>
+    <li class="glass"><b>275</b><span data-i18n="d.parts">peças na loja</span></li>
+    <li class="glass"><b>40</b><span data-i18n="d.slots">encaixes</span></li>
+    <li class="glass"><b>10</b><span data-i18n="d.bodies">carrocerias</span></li>
+    <li class="glass"><b>7</b><span data-i18n="d.cabs">cabines</span></li>
+    <li class="glass"><b>7</b><span data-i18n="d.bosses">chefes</span></li>
+    <li class="glass"><b>12</b><span data-i18n="d.stages">fases na Campanha</span></li>
+    <li class="glass"><b>3</b><span data-i18n="d.routes">trechos de Kantō</span></li>
+    <li class="glass"><b>2–4</b><span data-i18n="d.players">jogadores online</span></li>
   </ul>
 </div>
 
@@ -478,35 +496,34 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
 <section id="jogo">
   <div class="wrap">
     <div class="head">
-      <span class="plate" data-i18n="p.play">Jogabilidade</span>
-      <h2 data-i18n="play.h">Três faixas. Um rival. Um prazo.</h2>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-gauge"/></svg><span data-i18n="p.play">Jogabilidade</span></span>
+      <h2><span data-i18n="play.h">Três faixas. Um rival. Um prazo.</span></h2>
       <p class="lead" data-i18n="play.lead">Cada corrida é um duelo de poucos minutos no meio do trânsito. Você troca de faixa por toques: o primeiro liga a seta, o segundo muda. Não existe botão de bater. Trocar para uma faixa ocupada é a batida.</p>
     </div>
     <div class="play-grid reveal">
-      <figure class="shot"><img src="a/play-night-1600.webp" srcset="a/play-night-960.webp 960w, a/play-night-1600.webp 1600w" sizes="(max-width:860px) 100vw, 62vw" width="1600" height="900" loading="lazy" alt="Corrida noturna na costa com combo de estilo ×10, retrovisor e velocímetro" data-i18n-alt="play.a1"><figcaption data-i18n="play.c1">Costa de Shōnan à noite, combo de estilo ×10</figcaption></figure>
+      <figure class="shot steel"><img src="a/play-night-1600.webp" srcset="a/play-night-960.webp 960w, a/play-night-1600.webp 1600w" sizes="(max-width:900px) 100vw, 62vw" width="1600" height="900" loading="lazy" alt="Corrida noturna na costa com combo de estilo, retrovisor e velocímetro" data-i18n-alt="play.a1"><figcaption data-i18n="play.c1">Costa de Shōnan à noite, com o painel da corrida</figcaption></figure>
       <div class="side">
-        <figure class="shot"><img src="a/play-mobile-960.webp" width="960" height="432" loading="lazy" alt="A mesma corrida no celular, com setas grandes, acelerador e freio na tela" data-i18n-alt="play.a2"><figcaption data-i18n="play.c2">No celular: setas, acelerador e freio na tela</figcaption></figure>
-        <figure class="shot"><img src="a/play-cockpit-960.webp" width="960" height="540" loading="lazy" alt="Vista de dentro da cabine à noite, com cortina, painel e volante" data-i18n-alt="play.a3"><figcaption data-i18n="play.c3">Câmera de dentro da cabine, com painel funcionando</figcaption></figure>
+        <figure class="shot steel"><img src="a/play-mobile-960.webp" width="960" height="432" loading="lazy" alt="A mesma corrida no celular, com setas grandes, acelerador e freio na tela" data-i18n-alt="play.a2"><figcaption data-i18n="play.c2">No celular: setas, acelerador e freio na tela</figcaption></figure>
+        <figure class="shot steel"><img src="a/play-cockpit-960.webp" width="960" height="540" loading="lazy" alt="Vista de dentro da cabine à noite, com cortina, painel e volante" data-i18n-alt="play.a3"><figcaption data-i18n="play.c3">Câmera de dentro da cabine, com painel funcionando</figcaption></figure>
       </div>
     </div>
     <ul class="feat reveal">
-      <li><b data-i18n="f1.t">Peso de verdade</b><span data-i18n="f1.d">O caminhão pesado empurra o leve para a faixa vizinha. O leve acelera mais e quica de volta.</span></li>
-      <li><b data-i18n="f2.t">Dano por zona</b><span data-i18n="f2.d">Frente, traseira e laterais. As peças da zona absorvem a batida, depois quebram e caem.</span></li>
-      <li><b data-i18n="f3.t">Dano mecânico</b><span data-i18n="f3.d">Motor batido perde força e solta fumaça. Direção batida puxa para um lado.</span></li>
-      <li><b data-i18n="f4.t">Carga viva</b><span data-i18n="f4.d">Cada batida estraga a carga e pode tirar até 40% do pagamento.</span></li>
-      <li><b data-i18n="f5.t">Trânsito</b><span data-i18n="f5.d">Carros, ônibus e caminhões. Bater num carro arremessa o carro e custa velocidade.</span></li>
-      <li><b data-i18n="f6.t">Eventos de pista</b><span data-i18n="f6.d">Acidente à frente, obras, estreitamento de faixas e praça de pedágio.</span></li>
-      <li><b data-i18n="f7.t">Passing e buzina</b><span data-i18n="f7.d">O farol alto assusta e abre caminho. A buzina tira o carro da frente quando ele tem para onde ir.</span></li>
-      <li><b data-i18n="f8.t">Vácuo e combo</b><span data-i18n="f8.d">Andar atrás do rival dá embalo. Ultrapassagens seguidas enchem o combo de estilo.</span></li>
+      <li class="glass"><b data-i18n="f1.t">Peso de verdade</b><span data-i18n="f1.d">O caminhão pesado empurra o leve para a faixa vizinha. O leve acelera mais e quica de volta.</span></li>
+      <li class="glass"><b data-i18n="f2.t">Dano por zona</b><span data-i18n="f2.d">Frente, traseira e laterais. As peças da zona absorvem a batida, depois quebram e caem.</span></li>
+      <li class="glass"><b data-i18n="f3.t">Dano mecânico</b><span data-i18n="f3.d">Motor batido perde força e solta fumaça. Direção batida puxa para um lado.</span></li>
+      <li class="glass"><b data-i18n="f4.t">Carga viva</b><span data-i18n="f4.d">Cada batida estraga a carga e pode tirar até 40% do pagamento.</span></li>
+      <li class="glass"><b data-i18n="f5.t">Trânsito</b><span data-i18n="f5.d">Carros, ônibus e caminhões. Bater num carro arremessa o carro e custa velocidade.</span></li>
+      <li class="glass"><b data-i18n="f6.t">Eventos de pista</b><span data-i18n="f6.d">Acidente à frente, obras, estreitamento de faixas e praça de pedágio.</span></li>
+      <li class="glass"><b data-i18n="f7.t">Passing e buzina</b><span data-i18n="f7.d">O farol alto assusta e abre caminho. A buzina tira o carro da frente quando ele tem para onde ir.</span></li>
+      <li class="glass"><b data-i18n="f8.t">Vácuo e combo</b><span data-i18n="f8.d">Andar atrás do rival dá embalo. Ultrapassagens seguidas enchem o combo de estilo.</span></li>
     </ul>
     <div class="clips reveal">
-      <figure class="shot"><video controls preload="none" playsinline poster="a/clip-lanes.webp" width="854" height="480"><source src="a/clip-lanes.mp4" type="video/mp4"></video><figcaption data-i18n="clip.1">Gameplay: troca de faixa no trânsito</figcaption></figure>
-      <figure class="shot"><video controls preload="none" playsinline poster="a/clip-crash.webp" width="854" height="480"><source src="a/clip-crash.mp4" type="video/mp4"></video><figcaption data-i18n="clip.2">Gameplay: batida e empurrão</figcaption></figure>
+      <figure class="shot steel"><video controls preload="none" playsinline poster="a/clip-lanes.webp" width="1280" height="720"><source src="a/clip-lanes.mp4" type="video/mp4"></video><figcaption data-i18n="clip.1">Troca de faixa no trânsito, à noite na costa</figcaption></figure>
+      <figure class="shot steel"><video controls preload="none" playsinline poster="a/clip-crash.webp" width="1280" height="720"><source src="a/clip-crash.mp4" type="video/mp4"></video><figcaption data-i18n="clip.2">Batida, peças voando e dano no painel</figcaption></figure>
     </div>
-    <p class="clip-note" data-i18n="clip.note">Os dois vídeos são de uma versão anterior da demo, com o painel antigo. As imagens desta página são capturas do jogo.</p>
     <div class="stack" style="margin-top:44px">
       <h3 data-i18n="ctl.h">Controles</h3>
-      <div class="tablebox"><table>
+      <div class="tablebox glass"><table>
         <thead><tr><th data-i18n="ctl.a">Ação</th><th data-i18n="ctl.m">Celular</th><th data-i18n="ctl.k">Teclado</th><th data-i18n="ctl.g">Controle</th></tr></thead>
         <tbody>
         <tr><td data-i18n="ctl.1">Trocar de faixa</td><td class="k" data-i18n="ctl.1m">Setas grandes</td><td class="k"><kbd>A</kbd> <kbd>D</kbd></td><td class="k" data-i18n="ctl.1g">Analógico</td></tr>
@@ -515,7 +532,7 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
         <tr><td>Passing</td><td class="k" data-i18n="ctl.4m">Botão P</td><td class="k"><kbd data-i18n="ctl.space">Espaço</kbd></td><td class="k">A</td></tr>
         <tr><td data-i18n="ctl.5">Buzina</td><td class="k" data-i18n="ctl.5m">Botão BUZINA</td><td class="k"><kbd>H</kbd></td><td class="k">X</td></tr>
         <tr><td data-i18n="ctl.6">Olhar para trás e para os lados</td><td class="k" data-i18n="ctl.6m">Botão do olho</td><td class="k"><kbd>Q</kbd> <kbd>E</kbd> <kbd>X</kbd></td><td class="k" data-i18n="ctl.6g">Analógico direito</td></tr>
-        <tr><td data-i18n="ctl.7">Câmera e cabine</td><td class="k" data-i18n="ctl.7m">Ícones no topo</td><td class="k"><kbd>C</kbd> <kbd>F</kbd></td><td class="k">Y</td></tr>
+        <tr><td data-i18n="ctl.7">Câmera e cabine</td><td class="k" data-i18n="ctl.7m">Botões da câmera e do volante</td><td class="k"><kbd>C</kbd> <kbd>F</kbd></td><td class="k">Y</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -529,11 +546,11 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
   <div class="wrap">
     <div class="head garage-top">
       <div class="stack">
-        <span class="plate" data-i18n="p.garage">Garagem</span>
-        <h2 data-i18n="gar.h">Monte o caminhão dos sonhos</h2>
+        <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-wheel"/></svg><span data-i18n="p.garage">Garagem</span></span>
+        <h2><span data-i18n="gar.h">Monte o caminhão dos sonhos</span></h2>
         <p class="lead" data-i18n="gar.lead">Troque cabine, carroceria, pintura, luzes e mecânica. Tudo aparece no caminhão em 3D antes de você comprar.</p>
       </div>
-      <div class="mini-stats" aria-label="Números da garagem" data-i18n-aria="gar.aria">
+      <div class="mini-stats glass" aria-label="Números da garagem" data-i18n-aria="gar.aria">
         <div><b>275</b><span data-i18n="d.parts">peças na loja</span></div>
         <div><b>40</b><span data-i18n="d.slots">encaixes</span></div>
         <div><b>10</b><span data-i18n="d.bodies">carrocerias</span></div>
@@ -541,12 +558,31 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
       </div>
     </div>
 
+    <div class="build reveal">
+      <figure class="shot steel" id="buildFig">
+        <video class="media" id="buildLoop" autoplay muted loop playsinline preload="metadata" poster="a/clip-build-loop.webp" width="1280" height="720" aria-label="Caminhão montado na garagem girando 360 graus com o neon aceso" data-i18n-aria="bd.loopa"><source src="a/clip-build-loop.webm" type="video/webm"><source src="a/clip-build-loop.mp4" type="video/mp4"></video>
+        <video class="media" id="buildFull" controls preload="none" playsinline poster="a/clip-build.webp" width="1280" height="720" hidden><source src="a/clip-build.webm" type="video/webm"><source src="a/clip-build.mp4" type="video/mp4"></video>
+        <figcaption id="buildCap" data-i18n="bd.cap">Montagem na garagem: peça por peça, até o giro com o neon aceso</figcaption>
+        <span class="underglow" aria-hidden="true"></span>
+      </figure>
+      <div class="stack">
+        <h3 data-i18n="bd.h">Do caminhão de fábrica ao Dekotora</h3>
+        <p class="mute" data-i18n="bd.p">Viseira, deque com andon, contorno de LED, murais, saias, rodas e neon de chão. Cada compra aparece na hora no caminhão, de dia ou de noite.</p>
+        <div class="cta">
+          <button class="keycap" type="button" id="buildToggle" aria-pressed="false"><span class="lamp"></span><span id="buildToggleTxt" data-i18n="bd.full">Ver a montagem completa · 38 s</span></button>
+        </div>
+        <p class="mute" style="font-size:.9rem" data-i18n="bd.note">O giro acima não tem som. A montagem completa só toca, com o som do jogo, quando você aperta o play.</p>
+      </div>
+    </div>
+
     <div class="gallery reveal" id="gallery" aria-roledescription="galeria" data-i18n-aria="gal.aria" aria-label="Galeria da garagem">
-      <div class="stage" id="galStage">
-        <img id="galImg" src="a/g-slots-1600.webp" srcset="a/g-slots-960.webp 960w, a/g-slots-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1200px" width="1600" height="900" loading="lazy" alt="">
-        <div class="cap"><p id="galCap" aria-live="polite"></p><span class="count" id="galCount">1 / 7</span></div>
-        <button class="navbtn prev" type="button" id="galPrev" aria-label="Imagem anterior" data-i18n-aria="gal.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="navbtn next" type="button" id="galNext" aria-label="Próxima imagem" data-i18n-aria="gal.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="shot steel" style="padding-bottom:12px">
+        <div class="stage media" id="galStage">
+          <img id="galImg" src="a/g-slots-1600.webp" srcset="a/g-slots-960.webp 960w, a/g-slots-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1200px" width="1600" height="900" loading="lazy" alt="">
+          <div class="cap"><p id="galCap" aria-live="polite"></p><span class="count" id="galCount">1 / 7</span></div>
+          <button class="keycap navbtn prev" type="button" id="galPrev" aria-label="Imagem anterior" data-i18n-aria="gal.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="keycap navbtn next" type="button" id="galNext" aria-label="Próxima imagem" data-i18n-aria="gal.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
       <div class="thumbs" id="galThumbs"></div>
     </div>
@@ -554,23 +590,25 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     <div class="cols top" style="margin-top:56px">
       <div class="stack reveal">
         <h3 data-i18n="cmp.h">Compare</h3>
-        <div class="compare-tabs" role="group" aria-label="Comparações" data-i18n-aria="cmp.aria">
-          <button class="key" type="button" data-cmp="0" aria-pressed="true" data-i18n="cmp.t1">Dia × noite</button>
-          <button class="key" type="button" data-cmp="1" aria-pressed="false" data-i18n="cmp.t2">Neon rosa × ciano</button>
+        <div class="tabs" role="group" aria-label="Comparações" data-i18n-aria="cmp.aria">
+          <button class="keycap" type="button" data-cmp="0" aria-pressed="true"><span class="lamp"></span><span data-i18n="cmp.t1">Dia × noite</span></button>
+          <button class="keycap" type="button" data-cmp="1" aria-pressed="false"><span class="lamp"></span><span data-i18n="cmp.t2">Neon rosa × ciano</span></button>
         </div>
-        <div class="compare" id="cmp">
-          <img id="cmpB" src="a/boss-day-1440.webp" width="1440" height="810" loading="lazy" alt="">
-          <img id="cmpA" class="top" src="a/boss-night-1440.webp" width="1440" height="810" loading="lazy" alt="">
-          <span class="tag l" id="cmpTagA"></span><span class="tag r" id="cmpTagB"></span>
-          <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Arraste para comparar" data-i18n-aria="cmp.range">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+        <div class="shot steel" style="padding-bottom:12px">
+          <div class="compare media" id="cmp">
+            <img id="cmpB" src="a/boss-day-1440.webp" width="1440" height="810" loading="lazy" alt="">
+            <img id="cmpA" class="top" src="a/boss-night-1440.webp" width="1440" height="810" loading="lazy" alt="">
+            <span class="tag l" id="cmpTagA"></span><span class="tag r" id="cmpTagB"></span>
+            <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Arraste para comparar" data-i18n-aria="cmp.range">
+            <span class="bar" aria-hidden="true"></span>
+            <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+          </div>
         </div>
         <p class="mute" id="cmpCap"></p>
       </div>
       <div class="stack reveal">
         <h3 data-i18n="trade.h">Cada peça é uma escolha</h3>
-        <div class="trade">
+        <div class="trade glass">
           <div><b class="up" data-i18n="trade.1">+ Fama</b><span data-i18n="trade.1d">Peça inteira dá Destaque e bônus no pagamento.</span></div>
           <div><b class="up" data-i18n="trade.2">+ Proteção</b><span data-i18n="trade.2d">Absorve a batida antes do motor e da carga.</span></div>
           <div><b class="dn" data-i18n="trade.3">+ Peso</b><span data-i18n="trade.3d">Menos aceleração e curva, mais força no empurrão.</span></div>
@@ -593,11 +631,11 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
   <div class="wrap">
     <div class="story">
       <div class="head" style="margin-bottom:0">
-        <span class="plate" data-i18n="p.bosses">Rivais e chefes</span>
-        <h2 data-i18n="boss.h">A Dinastia Cromada</h2>
+        <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-laurel"/></svg><span data-i18n="p.bosses">Rivais e chefes</span></span>
+        <h2><span data-i18n="boss.h">A Dinastia Cromada</span></h2>
         <p class="lead" data-i18n="boss.lead">Sete reis dominam sete trechos da estrada de Kantō. O mecânico Oyassan já foi um deles. Você é o aprendiz dele e precisa derrubar todos, até o Oyabun no topo da serra de Hakone.</p>
       </div>
-      <p class="mute" data-i18n="boss.side">A Campanha tem 12 fases: os cinco primeiros chefes voltam para uma revanche com caminhão novo antes de os dois do topo aceitarem o duelo. Cada chefe tem voz própria, falas antes e depois da corrida e um guardião que sobe atrás do caminhão na abertura do duelo.</p>
+      <p class="mute" data-i18n="boss.side">A Campanha tem 12 fases: os cinco primeiros chefes voltam para uma revanche com o caminhão no nível 2 antes de os dois do topo aceitarem o duelo. Cada chefe tem voz própria, falas antes e depois da corrida e um guardião que sobe atrás do caminhão na abertura do duelo.</p>
     </div>
 
     <div class="carousel reveal" aria-roledescription="carrossel" aria-label="Chefes da Campanha" data-i18n-aria="car.aria">
@@ -606,59 +644,66 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
           <div class="art"><img class="emb" src="a/e-daigo-512.webp" width="512" height="640" loading="lazy" alt=""><img class="por" src="a/p-daigo-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Daigo Tanaka" data-i18n-alt="b1.alt"><span class="num" data-i18n="b.n1">Chefe 1</span></div>
           <div class="body"><span class="name">Daigo Tanaka</span><span class="title" data-i18n="b1.t">O Homem de Naniwa</span>
             <q data-i18n="b1.q">Eu desci de Naniwa e esmaguei esta serra inteira com este dragão! A estrada é minha!</q>
+            <div class="trucks"><button class="truck" type="button" data-truck="01-n1"><img src="a/boss-truck-01-n1-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l1">Nível 1</span></button><button class="truck" type="button" data-truck="01-n2"><img src="a/boss-truck-01-n2-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l2">Nível 2</span></button></div>
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Naniwa Tatsu-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b1.w">Serra de Hakone, noite</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b1.r">Serra de Hakone, entardecer</dd></dl></div>
         </article>
         <article class="boss" style="--aura:rgba(255,46,136,.4)">
           <div class="art"><img class="emb" src="a/e-reika-512.webp" width="512" height="640" loading="lazy" alt=""><img class="por" src="a/p-reika-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Reika Nakamura" data-i18n-alt="b2.alt"><span class="num" data-i18n="b.n2">Chefe 2</span></div>
           <div class="body"><span class="name">Reika Nakamura</span><span class="title" data-i18n="b2.t">A Rainha Rosa do Viaduto</span>
             <q data-i18n="b2.q">Olha só quem sobreviveu ao dragão. Eu sou a Reika Nakamura, e esse viaduto é o meu palco.</q>
+            <div class="trucks"><button class="truck" type="button" data-truck="02-n1"><img src="a/boss-truck-02-n1-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l1">Nível 1</span></button><button class="truck" type="button" data-truck="02-n2"><img src="a/boss-truck-02-n2-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l2">Nível 2</span></button></div>
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Kurobara-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b2.w">Viaduto de Tóquio, entardecer</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b2.r">Viaduto de Tóquio, noite com chuva</dd></dl></div>
         </article>
         <article class="boss" style="--aura:rgba(190,224,255,.32)">
           <div class="art"><img class="emb" src="a/e-takeshi-512.webp" width="512" height="640" loading="lazy" alt=""><img class="por" src="a/p-takeshi-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Takeshi Mori" data-i18n-alt="b3.alt"><span class="num" data-i18n="b.n3">Chefe 3</span></div>
           <div class="body"><span class="name">Takeshi Mori</span><span class="title" data-i18n="b3.t">O Dragão de Aço</span>
             <q data-i18n="b3.q">Velho, não: experiente. Eu rodo esta costa desde que você nem sonhava em dirigir. Com sol ou com tempestade.</q>
+            <div class="trucks"><button class="truck" type="button" data-truck="03-n1"><img src="a/boss-truck-03-n1-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l1">Nível 1</span></button><button class="truck" type="button" data-truck="03-n2"><img src="a/boss-truck-03-n2-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l2">Nível 2</span></button></div>
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Tetsuryū-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b3.w">Costa de Shōnan, dia com chuva</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b3.r">Costa de Shōnan, dia</dd></dl></div>
         </article>
         <article class="boss" style="--aura:rgba(33,200,255,.36)">
           <div class="art"><img class="emb" src="a/e-ren-512.webp" width="512" height="640" loading="lazy" alt=""><img class="por" src="a/p-ren-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Ren Kurogane" data-i18n-alt="b4.alt"><span class="num" data-i18n="b.n4">Chefe 4</span></div>
           <div class="body"><span class="name">Ren Kurogane</span><span class="title" data-i18n="b4.t">A Lua Cromada</span>
             <q data-i18n="b4.q">Eu desço a serra de lado. Tá com medo?</q>
+            <div class="trucks"><button class="truck" type="button" data-truck="04-n1"><img src="a/boss-truck-04-n1-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l1">Nível 1</span></button><button class="truck" type="button" data-truck="04-n2"><img src="a/boss-truck-04-n2-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l2">Nível 2</span></button></div>
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Gekkō-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b4.w">Descida da serra, de madrugada</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b4.r">Descida da serra, meia-noite</dd></dl></div>
         </article>
         <article class="boss" style="--aura:rgba(255,150,190,.36)">
           <div class="art"><img class="emb" src="a/e-miyuki-512.webp" width="512" height="640" loading="lazy" alt=""><img class="por" src="a/p-miyuki-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Miyuki Kanzaki" data-i18n-alt="b5.alt"><span class="num" data-i18n="b.n5">Chefe 5</span></div>
           <div class="body"><span class="name">Miyuki Kanzaki</span><span class="title" data-i18n="b5.t">A Gueixa de Ouro</span>
             <q data-i18n="b5.q">Então corra. Mas escute: eu danço com a estrada, não contra ela. Você vai ver a diferença no fim.</q>
+            <div class="trucks"><button class="truck" type="button" data-truck="05-n1"><img src="a/boss-truck-05-n1-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l1">Nível 1</span></button><button class="truck" type="button" data-truck="05-n2"><img src="a/boss-truck-05-n2-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l2">Nível 2</span></button></div>
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Sakura-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b5.w">Costa de Shōnan, entardecer</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b5.r">Costa de Shōnan, entardecer com chuva</dd></dl></div>
         </article>
         <article class="boss" style="--aura:rgba(64,224,160,.32)">
           <div class="art"><img class="emb" src="a/e-renji-512.webp" width="512" height="640" loading="lazy" alt=""><img class="por" src="a/p-renji-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Renji Kuroda" data-i18n-alt="b6.alt"><span class="num" data-i18n="b.n6">Chefe 6</span></div>
           <div class="body"><span class="name">Renji Kuroda</span><span class="title" data-i18n="b6.t">O Presidente</span>
             <q data-i18n="b6.q">Tudo é uma empresa. Eu só decidi ganhar em todas.</q>
+            <div class="trucks"><button class="truck" type="button" data-truck="06-n1"><img src="a/boss-truck-06-n1-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l1">Nível 1</span></button><div class="truck none"><span class="engraved" data-i18n="b.solo">Duelo único · sem revanche</span></div></div>
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Shachō-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b6.w">Viaduto de Tóquio, centro, noite</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b.final">Duelo único</dd></dl></div>
         </article>
         <article class="boss" style="--aura:rgba(190,60,255,.36)">
           <div class="art"><img class="emb" src="a/e-daichi-512.webp" width="512" height="640" loading="lazy" alt=""><img class="por" src="a/p-daichi-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Daichi Shirogane" data-i18n-alt="b7.alt"><span class="num" data-i18n="b.n7">Chefe 7</span></div>
           <div class="body"><span class="name">Daichi Shirogane</span><span class="title" data-i18n="b7.t">O Oyabun</span>
             <q data-i18n="b7.q">Amigo? Eu dividi esta estrada com ele, e ele quis devolvê-la pro povo. A estrada é minha!</q>
+            <div class="trucks"><button class="truck" type="button" data-truck="07-n1"><img src="a/boss-truck-07-n1-4x3.webp" width="1200" height="900" loading="lazy" alt=""><span data-i18n="b.l1">Nível 1</span></button><div class="truck none"><span class="engraved" data-i18n="b.solo">Duelo único · sem revanche</span></div></div>
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Shirogane-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b7.w">Topo da serra de Hakone, noite</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b.final">Duelo único</dd></dl></div>
         </article>
       </div>
       <div class="car-ui">
         <div class="dots" id="dots" role="group" aria-label="Escolher chefe" data-i18n-aria="car.dots"></div>
         <div class="btns">
-          <button class="arrow" type="button" id="carPrev" aria-label="Chefe anterior" data-i18n-aria="car.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="arrow" type="button" id="carNext" aria-label="Próximo chefe" data-i18n-aria="car.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="keycap" type="button" id="carPrev" aria-label="Chefe anterior" data-i18n-aria="car.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="keycap" type="button" id="carNext" aria-label="Próximo chefe" data-i18n-aria="car.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
     </div>
 
     <h3 style="margin-top:56px" data-i18n="pil.h">Escolha o seu piloto</h3>
-    <div class="pilots reveal" style="margin-top:18px">
-      <div class="pilot"><div class="pic"><img class="emb" src="a/e-kaito-512.webp" width="512" height="640" loading="lazy" alt=""><img src="a/p-kaito-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Kaito" data-i18n-alt="pk.alt"></div><div><b>Kaito</b><small data-i18n="pk.r">Piloto · guardião: lobo do trovão</small><p data-i18n="pk.d">Calmo, rápido e teimoso.</p></div></div>
-      <div class="pilot"><div class="pic"><img class="emb" src="a/e-aiko-512.webp" width="512" height="640" loading="lazy" alt=""><img src="a/p-aiko-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Aiko" data-i18n-alt="pa.alt"></div><div><b>Aiko</b><small data-i18n="pa.r">Piloto · guardião: raposa de nove caudas</small><p data-i18n="pa.d">Esperta, ousada e implacável na curva.</p></div></div>
-      <div class="pilot"><div class="pic"><img src="a/p-oyassan-512.webp" width="512" height="640" loading="lazy" alt="Retrato do Oyassan" data-i18n-alt="po.alt"></div><div><b>Oyassan</b><small data-i18n="po.r">Mecânico</small><p data-i18n="po.d">O velho do galpão. Já foi um dos Sete e hoje cuida do seu caminhão.</p></div></div>
+    <div class="pilots reveal">
+      <div class="pilot steel"><div class="pic"><img class="emb" src="a/e-kaito-512.webp" width="512" height="640" loading="lazy" alt=""><img src="a/p-kaito-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Kaito" data-i18n-alt="pk.alt"></div><div><b>Kaito</b><small data-i18n="pk.r">Piloto · guardião: lobo do trovão</small><p data-i18n="pk.d">Calmo, rápido e teimoso.</p></div></div>
+      <div class="pilot steel"><div class="pic"><img class="emb" src="a/e-aiko-512.webp" width="512" height="640" loading="lazy" alt=""><img src="a/p-aiko-512.webp" width="512" height="640" loading="lazy" alt="Retrato de Aiko" data-i18n-alt="pa.alt"></div><div><b>Aiko</b><small data-i18n="pa.r">Piloto · guardião: raposa de nove caudas</small><p data-i18n="pa.d">Esperta, ousada e implacável na curva.</p></div></div>
+      <div class="pilot steel"><div class="pic"><img src="a/p-oyassan-512.webp" width="512" height="640" loading="lazy" alt="Retrato do Oyassan" data-i18n-alt="po.alt"></div><div><b>Oyassan</b><small data-i18n="po.r">Mecânico</small><p data-i18n="po.d">O velho do galpão. Já foi um dos Sete e hoje cuida do seu caminhão.</p></div></div>
     </div>
   </div>
 </section>
@@ -669,18 +714,18 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
 <section class="alt" id="rotas">
   <div class="wrap">
     <div class="head">
-      <span class="plate" data-i18n="p.routes">Rotas e ambientes</span>
-      <h2 data-i18n="rt.h">Três trechos de Kantō</h2>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-road"/></svg><span data-i18n="p.routes">Rotas e ambientes</span></span>
+      <h2><span data-i18n="rt.h">Três trechos de Kantō</span></h2>
       <p class="lead" data-i18n="rt.lead">Montanha, litoral e cidade elevada, cada um com cenário, trânsito e eventos próprios. Escolha o trecho e a hora para ver.</p>
     </div>
     <div class="routes reveal">
       <div class="route-list" role="tablist" aria-label="Trechos" data-i18n-aria="rt.aria" id="routeList">
-        <button class="route-btn" role="tab" type="button" id="rt-mountain" aria-selected="true" data-route="mountain"><b data-i18n="rt.m">Serra de Hakone</b><span data-i18n="rt.md">Montanha, curvas fechadas, túnel e pedágio. Onde a Campanha começa e termina.</span></button>
-        <button class="route-btn" role="tab" type="button" id="rt-coast" aria-selected="false" data-route="coast"><b data-i18n="rt.c">Costa de Shōnan</b><span data-i18n="rt.cd">Rodovia costeira com praia, palmeiras, porto e dunas. Rápida e aberta.</span></button>
-        <button class="route-btn" role="tab" type="button" id="rt-viaduct" aria-selected="false" data-route="viaduct"><b data-i18n="rt.v">Viaduto de Tóquio</b><span data-i18n="rt.vd">Cidade elevada, prédios e letreiros. Trânsito pesado e muito neon à noite.</span></button>
+        <button class="route-btn sign" role="tab" type="button" id="rt-mountain" aria-selected="true" data-route="mountain"><b><span class="lamp"></span><span data-i18n="rt.m">Serra de Hakone</span></b><span data-i18n="rt.md">Montanha, curvas fechadas, túnel e pedágio. Onde a Campanha começa e termina.</span></button>
+        <button class="route-btn sign" role="tab" type="button" id="rt-coast" aria-selected="false" data-route="coast"><b><span class="lamp"></span><span data-i18n="rt.c">Costa de Shōnan</span></b><span data-i18n="rt.cd">Rodovia costeira com praia, palmeiras, porto e dunas. Rápida e aberta.</span></button>
+        <button class="route-btn sign" role="tab" type="button" id="rt-viaduct" aria-selected="false" data-route="viaduct"><b><span class="lamp"></span><span data-i18n="rt.v">Viaduto de Tóquio</span></b><span data-i18n="rt.vd">Cidade elevada, prédios e letreiros. Trânsito pesado e muito neon à noite.</span></button>
       </div>
       <div class="route-view" role="tabpanel" id="routePanel" aria-labelledby="rt-mountain">
-        <div class="stage"><img id="rtImg" src="a/r-mountain-day-1280.webp" srcset="a/r-mountain-day-960.webp 960w, a/r-mountain-day-1280.webp 1280w" sizes="(max-width:860px) 100vw, 860px" width="1280" height="720" loading="lazy" alt="Serra de Hakone de dia, com túnel na montanha" data-i18n-alt="rt.alt0"><div class="cap"><p id="rtCap" data-i18n="rt.cap0">Serra de Hakone · dia</p></div></div>
+        <div class="shot steel" style="padding-bottom:12px"><div class="stage media"><img id="rtImg" src="a/r-mountain-day-1280.webp" srcset="a/r-mountain-day-960.webp 960w, a/r-mountain-day-1280.webp 1280w" sizes="(max-width:900px) 100vw, 860px" width="1280" height="720" loading="lazy" alt="Serra de Hakone de dia, com túnel na montanha"><div class="cap"><p id="rtCap">Serra de Hakone · dia</p></div></div></div>
         <div class="conds" id="conds" role="group" aria-label="Hora e clima" data-i18n-aria="rt.conds"></div>
       </div>
     </div>
@@ -692,14 +737,14 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
 <section id="fretes">
   <div class="wrap">
     <div class="head">
-      <span class="plate" data-i18n="p.freight">Fretes e progressão</span>
-      <h2 data-i18n="fr.h">O frete paga o cromo</h2>
-      <p class="lead" data-i18n="fr.lead">Fora da Campanha, o mercado de fretes oferece contratos com carga, peso, prazo e pagamento. O que você leva muda como o caminhão anda e quanto você recebe.</p>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-cargo"/></svg><span data-i18n="p.freight">Fretes e progressão</span></span>
+      <h2><span data-i18n="fr.h">O frete paga o cromo</span></h2>
+      <p class="lead" data-i18n="fr.lead">Fora da Campanha, o mercado de fretes oferece contratos com carga, peso, prazo e pagamento, em dez rotas, cada uma com a sua música. O que você leva muda como o caminhão anda e quanto você recebe.</p>
     </div>
     <div class="cols top">
       <div class="stack reveal">
-        <figure class="shot"><img src="a/freight-960.webp" srcset="a/freight-960.webp 960w, a/freight-1600.webp 1600w" sizes="(max-width:860px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Mercado de fretes com contratos de madeira e bobinas de aço" data-i18n-alt="fr.a1"><figcaption data-i18n="fr.c1">Mercado de fretes: carga, prazo, peso e pagamento</figcaption></figure>
-        <div class="tablebox"><table>
+        <figure class="shot steel"><img src="a/freight-960.webp" srcset="a/freight-960.webp 960w, a/freight-1600.webp 1600w" sizes="(max-width:900px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Mercado de fretes com etiquetas de contrato presas na placa de aço e a folha do frete escolhido" data-i18n-alt="fr.a1"><figcaption data-i18n="fr.c1">Mercado de fretes: carga, rota, prazo, peso e pagamento</figcaption></figure>
+        <div class="tablebox glass"><table>
           <thead><tr><th data-i18n="cg.h1">Carga</th><th data-i18n="cg.h2">Peso</th><th data-i18n="cg.h3">Paga</th><th data-i18n="cg.h4">Fragilidade</th></tr></thead>
           <tbody>
           <tr><td data-i18n="cg.1">Cerâmica</td><td class="k">3–7 t</td><td class="led">×1,40</td><td><span class="bar hi"><i style="width:100%"></i></span></td></tr>
@@ -715,16 +760,16 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
         </table></div>
       </div>
       <div class="stack reveal">
-        <figure class="shot"><img src="a/result-960.webp" srcset="a/result-960.webp 960w, a/result-1600.webp 1600w" sizes="(max-width:860px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Tela de vitória com nota S, desempenho, condição do caminhão e recibo de frete" data-i18n-alt="fr.a2"><figcaption data-i18n="fr.c2">Resultado: nota de C a S, danos e pagamento</figcaption></figure>
-        <div class="receipt" aria-label="Recibo de frete da captura" data-i18n-aria="rc.aria">
+        <figure class="shot steel"><img src="a/result-960.webp" srcset="a/result-960.webp 960w, a/result-1600.webp 1600w" sizes="(max-width:900px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Tela de vitória com nota, novo recorde, desempenho, condição do caminhão e recibo de frete carimbado" data-i18n-alt="fr.a2"><figcaption data-i18n="fr.c2">Resultado: nota de C a S, danos e pagamento</figcaption></figure>
+        <div class="receipt paper" aria-label="Recibo de frete da captura" data-i18n-aria="rc.aria">
           <span class="stampmark" data-i18n="rc.paid" aria-hidden="true">PAGO</span>
           <h4 data-i18n="rc.h">Recibo de frete</h4>
           <dl>
             <dt data-i18n="rc.1">Frete</dt><dd>48.000 ¥</dd>
-            <dt data-i18n="rc.2">Perda de carga</dt><dd>0 ¥</dd>
+            <dt data-i18n="rc.2">Perda de carga</dt><dd>-2.880 ¥</dd>
             <dt data-i18n="rc.3">Bônus de posição (1º)</dt><dd>+24.000 ¥</dd>
             <dt data-i18n="rc.4">Bônus de Fama (+118)</dt><dd>+5.900 ¥</dd>
-            <dt class="tot" data-i18n="rc.5">Pagamento recebido</dt><dd class="tot">77.900 ¥</dd>
+            <dt class="tot" data-i18n="rc.5">Pagamento recebido</dt><dd class="tot">75.020 ¥</dd>
           </dl>
         </div>
         <ul class="progress">
@@ -733,7 +778,7 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
           <li><b data-i18n="pg.3">Carrocerias</b><span data-i18n="pg.3d">Baú leva carga fechada, lona e caçamba levam granel, só o tanque leva combustível.</span></li>
           <li><b data-i18n="pg.4">Oficina</b><span data-i18n="pg.4d">O que quebrou na corrida volta com você e o conserto sai do seu bolso.</span></li>
         </ul>
-        <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i18n="fr.note">Economia em revisão: preços, pagamentos e ritmo de progressão ainda podem mudar até o lançamento.</span></div>
+        <div class="notice glass"><span class="lamp"></span><span data-i18n="fr.note">Economia em revisão: pagamentos e ritmo de progressão ainda podem mudar até o lançamento.</span></div>
       </div>
     </div>
   </div>
@@ -746,44 +791,47 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
   <div class="wrap">
     <div class="cols">
       <div class="stack reveal">
-        <span class="plate">Multiplayer</span>
-        <h2 data-i18n="mp.h">Comboio com os amigos</h2>
+        <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-star"/></svg><span>Multiplayer</span></span>
+        <h2><span data-i18n="mp.h">Comboio com os amigos</span></h2>
         <p class="lead" data-i18n="mp.lead">Até quatro caminhões na mesma estrada. Quem está no celular corre com quem está no PC.</p>
         <ol class="mp-steps">
           <li><div><b data-i18n="mp.1">Crie uma sala</b><span data-i18n="mp.1d">Escolha a rota, a hora, o clima e se os eventos de pista ficam ligados.</span></div></li>
-          <li><div><b data-i18n="mp.2">Passe o código</b><span data-i18n="mp.2d">Seis letras, digitadas pelos amigos no celular ou no PC.</span><span class="code" aria-hidden="true"><i>K</i><i>X</i><i>4</i><i>T</i><i>9</i><i>Q</i></span></div></li>
+          <li><div><b data-i18n="mp.2">Passe o código</b><span data-i18n="mp.2d">Seis letras, digitadas pelos amigos no celular ou no PC.</span><br><span class="code" aria-hidden="true"><i>K</i><i>X</i><i>4</i><i>T</i><i>9</i><i>Q</i></span></div></li>
           <li><div><b data-i18n="mp.3">Corra</b><span data-i18n="mp.3d">Bots completam as vagas. O servidor decide batidas e dano, então todo mundo vê a mesma corrida. O que quebrou vai para a garagem.</span></div></li>
         </ol>
       </div>
-      <figure class="shot reveal"><img src="a/menu-960.webp" srcset="a/menu-960.webp 960w, a/menu-1600.webp 1600w" sizes="(max-width:860px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Menu principal numa parada de estrada 24 horas, com caminhão estacionado sob neon e chuva" data-i18n-alt="mp.a"><figcaption data-i18n="mp.c">Menu principal: a parada de estrada 24 horas</figcaption></figure>
+      <figure class="shot steel reveal"><img src="a/menu-960.webp" srcset="a/menu-960.webp 960w, a/menu-1600.webp 1600w" sizes="(max-width:900px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Menu principal numa parada de estrada 24 horas, com caminhão estacionado sob neon e chuva" data-i18n-alt="mp.a"><figcaption data-i18n="mp.c">Menu principal: a parada de estrada 24 horas</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- 8. SOM -->
+<!-- 8. MÚSICA E SOM (só nomes: nada toca nesta página) -->
 <section id="som">
   <div class="wrap">
     <div class="head">
-      <span class="plate" data-i18n="p.sound">Música e som</span>
-      <h2 data-i18n="snd.h">Diesel, buzina e trilha própria</h2>
-      <p class="lead" data-i18n="snd.lead">Cada fase da Campanha tem a sua música, e a corrida dura o tempo dela. Ouça um pouco da trilha do jogo. Nada toca até você apertar o play.</p>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-wave"/></svg><span data-i18n="p.sound">Música e som</span></span>
+      <h2><span data-i18n="snd.h">Diesel, buzina e trilha própria</span></h2>
+      <p class="lead" data-i18n="snd.lead">Cada fase da Campanha tem a sua música, e a corrida dura o tempo dela. A trilha é original e toca dentro do jogo; aqui ficam os nomes.</p>
     </div>
     <div class="cols top">
-      <div class="radio reveal" id="radio">
-        <div class="lcd" aria-live="polite">
-          <span class="now" id="rNow">Chrome Dynasty</span>
-          <span class="time" id="rTime">0:00</span>
-          <span class="sub2" id="rSub"></span>
-          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="transport">
-          <button type="button" id="rPrev" aria-label="Faixa anterior" data-i18n-aria="r.prev"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-          <button type="button" class="main" id="rPlay" aria-label="Tocar" data-i18n-aria="r.play"><svg id="rIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
-          <button type="button" id="rNext" aria-label="Próxima faixa" data-i18n-aria="r.next"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-          <input type="range" class="seek" id="rSeek" min="0" max="1000" value="0" aria-label="Posição na faixa" data-i18n-aria="r.seek">
-        </div>
-        <ul class="playlist" id="playlist"></ul>
-        <audio id="audio" preload="none"></audio>
+      <div class="setlist paper reveal">
+        <h4 data-i18n="sl.h">Trilha da Campanha</h4>
+        <p class="sub2" data-i18n="sl.sub">12 fases · 12 músicas · a corrida dura o tempo da música</p>
+        <ol>
+          <li><span class="n">F01</span><span class="tt">Otoko no Michi<small>Daigo Tanaka</small></span><span class="d">3:50</span></li>
+          <li><span class="n">F02</span><span class="tt">Onibi<small>Reika Nakamura</small></span><span class="d">4:00</span></li>
+          <li><span class="n">F03</span><span class="tt">Ano Hi no Yō ni<small>Takeshi Mori</small></span><span class="d">3:40</span></li>
+          <li><span class="n">F04</span><span class="tt">Genkai o Koete Yuke<small>Ren Kurogane</small></span><span class="d">3:50</span></li>
+          <li><span class="n">F05</span><span class="tt">Kurenai no Koiji<small>Miyuki Kanzaki</small></span><span class="d">3:52</span></li>
+          <li><span class="n">F06</span><span class="tt">Hagane no Tamashii<small data-i18n="sl.r1">Daigo Tanaka · revanche</small></span><span class="d">4:12</span></li>
+          <li><span class="n">F07</span><span class="tt">Tsukikage no Eki<small data-i18n="sl.r3">Takeshi Mori · revanche</small></span><span class="d">4:12</span></li>
+          <li><span class="n">F08</span><span class="tt">Guren no Kiba<small data-i18n="sl.r2">Reika Nakamura · revanche</small></span><span class="d">3:39</span></li>
+          <li><span class="n">F09</span><span class="tt">Kaze o Oikoshite<small data-i18n="sl.r4">Ren Kurogane · revanche</small></span><span class="d">4:10</span></li>
+          <li><span class="n">F10</span><span class="tt">Hana yo, Mō Ichido<small data-i18n="sl.r5">Miyuki Kanzaki · revanche</small></span><span class="d">3:40</span></li>
+          <li><span class="n">F11</span><span class="tt">Kaeranu Kisetsu<small>Renji Kuroda</small></span><span class="d">4:24</span></li>
+          <li><span class="n">F12</span><span class="tt">Kuroi Tabiji<small data-i18n="sl.fin">Daichi Shirogane · final</small></span><span class="d">5:10</span></li>
+        </ol>
+        <p class="more" data-i18n="sl.more">E mais: dez músicas das rotas de frete, a vinheta Chrome Dynasty e as faixas do menu (city pop), da garagem (chill), da corrida de dia (rock), da corrida à noite (synthwave), do duelo de chefe (enka rock), da sala online e do resultado.</p>
       </div>
       <div class="stack reveal">
         <ul class="sound-feat">
@@ -791,9 +839,9 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
           <li><b data-i18n="sf.2">Escapamento com voz própria</b><span data-i18n="sf.2d">Cada escapamento da oficina muda o ronco. O turbo assobia ao encher e solta o "pssh" quando você tira o pé.</span></li>
           <li><b data-i18n="sf.3">Buzinas musicais</b><span data-i18n="sf.3d">Buzinas de ar com melodia, escolhidas na garagem.</span></li>
           <li><b data-i18n="sf.4">Chefes que falam</b><span data-i18n="sf.4d">Cada chefe tem voz própria em japonês, com legenda em português ou inglês, antes, durante e depois da corrida.</span></li>
-          <li><b data-i18n="sf.5">Música por fase</b><span data-i18n="sf.5d">Doze músicas na Campanha, uma por fase, além das trilhas do menu, da garagem e das corridas.</span></li>
+          <li><b data-i18n="sf.5">Música por fase</b><span data-i18n="sf.5d">Doze músicas na Campanha, uma por fase, além das trilhas do menu, da garagem, das corridas e dos fretes.</span></li>
         </ul>
-        <figure class="shot"><img src="a/play-day-pt-960.webp" srcset="a/play-day-pt-960.webp 960w, a/play-day-pt-1600.webp 1600w" data-srcset-en="a/play-day-en-960.webp 960w, a/play-day-en-1600.webp 1600w" data-src-en="a/play-day-en-960.webp" sizes="(max-width:860px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Corrida de dia na costa com combo ×5" data-i18n-alt="snd.a"><figcaption data-i18n="snd.c">Painel da corrida em português (troque o idioma no topo para ver em inglês)</figcaption></figure>
+        <figure class="shot steel"><img src="a/play-day-pt-960.webp" srcset="a/play-day-pt-960.webp 960w, a/play-day-pt-1600.webp 1600w" data-srcset-en="a/play-day-en-960.webp 960w, a/play-day-en-1600.webp 1600w" data-src-en="a/play-day-en-960.webp" sizes="(max-width:900px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Corrida de dia na costa com o painel da corrida em português" data-i18n-alt="snd.a"><figcaption data-i18n="snd.c">Painel da corrida em português (troque o idioma no topo para ver em inglês)</figcaption></figure>
       </div>
     </div>
   </div>
@@ -805,84 +853,75 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
 <section class="alt" id="demo">
   <div class="wrap">
     <div class="head">
-      <span class="plate" data-i18n="p.demo">Informações da demo</span>
-      <h2 data-i18n="dm.h">Isto é uma demo</h2>
-      <p class="lead" data-i18n="dm.lead">Chrome Dynasty está em desenvolvimento ativo. A versão atual é a 0.1, de teste, para Android e Windows. Números, nomes e preços podem mudar até o lançamento.</p>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-wrench"/></svg><span data-i18n="p.demo">Informações da demo</span></span>
+      <h2><span data-i18n="dm.h">Isto é uma demo</span></h2>
+      <p class="lead" data-i18n="dm.lead">Chrome Dynasty está em desenvolvimento ativo. A versão atual é a 0.1, de teste, para Android e Windows. Números e nomes podem mudar até o lançamento.</p>
     </div>
     <div class="state reveal">
-      <div class="box ok">
+      <div class="box ok steel">
         <h3 data-i18n="dm.ok">Já dá para jogar</h3>
         <ul>
           <li data-i18n="dm.o1">Campanha de Kantō com 12 fases, 7 chefes, diálogos e vozes</li>
           <li data-i18n="dm.o2">Escolha de piloto: Kaito ou Aiko</li>
-          <li data-i18n="dm.o3">Mercado de fretes com 9 tipos de carga</li>
+          <li data-i18n="dm.o3">Mercado de fretes com 9 tipos de carga e 10 rotas</li>
           <li data-i18n="dm.o4">Garagem completa: modelo, decoração, mecânica, reparo e interior</li>
           <li data-i18n="dm.o5">3 trechos com 4 climas, e mais 2 climas de chuva na Campanha</li>
-          <li data-i18n="dm.o6">Câmera de dentro da cabine</li>
+          <li data-i18n="dm.o6">Câmera de dentro da cabine, no PC e no celular</li>
           <li data-i18n="dm.o7">Multiplayer por código, celular e PC juntos</li>
           <li data-i18n="dm.o8">Corrida rápida, diário de direção e recordes</li>
           <li data-i18n="dm.o9">Textos em português e inglês</li>
         </ul>
       </div>
-      <div class="box warn">
+      <div class="box warn steel">
         <h3 data-i18n="dm.w">Ainda em ajuste</h3>
         <ul>
           <li data-i18n="dm.w1">Desempenho em celulares de várias faixas</li>
-          <li data-i18n="dm.w2">Nova economia pronta, mas ainda desligada para testes</li>
-          <li data-i18n="dm.w3">Conta, salvamento na nuvem e loja: em planejamento</li>
+          <li data-i18n="dm.w2">Economia e ritmo de progressão</li>
+          <li data-i18n="dm.w3">Conta e perfil salvo na nuvem</li>
           <li data-i18n="dm.w4">Só a região de Kantō existe por enquanto</li>
-          <li data-i18n="dm.w5">Tamanho do instalador acima da meta</li>
+          <li data-i18n="dm.w5">Tamanho do instalador</li>
         </ul>
       </div>
     </div>
-    <div class="demo-how reveal">
+    <div class="demo-how steel reveal">
       <div class="stack" style="gap:6px">
         <h3 data-i18n="dm.how">Como jogar</h3>
         <p class="mute" data-i18n="dm.howp">O download público da demo ainda não foi aberto. Quando abrir, o link aparece aqui. Enquanto isso, veja o trailer.</p>
       </div>
-      <button class="btn btn-steel" type="button" data-trailer><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
+      <button class="keycap" type="button" data-trailer><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
     </div>
   </div>
 </section>
 
-<!-- 10. ROADMAP -->
+<!-- 10. ROADMAP (= docs/ROADMAP_FUTURO.md) -->
 <section id="roadmap">
   <div class="wrap">
     <div class="head">
-      <span class="plate">Roadmap</span>
-      <h2 data-i18n="rm.h">O que vem pela estrada</h2>
-      <p class="lead" data-i18n="rm.lead">Resumo do plano de hoje. Os itens "em estudo" ainda dependem de testes e podem mudar.</p>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-clock"/></svg><span>Roadmap</span></span>
+      <h2><span data-i18n="rm.h">O que vem pela estrada</span></h2>
+      <p class="lead" data-i18n="rm.lead">O plano de hoje, sem datas. Os itens marcados "em estudo" ainda dependem de testes e podem mudar.</p>
     </div>
     <div class="road reveal">
-      <div class="exit done"><small data-i18n="rm.s1">Concluído</small><h3 data-i18n="rm.t1">Base do jogo</h3><ul>
-        <li data-i18n="rm.1a">Corrida contra rival, trânsito, eventos e batidas com dano</li>
-        <li data-i18n="rm.1b">Garagem em 3D com 275 peças e interior da cabine</li>
-        <li data-i18n="rm.1c">Campanha de 12 fases com vozes dos chefes</li>
-        <li data-i18n="rm.1d">Multiplayer com servidor dedicado e jogo cruzado</li></ul></div>
-      <div class="exit now"><small data-i18n="rm.s2">Agora</small><h3 data-i18n="rm.t2">Preparar o lançamento</h3><ul>
-        <li data-i18n="rm.2a">Testar a nova economia e o ritmo de progressão</li>
-        <li data-i18n="rm.2b">Planejar conta, salvamento e loja</li>
-        <li data-i18n="rm.2c">Medir e otimizar em celulares</li>
-        <li data-i18n="rm.2d">Reduzir o tamanho do instalador</li></ul></div>
-      <div class="exit next"><small data-i18n="rm.s3">Em seguida</small><h3 data-i18n="rm.t3">Lançamento no Android</h3><ul>
-        <li data-i18n="rm.3a">Teste fechado com convidados</li>
-        <li data-i18n="rm.3b">Lançamento na Google Play</li>
-        <li data-i18n="rm.3c">Perfil salvo na nuvem</li></ul></div>
-      <div class="exit later"><small data-i18n="rm.s4">Depois · em estudo</small><h3 data-i18n="rm.t4">Novas temporadas</h3><ul>
-        <li data-i18n="rm.4a">Temporada 2: Estados Unidos</li>
-        <li data-i18n="rm.4b">Temporadas 3 e 4: Brasil e Europa, na ordem que o jogo pedir</li>
-        <li data-i18n="rm.4c">Novos chefes, trechos e caminhões em cada região</li>
-        <li data-i18n="rm.4d">Peças novas para os caminhões, com o visual de cada lugar</li>
-        <li data-i18n="rm.4e">Versão para iOS, mais para a frente</li></ul></div>
+      <div class="exit sign"><small class="st-now"><span class="lamp"></span><span data-i18n="rm.s1">Agora</span></small><h3>Android</h3><ul>
+        <li data-i18n="rm.1a">Teste fechado com convidados</li>
+        <li data-i18n="rm.1b">Depois, lançamento na Google Play</li>
+        <li data-i18n="rm.1c">Perfil salvo na nuvem</li></ul></div>
+      <div class="exit sign"><small class="st-later"><span class="lamp"></span><span data-i18n="rm.s2">Futuro · sem data</span></small><h3>iOS</h3><ul>
+        <li data-i18n="rm.2a">Versão para iPhone e iPad, mais para a frente</li></ul></div>
+      <div class="exit sign"><small class="st-ok"><span class="lamp"></span><span data-i18n="rm.s3">Temporadas</span></small><h3 data-i18n="rm.t3">Novas regiões</h3><ul>
+        <li data-i18n="rm.3a"><b>Temporada 1 (hoje):</b> Japão, região de Kantō</li>
+        <li data-i18n="rm.3b"><b>Temporada 2:</b> Estados Unidos</li>
+        <li data-i18n="rm.3c"><b>Temporadas 3 e 4:</b> Brasil e Europa, na ordem que o jogo pedir</li>
+        <li data-i18n="rm.3d">Em cada região: novos chefes, trechos e caminhões, e peças com o visual do lugar</li></ul></div>
     </div>
     <div class="ahead reveal">
-      <div class="box" style="border-color:var(--pink);background:linear-gradient(90deg,rgba(255,46,136,.1),var(--night) 75%)">
-        <span class="badge" style="align-self:flex-start" data-i18n="rm.b">Em estudo</span>
+      <div class="box steel precious">
+        <span class="study"><span data-i18n="rm.b">Em estudo</span></span>
         <h3 data-i18n="rm.m.h">Novo modo: carga preciosa</h3>
-        <p data-i18n="rm.m.p">Uma entrega de alto valor, que dá para fazer uma vez por dia. Quatro carros tunados com neon tentam bater em você para não deixar o caminhão chegar. Para vencer, você precisa entregar a carga ainda em bom estado. Aqui o peso do caminhão, o dano por zona, o farol alto e a buzina fazem toda a diferença.</p>
+        <p data-i18n="rm.m.p">Uma entrega de alto valor, uma vez por dia. Quatro carros tunados com neon verde vêm bater no caminhão para impedir a chegada. Se o dano da carga passar de 70%, a entrega falha na hora e você perde tudo; para vencer, chegue ao destino com a carga inteira o bastante. Aqui o peso do caminhão, o dano por zona, a carga viva, o farol alto e a buzina fazem toda a diferença.</p>
       </div>
-      <div class="box">
-        <span class="badge" style="align-self:flex-start" data-i18n="rm.b">Em estudo</span>
+      <div class="box steel">
+        <span class="study"><span data-i18n="rm.b">Em estudo</span></span>
         <h3 data-i18n="rm.i.h">Mais ideias na estrada</h3>
         <ul class="warn">
           <li data-i18n="rm.i1">Frete do dia: a mesma rota e a mesma carga para todos, com ranking</li>
@@ -902,12 +941,12 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
 <div class="final">
   <img src="a/r-viaduct-night-1280.webp" srcset="a/r-viaduct-night-960.webp 960w, a/r-viaduct-night-1280.webp 1280w" sizes="100vw" width="1280" height="720" loading="lazy" alt="">
   <div class="wrap">
-    <span class="plate" data-i18n="fin.p">Próxima saída</span>
-    <h2 data-i18n="fin.h">A estrada está chamando</h2>
+    <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-wheel"/></svg><span data-i18n="fin.p">Próxima saída</span></span>
+    <h2><span data-i18n="fin.h">A estrada está chamando</span></h2>
     <p class="lead" data-i18n="fin.lead">Monte o caminhão, aceite o frete e desafie a Dinastia Cromada.</p>
     <div class="cta">
-      <a class="btn btn-neon" href="#demo" data-demo-link><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.play">Jogue a demo</span></a>
-      <button class="btn btn-steel" type="button" data-trailer><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
+      <button class="neon" type="button" data-trailer><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
+      <a class="keycap" href="#demo" data-demo-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.demo" data-demo-label>Sobre a demo</span></a>
     </div>
   </div>
 </div>
@@ -915,17 +954,17 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
 
 <footer>
   <div class="wrap">
-    <span class="brand">CHROME DYNASTY</span>
-    <p data-i18n="ft.p">Chrome Dynasty - Truck Dekotora é um jogo independente em desenvolvimento. Todas as imagens e vídeos desta página são capturas do jogo, e as músicas fazem parte da trilha dele.</p>
-    <p class="led" style="font-size:.8rem;letter-spacing:.1em">DEMO 0.1 · ANDROID · WINDOWS · PT-BR / EN</p>
+    <a class="brand" href="#topo" aria-label="Chrome Dynasty - Truck Dekotora"><img src="a/brand-cd-128.webp" width="128" height="128" alt=""><img src="a/logo-480.webp" width="480" height="80" alt=""></a>
+    <p data-i18n="ft.p">Chrome Dynasty - Truck Dekotora é um jogo independente em desenvolvimento. Todas as imagens e vídeos desta página são capturas do jogo. A trilha sonora é original do jogo e toca só dentro dele.</p>
+    <p data-i18n="ft.f">Fontes: Saira Extra Condensed, Barlow Semi Condensed e Share Tech Mono (SIL Open Font License 1.1), as mesmas da interface do jogo.</p>
+    <p class="led" style="font-size:.85rem;letter-spacing:.1em">DEMO 0.1 · ANDROID · WINDOWS · PT-BR / EN</p>
   </div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-  <div class="modal-box">
-    <div class="modal-head"><b id="modalTitle" data-i18n="tr.h">Trailer</b><button class="close" type="button" id="modalClose" aria-label="Fechar" data-i18n-aria="tr.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <video id="trailer" controls playsinline preload="none" poster="a/trailer-poster.webp"></video>
-    <p data-i18n="tr.note">Teaser de 25 segundos montado com capturas do jogo, com a música da corrida noturna.</p>
+<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbCap" hidden>
+  <div class="modal-box steel">
+    <div class="modal-head"><b id="lbCap"></b><button class="keycap" type="button" id="lbClose" aria-label="Fechar" data-i18n-aria="lb.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
   </div>
 </div>
 
@@ -935,16 +974,16 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
   var DEMO_URL = "";   // link de download da demo; vazio = os botões levam à seção "Informações da demo"
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var EN = {
-    "skip":"Skip to content","nav":"Sections","n.play":"Gameplay","n.garage":"Garage","n.bosses":"Bosses","n.routes":"Routes","n.freight":"Freight","n.sound":"Sound",
-    "hero.a1":"Night race on the coast with a bus, a cargo truck, a ×10 style combo and the speedometer","hero.a2":"Night race seen from inside the cab, with curtain, dashboard and steering wheel","hero.a3":"Daytime race on the coast with a ×5 combo","hero.a4":"Main menu at a 24-hour truck stop, with a truck parked under neon and rain",
-    "hero.l1":"Night race","hero.l2":"Inside the cab","hero.l3":"Day race","hero.l4":"24-hour truck stop","hero.reel":"Game scenes","hero.pause":"Pause the slideshow","hero.resume":"Resume the slideshow",
+    "skip":"Skip to content","nav":"Sections","n.play":"Gameplay","n.garage":"Garage","n.bosses":"Bosses","n.routes":"Routes","n.freight":"Freight","n.sound":"Music",
     "hero.eyebrow":"Arcade Dekotora truck racing · Android & PC",
     "hero.lead":"Chrome, neon and diesel on the highways of Kantō. Take the job, beat your rival through live traffic and turn your truck into a work of art on wheels.",
-    "cta.play":"Play the demo","cta.trailer":"Watch the trailer","hero.badge":"Demo 0.1","hero.note":"In development · no public download yet","hero.cap":"In-game captures",
+    "cta.trailer":"Watch the trailer","cta.demo":"About the demo","cta.get":"Get the demo","hero.badge":"Demo 0.1","hero.note":"In development · no public download yet",
+    "tr.h":"Trailer","tr.ver":"Trailer version","tr.full":"75 s","tr.short":"15 s","tr.vert":"Vertical","tr.play":"Watch the trailer (with sound)",
+    "tr.note":"In-game footage, scored with the song of the Campaign's final stage. The video only loads, and only plays with sound, when you press play.",
     "dash.aria":"Demo in numbers","d.parts":"parts in the shop","d.slots":"slots","d.bodies":"truck bodies","d.cabs":"cabs","d.bosses":"bosses","d.stages":"Campaign stages","d.routes":"Kantō stretches","d.players":"online players",
     "p.play":"Gameplay","play.h":"Three lanes. One rival. One deadline.",
     "play.lead":"Every race is a duel of a few minutes through live traffic. You change lanes with taps: the first turns on the signal, the second moves. There's no ram button. Steering into an occupied lane is the hit.",
-    "play.a1":"Night race on the coast with a ×10 style combo, rear-view mirror and speedometer","play.c1":"Shōnan Coast at night, ×10 style combo",
+    "play.a1":"Night race on the coast with a style combo, rear-view mirror and speedometer","play.c1":"Shōnan Coast at night, with the race HUD",
     "play.a2":"The same race on a phone, with big arrows, throttle and brake on screen","play.c2":"On mobile: arrows, throttle and brake on screen",
     "play.a3":"View from inside the cab at night, with curtain, dashboard and steering wheel","play.c3":"In-cab camera with a working dashboard",
     "f1.t":"Real weight","f1.d":"A heavy truck shoves a light one into the next lane. The light one accelerates harder and bounces back.",
@@ -955,12 +994,14 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     "f6.t":"Road events","f6.d":"Crashes ahead, roadworks, lane closures and toll plazas.",
     "f7.t":"Passing and horn","f7.d":"Flashing the high beams scares traffic out of the way. The horn clears a car when it has somewhere to go.",
     "f8.t":"Slipstream and combo","f8.d":"Tailing the rival gives you a pull. Back-to-back overtakes fill the style combo.",
-    "clip.1":"Gameplay: changing lanes in traffic","clip.2":"Gameplay: crash and shove",
-    "clip.note":"Both videos come from an earlier build of the demo, with the old HUD. The images on this page are in-game captures.",
+    "clip.1":"Changing lanes in traffic, at night on the coast","clip.2":"A crash, flying parts and damage on the HUD",
     "ctl.h":"Controls","ctl.a":"Action","ctl.m":"Mobile","ctl.k":"Keyboard","ctl.g":"Gamepad",
     "ctl.1":"Change lanes","ctl.1m":"Big arrows","ctl.1g":"Left stick","ctl.2":"Throttle","ctl.2m":"GO button","ctl.2g":"Right trigger","ctl.3":"Brake","ctl.3m":"BRAKE button","ctl.3g":"Left trigger",
-    "ctl.4m":"P button","ctl.space":"Space","ctl.5":"Horn","ctl.5m":"HORN button","ctl.6":"Look back and to the sides","ctl.6m":"Eye button","ctl.6g":"Right stick","ctl.7":"Camera and cab view","ctl.7m":"Icons at the top",
+    "ctl.4m":"P button","ctl.space":"Space","ctl.5":"Horn","ctl.5m":"HORN button","ctl.6":"Look back and to the sides","ctl.6m":"Eye button","ctl.6g":"Right stick","ctl.7":"Camera and cab view","ctl.7m":"Camera and steering-wheel buttons",
     "p.garage":"Garage","gar.h":"Build the truck of your dreams","gar.lead":"Swap the cab, body, paint, lights and mechanics. Everything shows up on the 3D truck before you buy.","gar.aria":"Garage in numbers",
+    "bd.loopa":"Truck built in the garage spinning 360 degrees with the neon lit","bd.cap":"Building it in the garage: part by part, up to the spin with the neon lit","bd.h":"From factory truck to Dekotora",
+    "bd.p":"Visor, deck with andon, LED outline, murals, skirts, wheels and underglow. Every purchase shows up on the truck right away, by day or by night.",
+    "bd.full":"Watch the full build · 38 s","bd.back":"Back to the spin","bd.note":"The spin above has no sound. The full build only plays, with the game's sound, when you press play.",
     "gal.aria":"Garage gallery","gal.prev":"Previous image","gal.next":"Next image",
     "cmp.h":"Compare","cmp.aria":"Comparisons","cmp.t1":"Day × night","cmp.t2":"Pink × cyan neon","cmp.range":"Drag to compare",
     "trade.h":"Every part is a choice","trade.1":"+ Fame","trade.1d":"Intact parts add Highlight and a pay bonus.","trade.2":"+ Armor","trade.2d":"Soaks up hits before the engine and the cargo.","trade.3":"+ Weight","trade.3d":"Less acceleration and grip, more shove.",
@@ -968,9 +1009,10 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     "mech.h":"Mechanics","mech.p":"Three engines (stock inline-six, tuned inline-six and V8), single or twin turbo, exhausts with their own sound, engine brake and sport tyres. From the stock engine to the twin-turbo V8, 0–100 km/h drops from 22 s to 14 s.",
     "p.bosses":"Rivals and bosses","boss.h":"The Chrome Dynasty",
     "boss.lead":"Seven kings rule seven stretches of the Kantō highway. Oyassan, the mechanic, used to be one of them. You're his apprentice, and you have to take them all down, up to the Oyabun at the top of the Hakone Pass.",
-    "boss.side":"The Campaign has 12 stages: the first five bosses come back for a rematch in a new truck before the two at the top accept the duel. Every boss has a voice of their own, lines before and after the race, and a guardian that rises behind their truck when the duel opens.",
+    "boss.side":"The Campaign has 12 stages: the first five bosses come back for a rematch with their level 2 truck before the two at the top accept the duel. Every boss has a voice of their own, lines before and after the race, and a guardian that rises behind their truck when the duel opens.",
     "car.aria":"Campaign bosses","car.dots":"Choose a boss","car.prev":"Previous boss","car.next":"Next boss",
     "b.n1":"Boss 1","b.n2":"Boss 2","b.n3":"Boss 3","b.n4":"Boss 4","b.n5":"Boss 5","b.n6":"Boss 6","b.n7":"Boss 7","b.truck":"Truck","b.where":"Duel","b.re":"Rematch","b.final":"Single duel",
+    "b.l1":"Level 1","b.l2":"Level 2","b.solo":"Single duel · no rematch","b.truckof":"Truck of {n}","b.open":"Open the large photo",
     "b1.alt":"Portrait of Daigo Tanaka","b1.t":"The Man from Naniwa","b1.q":"I came down from Naniwa and crushed this whole pass with this dragon! The road is mine!","b1.w":"Hakone Pass, night","b1.r":"Hakone Pass, dusk",
     "b2.alt":"Portrait of Reika Nakamura","b2.t":"The Pink Queen of the Viaduct","b2.q":"Look who survived the dragon. I'm Reika Nakamura, and this viaduct is my stage.","b2.w":"Tokyo Viaduct, dusk","b2.r":"Tokyo Viaduct, rainy night",
     "b3.alt":"Portrait of Takeshi Mori","b3.t":"The Steel Dragon","b3.q":"Not old: experienced. I've driven this coast since you didn't even dream of driving. Sun or storm.","b3.w":"Shōnan Coast, day with rain","b3.r":"Shōnan Coast, day",
@@ -982,60 +1024,56 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     "po.alt":"Portrait of Oyassan","po.r":"Mechanic","po.d":"The old man of the workshop. He was once one of the Seven and now looks after your truck.",
     "p.routes":"Routes and settings","rt.h":"Three stretches of Kantō","rt.lead":"Mountain, coastline and elevated city, each with its own scenery, traffic and events. Pick a stretch and a time of day.","rt.aria":"Stretches","rt.conds":"Time and weather",
     "rt.m":"Hakone Pass","rt.md":"Mountain, tight corners, a tunnel and a toll plaza. Where the Campaign begins and ends.","rt.c":"Shōnan Coast","rt.cd":"Coastal highway with beach, palm trees, harbor and dunes. Fast and open.","rt.v":"Tokyo Viaduct","rt.vd":"Elevated city, towers and signs. Heavy traffic and plenty of neon at night.",
-    "rt.alt0":"Hakone Pass by day, with a tunnel in the mountain","rt.cap0":"Hakone Pass · day",
     "cl.h":"Weather:","cl.p":"day, dusk, night and rainy night on any stretch. The Campaign adds day and dusk with rain, with lightning.","cl.h2":"Length:","cl.p2":"each Campaign stage lasts as long as its song, between 3 and 5 minutes.",
-    "p.freight":"Freight and progression","fr.h":"Freight pays for the chrome","fr.lead":"Outside the Campaign, the freight market offers contracts with cargo, weight, deadline and pay. What you haul changes how the truck drives and how much you earn.",
-    "fr.a1":"Freight market with timber and steel coil contracts","fr.c1":"Freight market: cargo, deadline, weight and pay",
+    "p.freight":"Freight and progression","fr.h":"Freight pays for the chrome","fr.lead":"Outside the Campaign, the freight market offers contracts with cargo, weight, deadline and pay, on ten routes, each with its own song. What you haul changes how the truck drives and how much you earn.",
+    "fr.a1":"Freight market with contract tags pinned to the steel plate and the sheet of the chosen job","fr.c1":"Freight market: cargo, route, deadline, weight and pay",
     "cg.h1":"Cargo","cg.h2":"Weight","cg.h3":"Pay","cg.h4":"Fragility","cg.1":"Ceramics","cg.2":"Electronics","cg.3":"Fuel (tanker only)","cg.4":"Food","cg.5":"Steel","cg.6":"Industrial parts","cg.7":"Timber","cg.8":"Grain","cg.9":"Gravel",
-    "fr.a2":"Victory screen with an S grade, performance, truck condition and freight receipt","fr.c2":"Results: grades from C to S, damage and pay",
+    "fr.a2":"Victory screen with a grade, a new record, performance, truck condition and a stamped freight receipt","fr.c2":"Results: grades from C to S, damage and pay",
     "rc.aria":"Freight receipt from the capture","rc.paid":"PAID","rc.h":"Freight receipt","rc.1":"Freight","rc.2":"Cargo loss","rc.3":"Position bonus (1st)","rc.4":"Fame bonus (+118)","rc.5":"Payment received",
     "pg.1":"Fame","pg.1d":"Intact parts and good races earn Fame, which opens stages and bosses.","pg.2":"Grades and records","pg.2d":"Every stretch keeps your best time. Grades go from C to S.",
     "pg.3":"Truck bodies","pg.3d":"Box bodies carry closed cargo, tarp and dump bodies carry bulk, and only the tanker carries fuel.","pg.4":"Workshop","pg.4d":"Whatever broke in the race comes home with you, and repairs come out of your pocket.",
-    "fr.note":"Economy under review: prices, pay and progression pace may still change before launch.",
+    "fr.note":"Economy under review: pay and progression pace may still change before launch.",
     "mp.h":"Convoy with friends","mp.lead":"Up to four trucks on the same road. Phone players race with PC players.",
     "mp.1":"Create a room","mp.1d":"Pick the route, time of day, weather and whether road events are on.","mp.2":"Share the code","mp.2d":"Six letters, typed in by your friends on a phone or PC.",
     "mp.3":"Race","mp.3d":"Bots fill empty slots. The server decides crashes and damage, so everyone sees the same race. Whatever breaks goes back to your garage.",
     "mp.a":"Main menu at a 24-hour truck stop, with a truck parked under neon and rain","mp.c":"Main menu: the 24-hour truck stop",
-    "p.sound":"Music and sound","snd.h":"Diesel, air horns and an original soundtrack","snd.lead":"Every Campaign stage has its own song, and the race lasts as long as it does. Listen to some of the soundtrack. Nothing plays until you press play.",
-    "r.prev":"Previous track","r.play":"Play","r.pause":"Pause","r.next":"Next track","r.seek":"Track position",
+    "p.sound":"Music and sound","snd.h":"Diesel, air horns and an original soundtrack","snd.lead":"Every Campaign stage has its own song, and the race lasts as long as it does. The soundtrack is original and plays inside the game; here are the names.",
+    "sl.h":"Campaign soundtrack","sl.sub":"12 stages · 12 songs · the race lasts as long as the song","sl.r1":"Daigo Tanaka · rematch","sl.r2":"Reika Nakamura · rematch","sl.r3":"Takeshi Mori · rematch","sl.r4":"Ren Kurogane · rematch","sl.r5":"Miyuki Kanzaki · rematch","sl.fin":"Daichi Shirogane · final",
+    "sl.more":"Plus: ten songs for the freight routes, the Chrome Dynasty signature and the tracks for the menu (city pop), the garage (chill), the day race (rock), the night race (synthwave), the boss duel (enka rock), the online lobby and the results.",
     "sf.1":"An engine that responds","sf.1d":"Layered diesel sound that follows engine speed and load.","sf.2":"Exhausts with their own voice","sf.2d":"Every workshop exhaust changes the rumble. The turbo whistles as it spools and lets out a \"pssh\" when you lift.",
     "sf.3":"Musical air horns","sf.3d":"Melodic air horns, picked in the garage.","sf.4":"Bosses who talk","sf.4d":"Every boss has their own voice in Japanese, with Portuguese or English subtitles, before, during and after the race.",
-    "sf.5":"A song for every stage","sf.5d":"Twelve songs in the Campaign, one per stage, plus the menu, garage and race tracks.",
-    "snd.a":"Daytime race on the coast with a ×5 combo","snd.c":"Race HUD in English (switch the language at the top to see it in Portuguese)",
-    "p.demo":"Demo information","dm.h":"This is a demo","dm.lead":"Chrome Dynasty is in active development. The current build is 0.1, a test build for Android and Windows. Numbers, names and prices may change before launch.",
-    "dm.ok":"Playable now","dm.o1":"Kantō Campaign with 12 stages, 7 bosses, dialogue and voices","dm.o2":"Choice of driver: Kaito or Aiko","dm.o3":"Freight market with 9 cargo types","dm.o4":"Full garage: model, decoration, mechanics, repair and interior",
-    "dm.o5":"3 stretches with 4 weather settings, plus 2 rainy ones in the Campaign","dm.o6":"In-cab camera","dm.o7":"Multiplayer by room code, phones and PCs together","dm.o8":"Quick race, driving diary and records","dm.o9":"Text in Portuguese and English",
-    "dm.w":"Still being tuned","dm.w1":"Performance across phones of different tiers","dm.w2":"New economy ready but still switched off for testing","dm.w3":"Account, cloud saves and shop: being planned","dm.w4":"Only the Kantō region exists for now","dm.w5":"Installer size above target",
+    "sf.5":"A song for every stage","sf.5d":"Twelve songs in the Campaign, one per stage, plus the menu, garage, race and freight tracks.",
+    "snd.a":"Daytime race on the coast with the race HUD in English","snd.c":"Race HUD in English (switch the language at the top to see it in Portuguese)",
+    "p.demo":"Demo information","dm.h":"This is a demo","dm.lead":"Chrome Dynasty is in active development. The current build is 0.1, a test build for Android and Windows. Numbers and names may change before launch.",
+    "dm.ok":"Playable now","dm.o1":"Kantō Campaign with 12 stages, 7 bosses, dialogue and voices","dm.o2":"Choice of driver: Kaito or Aiko","dm.o3":"Freight market with 9 cargo types and 10 routes","dm.o4":"Full garage: model, decoration, mechanics, repair and interior",
+    "dm.o5":"3 stretches with 4 weather settings, plus 2 rainy ones in the Campaign","dm.o6":"In-cab camera, on PC and on phones","dm.o7":"Multiplayer by room code, phones and PCs together","dm.o8":"Quick race, driving diary and records","dm.o9":"Text in Portuguese and English",
+    "dm.w":"Still being tuned","dm.w1":"Performance across phones of different tiers","dm.w2":"Economy and progression pace","dm.w3":"Account and cloud-saved profile","dm.w4":"Only the Kantō region exists for now","dm.w5":"Installer size",
     "dm.how":"How to play","dm.howp":"The public demo download isn't open yet. When it opens, the link will appear here. In the meantime, watch the trailer.",
-    "rm.h":"What's coming down the road","rm.lead":"A summary of today's plan. Items marked \"under study\" still depend on testing and may change.",
-    "rm.s1":"Done","rm.t1":"Game foundation","rm.1a":"Racing against a rival, traffic, events and crashes with damage","rm.1b":"3D garage with 275 parts and the cab interior","rm.1c":"12-stage Campaign with boss voices","rm.1d":"Multiplayer with a dedicated server and cross-play",
-    "rm.s2":"Now","rm.t2":"Getting ready to launch","rm.2a":"Test the new economy and progression pace","rm.2b":"Plan accounts, saves and the shop","rm.2c":"Measure and optimize on phones","rm.2d":"Shrink the installer",
-    "rm.s3":"Next","rm.t3":"Android launch","rm.3a":"Closed test with invited players","rm.3b":"Launch on Google Play","rm.3c":"Cloud-saved profile",
-    "rm.s4":"Later · under study","rm.t4":"New seasons","rm.4a":"Season 2: United States","rm.4b":"Seasons 3 and 4: Brazil and Europe, in whichever order the game calls for","rm.4c":"New bosses, stretches and trucks in each region","rm.4d":"New truck parts, styled after each place","rm.4e":"iOS version, further down the road",
-    "rm.b":"Under study","rm.m.h":"New mode: precious cargo","rm.m.p":"A high-value delivery you can attempt once a day. Four tuned cars with neon try to crash into you so your truck never arrives. To win, you must deliver the cargo still in good condition. Here your truck's weight, zone damage, high beams and horn make all the difference.",
+    "rm.h":"What's coming down the road","rm.lead":"Today's plan, with no dates. Items marked \"under study\" still depend on testing and may change.",
+    "rm.s1":"Now","rm.1a":"Closed test with invited players","rm.1b":"Then, launch on Google Play","rm.1c":"Cloud-saved profile",
+    "rm.s2":"Future · no date","rm.2a":"A version for iPhone and iPad, further down the road",
+    "rm.s3":"Seasons","rm.t3":"New regions","rm.3a":"<b>Season 1 (today):</b> Japan, the Kantō region","rm.3b":"<b>Season 2:</b> United States","rm.3c":"<b>Seasons 3 and 4:</b> Brazil and Europe, in whichever order the game calls for","rm.3d":"In each region: new bosses, stretches and trucks, and parts styled after the place",
+    "rm.b":"Under study","rm.m.h":"New mode: precious cargo","rm.m.p":"A high-value delivery, once a day. Four tuned cars with green neon come to ram your truck so it never arrives. If cargo damage goes past 70%, the delivery fails on the spot and you lose everything; to win, reach the destination with the cargo intact enough. Here your truck's weight, zone damage, live cargo, high beams and horn make all the difference.",
     "rm.i.h":"More ideas on the road","rm.i1":"Daily freight: the same route and cargo for everyone, with a leaderboard","rm.i2":"Friends' ghosts: race a friend's best time","rm.i3":"Group escort: in multiplayer, one hauls the cargo and the others protect it","rm.i4":"Truck meet: a show with voting for the best-looking truck","rm.i5":"Crews: a shared garage and a leaderboard among friends","rm.i6":"More weather and times of day, like snow and fog","rm.i7":"Photo mode, to show off your truck",
     "fin.p":"Next exit","fin.h":"The road is calling","fin.lead":"Build your truck, take the job and challenge the Chrome Dynasty.",
-    "ft.p":"Chrome Dynasty - Truck Dekotora is an independent game in development. Every image and video on this page is an in-game capture, and the music is part of its soundtrack.",
-    "tr.h":"Trailer","tr.close":"Close","tr.note":"A 25-second teaser cut from in-game captures, scored with the night-race track."
+    "ft.p":"Chrome Dynasty - Truck Dekotora is an independent game in development. Every image and video on this page is an in-game capture. The soundtrack is original to the game and only plays inside it.",
+    "ft.f":"Fonts: Saira Extra Condensed, Barlow Semi Condensed and Share Tech Mono (SIL Open Font License 1.1), the same as the game's interface.",
+    "lb.close":"Close"
   };
   var TXT = {
     pt:{gal:["Decoração por encaixe, com ficha de peso e proteção","7 cabines que servem em qualquer carroceria","O Oyassan recebe você na garagem","Lona estampada: o tigre do Takeshi Mori","Neon de chão com cores e modos de piscar","Interior decorado, na câmera da cabine","Cabine americana com painel digital"],
         cmp:[{a:"Noite",b:"Dia",c:"O mesmo caminhão de chefe: à noite, toda a decoração acende."},{a:"Neon rosa",b:"Neon ciano",c:"A mesma peça em outra cor. O neon de chão tem 11 cores e 4 modos de piscar."}],
         rt:{day:"Dia",night:"Noite",cab:"Da cabine, de dia",rain:"Noite com chuva",dusk:"Entardecer",mountain:"Serra de Hakone",coast:"Costa de Shōnan",viaduct:"Viaduto de Tóquio",
-            alt:{mountain:"Serra de Hakone, rodovia na montanha com túnel",coast:"Costa de Shōnan, rodovia com placas e o porto ao fundo",viaduct:"Viaduto de Tóquio, pista elevada entre prédios"}},
-        tracks:["Vinheta","Menu · city pop","Corrida noturna · synthwave","Corrida de dia · rock","Garagem · chill","Duelo de chefe · enka rock","Tema do Daigo Tanaka (trecho)","Tema da Reika Nakamura (trecho)","Tema do Daichi Shirogane (trecho)"],
-        idle:"Aperte o play", ost:"Trilha do jogo", play:"Tocar", pause:"Pausar", trailer:"a/trailer-pt.mp4"},
+            alt:{mountain:"Serra de Hakone, rodovia na montanha com túnel",coast:"Costa de Shōnan, rodovia com placas e o porto ao fundo",viaduct:"Viaduto de Tóquio, pista elevada entre prédios"}}},
     en:{gal:["Decoration by slot, with weight and armor stats","7 cabs that fit any truck body","Oyassan welcomes you to the garage","Printed tarp: Takeshi Mori's tiger","Underglow with colors and flash modes","Decorated interior, from the in-cab camera","American cab with a digital dashboard"],
         cmp:[{a:"Night",b:"Day",c:"The same boss truck: at night, every piece of decoration lights up."},{a:"Pink neon",b:"Cyan neon",c:"The same part in another color. Underglow comes in 11 colors and 4 flash modes."}],
         rt:{day:"Day",night:"Night",cab:"From the cab, by day",rain:"Rainy night",dusk:"Dusk",mountain:"Hakone Pass",coast:"Shōnan Coast",viaduct:"Tokyo Viaduct",
-            alt:{mountain:"Hakone Pass, mountain highway with a tunnel",coast:"Shōnan Coast, highway with signs and the harbor behind",viaduct:"Tokyo Viaduct, elevated road between towers"}},
-        tracks:["Signature","Menu · city pop","Night race · synthwave","Day race · rock","Garage · chill","Boss duel · enka rock","Daigo Tanaka's theme (excerpt)","Reika Nakamura's theme (excerpt)","Daichi Shirogane's theme (excerpt)"],
-        idle:"Press play", ost:"Game soundtrack", play:"Play", pause:"Pause", trailer:"a/trailer-en.mp4"}
+            alt:{mountain:"Hakone Pass, mountain highway with a tunnel",coast:"Shōnan Coast, highway with signs and the harbor behind",viaduct:"Tokyo Viaduct, elevated road between towers"}}}
   };
   var lang = "pt";
 
   /* ---------- idioma ---------- */
-  var PT = {};
+  var PT = {"cta.get":"Baixe a demo","bd.back":"Voltar ao giro","b.truckof":"Caminhão de {n}","b.open":"Abrir a foto grande"};
   function collect(){
     document.querySelectorAll("[data-i18n]").forEach(function(el){ PT[el.dataset.i18n] = el.innerHTML; });
     document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ PT[el.dataset.i18nAlt] = el.getAttribute("alt"); });
@@ -1055,12 +1093,62 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     });
     document.getElementById("lang-pt").setAttribute("aria-pressed", String(lang === "pt"));
     document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
-    showGal(gi, true); setCmp(ci); renderRoute(); renderPlaylist(); updatePlayUi(); updateHeroUi();
+    showGal(gi, true); setCmp(ci); renderRoute(); labelTrucks(); demoLabels(); buildUi(); trailerLang();
     try { localStorage.setItem("cd-lang", lang); } catch(e) {}
   }
 
   /* ---------- botões da demo ---------- */
+  function demoLabels(){
+    if (!DEMO_URL) return;
+    document.querySelectorAll("[data-demo-label]").forEach(function(s){ s.textContent = t("cta.get"); });
+  }
   if (DEMO_URL) document.querySelectorAll("[data-demo-link]").forEach(function(a){ a.href = DEMO_URL; a.target = "_blank"; a.rel = "noopener"; });
+
+  /* ---------- vídeos: só um com som por vez ---------- */
+  var allVids = Array.prototype.slice.call(document.querySelectorAll("video"));
+  allVids.forEach(function(v){
+    v.addEventListener("play", function(){ if (v.muted) return; allVids.forEach(function(o){ if (o !== v && !o.muted && !o.paused) o.pause(); }); });
+  });
+
+  /* ---------- trailer (hero) ---------- */
+  var TRV = {full:"", s15:"-15s", vert:"-vertical"}, trv = "full";
+  var scr = document.getElementById("trailer"), tv = document.getElementById("trailerVid"), tvPlay = document.getElementById("tvPlay");
+  function trailerSrc(){ return "a/trailer-" + lang + TRV[trv] + ".mp4"; }
+  function trailerReset(){ tv.pause(); tv.removeAttribute("src"); tv.load(); tv.controls = false; scr.classList.remove("on"); tv.dataset.video = trailerSrc(); }
+  function playTrailer(){
+    var src = trailerSrc();
+    if (tv.getAttribute("src") !== src) tv.setAttribute("src", src);
+    tv.controls = true; scr.classList.add("on");
+    var p = tv.play(); if (p && p.catch) p.catch(function(){});
+  }
+  function trailerLang(){ if (tv.paused) trailerReset(); }
+  tvPlay.addEventListener("click", playTrailer);
+  document.querySelectorAll("[data-tv]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var was = !tv.paused; trv = b.dataset.tv;
+      document.querySelectorAll("[data-tv]").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+      scr.classList.toggle("vertical", trv === "vert");
+      trailerReset(); if (was) playTrailer();
+    });
+  });
+  document.querySelectorAll("[data-trailer]").forEach(function(b){
+    b.addEventListener("click", function(){ scr.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"}); playTrailer(); });
+  });
+
+  /* ---------- montagem na garagem ---------- */
+  var bLoop = document.getElementById("buildLoop"), bFull = document.getElementById("buildFull"), bBtn = document.getElementById("buildToggle"), bTxt = document.getElementById("buildToggleTxt"), bFullOn = false, bUserPaused = false;
+  function buildUi(){ bTxt.textContent = t(bFullOn ? "bd.back" : "bd.full"); bBtn.setAttribute("aria-pressed", String(bFullOn)); }
+  bBtn.addEventListener("click", function(){
+    bFullOn = !bFullOn;
+    bLoop.hidden = bFullOn; bFull.hidden = !bFullOn;
+    if (bFullOn){ bLoop.pause(); var p = bFull.play(); if (p && p.catch) p.catch(function(){}); }
+    else { bFull.pause(); if (!reduce && !bUserPaused) { var q = bLoop.play(); if (q && q.catch) q.catch(function(){}); } }
+    bTxt.removeAttribute("data-i18n"); buildUi();
+  });
+  if (reduce){ bLoop.removeAttribute("autoplay"); bLoop.pause(); bLoop.controls = true; }
+  else if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (bFullOn) return; if (e.isIntersecting){ var p = bLoop.play(); if (p && p.catch) p.catch(function(){}); } else bLoop.pause(); }); }, {threshold:.2}).observe(bLoop);
+  }
 
   /* ---------- galeria da garagem ---------- */
   var GAL = ["g-slots","g-cab","g-mech","g-tarp","neon-pink","g-int-night","g-int-day"];
@@ -1084,8 +1172,7 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
   }
   document.getElementById("galPrev").addEventListener("click", function(){ showGal(gi - 1); });
   document.getElementById("galNext").addEventListener("click", function(){ showGal(gi + 1); });
-  var gal = document.getElementById("gallery");
-  gal.addEventListener("keydown", function(e){ if (e.key === "ArrowLeft"){ showGal(gi - 1); e.preventDefault(); } else if (e.key === "ArrowRight"){ showGal(gi + 1); e.preventDefault(); } });
+  document.getElementById("gallery").addEventListener("keydown", function(e){ if (e.key === "ArrowLeft"){ showGal(gi - 1); e.preventDefault(); } else if (e.key === "ArrowRight"){ showGal(gi + 1); e.preventDefault(); } });
   (function swipe(el, onL, onR){
     var x0 = null;
     el.addEventListener("pointerdown", function(e){ if (e.pointerType !== "mouse") x0 = e.clientX; });
@@ -1121,14 +1208,39 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     var k = curCard();
     dots.querySelectorAll("button").forEach(function(b, i){
       b.setAttribute("aria-current", String(i === k));
-      var nm = cards[i].querySelector(".name").textContent; b.setAttribute("aria-label", nm);
+      b.setAttribute("aria-label", cards[i].querySelector(".name").textContent);
     });
   }
   track.addEventListener("scroll", function(){ window.requestAnimationFrame(syncDots); }, {passive:true});
   document.getElementById("carPrev").addEventListener("click", function(){ goCard(curCard() - 1); });
   document.getElementById("carNext").addEventListener("click", function(){ goCard(curCard() + 1); });
-  track.addEventListener("keydown", function(e){ if (e.key === "ArrowLeft"){ goCard(curCard() - 1); e.preventDefault(); } else if (e.key === "ArrowRight"){ goCard(curCard() + 1); e.preventDefault(); } });
+  track.addEventListener("keydown", function(e){ if (e.target !== track) return; if (e.key === "ArrowLeft"){ goCard(curCard() - 1); e.preventDefault(); } else if (e.key === "ArrowRight"){ goCard(curCard() + 1); e.preventDefault(); } });
   syncDots();
+
+  /* ---------- caminhões dos chefes: foto grande ---------- */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lbClose = document.getElementById("lbClose"), lbLast = null;
+  function truckLabel(b){
+    var name = b.closest(".boss").querySelector(".name").textContent;
+    return t("b.truckof").replace("{n}", name) + " · " + b.querySelector("span").textContent;
+  }
+  function labelTrucks(){
+    document.querySelectorAll(".truck[data-truck]").forEach(function(b){
+      var l = truckLabel(b); b.querySelector("img").alt = l; b.setAttribute("aria-label", l + " · " + t("b.open"));
+    });
+  }
+  document.querySelectorAll(".truck[data-truck]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.dataset.truck; lbLast = b;
+      lbImg.srcset = "a/boss-truck-" + id + "-960.webp 960w, a/boss-truck-" + id + ".webp 1600w";
+      lbImg.sizes = "(max-width:1200px) 100vw, 1180px";
+      lbImg.src = "a/boss-truck-" + id + ".webp"; lbImg.alt = truckLabel(b); lbCap.textContent = truckLabel(b);
+      lb.hidden = false; lbClose.focus();
+    });
+  });
+  function closeLb(){ lb.hidden = true; if (lbLast) lbLast.focus(); }
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){ if (!lb.hidden && (e.key === "Escape")) closeLb(); if (!lb.hidden && e.key === "Tab"){ e.preventDefault(); lbClose.focus(); } });
 
   /* ---------- rotas ---------- */
   var ROUTES = {
@@ -1141,14 +1253,14 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     var L = TXT[lang].rt, list = ROUTES[curRoute], c = list[curCond];
     conds.innerHTML = "";
     list.forEach(function(it, i){
-      var b = document.createElement("button"); b.type = "button"; b.className = "key"; b.textContent = L[it[0]];
+      var b = document.createElement("button"); b.type = "button"; b.className = "keycap";
+      b.innerHTML = '<span class="lamp"></span><span></span>'; b.lastChild.textContent = L[it[0]];
       b.setAttribute("aria-pressed", String(i === curCond));
       b.addEventListener("click", function(){ curCond = i; renderRoute(); });
       conds.appendChild(b);
     });
     rtImg.srcset = srcset(c[1], c[2]); rtImg.src = "a/" + c[1] + "-" + c[2][c[2].length-1] + ".webp";
     rtImg.alt = L.alt[curRoute] + " · " + L[c[0]];
-    rtCap.removeAttribute("data-i18n"); rtImg.removeAttribute("data-i18n-alt");
     rtCap.textContent = L[curRoute] + " · " + L[c[0]];
     document.querySelectorAll(".route-btn").forEach(function(b){ var on = b.dataset.route === curRoute; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on) document.getElementById("routePanel").setAttribute("aria-labelledby", b.id); });
   }
@@ -1161,117 +1273,17 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
     });
   });
 
-  /* ---------- rádio ---------- */
-  var TRACKS = [["m-signature","0:14"],["m-menu_citypop","1:40"],["m-race_night_synthwave","1:40"],["m-race_day_rock","1:40"],["m-garage_chill","1:40"],["m-boss_enka_rock","1:40"],["m-f01","1:15","Otoko no Michi"],["m-f02","1:15","Onibi"],["m-f12","1:15","Kuroi Tabiji"]];
-  var audio = document.getElementById("audio"), radio = document.getElementById("radio"), pl = document.getElementById("playlist"), ti = 0, loaded = -1;
-  var rNow = document.getElementById("rNow"), rSub = document.getElementById("rSub"), rTime = document.getElementById("rTime"), rSeek = document.getElementById("rSeek"), rPlay = document.getElementById("rPlay"), rIcon = document.getElementById("rIcon");
-  function trackTitle(i){ return TRACKS[i][2] ? TRACKS[i][2] : TXT[lang].tracks[i]; }
-  function trackSub(i){ return TRACKS[i][2] ? TXT[lang].tracks[i] : TXT[lang].ost; }
-  function renderPlaylist(){
-    pl.innerHTML = "";
-    TRACKS.forEach(function(tr, i){
-      var li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
-      b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, "0") + '</span><span class="t"><b></b><small></small></span><span class="d">' + tr[1] + '</span>';
-      b.querySelector("b").textContent = trackTitle(i); b.querySelector("small").textContent = trackSub(i);
-      b.setAttribute("aria-current", String(i === ti));
-      b.addEventListener("click", function(){ if (i === ti && loaded === i){ toggle(); } else { load(i); audio.play().catch(function(){}); } });
-      li.appendChild(b); pl.appendChild(li);
-    });
-  }
-  function load(i){ ti = (i + TRACKS.length) % TRACKS.length; audio.src = "a/" + TRACKS[ti][0] + ".mp3"; loaded = ti; rSeek.value = 0; updatePlayUi(); renderPlaylist(); }
-  function toggle(){ if (loaded < 0){ load(ti); } if (audio.paused) audio.play().catch(function(){}); else audio.pause(); }
-  function fmt(s){ s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
-  function updatePlayUi(){
-    var playing = !audio.paused && loaded >= 0;
-    radio.classList.toggle("playing", playing);
-    rIcon.innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 4.5v15l12.5-7.5z"/>';
-    rPlay.setAttribute("aria-label", playing ? TXT[lang].pause : TXT[lang].play);
-    rNow.textContent = loaded >= 0 ? trackTitle(ti) : "Chrome Dynasty";
-    rSub.textContent = loaded >= 0 ? trackSub(ti) : TXT[lang].idle;
-  }
-  rPlay.addEventListener("click", toggle);
-  document.getElementById("rPrev").addEventListener("click", function(){ var was = !audio.paused; load(ti - 1); if (was) audio.play().catch(function(){}); });
-  document.getElementById("rNext").addEventListener("click", function(){ var was = !audio.paused; load(ti + 1); if (was) audio.play().catch(function(){}); });
-  audio.addEventListener("play", updatePlayUi); audio.addEventListener("pause", updatePlayUi);
-  audio.addEventListener("timeupdate", function(){ rTime.textContent = fmt(audio.currentTime); if (audio.duration) rSeek.value = Math.round(audio.currentTime / audio.duration * 1000); });
-  audio.addEventListener("ended", function(){ load(ti + 1); audio.play().catch(function(){}); });
-  rSeek.addEventListener("input", function(){ if (loaded < 0) load(ti); if (audio.duration) audio.currentTime = rSeek.value / 1000 * audio.duration; });
-
-  /* ---------- trailer ---------- */
-  var modal = document.getElementById("modal"), vid = document.getElementById("trailer"), lastFocus = null;
-  function openTrailer(){
-    lastFocus = document.activeElement; modal.hidden = false;
-    var src = TXT[lang].trailer; if (vid.getAttribute("src") !== src){ vid.setAttribute("src", src); }
-    if (!audio.paused) audio.pause();
-    document.getElementById("modalClose").focus();
-    vid.play().catch(function(){});
-  }
-  function closeTrailer(){ vid.pause(); modal.hidden = true; if (lastFocus) lastFocus.focus(); }
-  document.querySelectorAll("[data-trailer]").forEach(function(b){ b.addEventListener("click", openTrailer); });
-  document.getElementById("modalClose").addEventListener("click", closeTrailer);
-  modal.addEventListener("click", function(e){ if (e.target === modal) closeTrailer(); });
-  document.addEventListener("keydown", function(e){
-    if (modal.hidden) return;
-    if (e.key === "Escape") closeTrailer();
-    if (e.key === "Tab"){ var f = [document.getElementById("modalClose"), vid]; var i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
-  });
-  document.querySelectorAll("#jogo video").forEach(function(v){ v.addEventListener("play", function(){ if (!audio.paused) audio.pause(); }); });
-
-  /* ---------- seção atual no menu ---------- */
+  /* ---------- seção atual no menu + entrada suave ---------- */
   var links = document.querySelectorAll(".gantry nav a");
   if ("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting){ links.forEach(function(a){ a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + e.target.id)); }); } });
     }, {rootMargin:"-45% 0px -50% 0px"});
     ["jogo","garagem","chefes","rotas","fretes","multiplayer","som","demo","roadmap"].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
-
-    /* entrada suave: só desloca (o conteúdo nunca fica invisível) e só o que está abaixo da tela */
     if (!reduce){
       var rv = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.remove("pre"); rv.unobserve(e.target); } }); }, {rootMargin:"0px 0px -8% 0px"});
       document.querySelectorAll(".reveal").forEach(function(el){ if (el.getBoundingClientRect().top > window.innerHeight){ el.classList.add("pre"); rv.observe(el); } });
     }
-  }
-
-  /* ---------- parallax discreto no hero ---------- */
-  var art = document.getElementById("heroArt"), ticking = false;
-  if (!reduce && art){
-    window.addEventListener("scroll", function(){
-      if (ticking) return; ticking = true;
-      window.requestAnimationFrame(function(){ var y = Math.min(window.scrollY, 900); art.style.transform = "translate3d(0," + (y * 0.18).toFixed(1) + "px,0) scale(" + (1 + y * 0.00008).toFixed(4) + ")"; ticking = false; });
-    }, {passive:true});
-  }
-
-  /* ---------- hero: cenas do jogo ---------- */
-  var hero = document.querySelector(".hero"), slides = document.querySelectorAll(".slide"), chips = document.querySelectorAll(".chip"), hToggle = document.getElementById("heroToggle"), hIcon = document.getElementById("heroIcon"), reelUi = document.getElementById("reelUi");
-  var hi = 0, hTimer = null, hAuto = !reduce, hHold = false, hSeen = true, DWELL = 6000;
-  var ICON_PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>', ICON_PLAY = '<path d="M7 4.5v15l12.5-7.5z"/>';
-  hero.style.setProperty("--dur", DWELL + "ms");
-  function heroStep(){
-    clearTimeout(hTimer);
-    if (hAuto && !hHold && hSeen && !document.hidden) hTimer = setTimeout(function(){ showHero(hi + 1); }, DWELL);
-  }
-  function showHero(i){
-    hi = (i + slides.length) % slides.length;
-    slides.forEach(function(sl, k){ sl.classList.toggle("on", k === hi); });
-    chips.forEach(function(c, k){
-      c.setAttribute("aria-current", String(k === hi));
-      var bar = c.querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
-    });
-    heroStep();
-  }
-  function updateHeroUi(){
-    hero.classList.toggle("manual", !hAuto);
-    hIcon.innerHTML = hAuto ? ICON_PAUSE : ICON_PLAY;
-    hToggle.setAttribute("aria-label", t(hAuto ? "hero.pause" : "hero.resume"));
-  }
-  chips.forEach(function(c){ c.addEventListener("click", function(){ showHero(+c.dataset.slide); }); });
-  hToggle.hidden = reduce;
-  hToggle.addEventListener("click", function(){ hAuto = !hAuto; if (hAuto) showHero(hi); else clearTimeout(hTimer); updateHeroUi(); });
-  reelUi.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse"){ hHold = true; hero.classList.add("hold"); clearTimeout(hTimer); } });
-  reelUi.addEventListener("pointerleave", function(){ if (hHold){ hHold = false; hero.classList.remove("hold"); showHero(hi); } });
-  document.addEventListener("visibilitychange", function(){ if (document.hidden) clearTimeout(hTimer); else showHero(hi); });
-  if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if (v !== hSeen){ hSeen = v; if (v) showHero(hi); else clearTimeout(hTimer); } }, {threshold:.15}).observe(hero);
   }
 
   /* ---------- números do painel: contagem ao aparecer ---------- */
@@ -1300,8 +1312,7 @@ footer .wrap{display:flex;flex-direction:column;gap:12px}
 
   /* ---------- início ---------- */
   collect();
-  PT["hero.resume"] = "Retomar a apresentação";
-  showGal(0, true); setCmp(0); renderRoute(); renderPlaylist(); updatePlayUi(); updateHeroUi(); showHero(0);
+  showGal(0, true); setCmp(0); renderRoute(); labelTrucks(); demoLabels(); buildUi(); trailerReset();
   document.getElementById("lang-pt").addEventListener("click", function(){ setLang("pt"); });
   document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
   var saved = null; try { saved = localStorage.getItem("cd-lang"); } catch(e) {}
