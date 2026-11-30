@@ -49,6 +49,8 @@ Real-money purchases and the VIP subscription are **optional** and follow the [P
 ## 10. Online play
 Online play brings 2 to 4 people together by room code, with no chat. It depends on a server and the internet and may be interrupted, maintained or shut down. The server decides collisions, damage and results.
 
+**Chat** (room, global and guild), guilds and ranked matches are planned. They will only be enabled with their own rules, reporting, blocking and age limits, and these Terms will be updated first.
+
 ## 11. Health and safety
 The Game has **flashing lights, lightning and glare**. If you have epilepsy or light sensitivity, ask a doctor first, enable "Reduce flashes" in Options and stop if you feel unwell. Take breaks. **The Game is fiction:** never imitate it in real traffic and never play while driving.
 

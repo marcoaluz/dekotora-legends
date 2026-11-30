@@ -34,6 +34,7 @@ Internet (sign-in and online) and vibration. Google's sign-in component also dec
 - **Supabase** (sign-in and database), region: {{regiao_supabase}};
 - **Google** (sign-in, Google Play, testers group and, when enabled, purchases and age signals);
 - **Online server provider:** {{empresa_servidor}};
+- the **payment provider** for PC purchases, once enabled (it receives payment data; we receive the order, product, price and status);
 - **Vercel** (website hosting) and **GitHub** (PC download), which log technical data such as IP addresses;
 - authorities, when required by law or a valid order.
 

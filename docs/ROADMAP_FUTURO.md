@@ -40,8 +40,10 @@ Roadmap do site (`site/chrome-dynasty-site-v3/chrome-dynasty-site/index.html`).
 
 ## Em breve (anunciado no site, T-531, Marco 2026-11-30)
 
-- **Ranked e ELO dentro do jogo.** Ainda sem projeto: depende de servidor público e do modo conta ligado
-  (`docs/DISTRIBUICAO.md`).
+- **Ranked e ELO, guildas e bate-papo (sala, geral e guilda).** Plano em `docs/ONLINE_PLANO.md` (T-536): depende de
+  servidor público, modo conta ligado, moderação (denúncia e bloqueio) e regras para 13 a 17 anos.
+- **Compras no PC** por provedor de pagamento, iguais às do celular; a demo não vende
+  (`docs/PUBLICACAO_E_PAGAMENTOS.md`).
 
 ## Fora do roadmap por enquanto
 

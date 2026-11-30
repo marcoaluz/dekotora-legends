@@ -2218,3 +2218,9 @@ Formato em `docs/AGENTES.md`.
 - Feito: tools/build_windows_installer.sh + tools/installer/chrome_dynasty.iss; build Windows de lançamento do commit d9532133 em builds/windows/ChromeDynasty.exe (553.126.472 B, sha256 ac90c220…5a2a). Instalador não gerado: Inno Setup ausente.
 - Validação: export.log sem ERROR; .exe aberto headless 900 quadros com APPDATA temporário: menu carregou, nenhum SCRIPT ERROR; client_config dentro, nenhum valor sb_secret_. Não testado com janela (visual) nem em outro PC.
 - Decisão pendente: instalar Inno Setup; completo x demo; esconder o modo de teste (Opções > Avançado) no release antes de publicar.
+
+## 2026-11-30 · T-537/T-538/T-539/T-540 · coordenador · CONCLUÍDA
+- Feito: pesquisa demo x completo, pré-registro e provedores de pagamento; DevAccess (modo de teste, interruptores e Modo Criador só na versão do Marco; demo nunca vende); site e minutas com ranked/guildas/chat em breve e compras no PC.
+- Arquivos: docs/PUBLICACAO_E_PAGAMENTOS.md, game/scripts/data/dev_access.gd + 6 scripts, test_dev_access_t538.gd, site, docs/legal.
+- Validação: --import limpo; --only= dev_access 5/5, options_t336 9/9, demo 7/7, shop_t489 14/14, economy 10/10 e 5/5, rivals_t314 8/9 (falha antiga test_json_store: número 1 volta 1.0). Chrome headless sem erro. Não testado num release exportado novo.
+- Decisão pendente: caminho A/B/C; países e provedor; empresa.

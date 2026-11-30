@@ -10,7 +10,8 @@ Chrome Dynasty: Truck Dekotora · versão {{versao}} · {{data}} · Vendedor: {{
 - Nenhuma compra é necessária para jogar a Campanha. Compras não dão velocidade nem vantagem mecânica.
 - Pagamento pendente: o item chega quando a loja confirmar.
 - Não recebeu? Escreva para {{email}} com o número do pedido (começa com "GPA.").
-- Na versão para PC não há vendas no momento.
+- Na versão para PC, as vendas (quando ativadas) serão processadas por um provedor de pagamento, identificado antes de você pagar. Valem as mesmas regras desta política; reembolso e cancelamento são pedidos ao provedor ou a {{email}}.
+- A **versão demo não vende nada**.
 
 ## 2. Direito de arrependimento e reembolso
 - **Consumidor no Brasil:** você pode desistir da compra feita pela internet em **7 dias** (Código de Defesa do Consumidor, art. 49). Peça pelo {{email}} ou pelo Google Play. Devolvemos o valor e o item volta a ficar bloqueado. Itens ainda não usados e gemas não gastas são devolvidos sem discussão; pedidos sobre o que já foi usado são analisados caso a caso, conforme a lei.
@@ -37,9 +38,9 @@ Chrome Dynasty: Truck Dekotora · versão {{versao}} · {{data}} · Vendedor: {{
 ## 5. Assinatura VIP
 - **O que é:** assinatura **mensal**, opcional. O jogo funciona sem ela.
 - **Preço:** o mostrado na tela da loja antes da confirmação, por mês.
-- **Renovação:** **renova automaticamente todo mês** e é cobrada pelo Google Play até você cancelar.
+- **Renovação:** **renova automaticamente todo mês** e é cobrada pela loja onde você assinou (Google Play; no PC, o provedor de pagamento) até você cancelar.
 - **Benefícios:** 1 vaga extra de caminhão; aceleração automática nas corridas online; 1 vale diário de oficina (peças comuns e incomuns); troca de nome 1 vez por semana; modo foto; 2º mecânico; 5 montagens salvas extras; 1 item visual por mês; selo VIP. Não dá iene, Fama, gemas nem velocidade.
-- **Como cancelar:** no [Google Play > Assinaturas](https://play.google.com/store/account/subscriptions?package=com.gdm.chromedynasty). Desinstalar o jogo **não** cancela.
+- **Como cancelar:** no [Google Play > Assinaturas](https://play.google.com/store/account/subscriptions?package=com.gdm.chromedynasty). Assinatura feita no PC: cancele na página do provedor de pagamento ou escreva para {{email}}. Desinstalar o jogo **não** cancela.
 - **Depois de cancelar:** o VIP vale até o fim do período já pago. Não há devolução proporcional, salvo quando a lei exigir (inclusive o arrependimento de 7 dias). Você mantém o que já recebeu e perde só as conveniências dali em diante. Caminhão que passar do limite de vagas fica bloqueado, não é apagado.
 - **Mudança de preço:** avisada antes, pelas regras do Google Play; se for preciso o seu aceite e você não aceitar, a assinatura não é cobrada pelo preço novo.
 - Não há teste grátis. Se um dia houver, as condições aparecerão antes.

@@ -30,7 +30,7 @@ que **não é advogado**.
 **Consumidor e comércio**
 
 5. Arrependimento de 7 dias em item digital e gema (CDC art. 49): a redação de `compras.md` §2 está correta?
-6. Decreto 7.962/2013: quais dados do fornecedor publicar sendo pessoa física? Vale abrir MEI (e ter endereço comercial)?
+6. Decreto 7.962/2013: quais dados do fornecedor publicar sendo pessoa física? Vale abrir empresa (e ter endereço comercial)?
 7. Cláusulas de encerramento (90 dias), mudança do jogo, limitação de responsabilidade e suspensão de conta.
 8. Caminhão acima do limite de vagas bloqueado ao cancelar o VIP: é abusivo?
 
@@ -63,7 +63,11 @@ que **não é advogado**.
 
 **Fiscal (contador)**
 
-21. Tributação do que o Google paga a pessoa física x MEI/empresa.
+21. Tributação do que o Google paga e das vendas no PC: pessoa física ou empresa (o MEI provavelmente não cobre
+    desenvolvimento de jogos).
+22. Vendas no PC (`docs/PUBLICACAO_E_PAGAMENTOS.md`): provedor como processador (Mercado Pago) ou revendedor oficial
+    (Xsolla), o que muda nos textos, nota fiscal e reembolso.
+23. Antes de ligar o bate-papo e as guildas: regras, guarda de registros, 13 a 17 anos (`docs/ONLINE_PLANO.md`).
 
 ## 3. Promessas que ainda precisam de código no jogo
 

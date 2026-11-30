@@ -118,8 +118,7 @@ ligado (o ELO precisa ser guardado e calculado no servidor).
 - A versão de lançamento **trava** todos os interruptores e `compra_real`: ninguém é cobrado.
 - **Não há cobrança de verdade integrada.** No Android é obrigatório usar o **Google Play Billing** (plugin,
   produtos na Play Console, conferência do recibo no servidor).
-- **No PC** o Google Play não cobra. Falta decidir: meio de pagamento próprio (Stripe, Mercado Pago...) ou comprar
-  só no Android e usar no PC pela conta.
+- **No PC** haverá compras por um provedor de pagamento (Marco, 2026-11-30): `docs/PUBLICACAO_E_PAGAMENTOS.md`. A demo não vende.
 - O plano **Hobby da Vercel é só para uso não comercial** ([regras](https://vercel.com/docs/limits/fair-use-guidelines)).
   Um jogo com compras tende a contar como comercial: plano Pro, ou mudar o site para Cloudflare Pages ou Netlify.
   Confirme os termos antes de ligar as vendas.

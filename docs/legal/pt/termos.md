@@ -47,6 +47,8 @@ Compras com dinheiro real e a assinatura VIP são **opcionais** e seguem a [Pol�
 ## 10. Online
 O online reúne de 2 a 4 pessoas por código de sala, sem bate-papo. Depende de servidor e de internet: pode haver quedas, manutenção ou encerramento. O servidor decide batidas, dano e resultado.
 
+Estão previstos **bate-papo** (da sala, geral e de guilda), guildas e partidas ranqueadas. Eles só serão ativados com regras próprias, denúncia, bloqueio e limites por idade, e estes Termos serão atualizados antes.
+
 ## 11. Saúde e segurança
 O Jogo tem **luzes que piscam, raios e clarões**. Se você tem epilepsia ou sensibilidade a luzes, fale com um médico antes de jogar, ligue "Reduzir clarões" nas Opções e pare ao sentir tontura ou mal-estar. Faça pausas. **O Jogo é ficção:** não repita no trânsito nada do que acontece nele e não jogue enquanto dirige.
 

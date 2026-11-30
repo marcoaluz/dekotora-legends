@@ -10,7 +10,8 @@ Chrome Dynasty: Truck Dekotora · version {{versao}} · {{data}} · Seller: {{re
 - No purchase is needed to play the Campaign. Purchases give no speed or mechanical advantage.
 - Pending payments are delivered once the store confirms them.
 - Missing item? Email {{email}} with the order number (starts with "GPA.").
-- The PC version currently sells nothing.
+- On PC, sales (once enabled) will be processed by a payment provider named before you pay. The same rules apply; ask the provider or {{email}} for refunds and cancellation.
+- The **demo version sells nothing**.
 
 ## 2. Withdrawal and refunds
 - **Consumers in Brazil** may withdraw from an online purchase within **7 days** (Consumer Protection Code, art. 49) by emailing {{email}} or through Google Play. We refund and the item is locked again. Unused items and unspent gems are refunded without question; requests about used content are assessed case by case as the law requires.
@@ -37,9 +38,9 @@ Chrome Dynasty: Truck Dekotora · version {{versao}} · {{data}} · Seller: {{re
 ## 5. VIP subscription
 - **What it is:** an optional **monthly** subscription. The game works without it.
 - **Price:** the monthly price shown in the shop before you confirm.
-- **Renewal:** it **renews automatically every month** and is charged through Google Play until you cancel.
+- **Renewal:** it **renews automatically every month** and is charged by the store where you subscribed (Google Play; on PC, the payment provider) until you cancel.
 - **Benefits:** 1 extra truck slot; auto throttle in online races; 1 daily workshop voucher (common and uncommon parts); weekly name change; photo mode; 2nd mechanic; 5 extra saved builds; 1 monthly cosmetic; VIP badge. No yen, Fame, gems or speed.
-- **How to cancel:** in [Google Play > Subscriptions](https://play.google.com/store/account/subscriptions?package=com.gdm.chromedynasty). Uninstalling does **not** cancel.
+- **How to cancel:** in [Google Play > Subscriptions](https://play.google.com/store/account/subscriptions?package=com.gdm.chromedynasty). A subscription bought on PC is cancelled on the payment provider's page or by emailing {{email}}. Uninstalling does **not** cancel.
 - **After cancelling:** VIP lasts until the end of the paid period. No pro-rata refund unless the law requires it. You keep what you received and lose only the conveniences from then on. A truck above your slot limit is locked, not deleted.
 - **Price changes** are announced in advance under Google Play rules; if your consent is required and you do not give it, you are not charged the new price.
 - There is no free trial. If one is ever offered, its terms will be shown first.

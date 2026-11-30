@@ -34,6 +34,7 @@ Internet (login e online) e vibração. O componente de login do Google também 
 - **Supabase** (login e banco de dados), região: {{regiao_supabase}};
 - **Google** (login, Google Play, grupo de testadores e, quando ativadas, compras e sinal de idade);
 - **Empresa do servidor do online:** {{empresa_servidor}};
+- o **provedor de pagamento** das compras no PC, quando ativadas (ele recebe os dados do pagamento; nós recebemos o pedido, o produto, o valor e o estado);
 - **Vercel** (hospedagem do site) e **GitHub** (download da versão de PC), que registram dados técnicos como o IP;
 - autoridades, quando a lei ou ordem válida exigir.
 

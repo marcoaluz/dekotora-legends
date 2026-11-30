@@ -5,6 +5,11 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-540 | Responder se o commit foi feito e salvar o que faltava (Marco 2026-11-30) | Marco | fácil | coordenador | concluída | 2026-11-30 | 2026-11-30 |
+| T-539 | Site e minutas: ranked/ELO, chat (local, geral, guild) e guildas "em breve"; compras também no PC; demo sem compras (Marco 2026-11-30) | Marco | médio | coordenador | concluída (site e minutas atualizados; falta Marco olhar) | 2026-11-30 | 2026-11-30 |
+| T-538 | Modo de teste (dinheiro infinito, tudo liberado, interruptores, editor de chefes) só para o Marco: fora da versão pública; demo nunca vende (Marco 2026-11-30) | Marco | médio | coordenador | concluída (commit 0a1ecf5e; teste dev_access_t538 5/5; falta conferir num release novo) | 2026-11-30 | 2026-11-30 |
+| T-537 | Compras no PC por provedor de pagamento, demo antes do jogo completo na Play Store e pré-registro: pesquisa e recomendação (Marco 2026-11-30) | Marco | médio | coordenador | concluída (docs/PUBLICACAO_E_PAGAMENTOS.md; Marco escolhe caminho A/B/C, países e empresa) | 2026-11-30 | 2026-11-30 |
+| T-536 | Plano do online: jogadores por servidor (medido), salas e fila, ranked/ELO, chat local/geral/guild, guildas, moderação, custos e fases; só documento, sem código do jogo (Marco 2026-11-30) | Marco | difícil | especialista | em andamento | 2026-11-30 | |
 | T-535 | Termos legais completos do jogo (todas as minutas necessárias, para o advogado conferir), páginas no site (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (minutas prontas; preencher docs/legal/dados.json e levar ao advogado) | 2026-11-30 | |
 | T-534 | Conferir o anúncio de políticas do Google Play de 29/10/2026 e dizer o que precisamos fazer (Marco 2026-11-30) | Marco | médio | coordenador | concluída (docs/POLITICAS_PLAY_2026-10.md; Marco: Japão até 01/12, comerciante até 01/02/2027) | 2026-11-30 | 2026-11-30 |
 | T-533 | Explicar login e jogar com amigos, e o caminho da publicação na Play (testadores, repositório, hospedagem), em `docs/DISTRIBUICAO.md` (Marco 2026-11-30) | Marco | médio | coordenador | concluída (docs/DISTRIBUICAO.md) | 2026-11-30 | 2026-11-30 |

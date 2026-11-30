@@ -7,6 +7,14 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-537 a T-539 · demo, compras no PC, modo de teste só seu (2026-11-30) — A CONFERIR
+
+- [ ] No seu APK de teste ou no Godot: Opções > Avançado continua com **modo de teste**, interruptores e Modo Criador.
+- [ ] Na versão pública (próximo `.exe` de lançamento) e na demo: Opções > Avançado mostra só a câmera livre.
+- [ ] Site: "Ranked, guildas e bate-papo: em breve" e compras no celular e no PC.
+- [ ] Leia `docs/PUBLICACAO_E_PAGAMENTOS.md` e responda: caminho A, B ou C; vender só no Brasil ou em vários países.
+- Atenção: APK de **depuração** entregue a outras pessoas leva o modo de teste junto.
+
 ## T-530 a T-535 · site, distribuição, políticas e termos (2026-11-30) — A CONFERIR
 
 **URGENTE (até 01/12):** se a sua conta de desenvolvedor Google vende (ou recebeu convite no e-mail / Play Console /
