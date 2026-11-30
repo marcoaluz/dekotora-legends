@@ -2432,7 +2432,7 @@ Armadilhas:
   valide rodando a cena. Class_name nova em `scripts/cinema/` precisa de `--import` antes (senão "not declared in scope").
 - **Armadilha**: janela/`root.size` maior que o monitor não muda a tempo num `-s`; para imagem de tamanho exato use uma
   `SubViewport` (`tools_dev/labeled_sheet_t515.gd`, folha com legenda).
-- **Armadilha**: o galpão da garagem (`garage_hall.glb`) tem o letreiro "KAIDO GARAGE" juntado na malha `hall_neon_pink`
+- **Armadilha**: o galpão da garagem (`garage_hall.glb`) tem o letreiro "CHROME DYNASTY GARAGE" (T-525; antes "KAIDO GARAGE") juntado na malha `hall_neon_pink`
   (não dá para esconder só ele); nas fotos dos chefes a câmera alta (el 13°) deixa o letreiro fora do quadro.
 
 ## Tela de título (T-521)

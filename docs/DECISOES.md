@@ -4449,3 +4449,16 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
     lados mostram uma cópia escurecida da própria imagem com a emenda suavizada. Nunca estica. Mipmaps ligados na
     importação da imagem (fica nítida reduzida em 960x540).
   - As placas スピード / 伝説 pintadas na imagem são "mundo" (letreiro neon do cenário) pela regra da T-309: ficaram.
+
+## 2026-11-30 · T-525 · Nome correto no letreiro da garagem (pedido do Marco: "ajusta o nome dentro da garagem também, coloca correto")
+- O letreiro neon do galpão dizia "KAIDO GARAGE" (nome de trabalho antigo). Agora: **"CHROME DYNASTY GARAGE"**, numa linha só,
+  com a MESMA altura de letra de antes (1,8 m, fonte Rajdhani Bold, rosa neon `hall_neon_pink`), placa 16,6 m.
+- **Escolhas do Claude**: a placa e o texto vieram 0,5 m para a frente (na frente dos pilares da parede do fundo): o pilar
+  do meio cortava o letreiro antigo entre o "O" e o "G" e cortaria o nome novo no meio de uma palavra.
+- `garage_hall.glb` regerado pelo script (`blender/scripts/build_garage_env.py`): conferido que o script sem a troca gerava
+  o .glb commitado byte a byte, e que depois da troca só as malhas do letreiro (`hall_neon_pink`) e da placa (`hall_roof`)
+  mudaram (geometria, normais e texturas iguais no resto).
+- O nome antigo continua (não visível ao jogador, não mexido): pasta de dados `app_userdata/Kaido Bakuso` (perfil não pode
+  sumir), descrição do `project.godot`, nome da regra do firewall do servidor (`tools/firewall_servidor.ps1`), nomes de
+  vozes no ElevenLabs, andon 街道爆走.
+- Trailer, pôster do trailer e o laço antigo mostravam "KAIDO GARAGE"; o clipe da montagem do site foi regravado (T-522).

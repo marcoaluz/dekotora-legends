@@ -93,8 +93,10 @@ def build(m):
         add(M.box(f"door_frame_{x}", (8.6, 0.3, 0.35), (x, y0 + 0.45, 7.2), m["beam"], bevel=0.02, seg=1))
         add(M.box(f"door_led_{x}", (8.2, 0.08, 0.08), (x, y0 + 0.6, 7.45), m["pink"], bevel=0.01, seg=1))
     font = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "assets", "fonts", "Rajdhani-Bold.ttf")
-    add(M.text3d("sign", "KAIDO GARAGE", 1.8, (0.0, y0 + 0.5, 10.0), m["pink"], font_path=font, extrude=0.05, rot=(90, 0, 180)))
-    add(M.box("sign_back", (16.0, 0.15, 2.6), (0.0, y0 + 0.35, 10.0), m["roof"], bevel=0.02, seg=1))
+    # T-525: nome do jogo (antes "KAIDO GARAGE", nome de trabalho). Uma linha de 15,2 m com a mesma altura de letra de
+    # antes; a placa fica na frente dos pilares da parede (frente deles em y0 + 0,75) para o pilar do meio não cortar o texto.
+    add(M.text3d("sign", "CHROME DYNASTY GARAGE", 1.8, (0.0, y0 + 1.0, 10.0), m["pink"], font_path=font, extrude=0.05, rot=(90, 0, 180)))
+    add(M.box("sign_back", (16.6, 0.15, 2.6), (0.0, y0 + 0.85, 10.0), m["roof"], bevel=0.02, seg=1))
     # oficina: armários de ferramentas, pilhas de pneus, tambores e bancada (parede oeste)
     xw = CX - HALF + 1.2
     for k in range(5):

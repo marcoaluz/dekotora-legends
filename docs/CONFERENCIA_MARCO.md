@@ -7,6 +7,14 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-525 · nome correto no letreiro da garagem (2026-11-30) — A CONFERIR (PC)
+
+O letreiro rosa no fundo do galpão agora diz **CHROME DYNASTY GARAGE** (antes: KAIDO GARAGE). Comparação:
+`docs/capturas_t525/folha_t525.png`.
+- [ ] PC: abra o jogo, vá em GARAGEM, clique em FRENTE e depois gire a câmera para olhar o fundo do galpão (arraste com
+      o mouse): o letreiro aparece inteiro, sem pilar cortando as letras.
+Pergunta: prefere em uma linha (como está) ou "CHROME DYNASTY" em cima e "GARAGE" embaixo?
+
 ## T-519 · APK completo e APK DEMO (2026-11-27) — A CONFERIR NO CELULAR
 
 Guia completo: `docs/APK_T519.md` (caminhos, tamanhos, instalação e roteiro).
