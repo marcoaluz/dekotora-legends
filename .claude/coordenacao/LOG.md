@@ -2257,3 +2257,9 @@ Formato em `docs/AGENTES.md`.
 - T-548: e-mail gamedevm.ltda@gmail.com e nome GameDev.M em dados.json, paginas legais, rodape do site (PT/EN), excluir-conta e AppPublisher do instalador. Nao publicado.
 - Validacao: build_legal_pages.py; contagem do e-mail nas paginas. Rodape nao conferido em navegador.
 - Decisao pendente: link do teste da Play; razao social, documento, endereco; autorizar commits com o e-mail noreply e o envio.
+
+## 2026-11-30 17:35 · T-548 · coordenador · PRECISA MARCO
+- Feito: com o "pode publicar" (advogado de acordo, segundo o Marco), publicado 6421ad34: e-mail e GameDev.M, data nas paginas, botao "demo em APK" (LINKS.apkDemo vazio). git config user.email SO deste repositorio = noreply do GitHub (Vercel aceitou). APK demo de teste (debug): builds/chrome-dynasty-demo-2026-11-30.apk, 447.286.090 bytes, SHA-256 23f68a255797b4bf2d3f8784ac5e6569b306837c45037c27796a522560b2843c, commit 6421ad34, protocolo 38. Copia em D:/DEV/tmp_claude/apk_demo_6421ad34 (apagar so com OK).
+- Validacao: rodape e botao no Chrome headless; index e paginas legais no ar iguais ao commit; aapt2 e apksigner no APK; 0 SCRIPT ERROR no export.log. Nao instalado: nenhum celular no adb.
+- Decisoes do Marco: dev solo no CPF (CPF/nome/endereco NAO publicados; faixa MINUTA continua); Play recebe so a demo (4 chefes).
+- Pendente: criar o app na Play; AAB < 200 MB e chave de release (tarefa propria); repositorio publico de downloads; link do teste.

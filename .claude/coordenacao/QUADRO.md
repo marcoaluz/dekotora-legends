@@ -5,7 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T-548 | E-mail de suporte gamedevm.ltda@gmail.com e nome GameDev.M no site, termos e instalador; link de teste Android da Play no site (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (e-mail e nome prontos no PC; falta o link do teste e o OK para enviar) | 2026-11-30 | |
+| T-548 | E-mail de suporte gamedevm.ltda@gmail.com e nome GameDev.M no site, termos e instalador; link de teste Android da Play no site (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (e-mail e GameDev.M no ar; APK demo gerado; faltam link do teste da Play, repositório de downloads e chave de release) | 2026-11-30 | |
 | T-547 | Commit e push do que faltava (site não atualizava) e conferir no ar se os vídeos novos entraram; listar o que ajustar no site (Marco 2026-11-30) | Marco | médio | coordenador | concluída (site no ar atualizado após commit do Marco pelo GitHub com o e-mail noreply) | 2026-11-30 | 2026-11-30 |
 | T-546 | Telas novas no mesmo desenho das telas do início e folha comparativa para o Marco; vale para T-541, T-542 e T-543 (Marco 2026-11-30) | Marco | médio | coordenador (repassado ao especialista da T-541) | concluída (docs/capturas_t541/comparativo_t541.png; falta Marco olhar) | 2026-11-30 | 2026-11-30 |
 | T-545 | Fase 1 do ONLINE_PLANO: correções do servidor sem mudar protocolo (snapshot por sala, limpar regras do create_room, soltar perfil, limite de mensagens, --max-rooms/--max-peers) (T-536) | T-536 | médio | coordenador | fila (depois da T-543) | 2026-11-30 | |
