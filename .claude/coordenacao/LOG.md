@@ -2245,3 +2245,9 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: docs/{DECISOES,ONLINE_PLANO,MULTIPLAYER,ROADMAP,STATUS}.md, server/README.md, QUADRO.
 - Validação: diff conferido (só documentos).
 - Decisão pendente: nada.
+
+## 2026-11-30 · T-547 · coordenador · PRECISA MARCO
+- Feito: push de main (26380adb..5f2aac59, 30 commits). Sem chaves no diff (busca por padroes). O site NAO atualizou: a Vercel bloqueou a publicacao ("commit email ... could not be matched to a GitHub account", aviso colado pelo Marco).
+- Visto: os commits antigos usam o mesmo e-mail; o repositorio abria sem login na T-523 e agora responde 404 sem login (causa provavel do bloqueio novo, nao confirmada na Vercel).
+- Validacao: apos 7 min o site no ar segue o antigo (trailers, clip-build e index diferentes; legal/ 404).
+- Decisao pendente: Marco ligar o e-mail dos commits na conta do GitHub, ou autorizar commits com o e-mail noreply do GitHub.

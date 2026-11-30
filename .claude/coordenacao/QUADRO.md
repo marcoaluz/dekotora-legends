@@ -5,7 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T-547 | Commit e push do que faltava (site não atualizava) e conferir no ar se os vídeos novos entraram; listar o que ajustar no site (Marco 2026-11-30) | Marco | médio | coordenador | em andamento | 2026-11-30 | |
+| T-547 | Commit e push do que faltava (site não atualizava) e conferir no ar se os vídeos novos entraram; listar o que ajustar no site (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (push feito; Vercel bloqueou a publicação pelo e-mail dos commits) | 2026-11-30 | |
 | T-546 | Telas novas no mesmo desenho das telas do início e folha comparativa para o Marco; vale para T-541, T-542 e T-543 (Marco 2026-11-30) | Marco | médio | coordenador (repassado ao especialista da T-541) | concluída (docs/capturas_t541/comparativo_t541.png; falta Marco olhar) | 2026-11-30 | 2026-11-30 |
 | T-545 | Fase 1 do ONLINE_PLANO: correções do servidor sem mudar protocolo (snapshot por sala, limpar regras do create_room, soltar perfil, limite de mensagens, --max-rooms/--max-peers) (T-536) | T-536 | médio | coordenador | fila (depois da T-543) | 2026-11-30 | |
 | T-544 | Ajustar capacidade medida em server/README.md e docs/MULTIPLAYER.md; registrar em DECISOES as respostas do Marco ao ONLINE_PLANO (T-536) | T-536 | fácil | coordenador (pequena demais para outro agente) | concluída | 2026-11-30 | 2026-11-30 |
