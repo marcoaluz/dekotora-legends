@@ -134,7 +134,8 @@ leva `z`, `x`, **giro** (s16, milirradianos), **altura** (u8, 2 cm) — o carro 
 - Exportar preset `Server` (Linux, headless).
 - VPS com Ubuntu, abrir a porta UDP do jogo (ex.: 24600).
 - Rodar como serviço `systemd` que reinicia sozinho.
-- Uma instância aguenta várias salas pequenas.
+- Capacidade planejada (T-536, estimativa): 6 salas por processo de 1 vCPU, cerca de 25 jogadores online; um processo
+  por vCPU. Hoje há uma falha com várias salas ao mesmo tempo (T-545). Detalhes: `docs/ONLINE_PLANO.md`.
 
 ## Riscos
 

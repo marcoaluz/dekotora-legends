@@ -11,7 +11,8 @@ Ele decide colisões, dano, Passing, chegada e pagamento, e guarda o perfil de c
 | --- | --- |
 | Porta | **UDP 24600** (muda com `--port=`) |
 | Jogadores | 2 a 4 por sala, várias salas por servidor |
-| Memória | ~150 MB; 1 vCPU / 1 GB sobra para dezenas de jogadores |
+| Memória | cerca de 1 MB por sala; 1 vCPU / 1 GB é suficiente |
+| Capacidade (estimativa, T-536) | 1 vCPU = 1 processo = **6 salas ≈ 25 jogadores online**; medido no PC e convertido (`docs/ONLINE_PLANO.md`, seção 2). Antes de abrir ao público: T-545 (com 3 salas, só uma recebe atualizações) |
 | Perfis | `~kaido/.local/share/godot/app_userdata/Kaido Bakuso/profiles/<CODIGO>.json` |
 
 ## 1. Gerar o binário

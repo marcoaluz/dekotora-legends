@@ -24,7 +24,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 - `DevAccess` (`game/scripts/data/dev_access.gd`): ferramentas de teste só em build de depuração do jogo completo.
 - Demo: `ShopFlags` sempre desligados. `docs/PUBLICACAO_E_PAGAMENTOS.md`: recomendação = pré-registro do jogo completo
   (um app só) e provedor Mercado Pago (Brasil) ou Xsolla (vários países).
-- T-536 (plano do online) em andamento.
+- T-536 (plano do online) **aprovado** pelo Marco em 2026-11-30; implementação não começou (primeiro passo: T-545).
 
 ## Distribuição, políticas e termos (T-530 a T-535, 2026-11-30): textos e site prontos; publicação com o Marco
 

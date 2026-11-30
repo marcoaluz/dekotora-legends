@@ -1,6 +1,6 @@
-# Plano do online: capacidade, servidores, ranqueado, chat e guildas (T-536, 2026-11-30) — PROPOSTA
+# Plano do online: capacidade, servidores, ranqueado, chat e guildas (T-536, 2026-11-30) — APROVADO pelo Marco
 
-> **Nada aqui foi decidido nem implementado.** É uma proposta para o Marco escolher. Nenhum código do jogo e nenhum
+> **Aprovado pelo Marco em 2026-11-30** (todas as recomendações da seção 7; ver `docs/DECISOES.md`). **Nada foi implementado ainda.** Nenhum código do jogo e nenhum
 > protocolo foram alterados; o único arquivo novo de código é o medidor `game/tools_dev/bench_server_t536.gd`.
 > Pagamentos (Google Play e PC) são outra tarefa; aqui só aparece o que eles mudam no ranqueado.
 

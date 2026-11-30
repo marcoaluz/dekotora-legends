@@ -2239,3 +2239,9 @@ Formato em `docs/AGENTES.md`.
 - Frases para o advogado: privacidade (linha da idade agora inclui mês/ano, tempo de jogo de 13 a 17 e coleta na 1ª abertura); responsável (seções "Dados" e "Como autorizar, mudar ou retirar": autorização no jogo com PIN, e-mail continua). PT e EN; checklist pergunta 3 e MAPA_DE_DADOS atualizados.
 - Observação: a tela "online fechado" usa o estilo do lobby atual, não a placa das telas do início.
 - Decisão pendente: limite diário de tempo; criança bloqueada que fizer 13 anos; frases novas ao advogado.
+
+## 2026-11-30 · T-544 · coordenador · CONCLUÍDA
+- Feito: respostas do Marco ao ONLINE_PLANO ("ok para todas") em DECISOES; capacidade medida em server/README e MULTIPLAYER; T-536 fechada.
+- Arquivos: docs/{DECISOES,ONLINE_PLANO,MULTIPLAYER,ROADMAP,STATUS}.md, server/README.md, QUADRO.
+- Validação: diff conferido (só documentos).
+- Decisão pendente: nada.
