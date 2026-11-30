@@ -71,5 +71,7 @@ Menu: `focus` (lugar do pátio: campaign, freight, garage, multiplayer, quick, s
 - `game/scripts/debug/cinema_hook.gd`: a porta (única parte que vai no jogo; não faz nada sem `--cinema=`).
 - `game/scripts/cinema/`: `race_cinema.gd`, `cinema_cams.gd`, `garage_cinema.gd`, `menu_cinema.gd`, `cinema_profile.gd`,
   `cinema_photo.gd`, `cinema_shot.gd`.
+- `tools/cinema/garage_probe.py` (T-522): fotos de sonda da garagem em vários ângulos, sem filme (`--compat` = celular).
+- `tools/cinema/deliver.py ... --only clip-build`: entrega só os arquivos do site com esse começo de nome.
 - `tools/cinema/record.py`, `record_all.sh`, `sheet.py`; geradores dos roteiros `gen_shots_t515.py`, `gen_photos_t515.py`
   (rodar de novo SOBRESCREVE os JSON: edite os JSON direto ou o gerador, não os dois).

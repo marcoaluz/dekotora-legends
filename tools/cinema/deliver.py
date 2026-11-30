@@ -1,10 +1,11 @@
 """T-515: entrega para o site a partir das gravacoes brutas de video/raw/ (modo cinema).
 
-Uso (Git Bash, na raiz): "$PY" -I tools/cinema/deliver.py index|stills|clips|all [--dry]
+Uso (Git Bash, na raiz): "$PY" -I tools/cinema/deliver.py index|stills|clips|all [--dry] [--only PREFIXO]
   index   video/raw/INDEX.md (tabela das gravacoes, a partir de video/raw/index.jsonl e dos roteiros)
   stills  capturas do site (mesmos nomes e tamanhos de antes) tiradas de quadros das gravacoes -> site/.../a/
   clips   clipes do site (pista, batida, montagem inteira e em loop) H.264 (+ WebM na montagem) e posteres -> a/
 Os instantes de cada quadro/trecho estao nas tabelas STILLS e CLIPS abaixo (segundos da gravacao bruta).
+--only PREFIXO: so os arquivos do site cujo nome comeca com PREFIXO (ex.: --only clip-build refaz so a montagem, T-522).
 """
 import json
 import os
@@ -49,8 +50,10 @@ def src(name):
     return p if os.path.exists(p) else None
 
 
-def stills(dry):
+def stills(dry, only=""):
     for name, t, out, sizes in STILLS:
+        if not out.startswith(only):
+            continue
         s = src(name)
         if s is None:
             print("FALTA a gravacao", name, "->", out)
@@ -63,8 +66,10 @@ def stills(dry):
             print("CAPTURA", os.path.basename(dest), "de", name, "t=%.1f" % t)
 
 
-def clips(dry):
+def clips(dry, only=""):
     for name, a, b, out, o in CLIPS:
+        if not out.startswith(only):
+            continue
         s = src(name)
         if s is None:
             print("FALTA a gravacao", name, "->", out)
@@ -124,12 +129,13 @@ def index(dry):
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     dry = "--dry" in sys.argv
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else ""
     if what in ("index", "all"):
         index(dry)
     if what in ("stills", "all"):
-        stills(dry)
+        stills(dry, only)
     if what in ("clips", "all"):
-        clips(dry)
+        clips(dry, only)
 
 
 if __name__ == "__main__":
