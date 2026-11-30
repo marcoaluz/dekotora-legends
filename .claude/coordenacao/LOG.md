@@ -2224,3 +2224,10 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: docs/PUBLICACAO_E_PAGAMENTOS.md, game/scripts/data/dev_access.gd + 6 scripts, test_dev_access_t538.gd, site, docs/legal.
 - Validação: --import limpo; --only= dev_access 5/5, options_t336 9/9, demo 7/7, shop_t489 14/14, economy 10/10 e 5/5, rivals_t314 8/9 (falha antiga test_json_store: número 1 volta 1.0). Chrome headless sem erro. Não testado num release exportado novo.
 - Decisão pendente: caminho A/B/C; países e provedor; empresa.
+
+## 2026-11-30 15:50 · T-536 · especialista · PRECISA DECISÃO
+- Feito: proposta do online em docs/ONLINE_PLANO.md (como está hoje, capacidade medida, vários processos por VPS com "diretor" no Supabase, filas casual/ranqueada, versões, monitoramento, custo 50/500/5000; ranqueado OpenSkill com caminhão igualado, abandono, trapaça; chat local por frases prontas no ENet, guilda/geral pelo Supabase, filtro pt/en/ja, denúncia/bloqueio, guarda, regras 13-17 e Play; guildas; 12 fases). Nenhum código do jogo nem protocolo alterado.
+- Arquivos: docs/ONLINE_PLANO.md (novo), game/tools_dev/bench_server_t536.gd (novo), docs/ROADMAP.md.
+- Validação: medidor headless no i3-8100 (Godot 4.7.2 editor): 2,3% a 5,4% de um núcleo por sala (bots e trânsito pesam), ~1 MB por sala, snapshot 242-410 B, 48-75 kbit/s por jogador para baixo; montar corrida 82-340 ms travando todas as salas; com 3 salas o _snap_acc compartilhado deu 0/0/60 snapshots por segundo (bug). Preços: API pública da Vultr (São Paulo), páginas do Lightsail e do Supabase em 2026-11-30.
+- Achados (bugs, não corrigidos): _snap_acc único para todas as salas; try_start trava o thread; create_room não limpa traffic/bots/route; ProfileStore não solta perfis; sem limite de mensagens por segundo. Viram a fase 1 do plano.
+- Decisão pendente: 7 perguntas na seção 7 (caminhão igualado no ranqueado, lançar sem texto livre, menores sem texto no geral, OpenSkill como "pontos", ranqueado de 2 sem bots, regras das guildas, quando pagar Supabase Pro e VPS).
