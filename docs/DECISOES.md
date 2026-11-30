@@ -4,6 +4,7 @@ Mais recente no topo. Toda decisão que muda o design ou a stack entra aqui.
 
 | Data | Decisão | Motivo |
 | --- | --- | --- |
+| 2026-11-30 · T-541 | **Minutas legais aceitas e idade no jogo.** O Marco informa que mostrou as minutas de `docs/legal/` ao advogado e que ele está de acordo. Pediu: colocar no jogo o que a Play exige e **perguntar a idade no momento de autenticar a conta**, mostrando as regras do que cada faixa pode fazer (regras da T-491: menor de 13 bloqueado; 13 a 17 com autorização do responsável, online e compras controlados por ele, limite de R$ 100 por mês). A faixa MINUTA sai quando `docs/legal/dados.json` estiver preenchido. | Marco 2026-11-30 |
 | 2026-11-30 · T-536 a T-539 | **Online, vendas e ferramentas de teste (Marco).** (1) Haverá **ranked, guildas e bate-papo** local, geral e de guilda (desenho proposto em `docs/ONLINE_PLANO.md`, a decidir). (2) **Compras no PC iguais às do celular**, por provedor de pagamento normal; **a demo não vende**. (3) **Modo de teste (dinheiro infinito, tudo liberado), interruptores e editor de chefes são só do Marco**: valem apenas na build de depuração do jogo completo (`DevAccess`); versão pública (release) e demo nunca têm. APK de depuração entregue a terceiros carrega as ferramentas: para o público, só release. (4) A demo desliga todos os interruptores da loja. | Marco 2026-11-30 |
 | 2026-11-30 · T-534/T-535 | **Termos legais e política do Play.** Marco: "o jogo tem que ter os termos tudo certinho; criar todos os necessários para o advogado verificar". Minutas em `docs/legal/` (PT e EN), geradas para o site com faixa **MINUTA** e `noindex` até `revisado_por_advogado`; avisos de terceiros no instalador. Textos descrevem só o que existe hoje. Prazos e prazos de guarda propostos estão no checklist do advogado. Anúncio de 29/10/2026 conferido: nada a mudar no app agora; ações do Marco em `docs/POLITICAS_PLAY_2026-10.md` | Marco 2026-11-30 |
 | 2026-11-30 · T-530 a T-533 | **Distribuição (pedido do Marco).** (1) Repositório do código **privado**. (2) Instalador do PC hospedado no **GitHub Releases**; como Releases de repositório privado não baixam sem login, o arquivo vai para um **segundo repositório público só de downloads** (proposta, falta o Marco criar). (3) O visitante baixa o instalador **sem sair do site**; instalador Inno Setup por usuário, nome fixo `ChromeDynasty-Setup.exe`. (4) Botão **Android** abre a Google Play; fluxo de teste fechado por Grupo do Google (grupo > aceitar > instalar) para juntar os testadores exigidos. (5) Site anuncia **ranked e ELO "em breve"** (sem projeto ainda). (6) O jogo **tem assinatura VIP e compras dentro dele**; no site: opcionais e desligadas no teste. | Marco 2026-11-30; detalhes e pendências em `docs/DISTRIBUICAO.md` |
@@ -4511,3 +4512,41 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   (antes ficava na sombra do painel). As faixas escuras de treliça no chão, vistas só com a câmera acima do teto, continuam.
 - Ferramentas: `tools/capture_t526.sh` (prints da corrida com perfil de demonstração), auditoria acima; teste
   `-- --only=chrome_seat_t526`.
+
+## 2026-11-30 · T-541 · Idade, regras por faixa, responsável e termos no jogo (decisões técnicas)
+- **Onde**: na 1ª abertura, logo depois da tela de título e ANTES das boas-vindas/cadastro (vale para convidado, Google e
+  quem já tinha perfil, uma vez): aviso de luzes (uma vez) -> mês e ano de nascimento -> regras da faixa -> menor de 13:
+  bloqueio; 13 a 17: autorização do responsável ou "jogar sem autorização agora". Código: `scripts/account/legal/`
+  (`AgeRules` puro, `LegalState` arquivo, `LegalGate` consultas, `LegalLinks`, `PlayClock`) e `scripts/ui/legal/`.
+- **Arquivo próprio** `user://account/legal.json` (fora do save e do settings.cfg): faixa, mês/ano (menor de 13: só a faixa
+  e a hora, para a correção de 24 h), origem (`declared` | `play_signal`), data, versão dos termos aceita; autorização
+  (data, versão, escolhas, método `pin_device`, PIN só como hash SHA-256 com sal) e tempo de jogo por dia de menores (8 dias).
+- **Mês do aniversário**: sem o dia, o aniversário conta a partir do MÊS SEGUINTE (a idade mais nova possível; protege o
+  menor; um adulto espera no máximo um mês). A faixa é recalculada a cada abertura; mudou de faixa = a tela de regras volta
+  uma vez (o adulto novo aceita os termos ali).
+- **Tela de idade**: 12 teclas de mês + o ano digitado (4 números, teclado numérico), nada marcado, foco inicial no
+  CONTINUAR (o anel de foco num mês pareceria uma escolha). Ano aceito: até 100 anos atrás e nunca no futuro.
+- **Aceite dos termos**: na tela de regras do adulto ("Ao continuar você aceita...", teclas Termos de Uso, Privacidade,
+  Compras que abrem o navegador). 13 a 17: quem aceita é o responsável na tela de autorização (versão guardada na
+  autorização). Endereços em `game/data/legal/legal_links.json` (`base_url`, nomes, `-en` no inglês, `terms_version` = a
+  `versao` de `docs/legal/dados.json`).
+- **Sem autorização (13 a 17)**: Campanha, fretes e corrida rápida; online, compras e também a **criação de conta na
+  nuvem** (convidado anônimo do Supabase e Google) ficam desligados até autorizar (menos dado de menor sem consentimento).
+  A tela volta no lobby do online e na porta da loja quando ela estiver aberta (na beta a loja é "Em breve": nada a pedir).
+- **Regras valem de verdade**: lobby (também `--auto-connect`), loja (`ShopEntry`, `ShopScreen.ask_real`, VIP
+  "Assinar"), pacotes de gemas (`visible_packs(LegalGate.shop_age())`: o de R$ 250 aparece só para adulto). `compra_real`
+  continua travado. A regra roda **no cliente** (modo conta do servidor desligado); quando o servidor de conta ligar, ele
+  precisa guardar a faixa (regra P64): próximo passo.
+- **Automações**: as regras não valem em execução sem tela (testes, `--server`, `--bot-client`, `tools/net_test.sh`) nem,
+  SÓ na build de depuração, nos argumentos de captura (`--shot=`, `--screen=`, `--cinema`, `--no-welcome`, `--no-legal`...).
+  Build pública (release, incluindo a demo): nenhum argumento pula a tela. Capturas: `-- --legal=lights|age|rules|block|
+  guardian|pin|panel [--legal-age=AAAA-MM]` (estado de demonstração `user://account/demo/legal.json`).
+- **Painel do responsável** (Opções > Conta, com PIN): online, compras (desligadas ou até R$ 100/mês), gasto do mês (preço de
+  referência do catálogo), tempo de jogo hoje e 7 dias, trocar PIN, tirar a autorização. **Limite diário de tempo: não feito**
+  (precisaria decidir o que acontece ao estourar: bloquear no meio da corrida? só no menu?).
+- **Play Age Signals**: ponto de entrada pronto (`LegalGate.play_signal`, origem `play_signal`; com faixa a tela de idade
+  some); falta o plugin Android (próximo passo).
+- "Refazer a tela de idade (teste)" em Opções > Conta só existe na versão do Marco (`DevAccess`).
+- **Regra (Marco, 2026-11-30): telas novas seguem a estrutura das telas do início** (título T-521, entrada T-456 e cadastro):
+  pátio 3D do menu atrás de um véu escuro, placa de aço rebitada com título dourado, teclas do kit e a única ação em neon
+  embaixo à direita, mesmas margens e fontes. Nada de janela genérica diferente. Conferência: `docs/capturas_t541/comparativo_t541.png`.

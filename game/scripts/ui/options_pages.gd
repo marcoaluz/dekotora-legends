@@ -113,6 +113,7 @@ static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:
 	OptionsKit.toggle(g, Tr.t("options.fx_reduce_flash"), s.fx_reduce_flash, func(on: bool) -> void: s.fx_reduce_flash = on)   # T-204
 	OptionsKit.toggle(g, Tr.t("options.fx_reduce_shake"), s.fx_reduce_shake, func(on: bool) -> void: s.fx_reduce_shake = on)   # T-219
 	OptionsKit.toggle(g, Tr.t("options.fx_ui_reduce"), s.fx_ui_reduce, func(on: bool) -> void: s.fx_ui_reduce = on)   # T-328
+	LegalOptions.lights_key(p, g)                # T-541: o aviso de luzes da 1a abertura
 	g = OptionsKit.group(box, Tr.t("options.grp.camera"))
 	var cams: Array[String] = RaceCamRig.IDS                 # T-198: camera da corrida e retrovisor
 	OptionsKit.choice(g, Tr.t("options.race_cam"), _names("options.race_cam_", cams), maxi(cams.find(s.race_cam), 0),
@@ -156,6 +157,7 @@ static func _audio(p: OptionsPanel, box: VBoxContainer) -> void:
 static func _account(p: OptionsPanel, box: VBoxContainer) -> void:
 	var gs: Node = p._gs
 	AccountOptions.build(p, box)                 # T-456: conta (Google/convidado), nome e personagem
+	LegalOptions.build(p, box)                   # T-541: idade, termos, responsavel
 	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.code"))
 	OptionsKit.hint(g, Tr.t("options.code_hint"))
 	var f: Array = OptionsKit.field(g, String(gs.profile["player_code"]), "", Tr.t("options.use_code"), 12)

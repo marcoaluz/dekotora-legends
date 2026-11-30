@@ -2483,3 +2483,15 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
 - APK: `APK_OUT=builds/x.apk APK_PRESET="Android Demo" bash tools/export_apk_clean.sh /d/DEV/tmp_claude/<pasta_vazia>`
   (sem `APK_PRESET` = "Android", completo). Um export por vez. A tag aparece no `assets/project.binary` do APK.
 - Fase nova na demo = só editar `stages` do `demo.tres`. Arquivos dos chefes fora da demo continuam no APK (save compatível).
+
+## Idade, termos e responsável (T-541)
+
+- Toda pergunta "pode X?" (online, compra, conta na nuvem, pacote de R$ 250) passa por `LegalGate` (`scripts/account/legal/`).
+  Regras puras em `AgeRules`; arquivo `user://account/legal.json` (`LegalState`). Telas: `LegalFlow.open_over(pai, passo, so_um)`
+  (`scripts/ui/legal/`), na mesma estrutura das telas do início (véu, placa de aço, título dourado, neon embaixo à direita).
+- Não valem sem tela (testes, `--server`, `--bot-client`) nem, só em build de depuração, com argumentos de captura
+  (`LegalGate.SKIP_PREFIXES`; tela nova de captura = acrescente lá). Release/demo: nada pula.
+- Testes: `LegalGate.use_for_tests(ARQ_TEMP)` + `LegalGate.clock`, e no fim `LegalGate.reset_tests()`; `LegalLinks.testing = true`
+  não abre o navegador; `LegalScreens.quit_fn` não fecha o teste. `-- --only=age_gate_t541`.
+- Capturas: `-- --legal=lights|age|rules|block|guardian|pin|panel [--legal-age=AAAA-MM]` ou `bash tools/capture_t541.sh PASTA RES pt|en`.
+- `Tr.t(chave, [args])` com args numa chave sem `%s` dá erro: só passe args para chaves que têm `%s`.

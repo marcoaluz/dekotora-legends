@@ -23,7 +23,7 @@ Chrome Dynasty: Truck Dekotora (package com.gdm.chromedynasty) · version {{vers
 | Messages you send us | support, reports, deletion | reply and comply with law | contract, legal obligation, legal claims |
 | Google account email in the testers group | only if you join the test | give access to the Google Play test | consent |
 | Google Play order, product, price and status; gem balance | **only when purchases are enabled** | deliver, restore, refund, prevent fraud, tax duties | contract, legal obligation, legitimate interest |
-| Age range and guardian authorisation record | **when age assurance is enabled** | protect children and teenagers | legal obligation, best interest of the child |
+| Age range (month and year of birth; under 13: the range only), guardian authorisation record and daily play time of players aged 13 to 17 | **when the game is first opened** and when the guardian authorises | protect children and teenagers | legal obligation, best interest of the child |
 
 A photo you pick from your device for your profile **stays on your device**. We never receive your card details: the store processes payments.
 

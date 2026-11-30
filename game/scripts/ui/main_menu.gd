@@ -48,6 +48,7 @@ func _ready() -> void:
 			ProfileInfo.set_avatar(get_node("/root/GameState").profile, a.substr(17))
 			if String(get_node("/root/GameState").profile.get("protagonist", "")) == "":   # (sem a escolha do piloto na frente)
 				get_node("/root/GameState").profile["protagonist"] = "male_protagonist"
+	PlayClock.ensure(get_tree())                         # T-541: tempo de jogo de menores (Painel do responsavel)
 	var cine: Object = CinemaHook.create(self, "menu")   # T-515: gravacao de video (null no jogo normal)
 	DebugShot.force_window(self)
 	SceneFader.progress(get_tree(), 0.2)          # T-473: the loading screen shows up here if the wait passed 0,3 s
@@ -130,13 +131,30 @@ func _show_title(focus: String) -> void:
 
 ## What the menu opens first: the first opening (welcome + sign-up, T-456), the after-race dialogue or the menu.
 func _open_start(focus: String) -> void:
-	if AccountGate.wanted(OS.get_cmdline_user_args()):        # T-456: primeira abertura (nunca obrigatoria p/ jogar)
+	if LegalGate.wanted(OS.get_cmdline_user_args()):        # T-541: aviso de luzes, idade, regras, responsavel
+		_open_legal(focus)
+	elif AccountGate.wanted(OS.get_cmdline_user_args()):        # T-456: primeira abertura (nunca obrigatoria p/ jogar)
 		_clear_panel()
 		AccountGate.open(_panel, get_node("/root/GameState"), stage, OS.get_cmdline_user_args(), _show_campaign, _show_main)
 	elif not get_node("/root/GameState").campaign_outro.is_empty():   # T-313: volta de uma etapa: dialogo de depois
 		_show_campaign()
 	else:
 		_show_main(focus)
+
+
+## T-541: the legal screens before the welcome (LegalFlow on its own layer). ok = go on (the welcome or the menu);
+## under 13 the game stays on the block screen. Debug captures (-- --legal=...) end on the menu.
+func _open_legal(focus: String) -> void:
+	_clear_panel()
+	stage.focus_hero()
+	var forced: bool = LegalGate.forced_step(OS.get_cmdline_user_args()) != ""
+	LegalFlow.open_over(self).finished.connect(func(ok: bool) -> void:
+		if not ok:
+			return
+		if forced:
+			_show_main(focus)
+		else:
+			_open_start(focus))
 
 
 func _warm_behind_screen() -> void:

@@ -7,6 +7,22 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-541 · idade, regras, responsável, termos e aviso de luzes (2026-11-30) — A CONFERIR (PC e celular)
+- Folha para olhar primeiro: `docs/capturas_t541/comparativo_t541.png` (a tela de título e a de entrada ao lado de cada
+  tela nova, PC 16:9 e celular 20:9). Prints soltos na mesma pasta (`_en` = inglês).
+- Como testar no PC (sua versão de teste): abra o jogo, ENTRAR. Aparece o **aviso de luzes** (ENTENDI) e depois **ANTES
+  DE COMEÇAR**: toque num mês, digite o ano, CONTINUAR. Adulto: **SUAS REGRAS NO JOGO** com "Ao continuar você aceita..."
+  e as teclas Termos de Uso / Privacidade / Compras (abrem o navegador). Depois segue a entrada de sempre.
+- Para ver de novo (só na sua versão): Opções > Conta > "Idade e termos" > **Refazer a tela de idade (teste)** e volte ao
+  menu inicial (ou feche e abra o jogo). Teste também: um ano de menor (ex.: 2012) -> AUTORIZAÇÃO DO RESPONSÁVEL (ligue a
+  declaração, PIN 4 números duas vezes, AUTORIZAR) ou JOGAR SEM AUTORIZAÇÃO AGORA (o MULTIPLAYER mostra o aviso e "Pedir
+  autorização"); um ano de criança (ex.: 2016) -> QUASE LÁ com FECHAR O JOGO (o perfil não é apagado; "Corrigir a data"
+  só nas primeiras 24 h). Painel do responsável: Opções > Conta > Painel do responsável (pede o PIN).
+- Na versão pública (release) e na demo a tela não pode ser pulada; nos testes e no servidor ela não aparece.
+- Decida: (1) limite diário de tempo de jogo (não feito: o que fazer ao estourar?); (2) criança bloqueada que fizer 13
+  anos: hoje só pelo suporte ou reinstalando (não guardamos o mês/ano dela); aceitável?; (3) passar ao advogado as frases
+  mudadas em `docs/legal/*/responsavel.md` e `privacidade.md` (lista no LOG da T-541).
+
 ## T-537 a T-539 · demo, compras no PC, modo de teste só seu (2026-11-30) — A CONFERIR
 
 - [ ] No seu APK de teste ou no Godot: Opções > Avançado continua com **modo de teste**, interruptores e Modo Criador.

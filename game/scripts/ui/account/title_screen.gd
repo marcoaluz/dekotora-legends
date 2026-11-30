@@ -155,6 +155,8 @@ func google_offered() -> bool:
 	var kind: String = account_kind()
 	if kind in ["new", "google"]:
 		return false
+	if _demo == "" and not LegalGate.online_ok():      # T-541: a minor without authorization: no new cloud account
+		return false
 	return _demo != "" or (_account != null and bool(_account.call("online_ready")))
 
 

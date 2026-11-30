@@ -64,10 +64,10 @@ func _ready() -> void:
 	cancel_button.visible = false
 	cancel_button.pressed.connect(func() -> void: _account.call("cancel_google"))
 	v.add_child(cancel_button)
-	if not bool(_account.call("online_ready")):
+	if not bool(_account.call("online_ready")) or not LegalGate.online_ok():
 		google_button.disabled = true
 		GarageKeys.style(google_button, false)          # grey key: it cannot be the inviting one
-		status.text = Tr.t("account.err.no_config")
+		status.text = Tr.t("legal.cloud_off") if not LegalGate.online_ok() else Tr.t("account.err.no_config")   # T-541
 	(guest_button if google_button.disabled else google_button).grab_focus.call_deferred()
 
 

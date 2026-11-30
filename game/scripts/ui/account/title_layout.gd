@@ -18,7 +18,7 @@ const MIN_WIDTH_FRAC: float = 0.9
 
 ## Debug entries that skip the title (they open a screen directly or take a picture of another screen).
 const SKIP_PREFIXES: Array[String] = ["--shot=", "--screen=", "--demo-body=", "--campaign-demo=", "--menu-tour",
-		"--menu-focus=", "--no-welcome", "--onboarding", "--no-title", "--profile-demo", "--cinema"]
+		"--menu-focus=", "--no-welcome", "--onboarding", "--no-title", "--profile-demo", "--cinema", "--legal"]
 
 
 ## Rect (screen units) of the picture for a screen of `view` units, a picture of `tex` pixels and `reserve` units at

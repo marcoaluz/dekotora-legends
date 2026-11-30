@@ -1,0 +1,13 @@
+{
+ "_info": "T-541: enderecos das paginas legais abertas pelo jogo. Troque base_url se o site mudar de lugar. terms_version = a 'versao' de docs/legal/dados.json (o jogo grava a versao aceita; mudou o texto dos termos, suba as duas).",
+ "base_url": "https://chrome-dynasty.vercel.app/legal/",
+ "terms_version": "1.0",
+ "pages": {
+  "terms": "termos",
+  "privacy": "privacidade",
+  "purchases": "compras",
+  "guardian": "responsavel"
+ },
+ "en_suffix": "-en",
+ "extension": ".html"
+}

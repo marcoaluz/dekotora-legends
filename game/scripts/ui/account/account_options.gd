@@ -22,7 +22,7 @@ static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 		state_line.text = AccountTexts.status(String(acc.call("kind")))
 		link.visible = not bool(acc.call("is_google"))
 		out.visible = bool(acc.call("is_google"))
-		link.disabled = not bool(acc.call("online_ready"))
+		link.disabled = not bool(acc.call("online_ready")) or not LegalGate.online_ok()   # T-541: minor w/o authorization
 	refresh.call()
 	if not bool(acc.call("online_ready")):
 		msg.text = Tr.t("account.err.no_config")

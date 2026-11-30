@@ -113,7 +113,7 @@ func play_as_guest() -> void:
 		state.mode = "guest"
 	state.welcome_done = true
 	state.save_state()
-	if session == null and cfg.ready():
+	if session == null and cfg.ready() and LegalGate.online_ok():   # T-541: no cloud account for a minor w/o authorization
 		_sign_up_guest()
 	changed.emit()
 
@@ -205,7 +205,7 @@ func ensure_fresh(done: Callable) -> void:
 		done.call(false)
 		return
 	if session == null:
-		if state.mode == "guest" and state.welcome_done:
+		if state.mode == "guest" and state.welcome_done and LegalGate.online_ok():
 			_waiters.append(done)
 			_sign_up_guest()
 		else:

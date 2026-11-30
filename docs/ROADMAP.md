@@ -250,7 +250,8 @@ O número entre colchetes é o prompt em `PROMPTS.md`. Claude marca `[x]` ao con
 - [ ] [T-532] Instalador Windows publicado no GitHub Releases (script pronto; falta Inno Setup, decisão sobre o modo de teste e a publicação)
 - [x] [T-534] Anúncio de políticas do Google Play de 29/10/2026 conferido (docs/POLITICAS_PLAY_2026-10.md)
 - [x] [T-535] Minutas legais PT/EN e páginas no site (falta preencher os dados e o advogado)
-- [ ] Termos no jogo: links e aceite, excluir conta, denunciar/bloquear, tela de idade, créditos (exigências da Play)
+- [x] [T-541] Tela de idade (mês/ano), regras por faixa, bloqueio de menor de 13, autorização e Painel do responsável (PIN), aceite e links dos termos, aviso de luzes; regras no online e na loja
+- [ ] Termos no jogo: excluir conta, denunciar/bloquear, créditos (exigências da Play)
 - [x] [T-533] Guia de distribuição, login e amigos (docs/DISTRIBUICAO.md)
 - [x] [T-536] Proposta do online (`docs/ONLINE_PLANO.md`): capacidade medida (`tools_dev/bench_server_t536.gd`), vários processos por VPS, fila casual/ranqueada pelo Supabase, ranqueado OpenSkill com caminhão igualado, chat local/guilda/geral, guildas, 12 fases. **Falta**: Marco responder as 7 perguntas da seção 7
 - [x] [T-526] Teto do baú corrigido também na corrida/menu (cromo com a profundidade 1 mm abaixo na linha de visão, sem buraco; garagem passou de 6 para 1 mm para não afundar frisos de peças) e listras em zigue-zague da garagem (sombra serrilhada do painel de LED do teto): `docs/capturas_t526/`, teste `chrome_seat_t526`.

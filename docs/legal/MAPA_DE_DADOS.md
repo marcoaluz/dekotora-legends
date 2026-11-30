@@ -7,6 +7,7 @@ Interno. Retrato do que o código faz hoje. Atualize quando mudar login, servido
 | Operação | Dados | Onde ficam | Quem acessa | Retenção | Estado |
 | --- | --- | --- | --- | --- | --- |
 | Jogo offline | progresso, opções, fotos do jogo, registro de vozes (teste) | aparelho (`user://`) | o jogador | até apagar | ativo |
+| Idade e responsável (T-541) | faixa, mês/ano de nascimento (menor de 13: só a faixa), origem, data, versão dos termos aceita; 13 a 17: autorização (data, versão, escolhas, PIN só em hash) e tempo de jogo por dia (8 dias) | aparelho (`user://account/legal.json`) | o jogador / o responsável (Painel com PIN) | até apagar o jogo; tempo de jogo: 8 dias | ativo; o servidor ainda não recebe (modo conta desligado) |
 | Conta convidado/Google | id; com Google: e-mail, nome, foto, id Google (`auth.users`) | Supabase | desenvolvedor (painel) | até exclusão | ativo, login Google nunca testado |
 | Cadastro | nome, #número, código de amigo, personagem, cabine, caminhão | Supabase `player_profiles` | desenvolvedor; nome/#/personagem públicos (`public_players`) | até exclusão | ativo |
 | Multiplayer | código de jogador, nome, perfil de jogo, comandos, IP | servidor do online (JSON por código) | desenvolvedor; jogadores veem nome e caminhão | até exclusão; logs 6 meses (proposta) | só servidor de teste; sem criptografia |

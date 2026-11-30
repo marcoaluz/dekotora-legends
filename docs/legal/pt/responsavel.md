@@ -11,13 +11,13 @@ Corrida de caminhões decorados, com batidas sem sangue. Há um personagem adult
 Hoje não há compras ativas. Quando houver, haverá compras e uma assinatura mensal opcionais, **desligadas por padrão para menores**; se você autorizar, o limite é de R$ 100 por mês. **Nada é sorteado.**
 
 ## Dados
-Nome no jogo, progresso, dados de login (se entrar com Google), dados técnicos do online e, quando ativada a verificação, a faixa de idade e o registro desta autorização. Detalhes na Política de Privacidade.
+Nome no jogo, progresso, dados de login (se entrar com Google), dados técnicos do online, a faixa de idade (com o mês e o ano de nascimento), o registro desta autorização e o tempo de jogo por dia (para o Painel do responsável). Detalhes na Política de Privacidade.
 
 ## Declaração
 > Declaro que sou responsável legal pelo jogador, que li os Termos de Uso e a Política de Privacidade e que autorizo o uso do jogo. Entendo que posso decidir sobre o online e sobre as compras e retirar esta autorização quando quiser.
 
 ## Como autorizar, mudar ou retirar
-Envie um e-mail para {{email}}, do seu próprio endereço, com: o seu nome, o nome no jogo e o #número do jogador, o texto da declaração acima e se o **online** e as **compras** ficam ligados. Quando o painel do responsável existir dentro do jogo, ele substituirá este e-mail. Para retirar a autorização ou apagar os dados, escreva para o mesmo endereço. Não pedimos documentos por padrão.
+No jogo: na tela **Autorização do responsável** (aparece depois da idade e em Opções > Conta), ligue a declaração acima, crie um PIN de 4 números e escolha se o **online** e as **compras** ficam ligados. Depois, mude ou retire a autorização no **Painel do responsável** (Opções > Conta), com o PIN. O jogo guarda a data, a versão deste texto e as escolhas; o PIN fica guardado só de forma codificada. Também é possível por e-mail: envie para {{email}}, do seu próprio endereço, o seu nome, o nome no jogo e o #número do jogador, o texto da declaração acima e se o **online** e as **compras** ficam ligados. Para retirar a autorização, apagar os dados ou se esquecer o PIN, escreva para o mesmo endereço. Não pedimos documentos por padrão.
 
 ## Dicas
 Use o Google Family Link para aprovar compras e controlar o tempo de tela, combine horários e pausas, e converse sobre não aceitar códigos de sala de desconhecidos.

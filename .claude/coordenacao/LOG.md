@@ -2231,3 +2231,11 @@ Formato em `docs/AGENTES.md`.
 - Validação: medidor headless no i3-8100 (Godot 4.7.2 editor): 2,3% a 5,4% de um núcleo por sala (bots e trânsito pesam), ~1 MB por sala, snapshot 242-410 B, 48-75 kbit/s por jogador para baixo; montar corrida 82-340 ms travando todas as salas; com 3 salas o _snap_acc compartilhado deu 0/0/60 snapshots por segundo (bug). Preços: API pública da Vultr (São Paulo), páginas do Lightsail e do Supabase em 2026-11-30.
 - Achados (bugs, não corrigidos): _snap_acc único para todas as salas; try_start trava o thread; create_room não limpa traffic/bots/route; ProfileStore não solta perfis; sem limite de mensagens por segundo. Viram a fase 1 do plano.
 - Decisão pendente: 7 perguntas na seção 7 (caminhão igualado no ranqueado, lançar sem texto livre, menores sem texto no geral, OpenSkill como "pontos", ranqueado de 2 sem bots, regras das guildas, quando pagar Supabase Pro e VPS).
+
+## 2026-11-30 · T-541/T-546 · coordenador (retomada do especialista) · CONCLUÍDA
+- Feito: o especialista parou no limite de 5 horas com código, textos, prints e docs prontos. O coordenador conferiu, gerou a folha comparativa que faltava, rodou os testes, registrou e fez o commit. Nenhum código do jogo mudado na retomada.
+- Arquivos: game/scripts/account/legal/, game/scripts/ui/legal/, game/data/legal/, telas ligadas (título, lobby, loja, VIP, opções), i18n, test_age_gate_t541.gd, tools/capture_t541.sh, tools/compare_sheet_t541.ps1, docs/capturas_t541/, docs/legal e 4 páginas do site.
+- Validação: JSON ok; --import sem ERROR; --only= age_gate_t541 14/14, account_ui 3/3, account_onboard 5/5, account_client 11/11, shop_t489 14/14, options_t336 9/9, main_menu_t300 10/10, dev_access 5/5, demo 7/7. Folha olhada, mais 2 prints em tamanho real. Não testado: celular, release exportado, abertura dos links no navegador. Suíte completa não rodada.
+- Frases para o advogado: privacidade (linha da idade agora inclui mês/ano, tempo de jogo de 13 a 17 e coleta na 1ª abertura); responsável (seções "Dados" e "Como autorizar, mudar ou retirar": autorização no jogo com PIN, e-mail continua). PT e EN; checklist pergunta 3 e MAPA_DE_DADOS atualizados.
+- Observação: a tela "online fechado" usa o estilo do lobby atual, não a placa das telas do início.
+- Decisão pendente: limite diário de tempo; criança bloqueada que fizer 13 anos; frases novas ao advogado.

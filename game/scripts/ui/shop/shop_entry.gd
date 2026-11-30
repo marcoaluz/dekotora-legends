@@ -39,6 +39,27 @@ static func is_open(kind: String) -> bool:
 ## Opens the kind's screen, or the "Em breve" dialog (returned; null when a real screen opened). `focus` = the item
 ## that brought the player (VIP: the benefit row to point at).
 static func open(kind: String, pai: Node = null, focus: String = "") -> DialogoDekotora:
+	var step: String = legal_step(kind)
+	if step != "":                               # T-541: a minor without authorization sees it first (then the shop)
+		LegalFlow.open_over(pai if pai != null else (Engine.get_main_loop() as SceneTree).current_scene, step,
+				step == "guardian").finished.connect(func(ok: bool) -> void:
+					if ok:
+						_open_now(kind, pai, focus))
+		return null
+	return _open_now(kind, pai, focus)
+
+
+## T-541: the legal screen to show before an OPEN shop ("" = none): "age" (not answered) or "guardian" (13-17 without
+## the authorization). The "Em breve" door of the beta sells nothing: no screen before it.
+static func legal_step(kind: String) -> String:
+	if not is_open(kind) or not LegalGate.enforced():
+		return ""
+	if not LegalGate.state().has_age():
+		return "age"
+	return "guardian" if bool(LegalGate.rules()["needs_guardian"]) else ""
+
+
+static func _open_now(kind: String, pai: Node, focus: String) -> DialogoDekotora:
 	if is_open(kind) and kind == "vip":
 		VipScreen.open(pai, focus)
 		return null

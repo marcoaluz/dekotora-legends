@@ -57,7 +57,7 @@ static func note(body: Control, txt: String, col: Color = KitPalette.TEXT_DIM, p
 	return l
 
 
-## GEMAS: the packs a player of unknown age may see (no age screen yet: treated as 13-17, the R$ 250 pack stays hidden).
+## GEMAS: the packs this player may see (T-541: the age band; 13-17 or unknown: the R$ 250 pack stays hidden).
 static func gems(scr: ShopScreen, body: VBoxContainer) -> void:
 	scr.set_main("", "")
 	var p: Dictionary = scr.gs.profile
@@ -71,7 +71,7 @@ static func gems(scr: ShopScreen, body: VBoxContainer) -> void:
 	grid.add_theme_constant_override("v_separation", 18)
 	body.add_child(grid)
 	var cat: ShopCatalog = ShopCatalog.main()
-	for pk in cat.visible_packs(-1):
+	for pk in cat.visible_packs(LegalGate.shop_age()):
 		grid.add_child(_pack(scr, pk))
 	note(body, Tr.t("shop.screen.gems_rules"))
 

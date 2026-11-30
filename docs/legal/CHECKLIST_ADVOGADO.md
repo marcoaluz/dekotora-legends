@@ -23,7 +23,7 @@ que **não é advogado**.
 **Idade e menores**
 1. Data digitada basta como aferição de idade para um jogo 13+ com loja (ECA Digital arts. 9º a 15)?
 2. Bloquear menores de 13 é correto, ou o jogo é de "acesso provável" por crianças?
-3. Autorização por **e-mail** (hoje) ou **PIN no aparelho** (planejado) prova o consentimento (LGPD art. 14)?
+3. Autorização por **PIN no aparelho** (no jogo desde a T-541; o e-mail continua como alternativa) prova o consentimento (LGPD art. 14)?
 4. O art. 24 do ECA Digital se aplica? Online desligado por padrão para 13 a 17 é suficiente (art. 21)? O art. 16 da
    Lei 14.852/2024 pede o quê num online sem chat?
 

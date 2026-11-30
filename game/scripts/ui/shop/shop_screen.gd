@@ -253,6 +253,13 @@ func go_garage(jump: Dictionary) -> void:
 
 ## Real-money item: the confirmation (price, fixed content, focus on CANCELAR), then the test store / "desligado".
 func ask_real(product_id: String, title: String, contents: Array, price_text: String) -> DialogoDekotora:
+	var cat: ShopCatalog = ShopCatalog.main()                  # T-541: the age rules first (the shop says why)
+	var why: String = LegalGate.real_money_refusal(LegalGate.price_cents(cat, product_id), cat.pack_by_product(product_id), gs.profile)
+	if why != "":
+		say(Tr.t("legal.shop." + why, [ShopTabs.brl(LegalGate.limit_cents())] if why == "monthly_limit" else []))
+		if why in ["age", "needs_guardian"]:
+			LegalFlow.open_over(self, "guardian" if why == "needs_guardian" else "", why == "needs_guardian")
+		return null
 	var dlg: DialogoDekotora = ShopConfirm.ask({"title": title, "contents": contents, "gems": 0, "price_text": price_text}, self)
 	dlg.answered.connect(func(id: String) -> void:
 		if id == "comprar":

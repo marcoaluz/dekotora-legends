@@ -23,7 +23,7 @@ Controlador: {{responsavel}}, {{documento}}, {{endereco}}. Canal de privacidade:
 | Mensagens que você nos manda | suporte, denúncia, exclusão | responder e cumprir a lei | contrato, obrigação legal, exercício de direitos |
 | E-mail da conta Google no grupo de testadores | só se você entrar no teste | liberar o teste na Google Play | seu consentimento |
 | Pedido do Google Play, produto, valor e estado da compra; saldo de gemas | **somente quando as compras forem ativadas** | entregar, restaurar, estornar, evitar fraude, obrigação fiscal | contrato, obrigação legal, legítimo interesse |
-| Faixa de idade e registro da autorização do responsável | **quando a verificação de idade for ativada** | proteger crianças e adolescentes | obrigação legal (art. 7º, II) e melhor interesse (art. 14) |
+| Faixa de idade (mês e ano de nascimento; menor de 13: só a faixa), registro da autorização do responsável e tempo de jogo por dia de quem tem de 13 a 17 anos | **ao abrir o jogo pela primeira vez** e quando o responsável autoriza | proteger crianças e adolescentes | obrigação legal (art. 7º, II) e melhor interesse (art. 14) |
 
 A foto que você escolhe do aparelho para o perfil **fica só no aparelho**. Não recebemos os dados do seu cartão: o pagamento é feito pela loja.
 

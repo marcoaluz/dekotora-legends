@@ -60,6 +60,10 @@ func _ready() -> void:
 	Net.lobby_updated.connect(_on_lobby)
 	Net.race_setup_received.connect(func(_s: Dictionary, _t: int) -> void:
 		SceneFader.go(get_tree(), "res://scenes/race/race3d.tscn"))
+	if not LegalGate.online_ok() and not Net.online:   # T-541: age rules (menu, lobby and --auto-connect)
+		_show_legal()
+		DebugShot.arm(self)
+		return
 	_apply_auto_args()
 	if "--lobby-demo" in OS.get_cmdline_user_args():    # depuracao/capturas: sala de mentira sem servidor
 		_show_room_demo()
@@ -150,6 +154,37 @@ func _show_connect() -> void:
 	back.add_to_group(BackNav.GROUP)                  # T-362: Esc / Voltar do Android = este botao
 	v.add_child(back)
 	go.grab_focus.call_deferred()
+
+
+## T-541: the online is closed by the age rules: why, and the way to open it (age screen / guardian's authorization).
+func _show_legal() -> void:
+	var why: String = LegalGate.online_reason()
+	var v: VBoxContainer = _new_panel(Tr.t("lobby.title"), "users")
+	var l: Label = UiTheme.label(Tr.t("legal.online." + why), 17, UiTheme.TEXT)
+	l.name = "LegalReason"
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(420, 0)
+	v.add_child(l)
+	if why in ["age", "guardian"]:
+		var go: Button = UiKit.primary_button(Tr.t("legal.online.open_" + why), "", Vector2(0, 48))
+		go.name = "LegalOpen"
+		go.pressed.connect(func() -> void:
+			LegalFlow.open_over(self, "guardian" if why == "guardian" else "", why == "guardian").finished.connect(
+					func(ok: bool) -> void:
+						if not ok:
+							return
+						if LegalGate.online_ok():
+							_show_connect()
+						else:
+							_show_legal()))
+		v.add_child(go)
+		go.grab_focus.call_deferred()
+	var back: Button = UiKit.back_button()
+	back.pressed.connect(func() -> void: SceneFader.go(get_tree(), "res://scenes/menu/main_menu.tscn"))
+	back.add_to_group(BackNav.GROUP)
+	v.add_child(back)
+	if not why in ["age", "guardian"]:
+		back.grab_focus.call_deferred()
 
 
 # ---------------------------------------------------------------- 2) criar / entrar

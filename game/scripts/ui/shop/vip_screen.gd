@@ -268,4 +268,8 @@ func _on_main() -> void:
 		"manage":
 			Dialogos.aviso(Tr.t("vip.manage_title"), Tr.t("vip.manage_text"), "", {"pai": self, "icone": "star", "nome": "VipManage"})
 		_:
-			Dialogos.aviso(Tr.t("vip.title"), Tr.t("vip.subscribe_soon"), "", {"pai": self, "icone": "star", "nome": "VipSubscribe"})
+			var cat: ShopCatalog = ShopCatalog.main()            # T-541: the age rules come first
+			var why: String = LegalGate.real_money_refusal(LegalGate.price_cents(cat, cat.vip.product_id if cat.vip != null else ""), null, gs.profile)
+			var txt: String = Tr.t("vip.subscribe_soon") if why == "" else Tr.t("legal.shop." + why,
+					[ShopTabs.brl(LegalGate.limit_cents())] if why == "monthly_limit" else [])
+			Dialogos.aviso(Tr.t("vip.title"), txt, "", {"pai": self, "icone": "star", "nome": "VipSubscribe"})
