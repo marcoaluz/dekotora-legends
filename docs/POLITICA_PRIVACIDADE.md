@@ -1,5 +1,7 @@
 # Política de Privacidade — Chrome Dynasty: Truck Dekotora
 
+**SUBSTITUÍDA (T-535, 2026-11-30): use `docs/legal/pt/privacidade.md`. Não publique esta versão.**
+
 *Última atualização: 16/10/2026. Texto-base: revise e complete com o seu e-mail de contato antes de publicar.*
 
 **Quem somos:** o jogo é desenvolvido por Marco (pessoa física). Contato: **[SEU E-MAIL DE CONTATO]**.

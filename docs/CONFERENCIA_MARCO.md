@@ -7,6 +7,20 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-530 a T-535 · site, distribuição, políticas e termos (2026-11-30) — A CONFERIR
+
+**URGENTE (até 01/12):** se a sua conta de desenvolvedor Google vende (ou recebeu convite no e-mail / Play Console /
+Payments Center) para o Japão, conclua a autorização, senão os pagamentos são retidos (`docs/POLITICAS_PLAY_2026-10.md`).
+
+- [ ] Abra o `index.html` do site: botões "Baixar para PC" e "Android na Google Play", seção BAIXAR (links ainda
+      "Em breve"), "Ranked e ELO: em breve", aviso de VIP e os links de termos no rodapé.
+- [ ] Preencha `docs/legal/dados.json` (nome, CPF/CNPJ, endereço, e-mail de suporte, região do Supabase, empresa do
+      servidor, data) e leve `docs/legal/` ao advogado, começando por `CHECKLIST_ADVOGADO.md`.
+- [ ] Siga `docs/DISTRIBUICAO.md`: repositório privado, repositório de downloads, Inno Setup, Play Console.
+
+Decisões que faltam: (1) instalar o Inno Setup? (2) o PC publica o jogo completo ou a demo? (3) esconder o **modo de
+teste** (dinheiro infinito) na versão pública? (4) pessoa física ou MEI nos termos e na Play?
+
 ## T-527 · trailers e fotos do site com a garagem nova (2026-11-30) — A CONFERIR (PC)
 
 Os trailers (75 s, 15 s e vertical, PT e EN), o pôster, os clipes de pista e as fotos dos chefes foram regravados com o

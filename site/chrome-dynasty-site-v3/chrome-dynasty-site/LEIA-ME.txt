@@ -8,13 +8,19 @@ Esta pasta é o site completo. Não precisa instalar nada nem compilar.
                 embutidas em fonts.css, com as licenças SIL OFL ao lado
 
 Para ver no seu computador: dê dois cliques no index.html (funciona direto do disco, sem internet).
-Para colocar na internet: envie a pasta inteira (index.html + a/) para Netlify, Cloudflare Pages ou GitHub Pages.
+Para colocar na internet: envie a pasta inteira (index.html + a/) para a hospedagem (hoje Vercel; atenção: o plano grátis da Vercel é
+só para uso não comercial. Alternativas: Netlify ou Cloudflare Pages).
 
-Link da demo
-------------
-Quando tiver o link de download da demo, abra o index.html num editor de texto,
-procure por  var DEMO_URL = "";  e coloque o link entre as aspas.
-Os botões "Sobre a demo" passam a se chamar "Baixe a demo" e abrem o link.
+Links de download (T-531)
+-------------------------
+Abra o index.html num editor de texto, procure por  var LINKS = {  e preencha entre as aspas:
+  windows    instalador no GitHub Releases de um repositório PÚBLICO só de downloads:
+             https://github.com/USUARIO/REPOSITORIO/releases/latest/download/ChromeDynasty-Setup.exe
+  playGroup  Grupo do Google dos testadores
+  playTest   link de participação do teste, copiado da Play Console (apague no lançamento para todos)
+  playStore  https://play.google.com/store/apps/details?id=com.gdm.chromedynasty
+Link vazio: o botão aparece como "Em breve". O botão do PC baixa sem sair do site; os do Android abrem a Play.
+Passo a passo completo: docs/DISTRIBUICAO.md no projeto do jogo.
 
 Endereço do site (para a prévia no WhatsApp, Facebook, X)
 ---------------------------------------------------------

@@ -38,6 +38,11 @@ Roadmap do site (`site/chrome-dynasty-site-v3/chrome-dynasty-site/index.html`).
 - **Mais clima e hora do dia:** neve, neblina.
 - **Modo foto.**
 
+## Em breve (anunciado no site, T-531, Marco 2026-11-30)
+
+- **Ranked e ELO dentro do jogo.** Ainda sem projeto: depende de servidor público e do modo conta ligado
+  (`docs/DISTRIBUICAO.md`).
+
 ## Fora do roadmap por enquanto
 
 - **Pintura própria nos murais** (o jogador cria a arte). Fica fora por ora; exigiria moderação.

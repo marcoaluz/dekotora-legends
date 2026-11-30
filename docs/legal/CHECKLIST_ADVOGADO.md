@@ -1,0 +1,82 @@
+# Para o advogado: o que conferir (T-535, 2026-11-30)
+
+Contexto: jogo independente de corrida, 13+, Android (Google Play) e Windows, desenvolvedor pessoa física no Brasil,
+online por código sem chat, login opcional (Google ou convidado, via Supabase). Compras e assinatura VIP **desligadas**.
+Nada foi publicado com validade: as páginas levam a faixa "MINUTA". Minutas escritas pelo assistente de IA do projeto,
+que **não é advogado**.
+
+## 1. Documentos a revisar
+
+| Documento | Português | Inglês |
+| --- | --- | --- |
+| Termos de Uso (com regras da comunidade, saúde e versão de teste) | `pt/termos.md` | `en/termos.md` |
+| Política de Privacidade | `pt/privacidade.md` | `en/privacidade.md` |
+| Compras, reembolso, gemas, Passe e VIP | `pt/compras.md` | `en/compras.md` |
+| Autorização do responsável (13 a 17) | `pt/responsavel.md` | `en/responsavel.md` |
+| Excluir conta e dados | `pt/excluir-conta.md` | `en/excluir-conta.md` |
+| Créditos e licenças | gerado por `tools/build_legal_pages.py` | (a mesma página) |
+| Mapa de dados (registro das operações) | `MAPA_DE_DADOS.md` | — |
+| Plano de incidentes | `INCIDENTES.md` | — |
+
+## 2. Perguntas
+
+**Idade e menores**
+1. Data digitada basta como aferição de idade para um jogo 13+ com loja (ECA Digital arts. 9º a 15)?
+2. Bloquear menores de 13 é correto, ou o jogo é de "acesso provável" por crianças?
+3. Autorização por **e-mail** (hoje) ou **PIN no aparelho** (planejado) prova o consentimento (LGPD art. 14)?
+4. O art. 24 do ECA Digital se aplica? Online desligado por padrão para 13 a 17 é suficiente (art. 21)? O art. 16 da
+   Lei 14.852/2024 pede o quê num online sem chat?
+
+**Consumidor e comércio**
+
+5. Arrependimento de 7 dias em item digital e gema (CDC art. 49): a redação de `compras.md` §2 está correta?
+6. Decreto 7.962/2013: quais dados do fornecedor publicar sendo pessoa física? Vale abrir MEI (e ter endereço comercial)?
+7. Cláusulas de encerramento (90 dias), mudança do jogo, limitação de responsabilidade e suspensão de conta.
+8. Caminhão acima do limite de vagas bloqueado ao cancelar o VIP: é abusivo?
+
+**Privacidade**
+
+9. Bases legais e prazos. **Propostas a confirmar:** registros de acesso 6 meses (Marco Civil art. 15; o rascunho
+   anterior dizia 30 dias), suporte e denúncias 2 anos, registros fiscais 5 anos. Precisa de encarregado?
+10. Transferência internacional (Supabase, Google, Vercel, GitHub): o texto basta (Resolução CD/ANPD 19/2024)?
+11. Tráfego do online sem criptografia: publicar assim com aviso, ou criptografar antes?
+
+**Google Play e outros países**
+
+12. Declaração de comerciante (prazo 01/02/2027) e exposição de telefone e endereço.
+13. Em quais países publicar? Europa e Reino Unido pedem representante (GDPR art. 27), regras de consumo e desistência
+    de conteúdo digital. Japão: lei de transações comerciais específicas e os formulários do Google.
+14. Classificação etária com **personagem fumando** e as falas: aceitar a nota que sair ou tirar o cigarro?
+
+**Propriedade intelectual** (provas que o desenvolvedor deve guardar)
+
+15. Modelos 3D de bancos (`game/assets/LICENCAS.md`): vários **sem nome do autor** e com licença "confirmada pelo
+    desenvolvedor". Reunir recibos e páginas de licença; avaliar os de risco (ex.: pacote "viatura NYPD", ônibus sem
+    licença no arquivo, personagem "Homem" com esqueleto Mixamo).
+16. Veículos baseados em modelos reais (Kenworth, International, JAC, Opel, Ford, Suzuki, Toyota, CAF) com logotipos
+    apagados: risco de marca ou desenho industrial?
+17. Músicas (Suno), vozes (ElevenLabs), retratos e peças (Meshy): conferir os termos de uso comercial da época de cada
+    geração; direitos autorais sobre conteúdo gerado por IA.
+18. Nome "Chrome Dynasty" e logo: busca de anterioridade e registro (INPI classes 9 e 41; outros países).
+19. Pinturas "do chefe Takeshi Mori" e murais fornecidos pelo desenvolvedor: origem da arte.
+20. Site e trailer: só imagens do jogo; confirmar música no trailer.
+
+**Fiscal (contador)**
+
+21. Tributação do que o Google paga a pessoa física x MEI/empresa.
+
+## 3. Promessas que ainda precisam de código no jogo
+
+Antes de publicar na loja (os textos só prometem o que existe hoje; estes itens são exigência):
+- links de Termos e Privacidade no jogo e **aceite** antes de escolher o nome;
+- **excluir conta** dentro do jogo;
+- **denunciar e bloquear** jogador dentro do jogo;
+- tela de idade, bloqueio de menor de 13 e autorização/painel do responsável;
+- aviso de luzes piscantes na 1ª abertura;
+- créditos e licenças dentro do jogo;
+- antes de vender: Google Play Billing, restaurar compras, tela do VIP com preço, renovação e botão de cancelar.
+
+## 4. Regras anteriores e fontes
+
+Regras de menores decididas pelo desenvolvedor e leitura das leis: `docs/TERMOS_LEGAIS.md` (seções 2, 3 e 8).
+Políticas do Google de 29/10/2026: `docs/POLITICAS_PLAY_2026-10.md`.

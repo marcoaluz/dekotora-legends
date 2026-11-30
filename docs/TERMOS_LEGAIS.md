@@ -1,5 +1,9 @@
 # Termos legais do jogo: lista, rascunhos e tela de idade (T-488, 2026-11-19) — PROPOSTA
 
+**T-535 (2026-11-30):** as minutas para o advogado agora estão em `docs/legal/` (viram as páginas do site com
+`python tools/build_legal_pages.py`; lista do advogado em `docs/legal/CHECKLIST_ADVOGADO.md`). Os rascunhos da seção 4
+abaixo ficam só como histórico; as seções 1 a 3 (leis, Play e idade) continuam valendo.
+
 Status: **rascunho para o Marco e para o advogado.** Nada disto está no jogo. Eu não sou advogado: este documento junta o
 que a lei e o Google Play pedem (lido nas fontes oficiais em 2026-11-19, lista na seção 8) e propõe textos e telas.
 **Antes de publicar com compras, um advogado precisa revisar tudo que está marcado [ADVOGADO].**

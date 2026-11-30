@@ -321,7 +321,20 @@ kbd{display:inline-block;min-width:28px;text-align:center;font:400 .84rem/1 var(
 .ok li::before{background:var(--green);box-shadow:0 0 8px var(--green)}
 .warn li::before{background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .box p{font-size:.98rem;color:var(--mute)}
-.demo-how{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px}
+.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin-bottom:20px;scroll-margin-top:90px}
+.dl h3{color:#fff;font-size:clamp(1.7rem,2.6vw,2.1rem)}
+.dl .neon,.dl>.keycap{align-self:flex-start}
+.dl .mp-steps .keycap{margin-top:10px}
+.dl .mp-steps li{padding-left:0}
+.dl .mp-steps li::before{content:counter(s);position:static;width:44px;height:44px;border-radius:0;box-shadow:inset 0 0 10px rgba(0,0,0,.8)}
+.dl .mp-steps span{display:block}
+.dl .mp-steps .keycap span{display:inline;font:inherit;color:inherit}
+[data-dl].soon{opacity:.55;pointer-events:none;cursor:default;animation:none}
+.vip-note{margin-bottom:20px}
+.soon-box{display:flex;flex-direction:column;gap:10px;padding:18px 20px}
+.soon-box h3{color:#fff}
+.soon-box p{color:var(--mute);font-size:.98rem}
+.ahead .wide{grid-column:1/-1}
 
 /* roadmap: placas da estrada */
 .road{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-top:30px}
@@ -352,6 +365,8 @@ kbd{display:inline-block;min-width:28px;text-align:center;font:400 .84rem/1 var(
 footer{background:linear-gradient(180deg,#121827,#07080c);border-top:1px solid #2d3754;padding-block:36px 44px;font-size:.92rem;color:var(--mute)}
 footer .wrap{display:flex;flex-direction:column;gap:12px}
 footer .brand img+img{width:200px}
+.legal-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.legal-links a{display:inline-block;padding:6px 0;color:var(--chrome)}
 
 /* imagem grande (caminhões dos chefes) */
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) var(--gut-r) max(16px,env(safe-area-inset-bottom,0px)) var(--gut-l);background:rgba(4,5,8,.92)}
@@ -379,7 +394,7 @@ footer .brand img+img{width:200px}
   .thumbs{grid-template-columns:repeat(7,minmax(80px,1fr));overflow-x:auto}
   .route-list{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
   .route-btn{flex:0 0 min(250px,72%)}
-  .demo-how{grid-template-columns:minmax(0,1fr)}
+  .downloads{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:620px){
   .brand img+img{display:none}
@@ -434,7 +449,7 @@ footer .brand img+img{width:200px}
       <a href="#fretes" data-i18n="n.freight">Fretes</a>
       <a href="#multiplayer">Multiplayer</a>
       <a href="#som" data-i18n="n.sound">Música</a>
-      <a href="#demo">Demo</a>
+      <a href="#demo" data-i18n="n.dl">Baixar</a>
       <a href="#roadmap">Roadmap</a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma / Language">
@@ -457,9 +472,10 @@ footer .brand img+img{width:200px}
       <p class="lead" data-i18n="hero.lead">Cromo, neon e diesel nas estradas de Kantō. Pegue o frete, vença o rival no meio do trânsito e transforme o seu caminhão numa obra de arte sobre rodas.</p>
       <div class="cta">
         <button class="keycap" type="button" data-trailer><svg viewBox="0 0 24 24" fill="var(--pink)" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
-        <a class="keycap" href="#demo" data-demo-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.demo" data-demo-label>Sobre a demo</span></a>
+        <a class="keycap" href="#baixar" data-go="windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.win">Baixar para PC</span></a>
+        <a class="keycap" href="#baixar" data-go="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span data-i18n="cta.android">Android na Google Play</span></a>
       </div>
-      <p class="hero-note"><span class="badge" data-i18n="hero.badge">Demo 0.1</span><span data-i18n="hero.note">Em desenvolvimento · ainda sem download público</span></p>
+      <p class="hero-note"><span class="badge" data-i18n="hero.badge">Demo 0.1</span><span data-i18n="hero.note">Em desenvolvimento · teste para Android e PC</span></p>
     </div>
     <div class="screen steel" id="trailer">
       <div class="screen-head">
@@ -799,6 +815,11 @@ footer .brand img+img{width:200px}
           <li><div><b data-i18n="mp.2">Passe o código</b><span data-i18n="mp.2d">Seis letras, digitadas pelos amigos no celular ou no PC.</span><br><span class="code" aria-hidden="true"><i>K</i><i>X</i><i>4</i><i>T</i><i>9</i><i>Q</i></span></div></li>
           <li><div><b data-i18n="mp.3">Corra</b><span data-i18n="mp.3d">Bots completam as vagas. O servidor decide batidas e dano, então todo mundo vê a mesma corrida. O que quebrou vai para a garagem.</span></div></li>
         </ol>
+        <div class="soon-box glass">
+          <span class="study"><span data-i18n="rk.soon">Em breve</span></span>
+          <h3 data-i18n="rk.h">Ranked e ELO dentro do jogo</h3>
+          <p data-i18n="rk.p">Partidas ranqueadas com pontuação ELO: vença para subir de posição contra outros caminhoneiros.</p>
+        </div>
       </div>
       <figure class="shot steel reveal"><img src="a/menu-960.webp" srcset="a/menu-960.webp 960w, a/menu-1600.webp 1600w" sizes="(max-width:900px) 100vw, 580px" width="1600" height="900" loading="lazy" alt="Menu principal numa parada de estrada 24 horas, com caminhão estacionado sob neon e chuva" data-i18n-alt="mp.a"><figcaption data-i18n="mp.c">Menu principal: a parada de estrada 24 horas</figcaption></figure>
     </div>
@@ -853,9 +874,32 @@ footer .brand img+img{width:200px}
 <section class="alt" id="demo">
   <div class="wrap">
     <div class="head">
-      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-wrench"/></svg><span data-i18n="p.demo">Informações da demo</span></span>
-      <h2><span data-i18n="dm.h">Isto é uma demo</span></h2>
+      <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-wrench"/></svg><span data-i18n="p.demo">Baixar</span></span>
+      <h2><span data-i18n="dm.h">Baixe e jogue o teste</span></h2>
       <p class="lead" data-i18n="dm.lead">Chrome Dynasty está em desenvolvimento ativo. A versão atual é a 0.1, de teste, para Android e Windows. Números e nomes podem mudar até o lançamento.</p>
+    </div>
+    <div class="downloads" id="baixar">
+      <div class="box steel dl">
+        <h3>Windows (PC)</h3>
+        <p data-i18n="dl.winp">O instalador baixa direto daqui, sem sair do site. Windows 10 ou 11 de 64 bits.</p>
+        <a class="neon" data-dl="windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-dl-label="dl.winb">Baixar instalador</span></a>
+        <p data-i18n="dl.winn">Para instalar, abra o arquivo baixado. O instalador ainda não é assinado: se o Windows avisar "editor desconhecido", clique em Mais informações e depois em Executar assim mesmo.</p>
+      </div>
+      <div class="box steel dl">
+        <h3 data-i18n="dl.andh">Android: seja testador</h3>
+        <p data-i18n="dl.andp">O teste do jogo acontece na Google Play. Use a mesma conta Google nos três passos.</p>
+        <p><span data-i18n="dl.age">Para 13 anos ou mais. Participando, você aceita os</span> <a href="legal/termos.html" data-legal="termos" data-i18n="lg.terms">Termos de Uso</a>.</p>
+        <ol class="mp-steps">
+          <li><div><b data-i18n="dl.1">Entre no grupo de testadores</b><span data-i18n="dl.1d">É um Grupo do Google: basta tocar em participar.</span><a class="keycap" data-dl="group" target="_blank" rel="noopener"><span data-dl-label="dl.1b">Entrar no grupo</span></a></div></li>
+          <li><div><b data-i18n="dl.2">Aceite o teste</b><span data-i18n="dl.2d">Na página do teste, toque em "Tornar-se um testador".</span><a class="keycap" data-dl="test" target="_blank" rel="noopener"><span data-dl-label="dl.2b">Participar do teste</span></a></div></li>
+          <li><div><b data-i18n="dl.3">Instale pela Play Store</b><span data-i18n="dl.3d">Continue inscrito e jogue por pelo menos 14 dias: é isso que ajuda a liberar o jogo para todo mundo.</span><a class="keycap" data-dl="android" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span data-dl-label="dl.3b">Abrir na Google Play</span></a></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="box steel vip-note reveal">
+      <h3 data-i18n="vip.h">Assinatura VIP e compras no jogo</h3>
+      <p><a href="legal/compras.html" data-legal="compras" data-i18n="vip.more">Regras de compras, VIP e reembolso</a></p>
+      <p data-i18n="vip.p">Chrome Dynasty tem assinatura VIP e compras dentro do jogo, as duas opcionais. Na versão de teste elas ainda não estão ligadas: nada é cobrado.</p>
     </div>
     <div class="state reveal">
       <div class="box ok steel">
@@ -880,15 +924,9 @@ footer .brand img+img{width:200px}
           <li data-i18n="dm.w3">Conta e perfil salvo na nuvem</li>
           <li data-i18n="dm.w4">Só a região de Kantō existe por enquanto</li>
           <li data-i18n="dm.w5">Tamanho do instalador</li>
+          <li data-i18n="dm.w6">Servidor online público: hoje o multiplayer é testado em servidor próprio</li>
         </ul>
       </div>
-    </div>
-    <div class="demo-how steel reveal">
-      <div class="stack" style="gap:6px">
-        <h3 data-i18n="dm.how">Como jogar</h3>
-        <p class="mute" data-i18n="dm.howp">O download público da demo ainda não foi aberto. Quando abrir, o link aparece aqui. Enquanto isso, veja o trailer.</p>
-      </div>
-      <button class="keycap" type="button" data-trailer><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
     </div>
   </div>
 </section>
@@ -903,7 +941,7 @@ footer .brand img+img{width:200px}
     </div>
     <div class="road reveal">
       <div class="exit sign"><small class="st-now"><span class="lamp"></span><span data-i18n="rm.s1">Agora</span></small><h3>Android</h3><ul>
-        <li data-i18n="rm.1a">Teste fechado com convidados</li>
+        <li data-i18n="rm.1a">Teste fechado na Google Play</li>
         <li data-i18n="rm.1b">Depois, lançamento na Google Play</li>
         <li data-i18n="rm.1c">Perfil salvo na nuvem</li></ul></div>
       <div class="exit sign"><small class="st-later"><span class="lamp"></span><span data-i18n="rm.s2">Futuro · sem data</span></small><h3>iOS</h3><ul>
@@ -915,6 +953,11 @@ footer .brand img+img{width:200px}
         <li data-i18n="rm.3d">Em cada região: novos chefes, trechos e caminhões, e peças com o visual do lugar</li></ul></div>
     </div>
     <div class="ahead reveal">
+      <div class="box steel wide">
+        <span class="study"><span data-i18n="rk.soon">Em breve</span></span>
+        <h3 data-i18n="rk.h">Ranked e ELO dentro do jogo</h3>
+        <p data-i18n="rk.p">Partidas ranqueadas com pontuação ELO: vença para subir de posição contra outros caminhoneiros.</p>
+      </div>
       <div class="box steel precious">
         <span class="study"><span data-i18n="rm.b">Em estudo</span></span>
         <h3 data-i18n="rm.m.h">Novo modo: carga preciosa</h3>
@@ -946,7 +989,8 @@ footer .brand img+img{width:200px}
     <p class="lead" data-i18n="fin.lead">Monte o caminhão, aceite o frete e desafie a Dinastia Cromada.</p>
     <div class="cta">
       <button class="neon" type="button" data-trailer><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="cta.trailer">Assista ao trailer</span></button>
-      <a class="keycap" href="#demo" data-demo-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.demo" data-demo-label>Sobre a demo</span></a>
+      <a class="keycap" href="#baixar" data-go="windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="cta.win">Baixar para PC</span></a>
+      <a class="keycap" href="#baixar" data-go="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span data-i18n="cta.android">Android na Google Play</span></a>
     </div>
   </div>
 </div>
@@ -955,6 +999,14 @@ footer .brand img+img{width:200px}
 <footer>
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Chrome Dynasty - Truck Dekotora"><img src="a/brand-cd-128.webp" width="128" height="128" alt=""><img src="a/logo-480.webp" width="480" height="80" alt=""></a>
+    <nav class="legal-links" aria-label="Termos e políticas" data-i18n-aria="lg.nav">
+      <a href="legal/termos.html" data-legal="termos" data-i18n="lg.terms">Termos de Uso</a>
+      <a href="legal/privacidade.html" data-legal="privacidade" data-i18n="lg.privacy">Privacidade</a>
+      <a href="legal/compras.html" data-legal="compras" data-i18n="lg.shop">Compras e VIP</a>
+      <a href="legal/responsavel.html" data-legal="responsavel" data-i18n="lg.guard">Responsáveis</a>
+      <a href="legal/excluir-conta.html" data-legal="excluir-conta" data-i18n="lg.del">Excluir conta</a>
+      <a href="legal/creditos.html" data-legal="creditos" data-i18n="lg.cred">Créditos</a>
+    </nav>
     <p data-i18n="ft.p">Chrome Dynasty - Truck Dekotora é um jogo independente em desenvolvimento. Todas as imagens e vídeos desta página são capturas do jogo. A trilha sonora é original do jogo e toca só dentro dele.</p>
     <p data-i18n="ft.f">Fontes: Saira Extra Condensed, Barlow Semi Condensed e Share Tech Mono (SIL Open Font License 1.1), as mesmas da interface do jogo.</p>
     <p class="led" style="font-size:.85rem;letter-spacing:.1em">DEMO 0.1 · ANDROID · WINDOWS · PT-BR / EN</p>
@@ -971,13 +1023,20 @@ footer .brand img+img{width:200px}
 <script>
 (function(){
   "use strict";
-  var DEMO_URL = "";   // link de download da demo; vazio = os botões levam à seção "Informações da demo"
+  /* ===== LINKS DE DOWNLOAD: preencha entre as aspas. Vazio = o botão mostra "Em breve". Veja o LEIA-ME.txt ===== */
+  var LINKS = {
+    windows: "",    // instalador no GitHub Releases (repositório PÚBLICO só de downloads):
+                    //   https://github.com/USUARIO/REPOSITORIO/releases/latest/download/ChromeDynasty-Setup.exe
+    playGroup: "",  // Grupo do Google dos testadores: https://groups.google.com/g/NOME-DO-GRUPO
+    playTest: "",   // link do teste copiado na Play Console (apague quando o jogo for lançado para todos)
+    playStore: ""   // página do jogo: https://play.google.com/store/apps/details?id=com.gdm.chromedynasty
+  };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var EN = {
     "skip":"Skip to content","nav":"Sections","n.play":"Gameplay","n.garage":"Garage","n.bosses":"Bosses","n.routes":"Routes","n.freight":"Freight","n.sound":"Music",
     "hero.eyebrow":"Arcade Dekotora truck racing · Android & PC",
     "hero.lead":"Chrome, neon and diesel on the highways of Kantō. Take the job, beat your rival through live traffic and turn your truck into a work of art on wheels.",
-    "cta.trailer":"Watch the trailer","cta.demo":"About the demo","cta.get":"Get the demo","hero.badge":"Demo 0.1","hero.note":"In development · no public download yet",
+    "cta.trailer":"Watch the trailer","cta.win":"Download for PC","cta.android":"Android on Google Play","hero.badge":"Demo 0.1","hero.note":"In development · test build for Android and PC",
     "tr.h":"Trailer","tr.ver":"Trailer version","tr.full":"75 s","tr.short":"15 s","tr.vert":"Vertical","tr.play":"Watch the trailer (with sound)",
     "tr.note":"In-game footage, scored with the song of the Campaign's final stage. The video only loads, and only plays with sound, when you press play.",
     "dash.aria":"Demo in numbers","d.parts":"parts in the shop","d.slots":"slots","d.bodies":"truck bodies","d.cabs":"cabs","d.bosses":"bosses","d.stages":"Campaign stages","d.routes":"Kantō stretches","d.players":"online players",
@@ -1044,13 +1103,21 @@ footer .brand img+img{width:200px}
     "sf.3":"Musical air horns","sf.3d":"Melodic air horns, picked in the garage.","sf.4":"Bosses who talk","sf.4d":"Every boss has their own voice in Japanese, with Portuguese or English subtitles, before, during and after the race.",
     "sf.5":"A song for every stage","sf.5d":"Twelve songs in the Campaign, one per stage, plus the menu, garage, race and freight tracks.",
     "snd.a":"Daytime race on the coast with the race HUD in English","snd.c":"Race HUD in English (switch the language at the top to see it in Portuguese)",
-    "p.demo":"Demo information","dm.h":"This is a demo","dm.lead":"Chrome Dynasty is in active development. The current build is 0.1, a test build for Android and Windows. Numbers and names may change before launch.",
+    "n.dl":"Download","p.demo":"Download","dm.h":"Download and play the test","dm.lead":"Chrome Dynasty is in active development. The current build is 0.1, a test build for Android and Windows. Numbers and names may change before launch.",
     "dm.ok":"Playable now","dm.o1":"Kantō Campaign with 12 stages, 7 bosses, dialogue and voices","dm.o2":"Choice of driver: Kaito or Aiko","dm.o3":"Freight market with 9 cargo types and 10 routes","dm.o4":"Full garage: model, decoration, mechanics, repair and interior",
     "dm.o5":"3 stretches with 4 weather settings, plus 2 rainy ones in the Campaign","dm.o6":"In-cab camera, on PC and on phones","dm.o7":"Multiplayer by room code, phones and PCs together","dm.o8":"Quick race, driving diary and records","dm.o9":"Text in Portuguese and English",
     "dm.w":"Still being tuned","dm.w1":"Performance across phones of different tiers","dm.w2":"Economy and progression pace","dm.w3":"Account and cloud-saved profile","dm.w4":"Only the Kantō region exists for now","dm.w5":"Installer size",
-    "dm.how":"How to play","dm.howp":"The public demo download isn't open yet. When it opens, the link will appear here. In the meantime, watch the trailer.",
+    "dm.w6":"Public online server: for now multiplayer is tested on a private server",
+    "dl.winp":"The installer downloads right here, without leaving the site. Windows 10 or 11, 64-bit.","dl.winb":"Download installer","dl.soon":"Coming soon",
+    "dl.winn":"To install, open the downloaded file. The installer isn't signed yet: if Windows warns about an \"unknown publisher\", click More info and then Run anyway.",
+    "dl.age":"For ages 13 and up. By joining you accept the","dl.andh":"Android: become a tester","dl.andp":"The game is tested on Google Play. Use the same Google account for all three steps.",
+    "dl.1":"Join the testers group","dl.1d":"It's a Google Group: just tap join.","dl.1b":"Join the group",
+    "dl.2":"Accept the test","dl.2d":"On the testing page, tap \"Become a tester\".","dl.2b":"Join the test",
+    "dl.3":"Install from the Play Store","dl.3d":"Stay opted in and play for at least 14 days: that's what helps unlock the game for everyone.","dl.3b":"Open on Google Play",
+    "vip.more":"Purchase, VIP and refund rules","vip.h":"VIP subscription and in-game purchases","vip.p":"Chrome Dynasty has a VIP subscription and in-game purchases, both optional. They aren't switched on in the test build: nothing is charged.",
+    "rk.soon":"Coming soon","rk.h":"Ranked and ELO inside the game","rk.p":"Ranked matches with an ELO rating: win to climb the ladder against other truckers.",
     "rm.h":"What's coming down the road","rm.lead":"Today's plan, with no dates. Items marked \"under study\" still depend on testing and may change.",
-    "rm.s1":"Now","rm.1a":"Closed test with invited players","rm.1b":"Then, launch on Google Play","rm.1c":"Cloud-saved profile",
+    "rm.s1":"Now","rm.1a":"Closed test on Google Play","rm.1b":"Then, launch on Google Play","rm.1c":"Cloud-saved profile",
     "rm.s2":"Future · no date","rm.2a":"A version for iPhone and iPad, further down the road",
     "rm.s3":"Seasons","rm.t3":"New regions","rm.3a":"<b>Season 1 (today):</b> Japan, the Kantō region","rm.3b":"<b>Season 2:</b> United States","rm.3c":"<b>Seasons 3 and 4:</b> Brazil and Europe, in whichever order the game calls for","rm.3d":"In each region: new bosses, stretches and trucks, and parts styled after the place",
     "rm.b":"Under study","rm.m.h":"New mode: precious cargo","rm.m.p":"A high-value delivery, once a day. Four tuned cars with green neon come to ram your truck so it never arrives. If cargo damage goes past 70%, the delivery fails on the spot and you lose everything; to win, reach the destination with the cargo intact enough. Here your truck's weight, zone damage, live cargo, high beams and horn make all the difference.",
@@ -1058,6 +1125,7 @@ footer .brand img+img{width:200px}
     "fin.p":"Next exit","fin.h":"The road is calling","fin.lead":"Build your truck, take the job and challenge the Chrome Dynasty.",
     "ft.p":"Chrome Dynasty - Truck Dekotora is an independent game in development. Every image and video on this page is an in-game capture. The soundtrack is original to the game and only plays inside it.",
     "ft.f":"Fonts: Saira Extra Condensed, Barlow Semi Condensed and Share Tech Mono (SIL Open Font License 1.1), the same as the game's interface.",
+    "lg.nav":"Terms and policies","lg.terms":"Terms of Use","lg.privacy":"Privacy","lg.shop":"Purchases & VIP","lg.guard":"Guardians","lg.del":"Delete account","lg.cred":"Credits",
     "lb.close":"Close"
   };
   var TXT = {
@@ -1073,7 +1141,7 @@ footer .brand img+img{width:200px}
   var lang = "pt";
 
   /* ---------- idioma ---------- */
-  var PT = {"cta.get":"Baixe a demo","bd.back":"Voltar ao giro","b.truckof":"Caminhão de {n}","b.open":"Abrir a foto grande"};
+  var PT = {"dl.soon":"Em breve","dl.winb":"Baixar instalador","dl.1b":"Entrar no grupo","dl.2b":"Participar do teste","dl.3b":"Abrir na Google Play","bd.back":"Voltar ao giro","b.truckof":"Caminhão de {n}","b.open":"Abrir a foto grande"};
   function collect(){
     document.querySelectorAll("[data-i18n]").forEach(function(el){ PT[el.dataset.i18n] = el.innerHTML; });
     document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ PT[el.dataset.i18nAlt] = el.getAttribute("alt"); });
@@ -1093,16 +1161,31 @@ footer .brand img+img{width:200px}
     });
     document.getElementById("lang-pt").setAttribute("aria-pressed", String(lang === "pt"));
     document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
-    showGal(gi, true); setCmp(ci); renderRoute(); labelTrucks(); demoLabels(); buildUi(); trailerLang();
+    showGal(gi, true); setCmp(ci); renderRoute(); labelTrucks(); linkLabels(); legalLinks(); buildUi(); trailerLang();
     try { localStorage.setItem("cd-lang", lang); } catch(e) {}
   }
 
-  /* ---------- botões da demo ---------- */
-  function demoLabels(){
-    if (!DEMO_URL) return;
-    document.querySelectorAll("[data-demo-label]").forEach(function(s){ s.textContent = t("cta.get"); });
+  /* ---------- botões de download ---------- */
+  var DL = {windows: LINKS.windows, group: LINKS.playGroup, test: LINKS.playTest, store: LINKS.playStore,
+            android: LINKS.playTest || LINKS.playStore};
+  function linkLabels(){
+    document.querySelectorAll("[data-dl]").forEach(function(a){
+      var url = DL[a.dataset.dl], s = a.querySelector("[data-dl-label]");
+      a.classList.toggle("soon", !url);
+      if (url){ a.href = url; a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
+      s.textContent = t(url ? s.dataset.dlLabel : "dl.soon");
+    });
   }
-  if (DEMO_URL) document.querySelectorAll("[data-demo-link]").forEach(function(a){ a.href = DEMO_URL; a.target = "_blank"; a.rel = "noopener"; });
+  function legalLinks(){
+    document.querySelectorAll("[data-legal]").forEach(function(a){
+      var p = a.dataset.legal; a.href = "legal/" + p + (lang === "en" && p !== "creditos" ? "-en" : "") + ".html";
+    });
+  }
+  /* topo e fim da página: com link, baixa o instalador (fica no site) ou abre a Play; sem link, leva à seção Baixar */
+  document.querySelectorAll("[data-go]").forEach(function(a){
+    var url = DL[a.dataset.go]; if (!url) return;
+    a.href = url; if (a.dataset.go === "android"){ a.target = "_blank"; a.rel = "noopener"; }
+  });
 
   /* ---------- vídeos: só um com som por vez ---------- */
   var allVids = Array.prototype.slice.call(document.querySelectorAll("video"));
@@ -1312,7 +1395,7 @@ footer .brand img+img{width:200px}
 
   /* ---------- início ---------- */
   collect();
-  showGal(0, true); setCmp(0); renderRoute(); labelTrucks(); demoLabels(); buildUi(); trailerReset();
+  showGal(0, true); setCmp(0); renderRoute(); labelTrucks(); linkLabels(); buildUi(); trailerReset();
   document.getElementById("lang-pt").addEventListener("click", function(){ setLang("pt"); });
   document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
   var saved = null; try { saved = localStorage.getItem("cd-lang"); } catch(e) {}

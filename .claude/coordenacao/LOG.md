@@ -2201,3 +2201,15 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: site/.../a/{trailer-*,trailer-poster.webp,clip-lanes*,clip-crash*,play-night-*,boss-truck-*}, docs/VIDEO_PRODUCAO, CONFERENCIA_MARCO, STATUS.
 - Validação: trailer.py qc nas versões web: pretos iguais aos da versão anterior; -13,4 a -14,9 LUFS, pico até -0,8 dBFS.
 - Decisão pendente: nada.
+
+## 2026-11-30 14:15 · T-531/T-533 · coordenador · CONCLUÍDA
+- Feito: site com seção BAIXAR (instalador do PC direto; teste Android na Play em 3 passos; links vazios = "Em breve"), ranked/ELO em breve, VIP/compras; guia docs/DISTRIBUICAO.md (repo privado + repo público de downloads, testadores, login, amigos, bloqueios da Play).
+- Arquivos: site/.../index.html, LEIA-ME.txt, docs/DISTRIBUICAO.md, ROADMAP_FUTURO, DECISOES.
+- Validação: Chrome headless PC 1366 e celular 390, PT/EN, links vazios e preenchidos (cópia): sem erro de console nem rolagem lateral; capturas conferidas.
+- Decisão pendente: Inno Setup; completo x demo no PC; esconder o modo de teste no release; servidor online público; hospedagem do site (Vercel Hobby é não comercial).
+
+## 2026-11-30 14:15 · T-534/T-535 · coordenador · CONCLUÍDA / PRECISA MARCO
+- Feito: anúncio do Play de 29/10 conferido nas páginas oficiais e no APK de 27/11 (alvo 36, 4 permissões, DEX ~10 MB, 16 KB OK); minutas legais PT/EN, checklist do advogado, mapa de dados, plano de incidentes, gerador das páginas, avisos de terceiros no instalador, links no rodapé.
+- Arquivos: docs/POLITICAS_PLAY_2026-10.md, docs/legal/, site/.../legal/, tools/build_legal_pages.py, dump_godot_notices.gd, tools/installer/.
+- Validação: gerador sem marcador sobrando; links locais conferidos; captura da privacidade.
+- Decisão pendente: Japão (01/12), comerciante (01/02/2027), dados.json, advogado; exigências que pedem código no jogo (aceite, excluir conta, denunciar/bloquear, idade, créditos); medir memória no celular.
