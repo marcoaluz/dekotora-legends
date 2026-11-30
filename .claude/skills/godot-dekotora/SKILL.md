@@ -2435,6 +2435,20 @@ Armadilhas:
 - **Armadilha**: o galpão da garagem (`garage_hall.glb`) tem o letreiro "CHROME DYNASTY GARAGE" (T-525; antes "KAIDO GARAGE") juntado na malha `hall_neon_pink`
   (não dá para esconder só ele); nas fotos dos chefes a câmera alta (el 13°) deixa o letreiro fora do quadro.
 
+## Cromo na garagem e teto do baú (T-522)
+
+- Na garagem (`GarageStage.in_hall`) o caminhão recebe `TruckNode.chrome_hall = true` antes do `add_child` e o cromo vira
+  `ChromeHall` (`scripts/truck/chrome_hall.gd`, via `ChromeMatcap.material(mode, target, hall)`; mesmo `resource_name`).
+  Corrida/menu/servidor: padrão `false` (matcap de antes). Teste `-- --only=chrome_hall_t522`.
+- **Armadilha (z-fight)**: no baú (`blender/scripts/truck3d/body.py`, `_box`) `roof_panel` (aço) e `trim_top` (cromo) têm o
+  topo na MESMA altura. Mancha/triângulo que "segue a câmera" num teto plano = suspeite de faces coplanares antes de mexer
+  no reflexo. Diagnóstico rápido: trocar `EMISSION` do shader por uma cor de depuração (o que não colorir é outro
+  material) e listar as faces viradas para cima por material/altura (`surface_get_arrays` + histograma de y).
+- Sonda de câmera na garagem sem Movie Maker (vários ângulos, noite/dia, Forward+ ou celular):
+  `"$PY" -I tools/cinema/garage_probe.py PASTA_ABS nome --cab flat_wide --body longo [--day] [--angles full|four|sweep]
+  [--compat --quality 1]` (~2 min; roteiro de cinema com eventos `cam` + `photo`; perfil descartável).
+- Uniforms `source_color` são sRGB (0,2 vira ~0,03 linear): cores escuras de reflexo somem; ajuste olhando captura.
+
 ## Tela de título (T-521)
 
 Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENTRAR / TOQUE PARA JOGAR. Flags: `-- --title` (forçar), `--no-title` (pular), `--title-account=` (simular conta), `--touch`, `--title-enter-after=` (entra sozinho, para captura). Capturas: `tools/capture_t521.sh`. Teste: `-- --only=title_screen_t521`.

@@ -15,6 +15,26 @@ O letreiro rosa no fundo do galpão agora diz **CHROME DYNASTY GARAGE** (antes: 
       o mouse): o letreiro aparece inteiro, sem pilar cortando as letras.
 Pergunta: prefere em uma linha (como está) ou "CHROME DYNASTY" em cima e "GARAGE" embaixo?
 
+## T-522 · teto do caminhão-baú "colado" na garagem (2026-11-30) — A CONFERIR (PC)
+
+O que era: o teto do baú tinha duas peças na mesma altura exata (uma placa de aço e o contorno cromado). O computador não
+sabia qual desenhar por cima e misturava as duas em triângulos brancos e cinza, que mudavam quando a câmera mexia. Agora,
+na garagem, a placa de aço fica sempre por cima, com o contorno cromado em volta, e o cromo virado para cima reflete o
+galpão de verdade (as luzes do teto passam por ele quando a câmera gira). Corrida e menu não mudaram.
+Comparação pronta: abra `docs/capturas_t522/folha_t522.png` (antes à esquerda, depois à direita).
+
+- [ ] PC: abra o jogo, vá em GARAGEM. Em MODELO, escolha a carga **Baú longo** (ou outro baú). Clique em GIRAR e mexa a câmera
+      com o mouse (arraste) e a rodinha. O teto do baú fica cinza-aço liso com borda cromada, sem triângulos brancos e sem
+      mancha que "segue" a câmera.
+- [ ] Clique em TETO (câmera de cima): mesmo teto liso, sem pisca.
+- [ ] Ligue o botão NOITE/DIA (prévia de dia): o teto continua liso.
+- [ ] Site: dê dois cliques em `site/chrome-dynasty-site-v3/chrome-dynasty-site/index.html` e vá até a Garagem: o vídeo
+      da montagem (laço e o inteiro) já é o novo. Para pôr na internet, envie a pasta do site de novo do mesmo jeito que
+      você publicou na Vercel.
+Pergunta: (a) gostou do teto de aço com contorno cromado? (b) o modelo do baú é o mesmo na corrida, então o defeito também está
+lá (a câmera da corrida quase não mostra o teto; não fiz captura disso). Quer que eu corrija na corrida também? (é a mesma
+correção; não fiz porque a tarefa pedia não mexer na corrida)
+
 ## T-519 · APK completo e APK DEMO (2026-11-27) — A CONFERIR NO CELULAR
 
 Guia completo: `docs/APK_T519.md` (caminhos, tamanhos, instalação e roteiro).

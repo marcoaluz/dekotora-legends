@@ -4450,6 +4450,27 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
     importação da imagem (fica nítida reduzida em 960x540).
   - As placas スピード / 伝説 pintadas na imagem são "mundo" (letreiro neon do cenário) pela regra da T-309: ficaram.
 
+## 2026-11-30 · T-522 · Teto do baú "colado" na garagem (pedido do Marco: "corrigir reflexo do caminhão-baú na garagem, parece colado/refletindo o teto")
+- **Causa real (achada nesta tarefa)**: no modelo do baú (`blender/scripts/truck3d/body.py`, `_box`) a placa de aço do teto
+  (`roof_panel`) e o bloco cromado do contorno (`trim_top`) têm o topo EXATAMENTE na mesma altura. As duas faces brigavam
+  pela profundidade (z-fight): em alguns triângulos ganhava o cromo (mancha branca do matcap, que acompanha a câmera), em
+  outros o aço, num desenho de triângulos que mudava com a câmera. Era o "colado". Vale para os baús base/leve/longo
+  (e os das cabines trocáveis).
+- **Escolhas do Claude**:
+  - Na garagem (só dentro do galpão: `GarageStage` → `TruckNode.chrome_hall` → `ChromeMatcap.apply(..., hall=true)`), o
+    cromo usa o material `ChromeHall`: as faces de cromo viradas para cima ficam 6 mm mais baixas (shader, `seat`), então
+    a placa de aço do teto sempre aparece, com o contorno cromado em volta, como o modelo foi desenhado. Sem mexer nos 18
+    `.glb` nem no Blender.
+  - Ainda no `ChromeHall`: as outras faces de cromo viradas para cima (contorno do teto, peças cromadas de teto, para-choque)
+    refletem o galpão de verdade (painéis de LED, treliças, paredes) em vez da mancha pintada do matcap: o reflexo desliza
+    quando a câmera gira. Só conta, sem textura nova nem luz nova: mesmo custo no celular. As faces de lado continuam com o
+    matcap de antes.
+  - Corrida, menu e servidor: **sem mudança** (o padrão é `chrome_hall = false`; o material da corrida é o mesmo de antes).
+    O modelo do baú é o mesmo na corrida (o z-fight existe lá, mas a câmera quase não mostra o teto); corrigir lá fica
+    para o Marco decidir (ver T-522 em CONFERENCIA_MARCO).
+  - Clipe da montagem do site (`clip-build*`) e pôster do trailer refeitos com a correção; fotos dos chefes e trailer ficam
+    como estão (teto quase não aparece nas fotos; refazer o trailer custa ~1 h de máquina e ~140 MB no Git).
+
 ## 2026-11-30 · T-525 · Nome correto no letreiro da garagem (pedido do Marco: "ajusta o nome dentro da garagem também, coloca correto")
 - O letreiro neon do galpão dizia "KAIDO GARAGE" (nome de trabalho antigo). Agora: **"CHROME DYNASTY GARAGE"**, numa linha só,
   com a MESMA altura de letra de antes (1,8 m, fonte Rajdhani Bold, rosa neon `hall_neon_pink`), placa 16,6 m.

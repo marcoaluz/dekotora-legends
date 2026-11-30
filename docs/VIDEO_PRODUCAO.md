@@ -108,6 +108,13 @@ Refeitas depois (2026-11-27, com o OK do Marco): `play-day-pt/en-1600/960` (rote
 `play-mobile-960` (controles na tela, 2400x1080 → 960x432) e `g01_montagem` regravado (zoom no giro final);
 `clip-build*` gerados de novo.
 
+Refeitos na T-522/T-525 (2026-11-30): `g01_montagem` regravado com o teto do baú corrigido (sem a mancha "colada") e o
+letreiro novo **CHROME DYNASTY GARAGE**; `clip-build*` (montagem e laço) gerados de novo com
+`deliver.py clips --only clip-build` e `trailer-poster.webp` com `trailer.py poster`. A gravação antiga ficou em
+`video/raw/g01_montagem_antes_t522.avi`. **Continuam com o teto antigo e o letreiro "KAIDO GARAGE"**: o trailer 75 s, 15 s e
+vertical (PT e EN), que usam 5 trechos do `g01`. Refazer = `trailer.py full|short|vertical` nas 2 línguas (o `g01` novo
+tem o mesmo roteiro e os mesmos tempos) + QC; custo: ~1 h de máquina e ~140 MB novos no Git (6 arquivos do site).
+
 ### O que mudar no `index.html` (para a T-517)
 
 - `clip-lanes` / `clip-crash`: mesmos nomes; agora 1280x720 (trocar `width="854" height="480"` por `1280`/`720`).
