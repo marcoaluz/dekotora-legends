@@ -107,6 +107,8 @@ var truck_look: Node3D
 ## T-392: workshop props around the turntable (tool wall, bench, shelf, clock with the real time...). null with --no-props.
 var decor: PropDecor
 var _roof: MeshInstance3D                           # T-405: ceiling slab of the hall (hidden when the camera passes above it)
+## T-522: the hall is loaded: the chrome turned up reflects it (ChromeHall) instead of the matcap patch glued to the camera.
+var in_hall: bool = false
 static var _wheel_bottom_cache: Dictionary = {}     # caminho do .glb -> ponto mais baixo dos pneus (m)
 
 
@@ -117,6 +119,7 @@ func _ready() -> void:
 		var h: Node3D = hall.instantiate() as Node3D
 		add_child(h)
 		floor_y = platform_top(h)
+		in_hall = true
 		_roof = find_roof(h)
 		decor = PropDecor.make(self, "garage", int(get_node("/root/Settings").quality))   # T-392
 	for n in get_children():
@@ -204,6 +207,7 @@ func _spawn_truck() -> void:
 	truck.body_kind = _shown_body(prof)
 	truck.cab_kind = _shown_cab(prof)
 	truck.chrome_mode = "day" if day else chrome
+	truck.chrome_hall = in_hall                          # T-522
 	add_child(truck)
 	truck.position.y = floor_y - wheel_bottom(truck)   # pneus apoiados SOBRE a plataforma (T-171)
 	truck.set_lights_on(true, day)

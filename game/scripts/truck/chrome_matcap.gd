@@ -28,10 +28,16 @@ const STRENGTH: Dictionary = {"night": 2.2, "day": 0.45, "studio": 0.95}
 static var _cache: Dictionary = {}
 
 
-static func material(mode: String, target: String) -> ShaderMaterial:
-	var key: String = mode + "/" + target
+static func material(mode: String, target: String, hall: bool = false) -> ShaderMaterial:
+	var key: String = mode + "/" + target + ("/hall" if hall else "")
 	if _cache.has(key):
 		return _cache[key]
+	if hall:                                       # T-522: garage hall (faces turned up reflect the real hall)
+		var hm: ShaderMaterial = ChromeHall.material(mode, target,
+				load("res://assets/textures/matcap_chrome_%s.png" % mode) as Texture2D,
+				TARGETS.get(target, Color.WHITE), float(STRENGTH.get(mode, 0.45)))
+		_cache[key] = hm
+		return hm
 	var sh := Shader.new()
 	sh.code = SHADER
 	var m := ShaderMaterial.new()
@@ -45,7 +51,8 @@ static func material(mode: String, target: String) -> ShaderMaterial:
 
 
 ## Troca os materiais cromados/dourados de todas as malhas abaixo de `root`.
-static func apply(root: Node, mode: String) -> void:
+## `hall` (T-522): caminhao dentro do galpao da garagem (ChromeHall: faces viradas para cima refletem o galpao).
+static func apply(root: Node, mode: String, hall: bool = false) -> void:
 	for mi in root.find_children("*", "MeshInstance3D", true, false):
 		var m: MeshInstance3D = mi as MeshInstance3D
 		if m.mesh == null:
@@ -53,4 +60,4 @@ static func apply(root: Node, mode: String) -> void:
 		for s in m.mesh.get_surface_count():
 			var cur: Material = m.get_active_material(s)
 			if cur != null and TARGETS.has(cur.resource_name) and not (cur is ShaderMaterial):
-				m.set_surface_override_material(s, material(mode, cur.resource_name))
+				m.set_surface_override_material(s, material(mode, cur.resource_name, hall))

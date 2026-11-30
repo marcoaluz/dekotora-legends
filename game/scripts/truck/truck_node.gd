@@ -53,6 +53,8 @@ var body_kind: String = "base"
 var cab_kind: String = CabCatalog.DEFAULT
 ## Cromo por matcap: "night" ou "day" (ChromeMatcap); "" = cromo PBR original. Definir antes de add_child.
 var chrome_mode: String = "night"
+## T-522: caminhao dentro do galpao da garagem (GarageStage): o cromo virado para cima reflete o galpao (ChromeHall).
+var chrome_hall: bool = false
 ## T-272 etapa 2: false (padrao) = caminhao de fabrica LIMPO (StockClean: sem luzinhas, andons, neon de baixo; mural de
 ## fabrica na cor da pintura; sem placas). true = a decoracao antiga de fabrica (so para comparar antes/depois nas
 ## capturas: `shot_t231.gd --factory-deco`). Definir antes de add_child.
@@ -121,7 +123,7 @@ func _ready() -> void:
 	if StockRearLamps.needed(model, _sockets):
 		_stock_rear = StockRearLamps.build(model, _sockets)
 	if chrome_mode != "":
-		ChromeMatcap.apply(model, chrome_mode)
+		ChromeMatcap.apply(model, chrome_mode, chrome_hall)
 	_apply_mural()
 	TruckTextures.apply(model)               # texturas grandes compartilhadas (o .glb so traz miniaturas)
 	_apply_light_materials(model)
@@ -801,7 +803,7 @@ func _finish_part(n: Node3D, d: PartDef, entry: Dictionary, styles: Dictionary) 
 		mode = PartLights.signature_index(entry)
 	glow.apply(n, mode)                      # antes das luzinhas (que tiram o nome dos materiais lamp_*)
 	if chrome_mode != "":
-		ChromeMatcap.apply(n, chrome_mode)
+		ChromeMatcap.apply(n, chrome_mode, chrome_hall)
 	_apply_light_materials(n, mode)
 	Lot5Fit.apply_style(n, entry, styles.get(String(d.id), {}))     # T-256: arte na lata da cabine (grade)
 	if n.has_meta("cab_art"):
