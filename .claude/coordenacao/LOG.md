@@ -2189,3 +2189,15 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: game/scripts/truck/{chrome_matcap,chrome_hall}.gd, game/scripts/ui/garage_stage.gd, game/tests/test_chrome_seat_t526.gd (4), game/tools_dev/chrome_seat_audit_t526.gd, tools/capture_t526.sh, docs/capturas_t526/ (folha_t526, folha_garagem_t526), DECISOES, STATUS, CONFERENCIA_MARCO, ROADMAP, skill godot.
 - Validação: prints antes x depois na corrida (câmera alta, cinema, olhar para trás, teto dia/noite, decorado, celular Compatibility média, para-choque americana) e sondas da garagem (Forward+ 8 ângulos, celular média 4) conferidos a olho; sem SHADER ERROR nos dois renderizadores. `--only=` um por vez: chrome_seat_t526 4/4, chrome_hall_t522 3/3, garage 39/39, cab_ 39/39, wheels 17/17, preview 4/4, stage_t370 6/6, race_cameras_scene 1/1, main_menu_t300 10/10. Suíte completa não rodada (T-528).
 - Decisão pendente: nenhuma obrigatória. Pergunta na CONFERENCIA: teto de aço escuro com contorno cromado (como desenhado, igual à garagem) ou teto todo cromado.
+
+## 2026-11-30 · T-529 · coordenador · PRECISA MARCO (hospedagem da versão PC)
+- Feito: comparadas GitHub Releases (menor que 2 GiB por arquivo, sem limite de banda), Vercel Hobby (100 MB de envio na doc, com changelog em conflito; 100 GB/mês; só uso não comercial), itch.io (butler para arquivos grandes) e Cloudflare R2 (10 GB grátis, sem taxa de saída). Recomendado: GitHub Releases.
+- Repositório: leitura sem senha funcionou (público). Só existe um .exe antigo (21/10, 91 MB): gerar build nova na T-523.
+- Nada publicado, enviado ou exportado.
+- T-522: Marco viu o jogo e aprovou o reflexo (repassado ao especialista da T-527).
+
+## 2026-11-30 13:50 · T-527 · coordenador (retomada do especialista) · CONCLUÍDA
+- Feito: a sessão anterior caiu com o script de montagem rodando; ele terminou os 7 trailers (exit 0). Geradas as 6 versões web (x264 4,1 Mbps, áudio copiado) e o pôster no site; conferidas a folha do trailer PT e uma folha das fotos dos chefes.
+- Arquivos: site/.../a/{trailer-*,trailer-poster.webp,clip-lanes*,clip-crash*,play-night-*,boss-truck-*}, docs/VIDEO_PRODUCAO, CONFERENCIA_MARCO, STATUS.
+- Validação: trailer.py qc nas versões web: pretos iguais aos da versão anterior; -13,4 a -14,9 LUFS, pico até -0,8 dBFS.
+- Decisão pendente: nada.

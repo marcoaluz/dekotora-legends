@@ -7,6 +7,14 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-527 · trailers e fotos do site com a garagem nova (2026-11-30) — A CONFERIR (PC)
+
+Os trailers (75 s, 15 s e vertical, PT e EN), o pôster, os clipes de pista e as fotos dos chefes foram regravados com o
+teto do baú corrigido e o letreiro **CHROME DYNASTY GARAGE**. Mesmo roteiro aprovado na T-515. Nada foi publicado.
+
+- [ ] Abra `site/chrome-dynasty-site-v3/chrome-dynasty-site/index.html` com dois cliques e aperte o play do trailer (PT e EN,
+      75 s, 15 s e vertical). Na garagem o letreiro é o novo e o teto do baú está liso.
+
 ## T-526 · teto do baú corrigido também na corrida (2026-11-30) — A CONFERIR (PC)
 
 O mesmo defeito da T-522 (placa de aço e contorno cromado na mesma altura, triângulos brancos que mudavam com a câmera)
@@ -33,7 +41,7 @@ O letreiro rosa no fundo do galpão agora diz **CHROME DYNASTY GARAGE** (antes: 
       o mouse): o letreiro aparece inteiro, sem pilar cortando as letras.
 Pergunta: prefere em uma linha (como está) ou "CHROME DYNASTY" em cima e "GARAGE" embaixo?
 
-## T-522 · teto do caminhão-baú "colado" na garagem (2026-11-30) — A CONFERIR (PC)
+## T-522 · teto do caminhão-baú "colado" na garagem (2026-11-30) — APROVADO pelo Marco em 2026-11-30 ("o reflexo ficou muito bom"; de acordo com trailers novos e aplicar no site)
 
 O que era: o teto do baú tinha duas peças na mesma altura exata (uma placa de aço e o contorno cromado). O computador não
 sabia qual desenhar por cima e misturava as duas em triângulos brancos e cinza, que mudavam quando a câmera mexia. Agora,

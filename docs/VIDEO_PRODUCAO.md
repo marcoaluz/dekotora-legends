@@ -115,6 +115,21 @@ letreiro novo **CHROME DYNASTY GARAGE**; `clip-build*` (montagem e laço) gerado
 vertical (PT e EN), que usam 5 trechos do `g01`. Refazer = `trailer.py full|short|vertical` nas 2 línguas (o `g01` novo
 tem o mesmo roteiro e os mesmos tempos) + QC; custo: ~1 h de máquina e ~140 MB novos no Git (6 arquivos do site).
 
+**Refeitos na T-527 (2026-11-30, com o OK do Marco)**, depois da T-526 (teto do baú sem z-fight também na corrida, cromo
+1 mm, painéis de LED da garagem sem sombra): regravadas, uma por vez, as tomadas que mostram o teto do baú ou a garagem
+nos planos do trailer: `a01_noite_costa` (com e sem HUD), `a02_dia_montanha_semhud`, `a04_chuva_viaduto_tunel_semhud`,
+`a09_duelo_daichi`, `a10_quatro_caminhoes`, `g01_montagem` e as fotos dos chefes (`d01_fotos_chefes`). As antigas ficaram
+com `_antes_t526` (`video/raw/*_antes_t526.avi`, `video/raw/fotos_chefes_antes_t526/`). Mesmos roteiros e sementes: os
+quadros repetem os de antes nos mesmos segundos (conferido lado a lado nos instantes usados). Diferenças que NÃO são do
+teto: as falas do rival na legenda e o modelo dos bots no `a10` são sorteados (um dos 4 caminhões mudou). Não regravados
+(não mostram o teto nem a garagem nos trechos usados): `m01` (menu, caminhão de frente baixo), `m02` (mercado),
+`a07`/`a08` (abertura do duelo de frente). Trailers 75 s/15 s/vertical PT e EN e mestres 1440p montados de novo
+(`trailer.py`), mestres antigos `video/work/*_antes_t526.mp4`. Site: trailers, pôster, `clip-lanes`, `clip-crash`,
+`clip-build*`, `play-night-*` e as 36 fotos `boss-truck-*` (mesmos nomes; 4:3 = recorte 1200x900 a partir de x=200).
+Ficam: `hero-rain` (câmera na altura da estrada, teto não aparece), `g-slots` (baú de lado, sem letreiro), `menu-*`.
+Armadilha: o corte final do `record.py` falhou uma vez (ffmpeg 0xC0000142, pouca memória) com o `_full.avi` inteiro;
+basta repetir o mesmo `ffmpeg -ss ... -c copy` do `record.py` e acrescentar a linha no `index.jsonl`.
+
 ### O que mudar no `index.html` (para a T-517)
 
 - `clip-lanes` / `clip-crash`: mesmos nomes; agora 1280x720 (trocar `width="854" height="480"` por `1280`/`720`).
