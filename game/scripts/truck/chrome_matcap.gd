@@ -11,6 +11,22 @@ shader_type spatial;
 uniform sampler2D matcap : source_color, filter_linear, repeat_disable;
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float strength = 1.0;
+uniform float seat = 0.001;
+// T-526: the box roof (blender/scripts/truck3d/body.py `_box`) has the chrome slab (trim_top) and the steel panel
+// (roof_panel) with their tops at EXACTLY the same height: they z-fought (white triangles that changed with the camera).
+// Chrome faces turned up (world) get the DEPTH of the same plane 1 mm lower: each vertex slides along its own line of
+// sight (so it covers the very same pixels: no crack, no hole, same silhouette) until it lies on the lowered plane. Flush
+// non-chrome parts on top of the chrome (the steel roof panel) always win, as the model was drawn. 1 mm, not more: the
+// part scripts lift chrome strips 2 mm over the surface (`off=0.002`), a bigger seat would sink them (audit:
+// tools_dev/chrome_seat_audit_t526.gd). Grazing views are capped at 8 mm along the ray.
+void vertex() {
+	float up = step(0.9, normalize(MODEL_NORMAL_MATRIX * NORMAL).y);
+	vec3 pv = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;               // view space (camera at the origin)
+	vec3 nv = normalize(MODELVIEW_NORMAL_MATRIX * NORMAL);
+	vec3 ray = PROJECTION_MATRIX[3][3] > 0.5 ? vec3(0.0, 0.0, -1.0) : normalize(pv);   // orthographic: straight ahead
+	float t = up * seat / max(-dot(nv, ray), 0.12);
+	VERTEX += transpose(MODELVIEW_NORMAL_MATRIX) * (ray * t);          // view -> model (inverse of the 3x3 part)
+}
 void fragment() {
 	vec3 n = normalize(NORMAL);                    // espaco da camera
 	vec2 uv = vec2(n.x, -n.y) * 0.49 + 0.5;

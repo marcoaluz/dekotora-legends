@@ -16,7 +16,7 @@ uniform sampler2D matcap : source_color, filter_linear, repeat_disable;
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float strength = 1.0;
 uniform float hall_strength = 1.0;
-uniform float seat = 0.006;
+uniform float seat = 0.001;
 uniform vec3 panel_color : source_color = vec3(0.93, 0.95, 1.0);
 uniform float panel_energy = 1.6;
 uniform float panel_y = 11.5;
@@ -80,8 +80,9 @@ vec3 hall_color(vec3 P, vec3 R) {
 
 // The box roof (blender/scripts/truck3d/body.py `_box`) is a chrome slab (trim_top) with a steel panel (roof_panel) whose
 // top is EXACTLY at the same height: the two faces z-fought, and the chrome won in a pattern of triangles that changed
-// with the camera (the "glued" white patch). In the hall the chrome faces turned up sit 6 mm lower, so flush parts on top
-// of chrome (the steel roof panel) always win, as the model was drawn.
+// with the camera (the "glued" white patch). In the hall the chrome faces turned up sit 1 mm lower, so flush parts on top
+// of chrome (the steel roof panel) always win, as the model was drawn. T-526: was 6 mm, which sank the chrome strips that
+// the part scripts lift 2 mm over a surface (`off=0.002`); 1 mm keeps them (tools_dev/chrome_seat_audit_t526.gd).
 void vertex() {
 	VERTEX -= NORMAL * seat * step(0.9, NORMAL.y);
 }

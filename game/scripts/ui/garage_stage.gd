@@ -41,6 +41,9 @@ const PLATFORM_MESH: String = "turntable"
 ## T-405: the hall roof is a 14 m slab (blender/scripts/build_garage_env.py, H = 14). A camera above it (TETO / top view, high
 ## orbit + zoom out) used to see the black top face of the slab. While the camera is above ROOF_HIDE_Y the slab is hidden.
 const ROOF_MESH_HINT: String = "roof"
+## T-526: the hanging LED panels of the hall ceiling. The studio key light (_studio_lights) sits right behind one of them,
+## so its rays grazed the 12 cm edge of the panel and the shadow map drew wide zigzag stripes on the box roof and the floor.
+const LED_PANEL_HINT: String = "led_panel"
 const ROOF_HIDE_Y: float = 13.2
 ## Topo da plataforma se o galpao nao tiver a malha (m).
 const PLATFORM_TOP_FALLBACK: float = 0.1
@@ -121,6 +124,7 @@ func _ready() -> void:
 		floor_y = platform_top(h)
 		in_hall = true
 		_roof = find_roof(h)
+		no_panel_shadow(h)                            # T-526
 		decor = PropDecor.make(self, "garage", int(get_node("/root/Settings").quality))   # T-392
 	for n in get_children():
 		if n is WorldEnvironment:
@@ -264,6 +268,13 @@ static func find_roof(hall: Node) -> MeshInstance3D:
 		if String(n.name).contains(ROOF_MESH_HINT):
 			return n as MeshInstance3D
 	return null
+
+
+## T-526: the ceiling LED panels do not cast shadows (the invisible studio key light is not blocked by a ceiling fixture).
+static func no_panel_shadow(hall: Node) -> void:
+	for n in hall.find_children("*", "MeshInstance3D", true, false):
+		if String(n.name).contains(LED_PANEL_HINT):
+			(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Topo da plataforma giratoria do galpao `hall` (m). Sem a malha, PLATFORM_TOP_FALLBACK.

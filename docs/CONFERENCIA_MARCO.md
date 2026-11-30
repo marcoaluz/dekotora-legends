@@ -7,6 +7,24 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-526 · teto do baú corrigido também na corrida (2026-11-30) — A CONFERIR (PC)
+
+O mesmo defeito da T-522 (placa de aço e contorno cromado na mesma altura, triângulos brancos que mudavam com a câmera)
+agora está corrigido na corrida, no menu e nas outras telas. Comparação pronta: `docs/capturas_t526/folha_t526.png`
+(antes à esquerda, depois à direita: câmera alta, cinema, olhar para trás, teto de dia e de noite, celular, para-choque).
+Na garagem também saíram as listras em zigue-zague do teto perto da cabine (era a sombra de um painel de LED do teto, não
+reflexo): `docs/capturas_t526/folha_garagem_t526.png`.
+
+- [ ] PC: abra o jogo, CORRIDA RÁPIDA com um caminhão-baú. Durante a corrida, aperte a tecla da câmera até a câmera ALTA e
+      depois a CINEMA: o teto do baú fica liso (de noite escuro, de dia azulado do céu) com a borda cromada; sem triângulo
+      branco que aparece e some.
+- [ ] Segure o OLHAR PARA TRÁS: o teto da sua cabine e do baú, vistos de frente, sem pisca.
+- [ ] GARAGEM, botão TETO (câmera de cima): sem listras no teto do baú perto da cabine. A cabine agora fica mais clara
+      (a luz principal chega nela; antes ficava na sombra do painel).
+Pergunta: de noite, de longe, o teto antes parecia todo cromado (branco-rosado) em muitos ângulos; agora é aço escuro com
+contorno cromado (como foi desenhado e como ficou na garagem). Prefere assim, ou quer o teto TODO cromado? (é trocar uma linha;
+valeria para corrida e garagem).
+
 ## T-525 · nome correto no letreiro da garagem (2026-11-30) — A CONFERIR (PC)
 
 O letreiro rosa no fundo do galpão agora diz **CHROME DYNASTY GARAGE** (antes: KAIDO GARAGE). Comparação:

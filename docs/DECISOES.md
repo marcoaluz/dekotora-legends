@@ -4483,3 +4483,28 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   sumir), descrição do `project.godot`, nome da regra do firewall do servidor (`tools/firewall_servidor.ps1`), nomes de
   vozes no ElevenLabs, andon 街道爆走.
 - Trailer, pôster do trailer e o laço antigo mostravam "KAIDO GARAGE"; o clipe da montagem do site foi regravado (T-522).
+
+## 2026-11-30 · T-526 · Teto do baú corrigido também na corrida (aprovado pelo Marco: "ajuste barato no shader do cromo", sem regerar os 18 .glb)
+- **Corrida, menu, abertura do duelo, resultado, visualizador de peças** (todos usam `ChromeMatcap`): as faces de cromo viradas
+  para cima recebem a PROFUNDIDADE do mesmo plano **1 mm** mais baixo. Cada vértice desliza na própria linha de visão da câmera
+  (cobre exatamente os mesmos pixels: nenhum buraco, nenhuma fresta, mesmo contorno); só o empate com o aço some. A placa de
+  aço do teto do baú fica sempre por cima, com o contorno cromado em volta, como na garagem. Custo: umas 10 contas por vértice
+  só no cromo (desprezível no celular). Forward+ e Compatibility conferidos.
+- **Por que 1 mm e não 6 mm** (achado nesta tarefa, auditoria de geometria `game/tools_dev/chrome_seat_audit_t526.gd` em
+  360 modelos): os scripts das peças colocam frisos e barras cromadas **2 mm** acima da superfície (`off=0.002`) justamente para
+  não brigar. Com 6 mm, 289 pares "escondidos" apareciam (frisos do para-choque `fb_wrap_*`, foguetes, escadas, peças dos chefes)
+  e o foguete do Renji (`rocket_deco_renji`, folga de exatamente 6 mm) ganhava um z-fight NOVO de 0,11 m². Com 1 mm sobram só
+  faces que já estavam quase coladas (menos de 1 mm, até 34 cm², peças orgânicas "meshy"). Por isso o `ChromeHall` da garagem
+  (T-522) também passou de 6 mm para 1 mm (ele afundava esses frisos na garagem desde hoje cedo).
+- **Disputas antigas nas peças** (mesma altura exata, cromo x pintura da peça: `rb_deco_renji`, `fb_wrap_lamps/tower` em cima,
+  `deck_fan_renji`, `deck_torii_daichi`, frisos `fb_*`): agora também param de piscar, e o lado que não é cromo aparece (a mesma
+  regra do teto). Não mexido no Blender.
+- **Garagem, listras em zigue-zague no teto perto da cabine (vista de cima, folha T-522)**: era DEFEITO, não reflexo. A luz
+  principal do estúdio (invisível, em (9, 12, 4)) fica meio metro acima e um metro atrás de um dos painéis de LED do teto; os
+  raios para a frente do caminhão raspavam a borda de 12 cm do painel e o mapa de sombra desenhava faixas largas com degraus
+  (no teto do baú, na cabine e no chão). Aparecia antes e depois da T-522; some na qualidade baixa (sem sombra); aumentar o
+  `shadow_bias` não resolvia (não era acne). Correção: os painéis de LED do teto do galpão não fazem sombra
+  (`GarageStage.no_panel_shadow`). Efeito colateral visível: a frente do caminhão (cabine) fica iluminada pela luz principal
+  (antes ficava na sombra do painel). As faixas escuras de treliça no chão, vistas só com a câmera acima do teto, continuam.
+- Ferramentas: `tools/capture_t526.sh` (prints da corrida com perfil de demonstração), auditoria acima; teste
+  `-- --only=chrome_seat_t526`.

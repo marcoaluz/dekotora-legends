@@ -2449,6 +2449,22 @@ Armadilhas:
   [--compat --quality 1]` (~2 min; roteiro de cinema com eventos `cam` + `photo`; perfil descartável).
 - Uniforms `source_color` são sRGB (0,2 vira ~0,03 linear): cores escuras de reflexo somem; ajuste olhando captura.
 
+## Cromo da corrida e "assento" de 1 mm (T-526)
+
+- `ChromeMatcap.SHADER` tem `vertex()`: face de cromo virada para cima (normal do MUNDO, y > 0,9) recebe a profundidade do plano
+  `seat` = 1 mm abaixo, deslizando o vértice na linha de visão (`MODELVIEW_*`, volta ao modelo com
+  `transpose(MODELVIEW_NORMAL_MATRIX)`): mesmos pixels, sem fresta. `ChromeHall` (garagem) usa 1 mm geométrico.
+- **Armadilha (folga de 2 mm)**: os scripts das peças levantam frisos/barras cromadas 2 mm (`off=0.002`) sobre a superfície.
+  Qualquer deslocamento de cromo >= 2 mm afunda esses frisos (e folgas de exatamente N mm viram z-fight novo). Antes de mexer
+  em `seat`, rode a auditoria: `godot --headless --path game -s res://tools_dev/chrome_seat_audit_t526.gd -- --seat=0.001
+  [--dir=res://...] [--out=ABS.txt]` (~6 min nos 360 .glb; FLUSH = empate resolvido, REVEAL = o que passa a aparecer).
+- **Armadilha (luz atrás de luminária)**: listras largas com degraus num lugar só, que NÃO somem com `shadow_bias`, = sombra
+  de um objeto fino visto de lado e colado na luz (na garagem: painel de LED a 0,5 m da luz principal). Teste de raio
+  `Geometry3D.segment_intersects_triangle` da luz até a superfície diz quem faz sombra. Correção da garagem:
+  `GarageStage.no_panel_shadow` (painéis do teto sem sombra).
+- Prints da corrida antes x depois: `bash tools/capture_t526.sh PASTA [casos]` (perfil `--decorated`, câmeras far/cinema/olhar
+  para trás/fixa no teto/celular). Teste `-- --only=chrome_seat_t526`.
+
 ## Tela de título (T-521)
 
 Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENTRAR / TOQUE PARA JOGAR. Flags: `-- --title` (forçar), `--no-title` (pular), `--title-account=` (simular conta), `--touch`, `--title-enter-after=` (entra sozinho, para captura). Capturas: `tools/capture_t521.sh`. Teste: `-- --only=title_screen_t521`.
