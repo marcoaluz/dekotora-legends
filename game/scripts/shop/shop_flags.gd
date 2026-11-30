@@ -33,7 +33,7 @@ static func current() -> ShopFlags:
 
 
 static func is_on(flag: String) -> bool:
-	if flag in LOCKED_OFF or not flag in NAMES:
+	if flag in LOCKED_OFF or not flag in NAMES or GameEdition.is_demo():   # T-538: a demo nunca vende
 		return false
 	return bool(current().get(flag))
 
@@ -61,6 +61,8 @@ static func _base() -> ShopFlags:
 
 
 static func _build() -> ShopFlags:
+	if GameEdition.is_demo():                 # T-538: every switch off (is_on checks again, in case the edition changes)
+		return ShopFlags.new()
 	var f: ShopFlags = _base()
 	if EconomyFlags.testing or not OS.is_debug_build():
 		return _lock(f)

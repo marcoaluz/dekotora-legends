@@ -29,11 +29,11 @@ static func shipped() -> bool:
 
 ## The "Modo Criador" item appears in Opcoes > Avancado (debug build with the editor in it).
 static func menu_item_visible() -> bool:
-	return OS.is_debug_build() and shipped()
+	return DevAccess.allowed() and shipped()      # T-538
 
 
 static func allowed(args: PackedStringArray = OS.get_cmdline_user_args()) -> bool:
-	return shipped() and (flag_on(args) or (OS.is_debug_build() and unlocked))
+	return DevAccess.allowed() and shipped() and (flag_on(args) or unlocked)
 
 
 static func hash_code(code: String) -> String:

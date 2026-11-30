@@ -141,6 +141,10 @@ func migrate_profile() -> bool:
 	var changed: bool = false
 	if EcoProfile.migrate(profile):                  # T-434: save v1 -> v2 (dinheiro, pecas e dano iguais; tanque cheio)
 		changed = true
+	if not DevAccess.allowed() and profile.has("money_real"):   # T-538: save que ficou em modo de teste volta ao dinheiro real
+		profile["money"] = int(profile["money_real"])
+		profile.erase("money_real")
+		changed = true
 	if ProfileInfo.ensure(profile):                  # T-485: perfil (avatar, trocas de nome, titulo/moldura reservados)
 		changed = true
 	if CareerStats.migrate(profile):                 # T-485: Carreira (versao propria `stats.schema`; o resto parte do zero)
@@ -395,7 +399,7 @@ func dev_unlock() -> bool:
 
 ## Liga/desliga o modo de teste. Ao ligar guarda o dinheiro real; ao desligar devolve (os gastos do teste somem).
 func set_dev_unlock(on: bool) -> void:
-	if on == Settings.dev_unlock:
+	if on == Settings.dev_unlock or (on and not DevAccess.allowed()):   # T-538: so na versao do Marco
 		return
 	if on:
 		profile["money_real"] = int(profile.get("money", 0))

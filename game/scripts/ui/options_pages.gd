@@ -191,6 +191,18 @@ static func ask_reset(parent: Node) -> DialogoDekotora:
 
 static func _advanced(p: OptionsPanel, box: VBoxContainer) -> void:
 	var s: Node = p._s
+	if DevAccess.allowed():                    # T-538: testes e interruptores so na versao do Marco
+		_tests(p, box)
+	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.explorer"))   # T-181: camera livre de exploracao
+	OptionsKit.toggle(g, Tr.t("options.explorer_mode"), s.explorer_mode, func(on: bool) -> void: s.explorer_mode = on)
+	OptionsKit.hint(g, Tr.t("options.explorer_hint"))
+	OptionsKit.hint(g, Tr.t("options.explorer_keys"))
+	if CreatorGate.menu_item_visible():         # T-314: Modo Criador (so build de debug com o editor dentro)
+		_creator(p, box)
+
+
+static func _tests(p: OptionsPanel, box: VBoxContainer) -> void:
+	var s: Node = p._s
 	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.test"))
 	if OS.is_debug_build():                    # T-289: medidor de desempenho do APK de teste
 		OptionsKit.toggle(g, Tr.t("options.perf_probe"), s.perf_probe, func(on: bool) -> void: s.perf_probe = on)
@@ -209,12 +221,6 @@ static func _advanced(p: OptionsPanel, box: VBoxContainer) -> void:
 	OptionsKit.toggle(g, Tr.t("options.dev_unlock"), s.dev_unlock, func(on: bool) -> void: GameState.set_dev_unlock(on))
 	OptionsKit.hint(g, Tr.t("options.dev_unlock_hint"))
 	_economy(box)
-	g = OptionsKit.group(box, Tr.t("options.grp.explorer"))           # T-181: camera livre de exploracao
-	OptionsKit.toggle(g, Tr.t("options.explorer_mode"), s.explorer_mode, func(on: bool) -> void: s.explorer_mode = on)
-	OptionsKit.hint(g, Tr.t("options.explorer_hint"))
-	OptionsKit.hint(g, Tr.t("options.explorer_keys"))
-	if CreatorGate.menu_item_visible():         # T-314: Modo Criador (so build de debug com o editor dentro)
-		_creator(p, box)
 
 
 ## T-434: interruptores da economia nova (so neste aparelho, user://economy_flags.json). `--eco=` na linha de comando

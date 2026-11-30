@@ -96,7 +96,7 @@ static func _read_user() -> Dictionary:
 
 static func _build() -> EconomyFlags:
 	var f: EconomyFlags = _base()
-	if testing or GameEdition.current().freeze_economy:   # T-519: the demo runs flags.tres only (economy frozen)
+	if not reads_player_sources():
 		return f
 	var d: Dictionary = _read_user()
 	for n in NAMES:
@@ -113,6 +113,12 @@ static func _build() -> EconomyFlags:
 			if n.strip_edges() in NAMES:
 				f.set(n.strip_edges(), true)
 	return f
+
+
+## May the user file and `--eco=` change the switches? Not in the test runner, not in an edition with frozen economy
+## (T-519, demo) and not in a public build (T-538): then only flags.tres counts.
+static func reads_player_sources() -> bool:
+	return not testing and not GameEdition.current().freeze_economy and DevAccess.allowed()
 
 
 ## "combustivel, estrelas" (the flags that are on), for logs and the Options hint.
