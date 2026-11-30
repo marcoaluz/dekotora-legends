@@ -894,6 +894,8 @@ footer .brand img+img{width:200px}
           <li><div><b data-i18n="dl.2">Aceite o teste</b><span data-i18n="dl.2d">Na página do teste, toque em "Tornar-se um testador".</span><a class="keycap" data-dl="test" target="_blank" rel="noopener"><span data-dl-label="dl.2b">Participar do teste</span></a></div></li>
           <li><div><b data-i18n="dl.3">Instale pela Play Store</b><span data-i18n="dl.3d">Continue inscrito e jogue por pelo menos 14 dias: é isso que ajuda a liberar o jogo para todo mundo.</span><a class="keycap" data-dl="android" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span data-dl-label="dl.3b">Abrir na Google Play</span></a></div></li>
         </ol>
+        <p data-i18n="dl.apkp">Demo em APK, direto do site: os 4 primeiros chefes da Campanha. O Android vai pedir para permitir a instalação de fora da Play Store.</p>
+        <a class="keycap" data-dl="apk"><span data-dl-label="dl.apkb">Baixar a demo (APK)</span></a>
       </div>
     </div>
     <div class="box steel vip-note reveal">
@@ -1007,6 +1009,7 @@ footer .brand img+img{width:200px}
       <a href="legal/excluir-conta.html" data-legal="excluir-conta" data-i18n="lg.del">Excluir conta</a>
       <a href="legal/creditos.html" data-legal="creditos" data-i18n="lg.cred">Créditos</a>
     </nav>
+    <p><span data-i18n="ft.c">Suporte e contato da equipe GameDev.M:</span> <a href="mailto:gamedevm.ltda@gmail.com">gamedevm.ltda@gmail.com</a></p>
     <p data-i18n="ft.p">Chrome Dynasty - Truck Dekotora é um jogo independente em desenvolvimento. Todas as imagens e vídeos desta página são capturas do jogo. A trilha sonora é original do jogo e toca só dentro dele.</p>
     <p data-i18n="ft.f">Fontes: Saira Extra Condensed, Barlow Semi Condensed e Share Tech Mono (SIL Open Font License 1.1), as mesmas da interface do jogo.</p>
     <p class="led" style="font-size:.85rem;letter-spacing:.1em">DEMO 0.1 · ANDROID · WINDOWS · PT-BR / EN</p>
@@ -1027,6 +1030,7 @@ footer .brand img+img{width:200px}
   var LINKS = {
     windows: "",    // instalador no GitHub Releases (repositório PÚBLICO só de downloads):
                     //   https://github.com/USUARIO/REPOSITORIO/releases/latest/download/ChromeDynasty-Setup.exe
+    apkDemo: "",    // APK da demo no GitHub Releases do repositório público de downloads (passa de 100 MB: não cabe na Vercel)
     playGroup: "",  // Grupo do Google dos testadores: https://groups.google.com/g/NOME-DO-GRUPO
     playTest: "",   // link do teste copiado na Play Console (apague quando o jogo for lançado para todos)
     playStore: ""   // página do jogo: https://play.google.com/store/apps/details?id=com.gdm.chromedynasty
@@ -1110,6 +1114,7 @@ footer .brand img+img{width:200px}
     "dm.w6":"Public online server: for now multiplayer is tested on a private server",
     "dl.winp":"The installer downloads right here, without leaving the site. Windows 10 or 11, 64-bit.","dl.winb":"Download installer","dl.soon":"Coming soon",
     "dl.winn":"To install, open the downloaded file. The installer isn't signed yet: if Windows warns about an \"unknown publisher\", click More info and then Run anyway.",
+    "dl.apkp":"Demo APK, straight from the site: the first 4 Campaign bosses. Android will ask you to allow installing from outside the Play Store.","dl.apkb":"Download the demo (APK)",
     "dl.age":"For ages 13 and up. By joining you accept the","dl.andh":"Android: become a tester","dl.andp":"The game is tested on Google Play. Use the same Google account for all three steps.",
     "dl.1":"Join the testers group","dl.1d":"It's a Google Group: just tap join.","dl.1b":"Join the group",
     "dl.2":"Accept the test","dl.2d":"On the testing page, tap \"Become a tester\".","dl.2b":"Join the test",
@@ -1125,7 +1130,7 @@ footer .brand img+img{width:200px}
     "fin.p":"Next exit","fin.h":"The road is calling","fin.lead":"Build your truck, take the job and challenge the Chrome Dynasty.",
     "ft.p":"Chrome Dynasty - Truck Dekotora is an independent game in development. Every image and video on this page is an in-game capture. The soundtrack is original to the game and only plays inside it.",
     "ft.f":"Fonts: Saira Extra Condensed, Barlow Semi Condensed and Share Tech Mono (SIL Open Font License 1.1), the same as the game's interface.",
-    "lg.nav":"Terms and policies","lg.terms":"Terms of Use","lg.privacy":"Privacy","lg.shop":"Purchases & VIP","lg.guard":"Guardians","lg.del":"Delete account","lg.cred":"Credits",
+    "ft.c":"GameDev.M team support and contact:","lg.nav":"Terms and policies","lg.terms":"Terms of Use","lg.privacy":"Privacy","lg.shop":"Purchases & VIP","lg.guard":"Guardians","lg.del":"Delete account","lg.cred":"Credits",
     "lb.close":"Close"
   };
   var TXT = {
@@ -1141,7 +1146,7 @@ footer .brand img+img{width:200px}
   var lang = "pt";
 
   /* ---------- idioma ---------- */
-  var PT = {"dl.soon":"Em breve","dl.winb":"Baixar instalador","dl.1b":"Entrar no grupo","dl.2b":"Participar do teste","dl.3b":"Abrir na Google Play","bd.back":"Voltar ao giro","b.truckof":"Caminhão de {n}","b.open":"Abrir a foto grande"};
+  var PT = {"dl.apkb":"Baixar a demo (APK)","dl.soon":"Em breve","dl.winb":"Baixar instalador","dl.1b":"Entrar no grupo","dl.2b":"Participar do teste","dl.3b":"Abrir na Google Play","bd.back":"Voltar ao giro","b.truckof":"Caminhão de {n}","b.open":"Abrir a foto grande"};
   function collect(){
     document.querySelectorAll("[data-i18n]").forEach(function(el){ PT[el.dataset.i18n] = el.innerHTML; });
     document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ PT[el.dataset.i18nAlt] = el.getAttribute("alt"); });
@@ -1166,7 +1171,7 @@ footer .brand img+img{width:200px}
   }
 
   /* ---------- botões de download ---------- */
-  var DL = {windows: LINKS.windows, group: LINKS.playGroup, test: LINKS.playTest, store: LINKS.playStore,
+  var DL = {apk: LINKS.apkDemo, windows: LINKS.windows, group: LINKS.playGroup, test: LINKS.playTest, store: LINKS.playStore,
             android: LINKS.playTest || LINKS.playStore};
   function linkLabels(){
     document.querySelectorAll("[data-dl]").forEach(function(a){

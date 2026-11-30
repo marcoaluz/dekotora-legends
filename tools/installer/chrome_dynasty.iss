@@ -21,7 +21,7 @@
 AppId={{7C2B6E0A-5E4D-4B8B-9C1F-2D9A6F3E8B51}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=GDM
+AppPublisher=GameDev.M
 DefaultDirName={autopf}\Chrome Dynasty
 DefaultGroupName=Chrome Dynasty
 DisableProgramGroupPage=yes

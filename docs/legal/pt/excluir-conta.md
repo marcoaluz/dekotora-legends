@@ -1,6 +1,6 @@
 # Excluir conta e dados
 
-**Chrome Dynasty: Truck Dekotora** (GDM) · desenvolvedor: {{responsavel}} · versão {{versao}} · {{data}}
+**Chrome Dynasty: Truck Dekotora** (GameDev.M) · desenvolvedor: {{responsavel}} · versão {{versao}} · {{data}}
 
 ## Como pedir (não precisa abrir o jogo)
 1. [Envie o pedido por e-mail](mailto:{{email}}?subject=Excluir%20conta%20-%20Chrome%20Dynasty&body=Quero%20excluir%20minha%20conta%20e%20meus%20dados.%0ANome%20no%20jogo%20e%20%23n%C3%BAmero%3A%0AC%C3%B3digo%20de%20amigo%20ou%20de%20jogador%3A) para **{{email}}**, com o assunto "Excluir conta - Chrome Dynasty".

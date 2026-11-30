@@ -2251,3 +2251,9 @@ Formato em `docs/AGENTES.md`.
 - Visto: os commits antigos usam o mesmo e-mail; o repositorio abria sem login na T-523 e agora responde 404 sem login (causa provavel do bloqueio novo, nao confirmada na Vercel).
 - Validacao: apos 7 min o site no ar segue o antigo (trailers, clip-build e index diferentes; legal/ 404).
 - Decisao pendente: Marco ligar o e-mail dos commits na conta do GitHub, ou autorizar commits com o e-mail noreply do GitHub.
+
+## 2026-11-30 · T-547/T-548 · coordenador · CONCLUÍDA / PRECISA MARCO
+- T-547: o Marco fez um commit pelo GitHub (25cd51ac, sem mudar arquivos, e-mail noreply) e a Vercel publicou; conferidos no ar index, trailers, clip-build e 3 paginas legais iguais ao projeto.
+- T-548: e-mail gamedevm.ltda@gmail.com e nome GameDev.M em dados.json, paginas legais, rodape do site (PT/EN), excluir-conta e AppPublisher do instalador. Nao publicado.
+- Validacao: build_legal_pages.py; contagem do e-mail nas paginas. Rodape nao conferido em navegador.
+- Decisao pendente: link do teste da Play; razao social, documento, endereco; autorizar commits com o e-mail noreply e o envio.

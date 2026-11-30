@@ -1,6 +1,6 @@
 # Delete account and data
 
-**Chrome Dynasty: Truck Dekotora** (GDM) · developer: {{responsavel}} · version {{versao}} · {{data}}
+**Chrome Dynasty: Truck Dekotora** (GameDev.M) · developer: {{responsavel}} · version {{versao}} · {{data}}
 
 ## How to request (no need to open the game)
 1. [Send the request by email](mailto:{{email}}?subject=Delete%20account%20-%20Chrome%20Dynasty&body=I%20want%20to%20delete%20my%20account%20and%20data.%0AIn-game%20name%20and%20%23number%3A%0AFriend%20code%20or%20player%20code%3A) to **{{email}}** with the subject "Delete account - Chrome Dynasty".
