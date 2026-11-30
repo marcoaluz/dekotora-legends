@@ -2213,3 +2213,8 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: docs/POLITICAS_PLAY_2026-10.md, docs/legal/, site/.../legal/, tools/build_legal_pages.py, dump_godot_notices.gd, tools/installer/.
 - Validação: gerador sem marcador sobrando; links locais conferidos; captura da privacidade.
 - Decisão pendente: Japão (01/12), comerciante (01/02/2027), dados.json, advogado; exigências que pedem código no jogo (aceite, excluir conta, denunciar/bloquear, idade, créditos); medir memória no celular.
+
+## 2026-11-30 14:25 · T-532 · coordenador · PRECISA MARCO
+- Feito: tools/build_windows_installer.sh + tools/installer/chrome_dynasty.iss; build Windows de lançamento do commit d9532133 em builds/windows/ChromeDynasty.exe (553.126.472 B, sha256 ac90c220…5a2a). Instalador não gerado: Inno Setup ausente.
+- Validação: export.log sem ERROR; .exe aberto headless 900 quadros com APPDATA temporário: menu carregou, nenhum SCRIPT ERROR; client_config dentro, nenhum valor sb_secret_. Não testado com janela (visual) nem em outro PC.
+- Decisão pendente: instalar Inno Setup; completo x demo; esconder o modo de teste (Opções > Avançado) no release antes de publicar.

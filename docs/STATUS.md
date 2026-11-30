@@ -8,7 +8,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 
 - Site: seção BAIXAR (instalador do PC direto; Android pelo teste da Google Play em 3 passos), ranked/ELO "em breve",
   VIP/compras, páginas `legal/` PT/EN. Links vazios em `var LINKS`.
-- `tools/build_windows_installer.sh` + `tools/installer/` (Inno Setup, ainda não instalado neste PC).
+- `tools/build_windows_installer.sh` + `tools/installer/` (Inno Setup, ainda não instalado neste PC). `.exe` novo de 553 MB em `builds/windows/` (commit d9532133; abre sem erro em modo sem janela).
 - `docs/DISTRIBUICAO.md` (repositório, downloads, testadores, login e amigos), `docs/POLITICAS_PLAY_2026-10.md`,
   `docs/legal/` (minutas, `dados.json`, `tools/build_legal_pages.py`).
 - Pendentes: repositório ainda público; 20+ commits sem push; sem servidor online público; modo de teste visível na
