@@ -57,7 +57,7 @@ Gera um `.exe` único (pacote embutido). Opcional: assinar o `.exe` com um certi
 ## 5. Requisitos da Play Store a conferir (no dia)
 
 - Conta de desenvolvedor Google Play (taxa única) e, conforme as regras do momento, verificação de identidade.
-- **Política de privacidade** com URL pública (`docs/POLITICA_PRIVACIDADE.md` serve de base).
+- **Política de privacidade** com URL pública (`docs/legal/pt/privacidade.md` serve de base).
 - Questionário de **classificação de conteúdo** e de **segurança de dados** (o jogo guarda um código de jogador e o
   progresso no servidor; sem anúncios nem compras no app).
 - Ícone 512×512, imagem de destaque 1024×500, capturas de tela: prontos em `docs/store/`.

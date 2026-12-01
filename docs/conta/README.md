@@ -104,7 +104,7 @@ e `my_entitlement_keys()`. Elas sempre agem sobre a conta do próprio token, nun
 O jogo faz login no Supabase e recebe um **access token**, um JWT que vale 1 hora e se renova com o "refresh token".
 O servidor **não confia no cliente** (P64), então segue estes passos:
 
-1. Pela conexão (ENet com DTLS, etapa E2), o cliente manda o access token, **nunca o id do usuário**.
+1. Pela conexão (ENet; DTLS planejado na fase 3 do docs/ONLINE_PLANO.md, ainda não feito), o cliente manda o access token, **nunca o id do usuário**.
 2. O servidor confere o token. Há duas formas (as duas prontas desde a T-454):
    - **Local, sem chamada (padrão, `--account-verify=jwks`):** o servidor baixa as chaves públicas em
      `<URL>/auth/v1/.well-known/jwks.json` (endereço público, sem chave) e confere a assinatura, `exp`, `aud = "authenticated"`,

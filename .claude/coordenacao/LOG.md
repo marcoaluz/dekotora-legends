@@ -2325,3 +2325,8 @@ Formato em `docs/AGENTES.md`.
 - Textos pt/en: tirados documento e endereço (termos, privacidade, compras); empresa do servidor do online = "ainda não há servidor público, será citada antes de abrir". Páginas regeneradas: sem faixa MINUTA, sem noindex, sem campos amarelos.
 - Região do Supabase não conferida (projeto do jogo não aparece na conta ligada ao Claude).
 
+
+## 2026-12-01 16:25 · T-570 · ajudante-rapido · CONCLUÍDA
+- Feito: 3 trocas de texto em docs (link da política de privacidade, nota LGPD sobre e-mail, nota DTLS planejado).
+- Arquivos: docs/RELEASE_ANDROID.md, docs/CONTA_LOJA.md, docs/conta/README.md
+- Observação: nada. Sem commit.
