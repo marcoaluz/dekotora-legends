@@ -2296,3 +2296,9 @@ Formato em `docs/AGENTES.md`.
 - Correção testada com --export-pack: 0/650 diferentes, is_demo=true, f05 e f12 bloqueadas, versão 0.1.0-demo.
 - Trava testada: recusa o APK e o .exe defeituosos (462) e aceita o pacote corrigido. demo 12/12. Pacotes novos ainda por gerar/conferir.
 
+
+## 2026-12-01 13:05 · T-561 · especialista · CONCLUÍDA (falta o Marco criar a chave e rodar o script)
+- Feito: preset "Android Demo AAB"; tools/export_aab_play.ps1 (senha escondida, variaveis so no processo) -> export_aab_play.sh (copia limpa, Gradle sem daemon, trava T-565 com .aab.recusado) -> check_aab.sh (relatorio); check_export_data.sh aceita .aab.
+- Arquivos: game/export_presets.cfg, game/tests/test_demo_edition_t519.gd, tools/export_aab_play.{ps1,sh}, tools/check_aab.sh, tools/check_export_data.sh, docs/RELEASE_ANDROID.md, docs/PUBLICACAO_E_PAGAMENTOS.md, docs/DECISOES.md. Commits 70f3c48f, 1ebdcf0f, 0f8e00e8.
+- Validacao: AAB de teste pelo .ps1 (invólucro troca so o Read-Host) com chave DESCARTAVEL (D:/DEV/tmp_claude/t561_key_descartavel), commit 1ebdcf0f: D:/DEV/tmp_claude/t561_aab_teste/chrome-dynasty-demo-TESTE-NAO-ENVIAR-chave-descartavel.aab 385,9 MB; dados 650/650; download bundletool base 31,7 MB, asset pack install-time ~349 MB, total 380,7 MB (limites 500 MB / 1,5 GB / 4 GB); 0 tests/tools_dev/.gd/sb_secret_; versionCode 1, 0.1.0-demo, nao depuravel, plugin Google no dex, 16 KB ok; senha em nenhum arquivo; senha errada para em segundos (codigo 2). Testes t519 12/12, t457, t314, t427, t466, t461 ok. NAO testado: envio a Play, instalar no celular, login Google com a assinatura da Play.
+- Decisao pendente: nenhuma de design. Marco: criar a chave (create_upload_key.ps1), rodar export_aab_play.ps1, enviar ao teste fechado, cadastrar os SHA-1 (assinatura de apps e chave de envio) como clientes Android no Google Cloud.
