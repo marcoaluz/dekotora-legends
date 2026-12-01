@@ -72,6 +72,32 @@ Os jogadores digitam `IP_DO_VPS:24600` no campo **Servidor** (Menu → MULTIPLAY
 Do seu PC: `Test-NetConnection IP_DO_VPS -Port 24600` não serve para UDP. O teste real é abrir o jogo,
 Menu → MULTIPLAYER → conectar. No VPS, `journalctl -u kaido-server -f` mostra `jogador X conectou`.
 
+## 6. Apagar um perfil (pedido de exclusão por e-mail, T-542)
+
+No modo sem conta (o de hoje) o perfil é o arquivo `profiles/<CODIGO>.json`. Quando alguém pedir a exclusão pela
+página "Excluir conta" informando o **código de jogador**, apague assim (o servidor fica fora do ar por alguns segundos):
+
+```bash
+sudo systemctl stop kaido-server
+sudo -u kaido HOME=/home/kaido /opt/kaido/dekotora_server.x86_64 --headless -- --delete-profile=CODIGO
+sudo systemctl start kaido-server
+```
+
+| Resposta na tela | O que quer dizer |
+| --- | --- |
+| `DELETE_PROFILE deleted` | Apagou o perfil (e as cópias de segurança de migração em `backups/`) |
+| `DELETE_PROFILE not_found` | Não existe perfil com esse código (confira as letras) |
+| `DELETE_PROFILE invalid` | Código curto demais (precisa de pelo menos 6 letras) |
+| `DELETE_PROFILE error` | Não conseguiu apagar o arquivo (permissão): rode com `sudo -u kaido` como acima |
+
+- **Por que parar o serviço:** o servidor ligado guarda na memória o perfil de quem jogou e gravaria o arquivo de novo.
+- **Não existe comando pela rede** para apagar perfil: só esta linha de comando, no próprio VPS.
+- **Backups antigos** (`perfis.tgz` da seção 4) ainda contêm o perfil: apague os arquivos de backup com mais de 7 dias
+  ou guarde só os da última semana.
+- No PC (teste): `godot --headless --path game -- --delete-profile=CODIGO` apaga em `%APPDATA%\Godot\app_userdata\Kaido Bakuso\profiles\`.
+- **Modo conta** (`--account=on`): não há arquivo próprio; o save está no Supabase e sai com a conta (rotina de 7 dias,
+  `docs/conta/migracoes/003_apagar_contas_7_dias.sql`).
+
 ## Segurança (resumo)
 
 - O servidor ignora o caminhão que o cliente "diz" ter: monta o caminhão pelo perfil guardado (só aceita a cor).

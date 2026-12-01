@@ -4657,3 +4657,22 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   **obrigatório** no formulário de Segurança dos dados.
 - Com isso, na demo "criptografado em trânsito" passa a valer só para HTTPS (login e Supabase). DTLS fica para antes do online público.
 
+## 2026-12-01 · T-542 · Excluir conta no jogo, rotina de 7 dias e créditos (Marco: "faz o recomendado", T-568)
+- **No jogo:** Opções > Conta > EXCLUIR CONTA (tampa de segurança + aviso de perigo), só para convidado com sessão ou Google.
+  Chama `request_account_deletion('app')` por HTTPS com o token do jogador. Depois: "PEDIDO REGISTRADO" com a data, DESISTIR
+  (`cancel_account_deletion`) ou SAIR DA CONTA (encerra a sessão neste aparelho). "Apagar também o progresso deste aparelho"
+  vem **desligado**; ligado, pede mais uma confirmação. O **registro de idade (legal.json) nunca é apagado**.
+- Depois de sair, o jogo **não cria conta convidado sozinho** de novo nem lembra de vincular o Google (`AccountState.no_cloud`);
+  volta a ter conta só se o jogador vincular o Google.
+- **Convidado não consegue desistir depois de sair** (a conta anônima não tem senha nem e-mail). O aviso diz isso e oferece
+  DESISTIR na hora. Google: entra de novo e usa "Desistir da exclusão" em Opções > Conta.
+- **Código de amigo** à vista em Opções > Conta (lido do próprio perfil no Supabase pela RLS).
+- Sem internet: mostra a página "Excluir conta" e o e-mail de contato (`data/legal/legal_links.json`, `contact_email`).
+- **Rotina no banco:** `docs/conta/migracoes/003_apagar_contas_7_dias.sql` (pg_cron **de hora em hora**, não 1 vez por dia:
+  com 1 por dia a conta poderia passar de 7 dias, e a política promete "até 7"). Apaga entre 6 dias e 23 h e 7 dias depois do
+  pedido. Alternativa sem pg_cron: `docs/conta/roteiro_exclusao_manual.sql`. **Ainda não aplicada no Supabase** (Marco).
+- **Servidor de corrida (modo sem conta):** `-- --delete-profile=CODIGO` apaga o JSON do perfil e as cópias de migração; só pela
+  linha de comando, com o serviço parado (`server/README.md`, seção 6).
+- **Créditos e licenças** dentro do jogo: Opções > Conta > Idade e termos > Créditos e licenças. Texto de
+  `game/data/legal/credits.json`, gerado por `tools/build_legal_pages.py` junto com `creditos.html` e `THIRD_PARTY_NOTICES.txt`.
+  (O plano antigo em `TERMOS_LEGAIS.md` falava em "Opções > Sobre"; não criei aba nova.)

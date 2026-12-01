@@ -2,8 +2,9 @@ class_name GoogleInvite
 extends RefCounted
 ## T-553 (Marco chose "B"): a guest is reminded on EVERY opening of the game to link the Google account, with "Depois".
 ## Once per session, after the title screen, over the menu. Never required to play. Never for: a linked account, the
-## first opening (the welcome screen already asks), a minor without authorization (LegalGate), a build without the
-## Supabase config, headless runs and debug captures. `--google-invite` forces it (captures).
+## first opening (the welcome screen already asks), a player who deleted the account here (T-542), a minor without
+## authorization (LegalGate), a build without the Supabase config, headless runs and debug captures. `--google-invite`
+## forces it (captures).
 
 const LINK := "link"
 const LATER := "later"
@@ -31,6 +32,8 @@ static func wanted(args: PackedStringArray, acc: Node, headless: bool) -> bool:
 			if a.begins_with(p):
 				return false
 	if bool(acc.call("needs_welcome")) or bool(acc.call("is_google")):
+		return false
+	if acc.has_method("cloud_declined") and bool(acc.call("cloud_declined")):   # T-542: deleted the account here
 		return false
 	return bool(acc.call("online_ready")) and LegalGate.online_ok()
 

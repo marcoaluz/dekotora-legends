@@ -29,7 +29,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   `-- --only=age_gate_t541` (13); capturas `bash tools/capture_t541.sh PASTA [960x540|1200x540] [pt|en]` e a folha
   `docs/capturas_t541/comparativo_t541.png` (tela inicial ao lado de cada tela nova).
 - Próximos passos: plugin do Play Age Signals (ponto de entrada pronto), faixa guardada no servidor quando o modo conta
-  ligar, limite diário de tempo (não feito), excluir conta / créditos / denunciar (T-542, T-543).
+  ligar, limite diário de tempo (não feito), excluir conta e créditos feitos (T-542; falta aplicar docs/conta/migracoes/003_apagar_contas_7_dias.sql no Supabase); denunciar/bloquear pendente (T-543).
 
 ## Modo de teste só do Marco, demo sem vendas, compras no PC (T-537 a T-539, 2026-11-30)
 

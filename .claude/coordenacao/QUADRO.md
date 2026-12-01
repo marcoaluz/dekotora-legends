@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-574 | Docs da T-542: ROADMAP, STATUS e skill godot-dekotora | T-542 | fácil | ajudante-rapido | concluída | 2026-12-01 | 2026-12-01 |
 | T-573 | Página web para pedir exclusão de conta e dados (Play): conferida, já existe (excluir-conta.html, pedido por e-mail); falta publicar a versão sem MINUTA (Marco 2026-12-01) | Marco | médio | coordenador | concluída (nada novo a criar; publicar o site é decisão do Marco) | 2026-12-01 | 2026-12-01 |
 | T-572 | Demo sem a faixa Multiplayer no menu (sem servidor público e sem criptografia ainda), decisão 1 da auditoria (Marco 2026-12-01) | T-568 | médio | coordenador | concluída (no computador; entra no próximo AAB) | 2026-12-01 | 2026-12-01 |
 | T-571 | Corrigir vazamento do código de jogador (lista da sala e log do servidor), decisão 3 da auditoria (Marco 2026-12-01) | T-568 | médio | coordenador | concluída (no computador; vale para o servidor quando for atualizado) | 2026-12-01 | 2026-12-01 |
@@ -36,7 +37,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 | T-545 | Fase 1 do ONLINE_PLANO: correções do servidor sem mudar protocolo (snapshot por sala, limpar regras do create_room, soltar perfil, limite de mensagens, --max-rooms/--max-peers) (T-536) | T-536 | médio | coordenador | fila (depois da T-543) | 2026-11-30 | |
 | T-544 | Ajustar capacidade medida em server/README.md e docs/MULTIPLAYER.md; registrar em DECISOES as respostas do Marco ao ONLINE_PLANO (T-536) | T-536 | fácil | coordenador (pequena demais para outro agente) | concluída | 2026-11-30 | 2026-11-30 |
 | T-543 | No jogo (exigência da Play): denunciar e bloquear jogador no online (Marco 2026-11-30) | Marco | difícil | especialista | fila (depois da T-542) | 2026-11-30 | |
-| T-542 | No jogo (exigência da Play): excluir conta, créditos e licenças; atualizar as minutas com o que passou a existir (Marco 2026-11-30) | Marco | médio | coordenador | em andamento (especialista; inclui a rotina que apaga depois de 7 dias) | 2026-11-30 | |
+| T-542 | No jogo (exigência da Play): excluir conta, créditos e licenças; atualizar as minutas com o que passou a existir (Marco 2026-11-30) | Marco | médio | coordenador | concluída (falta Marco aplicar 003 no Supabase e testar no PC/celular) | 2026-11-30 | 2026-12-01 |
 | T-541 | No jogo: idade ao autenticar a conta com as regras de cada faixa (bloqueio abaixo de 13, autorização do responsável e painel para 13 a 17), aceite e links dos Termos e Privacidade, aviso de luzes (Marco 2026-11-30; advogado de acordo com as minutas, segundo o Marco) | Marco | difícil | especialista | concluída (retomada pelo coordenador após o limite do plano; falta Marco testar no PC e no celular) | 2026-11-30 | 2026-11-30 |
 | T-540 | Responder se o commit foi feito e salvar o que faltava (Marco 2026-11-30) | Marco | fácil | coordenador | concluída | 2026-11-30 | 2026-11-30 |
 | T-539 | Site e minutas: ranked/ELO, chat (local, geral, guild) e guildas "em breve"; compras também no PC; demo sem compras (Marco 2026-11-30) | Marco | médio | coordenador | concluída (site e minutas atualizados; falta Marco olhar) | 2026-11-30 | 2026-11-30 |

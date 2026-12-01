@@ -288,13 +288,49 @@ Para o convidado, a troca vai com `link_identity` e o token do convidado, e o id
   O nome exato do erro e o jeito de ligar com o token nativo do Android ficam para conferir na E1/E4.
 - **Compra:** Google Play → recibo → servidor confere no Google → `srv_record_purchase` → reconhece → `srv_mark_purchase`.
 - **Estorno:** a consulta periódica (ou o aviso em tempo real) → `srv_revoke_purchase`. A cabine volta para a padrão na próxima conexão.
-- **Exclusão:** o jogador toca em "Excluir conta" → `request_account_deletion` → o perfil fica `deletion_pending` →
-  depois do prazo (`account.deletion.grace_days`, 7 dias, aprovado pelo Marco em 2026-11-17) o servidor apaga o usuário pela
-  API de admin do Auth e chama `srv_mark_deletion_done`. As compras ficam guardadas **sem dono** (`user_id` vazio),
+- **Exclusão (T-542):** o jogador toca em Opções > Conta > "Excluir conta" → o jogo chama `request_account_deletion('app')`
+  com o token dele → o perfil fica `deletion_pending` → depois do prazo (`account.deletion.grace_days`, 7 dias, aprovado
+  pelo Marco em 2026-11-17) a **rotina do banco** (`migracoes/003_apagar_contas_7_dias.sql`, de hora em hora pelo pg_cron)
+  marca o pedido com `srv_mark_deletion_done` e apaga o usuário de `auth.users`. Passo a passo na seção "Exclusão automática". As compras ficam guardadas **sem dono** (`user_id` vazio),
   por causa do registro fiscal. O prazo legal de guarda ainda precisa ser conferido com um contador.
 - **Perfis de teste de hoje:** cada um vira uma conta. O código de jogador antigo vai em `legacy_player_code`
   (é o mesmo formato, então pode virar também o `friend_code`), o JSON vai por `srv_put_save` e o papel vira
   `tester` por `srv_set_role`. Isso é tarefa da etapa E2.
+
+## Exclusão automática (T-542): como aplicar no Supabase
+
+O botão "Excluir conta" do jogo só **registra** o pedido. Quem apaga depois de 7 dias é uma função do próprio banco,
+chamada sozinha pelo **pg_cron** (o "agendador de tarefas" do PostgreSQL). Nada disso foi rodado no seu projeto: aplique assim.
+
+1. **Ligar o agendador:** painel do Supabase → seu projeto → **Integrations** → **Cron** → **Enable** (liga a extensão
+   `pg_cron`). Se não aparecer o botão, veja o plano B abaixo.
+2. **Criar a rotina:** **SQL Editor** → **New query** → cole o arquivo inteiro `docs/conta/migracoes/003_apagar_contas_7_dias.sql`
+   → **Run**. O certo é "Success" e o aviso `T-542: rotina agendada`.
+3. **Conferir que o job existe:** no SQL Editor, rode
+   `select jobid, jobname, schedule, active from cron.job;` → deve aparecer `apagar-contas-7-dias`, `17 * * * *`, `true`
+   (e `limpar-historico-cron`). Também dá para ver em **Integrations → Cron → Jobs**.
+4. **Testar com uma conta de teste** (nunca com a sua):
+   - no jogo (PC), jogue como convidado com internet, abra Opções > Conta, toque em **Excluir conta** duas vezes (tampa +
+     confirmação) e anote o **código de amigo** que aparece;
+   - no SQL Editor: `select request_id, status, requested_at from public.account_deletion_requests order by request_id desc limit 3;`
+     → o pedido aparece `pending`;
+   - para não esperar 7 dias, "envelheça" só esse pedido (troque o número):
+     `update public.account_deletion_requests set requested_at = now() - interval '8 days' where request_id = 123 and status = 'pending';`
+   - rode a rotina na hora: `select private.purge_deleted_accounts();` → `{"ok": true, "deleted": 1, ...}`;
+   - confira: o pedido ficou `done` e com `user_id` vazio, e `select count(*) from public.player_profiles where friend_code = 'CODIGO';` dá 0.
+   - Depois de uma hora cheia, `select status, return_message, start_time from cron.job_run_details order by start_time desc limit 3;`
+     mostra a rodada automática com `succeeded`.
+5. **Plano B (sem pg_cron):** a migração cria as funções mesmo assim. Use `docs/conta/roteiro_exclusao_manual.sql`
+   (passos 1 a 5) **todo dia em que houver pedido pendente**: uma vez por semana deixaria a conta esperar até 14 dias, e a
+   política promete "até 7".
+
+Notas:
+- **pg_cron no plano grátis:** a documentação oficial do Supabase (Cron, "Install") manda ligar pelo painel e **não cita
+  restrição de plano**; guias de terceiros dizem que vale em todos os planos. Não conferi no seu projeto: o passo 1 tira a dúvida.
+- **Projeto pausado:** o plano grátis pausa o projeto depois de 1 semana sem uso; pausado, o banco (e o cron) não roda. Ao
+  voltar, a primeira rodada apaga tudo o que venceu no meio.
+- **Pedido por e-mail:** o roteiro manual traz o `insert` que registra o pedido pelo código de amigo; a rotina apaga depois.
+- O histórico do cron (`cron.job_run_details`) não se apaga sozinho: o job `limpar-historico-cron` limpa o que passa de 30 dias.
 
 ## Dados iniciais (seed)
 

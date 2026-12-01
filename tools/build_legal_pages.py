@@ -1,5 +1,7 @@
 """T-535: turns docs/legal/{pt,en}/*.md into the site pages (site/.../legal/*.html) plus the credits page and the
 THIRD_PARTY_NOTICES.txt shipped by the Windows installer. Standard library only.
+T-542: also writes game/data/legal/credits.json (the same credits and notices, read by the game's "Créditos e
+licenças" screen; *.json goes into every export, so the texts ship without any source code).
 
 Usage (project root): python tools/build_legal_pages.py
 Placeholders {{name}} come from docs/legal/dados.json; empty ones are highlighted. While revisado_por_advogado is false
@@ -17,6 +19,7 @@ SRC = os.path.join(ROOT, "docs", "legal")
 SITE = os.path.join(ROOT, "site", "chrome-dynasty-site-v3", "chrome-dynasty-site")
 OUT = os.path.join(SITE, "legal")
 INSTALLER = os.path.join(ROOT, "tools", "installer")
+GAME_CREDITS = os.path.join(ROOT, "game", "data", "legal", "credits.json")
 PAGES = ["termos", "privacidade", "compras", "responsavel", "excluir-conta"]
 NAMES = {
     "pt": {"termos": "Termos de Uso", "privacidade": "Privacidade", "compras": "Compras e VIP",
@@ -155,7 +158,7 @@ def write(path, text):
 
 
 def credits():
-    """Returns (html body, plain text notices)."""
+    """Returns (html body, plain text notices, data for the game)."""
     fonts = os.path.join(ROOT, "game", "assets", "fonts")
     ofl = sorted(f for f in os.listdir(fonts) if f.endswith("OFL.txt"))
     intro = [
@@ -190,7 +193,9 @@ def credits():
     body += "\n".join("<h2>%s</h2>\n<pre>%s</pre>" % (html.escape(n), html.escape(t)) for n, t in blocks)
     text = "Chrome Dynasty: Truck Dekotora - THIRD PARTY NOTICES\n\n" + "\n".join(intro)
     text += "".join("\n\n==== %s ====\n\n%s" % (n, t.strip()) for n, t in blocks) + "\n"
-    return body, text
+    game = {"_info": "T-542: gerado por tools/build_legal_pages.py (nao editar a mao).", "intro": intro,
+            "notices": [{"name": n, "text": t.strip()} for n, t in blocks]}
+    return body, text, game
 
 
 def main():
@@ -205,9 +210,10 @@ def main():
                 sys.exit("marcador nao trocado em %s/%s" % (lang, page))
             write(os.path.join(OUT, file_name(page, lang)), page_html(page, lang, NAMES[lang][page], body, data))
             count += 1
-    body, notices = credits()
+    body, notices, game = credits()
     write(os.path.join(OUT, "creditos.html"), page_html("creditos", "pt", "Créditos", body, data))
     write(os.path.join(INSTALLER, "THIRD_PARTY_NOTICES.txt"), notices)
+    write(GAME_CREDITS, json.dumps(game, ensure_ascii=False, indent=1) + "\n")
     print("PAGINAS", count + 1, "em", OUT)
     print("FALTA PREENCHER:", ", ".join(sorted(missing)) or "nada")
     if data.get("revisado_por_advogado") and missing:

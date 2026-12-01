@@ -3,15 +3,17 @@ extends RefCounted
 ## T-456: group "Conta" at the top of Opções > Conta: account state (Google / guest / guest only on this device),
 ## "Ligar ao Google" (guest -> Google, same account) or "Sair da conta Google", the driver name (NameRules; the
 ## account server applies the 30-day rule when online), "Trocar personagem" and, only in debug builds, "Ver o
-## cadastro de novo (teste)" (opens the first opening again when the main menu comes back).
+## cadastro de novo (teste)" (opens the first opening again when the main menu comes back). T-542: friend code and
+## "Excluir conta" (AccountDeleteUi) at the end of the group.
 
 
 static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 	var acc: Node = p.get_node_or_null("/root/Account")
 	if acc == null:
 		return
+	AccountDeleteDemo.prepare(acc)               # T-542: debug captures only (-- --account-demo=...)
 	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.account"))
-	var state_line: Label = OptionsKit.hint(g, AccountTexts.status(String(acc.call("kind"))))
+	var state_line: Label = OptionsKit.hint(g, AccountTexts.status(_kind(acc)))
 	state_line.name = "AccountState"
 	var badge: PanelContainer = AccountLinked.plate("", OptionsKit.ROW_H, 15)   # T-553: stays marked as linked
 	g.add_child(badge)
@@ -22,7 +24,7 @@ static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 	var out: Button = _key(g, Tr.t("account.sign_out"), "log-out")
 	out.name = "SignOut"
 	var refresh := func() -> void:
-		state_line.text = AccountTexts.status(String(acc.call("kind")))
+		state_line.text = AccountTexts.status(_kind(acc))
 		link.visible = not bool(acc.call("is_google"))
 		badge.visible = bool(acc.call("is_google"))
 		var who: String = String(acc.call("display_name"))
@@ -46,6 +48,8 @@ static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 		msg.text = Tr.t("account.signed_out")
 		refresh.call())
 	_name_and_character(p, g, acc)
+	AccountDeleteUi.build(p, g, acc)             # T-542: código de amigo e "Excluir conta" (exigência da Play)
+	AccountDeleteDemo.open_step(p, acc)
 
 
 static func _name_and_character(p: OptionsPanel, g: VBoxContainer, acc: Node) -> void:
@@ -75,6 +79,13 @@ static func _name_and_character(p: OptionsPanel, g: VBoxContainer, acc: Node) ->
 			st.save_state()
 			msg.text = Tr.t("account.redo_done"))
 		OptionsKit.hint(g, Tr.t("account.redo_hint"))
+
+
+## "google" | "guest" | "local", or "declined" after "Excluir conta" on this device (T-542: no account in the background).
+static func _kind(acc: Node) -> String:
+	if acc.has_method("cloud_declined") and bool(acc.call("cloud_declined")):
+		return "declined"
+	return String(acc.call("kind"))
 
 
 static func _key(g: VBoxContainer, txt: String, icon_name: String) -> Button:

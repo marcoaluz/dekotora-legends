@@ -1,6 +1,7 @@
 extends Node
 ## Ponto de entrada. Decide entre modo cliente (vai para o menu) e modo servidor (--server).
-## Argumentos do servidor: --server [--port=24600]. Argumentos de teste do cliente:
+## Argumentos do servidor: --server [--port=24600]; --delete-profile=CODIGO apaga um perfil e sai (T-542).
+## Argumentos de teste do cliente:
 ##   --bot-client --join=<codigo> --ip=<ip> --port=<porta> --name=<nome> --create  (cliente automatico headless)
 
 var is_server: bool = false
@@ -8,6 +9,12 @@ var is_server: bool = false
 
 func _ready() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
+	for a in args:
+		if a.begins_with("--delete-profile="):  # T-542: apaga um perfil do servidor por codigo e sai (server/README.md)
+			var res: String = ProfileStore.new().delete_profile(a.substr(17))
+			print("DELETE_PROFILE %s" % res)
+			get_tree().quit(0 if res in ["deleted", "not_found"] else 1)
+			return
 	is_server = "--server" in args
 	if is_server:
 		var port: int = Protocol.DEFAULT_PORT

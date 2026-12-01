@@ -15,6 +15,13 @@ var pending_rename: String = ""          # new name to send to the account serve
 ## Sign-up choices to send to the account server once (OnboardingChoice.payload), taken when the sign-up ended: the
 ## profile may be replaced by the server's before the message goes.
 var onboard: Dictionary = {}
+## T-542: "Excluir conta". friend_code = the account's code (shown in Opções > Conta, so a guest can quote it by e-mail);
+## deletion_after = unix time when the pending deletion ends (0 = none); deletion_kind = "guest" | "google" when asked;
+## no_cloud = the player deleted the account here: no automatic guest account again until a Google sign-in on purpose.
+var friend_code: String = ""
+var deletion_after: float = 0.0
+var deletion_kind: String = ""
+var no_cloud: bool = false
 
 
 func _init(path_: String = PATH) -> void:
@@ -33,6 +40,10 @@ func load_state() -> void:
 	pending_rename = String(d.get("pending_rename", ""))
 	var ob: Variant = d.get("onboard", {})
 	onboard = ob if ob is Dictionary else {}
+	friend_code = String(d.get("friend_code", ""))
+	deletion_after = float(d.get("deletion_after", 0.0))
+	deletion_kind = String(d.get("deletion_kind", ""))
+	no_cloud = bool(d.get("no_cloud", false))
 
 
 func save_state() -> void:
@@ -41,7 +52,8 @@ func save_state() -> void:
 	if f == null:
 		return
 	f.store_string(JSON.stringify({"welcome_done": welcome_done, "onboarding_done": onboarding_done, "mode": mode,
-			"pending_rename": pending_rename, "onboard": onboard}, "  "))
+			"pending_rename": pending_rename, "onboard": onboard, "friend_code": friend_code,
+			"deletion_after": deletion_after, "deletion_kind": deletion_kind, "no_cloud": no_cloud}, "  "))
 	f.close()
 
 

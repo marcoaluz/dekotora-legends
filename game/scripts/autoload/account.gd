@@ -21,6 +21,7 @@ var session: AuthSession = null
 var http: HttpQueue
 var auth: SupabaseAuth
 var google: GoogleLogin
+var deletion: AccountDeletion             # T-542: Excluir conta (request / cancel / friend code)
 var now_unix: Callable = func() -> float: return Time.get_unix_time_from_system()
 var active: bool = false                  # false = no automatic network (refresh timer, background guest sign-up)
 var last_error: String = ""
@@ -64,6 +65,7 @@ func setup(cfg_: AuthClientConfig, state_: AccountState, store_: SessionStore, h
 		add_child(http)
 	auth = SupabaseAuth.new(cfg, http)
 	auth.now_unix = now_unix
+	deletion = AccountDeletion.new(cfg, http)
 	if google != null:
 		google.queue_free()
 	google = GoogleLogin.new()
@@ -114,7 +116,7 @@ func play_as_guest() -> void:
 		state.mode = "guest"
 	state.welcome_done = true
 	state.save_state()
-	if session == null and cfg.ready() and LegalGate.online_ok():   # T-541: no cloud account for a minor w/o authorization
+	if session == null and cfg.ready() and LegalGate.online_ok() and not state.no_cloud:   # T-541 minors; T-542 deleted
 		_sign_up_guest()
 	changed.emit()
 
@@ -184,13 +186,43 @@ func use_demo() -> void:
 
 ## Leaves the Google account on this device (the progress here stays; next online play = new guest).
 func sign_out() -> void:
+	forget_session(false)
+
+
+## Forgets the session of THIS device (nothing changes on the server). `no_cloud` (T-542, after "Excluir conta"):
+## no automatic guest account is created again until the player signs in with Google on purpose.
+func forget_session(no_cloud: bool) -> void:
 	google.forget()
 	store.clear()
 	session = null
 	state.mode = "guest"
+	state.no_cloud = no_cloud or state.no_cloud
 	state.save_state()
 	_sync_token()
 	changed.emit()
+
+
+## T-542: the player deleted the account on this device (no guest account in the background, no Google reminder).
+func cloud_declined() -> bool:
+	return state.no_cloud and session == null
+
+
+## T-542: "Excluir conta" (AccountDeletion). done({"ok": bool, "error": code, ...}).
+func request_deletion(done: Callable) -> void:
+	deletion.request(self, done)
+
+
+func cancel_deletion(done: Callable) -> void:
+	deletion.cancel(self, done)
+
+
+func fetch_account_info(done: Callable) -> void:
+	deletion.info(self, done)
+
+
+## After the request: ends the session here; the local progress only goes if the player chose it (default: kept).
+func leave_after_deletion(wipe_local: bool) -> void:
+	AccountDeletion.leave(self, wipe_local)
 
 
 ## End of the sign-up: the name goes to Settings and the choices wait for the account server.
@@ -241,7 +273,7 @@ func ensure_fresh(done: Callable) -> void:
 		done.call(false)
 		return
 	if session == null:
-		if state.mode == "guest" and state.welcome_done and LegalGate.online_ok():
+		if state.mode == "guest" and state.welcome_done and LegalGate.online_ok() and not state.no_cloud:
 			_waiters.append(done)
 			_sign_up_guest()
 		else:
@@ -293,6 +325,7 @@ func _set_session(s: AuthSession) -> void:
 	session = s
 	store.save(s)
 	state.mode = "guest" if s.anonymous else "google"
+	state.no_cloud = false                     # T-542: a new sign-in on purpose (Google) turns the account back on
 	state.save_state()
 	_sync_token()
 	changed.emit()

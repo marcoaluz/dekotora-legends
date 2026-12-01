@@ -4,6 +4,7 @@ extends RefCounted
 ## authorization were accepted, the links to the legal pages, Painel do responsável (minors, with the PIN) or the
 ## authorization screen (minors without it), the one free correction of the date (first 24 h) and, only in Marco's
 ## build (DevAccess), "Refazer a tela de idade (teste)". Opções > Gráficos > Conforto has "Ver aviso de luzes".
+## T-542: "Créditos e licenças" (CreditsView) next to the links.
 
 
 static func build(p: OptionsPanel, box: VBoxContainer) -> void:
@@ -23,6 +24,11 @@ static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 		k.custom_minimum_size.x = 250
 		k.pressed.connect(LegalLinks.open.bind(page))
 		links.add_child(k)
+	var cr: Button = GarageKeys.key(Tr.t("credits.key"), "list", false, OptionsKit.ROW_H, 14, false)   # T-542
+	cr.name = "Credits"
+	cr.custom_minimum_size.x = 250
+	cr.pressed.connect(func() -> void: CreditsView.open(p))
+	links.add_child(cr)
 	if AgeRules.is_minor(b):
 		var auth: bool = AgeRules.authorized(st.consent)
 		var gk: Button = _key(g, Tr.t("legal.opt.panel" if auth else "legal.opt.authorize"), "shield")

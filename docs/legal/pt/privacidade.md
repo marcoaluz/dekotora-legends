@@ -46,14 +46,15 @@ O site não usa cookies de publicidade nem ferramentas de análise. Ele guarda n
 ## 7. Por quanto tempo
 | Dado | Prazo |
 | --- | --- |
-| Conta e perfil online | até você pedir a exclusão (concluída em até 7 dias) |
+| Conta e perfil online | até você pedir a exclusão (concluída em até 7 dias; pedida no jogo, a conta é apagada automaticamente 7 dias depois do pedido) |
+| Registro do pedido de exclusão | guardado sem ligação com a conta, como prova do atendimento |
 | Registros técnicos do servidor | até 6 meses (o Marco Civil da Internet exige a guarda de registros de acesso por 6 meses de quem presta o serviço como atividade econômica) |
 | Registros de compra e fiscais | pelo prazo da lei (em regra 5 anos) |
 | Mensagens de suporte e denúncias | até 2 anos |
-| Dados no aparelho | até você apagar o perfil ou desinstalar |
+| Dados no aparelho | até você apagar o perfil ou desinstalar (o registro de idade fica até desinstalar, mesmo se você excluir a conta) |
 
 ## 8. Seus direitos
-Você pode pedir confirmação, acesso, correção, anonimização, bloqueio, eliminação, portabilidade, informação sobre compartilhamento, e revogar consentimento (LGPD, art. 18). Escreva para {{email}}; podemos pedir uma informação para confirmar que a conta é sua. Respondemos no prazo da lei. Você também pode reclamar à **ANPD** (gov.br/anpd). Para apagar a conta, veja [Excluir conta e dados](excluir-conta.html).
+Você pode pedir confirmação, acesso, correção, anonimização, bloqueio, eliminação, portabilidade, informação sobre compartilhamento, e revogar consentimento (LGPD, art. 18). Escreva para {{email}}; podemos pedir uma informação para confirmar que a conta é sua. Respondemos no prazo da lei. Você também pode reclamar à **ANPD** (gov.br/anpd). Para apagar a conta, use Opções > Conta > Excluir conta no jogo ou veja [Excluir conta e dados](excluir-conta.html).
 
 **Quem está no Espaço Econômico Europeu ou no Reino Unido** tem ainda os direitos do GDPR, inclusive oposição e reclamação à autoridade local. As bases são: contrato, obrigação legal, legítimo interesse e consentimento.
 

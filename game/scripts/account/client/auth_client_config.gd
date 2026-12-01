@@ -101,6 +101,11 @@ func auth_url() -> String:
 	return url + "/auth/v1"
 
 
+## T-542: the database API (PostgREST) of the same project; the player's token + RLS decide what it may do.
+func rest_url() -> String:
+	return url + "/rest/v1"
+
+
 ## Safe to print (no key).
 func summary() -> String:
 	if refused == "secret_key":

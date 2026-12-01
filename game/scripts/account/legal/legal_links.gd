@@ -25,7 +25,12 @@ static func terms_version() -> String:
 	return String(data().get("terms_version", "1.0"))
 
 
-## Full address of a page ("terms" | "privacy" | "purchases" | "guardian") in the language `lang` ("pt-BR" | "en").
+## T-542: the contact e-mail of the legal pages (account deletion without the game).
+static func contact_email() -> String:
+	return String(data().get("contact_email", "gamedevm.ltda@gmail.com"))
+
+
+## Full address of a page ("terms" | "privacy" | "purchases" | "guardian" | "delete") in the language `lang` ("pt-BR" | "en").
 static func url(page: String, lang: String) -> String:
 	var d: Dictionary = data()
 	var base: String = String(d.get("base_url", DEFAULT_BASE))

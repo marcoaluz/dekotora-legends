@@ -72,6 +72,32 @@ func _looks_valid(p: Dictionary) -> bool:
 	return int(p["money"]) >= 0 and int(p["money"]) < 100000000
 
 
+## T-542: erases the profile of one player code (account deletion asked by e-mail, modo sem conta). NOT reachable from
+## the network: only `-- --delete-profile=CODIGO` on the command line (main.gd), with the server service stopped (a
+## running server keeps the profiles of who played in memory and would write the file again). Returns "deleted",
+## "not_found", "invalid" (code too short after cleaning) or "error" (the file could not be removed). The copies made
+## before a profile migration (GameState T-389: <backups_root>/<tag>/<CODIGO>_<data>.json) go too.
+func delete_profile(code: String, backups_root: String = "user://backups/") -> String:
+	code = clean_code(code)
+	if code.length() < 6:
+		return "invalid"
+	release(code)
+	var path: String = path_for(code)
+	var found: bool = FileAccess.file_exists(path)
+	if found and DirAccess.remove_absolute(path) != OK:
+		return "error"
+	if FileAccess.file_exists(path + ".tmp"):                # an interrupted atomic write
+		DirAccess.remove_absolute(path + ".tmp")
+	var tags: PackedStringArray = DirAccess.get_directories_at(backups_root) if DirAccess.dir_exists_absolute(backups_root) \
+			else PackedStringArray()
+	for tag in tags:
+		for f in DirAccess.get_files_at(backups_root + tag):
+			if f.begins_with(code + "_") and f.ends_with(".json"):
+				DirAccess.remove_absolute("%s%s/%s" % [backups_root, tag, f])
+				found = true
+	return "deleted" if found else "not_found"
+
+
 func release(code: String) -> void:
 	if _cache.has(code):
 		(_cache[code] as Node).free()

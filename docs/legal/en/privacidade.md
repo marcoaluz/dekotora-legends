@@ -46,14 +46,15 @@ No advertising cookies or analytics. Only your language choice is stored in your
 ## 7. Retention
 | Data | Period |
 | --- | --- |
-| Account and online profile | until you ask for deletion (done within 7 days) |
+| Account and online profile | until you ask for deletion (done within 7 days; requested in the game, the account is deleted automatically 7 days after the request) |
+| Record of the deletion request | kept without any link to the account, as proof that the request was handled |
 | Server technical logs | up to 6 months |
 | Purchase and tax records | as required by law (usually 5 years) |
 | Support messages and reports | up to 2 years |
-| Data on your device | until you erase the profile or uninstall |
+| Data on your device | until you erase the profile or uninstall (the age record stays until you uninstall, even if you delete the account) |
 
 ## 8. Your rights
-You may request confirmation, access, correction, anonymisation, blocking, deletion, portability, information about sharing, and withdraw consent. Residents of the EEA and the UK may also object and complain to their local authority; users in Brazil may complain to the **ANPD**. Email {{email}}; we may ask for information to confirm the account is yours. See [Delete account and data](excluir-conta-en.html).
+You may request confirmation, access, correction, anonymisation, blocking, deletion, portability, information about sharing, and withdraw consent. Residents of the EEA and the UK may also object and complain to their local authority; users in Brazil may complain to the **ANPD**. Email {{email}}; we may ask for information to confirm the account is yours. To delete the account, use Options > Account > Delete account in the game or see [Delete account and data](excluir-conta-en.html).
 
 ## 9. Children and teenagers
 The game is for ages 13 and up. Ages 13 to 17 need [guardian authorisation](responsavel-en.html). We do not use children's or teenagers' data for advertising or profiling. If we learn we hold data of a child under 13, we delete it. Guardians may request access or deletion at {{email}}.

@@ -2495,3 +2495,12 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
   não abre o navegador; `LegalScreens.quit_fn` não fecha o teste. `-- --only=age_gate_t541`.
 - Capturas: `-- --legal=lights|age|rules|block|guardian|pin|panel [--legal-age=AAAA-MM]` ou `bash tools/capture_t541.sh PASTA RES pt|en`.
 - `Tr.t(chave, [args])` com args numa chave sem `%s` dá erro: só passe args para chaves que têm `%s`.
+
+## Excluir conta e créditos (T-542)
+
+- Teste: `-- --only=t542`.
+- Capturas: `APPDATA=<pasta isolada> bash tools/capture_t542.sh PASTA [960x540|1200x540] [pt|en]`.
+- Flag de depuração: `--account-demo=guest|google|ask|done|wipe|offline|pending|left|credits` (use com `--screen=options --options-tab=account`).
+  Só na versão de teste; usa `user://account/demo/` e o Supabase falso.
+- `credits.json` é gerado por `python tools/build_legal_pages.py`.
+- Teste do Supabase falso: `python -I tools/test_account_deletion_t542.py`.

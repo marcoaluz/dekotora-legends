@@ -73,12 +73,33 @@ que **não é advogado**.
 
 Antes de publicar na loja (os textos só prometem o que existe hoje; estes itens são exigência):
 - links de Termos e Privacidade no jogo e **aceite** antes de escolher o nome;
-- **excluir conta** dentro do jogo;
+- **excluir conta** dentro do jogo (feito na T-542; falta aplicar a rotina de 7 dias no Supabase);
 - **denunciar e bloquear** jogador dentro do jogo;
 - tela de idade, bloqueio de menor de 13 e autorização/painel do responsável;
 - aviso de luzes piscantes na 1ª abertura;
-- créditos e licenças dentro do jogo;
+- créditos e licenças dentro do jogo (feito na T-542);
 - antes de vender: Google Play Billing, restaurar compras, tela do VIP com preço, renovação e botão de cancelar.
+
+## 3.1 O que passou a existir com a T-542 (2026-12-01) e entrou nas minutas
+
+Mudanças em `pt/excluir-conta.md`, `en/excluir-conta.md`, `pt/privacidade.md` e `en/privacidade.md` (o resto do texto
+aprovado não mudou). Conferir:
+- **Botão no jogo**: Opções > Conta > Excluir conta (tampa de segurança + aviso). Novo trecho "No jogo" na página de exclusão.
+- **Prazo do pedido feito no jogo**: apagado **automaticamente 7 dias depois do pedido** (rotina no banco, de hora em hora).
+  O pedido por e-mail continua "em até 7 dias depois da confirmação". Dá para desistir dentro do prazo (no jogo; quem
+  entrou com o Google entra de novo para desistir). **Convidado** que sai da conta depois do pedido não consegue mais
+  desistir (a conta convidado não tem senha nem e-mail): o jogo avisa antes e oferece "Desistir" na hora.
+- **Código de amigo** à vista em Opções > Conta, para o convidado citar num pedido por e-mail.
+- **O registro do pedido** (data, origem, "feito") fica guardado **sem ligação com a pessoa**, como prova do atendimento
+  (novo em "O que pode ficar" e na tabela de prazos). Prazo: sem limite hoje. **Pergunta**: precisa de prazo?
+- **O registro de idade do aparelho NÃO é apagado** ao excluir a conta (senão um menor bloqueado voltaria à tela de idade só
+  excluindo a conta). Sai ao desinstalar. Escrito na página de exclusão e na tabela de prazos. **Pergunta**: está certo?
+- **Progresso do aparelho**: ao excluir a conta, o jogador escolhe se apaga também (padrão: não apaga).
+- **Créditos e licenças dentro do jogo** (Opções > Conta > Idade e termos > Créditos e licenças), com os mesmos textos de
+  `creditos.html` e do `THIRD_PARTY_NOTICES.txt`.
+- **Perfis do servidor de corrida** (modo sem conta): apagados por código pelo desenvolvedor (`server/README.md`, seção 6).
+- Sugestão não aplicada (pede mudança de texto aprovado): em "Dados no seu aparelho", dizer que "Apagar perfil" apaga o
+  progresso e que, para apagar tudo, é preciso desinstalar (auditoria T-568, D9).
 
 ## 4. Regras anteriores e fontes
 
