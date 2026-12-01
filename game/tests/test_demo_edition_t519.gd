@@ -182,7 +182,36 @@ func test_player_packages_leave_tests_and_tools_out() -> void:
 		for need in ["tests/*", "tools_dev/*", "scripts/creator/*", "scripts/cinema/*"]:
 			check(out.contains(need), "%s deixa %s de fora" % [cfg.get_value(sec, "name"), need])
 		check_eq(int(cfg.get_value(sec, "script_export_mode", 0)), 2, "scripts compilados, nunca em texto")
-	check_eq(seen, 4, "4 pacotes de jogador")
+	check_eq(seen, 5, "5 pacotes de jogador (T-561: + AAB da demo para a Play)")
+
+
+## T-561: the Play Store bundle (AAB) of the demo = the "Android Demo" preset with only the format changed.
+func test_android_demo_aab_preset() -> void:
+	var cfg := ConfigFile.new()
+	check_eq(cfg.load("res://export_presets.cfg"), OK, "export_presets.cfg")
+	var found: Dictionary = {}
+	for sec in cfg.get_sections():
+		if sec.count(".") == 1:
+			found[String(cfg.get_value(sec, "name", ""))] = sec
+	check(found.has("Android Demo") and found.has("Android Demo AAB"), "presets Android Demo e Android Demo AAB")
+	if not (found.has("Android Demo") and found.has("Android Demo AAB")):
+		return
+	var apk: String = found["Android Demo"]
+	var aab: String = found["Android Demo AAB"]
+	for k in ["platform", "custom_features", "export_filter", "include_filter", "exclude_filter", "script_export_mode",
+			"encrypt_pck"]:
+		check_eq(cfg.get_value(aab, k), cfg.get_value(apk, k), "AAB igual ao APK demo: %s" % k)
+	check(String(cfg.get_value(aab, "export_path", "")).ends_with(".aab"), "saida .aab")
+	var ao: String = apk + ".options"
+	var bo: String = aab + ".options"
+	check_eq(int(cfg.get_value(bo, "gradle_build/export_format", 0)), 1, "formato AAB")
+	check_eq(int(cfg.get_value(ao, "gradle_build/export_format", 0)), 0, "o preset do APK demo continua APK")
+	for k in cfg.get_section_keys(ao):
+		if k != "gradle_build/export_format":
+			check_eq(cfg.get_value(bo, k), cfg.get_value(ao, k), "AAB igual ao APK demo: %s" % k)
+	check_eq(cfg.get_section_keys(bo).size(), cfg.get_section_keys(ao).size(), "mesmas opcoes")
+	for k in cfg.get_section_keys(bo):
+		check(not k.begins_with("keystore/"), "sem chave nem senha no preset (%s): vem do script, no processo" % k)
 
 
 ## T-557: the PC download of the site is the demo too, never the full game.
