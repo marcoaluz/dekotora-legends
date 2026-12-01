@@ -4631,3 +4631,13 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - Em release (`OS.is_debug_build()` falso): sem DevAccess (modo de teste, editor de rivais), LegalGate sempre vale, loja
   travada (na demo já é tudo desligado), sem medidor de desempenho, câmera livre e modo cinema.
 - O AAB de teste NUNCA deve ir para a Play: o 1º envio define a chave de envio do app.
+
+## 2026-12-01 · Anúncios com prêmio: direção do Marco (ainda não implementado)
+- O jogo **vai ter** anúncios em vídeo, opcionais, para: (1) ganhar de volta valor perdido por carga estragada no fim da
+  corrida; (2) recarregar combustível (Marco citou "2 vídeos"); (3) diminuir o tempo de conserto do caminhão.
+- Outros usos: em aberto (podem ficar só estes três).
+- Falta decidir: o que são os "2 vídeos" do combustível, quanto da carga volta, quanto tempo cada vídeo tira do
+  conserto e os limites por dia.
+- Hoje: só ganchos (`AdProvider`); `combustivel`, `reparo_tempo` e `ganchos_anuncio` desligados em `flags.tres`.
+  O AAB `0.1.0-demo` (versionCode 1) não tem anúncios.
+
