@@ -52,6 +52,8 @@ if ($code -eq 0) {
     Write-Host 'PRONTO. Envie o arquivo .aab de builds\play para o Teste fechado na Play Console.' -ForegroundColor Green
     Write-Host 'O relatorio .txt ao lado do AAB mostra tamanho, versao e conferencias.'
     explorer.exe (Join-Path $root 'builds\play')
+} elseif ($code -eq 3) {
+    Write-Host "AAB RECUSADO: os dados do jogo dentro dele sairam diferentes do projeto (T-565). NAO envie; mande o texto acima no chat." -ForegroundColor Red
 } elseif ($code -eq 2) {
     Write-Host 'Senha errada (ou apelido errado). Nada foi gerado. Rode de novo.' -ForegroundColor Red
 } else {

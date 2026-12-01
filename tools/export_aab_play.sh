@@ -97,6 +97,15 @@ fi
 grep -E "ERROR|SCRIPT ERROR|FAILED|BUILD SUCCESSFUL" "$COPY/export.log" | tail -12 || true
 [ -f "$OUT" ] || { echo "ERRO: o AAB nao foi gerado (ver $COPY/export.log)"; exit 1; }
 
+# T-565: todos os data/*.tres tem que chegar ao AAB iguais ao projeto (a exportacao ja esvaziou listas: a demo abria o
+# jogo inteiro). Diferente = o AAB e RECUSADO: renomeado para .aab.recusado (a Play Console nao o aceita assim).
+echo "conferindo os dados do jogo dentro do AAB (T-565)..."
+if ! bash tools/check_export_data.sh "$COPY" "$OUT" | tee "$COPY/check_data.txt"; then
+  mv "$OUT" "$OUT.recusado"
+  echo "ERRO: os dados dentro do AAB sao diferentes dos do projeto. AAB RECUSADO: $OUT.recusado (NAO envie)."
+  exit 3
+fi
+
 # 4) Conferencias (tudo vai tambem para o relatorio .txt ao lado do AAB).
 bash tools/check_aab.sh "$OUT" "$COPY" | tee "$REPORT"
 {
