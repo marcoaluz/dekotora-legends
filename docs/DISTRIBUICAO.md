@@ -25,7 +25,11 @@ Efeitos: estrelas e observadores se perdem; quem já copiou o código continua c
 repositório para no plano grátis (o site está na Vercel, que aceita repositório privado). Conferido em 2026-11-30:
 nenhum arquivo `.env`, keystore ou chave secreta no repositório (só chaves **de teste** em `game/tests/fixtures/`).
 
-## 3. Publicar o instalador do PC
+## 3. Publicar o instalador do PC (T-557: o site entrega a DEMO)
+
+> **T-557 (2026-12-01):** o botão do site é da **demo**: `WIN_PRESET="Windows Demo" bash tools/build_windows_installer.sh`
+> gera `builds/windows/demo/ChromeDynasty-Demo-Setup.exe`, que vai para o Release junto com `ChromeDynasty-Demo.apk`.
+> Os passos abaixo com `ChromeDynasty-Setup.exe` ficam para o jogo completo.
 
 1. Instale o **Inno Setup 6** (grátis): <https://jrsoftware.org/isdl.php>.
 2. Na pasta do projeto (Git Bash): `bash tools/build_windows_installer.sh`
@@ -54,7 +58,7 @@ testadores usaram o app. Convide uns 20, para ter folga.
 Ordem:
 
 1. Conta de desenvolvedor Google Play (taxa única) com identidade verificada.
-2. Chave de release e **AAB** assinado (`docs/RELEASE_ANDROID.md`). Ainda não existem.
+2. Chave de envio e **AAB** assinado: chave criada pelo Marco em 2026-12-01; script pronto (`tools/export_aab_play.ps1`); falta o Marco gerar o AAB e enviar (passos em `docs/RELEASE_ANDROID.md`, seções 2 e 3).
 3. Play Console > criar o app > pacote `com.gdm.chromedynasty` > preencher a ficha, classificação, segurança dos
    dados e **declarar compras no app**.
 4. Criar um **Grupo do Google** (<https://groups.google.com>) em que qualquer pessoa pode entrar.
@@ -72,8 +76,8 @@ Play Console > *Integridade do app* e crie **mais um Client ID Android** no Goog
 
 | Falta | Detalhe |
 | --- | --- |
-| Chave de release e AAB | nunca gerados |
-| Tamanho | o APK completo tem ~447 MB; o módulo base de um AAB na Play tem limite de **200 MB** comprimidos. Provável solução: Play Asset Delivery (pacote de recursos). Precisa de tarefa própria e medição |
+| Chave de release e AAB | chave de envio criada pelo Marco em 2026-12-01; script pronto (tools/export_aab_play.ps1); falta o Marco gerar o AAB e enviar |
+| Tamanho | AAB da demo medido na T-561: base 31,7 MB, asset pack install-time ~349 MB, total 380,7 MB de download (limites atuais: base 500 MB, asset pack 1,5 GB, total 4 GB): cabe |
 | Termos e privacidade | minutas prontas no site (`legal/`), com campos a preencher e faixa MINUTA; falta o advogado, publicar e pôr os links e o aceite no jogo |
 | Excluir conta | página pronta (minuta); **falta o botão no jogo** |
 | Denunciar e bloquear jogador | exigido porque os nomes aparecem para outros; não existe no jogo |
