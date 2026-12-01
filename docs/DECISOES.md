@@ -4640,4 +4640,7 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   conserto e os limites por dia.
 - Hoje: só ganchos (`AdProvider`); `combustivel`, `reparo_tempo` e `ganchos_anuncio` desligados em `flags.tres`.
   O AAB `0.1.0-demo` (versionCode 1) não tem anúncios.
+- **Resposta do Marco (combustível): opção A**: cada vídeo dá 1 corrida; pode assistir até 2.
+- Sugestões do coordenador, **ainda sem confirmação**: os 2 vídeos são por dia; carga devolve metade do perdido
+  (1 por corrida, até 3 por dia); conserto: 30 min por vídeo, até 2 por conserto.
 
