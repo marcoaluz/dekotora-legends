@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-561 | Preparar o AAB da demo para a Google Play (assinatura com chave de envio, tamanho, conteúdo) e script da chave (Marco 2026-12-01: "pode preparar o AAB") | Marco | difícil | especialista | em andamento | 2026-12-01 | |
+| T-560 | Demo de PC no repositório público marcoaluz/Chrome_Dynasty e botão de PC do site (sem APK no site) (Marco 2026-12-01) | Marco | médio | coordenador | em andamento (LEIA-ME enviado; instalador sendo gerado; site pronto, não publicado) | 2026-12-01 | |
 | T-559 | Pacotes sem código sobrando: tirar testes e ferramentas do APK e da demo para PC (Marco 2026-12-01: "ninguem pegar a ideia") | Marco | médio | coordenador | em andamento (filtros prontos; conferindo os pacotes novos) | 2026-12-01 | |
 | T-558 | Corrigir os testes de chefes que falharam (Marco 2026-12-01) | Marco | médio | coordenador | precisa Marco (2 corrigidos; falta decidir as peças exclusivas de Renji/Daichi usadas por outros chefes) | 2026-12-01 | |
 | T-557 | Instalador da demo para Windows e botão de download no site entregando a demo (PC e APK) (Marco 2026-12-01; autorizou baixar o Inno Setup) | Marco | médio | coordenador | em andamento | 2026-12-01 | |

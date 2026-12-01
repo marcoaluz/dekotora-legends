@@ -108,3 +108,9 @@ game/android/
 video/raw/
 video/work/
 game/override.cfg
+
+# T-561: chaves de assinatura NUNCA entram no Git (ficam em D:\DEV\chaves-chrome-dynasty)
+*.jks
+*.keystore
+*.p12
+*.pepk
