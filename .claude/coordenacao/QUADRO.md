@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-552 | Nome na tela do Google: mostra gkrqlvmwrzkbcjdbhoap.supabase.co (Marco 2026-12-01) | Marco | médio | coordenador | precisa Marco (trocar exige domínio próprio e plano pago do Supabase) | 2026-12-01 | |
+| T-551 | Depois do login Google: voltar ao jogo, avisar que deu certo, mostrar conta vinculada; "Vincular conta Google" (Marco 2026-12-01) | Marco | médio | coordenador | concluída (falta o Marco fazer um login real: neste PC nenhum login terminou ainda) | 2026-12-01 | 2026-12-01 |
 | T-550 | Tela de título: botão ENTRAR com o visual da faixa CAMPANHA e no meio; ver por que não pediu login Google (Marco 2026-12-01) | Marco | médio | coordenador | concluída (botão novo no meio; login segue opcional, pergunta aberta ao Marco; não testado no celular) | 2026-12-01 | 2026-12-01 |
 | T-549 | Baixar a demo Android pelo site (botão sem link) (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (criar repositório público de downloads e a release com o APK) | 2026-11-30 | |
 | T-548 | E-mail de suporte gamedevm.ltda@gmail.com e nome GameDev.M no site, termos e instalador; link de teste Android da Play no site (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (e-mail e GameDev.M no ar; APK demo gerado; faltam link do teste da Play, repositório de downloads e chave de release) | 2026-11-30 | |

@@ -164,6 +164,8 @@ func test_remembered_google_session_enters_without_asking() -> void:
 	check_eq(t.account_line.text, Tr.t("title.account_google", ["Rafaela Lima"]), "shows the Google name")
 	check(t.account_line.visible, "account line on")
 	check(not t.google_button.visible, "no Google key: already in")
+	check(t.linked_badge.visible, "T-551: shows the linked plate instead")
+	check(AccountLinked.text("Rafaela Lima").contains("Rafaela Lima"), "T-551: the success text says which account")
 	check_eq(t.version_line.text, Tr.t("title.version", [TitleScreen.version()]), "app version")
 	check(TitleScreen.version() != "", "version set in the project")
 	var got: Array[int] = [0]
@@ -194,7 +196,8 @@ func test_guest_keeps_playing_and_google_is_optional() -> void:
 	_begin(true, true, _session(true, ""))
 	var t: TitleScreen = _title()
 	check_eq(t.account_line.text, Tr.t("title.account_guest"), "guest line")
-	check(t.google_button.visible, "Ligar ao Google offered")
+	check(t.google_button.visible, "Vincular conta Google offered")
+	check(not t.linked_badge.visible, "T-551: no linked plate for a guest")
 	check_eq(t.google_button.text, Tr.t("account.link"), "guest with an online account: Ligar ao Google")
 	check(not t.enter_button.disabled, "guest enters like anyone")
 	_drop(t)

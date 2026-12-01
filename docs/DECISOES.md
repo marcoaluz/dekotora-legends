@@ -4558,3 +4558,13 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   logo. Tocar em qualquer lugar da imagem continua entrando na hora. A tecla do Google segue no canto de baixo à direita.
 - `TitleLayout.LOGO_BOTTOM_Y` 714 -> 730 (o limite agora vale para o meio da tela). Capturas em `docs/capturas_t550/`.
 - Login: **sem mudança** (continua opcional, T-521). Obrigar o Google ou perguntar de novo depende do Marco.
+
+## 2026-12-01 · T-551 · Vincular conta Google: retorno ao jogo e conta mostrada (pedido do Marco)
+- Texto: "Ligar ao Google" virou **"Vincular conta Google"** (e "ligar/ligada" -> "vincular/vinculada" nos textos da conta).
+- Ao terminar o login: a janela do jogo é trazida para a frente (PC; o Windows pode só piscar o ícone na barra) e abre
+  o aviso **CONTA VINCULADA** com o nome (um lugar só: `Account.sign_in_google` -> `AccountLinked`).
+- Tela de título com conta Google: no lugar da tecla, a placa **"Conta Google vinculada"** com lâmpada verde.
+- Textos que prometiam guardar o progresso na conta foram corrigidos: **o progresso do jogo ainda fica só no aparelho**.
+- **T-552 (aberta, depende do Marco)**: a tela do Google no PC mostra "Prosseguir para <ref>.supabase.co" porque o retorno
+  do login passa pelo endereço do Supabase. Caminho documentado para trocar: domínio próprio no Supabase (pago) e depois
+  verificação da marca no Google. Só preencher o nome no Google Cloud não deve bastar. Nada mudou.

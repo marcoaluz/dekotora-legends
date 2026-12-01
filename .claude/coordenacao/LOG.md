@@ -2269,3 +2269,10 @@ Formato em `docs/AGENTES.md`.
 - Login: sem mudança. No PC do Marco o state.json tem welcome_done=true e mode=guest, por isso o jogo não pergunta de novo (opcional desde a T-521).
 - Validação: title_screen_t521 9/9, demo 7/7, account_ui 3/3, main_menu_t300 10/10; capturas docs/capturas_t550 (PC 960x540 e 1200x540). Não testado no celular; o APK de 30/11 não tem a mudança.
 - Pendente: Marco decidir se o login continua opcional.
+
+## 2026-12-01 · T-551 / T-552 · coordenador (médio)
+- Feito: AccountLinked (janela para a frente + aviso CONTA VINCULADA), placa de conta vinculada no título, "Vincular conta Google", textos sem promessa de progresso na nuvem; flag de captura --title-linked-dialog.
+- Validação: title_screen_t521 9/9, account_ui 3/3, account_client 11/11, onboard 5/5, dialogos 10/10, options_t336 9/9, age_gate_t541 14/14; capturas docs/capturas_t551. Login real NÃO testado (state.json segue guest; session.dat sem mudança desde 07:50).
+- Risco achado: convidado que vincula uma conta Google já usada em outro usuário recebe already_linked e continua convidado (não há "entrar na conta existente").
+- Pendente: T-552 decisão do Marco (domínio próprio Supabase pago + verificação de marca).
+

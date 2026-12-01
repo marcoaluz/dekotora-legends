@@ -126,7 +126,11 @@ func sign_in_google(done: Callable) -> void:
 		if bool(r["ok"]):
 			state.welcome_done = true
 			_set_session(r["session"])
-		done.call({"ok": bool(r["ok"]), "error": last_error}))
+		if active and last_error != "cancelled":      # T-551: the PC login ends in the browser: bring the game back
+			AccountLinked.come_back(get_window())
+		done.call({"ok": bool(r["ok"]), "error": last_error})
+		if active and bool(r["ok"]):                  # T-551: one place for every screen that signs in
+			AccountLinked.announce(display_name()))
 
 
 ## T-457: the phone's own Google sheet will be used (Android, plugin in this build, web client id configured).
