@@ -2306,3 +2306,9 @@ Formato em `docs/AGENTES.md`.
 ## 2026-12-01 · T-561 / T-566 · coordenador
 - T-561 (especialista) entregue: AAB de teste com chave descartável conferido; relatório recebido. T-566 (ajudante): DISTRIBUICAO e STATUS atualizados.
 - Pendente do Marco: gerar o AAB com a chave dele, instalar e anexar o instalador de PC. APK novo não refeito (interrompido por falta de memória).
+
+## 2026-12-01 · T-567 · coordenador (médio)
+- AAB do Marco: builds/play/chrome-dynasty-demo-v1-5845de38.aab (385882516 bytes, SHA-256 3721551f...bc74). Relatório: dados 650/650, demo, não depurável, versionCode 1, 16 KB ok.
+- Conferido de novo: zip íntegro (9257 entradas), 0 chaves/código-fonte, client_config sem segredo, assinante CN=GameDev.M, SHA-1 igual ao do relatório.
+- Não testado: instalação pela Play e login no celular. Falta no jogo o caminho de excluir conta (T-542).
+
