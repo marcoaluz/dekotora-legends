@@ -28,6 +28,8 @@ var lit: float = 0.0                 # 0..1 shown light (eases to the target)
 var busy: bool = false               # confirm animation running
 var quiet: bool = false              # no sound (first focus when the menu opens)
 var sub_text: String = ""            # T-313: short line after the name (Campanha = story and bosses; Fretes = career)
+var centered: bool = false           # T-550: name in the middle (a lone call-to-action banner, e.g. the title screen)
+var font_px: int = 0                 # T-550: name size; 0 = the menu size
 
 var _target: float = 0.0
 var _flash: float = 0.0
@@ -98,11 +100,14 @@ func _ready() -> void:
 	_text_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text_l.size_flags_vertical = Control.SIZE_FILL
 	_text_l.add_theme_font_override("font", UiTheme.heading_font(true, -0.12))
-	_text_l.add_theme_font_size_override("font_size", 10 if small else 18)
+	_text_l.add_theme_font_size_override("font_size", font_px if font_px > 0 else (10 if small else 18))
 	_text_l.add_theme_color_override("font_color", Color("#2a1208") if dark else Color("#f6ecd4"))
 	_text_l.add_theme_color_override("font_outline_color", Color(1, 0.95, 0.85, 0.35) if dark else Color(0.03, 0.02, 0.05, 0.9))
 	_text_l.add_theme_constant_override("outline_size", 3 if dark else 5)
 	_text_l.clip_text = true
+	if centered:
+		_text_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		row.offset_right = -row.offset_left           # same room on both sides
 	if small:
 		_text_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_text_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER

@@ -11,8 +11,8 @@ extends RefCounted
 const ART_PATH := "res://assets/ui/title/title_truck_pc.png"
 ## Rows of the picture (in its own pixels) that must always be visible: the top lamps of the truck ...
 const TRUCK_TOP_Y: float = 20.0
-## ... and the bottom of the logo in the bottom-right area where the buttons go (the red/chrome swoosh ends here).
-const LOGO_BOTTOM_Y: float = 714.0
+## ... and the bottom of the logo, whole width (T-550: ENTRAR sits centred under it; the chrome swoosh ends here).
+const LOGO_BOTTOM_Y: float = 730.0
 ## Smallest picture width on a wide screen, as a fraction of the screen width (side gaps stay thin).
 const MIN_WIDTH_FRAC: float = 0.9
 

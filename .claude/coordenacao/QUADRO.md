@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-550 | Tela de título: botão ENTRAR com o visual da faixa CAMPANHA e no meio; ver por que não pediu login Google (Marco 2026-12-01) | Marco | médio | coordenador | concluída (botão novo no meio; login segue opcional, pergunta aberta ao Marco; não testado no celular) | 2026-12-01 | 2026-12-01 |
+| T-549 | Baixar a demo Android pelo site (botão sem link) (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (criar repositório público de downloads e a release com o APK) | 2026-11-30 | |
 | T-548 | E-mail de suporte gamedevm.ltda@gmail.com e nome GameDev.M no site, termos e instalador; link de teste Android da Play no site (Marco 2026-11-30) | Marco | médio | coordenador | precisa Marco (e-mail e GameDev.M no ar; APK demo gerado; faltam link do teste da Play, repositório de downloads e chave de release) | 2026-11-30 | |
 | T-547 | Commit e push do que faltava (site não atualizava) e conferir no ar se os vídeos novos entraram; listar o que ajustar no site (Marco 2026-11-30) | Marco | médio | coordenador | concluída (site no ar atualizado após commit do Marco pelo GitHub com o e-mail noreply) | 2026-11-30 | 2026-11-30 |
 | T-546 | Telas novas no mesmo desenho das telas do início e folha comparativa para o Marco; vale para T-541, T-542 e T-543 (Marco 2026-11-30) | Marco | médio | coordenador (repassado ao especialista da T-541) | concluída (docs/capturas_t541/comparativo_t541.png; falta Marco olhar) | 2026-11-30 | 2026-11-30 |

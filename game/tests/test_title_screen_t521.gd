@@ -82,6 +82,12 @@ func _drop(t: TitleScreen) -> void:
 	t.get_parent().free()
 
 
+## The banner enters after its 0.3 s confirm animation; tests end it at once.
+func _press(t: TitleScreen) -> void:
+	t.enter_button.pressed.emit()
+	t.enter_button.finish_confirm()
+
+
 func _click() -> InputEventMouseButton:
 	var ev := InputEventMouseButton.new()
 	ev.button_index = MOUSE_BUTTON_LEFT
@@ -109,7 +115,7 @@ func test_shows_on_every_opening_once_per_session() -> void:
 
 func test_art_keeps_truck_and_logo_on_16_9_and_20_9() -> void:
 	for view: Vector2 in [Vector2(960, 540), Vector2(1200, 540), Vector2(1440, 810), Vector2(1080, 540)]:
-		var reserve: float = 14.0 + 46.0 + 6.0
+		var reserve: float = TitleScreen.MARGIN + TitleScreen.ENTER_SIZE.y + 6.0
 		var r: Rect2 = TitleLayout.art_rect(view, TEX, reserve)
 		var tag: String = "%dx%d" % [int(view.x), int(view.y)]
 		check_near(r.size.x / r.size.y, TEX.x / TEX.y, 0.001, tag + ": never stretched")
@@ -122,7 +128,7 @@ func test_art_keeps_truck_and_logo_on_16_9_and_20_9() -> void:
 		var back: Rect2 = TitleLayout.back_rect(view, TEX)
 		check(back.position.x <= 0.01 and back.end.x >= view.x - 0.01 and back.position.y <= 0.01
 				and back.end.y >= view.y - 0.01, tag + ": the copy behind covers the whole screen")
-	var r169: Rect2 = TitleLayout.art_rect(Vector2(960, 540), TEX, 66.0)
+	var r169: Rect2 = TitleLayout.art_rect(Vector2(960, 540), TEX, 80.0)
 	check(r169.position.x <= 0.01 and r169.end.x >= 959.99, "16:9 = the whole picture, edge to edge")
 
 
@@ -134,17 +140,18 @@ func test_one_tap_enters_once() -> void:
 	t._gui_input(_click())
 	check_eq(got[0], 1, "a tap anywhere enters")
 	t._gui_input(_click())
-	t.enter_button.pressed.emit()
+	_press(t)
 	check_eq(got[0], 1, "only once (touch also arrives as a click)")
 	check_eq(t.mouse_filter, Control.MOUSE_FILTER_IGNORE, "the menu under it takes the input at once")
 	_drop(t)
 	var t2: TitleScreen = _title()
 	var got2: Array[int] = [0]
 	t2.entered.connect(func() -> void: got2[0] += 1)
-	t2.enter_button.pressed.emit()
+	_press(t2)
 	check_eq(got2[0], 1, "ENTRAR enters (Enter / Space / controller press the focused key)")
 	check_eq(t2.enter_button.focus_mode, Control.FOCUS_ALL, "ENTRAR takes the keyboard focus")
-	check_eq(t2.enter_button.text, Tr.t("title.enter").to_upper(), "PC text")
+	check_eq(t2.enter_button.label_text, Tr.t("title.enter"), "PC text (the banner shows it in capitals)")
+	check_eq(int(t2.enter_button.look["style"]), MenuBannerLook.NOREN, "T-550: same painted cloth as the CAMPANHA banner")
 	_drop(t2)
 	_end()
 
@@ -161,7 +168,7 @@ func test_remembered_google_session_enters_without_asking() -> void:
 	check(TitleScreen.version() != "", "version set in the project")
 	var got: Array[int] = [0]
 	t.entered.connect(func() -> void: got[0] += 1)
-	t.enter_button.pressed.emit()
+	_press(t)
 	check_eq(got[0], 1, "one press enters")
 	check_eq(_calls[0], 0, "no network call to open or enter (works offline)")
 	_drop(t)
@@ -216,7 +223,7 @@ func test_first_opening_leaves_the_choice_to_the_welcome() -> void:
 	_end()
 
 
-func test_keys_bottom_right_inside_the_screen_on_phone_and_pc() -> void:
+func test_enter_in_the_middle_google_key_on_the_right_phone_and_pc() -> void:
 	_begin(true, true, _session(true, ""))
 	for view: Vector2 in [Vector2(960, 540), Vector2(1200, 540)]:
 		var t: TitleScreen = _title(view)
@@ -226,8 +233,13 @@ func test_keys_bottom_right_inside_the_screen_on_phone_and_pc() -> void:
 				tag + ": keys inside the 14-unit border")
 		check(keys.position.x > view.x * 0.4, tag + ": keys on the right (thumb)")
 		check(t.enter_button.size.y >= 44.0, tag + ": touch target >= 44")
+		var go := Rect2(t.enter_button.position, t.enter_button.size)
+		check_near(go.get_center().x, view.x * 0.5, 1.0, tag + ": ENTRAR centred")
+		check(go.end.y <= view.y - TitleScreen.MARGIN + 0.5, tag + ": ENTRAR inside the border")
+		check(go.end.x < keys.position.x, tag + ": ENTRAR does not cover the Google key")
+		check(Rect2(t._left.position, t._left.size).end.x < go.position.x, tag + ": ENTRAR does not cover the account line")
 		var art: Rect2 = TitleLayout.art_rect(view, TEX, t.reserve())
-		check(TitleLayout.row_y(art, TEX, TitleLayout.LOGO_BOTTOM_Y) <= keys.position.y + 1.0, tag + ": logo above the keys")
+		check(TitleLayout.row_y(art, TEX, TitleLayout.LOGO_BOTTOM_Y) <= go.position.y + 1.0, tag + ": logo above ENTRAR")
 		var info: Rect2 = Rect2(t._left.position, t._left.size)
 		check(info.position.x >= TitleScreen.MARGIN - 0.5 and info.end.x < keys.position.x, tag + ": info at the bottom left")
 		_drop(t)

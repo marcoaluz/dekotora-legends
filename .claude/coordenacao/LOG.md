@@ -2263,3 +2263,9 @@ Formato em `docs/AGENTES.md`.
 - Validacao: rodape e botao no Chrome headless; index e paginas legais no ar iguais ao commit; aapt2 e apksigner no APK; 0 SCRIPT ERROR no export.log. Nao instalado: nenhum celular no adb.
 - Decisoes do Marco: dev solo no CPF (CPF/nome/endereco NAO publicados; faixa MINUTA continua); Play recebe so a demo (4 chefes).
 - Pendente: criar o app na Play; AAB < 200 MB e chave de release (tarefa propria); repositorio publico de downloads; link do teste.
+
+## 2026-12-01 · T-550 · coordenador (médio)
+- Feito: ENTRAR da tela de título = faixa pintada da CAMPANHA (MenuBanner), centrada embaixo do logo; MenuBanner ganhou centered/font_px.
+- Login: sem mudança. No PC do Marco o state.json tem welcome_done=true e mode=guest, por isso o jogo não pergunta de novo (opcional desde a T-521).
+- Validação: title_screen_t521 9/9, demo 7/7, account_ui 3/3, main_menu_t300 10/10; capturas docs/capturas_t550 (PC 960x540 e 1200x540). Não testado no celular; o APK de 30/11 não tem a mudança.
+- Pendente: Marco decidir se o login continua opcional.

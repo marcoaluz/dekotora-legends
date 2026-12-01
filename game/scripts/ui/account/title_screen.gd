@@ -2,10 +2,10 @@ class_name TitleScreen
 extends Control
 ## T-521: TITLE SCREEN, on every opening of the game (first main menu of the session), over the 3D menu that keeps
 ## loading behind it. The key art chosen by Marco (logo painted in) fills the screen (TitleLayout keeps the truck and
-## the logo whole on 16:9 and 20:9), one neon ENTRAR / TOQUE PARA JOGAR at the bottom right (thumb), a tap or click
-## anywhere also enters. Bottom left: the account, discreet ("Jogando como convidado" / "Conta Google: <nome>") and
-## the app version. The session is remembered (Account keeps it encrypted): entering never asks for Google again.
-## Optional key "Ligar ao Google" (guest) / "Entrar com Google" (guest only on this device), never required; hidden
+## the logo whole on 16:9 and 20:9). T-550: ENTRAR / TOQUE PARA JOGAR is the painted CAMPANHA banner of the menu
+## (MenuBanner), centred at the bottom under the logo; a tap or click anywhere also enters. Bottom left: the account,
+## discreet ("Jogando como convidado" / "Conta Google: <nome>") and the app version. The session is remembered (Account keeps it encrypted): entering never asks for Google again.
+## Bottom right: optional key "Ligar ao Google" (guest) / "Entrar com Google" (guest only on this device), never required; hidden
 ## on the first opening (the welcome screen right after this one asks) and without the Supabase config.
 ## Emits `entered` at once (the menu builds under it), then fades out and frees itself. Works offline: no network.
 ## Debug: `-- --title` forces it (captures), `--no-title` skips it, `--title-account=new|guest|google` only changes
@@ -16,13 +16,15 @@ signal entered
 
 const MARGIN: float = 14.0                 # docs/DIRECAO_UI.md: nothing important in the 14-unit border
 const KEY_H: float = 46.0
+const ENTER_SIZE := Vector2(320, 60)       # T-550: the ENTRAR banner
+const ENTER_FONT_PX: int = 26
 const FADE_IN_S: float = 0.45
 const FADE_OUT_S: float = 0.25
 const DEMO_GOOGLE_NAME := "Rafael Souza"   # --title-account=google (captures only)
 
 static var _shown: bool = false
 
-var enter_button: NeonButton
+var enter_button: MenuBanner
 var google_button: Button
 var account_line: Label
 var version_line: Label
@@ -105,10 +107,15 @@ func _build() -> void:
 	google_button.pressed.connect(_on_google)
 	_right.add_child(google_button)
 	var touch: bool = OS.has_feature("mobile") or "--touch" in OS.get_cmdline_user_args()
-	enter_button = NeonButton.make(Tr.t("title.tap" if touch else "title.enter"), Vector2(250, KEY_H))
+	var look: Dictionary = MenuBannerLook.look_of("campaign")
+	look["size"] = ENTER_SIZE
+	enter_button = MenuBanner.new("enter", Tr.t("title.tap" if touch else "title.enter"), "", look)
+	enter_button.centered = true
+	enter_button.font_px = ENTER_FONT_PX
+	enter_button.quiet = true                         # the focus it gets on opening makes no click
 	enter_button.name = "Enter"
-	enter_button.pressed.connect(enter)
-	_right.add_child(enter_button)
+	enter_button.confirmed.connect(func(_id: String) -> void: enter())   # after the banner's stamp and taiko
+	add_child(enter_button)
 
 
 func _line(px: int, col: Color, bold: bool) -> Label:
@@ -181,15 +188,17 @@ func _layout() -> void:
 	_right.position = Vector2(view.x - MARGIN - ins.size.x - _right.size.x, bottom - _right.size.y).round()
 	_left.size = _left.get_combined_minimum_size()
 	_left.position = Vector2(MARGIN + ins.position.x, bottom - _left.size.y).round()
+	enter_button.size = ENTER_SIZE
+	enter_button.position = Vector2((view.x - ENTER_SIZE.x) * 0.5, bottom - ENTER_SIZE.y).round()
 	message.size = Vector2(message.custom_minimum_size.x, message.get_combined_minimum_size().y)
 	message.position = Vector2(view.x - MARGIN - ins.size.x - message.size.x,
 			_right.position.y - 6.0 - message.size.y).round()
 	queue_redraw()
 
 
-## Units at the bottom kept for the keys (the logo stays above them).
+## Units at the bottom kept for the ENTRAR banner (the logo stays above it).
 func reserve() -> float:
-	return view_bottom_margin() + KEY_H + 6.0
+	return view_bottom_margin() + ENTER_SIZE.y + 6.0
 
 
 func view_bottom_margin() -> float:
@@ -224,14 +233,8 @@ func _quad(r: Rect2, left: Color, right: Color) -> void:
 
 
 func _fade_in() -> void:
-	var reduced: bool = KitPalette.reduced_fx()
 	modulate.a = 0.0
-	enter_button.set_power(0.0)
-	var tw: Tween = create_tween()
-	tw.tween_property(self, "modulate:a", 1.0, 0.15 if reduced else FADE_IN_S)
-	tw.tween_method(func(k: float) -> void:            # the neon switches on like a real tube
-		if is_instance_valid(enter_button):
-			enter_button.set_power(NeonButton.flicker(k, reduced)), 0.0, 1.0, 0.3 if reduced else 0.7)
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.15 if KitPalette.reduced_fx() else FADE_IN_S)
 
 
 ## Tap / click anywhere on the picture enters (the keys take their own clicks; touch arrives as an emulated click).

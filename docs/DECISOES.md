@@ -4551,3 +4551,10 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Regra (Marco, 2026-11-30): telas novas seguem a estrutura das telas do início** (título T-521, entrada T-456 e cadastro):
   pátio 3D do menu atrás de um véu escuro, placa de aço rebitada com título dourado, teclas do kit e a única ação em neon
   embaixo à direita, mesmas margens e fontes. Nada de janela genérica diferente. Conferência: `docs/capturas_t541/comparativo_t541.png`.
+
+## 2026-12-01 · T-550 · Botão ENTRAR da tela de título (pedido do Marco: "visual igual os botão da campanha" e "mais no meio")
+- ENTRAR / TOQUE PARA JOGAR deixou de ser o botão neon no canto direito (T-521): agora é a faixa pintada da CAMPANHA
+  (`MenuBanner`, mesmo pano vinho com borda dourada, som e carimbo de confirmação, 0,3 s), 320x60, centrada embaixo do
+  logo. Tocar em qualquer lugar da imagem continua entrando na hora. A tecla do Google segue no canto de baixo à direita.
+- `TitleLayout.LOGO_BOTTOM_Y` 714 -> 730 (o limite agora vale para o meio da tela). Capturas em `docs/capturas_t550/`.
+- Login: **sem mudança** (continua opcional, T-521). Obrigar o Google ou perguntar de novo depende do Marco.
