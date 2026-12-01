@@ -60,7 +60,8 @@ func test_two_levels_and_the_encounter_rule() -> void:
 	for id in RivalCatalog.ids():
 		check(not FileAccess.file_exists(RivalCatalog.DIR + id + "/nivel_3.tres"), "%s sem nivel_3.tres (migrado)" % id)
 		if RivalCatalog.has_levels(id):
-			check(RivalCatalog.level(id, 1) != null and RivalCatalog.level(id, 2) != null, "%s com nivel_1 e nivel_2" % id)
+			for n in range(1, RivalCatalog.find(id).level_count() + 1):   # T-380/T-558: os 2 ultimos chefes tem 1 nivel so
+				check(RivalCatalog.level(id, n) != null, "%s com nivel_%d" % [id, n])
 	var rv: RivalDef = RivalCatalog.find("rival_coast")
 	var p: Dictionary = {}
 	var seen: Array = []

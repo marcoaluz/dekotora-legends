@@ -2286,3 +2286,8 @@ Formato em `docs/AGENTES.md`.
 - T-555: chuva/FPS/som do motor em Avançado > Testes de corrida; aba Avançado, câmera livre e "refazer cadastro" só com DevAccess.
 - Validação: link_retry_t554 5/5, options_t336 9/9, dev_access 5/5, demo 7/7, title_screen 9/9, google_invite 6/6, account_client 11/11, account_ui 3/3, onboard 5/5, dialogos 10/10, freecam 6/6, main_menu 10/10, age_gate 14/14, audio_mix 12/12; capturas docs/capturas_t555 (--edition=demo). Login real e APK NÃO testados.
 
+## 2026-12-01 · T-557 / T-558 / T-559 · coordenador (médio)
+- T-557: preset "Windows Demo", instalador próprio (AppId diferente), Inno Setup 6.7.4 em D:\DEV\Inno Setup 6 (autorizado pelo Marco; assinatura Pyrsys B.V. válida).
+- T-558: teste dos 2 níveis respeita level_count; RivalJson grava stage_levels inteiro; teste novo dos 4 chefes da demo. rivals 18/18, campaign 25/25. boss_parts_t399: 1 falha = 8 peças exclusivas de Renji/Daichi montadas em outros chefes (dados do Marco, não alterados).
+- T-559: filtros de exportação; builds antigas interrompidas (2 processos headless próprios encerrados; editor do Marco intocado).
+

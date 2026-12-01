@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-559 | Pacotes sem código sobrando: tirar testes e ferramentas do APK e da demo para PC (Marco 2026-12-01: "ninguem pegar a ideia") | Marco | médio | coordenador | em andamento (filtros prontos; conferindo os pacotes novos) | 2026-12-01 | |
+| T-558 | Corrigir os testes de chefes que falharam (Marco 2026-12-01) | Marco | médio | coordenador | precisa Marco (2 corrigidos; falta decidir as peças exclusivas de Renji/Daichi usadas por outros chefes) | 2026-12-01 | |
 | T-557 | Instalador da demo para Windows e botão de download no site entregando a demo (PC e APK) (Marco 2026-12-01; autorizou baixar o Inno Setup) | Marco | médio | coordenador | em andamento | 2026-12-01 | |
 | T-556 | Gerar novo APK da demo e orientar o envio à Play Store para validar (Marco 2026-12-01: vínculo Google validado) | Marco | médio | coordenador | em andamento | 2026-12-01 | |
 | T-555 | Tirar chuva, FPS e som do motor das opções do jogador; conferir o que de teste vai no APK (Marco 2026-12-01) | Marco | médio | coordenador | concluída (o APK demo de 30/11 ainda tem as opções; falta gerar outro) | 2026-12-01 | 2026-12-01 |

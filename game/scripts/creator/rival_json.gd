@@ -28,6 +28,8 @@ static func rival_from_dict(d: Dictionary) -> RivalDef:
 		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE == 0 or not d.has(name):
 			continue
 		rv.set(name, _typed(rv.get(name), d[name]))
+	for stage: Variant in rv.stage_levels.keys():        # T-558: JSON numbers are floats; the levels are whole
+		rv.stage_levels[stage] = int(rv.stage_levels[stage])
 	return rv
 
 

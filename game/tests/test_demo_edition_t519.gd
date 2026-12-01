@@ -156,6 +156,35 @@ func test_android_presets_demo_and_full() -> void:
 	check(String(cfg.get_value(dop, "package/name", "")).contains("Demo"), "nome do app com Demo")
 
 
+## T-558: every boss the demo offers has all the trucks it can bring really built.
+func test_demo_bosses_are_ready() -> void:
+	RivalCatalog.root = RivalCatalog.DIR
+	var ids: PackedStringArray = _demo().stages
+	check_eq(ids.size(), 4, "4 fases na demo")
+	for sid in ids:
+		var st: CampaignStageDef = load("res://data/campaign/%s.tres" % sid) as CampaignStageDef
+		var rv: RivalDef = RivalCatalog.find(String(st.rival_id)) if st != null else null
+		check(rv != null and rv.boss, "%s: chefe existe" % sid)
+		if rv != null:
+			check(RivalAppearance.level_ready(rv, 0), "%s (%s): caminhoes montados" % [sid, rv.display_name])
+
+
+## T-559 (Marco): the packages players get carry only the game, never tests or internal tools.
+func test_player_packages_leave_tests_and_tools_out() -> void:
+	var cfg := ConfigFile.new()
+	check_eq(cfg.load("res://export_presets.cfg"), OK, "export_presets.cfg")
+	var seen: int = 0
+	for sec in cfg.get_sections():
+		if sec.count(".") != 1 or String(cfg.get_value(sec, "name", "")) == "Server":
+			continue
+		seen += 1
+		var out: String = String(cfg.get_value(sec, "exclude_filter", ""))
+		for need in ["tests/*", "tools_dev/*", "scripts/creator/*", "scripts/cinema/*"]:
+			check(out.contains(need), "%s deixa %s de fora" % [cfg.get_value(sec, "name"), need])
+		check_eq(int(cfg.get_value(sec, "script_export_mode", 0)), 2, "scripts compilados, nunca em texto")
+	check_eq(seen, 4, "4 pacotes de jogador")
+
+
 ## T-557: the PC download of the site is the demo too, never the full game.
 func test_windows_demo_preset() -> void:
 	var cfg := ConfigFile.new()

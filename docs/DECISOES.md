@@ -4592,3 +4592,11 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - Para o jogador (demo e builds públicas) a aba **Avançado não existe**: sem câmera livre e sem "Ver o cadastro de novo
   (teste)"; valores de teste salvos são ignorados (`DevAccess`, regra da T-538).
 - O APK completo de teste (debug, preset "Android") continua com tudo: não distribuir.
+
+## 2026-12-01 · T-559 · Pacotes de jogador levam só o jogo (Marco: "não deixar nenhum código disponível no APK")
+- `tests/`, `tools_dev/` e 2 cenas de ferramenta ficam fora dos 4 presets de jogador (o APK de 30/11 levava 503 arquivos
+  de teste e 354 de ferramenta). Editor de rivais e gravação de vídeo já ficavam fora.
+- Os scripts vão **compilados** (`script_export_mode=2`), sem texto nem comentários. **Isso não torna o código
+  impossível de recuperar**: existem ferramentas que reconstroem scripts do Godot, e arte/som podem ser extraídos.
+  Reforço possível (não feito): criptografar o pacote, que exige compilar os modelos de exportação e ainda deixa a
+  chave dentro do programa.
