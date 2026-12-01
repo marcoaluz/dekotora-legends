@@ -2348,3 +2348,8 @@ Formato em `docs/AGENTES.md`.
 - Feito: textos de ROADMAP (item Termos), STATUS (próximos passos) e seção T-542 no SKILL do godot-dekotora.
 - Arquivos: docs/ROADMAP.md, docs/STATUS.md, .claude/skills/godot-dekotora/SKILL.md, .claude/coordenacao/LOG.md (esta entrada).
 - Observação: sem commit. Falta o Marco aplicar docs/conta/migracoes/003_apagar_contas_7_dias.sql no Supabase; T-543 (denunciar/bloquear) pendente.
+
+## 2026-12-01 · T-557 (reconstrução) · coordenador
+- Instalador antigo (commit 49121acd) renomeado para .antigo-sem-correcoes-de-hoje (tinha Multiplayer, sem excluir conta, com vazamento do código). Novo ChromeDynasty-Demo-Setup.exe do commit 05bbe460: 349649929 bytes, SHA-256 ebd1c0d0e5bcf9767165918b47e7aafb9c079976d62d7065ffca5cc8318aed6d.
+- Conferido: dados 650/650 iguais; 0 tests/tools_dev/.gd/chaves; 0 sb_secret_/service_role no .exe; abre e chega ao menu principal (APPDATA isolado).
+- Não testado: instalação, corrida, login e fluxo de excluir conta no PC (pelo Marco).
