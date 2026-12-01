@@ -111,7 +111,7 @@ bash tools/check_aab.sh "$OUT" "$COPY" | tee "$REPORT"
 {
   echo "commit $REV  preset $PRESET  version code $CODE  protocolo $(grep -oE 'const VERSION: int = [0-9]+' game/scripts/net/protocol.gd | grep -oE '[0-9]+$')"
   echo "assinatura (chave de envio):"
-  "$KEYTOOL" -printcert -jarfile "$OUT" 2>/dev/null | grep -E "Owner|Proprie|SHA1|SHA256" | head -4 || true
+  "$KEYTOOL" -printcert -jarfile "$OUT" 2>/dev/null | grep -a -E "Owner|Propriet|SHA1|SHA256" | head -4 || true
 } | tee -a "$REPORT"
 echo "PRONTO: $OUT"
 echo "relatorio: $REPORT"

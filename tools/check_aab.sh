@@ -33,8 +33,10 @@ if bt build-apks --bundle="$(cygpath -w "$AAB")" --output="$(cygpath -w "$WORK/p
      --aapt2="$(cygpath -w "$BT/aapt2.exe")" > "$WORK/build_apks.log" 2>&1; then
   bt get-size total --apks="$(cygpath -w "$WORK/play.apks")" | sed 's/^/   /'
   bt get-size total --apks="$(cygpath -w "$WORK/play.apks")" --dimensions=SDK | sed 's/^/   por SDK: /' | head -6
-  echo "   APKs gerados para o celular (split = modulo base / asset pack):"
-  unzip -v "$WORK/play.apks" | awk 'NR>3 && $8 ~ /\.apk$/ {printf "      %-60s %8.1f MB\n", $8, $3/1e6}'
+  echo "   so o modulo base (o asset pack install-time = total - base):"
+  bt get-size total --apks="$(cygpath -w "$WORK/play.apks")" --modules=base | sed 's/^/      /'
+  echo "   APKs que o celular recebe (acima de 0,5 MB; os de idioma/densidade sao minusculos):"
+  unzip -v "$WORK/play.apks" | awk 'NR>3 && $8 ~ /\.apk$/ && $3 > 500000 {printf "      %-50s %8.1f MB\n", $8, $3/1e6}'
 else
   echo "   FALHOU (ver $WORK/build_apks.log)"; tail -5 "$WORK/build_apks.log" | sed 's/^/   /'
 fi
@@ -59,4 +61,5 @@ echo "   sb_secret_ em QUALQUER arquivo do AAB: $(unzip -p "$AAB" | grep -a -c '
 PB=$(grep -E 'assets/project.binary$' "$WORK/list.txt" | head -1)
 echo "   tag demo no project.binary ($PB): $(unzip -p "$AAB" "$PB" | grep -a -c 'demo' || true) (1+ = demo)"
 echo "== assinatura do AAB"
-"${JDK}bin/jarsigner.exe" -verify "$AAB" 2>&1 | grep -v -i -E "^$|warning|timestamp|unsigned|expire|-verbose|re-run|signer" | head -2 | sed 's/^/   /' || true
+echo "   $("${JDK}bin/jarsigner.exe" -verify "$AAB" 2>&1 | grep -a -E 'jar verified|not signed|unsigned' | head -1) (chave propria sem autoridade certificadora: aviso de 'certificate chain' e normal)"
+echo "   biblioteca nativa alinhada em 16 KB: $(unzip -p "$AAB" base/lib/arm64-v8a/libgodot_android.so | python -I -c "import struct,sys;d=sys.stdin.buffer.read();o=struct.unpack_from('<Q',d,32)[0];e,n=struct.unpack_from('<HH',d,54);print(all(struct.unpack_from('<Q',d,o+i*e+48)[0]>=16384 for i in range(n) if struct.unpack_from('<I',d,o+i*e)[0]==1))") (True = ok)"

@@ -11,40 +11,41 @@ Siga `docs/SETUP.md`, passo 5 (Android Studio + SDK Platform 36, Build-Tools, Co
 No Godot: *Editor → Configurações do Editor → Export → Android*: caminho do JDK e do Android SDK.
 Modelos de exportação do Godot 4.7.2: já instalados neste PC (`%APPDATA%\Godot\export_templates\4.7.2.stable`).
 
-## 2. Criar a chave de assinatura (guarde FORA do repositório!)
+## 2. Chave de envio (upload key) da Google Play (T-561)
 
-A chave identifica o jogo para sempre: **se perder, não consegue mais atualizar o app na loja**. Faça cópia
-em dois lugares (pendrive e nuvem privada). **Nunca** coloque no Git (o `.gitignore` já bloqueia `*.keystore`).
+Com a **assinatura de apps do Google Play** (padrão para app novo), o Google guarda a chave que assina o app no celular
+e você assina o AAB com a sua **chave de envio**. Perder a chave de envio tem conserto (pedido de troca na Play Console),
+mas dá trabalho: faça cópia em dois lugares (pendrive e nuvem privada). **Nunca** no Git (`.gitignore` bloqueia
+`*.jks`, `*.keystore`, `*.p12`, `*.pepk`).
 
-No PowerShell (o `keytool` vem com o JDK 17):
+- Criar (uma vez, numa janela do PowerShell sua): `powershell -ExecutionPolicy Bypass -File tools\create_upload_key.ps1`
+  → `D:\DEV\chaves-chrome-dynasty\chrome-dynasty-upload.jks`, PKCS12, apelido `chromedynasty`.
+- A senha nunca vai para arquivo nem para o chat.
 
-```powershell
-mkdir "$env:USERPROFILE\chaves-kaido"
-keytool -genkeypair -v -keystore "$env:USERPROFILE\chaves-kaido\kaido-release.keystore" `
-  -alias kaido -keyalg RSA -keysize 2048 -validity 10000
-```
+## 3. Gerar o AAB da DEMO assinado (Google Play, T-561)
 
-Ele pergunta uma **senha do keystore** (anote num gerenciador de senhas), nome, organização etc.
-Para exportar sem digitar senha no Godot, use variáveis de ambiente (o Godot as lê):
-
-```powershell
-$env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH = "$env:USERPROFILE\chaves-kaido\kaido-release.keystore"
-$env:GODOT_ANDROID_KEYSTORE_RELEASE_USER = "kaido"
-$env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = "SUA_SENHA"
-```
-
-## 3. Gerar o AAB assinado (Google Play) e o APK
-
-Desde a T-457 o preset Android **já usa o build Gradle** (o plugin do Google nativo precisa). O modelo de compilação
-(`game/android/`, fora do Git) é instalado com `--install-android-build-template` (o `tools/export_apk_clean.sh` faz isso
-na cópia limpa; no editor: *Projeto → Instalar Modelo de Compilação do Android*). Para o AAB, mude **Export Format = Export AAB**. Depois:
+Preset **"Android Demo AAB"** = o "Android Demo" (tag `demo`, `com.gdm.chromedynasty`, arm64, Min SDK 26 / Target SDK 36,
+mesmos filtros: sem `tests/` e `tools_dev/`, scripts compilados) com **Export Format = AAB**. O teste
+`-- --only=demo_edition_t519` confere que os dois só diferem no formato.
 
 ```powershell
-godot --headless --path game --export-release "Android" ../builds/kaido-bakuso.aab
+powershell -ExecutionPolicy Bypass -File D:\DEV\dekotora-legends\dekotora-legends\tools\export_aab_play.ps1 [-VersionCode N]
 ```
 
-APK para testes/itch.io: desmarque *Export AAB* e use `--export-release "Android" ../builds/kaido-bakuso.apk`.
-Aumente `version/code` (inteiro) e `version/name` no preset a cada envio.
+- Pede a senha sem mostrar; põe `GODOT_ANDROID_KEYSTORE_RELEASE_PATH/USER/PASSWORD` **só no processo** e apaga no fim;
+  confere a senha com o `keytool` antes de começar (senha errada = para em segundos, código 2).
+- Chama `tools/export_aab_play.sh`: cópia limpa do commit (`D:/DEV/tmp_claude/aab_<commit>_<hora>`), `client_config.json`,
+  `--export-release "Android Demo AAB"`, Gradle sem daemon. Saída `builds/play/chrome-dynasty-demo-v<code>-<commit>.aab`
+  + relatório `.txt` (de `tools/check_aab.sh`: módulos, estimativa de download, manifesto, plugin, arquivos, assinatura).
+- **Version code:** cada envio à Play precisa de um número maior que o anterior. `-VersionCode N` muda só na cópia;
+  depois de enviar, suba `version/code` nos presets Android no Git.
+- Nunca rode o export com `--verbose`: o modo verboso imprime o comando do Gradle, que leva a senha.
+- O Godot 4.7.2 põe os arquivos do jogo num **asset pack install-time** (`assetPackInstallTime`) dentro do AAB; o
+  módulo base fica só com o motor e o Java. Limites da Play (conferidos em 2026-12-01,
+  [ajuda](https://support.google.com/googleplay/android-developer/answer/9859372)): base 500 MB, cada asset pack 1,5 GB,
+  total install-time 4 GB, sempre em tamanho de download comprimido. Medição em `docs/DECISOES.md` (T-561).
+
+APK de teste (debug) continua com `tools/export_apk_clean.sh`.
 
 ## 4. Windows
 

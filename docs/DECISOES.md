@@ -4611,3 +4611,23 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Trava:** `tools/check_export_data.sh` compara todos os dados do pacote com o projeto; `export_apk_clean.sh` e
   `build_windows_installer.sh` recusam o pacote diferente. O script do AAB (T-561) também precisa chamá-la.
 
+
+## 2026-12-01 · T-561 · AAB da demo para o teste fechado da Google Play (Marco: "pode preparar o AAB")
+- Preset novo **"Android Demo AAB"** = "Android Demo" com Export Format AAB (mesma tag `demo`, pacote, SDKs 26/36, arm64,
+  filtros sem `tests/`/`tools_dev/`, scripts compilados). Os presets de APK não mudaram. Teste `demo_edition_t519` (12).
+- Gerar: `tools/export_aab_play.ps1` (janela do Marco; senha escondida, variáveis `GODOT_ANDROID_KEYSTORE_RELEASE_*` só no
+  processo, conferida pelo `keytool -storepass:env` antes de exportar) → `tools/export_aab_play.sh` (cópia limpa do
+  commit, Gradle sem daemon, trava dos dados da T-565: AAB diferente vira `.aab.recusado`) → `tools/check_aab.sh`
+  (relatório `.txt`). Chave `D:\DEV\chaves-chrome-dynasty\chrome-dynasty-upload.jks`, apelido `chromedynasty`.
+- Medido num AAB de teste (commit 1ebdcf0f, chave DESCARTÁVEL, fora de `builds/play`): 385,9 MB. O Godot 4.7.2 põe o
+  jogo num **asset pack install-time** (`assetPackInstallTime`, 8.681 arquivos); o base fica com o motor e o Java.
+  Download estimado pelo bundletool 1.16 (do cache do Gradle, nada instalado): **base 31,7 MB** (limite 500 MB),
+  **asset pack ~349 MB** (limite 1,5 GB), **total 380,7 MB** (limite 4 GB). Cabe sem cortar nada. Acima de 200 MB a
+  Play só mostra um aviso a quem baixa pelo 4G. O valor oficial aparece na Play Console ao enviar.
+- Conferido no AAB: dados 650/650 iguais ao projeto; 0 arquivos de tests/, tools_dev/, editor de rivais, cinema; 0 `.gd`
+  (706 `.gdc`); 0 `sb_secret_`; tag demo; `versionCode 1`, `0.1.0-demo`; não depurável; permissões INTERNET, VIBRATE,
+  USE_BIOMETRIC e USE_FINGERPRINT (estas duas vêm da biblioteca de login do Google); plugin do Google no dex; biblioteca
+  nativa alinhada em 16 KB; senha ausente do log, da cópia, do AAB e do cache do Gradle.
+- Em release (`OS.is_debug_build()` falso): sem DevAccess (modo de teste, editor de rivais), LegalGate sempre vale, loja
+  travada (na demo já é tudo desligado), sem medidor de desempenho, câmera livre e modo cinema.
+- O AAB de teste NUNCA deve ir para a Play: o 1º envio define a chave de envio do app.

@@ -30,7 +30,8 @@ Pesquisa para o Marco decidir. Regras conferidas nas páginas oficiais em 2026-1
 
 **A demo nunca vende** (T-538: todos os interruptores da loja ficam desligados na edição demo).
 
-Ordem no caminho A: (1) conta Play e declaração de comerciante; (2) chave de release, AAB menor que 200 MB; (3) itens
+Ordem no caminho A: (1) conta Play e declaração de comerciante; (2) chave de envio e AAB (T-561: limites atuais = módulo base 500 MB, cada asset pack 1,5 GB, total 4 GB, download
+comprimido; acima de 200 MB a Play só avisa quem está no 4G); (3) itens
 obrigatórios no jogo (termos, excluir conta, denunciar e bloquear); (4) teste fechado 14 dias; (5) acesso à produção
 (análise ~7 dias); (6) pré-registro; (7) lançamento.
 
