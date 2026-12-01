@@ -26,6 +26,14 @@ const SIDE_ITEMS: Array = [
 ]
 const COLUMN_W: float = 244.0
 
+
+## T-571: the demo has no online room (no public server yet, and the traffic is not encrypted): the "multiplayer" banner
+## is left out. Everything else about the demo is unchanged; the full game keeps MAIN_ITEMS as they are.
+static func main_items() -> Array:
+	if not GameEdition.is_demo():
+		return MAIN_ITEMS
+	return MAIN_ITEMS.filter(func(it: Array) -> bool: return String(it[0]) != "multiplayer")
+
 var banners: Array[MenuBanner] = []
 var logo: ChromeLogo
 var plates: MenuPlates
@@ -56,7 +64,7 @@ func build(gs: Node) -> void:
 	main.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	main.add_theme_constant_override("separation", 6)
 	col.add_child(main)
-	for it in MAIN_ITEMS:
+	for it in main_items():
 		main.add_child(_banner(it, false))
 	col.add_child(UiKit.spacer(true))
 	var side := HBoxContainer.new()
@@ -112,7 +120,7 @@ func _banner(it: Array, small: bool) -> MenuBanner:
 
 ## Up/down through the column, down from the last main banner into the small row (and back), wrap around.
 func _link_focus() -> void:
-	var n_main: int = MAIN_ITEMS.size()
+	var n_main: int = main_items().size()
 	for i in banners.size():
 		var b: MenuBanner = banners[i]
 		if i < n_main:

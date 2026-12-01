@@ -230,7 +230,8 @@ func _choose(id: String) -> void:
 		"garage":
 			SceneFader.go(get_tree(), "res://scenes/garage/garage.tscn")
 		"multiplayer":
-			SceneFader.go(get_tree(), "res://scenes/lobby/lobby.tscn")
+			if not GameEdition.is_demo():             # T-571: no online room in the demo
+				SceneFader.go(get_tree(), "res://scenes/lobby/lobby.tscn")
 		"quick":
 			_quick_race()
 		"settings":

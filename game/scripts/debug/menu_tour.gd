@@ -28,6 +28,8 @@ static func wanted() -> bool:
 
 func _ready() -> void:
 	ids = IDS.duplicate()
+	if GameEdition.is_demo():                       # T-571: the demo menu has no multiplayer banner
+		ids.erase("multiplayer")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--menu-tour="):
 			dir = a.substr(12)

@@ -135,7 +135,7 @@ func lobby_state() -> Dictionary:
 	for p in order:
 		var m: Member = members[p]
 		list.append({"peer": p, "name": m.name, "ready": m.ready, "host": p == host_peer,
-			"paint": m.loadout.get("paint", "#e9eef5"), "player_code": m.player_code})
+			"paint": m.loadout.get("paint", "#e9eef5")})   # T-571: never the player code (it is the profile password)
 	return {"code": code, "state": state, "rules": rules, "members": list}
 
 

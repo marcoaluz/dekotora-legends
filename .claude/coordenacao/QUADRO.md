@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-572 | Demo sem a faixa Multiplayer no menu (sem servidor público e sem criptografia ainda), decisão 1 da auditoria (Marco 2026-12-01) | T-568 | médio | coordenador | concluída (no computador; entra no próximo AAB) | 2026-12-01 | 2026-12-01 |
+| T-571 | Corrigir vazamento do código de jogador (lista da sala e log do servidor), decisão 3 da auditoria (Marco 2026-12-01) | T-568 | médio | coordenador | concluída (no computador; vale para o servidor quando for atualizado) | 2026-12-01 | 2026-12-01 |
 | T-570 | Corrigir 3 referências erradas em docs (RELEASE_ANDROID, CONTA_LOJA, conta/README), apontadas pela T-568 | T-568 | fácil | ajudante-rapido | concluída | 2026-12-01 | 2026-12-01 |
 | T-569 | Textos legais: advogado de acordo, banco em São Paulo, sem endereço; tirar a faixa MINUTA e os campos [preencher] (Marco 2026-12-01) | Marco | médio | coordenador | concluída no computador (vai ao ar quando o site for publicado) | 2026-12-01 | 2026-12-01 |
 | T-568 | Auditoria de segurança de rede e dados para a Play (criptografia, contas, exclusão, SDKs/Segurança de Dados, chat, política); só relatório docs/AUDITORIA_REDE_DADOS.md (Marco 2026-12-01) | Marco | difícil | especialista | concluída (relatório pronto; 9 decisões "PRECISA MARCO") | 2026-12-01 | 2026-12-01 |

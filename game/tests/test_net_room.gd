@@ -191,3 +191,15 @@ func test_damage_update_and_events_reach_clients() -> void:
 	var dmg: Array[int] = r.drain_damage_updates()
 	check(0 in dmg and 1 in dmg, "dano dos dois marcado para envio")
 	check_eq((r.damage_of(0)["parts"] as Array).size(), 2, "dano completo tem as pecas")
+
+
+## T-571: the player code is the profile password on a server without accounts: it never goes to the other players.
+func test_lobby_state_never_carries_the_player_code() -> void:
+	var r: Room = _room_with(3)
+	var st: Dictionary = r.lobby_state()
+	for m in st["members"]:
+		check(not (m as Dictionary).has("player_code"), "membro sem o campo player_code")
+	var text: String = JSON.stringify(st)
+	for i in 3:
+		check(not text.contains("CODE%d" % i), "codigo %d nao aparece em lugar nenhum da lista" % i)
+	check_eq((st["members"] as Array).size(), 3, "a lista continua com os 3 jogadores")

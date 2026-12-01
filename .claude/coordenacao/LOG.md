@@ -2330,3 +2330,10 @@ Formato em `docs/AGENTES.md`.
 - Feito: 3 trocas de texto em docs (link da política de privacidade, nota LGPD sobre e-mail, nota DTLS planejado).
 - Arquivos: docs/RELEASE_ANDROID.md, docs/CONTA_LOJA.md, docs/conta/README.md
 - Observação: nada. Sem commit.
+
+## 2026-12-01 · T-571 / T-572 · coordenador (médio)
+- Marco aceitou as recomendações 1 a 5 da auditoria (T-568). T-571: Room.lobby_state sem player_code; log do servidor sem o código. T-572: MenuHome.main_items() tira "multiplayer" na demo (e _choose recusa); menu_tour acompanha.
+- Testes novos: net_room (lista sem código), main_menu_t300 (demo sem a faixa, foco ok, jogo completo igual). Rodados também: shop_t494, demo_edition_t519, age_gate_t541, link_retry_t554, google_invite_t553: 0 falhas.
+- Teste de tom (text_tone_t362) pegou "!" em avisos: tirei de demo.end_text, account.linked_text(_plain) (meus, T-553) e legal.block.text (pt/en).
+- Falhas que NÃO são desta mudança (arquivos que não toquei): accessories (rocket_ryu_daichi triângulos), data (int_cb_radio_t390, int_seat_t390 sem preço), old_names_t380 (docs/BALANCEAMENTO.md:801 e VIDEO_PRODUCAO.md:68), t347_exhaust_sound, truck_feel_t219 (força 0 = 40). A suíte completa passou do limite de 10 min; não vi o resultado final.
+

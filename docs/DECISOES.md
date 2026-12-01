@@ -4650,3 +4650,10 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - Atenção (a conferir com o advogado antes de ligar compras): venda pela internet costuma exigir identificação com CNPJ e endereço.
   A Play Console também pede o endereço do desenvolvedor no cadastro.
 
+## 2026-12-01 · T-571 / T-572 · Decisões da auditoria de rede (T-568) aceitas pelo Marco
+- Marco: "aceito, faz o recomendado" (itens 1 a 5 da auditoria): (1) **demo sem Multiplayer** até haver DTLS e servidor público
+  (feito, T-572); (2) botão **Excluir conta** antes do envio para análise (T-542); (3) **tirar o código de jogador** da lista da
+  sala e do log (feito, T-571); (4) **apagar de verdade** depois dos 7 dias com rotina automática; (5) "IDs de usuário"
+  **obrigatório** no formulário de Segurança dos dados.
+- Com isso, na demo "criptografado em trânsito" passa a valer só para HTTPS (login e Supabase). DTLS fica para antes do online público.
+

@@ -52,7 +52,7 @@ func on_hello(peer: int, version: int, player_code: String, name: String, profil
 		client_profile = parsed
 	var gs: Node = store.sync_from_client(code, client_profile) if not client_profile.is_empty() else store.get_profile(code)
 	peer_player[peer] = {"code": code, "name": name.substr(0, 16)}
-	log_msg("jogador %s (%s) conectou, peer %d" % [name, code, peer])
+	log_msg("jogador %s conectou, peer %d" % [name, peer])   # T-571: o codigo e a senha do perfil: nao vai para o log
 	net().rpc_id(peer, "s_welcome", Protocol.VERSION, peer, JSON.stringify(gs.profile))
 
 

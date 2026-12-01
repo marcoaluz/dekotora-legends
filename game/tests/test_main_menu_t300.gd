@@ -217,3 +217,22 @@ func test_logo_texts_and_protocol() -> void:
 	check_eq(String(ProjectSettings.get_setting("application/config/name")), "Chrome Dynasty: Truck Dekotora", "titulo da janela")
 	check(OS.get_user_data_dir().to_lower().ends_with("app_userdata/kaido bakuso"), "pasta de dados antiga mantida (perfil nao some)")
 	check(Protocol.VERSION >= 33, "o menu nao muda o protocolo de rede (33 = T-354, 34 = T-436)")
+
+
+## T-571: the demo menu has no Multiplayer banner (no public server, traffic not encrypted yet); the rest is the same and
+## the keyboard focus still goes round the column; the full game keeps all of them.
+func test_demo_menu_has_no_multiplayer_banner() -> void:
+	GameEdition.use_for_tests(GameEdition.demo_def())
+	var h: MenuHome = _home()
+	check(h.banner("multiplayer") == null, "demo: sem a faixa Multiplayer")
+	for id in ["campaign", "freight", "garage", "quick", "shop", "settings", "diary", "quit"]:
+		check(h.banner(id) != null, "demo: faixa %s continua" % id)
+	check_eq(h.banners.size(), MenuHome.MAIN_ITEMS.size() - 1 + MenuHome.SIDE_ITEMS.size(), "demo: uma faixa a menos")
+	var last_main: MenuBanner = h.banner("shop")
+	check_eq(last_main.get_node(last_main.focus_neighbor_bottom), h.banner("settings"), "foco: da ultima faixa grande vai para as pequenas")
+	check_eq(h.banner("campaign").get_node(h.banner("campaign").focus_neighbor_top), h.banner("settings"), "foco: de cima da primeira volta ao rodape")
+	_free(h)
+	GameEdition.use_for_tests(null)
+	var f: MenuHome = _home()
+	check(f.banner("multiplayer") != null, "jogo completo: Multiplayer continua")
+	_free(f)
