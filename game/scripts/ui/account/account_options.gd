@@ -13,6 +13,9 @@ static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.account"))
 	var state_line: Label = OptionsKit.hint(g, AccountTexts.status(String(acc.call("kind"))))
 	state_line.name = "AccountState"
+	var badge: PanelContainer = AccountLinked.plate("", OptionsKit.ROW_H, 15)   # T-553: stays marked as linked
+	g.add_child(badge)
+	var badge_text: Label = badge.find_children("*", "Label", true, false)[0] as Label
 	var msg: Label = OptionsKit.message(g)
 	var link: Button = _key(g, Tr.t("account.link"), "circle-user")
 	link.name = "LinkGoogle"
@@ -21,6 +24,10 @@ static func build(p: OptionsPanel, box: VBoxContainer) -> void:
 	var refresh := func() -> void:
 		state_line.text = AccountTexts.status(String(acc.call("kind")))
 		link.visible = not bool(acc.call("is_google"))
+		badge.visible = bool(acc.call("is_google"))
+		var who: String = String(acc.call("display_name"))
+		badge_text.text = Tr.t("title.account_google", [who]) + "  ·  " + Tr.t("account.linked_short") if who != "" \
+				else Tr.t("title.linked_badge")
 		out.visible = bool(acc.call("is_google"))
 		link.disabled = not bool(acc.call("online_ready")) or not LegalGate.online_ok()   # T-541: minor w/o authorization
 	refresh.call()

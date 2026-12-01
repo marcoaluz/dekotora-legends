@@ -2276,3 +2276,8 @@ Formato em `docs/AGENTES.md`.
 - Risco achado: convidado que vincula uma conta Google já usada em outro usuário recebe already_linked e continua convidado (não há "entrar na conta existente").
 - Pendente: T-552 decisão do Marco (domínio próprio Supabase pago + verificação de marca).
 
+## 2026-12-01 · T-553 · coordenador (médio)
+- Feito: GoogleInvite (aviso uma vez por abertura para convidado, com Depois e tela de espera com Cancelar); placa de conta vinculada no canto esquerdo do título e em Opções > Conta.
+- Validação: google_invite_t553 6/6, title_screen_t521 9/9, account_ui 3/3, account_client 11/11, onboard 5/5, dialogos 10/10, options_t336 9/9, main_menu_t300 10/10, age_gate_t541 14/14, demo 7/7; capturas docs/capturas_t553 (contas de teste).
+- Vínculo real ainda não confirmado: state.json do PC segue guest, sem mudança desde 07:50.
+

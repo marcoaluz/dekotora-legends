@@ -135,11 +135,13 @@ func _open_start(focus: String) -> void:
 		_open_legal(focus)
 	elif AccountGate.wanted(OS.get_cmdline_user_args()):        # T-456: primeira abertura (nunca obrigatoria p/ jogar)
 		_clear_panel()
+		GoogleInvite.mark_asked()                              # T-553: the first opening asks by itself
 		AccountGate.open(_panel, get_node("/root/GameState"), stage, OS.get_cmdline_user_args(), _show_campaign, _show_main)
 	elif not get_node("/root/GameState").campaign_outro.is_empty():   # T-313: volta de uma etapa: dialogo de depois
 		_show_campaign()
 	else:
 		_show_main(focus)
+		GoogleInvite.maybe(self)                              # T-553: a guest is reminded once per opening
 
 
 ## T-541: the legal screens before the welcome (LegalFlow on its own layer). ok = go on (the welcome or the menu);

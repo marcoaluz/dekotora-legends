@@ -5,7 +5,7 @@ extends Control
 ## the logo whole on 16:9 and 20:9). T-550: ENTRAR / TOQUE PARA JOGAR is the painted CAMPANHA banner of the menu
 ## (MenuBanner), centred at the bottom under the logo; a tap or click anywhere also enters. Bottom left: the account,
 ## discreet ("Jogando como convidado" / "Conta Google: <nome>") and the app version. T-551: once linked, the Google
-## key gives place to the "Conta Google vinculada" plate. The session is remembered (Account keeps it encrypted): entering never asks for Google again.
+## key goes away and the "Conta Google vinculada" plate shows at the bottom left (T-553). The session is remembered (Account keeps it encrypted): entering never asks for Google again.
 ## Bottom right: optional key "Ligar ao Google" (guest) / "Entrar com Google" (guest only on this device), never required; hidden
 ## on the first opening (the welcome screen right after this one asks) and without the Supabase config.
 ## Emits `entered` at once (the menu builds under it), then fades out and frees itself. Works offline: no network.
@@ -19,6 +19,7 @@ const MARGIN: float = 14.0                 # docs/DIRECAO_UI.md: nothing importa
 const KEY_H: float = 46.0
 const ENTER_SIZE := Vector2(320, 60)       # T-550: the ENTRAR banner
 const ENTER_FONT_PX: int = 26
+const INFO_W: float = 280.0                # bottom-left column (account and version)
 const FADE_IN_S: float = 0.45
 const FADE_OUT_S: float = 0.25
 const DEMO_GOOGLE_NAME := "Rafael Souza"   # --title-account=google (captures only)
@@ -27,7 +28,7 @@ static var _shown: bool = false
 
 var enter_button: MenuBanner
 var google_button: Button
-var linked_badge: PanelContainer           # T-551: "Conta Google vinculada" in place of the key
+var linked_badge: PanelContainer           # T-551: "Conta Google vinculada" (the link key goes away)
 var account_line: Label
 var version_line: Label
 var message: Label
@@ -86,8 +87,13 @@ func _build() -> void:
 	_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_left.add_theme_constant_override("separation", 2)
 	add_child(_left)
+	linked_badge = AccountLinked.plate(Tr.t("title.linked_badge"), 32.0, 15)   # T-553: bottom left, over the name
+	_left.add_child(linked_badge)
 	account_line = _line(15, KitPalette.TEXT, true)
 	account_line.name = "AccountLine"
+	account_line.custom_minimum_size.x = INFO_W       # a long name or e-mail is cut, never over ENTRAR
+	account_line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	account_line.clip_text = true
 	_left.add_child(account_line)
 	version_line = _line(13, KitPalette.TEXT_DIM, false)
 	version_line.name = "Version"
@@ -110,8 +116,6 @@ func _build() -> void:
 	google_button.custom_minimum_size.x = 200
 	google_button.pressed.connect(_on_google)
 	_right.add_child(google_button)
-	linked_badge = _make_linked_badge()
-	_right.add_child(linked_badge)
 	var touch: bool = OS.has_feature("mobile") or "--touch" in OS.get_cmdline_user_args()
 	var look: Dictionary = MenuBannerLook.look_of("campaign")
 	look["size"] = ENTER_SIZE
@@ -122,31 +126,6 @@ func _build() -> void:
 	enter_button.name = "Enter"
 	enter_button.confirmed.connect(func(_id: String) -> void: enter())   # after the banner's stamp and taiko
 	add_child(enter_button)
-
-
-## Not a button: a plate with a green panel lamp, so it reads as "done".
-func _make_linked_badge() -> PanelContainer:
-	var plate := PanelContainer.new()
-	plate.name = "LinkedBadge"
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate.custom_minimum_size = Vector2(0, KEY_H)
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(KitPalette.NIGHT, 0.86)
-	box.border_color = KitPalette.LED_GREEN
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(6)
-	box.content_margin_left = 10.0
-	box.content_margin_right = 14.0
-	plate.add_theme_stylebox_override("panel", box)
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 6)
-	plate.add_child(row)
-	row.add_child(StatusLed.make(StatusLed.State.OK, 6.0))
-	var l: Label = KitPalette.label(Tr.t("title.linked_badge"), KitPalette.text(true), 16, KitPalette.TEXT)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(l)
-	return plate
 
 
 func _line(px: int, col: Color, bold: bool) -> Label:

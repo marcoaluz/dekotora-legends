@@ -4568,3 +4568,11 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **T-552 (aberta, depende do Marco)**: a tela do Google no PC mostra "Prosseguir para <ref>.supabase.co" porque o retorno
   do login passa pelo endereço do Supabase. Caminho documentado para trocar: domínio próprio no Supabase (pago) e depois
   verificação da marca no Google. Só preencher o nome no Google Cloud não deve bastar. Nada mudou.
+
+## 2026-12-01 · T-553 · Marco escolheu "B": convidado é lembrado de vincular a cada abertura
+- Convidado: uma vez por abertura, depois da tela de título, aviso **VINCULAR CONTA GOOGLE?** com **Depois**
+  (`GoogleInvite`). Substitui o "pergunta só uma vez" da T-521; o login continua **não** obrigatório.
+- Não aparece: conta já vinculada; 1ª abertura (a boas-vindas já pergunta); menor sem autorização do responsável;
+  build sem a configuração do Supabase.
+- Conta vinculada: placa verde "Conta Google vinculada" no **canto de baixo à esquerda** do título (PC e celular; sai do
+  lado direito da T-551) e marcada em Opções > Conta, sem o botão de vincular. "Sair da conta Google" continua nas Opções.
