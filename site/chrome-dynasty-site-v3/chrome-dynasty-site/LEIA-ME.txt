@@ -15,7 +15,7 @@ Links de download (T-531)
 -------------------------
 Abra o index.html num editor de texto, procure por  var LINKS = {  e preencha entre as aspas:
   windows    instalador no GitHub Releases de um repositório PÚBLICO só de downloads:
-             https://github.com/USUARIO/REPOSITORIO/releases/latest/download/ChromeDynasty-Setup.exe
+             https://github.com/marcoaluz/Chrome_Dynasty/releases/latest/download/ChromeDynasty-Demo-Setup.exe
   playGroup  Grupo do Google dos testadores
   playTest   link de participação do teste, copiado da Play Console (apague no lançamento para todos)
   playStore  https://play.google.com/store/apps/details?id=com.gdm.chromedynasty
@@ -46,3 +46,7 @@ Fundo do topo e logo
 - a/hero-rain-1920.webp / -960.webp: quadro da gravação a04 (chuva no viaduto, sem HUD).
 - a/logo-seal-*.webp, a/logo-480.webp, a/brand-cd-128.webp: o logo do jogo e a marca "CD", desenhados pelo próprio
   jogo (Godot) com fundo transparente. favicon-64.png = marca CD; icon-180.png = ícone do app.
+
+T-563: o botão de PC aponta para /baixar/demo-pc (endereço do próprio site). O vercel.json desta pasta
+redireciona para o instalador no Release do repositório público de downloads. Para trocar o endereço do arquivo,
+mude só o vercel.json. Só funciona no site publicado na Vercel (não abrindo o index.html do computador).

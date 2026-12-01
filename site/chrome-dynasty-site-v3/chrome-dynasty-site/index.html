@@ -490,7 +490,6 @@ footer .brand img+img{width:200px}
         <video id="trailerVid" playsinline preload="none" poster="a/trailer-poster.webp" width="1920" height="1080" data-video="a/trailer-pt.mp4"></video>
         <button class="tv-play" type="button" id="tvPlay" aria-label="Assistir ao trailer (com som)" data-i18n-aria="tr.play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
       </div>
-      <p class="tv-note"><span class="lamp"></span><span data-i18n="tr.note">Imagens do jogo, com a música da última fase da Campanha. O vídeo só carrega, e só toca com som, quando você aperta o play.</span></p>
     </div>
   </div>
 </div>
@@ -881,8 +880,8 @@ footer .brand img+img{width:200px}
     <div class="downloads" id="baixar">
       <div class="box steel dl">
         <h3>Windows (PC)</h3>
-        <p data-i18n="dl.winp">O instalador baixa direto daqui, sem sair do site. Windows 10 ou 11 de 64 bits.</p>
-        <a class="neon" data-dl="windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-dl-label="dl.winb">Baixar instalador</span></a>
+        <p data-i18n="dl.winp">Demo para PC: os 4 primeiros chefes da Campanha. O instalador baixa por este botão. Windows 10 ou 11 de 64 bits.</p>
+        <a class="neon" data-dl="windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-dl-label="dl.winb">Baixar a demo (PC)</span></a>
         <p data-i18n="dl.winn">Para instalar, abra o arquivo baixado. O instalador ainda não é assinado: se o Windows avisar "editor desconhecido", clique em Mais informações e depois em Executar assim mesmo.</p>
       </div>
       <div class="box steel dl">
@@ -894,8 +893,6 @@ footer .brand img+img{width:200px}
           <li><div><b data-i18n="dl.2">Aceite o teste</b><span data-i18n="dl.2d">Na página do teste, toque em "Tornar-se um testador".</span><a class="keycap" data-dl="test" target="_blank" rel="noopener"><span data-dl-label="dl.2b">Participar do teste</span></a></div></li>
           <li><div><b data-i18n="dl.3">Instale pela Play Store</b><span data-i18n="dl.3d">Continue inscrito e jogue por pelo menos 14 dias: é isso que ajuda a liberar o jogo para todo mundo.</span><a class="keycap" data-dl="android" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span data-dl-label="dl.3b">Abrir na Google Play</span></a></div></li>
         </ol>
-        <p data-i18n="dl.apkp">Demo em APK, direto do site: os 4 primeiros chefes da Campanha. O Android vai pedir para permitir a instalação de fora da Play Store.</p>
-        <a class="keycap" data-dl="apk"><span data-dl-label="dl.apkb">Baixar a demo (APK)</span></a>
       </div>
     </div>
     <div class="box steel vip-note reveal">
@@ -1028,9 +1025,7 @@ footer .brand img+img{width:200px}
   "use strict";
   /* ===== LINKS DE DOWNLOAD: preencha entre as aspas. Vazio = o botão mostra "Em breve". Veja o LEIA-ME.txt ===== */
   var LINKS = {
-    windows: "",    // instalador no GitHub Releases (repositório PÚBLICO só de downloads):
-                    //   https://github.com/USUARIO/REPOSITORIO/releases/latest/download/ChromeDynasty-Setup.exe
-    apkDemo: "",    // APK da demo no GitHub Releases do repositório público de downloads (passa de 100 MB: não cabe na Vercel)
+    windows: "",   // T-563: troque por "/baixar/demo-pc" quando o instalador estiver anexado no GitHub (o endereco de verdade fica no vercel.json)
     playGroup: "",  // Grupo do Google dos testadores: https://groups.google.com/g/NOME-DO-GRUPO
     playTest: "",   // link do teste copiado na Play Console (apague quando o jogo for lançado para todos)
     playStore: ""   // página do jogo: https://play.google.com/store/apps/details?id=com.gdm.chromedynasty
@@ -1042,7 +1037,6 @@ footer .brand img+img{width:200px}
     "hero.lead":"Chrome, neon and diesel on the highways of Kantō. Take the job, beat your rival through live traffic and turn your truck into a work of art on wheels.",
     "cta.trailer":"Watch the trailer","cta.win":"Download for PC","cta.android":"Android on Google Play","hero.badge":"Demo 0.1","hero.note":"In development · test build for Android and PC",
     "tr.h":"Trailer","tr.ver":"Trailer version","tr.full":"75 s","tr.short":"15 s","tr.vert":"Vertical","tr.play":"Watch the trailer (with sound)",
-    "tr.note":"In-game footage, scored with the song of the Campaign's final stage. The video only loads, and only plays with sound, when you press play.",
     "dash.aria":"Demo in numbers","d.parts":"parts in the shop","d.slots":"slots","d.bodies":"truck bodies","d.cabs":"cabs","d.bosses":"bosses","d.stages":"Campaign stages","d.routes":"Kantō stretches","d.players":"online players",
     "p.play":"Gameplay","play.h":"Three lanes. One rival. One deadline.",
     "play.lead":"Every race is a duel of a few minutes through live traffic. You change lanes with taps: the first turns on the signal, the second moves. There's no ram button. Steering into an occupied lane is the hit.",
@@ -1112,9 +1106,8 @@ footer .brand img+img{width:200px}
     "dm.o5":"3 stretches with 4 weather settings, plus 2 rainy ones in the Campaign","dm.o6":"In-cab camera, on PC and on phones","dm.o7":"Multiplayer by room code, phones and PCs together","dm.o8":"Quick race, driving diary and records","dm.o9":"Text in Portuguese and English",
     "dm.w":"Still being tuned","dm.w1":"Performance across phones of different tiers","dm.w2":"Economy and progression pace","dm.w3":"Account and cloud-saved profile","dm.w4":"Only the Kantō region exists for now","dm.w5":"Installer size",
     "dm.w6":"Public online server: for now multiplayer is tested on a private server",
-    "dl.winp":"The installer downloads right here, without leaving the site. Windows 10 or 11, 64-bit.","dl.winb":"Download installer","dl.soon":"Coming soon",
+    "dl.winp":"PC demo: the first 4 Campaign bosses. This button downloads the installer. Windows 10 or 11, 64-bit.","dl.winb":"Download the demo (PC)","dl.soon":"Coming soon",
     "dl.winn":"To install, open the downloaded file. The installer isn't signed yet: if Windows warns about an \"unknown publisher\", click More info and then Run anyway.",
-    "dl.apkp":"Demo APK, straight from the site: the first 4 Campaign bosses. Android will ask you to allow installing from outside the Play Store.","dl.apkb":"Download the demo (APK)",
     "dl.age":"For ages 13 and up. By joining you accept the","dl.andh":"Android: become a tester","dl.andp":"The game is tested on Google Play. Use the same Google account for all three steps.",
     "dl.1":"Join the testers group","dl.1d":"It's a Google Group: just tap join.","dl.1b":"Join the group",
     "dl.2":"Accept the test","dl.2d":"On the testing page, tap \"Become a tester\".","dl.2b":"Join the test",
@@ -1146,7 +1139,7 @@ footer .brand img+img{width:200px}
   var lang = "pt";
 
   /* ---------- idioma ---------- */
-  var PT = {"dl.apkb":"Baixar a demo (APK)","dl.soon":"Em breve","dl.winb":"Baixar instalador","dl.1b":"Entrar no grupo","dl.2b":"Participar do teste","dl.3b":"Abrir na Google Play","bd.back":"Voltar ao giro","b.truckof":"Caminhão de {n}","b.open":"Abrir a foto grande"};
+  var PT = {"dl.soon":"Em breve","dl.winb":"Baixar a demo (PC)","dl.1b":"Entrar no grupo","dl.2b":"Participar do teste","dl.3b":"Abrir na Google Play","bd.back":"Voltar ao giro","b.truckof":"Caminhão de {n}","b.open":"Abrir a foto grande"};
   function collect(){
     document.querySelectorAll("[data-i18n]").forEach(function(el){ PT[el.dataset.i18n] = el.innerHTML; });
     document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ PT[el.dataset.i18nAlt] = el.getAttribute("alt"); });
@@ -1171,7 +1164,7 @@ footer .brand img+img{width:200px}
   }
 
   /* ---------- botões de download ---------- */
-  var DL = {apk: LINKS.apkDemo, windows: LINKS.windows, group: LINKS.playGroup, test: LINKS.playTest, store: LINKS.playStore,
+  var DL = {windows: LINKS.windows, group: LINKS.playGroup, test: LINKS.playTest, store: LINKS.playStore,
             android: LINKS.playTest || LINKS.playStore};
   function linkLabels(){
     document.querySelectorAll("[data-dl]").forEach(function(a){
