@@ -5,6 +5,10 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-565 | DEFEITO GRAVE: na exportação, listas de 462 de 650 arquivos de dados chegavam vazias (a demo abria o jogo inteiro) | achado na conferência da T-557 | difícil | coordenador | concluída (correção e trava nas gerações; falta conferir os pacotes novos) | 2026-12-01 | 2026-12-01 |
+| T-564 | Site: tirar a frase embaixo do vídeo do trailer (Marco 2026-12-01) | Marco | fácil | ajudante-rapido | concluída (no computador; vai ao ar com a próxima publicação do site) | 2026-12-01 | 2026-12-01 |
+| T-563 | Site: baixar a demo direto, pelo endereço do próprio site, sem abrir página do GitHub (Marco 2026-12-01) | Marco | médio | coordenador | em andamento (pronto no computador; testar depois de publicar) | 2026-12-01 | |
+| T-562 | Preparar a contagem de visitas do site (Marco 2026-12-01: "pode preparar as visitas") | Marco | médio | coordenador | precisa Marco (pronto no ramo t562-visitas, não publicado: OK do advogado e ligar Analytics na Vercel) | 2026-12-01 | |
 | T-561 | Preparar o AAB da demo para a Google Play (assinatura com chave de envio, tamanho, conteúdo) e script da chave (Marco 2026-12-01: "pode preparar o AAB") | Marco | difícil | especialista | em andamento | 2026-12-01 | |
 | T-560 | Demo de PC no repositório público marcoaluz/Chrome_Dynasty e botão de PC do site (sem APK no site) (Marco 2026-12-01) | Marco | médio | coordenador | em andamento (LEIA-ME enviado; instalador sendo gerado; site pronto, não publicado) | 2026-12-01 | |
 | T-559 | Pacotes sem código sobrando: tirar testes e ferramentas do APK e da demo para PC (Marco 2026-12-01: "ninguem pegar a ideia") | Marco | médio | coordenador | em andamento (filtros prontos; conferindo os pacotes novos) | 2026-12-01 | |

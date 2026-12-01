@@ -214,6 +214,13 @@ func test_android_demo_aab_preset() -> void:
 		check(not k.begins_with("keystore/"), "sem chave nem senha no preset (%s): vem do script, no processo" % k)
 
 
+## T-565: with the binary conversion on, the export emptied lists in 462 of 650 data files (the demo's stage list too,
+## so the "demo" opened the whole game). tools/check_export_data.sh checks the packages themselves.
+func test_export_keeps_data_as_written() -> void:
+	check_eq(ProjectSettings.get_setting("editor/export/convert_text_resources_to_binary", true), false,
+			"a exportacao nao converte os .tres para binario")
+
+
 ## T-557: the PC download of the site is the demo too, never the full game.
 func test_windows_demo_preset() -> void:
 	var cfg := ConfigFile.new()

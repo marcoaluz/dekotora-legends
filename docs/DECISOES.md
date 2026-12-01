@@ -4600,3 +4600,14 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   impossível de recuperar**: existem ferramentas que reconstroem scripts do Godot, e arte/som podem ser extraídos.
   Reforço possível (não feito): criptografar o pacote, que exige compilar os modelos de exportação e ainda deixa a
   chave dentro do programa.
+
+## 2026-12-01 · T-565 · Exportação não converte mais os `.tres` para binário (defeito grave)
+- **O que acontecia** (conferido no APK e no .exe da demo de 01/12): listas declaradas com valor inicial `[]` chegavam
+  **vazias** em 462 de 650 arquivos de `data/` (zonas de peças, fases da demo, requisitos das fases 11 e 12, falas e
+  gatilhos de voz, peças de fábrica, peças de rivais...). A demo se achava o jogo completo. Os testes rodam o projeto, não
+  o pacote, e não pegavam. APKs anteriores não foram conferidos, mas saíram pelo mesmo caminho.
+- **Correção:** `editor/export/convert_text_resources_to_binary=false`. Teste com o pacote corrigido: 0 diferenças.
+- Efeito: os arquivos de **dados** vão em texto no pacote (números e configurações; **os scripts continuam compilados**).
+- **Trava:** `tools/check_export_data.sh` compara todos os dados do pacote com o projeto; `export_apk_clean.sh` e
+  `build_windows_installer.sh` recusam o pacote diferente. O script do AAB (T-561) também precisa chamá-la.
+

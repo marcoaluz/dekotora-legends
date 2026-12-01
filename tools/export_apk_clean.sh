@@ -60,3 +60,5 @@ mkdir -p "$COPY/apk_cfg" && unzip -o -q "$OUT" 'assets/data/account/client_confi
 echo "client_config.json dentro do APK: $(ls "$COPY"/apk_cfg/assets/data/account/client_config.json 2>/dev/null | wc -l) (1 = sim)"
 echo "sb_secret_ dentro do APK (dex/assets de conta): $(unzip -p "$OUT" 'assets/data/account/*' 2>/dev/null | grep -a -c 'sb_secret_' || true) (0 = ok)"
 echo "preset $PRESET  commit $REV  protocolo $(grep -oE 'const VERSION: int = [0-9]+' game/scripts/net/protocol.gd | grep -oE '[0-9]+$')"
+# T-565: os dados dentro do APK tem que ser iguais aos do projeto
+bash tools/check_export_data.sh "$COPY" "$OUT" || { echo "ERRO: os dados chegaram diferentes no APK: NAO USE este arquivo"; mv -f "$OUT" "$OUT.com-defeito"; exit 1; }

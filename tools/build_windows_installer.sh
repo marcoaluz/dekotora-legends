@@ -48,6 +48,8 @@ grep -E "ERROR|SCRIPT ERROR|FAILED" "$COPY/export.log" | tail -12 || true
 [ -f "$EXE" ] || { echo "ERRO: o .exe nao foi gerado (ver $COPY/export.log)"; exit 1; }
 ls -l "$EXE"
 sha256sum "$EXE"
+# T-565: sem isto o instalador nao sai
+bash "$ROOT/tools/check_export_data.sh" "$COPY" "$EXE" || { echo "ERRO: os dados chegaram diferentes no pacote"; rm -f "$OUTDIR/$NAME-Setup.exe"; exit 1; }
 
 ISCC="${ISCC:-}"
 if [ -z "$ISCC" ]; then

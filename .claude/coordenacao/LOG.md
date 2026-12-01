@@ -2291,3 +2291,8 @@ Formato em `docs/AGENTES.md`.
 - T-558: teste dos 2 níveis respeita level_count; RivalJson grava stage_levels inteiro; teste novo dos 4 chefes da demo. rivals 18/18, campaign 25/25. boss_parts_t399: 1 falha = 8 peças exclusivas de Renji/Daichi montadas em outros chefes (dados do Marco, não alterados).
 - T-559: filtros de exportação; builds antigas interrompidas (2 processos headless próprios encerrados; editor do Marco intocado).
 
+## 2026-12-01 · T-565 · coordenador (difícil)
+- Achado: foto da demo de PC mostrava versão sem "-demo". Sonda no próprio pacote: demo.tres com stages=[]; comparação dos 650 .tres: 462 diferentes, todas "lista virou vazia".
+- Correção testada com --export-pack: 0/650 diferentes, is_demo=true, f05 e f12 bloqueadas, versão 0.1.0-demo.
+- Trava testada: recusa o APK e o .exe defeituosos (462) e aceita o pacote corrigido. demo 12/12. Pacotes novos ainda por gerar/conferir.
+
