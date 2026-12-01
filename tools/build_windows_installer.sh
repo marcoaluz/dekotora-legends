@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # T-532: versao Windows (release) numa copia LIMPA do commit atual e, se o Inno Setup 6 estiver instalado, o
 # instalador ChromeDynasty-Setup.exe (o arquivo que vai para o GitHub Releases).
-# Uso (raiz do projeto, Git Bash): [WIN_PRESET=Windows] bash tools/build_windows_installer.sh [PASTA_DA_COPIA]
+# Uso (raiz do projeto, Git Bash): [WIN_PRESET=Windows|"Windows Demo"] bash tools/build_windows_installer.sh [PASTA_DA_COPIA]
 #   padrao: copia em D:/DEV/tmp_claude/win_<commit>; saida em builds/windows/
 # Inno Setup (gratis): https://jrsoftware.org/isdl.php  ou aponte a variavel ISCC para o ISCC.exe.
 # A copia (~2 GB) fica no disco: apague com o OK do Marco.
@@ -12,8 +12,13 @@ source tools/env.sh
 REV="$(git rev-parse --short HEAD)"
 COPY="${1:-/d/DEV/tmp_claude/win_$REV}"
 PRESET="${WIN_PRESET:-Windows}"
-OUTDIR="$ROOT/builds/windows"
-EXE="$OUTDIR/ChromeDynasty.exe"
+# T-557: o preset "Windows Demo" (tag demo) sai numa pasta propria, com instalador proprio
+if [[ "$PRESET" == *Demo* ]]; then
+  OUTDIR="$ROOT/builds/windows/demo"; NAME="ChromeDynasty-Demo"; ISS_DEMO="/DDemo=1"
+else
+  OUTDIR="$ROOT/builds/windows"; NAME="ChromeDynasty"; ISS_DEMO="/DDemo=0"
+fi
+EXE="$OUTDIR/$NAME.exe"
 VERSION="$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)"
 echo "preset: $PRESET  versao: $VERSION  commit: $REV"
 # temporarios no D: (o C: do PC do Marco esta quase cheio)
@@ -55,9 +60,9 @@ if [ -z "$ISCC" ]; then
   echo "SEM INSTALADOR: Inno Setup 6 nao encontrado. O jogo (.exe) saiu em $EXE"
   exit 2
 fi
-MSYS_NO_PATHCONV=1 "$ISCC" /Q "/DGameExe=$(cygpath -w "$EXE")" "/DOutDir=$(cygpath -w "$OUTDIR")" "/DAppVersion=$VERSION" \
+MSYS_NO_PATHCONV=1 "$ISCC" /Q "/DGameExe=$(cygpath -w "$EXE")" "/DOutDir=$(cygpath -w "$OUTDIR")" "/DAppVersion=$VERSION" "$ISS_DEMO" \
   "$(cygpath -w "$ROOT/tools/installer/chrome_dynasty.iss")"
-SETUP="$OUTDIR/ChromeDynasty-Setup.exe"
+SETUP="$OUTDIR/$NAME-Setup.exe"
 [ -f "$SETUP" ] || { echo "ERRO: o instalador nao foi gerado"; exit 1; }
 SIZE=$(stat -c %s "$SETUP")
 ls -l "$SETUP"

@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-557 | Instalador da demo para Windows e botão de download no site entregando a demo (PC e APK) (Marco 2026-12-01; autorizou baixar o Inno Setup) | Marco | médio | coordenador | em andamento | 2026-12-01 | |
+| T-556 | Gerar novo APK da demo e orientar o envio à Play Store para validar (Marco 2026-12-01: vínculo Google validado) | Marco | médio | coordenador | em andamento | 2026-12-01 | |
 | T-555 | Tirar chuva, FPS e som do motor das opções do jogador; conferir o que de teste vai no APK (Marco 2026-12-01) | Marco | médio | coordenador | concluída (o APK demo de 30/11 ainda tem as opções; falta gerar outro) | 2026-12-01 | 2026-12-01 |
 | T-554 | Login Google: pediu de novo, disse que já estava em andamento e seguiu como convidado (Marco 2026-12-01) | Marco | médio | coordenador | concluída (falta o Marco repetir o login real) | 2026-12-01 | 2026-12-01 |
 | T-553 | Opção B: lembrar o convidado a cada abertura; conta vinculada no canto esquerdo e nas Configurações (Marco 2026-12-01) | Marco | médio | coordenador | concluída (falta o Marco fazer o vínculo real e conferir) | 2026-12-01 | 2026-12-01 |

@@ -156,6 +156,25 @@ func test_android_presets_demo_and_full() -> void:
 	check(String(cfg.get_value(dop, "package/name", "")).contains("Demo"), "nome do app com Demo")
 
 
+## T-557: the PC download of the site is the demo too, never the full game.
+func test_windows_demo_preset() -> void:
+	var cfg := ConfigFile.new()
+	check_eq(cfg.load("res://export_presets.cfg"), OK, "export_presets.cfg")
+	var found: Dictionary = {}
+	for sec in cfg.get_sections():
+		if sec.count(".") == 1:
+			found[String(cfg.get_value(sec, "name", ""))] = sec
+	check(found.has("Windows") and found.has("Windows Demo"), "presets Windows e Windows Demo")
+	if not (found.has("Windows") and found.has("Windows Demo")):
+		return
+	var full: String = found["Windows"]
+	var demo: String = found["Windows Demo"]
+	check(not String(cfg.get_value(full, "custom_features", "")).contains("demo"), "completo sem a tag demo")
+	check(String(cfg.get_value(demo, "custom_features", "")).split(",").has("demo"), "demo com a tag demo")
+	for k in ["exclude_filter", "include_filter"]:
+		check_eq(cfg.get_value(demo, k), cfg.get_value(full, k), "mesmos arquivos: %s" % k)
+
+
 func test_title_version_and_badges() -> void:
 	GameEdition.use_for_tests(null)
 	var v: String = TitleScreen.version()

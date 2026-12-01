@@ -13,25 +13,41 @@
   #define AppVersion "0.1.0"
 #endif
 
-#define AppName "Chrome Dynasty - Truck Dekotora"
-#define AppExe "ChromeDynasty.exe"
+#ifndef Demo
+  #define Demo "0"
+#endif
+
+; T-557: a demo e outro programa para o Windows (outro AppId, outra pasta): nunca sobrescreve o jogo completo.
+; AppId identifica o programa para o Windows: NUNCA mude (senao cada versao vira um programa separado).
+#if Str(Demo) == "1"
+  #define AppName "Chrome Dynasty Demo"
+  #define ShortName "Chrome Dynasty Demo"
+  #define AppExe "ChromeDynasty-Demo.exe"
+  #define SetupName "ChromeDynasty-Demo-Setup"
+  #define AppGuid "{{3F0C9B52-71AD-4E86-A2C7-5B8E14D90A63}"
+#else
+  #define AppName "Chrome Dynasty - Truck Dekotora"
+  #define ShortName "Chrome Dynasty"
+  #define AppExe "ChromeDynasty.exe"
+  #define SetupName "ChromeDynasty-Setup"
+  #define AppGuid "{{7C2B6E0A-5E4D-4B8B-9C1F-2D9A6F3E8B51}"
+#endif
 
 [Setup]
-; AppId identifica o jogo para o Windows: NUNCA mude (senao cada versao vira um programa separado).
-AppId={{7C2B6E0A-5E4D-4B8B-9C1F-2D9A6F3E8B51}
+AppId={#AppGuid}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=GameDev.M
-DefaultDirName={autopf}\Chrome Dynasty
-DefaultGroupName=Chrome Dynasty
+DefaultDirName={autopf}\{#ShortName}
+DefaultGroupName={#ShortName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir={#OutDir}
-; Nome fixo: o link do site usa releases/latest/download/ChromeDynasty-Setup.exe
-OutputBaseFilename=ChromeDynasty-Setup
+; Nome fixo: o link do site usa releases/latest/download/<este nome>.exe
+OutputBaseFilename={#SetupName}
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
 Compression=lzma2
@@ -52,8 +68,8 @@ Source: "{#GameExe}"; DestDir: "{app}"; DestName: "{#AppExe}"; Flags: ignorevers
 Source: "THIRD_PARTY_NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Chrome Dynasty"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\Chrome Dynasty"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{autoprograms}\{#ShortName}"; Filename: "{app}\{#AppExe}"
+Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,Chrome Dynasty}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#ShortName}}"; Flags: nowait postinstall skipifsilent
