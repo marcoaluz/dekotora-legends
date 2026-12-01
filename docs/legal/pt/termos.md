@@ -3,7 +3,7 @@
 Chrome Dynasty: Truck Dekotora · versão {{versao}} · {{data}}
 
 ## 1. Quem somos
-O jogo "Chrome Dynasty: Truck Dekotora" (o "Jogo") é oferecido por {{responsavel}}, {{documento}}, com endereço em {{endereco}} ("nós"). Contato e suporte: {{email}}.
+O jogo "Chrome Dynasty: Truck Dekotora" (o "Jogo") é oferecido por {{responsavel}}, empresa responsável pelo jogo ("nós"). Contato e suporte: {{email}}.
 
 ## 2. Aceite
 Ao instalar ou jogar, criar uma conta, escolher um nome ou comprar algo, você aceita estes Termos, a [Política de Privacidade](privacidade.html) e, quando houver compras, a [Política de Compras](compras.html). Se não concordar, não use o Jogo.

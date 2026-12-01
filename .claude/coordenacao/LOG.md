@@ -2312,3 +2312,16 @@ Formato em `docs/AGENTES.md`.
 - Conferido de novo: zip íntegro (9257 entradas), 0 chaves/código-fonte, client_config sem segredo, assinante CN=GameDev.M, SHA-1 igual ao do relatório.
 - Não testado: instalação pela Play e login no celular. Falta no jogo o caminho de excluir conta (T-542).
 
+
+## 2026-12-01 · T-568 · especialista · PRECISA DECISÃO
+- Feito: auditoria de rede e dados para a Play em docs/AUDITORIA_REDE_DADOS.md (criptografia, contas, exclusão, SDKs e tabela da Segurança dos dados, chat, divergências e rascunho da política). Nenhum código, site ou docs/legal mudado.
+- Achados graves: room.gd:138 manda o player_code (senha do perfil sem modo conta; id Supabase no modo conta) a todos da sala; server_main.gd:55 grava o código no log; ENet sem DTLS; nenhuma rotina apaga a conta depois dos 7 dias (só request_account_deletion no banco); botão no jogo falta (T-542). Multiplayer aparece na demo (menu_home.gd:14-21).
+- Arquivos: docs/AUDITORIA_REDE_DADOS.md, este LOG.
+- Validação: leitura do código com arquivo:linha; unzip -l/-p do AAB 5845de38 (SDKs: só login Google + androidx; 0 anúncios/análise/falhas/cobrança); regras da Play e docs do Godot via web. Não conferido: banco Supabase real, site no ar, DTLS no cliente com ENetMultiplayerPeer.
+- Decisão pendente: Multiplayer na demo (esconder, recomendado); T-542 antes do envio; executor da exclusão (pg_cron, recomendado); corrigir vazamento do código; DTLS opção A; campos [preencher] e guarda de 6 meses com o advogado; IDs de usuário "obrigatório".
+
+## 2026-12-01 · T-569 · coordenador (médio)
+- Marco: advogado de acordo, banco em São Paulo, sem endereço. dados.json: revisado_por_advogado=true, região "São Paulo", data 01/12/2026 (versão do texto segue 1.0, igual ao do jogo).
+- Textos pt/en: tirados documento e endereço (termos, privacidade, compras); empresa do servidor do online = "ainda não há servidor público, será citada antes de abrir". Páginas regeneradas: sem faixa MINUTA, sem noindex, sem campos amarelos.
+- Região do Supabase não conferida (projeto do jogo não aparece na conta ligada ao Claude).
+

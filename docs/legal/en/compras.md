@@ -1,6 +1,6 @@
 # Purchases, VIP subscription and refunds
 
-Chrome Dynasty: Truck Dekotora · version {{versao}} · {{data}} · Seller: {{responsavel}}, {{documento}}, {{endereco}} · {{email}}
+Chrome Dynasty: Truck Dekotora · version {{versao}} · {{data}} · Seller: {{responsavel}} · {{email}}
 
 **Purchases are currently switched off.** This policy applies once the shop is enabled. It supplements the [Terms of Use](termos-en.html).
 

@@ -1,12 +1,12 @@
 {
   "_info": "Preencha o que estiver vazio e rode: python tools/build_legal_pages.py. Campo vazio aparece destacado em amarelo nas paginas. So mude revisado_por_advogado para true depois do parecer do advogado (tira a faixa MINUTA).",
-  "revisado_por_advogado": false,
+  "revisado_por_advogado": true,
   "versao": "1.0",
-  "data": "30/11/2026",
+  "data": "01/12/2026",
   "responsavel": "GameDev.M",
   "documento": "",
   "endereco": "",
   "email": "gamedevm.ltda@gmail.com",
-  "regiao_supabase": "",
+  "regiao_supabase": "São Paulo",
   "empresa_servidor": ""
 }

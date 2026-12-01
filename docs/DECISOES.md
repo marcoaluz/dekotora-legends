@@ -4644,3 +4644,9 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - Sugestões do coordenador, **ainda sem confirmação**: os 2 vídeos são por dia; carga devolve metade do perdido
   (1 por corrida, até 3 por dia); conserto: 30 min por vídeo, até 2 por conserto.
 
+## 2026-12-01 · T-569 · Textos legais aprovados; sem endereço nem documento
+- Marco: o advogado concordou; responsável da empresa é o Marco; banco (Supabase) em São Paulo; **não colocar endereço**.
+- Textos dizem "GameDev.M, empresa responsável pelo jogo" (sem CPF/CNPJ/endereço). A faixa MINUTA e o noindex saíram.
+- Atenção (a conferir com o advogado antes de ligar compras): venda pela internet costuma exigir identificação com CNPJ e endereço.
+  A Play Console também pede o endereço do desenvolvedor no cadastro.
+

@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-569 | Textos legais: advogado de acordo, banco em São Paulo, sem endereço; tirar a faixa MINUTA e os campos [preencher] (Marco 2026-12-01) | Marco | médio | coordenador | concluída no computador (vai ao ar quando o site for publicado) | 2026-12-01 | 2026-12-01 |
+| T-568 | Auditoria de segurança de rede e dados para a Play (criptografia, contas, exclusão, SDKs/Segurança de Dados, chat, política); só relatório docs/AUDITORIA_REDE_DADOS.md (Marco 2026-12-01) | Marco | difícil | especialista | em andamento | 2026-12-01 | |
 | T-567 | Conferir o AAB da demo gerado pelo Marco para o teste fechado | Marco | médio | coordenador | concluída (AAB aprovado; envio à Play é do Marco) | 2026-12-01 | 2026-12-01 |
 | T-566 | Atualizar DISTRIBUICAO e STATUS com o resultado do AAB (delegado pelo especialista da T-561) | T-561 | fácil | ajudante-rapido | concluída | 2026-12-01 | 2026-12-01 |
 | T-565 | DEFEITO GRAVE: na exportação, listas de 462 de 650 arquivos de dados chegavam vazias (a demo abria o jogo inteiro) | achado na conferência da T-557 | difícil | coordenador | concluída (correção e trava nas gerações; falta conferir os pacotes novos) | 2026-12-01 | 2026-12-01 |

@@ -1,6 +1,6 @@
 # Compras, assinatura VIP e reembolso
 
-Chrome Dynasty: Truck Dekotora · versão {{versao}} · {{data}} · Vendedor: {{responsavel}}, {{documento}}, {{endereco}} · {{email}}
+Chrome Dynasty: Truck Dekotora · versão {{versao}} · {{data}} · Vendedor: {{responsavel}} · {{email}}
 
 **Hoje as compras estão desligadas.** Esta política passa a valer quando a loja for ativada. Ela complementa os [Termos de Uso](termos.html).
 

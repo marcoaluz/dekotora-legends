@@ -3,7 +3,7 @@
 Chrome Dynasty: Truck Dekotora (pacote com.gdm.chromedynasty) · versão {{versao}} · {{data}}
 
 ## 1. Quem cuida dos seus dados
-Controlador: {{responsavel}}, {{documento}}, {{endereco}}. Canal de privacidade: {{email}}. Esta política vale para o jogo no Android e no Windows e para o site do jogo.
+Controlador: {{responsavel}}, empresa responsável pelo jogo, representada por seu responsável. Canal de privacidade: {{email}}. Esta política vale para o jogo no Android e no Windows e para o site do jogo.
 
 ## 2. Em resumo
 - Não há anúncios, não vendemos dados e não criamos perfil para publicidade.
@@ -31,9 +31,9 @@ A foto que você escolhe do aparelho para o perfil **fica só no aparelho**. Nã
 Internet (login e online) e vibração. O componente de login do Google também declara permissões de biometria; o jogo não coleta nem acessa a sua biometria.
 
 ## 5. Com quem compartilhamos
-- **Supabase** (login e banco de dados), região: {{regiao_supabase}};
+- **Supabase** (login e banco de dados), banco de dados no Brasil ({{regiao_supabase}});
 - **Google** (login, Google Play, grupo de testadores e, quando ativadas, compras e sinal de idade);
-- **Empresa do servidor do online:** {{empresa_servidor}};
+- **Empresa de hospedagem do servidor do online:** ainda não há servidor público; ela será identificada nesta política antes de o online abrir ao público;
 - o **provedor de pagamento** das compras no PC, quando ativadas (ele recebe os dados do pagamento; nós recebemos o pedido, o produto, o valor e o estado);
 - **Vercel** (hospedagem do site) e **GitHub** (download da versão de PC), que registram dados técnicos como o IP;
 - autoridades, quando a lei ou ordem válida exigir.

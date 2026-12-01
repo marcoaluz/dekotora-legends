@@ -5,7 +5,7 @@ Chrome Dynasty: Truck Dekotora · version {{versao}} · {{data}}
 This English version is provided for convenience. For users in Brazil, the Portuguese version prevails.
 
 ## 1. Who we are
-The game "Chrome Dynasty: Truck Dekotora" (the "Game") is provided by {{responsavel}}, {{documento}}, located at {{endereco}} ("we"). Contact and support: {{email}}.
+The game "Chrome Dynasty: Truck Dekotora" (the "Game") is provided by {{responsavel}}, the company responsible for the game ("we"). Contact and support: {{email}}.
 
 ## 2. Acceptance
 By installing or playing, creating an account, choosing a name or buying something, you accept these Terms, the [Privacy Policy](privacidade-en.html) and, when purchases exist, the [Purchase Policy](compras-en.html). If you disagree, do not use the Game.
