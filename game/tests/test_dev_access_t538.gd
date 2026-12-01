@@ -93,7 +93,7 @@ func test_public_build_hides_options_and_creator() -> void:
 		var all: String = "\n".join(texts)
 		check_eq(all.contains(Tr.t("options.dev_unlock")), owner_build, "modo de teste na tela: %s" % owner_build)
 		check_eq(op.find_child("Eco_combustivel", true, false) != null, owner_build, "interruptores: %s" % owner_build)
-		check(all.contains(Tr.t("options.explorer_mode")), "camera livre continua nas duas")
+		check_eq(all.contains(Tr.t("options.explorer_mode")), owner_build, "T-555: camera livre so na versao do Marco")
 		if not owner_build:
 			check(not CreatorGate.menu_item_visible(), "publica: sem Modo Criador")
 			check(not CreatorGate.allowed(PackedStringArray(["--creator"])), "publica: --creator nao abre")

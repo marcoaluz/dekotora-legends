@@ -31,13 +31,11 @@ var google_button: Button
 var linked_badge: PanelContainer           # T-551: "Conta Google vinculada" (the link key goes away)
 var account_line: Label
 var version_line: Label
-var message: Label
 var _art: Texture2D
 var _left: VBoxContainer
 var _right: HBoxContainer
 var _account: Node
 var _demo: String = ""                     # "" | new | guest | google
-var _waiting: bool = false
 var _leaving: bool = false
 
 
@@ -100,12 +98,6 @@ func _build() -> void:
 	version_line.text = Tr.t("title.version", [version()]) if version() != "" else ""
 	version_line.visible = version_line.text != ""
 	_left.add_child(version_line)
-	message = _line(14, KitPalette.LED_AMBER, false)
-	message.name = "Message"
-	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	message.custom_minimum_size = Vector2(430, 0)
-	add_child(message)
 	_right = HBoxContainer.new()
 	_right.name = "Keys"
 	_right.add_theme_constant_override("separation", 10)
@@ -182,10 +174,9 @@ func refresh() -> void:
 		return
 	account_line.text = account_text()
 	account_line.visible = account_line.text != ""
-	google_button.visible = google_offered() or _waiting
+	google_button.visible = google_offered()
 	linked_badge.visible = account_kind() == "google"
-	if not _waiting:
-		google_button.text = Tr.t("account.link" if account_kind() == "guest" else "welcome.google")
+	google_button.text = Tr.t("account.link" if account_kind() == "guest" else "welcome.google")
 	_layout()
 
 
@@ -201,9 +192,6 @@ func _layout() -> void:
 	_left.position = Vector2(MARGIN + ins.position.x, bottom - _left.size.y).round()
 	enter_button.size = ENTER_SIZE
 	enter_button.position = Vector2((view.x - ENTER_SIZE.x) * 0.5, bottom - ENTER_SIZE.y).round()
-	message.size = Vector2(message.custom_minimum_size.x, message.get_combined_minimum_size().y)
-	message.position = Vector2(view.x - MARGIN - ins.size.x - message.size.x,
-			_right.position.y - 6.0 - message.size.y).round()
 	queue_redraw()
 
 
@@ -261,8 +249,6 @@ func enter() -> void:
 	if _leaving:
 		return
 	_leaving = true
-	if _waiting and _account != null:
-		_account.call("cancel_google")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for b: Button in [enter_button, google_button]:
 		b.disabled = true
@@ -275,28 +261,10 @@ func enter() -> void:
 	tw.tween_callback(queue_free)
 
 
+## T-554: the same flow as the invite: a waiting plate covers the screen until the browser answers, so a click to come
+## back to the game can no longer "enter" and cancel the sign-in. Only its Cancelar button cancels.
 func _on_google() -> void:
-	if _waiting:
-		_account.call("cancel_google")
-		return
 	if _account == null or _demo != "":
 		return
-	_set_waiting(true)
-	message.text = Tr.t("welcome.wait_native" if bool(_account.call("google_native")) else "welcome.wait")
-	_layout()
-	_account.call("sign_in_google", func(r: Dictionary) -> void:
-		if not is_instance_valid(self) or _leaving:
-			return
-		_set_waiting(false)
-		if bool(r["ok"]):
-			message.text = Tr.t("welcome.ok_google")
-		else:
-			message.text = "" if String(r["error"]) == "cancelled" else AccountTexts.error(String(r["error"]))
-		refresh()
-		enter_button.grab_focus())
-
-
-func _set_waiting(on: bool) -> void:
-	_waiting = on
-	google_button.text = Tr.t("welcome.cancel") if on else google_button.text
-	refresh()
+	GoogleInvite.mark_asked()
+	GoogleInvite.link(self, _account)

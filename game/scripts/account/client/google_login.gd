@@ -175,6 +175,7 @@ func _end(res: Dictionary) -> void:
 	_link = ""
 	_raw_nonce = ""
 	if _loop != null:
+		_loop.close()
 		_loop.queue_free()
 		_loop = null
 	if done.is_valid():

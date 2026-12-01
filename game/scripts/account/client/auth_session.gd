@@ -55,6 +55,12 @@ func _read_user(u: Dictionary) -> void:
 		display_name = String((um as Dictionary).get("full_name", (um as Dictionary).get("name", ""))).strip_edges()
 	if display_name == "":
 		display_name = String(u.get("email", "")).strip_edges()
+	var ids: Variant = u.get("identities", [])           # T-554: a linked guest may carry the name only here
+	if display_name == "" and ids is Array:
+		for i: Variant in (ids as Array):
+			var data: Variant = (i as Dictionary).get("identity_data", {}) if i is Dictionary else {}
+			if data is Dictionary and display_name == "":
+				display_name = String((data as Dictionary).get("full_name", (data as Dictionary).get("email", ""))).strip_edges()
 
 
 func expires_in(now_unix: float) -> float:

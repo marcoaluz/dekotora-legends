@@ -90,6 +90,8 @@ func _rail() -> PanelContainer:
 	rail.add_child(v)
 	for c in CATEGORIES:
 		var id: String = String(c[0])
+		if id == "advanced" and not DevAccess.allowed():     # T-555: only test tools in there; players get no tab
+			continue
 		var b: Button = GarageKeys.key(Tr.t(String(c[1])).to_upper(), String(c[2]), false, TAB_H, 17, true)
 		b.name = "Tab_" + id
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT

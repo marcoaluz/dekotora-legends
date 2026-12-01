@@ -2281,3 +2281,8 @@ Formato em `docs/AGENTES.md`.
 - Validação: google_invite_t553 6/6, title_screen_t521 9/9, account_ui 3/3, account_client 11/11, onboard 5/5, dialogos 10/10, options_t336 9/9, main_menu_t300 10/10, age_gate_t541 14/14, demo 7/7; capturas docs/capturas_t553 (contas de teste).
 - Vínculo real ainda não confirmado: state.json do PC segue guest, sem mudança desde 07:50.
 
+## 2026-12-01 · T-554 / T-555 · coordenador (médio)
+- T-554: causas no código: enter() do título cancelava o login; already_linked não tentava recuperar; porta do loopback só era liberada no fim do quadro. Corrigidas; nome da conta também lido de identities[].
+- T-555: chuva/FPS/som do motor em Avançado > Testes de corrida; aba Avançado, câmera livre e "refazer cadastro" só com DevAccess.
+- Validação: link_retry_t554 5/5, options_t336 9/9, dev_access 5/5, demo 7/7, title_screen 9/9, google_invite 6/6, account_client 11/11, account_ui 3/3, onboard 5/5, dialogos 10/10, freecam 6/6, main_menu 10/10, age_gate 14/14, audio_mix 12/12; capturas docs/capturas_t555 (--edition=demo). Login real e APK NÃO testados.
+

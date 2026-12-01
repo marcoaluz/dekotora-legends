@@ -31,6 +31,7 @@ var manual: bool = false                  # tests: a second instance that never 
 var demo: bool = false                    # -- --onboarding: demo state/profile; the real name in Settings is kept
 
 var _refreshing: bool = false
+var _google_cancelled: bool = false
 var _signing_up: bool = false
 var _waiters: Array[Callable] = []        # Callable(ok: bool) waiting for a refresh / guest sign-up
 var _check_acc: float = 0.0
@@ -119,18 +120,48 @@ func play_as_guest() -> void:
 
 
 ## Google login, or guest -> Google (same account). done({"ok": bool, "error": code}).
+## T-554: a new tap replaces an attempt left waiting in the browser. "already_linked" while linking is not the end:
+## see _use_existing_google.
 func sign_in_google(done: Callable) -> void:
+	if google.busy():
+		google.cancel()
+	_google_cancelled = false
 	var link: String = token() if session != null and session.anonymous else ""
 	google.start(link, func(r: Dictionary) -> void:
-		last_error = "" if bool(r["ok"]) else String(r["error"])
+		if link != "" and not bool(r["ok"]) and String(r["error"]) == "already_linked":
+			_use_existing_google(done)
+		else:
+			_end_google(r, done))
+
+
+## T-554: Supabase links the identity BEFORE sending the player back, so an attempt that never reached the game (closed,
+## cancelled) leaves the account linked on the server only. 1) renew this session: no longer anonymous = that was it.
+## 2) Still a guest = the Google account belongs to another user (another device, an older guest): sign in to it. The
+## game progress lives on the device, so nothing is lost; the abandoned guest user holds nothing.
+func _use_existing_google(done: Callable) -> void:
+	auth.refresh(session.refresh_token, func(r: Dictionary) -> void:
 		if bool(r["ok"]):
-			state.welcome_done = true
-			_set_session(r["session"])
-		if active and last_error != "cancelled":      # T-551: the PC login ends in the browser: bring the game back
-			AccountLinked.come_back(get_window())
-		done.call({"ok": bool(r["ok"]), "error": last_error})
-		if active and bool(r["ok"]):                  # T-551: one place for every screen that signs in
-			AccountLinked.announce(display_name()))
+			var s: AuthSession = r["session"]
+			_set_session(s)                          # the refresh token rotated: it must be stored
+			if not s.anonymous:
+				_end_google(r, done)
+				return
+		if _google_cancelled:
+			_end_google({"ok": false, "error": "cancelled"}, done)
+			return
+		google.start("", func(r2: Dictionary) -> void: _end_google(r2, done)))
+
+
+func _end_google(r: Dictionary, done: Callable) -> void:
+	last_error = "" if bool(r["ok"]) else String(r["error"])
+	if bool(r["ok"]):
+		state.welcome_done = true
+		_set_session(r["session"])
+	if active and last_error != "cancelled":      # T-551: the PC login ends in the browser: bring the game back
+		AccountLinked.come_back(get_window())
+	done.call({"ok": bool(r["ok"]), "error": last_error})
+	if active and bool(r["ok"]):                  # T-551: one place for every screen that signs in
+		AccountLinked.announce(display_name())
 
 
 ## T-457: the phone's own Google sheet will be used (Android, plugin in this build, web client id configured).
@@ -139,6 +170,7 @@ func google_native() -> bool:
 
 
 func cancel_google() -> void:
+	_google_cancelled = true
 	google.cancel()
 
 

@@ -51,12 +51,12 @@ static func offer(parent: Node, acc: Node) -> DialogoDekotora:
 			{"id": LINK, "texto": Tr.t("account.link"), "estilo": "primario", "nome": "InviteLink"}]})
 	d.answered.connect(func(id: String) -> void:
 		if id == LINK:
-			_link.call_deferred(parent, acc))
+			link.call_deferred(parent, acc))
 	return d
 
 
 ## The sign-in with a "waiting" plate (Cancel stops it). Success: Account opens "CONTA VINCULADA" by itself.
-static func _link(parent: Node, acc: Node) -> void:
+static func link(parent: Node, acc: Node) -> void:
 	if not is_instance_valid(parent):
 		return
 	var run: Dictionary = {"done": false, "wait": null}

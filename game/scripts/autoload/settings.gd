@@ -210,6 +210,18 @@ func load_settings(path: String = PATH) -> void:
 	cockpit_view = bool(cfg.get_value("camera", "cockpit_view", cockpit_view))
 	cockpit_sway = clampi(int(cfg.get_value("camera", "cockpit_sway", cockpit_sway)), 0, 2)
 	boss_difficulty = clampi(int(cfg.get_value("game", "boss_difficulty", boss_difficulty)), 0, 2)
+	if not DevAccess.allowed():
+		_drop_test_options()
+
+
+## T-555: the demo and the public builds have no way to turn these off, so a value left on (an older version of the
+## demo had the switches) is ignored.
+func _drop_test_options() -> void:
+	fx_rain = false
+	show_fps = false
+	engine_sound = ""
+	explorer_mode = false
+	perf_probe = false
 
 
 func save_settings(path: String = PATH) -> void:

@@ -37,6 +37,8 @@ var _master_muted: bool = false
 
 ## Creates the camera under `race_` when allowed (null otherwise). --freecam starts the race already in it.
 static func attach(race_: Node3D, path_: TrackPath, race_cam_: Camera3D, route: RouteDef, tod: TimeOfDay, online: bool) -> Freecam:
+	if not DevAccess.allowed():                      # T-555: never in the demo (a debug APK) nor in public builds
+		return null
 	var flag: bool = "--freecam" in OS.get_cmdline_user_args()
 	if online:
 		if flag:

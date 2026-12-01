@@ -38,6 +38,15 @@ func redirect_uri() -> String:
 	return "http://127.0.0.1:%d%s" % [port, path_prefix]
 
 
+## T-554: frees the port at once (queue_free only does it at the end of the frame, and the next try may start before).
+func close() -> void:
+	_done = true
+	if _server != null:
+		_server.stop()
+		_server = null
+	_clients.clear()
+
+
 func cancel() -> void:
 	_finish({"ok": false, "error": "cancelled"})
 

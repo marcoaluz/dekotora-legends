@@ -95,13 +95,11 @@ static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:
 	OptionsKit.hint(g, Tr.t("options.quality_hint"))
 	if UltraLook.available():
 		OptionsKit.hint(g, Tr.t("options.quality_ultra_hint"))
-	OptionsKit.toggle(g, Tr.t("options.show_fps"), s.show_fps, func(on: bool) -> void: s.show_fps = on)
 	g = OptionsKit.group(box, Tr.t("options.grp.effects"))
 	var grid: GridContainer = OptionsKit.grid(g)
 	OptionsKit.toggle(grid, Tr.t("options.fx_speed"), s.fx_speed, func(on: bool) -> void: s.fx_speed = on)
 	OptionsKit.toggle(grid, Tr.t("options.fx_reflections"), s.fx_reflections, func(on: bool) -> void: s.fx_reflections = on)
 	OptionsKit.toggle(grid, Tr.t("options.fx_trails"), s.fx_trails, func(on: bool) -> void: s.fx_trails = on)
-	OptionsKit.toggle(grid, Tr.t("options.fx_rain"), s.fx_rain, func(on: bool) -> void: s.fx_rain = on)
 	OptionsKit.toggle(grid, Tr.t("options.fx_impact"), s.fx_impact, func(on: bool) -> void: s.fx_impact = on)
 	OptionsKit.toggle(grid, Tr.t("options.fx_life"), s.fx_life, func(on: bool) -> void: s.fx_life = on)
 	OptionsKit.toggle(grid, Tr.t("options.combo_hud"), s.combo_hud, func(on: bool) -> void: s.combo_hud = on)   # T-321
@@ -142,11 +140,6 @@ static func _audio(p: OptionsPanel, box: VBoxContainer) -> void:
 			s.set(key, v)
 			s.touch_audio(key), true)
 	OptionsKit.hint(g, Tr.t("options.volume_hint"))
-	g = OptionsKit.group(box, Tr.t("options.grp.engine"))
-	var es: Array[String] = ["", "loops", "el", "rec", "synth", "mix", "old"]   # T-220/T-298/T-404: som do motor (comparar)
-	OptionsKit.choice(g, Tr.t("options.engine_sound"), es.map(func(k: String) -> String: return Tr.t("options.engine_sound_" + (k if k != "" else "default"))),
-			maxi(es.find(String(s.engine_sound)), 0), func(i: int) -> void: s.engine_sound = es[i])
-	OptionsKit.hint(g, Tr.t("options.engine_sound_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.voices"))
 	OptionsKit.toggle(g, Tr.t("options.voice_strong"), s.voice_strong, func(on: bool) -> void: s.voice_strong = on)
 	OptionsKit.choice(g, Tr.t("options.voice_subs"), [Tr.t("options.voice_subs_0"), Tr.t("options.voice_subs_1"), Tr.t("options.voice_subs_2")],
@@ -193,14 +186,30 @@ static func ask_reset(parent: Node) -> DialogoDekotora:
 
 static func _advanced(p: OptionsPanel, box: VBoxContainer) -> void:
 	var s: Node = p._s
-	if DevAccess.allowed():                    # T-538: testes e interruptores so na versao do Marco
-		_tests(p, box)
+	if not DevAccess.allowed():                # T-538/T-555: players never see test tools
+		return
+	_tests(p, box)
+	_race_tests(p, box)                        # T-555: rain, FPS and engine sound (they left Graficos and Audio)
 	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.explorer"))   # T-181: camera livre de exploracao
 	OptionsKit.toggle(g, Tr.t("options.explorer_mode"), s.explorer_mode, func(on: bool) -> void: s.explorer_mode = on)
 	OptionsKit.hint(g, Tr.t("options.explorer_hint"))
 	OptionsKit.hint(g, Tr.t("options.explorer_keys"))
 	if CreatorGate.menu_item_visible():         # T-314: Modo Criador (so build de debug com o editor dentro)
 		_creator(p, box)
+
+
+## T-555 (Marco): only to test. In the game the rain comes from each stage's weather.
+static func _race_tests(p: OptionsPanel, box: VBoxContainer) -> void:
+	var s: Node = p._s
+	var g: VBoxContainer = OptionsKit.group(box, Tr.t("options.grp.race_test"))
+	var rain: MetalSwitch = OptionsKit.toggle(g, Tr.t("options.fx_rain"), s.fx_rain, func(on: bool) -> void: s.fx_rain = on)
+	rain.get_parent().name = "TestRain"
+	var fps: MetalSwitch = OptionsKit.toggle(g, Tr.t("options.show_fps"), s.show_fps, func(on: bool) -> void: s.show_fps = on)
+	fps.get_parent().name = "TestFps"
+	var es: Array[String] = ["", "loops", "el", "rec", "synth", "mix", "old"]   # T-220/T-298/T-404: som do motor (comparar)
+	OptionsKit.choice(g, Tr.t("options.engine_sound"), es.map(func(k: String) -> String: return Tr.t("options.engine_sound_" + (k if k != "" else "default"))),
+			maxi(es.find(String(s.engine_sound)), 0), func(i: int) -> void: s.engine_sound = es[i])
+	OptionsKit.hint(g, Tr.t("options.engine_sound_hint"))
 
 
 static func _tests(p: OptionsPanel, box: VBoxContainer) -> void:

@@ -4576,3 +4576,19 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   build sem a configuração do Supabase.
 - Conta vinculada: placa verde "Conta Google vinculada" no **canto de baixo à esquerda** do título (PC e celular; sai do
   lado direito da T-551) e marcada em Opções > Conta, sem o botão de vincular. "Sair da conta Google" continua nas Opções.
+
+## 2026-12-01 · T-554 · Login Google: "já vinculada" deixou de ser beco sem saída (Marco: "corrija isso")
+- Na tela de título, ENTRAR ou o toque na imagem cancelavam o login que estava no navegador. Agora o título usa a mesma
+  tela de espera do convite (só o **Cancelar** cancela).
+- Resposta "já vinculada" ao vincular: (1) renova a sessão; se já não é convidado, o vínculo anterior valeu; (2) senão, a
+  conta Google é de outro cadastro e o jogo **entra nessa conta** (o navegador abre de novo). **Muda a regra da T-456**
+  ("continua como convidado"): nada se perde hoje porque o progresso é só do aparelho. Quando o progresso for para o
+  servidor, juntar/escolher contas precisa de decisão.
+- Corrigido: a porta de volta do navegador (47365/47366) é liberada na hora em que uma tentativa termina.
+
+## 2026-12-01 · T-555 · Opções de teste só na versão do Marco (pedido do Marco)
+- **Chuva, Mostrar FPS e Som do motor** saíram de Gráficos/Áudio para **Avançado > Testes de corrida**. A chuva do
+  jogo vem do clima de cada fase.
+- Para o jogador (demo e builds públicas) a aba **Avançado não existe**: sem câmera livre e sem "Ver o cadastro de novo
+  (teste)"; valores de teste salvos são ignorados (`DevAccess`, regra da T-538).
+- O APK completo de teste (debug, preset "Android") continua com tudo: não distribuir.

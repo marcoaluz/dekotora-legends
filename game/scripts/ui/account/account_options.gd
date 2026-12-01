@@ -65,7 +65,7 @@ static func _name_and_character(p: OptionsPanel, g: VBoxContainer, acc: Node) ->
 		picker.chosen.connect(func(id: String) -> void:
 			p._gs.set_protagonist(id)
 			msg.text = Tr.t("account.char_changed", [Tr.t("character.%s.name" % id)])))
-	if OS.is_debug_build():
+	if DevAccess.allowed():                      # T-555: not in the demo APK
 		var redo: Button = _key(g, Tr.t("account.redo"), "rotate-ccw")
 		redo.name = "RedoOnboarding"
 		redo.pressed.connect(func() -> void:

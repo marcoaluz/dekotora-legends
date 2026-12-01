@@ -15,20 +15,22 @@ const TOGGLES: Dictionary = {
 		"options.throttle_progressive": "throttle_progressive", "options.tilt": "use_tilt", "options.tilt_invert": "tilt_invert",
 		"options.touch_click": "touch_click", "options.auto_throttle": "auto_throttle",   # T-465
 		"options.touch_cockpit": "touch_cockpit"},   # T-514
-	"graphics": {"options.show_fps": "show_fps", "options.fx_speed": "fx_speed", "options.fx_reflections": "fx_reflections",
-		"options.fx_trails": "fx_trails", "options.fx_rain": "fx_rain", "options.fx_impact": "fx_impact", "options.fx_life": "fx_life",
+	"graphics": {"options.fx_speed": "fx_speed", "options.fx_reflections": "fx_reflections",
+		"options.fx_trails": "fx_trails", "options.fx_impact": "fx_impact", "options.fx_life": "fx_life",
 		"options.combo_hud": "combo_hud", "options.fx_drama": "fx_drama", "options.fx_reduce_flash": "fx_reduce_flash",
 		"options.fx_reduce_shake": "fx_reduce_shake", "options.fx_ui_reduce": "fx_ui_reduce", "options.cam_letterbox": "cam_letterbox",
 		"options.cockpit_view": "cockpit_view"},
 	"audio": {"options.voice_strong": "voice_strong"},
-	"advanced": {"options.explorer_mode": "explorer_mode"},
+	"advanced": {"options.explorer_mode": "explorer_mode",
+		"options.show_fps": "show_fps", "options.fx_rain": "fx_rain"},   # T-555: so na versao do Marco
 }
 ## Escolhas em teclas: texto -> [propriedade, valores na ordem das teclas].
 const CHOICES: Dictionary = {
 	"controls": {"options.touch_overlay": ["touch_overlay", [0, 1, 2]]},
 	"graphics": {"options.menu_bg": ["menu_bg", ["a", "b"]], "options.race_cam": ["race_cam", ["near", "standard", "far", "cinema", "orbit"]],
 		"options.mirror": ["mirror_mode", [0, 1, 2]], "options.cockpit_sway": ["cockpit_sway", [0, 1, 2]]},
-	"audio": {"options.engine_sound": ["engine_sound", ["", "loops", "el", "rec", "synth", "mix", "old"]], "options.voice_subs": ["voice_subs", [0, 1, 2]]},
+	"audio": {"options.voice_subs": ["voice_subs", [0, 1, 2]]},
+	"advanced": {"options.engine_sound": ["engine_sound", ["", "loops", "el", "rec", "synth", "mix", "old"]]},   # T-555
 }
 const SLIDERS: Dictionary = {
 	"controls": {"options.touch_size": "touch_scale"},
@@ -277,7 +279,7 @@ func test_creator_mode_still_there() -> void:
 
 func test_tap_on_text_flips_and_touch_scroll() -> void:
 	var op: OptionsPanel = _open("graphics")
-	var row: Control = _row(op, Tr.t("options.show_fps"))
+	var row: Control = _row(op, Tr.t("options.fx_speed"))
 	var sw: MetalSwitch = row.get_node("Switch") as MetalSwitch
 	check(TouchScroll.of(row) == op.ui["scroll"], "linhas dentro da lista")
 	check(row.mouse_filter != Control.MOUSE_FILTER_STOP, "a linha deixa o arraste chegar na lista (rola por toque)")
@@ -358,7 +360,7 @@ func test_reduced_effects_and_pause_dim() -> void:
 	var row: Control = _row(op, Tr.t("options.fx_ui_reduce"))
 	var sw: MetalSwitch = row.get_node("Switch") as MetalSwitch
 	check(sw.button_pressed, "a opcao Reduzir efeitos da interface mostra que esta ligada")
-	var fps: MetalSwitch = _row(op, Tr.t("options.show_fps")).get_node("Switch") as MetalSwitch
+	var fps: MetalSwitch = _row(op, Tr.t("options.fx_speed")).get_node("Switch") as MetalSwitch
 	var fps_was: bool = fps.button_pressed
 	OptionsKit.flip(fps)
 	fps._process(0.016)
