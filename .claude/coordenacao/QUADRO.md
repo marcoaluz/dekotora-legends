@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-581 | Login Google lido pelo adb no celular (2026-12-02): erro 28444 "app nao registrado"; SHA-1 do app da Play = FF:D9:89:D3:D2:2E:FC:F8:FE:72:7E:1E:FF:2B:52:4F:73:02:D5:01; falta Marco criar o cliente Android com esse SHA-1 | Marco | médio | coordenador | precisa Marco | 2026-12-02 | |
 | T-580 | Login Google não autentica e exclusão sem sinal visível (Marco 2026-12-02): conferido que o google_web_client_id do AAB é 116560181064-69rd44t3...; falta o SHA-1 do Play App Signing no Google Cloud (e usuário de teste) | Marco | médio | coordenador | precisa Marco (cadastro no Google Cloud e dados do erro) | 2026-12-02 | |
 | T-579 | Vídeo (trailer) para o canal do YouTube e a ficha da Play: versão da demo sem Multiplayer, PT/EN 1080p e PT 1440p em video/para_o_canal/ (Marco 2026-12-02) | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-578 | Levantar o que ainda falta para publicar (fora do ROADMAP); imagens da loja ficam só no PC, fora do Git (Marco 2026-12-02) | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
