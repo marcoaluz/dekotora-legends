@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-578 | Levantar o que ainda falta para publicar (fora do ROADMAP); imagens da loja ficam só no PC, fora do Git (Marco 2026-12-02) | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
+| T-577 | Recursos visuais da Play (ícone 512, gráfico 1024x500, 5 capturas 2560x1440) feitos das gravações reais em docs/store/play_2026/ (os de docs/store/ são antigos, nome Kaidō) | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-576 | Instalador de PC anexado no GitHub (demo-0.1.0, SHA-256 confere); botão do site ligado a /baixar/demo-pc e publicado | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-575 | Dúvida do Marco: a página de exclusão serve para a Play? Conferida no ar (200, sem MINUTA); resposta: provavelmente sim, link https://chrome-dynasty.vercel.app/legal/excluir-conta.html | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-574 | Docs da T-542: ROADMAP, STATUS e skill godot-dekotora | T-542 | fácil | ajudante-rapido | concluída | 2026-12-01 | 2026-12-01 |
