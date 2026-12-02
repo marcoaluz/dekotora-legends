@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-579 | Vídeo (trailer) para o canal do YouTube e a ficha da Play: versão da demo sem Multiplayer, PT/EN 1080p e PT 1440p em video/para_o_canal/ (Marco 2026-12-02) | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-578 | Levantar o que ainda falta para publicar (fora do ROADMAP); imagens da loja ficam só no PC, fora do Git (Marco 2026-12-02) | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-577 | Recursos visuais da Play (ícone 512, gráfico 1024x500, 5 capturas 2560x1440) feitos das gravações reais em docs/store/play_2026/ (os de docs/store/ são antigos, nome Kaidō) | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-576 | Instalador de PC anexado no GitHub (demo-0.1.0, SHA-256 confere); botão do site ligado a /baixar/demo-pc e publicado | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |

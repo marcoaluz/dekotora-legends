@@ -56,6 +56,31 @@ FULL = [
     ("g01_montagem", 26.5, 5.0, 1.0, ["logo"]),
     ("black", 0, 2.0, 1.0, ["logo", "end"]),
 ]
+# T-579: versao para o canal do YouTube e a ficha da Play: so o que a DEMO tem (sem Multiplayer, sem menu com Online/Loja)
+CANAL = [
+    ("a02_dia_montanha_semhud", 9.0, 5.0, 1.0, []),
+    ("black", 0, 3.0, 1.0, ["kanto"]),
+    ("a01_noite_costa", 0.0, 6.0, 1.0, ["lanes"]),
+    ("a01_noite_costa", 5.0, 4.0, 1.0, []),
+    ("a04_chuva_viaduto_tunel_semhud", 3.0, 4.0, 1.0, ["rain"]),
+    ("a03_entardecer_ponte", 14.0, 2.0, 1.0, []),
+    ("a01_noite_costa", 15.5, 5.0, 1.0, ["crash"]),
+    ("g01_montagem", 0.0, 10.0, 2.0, ["build"]),
+    ("g01_montagem", 23.5, 2.0, 1.0, []),
+    ("black", 0, 3.0, 1.0, ["bosses"]),
+    ("a07_duelo_chefe1", 5.5, 2.3, 1.0, []),
+    ("a08_duelo_chefe5", 5.5, 2.3, 1.0, []),
+    ("a09_duelo_daichi", 5.5, 2.3, 1.0, []),
+    ("photo:boss-truck-01-n2", 0, 0.525, 1.0, []),
+    ("photo:boss-truck-05-n2", 0, 0.525, 1.0, []),
+    ("photo:boss-truck-06-n1", 0, 0.525, 1.0, []),
+    ("photo:boss-truck-07-n1", 0, 0.525, 1.0, []),
+    ("a09_duelo_daichi", 12.0, 6.0, 1.0, []),
+    ("a11_frete_corrida", 12.5, 5.0, 1.0, []),
+    ("m02_mercado_fretes", 2.0, 4.0, 1.0, ["freight"]),
+    ("g01_montagem", 26.5, 5.0, 1.0, ["logo"]),
+    ("black", 0, 2.0, 1.0, ["logo", "end"]),
+]
 SHORT = [
     ("m01_menu_parada", 0.5, 2.0, 1.0, []),
     ("a01_noite_costa", 0.5, 3.0, 1.0, ["lanes"]),
@@ -135,8 +160,8 @@ def segment(i, seg, lang, w, h, vertical, tmp):
     return out
 
 
-def build(plan, lang, w, h, out, music_parts, vertical=False):
-    tmp = os.path.join(WORK, "tmp_%s_%dx%d" % (lang, w, h))
+def build(plan, lang, w, h, out, music_parts, vertical=False, tag=""):
+    tmp = os.path.join(WORK, "tmp%s_%s_%dx%d" % (tag, lang, w, h))
     os.makedirs(tmp, exist_ok=True)
     segs = [segment(i, s, lang, w, h, vertical, tmp) for i, s in enumerate(plan)]
     lst = os.path.join(tmp, "list.txt")
@@ -188,6 +213,8 @@ def main():
         make_titles(lang, 1080, 1920)
     if what in ("full", "all"):
         build(FULL, lang, w, h, os.path.join(WORK, "trailer-%s%s.mp4" % (lang, suf)), [(0.0, 8.5), (125.0, 193.0)])
+    if what == "canal":
+        build(CANAL, lang, w, h, os.path.join(WORK, "trailer-canal-%s%s.mp4" % (lang, suf)), [(0.0, 8.5), (125.0, 193.0)], tag="_canal")
     if what in ("short", "all"):
         build(SHORT, lang, w, h, os.path.join(WORK, "trailer-%s-15s.mp4" % lang), [(185.0, 201.0)])
     if what in ("vertical", "all"):
