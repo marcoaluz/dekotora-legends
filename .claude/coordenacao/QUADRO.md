@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-576 | Instalador de PC anexado no GitHub (demo-0.1.0, SHA-256 confere); botão do site ligado a /baixar/demo-pc e publicado | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-575 | Dúvida do Marco: a página de exclusão serve para a Play? Conferida no ar (200, sem MINUTA); resposta: provavelmente sim, link https://chrome-dynasty.vercel.app/legal/excluir-conta.html | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-574 | Docs da T-542: ROADMAP, STATUS e skill godot-dekotora | T-542 | fácil | ajudante-rapido | concluída | 2026-12-01 | 2026-12-01 |
 | T-573 | Página web para pedir exclusão de conta e dados (Play): conferida, já existe (excluir-conta.html, pedido por e-mail); falta publicar a versão sem MINUTA (Marco 2026-12-01) | Marco | médio | coordenador | concluída (nada novo a criar; publicar o site é decisão do Marco) | 2026-12-01 | 2026-12-01 |
