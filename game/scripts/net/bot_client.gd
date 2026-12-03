@@ -40,6 +40,7 @@ var _horn: String = ""                  # T-173: --horn=ID
 var _voice_id: String = ""              # T-276: --voice=ID (voz do botao de voz)
 var _exhaust: String = ""               # T-173: --exhaust=ID
 var _load_delay: float = 0.0            # T-208: --load-delay=MS (simula um celular lento montando a corrida)
+var _perf_rule: String = ""             # T-600: --perf-rule=equal (anfitriao cria a sala "Desempenho igual para todos")
 
 
 func _ready() -> void:
@@ -80,6 +81,8 @@ func _ready() -> void:
 			_voice_id = a.substr(8)
 		elif a.begins_with("--exhaust="):
 			_exhaust = a.substr(10)
+		elif a.begins_with("--perf-rule="):
+			_perf_rule = a.substr(12)
 		elif a.begins_with("--load-delay="):
 			_load_delay = float(a.substr(13)) / 1000.0
 		elif a.begins_with("--token="):          # T-454: server in account mode (tools/net_test.sh with ACCOUNT=1)
@@ -202,11 +205,16 @@ func _on_welcome(profile: Dictionary) -> void:
 			gs.install("underglow_twin")
 			gs.set_part_light("underglow_twin", "neon", "rosa")
 			gs.set_part_pattern("underglow_twin", "sequential")   # T-340: modo das luzes da peca (acao set_part_pattern)
+	if not host_mode and PerfRules.on():         # T-600: Oficina pela rede (o servidor confere preco, saldo e trava)
+		gs.perf_up("tires")                      # N2 (sem trava): comprado aqui e no servidor
+		gs.action_performed.emit("perf_up", "tires")   # como cliente adulterado: N3 sem vencer a fase 3 -> o servidor recusa
 	var loadout: Dictionary = gs.truck_descriptor()
 	if host_mode:
 		var rules: Dictionary = Protocol.default_rules()
 		rules["route"] = route
 		rules["bots"] = bots
+		if _perf_rule != "":
+			rules[RoomPerf.RULE_KEY] = _perf_rule
 		Net.create_room(rules, loadout)
 	elif join_code != "":
 		Net.join_room(join_code, loadout)
@@ -247,6 +255,9 @@ func _on_setup(setup: Dictionary, my_truck: int) -> void:
 		var lo: Dictionary = entry["loadout"]
 		print("[botclient %s] SOM: caminhao %d bot=%s buzina=%s escape=%s motor=%s" % [_name, int(entry["idx"]), str(bool(entry["bot"])),
 			String(lo.get("horn", "?")), String(lo.get("exhaust", "?")), String(EngineSounds.from_descriptor(lo)["set"])])
+		if lo.has("perf"):                          # T-600: niveis com que o servidor monta cada caminhao
+			print("[botclient %s] T600_CORRIDA: caminhao %d bot=%s perf=%s" % [_name, int(entry["idx"]), str(bool(entry["bot"])),
+				JSON.stringify(PerfCatalog.full(lo["perf"]))])
 		if bool(entry["bot"]):                      # T-272 etapa 3 (P7): bots com viseira/deque/contorno que cabem
 			var bp: String = JSON.stringify(lo.get("parts", []))
 			print("[botclient %s] BOT_PECAS: caminhao %d modelo=%s viseira=%s pecas=%d" % [_name, int(entry["idx"]),
@@ -313,6 +324,9 @@ func _on_end(result: Dictionary) -> void:
 	print("[botclient %s] T272E6_PERFIL: placa_frente=%s placa_tras=%s contorno_porta_comprado=%s" % [_name,
 		gs.installed_id("plate_front"), gs.installed_id("plate"), str(gs.owns("boxlight_neon_rear"))])
 	print("[botclient %s] VOZES_REDE: falas recebidas %d, do meu botao %d" % [_name, _voice_events, _voice_mine])
+	if PerfRules.on():                              # T-600: o perfil que voltou do servidor
+		print("[botclient %s] T600_PERFIL: pneus=%d motor=%d" % [_name, PerfProfile.level(gs.profile, "tires"),
+			PerfProfile.level(gs.profile, "engine")])
 	print("[botclient %s] COMBO_REDE: eventos %d, melhor x%d, quebras %d, de outros %d, resultado style_best=%d style_bonus=%d" % [
 		_name, _combo_events, _combo_best, _combo_breaks, _combo_other, int(result.get("style_best", -1)), int(result.get("style_bonus", -1))])
 	print("[botclient %s] BOTCLIENT_DONE" % _name)

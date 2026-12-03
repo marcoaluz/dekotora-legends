@@ -39,6 +39,7 @@ var end_timer: float = -1.0
 var results: Dictionary = {}                    # peer_id -> resultado final
 var bot_names: Dictionary = {}                  # truck_idx -> nome do bot
 var bot_loadouts: Dictionary = {}               # truck_idx -> descritor do bot (T-218: com o modelo sorteado)
+var race_loadouts: Dictionary = {}              # T-600: truck_idx -> descritor do jogador NA CORRIDA (regra Desempenho)
 var intro: String = DuelPlan.SHORT              # T-156: abertura "frente a frente" (full) ou curta; o countdown inclui ela
 var countdown_total: float = Protocol.COUNTDOWN_SECONDS
 var race_rules: Dictionary = {}                 # regras usadas nesta corrida (comboio: transito mais leve)
@@ -115,6 +116,7 @@ func set_rules(peer: int, new_rules: Dictionary) -> bool:
 	rules["bots"] = clampi(int(rules["bots"]), 0, 3)
 	rules["traffic"] = clampi(int(rules["traffic"]), 0, 2)
 	rules["climate"] = RaceClimate.sanitize(rules.get("climate", ""))   # T-354
+	rules[RoomPerf.RULE_KEY] = RoomPerf.sanitize_rule(rules.get(RoomPerf.RULE_KEY, RoomPerf.FREE))   # T-600
 	for m in members.values():
 		(m as Member).ready = false
 	return true
@@ -182,6 +184,8 @@ func _build_race(seed_: int) -> void:
 	race_rules = rules.duplicate()
 	race_rules["traffic"] = DuelPlan.convoy_traffic(int(rules["traffic"]), order.size())   # T-156: comboio (3-4) = mais leve
 	race_rules["convoy"] = order.size() >= 3
+	race_rules[RoomPerf.RULE_KEY] = RoomPerf.sanitize_rule(rules.get(RoomPerf.RULE_KEY, RoomPerf.FREE))   # T-600
+	var perf_rule: String = String(race_rules[RoomPerf.RULE_KEY])
 	sim = RaceSim.new(track, int(race_rules["traffic"]), seed_)
 	sim.freight = route.freight if route != null else 25000
 	sim.deadline = (route.deadline() + track.events.time_allowance()) if route != null else 0.0   # T-139: folga dos eventos
@@ -192,6 +196,7 @@ func _build_race(seed_: int) -> void:
 	combo.setup(0, tunnels, -1)
 	drivers.clear()
 	bot_loadouts.clear()
+	race_loadouts.clear()
 	var bots: int = mini(int(rules["bots"]), Protocol.MAX_PLAYERS - order.size())
 	var n: int = order.size() + bots
 	var slot: int = 0
@@ -200,7 +205,8 @@ func _build_race(seed_: int) -> void:
 		var g: Vector2 = StartGrid.slot(slot, n)                # T-156: lado a lado (ate 3 por fileira)
 		var idx: int = sim.add_truck(g.x, g.y)
 		m.truck_idx = idx
-		TruckConfig.apply(sim.trucks[idx], m.loadout)
+		race_loadouts[idx] = RoomPerf.loadout_for(m.loadout, perf_rule)   # T-600: "igual" = todos no N3 (copia)
+		TruckConfig.apply(sim.trucks[idx], race_loadouts[idx])
 		slot += 1
 	var names: Array[String] = ["Trovão Rosa", "Dragão de Aço", "Lua Cromada"]
 	for b in bots:
@@ -220,6 +226,8 @@ func _build_race(seed_: int) -> void:
 		var with_f: Array[String] = TruckConfig.with_factory_parts(bot_ids, String(desc["body"]))
 		for k in range(bot_ids.size(), with_f.size()):
 			(desc["parts"] as Array).append({"id": with_f[k]})
+		if perf_rule == RoomPerf.EQUAL:              # T-600: na sala "igual" os bots tambem no N3
+			desc = RoomPerf.loadout_for(desc, perf_rule)
 		bot_loadouts[idx2] = desc
 		TruckConfig.apply(t, desc)
 		drivers[idx2] = BotDriver.new(clampi(b, 0, 2), seed_ + 10 + b, g2.y)
@@ -404,7 +412,7 @@ func race_setup() -> Dictionary:
 		e["peer"] = p
 		e["name"] = m.name
 		e["paint"] = m.loadout.get("paint", "#e9eef5")
-		e["loadout"] = m.loadout
+		e["loadout"] = race_loadouts.get(m.truck_idx, m.loadout)   # T-600: o que o servidor simula (regra Desempenho)
 	return {"seed": seed_value, "rules": race_rules if not race_rules.is_empty() else rules, "grid": grid, "countdown": countdown,
 		"tick": sim.tick, "events": sim.track.events.to_array(), "lane_sections": sim.track.lane_sections,   # T-153: trechos de 2 faixas
 		"intro": intro, "countdown_total": countdown_total}                      # T-156: abertura e relogio da largada

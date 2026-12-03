@@ -320,6 +320,11 @@ func _build_rules(rules: Dictionary, editable: bool) -> void:
 	for b in 4:
 		bots.append(Tr.t("lobby.bots", [b]))
 	_option(bots, int(rules["bots"]), editable, func(i: int) -> void: _send_rules({"bots": i}))
+	var perf_rule: String = String(rules.get(RoomPerf.RULE_KEY, RoomPerf.FREE))
+	if PerfRules.equal_room_on() or perf_rule == RoomPerf.EQUAL:   # T-600: regra de sala "Desempenho"
+		_option([Tr.t("lobby.perf_free"), Tr.t("lobby.perf_equal", [PerfTuning.current().equal_room_level])],
+				1 if perf_rule == RoomPerf.EQUAL else 0, editable,
+				func(i: int) -> void: _send_rules({RoomPerf.RULE_KEY: RoomPerf.EQUAL if i == 1 else RoomPerf.FREE}))
 
 
 func _option(items: Array, selected: int, editable: bool, on_pick: Callable) -> void:

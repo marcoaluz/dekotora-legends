@@ -4,6 +4,8 @@
 # BODY=graneleira bash tools/net_test.sh  -> o cliente Beto corre com essa carroceria
 # T-208: LOAD_DELAY=4000 bash tools/net_test.sh -> o Beto demora 4 s para "montar a corrida"; a Ana espera e larga junto.
 # T-173: Beto corre com HORN (padrao horn_ship_deep) e EXH (padrao exh_stack); Ana precisa receber os dois no descritor.
+# T-600: PERF=1 bash tools/net_test.sh -> Oficina ligada (--eco=) no servidor e nos clientes; sala "igual para todos";
+#        o Beto compra Pneus N2 e manda um N3 trancado (o servidor recusa); todos correm no N3.
 # T-454: ACCOUNT=1 bash tools/net_test.sh -> servidor no modo conta (--account=on) contra um Supabase FALSO local
 #        (tools/fake_supabase_t454.py, chaves de teste descartaveis); Ana e Beto entram com token. Sem rede externa.
 #        O banco falso ja tem um save com muito dinheiro/Fama (como uma conta tester), para as mesmas compras do teste.
@@ -14,6 +16,8 @@ PORT=$((24600 + RANDOM % 300))
 LOGDIR=${TMPDIR:-/tmp}/kb_nettest; mkdir -p "$LOGDIR"; rm -f "$LOGDIR"/*.log
 cd "$(dirname "$0")/.."
 ACC_SERVER=""; ACC_ANA=""; ACC_BETO=""; FAKE=""
+ECO=""; PERF_RULE=""
+if [ "${PERF:-0}" = "1" ]; then ECO="--eco=progressao_desempenho,progressao_travas_campanha,progressao_sala_igual"; PERF_RULE="--perf-rule=equal"; fi
 if [ "${ACCOUNT:-0}" = "1" ]; then
   FAKE_PORT=$((25000 + RANDOM % 300))
   SEED=$(cygpath -m "$LOGDIR/seed_t454.json" 2>/dev/null || echo "$LOGDIR/seed_t454.json")
@@ -26,10 +30,10 @@ if [ "${ACCOUNT:-0}" = "1" ]; then
   ACC_ANA="--token=$(mint aaaaaaaa-0000-4000-8000-00000000a7a7)"
   ACC_BETO="--token=$(mint bbbbbbbb-0000-4000-8000-00000000b3b3)"
 fi
-"$GODOT" --headless --path game -- --server --port=$PORT $ACC_SERVER > "$LOGDIR/server.log" 2>&1 &
+"$GODOT" --headless --path game -- --server --port=$PORT $ACC_SERVER $ECO > "$LOGDIR/server.log" 2>&1 &
 SERVER=$!
 sleep 4
-"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Ana --code=ANA22222 --create --players=2 --bots=1 --latency=$LAT --loss=$LOSS $ACC_ANA > "$LOGDIR/ana.log" 2>&1 &
+"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Ana --code=ANA22222 --create --players=2 --bots=1 --latency=$LAT --loss=$LOSS $ACC_ANA $ECO $PERF_RULE > "$LOGDIR/ana.log" 2>&1 &
 ANA=$!
 CODE=""
 for i in $(seq 1 40); do
@@ -38,7 +42,7 @@ for i in $(seq 1 40); do
   sleep 0.5
 done
 echo "sala criada: $CODE"
-"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Beto --code=BETO3333 --join=$CODE --latency=$LAT --loss=$LOSS ${BODY:+--body=$BODY} --horn=$HORN --exhaust=$EXH --voice=anego_f30 ${LOAD_DELAY:+--load-delay=$LOAD_DELAY} $ACC_BETO > "$LOGDIR/beto.log" 2>&1 &
+"$GODOT" --headless --path game -- --bot-client --port=$PORT --name=Beto --code=BETO3333 --join=$CODE --latency=$LAT --loss=$LOSS ${BODY:+--body=$BODY} --horn=$HORN --exhaust=$EXH --voice=anego_f30 ${LOAD_DELAY:+--load-delay=$LOAD_DELAY} $ACC_BETO $ECO > "$LOGDIR/beto.log" 2>&1 &
 BETO=$!
 wait $ANA; RA=$?
 wait $BETO; RB=$?
@@ -72,6 +76,11 @@ echo "--- vozes (T-276, protocolo 27: so (evento, fala, voz) no s_events; o Beto
 if grep -q "VOZ:.*voz=anego_f30" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/ana.log" && grep -qE "VOZES_REDE: falas recebidas [1-9][0-9]*, do meu botao [1-9]" "$LOGDIR/beto.log"; then echo "T276_REDE: OK (o servidor decidiu as falas, os dois receberam as do proprio botao e a Ana ouviu a voz do Beto)"; else echo "T276_REDE: FALHOU"; SOM_OK=1; fi
 echo "--- combo de estilo (T-321: o servidor conta e manda eventos combo/combo_break no s_events; campo novo, protocolo igual)"; grep -h "COMBO_REDE" "$LOGDIR/ana.log" "$LOGDIR/beto.log"
 if grep -qE "COMBO_REDE: eventos [1-9][0-9]*, melhor x[1-9][0-9]*.*style_best=[1-9]" "$LOGDIR/ana.log" "$LOGDIR/beto.log" && grep -q "COMBO_REDE:.*style_bonus=[0-9]" "$LOGDIR/ana.log" && grep -q "COMBO_REDE:.*style_bonus=[0-9]" "$LOGDIR/beto.log"; then echo "T321_REDE: OK (o combo veio do servidor e o melhor combo voltou no resultado)"; else echo "T321_REDE: FALHOU"; SOM_OK=1; fi
+if [ "${PERF:-0}" = "1" ]; then
+  echo "--- Oficina com niveis (T-600, protocolo 39: perf no descritor, acao perf_up, regra de sala igual)"
+  grep -h "T600_CORRIDA" "$LOGDIR/ana.log" | head -3; grep -hE "T600_PERFIL|recusada: perf_up" "$LOGDIR/beto.log"
+  if grep -q 'T600_CORRIDA:.*bot=false perf=.*"engine":3.*"tires":3' "$LOGDIR/ana.log" && grep -q "recusada: perf_up tires" "$LOGDIR/beto.log" && grep -q "T600_PERFIL: pneus=2" "$LOGDIR/beto.log"; then echo "T600_REDE: OK (servidor guardou Pneus N2, recusou o N3 trancado com o motivo e a sala igual pos todos no N3)"; else echo "T600_REDE: FALHOU"; SOM_OK=1; fi
+fi
 if [ "${ACCOUNT:-0}" = "1" ]; then
   echo "--- conta (T-454: modo conta, Supabase falso; token no c_hello, conta no s_welcome, save por srv_put_save)"
   grep -h "conta:" "$LOGDIR/server.log" | head -4; grep -h "CONTA_T454" "$LOGDIR/ana.log" "$LOGDIR/beto.log"
