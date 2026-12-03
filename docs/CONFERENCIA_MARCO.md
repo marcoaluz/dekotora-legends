@@ -2985,3 +2985,12 @@ está jogando ("Jogando como convidado" ou "Conta Google: seu nome") e a versão
 ## T-583 · estrada dentro da água (2026-12-02) — A CONFERIR
 
 Fase 3 da demo (Takeshi), do meio para o fim: a estrada não fica mais debaixo do mar. Teste: jogar a fase e conferir que há asfalto o tempo todo, com o mar só à direita.
+
+## T-586 · interface maior no celular (2026-12-02) — A CONFERIR (celular)
+
+1. Gere o AAB com `-VersionCode 3`, envie ao teste fechado e atualize pela Play, sem desinstalar.
+2. Menu, Opções, Diário e garagem ~30% maiores. Opções, Diário e Sair com letra maior.
+3. Garagem > DECORAÇÃO: as subabas ficam em 2 linhas, 1 linha inteira de cartões, e dá para rolar mais.
+4. Opções > Gráficos > "Tamanho da interface" mostra "Automático (130%)" ou "(135%)". Dá para testar 100%, 115% e 130%.
+5. A corrida fica igual.
+6. No PC nada muda.
