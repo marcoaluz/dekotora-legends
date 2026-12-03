@@ -1351,6 +1351,7 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `tools/gen_voice_data_t276.py` → `python -I tools/gen_voice_data_t276.py` + `-s res://tools_dev/gen_voice_docs_t276.gd`.
 - **Armadilha (teste)**: bot ao lado na mesma altura encosta no jogador que vai reto (3 batidas em 18 s) e zera o combo; o teste
   do observador larga o bot 40 m à frente.
+- **T-594**: a pausa dramática não muda mais o tempo (`RaceDopamine.update(dt)` em vez de `time_scale`; `_acc += dt`); só soco da câmera + clarão. Medir quadros na ultrapassagem: `-s res://tools_dev/measure_overtake_t594.gd -- --route=ROTA --autoplay --quality=1 --life=off --no-rain --no-intro` (sem `--fps-log`/`--debug-events`: cada print faz flush e cria pico). Teste `-- --only=overtake_no_delay_t594`.
 
 ## Campanha por capítulos, diálogo e chefe (T-313)
 
