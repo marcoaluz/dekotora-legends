@@ -4676,3 +4676,7 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - **Créditos e licenças** dentro do jogo: Opções > Conta > Idade e termos > Créditos e licenças. Texto de
   `game/data/legal/credits.json`, gerado por `tools/build_legal_pages.py` junto com `creditos.html` e `THIRD_PARTY_NOTICES.txt`.
   (O plano antigo em `TERMOS_LEGAIS.md` falava em "Opções > Sobre"; não criei aba nova.)
+
+## 2026-12-02 · T-584 · Fretes e música na demo
+
+- T-584 (2026-12-02): na demo, o mercado de fretes esconde rota de frete sem arquivo de música (`EditionDef.freight_needs_music`, ligada só em `data/edition/demo.tres`); o jogo completo mostra todas. Hoje as 10 rotas têm música, nenhuma escondida.

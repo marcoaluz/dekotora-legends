@@ -1432,6 +1432,7 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - **Armadilha (seta)**: Barlow e Share Tech Mono não têm "→" (a Saira tem); use `FreightKit.arrow(cor)`.
 - Prints `bash tools/capture_t334.sh` (menu com `--screen=market` + `--demo-body=`/`--campaign-demo=`, nunca o perfil
   do Marco); testes `-- --only=freight_t334`.
+- T-584: o mercado lista rotas por `FreightRouteCatalog.shown_of_stretch` (filtra pela edição); `accept_contract` zera `pending_stage` (fase abandonada não vira o frete). Teste `-- --only=t584`.
 
 ## Diário no kit (T-335)
 
