@@ -11,3 +11,6 @@ estrelas = false
 ganchos_anuncio = false
 ganchos_gemas = false
 perfil_troca_nome_custo = false
+progressao_desempenho = false
+progressao_travas_campanha = false
+progressao_sala_igual = false

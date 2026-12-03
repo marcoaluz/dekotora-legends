@@ -10,7 +10,7 @@ extends Resource
 const PATH := "res://data/economy/flags.tres"
 const USER_PATH := "user://economy_flags.json"
 const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "estrelas", "ganchos_anuncio", "ganchos_gemas",
-		"perfil_troca_nome_custo"]
+		"perfil_troca_nome_custo", "progressao_desempenho", "progressao_travas_campanha", "progressao_sala_igual"]
 
 @export var combustivel: bool = false        # fuel tank: freight/stage races spend 1, refill over real time
 @export var reparo_tempo: bool = false       # repair: free with a wait (queue) or paid now (cheaper factor)
@@ -19,6 +19,10 @@ const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "est
 @export var ganchos_anuncio: bool = false    # shows the (stub) "watch an ad" buttons as "coming soon"
 @export var ganchos_gemas: bool = false      # shows the (stub) "use gems" buttons as "coming soon"
 @export var perfil_troca_nome_custo: bool = false   # T-485: name changes after the 1st cost coins (ProfileCoins stub, price 0)
+## T-600 (PROMPT 31, docs/PROGRESSAO.md): the workshop with levels. Off = the old MECANICA tab and the old engine/turbo items.
+@export var progressao_desempenho: bool = false      # OFICINA tab (6 categories, levels 1..5), levels in the race and online
+@export var progressao_travas_campanha: bool = false  # level 3/4/5 asks to win stage 3/6/10 first (padlock with the reason)
+@export var progressao_sala_igual: bool = false      # online room rule "Desempenho: livre / igual para todos" (everyone N3)
 
 ## Tests: true = only flags.tres (or the instance given to use_for_tests); no user file, no command line.
 static var testing: bool = false

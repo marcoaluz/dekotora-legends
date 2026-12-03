@@ -70,3 +70,16 @@ static func mean(levels: Dictionary) -> float:
 	for c in f:
 		s += float(f[c])
 	return s / maxf(float(f.size()), 1.0)
+
+
+## Switches (data/economy/flags.tres; Options > Advanced; `--eco=` in debug builds). Off = the old MECANICA, as before.
+static func on() -> bool:
+	return EconomyFlags.is_on("progressao_desempenho")
+
+
+static func locks_on() -> bool:
+	return on() and EconomyFlags.is_on("progressao_travas_campanha")
+
+
+static func equal_room_on() -> bool:
+	return on() and EconomyFlags.is_on("progressao_sala_igual")

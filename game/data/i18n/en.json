@@ -2841,5 +2841,8 @@
  "perf.chassis.n2": "Reinforced chassis",
  "perf.chassis.n3": "Reinforced rails",
  "perf.chassis.n4": "Steel guards",
- "perf.chassis.n5": "Roll cage"
+ "perf.chassis.n5": "Roll cage",
+ "options.eco.progressao_desempenho": "Workshop with levels (tyres, engine, turbo, brakes, suspension, chassis)",
+ "options.eco.progressao_travas_campanha": "Workshop: levels 3, 4 and 5 need stages 3, 6 and 10",
+ "options.eco.progressao_sala_igual": "Online: room rule \"Same performance for everyone\""
 }

@@ -2841,5 +2841,8 @@
  "perf.chassis.n2": "Chassi reforçado",
  "perf.chassis.n3": "Longarinas reforçadas",
  "perf.chassis.n4": "Proteção de aço",
- "perf.chassis.n5": "Gaiola de proteção"
+ "perf.chassis.n5": "Gaiola de proteção",
+ "options.eco.progressao_desempenho": "Oficina com níveis (pneus, motor, turbo, freios, suspensão, chassi)",
+ "options.eco.progressao_travas_campanha": "Oficina: nível 3, 4 e 5 pedem vencer as fases 3, 6 e 10",
+ "options.eco.progressao_sala_igual": "Online: regra de sala \"Desempenho igual para todos\""
 }
