@@ -4686,6 +4686,16 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 
 - T-592 (2026-12-03): na garagem, os botões de ação da ficha (USAR/COMPRAR/INSTALAR/REMOVER/VENDER/REPARAR) ficam numa barra fixa embaixo da ficha (`GarageActionBar`, nó `SheetFoot`), igual ao ACEITAR do mercado de fretes; a ficha técnica rola por cima. A lista de encaixes da Decoração abre no lugar dos cartões. `ScrollMoreHint` mostra sombra + seta âmbar quando uma lista continua.
 
+## 2026-12-03 · T-594 · Ultrapassagem sem atraso
+
+- T-594 (2026-12-03, pedido do Marco "retira o delay de quando faz ultrapassagem"): a "pausa dramática" (T-308/T-321) não
+  congela nem deixa a corrida em câmera lenta. Antes, ao passar o rival/chefe da rota (ou passar muito rente num carro), a
+  cena segurava os ticks 0,2 s e rodava a 30% por mais 0,35 s: 0,53 s de corrida a menos no relógio, toda vez. Ficaram só o
+  "soco" da câmera (FOV 7° menor) e o clarão branco nas bordas, mais curtos (0,12 s cheio + 0,45 s sumindo), no mesmo quadro
+  da ultrapassagem. Regras iguais: a ultrapassagem conta para a Fama, o combo ganha +5 do chefe, recarga de 6 s do efeito.
+  Simulação e servidor não mudaram. A opção Opções > Gráficos > "Pausa dramática" passa a ligar/desligar só esse efeito.
+  O congelamento de 75 ms nas batidas fortes (T-219, `hitstop_ms`) continua: é de batida, não de ultrapassagem.
+
 ## 2026-12-03 · T-595 · Logo da GDM na abertura e nas telas
 
 - T-595 (2026-12-03): ordem da abertura = splash do motor (nome do jogo) → tela do logo GDM (CompanySplash, ~2,1 s, pulável, 1 vez por abertura, cobre o carregamento) → carregamento → título → idade/termos → boas-vindas; logo pequeno (BrandLogo) no carregamento, título, idade/termos, boas-vindas e no topo de Créditos e licenças; arquivo game/assets/ui/brand/gdm_logo.png gerado por tools_dev/make_gdm_logo_t595.gd a partir de docs/conta/Logo Empresa.jpg.

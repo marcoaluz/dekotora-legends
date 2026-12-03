@@ -3,10 +3,10 @@ extends Node
 ## T-308 etapa 2: glue of the "during the race" rewards in the race scene (kept out of race_scene_3d.gd):
 ##  - A1 combo: offline runs StyleCombo after each tick (online the server does and sends the events); the HUD
 ##    ComboMeter shows it; small wooden clack per gain (pitch rises with the chain), gong at x5, x10...
-##  - A3 dramatic pause (DramaticPause): passing the route rival/boss or a very close pass; time scale offline only,
-##    camera punch + soft white edge everywhere (respects "Reduzir clarões");
+##  - A3 dramatic pause (DramaticPause): passing the route rival/boss or a very close pass: camera punch + soft white
+##    edge (respects "Reduzir clarões"). T-594: no freeze / slow motion any more (the race never waits);
 ##  - A4 haptics: short pulse on a close pass / overtaking a truck, longer on a milestone, a tick on the horn.
-## The simulation is never touched: StyleCombo only reads it, the pause only delays when the next ticks run.
+## The simulation is never touched: StyleCombo only reads it, the punch is camera only.
 ## T-321: attached by RaceScene3D (offline and online). Options: Settings.combo_hud (meter + its sounds; the chain and
 ## the bonus still count), Settings.fx_drama (pause), Settings.haptics (Haptics; the PC ignores vibration),
 ## Settings.fx_reduce_flash (no white edge), Settings.fx_reduce_shake (smaller camera punch). Low quality: no edge
@@ -35,6 +35,7 @@ var _prev_horn: bool = false
 var demo_value: int = 0                  # --combo-demo=N (prints)
 var _punch_k: float = 1.0
 var _reduce_flash: bool = false
+var _flash_warm: int = 3                 # T-594: frames the edge flash is drawn transparent (shader warm-up)
 
 
 static func attach(scene: Node, sim_: RaceSim, player_: int, online_: bool, hud: RaceHud, hud_layer: CanvasLayer,
@@ -119,13 +120,12 @@ func horn(on: bool) -> void:
 	_prev_horn = on
 
 
-## Real frame time -> simulation time scale (offline; online always 1). Call once per frame. Also drives the flash.
-func time_scale(delta: float) -> float:
-	var s: float = pause.advance(delta)
+## Once per frame (offline and online): the camera punch / flash timeline. T-594: it never scales the race time.
+func update(delta: float) -> void:
+	pause.advance(delta)
 	_update_flash()
 	if demo_value > 0 and meter != null and not meter.demo_hold:
 		meter.hold_demo(demo_value)
-	return s
 
 
 ## Degrees to take off the camera FOV now (punch).
@@ -137,7 +137,9 @@ func _update_flash() -> void:
 	if flash == null:
 		return
 	flash.color.a = 0.0 if _reduce_flash else pause.strength() * FLASH_ALPHA
-	flash.visible = flash.color.a > 0.002
+	flash.visible = flash.color.a > 0.002 or _flash_warm > 0
+	if _flash_warm > 0:                      # T-594: drawn (transparent) in the first frames so its shader compiles
+		_flash_warm -= 1                     # during the countdown, not on the frame of the first pass (phone hitch)
 
 
 ## Offline: the best chain goes into the result (style bonus on a win). Online the server already did it.

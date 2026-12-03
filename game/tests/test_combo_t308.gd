@@ -1,7 +1,7 @@
 extends TestCase
 ## T-308 etapa 2 (A1-A4): style combo (StyleCombo, pure observer: pass, close pass, very close, far lane does not
 ## count, tunnel x2, rival/boss, drift, clean streak, any hit breaks), the style bonus in the result (only on a win,
-## capped), the observer never changes the simulation, the dramatic pause timeline (offline scale, online = 1,
+## capped), the observer never changes the simulation, the dramatic pause timeline (T-594: camera only, never time,
 ## cooldown) and the new rival voice triggers (retake after being passed, reactions to the player's close pass,
 ## scrape and combo) that reuse the existing lines.
 
@@ -172,24 +172,15 @@ func test_observer_never_changes_the_simulation() -> void:
 	check(gains > 0, "o combo contou algo em 30 s (%d)" % gains)
 
 
+## T-594: the "pausa dramática" is only the camera punch / flash now (no freeze, no slow motion).
 func test_dramatic_pause_is_presentation_only() -> void:
-	check_eq(DramaticPause.scale_at(0.1), 0.0, "congela 0,2 s")
-	check_eq(DramaticPause.scale_at(0.3), DramaticPause.SLOW_SCALE, "camera lenta")
-	check_eq(DramaticPause.scale_at(2.0), 1.0, "volta ao normal")
 	var p := DramaticPause.new()
 	check(p.trigger(), "dispara")
-	check(not p.trigger(), "nao dispara de novo durante a pausa")
-	var sim_t: float = 0.0
+	check_eq(p.strength(), 1.0, "o soco comeca no mesmo quadro da ultrapassagem")
+	check(not p.trigger(), "nao dispara de novo durante o soco")
 	for i in 60:
-		sim_t += (1.0 / 60.0) * p.advance(1.0 / 60.0)
-	# T-312: expected = the integral of scale_at over 1 s: freeze 0 + slow SLOW_S * SLOW_SCALE + ease (smoothstep from
-	# SLOW_SCALE to 1 averages the midpoint) + the rest at 1 = 0.485 s with today's numbers (the old 0.5..0.8 window
-	# forgot that the ease is slow too). 60 Hz frames sample the start of each frame: a little less.
-	var want: float = DramaticPause.SLOW_S * DramaticPause.SLOW_SCALE \
-			+ DramaticPause.EASE_S * (DramaticPause.SLOW_SCALE + 1.0) * 0.5 \
-			+ (1.0 - DramaticPause.FREEZE_S - DramaticPause.SLOW_S - DramaticPause.EASE_S)
-	check(sim_t < 1.0 - DramaticPause.FREEZE_S, "1 s real = menos tempo de corrida (%.2f)" % sim_t)
-	check_near(sim_t, want, 0.03, "tempo de corrida em 1 s real = linha do tempo da pausa")
+		p.advance(1.0 / 60.0)
+	check(not p.active(), "o soco acabou em menos de 1 s (%.2f s)" % p.total())
 	check(not p.trigger(), "recarga de %.0f s" % DramaticPause.COOLDOWN_S)
 	for i in 6 * 60:
 		p.advance(1.0 / 60.0)
@@ -197,8 +188,8 @@ func test_dramatic_pause_is_presentation_only() -> void:
 	var on := DramaticPause.new()
 	on.online = true
 	on.trigger()
-	check_eq(on.advance(0.05), 1.0, "online nunca muda o tempo (so a camera)")
-	check(on.strength() > 0.0, "online ainda tem o soco da camera")
+	on.advance(0.05)
+	check(on.strength() > 0.0, "online tambem tem o soco da camera")
 
 
 func test_meter_milestone_and_texts() -> void:

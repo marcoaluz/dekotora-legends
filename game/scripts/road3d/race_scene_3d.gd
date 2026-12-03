@@ -1119,7 +1119,8 @@ func _process(delta: float) -> void:
 			_hud.show_banner(Tr.t("hud.go"), 1.3)
 			Haptics.pulse(200.0)                     # T-464: green light
 	_cinema.update_flash(dt)
-	var time_k: float = _dopamine.time_scale(dt) if _dopamine != null else 1.0   # T-321: pausa dramatica (online = 1)
+	if _dopamine != null:
+		_dopamine.update(dt)                         # T-321 soco da camera; T-594: a corrida nunca espera (sem congelar)
 	if online:
 		_process_online(dt)
 		return
@@ -1138,7 +1139,7 @@ func _process(delta: float) -> void:
 			cmd = Commands.make(0.0, 0.0, 0.35)          # passou da linha: deixa o caminhao frear sozinho
 		sim.set_command(player, cmd)
 		_steer_smooth = lerpf(_steer_smooth, cmd.steer, minf(8.0 * dt, 1.0))
-		_acc += dt * time_k                          # T-321: a pausa so atrasa os ticks (cada tick e o mesmo)
+		_acc += dt                                   # T-594: a corrida nunca espera na ultrapassagem (era dt * escala da pausa)
 		while _acc >= RaceSim.FIXED_DT:
 			for k in _prev.size():
 				_prev[k] = Vector2(sim.trucks[k].z, sim.trucks[k].x)

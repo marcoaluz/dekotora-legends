@@ -1,18 +1,14 @@
 class_name DramaticPause
 extends RefCounted
-## T-308 etapa 2 (A3): "pausa dramática" when the player passes the route rival / boss or makes a very close pass:
-## a short freeze (FREEZE_S), slow motion (SLOW_S at SLOW_SCALE) and a smooth return (EASE_S), plus a camera punch
-## and a white edge flash. Presentation ONLY:
-##  - offline the race scene multiplies the frame time it feeds to the fixed-step accumulator by `time_scale()`: the
-##    simulation still advances by whole 1/30 s ticks with the same commands, so every tick gives the same result as
-##    without the pause (it only arrives later on the wall clock), like the T-219 hit-stop;
-##  - online the simulation belongs to the server: `time_scale()` is always 1 and only the camera punch / flash play.
-## Deterministic: the timeline depends only on the time since the trigger. COOLDOWN_S between two pauses.
+## T-308 etapa 2 (A3): the "pausa dramática" when the player passes the route rival / boss or makes a very close pass.
+## T-594 (Marco: "retira o delay de quando faz ultrapassagem"): it no longer freezes nor slows the race. Before, the
+## race scene held the fixed-step ticks for 0.2 s and ran at 0.3x for 0.35 s more (0.53 s of race lost on the wall
+## clock at every pass of the boss). Now only the camera punch and the white edge flash remain: they start on the same
+## frame as the overtake and never touch the time, offline or online. Presentation ONLY (the simulation never sees it).
+## Deterministic: the timeline depends only on the time since the trigger. COOLDOWN_S between two punches.
 
-const FREEZE_S: float = 0.2
-const SLOW_S: float = 0.35
-const SLOW_SCALE: float = 0.3
-const EASE_S: float = 0.2
+const HOLD_S: float = 0.12                # full strength right after the pass
+const FADE_S: float = 0.45                # then it fades out
 const COOLDOWN_S: float = 6.0
 const PUNCH_FOV: float = 7.0              # degrees narrower at the peak
 
@@ -24,14 +20,14 @@ var _since_last: float = 1e9
 
 
 func total() -> float:
-	return FREEZE_S + SLOW_S + EASE_S
+	return HOLD_S + FADE_S
 
 
 func active() -> bool:
 	return t >= 0.0 and t < total()
 
 
-## Starts a pause (ignored while one runs or during the cooldown). Returns true if it started.
+## Starts a punch (ignored while one runs or during the cooldown). Returns true if it started.
 func trigger() -> bool:
 	if not enabled or active() or _since_last < COOLDOWN_S:
 		return false
@@ -41,36 +37,20 @@ func trigger() -> bool:
 	return true
 
 
-## Advances by the real frame time `delta`; returns the scale for the simulation time of this frame (offline).
-func advance(delta: float) -> float:
+## Advances by the real frame time `delta` (camera punch / flash only: the race time is never scaled).
+func advance(delta: float) -> void:
 	_since_last += delta
 	if t < 0.0:
-		return 1.0
-	var s: float = scale_at(t)
+		return
 	t += delta
 	if t >= total():
 		t = -1.0
-	return 1.0 if online else s
 
 
-## Time scale at `x` seconds after the trigger (pure).
-static func scale_at(x: float) -> float:
-	if x < 0.0:
-		return 1.0
-	if x < FREEZE_S:
-		return 0.0
-	if x < FREEZE_S + SLOW_S:
-		return SLOW_SCALE
-	if x < FREEZE_S + SLOW_S + EASE_S:
-		var k: float = (x - FREEZE_S - SLOW_S) / EASE_S
-		return lerpf(SLOW_SCALE, 1.0, k * k * (3.0 - 2.0 * k))
-	return 1.0
-
-
-## 0..1 strength of the camera punch / flash now (peak at the freeze, fading through the slow part).
+## 0..1 strength of the camera punch / flash now (peak right after the pass, then fading).
 func strength() -> float:
 	if not active():
 		return 0.0
-	if t < FREEZE_S:
+	if t < HOLD_S:
 		return 1.0
-	return clampf(1.0 - (t - FREEZE_S) / (SLOW_S + EASE_S), 0.0, 1.0)
+	return clampf(1.0 - (t - HOLD_S) / FADE_S, 0.0, 1.0)

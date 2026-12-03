@@ -1,7 +1,7 @@
 extends TestCase
 ## T-321 (T-308 etapa 2 ligada na corrida): the style combo counts in the REAL race scene (race3d.tscn) and resets on a
-## hit, the HUD meter appears/disappears (and Opções hides it), the dramatic pause only delays the ticks (the
-## simulation is the same), vibration follows Opções, the combo meter has its own place on the HUD (PC and phone),
+## hit, the HUD meter appears/disappears (and Opções hides it), the dramatic pause is camera only (T-594: it never
+## holds the ticks), vibration follows Opções, the combo meter has its own place on the HUD (PC and phone),
 ## the server room counts the combo the same way every time and puts the best chain in the result, and the rival
 ## reacts at x5, x10, x20.
 
@@ -97,7 +97,9 @@ func test_combo_counts_in_the_race_and_resets_on_a_hit() -> void:
 	race.free()
 
 
-func test_dramatic_pause_holds_ticks_but_not_the_simulation() -> void:
+## T-594 (was "holds ticks"): the dramatic pause no longer holds the race: the ticks keep coming every frame, only the
+## camera takes the punch.
+func test_dramatic_pause_never_holds_the_ticks() -> void:
 	var race: Node = _race()
 	if race._dopamine == null:
 		race.free()
@@ -109,47 +111,12 @@ func test_dramatic_pause_holds_ticks_but_not_the_simulation() -> void:
 	check(d.pause.enabled, "pausa ligada nas opcoes")
 	check(d.pause.trigger(), "pausa disparou")
 	var tick0: int = sim.tick
-	_frames(race, 9)                                 # 0,15 s: dentro do congelamento de 0,2 s
-	check_eq(sim.tick, tick0, "congelado: nenhum tick no congelamento")
+	_frames(race, 12)                                # 0,2 s = 6 ticks de 1/30 s
+	check(sim.tick >= tick0 + 5, "a corrida continua andando durante o soco (%d ticks em 0,2 s)" % (sim.tick - tick0))
 	check(race._fov_punch > 0.0, "a camera leva o soco (FOV menor)")
 	_frames(race, 60)
-	check(sim.tick > tick0 + 10, "depois volta a andar (%d ticks)" % (sim.tick - tick0))
-	check(not d.pause.active(), "a pausa acabou em 1 s")
+	check(not d.pause.active(), "o soco acabou em 1 s")
 	race.free()
-	# Same commands per tick, with and without a pause in the middle: the same race tick by tick.
-	var a := RaceSim.new(Track.make_test_track(), TrafficSim.Density.NORMAL, 21)
-	var b := RaceSim.new(Track.make_test_track(), TrafficSim.Density.NORMAL, 21)
-	for s in [a, b]:
-		s.add_truck(0.0, 0.0)
-		s.add_truck(40.0, 0.5)
-		s.trucks[1].is_bot = true
-	var bots: Array[BotDriver] = [BotDriver.new(1, 5, 0.5), BotDriver.new(1, 5, 0.5)]
-	var p := DramaticPause.new()
-	var acc: float = 0.0
-	var frame: int = 0
-	while a.tick < 300:
-		if frame == 40:
-			p.trigger()
-		acc += (1.0 / 60.0) * p.advance(1.0 / 60.0)
-		while acc >= RaceSim.FIXED_DT and a.tick < 300:
-			acc -= RaceSim.FIXED_DT
-			_tick(a, bots[0])
-		frame += 1
-	while b.tick < 300:
-		_tick(b, bots[1])
-	check(frame > 600 + 20, "com a pausa levou mais quadros (%d)" % frame)
-	for k in 2:
-		check_near(a.trucks[k].z, b.trucks[k].z, 1e-6, "caminhao %d na mesma posicao" % k)
-		check_near(a.trucks[k].speed, b.trucks[k].speed, 1e-6, "caminhao %d na mesma velocidade" % k)
-	check_eq(a.traffic.cars.size(), b.traffic.cars.size(), "transito igual")
-
-
-func _tick(s: RaceSim, bot: BotDriver) -> void:
-	var steer: float = 0.4 if (s.tick / 60) % 3 == 1 else 0.0
-	s.set_command(0, Commands.make(steer, 1.0, 0.0))
-	s.set_command(1, bot.command_for(s, 1, RaceSim.FIXED_DT))
-	s.step()
-	s.drain_events()
 
 
 func test_options_turn_off_the_pause_and_the_meter() -> void:
