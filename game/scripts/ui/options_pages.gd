@@ -88,6 +88,14 @@ static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:
 				s.menu_bg = bgs[i]
 				p.menu_bg_changed.emit())
 	OptionsKit.hint(g, Tr.t("options.menu_bg_hint"))
+	var sizes: Array = [Tr.t("options.ui_size_auto") % roundi(UiScale.auto_factor_here() * 100.0)]   # T-586
+	for k in range(1, UiScale.SIZES.size()):
+		sizes.append("%d%%" % roundi(UiScale.SIZES[k] * 100.0))
+	OptionsKit.choice(g, Tr.t("options.ui_size"), sizes, clampi(int(s.ui_size), 0, sizes.size() - 1),
+			func(i: int) -> void:
+				s.ui_size = i
+				UiScale.apply(p.get_tree()))
+	OptionsKit.hint(g, Tr.t("options.ui_size_hint"))
 	var qs: Array = [Tr.t("options.quality_low"), Tr.t("options.quality_mid"), Tr.t("options.quality_high")]
 	if UltraLook.available():                 # T-189: Ultra so no PC (Forward+)
 		qs.append(Tr.t("options.quality_ultra"))

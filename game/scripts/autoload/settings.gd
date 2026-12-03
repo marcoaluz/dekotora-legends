@@ -53,6 +53,7 @@ var boss_difficulty: int = 1           # T-313: Campanha, chefes 0 facil, 1 norm
 var combo_hud: bool = true              # T-321: combo de estilo na tela da corrida (o combo e o bonus contam mesmo escondido)
 var fx_drama: bool = true               # T-321: pausa dramatica (congela 0,2 s + camera lenta curta; so apresentacao)
 var fx_ui_reduce: bool = false          # T-328: reduzir efeitos da interface (sem tremor, piscar de neon, reflexo que passeia)
+var ui_size: int = 0                    # T-586: tamanho da interface (UiScale.SIZES): 0 automatico (celular maior, PC 1.0)
 var voice_subs: int = 1                 # T-309: legenda das falas 0 desligada, 1 portugues, 2 ingles (nunca japones na tela)
 ## T-309: idiomas da interface (game/data/i18n/<id>.json). pt-BR e o padrao.
 const LANGUAGES: Array[String] = ["pt-BR", "en"]
@@ -107,6 +108,7 @@ func _ready() -> void:
 				elif cur is String:
 					set(kv[0], kv[1])
 	quality = UltraLook.clamp_quality(quality)    # Ultra so com Forward+ (celular: Compatibility -> Alta no maximo)
+	UiScale.watch(get_tree())                     # T-586: menus e garagem maiores no celular (um ponto so)
 
 
 ## T-362: the last device used (keyboard/mouse, gamepad, touch) is known in every screen.
@@ -210,6 +212,7 @@ func load_settings(path: String = PATH) -> void:
 	cockpit_view = bool(cfg.get_value("camera", "cockpit_view", cockpit_view))
 	cockpit_sway = clampi(int(cfg.get_value("camera", "cockpit_sway", cockpit_sway)), 0, 2)
 	boss_difficulty = clampi(int(cfg.get_value("game", "boss_difficulty", boss_difficulty)), 0, 2)
+	ui_size = clampi(int(cfg.get_value("graphics", "ui_size", ui_size)), 0, UiScale.SIZES.size() - 1)
 	if not DevAccess.allowed():
 		_drop_test_options()
 
@@ -278,6 +281,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("camera", "cockpit_view", cockpit_view)
 	cfg.set_value("camera", "cockpit_sway", cockpit_sway)
 	cfg.set_value("game", "boss_difficulty", boss_difficulty)
+	cfg.set_value("graphics", "ui_size", ui_size)
 	cfg.save(path)
 
 

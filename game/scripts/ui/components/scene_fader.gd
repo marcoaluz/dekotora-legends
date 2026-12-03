@@ -164,6 +164,7 @@ func _run(path: String) -> void:
 	await get_tree().process_frame                 # the portrait is drawn once before the build blocks the loop
 	_phase = LoadPlan.Phase.BUILD
 	get_viewport().disable_3d = _had_3d
+	UiScale.apply(get_tree(), path)                # T-586: the new scene is built already at its UI size
 	get_tree().change_scene_to_packed(packed)
 	await get_tree().process_frame
 	await _wait_staged_build()

@@ -114,13 +114,16 @@ static func build_subs(grid: GridContainer, tab: String, current: String, on_pic
 		n.queue_free()
 	var subs: Array = subs_of(tab)
 	grid.columns = 3 if subs.size() > 3 else 2       # T-273: MODELO tem 3 (Carroceria, Cabine, Salvos): 2 colunas, sem cortar o nome
+	var dense: bool = UiScale.compact() and subs.size() > 6   # T-586: celular com interface grande: 2 linhas, sem icone
+	if dense:
+		grid.columns = 4
 	grid.visible = subs.size() > 1
 	for s in subs:
 		var id: String = String(s[0])
 		var label: String = Tr.t(String(s[1])).to_upper()
 		if bool(badge.get(id, false)):
 			label = "• " + label
-		var b: Button = GarageKeys.key(label, String(s[2]), id == current, 26, 11, false)
+		var b: Button = GarageKeys.key(label, "" if dense else String(s[2]), id == current, 26, 11, false)
 		b.name = "Sub_" + id
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT

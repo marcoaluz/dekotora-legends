@@ -2506,3 +2506,13 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
   Só na versão de teste; usa `user://account/demo/` e o Supabase falso.
 - `credits.json` é gerado por `python tools/build_legal_pages.py`.
 - Teste do Supabase falso: `python -I tools/test_account_deletion_t542.py`.
+
+## Tamanho da interface no celular (T-586)
+
+- UM ponto: `UiScale` (`scripts/ui/ui_scale.gd`) muda `get_tree().root.content_scale_factor`. Automático: PC 1,0; celular 3,6 / altura em polegadas (1,0..1,35).
+  Chamado por `Settings._ready` (`UiScale.watch`), por `SceneFader` antes de trocar de cena e no `scene_changed`. Corrida (`UiScale.NATIVE_SCENES`) = 1,0.
+- `UiScaleFit` (nó na raiz) baixa o fator por tela se os containers de cima pedem mais que a tela (`needed_size`, `fit_factor`). Log: `-- --ui-scale-log` (`UISCALE_T586`).
+- `UiScale.compact()` = tela com menos de 465 unidades de altura (só com fator grande; PC nunca): use para apertar partes fixas (garagem: 4 colunas nas subabas, miniatura 44).
+- Opção `Settings.ui_size` (0 auto, 1 100%, 2 115%, 3 130%) em Opções > Gráficos. Capturas do celular: `bash tools/capture_t586.sh PASTA 1.3 1200x540 [telas]` (`EXTRA=--ui-scale-log`).
+- Armadilha: não chame um método de `_set` num Node (é o `Object._set(StringName, Variant)`): o script não compila e derruba os autoloads.
+- Tela nova: precisa caber em 960x540 E não depender de altura fixa; com 1,3 o celular vê ~923x415 (o `UiScaleFit` reduz, mas então a tela não cresce).

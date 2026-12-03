@@ -100,7 +100,8 @@ func _ready() -> void:
 	_text_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text_l.size_flags_vertical = Control.SIZE_FILL
 	_text_l.add_theme_font_override("font", UiTheme.heading_font(true, -0.12))
-	_text_l.add_theme_font_size_override("font_size", font_px if font_px > 0 else (10 if small else 18))
+	var small_px: int = 12 if UiScale.compact() else 10   # T-586: Opcoes/Diario/Sair legiveis no celular
+	_text_l.add_theme_font_size_override("font_size", font_px if font_px > 0 else (small_px if small else 18))
 	_text_l.add_theme_color_override("font_color", Color("#2a1208") if dark else Color("#f6ecd4"))
 	_text_l.add_theme_color_override("font_outline_color", Color(1, 0.95, 0.85, 0.35) if dark else Color(0.03, 0.02, 0.05, 0.9))
 	_text_l.add_theme_constant_override("outline_size", 3 if dark else 5)

@@ -12,6 +12,7 @@ const COLS: int = 2
 ## T-382 (pedido do Marco): raridades com moldura de neon no cartao (so visual) e a cor do neon.
 const NEON_RARITIES: Dictionary = {"rara": Color(1.0, 0.25, 0.75)}
 const THUMB_H: float = 58.0
+const THUMB_H_COMPACT: float = 44.0             # T-586: celular com interface grande (UiScale.compact): cabe 1 linha inteira
 
 
 static func grid() -> GridContainer:
@@ -40,7 +41,7 @@ static func card(info: Dictionary, on_tap: Callable, on_accept: Callable) -> Pan
 	c.add_child(v)
 	var dim: bool = st == State.LOCKED or st == State.UNFIT
 	var th: PanelContainer = PartThumbs.frame(String(info.get("kind", "parts")), String(info.get("thumb", id)),
-			String(info.get("fallback", "other")), THUMB_H, dim)
+			String(info.get("fallback", "other")), THUMB_H_COMPACT if UiScale.compact() else THUMB_H, dim)
 	v.add_child(th)
 	var over := HBoxContainer.new()                 # por cima da miniatura: raridade (esq.) e selo do estado (dir.)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
