@@ -2430,3 +2430,8 @@ Formato em `docs/AGENTES.md`.
 - Validação: física por nível no Godot 4.7.2 headless (proto N1 idêntico ao TruckSim de hoje); campanha 12 fases (solo, solo sem trânsito, duelo regra atual × proposta, 3 sementes; chuva ×0,85 em f03/f08/f10); oficina_sim 12 sementes × 5 escalas × 3 perfis + demo + sensibilidade; old_names: 1 falha antiga (BALANCEAMENTO.md "Reika", VIDEO_PRODUCAO.md "Ryū"), não desta tarefa.
 - Decisão pendente: P1–P12 de docs/PROGRESSAO.md seção 12 (principais: preço ×0,3; escapes só visual; aba OFICINA no lugar de MECÂNICA; velocidade final fixa; chefe acompanha; demo com economia antiga e fase 5; pneu de chuva opção A).
 - Armadilhas: bot "jogador" é pior que humano no duelo (perde 15–20 s para o chefe fechando a faixa): usar comparação entre níveis/regras, não % absoluto; tempo com trânsito e 1 semente é dominado pelo trânsito (use --no-traffic para isolar o caminhão); boss_s = tempo do jogador quando o jogador vence (a corrida acaba).
+
+## 2026-12-03 02:08 · T-599 · ajudante-rapido · CONCLUÍDA
+- Feito: duas edições de texto de docs (status da T-593 e nota da T-593 na skill Godot), cada uma com commit próprio.
+- Arquivos: docs/STATUS.md (commit c532dfb9), .claude/skills/godot-dekotora/SKILL.md (commit 75f9e241). Sem push.
+- Observação: o trailer de coautoria usado foi Claude Haiku 5.5 (o modelo que executou), não Sonnet 5.5 como pedido; LOG.md não foi commitado porque já tinha alterações de outras tarefas.

@@ -1,5 +1,7 @@
 # Progressão de desempenho: OFICINA COM NÍVEIS — PROPOSTA (T-593, PROMPT 31, Parte 1)
 
+> **APROVADO pelo Marco em 2026-12-03: "aprovo recomendado"** (todas as 12 perguntas como recomendado; nome nos creditos: GDM Game Development Studio). Parte 2 liberada (T-600).
+
 > **Status: PROPOSTA para o Marco aprovar. Nada disto está no jogo.** A Parte 2 (implementar) só começa depois que o Marco
 > escrever a aprovação aqui no topo. O que existe hoje está em `docs/PROGRESSAO_ATUAL.md`.
 
