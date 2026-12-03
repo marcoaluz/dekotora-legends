@@ -51,7 +51,7 @@ var voice_volume: float = AudioMixDef.default_of("voice_volume")   # T-276: volu
 var voice_strong: bool = true           # T-276: "Falas fortes" (desligado = so as educadas, de respeito e confiantes)
 var boss_difficulty: int = 1           # T-313: Campanha, chefes 0 facil, 1 normal, 2 dificil (BossTuning)
 var combo_hud: bool = true              # T-321: combo de estilo na tela da corrida (o combo e o bonus contam mesmo escondido)
-var fx_drama: bool = true               # T-321: pausa dramatica (congela 0,2 s + camera lenta curta; so apresentacao)
+var fx_drama: bool = true               # T-321: pausa dramatica (T-594: so soco da camera e clarao na ultrapassagem; a corrida nao para)
 var fx_ui_reduce: bool = false          # T-328: reduzir efeitos da interface (sem tremor, piscar de neon, reflexo que passeia)
 var ui_size: int = 0                    # T-586: tamanho da interface (UiScale.SIZES): 0 automatico (celular maior, PC 1.0)
 var voice_subs: int = 1                 # T-309: legenda das falas 0 desligada, 1 portugues, 2 ingles (nunca japones na tela)
