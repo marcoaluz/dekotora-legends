@@ -329,7 +329,7 @@ func test_credits_screen() -> void:
 	var dlg: DialogoDekotora = CreditsView.open(_root())
 	check(dlg != null and dlg.name == "CreditsDialog", "dialog opens")
 	var list: VBoxContainer = dlg.find_child("CreditsList", true, false) as VBoxContainer
-	check(list != null and list.get_child_count() == (d["intro"] as Array).size(), "credits page")
+	check(list != null and list.get_child_count() == (d["intro"] as Array).size() + 2, "credits page (T-595: logo + studio line first)")
 	(dlg.find_child("CreditsTab_notices", true, false) as Button).pressed.emit()
 	var godot: Button = dlg.find_child("Notice_Godot Engine", true, false) as Button
 	check(godot != null, "one key per licence")

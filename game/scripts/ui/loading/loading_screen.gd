@@ -12,6 +12,7 @@ extends CanvasLayer
 const TIPS_PER_SCREEN: int = 8
 const FADE_IN_S: float = 0.15
 const EDGE: float = 24.0             # margin from the screen edge (base 960x540; the guide asks >= 14) + safe area
+const BRAND_LOGO_H: float = 52.0     # T-595: company logo under the game name (top left)
 
 var kind: int = LoadPlan.Kind.OTHER
 var revealed: bool = false
@@ -176,7 +177,7 @@ func _view_size() -> Vector2:
 	return r.size if r.size.x > 0.0 else Vector2(960, 540)
 
 
-## The game name, small and discreet (top left): chrome display letters + the subtitle.
+## The game name, small and discreet (top left): chrome display letters + the subtitle; under it the company logo (T-595).
 func _brand(x: float, y: float) -> Control:
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -185,6 +186,11 @@ func _brand(x: float, y: float) -> Control:
 	var t := KitPalette.label(Tr.t("game.title"), KitPalette.display(true), 20, Color(KitPalette.CHROME, 0.78))
 	box.add_child(t)
 	box.add_child(KitPalette.label(Tr.t("game.subtitle").to_upper(), KitPalette.text(true), 11, Color(KitPalette.TEXT_DIM, 0.8)))
+	var gap := Control.new()                                   # T-595: the company logo, small, under the game name
+	gap.custom_minimum_size.y = 10.0
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(gap)
+	box.add_child(BrandLogo.make(BRAND_LOGO_H))
 	return box
 
 

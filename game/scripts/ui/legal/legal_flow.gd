@@ -28,6 +28,7 @@ var scroll: ScrollContainer
 var body: VBoxContainer
 var message: Label
 var foot: HBoxContainer
+var brand: TextureRect                     # T-595: company logo, bottom left (hidden when a wide plate would cover it)
 var _width: float = 600.0
 var _start: String = ""
 
@@ -95,6 +96,7 @@ func _ready() -> void:
 	foot.add_theme_constant_override("separation", 10)
 	v.add_child(foot)
 	resized.connect(_fit)
+	brand = BrandLogo.attach_corner(self, BrandLogo.CORNER_H, _brand_room)   # T-595: company logo, bottom left
 	_prepare_forced()
 	show_step(_start if _start != "" else LegalGate.needed_step())
 
@@ -244,3 +246,11 @@ func _fit() -> void:
 	var fixed: float = plate.get_combined_minimum_size().y
 	var avail: float = size.y - 2.0 * MARGIN - ins.position.y - ins.size.y - fixed
 	scroll.custom_minimum_size.y = clampf(need, 60.0, maxf(avail, 60.0))
+	if brand != null:
+		brand.visible = brand.texture != null and _brand_room(Rect2(brand.position, brand.size))
+
+
+## T-595: the corner logo shows only beside the plate (centred), never under it (the 860-unit guardian plate).
+func _brand_room(r: Rect2) -> bool:
+	var w: float = maxf(plate.size.x, plate.custom_minimum_size.x) if plate != null else 0.0
+	return r.end.x + 8.0 <= (size.x - w) * 0.5

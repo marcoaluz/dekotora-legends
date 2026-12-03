@@ -1,0 +1,21 @@
+LOGO_T595 abriu
+LOAD_T208 fader_escuro                 +  101 ms  (total   101 ms)
+LOAD_T473 tela apareceu na leitura: 312 ms
+LOGO_T595 fechou: 2131 ms
+LOAD_T208 cena_lida                    + 3958 ms  (total  4059 ms)
+LOAD_T208 cena_montada                 + 7135 ms  (total 11194 ms)
+LOAD_T473 main_menu.tscn: total 11356 ms, tela 11.04 s
+ERROR: BUG: Unreferenced static string to 0: luminance_buffers
+ERROR: BUG: Unreferenced static string to 0: color_upscaled
+ERROR: BUG: Unreferenced static string to 0: quarter_texture
+ERROR: BUG: Unreferenced static string to 0: sky_buffers
+ERROR: BUG: Unreferenced static string to 0: half_texture
+ERROR: BUG: Unreferenced static string to 0: back_color
+ERROR: BUG: Unreferenced static string to 0: back_depth
+ERROR: BUG: Unreferenced static string to 0: VRS
+ERROR: BUG: Unreferenced static string to 0: _request_gizmo_for_id
+ERROR: BUG: Unreferenced static string to 0: markers
+ERROR: BUG: Unreferenced static string to 0: _compression
+ERROR: BUG: Unreferenced static string to 0: _enter_world
+ERROR: BUG: Unreferenced static string to 0: servers
+ERROR: BUG: Unreferenced static string to 0: .

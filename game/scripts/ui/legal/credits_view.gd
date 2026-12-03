@@ -1,13 +1,14 @@
 class_name CreditsView
 extends RefCounted
 ## T-542: "Créditos e licenças" inside the game (Opções > Conta > Idade e termos), a DialogoDekotora with two keys:
-## Créditos (who made what: engine, fonts, icons, textures, sounds, models, AI tools) and Licenças (the third-party
+## Créditos (T-595: the company logo and name first; then who made what: engine, fonts, icons, textures, sounds, models, AI tools) and Licenças (the third-party
 ## licence texts the OFL / MIT / ISC ask to ship with the game; one key per block, the text opens under it).
 ## Data: res://data/legal/credits.json, written by tools/build_legal_pages.py from the same lists as the site page
 ## creditos.html and the THIRD_PARTY_NOTICES.txt of the Windows installer (*.json goes into every export; no source).
 
 const PATH := "res://data/legal/credits.json"
 const BOX := Vector2(580, 250)
+const STUDIO_LOGO_H: float = 84.0        # T-595: company logo on top of the Créditos page
 
 
 static func data() -> Dictionary:
@@ -57,6 +58,7 @@ static func show_page(list: VBoxContainer, d: Dictionary, page: String) -> void:
 		list.remove_child(c)
 		c.queue_free()
 	if page == "credits":
+		_studio(list)
 		for line in d.get("intro", []) as Array:
 			list.add_child(_text(String(line), 14))
 		return
@@ -75,6 +77,18 @@ static func show_page(list: VBoxContainer, d: Dictionary, page: String) -> void:
 					c.queue_free()
 			else:
 				holder.add_child(_text(String(block.get("text", "")), 11, KitPalette.TEXT_DIM, true)))
+
+
+## T-595: who made the game, first on the Créditos page: the company logo and its name.
+static func _studio(list: VBoxContainer) -> void:
+	var logo: TextureRect = BrandLogo.make(STUDIO_LOGO_H)
+	logo.name = "StudioLogo"
+	logo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	list.add_child(logo)
+	var l: Label = _text(Tr.t("credits.studio"), 15, KitPalette.GOLD)
+	l.name = "StudioLine"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	list.add_child(l)
 
 
 static func _text(t: String, px: int, col: Color = KitPalette.TEXT, mono: bool = false) -> Label:

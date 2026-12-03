@@ -4,6 +4,8 @@ extends Node
 ## Argumentos de teste do cliente:
 ##   --bot-client --join=<codigo> --ip=<ip> --port=<porta> --name=<nome> --create  (cliente automatico headless)
 
+const MENU_SCENE := "res://scenes/menu/main_menu.tscn"
+
 var is_server: bool = false
 
 
@@ -30,7 +32,7 @@ func _ready() -> void:
 		bot.name = "BotClient"
 		add_child(bot)
 		return
-	var target: String = "res://scenes/menu/main_menu.tscn"
+	var target: String = MENU_SCENE
 	if CreatorGate.allowed(args):             # T-314: -- --creator abre o editor de rivais (so com o editor nesta build)
 		target = CreatorGate.EDITOR_SCENE
 	elif CreatorGate.flag_on(args):
@@ -40,4 +42,9 @@ func _ready() -> void:
 			target = a.substr(7)
 			LoadClock.go()                    # T-208: mede o carregamento (LOAD_T208)
 	var tree: SceneTree = get_tree()
-	(func() -> void: SceneFader.go(tree, target)).call_deferred()   # T-473: opening of the game with the loading screen
+	# T-595: after the boot splash (game name) the company logo covers the first ~2 s; the menu loads under it
+	var logo: bool = target == MENU_SCENE and CompanySplash.wanted(args)
+	(func() -> void:
+		if logo:
+			CompanySplash.open(tree)
+		SceneFader.go(tree, target)).call_deferred()   # T-473: opening of the game with the loading screen

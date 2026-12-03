@@ -4,7 +4,7 @@ extends Control
 ## loading behind it. The key art chosen by Marco (logo painted in) fills the screen (TitleLayout keeps the truck and
 ## the logo whole on 16:9 and 20:9). T-550: ENTRAR / TOQUE PARA JOGAR is the painted CAMPANHA banner of the menu
 ## (MenuBanner), centred at the bottom under the logo; a tap or click anywhere also enters. Bottom left: the account,
-## discreet ("Jogando como convidado" / "Conta Google: <nome>") and the app version. T-551: once linked, the Google
+## discreet ("Jogando como convidado" / "Conta Google: <nome>") and the app version, under the company logo (T-595). T-551: once linked, the Google
 ## key goes away and the "Conta Google vinculada" plate shows at the bottom left (T-553). The session is remembered (Account keeps it encrypted): entering never asks for Google again.
 ## Bottom right: optional key "Ligar ao Google" (guest) / "Entrar com Google" (guest only on this device), never required; hidden
 ## on the first opening (the welcome screen right after this one asks) and without the Supabase config.
@@ -31,6 +31,7 @@ var google_button: Button
 var linked_badge: PanelContainer           # T-551: "Conta Google vinculada" (the link key goes away)
 var account_line: Label
 var version_line: Label
+var brand: TextureRect                     # T-595: company logo, bottom left above the account line and the version
 var _art: Texture2D
 var _left: VBoxContainer
 var _right: HBoxContainer
@@ -85,7 +86,9 @@ func _build() -> void:
 	_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_left.add_theme_constant_override("separation", 2)
 	add_child(_left)
-	linked_badge = AccountLinked.plate(Tr.t("title.linked_badge"), 32.0, 15)   # T-553: bottom left, over the name
+	brand = BrandLogo.make(BrandLogo.CORNER_H)        # T-595: who made the game, above the account and the version
+	_left.add_child(brand)
+	linked_badge =AccountLinked.plate(Tr.t("title.linked_badge"), 32.0, 15)   # T-553: bottom left, over the name
 	_left.add_child(linked_badge)
 	account_line = _line(15, KitPalette.TEXT, true)
 	account_line.name = "AccountLine"

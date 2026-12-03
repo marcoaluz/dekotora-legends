@@ -12,6 +12,7 @@ var google_button: Button
 var guest_button: Button
 var cancel_button: Button
 var status: Label
+var brand: TextureRect                  # T-595: company logo in the bottom-left corner
 var _account: Node
 
 
@@ -69,6 +70,7 @@ func _ready() -> void:
 		GarageKeys.style(google_button, false)          # grey key: it cannot be the inviting one
 		status.text = Tr.t("legal.cloud_off") if not LegalGate.online_ok() else Tr.t("account.err.no_config")   # T-541
 	(guest_button if google_button.disabled else google_button).grab_focus.call_deferred()
+	brand = BrandLogo.attach_corner(self)               # T-595: company logo, bottom left (as on the title)
 
 
 func _key(txt: String, icon_name: String, primary: bool) -> Button:
