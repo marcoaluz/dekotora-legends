@@ -331,6 +331,7 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
 - Conferir um viaduto: `godot --headless --path game -s res://tools_dev/probe_overpass.gd -- --route=kanto_2_viaduct` (distância até a pista e vão livre a cada 10 m).
 - Capturas (precisam de janela, sem `--headless`): `GODOT=... bash tools/capture_t169.sh PASTA [FILTRO] [extras]`. FILTRO é um trecho do nome (ex.: `montanha`, `arvore`, `night`); `all` = tudo. Antes: `bash tools/capture_t169.sh PASTA_ANTES all --no-backdrop --no-pontes-kit`.
 - Custo: `GODOT=... bash tools/measure_t169.sh [QUADROS] [day|night]` (padrão 1500 quadros, noite). Comparar: `MEASURE_EXTRA="--no-backdrop --no-pontes-kit --no-lane-signals" bash tools/measure_t169.sh`.
+- T-583: o mar do Litoral é um plano fixo em y = -1,2 (CityBuilder._add_ground) e não acompanha a pista; ao mexer em `hill` de qualquer rota rode `godot --headless --path game -s res://tools_dev/probe_water_t583.gd` (pista x água em toda fase/frete), `-s res://tools_dev/probe_coast_time_t583.gd` (bot x calibrado) e o teste `-- --only=road_above_water`.
 
 ## Câmera livre / explorador (T-181)
 

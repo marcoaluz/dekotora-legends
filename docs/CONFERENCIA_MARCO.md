@@ -2981,3 +2981,7 @@ está jogando ("Jogando como convidado" ou "Conta Google: seu nome") e a versão
 - [ ] Opções > Controles > Idioma = English: o título mostra START / TAP TO PLAY e "Playing as a guest".
 - Pergunta: a imagem tem placas em japonês (スピード, 伝説) pintadas no cenário. Pela regra da T-309 isso é "mundo" (placa
   neon), então ficou. Se preferir uma versão sem elas, gere/peça uma variante da imagem.
+
+## T-583 · estrada dentro da água (2026-12-02) — A CONFERIR
+
+Fase 3 da demo (Takeshi), do meio para o fim: a estrada não fica mais debaixo do mar. Teste: jogar a fase e conferir que há asfalto o tempo todo, com o mar só à direita.
