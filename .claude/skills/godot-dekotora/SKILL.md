@@ -2517,3 +2517,11 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
 - Opção `Settings.ui_size` (0 auto, 1 100%, 2 115%, 3 130%) em Opções > Gráficos. Capturas do celular: `bash tools/capture_t586.sh PASTA 1.3 1200x540 [telas]` (`EXTRA=--ui-scale-log`).
 - Armadilha: não chame um método de `_set` num Node (é o `Object._set(StringName, Variant)`): o script não compila e derruba os autoloads.
 - Tela nova: precisa caber em 960x540 E não depender de altura fixa; com 1,3 o celular vê ~923x415 (o `UiScaleFit` reduz, mas então a tela não cresce).
+
+## Logo da empresa (T-595)
+
+- `CompanySplash` (`scripts/ui/company_splash.gd`, camada 110): tela do logo GDM, ~2 s, pulável. Aberta em `main.gd` junto com `SceneFader.go`. Flags: `--logo`, `--no-logo`, `--logo-shot=ABS.png` (captura), `--quit-after-logo`.
+- `BrandLogo.make(h)` / `BrandLogo.attach_corner(tela)` (`scripts/ui/components/brand_logo.gd`): logo pequeno no canto. Usado no carregamento, título, idade/termos, boas-vindas e no topo de Créditos e licenças.
+- Teste: `-- --only=splash_logo_t595`.
+- Capturas: `bash tools/capture_t595.sh PASTA 1200x540 1|1.3`.
+- Tela nova de captura que não deve mostrar o logo: acrescente o prefixo em `TitleLayout.SKIP_PREFIXES` ou `CompanySplash.SKIP_EXTRA`.
