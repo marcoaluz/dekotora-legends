@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-592 | Garagem no celular: botao USAR/COMPRAR fixo no topo da ficha (cabine, bau, pecas), menu suspenso que corta cartoes, caixa do Oyassan cobrindo a tela (Marco 2026-12-03; prints em docs/print_tela) | T-585/T-586 | difícil | especialista | em andamento | 2026-12-03 | |
 | T-591 | Prints da garagem no celular (docs/print_tela, 2026-12-03): botao de usar cabine/bau fica abaixo da dobra da ficha tecnica (so rolando); confirma hipotese da T-585 | Marco | fácil | coordenador | concluída | 2026-12-03 | 2026-12-03 |
 | T-590 | Anotar docs da T-586 (STATUS e CONFERENCIA) | T-586 | fácil | ajudante-rapido | concluída | 2026-12-03 | 2026-12-03 |
 | T-589 | Capturas da tela do celular pelo adb até 23h30 (Marco 2026-12-03): vigia em D:/DEV/tmp_claude/vigia_celular.sh; celular não aparece no adb ainda | Marco | fácil | coordenador | em andamento | 2026-12-03 | |
