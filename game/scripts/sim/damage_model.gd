@@ -27,7 +27,7 @@ static func impact_damage(delta_v: float, other_mass: float) -> float:
 ## `scuff` (T-436): quanto esta batida lateral risca os murais (1 = batida inteira; encosto entre caminhoes: menos).
 static func apply_impact(truck: TruckSim, zone: String, amount: float, scuff: float = 1.0) -> Array[String]:
 	var broken: Array[String] = []
-	var remaining: float = amount
+	var remaining: float = amount * truck.damage_mult     # T-600: chassi e protecao (1 = de fabrica)
 	if zone == "left" or zone == "right":
 		truck.side_hits += 1
 		truck.side_scuff += scuff

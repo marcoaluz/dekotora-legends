@@ -2,6 +2,8 @@ class_name PerfCatalog
 extends RefCounted
 ## T-600: reading the workshop data (data/performance/). Pure (no node, no Input): used by the garage, the profile, the
 ## server and the simulation setup. Numbers come only from the .tres (PerfLevelDef, PerfTuning).
+## LIGHT on purpose (TruckConfig -> PerfApply -> here): no EcoGame / EconomyFlags / GameEdition (they would close a compile
+## cycle through the UI). Prices, switches and the edition cap are in PerfRules.
 
 const DIR := "res://data/performance/"
 
@@ -29,18 +31,6 @@ static func level_def(cat: String, n: int) -> PerfLevelDef:
 ## Highest level that exists in the data (5).
 static func data_max() -> int:
 	return PerfTuning.current().max_level
-
-
-## Highest level this edition sells and uses (demo: 3, EditionDef.perf_max_level; full game: 5).
-static func max_level() -> int:
-	var cap: int = int(GameEdition.current().perf_max_level)
-	return clampi(cap, 1, data_max()) if cap > 0 else data_max()
-
-
-## Price in yen the player pays for level `n` (the .tres base price through the economy curve).
-static func price(cat: String, n: int) -> int:
-	var d: PerfLevelDef = level_def(cat, n)
-	return EcoGame.mech_price(d.price) if d != null else 0
 
 
 ## Every category at level `n`.
@@ -71,15 +61,3 @@ static func mean(levels: Dictionary) -> float:
 		s += float(f[c])
 	return s / maxf(float(f.size()), 1.0)
 
-
-## Switches (data/economy/flags.tres; Options > Advanced; `--eco=` in debug builds). Off = the old MECANICA, as before.
-static func on() -> bool:
-	return EconomyFlags.is_on("progressao_desempenho")
-
-
-static func locks_on() -> bool:
-	return on() and EconomyFlags.is_on("progressao_travas_campanha")
-
-
-static func equal_room_on() -> bool:
-	return on() and EconomyFlags.is_on("progressao_sala_igual")

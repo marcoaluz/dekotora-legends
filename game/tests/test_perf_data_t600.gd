@@ -32,9 +32,9 @@ func test_prices_and_locks() -> void:
 	EconomyFlags.use_for_tests(EconomyFlags.all_on())
 	var want: Array[int] = [0, 26000, 66000, 158000, 330000]
 	for n in range(1, 6):
-		check_eq(PerfCatalog.price("engine", n), want[n - 1], "preco N%d com a curva nova" % n)
+		check_eq(PerfRules.price("engine", n), want[n - 1], "preco N%d com a curva nova" % n)
 	EconomyFlags.use_for_tests(EconomyFlags.new())
-	check_eq(PerfCatalog.price("tires", 2), 6500, "economia de hoje: preco base")
+	check_eq(PerfRules.price("tires", 2), 6500, "economia de hoje: preco base")
 	EconomyFlags.use_for_tests(null)
 
 
@@ -86,9 +86,9 @@ func test_tuning_and_demo_cap() -> void:
 	check_eq(tu.equal_room_level, 3, "sala igual = N3")
 	check_eq(tu.band_of("f01"), Vector2i(1, 2), "faixa do chefe f01")
 	check_eq(tu.band_of("f12"), Vector2i(3, 5), "faixa do chefe f12")
-	check_eq(PerfCatalog.max_level(), 5, "jogo completo: ate N5")
+	check_eq(PerfRules.max_level(), 5, "jogo completo: ate N5")
 	GameEdition.use_for_tests(GameEdition.demo_def())
-	check_eq(PerfCatalog.max_level(), 3, "demo: ate N3")
+	check_eq(PerfRules.max_level(), 3, "demo: ate N3")
 	GameEdition.use_for_tests(null)
 	check_eq(PerfCatalog.full({"engine": 9, "tires": "x"}), {"tires": 1, "engine": 5, "turbo": 1, "brakes": 1, "suspension": 1,
 			"chassis": 1}, "full() completa e prende os niveis")

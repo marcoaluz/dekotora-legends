@@ -104,6 +104,14 @@ var jolt_t: float = 0.0
 var jolt_side: int = 0                  # onde bateu: -1 esquerda, 0 frente, +1 direita (para que lado balanca)
 var jolts: int = 0                      # batidas que custaram velocidade (testes/estatistica)
 var top_speed: float = 0.0              # T-485: maior velocidade da corrida (m/s; so estatistica, nao muda a fisica)
+## T-600: niveis da Oficina (PerfApply, data/performance/). Os valores padrao (1 / 0) = a fisica de antes, bit a bit.
+var grip_mult: float = 1.0              # pneus: aderencia
+var brake_mult: float = 1.0             # freios: forca do freio de servico
+var escape_add: float = 0.0             # suspensao: + no ponto de perder a faixa (1,30 + isto)
+var slide_mult: float = 1.0             # suspensao: deslize para fora raspando o pneu
+var lane_exp_mult: float = 1.0          # suspensao: peso pesa menos na troca de faixa (expoente do lane_mass_factor)
+var damage_mult: float = 1.0            # chassi: dano recebido (DamageModel.apply_impact)
+var engine_kg: float = 0.0              # peso do motor dentro de `mass` (o nivel de Motor troca o motor e o peso)
 
 
 func set_mass(parts_kg: float = 0.0, cargo_kg_: float = DEFAULT_CARGO) -> void:
@@ -123,7 +131,12 @@ func inertia_mass() -> float:
 ## T-219: quanto a massa deixa a troca de faixa mais lenta (1 = caminhao de referencia de 12 t). Mais leve que a
 ## referencia ganha no maximo LANE_LIGHT_MAX (o Canter ja tem a agilidade dele).
 func lane_mass_factor() -> float:
-	return clampf(pow(MASS_REF / inertia_mass(), TruckFeel.current().sim_lane_mass_exp), 0.4, LANE_LIGHT_MAX)
+	return clampf(pow(MASS_REF / inertia_mass(), TruckFeel.current().sim_lane_mass_exp * lane_exp_mult), 0.4, LANE_LIGHT_MAX)
+
+
+## T-600: velocidade / velocidade segura em que o caminhao perde a faixa (1,30; a suspensao leva ate 1,40).
+func escape_ratio() -> float:
+	return CurveGrip.ESCAPE_RATIO + escape_add
 
 
 func set_loadout(parts: Array[Dictionary]) -> void:
@@ -132,6 +145,7 @@ func set_loadout(parts: Array[Dictionary]) -> void:
 	for p in parts:
 		p["broken"] = false
 		w += float(p["weight"])
+	engine_kg = 0.0                          # T-600: pecas so (o motor de fabrica nao pesa a mais)
 	set_mass(w)
 	refresh_damage_effects()
 
@@ -241,7 +255,7 @@ func curve_warning(track: Track) -> float:
 
 
 func grip() -> float:
-	return pow(MASS_REF / mass, 0.3)
+	return pow(MASS_REF / mass, 0.3) * grip_mult       # T-600: pneus (grip_mult 1 = so o peso, como antes)
 
 
 ## Em tranco depois de bater no transito (T-152)? A folga absorve o arredondamento do snapshot.
@@ -282,8 +296,9 @@ func step(dt: float, cmd: Commands, track: Track) -> void:
 	# 0) curva: quanto acima da velocidade segura (raspa o pneu, desliza ate 0,5 m, escapa acima de +30%)
 	var curve: float = track.curve_at(z)
 	curve_ratio = CurveGrip.ratio(speed, curve, grip())
-	skid = CurveGrip.skid(curve_ratio)
-	escaping = curve_ratio > CurveGrip.ESCAPE_RATIO
+	var esc: float = escape_ratio()                         # T-600: suspensao (1,30 de fabrica)
+	skid = CurveGrip.skid_at(curve_ratio, esc)
+	escaping = curve_ratio > esc
 	# 1) longitudinal: tracao - arrasto - rolamento - freio - ladeira - atrito do pneu na curva
 	var force: float = engine.step(dt, throttle, speed, draft * DRAFT_SPEED_BONUS)
 	if force > 0.0:
@@ -293,8 +308,8 @@ func step(dt: float, cmd: Commands, track: Track) -> void:
 	var resist: float = DRAG * speed * speed + ROLLING_RESISTANCE * mass * GRAVITY
 	if speed > 0.0:
 		force -= resist
-	force -= cmd.brake * BRAKE_FORCE * (1.0 if speed > 0.0 else 0.0)
-	var accel: float = force / inertia_mass() - GRAVITY * track.hill_at(z) * 0.5 - CurveGrip.scrub_decel(curve_ratio)
+	force -= cmd.brake * BRAKE_FORCE * brake_mult * (1.0 if speed > 0.0 else 0.0)   # T-600: freios
+	var accel: float = force / inertia_mass() - GRAVITY * track.hill_at(z) * 0.5 - CurveGrip.scrub_decel_at(curve_ratio, esc)
 	speed = maxf(speed + accel * dt, 0.0)
 	# barra de Passing: enche em alta velocidade, esvazia enquanto usada
 	passing_active = cmd.passing and passing_charge > 0.02
@@ -312,11 +327,11 @@ func step(dt: float, cmd: Commands, track: Track) -> void:
 	var feel: TruckFeel = TruckFeel.current()
 	var authority: float = minf(speed / 6.0, 1.0) * grip() * (0.0 if escaping else 1.0)
 	var vmax: float = feel.sim_lane_max_vel * agility
-	var target_x: float = Lanes.X[lane] + CurveGrip.slide_x(curve, curve_ratio)
+	var target_x: float = Lanes.X[lane] + CurveGrip.slide_x_at(curve, curve_ratio, esc, slide_mult)
 	var heavy: float = lane_mass_factor()                  # T-219: bau cheio / pecas pesadas trocam mais devagar
 	var desired: float = clampf((target_x - x) * feel.sim_lane_gain * agility * heavy, -vmax, vmax) * authority
 	lateral_vel += (desired - lateral_vel) * minf(feel.sim_steer_response * agility * heavy * dt, 1.0)
-	var push: float = CurveGrip.escape_push(curve, curve_ratio)
+	var push: float = CurveGrip.escape_push_at(curve, curve_ratio, esc)
 	x += (lateral_vel + push + steer_pull * steer_pull_dir) * dt
 	x = clampf(x, -1.6, 1.6)   # limite fisico (fora do acostamento)
 	# 4) avanco

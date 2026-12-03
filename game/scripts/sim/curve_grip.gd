@@ -37,12 +37,22 @@ static func ratio(speed: float, curve: float, grip: float) -> float:
 
 ## Tyre squeal 0..1: 0 at the safe speed, 1 at the escape limit.
 static func skid(ratio_: float) -> float:
-	return clampf((ratio_ - 1.0) / (ESCAPE_RATIO - 1.0), 0.0, 1.0)
+	return skid_at(ratio_, ESCAPE_RATIO)
+
+
+## T-600: the same with the truck's own escape ratio (suspension level: 1,30 .. 1,40). `esc` = ESCAPE_RATIO = skid().
+static func skid_at(ratio_: float, esc: float) -> float:
+	return clampf((ratio_ - 1.0) / (esc - 1.0), 0.0, 1.0)
 
 
 ## Outward offset (x units) the lane controller accepts while scrubbing. Curve > 0 turns right: slides to -x.
 static func slide_x(curve: float, ratio_: float) -> float:
 	return -signf(curve) * skid(ratio_) * MAX_SLIDE_M / Track.ROAD_HALF_WIDTH_M
+
+
+## T-600: slide with the truck's escape ratio and slide multiplier (suspension). esc = ESCAPE_RATIO, mult 1 = slide_x().
+static func slide_x_at(curve: float, ratio_: float, esc: float, mult: float) -> float:
+	return -signf(curve) * skid_at(ratio_, esc) * MAX_SLIDE_M * mult / Track.ROAD_HALF_WIDTH_M
 
 
 ## Speed lost to scrubbing (m/s^2). Above the escape limit the tyres slide and brake less.
@@ -54,9 +64,22 @@ static func scrub_decel(ratio_: float) -> float:
 
 ## Outward lateral speed (x/s) while escaping (0 below ESCAPE_RATIO).
 static func escape_push(curve: float, ratio_: float) -> float:
-	if ratio_ <= ESCAPE_RATIO:
+	return escape_push_at(curve, ratio_, ESCAPE_RATIO)
+
+
+## T-600: with the truck's escape ratio (suspension). esc = ESCAPE_RATIO = escape_push().
+static func escape_push_at(curve: float, ratio_: float, esc: float) -> float:
+	if ratio_ <= esc:
 		return 0.0
-	return -signf(curve) * (ESCAPE_PUSH + ESCAPE_GAIN * (ratio_ - ESCAPE_RATIO))
+	return -signf(curve) * (ESCAPE_PUSH + ESCAPE_GAIN * (ratio_ - esc))
+
+
+## T-600: speed lost to the tyres with the truck's escape ratio. Between the old limit (1,30) and the truck's own (up to
+## 1,40) the tyres keep scrubbing as hard as at the old limit (the suspension forgives, it is not a speed upgrade).
+static func scrub_decel_at(ratio_: float, esc: float) -> float:
+	if ratio_ > esc:
+		return SLIDE_DECEL
+	return scrub_decel(minf(ratio_, ESCAPE_RATIO))
 
 
 ## Warning 0..1 for the HUD: worst ratio from here to WARN_LOOK_S ahead (0 = fine, 1 = will escape).
