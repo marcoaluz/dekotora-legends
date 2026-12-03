@@ -887,9 +887,18 @@ func _spawn_field() -> void:
 				ph = String(rtruck["horn"])
 			_horns[i] = ph if ph != "" else HornCatalog.rival_horn(_sound_seed(i))   # T-173: sem buzina na peca = sorteio
 			_bots.append(BotDriver.new(diff, 100 + i, g.y, i == 1 and rival != null))
+			var perf_on: bool = PerfRules.on() and gs.rival_test.is_empty()   # T-600: rivais acompanham o jogador
+			var player_lv: Dictionary = gs.truck_descriptor().get("perf", {}) as Dictionary
 			if i == 1 and rival != null and rival.boss and _stage() != null:   # T-313: chefe da Campanha
-				var bp: Dictionary = BossSetup.apply(t, _bots[_bots.size() - 1], gs.truck_descriptor(), int(Settings.boss_difficulty))
-				print("CHEFE_T313 %s nivel=%d torque+%.0f%%" % [rival.id, int(Settings.boss_difficulty), float(bp["power_bonus"]) * 100.0])
+				var bp: Dictionary = BossSetup.apply(t, _bots[_bots.size() - 1], gs.truck_descriptor(), int(Settings.boss_difficulty), not perf_on)
+				if perf_on:
+					var blv: int = RivalPerf.boss_level(player_lv, String(_stage().id), int(Settings.boss_difficulty))
+					PerfApply.apply(t, PerfCatalog.uniform(blv))
+					print("CHEFE_T600 %s dificuldade=%d nivel_oficina=%d" % [rival.id, int(Settings.boss_difficulty), blv])
+				else:
+					print("CHEFE_T313 %s nivel=%d torque+%.0f%%" % [rival.id, int(Settings.boss_difficulty), float(bp["power_bonus"]) * 100.0])
+			elif perf_on:                                    # T-600: rival de frete / corrida rapida = nivel do jogador - 1
+				PerfApply.apply(t, RivalPerf.rival_levels(player_lv))
 		node.set_headlights(tod.headlights)
 		var pattern: String = LightPatterns.IDS[i % LightPatterns.IDS.size()]
 		if i == 0:
