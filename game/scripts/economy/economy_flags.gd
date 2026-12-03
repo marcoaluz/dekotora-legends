@@ -27,6 +27,9 @@ const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "est
 ## Tests: true = only flags.tres (or the instance given to use_for_tests); no user file, no command line.
 static var testing: bool = false
 static var _active: EconomyFlags = null
+## Test runner only (`-- --eco-base=a,b`, T-600): these switches on as if flags.tres said so, to run the whole suite with
+## a feature on without editing the shared flags.tres. null = flags.tres.
+static var base_override: EconomyFlags = null
 
 
 ## The flags in force (cached; reset_cache() after changing a source).
@@ -87,6 +90,8 @@ static func cmdline_override() -> String:
 
 
 static func _base() -> EconomyFlags:
+	if base_override != null:
+		return base_override.duplicate() as EconomyFlags
 	var f: EconomyFlags = load(PATH) as EconomyFlags if ResourceLoader.exists(PATH) else null
 	return f.duplicate() as EconomyFlags if f != null else EconomyFlags.new()
 

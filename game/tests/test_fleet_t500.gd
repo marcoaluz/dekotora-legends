@@ -133,6 +133,9 @@ func test_paid_cab_one_per_truck_and_canter_uses_none() -> void:
 
 
 func test_edit_any_truck_and_mechanics_per_truck() -> void:
+	var eco: EconomyFlags = EconomyFlags.current().duplicate() as EconomyFlags
+	eco.progressao_desempenho = false               # T-600: motor/turbo por item so sem a Oficina com niveis (com ela,
+	EconomyFlags.use_for_tests(eco)                 # os niveis por caminhao: test_perf_profile_t600)
 	_on()
 	var store: ProfileStore = _store()
 	var gs: Node = _gs(store, "TST500MC")
@@ -155,6 +158,7 @@ func test_edit_any_truck_and_mechanics_per_truck() -> void:
 	check_eq(String(gs.profile["turbo"]), "turbo_none", "Definir como principal nao troca o que se edita")
 	store.release_all()
 	_off()
+	EconomyFlags.use_for_tests(null)
 
 
 func test_migration_copies_mechanics_and_units() -> void:

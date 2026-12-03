@@ -113,6 +113,9 @@ func test_only_kit_fonts_and_every_glyph_exists() -> void:
 
 
 func test_plates_glass_keys_and_lamps() -> void:
+	var eco: EconomyFlags = EconomyFlags.current().duplicate() as EconomyFlags
+	eco.progressao_desempenho = false               # T-600: a aba MECANICA de cartoes (com a Oficina ela vira OFICINA)
+	EconomyFlags.use_for_tests(eco)
 	var scene: Node = _open()
 	for k in ["left_panel", "right_panel"]:
 		var sb: StyleBox = (scene._ui[k] as Control).get_theme_stylebox("panel")
@@ -135,6 +138,7 @@ func test_plates_glass_keys_and_lamps() -> void:
 	check((view.get_theme_stylebox("normal") as GarageKitStyle).led_on, "vista atual da camera com a lampada acesa")
 	check(scene._ui["day"] is MetalSwitch, "noite = interruptor de metal")
 	scene.free()
+	EconomyFlags.use_for_tests(null)
 
 
 func test_one_neon_per_screen_and_the_price_tag() -> void:

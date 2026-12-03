@@ -20,7 +20,8 @@ func test_flags_load_and_are_all_off() -> void:
 	check(f != null, "flags.tres carrega")
 	for n in EconomyFlags.NAMES:
 		check(not bool(f.get(n)), "interruptor %s desligado por padrao" % n)
-		check(not EconomyFlags.is_on(n), "nos testes, %s desligado" % n)
+		var forced: bool = EconomyFlags.base_override != null and bool(EconomyFlags.base_override.get(n))   # T-600: --eco-base=
+		check(not EconomyFlags.is_on(n) or forced, "nos testes, %s desligado" % n)
 	EconomyFlags.use_for_tests(EconomyFlags.all_on())
 	check(EconomyFlags.is_on("combustivel"), "use_for_tests liga")
 	EconomyFlags.reset_cache()

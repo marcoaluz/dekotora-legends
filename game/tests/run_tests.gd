@@ -26,6 +26,14 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--only="):
 			only = a.substr(7)
+		elif a.begins_with("--eco-base="):         # T-600: -- --eco-base=progressao_desempenho,... = suite com esses interruptores
+			var eb := EconomyFlags.new()           # ligados no lugar do flags.tres (regressao "ligado" sem mexer no arquivo)
+			for n in a.substr(11).split(",", false):
+				if n.strip_edges() in EconomyFlags.NAMES:
+					eb.set(n.strip_edges(), true)
+			EconomyFlags.base_override = eb
+			EconomyFlags.reset_cache()
+			print("ECO_BASE: ", eb.summary())
 	for file in files:
 		if not (file.begins_with("test_") and file.ends_with(".gd")) or file == "test_case.gd":
 			continue

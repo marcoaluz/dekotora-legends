@@ -139,7 +139,7 @@ static func sheet(box: VBoxContainer, scr: Node, cat: String) -> void:
 	var seg: PerfSegments = PerfSegments.make(cur, top, PerfCatalog.data_max(), why, 12.0)
 	seg.name = "SheetSegments"
 	box.add_child(seg)
-	# bars: before / after (the next level of this category), between all-N1 and all-N5 of THIS truck
+	# bars: before / after (the next level of this category), on the fixed scale of tuning.tres (bar_ref)
 	var lv_n: Dictionary = lv.duplicate()
 	if has_next:
 		lv_n[cat] = nxt

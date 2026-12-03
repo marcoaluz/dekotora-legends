@@ -121,6 +121,9 @@ func test_paid_box_in_use_shows_slot_and_buys_another() -> void:
 
 
 func test_mechanics_tab_is_the_truck_in_editing() -> void:
+	var eco: EconomyFlags = EconomyFlags.current().duplicate() as EconomyFlags
+	eco.progressao_desempenho = false                 # T-600: MECANICA (motor por item) so existe sem a Oficina com niveis;
+	EconomyFlags.use_for_tests(eco)                   # os niveis por caminhao: test_perf_profile_t600
 	var gs: Node = _prep()
 	check(gs.buy_mech("eng_v8") and gs.install_mech("eng_v8"), "V8 no principal")
 	gs.fleet_do("fleet_add", "1:leve")
@@ -134,3 +137,4 @@ func test_mechanics_tab_is_the_truck_in_editing() -> void:
 	check(v8 != null and int(v8.get_meta("state", -1)) == GarageCards.State.OWNED, "o V8 e seu, mas esta no outro")
 	check_eq(String(gs.truck_descriptor()["engine"]), "eng_v8", "a corrida usa o V8 do principal")
 	_close(scene)
+	EconomyFlags.use_for_tests(null)

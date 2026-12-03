@@ -105,6 +105,7 @@ func test_tampered_client_is_refused() -> void:
 	check_eq(int((desc["perf"] as Dictionary)["engine"]), 1, "descritor do cliente com N5 ignorado")
 	check_eq(int((desc["perf"] as Dictionary)["brakes"]), 2, "servidor usa os niveis do perfil dele")
 	check_eq(String(desc["paint"]), "#112233", "a tinta continua aceita")
+	host.free()                                   # Node fora da arvore: sem isso vaza no fim dos testes
 	store.release_all()
 	EconomyFlags.use_for_tests(null)
 

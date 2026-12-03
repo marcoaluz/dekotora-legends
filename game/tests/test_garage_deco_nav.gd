@@ -94,7 +94,7 @@ func test_categories_are_fixed_and_cover_every_slot() -> void:
 	var subs: GridContainer = scene._ui["subs"]
 	check(subs.visible and not _inside_scroll(subs), "subcategorias fixas, fora da rolagem (sempre a mao)")
 	check(not _inside_scroll(scene._ui["tabs"]), "abas fora da rolagem")
-	check_eq(subs.get_child_count(), (GarageCategories.SUBS["parts"] as Array).size(), "Frente, Teto, Lateral, Traseira, Rodas, Interior, Pintura, Luzes, Adesivos")
+	check_eq(subs.get_child_count(), GarageCategories.subs_of("parts").size(), "Frente, Teto, Lateral, Traseira, Rodas, Interior, Pintura, Luzes, Adesivos (T-600: + Escape, Som, Buzina com a Oficina)")
 	var covered: Array[String] = []
 	for sub in GarageCategories.AREA_SUBS:
 		covered.append_array(GarageCategories.slots_of(gs, sub))
