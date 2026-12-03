@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PerfLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/perf_level_def.gd" id="1_perf"]
+
+[resource]
+script = ExtResource("1_perf")
+category = &"engine"
+level = 4
+name_key = "perf.engine.n4"
+price = 39500
+lock_stage = "f06"
+engine_id = "eng_i6_race"

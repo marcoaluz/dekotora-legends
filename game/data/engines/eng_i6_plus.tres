@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EngineDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/engine_def.gd" id="1_eng"]
+
+[resource]
+script = ExtResource("1_eng")
+id = &"eng_i6_plus"
+display_key = "engine.eng_i6_plus"
+weight_kg = 40.0
+max_torque_nm = 1550.0
+redline_rpm = 2400.0
+price = 6500
+sound_set = "eng_i6_std"

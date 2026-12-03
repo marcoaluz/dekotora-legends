@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PerfLevelDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/perf_level_def.gd" id="1_perf"]
+
+[resource]
+script = ExtResource("1_perf")
+category = &"suspension"
+level = 1
+name_key = "perf.suspension.n1"
+price = 0
+escape_add = 0.0
+slide_mult = 1.0
+lane_exp_mult = 1.0

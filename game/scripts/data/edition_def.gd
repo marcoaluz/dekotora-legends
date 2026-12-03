@@ -21,6 +21,9 @@ extends Resource
 @export var freeze_economy: bool = false
 ## T-584: true = the freight market hides the freight routes without a music file (the data stays; only the list hides).
 @export var freight_needs_music: bool = false
+## T-600: highest workshop level sold and used in this edition (demo: 3; 0 = every level of the data, full game).
+## Only hides/limits: a full-game save with N5 keeps it and races with N3 in the demo.
+@export var perf_max_level: int = 0
 
 
 func is_full() -> bool:

@@ -13,3 +13,4 @@ all_done_key = "demo.all_done"
 locked_key = "demo.stage_locked"
 freeze_economy = true
 freight_needs_music = true
+perf_max_level = 3
