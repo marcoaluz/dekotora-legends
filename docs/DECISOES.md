@@ -4681,3 +4681,7 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 ## 2026-12-02 · T-584 · Fretes e música na demo
 
 - T-584 (2026-12-02): na demo, o mercado de fretes esconde rota de frete sem arquivo de música (`EditionDef.freight_needs_music`, ligada só em `data/edition/demo.tres`); o jogo completo mostra todas. Hoje as 10 rotas têm música, nenhuma escondida.
+
+## 2026-12-03 · T-592 · Garagem no celular: botão de ação fixo
+
+- T-592 (2026-12-03): na garagem, os botões de ação da ficha (USAR/COMPRAR/INSTALAR/REMOVER/VENDER/REPARAR) ficam numa barra fixa embaixo da ficha (`GarageActionBar`, nó `SheetFoot`), igual ao ACEITAR do mercado de fretes; a ficha técnica rola por cima. A lista de encaixes da Decoração abre no lugar dos cartões. `ScrollMoreHint` mostra sombra + seta âmbar quando uma lista continua.
