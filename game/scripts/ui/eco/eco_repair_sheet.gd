@@ -66,8 +66,7 @@ static func item(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 		var c2: int = gs.system_repair_cost(id)
 		GarageSheet.stat(box, "shield", Tr.t("garage.state_label"), String(dt[0]), dt[1])
 		GarageSheet.stat(box, "coins", Tr.t("eco.pay_now"), Tr.yen(c2), GarageStyle.GOLD)
-		GarageSheet.section(box, "garage.sheet_actions")
-		var sb: Button = GarageSheet.primary(box, Tr.t("eco.repair_pay", [Tr.yen(c2)]), "wrench")
+		var sb: Button = GarageSheet.primary(GarageSheet.actions(box), Tr.t("eco.repair_pay", [Tr.yen(c2)]), "wrench")
 		sb.disabled = gs.money() < c2
 		sb.pressed.connect(func() -> void:
 			if gs.repair_system(id):
@@ -81,14 +80,14 @@ static func item(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 	GarageSheet.stat(box, "shield", Tr.t("garage.state_label"), String(dt[0]), dt[1])
 	GarageSheet.stat(box, "clock", Tr.t("eco.free_wait"), EcoGame.wait_text(roundi(mins * 60.0)), KitPalette.CYAN)
 	GarageSheet.stat(box, "coins", Tr.t("eco.pay_now"), Tr.yen(cost), GarageStyle.GOLD)
-	GarageSheet.section(box, "garage.sheet_actions")
-	var fb: Button = GarageSheet.primary(box, Tr.t("eco.repair_free", [EcoGame.wait_text(roundi(mins * 60.0))]), "wrench")
+	var ab: VBoxContainer = GarageSheet.actions(box)   # T-592: barra fixa embaixo da ficha
+	var fb: Button = GarageSheet.primary(ab, Tr.t("eco.repair_free", [EcoGame.wait_text(roundi(mins * 60.0))]), "wrench")
 	fb.name = "RepairFree"
 	fb.pressed.connect(func() -> void:
 		if gs.repair_part_free(id):
 			AudioBus.play_ui("ui_repair")
 			scr.mechanic_say("shop_queue", true))
-	var pb: Button = GarageSheet.secondary(box, Tr.t("eco.repair_pay", [Tr.yen(cost)]), "coins")
+	var pb: Button = GarageSheet.secondary(ab, Tr.t("eco.repair_pay", [Tr.yen(cost)]), "coins")
 	pb.name = "RepairPay"
 	pb.disabled = gs.money() < cost or cost <= 0
 	pb.pressed.connect(func() -> void:
@@ -97,7 +96,7 @@ static func item(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 			scr.mechanic_say("shop_paid", true))
 	if bool(gs.profile["owned"][id]["broken"]):
 		var price: int = EcoGame.part_price(d)
-		var nb: Button = GarageSheet.secondary(box, "%s  %s" % [Tr.t("garage.buy_new"), Tr.yen(price)], "package")
+		var nb: Button = GarageSheet.secondary(ab, "%s  %s" % [Tr.t("garage.buy_new"), Tr.yen(price)], "package")
 		nb.disabled = gs.money() < price
 		nb.pressed.connect(func() -> void: gs.buy_new_replacement(id))
 	box.add_child(GarageStyle.text(Tr.t("eco.repair_formula"), 11, GarageStyle.DIM))

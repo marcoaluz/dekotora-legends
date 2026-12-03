@@ -148,10 +148,12 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 			screen.preview_paint(a.substr(16))
 		elif a.begins_with("--cat="):                       # T-271: subcategoria da aba
 			out["cat"] = a.substr(6)
+		elif a.begins_with("--sel="):                       # T-592: item escolhido na lista (ficha dele nas capturas)
+			out["sel"] = a.substr(6)
 		elif a == "--slot-list":                            # T-272 e3: lista de encaixes do lugar aberta (capturas)
 			out["slot_list"] = true
 		elif a.begins_with("--left-scroll=") or a.begins_with("--right-scroll="):   # T-338: rola a lista/ficha antes do print
-			var side: String = "_left" if a.begins_with("--left") else "_right"
+			var side: String = "_left" if a.begins_with("--left") else "_sheet"   # T-592: o que rola na ficha
 			var val: String = a.get_slice("=", 1)
 			var px: int = 100000 if val == "end" else int(val)
 			screen.get_tree().create_timer(4.0).timeout.connect(func() -> void:

@@ -4,7 +4,7 @@ extends RefCounted
 ## do encaixe aberto, na lista da esquerda. `scr` = tela da garagem (garage_screen.gd).
 
 ## Lugar do caminhao: seletor compacto do encaixe (anterior / nome + lista / proximo) e os cartoes do encaixe aberto.
-## A lista de encaixes abre logo embaixo (sem janela) ao tocar no nome; escolher um fecha a lista.
+## A lista de encaixes abre logo embaixo (sem janela) ao tocar no nome, no lugar dos cartoes (T-592); escolher um fecha.
 static func build(scr: Node) -> void:
 	var gs: Node = scr.gs
 	var left: VBoxContainer = scr._left
@@ -47,41 +47,8 @@ static func build(scr: Node) -> void:
 	nx.pressed.connect(func() -> void: scr._pick_slot(slots[(i + 1) % slots.size()], true))
 	row.add_child(nx)
 	if many and (scr._slot_list or cur == ""):
-		var grid := GridContainer.new()
-		grid.name = "SlotList"
-		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 4)
-		grid.add_theme_constant_override("v_separation", 3)
-		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var sc := TouchScroll.new()                    # T-333: rola sozinha quando nao cabe (nunca empurra a tela)
-		sc.name = "SlotListScroll"
-		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		sc.add_child(grid)
-		fixed.add_child(sc)
-		var room := func() -> void: _fit_list(scr, sc, grid)
-		grid.minimum_size_changed.connect(room)
-		sc.resized.connect(room)
-		var vp: Viewport = fixed.get_viewport()             # janela redimensionada / celular girado: recalcula
-		if vp != null:
-			vp.size_changed.connect(room)
-			sc.tree_exiting.connect(func() -> void:
-				if vp.size_changed.is_connected(room):
-					vp.size_changed.disconnect(room))
-		room.call()
-		for slot in slots:
-			var inst: String = gs.installed_id(slot)
-			var b: Button = GarageStyle.chip_button(Tr.t("slot." + slot), "circle-check" if inst != "" else "", slot == cur, 26)
-			b.name = "Slot_" + slot
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			GarageKeys.fit(b, 11, 10, true)              # T-333: nome comprido quebra em 2 linhas (nao corta)
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.tooltip_text = "%s: %s" % [Tr.t("slot." + slot), Tr.t("part." + inst) if inst != "" else Tr.t("garage.empty")]
-			if inst != "":                                 # encaixe com peca instalada: visto verde (LED do kit)
-				b.add_theme_color_override("icon_normal_color", KitPalette.LED_GREEN)
-				b.add_theme_color_override("icon_focus_color", KitPalette.LED_GREEN)
-			b.pressed.connect(func() -> void: scr._pick_slot(slot, true))
-			grid.add_child(b)
-		fixed.add_child(GarageKit.groove())
+		_slot_list(scr, left, slots, cur)                 # T-592: a lista ocupa o lugar dos cartoes (nada empurrado)
+		return
 	if cur != "":
 		var holder := VBoxContainer.new()
 		holder.name = "SlotCards"
@@ -90,20 +57,35 @@ static func build(scr: Node) -> void:
 		                                                   # teto os deques do 2o nivel entram como cartoes normais
 
 
-## Altura da lista de encaixes: a da grade, mas nunca mais que o espaco que sobra na placa da esquerda (o resto da
-## coluna continua com a altura dela). Assim a lista nunca empurra a barra de baixo para fora da tela (nome longo,
-## ingles, 2 linhas); quando nao cabe, a lista rola com o dedo/roda.
-static func _fit_list(scr: Node, sc: ScrollContainer, grid: Control) -> void:
-	if not is_instance_valid(sc) or not is_instance_valid(grid) or not sc.is_inside_tree():
-		return
-	var panel: Control = scr._ui["left_panel"]
-	var column: Control = panel.get_child(0) as Control
-	var mid: Control = scr._ui["mid"]
-	var screen: Control = mid.get_parent() as Control             # coluna da tela: barra de cima, meio, barra de baixo
-	var bars: float = screen.get_combined_minimum_size().y - mid.get_combined_minimum_size().y
-	var inner: float = panel.get_viewport_rect().size.y - 16.0 - bars - 30.0   # o que a TELA deixa (nao o tamanho de agora)
-	var others: float = column.get_combined_minimum_size().y - sc.custom_minimum_size.y
-	var want: float = grid.get_combined_minimum_size().y
-	var h: float = want if inner <= 40.0 else clampf(inner - others - 4.0, minf(want, 56.0), want)
-	if absf(sc.custom_minimum_size.y - h) > 0.5:
-		sc.custom_minimum_size.y = h
+## T-592: lista de encaixes aberta = um painel de vidro (o "menu" do seletor) NA AREA DOS CARTOES, logo abaixo do
+## seletor fixo, rolando com o dedo como a lista. Antes ela abria na parte fixa e empurrava os cartoes ate sobrar uma
+## fresta (prints do celular do Marco). Escolher um encaixe (ou tocar de novo no nome) fecha e os cartoes voltam.
+static func _slot_list(scr: Node, left: VBoxContainer, slots: Array[String], cur: String) -> void:
+	var gs: Node = scr.gs
+	var drop := PanelContainer.new()
+	drop.name = "SlotListPanel"
+	drop.add_theme_stylebox_override("panel", GarageKit.glass_box(KitPalette.NIGHT).pad(5, 5, 5, 5))
+	left.add_child(drop)
+	var grid := GridContainer.new()
+	grid.name = "SlotList"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	drop.add_child(grid)
+	var h: float = 34.0 if UiScale.compact() else 30.0   # alvo de toque maior no celular
+	for slot in slots:
+		var inst: String = gs.installed_id(slot)
+		var b: Button = GarageStyle.chip_button(Tr.t("slot." + slot), "circle-check" if inst != "" else "", slot == cur, h)
+		b.name = "Slot_" + slot
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		GarageKeys.fit(b, 12, 10, true)              # T-333: nome comprido quebra em 2 linhas (nao corta)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.tooltip_text = "%s: %s" % [Tr.t("slot." + slot), Tr.t("part." + inst) if inst != "" else Tr.t("garage.empty")]
+		if inst != "":                                 # encaixe com peca instalada: visto verde (LED do kit)
+			b.add_theme_color_override("icon_normal_color", KitPalette.LED_GREEN)
+			b.add_theme_color_override("icon_focus_color", KitPalette.LED_GREEN)
+		b.pressed.connect(func() -> void: scr._pick_slot(slot, true))
+		grid.add_child(b)
+
+

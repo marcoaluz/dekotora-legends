@@ -4,7 +4,7 @@ extends RefCounted
 ## Destaque), meio em 3 areas e barra de baixo agrupada.
 ##   ESQUERDA ~27%: abas, subcategorias (fixas) e a lista com rolagem (cartoes em 2 colunas).
 ##   CENTRO   ~49%: livre para o caminhao 3D (o arraste/toque passa para o palco); etiqueta PREVIA e avisos.
-##   DIREITA  ~24%: ficha unica do item escolhido, com rolagem.
+##   DIREITA  ~24%: ficha unica do item escolhido, com rolagem; T-592: botoes de acao numa barra fixa embaixo dela.
 ##   EMBAIXO: VOLTAR | CAMERA (Frente, Lado, Traseira, Teto, Rodas) | CONTROLE (Girar, Ver em movimento, Noite).
 ## Base 960x540 com "canvas_items/expand": 1920x1080, 1600x900 e 1366x768 tem o mesmo layout (so a escala muda);
 ## no celular 20:9 a tela fica mais larga e as 3 areas crescem na mesma proporcao.
@@ -100,6 +100,7 @@ static func _left(mid: HBoxContainer, ui: Dictionary) -> void:
 	v.add_child(fixed)
 	var s: Array = _scroll("LeftScroll")
 	v.add_child(s[0])
+	ScrollMoreHint.attach(s[0])                        # T-592: cartao cortado na borda = "tem mais, arraste"
 	ui["left_fixed"] = fixed
 	ui["left_panel"] = p
 	ui["tabs"] = tabs
@@ -156,10 +157,23 @@ static func _right(mid: HBoxContainer, ui: Dictionary) -> void:
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.size_flags_stretch_ratio = RIGHT_RATIO
 	mid.add_child(p)
+	var outer := VBoxContainer.new()                   # T-592: ficha que rola + barra de acoes fixa embaixo
+	outer.name = "RightSheet"
+	outer.add_theme_constant_override("separation", 4)
+	p.add_child(outer)
 	var s: Array = _scroll("RightScroll")
-	p.add_child(s[0])
+	outer.add_child(s[0])
+	ScrollMoreHint.attach(s[0])
+	var foot := VBoxContainer.new()                    # USAR / COMPRAR / INSTALAR...: sempre a vista (como o ACEITAR
+	foot.name = "SheetFoot"                            # do mercado de fretes), onde o polegar alcanca
+	foot.add_theme_constant_override("separation", 4)
+	foot.visible = false
+	outer.add_child(foot)
+	(s[1] as Control).set_meta("sheet_foot", foot)
 	ui["right_panel"] = p
-	ui["right"] = s[1]
+	ui["right"] = outer                                # a ficha inteira (rolagem + barra): find_child acha tudo
+	ui["sheet"] = s[1]                                 # o que rola (as fichas escrevem aqui)
+	ui["sheet_foot"] = foot
 
 
 static func _bottom(vb: VBoxContainer, ui: Dictionary) -> void:

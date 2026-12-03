@@ -17,7 +17,9 @@ var _slot: String = ""                    # encaixe aberto (DECORACAO, lugares d
 var _sel: String = ""                     # item escolhido na lista (id da peca, motor, modelo, cabine, reparo)
 var _ui: Dictionary = {}
 var _left: VBoxContainer
-var _right: VBoxContainer
+var _right: VBoxContainer                 # T-592: a ficha inteira (o que rola + a barra de acoes fixa)
+var _sheet: VBoxContainer                 # T-592: o que rola na ficha (as fichas escrevem aqui)
+var _foot: VBoxContainer                  # T-592: barra de acoes fixa embaixo da ficha (GarageSheet.actions)
 var _tag: Label
 var _msg: Label
 var _tab_buttons: Dictionary = {}
@@ -50,6 +52,8 @@ func _ready() -> void:
 	_ui = GarageLayout.build(layer)
 	_left = _ui["left"]
 	_right = _ui["right"]
+	_sheet = _ui["sheet"]
+	_foot = _ui["sheet_foot"]
 	_tag = _ui["tag"]
 	_msg = _ui["msg"]
 	_wire_bottom()
@@ -342,49 +346,53 @@ func _build_slots() -> void:
 
 
 func _build_sheet() -> void:
-	_clear(_right)
+	_clear(_sheet)
+	_clear(_foot)
 	if not (_tab == "model" and _sub == "slots"):
 		stage.set_fleet_view({})                     # T-493: fora das vagas o palco mostra sempre o principal
 	match _tab:
 		"model":
 			if _sub == "slots":
-				GarageFleet.sheet(_right, self, _sel)
+				GarageFleet.sheet(_sheet, self, _sel)
 			elif _sub == "cab":
-				GarageSheetMore.cab(_right, self, _sel)
+				GarageSheetMore.cab(_sheet, self, _sel)
 			elif _sub == "saved":
-				GaragePresets.sheet(_right, self, _sel)
+				GaragePresets.sheet(_sheet, self, _sel)
 			else:
-				GarageSheetMore.body(_right, self, _sel)
+				GarageSheetMore.body(_sheet, self, _sel)
 		"parts":
 			if preview.paint_hex != "":
-				GarageSheet.paint_preview(_right, self)
+				GarageSheet.paint_preview(_sheet, self)
 			elif _sub in GarageCategories.AREA_SUBS:
 				var d: PartDef = gs.part(_sel) if _sel != "" else null
 				if d != null:
-					GarageSheet.part(_right, self, d)
+					GarageSheet.part(_sheet, self, d)
 				elif _slot != "":
-					GarageSheet.empty_slot(_right, self, _slot)
+					GarageSheet.empty_slot(_sheet, self, _slot)
 				else:
-					GarageSheet.deco_summary(_right, self)
+					GarageSheet.deco_summary(_sheet, self)
 			else:
-				_right.add_child(GarageKit.engraved(Tr.t("garage.cat." + _sub), "star", 12))
-				GarageSheet.current_style(_right, self, _sub)
-				GarageSheet.deco_summary(_right, self)
+				_sheet.add_child(GarageKit.engraved(Tr.t("garage.cat." + _sub), "star", 12))
+				GarageSheet.current_style(_sheet, self, _sub)
+				GarageSheet.deco_summary(_sheet, self)
 		"mech":
 			if _sub == "horn":
-				_right.add_child(GarageKit.engraved(Tr.t("garage.horn_title"), "bolt", 12))
-				_right.add_child(GarageStyle.text(Tr.t("garage.horn_hint"), 12, GarageStyle.DIM))
+				_sheet.add_child(GarageKit.engraved(Tr.t("garage.horn_title"), "bolt", 12))
+				_sheet.add_child(GarageStyle.text(Tr.t("garage.horn_hint"), 12, GarageStyle.DIM))
 			elif _sub == "sound":
-				GarageSounds.sheet(_right, self, _sel)
+				GarageSounds.sheet(_sheet, self, _sel)
 			else:
-				GarageSheetMore.mech(_right, self, _sub, _sel)
+				GarageSheetMore.mech(_sheet, self, _sub, _sel)
 		"repair":
 			var c: Control = _cards.get(_sel)
 			if _sel != "" and c != null:
-				GarageSheetMore.repair_item(_right, self, String(c.get_meta("repair_kind", "part")), _sel)
+				GarageSheetMore.repair_item(_sheet, self, String(c.get_meta("repair_kind", "part")), _sel)
 			else:
-				GarageSheetMore.repair_summary(_right, self)
-	GarageStyle.fade_in(_right, 0.14)
+				GarageSheetMore.repair_summary(_sheet, self)
+	_foot.visible = _foot.get_child_count() > 0     # T-592: sem acao (modelo em uso, resumo) = sem barra
+	GarageStyle.fade_in(_sheet, 0.14)
+	if _foot.visible:
+		GarageStyle.fade_in(_foot, 0.14)
 
 
 ## Toque/foco num cartao: escolhe o item, troca a ficha e (peca nao instalada) mostra a previa no caminhao.

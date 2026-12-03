@@ -72,13 +72,13 @@ static func sheet(box: VBoxContainer, scr: Node, card: String) -> void:
 	GarageSheet.price(box, st, EngineSoundShop.yen_price(sid), 0,
 		Tr.t("garage.in_use") if st == GarageCards.State.INSTALLED else (Tr.t("garage.free") if it == null else ""))
 	box.add_child(GarageStyle.text(Tr.t(EngineSoundShop.desc_key(sid)), 12, GarageStyle.TEXT))
-	GarageSheet.section(box, "garage.sheet_actions")
+	var ab: VBoxContainer = GarageSheet.actions(box)   # T-592: barra fixa embaixo da ficha
 	if st == GarageCards.State.INSTALLED:
-		var on: Button = GarageSheet.primary(box, Tr.t("garage.in_use"), "check")
+		var on: Button = GarageSheet.primary(ab, Tr.t("garage.in_use"), "check")
 		on.name = "Primary"
 		on.disabled = true
 	elif st == GarageCards.State.OWNED:
-		var use: Button = GarageSheet.primary(box, Tr.t("garage.sound_use"), "check")
+		var use: Button = GarageSheet.primary(ab, Tr.t("garage.sound_use"), "check")
 		use.name = "Primary"
 		use.pressed.connect(func() -> void:
 			if EngineSoundShop.equip(gs, sid):
@@ -86,12 +86,12 @@ static func sheet(box: VBoxContainer, scr: Node, card: String) -> void:
 				GarageHorns.preview_engine(gs, {}))
 	else:
 		var why: String = EngineSoundShop.buy_refusal(gs, sid)
-		var b: Button = GarageSheet.primary(box, Tr.t("garage.buy"), "coins")
+		var b: Button = GarageSheet.primary(ab, Tr.t("garage.buy"), "coins")
 		b.name = "Primary"
 		b.disabled = why != ""
 		b.pressed.connect(func() -> void: buy(scr, sid))
-		GarageSheet.reason(box, why)
-		_gems_button(box, scr, sid)
+		GarageSheet.reason(ab, why)
+		_gems_button(ab, scr, sid)
 	var lb: Button = GarageSheet.secondary(box, Tr.t("garage.listen"), "volume-2")
 	lb.name = "Listen"
 	lb.pressed.connect(func() -> void: GarageHorns.preview_engine(gs, {"engine_sound": sid}))

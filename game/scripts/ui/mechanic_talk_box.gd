@@ -12,6 +12,7 @@ const PIC_W: float = 74.0
 const PIC_H: float = 92.0
 const TYPE_FRACTION: float = 0.6        # the text finishes typing at 60% of the line's time
 const FADE_S: float = 0.25
+const COMPACT_PIC: float = 0.75          # T-592: photo size on a short (phone) screen
 
 var _pic: TextureRect
 var _name: Label
@@ -40,7 +41,8 @@ func _ready() -> void:
 	hb.add_theme_constant_override("separation", 10)
 	add_child(hb)
 	_pic = TextureRect.new()
-	_pic.custom_minimum_size = Vector2(PIC_W, PIC_H)
+	var k: float = COMPACT_PIC if UiScale.compact() else 1.0   # T-592: celular (interface maior) = foto menor, caixa baixa
+	_pic.custom_minimum_size = Vector2(PIC_W, PIC_H) * k
 	_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -50,16 +52,24 @@ func _ready() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 2)
 	hb.add_child(vb)
+	var top := HBoxContainer.new()                      # T-592: nome e "Toque para pular" na mesma linha (uma linha a menos)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(top)
 	_name = KitPalette.label(Tr.t("mechanic.name"), KitPalette.display(), 15, KitPalette.LED_AMBER)
-	vb.add_child(_name)
+	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_name)
+	_hint = KitPalette.label(Tr.t("mechanic.talk_hint"), KitPalette.text(), 10, KitPalette.TEXT_DIM)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(_hint)
 	_text = KitPalette.label("", KitPalette.text(true), 14, KitPalette.TEXT)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# T-592: as linhas da fala inteira ja ocupam o lugar desde a 1a letra (antes a caixa crescia enquanto digitava e o
+	# print no meio parecia texto cortado)
+	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	vb.add_child(_text)
-	_hint = KitPalette.label(Tr.t("mechanic.talk_hint"), KitPalette.text(), 10, KitPalette.TEXT_DIM)
-	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	vb.add_child(_hint)
 	_voice = AudioStreamPlayer.new()
 	_voice.bus = "Voice" if AudioServer.get_bus_index("Voice") >= 0 else "Master"
 	add_child(_voice)

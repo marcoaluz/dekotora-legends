@@ -18,6 +18,8 @@ static func body(box: VBoxContainer, scr: Node, kind: String) -> void:
 		box.add_child(th)
 		GarageInfoPanel.build(box, gs, scr.stats({}), func() -> void: scr.set_tab("parts"))
 		box.add_child(GarageStyle.text(Tr.t("body.desc." + kind), 11, GarageStyle.DIM))
+		var cur: Button = GarageSheet.primary(GarageSheet.actions(box), Tr.t("garage.use_body"), "check")
+		cur.disabled = true                           # T-592: como a cabine em uso: o tubo apagado mostra onde se troca
 		return
 	GarageSheet.header(box, "bodies", kind, "bodies", Tr.t("body." + kind), Tr.t("garage.cat.body"), null,
 			st == GarageCards.State.LOCKED)
@@ -31,19 +33,19 @@ static func body(box: VBoxContainer, scr: Node, kind: String) -> void:
 		GarageSheet.stat(box, "star", Tr.t("garage.fame_needed"), str(bd.fame_required),
 				GarageStyle.BAD if gs.fame() < bd.fame_required else GarageStyle.TEXT)
 	fleet_users(box, gs, TruckUnits.BODY, kind)       # T-500: em que outros caminhoes esta este baú
-	GarageSheet.section(box, "garage.sheet_actions")
+	var ab: VBoxContainer = GarageSheet.actions(box)   # T-592: barra fixa embaixo (USAR/COMPRAR sempre a vista)
 	var need: bool = FleetOps.needs_unit(gs, TruckUnits.BODY, kind)
 	if gs.body_owned(kind) and not need:
-		var b: Button = GarageSheet.primary(box, Tr.t("garage.use_body"), "check")
+		var b: Button = GarageSheet.primary(ab, Tr.t("garage.use_body"), "check")
 		b.pressed.connect(func() -> void: scr.pick_body(kind))
 	else:
 		var why: String = gs.can_buy_body(kind)
 		if need and gs.body_owned(kind):              # T-500: o seu esta em outro caminhao: comprar mais um (a cabine fica)
 			GarageSheet.note(box, Tr.t("fleet.need_unit_body"), KitPalette.LED_AMBER)
-		var bb: Button = GarageSheet.primary(box, Tr.t("fleet.buy_another" if need and gs.body_owned(kind) else "garage.buy"), "coins")
+		var bb: Button = GarageSheet.primary(ab, Tr.t("fleet.buy_another" if need and gs.body_owned(kind) else "garage.buy"), "coins")
 		bb.disabled = why != ""
 		bb.pressed.connect(func() -> void: scr.pick_body(kind))
-		GarageSheet.reason(box, why)
+		GarageSheet.reason(ab, why)
 
 
 static func cab(box: VBoxContainer, scr: Node, kind: String) -> void:
@@ -60,13 +62,13 @@ static func cab(box: VBoxContainer, scr: Node, kind: String) -> void:
 		GarageSheet.price(box, GarageCards.State.INSTALLED if kind == cur else GarageCards.State.OWNED, 0, 0,
 				Tr.t("garage.in_use") if kind == cur else Tr.t("garage.free"))
 	fleet_users(box, gs, TruckUnits.CAB, kind)
-	GarageSheet.section(box, "garage.sheet_actions")
 	if need:
 		GarageSheet.note(box, Tr.t("fleet.need_unit_cab"), KitPalette.LED_AMBER)
-	var b: Button = GarageSheet.primary(box, Tr.t("fleet.buy_another") if need else Tr.t("garage.use_cab"), "coins" if need else "check")
+	var ab: VBoxContainer = GarageSheet.actions(box)   # T-592: barra fixa embaixo (USAR ESTA CABINE sempre a vista)
+	var b: Button = GarageSheet.primary(ab, Tr.t("fleet.buy_another") if need else Tr.t("garage.use_cab"), "coins" if need else "check")
 	var why: String = FleetOps.text(FleetOps.buy_block(gs, TruckUnits.CAB, kind)) if need else ""
 	b.disabled = kind == cur or why != ""
-	GarageSheet.reason(box, why)
+	GarageSheet.reason(ab, why)
 	b.pressed.connect(func() -> void: scr.pick_cab(kind))
 	# T-506: a cabine nao muda mais o som do motor (o OUVIR da T-501 saiu; sons compraveis em MECANICA > SOM)
 
@@ -93,21 +95,21 @@ static func mech(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 	elif kind == "upgrade" and st == GarageCards.State.OWNED:
 		status = Tr.t("garage.off")
 	GarageSheet.price(box, st, EcoGame.mech_price(int(def.get("price"))), 0, status)
-	GarageSheet.section(box, "garage.sheet_actions")
+	var ab: VBoxContainer = GarageSheet.actions(box)   # T-592: barra fixa embaixo
 	if not gs.owns_mech(id):
 		var why: String = gs.can_buy_mech(id)
-		var b: Button = GarageSheet.primary(box, Tr.t("garage.buy"), "coins")
+		var b: Button = GarageSheet.primary(ab, Tr.t("garage.buy"), "coins")
 		b.disabled = why != ""
 		b.pressed.connect(func() -> void:
 			if gs.buy_mech(id):
 				AudioBus.play_ui("ui_buy")
 				scr.flash(Tr.t("garage.bought", [GarageLists.mech_name(kind, id)])))
-		GarageSheet.reason(box, why)
+		GarageSheet.reason(ab, why)
 	elif kind == "upgrade":
-		var t: Button = GarageSheet.primary(box, Tr.t("garage.turn_off") if gs.mech_installed(id) else Tr.t("garage.turn_on"))
+		var t: Button = GarageSheet.primary(ab, Tr.t("garage.turn_off") if gs.mech_installed(id) else Tr.t("garage.turn_on"))
 		t.pressed.connect(func() -> void: gs.install_mech(id))
 	else:
-		var bi: Button = GarageSheet.primary(box, Tr.t("garage.installed") if st == GarageCards.State.INSTALLED else Tr.t("garage.install"), "check")
+		var bi: Button = GarageSheet.primary(ab, Tr.t("garage.installed") if st == GarageCards.State.INSTALLED else Tr.t("garage.install"), "check")
 		bi.disabled = st == GarageCards.State.INSTALLED
 		bi.pressed.connect(func() -> void:
 			if gs.install_mech(id):
@@ -164,7 +166,7 @@ static func repair_summary(box: VBoxContainer, scr: Node) -> void:
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tl.custom_minimum_size = Vector2(40, 0)
 	w.add_child(tl)
-	var all: Button = GarageSheet.primary(box, Tr.t("garage.repair_all"), "wrench")
+	var all: Button = GarageSheet.primary(GarageSheet.actions(box), Tr.t("garage.repair_all"), "wrench")   # T-592: barra fixa
 	all.disabled = total <= 0 or gs.money() < 1
 	all.pressed.connect(func() -> void:
 		var spent: int = gs.repair_all()
@@ -185,8 +187,7 @@ static func repair_item(box: VBoxContainer, scr: Node, kind: String, id: String)
 		var c2: int = gs.system_repair_cost(id)
 		GarageSheet.stat(box, "shield", Tr.t("garage.state_label"), String(dt[0]), dt[1])
 		GarageSheet.stat(box, "coins", Tr.t("garage.price"), Tr.yen(c2), GarageStyle.GOLD)
-		GarageSheet.section(box, "garage.sheet_actions")
-		var sb: Button = GarageSheet.primary(box, Tr.t("garage.repair_one"), "wrench")
+		var sb: Button = GarageSheet.primary(GarageSheet.actions(box), Tr.t("garage.repair_one"), "wrench")   # T-592: barra fixa
 		sb.disabled = gs.money() < c2
 		sb.pressed.connect(func() -> void:
 			if gs.repair_system(id):
@@ -197,14 +198,14 @@ static func repair_item(box: VBoxContainer, scr: Node, kind: String, id: String)
 		var cost: int = gs.part_repair_cost(id)
 		GarageSheet.stat(box, "shield", Tr.t("garage.state_label"), String(dt[0]), dt[1])
 		GarageSheet.stat(box, "coins", Tr.t("garage.price"), Tr.yen(cost), GarageStyle.GOLD)
-		GarageSheet.section(box, "garage.sheet_actions")
-		var rb: Button = GarageSheet.primary(box, Tr.t("garage.repaint") if d.durability <= 0.0 else Tr.t("garage.repair_one"), "wrench")
+		var ab: VBoxContainer = GarageSheet.actions(box)   # T-592: barra fixa
+		var rb: Button = GarageSheet.primary(ab, Tr.t("garage.repaint") if d.durability <= 0.0 else Tr.t("garage.repair_one"), "wrench")
 		rb.disabled = gs.money() < cost
 		rb.pressed.connect(func() -> void:
 			if gs.repair_part(id):
 				AudioBus.play_ui("ui_repair"))
 		if bool(gs.profile["owned"][id]["broken"]):
-			var nb: Button = GarageSheet.secondary(box, "%s  %s" % [Tr.t("garage.buy_new"), Tr.yen(EcoGame.part_price(d))], "package")
+			var nb: Button = GarageSheet.secondary(ab, "%s  %s" % [Tr.t("garage.buy_new"), Tr.yen(EcoGame.part_price(d))], "package")
 			nb.disabled = gs.money() < EcoGame.part_price(d)
 			nb.pressed.connect(func() -> void: gs.buy_new_replacement(id))
 	box.add_child(GarageStyle.text(Tr.t("garage.repair_formula"), 11, GarageStyle.DIM))

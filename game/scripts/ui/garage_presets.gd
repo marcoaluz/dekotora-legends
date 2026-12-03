@@ -155,8 +155,8 @@ static func sheet(box: VBoxContainer, scr: Node, sel: String) -> void:
 	var from_name: String = Tr.t(("cab." if k == ProfileBuilds.CAB else "body.") + from) if from != "" else "?"
 	GarageSheet.header(box, "cabs" if k == ProfileBuilds.CAB else "bodies", from, "cabs" if k == ProfileBuilds.CAB else "bodies",
 			String(pl.get("name", sp[1])), Tr.t("garage.presets.sheet_sub." + k, [from_name]))
-	GarageSheet.section(box, "garage.sheet_actions")
-	var lb: Button = GarageSheet.primary(box, Tr.t("garage.presets.load"), "folder-open")
+	var ab: VBoxContainer = GarageSheet.actions(box)   # T-592: barra fixa embaixo da ficha
+	var lb: Button = GarageSheet.primary(ab, Tr.t("garage.presets.load"), "folder-open")
 	lb.name = "Primary"
 	lb.pressed.connect(func() -> void:
 		var res: Dictionary = gs.load_preset(k, sp[1])
@@ -169,7 +169,7 @@ static func sheet(box: VBoxContainer, scr: Node, sel: String) -> void:
 		scr.flash(Tr.t("garage.presets.loaded", [String(res["name"]), (res["install"] as Dictionary).size()])
 				+ ("" if miss == 0 else "  " + Tr.t("garage.presets.loaded_missing", [miss]))))
 	box.add_child(GarageStyle.text(Tr.t("garage.presets.load_hint." + k, [current_name(gs, k)]), 11, GarageStyle.DIM))
-	var db: Button = GarageSheet.secondary(box, Tr.t("garage.presets.delete"), "trash")
+	var db: Button = GarageSheet.secondary(ab, Tr.t("garage.presets.delete"), "trash")
 	db.name = "DeletePreset"
 	db.pressed.connect(func() -> void:              # T-466: o 2o toque e o APAGAR do DialogoDekotora (antes: "toque de novo")
 		confirm_delete = sel

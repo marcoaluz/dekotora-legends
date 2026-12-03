@@ -53,6 +53,11 @@ static func section(box: VBoxContainer, key: String) -> void:
 	box.add_child(GarageKit.engraved(Tr.t(key), String(SECTION_KAMON.get(key, "wheel"))))
 
 
+## T-592: onde vao os botoes de acao da ficha (barra fixa embaixo; GarageActionBar).
+static func actions(box: VBoxContainer) -> VBoxContainer:
+	return GarageActionBar.of(box)
+
+
 ## Acao principal da ficha: o neon da tela (desligado = tubo apagado).
 static func primary(box: Control, text: String, _icon_name: String = "") -> Button:
 	return GarageKeys.neon(box, text, _item)
@@ -112,11 +117,11 @@ static func part(box: VBoxContainer, scr: Node, d: PartDef) -> void:
 	if scr.preview.part_id == id:
 		var pv: Label = note(box, Tr.t("garage.preview_hint"), GaragePreviewUi.PREVIEW_COLOR)
 		pv.name = "PreviewNote"
-	section(box, "garage.sheet_actions")
+	var ab: VBoxContainer = actions(box)                    # T-592: barra fixa (o resto da ficha rola)
 	if top:
-		GarageDeckStack.actions(box, scr, d, st)
+		GarageDeckStack.actions(box, ab, scr, d, st)
 	else:
-		_part_actions(box, scr, d, st)
+		GarageActionBar.part(box, ab, scr, d, st)
 	if ExhaustSound.def_for(id) != null:                    # T-347: escapamento alto com som proprio: OUVIR com esta peca
 		var lb: Button = secondary(box, Tr.t("garage.listen"), "volume-2")
 		lb.name = "Listen"
@@ -182,63 +187,6 @@ static func _notes(box: VBoxContainer, gs: Node, d: PartDef, slot: String) -> vo
 		note(box, Tr.t("garage.stack_moved")).name = "StackMoved"
 	if slot == RoofBox.SLOT and not installed and gs.stack_ok():   # T-338: o deque de cima sai (2o nivel e um so)
 		note(box, Tr.t("garage.stack_swap_box", [Tr.t("part." + gs.top_id())]), KitPalette.LED_AMBER).name = "StackSwap"
-
-
-static func _part_actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
-	var gs: Node = scr.gs
-	var id: String = String(d.id)
-	if not gs.owns(id):
-		var why: String = gs.can_buy(d)
-		var b: Button = primary(box, Tr.t("garage.buy_install"), "check")   # o preco esta na linha de estado, logo acima
-		b.disabled = why != ""
-		b.pressed.connect(func() -> void: scr.buy_install(id))
-		reason(box, why)
-		var only: Button = secondary(box, Tr.t("garage.buy_only"), "package")
-		only.name = "BuyOnly"
-		only.disabled = why != ""
-		only.pressed.connect(func() -> void: scr.shop.buy_only(d))
-	elif st != GarageCards.State.INSTALLED:
-		var bi: Button = primary(box, Tr.t("garage.install"), "check")
-		bi.disabled = gs.can_install(id) != ""                # T-272 etapa 3: mesma regra do GameState/servidor
-		bi.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_select")
-			gs.install(id))
-	if st != GarageCards.State.INSTALLED:                   # T-272 etapa 3 (P9): avisa o que sai ao instalar (grade x frisos)
-		for s in PartRules.conflicts_of(String(d.slot)):
-			if gs.installed_id(String(s)) != "":
-				var sw: Label = note(box, Tr.t("garage.exclusive_swap", [Tr.t("part." + gs.installed_id(String(s)))]), KitPalette.LED_AMBER)
-				sw.name = "ExclusiveSwap"
-		if String(d.slot) in ["front_bumper", "front_lip"] and gs.installed_id("aux_lights") != "":   # T-272 e4a (P14); T-281: extensao
-			var inst: Dictionary = (gs.profile["installed"] as Dictionary).duplicate()
-			inst[String(d.slot)] = id
-			if not PartRules.drop_dependents(inst, String(gs.profile.get("body", "base")), String(gs.profile.get("cab", ""))).is_empty():
-				var ad: Label = note(box, Tr.t("garage.aux_drop"), KitPalette.LED_AMBER)
-				ad.name = "AuxDrop"
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
-	box.add_child(row)
-	if scr.preview.part_id == id:
-		var back: Button = secondary(row, Tr.t("garage.preview_back"), "rotate-ccw")
-		back.name = "PreviewBack"
-		back.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_select")
-			scr.end_preview())
-	elif st != GarageCards.State.INSTALLED:
-		var see: Button = secondary(row, Tr.t("garage.preview_show"), "eye")
-		see.name = "PreviewShow"
-		see.pressed.connect(func() -> void: scr.preview_part(id))
-	if st == GarageCards.State.INSTALLED:
-		var rm: Button = secondary(row, Tr.t("garage.remove"), "rotate-ccw")
-		rm.name = "Remove"
-		rm.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_select")
-			gs.uninstall(String(d.slot)))
-	if gs.owns(id):
-		var sell: Button = secondary(box, "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(EcoGame.sell_value(gs, d))], "coins")
-		sell.name = "Sell"
-		sell.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_buy")
-			gs.sell(id))
 
 
 # ---------------------------------------------------------------- sem item escolhido

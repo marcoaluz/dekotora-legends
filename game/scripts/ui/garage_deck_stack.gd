@@ -47,22 +47,22 @@ static func buy_install(scr: Node, d: PartDef) -> bool:
 
 ## Acoes da ficha (os mesmos botoes e nomes de no das outras pecas: Primary, BuyOnly, PreviewShow, PreviewBack,
 ## Remove, Sell), so que instalar = por em cima do deque e remover = tirar de cima (o deque continua comprado).
-static func actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
+## T-592: os botoes vao na barra fixa `ab` (GarageSheet.actions); o aviso do que sai fica na ficha (`box`).
+static func actions(box: VBoxContainer, ab: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
 	var gs: Node = scr.gs
 	var id: String = String(d.id)
 	var installed: bool = st == GarageCards.State.INSTALLED
+	var specs: Array = []
 	if not gs.owns(id):
 		var why: String = gs.can_buy(d)
-		var b: Button = GarageSheet.primary(box, Tr.t("garage.buy_install"), "check")
+		var b: Button = GarageSheet.primary(ab, Tr.t("garage.buy_install"), "check")
 		b.disabled = why != ""
 		b.pressed.connect(func() -> void: scr.buy_install(id))
-		GarageSheet.reason(box, why)
-		var only: Button = GarageSheet.secondary(box, Tr.t("garage.buy_only"), "package")
-		only.name = "BuyOnly"
-		only.disabled = why != ""
-		only.pressed.connect(func() -> void: scr.shop.buy_only(d))
+		GarageSheet.reason(ab, why)
+		specs.append({"name": "BuyOnly", "text": Tr.t("garage.buy_only"), "icon": "package", "disabled": why != "",
+				"press": func() -> void: scr.shop.buy_only(d)})
 	elif not installed:
-		var bi: Button = GarageSheet.primary(box, Tr.t("garage.install"), "check")
+		var bi: Button = GarageSheet.primary(ab, Tr.t("garage.install"), "check")
 		bi.disabled = not gs.stack_ok(id)                    # mesma regra do GameState/servidor (install_top)
 		bi.pressed.connect(func() -> void:
 			if gs.install_top(id):
@@ -74,31 +74,26 @@ static func actions(box: VBoxContainer, scr: Node, d: PartDef, st: int) -> void:
 		if now != "" and now != id:
 			var sw: Label = GarageSheet.note(box, Tr.t("garage.exclusive_swap", [Tr.t("part." + now)]), KitPalette.LED_AMBER)
 			sw.name = "ExclusiveSwap"
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
-	box.add_child(row)
+	var back_cb: Callable = func() -> void:
+		AudioBus.play_ui("ui_select")
+		scr.end_preview()
+	var remove_cb: Callable = func() -> void:
+		AudioBus.play_ui("ui_select")
+		gs.uninstall(DeckStack.SLOT)
+	var sell_cb: Callable = func() -> void:
+		AudioBus.play_ui("ui_buy")
+		gs.sell(id)
 	if scr.preview.part_id == id:
-		var back: Button = GarageSheet.secondary(row, Tr.t("garage.preview_back"), "rotate-ccw")
-		back.name = "PreviewBack"
-		back.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_select")
-			scr.end_preview())
+		specs.append({"name": "PreviewBack", "text": Tr.t("garage.preview_back"), "icon": "rotate-ccw", "press": back_cb})
 	elif not installed:
-		var see: Button = GarageSheet.secondary(row, Tr.t("garage.preview_show"), "eye")
-		see.name = "PreviewShow"
-		see.pressed.connect(func() -> void: scr.preview_part(id))
+		specs.append({"name": "PreviewShow", "text": Tr.t("garage.preview_show"), "icon": "eye",
+				"press": func() -> void: scr.preview_part(id)})
 	if installed:
-		var rm: Button = GarageSheet.secondary(row, Tr.t("garage.remove"), "rotate-ccw")
-		rm.name = "Remove"
-		rm.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_select")
-			gs.uninstall(DeckStack.SLOT))
+		specs.append({"name": "Remove", "text": Tr.t("garage.remove"), "icon": "rotate-ccw", "press": remove_cb})
 	if gs.owns(id):
-		var sell: Button = GarageSheet.secondary(box, "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(EcoGame.sell_value(gs, d))], "coins")
-		sell.name = "Sell"
-		sell.pressed.connect(func() -> void:
-			AudioBus.play_ui("ui_buy")
-			gs.sell(id))
+		specs.append({"name": "Sell", "text": "%s  +%s" % [Tr.t("garage.sell"), Tr.yen(EcoGame.sell_value(gs, d))], "icon": "coins",
+				"press": sell_cb})
+	GarageActionBar.keys(ab, specs)
 
 
 ## Comparacao com o que esta no 2o nivel agora (deque de cima, bau/cilindro ou vazio).
