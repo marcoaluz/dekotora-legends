@@ -293,3 +293,8 @@ Próximas tarefas (copiadas da seção 4 do `docs/DIAG_CELULAR_2026-11.md`):
 | f Login / iniciar | Fluxo da T-456/T-457 já existe; abertura de 6,9 s no PC | **T-468** | Ajustar splash → Boas-vindas → menu conforme o Marco pedir; testar Google nativo no celular |
 | h Mapa | `road_map.gd` só alterna zoom; escolha na lista de cartões | **T-469** | Mapa com escolha de fase direto nele (conforme pedido) |
 | d Intro do duelo | Sem música na abertura desde a T-380 | **T-470** | Voltar uma música por baixo da abertura (ex.: `boss_enka_rock` nos chefes) até o verde; Marco confirma qual |
+
+## Progressão de desempenho: Oficina com níveis (PROMPT 31, T-593)
+
+- [x] Parte 1 (T-593, 2026-12-03): levantamento (`docs/PROGRESSAO_ATUAL.md`), proposta com números e 12 perguntas (`docs/PROGRESSAO.md`), medição na simulação (`game/tools_dev/measure_progression_t593.gd`, `measure_progression_campaign_t593.gd`), Oficina no simulador da economia (`docs/economia/oficina_sim.py`) e mockups PC/celular (`docs/progressao/`). **Esperando o Marco aprovar.**
+- [ ] Parte 2 (só depois da aprovação escrita no topo de `docs/PROGRESSAO.md`): dados, simulação num ponto só, save com migração, servidor, chefes, aba OFICINA, flags e testes; demo com níveis 1 a 3 e fases 1 a 5.

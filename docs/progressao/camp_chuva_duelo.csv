@@ -1,0 +1,4 @@
+stage,rule,player,boss,seeds,wins,player_s,boss_s,ref_s,limit_s,timeouts,touches,rain,pilot
+f03,proposta,T=2,1,3,0,247.9,236.6,224.6,281.0,0,6.3,0.85,good
+f08,proposta,T=3,2,3,3,226.0,226.0,223.6,280.0,0,0.3,0.85,good
+f10,proposta,T=4,3,3,1,221.4,212.0,224.7,281.0,0,0.7,0.85,good

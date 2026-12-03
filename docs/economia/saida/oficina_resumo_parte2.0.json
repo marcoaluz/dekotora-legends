@@ -1,0 +1,305 @@
+{
+ "regras": {
+  "vitorias_prompt": {
+   "2": 2,
+   "3": 5,
+   "4": 12,
+   "5": 25
+  },
+  "vitoria_ref": 44000,
+  "travas": {
+   "3": "f03",
+   "4": "f06",
+   "5": "f10"
+  },
+  "k_vitoria": 0.05,
+  "nivel_rival": {
+   "f01": [
+    1,
+    2
+   ],
+   "f02": [
+    1,
+    2
+   ],
+   "f03": [
+    1,
+    2
+   ],
+   "f04": [
+    1,
+    3
+   ],
+   "f05": [
+    2,
+    3
+   ],
+   "f06": [
+    2,
+    4
+   ],
+   "f07": [
+    2,
+    4
+   ],
+   "f08": [
+    2,
+    4
+   ],
+   "f09": [
+    3,
+    5
+   ],
+   "f10": [
+    3,
+    5
+   ],
+   "f11": [
+    3,
+    5
+   ],
+   "f12": [
+    3,
+    5
+   ]
+  },
+  "parte": 2.0
+ },
+ "sementes": 12,
+ "linhas": [
+  {
+   "cenario": "proposta",
+   "perfil": "casual",
+   "escala": 0.3,
+   "demo": false,
+   "precos": {
+    "2": 26500,
+    "3": 66000,
+    "4": 158500,
+    "5": 330000
+   },
+   "total_categoria": 581000,
+   "fase_3": 1.0,
+   "fase_3_n": "12/12",
+   "fase_5": 4.0,
+   "fase_5_n": "12/12",
+   "fase_6": 6.0,
+   "fase_6_n": "12/12",
+   "fase_10": 21.0,
+   "fase_10_n": "12/12",
+   "campanha_completa": 39.5,
+   "campanha_completa_n": "12/12",
+   "of_primeiro_n2": 7.0,
+   "of_primeiro_n2_n": "12/12",
+   "of_primeiro_n3": 8.0,
+   "of_primeiro_n3_n": "12/12",
+   "of_todas_n3": 10.0,
+   "of_todas_n3_n": "12/12",
+   "of_todas_n4": 16.0,
+   "of_todas_n4_n": "12/12",
+   "of_todas_n5": 32.0,
+   "of_todas_n5_n": "12/12",
+   "deco_completa": 65.0,
+   "deco_completa_n": "12/12",
+   "caminhao_completo": 65.0,
+   "caminhao_completo_n": "12/12",
+   "ganho_vitoria": 49005,
+   "parte_oficina": 0.32
+  },
+  {
+   "cenario": "proposta",
+   "perfil": "regular",
+   "escala": 0.3,
+   "demo": false,
+   "precos": {
+    "2": 26500,
+    "3": 66000,
+    "4": 158500,
+    "5": 330000
+   },
+   "total_categoria": 581000,
+   "fase_3": 1.0,
+   "fase_3_n": "12/12",
+   "fase_5": 2.0,
+   "fase_5_n": "12/12",
+   "fase_6": 3.0,
+   "fase_6_n": "12/12",
+   "fase_10": 13.5,
+   "fase_10_n": "12/12",
+   "campanha_completa": 27.5,
+   "campanha_completa_n": "12/12",
+   "of_primeiro_n2": 5.0,
+   "of_primeiro_n2_n": "12/12",
+   "of_primeiro_n3": 6.0,
+   "of_primeiro_n3_n": "12/12",
+   "of_todas_n3": 7.0,
+   "of_todas_n3_n": "12/12",
+   "of_todas_n4": 11.0,
+   "of_todas_n4_n": "12/12",
+   "of_todas_n5": 21.5,
+   "of_todas_n5_n": "12/12",
+   "deco_completa": 47.0,
+   "deco_completa_n": "12/12",
+   "caminhao_completo": 47.0,
+   "caminhao_completo_n": "12/12",
+   "ganho_vitoria": 49468,
+   "parte_oficina": 0.32
+  },
+  {
+   "cenario": "proposta",
+   "perfil": "intenso",
+   "escala": 0.3,
+   "demo": false,
+   "precos": {
+    "2": 26500,
+    "3": 66000,
+    "4": 158500,
+    "5": 330000
+   },
+   "total_categoria": 581000,
+   "fase_3": 0.1,
+   "fase_3_n": "12/12",
+   "fase_5": 1.0,
+   "fase_5_n": "12/12",
+   "fase_6": 1.1,
+   "fase_6_n": "12/12",
+   "fase_10": 7.6,
+   "fase_10_n": "12/12",
+   "campanha_completa": 16.0,
+   "campanha_completa_n": "12/12",
+   "of_primeiro_n2": 2.1,
+   "of_primeiro_n2_n": "12/12",
+   "of_primeiro_n3": 3.0,
+   "of_primeiro_n3_n": "12/12",
+   "of_todas_n3": 4.0,
+   "of_todas_n3_n": "12/12",
+   "of_todas_n4": 6.0,
+   "of_todas_n4_n": "12/12",
+   "of_todas_n5": 13.0,
+   "of_todas_n5_n": "12/12",
+   "deco_completa": 28.0,
+   "deco_completa_n": "12/12",
+   "caminhao_completo": 28.0,
+   "caminhao_completo_n": "12/12",
+   "ganho_vitoria": 43588,
+   "parte_oficina": 0.31
+  },
+  {
+   "cenario": "atual",
+   "perfil": "casual",
+   "escala": 0.3,
+   "demo": true,
+   "precos": {
+    "2": 6500,
+    "3": 16500,
+    "4": 39500,
+    "5": 82500
+   },
+   "total_categoria": 23000,
+   "fase_3": 1.0,
+   "fase_3_n": "12/12",
+   "fase_5": 2.0,
+   "fase_5_n": "12/12",
+   "fase_6": null,
+   "fase_6_n": "0/12",
+   "fase_10": null,
+   "fase_10_n": "0/12",
+   "campanha_completa": null,
+   "campanha_completa_n": "0/12",
+   "of_primeiro_n2": 1.0,
+   "of_primeiro_n2_n": "12/12",
+   "of_primeiro_n3": 1.0,
+   "of_primeiro_n3_n": "12/12",
+   "of_todas_n3": 2.0,
+   "of_todas_n3_n": "12/12",
+   "of_todas_n4": null,
+   "of_todas_n4_n": "0/12",
+   "of_todas_n5": null,
+   "of_todas_n5_n": "0/12",
+   "deco_completa": null,
+   "deco_completa_n": "0/12",
+   "caminhao_completo": null,
+   "caminhao_completo_n": "0/12",
+   "ganho_vitoria": 134407,
+   "parte_oficina": 0.2
+  },
+  {
+   "cenario": "atual",
+   "perfil": "regular",
+   "escala": 0.3,
+   "demo": true,
+   "precos": {
+    "2": 6500,
+    "3": 16500,
+    "4": 39500,
+    "5": 82500
+   },
+   "total_categoria": 23000,
+   "fase_3": 0.0,
+   "fase_3_n": "12/12",
+   "fase_5": 0.0,
+   "fase_5_n": "12/12",
+   "fase_6": null,
+   "fase_6_n": "0/12",
+   "fase_10": null,
+   "fase_10_n": "0/12",
+   "campanha_completa": null,
+   "campanha_completa_n": "0/12",
+   "of_primeiro_n2": 0.0,
+   "of_primeiro_n2_n": "12/12",
+   "of_primeiro_n3": 0.0,
+   "of_primeiro_n3_n": "12/12",
+   "of_todas_n3": 0.0,
+   "of_todas_n3_n": "12/12",
+   "of_todas_n4": null,
+   "of_todas_n4_n": "0/12",
+   "of_todas_n5": null,
+   "of_todas_n5_n": "0/12",
+   "deco_completa": null,
+   "deco_completa_n": "0/12",
+   "caminhao_completo": null,
+   "caminhao_completo_n": "0/12",
+   "ganho_vitoria": 145481,
+   "parte_oficina": 0.15
+  },
+  {
+   "cenario": "atual",
+   "perfil": "intenso",
+   "escala": 0.3,
+   "demo": true,
+   "precos": {
+    "2": 6500,
+    "3": 16500,
+    "4": 39500,
+    "5": 82500
+   },
+   "total_categoria": 23000,
+   "fase_3": 0.1,
+   "fase_3_n": "12/12",
+   "fase_5": 0.0,
+   "fase_5_n": "12/12",
+   "fase_6": null,
+   "fase_6_n": "0/12",
+   "fase_10": null,
+   "fase_10_n": "0/12",
+   "campanha_completa": null,
+   "campanha_completa_n": "0/12",
+   "of_primeiro_n2": 0.0,
+   "of_primeiro_n2_n": "12/12",
+   "of_primeiro_n3": 0.0,
+   "of_primeiro_n3_n": "12/12",
+   "of_todas_n3": 0.0,
+   "of_todas_n3_n": "12/12",
+   "of_todas_n4": null,
+   "of_todas_n4_n": "0/12",
+   "of_todas_n5": null,
+   "of_todas_n5_n": "0/12",
+   "deco_completa": 0.1,
+   "deco_completa_n": "12/12",
+   "caminhao_completo": 0.1,
+   "caminhao_completo_n": "12/12",
+   "ganho_vitoria": 173628,
+   "parte_oficina": 0.03
+  }
+ ]
+}
