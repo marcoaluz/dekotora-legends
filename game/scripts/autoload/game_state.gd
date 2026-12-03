@@ -1956,6 +1956,7 @@ func rival_refusal(route_id: String) -> Dictionary:
 ## Aceita o contrato: a proxima corrida usa o trecho, o valor e a carga dele.
 func accept_contract(c: Dictionary) -> void:
 	EcoGame.before_race(self, "freight")            # T-434: reparo de estrada e 1 de combustivel (a tela ja conferiu)
+	pending_stage = null                          # T-584: fase abandonada (pausa > menu) nao vira esta corrida (perdia a musica do frete)
 	pending_climate = ""                          # T-354: frete corre no horario do trecho
 	pending_quick = false
 	pending_contract = c.duplicate()

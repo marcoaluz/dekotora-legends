@@ -51,6 +51,16 @@ static func of_stretch(route_id: String) -> Array[FreightRouteDef]:
 	return out
 
 
+## T-584: the routes of `route_id` the freight market shows in the running edition (the demo hides routes without music).
+static func shown_of_stretch(route_id: String) -> Array[FreightRouteDef]:
+	var out: Array[FreightRouteDef] = []
+	var ed: EditionDef = GameEdition.current()
+	for r in of_stretch(route_id):
+		if ed.allows_freight(r):
+			out.append(r)
+	return out
+
+
 static func save(r: FreightRouteDef) -> int:
 	var err: int = ResourceSaver.save(r, path_of(String(r.id)))
 	if err == OK:

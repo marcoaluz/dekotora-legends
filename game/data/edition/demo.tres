@@ -12,3 +12,4 @@ end_text_key = "demo.end_text"
 all_done_key = "demo.all_done"
 locked_key = "demo.stage_locked"
 freeze_economy = true
+freight_needs_music = true

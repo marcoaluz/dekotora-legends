@@ -19,10 +19,17 @@ extends Resource
 @export var locked_key: String = ""
 ## true = the economy switches come only from data/economy/flags.tres (Options > Advanced and --eco= are ignored).
 @export var freeze_economy: bool = false
+## T-584: true = the freight market hides the freight routes without a music file (the data stays; only the list hides).
+@export var freight_needs_music: bool = false
 
 
 func is_full() -> bool:
 	return stages.is_empty()
+
+
+## T-584: can the freight market show route `fr` in this edition?
+func allows_freight(fr: FreightRouteDef) -> bool:
+	return fr != null and (not freight_needs_music or fr.has_music())
 
 
 func allows_stage(stage_id: String) -> bool:

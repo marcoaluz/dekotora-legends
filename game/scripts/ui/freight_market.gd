@@ -137,7 +137,7 @@ func _fill_board(refreshed: bool) -> void:
 	var first_ok: String = ""
 	for r in all_routes():
 		var locked: bool = not _gs.route_unlocked(r)
-		var frs: Array[FreightRouteDef] = FreightRouteCatalog.of_stretch(String(r.id))
+		var frs: Array[FreightRouteDef] = FreightRouteCatalog.shown_of_stretch(String(r.id))   # T-584: demo = only with music
 		if locked:
 			_row(list, r)                                  # vidro com cadeado e a Fama que o trecho pede
 		elif not frs.is_empty():
@@ -184,7 +184,7 @@ func _ensure_board() -> void:
 	for c in _gs.contract_board():
 		have[String((c as Dictionary).get("route", ""))] = true
 	for r in all_routes():
-		if _gs.route_unlocked(r) and not have.has(String(r.id)) and not FreightRouteCatalog.of_stretch(String(r.id)).is_empty():
+		if _gs.route_unlocked(r) and not have.has(String(r.id)) and not FreightRouteCatalog.shown_of_stretch(String(r.id)).is_empty():
 			_gs.refresh_contracts(false)
 			return
 
