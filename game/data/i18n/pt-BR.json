@@ -869,7 +869,7 @@
  "options.fx_reduce_flash": "Reduzir clarões (sensibilidade à luz): sem tela branca no raio e na saída do túnel",
  "options.fx_reduce_shake": "Reduzir tremor da câmera (enjoo de movimento): tremores mais fracos e sem o congelamento da batida",
  "options.combo_hud": "Embalo na tela da corrida (o bônus conta mesmo escondido)",
- "options.fx_drama": "Pausa dramática (um instante congelado e câmera lenta ao passar o rival ou passar rente)",
+ "options.fx_drama": "Efeito na ultrapassagem (zoom rápido e clarão ao passar o rival ou passar rente; a corrida não para)",
  "kit.on": "LIGA",
  "kit.off": "DESL",
  "options.fx_ui_reduce": "Reduzir efeitos da interface (sem tremor, piscar e brilho que passeia)",

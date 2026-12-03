@@ -869,7 +869,7 @@
  "options.fx_reduce_flash": "Reduce flashes (light sensitivity): no white screen on lightning or tunnel exits",
  "options.fx_reduce_shake": "Reduce camera shake (motion sickness): weaker shakes and no freeze on crashes",
  "options.combo_hud": "Streak on the race screen (the bonus counts even when hidden)",
- "options.fx_drama": "Dramatic pause (a frozen instant and short slow motion when you pass the rival or pass close)",
+ "options.fx_drama": "Overtake effect (quick zoom and flash when you pass the rival or pass close; the race never stops)",
  "kit.on": "ON",
  "kit.off": "OFF",
  "options.fx_ui_reduce": "Reduce interface effects (no shake, flicker or passing shine)",
