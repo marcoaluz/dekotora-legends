@@ -772,7 +772,7 @@ caminhões de jogadores (bots não fazem combo). Offline a cena da corrida conta
 - **Rival reage** (chance por gatilho em `game/data/voices/voice_rules.tres`): passa de volta quem o passou em até 30 s
   (`retake`, 0,8), comenta a sua ultrapassagem rente até 60 m dele (0,45), ri da raspada (0,5, só com "Falas fortes"),
   comenta o seu combo ao chegar em **x5, x10, x20, x30...** (0,7). Recargas de fala de sempre (`rival_cooldown`).
-- **Pausa dramática** (só apresentação): congela 0,2 s, câmera lenta 0,35 s a 30%, volta suave 0,2 s; recarga 6 s.
+- **Pausa dramática** (só apresentação; T-594): não congela nem desacelera a corrida; só soco da câmera (FOV 7° menor) e clarão nas bordas, 0,12 s cheio + 0,45 s sumindo; recarga 6 s.
   Mesma duração em PC e celular (relógio real). Soco de câmera 7° (2,8° com "Reduzir tremor"), borda branca 16% (nada com
   "Reduzir clarões"; sem borda na qualidade Baixa).
 - **Vibração** (celular; PC ignora; Opções > Controles > Vibração): rente 22 ms, passar caminhão 28 ms, pausa 45 ms,
