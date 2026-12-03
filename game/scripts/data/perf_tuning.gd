@@ -21,6 +21,11 @@ const PATH := "res://data/performance/tuning.tres"
 @export var rival_min: int = 1
 ## Garage bars: curvature of the "tight curve" of the stability stat (1,0 = 90 km/h safe for the 12 t truck).
 @export var stat_curve: float = 1.3
+## Garage bars: the same scale for every truck, stat -> Vector2(worst, best) (empty bar ... full bar). The numbers shown
+## are always the measured ones; this only says how long the bar is.
+@export var bar_ref: Dictionary = {"zero100": Vector2(30.0, 15.0), "r60_120": Vector2(30.0, 10.0),
+	"brake_m": Vector2(90.0, 60.0), "grip": Vector2(0.85, 1.30), "curve_kmh": Vector2(95.0, 125.0),
+	"damage_pct": Vector2(100.0, 70.0)}
 
 static var _cache: PerfTuning = null
 

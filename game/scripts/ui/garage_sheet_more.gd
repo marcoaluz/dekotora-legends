@@ -128,14 +128,19 @@ static func mech(box: VBoxContainer, scr: Node, kind: String, id: String) -> voi
 			GarageSheet.stat(box, "zap", Tr.t("garage.torque"), "+%d%%" % roundi(float(def.get("torque_gain")) * 100.0))
 			GarageSheet.stat(box, "clock", Tr.t("garage.turbo_lag"), "%.1f s" % float(def.get("lag_s")))
 		"exhaust":
-			GarageSheet.stat(box, "zap", Tr.t("garage.torque"), "+%d%%" % roundi(float(def.get("torque_bonus")) * 100.0))
+			if PerfRules.on():                         # T-600: escape so visual e som (o torque dele foi para o nivel de Turbo)
+				box.add_child(GarageStyle.text(Tr.t("garage.look_only_hint"), 11, GarageStyle.DIM))
+			else:
+				GarageSheet.stat(box, "zap", Tr.t("garage.torque"), "+%d%%" % roundi(float(def.get("torque_bonus")) * 100.0))
 			GarageSheet.stat(box, "trophy", Tr.t("garage.destaque"), "+%d" % int(def.get("fame")), GarageStyle.PINK.lightened(0.3))
 		"upgrade":
 			box.add_child(GarageStyle.text(Tr.t("garage.mech_upgrade", [roundi(float(def.get("value")) * 100.0)]), 12, GarageStyle.TEXT))
 	var ch: Dictionary = {}
 	match kind:
-		"engine", "turbo", "exhaust":
+		"engine", "turbo":
 			ch = {kind: id}
+		"exhaust":
+			ch = {} if PerfRules.on() else {kind: id}
 		"upgrade":
 			if id == "jake_brake":
 				ch = {"jake_brake": not gs.mech_installed(id)}

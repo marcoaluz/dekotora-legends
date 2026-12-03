@@ -55,7 +55,7 @@ static func reason_text(gs: Node, cat: String, why: String, long: bool) -> Strin
 		"max":
 			return Tr.t("perf.max")
 		"edition":
-			return Tr.t("perf.reason.edition")
+			return Tr.t("perf.reason.edition" if long else "perf.edition_short")
 		"no_money":
 			return Tr.t("reason.no_money")
 		"lock":

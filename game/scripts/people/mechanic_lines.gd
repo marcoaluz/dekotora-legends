@@ -20,13 +20,18 @@ const POOLS: Dictionary = {
 	"shop_queue": ["shop_queue_1", "shop_queue_2"],      # T-434: free shop (wait)
 	"shop_paid": ["shop_paid_1"],                        # T-434: paid on the spot
 	"shop_many": ["shop_many_1"],                        # T-434: many parts at once (crashing too much)
+	"tab_perf": ["tab_perf_1", "tab_perf_2"],            # T-600: Oficina com niveis
+	"perf_tires": ["perf_tires_1"], "perf_engine": ["perf_engine_1"], "perf_turbo": ["perf_turbo_1"],
+	"perf_brakes": ["perf_brakes_1"], "perf_suspension": ["perf_suspension_1"], "perf_chassis": ["perf_chassis_1"],
+	"perf_locked": ["perf_locked_1"], "perf_up": ["perf_up_1", "perf_up_2"],
 }
 ## Gesture he does while he says the line (MechanicActor state); "" = just talks.
 const GESTURE: Dictionary = {
-	"enter": "wave", "install": "agree", "paint": "agree", "remove": "shrug", "buy": "win", "chat": "",
+	"enter": "wave", "install": "agree", "paint": "agree", "remove": "shrug", "buy": "win", "chat": "", "perf_up": "win",
+	"perf_locked": "shrug",
 }
 ## Contexts that are about the truck: he looks at it instead of at the camera.
-const ABOUT_TRUCK: Array[String] = ["install", "paint", "remove", "buy"]
+const ABOUT_TRUCK: Array[String] = ["install", "paint", "remove", "buy", "perf_up"]
 ## Face of the portrait while he speaks (CharacterPortrait expression).
 const FACE: Dictionary = {"install": "win", "paint": "win", "buy": "win", "enter": "win"}
 const VOICE_DIR: String = "res://assets/audio/voices/mechanic/"

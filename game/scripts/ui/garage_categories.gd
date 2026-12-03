@@ -8,6 +8,8 @@ extends RefCounted
 ##  MECANICA  > Motor, Turbo, Escapamento, Extras (freio-motor, pneus esportivos), Som (T-506: sons de motor para
 ##              comprar, so som), Buzina. Nao ha cambio nem suspensao.
 ##  REPARO    > Tudo (pecas danificadas + motor/direcao).
+## T-600 (progressao_desempenho ligado): OFICINA no lugar de MECANICA (as 6 categorias com niveis, GaragePerf, sem
+## subcategorias) e Escapamento, Som e Buzina passam para DECORACAO (P3/P4 de docs/PROGRESSAO.md: so visual e som).
 ## Tocar numa categoria troca as subcategorias e a lista na hora (sem janela).
 
 ## [id, chave do texto, icone]
@@ -15,7 +17,12 @@ const TABS: Array = [["model", "garage.tab_model", "truck"], ["parts", "garage.d
 		["mech", "garage.mechanics", "cog"], ["repair", "garage.repair", "hammer"]]
 ## T-333: brasao (kamon) de cada aba na tecla: caixa = modelo/carroceria, estrela = decoracao (Destaque),
 ## velocimetro = mecanica (desempenho), chaves cruzadas = reparo. As subcategorias ficam com icone de linha (utilidade).
-const TAB_KAMON: Dictionary = {"model": "cargo", "parts": "star", "mech": "gauge", "repair": "wrench"}
+const TAB_KAMON: Dictionary = {"model": "cargo", "parts": "star", "mech": "gauge", "repair": "wrench", "perf": "gauge"}
+## T-600: a aba OFICINA (no lugar de MECANICA com a Oficina ligada) e o que vai de MECANICA para DECORACAO.
+const PERF_TAB: Array = ["perf", "garage.workshop", "cog"]
+const MOVED_TO_DECO: Array = [["exhaust", "garage.cat.exhaust", "waves"], ["sound", "garage.cat.sound", "volume-2"],
+	["horn", "garage.cat.horn", "horn"]]
+const MOVED_IDS: Array[String] = ["exhaust", "sound", "horn"]
 ## Subcategorias de cada aba: [id, chave do texto, icone]. A primeira e a padrao.
 const SUBS: Dictionary = {
 	"model": [["body", "garage.cat.body", "package"], ["cab", "garage.cat.cab", "car_front"], ["saved", "garage.cat.saved", "save"]],   # T-273: modelos salvos
@@ -25,6 +32,7 @@ const SUBS: Dictionary = {
 	"mech": [["engine", "garage.cat.engine", "cog"], ["turbo", "garage.cat.turbo", "zap"], ["exhaust", "garage.cat.exhaust", "waves"],
 		["upgrade", "garage.cat.upgrade", "wrench"], ["sound", "garage.cat.sound", "volume-2"], ["horn", "garage.cat.horn", "horn"]],
 	"repair": [["all", "garage.cat.repair_all", "hammer"]],
+	"perf": [],                                                    # T-600: as 6 categorias ficam na lista (GaragePerf)
 }
 ## Subcategorias de DECORACAO que sao lugares do caminhao -> encaixes (rodas e interior sairam de "side"/"front").
 const AREA_SUBS: Array[String] = ["front", "roof", "side", "rear", "wheels", "interior"]
@@ -38,12 +46,29 @@ const AREA_VIEW: Dictionary = {"front": "front", "roof": "roof", "side": "side",
 const FLEET_SUB: Array = ["slots", "garage.cat.slots", "truck"]
 
 
+## Abas como o jogo mostra agora (T-600: OFICINA no lugar de MECANICA com a Oficina ligada).
+static func tabs() -> Array:
+	if not PerfRules.on():
+		return TABS
+	var out: Array = []
+	for t in TABS:
+		out.append(PERF_TAB if String(t[0]) == "mech" else t)
+	return out
+
+
 ## Subcategorias de uma aba como o jogo mostra agora (SUBS + VAGAS quando ligada).
 static func subs_of(tab: String) -> Array:
 	var subs: Array = SUBS.get(tab, [])
 	if tab == "model" and TruckFleet.on():
 		return [FLEET_SUB] + subs
+	if tab == "parts" and PerfRules.on():                          # T-600: escape, som e buzina vao para a decoracao
+		return subs + MOVED_TO_DECO
 	return subs
+
+
+## T-600: subcategoria de mecanica mostrada na DECORACAO (escape, som, buzina com a Oficina ligada)?
+static func is_moved_mech(tab: String, sub: String) -> bool:
+	return tab == "parts" and sub in MOVED_IDS
 
 
 static func default_sub(tab: String) -> String:
@@ -81,7 +106,7 @@ static func build_tabs(row: HBoxContainer, current: String, on_pick: Callable, b
 		row.remove_child(n)
 		n.queue_free()
 	buttons.clear()
-	for t in TABS:
+	for t in tabs():
 		var id: String = String(t[0])
 		var on: bool = id == current
 		var b: Button = GarageKeys.key(Tr.t(String(t[1])), "", false, 44, 12)

@@ -170,6 +170,23 @@ static func apply(screen: Node, gs: Node, stage: GarageStage, ui_layer: CanvasLa
 				win.size = want)
 		elif a.begins_with("--tab="):
 			out["tab"] = a.substr(6)
+		elif a == "--perf-flags" and "--demo" in args:     # T-600: Oficina ligada so nesta captura (vale tambem na demo, que ignora --eco=)
+			var pf: EconomyFlags = EconomyFlags.current().duplicate() as EconomyFlags
+			pf.progressao_desempenho = true
+			pf.progressao_travas_campanha = true
+			EconomyFlags.use_for_tests(pf)
+		elif a.begins_with("--perf=") and "--demo" in args:   # T-600: niveis da Oficina no perfil de teste ("tires:2,engine:3")
+			for kv in a.substr(7).split(",", false):
+				var pr: PackedStringArray = kv.split(":")
+				if pr.size() == 2 and PerfCatalog.is_category(pr[0]):
+					PerfProfile.set_level(gs.profile, pr[0], int(pr[1]))
+		elif a.begins_with("--perf-money=") and "--demo" in args:   # T-600: dinheiro do perfil de teste (MELHORAR aceso)
+			gs.profile["money"] = int(a.substr(13))
+		elif a.begins_with("--perf-won=") and "--demo" in args:   # T-600: fases vencidas (destrava N3/N4/N5: "f03,f06")
+			for sid in a.substr(11).split(",", false):
+				var st: CampaignStageDef = CampaignDef.main().stage(sid)
+				if st != null:
+					CampaignProgress.record(gs.profile, st, {"outcome": "win", "position": 1, "time": 230.0})
 		elif a.begins_with("--deco="):                     # T-177: secao da DECORACAO (parts|paint|lights|decals)
 			out["tab"] = "parts"
 			out["deco"] = a.substr(7)

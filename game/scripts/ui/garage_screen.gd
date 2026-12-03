@@ -173,10 +173,12 @@ func _setup_mechanic() -> void:
 	add_child(chat)
 	chat.start()
 	var first: String = "enter"
+	var wait: float = 1.4
 	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--mech-say="):
+		if a.begins_with("--mech-say="):                # captura: a fala pedida, ainda na tela aos 6 s do --shot
 			first = a.substr(11)
-	get_tree().create_timer(1.4).timeout.connect(func() -> void: mechanic_say(first, true))
+			wait = 3.2
+	get_tree().create_timer(wait).timeout.connect(func() -> void: mechanic_say(first, true))
 
 
 ## Diz a proxima fala do contexto (sem atropelar a que esta na tela; pausa de 2,5 s entre falas, exceto `force`).
@@ -292,6 +294,8 @@ func _refresh() -> void:
 
 
 func _default_sel() -> String:
+	if GarageCategories.is_moved_mech(_tab, _sub):      # T-600: escape/som/buzina na decoracao
+		return _mech_default_sel()
 	match _tab:
 		"model":
 			if _sub == "saved":                         # T-273: nenhum modelo salvo escolhido = ficha de ajuda
@@ -304,10 +308,16 @@ func _default_sel() -> String:
 				return gs.top_id()
 			return gs.installed_id(_slot) if _slot != "" else ""
 		"mech":
-			if _sub == "sound":                         # T-506: som de motor que o caminhao em edicao toca
-				return GarageSounds.current_card(gs)
-			return GarageLists.installed_mech(gs, _sub) if _sub != "horn" else ""
+			return _mech_default_sel()
+		"perf":                                         # T-600: Oficina = a 1a categoria (Pneus)
+			return GaragePerf.default_sel()
 	return ""
+
+
+func _mech_default_sel() -> String:
+	if _sub == "sound":                                 # T-506: som de motor que o caminhao em edicao toca
+		return GarageSounds.current_card(gs)
+	return GarageLists.installed_mech(gs, _sub) if _sub != "horn" else ""
 
 
 func _build_left() -> void:
@@ -327,18 +337,27 @@ func _build_left() -> void:
 					shop.build_paint(_left)
 				"decals":
 					shop.build_decals(_left)
+				"exhaust", "sound", "horn":             # T-600: com a Oficina ligada (so visual e som)
+					_build_mech_left()
 				_:
 					_build_slots()
 		"mech":
-			if _sub == "horn":
-				GarageHorns.build(_left, gs)
-			elif _sub == "sound":                       # T-506: sons de motor compraveis
-				GarageSounds.build(_ui["left_fixed"], _left, gs, _sel, _select, _focus_primary, _cards)
-			else:
-				_left.add_child(GarageStyle.text(Tr.t("garage.mech_hint"), 12, GarageStyle.DIM))
-				GarageLists.build_mech(_left, gs, _sub, _sel, _select, _focus_primary, _cards)
+			_build_mech_left()
+		"perf":                                         # T-600: Oficina com niveis
+			GaragePerf.build(_left, self, _sel, _cards)
 		"repair":
 			GarageLists.build_repair(_left, gs, _sel, _select, _focus_primary, _cards)
+
+
+func _build_mech_left() -> void:
+	if _sub == "horn":
+		GarageHorns.build(_left, gs)
+	elif _sub == "sound":                               # T-506: sons de motor compraveis
+		GarageSounds.build(_ui["left_fixed"], _left, gs, _sel, _select, _focus_primary, _cards)
+	else:
+		var hint: String = "garage.look_only_hint" if GarageCategories.is_moved_mech(_tab, _sub) else "garage.mech_hint"
+		_left.add_child(GarageStyle.text(Tr.t(hint), 12, GarageStyle.DIM))
+		GarageLists.build_mech(_left, gs, _sub, _sel, _select, _focus_primary, _cards)
 
 
 func _build_slots() -> void:
@@ -361,7 +380,9 @@ func _build_sheet() -> void:
 			else:
 				GarageSheetMore.body(_sheet, self, _sel)
 		"parts":
-			if preview.paint_hex != "":
+			if GarageCategories.is_moved_mech(_tab, _sub):   # T-600: escape/som/buzina na decoracao
+				_build_mech_sheet()
+			elif preview.paint_hex != "":
 				GarageSheet.paint_preview(_sheet, self)
 			elif _sub in GarageCategories.AREA_SUBS:
 				var d: PartDef = gs.part(_sel) if _sel != "" else null
@@ -376,13 +397,9 @@ func _build_sheet() -> void:
 				GarageSheet.current_style(_sheet, self, _sub)
 				GarageSheet.deco_summary(_sheet, self)
 		"mech":
-			if _sub == "horn":
-				_sheet.add_child(GarageKit.engraved(Tr.t("garage.horn_title"), "bolt", 12))
-				_sheet.add_child(GarageStyle.text(Tr.t("garage.horn_hint"), 12, GarageStyle.DIM))
-			elif _sub == "sound":
-				GarageSounds.sheet(_sheet, self, _sel)
-			else:
-				GarageSheetMore.mech(_sheet, self, _sub, _sel)
+			_build_mech_sheet()
+		"perf":                                          # T-600: ficha da categoria (barras antes/depois, MELHORAR)
+			GaragePerf.sheet(_sheet, self, _sel)
 		"repair":
 			var c: Control = _cards.get(_sel)
 			if _sel != "" and c != null:
@@ -395,9 +412,31 @@ func _build_sheet() -> void:
 		GarageStyle.fade_in(_foot, 0.14)
 
 
+func _build_mech_sheet() -> void:
+	if _sub == "horn":
+		_sheet.add_child(GarageKit.engraved(Tr.t("garage.horn_title"), "bolt", 12))
+		_sheet.add_child(GarageStyle.text(Tr.t("garage.horn_hint"), 12, GarageStyle.DIM))
+	elif _sub == "sound":
+		GarageSounds.sheet(_sheet, self, _sel)
+	else:
+		GarageSheetMore.mech(_sheet, self, _sub, _sel)
+
+
+## Cartoes da lista aberta (pecas da decoracao = os da loja; o resto = _cards).
+func _card_dict() -> Dictionary:
+	return shop.cards if _tab == "parts" and not GarageCategories.is_moved_mech(_tab, _sub) else _cards
+
+
 ## Toque/foco num cartao: escolhe o item, troca a ficha e (peca nao instalada) mostra a previa no caminhao.
 func _select(id: String) -> void:
-	if _tab == "parts":
+	if _tab == "perf":                                   # T-600: categoria da Oficina (linhas + ficha; Oyassan comenta)
+		if _sel != id:
+			AudioBus.play_ui("ui_select")
+			_sel = id
+			mechanic_say("perf_locked" if PerfOps.block(gs, id) == "lock" else "perf_" + id)
+			_refresh()
+		return
+	if _tab == "parts" and not GarageCategories.is_moved_mech(_tab, _sub):
 		var d: PartDef = gs.part(id)
 		if d != null and not _shown_installed(d):
 			preview_part(id)
@@ -410,7 +449,7 @@ func _select(id: String) -> void:
 		return
 	AudioBus.play_ui("ui_select")
 	_sel = id
-	GarageCards.select(_cards if _tab != "parts" else shop.cards, id)
+	GarageCards.select(_card_dict(), id)
 	_build_sheet()
 
 
@@ -426,7 +465,7 @@ func _reveal_selected() -> void:
 	await get_tree().process_frame                   # T-506: com o layout assentado (antes rolava a lista pela altura da dica)
 	if not is_inside_tree():
 		return
-	var c: Control = (_cards if _tab != "parts" else shop.cards).get(_sel)
+	var c: Control = _card_dict().get(_sel)
 	var sc: ScrollContainer = _left.get_parent() as ScrollContainer
 	if c != null and is_instance_valid(c) and c.is_inside_tree() and sc != null:
 		sc.ensure_control_visible(c)
@@ -509,7 +548,7 @@ func end_preview() -> void:
 func _show_preview() -> void:
 	shop.previewing = preview.part_id if preview.part_id != "" else preview.paint_hex
 	stage.refresh_truck()
-	if _tab == "parts":
+	if _tab == "parts" and not GarageCategories.is_moved_mech(_tab, _sub):
 		GarageCards.select(shop.cards, _sel)
 	_build_sheet()
 	GaragePreviewUi.update_tag(_tag, gs, preview)

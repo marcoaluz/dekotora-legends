@@ -62,6 +62,8 @@ func test_same_descriptor_same_truck_after_network_json() -> void:
 
 
 func test_each_category_changes_only_its_attribute() -> void:
+	PerfStats.split = false                               # every run with its own key: really measured, not shared
+	PerfStats.clear_cache()
 	var base: Dictionary = PerfStats.measure(_desc(PerfCatalog.uniform(1)))
 	var heavy0: Dictionary = PerfStats.measure(_desc(PerfCatalog.uniform(1), 12000.0))
 	for c in CATS:
@@ -95,6 +97,29 @@ func test_each_category_changes_only_its_attribute() -> void:
 			"chassis":
 				check(dd < -0.2, "chassi N5: dano recebido (%.3f)" % dd)
 				check(absf(dz) < 0.001 and absf(dg) < 0.001 and absf(db) < 0.001, "chassi so mexe no dano")
+	PerfStats.split = true
+	PerfStats.clear_cache()
+
+
+## The garage shares the road runs between levels that cannot change them (PerfStats keys): the shared numbers must be
+## exactly the ones of a run of its own, for any mix of levels and with the decoration and the cargo.
+func test_shared_runs_are_exactly_the_own_runs() -> void:
+	var mixes: Array = [PerfCatalog.uniform(1), PerfCatalog.uniform(5),
+		{"tires": 5, "engine": 1, "turbo": 1, "brakes": 1, "suspension": 4, "chassis": 5},
+		{"tires": 1, "engine": 3, "turbo": 2, "brakes": 4, "suspension": 1, "chassis": 1},
+		{"tires": 3, "engine": 3, "turbo": 2, "brakes": 4, "suspension": 2, "chassis": 3}]
+	for cargo in [-1.0, 12000.0]:
+		var own: Array = []
+		PerfStats.split = false
+		PerfStats.clear_cache()
+		for m in mixes:
+			own.append(PerfStats.measure(_desc(m, cargo)))
+		PerfStats.split = true
+		PerfStats.clear_cache()
+		for i in mixes.size():
+			var shared: Dictionary = PerfStats.measure(_desc(mixes[i], cargo))
+			check_eq(shared, own[i], "carga %d, mistura %d: numero compartilhado = medido sozinho" % [int(cargo), i])
+	PerfStats.clear_cache()
 
 
 func test_gains_from_n1_to_n5_are_in_the_approved_range() -> void:

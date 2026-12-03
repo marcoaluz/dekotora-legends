@@ -2,45 +2,79 @@ class_name PerfStats
 extends RefCounted
 ## T-600: the numbers of the garage bars (Oficina) and of the tests, MEASURED on the real TruckSim (same code as the race):
 ## 0-100 km/h, 60-120 km/h, 100-0 km/h braking, one lane change at 80 km/h, grip, the speed that loses the lane in a tight
-## curve and the damage taken. Pure (TruckSim + Track, no node). ~3.000 sim steps per call: cache the result.
+## curve and the damage taken. Pure (TruckSim + Track, no node).
+## Cost (T-600 garage): the runs on the road are cached SEPARATELY, each one keyed only by what changes it: the
+## acceleration only by the truck + engine/turbo levels, the braking by + brakes, the lane change by everything but the
+## chassis (tires and suspension never touch a straight road: curve 0 -> no scrub, no slide). So choosing Pneus,
+## Suspensao or Chassi in the Oficina costs no run at all. `split = false` (tests) = one key for everything.
 
 const DT: float = 1.0 / 30.0
 const KMH: float = 3.6
+const ACCEL_CATS: Array[String] = ["engine", "turbo"]
+const BRAKE_CATS: Array[String] = ["engine", "turbo", "brakes"]
+const LANE_CATS: Array[String] = ["engine", "turbo", "brakes", "tires", "suspension"]
 
 static var _cache: Dictionary = {}
+static var split: bool = true
 
 
 ## All the stats of the truck that `desc` describes (TruckConfig.apply: parts, body, cargo, damage, "perf" levels).
-static func measure(desc: Dictionary) -> Dictionary:
-	var key: String = JSON.stringify(_key_of(desc))
-	if _cache.has(key):
-		return (_cache[key] as Dictionary).duplicate()
-	var acc: Dictionary = _accel(_make(desc))
-	var t: TruckSim = _make(desc)
-	var out: Dictionary = {
-		"zero100": float(acc["t100"]), "r60_120": float(acc["t120"]) - float(acc["t60"]),
-		"brake_m": _brake(_make(desc)), "lane_s": _lane(_make(desc)), "grip": t.grip(), "mass": t.mass,
-		"curve_kmh": CurveGrip.safe_speed(PerfTuning.current().stat_curve, t.grip()) * t.escape_ratio() * KMH,
-		"damage_pct": t.damage_mult * 100.0,
-	}
-	if _cache.size() > 64:
-		_cache.clear()
-	_cache[key] = out
-	return out.duplicate()
+## The garage asks without the lane change (`with_lane = false`) and the decoration cost without the braking.
+static func measure(desc: Dictionary, with_lane: bool = true, with_brake: bool = true) -> Dictionary:
+	var out: Dictionary = (_run("i", desc, PerfTuning.current().categories) as Dictionary).duplicate()
+	var acc: Dictionary = _run("a", desc, ACCEL_CATS)
+	out["zero100"] = float(acc["t100"])
+	out["r60_120"] = float(acc["t120"]) - float(acc["t60"])
+	if with_brake:
+		out["brake_m"] = float(_run("b", desc, BRAKE_CATS)["m"])
+	if with_lane:
+		out["lane_s"] = float(_run("l", desc, LANE_CATS)["s"])
+	return out
 
 
 static func clear_cache() -> void:
 	_cache.clear()
 
 
-## Only what changes the physics (paint, voice, horn... do not): parts, body, cargo, systems, engine items and levels.
-static func _key_of(desc: Dictionary) -> Dictionary:
+## One run on the road (a = acceleration, b = braking, l = lane change), cached by what changes it.
+static func _run(kind: String, desc: Dictionary, cats: Array[String]) -> Dictionary:
+	var key: String = kind + JSON.stringify(_key_of(desc, cats if split else PerfTuning.current().categories))
+	if _cache.has(key):
+		return _cache[key]
+	var r: Dictionary = {}
+	match kind:
+		"i":                                        # no run: what the truck is standing still
+			var t: TruckSim = _make(desc)
+			r = {"grip": t.grip(), "mass": t.mass, "damage_pct": t.damage_mult * 100.0,
+				"curve_kmh": CurveGrip.safe_speed(PerfTuning.current().stat_curve, t.grip()) * t.escape_ratio() * KMH}
+		"a":
+			r = _accel(_make(desc))
+		"b":
+			r = {"m": _brake(_make(desc))}
+		"l":
+			r = {"s": _lane(_make(desc))}
+	if _cache.size() > 256:
+		_cache.clear()
+	_cache[key] = r
+	return r
+
+
+## Only what changes the physics (paint, voice, horn... do not): parts, body, cargo, systems, engine items and the
+## levels of `cats`.
+static func _key_of(desc: Dictionary, cats: Variant) -> Dictionary:
 	var parts: Array = []
 	for p in desc.get("parts", []):
 		parts.append([String((p as Dictionary).get("id", "")), bool((p as Dictionary).get("broken", false))])
+	var perf: Variant = desc.get("perf", null)
+	if perf is Dictionary:
+		var full: Dictionary = PerfCatalog.full(perf)
+		var kept: Dictionary = {}
+		for c in cats:
+			kept[String(c)] = int(full.get(String(c), 1))
+		perf = kept
 	return {"p": parts, "b": desc.get("body", ""), "c": desc.get("cargo_kg", -1), "e": desc.get("engine", ""),
 		"t": desc.get("turbo", ""), "x": desc.get("exhaust", ""), "j": desc.get("jake", false), "s": desc.get("systems", {}),
-		"perf": desc.get("perf", null), "tr": desc.get("cargo_trait", "")}
+		"perf": perf, "tr": desc.get("cargo_trait", ""), "cab": desc.get("cab", "")}
 
 
 static func _make(desc: Dictionary) -> TruckSim:
