@@ -11,7 +11,8 @@ extends RefCounted
 ## bought (owned_mech) stay the player's, like the decoration parts: an engine bought once may be installed on more than
 ## one truck. The engine/steering HEALTH (systems) stays the player's (repair and race result as before).
 ## T-506: + "engine_sound" (the engine sound bought, EngineSoundShop; "" = standard): one choice per truck too.
-const MECH_FIELDS: Array[String] = ["engine", "turbo", "exhaust", "jake_brake", "sport_tires", "horn", "engine_sound"]
+## T-600: + "perf" (levels of the Oficina, PerfProfile): each truck has its own (a truck that never had any = N1).
+const MECH_FIELDS: Array[String] = ["engine", "turbo", "exhaust", "jake_brake", "sport_tires", "horn", "engine_sound", "perf"]
 const UPGRADE_OF: Dictionary = {"jake_brake": "jake_brake", "sport_tires": "tires_sport"}   # field -> owned_mech id
 
 
@@ -25,6 +26,10 @@ static func capture_mech(p: Dictionary) -> Dictionary:
 	var fm: Dictionary = factory_mech()
 	var out: Dictionary = {}
 	for k in MECH_FIELDS:
+		if k == PerfProfile.KEY:
+			if p.has(k):
+				out[k] = PerfProfile.record(PerfProfile.levels(p))
+			continue
 		out[k] = p.get(k, fm[k])
 	return out
 
@@ -34,6 +39,10 @@ static func put_mech(p: Dictionary, m: Dictionary) -> void:
 	var fm: Dictionary = factory_mech()
 	var own: Dictionary = p.get("owned_mech", {}) as Dictionary
 	for k in MECH_FIELDS:
+		if k == PerfProfile.KEY:                   # T-600: only when the workshop already wrote levels somewhere
+			if p.has(k) or m.has(k):
+				p[k] = PerfProfile.record(PerfCatalog.full(m.get(k, {})))
+			continue
 		var v: Variant = m.get(k, fm[k])
 		match k:
 			"engine", "turbo", "exhaust":

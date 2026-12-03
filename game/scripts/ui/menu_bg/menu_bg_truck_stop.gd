@@ -197,7 +197,7 @@ func _after_truck() -> void:
 	if engine != null:
 		engine.queue_free()
 	var gs: Node = get_node("/root/GameState")
-	var desc: Dictionary = {"engine": String(gs.profile.get("engine", "eng_i6_std")), "turbo": String(gs.profile.get("turbo", "turbo_none")),
+	var desc: Dictionary = {"engine": gs.effective_mech("engine"), "turbo": gs.effective_mech("turbo"),   # T-600: nivel da Oficina
 			"exhaust": String(gs.profile.get("exhaust", "exh_std")), "parts": [{"id": gs.installed_id(ExhaustSound.OUTLET_SLOT)}],   # T-347
 			"body": String(gs.profile.get("body", "")), "engine_sound": EngineSoundShop.playing(gs.profile, gs.dev_unlock())}   # T-506
 	var spec: Dictionary = EngineSounds.from_descriptor(desc, EngineSounds.player_legacy())

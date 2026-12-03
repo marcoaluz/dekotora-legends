@@ -27,9 +27,13 @@ static func build(parent: VBoxContainer, gs: Node, pv: Dictionary, on_customize:
 		name_l.mouse_filter = Control.MOUSE_FILTER_PASS
 	_line(doc, Tr.t("garage.cab"), Tr.t("cab." + cab))
 	doc.add_rule()
-	var eng: EngineDef = gs.mech_def(String(gs.profile["engine"])) as EngineDef
-	var turbo: TurboDef = gs.mech_def(String(gs.profile["turbo"])) as TurboDef
+	var eng_id: String = gs.effective_mech("engine")            # T-600: com a Oficina, o motor/turbo do nivel
+	var eng: EngineDef = load("res://data/engines/%s.tres" % eng_id) as EngineDef if ResourceLoader.exists("res://data/engines/%s.tres" % eng_id) else null
+	var tur_id: String = gs.effective_mech("turbo")
+	var turbo: TurboDef = load("res://data/engines/%s.tres" % tur_id) as TurboDef if ResourceLoader.exists("res://data/engines/%s.tres" % tur_id) else null
 	var exh: ExhaustDef = gs.mech_def(String(gs.profile["exhaust"])) as ExhaustDef
+	if PerfRules.on():
+		exh = null                                              # T-600 (P3): escape so visual e som
 	var gain: float = (turbo.torque_gain if turbo else 0.0) + (exh.torque_bonus if exh else 0.0)
 	var bdef: BodyDef = BodyDef.find(body)
 	var tq_mult: float = bdef.torque_mult if bdef != null else 1.0      # Canter: motor menor
@@ -37,7 +41,7 @@ static func build(parent: VBoxContainer, gs: Node, pv: Dictionary, on_customize:
 	if gain > 0.0:
 		torque += " (+%d%%)" % roundi(gain * 100.0)
 	_line(doc, Tr.t("garage.torque"), torque)
-	var engine_name: String = Tr.t("engine.canter_note") if body == "canter" else Tr.t("engine." + String(gs.profile["engine"]))
+	var engine_name: String = Tr.t("engine.canter_note") if body == "canter" else Tr.t("engine." + eng_id)
 	_line(doc, Tr.t("garage.engine"), engine_name)
 	_line(doc, Tr.t("garage.redline"), "%s rpm" % _thousands(roundi(eng.redline_rpm) if eng else 0))
 	_line(doc, Tr.t("garage.capacity"), "%d t" % roundi(Contracts.capacity_t(body)))

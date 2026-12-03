@@ -201,6 +201,8 @@ func migrate_profile() -> bool:
 		changed = true
 	if FreightPlays.migrate(profile):                # T-518: rotas de frete ja jogadas (do historico de entregas, uma vez)
 		changed = true
+	if PerfRules.on() and PerfProfile.migrate(profile):   # T-600: Oficina com niveis (versao propria perf.schema; itens antigos -> nivel)
+		changed = true
 	if FleetOps.ensure(self):                        # T-493: vagas de caminhao (so com vagas_caminhao; desligado nao mexe)
 		changed = true
 	if TruckFleet.on() and TruckFleet.editing_other(profile):   # T-500: ao carregar, o caminhao em edicao volta a ser o principal
@@ -612,6 +614,8 @@ func refusal_reason(action: String, arg: String) -> String:
 	if EngineSoundShop.handles(action):              # T-506: sons de motor
 		return EngineSoundShop.reason(self, action, arg)
 	match action:
+		"perf_up":                                    # T-600
+			return PerfOps.reason(self, arg)
 		"buy_part":
 			var d: PartDef = part(arg)
 			return Tr.t("reason.unavailable") if d == null else can_buy(d)
@@ -1229,6 +1233,26 @@ func truck_descriptor() -> Dictionary:
 	return _descriptor()
 
 
+## T-600: descritor do caminhao EM EDICAO (a garagem mede as barras da Oficina com ele; a corrida usa truck_descriptor).
+func editing_descriptor() -> Dictionary:
+	return _descriptor()
+
+
+## T-600: motor/turbo que o caminhao em edicao usa de verdade: com a Oficina, o do nivel; sem, o instalado (como antes).
+func effective_mech(kind: String) -> String:
+	if PerfRules.on() and kind in ["engine", "turbo"]:
+		var d: PerfLevelDef = PerfCatalog.level_def(kind, mini(PerfProfile.level(profile, kind), PerfRules.max_level()))
+		var id: String = (d.engine_id if kind == "engine" else d.turbo_id) if d != null else ""
+		if id != "":
+			return id
+	return String(profile.get(kind, "eng_i6_std" if kind == "engine" else "turbo_none"))
+
+
+## T-600: compra o proximo nivel de uma categoria da Oficina (offline aqui; online o servidor confere pelo apply_action).
+func perf_up(cat: String) -> bool:
+	return PerfOps.upgrade(self, cat)
+
+
 func _descriptor() -> Dictionary:
 	var parts: Array = []
 	for d in installed_part_defs():
@@ -1250,7 +1274,17 @@ func _descriptor() -> Dictionary:
 		"voice": player_voice(),                                   # T-276: voz do botao de voz (protocolo 27)
 		"avatar": ProfileInfo.avatar(profile),                     # T-485: SO o id da galeria (nunca a foto; protocolo 37)
 		"systems": {"engine": float(profile["systems"]["engine"]), "steering": float(profile["systems"]["steering"])},
-	}.merged(Contracts.sim_fields(pending_contract))
+	}.merged(Contracts.sim_fields(pending_contract)).merged(_perf_fields(), true)
+
+
+## T-600: com a Oficina ligada o descritor leva os niveis (presos ao limite da edicao: demo N3) e o motor/turbo/freio-motor
+## do nivel (som, ficha e bots online); o escape fica so visual/som (P3). Desligada: nada (descritor de antes).
+func _perf_fields() -> Dictionary:
+	if not PerfRules.on():
+		return {}
+	var lv: Dictionary = PerfCatalog.full(PerfProfile.levels(profile), PerfRules.max_level())
+	var br: PerfLevelDef = PerfCatalog.level_def("brakes", int(lv["brakes"]))
+	return {"perf": lv, "engine": effective_mech("engine"), "turbo": effective_mech("turbo"), "jake": br != null and br.jake}
 
 
 # ---------------------------------------------------------------- montagem por cabine e por carga (T-273)
@@ -1613,6 +1647,8 @@ func apply_action(action: String, arg: String) -> bool:
 			return true
 		"buy_mech":
 			return buy_mech(arg)
+		"perf_up":                                    # T-600: proximo nivel da Oficina (preco, saldo e trava do perfil daqui)
+			return PerfOps.upgrade(self, arg)
 		"install_mech":
 			return install_mech(arg)
 		"repair_part":

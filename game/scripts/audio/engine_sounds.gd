@@ -112,11 +112,17 @@ static func redline_of(engine_id: String) -> float:
 
 ## Spec for an engine/turbo/exhaust combination. `check_files` = false skips the file fallback (pure tests).
 ## T-197: synthesized diesel by default; `legacy` = the ElevenLabs loops (also used when the synth files are missing).
+## T-600: the engines/turbos made for workshop levels 2 and 4 sound like the nearest existing one (no new recordings).
+const SOUND_ALIAS: Dictionary = {"eng_i6_plus": "eng_i6_std", "eng_i6_race": "eng_i6_tuned", "turbo_small": "turbo_single",
+	"turbo_big": "turbo_twin"}
+
 ## T-347: `outlet` = part id of the visible exhaust (slot exhaust_stacks; "" = none): adds its own sound on top.
 ## T-501: `cab` = sound profile id ("" = none: the standard sound); only the synthesized diesel specs use it.
 ## T-506: it is the engine sound bought (EngineSoundShop), no longer the cab.
 static func spec(engine_id: String, turbo_id: String, exhaust_id: String, check_files: bool = true, body: String = "",
 		legacy: bool = legacy_default, outlet: String = "", cab: String = "") -> Dictionary:
+	engine_id = String(SOUND_ALIAS.get(engine_id, engine_id))   # T-600: motores/turbos dos niveis 2 e 4 da Oficina
+	turbo_id = String(SOUND_ALIAS.get(turbo_id, turbo_id))
 	var voice: String = voice_for(engine_id, body)
 	if use_synth(voice, check_files, legacy):
 		return synth_spec(engine_id, turbo_id, exhaust_id, voice, outlet, cab)

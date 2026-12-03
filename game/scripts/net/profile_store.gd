@@ -59,6 +59,7 @@ func sync_from_client(code: String, client_profile: Dictionary) -> Node:
 		client_profile["player_code"] = code
 		Wallet.keep_server_copy(client_profile, gs.profile)   # T-489: gemas e historico nunca vem do cliente
 		TruckFleet.keep_server_copy(client_profile, gs.profile)   # T-493: vagas de cortesia so as do servidor
+		PerfProfile.keep_server_copy(client_profile, gs.profile)  # T-600: niveis da Oficina so os do servidor (offline = reembolso)
 		gs.profile = client_profile
 		gs.migrate_profile()                     # cliente antigo pode mandar uma cabine retirada (T-129)
 		gs.save_profile()

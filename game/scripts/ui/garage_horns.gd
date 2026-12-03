@@ -6,7 +6,7 @@ extends RefCounted
 
 ## Engine rev of the current truck with `changes` ({"engine"|"turbo"|"exhaust": id}) applied.
 static func preview_engine(gs: Node, changes: Dictionary) -> void:
-	var desc: Dictionary = {"engine": String(gs.profile["engine"]), "turbo": String(gs.profile["turbo"]), "exhaust": String(gs.profile["exhaust"]),
+	var desc: Dictionary = {"engine": gs.effective_mech("engine"), "turbo": gs.effective_mech("turbo"), "exhaust": String(gs.profile["exhaust"]),   # T-600
 		"parts": [{"id": gs.installed_id(ExhaustSound.OUTLET_SLOT)}],      # T-347: o escapamento alto montado tambem soa
 		"body": String(gs.profile.get("body", "")),                         # o Canter tem o motor leve dele
 		"engine_sound": EngineSoundShop.playing(gs.profile, gs.dev_unlock())}   # T-506: som comprado do caminhao em edicao
