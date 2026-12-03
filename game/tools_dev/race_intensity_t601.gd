@@ -10,6 +10,9 @@ extends SceneTree
 ##                 power_bonus; --flag=on: the workshop levels (player at the typical level of the stage, boss = RivalPerf)
 ##   --styles=limpo,agressivo,...  --stages=f01,...  --seeds=3  --boss-diff=0|1|2  --commit=HASH
 ##   --rival=proto : the rival uses the PROTOTYPE AI of the proposal (tools_dev/rival_proto_t601.gd), same truck/physics
+##   --proto=v1|v2 : prototype version (v1 = chases only within 250 m of sight; v2, default = chases by race position,
+##                 at most `persistence` s); --proto-risk=0.08 : extra curve tolerance when chasing (default 0.03)
+##   --rival-light : the rival's decorative parts weigh what the player's weigh (proposal 8.1, question 6), same physics
 ##   --out=ABS_DIR : writes intensidade_<tag>.csv (one line per race), distancia_<tag>.csv (gap every 1 s, first seed
 ##                 only) and vozes_<tag>.csv (voice lines by trigger, per stage). <tag> = <who>_<flag>[_d<diff>]
 ## Usage: godot --headless --path game -s res://tools_dev/race_intensity_t601.gd -- --out=D:/.../docs/corrida
@@ -28,6 +31,9 @@ const SEED0: int = 7001
 var who: String = "chefes"
 var flag_on: bool = false
 var boss_diff: int = 1
+var proto_risk: float = -1.0           # --proto-risk=0.08: curve tolerance of the prototype when chasing (-1 = its default)
+var rival_light: bool = false          # --rival-light: the rival's parts weigh what the player's weigh (proposal 8.1, question 6)
+var proto_version: int = 2             # --proto=v1|v2 (tools_dev/rival_proto_t601.gd)
 var proto: bool = false                # --rival=proto: the rival is the PROTOTYPE AI (tools_dev/rival_proto_t601.gd)
 var commit: String = "?"
 var version: String = ""
@@ -62,6 +68,12 @@ func _initialize() -> void:
 			boss_diff = int(a.substr(12))
 		elif a == "--rival=proto":
 			proto = true
+		elif a.begins_with("--proto-risk="):
+			proto_risk = float(a.get_slice("=", 1))
+		elif a == "--rival-light":
+			rival_light = true
+		elif a.begins_with("--proto="):
+			proto_version = int(a.get_slice("=", 1).trim_prefix("v"))
 		elif a.begins_with("--commit="):
 			commit = a.substr(9)
 		elif a.begins_with("--out="):
@@ -76,8 +88,9 @@ func _initialize() -> void:
 		for style in styles:
 			for s in seeds:
 				_race(sid, style, SEED0 + s, s == 0)
-	var tag: String = "%s_%s%s%s" % [who, "flag" if flag_on else "atual", ("_d%d" % boss_diff) if boss_diff != 1 else "",
-		"_proto" if proto else ""]
+	var tag: String = "%s_%s%s%s%s%s" % [who, "flag" if flag_on else "atual", ("_d%d" % boss_diff) if boss_diff != 1 else "",
+		("_proto" if proto_version >= 2 else "_proto_v1") if proto else "",
+		("_r%02d" % int(round(proto_risk * 100.0))) if proto and proto_risk >= 0.0 else "", "_leve" if rival_light else ""]
 	print("T601 %d corridas em %.0f s; custo medio por tick (2 caminhoes): IA %.1f us, fisica %.1f us, observadores %.1f us" % [
 		rows.size() - 1, (Time.get_ticks_msec() - t0) / 1000.0, ai_us / maxf(ticks, 1), sim_us / maxf(ticks, 1), obs_us / maxf(ticks, 1)])
 	if out_dir != "":
@@ -155,6 +168,10 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 			parts.append((d as PartDef).to_sim_part())
 		t1.set_loadout(parts)
 	var bot: BotDriver = Proto.new(rv.difficulty, 101, g1.y, true) if proto else BotDriver.new(rv.difficulty, 101, g1.y, true)
+	if proto:
+		bot.set("version", proto_version)
+		if proto_risk >= 0.0:
+			bot.set("risk", proto_risk)
 	var rival_lv: String = "-"
 	if rv.boss and is_stage:
 		BossSetup.apply(t1, bot, pdesc, boss_diff, not flag_on)
@@ -167,6 +184,9 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 	elif flag_on:
 		PerfApply.apply(t1, RivalPerf.rival_levels(pdesc["perf"]))
 		rival_lv = str(RivalPerf.rival_level(pdesc["perf"]))
+	if rival_light:
+		var p0: TruckSim = sim.trucks[0]
+		t1.set_mass(maxf(p0.mass - p0.base_mass - p0.cargo_kg, 0.0), t1.cargo_kg)
 	# observers, as offline (StyleCombo + VoiceDirector)
 	var combo := StyleCombo.new()
 	combo.setup(2, route.tunnels, 1 if rv.boss else -1)

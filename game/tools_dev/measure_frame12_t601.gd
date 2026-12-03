@@ -15,6 +15,8 @@ var _race_t: float = -1.0
 var _boot_t: float = 0.0
 var _frame: PackedFloat32Array = PackedFloat32Array()
 var _proc: PackedFloat32Array = PackedFloat32Array()
+var _phys: PackedFloat32Array = PackedFloat32Array()
+var _last_us: int = 0
 var _rcpu: PackedFloat32Array = PackedFloat32Array()
 var _rgpu: PackedFloat32Array = PackedFloat32Array()
 var _calls: PackedFloat32Array = PackedFloat32Array()
@@ -60,7 +62,13 @@ func _process(delta: float) -> bool:
 	_race_t += delta
 	if _race_t < 2.0:                         # skip the first 2 s after the green light (warm-up)
 		return false
-	_frame.append(delta * 1000.0)
+	var now: int = Time.get_ticks_usec()          # real wall time (delta is smoothed by the engine)
+	if _last_us == 0:
+		_last_us = now
+		return false
+	_frame.append(float(now - _last_us) / 1000.0)
+	_last_us = now
+	_phys.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 	_proc.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 	_rcpu.append(RenderingServer.viewport_get_measured_render_time_cpu(_vp) + RenderingServer.get_frame_setup_time_cpu())
 	_rgpu.append(RenderingServer.viewport_get_measured_render_time_gpu(_vp))
@@ -97,13 +105,14 @@ func _report(sim: RaceSim) -> void:
 	var rc: Array = _stats(_rcpu)
 	var rg: Array = _stats(_rgpu)
 	var dc: Array = _stats(_calls)
+	var ph: Array = _stats(_phys)
 	var mem_static: float = Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0
 	var mem_video: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0
 	var nodes: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
-	var line: String = "%s,%d,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.0f,%.0f,%.0f,%.0f,%d" % [
+	var line: String = "%s,%d,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.0f,%.0f,%.0f,%.0f,%d,%.2f,%.2f" % [
 		_tag, sim.trucks.size() - 1, n, f[0], f[1], f[2], f[3], f[4], over33, over50, pr[0], pr[3], rc[0], rc[3], rg[0], rg[3],
-		pr[4], rc[4], dc[0], dc[4], mem_static, mem_video, nodes]
-	print("T601_QUADRO tag,adversarios,quadros,medio_ms,p50,p95,p99,pior,acima33,acima50,process_medio,process_p99,render_cpu_medio,render_cpu_p99,render_gpu_medio,render_gpu_p99,process_pior,render_cpu_pior,draw_calls_medio,draw_calls_max,mem_estatica_mb,mem_video_mb,nos")
+		pr[4], rc[4], dc[0], dc[4], mem_static, mem_video, nodes, ph[0], ph[3]]
+	print("T601_QUADRO tag,adversarios,quadros,medio_ms,p50,p95,p99,pior,acima33,acima50,process_medio,process_p99,render_cpu_medio,render_cpu_p99,render_gpu_medio,render_gpu_p99,process_pior,render_cpu_pior,draw_calls_medio,draw_calls_max,mem_estatica_mb,mem_video_mb,nos,physics_medio,physics_p99")
 	print("T601_QUADRO " + line)
 	if _out != "":
 		var exists: bool = FileAccess.file_exists(_out)
@@ -111,6 +120,6 @@ func _report(sim: RaceSim) -> void:
 		if exists:
 			fa.seek_end()
 		else:
-			fa.store_line("tag,adversarios,quadros,medio_ms,p50,p95,p99,pior,acima33,acima50,process_medio,process_p99,render_cpu_medio,render_cpu_p99,render_gpu_medio,render_gpu_p99,process_pior,render_cpu_pior,draw_calls_medio,draw_calls_max,mem_estatica_mb,mem_video_mb,nos")
+			fa.store_line("tag,adversarios,quadros,medio_ms,p50,p95,p99,pior,acima33,acima50,process_medio,process_p99,render_cpu_medio,render_cpu_p99,render_gpu_medio,render_gpu_p99,process_pior,render_cpu_pior,draw_calls_medio,draw_calls_max,mem_estatica_mb,mem_video_mb,nos,physics_medio,physics_p99")
 		fa.store_line(line)
 		fa.close()

@@ -8,6 +8,7 @@ extends SceneTree
 ##        [--bots=12] [--out=ABS.csv]
 
 const Pilots := preload("res://tools_dev/intensity_pilots_t601.gd")
+const Proto := preload("res://tools_dev/rival_proto_t601.gd")
 const DT: float = RaceSim.FIXED_DT
 
 
@@ -25,11 +26,12 @@ func _initialize() -> void:
 			bots_list = PackedInt32Array(Array(a.substr(7).split(",")).map(func(s: String) -> int: return int(s)))
 		elif a.begins_with("--out="):
 			out_path = a.substr(6)
-	var lines: PackedStringArray = ["rota,bots,ticks,ia_media_us,ia_p99_us,ia_max_us,fisica_media_us,fisica_p99_us,fisica_max_us,obs_media_us,obs_p99_us,obs_max_us,total_media_us,total_p99_us,total_max_us,carros_transito_medio,bots_a_mais_de_300m_pct"]
-	for rid in routes:
-		for nb in bots_list:
-			lines.append(_run(rid, nb, secs))
-			print("T601_SIM12 " + lines[lines.size() - 1])
+	var lines: PackedStringArray = ["ia,rota,bots,ticks,ia_media_us,ia_p99_us,ia_max_us,fisica_media_us,fisica_p99_us,fisica_max_us,obs_media_us,obs_p99_us,obs_max_us,total_media_us,total_p99_us,total_max_us,carros_transito_medio,bots_a_mais_de_300m_pct"]
+	for kind in ["hoje", "prototipo"]:          # today's BotDriver and the prototype of the proposal (rival_proto_t601)
+		for rid in routes:
+			for nb in bots_list:
+				lines.append(kind + "," + _run(rid, nb, secs, kind == "prototipo"))
+				print("T601_SIM12 " + lines[lines.size() - 1])
 	if out_path != "":
 		var f: FileAccess = FileAccess.open(out_path, FileAccess.WRITE)
 		f.store_string("\n".join(lines) + "\n")
@@ -37,7 +39,7 @@ func _initialize() -> void:
 	quit(0)
 
 
-func _run(rid: String, nbots: int, secs: float) -> String:
+func _run(rid: String, nbots: int, secs: float, proto: bool) -> String:
 	var route: RouteDef = load("res://data/routes/%s.tres" % rid) as RouteDef
 	var track: Track = route.build_track()
 	track.events = route.build_events(track, 7001)
@@ -53,7 +55,8 @@ func _run(rid: String, nbots: int, secs: float) -> String:
 		if i == 0:
 			drivers.append(Pilots.make("limpo", 100, g.y, 1))
 		else:
-			drivers.append(BotDriver.new(clampi((i - 1) % 3, 0, 2), 100 + i, StartGrid.lane_x(i), i == 1))
+			var dif: int = clampi((i - 1) % 3, 0, 2)
+			drivers.append(Proto.new(dif, 100 + i, StartGrid.lane_x(i), i == 1) if proto else BotDriver.new(dif, 100 + i, StartGrid.lane_x(i), i == 1))
 	var combo := StyleCombo.new()
 	combo.setup(n, route.tunnels, 1)
 	var vd := VoiceDirector.new()

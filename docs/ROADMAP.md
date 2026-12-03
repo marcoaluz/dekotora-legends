@@ -298,3 +298,8 @@ Próximas tarefas (copiadas da seção 4 do `docs/DIAG_CELULAR_2026-11.md`):
 
 - [x] Parte 1 (T-593, 2026-12-03): levantamento (`docs/PROGRESSAO_ATUAL.md`), proposta com números e 12 perguntas (`docs/PROGRESSAO.md`), medição na simulação (`game/tools_dev/measure_progression_t593.gd`, `measure_progression_campaign_t593.gd`), Oficina no simulador da economia (`docs/economia/oficina_sim.py`) e mockups PC/celular (`docs/progressao/`). **Esperando o Marco aprovar.**
 - [ ] Parte 2 (só depois da aprovação escrita no topo de `docs/PROGRESSAO.md`): dados, simulação num ponto só, save com migração, servidor, chefes, aba OFICINA, flags e testes; demo com níveis 1 a 3 e fases 1 a 5.
+
+## Corrida intensa e chefes com personalidade (PROMPT 32, T-601)
+
+- [x] Parte 1 (T-601, 2026-12-03): levantamento e causa da corrida morta (`docs/CORRIDA_ATUAL.md`), PROPOSTA com 17 perguntas (`docs/CORRIDA_E_CHEFES.md`), medição reproduzível (7 estilos × 12 fases × 3 sementes, `game/tools_dev/race_intensity_t601.gd`; resultados em `docs/corrida/`), protótipo só de medição da IA de disputa (`game/tools_dev/rival_proto_t601.gd`), custo com 12 adversários e storyboard (`docs/corrida/storyboard_t601.png`). Nada do jogo mudou. **Esperando o Marco aprovar.**
+- [ ] Parte 2: só o que o Marco aprovar em `docs/CORRIDA_E_CHEFES.md`.

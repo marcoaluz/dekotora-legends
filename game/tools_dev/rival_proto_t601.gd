@@ -3,15 +3,17 @@ extends BotDriver
 ## the game never uses this file. It answers one question before the Marco decides: does the dispute last WITHOUT any
 ## numeric assistance if the rival only DRIVES better (states, draft, defence), with the same truck and the same physics?
 ## On top of today's BotDriver (same commands, same truck, nothing added to the physics):
-##   CHASE   the player is ahead and in sight (VIS_AHEAD_M): pedal up to 100% of ITS OWN truck (never above: the engine
-##           limiter is the same for everyone), curves with `risk` more margin, overtakes traffic sooner (a person does)
+##   CHASE   the player is ahead (a racer knows his position; v2: no sight limit, `persistence` s at most per chase):
+##           pedal up to 100% of ITS OWN truck (never above: the engine limiter is the same for everyone), curve speed
+##           at least the safe speed (v2: max(own margin, 1.0)) + `risk`, overtakes traffic sooner (a person does)
 ##   DRAFT   the player 8..60 m ahead: lines up behind him (the normal draft of RaceSim does the rest)
 ##   ATTACK  in the draft and close: pulls out to pass (the normal "obstacle ahead" overtake, without the long wait)
 ##   DEFEND  the player right behind (mirror range): moves into his lane, at most every DEFEND_EVERY s
 ## Information: only what a driver sees (the player within VIS_AHEAD_M ahead / MIRROR_M behind), no future, no track
 ## beyond the usual look-ahead. Deterministic (no new random numbers).
 
-const VIS_AHEAD_M: float = 250.0
+const VIS_AHEAD_M: float = 250.0         # v1 sight limit (kept for --proto=v1 comparisons)
+const CHASE_CURVE_FLOOR: float = 1.0     # v2: when chasing, at least the safe speed of the curve
 const MIRROR_M: float = 60.0
 const CHASE_PACE: float = 1.0
 const DRAFT_GAP := Vector2(8.0, 60.0)
@@ -20,6 +22,8 @@ const DEFEND_GAP := Vector2(4.0, 30.0)
 const DEFEND_EVERY: float = 3.0
 
 var risk: float = 0.03                  # extra curve margin when chasing (tolerance to risk)
+var version: int = 2                    # 1 = first prototype (250 m sight, own curve margin); 2 = race position, curve floor
+var persistence: float = 600.0          # s chasing before giving up (profile; 600 = never in a race)
 var chase_s: float = 0.0                # telemetry: seconds in CHASE (pedal at 100%)
 var draft_moves: int = 0
 var attacks: int = 0
@@ -35,7 +39,11 @@ func _bp(key: String, normal: Variant) -> Variant:
 
 
 func _safe_speed(curve: float, grip: float) -> float:
-	return super._safe_speed(curve, grip) * ((1.0 + risk) if _chasing else 1.0)
+	if not _chasing:
+		return super._safe_speed(curve, grip)
+	if version >= 2:
+		return TruckSim.curve_safe_speed(curve, grip) * (maxf(CURVE_MARGIN[difficulty], CHASE_CURVE_FLOOR) + risk)
+	return super._safe_speed(curve, grip) * (1.0 + risk)
 
 
 func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
@@ -46,7 +54,7 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	if pi >= 0 and sim.time > float(_bp("start_grace", DUEL_START_GRACE)):
 		var p: TruckSim = sim.trucks[pi]
 		var dz: float = p.z - me.z                    # > 0: the player is ahead
-		if dz > 2.0 and dz < VIS_AHEAD_M:
+		if dz > 2.0 and (dz < VIS_AHEAD_M or version >= 2) and chase_s < persistence:
 			_chasing = true
 			chase_s += dt
 			if dz > DRAFT_GAP.x and dz < DRAFT_GAP.y and p.lane != target_lane and Lanes.is_road_lane(p.lane) \
