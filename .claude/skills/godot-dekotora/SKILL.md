@@ -923,6 +923,7 @@ Leia também `docs/ARQUITETURA.md` (estrutura) e `CLAUDE.md` (regras). Esta skil
   `--shot-size=1920x1080`. Prints: `bash tools/capture_t271.sh [PASTA] [RES ...]` (padrão `docs/capturas_t271`, 3 resoluções;
   `CASES="modelo frente_noite ..."` escolhe os casos).
 - Testes: `-- --only=garage` (`test_garage_t271.gd`, `test_garage_deco_nav.gd`, `test_garage_preview.gd`, `test_garage_camera.gd`).
+- T-592: as fichas escrevem em `scr._sheet` (rola); os botões de ação vão em `GarageSheet.actions(box)` (= barra fixa `SheetFoot`; fora da garagem cai no `box` com o título Ações); secundárias com `GarageActionBar.keys(ab, specs)` (2 por linha). `scr._right` = ficha inteira (rolagem + barra). Lista com mais conteúdo: `ScrollMoreHint.attach(scroll)`. Teste `-- --only=garage_action_pinned_t592`; capturas `bash tools/capture_t592.sh PASTA 1.3 1200x540 [casos]`; depuração `--sel=<id>`.
 
 ## Caminhão de fábrica limpo (T-272 etapa 2)
 
