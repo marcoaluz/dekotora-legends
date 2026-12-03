@@ -2359,3 +2359,32 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: game/scripts/autoload/game_state.gd (1 linha), game/scripts/data/edition_def.gd, game/scripts/data/freight_route_catalog.gd, game/scripts/ui/freight_market.gd, game/data/edition/demo.tres, game/tests/test_freight_demo_t584.gd (novo).
 - Validação: t584 4/4 (o teste do defeito falha sem a correção: 6 checagens); freight_ 25 (1 falha de calibração r03 245,8 vs 246,7 que some ao repetir: 12/12), contracts 6, quick_race_t354 8, demo_edition_t519 12, campaign 25: 0 falhas. Boot headless: main_menu.tscn não carrega, MAS falha igual com as minhas mudanças desfeitas (edições em andamento de outro agente: settings.gd, scene_fader.gd, ui_scale.gd, garage_cards.gd).
 - Decisão pendente: perguntar ao Marco qual frete ele ouviu sem música (nome da rota ou print). Se for depois de sair de uma fase no meio, está corrigido.
+
+## 2026-12-02 21:34 · T-587 · ajudante-rapido · CONCLUÍDA
+- Feito: T-584 anotado em docs/DECISOES.md e SKILL.md (seção fretes T-334); commit 9e4a0af8.
+- Arquivos: docs/DECISOES.md, .claude/skills/godot-dekotora/SKILL.md
+- Observação: nada
+
+## 2026-12-03 21:35 · T-585 · especialista · PRECISA DECISÃO (defeito não reproduzido no código)
+- Feito: investigado o fluxo inteiro (GarageScreen.pick_cab/pick_body, GarageSheetMore.cab/body, GarageLists, GameState.select_cab/select_body/buy_body, FleetOps/TruckUnits, ShopFlags na demo, onboarding, AccountActions, migração do perfil). Com `vagas_caminhao` desligado (sempre na demo) cabine é grátis e baú comprado volta com "USAR ESTE MODELO" sem cobrar; nada reverte a escolha ao abrir o jogo. Teste novo trava isso.
+- Arquivos: game/tests/test_garage_reequip_t585.gd (novo). Nenhum código do jogo mudou.
+- Validação: chamadas diretas, cliques reais (push_input, janela 1200x540, --edition=demo) e uma CÓPIA do perfil do PC do Marco (apagada depois): trocar jac/chata/curta/flat_quad e base/leve/alubox ida e volta funciona, dinheiro igual. t585 5/5; garage_t271 8, garage_preview 4, builds_t273 14, garage_presets_t273 4, fleet_t500 12, garage_fleet_t500 3, fleet_t493 15, engine_sound_shop_t506 9, open_t283 6, shop_t494 11: 0 falhas.
+- Decisão pendente: hipótese mais provável = UX (tocar no cartão de cabine/baú NÃO muda o caminhão no palco, ao contrário das peças de decoração; a troca só acontece no botão USAR da ficha direita, pequeno no celular, T-586). Opções: A) tocar no cartão já mostra a cabine/baú no caminhão (prévia) e o botão confirma; B) tocar num item já seu equipa direto; C) nada, só esperar a T-586. Precisa do Marco: celular ou PC, o que ele toca, print/vídeo; e se o caminhão era o Canter (cabine fixa por design).
+
+## 2026-12-03 22:10 · T-583 · especialista · CONCLUÍDA
+- Feito: causa = Litoral (kanto_1_coast) com subida/descida desequilibradas (trecho 13 sobe 7,5 m e o 15 desce 9 m; o 18 sobe 5 m e o 19 desce 4 m); o mar é um plano fixo em -1,2 m e a estrada ficava em -2,7 m do km 4,5 ao 5,2 (pista inteira debaixo d'água) e em -0,9 m do km 5,6 ao fim. Corrigido nos dados: trecho 15 hill -0,03 → -0,0255 e trecho 19 -0,02 → -0,025 (ponto mais baixo agora -0,3 m; r02 -0,6 m na continuação depois da chegada). Os valores foram escolhidos por varredura para não mexer na calibração: bot de referência a no máximo 0,23 s do calibrado em f03/f05/f07/f10 e r01–r04, então nenhum .tres de fase/frete mudou. (-0,025/-0,025 deixava r03 a 0,93 s e f07 a 1,7 s: foi o que a T-584 viu de passagem.)
+- Afetadas: demo f03 (Takeshi, km ~4,5); fora da demo f05, f07, f10; fretes r01–r04 (todos no Litoral). Viaduto e Montanha: nada abaixo do chão.
+- Arquivos: game/data/routes/kanto_1_coast.tres, game/tests/test_road_above_water_t583.gd (novo), game/tools_dev/probe_water_t583.gd e probe_coast_time_t583.gd (sondas).
+- Validação: road_above_water 3/3 (falha com os dados antigos: 8 rotas com a pista em -2,7 m); campaign_t380 10/10, freight_routes_t513 12/12, lane_sections 9, lane_following 8, deadline 7, campaign_flow 2, demo_edition 12: 0 falhas. Capturas com janela no km 4,5 antes (só água) e depois (asfalto, acidente do km 4,6). Limite lateral já existe na sim (x travado em ±1,6, acostamento).
+- Decisão pendente: nenhuma.
+
+## 2026-12-02 21:40 · T-588 · ajudante-rapido · CONCLUÍDA
+- Feito: notas da T-583 (mar do Litoral) no SKILL.md (cenário T-169/T-164) e em CONFERENCIA_MARCO.md (seção T-583); commit local só dos dois arquivos.
+- Arquivos: .claude/skills/godot-dekotora/SKILL.md, docs/CONFERENCIA_MARCO.md
+- Observação: trailer de commit usou Co-Authored-By Haiku 5.5 (o pedido dizia Sonnet 5.5; não atribuí a outro modelo). LOG.md não foi commitado.
+
+## 2026-12-02 22:30 · T-586 · especialista · CONCLUÍDA
+- Feito: interface maior no celular por UM ponto: `UiScale` muda o `content_scale_factor` da janela (automático = 3,6 / altura da tela em polegadas, 1,0..1,35; Xiaomi 2712x1220 ≈ 1,3; PC = 1,0; corrida sempre 1,0). `UiScaleFit` baixa o fator por tela quando ela não caberia (Campanha/Perfil ~1,04, menu 1,27, garagem e Opções 1,32 com fator 1,35). Opção Opções > Gráficos > "Tamanho da interface" (Automático/100/115/130%). Garagem compacta: 4 colunas nas subabas da Decoração (sem ícone) e miniaturas 44; banners Opções/Diário/Sair letra 12.
+- Arquivos: game/scripts/ui/ui_scale.gd, ui_scale_fit.gd (novos), autoload/settings.gd, components/scene_fader.gd, options_pages.gd, garage_categories.gd, garage_cards.gd, menu/menu_banner.gd, data/i18n pt-BR/en (3 chaves), tests/test_ui_scale_t586.gd, tools/capture_t586.sh, docs/capturas_t586/, DECISOES, SKILL.
+- Validação: import ok; testes ui_scale_t586 9/9, options_t336 9, i18n_keys 4, i18n_t309 7, main_menu_t300 11, audit_t328 7, campaign_t313 9, diary_t335 8, freight_t334 9, garage_deco_nav 4, garage_t271 8, garage_t333 7, kit_t328 8, profile_t485 10, touch_scroll 11, garage_preview 4, garage_presets_t273 4, garage_fleet_t493 5, hud_t202 13, touch_t362 12, title_screen_t521 9, age_gate_t541 14, dialogos_t466 10. Capturas 1200x540 em 1,0 / 1,3 / 1,35 (19 telas) conferidas: nada fora da tela; PC sem --ui-scale idêntico ao antes. Corrida pelo SceneFader: log 1,30 -> 1,00. Celular NÃO estava no adb (lista vazia nas 3 tentativas): sem print real. Suíte completa não rodada.
+- Decisão pendente: nenhuma. Pendências: Campanha e Perfil quase não crescem (feitas para 540 de altura; precisam de layout compacto próprio); pausa e resultado da corrida continuam no tamanho antigo (corrida fica 1,0).

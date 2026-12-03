@@ -5,6 +5,14 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-590 | Anotar docs da T-586 (STATUS e CONFERENCIA) | T-586 | fácil | ajudante-rapido | concluída | 2026-12-03 | 2026-12-03 |
+| T-589 | Capturas da tela do celular pelo adb até 23h30 (Marco 2026-12-03): vigia em D:/DEV/tmp_claude/vigia_celular.sh; celular não aparece no adb ainda | Marco | fácil | coordenador | em andamento | 2026-12-03 | |
+| T-588 | Anotar docs da T-583 | T-583 | fácil | ajudante-rapido | concluída | 2026-12-03 | 2026-12-03 |
+| T-587 | Anotar docs da T-584 | T-584 | fácil | ajudante-rapido | concluída | 2026-12-03 | 2026-12-03 |
+| T-586 | Celular: garagem e menus (Opções, Diária, Sair, campos de texto) pequenos demais; PC está bom (Marco 2026-12-03) | Marco | difícil | especialista | concluída (commit bffa6e1c; falta testar no celular com AAB 3) | 2026-12-03 | 2026-12-03 |
+| T-585 | Cabines e baús: depois de escolher uma só dá para trocar comprando outra; tem que poder reequipar as já compradas (Marco 2026-12-03) | Marco | difícil | especialista | precisa Marco (nao reproduzido; opcoes A/B/C, commit e3d4a362 so teste) | 2026-12-03 | |
+| T-584 | Demo: retirar fretes/fases sem música (Marco 2026-12-03) | Marco | difícil | especialista | concluída (commit 2fdb46db; perguntar ao Marco qual frete ouviu sem música) | 2026-12-03 | 2026-12-03 |
+| T-583 | Demo: caminhão aparece dentro da água/fora do asfalto no meio de uma fase; auditar as outras fases (Marco 2026-12-03) | Marco | difícil | especialista | concluída (commit 9986bacf) | 2026-12-03 | 2026-12-03 |
 | T-582 | Exclusao de conta testada no celular (2026-12-03): Supabase mostra pedidos 1 e 2 em pending; purga automatica a partir de 09/12/2026 | Marco | médio | coordenador | concluída | 2026-12-03 | 2026-12-03 |
 | T-581 | Login Google lido pelo adb no celular (2026-12-02): erro 28444 "app nao registrado"; SHA-1 do app da Play = FF:D9:89:D3:D2:2E:FC:F8:FE:72:7E:1E:FF:2B:52:4F:73:02:D5:01; falta Marco criar o cliente Android com esse SHA-1 | Marco | médio | coordenador | concluída | 2026-12-02 | 2026-12-02 |
 | T-580 | Login Google não autentica e exclusão sem sinal visível (Marco 2026-12-02): conferido que o google_web_client_id do AAB é 116560181064-69rd44t3...; falta o SHA-1 do Play App Signing no Google Cloud (e usuário de teste) | Marco | médio | coordenador | precisa Marco (cadastro no Google Cloud e dados do erro) | 2026-12-02 | |
