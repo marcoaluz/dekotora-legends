@@ -2526,3 +2526,14 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
 - Teste: `-- --only=splash_logo_t595`.
 - Capturas: `bash tools/capture_t595.sh PASTA 1200x540 1|1.3`.
 - Tela nova de captura que não deve mostrar o logo: acrescente o prefixo em `TitleLayout.SKIP_PREFIXES` ou `CompanySplash.SKIP_EXTRA`.
+
+## Progressão / Oficina (T-593)
+
+- Godot: o executável é `D:\DEV\Godot\Godot_v4.7.2-stable_win64_console.exe` (não há `godot` no PATH).
+- Física por nível: `godot --headless --path game -s res://tools_dev/measure_progression_t593.gd -- --out=ABS.csv [--top-b]`.
+- Campanha: `godot --headless --path game -s res://tools_dev/measure_progression_campaign_t593.gd -- --rule=matrix|atual|proposta|solo --stages=f01,... --player=1,T,5 --seeds=3 [--no-traffic] [--rain=0.85] [--pilot=good|cautious] --out=ABS.csv`.
+- Armadilhas:
+  - O bot jogador é pior que humano no duelo: compare níveis entre si, não a porcentagem.
+  - Com 1 semente o trânsito domina o tempo: use `--no-traffic`.
+  - `boss_s` = tempo do jogador quando o jogador vence (não é o tempo do chefe).
+- Documentos: `docs/PROGRESSAO.md` (12 perguntas na seção 12), `docs/PROGRESSAO_ATUAL.md`.
