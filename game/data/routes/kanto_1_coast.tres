@@ -58,7 +58,7 @@ sections = Array[Dictionary]([{
 "length": 350.0
 }, {
 "curve": -0.3,
-"hill": -0.03,
+"hill": -0.0255,
 "length": 300.0
 }, {
 "curve": 0.0,
@@ -72,7 +72,7 @@ sections = Array[Dictionary]([{
 "length": 250.0
 }, {
 "curve": -0.3,
-"hill": -0.02,
+"hill": -0.025,
 "length": 200.0
 }, {
 "curve": 0.3,
