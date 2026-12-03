@@ -5,6 +5,8 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-595 | Logo da empresa (GDM Game Development Studio, docs/conta/Logo Empresa.jpg) no jogo: abertura (nome do jogo, depois logo da empresa, carregamento, login) e onde houver texto de autoria/creditos/rodape (Marco 2026-12-03) | Marco | difícil | especialista | em andamento | 2026-12-03 | |
+| T-594 | Corrida: tirar o atraso (delay) depois de uma ultrapassagem e conferir se o jogo trava (quedas de quadro, engasgos) no PC e no celular (Marco 2026-12-03) | Marco | difícil | especialista | em andamento | 2026-12-03 | |
 | T-593 | PROMPT 31 Parte 1: plano da progressao de desempenho (oficina com niveis 1-5, 6 categorias) para a proxima demo aberta; so docs e simulacao, sem mudar o jogo; texto em docs/PROMPT_31_progressao.md (Marco 2026-12-03) | P31 | difícil | especialista | fila (espera a T-592) | 2026-12-03 | |
 | T-592 | Garagem no celular: botao USAR/COMPRAR fixo no topo da ficha (cabine, bau, pecas), menu suspenso que corta cartoes, caixa do Oyassan cobrindo a tela (Marco 2026-12-03; prints em docs/print_tela) | T-585/T-586 | difícil | especialista | em andamento | 2026-12-03 | |
 | T-591 | Prints da garagem no celular (docs/print_tela, 2026-12-03): botao de usar cabine/bau fica abaixo da dobra da ficha tecnica (so rolando); confirma hipotese da T-585 | Marco | fácil | coordenador | concluída | 2026-12-03 | 2026-12-03 |
