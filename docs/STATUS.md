@@ -20,9 +20,14 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   Regressão (2026-12-03): com tudo desligado, letras a–f da suíte (`tools/run_tests_parts.sh`) = 529 testes, 7 falhas,
   todas antigas e fora da T-600 (accessories orçamento de triângulos; aux_t281 ×2 para-choques; boss_parts_t399 peças
   exclusivas; data int_*_t390 fora da loja; dialogos_t466 fila; export_listing_t229 `profile_store.gd:95` da T-542).
-  Letras g–w NÃO rodaram: o Claude Code parou a suíte por falta de memória no PC. Com tudo ligado vale a etapa 9:
+  Letras g–w rodaram depois (linha de Regressão g–w abaixo; antes o Claude Code tinha parado a suíte por falta de memória). Com tudo ligado vale a etapa 9:
   514 testes do subconjunto (garagem, corrida, chefes, campanha, demo, perfil, rede, economia, loja, VIP, frete) só com
   as 3 falhas que já existiam desligado; rede `T600_REDE: OK`. Tabela do BALANCEAMENTO regerada: números idênticos.
+- Regressão g–w (2026-12-03, `tools/run_tests_parts.sh`, letras g a w, 1272 testes): com tudo DESLIGADO 11 falhas (m 3, o 1, p 3, r 1, t 3);
+  com os 3 interruptores LIGADOS 12 falhas. As 11 são as mesmas nos dois casos (já falham com tudo desligado): test_meshy_parts_t416/t419/t421,
+  test_old_names_t380, test_part_overlap_scene_t373 ×2, test_perf_t462, test_rare_roofs_t382, test_t347_exhaust_sound, test_text_tone_t362,
+  test_truck_feel_t219. A 12ª aparece SÓ com os interruptores ligados: `test_game_state.gd::test_estimate_zero_to_100_depends_on_build`
+  ("V8 + turbo duplo acelera mais (23.7 < 23.7)"). ESCALADA ao especialista (não corrigida).
 - Garagem: 1ª abertura da Oficina ~130 ms, tocar em Motor ~85 ms, em Pneus ~14 ms (PC, com outros Godot rodando;
   `tools_dev/measure_garage_perf_t600.gd`). Celular NÃO medido (sem adb).
 
