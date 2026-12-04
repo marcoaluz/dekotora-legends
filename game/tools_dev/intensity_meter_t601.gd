@@ -7,6 +7,9 @@ extends RefCounted
 ## pass in traffic (StyleCombo "close"), a hard hit in traffic or an obstacle, the rival closing/mirroring/cutting in
 ## near the player, the start of a side-by-side, the rival's Passing scare, the rival leaving the road near the player.
 ## Moments closer than MERGE_S are one moment.
+## T-604: with the dispute AI (DisputeBrain) two more VISIBLE rival moves count as moments: a DEFEND move (he changes into
+## the player's lane right in front of him, "fecha a porta") and an ATTACK start (signal and pull out to pass, < 28 m
+## behind). `momentos_v1` / `max_sem_evento_v1` keep the T-601 definition (without them) for an honest comparison.
 
 const CONTACT_M: float = 30.0          # |gap| up to this = "in contact" (disputa)
 const DEAD_M: float = 100.0            # |gap| above this for DEAD_S or more = "dead race"
@@ -27,6 +30,8 @@ var trace_every: float = 1.0
 var voice_by_trigger: Dictionary = {}
 
 var _moments: PackedFloat32Array = PackedFloat32Array()
+var _moments_v1: PackedFloat32Array = PackedFloat32Array()
+var _prev_brain: Vector2i = Vector2i.ZERO   # T-604: defend, attack counters of the DisputeBrain
 var _dead_run: float = 0.0
 var _far_run: float = 0.0
 var _after_pass: int = 0               # 0 none, 1 passed (waiting separation), 2 separated (waiting recapture)
@@ -50,16 +55,27 @@ func reset(bot_: BotDriver) -> void:
 		"max_no_contact_s": 0.0, "passes_on_rival": 0, "separated": 0, "recaptured": 0, "moments": 0,
 		"mean_between_s": 0.0, "max_no_moment_s": 0.0, "rival_press": 0, "rival_mirror": 0, "rival_cut_in": 0,
 		"side_by_side": 0, "rival_off_road": 0, "passing_scare": 0, "voice_lines": 0, "assist_s": 0.0, "dur_s": 0.0,
-		"rival_dropped": 0, "rival_back": 0, "player_dropped": 0, "player_back": 0}
+		"rival_dropped": 0, "rival_back": 0, "player_dropped": 0, "player_back": 0, "rival_defend": 0, "rival_attack": 0,
+		"moments_v1": 0, "mean_between_v1_s": 0.0, "max_no_moment_v1_s": 0.0}
 	_sep_side = 0
 	_moments = PackedFloat32Array([0.0])
+	_moments_v1 = PackedFloat32Array([0.0])
+	_prev_brain = _brain_counts()
 	_prev_bot = Vector3i(bot.press_count, bot.mirror_count, bot.cut_in_count) if bot != null else Vector3i.ZERO
 	_prev_off = bot.out_of_road_count if bot != null else 0
 
 
-func _moment(t: float) -> void:
+func _moment(t: float, v1: bool = true) -> void:
 	if t - _moments[_moments.size() - 1] >= MERGE_S:
 		_moments.append(t)
+	if v1 and t - _moments_v1[_moments_v1.size() - 1] >= MERGE_S:
+		_moments_v1.append(t)
+
+
+func _brain_counts() -> Vector2i:
+	if bot == null or bot.brain == null:
+		return Vector2i.ZERO
+	return Vector2i(int(bot.brain.counts["defend"]), int(bot.brain.counts["attack"]))
 
 
 ## One tick, after sim.step(). `evs` = RaceSim + StyleCombo events of this tick; `voice` = VoiceDirector events.
@@ -117,6 +133,13 @@ func tick(sim: RaceSim, evs: Array[Dictionary], voice: Array[Dictionary]) -> voi
 		r["rival_mirror"] += now_b.y - _prev_bot.y
 		r["rival_cut_in"] += now_b.z - _prev_bot.z
 		_prev_bot = now_b
+		var nb: Vector2i = _brain_counts()               # T-604: defend / attack moves of the dispute AI (visible)
+		if nb != _prev_brain:
+			r["rival_defend"] += nb.x - _prev_brain.x
+			r["rival_attack"] += nb.y - _prev_brain.y
+			if ag < CONTACT_M:
+				_moment(t, false)
+			_prev_brain = nb
 		if bot.out_of_road_count > _prev_off:
 			r["rival_off_road"] += bot.out_of_road_count - _prev_off
 			if ag < 60.0:
@@ -197,3 +220,11 @@ func finish(sim: RaceSim, end_t: float) -> void:
 	r["moments"] = _moments.size() - 1
 	r["mean_between_s"] = end_t / float(maxi(_moments.size() - 1, 1))
 	r["max_no_moment_s"] = worst
+	var p1: PackedFloat32Array = _moments_v1.duplicate()
+	p1.append(end_t)
+	var w1: float = 0.0
+	for i in range(1, p1.size()):
+		w1 = maxf(w1, p1[i] - p1[i - 1])
+	r["moments_v1"] = _moments_v1.size() - 1
+	r["mean_between_v1_s"] = end_t / float(maxi(_moments_v1.size() - 1, 1))
+	r["max_no_moment_v1_s"] = w1

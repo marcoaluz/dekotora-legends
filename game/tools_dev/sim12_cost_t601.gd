@@ -5,7 +5,8 @@ extends SceneTree
 ## The game today has at most 4 trucks (quick race/online) and 2 in the campaign: 13 is the PROMPT 32 stress case.
 ## Also counts how far the bots are from the player (input for an AI level of detail by distance).
 ## Usage: godot --headless --path game -s res://tools_dev/sim12_cost_t601.gd -- [--routes=kanto_2_viaduct,...] [--secs=120]
-##        [--bots=12] [--out=ABS.csv]
+##        [--bots=12] [--kinds=hoje,prototipo,p32] [--out=ABS.csv]
+## T-604: kind "p32" = today's BotDriver + the dispute brain (RaceAISetup.attach, common profile by seed, adaptation on).
 
 const Pilots := preload("res://tools_dev/intensity_pilots_t601.gd")
 const Proto := preload("res://tools_dev/rival_proto_t601.gd")
@@ -17,6 +18,7 @@ func _initialize() -> void:
 	var secs: float = 120.0
 	var bots_list: PackedInt32Array = PackedInt32Array([1, 3, 12])
 	var out_path: String = ""
+	var kinds: PackedStringArray = ["hoje", "prototipo", "p32"]
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--routes="):
 			routes = a.substr(9).split(",")
@@ -26,11 +28,13 @@ func _initialize() -> void:
 			bots_list = PackedInt32Array(Array(a.substr(7).split(",")).map(func(s: String) -> int: return int(s)))
 		elif a.begins_with("--out="):
 			out_path = a.substr(6)
+		elif a.begins_with("--kinds="):
+			kinds = a.substr(8).split(",")
 	var lines: PackedStringArray = ["ia,rota,bots,ticks,ia_media_us,ia_p99_us,ia_max_us,fisica_media_us,fisica_p99_us,fisica_max_us,obs_media_us,obs_p99_us,obs_max_us,total_media_us,total_p99_us,total_max_us,carros_transito_medio,bots_a_mais_de_300m_pct"]
-	for kind in ["hoje", "prototipo"]:          # today's BotDriver and the prototype of the proposal (rival_proto_t601)
+	for kind in kinds:          # today's BotDriver, the prototype of the proposal (rival_proto_t601), T-604's brain
 		for rid in routes:
 			for nb in bots_list:
-				lines.append(kind + "," + _run(rid, nb, secs, kind == "prototipo"))
+				lines.append(kind + "," + _run(rid, nb, secs, kind == "prototipo", kind == "p32"))
 				print("T601_SIM12 " + lines[lines.size() - 1])
 	if out_path != "":
 		var f: FileAccess = FileAccess.open(out_path, FileAccess.WRITE)
@@ -39,13 +43,14 @@ func _initialize() -> void:
 	quit(0)
 
 
-func _run(rid: String, nbots: int, secs: float, proto: bool) -> String:
+func _run(rid: String, nbots: int, secs: float, proto: bool, p32: bool = false) -> String:
 	var route: RouteDef = load("res://data/routes/%s.tres" % rid) as RouteDef
 	var track: Track = route.build_track()
 	track.events = route.build_events(track, 7001)
 	var sim := RaceSim.new(track, route.traffic, 7001)
 	var n: int = nbots + 1
 	var drivers: Array[BotDriver] = []
+	var ctx: DisputeContext = DisputeContext.new(true, 1) if p32 else null
 	for i in n:
 		var g: Vector2 = StartGrid.slot(i, n)
 		sim.add_truck(g.x, g.y)
@@ -57,6 +62,8 @@ func _run(rid: String, nbots: int, secs: float, proto: bool) -> String:
 		else:
 			var dif: int = clampi((i - 1) % 3, 0, 2)
 			drivers.append(Proto.new(dif, 100 + i, StartGrid.lane_x(i), i == 1) if proto else BotDriver.new(dif, 100 + i, StartGrid.lane_x(i), i == 1))
+			if p32:
+				RaceAISetup.attach(drivers[i], RivalBehavior.for_seed(100 + i), ctx, 100 + i, 1)
 	var combo := StyleCombo.new()
 	combo.setup(n, route.tunnels, 1)
 	var vd := VoiceDirector.new()

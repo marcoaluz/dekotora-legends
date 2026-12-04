@@ -7,7 +7,9 @@ extends SceneTree
 ##   - then BossSetup: flag off = the player's engine +power_bonus (Normal); flag on = PerfApply at --level (default 3).
 ## Measures on a straight/curve test track (same functions as tools_dev/measure_progression_t593.gd): 0-100, 60-120,
 ## top speed, 100-0 braking, lane change at 80 km/h, safe speed of curve 1,0, push ratio vs the stock player truck.
-## Usage: godot --headless --path game -s res://tools_dev/boss_trucks_t601.gd -- [--flag=on] [--level=3] [--native] [--out=ABS.csv]
+## T-604: --p32 = the boss as chefes_personalidade builds it (RaceAISetup.boss_truck: model on screen, parts weighing what the
+## player's weigh, BossProfile attributes; engine = player's + bonus at --diff (default 1) or the RivalPerf level with --flag=on).
+## Usage: godot --headless --path game -s res://tools_dev/boss_trucks_t601.gd -- [--flag=on] [--level=3] [--native] [--p32] [--out=ABS.csv]
 
 const DT: float = RaceSim.FIXED_DT
 const KMH: float = 3.6
@@ -17,6 +19,8 @@ const RIVALS: PackedStringArray = ["rival_coast", "rival_urban", "rival_mountain
 var flag_on: bool = false
 var perf_level: int = 3
 var native: bool = false               # --native: the level's descriptor WITH its body, no BossSetup (the truck "as designed")
+var p32: bool = false                  # --p32: RaceAISetup.boss_truck (T-604)
+var diff: int = 1
 
 
 func _initialize() -> void:
@@ -26,6 +30,10 @@ func _initialize() -> void:
 			flag_on = true
 		elif a == "--native":
 			native = true
+		elif a == "--p32":
+			p32 = true
+		elif a.begins_with("--diff="):
+			diff = int(a.substr(7))
 		elif a.begins_with("--level="):
 			perf_level = int(a.substr(8))
 		elif a.begins_with("--out="):
@@ -47,7 +55,7 @@ func _initialize() -> void:
 				continue
 			var built: Dictionary = RivalTruck.build(lv)
 			var custom: bool = bool(built["custom_mech"])
-			var make := func() -> TruckSim: return _rival(rv, built, pdesc)
+			var make := func() -> TruckSim: return _rival(rv, built, pdesc, n)
 			lines.append(_row(id, n, String(built["body"]), String(built["cab"]), custom, String(built["body"]) if custom or native else "padrao(8t/12m)",
 				pdesc, make, player_mass, rv.difficulty))
 	for l in lines:
@@ -66,8 +74,13 @@ func _player(pdesc: Dictionary) -> TruckSim:
 
 
 ## The boss/rival truck as the race builds it (see the header).
-func _rival(rv: RivalDef, built: Dictionary, pdesc: Dictionary) -> TruckSim:
+func _rival(rv: RivalDef, built: Dictionary, pdesc: Dictionary, n: int = 1) -> TruckSim:
 	var t := TruckSim.new()
+	if p32 and rv.boss:
+		var bot := BotDriver.new(rv.difficulty, 1, 0.0, true)
+		var stage: String = "f%02d" % [0, 1, 2, 3, 4, 5, 11, 12][clampi(rv.boss_rank, 0, 7)] if n == 1 else "f%02d" % [0, 6, 8, 7, 9, 10, 11, 12][clampi(rv.boss_rank, 0, 7)]
+		RaceAISetup.boss_truck(t, bot, BossProfile.find(rv.id), n, built, _player(pdesc), pdesc, diff, flag_on, stage, false)
+		return t
 	if native:
 		TruckConfig.apply(t, built["descriptor"])
 		return t

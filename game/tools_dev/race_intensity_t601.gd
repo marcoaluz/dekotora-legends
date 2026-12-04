@@ -15,6 +15,10 @@ extends SceneTree
 ##   --rival-light : the rival's decorative parts weigh what the player's weigh (proposal 8.1, question 6), same physics
 ##   --out=ABS_DIR : writes intensidade_<tag>.csv (one line per race), distancia_<tag>.csv (gap every 1 s, first seed
 ##                 only) and vozes_<tag>.csv (voice lines by trigger, per stage). <tag> = <who>_<flag>[_d<diff>]
+##   --eco=p32 | --eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel : T-604 switches on
+##   --forte-draft : the "forte" pilot closes into the rival's slipstream (8 m) before pulling out (T-604; tag "_fd")
+##                 for this run (EconomyFlags.use_for_tests), the rival is built by RaceAISetup EXACTLY as race_scene_3d does
+##                 (boss truck by model + equal part weight + BossProfile, DisputeBrain). Tag gets "_<abbr>" (p32 = all 4)
 ## Usage: godot --headless --path game -s res://tools_dev/race_intensity_t601.gd -- --out=D:/.../docs/corrida
 
 const Pilots := preload("res://tools_dev/intensity_pilots_t601.gd")
@@ -36,6 +40,9 @@ var rival_light: bool = false          # --rival-light: the rival's parts weigh 
 var proto_version: int = 2             # --proto=v1|v2 (tools_dev/rival_proto_t601.gd)
 var proto: bool = false                # --rival=proto: the rival is the PROTOTYPE AI (tools_dev/rival_proto_t601.gd)
 var commit: String = "?"
+var eco: PackedStringArray = []        # T-604: switches on for this run
+var forte_draft: bool = false          # T-604: --forte-draft = the "forte" pilot closes into the rival's slipstream to pass
+const P32: PackedStringArray = ["ritmo_disputa", "rivais_adaptativos", "chefes_personalidade", "dificuldade_ajustavel"]
 var version: String = ""
 var rows: PackedStringArray = []
 var traces: PackedStringArray = []
@@ -45,7 +52,7 @@ var sim_us: float = 0.0
 var obs_us: float = 0.0
 var ticks: int = 0
 
-const HEAD := "seed,versao,commit,modo,fase,rota,trecho_km,rival,rival_nivel,chefe,dificuldade_chefe,dificuldade_bot,caminhao_jogador,nivel_jogador,nivel_rival,hora,clima,transito,estilo,resultado,t_jogador_s,t_rival_s,dur_s,ultrap_dadas,ultrap_sofridas,trocas_lideranca,quase_batidas_rival,rente_transito,batidas_rival,batidas_transito,batidas_obstaculo,vacuo_jogador_s,vacuo_rival_s,dist_media_m,dist_max_m,dist_final_m,jogador_frente_pct,contato_s,morta_s,max_sem_contato_s,passadas_no_rival,rival_largado,rival_retomou,momentos,intervalo_medio_s,max_sem_evento_s,rival_fechadas,rival_espelhou,rival_cortes,lado_a_lado,rival_saiu_pista,susto_passing,falas,assist_s,jog_buzina_s,jog_passing_s,rival_caiu,rival_voltou,jogador_caiu,jogador_voltou,eventos"
+const HEAD := "seed,versao,commit,modo,fase,rota,trecho_km,rival,rival_nivel,chefe,dificuldade_chefe,dificuldade_bot,caminhao_jogador,nivel_jogador,nivel_rival,hora,clima,transito,estilo,resultado,t_jogador_s,t_rival_s,dur_s,ultrap_dadas,ultrap_sofridas,trocas_lideranca,quase_batidas_rival,rente_transito,batidas_rival,batidas_transito,batidas_obstaculo,vacuo_jogador_s,vacuo_rival_s,dist_media_m,dist_max_m,dist_final_m,jogador_frente_pct,contato_s,morta_s,max_sem_contato_s,passadas_no_rival,rival_largado,rival_retomou,momentos,intervalo_medio_s,max_sem_evento_s,rival_fechadas,rival_espelhou,rival_cortes,lado_a_lado,rival_saiu_pista,susto_passing,falas,assist_s,jog_buzina_s,jog_passing_s,rival_caiu,rival_voltou,jogador_caiu,jogador_voltou,eventos,rival_defesas,rival_ataques,momentos_v1,intervalo_v1_s,max_sem_evento_v1_s,interruptores"
 
 
 func _initialize() -> void:
@@ -76,11 +83,20 @@ func _initialize() -> void:
 			proto_version = int(a.get_slice("=", 1).trim_prefix("v"))
 		elif a.begins_with("--commit="):
 			commit = a.substr(9)
+		elif a == "--forte-draft":
+			forte_draft = true
+		elif a.begins_with("--eco="):
+			var v: String = a.substr(6)
+			eco = P32 if v == "p32" else v.split(",", false)
 		elif a.begins_with("--out="):
 			out_dir = a.substr(6)
 	if who == "rivais" and stages == STAGES:
 		stages = RIVAL_ROUTES
 	version = String(ProjectSettings.get_setting("application/config/version", "?"))
+	var ef := EconomyFlags.new()                    # T-604: only the switches asked for (never the user file)
+	for n in eco:
+		ef.set(n, true)
+	EconomyFlags.use_for_tests(ef)
 	rows.append(HEAD)
 	traces.append("fase,estilo,seed,t,gap_m,jogador_kmh,rival_kmh,faixa_jogador,faixa_rival")
 	var t0: int = Time.get_ticks_msec()
@@ -91,6 +107,10 @@ func _initialize() -> void:
 	var tag: String = "%s_%s%s%s%s%s" % [who, "flag" if flag_on else "atual", ("_d%d" % boss_diff) if boss_diff != 1 else "",
 		("_proto" if proto_version >= 2 else "_proto_v1") if proto else "",
 		("_r%02d" % int(round(proto_risk * 100.0))) if proto and proto_risk >= 0.0 else "", "_leve" if rival_light else ""]
+	if not eco.is_empty():
+		tag += "_p32" if eco == P32 else "_" + "-".join(Array(eco).map(func(n: String) -> String: return n.substr(0, 5)))
+	if forte_draft:
+		tag += "_fd"
 	print("T601 %d corridas em %.0f s; custo medio por tick (2 caminhoes): IA %.1f us, fisica %.1f us, observadores %.1f us" % [
 		rows.size() - 1, (Time.get_ticks_msec() - t0) / 1000.0, ai_us / maxf(ticks, 1), sim_us / maxf(ticks, 1), obs_us / maxf(ticks, 1)])
 	if out_dir != "":
@@ -149,6 +169,7 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 	TruckConfig.apply(sim.trucks[0], pdesc)
 	sim.trucks[0].is_bot = false
 	var pilot: BotDriver = Pilots.make(style, 100, g0.y, 1)
+	pilot.set("draft_attack", forte_draft)
 	# rival (slot 1): the level's truck, as race_scene_3d builds it
 	var g1: Vector2 = StartGrid.slot(1, 2)
 	sim.add_truck(g1.x, g1.y)
@@ -168,12 +189,19 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 			parts.append((d as PartDef).to_sim_part())
 		t1.set_loadout(parts)
 	var bot: BotDriver = Proto.new(rv.difficulty, 101, g1.y, true) if proto else BotDriver.new(rv.difficulty, 101, g1.y, true)
+	var is_boss: bool = rv.boss and is_stage
+	var wet: bool = RaceClimate.rain(climate) if is_stage else false
+	var prof: BossProfile = BossProfile.find(rv.id) if is_boss and RaceAISetup.on("chefes_personalidade") else null
+	var lv1: int = maxi(lv_n, 1)
 	if proto:
 		bot.set("version", proto_version)
 		if proto_risk >= 0.0:
 			bot.set("risk", proto_risk)
 	var rival_lv: String = "-"
-	if rv.boss and is_stage:
+	if prof != null:                                # T-604: exactly race_scene_3d._spawn_field with chefes_personalidade
+		var bt: Dictionary = RaceAISetup.boss_truck(t1, bot, prof, lv1, built, sim.trucks[0], pdesc, boss_diff, flag_on, sid, wet)
+		rival_lv = str(bt["perf_level"]) if flag_on else "copia+%d%%" % int(round(float(bt["power_bonus"]) * 100.0))
+	elif rv.boss and is_stage:
 		BossSetup.apply(t1, bot, pdesc, boss_diff, not flag_on)
 		if flag_on:
 			var blv: int = RivalPerf.boss_level(pdesc["perf"], sid, boss_diff)
@@ -184,6 +212,10 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 	elif flag_on:
 		PerfApply.apply(t1, RivalPerf.rival_levels(pdesc["perf"]))
 		rival_lv = str(RivalPerf.rival_level(pdesc["perf"]))
+	var ctx: DisputeContext = RaceAISetup.context(boss_diff, is_boss)   # T-604: null = ritmo_disputa off
+	if ctx != null and not proto:
+		var beh: RivalBehavior = prof.behavior(lv1) if prof != null else RaceAISetup.behavior_for(rv, 101)
+		RaceAISetup.attach(bot, beh, ctx, 101, RaceAISetup.difficulty_for(boss_diff if is_boss else rv.difficulty, boss_diff), wet)
 	if rival_light:
 		var p0: TruckSim = sim.trucks[0]
 		t1.set_mass(maxf(p0.mass - p0.base_mass - p0.cargo_kg, 0.0), t1.cargo_kg)
@@ -226,6 +258,17 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 	if proto:
 		ev_txt += ";proto_perseguindo_s=%.0f;proto_vacuo=%d;proto_ataques=%d;proto_defesas=%d" % [float(bot.get("chase_s")),
 			int(bot.get("draft_moves")), int(bot.get("attacks")), int(bot.get("defends"))]
+	if bot.brain != null:                           # T-604: what the dispute AI did (counts, s per state, adaptation)
+		var br: DisputeBrain = bot.brain
+		for k in br.counts:
+			ev_txt += ";ia_%s=%d" % [k, int(br.counts[k])]
+		for si in DisputeBrain.STATE_IDS.size():
+			ev_txt += ";s_%s=%.0f" % [DisputeBrain.STATE_IDS[si], br.state_s[si]]
+		for k in br.adapt_hits:
+			ev_txt += ";adapt_%s=%d" % [k, int(br.adapt_hits[k])]
+		if br.phase2_t >= 0.0:
+			ev_txt += ";fase2_t=%.0f" % br.phase2_t
+		ev_txt += ";perfil=%s" % String(br.behavior.id)
 	if style == "agressivo":
 		ev_txt += ";empurroes_tentados=%d" % int(pp.get("shoves_tried"))
 	elif style == "defensivo":
@@ -245,7 +288,8 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 		rr["rival_press"], rr["rival_mirror"], rr["rival_cut_in"], rr["side_by_side"], rr["rival_off_road"], rr["passing_scare"],
 		rr["voice_lines"], "%.1f" % float(rr["assist_s"]), "%.1f" % (int(pp.get("horn_ticks")) * DT),
 		"%.1f" % (int(pp.get("passing_ticks")) * DT), rr["rival_dropped"], rr["rival_back"], rr["player_dropped"],
-		rr["player_back"], ev_txt]
+		rr["player_back"], ev_txt, rr["rival_defend"], rr["rival_attack"], rr["moments_v1"], "%.1f" % float(rr["mean_between_v1_s"]),
+		"%.1f" % float(rr["max_no_moment_v1_s"]), "+".join(eco) if not eco.is_empty() else "-"]
 	var line: String = ",".join(cols.map(func(v: Variant) -> String: return str(v)))
 	rows.append(line)
 	print("T601 %s %-12s seed=%d %s caiu/voltou rival=%d/%d jogador=%d/%d" % [sid, style, seed_, res, rr["rival_dropped"],

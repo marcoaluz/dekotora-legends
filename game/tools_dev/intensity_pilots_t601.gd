@@ -29,6 +29,7 @@ class Pilot extends BotDriver:
 	var speed_frac: float = 1.0
 	var margin: float = 1.0
 	var rival_idx: int = 1
+	var draft_attack: bool = false          # T-604: --forte-draft (see _follow_gap)
 	var horn_ticks: int = 0                 # ticks with the horn held (tests/report)
 	var passing_ticks: int = 0              # ticks with Passing pressed
 	var shoves_tried: int = 0               # aggressive: times it steered into the rival's lane
@@ -61,6 +62,13 @@ class Pilot extends BotDriver:
 		if key == "speed_fraction" and boss.is_empty():
 			return speed_frac
 		return super._bp(key, normal)
+
+	## T-604: "forte" (a strong human) closes into the rival's slipstream (8 m) before pulling out, instead of hanging
+	## back at 95% of his speed far outside the draft (with equal trucks that never passes). Only with --forte-draft.
+	func _follow_gap(obstacle: Dictionary) -> float:
+		if style == "forte" and draft_attack and int(obstacle.get("truck", -1)) == rival_idx:
+			return 8.0
+		return super._follow_gap(obstacle)
 
 	func _safe_speed(curve: float, grip: float) -> float:
 		return TruckSim.curve_safe_speed(curve, grip) * margin
