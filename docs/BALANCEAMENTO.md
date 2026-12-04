@@ -1121,7 +1121,20 @@ Recuperar 5 s depois de ser passado; erro sob pressão (jogador a 15 m) na entra
 | Adaptação (× teto) | 0 | 0,5 | 1 | 1 |
 | Erro sob pressão (×) | 1,6 | 1 | 0,6 | 0,6 |
 | Reação à seta (s) | 0,7 | 0,35 | 0,15 | 0,1 |
-| Motor do chefe, Oficina desligada | −4% | 0 | +4% | +6% |
+| Motor do chefe, Oficina desligada | −5% (T-606; era −4%) | 0 | +4% | +6% |
+
+(T-606: `boss_power_diff` fica no próprio `scripts/data/dispute_rules.gd`, não no `dispute.tres`.)
+
+**Rivais comuns, peso das peças (T-606, com `ritmo_disputa`):** as peças decorativas do rival comum passam a pesar o
+mesmo total que as do jogador (`RaceAISetup.match_parts_weight`: cada peça × peças do jogador / peças do rival; motor e
+carga dele não mudam), a mesma regra dos chefes. Bots do servidor online não mudam.
+
+**Quando o rival FALA (T-606, só voz, nunca decisão; `DisputeRules`):** "chase_start" quando o jogador à frente abre mais
+de 40 m (no máximo 1 a cada 20 s); "recovered_contact" depois de ficar 3 s a mais de 60 m e voltar a menos de 15 m;
+"risk_taken" ao passar o jogador numa curva com tolerância de curva ≥ 5%; "shove_given" num contato lateral de pelo menos
+1,5 m/s em que o bot pesa ≥ 1,15× o outro (humano). Chances por gatilho em `voice_rules.tres` (fonte
+`tools/gen_voice_data_t276.py`); continuam valendo os 8 s por rival e uma fala por vez.
+
 
 **Rivais comuns (sorteados pela semente quando o rival não tem perfil):**
 

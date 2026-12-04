@@ -23,6 +23,29 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
    - fase 4 (Ren): o Canter pequeno troca de faixa sozinho e contorna bem, mas erra quando você cola atrás e sai voando
      num encostão.
 5. Desligue os interruptores e jogue a mesma fase: deve ser a corrida de antes.
+### T-606 (etapa 2, parte feita) · A CONFERIR (PC)
+
+1. Mesmos passos 1 e 2 acima (os 4 interruptores ligados). As falas novas só existem com **Corrida intensa: rivais lutam
+   até o fim** ligado; as de "percebi o seu jeito" precisam também de **Rivais aprendem o seu jeito de correr**.
+2. Campanha > fase 1 (Daigo), com o som ligado. O que você pode OUVIR (voz do Daigo, sotaque de Osaka; nem sempre: cada
+   fala tem uma chance, o rival espera 8 s entre falas e só uma fala toca por vez):
+   - quando ele fecha a porta na sua frente: "Koko wa tsūkōdome ya!" (Aqui tá fechado!) ou "Tobira wa shimeta de, zannen!";
+   - quando você abre mais de 40 m na frente dele: "Nigasahen de, matan kai!" (Não vai fugir, espera aí!);
+   - quando ele te alcança de novo depois de ficar longe: "Hora, oitsuita de!" (Viu? Te alcancei!);
+   - buzine várias vezes colado nele: "Sonna kurakushon, kikahen wa!" (Essa buzina não me assusta!);
+   - passe sempre pela esquerda: "Mata hidari ka? Yometoru de!" (De novo pela esquerda? Já saquei!).
+   Cada chefe tem a sua fala de assinatura: Reika Nakamura some do retrovisor, Takeshi encosta pesado, Ren arrisca na
+   curva, Miyuki pune o seu erro, Renji avisa que te leu, Daichi muda de fase aos 60% da corrida (fase 12).
+3. Para ouvir as 64 falas novas sem correr: pasta `game/assets/audio/voices/chefe_01` … `chefe_07`, arquivos com
+   `chase`, `contact`, `sign`, `horn` ou `adapt` no nome (duplo clique abre no reprodutor do Windows). Texto, tradução e
+   tom de cada uma: `docs/AUDIO_VOZES.md` (seção de cada chefe). Diga se alguma soa errada, alta ou baixa demais
+   (as mais longas: Daigo horn_1, Ren chase_2 e sign_2, Daichi sign_2; Daichi sign_2 ficou um pouco mais baixa).
+4. Fácil: Opções > Controles > "Dificuldade dos chefes" > Fácil. O motor do chefe ficou 5% abaixo do seu (era 4%): na
+   pista quase não se nota (ver a medição em `docs/CORRIDA_RESULTADO.md`, Etapa 2).
+5. Fretes: o rival comum agora carrega peças pesando o mesmo que as suas (não aparece na tela; está nos números).
+6. Desligue os interruptores: nenhuma dessas falas toca e a corrida é a de antes.
+7. Japonês das 64 falas: pendente de revisão de nativo (`docs/REVISAO_JAPONES.md`).
+
 
 ## T-541 · idade, regras, responsável, termos e aviso de luzes (2026-11-30) — A CONFERIR (PC e celular)
 - Folha para olhar primeiro: `docs/capturas_t541/comparativo_t541.png` (a tela de título e a de entrada ao lado de cada

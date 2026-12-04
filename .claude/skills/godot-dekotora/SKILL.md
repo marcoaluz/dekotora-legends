@@ -2609,3 +2609,31 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
      quase nunca é atingido: máx. ~108 km/h nas fases). Para mexer na dificuldade de um chefe, aderência e risco
      pesam mais que motor. Com 6 sementes, cada vitória = 17 pontos: confirme com os 7 estilos (`--seeds=3`, 252 corridas).
   8. Comparar antes × depois: `python -I docs/corrida/antes_depois_t604.py ANTES.csv DEPOIS.csv --por=fase|estilo|chefe|rota`.
+### Etapa 2 (T-606): rivais leves e vozes da disputa
+
+- Rival comum com peças pesando como as do jogador: `RaceAISetup.match_parts_weight(t, player)` (com `light_rivals()` =
+  `ritmo_disputa`), chamado em `race_scene_3d._spawn_field` e no `race_intensity_t601.gd`. Servidor não usa.
+- Vozes: o cérebro emite eventos `{"type":"ai","what":...}` (`DisputeState._emit`, fila de no máximo 64);
+  `DisputeVoice.collect(sim, drivers, evs, out)` (chamado no `VoiceDirector` depois de `VoiceTriggers.from_state`) os
+  drena e vira pedidos com os gatilhos de `VoiceRules.DISPUTE_TRIGGERS`; `shove_given` sai dos eventos de contato lateral.
+  `chase_start`/`recovered_contact`/`risk_taken` nascem em `DisputeBrain._voice_marks` (limiares em `DisputeRules`,
+  seção "T-606"). Teste: `-- --only=t606` (inclui "a voz nunca muda a corrida").
+- Falas próprias dos chefes: fonte `tools/falas_chefes_t606.py` (somada em `falas_chefes_t394.py`; gatilhos por voz em
+  `triggers_of`); depois `python -I tools/gen_vozes_chefes_t394.py` (falas.tres + CSV), áudio
+  `python -I tools/gen_falas_chefes_t422.py --voz chefe_0N --only id1,id2 --takes 3 --cap N --clone` (`--check` = saldo),
+  `python -I tools/importar_vozes_personagem.py --aplicar` (Blender `D:/Blender/blender.exe`, durações no voz.tres) e
+  `godot --headless --path game -s res://tools_dev/gen_voice_docs_t276.gd` (AUDIO_VOZES, CSV, REVISAO_JAPONES).
+  Vozes do banco: gatilhos em `tools/gen_voice_data_t276.py` (`TRIGGERS`, `CHANCES`) -> `lines/line_XX.tres` e
+  `voice_rules.tres` (o gerador grava também `duel_range_m = 700.0`).
+- Armadilhas:
+  1. Arquivo com CRLF (a maioria): editar com Python em modo texto troca tudo para LF e o diff vira o arquivo inteiro.
+     Leia/escreva em binário ou use o Edit; confira `git diff --stat`.
+  2. O `test_old_names_t380` procura "Ryū" (e outros nomes antigos) em TODO o repositório, inclusive no romaji das falas:
+     o dragão do Daigo se escreve 龍 / "ryū" minúsculo no meio da frase, nunca "Ryū" no começo.
+  3. Cada voz do banco precisa de uma fala NÃO forte para cada gatilho novo (senão, com "Falas fortes" desligado, o
+     `test_corrida_vozes_t606` falha).
+  4. Uma corrida de teste de 90 s quase não gera fala de disputa com as regras reais (8 s por rival, uma por vez): o teste
+     duplica as regras com cooldown 1 e chance 1,0.
+  5. Fala nova de chefe sem áudio deixa `test_voices_t461`/`boss_voices_t483` vermelhos até importar o áudio
+     (`VoiceReady.complete` exige duração de toda fala da corrida).
+

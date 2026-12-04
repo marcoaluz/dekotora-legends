@@ -1,4 +1,4 @@
-# Corrida intensa: resultado medido (T-604, PROMPT 32 Parte 2, etapa 1)
+# Corrida intensa: resultado medido (T-604 etapa 1; T-606 etapa 2: Fácil −5%, rivais leves, vozes)
 
 Estado: **simulação pronta atrás de 4 interruptores DESLIGADOS** (`ritmo_disputa`, `rivais_adaptativos`,
 `chefes_personalidade`, `dificuldade_ajustavel`). Desligados, a corrida é a de antes, bit a bit.
@@ -154,6 +154,45 @@ Normal → Fácil, por chefe:
 | Renji N1 | 21 | 10% → 14% | 111 → 121 | 16% → 21% | 35 → 28 | 117 → 122 | 19 de 40 | 0 |
 | Daichi N1 | 21 | 0% → 10% | 132 → 151 | 13% → 15% | 39 → 46 | 188 → 170 | 6 de 26 | 0 |
 | **todas** | 252 | 13% → 14% | 93 → 94 | 19% → 19% | 33 → 36 | 117 → 118 | 179 de 404 | 0 |
+
+## Etapa 2 (T-606): Fácil −5%, peças leves dos rivais comuns e vozes da disputa
+
+Decisões do Marco de 2026-12-04 (1 e 4). Mesmos interruptores, mesma ferramenta, CSV em `docs/corrida/t606/`.
+
+**Fácil: motor do chefe −4% → −5%** (`DisputeRules.boss_power_diff[0]`; Normal, Difícil e Chefão iguais), 7 estilos × 12
+fases × 3 sementes (252 corridas, `facil/`):
+
+| Comparação | Vitória do jogador | Corrida morta (s) | Em contato | s entre eventos | Maior trecho sem evento (s) |
+|---|---|---|---|---|---|
+| Fácil −4% → Fácil −5% | 14% → 14% | 94 → 87 | 19% → 21% | 36 → 34 | 118 → 114 |
+| Normal → Fácil −5% | 13% → 14% | 93 → 87 | 19% → 21% | 33 → 34 | 117 → 114 |
+
+Leitura: como já se via na etapa 1, 1% de motor quase não muda o resultado. O que decide é curva e risco. A
+pergunta continua aberta (ver PRECISA DECISÃO da T-606).
+
+**Rivais comuns: peças decorativas pesando como as do jogador** (`RaceAISetup.match_parts_weight`, a mesma conta dos chefes;
+vale com `ritmo_disputa` ligado; bots do servidor online não mudam), 7 estilos × 3 rotas × 3 sementes (63 corridas, `rivais/`):
+
+| Rota | Vitória do jogador | Corrida morta (s) | Em contato | s entre eventos | Maior trecho sem evento (s) |
+|---|---|---|---|---|---|
+| kanto_1_coast (rival_coast) | 43% → 62% | 112 → 101 | 24% → 26% | 31 → 22 | 95 → 91 |
+| kanto_2_viaduct (rival_urban) | 38% → 24% | 126 → 144 | 19% → 19% | 39 → 35 | 125 → 132 |
+| kanto_3_mountain (Daigo N1) | 43% → 24% | 40 → 40 | 34% → 32% | 33 → 26 | 104 → 99 |
+| **todas** | 41% → 37% | 93 → 95 | 25% → 25% | 34 → 28 | 108 → 107 |
+
+Leitura: a disputa fica mais frequente (um evento a cada 34 → 28 s), a corrida morta não cai. Com 21 corridas por rota cada
+vitória vale ~5 pontos: as diferenças por rota são ruído grande.
+
+**Vozes da disputa** (3 estilos × 12 fases × 1 semente = 36 corridas com a fiação nova, `vozes/`): 12,5 falas por corrida
+(etapa 1: 10,7), 22% delas das situações novas. Mais frequentes: "percebi o seu jeito" (adapt: 70), fechar a porta (Daigo e
+outros: 10), sumir do retrovisor (Reika Nakamura: 6), buzina (9), segunda fase do Daichi (3, sempre na f12). Raras porque
+dependem de você errar ou encostar: chase_start 2, risk_taken 1, recovered_contact 0, punish_error 0, shove_given 0 (os
+testes provam que cada uma toca quando a situação acontece). A voz nunca muda a corrida (teste compara o traço).
+
+Áudio das 64 falas novas (7 chefes × 9 + a 2ª buzina do Daichi): duração média 2,1 s (máx 3,4 s), volume falado médio
+−17,4 dBFS (igual às falas antigas), pico máximo −0,8 dBFS. Mais longas que o alvo: Daigo horn_1 3,2 s, Ren chase_2
+3,4 s e sign_2 3,2 s, Daichi sign_2 3,0 s (Daichi sign_2 também 2,7 dB mais baixa). Créditos ElevenLabs: saldo 21.854 →
+20.141 (1.713 gastos).
 
 ## Gráficos
 
