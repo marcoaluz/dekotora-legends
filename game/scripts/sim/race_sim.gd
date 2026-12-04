@@ -128,8 +128,8 @@ func _update_draft_and_passing(dt: float) -> void:
 					continue
 				var o: TruckSim = trucks[j]
 				var gap: float = o.z - nose
-				if gap > 0.0 and gap < DRAFT_RANGE and absf(o.x - me.x) < DRAFT_ALIGN:
-					target = 1.0 - gap / DRAFT_RANGE
+				if gap > 0.0 and gap < o.draft_range and absf(o.x - me.x) < DRAFT_ALIGN:   # T-604: area frontal de quem vai na frente
+					target = 1.0 - gap / o.draft_range
 			if traffic != null:
 				for c in traffic.cars:
 					if c.wrecked:                       # T-183: carro parado nao da vacuo

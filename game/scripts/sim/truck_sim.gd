@@ -112,6 +112,9 @@ var slide_mult: float = 1.0             # suspensao: deslize para fora raspando 
 var lane_exp_mult: float = 1.0          # suspensao: peso pesa menos na troca de faixa (expoente do lane_mass_factor)
 var damage_mult: float = 1.0            # chassi: dano recebido (DamageModel.apply_impact)
 var engine_kg: float = 0.0              # peso do motor dentro de `mass` (o nivel de Motor troca o motor e o peso)
+## T-604 (PROMPT 32): alcance do vacuo que ESTE caminhao da a quem vem atras (area frontal). 28 m = todos, como antes; so o
+## perfil do caminhao de um chefe muda (BossProfile.draft_range_m, fixo na corrida).
+var draft_range: float = RaceSim.DRAFT_RANGE
 
 
 func set_mass(parts_kg: float = 0.0, cargo_kg_: float = DEFAULT_CARGO) -> void:

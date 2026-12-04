@@ -34,6 +34,9 @@ var exhaust_bonus: float = 0.0         # 0.03 = +3%
 var has_jake: bool = false
 var power_factor: float = 1.0          # 1.0 saudavel; dano reduz (TruckSim.refresh_damage_effects)
 var body_torque: float = 1.0           # modelo do caminhao (BodyDef.torque_mult): o Canter tem motor menor
+## T-604 (PROMPT 32): velocidade final do caminhao (limitador) = MAX_SPEED x isto. So o perfil do caminhao de um CHEFE muda
+## (BossProfile.top_speed_mult, fixo na corrida); 1 = a regra de sempre, bit a bit (x * 1.0 == x).
+var top_speed_mult: float = 1.0
 
 var rpm: float = IDLE_RPM
 var gear: int = 1
@@ -55,6 +58,11 @@ func configure(engine_def: Resource = null, turbo_def: Resource = null, exhaust_
 	if exhaust_def != null:
 		exhaust_bonus = float(exhaust_def.get("torque_bonus"))
 	has_jake = jake
+
+
+## T-604: velocidade maxima deste motor (m/s).
+func max_speed() -> float:
+	return MAX_SPEED * top_speed_mult
 
 
 func torque_fraction(r: float) -> float:
@@ -107,7 +115,7 @@ func step(dt: float, throttle: float, speed: float, speed_bonus: float = 0.0) ->
 		blowoff = true
 	_prev_throttle = throttle
 	# forca
-	var limiter: float = clampf((MAX_SPEED + speed_bonus - speed) / 3.0, 0.0, 1.0)
+	var limiter: float = clampf((MAX_SPEED * top_speed_mult + speed_bonus - speed) / 3.0, 0.0, 1.0)
 	var rpm_limit: float = clampf((redline_rpm * 1.08 - rpm) / (redline_rpm * 0.08), 0.0, 1.0)
 	if throttle > 0.0 and shifting <= 0.0:
 		var tq: float = max_torque * torque_fraction(rpm) * (1.0 + exhaust_bonus) * (1.0 + turbo_gain * boost) * power_factor * body_torque

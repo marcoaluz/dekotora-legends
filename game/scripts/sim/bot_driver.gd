@@ -74,6 +74,12 @@ var cut_in_count: int = 0              # times the boss cut into the player's la
 var boost_count: int = 0               # ticks the boss held Passing to catch the player (tests)
 var _cut_check: float = 0.0
 var _prey_dz: float = INF              # last distance to the player (> 0: the player is ahead)
+## T-604 (PROMPT 32): the "disputa ate o fim" (DisputeBrain: chase, draft, attack, defend, recover, block). null = the AI of
+## before, bit for bit (the switch ritmo_disputa off, the player's autopilot, test clients).
+var brain: DisputeBrain = null
+var _margin_override: float = -1.0     # T-604: curve margin of this tick decided by the brain (-1 = CURVE_MARGIN)
+var _tap_wait_once: float = -1.0       # T-604: signal time of the next lane change (attack warning)
+var _brain_close_t: float = 0.0        # T-604: s the lane closed by a DEFEND move stays "closing" (then normal again)
 
 
 ## `no_duel_`: o bot dirige um HUMANO (piloto automatico, cliente de teste) e nao deve duelar com outros humanos.
@@ -96,7 +102,7 @@ func _bp(key: String, normal: Variant) -> Variant:
 
 
 func _safe_speed(curve: float, grip: float) -> float:
-	return TruckSim.curve_safe_speed(curve, grip) * CURVE_MARGIN[difficulty]
+	return TruckSim.curve_safe_speed(curve, grip) * (_margin_override if _margin_override > 0.0 else CURVE_MARGIN[difficulty])
 
 
 ## Menor gap (m) a frente em um corredor de x (carro ou caminhao). Devolve {gap, speed} ou {} se livre.
@@ -196,6 +202,14 @@ func _side_speed(sim: RaceSim, me: TruckSim, index: int, lane: int) -> float:
 
 
 ## T-183: acidentado na frente e nenhuma faixa de rolagem livre: o acostamento vizinho, se estiver livre.
+## T-604: how close to follow the truck ahead (m, nose to tail) instead of hanging back at 95% of its speed; -1 = the rule
+## of before. Only the dispute brain (its prey) sets it; the measuring pilots (tools_dev) override it.
+func _follow_gap(obstacle: Dictionary) -> float:
+	if brain != null and brain.active and brain.follow_gap > 0.0 and int(obstacle.get("truck", -1)) == brain.prey:
+		return brain.follow_gap
+	return -1.0
+
+
 func _shoulder_escape(sim: RaceSim, me: TruckSim, index: int, horizon: float) -> Array[int]:
 	var out: Array[int] = []
 	for step_ in [-1, 1]:
@@ -252,11 +266,12 @@ func _lane_tap(sim: RaceSim, me: TruckSim, index: int, dt: float) -> int:
 	elif me.signal_dir != want:
 		if _last_dir == 0:
 			out = want                  # 1o toque: liga a seta
-		_tap_timer = TAP_WAIT[difficulty]
+		_tap_timer = _tap_wait_once if _tap_wait_once > 0.0 else TAP_WAIT[difficulty]
 	else:
 		_tap_timer -= dt
 		if _tap_timer <= 0.0 and _last_dir == 0:
 			out = want                  # 2o toque: executa a troca
+			_tap_wait_once = -1.0
 	_last_dir = out
 	return out
 
@@ -273,7 +288,14 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	var track: Track = sim.track
 	var speed: float = me.speed
 	var look: float = 30.0 + speed * 1.6
-	var vmax: float = EngineModel.MAX_SPEED * float(_bp("speed_fraction", SPEED_FRACTION[difficulty]))
+	if brain != null:                                  # T-604: decide the fight first (state of the previous tick)
+		brain.think(sim, self, me, index, dt)
+	var fight: bool = brain != null and brain.active
+	var frac: float = float(_bp("speed_fraction", SPEED_FRACTION[difficulty]))
+	if fight and brain.pace > 0.0:
+		frac = brain.pace                              # up to 100% of HIS OWN truck (same limiter as anyone)
+	_margin_override = brain.curve_margin if fight else -1.0
+	var vmax: float = me.engine.max_speed() * frac     # T-604: his own top speed (BossProfile.top_speed_mult; 1 = before)
 	# velocidade segura para a curva mais forte a frente
 	var safe: float = vmax
 	var probe: float = 10.0
@@ -310,10 +332,14 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 		var wreck: bool = bool(obstacle.get("wreck", false))     # T-183: carro acidentado nao anda: sai ja
 		if options.is_empty() and wreck:
 			options = _shoulder_escape(sim, me, index, horizon)     # sem faixa livre: passa pelo acostamento
-		if not options.is_empty() and (_lane_timer <= 0.0 or wreck) and (_blocked_time >= STUCK_DELAY[difficulty] or wreck):
+		var stuck: float = STUCK_DELAY[difficulty] * (brain.stuck_scale if fight else 1.0)
+		if not options.is_empty() and (_lane_timer <= 0.0 or wreck) and (_blocked_time >= stuck or wreck):
 			target_lane = options[_rng.randi_range(0, options.size() - 1)] if options.size() > 1 else options[0]
 			_lane_timer = 1.0
 			passing = int(obstacle["truck"]) >= 0
+		elif not trailing and _follow_gap(obstacle) > 0.0:
+			# T-604: glued behind the player (draft / attack): closes down to follow_gap instead of hanging back
+			desired = minf(desired, float(obstacle["speed"]) + clampf((float(obstacle["gap"]) - _follow_gap(obstacle)) * 0.5, -6.0, 8.0))
 		elif not trailing:
 			desired = minf(desired, float(obstacle["speed"]) * 0.95)
 			if float(obstacle["gap"]) < 6.0:
@@ -326,6 +352,8 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	for j in sim.trucks.size():
 		var o: TruckSim = sim.trucks[j]
 		if j != index and o.passing_active and me.z - o.z > 0.0 and me.z - o.z < 35.0 and absf(me.x - o.x) < 0.3:
+			if brain != null and j == brain.prey and not brain.behavior.temperament in [&"balanced", &"precise"]:
+				continue                              # T-604: a fighting rival does not move over for the player he fights
 			var dir: int = 1 if me.x >= o.x else -1
 			var yl: int = clampi(me.lane + dir, Lanes.FIRST, Lanes.LAST)
 			if _open(sim, me, yl):
@@ -339,6 +367,21 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 			boost_count += 1
 		if target_lane != me.lane and not _open(sim, me, target_lane):
 			target_lane = me.lane if _open(sim, me, me.lane) else target_lane   # never duels into a closed lane
+	if brain != null and brain.lane_wish >= 0 and Lanes.is_road_lane(brain.lane_wish) and _open(sim, me, brain.lane_wish):
+		if target_lane != brain.lane_wish:            # T-604: draft / attack / defend / weave
+			target_lane = brain.lane_wish
+			_lane_timer = maxf(_lane_timer, brain.wish_hold)
+		if brain.wish_closing:
+			_closing_lane = brain.lane_wish
+			_brain_close_t = 1.5
+		if brain.tap_wait > 0.0:
+			_tap_wait_once = brain.tap_wait
+	if brain != null and brain.passing and me.passing_charge > 0.05:
+		passing = true
+	if _brain_close_t > 0.0:
+		_brain_close_t -= dt
+		if _brain_close_t <= 0.0 and _duel_t <= 0.0 and _pressing_t <= 0.0:
+			_closing_lane = -1
 	# fora da pista (acostamento): volta para a faixa mais proxima
 	if not Lanes.is_road_lane(me.lane) and target_lane == me.lane:
 		target_lane = clampi(me.lane, Lanes.FIRST, Lanes.LAST)
@@ -355,7 +398,7 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	if off and not _was_off:
 		out_of_road_count += 1
 	_was_off = off
-	return Commands.make(float(_lane_tap(sim, me, index, dt)), throttle, brake, passing)
+	return Commands.make(float(_lane_tap(sim, me, index, dt)), throttle, brake, passing, brain != null and brain.horn)
 
 
 ## Logica do duelo. Devolve a velocidade desejada (so o duelo pode reduzi-la para ficar ao lado; nunca passa de `desired`).
@@ -375,10 +418,16 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 		_closing_lane = -1
 		return desired
 	# 1) espelha a seta do jogador: vai para a faixa que ele quer, depois do tempo de reacao
-	if prey.signal_dir != 0 and absf(dz) < DUEL_RANGE_M * 1.5:
+	var mirror_r: float = brain.mirror_range if brain != null and brain.mirror_range > 0.0 else DUEL_RANGE_M * 1.5
+	if prey.signal_dir != 0 and absf(dz) < mirror_r:
 		if _seen_signal != prey.signal_dir:
 			_seen_signal = prey.signal_dir
 			_react_t = float(_bp("react_delay", REACT_DELAY[difficulty]))
+			if brain != null:                             # T-604: adaptation (favourite side) and Daigo's outside weakness
+				if brain.react_side != 0 and prey.signal_dir == brain.react_side:
+					_react_t *= brain.react_mult
+				if brain.react_add_side != 0 and prey.signal_dir == brain.react_add_side:
+					_react_t += brain.react_add
 		_react_t -= dt
 		var wanted: int = prey.lane + prey.signal_dir
 		if _react_t <= 0.0 and Lanes.is_road_lane(wanted) and wanted != me.lane and absf(me.lane - wanted) <= 1 and _open(sim, me, wanted):
@@ -421,6 +470,8 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 	# 3) fica ao lado: mesma velocidade, ajustada pela diferenca de posicao
 	var v_keep: float = prey.speed + clampf(dz * 0.3, -6.0, 6.0)
 	var out: float = minf(desired, maxf(v_keep, desired * DUEL_MIN_PACE))
+	if brain != null and not brain.duel_pace:
+		out = desired                                  # T-604: attacking/chasing: alongside is a pass, not a place to stay
 	# 4) faixa: vizinha do jogador; de vez em quando mira a faixa dele para empurrar
 	if _pressing_t > 0.0:
 		_pressing_t -= dt
@@ -432,7 +483,7 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 			_closing_lane = -1
 	else:
 		_press_t -= dt
-		if _press_t <= 0.0 and (obstacle.is_empty() or float(obstacle["gap"]) > 12.0):
+		if _press_t <= 0.0 and (obstacle.is_empty() or float(obstacle["gap"]) > 12.0) and not (brain != null and brain.no_press):
 			var pe2: Vector2 = _bp("press_every", PRESS_EVERY)
 			_press_t = _rng.randf_range(pe2.x, pe2.y)
 			_pressing_t = float(_bp("press_time", PRESS_TIME))
