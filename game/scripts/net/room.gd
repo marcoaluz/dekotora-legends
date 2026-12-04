@@ -209,6 +209,10 @@ func _build_race(seed_: int) -> void:
 		TruckConfig.apply(sim.trucks[idx], race_loadouts[idx])
 		slot += 1
 	var names: Array[String] = ["Trovão Rosa", "Dragão de Aço", "Lua Cromada"]
+	# T-604: the server's switch ritmo_disputa (and rivais_adaptativos): the BOTS fight to the end and learn from the humans.
+	# Between humans nothing of this applies (only bots get a brain; the model only watches humans). The clients only see
+	# the bots' positions, signals and lights in the snapshot, as before: no protocol change.
+	var ai_ctx: DisputeContext = RaceAISetup.context(1, false)
 	for b in bots:
 		var g2: Vector2 = StartGrid.slot(slot, n)
 		var idx2: int = sim.add_truck(g2.x, g2.y)
@@ -231,6 +235,8 @@ func _build_race(seed_: int) -> void:
 		bot_loadouts[idx2] = desc
 		TruckConfig.apply(t, desc)
 		drivers[idx2] = BotDriver.new(clampi(b, 0, 2), seed_ + 10 + b, g2.y)
+		RaceAISetup.attach(drivers[idx2], RivalBehavior.for_seed(seed_ + 10 + b), ai_ctx, seed_ + 10 + b,
+			RaceAISetup.difficulty_for(clampi(b, 0, 2), 1))
 		bot_names[idx2] = names[b % names.size()]
 		slot += 1
 
