@@ -114,6 +114,19 @@ func test_save_and_load_roundtrip() -> void:
 func test_estimate_zero_to_100_depends_on_build() -> void:
 	var gs: Node = _fresh()
 	var base: float = gs.estimate_zero_to_100()
+	if PerfRules.on():
+		# T-603: with the workshop (progressao_desempenho) engine/turbo come from the levels (PerfApply); the old
+		# profile fields are ignored by the descriptor, so the build is changed through the levels here.
+		gs.profile["engine"] = "eng_v8"
+		gs.profile["turbo"] = "turbo_twin"
+		check(absf(gs.estimate_zero_to_100() - base) < 0.001, "com a Oficina, o motor antigo do perfil nao muda o 0-100 (o nivel manda)")
+		var top: int = PerfRules.max_level()
+		PerfProfile.set_level(gs.profile, "engine", top)
+		PerfProfile.set_level(gs.profile, "turbo", top)
+		var fast_lv: float = gs.estimate_zero_to_100()
+		check(fast_lv < base, "Motor N%d + Turbo N%d aceleram mais (%.1f < %.1f)" % [top, top, fast_lv, base])
+		gs.new_profile()
+		return
 	gs.profile["engine"] = "eng_v8"
 	gs.profile["turbo"] = "turbo_twin"
 	var fast: float = gs.estimate_zero_to_100()

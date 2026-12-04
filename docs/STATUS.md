@@ -27,7 +27,12 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   com os 3 interruptores LIGADOS 12 falhas. As 11 são as mesmas nos dois casos (já falham com tudo desligado): test_meshy_parts_t416/t419/t421,
   test_old_names_t380, test_part_overlap_scene_t373 ×2, test_perf_t462, test_rare_roofs_t382, test_t347_exhaust_sound, test_text_tone_t362,
   test_truck_feel_t219. A 12ª aparece SÓ com os interruptores ligados: `test_game_state.gd::test_estimate_zero_to_100_depends_on_build`
-  ("V8 + turbo duplo acelera mais (23.7 < 23.7)"). ESCALADA ao especialista (não corrigida).
+  ("V8 + turbo duplo acelera mais (23.7 < 23.7)"). **Resolvida na T-603: era o teste, não o jogo.** Com a Oficina ligada,
+  motor e turbo vêm do NÍVEL (`_perf_fields` + `PerfApply`, docs/PROGRESSAO.md item 3) e os campos antigos `profile.engine/turbo`
+  não mandam mais (a loja antiga de motor/turbo some da garagem). A estimativa de 0–100 usa o mesmo descritor da corrida, então
+  mostra o número certo. O teste agora, com o interruptor ligado, confere que a peça antiga não muda nada e que Motor+Turbo no
+  nível máximo aceleram mais; desligado, igual a antes. `--only=test_game_state` 9/9 desligado e 9/9 ligado; `--only=_t600` 34/34
+  nos dois. Com isso, ligado = as mesmas 11 falhas antigas de desligado.
 - Garagem: 1ª abertura da Oficina ~130 ms, tocar em Motor ~85 ms, em Pneus ~14 ms (PC, com outros Godot rodando;
   `tools_dev/measure_garage_perf_t600.gd`). Celular NÃO medido (sem adb).
 
