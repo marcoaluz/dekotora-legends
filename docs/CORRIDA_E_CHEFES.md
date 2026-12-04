@@ -2,10 +2,15 @@
 
 > **APROVAÇÃO DO MARCO** (preencha; a Parte 2 só começa com isto preenchido)
 >
-> - Aprovado? ( ) sim, tudo ( ) sim, com as mudanças abaixo ( ) não
-> - Respostas às perguntas da seção 9: ______________________________________________
-> - Mudanças pedidas: ______________________________________________
-> - Data: ____ / ____ / ______
+> - Aprovado? ( ) sim, tudo (X) sim, com as mudanças abaixo ( ) não
+> - Respostas às perguntas da seção 9: todas **como recomendado** (pergunta 2 = opção b; pergunta 7 = a + b), exceto 5 e 16 abaixo.
+> - Mudanças pedidas (palavras do Marco, 2026-12-04):
+>   - **Pergunta 5:** "cada chefe já está com caminhão diferente". Manter o caminhão que cada chefe JÁ usa no jogo hoje
+>     (o que aparece na tela); a física passa a seguir esse caminhão (pergunta 4). Não trocar caminhões nem o texto da história.
+>   - **Pergunta 16:** "pode fazer as vozes e fala junto". Textos e vozes novas juntos, não só legenda.
+>   - **Níveis dos chefes:** "nível 1 é um pouco mais fácil que nível 2; apenas os dois últimos têm só nível 1, eles são
+>     difíceis, e principalmente o último é o mais difícil de vencer". A curva de dificuldade dos chefes deve respeitar isso.
+> - Data: 04 / 12 / 2026
 
 Estado: **PROPOSTA**, nada disto está no jogo. Levantamento e medições: `docs/CORRIDA_ATUAL.md`. Ferramentas:
 `game/tools_dev/*_t601.gd`. Dados e gráficos: `docs/corrida/`. Storyboard: `docs/corrida/storyboard_t601.png`.
