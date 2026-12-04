@@ -1100,3 +1100,78 @@ linha mexe só naquela categoria, as outras em N1; "Tudo junto" = todas no mesmo
 Leitura: Pneus mexem só na aderência e na curva; Motor na aceleração e na retomada (o V8 pesa: freia 2,7 m mais longe);
 Turbo na retomada; Freios na frenagem; Suspensão só na curva (perdoa o erro); Chassi só no dano. "Curva fechada" = maior
 velocidade sem perder a faixa na curva de teste; "Dano" = dano recebido numa batida igual.
+
+## Corrida intensa e chefes com personalidade (T-604, PROMPT 32 Parte 2) — atrás dos interruptores
+
+Fonte única: `tools/gen_ai_data_t604.py` (gera `game/data/ai/`). Medição: `docs/CORRIDA_RESULTADO.md`.
+
+**Estados (`data/ai/dispute.tres`):** vê 250 m à frente / 60 m atrás; Vácuo com o jogador 8–60 m à frente; Atacar a
+menos de 18 m (+10 m com agressividade 1), seta 0,5 s antes, desiste por 6 s depois de fechado 2 vezes; Defender com o
+jogador 4–30 m atrás e chegando (+0,5 m/s ou a 12 m), intervalo mínimo 2 s, `defend_moves` movimentos por aproximação;
+Recuperar 5 s depois de ser passado; erro sob pressão (jogador a 15 m) na entrada da curva: freia cedo (×0,82) ou abre
+(+12%), 1,4 s, no máximo 1 a cada 4 s.
+
+**Dificuldade (só decisões):**
+
+| | Fácil | Normal | Difícil | Chefão |
+| --- | --- | --- | --- | --- |
+| Pedal em cruzeiro (fração do caminhão dele) | 72% | 86% | 97% | 100% |
+| Teto do risco na curva | 0 | +3% | +6% | +8% |
+| Persistência (× perfil) | 0,6 | 1 | 1 | 1 |
+| Adaptação (× teto) | 0 | 0,5 | 1 | 1 |
+| Erro sob pressão (×) | 1,6 | 1 | 0,6 | 0,6 |
+| Reação à seta (s) | 0,7 | 0,35 | 0,15 | 0,1 |
+| Motor do chefe, Oficina desligada | −4% | 0 | +4% | +6% |
+
+**Rivais comuns (sorteados pela semente quando o rival não tem perfil):**
+
+| Perfil | Agressão | Defesa | Paciência | Vácuo | Risco | Erro | Buzina | Temperamento | Persistência |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Estradeiro | 0,5 | 0,5 | 0,5 | 0,5 | +3% | 0,3 | neutro | equilibrado | 30 s |
+| Esquentado | 0,8 | 0,4 | 0,2 | 0,4 | +6% | 0,6 | irrita | quente | 60 s |
+| Frio | 0,3 | 0,7 | 0,8 | 0,8 | +2% | 0,1 | ignora | frio | 45 s |
+| Bloqueador | 0,6 | 0,9 | 0,6 | 0,2 | +1% | 0,3 | neutro | equilibrado, bloqueia a 32 m | 30 s |
+
+**Chefes (caminhão = o da tela; perfil fixo na corrida):**
+
+| Chefe | Caminhão | Atributos fixos do perfil | Motor N1 / N2 | Velocidade final N1 / N2 | Comportamento N1 → N2 |
+| --- | --- | --- | --- | --- | --- |
+| Daigo | baú leve/base, JAC | dano ×0,85, vácuo 30 m | −5% / +6% | ×1,00 / ×1,02 | defesa 0,85, risco +2%, 1 movimento, reage +0,3 s por fora → defesa 0,95, risco +5%, 2 movimentos, fecha os dois lados |
+| Reika Nakamura | baú leve, cabine curta | final ×1,02, dano ×1,15, aderência na chuva ×0,92, vácuo 26 m | −4% / +5% | ×1,02 / ×1,03 | vácuo 0,95, quente, risco +5% → risco +7%, defende o lado de dentro |
+| Takeshi | graneleira (11,7 t, mais leve que o seu) | dano ×0,8, vácuo 34 m | −14% / −8% (acelera mal: a fraqueza dele) | ×0,98 / ×1,00 | defesa 0,75, bloqueia a 30 m, provocador → defesa 0,85, 36 m |
+| Ren | Canter (7 m, 5,7 t) | final ×1,03, aderência ×0,85, freio ×0,55, escape −0,05, dano ×1,25, vácuo 20 m | −10% / −4% | ×1,03 / ×1,03 | risco +8%, erro 0,6, troca de faixa sozinho → erro 0,35 |
+| Miyuki | baú longo, JAC | aderência ×1,05 | −3% / +3% | ×1,00 / ×1,01 | precisa, pune erro por 3 s → 5 s, erra quase nada |
+| Renji | alubox | dano ×0,9, escape +0,04, vácuo 32 m | +14% | ×1,02 | frio, risco +7%, adaptação ×1,5, esquece devagar (×2), 2 movimentos |
+| Daichi | alubox, V8 | aderência ×1,03, dano ×0,85, freio ×0,9, escape +0,03, vácuo 34 m | +16% | ×1,04 | provocador, agressão 0,85, risco +8%, 2 movimentos → aos 60% vira frio e fecha os dois lados |
+
+(Ren: o Canter leve freia e contorna melhor por física; o freio ×0,55, a aderência ×0,85 e o motor menor equilibram, e ele
+perde em dano e no encostão. Renji e Daichi: motor bem acima do de fábrica de propósito, "chefes finais exigem
+progressão" (PROMPT 32); o antigo `BossTuning` dava +10% a TODOS os chefes no Normal. Motor só ajuda na
+retomada; nas retas longas os dois andam no limitador, por isso o N2 e os chefes finais ganham um pouco de velocidade
+final, `top_speed_add` por nível. Motor negativo (Takeshi, Ren, N1) vale de verdade desde a T-604: o `BossSetup.engine`
+antigo só somava, então o `boss_truck` aplica o bônus depois, de −30% a +30%. Daichi tem aderência ×1,03 porque, sem
+ela, o bot "forte" (curva ~10% acima da segura) vencia o Daichi tanto quanto o Renji; com ela é o chefe mais difícil
+nas duas medições.)
+
+**Caminhões medidos** (`boss_trucks_t601.gd -- --p32`, Normal, Oficina desligada, jogador de fábrica):
+
+| Quem | Nível | Motor (N·m) | Massa (kg) | 0–100 (s) | Final (km/h) | Freio 100–0 (m) | Curva 1 segura (km/h) | Dano × |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Você (fábrica) | — | 1400 | 12220 | 23,7 | 135 | 76 | 90 | 1,00 |
+| Daigo | 1 | 1330 | 12220 | 24,8 | 135 | 76 | 90 | 0,85 |
+| Daigo | 2 | 1484 | 12220 | 22,6 | 138 | 76 | 90 | 0,85 |
+| Reika Nakamura | 1 | 1344 | 12220 | 24,6 | 138 | 76 | 90 | 1,15 |
+| Reika Nakamura | 2 | 1470 | 12220 | 22,8 | 139 | 76 | 90 | 1,15 |
+| Takeshi | 1 | 1204 | 11720 | 26,0 | 132 | 73 | 91 | 0,80 |
+| Takeshi | 2 | 1288 | 11720 | 24,5 | 135 | 73 | 91 | 0,80 |
+| Ren | 1 | 1260 | 5720 | 22,6 | 136 | 64 | 93 | 1,25 |
+| Ren | 2 | 1344 | 5720 | 21,1 | 137 | 64 | 93 | 1,25 |
+| Miyuki | 1 | 1358 | 12220 | 24,4 | 135 | 76 | 93 | 1,00 |
+| Miyuki | 2 | 1442 | 12220 | 23,1 | 137 | 76 | 93 | 1,00 |
+| Renji | 1 | 1596 | 12020 | 21,0 | 138 | 74 | 91 | 0,90 |
+| Daichi | 1 | 1624 | 12020 | 20,8 | 141 | 83 | 92 | 0,85 |
+| rival da costa | 1 | 1400 | 12907 | 25,6 | 135 | 82 | 90 | 1,00 |
+| rival urbano | 1 | 1400 | 12819 | 25,4 | 135 | 81 | 90 | 1,00 |
+| rival da serra | 1 | 1400 | 12994 | 25,9 | 135 | 83 | 89 | 1,00 |
+
+Os rivais comuns ainda carregam ~700 kg a mais de peças que o jogador (a regra do peso igual é só dos chefes).

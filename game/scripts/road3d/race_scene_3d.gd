@@ -914,7 +914,7 @@ func _spawn_field() -> void:
 				var beh: RivalBehavior = prof.behavior(lv_n) if prof != null else RaceAISetup.behavior_for(rival if i == 1 else null, 100 + i)
 				var bdiff: int = RaceAISetup.difficulty_for(int(Settings.boss_difficulty) if i == 1 and is_boss else diff,
 					int(Settings.boss_difficulty))
-				RaceAISetup.attach(bot, beh, ai_ctx, 100 + i, bdiff, wet)
+				RaceAISetup.attach(bot, beh, ai_ctx, 100 + i, bdiff)
 		node.set_headlights(tod.headlights)
 		var pattern: String = LightPatterns.IDS[i % LightPatterns.IDS.size()]
 		if i == 0:

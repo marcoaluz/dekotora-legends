@@ -59,6 +59,7 @@ func _initialize() -> void:
 	var styles: PackedStringArray = Pilots.STYLES
 	var stages: PackedStringArray = STAGES if who == "chefes" else RIVAL_ROUTES
 	var seeds: int = 3
+	var seed_from: int = 0                 # T-604: --seed-from=N starts at SEED0 + N (and traces that one)
 	var out_dir: String = ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--who="):
@@ -69,6 +70,8 @@ func _initialize() -> void:
 			styles = a.substr(9).split(",")
 		elif a.begins_with("--stages="):
 			stages = a.substr(9).split(",")
+		elif a.begins_with("--seed-from="):
+			seed_from = int(a.substr(12))
 		elif a.begins_with("--seeds="):
 			seeds = int(a.substr(8))
 		elif a.begins_with("--boss-diff="):
@@ -103,7 +106,7 @@ func _initialize() -> void:
 	for sid in stages:
 		for style in styles:
 			for s in seeds:
-				_race(sid, style, SEED0 + s, s == 0)
+				_race(sid, style, SEED0 + seed_from + s, s == 0)
 	var tag: String = "%s_%s%s%s%s%s" % [who, "flag" if flag_on else "atual", ("_d%d" % boss_diff) if boss_diff != 1 else "",
 		("_proto" if proto_version >= 2 else "_proto_v1") if proto else "",
 		("_r%02d" % int(round(proto_risk * 100.0))) if proto and proto_risk >= 0.0 else "", "_leve" if rival_light else ""]
@@ -215,7 +218,7 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 	var ctx: DisputeContext = RaceAISetup.context(boss_diff, is_boss)   # T-604: null = ritmo_disputa off
 	if ctx != null and not proto:
 		var beh: RivalBehavior = prof.behavior(lv1) if prof != null else RaceAISetup.behavior_for(rv, 101)
-		RaceAISetup.attach(bot, beh, ctx, 101, RaceAISetup.difficulty_for(boss_diff if is_boss else rv.difficulty, boss_diff), wet)
+		RaceAISetup.attach(bot, beh, ctx, 101, RaceAISetup.difficulty_for(boss_diff if is_boss else rv.difficulty, boss_diff))
 	if rival_light:
 		var p0: TruckSim = sim.trucks[0]
 		t1.set_mass(maxf(p0.mass - p0.base_mass - p0.cargo_kg, 0.0), t1.cargo_kg)

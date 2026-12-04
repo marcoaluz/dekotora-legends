@@ -15,7 +15,8 @@ behavior_n1 = ExtResource("2_n1")
 behavior_n2 = ExtResource("3_n2")
 damage_mult = 0.8
 draft_range_m = 34.0
-power_add = PackedFloat32Array(-0.05, -0.01)
+power_add = PackedFloat32Array(-0.14, -0.08)
+top_speed_add = PackedFloat32Array(-0.02, 0.0)
 bars = Vector3(0.45, 0.5, 0.7)
 reward_hook = {
 "diary": "diary.boss_veteran",

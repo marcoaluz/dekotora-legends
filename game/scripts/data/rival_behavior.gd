@@ -27,7 +27,7 @@ extends Resource
 ## Boss signature knobs (0/false = off). See BossProfile for the readable texts.
 @export var outside_react_add_s: float = 0.0   # extra reaction (s) to a pass on the OUTSIDE of the curve (Daigo's weakness)
 @export var both_sides: bool = false        # DEFEND alternates sides: also closes the lane the player is NOT in (Daigo N2)
-@export var defend_inside: bool = false     # DEFEND keeps the inside of the next curve, pushing the player out (Reika N2)
+@export var defend_inside: bool = false     # DEFEND keeps the inside of the next curve, pushing the player out (Reika Nakamura N2)
 @export var punish_error_s: float = 0.0     # after a player's mistake: attacks at once during this window (Miyuki)
 @export var weave: float = 0.0              # changes lane on his own to look for a gap while chasing (Ren), moves/s
 ## Second phase (Daichi): at `phase2_at` of the route (0 = none) the brain switches to `phase2` (rule in data, P32 4.2).

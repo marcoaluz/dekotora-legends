@@ -11,11 +11,13 @@ hint_key = "boss.boss_oyabun.hint"
 signature_key = "boss.boss_oyabun.signature"
 weakness_key = "boss.boss_oyabun.weakness"
 behavior_n1 = ExtResource("2_n1")
+top_speed_mult = 1.04
+grip_mult = 1.03
 damage_mult = 0.85
 brake_mult = 0.9
 escape_add = 0.03
 draft_range_m = 34.0
-power_add = PackedFloat32Array(0.06)
+power_add = PackedFloat32Array(0.16)
 bars = Vector3(0.7, 0.6, 0.9)
 reward_hook = {
 "diary": "diary.boss_oyabun",

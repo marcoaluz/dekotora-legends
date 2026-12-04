@@ -46,14 +46,13 @@ static func behavior_for(rv: RivalDef, seed_: int) -> RivalBehavior:
 
 
 ## Gives `bot` a brain (no-op without a context). Returns the brain (or null).
-static func attach(bot: BotDriver, behavior: RivalBehavior, ctx: DisputeContext, seed_: int, difficulty: int = -1,
-		rain: bool = false) -> DisputeBrain:
+## (The weather never reaches the sim, T-380: only the boss truck's fixed rain grip is applied here, in boss_truck.)
+static func attach(bot: BotDriver, behavior: RivalBehavior, ctx: DisputeContext, seed_: int, difficulty: int = -1) -> DisputeBrain:
 	if ctx == null or bot == null:
 		return null
 	var br := DisputeBrain.new(behavior, ctx, seed_)
 	br.start_grace = float(bot._bp("start_grace", BotDriver.DUEL_START_GRACE))
 	br.difficulty = difficulty
-	br.rain = rain
 	bot.brain = br
 	return br
 
@@ -83,14 +82,15 @@ static func boss_truck(t: TruckSim, bot: BotDriver, prof: BossProfile, level: in
 	else:
 		var dr: DisputeRules = DisputeRules.current()
 		var bonus: float = dr.at(dr.boss_power_diff, difficulty, 0.0) + (prof.power_add_for(level) if prof != null else 0.0)
-		BossSetup.engine(t, player_desc, bonus)
+		BossSetup.engine(t, player_desc, 0.0)
+		t.engine.max_torque *= 1.0 + clampf(bonus, -0.3, 0.3)     # BossSetup.engine only adds (max 0): here it may be less
 		var eng: EngineDef = load("res://data/engines/%s.tres" % player_desc.get("engine", "eng_i6_std")) as EngineDef
 		var kg: float = eng.weight_kg if eng != null else t.engine_kg
 		t.mass += kg - t.engine_kg
 		t.engine_kg = kg
 		out["power_bonus"] = bonus
 	if prof != null:
-		t.engine.top_speed_mult = prof.top_speed_mult
+		t.engine.top_speed_mult = prof.top_speed_mult + prof.top_speed_add_for(level)
 		t.grip_mult *= prof.grip_mult * (prof.rain_grip_mult if rain else 1.0)
 		t.damage_mult *= prof.damage_mult
 		t.brake_mult *= prof.brake_mult

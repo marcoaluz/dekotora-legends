@@ -4704,3 +4704,38 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 ## 2026-12-03 · T-595 · Logo da GDM na abertura e nas telas
 
 - T-595 (2026-12-03): ordem da abertura = splash do motor (nome do jogo) → tela do logo GDM (CompanySplash, ~2,1 s, pulável, 1 vez por abertura, cobre o carregamento) → carregamento → título → idade/termos → boas-vindas; logo pequeno (BrandLogo) no carregamento, título, idade/termos, boas-vindas e no topo de Créditos e licenças; arquivo game/assets/ui/brand/gdm_logo.png gerado por tools_dev/make_gdm_logo_t595.gd a partir de docs/conta/Logo Empresa.jpg.
+
+## 2026-12-04 · T-604 · Corrida intensa e chefes com personalidade (PROMPT 32 Parte 2), parte da simulação
+
+- Aprovação do Marco (2026-12-04): as 17 perguntas de `docs/CORRIDA_E_CHEFES.md` como recomendado (2 = b, 7 = a + b), com
+  o caminhão de cada chefe MANTIDO (o que aparece na tela; a física passa a seguir esse modelo), textos e vozes novas
+  juntos, e a curva dos chefes: N1 um pouco mais fácil que N2, Renji e Daichi só N1 e difíceis, Daichi o mais difícil.
+- Tudo atrás de 4 interruptores DESLIGADOS (`flags.tres`): `ritmo_disputa`, `rivais_adaptativos`, `chefes_personalidade`,
+  `dificuldade_ajustavel`. Desligados, a corrida é a de antes bit a bit (conferido: f06 semente 7001 = 428,7 m / 200,5 s,
+  igual à T-601). `corrida_cinematica` e `corrida_intensa` (efeitos e tipos de ultrapassagem) ganham interruptor quando
+  forem feitos.
+- Estados de disputa (Cruzeiro, Perseguir, Vácuo, Atacar, Defender, Recuperar, Bloquear) só DECIDEM: pedal até 100% do
+  caminhão DELE, tolerância de curva até +8%, faixa, seta, Passing, buzina. Nunca mexem no caminhão, no limitador nem na
+  aderência. Perseguir pela posição na corrida com teto de tempo (`persistence_s`); ver o jogador só até 250 m à frente e
+  60 m atrás, sempre do tick anterior (teste prova que o comando do jogador no mesmo tick não muda a decisão).
+- Atacar sempre com seta antes (0,5 s). Defender = "um movimento por aproximação" (regra das corridas de verdade):
+  1 movimento no N1 e nos rivais comuns, 2 no N2 do Daigo, no Renji e no Daichi; só com o jogador
+  chegando (mais rápido ou a 12 m) e com o nariz dele atrás da minha traseira. Sem essa regra o bot-jogador nunca passava.
+- Assistência numérica: ZERO (telemetria `assist_s` = 0 em todas as corridas medidas).
+- Chefe (`chefes_personalidade`): corre com o corpo do modelo do nível (Ren = Canter 7 m), as peças decorativas pesam o
+  que as do jogador pesam (o N2 não carrega mais 1,5 t), motor = o do jogador + `boss_power_diff` da dificuldade
+  (−4/0/+4/+6%) + `power_add` do perfil por nível; com a Oficina ligada, o nível do `RivalPerf` (fórmula do PROMPT 31
+  intacta). Atributos fixos do perfil (velocidade final, aderência, chuva, dano, freio, escape, vácuo que gera).
+  O antigo `BossTuning.power_bonus` (+4/10/16%) compensava as peças pesadas; com peso igual, sairia forte demais.
+- Online: só os bots do servidor ganham cérebro (interruptor do servidor); o modelo do jogador só observa humanos; nada se
+  aplica entre humanos. Protocolo continua 39 (o cliente já recebe seta/Passing/posição dos bots).
+- Dificuldade "Chefão" existe na tabela (`DisputeRules`, índice 3), mas a opção na tela ainda não (fica para a UI).
+- Motor menor que o do jogador (Takeshi −14/−8%, Ren −10/−4%, N1 de Daigo/Reika/Miyuki) vale de verdade: o
+  `BossSetup.engine` antigo só somava bônus positivo; o `boss_truck` aplica o bônus depois (−30% a +30%).
+- A chuva NÃO entra em `scripts/sim/` (regra da T-380, `test_campaign_t380`): a fraqueza da Reika Nakamura na chuva é
+  aderência fixa do caminhão dela montada fora da simulação (`RaceAISetup.boss_truck(..., rain)`), não decisão do cérebro.
+- Curva medida (detalhes em `docs/CORRIDA_RESULTADO.md`): Daichi é o mais difícil nas duas medições (bot forte e 7
+  estilos); para isso o caminhão dele ganhou aderência ×1,03 (sem ela o bot forte vencia 67%). N2 > N1 vale para Daigo,
+  Takeshi e Ren nos 7 estilos; Reika Nakamura e Miyuki ainda não (ajuste depois do teste do Marco).
+- Meta "nenhum trecho de mais de 40 s sem disputa" NÃO atingida só com os estados (109 → 80 s com o bot forte). A saída
+  aprovada (pergunta 3, trânsito fixo por trecho na rota) fica para a etapa 3.

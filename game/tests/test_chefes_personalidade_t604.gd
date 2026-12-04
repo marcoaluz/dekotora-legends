@@ -131,5 +131,5 @@ func test_difficulty_curve_in_data() -> void:
 func test_rain_only_hurts_reika_when_it_rains() -> void:
 	var dry: TruckSim = _boss("boss_punk", 2, false)
 	var wet: TruckSim = _boss("boss_punk", 2, true)
-	check(wet.grip() < dry.grip(), "na chuva a Reika perde aderencia (fraqueza em dados, fixa na corrida)")
+	check(wet.grip() < dry.grip(), "na chuva a Reika Nakamura perde aderencia (fraqueza em dados, fixa na corrida)")
 	check_eq(_boss("boss_kanto_02", 1, true).grip(), _boss("boss_kanto_02", 1, false).grip(), "o Daigo nao muda com a chuva")

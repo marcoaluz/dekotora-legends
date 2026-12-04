@@ -12,7 +12,7 @@ import csv
 import sys
 from collections import OrderedDict
 
-CHEFE = {"boss_kanto_02": "Daigo", "boss_punk": "Reika", "boss_veteran": "Takeshi", "boss_drift": "Ren",
+CHEFE = {"boss_kanto_02": "Daigo", "boss_punk": "Reika Nakamura", "boss_veteran": "Takeshi", "boss_drift": "Ren",
          "boss_geisha": "Miyuki", "boss_suit": "Renji", "boss_oyabun": "Daichi"}
 
 

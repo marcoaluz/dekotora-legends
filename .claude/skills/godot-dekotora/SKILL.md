@@ -2575,3 +2575,37 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
   1. `game/scenes/dev/` entra no APK; só `tools_dev/*` fica de fora (filtro de exportação). Não ponha ferramenta de medição em `scenes/dev/`.
   2. O bot "jogador" é pior que um humano. Use o estilo `forte` para medir e compare regras entre si (mesmo bot, regra antiga × nova), não contra um humano imaginado.
   3. Não meça tempo de quadro com outro agente rodando Godot ao mesmo tempo (`tasklist | grep -i godot` antes).
+
+## Corrida intensa e chefes com personalidade (T-604)
+
+- Interruptores (desligados = corrida de antes, bit a bit): `ritmo_disputa` (cérebro de disputa nos rivais),
+  `rivais_adaptativos` (modelo do jogador), `chefes_personalidade` (chefe com o caminhão da tela + perfil),
+  `dificuldade_ajustavel` (tabela de dificuldade para todos). Opções > Avançado ou `-- --eco=ritmo_disputa,...`.
+  Quem monta a corrida lê os interruptores (`RaceAISetup`); a simulação nunca lê.
+- Código: dados `data/ai/` (gerados por `python -I tools/gen_ai_data_t604.py`: NÃO edite os .tres à mão, edite o gerador),
+  `RivalBehavior`, `DisputeRules` (estados + tabela de dificuldade), `AdaptationRules`, `BossProfile`; simulação
+  `DisputeState` <- `DisputeMoves` <- `DisputeBrain` (um por bot, `BotDriver.brain`), `PlayerModel` (janela de 30/40 s),
+  `DisputeContext` (um por corrida). Montagem: `RaceAISetup.context/attach/boss_truck` em `race_scene_3d._spawn_field`
+  e `room.gd` (servidor: só bots ganham cérebro; o modelo só observa humanos; protocolo igual, 39).
+- `RaceAISetup.boss_truck`: corpo do modelo (`TruckConfig.apply(descriptor)`), peças escaladas para pesar o que as do
+  jogador pesam, motor do jogador + `DisputeRules.boss_power_diff` + `BossProfile.power_add` (Oficina desligada) ou nível
+  do `RivalPerf` (ligada), depois os multiplicadores fixos do perfil.
+- Medir: `race_intensity_t601.gd -- --who=chefes --styles=forte --seeds=4 --eco=p32 --out=ABS` (p32 = os 4 interruptores);
+  resumo `python -I docs/corrida/resumo_t604.py ARQ.csv [--por=fase|estilo|chefe]`; caminhões
+  `boss_trucks_t601.gd -- --p32`; custo `sim12_cost_t601.gd -- --kinds=hoje,p32`.
+- Testes: `-- --only=_t604`. Regressão ligada: `ECO_BASE=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel bash tools/run_tests_parts.sh SAIDA.txt`.
+- Armadilhas:
+  1. O cérebro tem RNG próprio (`hash("dispute:<seed>")`): nunca use o RNG do `BotDriver`, senão a corrida com o
+     interruptor desligado deixa de ser igual à de antes.
+  2. Defender = "um movimento por aproximação" (`defend_moves`); sem isso o bot-jogador nunca passa e a medição mente.
+  3. Classe nova com `class_name` só aparece depois de `godot --headless --path game --import`.
+  4. Python no Windows: `print` com "≤" quebra no cp1252; os scripts de resumo fazem `sys.stdout.reconfigure(encoding="utf-8")`.
+  5. `BossSetup.engine(t, desc, bonus)` só soma bônus POSITIVO (`maxf(bonus, 0)`): motor menor que o do jogador tem de ser
+     aplicado depois (`t.engine.max_torque *= 1 + bonus`), como faz o `boss_truck`. Confira na coluna `motor` do
+     `boss_trucks_t601.gd -- --p32` (antes todos os negativos davam 1400, igual ao jogador).
+  6. Nada de clima em `scripts/sim/`: o `test_campaign_t380` proíbe rain/weather/chuva/raio nos arquivos da simulação.
+     Efeito de chuva = atributo do caminhão montado fora (`boss_truck(..., rain)`).
+  7. O bot forte vence na CURVA (~10% acima da segura); motor e velocidade final quase não mudam o resultado (o limitador
+     quase nunca é atingido: máx. ~108 km/h nas fases). Para mexer na dificuldade de um chefe, aderência e risco
+     pesam mais que motor. Com 6 sementes, cada vitória = 17 pontos: confirme com os 7 estilos (`--seeds=3`, 252 corridas).
+  8. Comparar antes × depois: `python -I docs/corrida/antes_depois_t604.py ANTES.csv DEPOIS.csv --por=fase|estilo|chefe|rota`.

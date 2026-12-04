@@ -22,7 +22,7 @@ const DIR := "res://data/ai/bosses/"
 ## Fixed attributes of his truck (1 / 0 = the model as it is)
 @export var top_speed_mult: float = 1.0       # top speed of his engine limiter (light trucks a little higher)
 @export var grip_mult: float = 1.0            # tyres (curve limit)
-@export var rain_grip_mult: float = 1.0       # extra grip factor when the stage rains (Reika's weakness)
+@export var rain_grip_mult: float = 1.0       # extra grip factor when the stage rains (Reika Nakamura's weakness)
 @export var damage_mult: float = 1.0          # damage taken (heavy/tough < 1 < light/fragile)
 @export var brake_mult: float = 1.0           # service brake (a heavy truck that brakes badly < 1)
 @export var escape_add: float = 0.0           # stability at the curve limit (+ = loses the lane later)
@@ -30,6 +30,9 @@ const DIR := "res://data/ai/bosses/"
 ## Engine with the workshop OFF (he copies the player's engine + BossTuning.power_bonus): + this per level [N1, N2].
 ## With the workshop ON the level comes from RivalPerf (PROMPT 31 formula, untouched).
 @export var power_add: PackedFloat32Array = PackedFloat32Array([0.0, 0.0])
+## + top speed of the limiter by level (the Level 2 truck is the "new claws" of the rematch; power alone does not help on
+## the long straights, where both run at the limiter).
+@export var top_speed_add: PackedFloat32Array = PackedFloat32Array()
 ## Hint shown in the intro with 3 bars (0..1): acceleration, curve, weight. Read by the UI only.
 @export var bars: Vector3 = Vector3(0.5, 0.5, 0.5)
 ## Reward hook (PROMPT 28; NOT wired to the shop/economy): {"kit": id, "part": id, "title": key, "frame": id, "diary": key}.
@@ -46,6 +49,12 @@ func behavior(level: int) -> RivalBehavior:
 	if level >= 2 and behavior_n2 != null:
 		return behavior_n2
 	return behavior_n1 if behavior_n1 != null else RivalBehavior.new()
+
+
+func top_speed_add_for(level: int) -> float:
+	if top_speed_add.is_empty():
+		return 0.0
+	return top_speed_add[clampi(level - 1, 0, top_speed_add.size() - 1)]
 
 
 func power_add_for(level: int) -> float:

@@ -11,7 +11,6 @@ const NO_DZ: float = 1e9
 var behavior: RivalBehavior
 var ctx: DisputeContext
 var start_grace: float = 8.0
-var rain: bool = false
 var difficulty: int = -1        # row of the DisputeRules tables (0 Facil .. 3 Chefao); -1 = the context's
 # outputs, read by BotDriver right after think()
 var active: bool = false        # false = BotDriver drives exactly as before this tick
