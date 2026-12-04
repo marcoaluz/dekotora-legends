@@ -40,11 +40,18 @@ overrides = {
 "30": "ありがとうございます、助かりました。|Arigatō gozaimasu, tasukarimashita.|Muito obrigado, ajudou.|2.0"
 }
 audio_durations = {
+"adapt_1": 2.465,
+"adapt_2": 2.095,
 "boost_1": 1.155,
+"chase_1": 2.585,
+"chase_2": 1.535,
+"contact_1": 1.875,
+"contact_2": 1.555,
 "final_1": 2.615,
 "final_2": 2.47,
 "hit_1": 2.225,
 "hit_2": 2.84,
+"horn_1": 2.4,
 "intro_1": 2.32,
 "intro_2": 2.625,
 "lose_1": 1.465,
@@ -53,6 +60,8 @@ audio_durations = {
 "pass_2": 2.215,
 "passed_1": 1.47,
 "passed_2": 2.465,
+"sign_1": 2.62,
+"sign_2": 1.53,
 "taunt_1": 2.045,
 "taunt_2": 1.87,
 "taunt_3": 2.275,

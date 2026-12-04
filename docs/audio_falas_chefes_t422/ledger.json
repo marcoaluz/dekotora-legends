@@ -1,5 +1,5 @@
 {
- "spent": 6036,
+ "spent": 10317,
  "takes": {
   "chefe_01/intro_1": {
    "escolhido": "intro_1_t1.mp3",
@@ -1179,6 +1179,646 @@
     3.03
    ],
    "creditos": 44
+  },
+  "chefe_01/chase_1": {
+   "escolhido": "chase_1_t3.mp3",
+   "alvo": 1.65,
+   "duracoes": [
+    3.27,
+    3.19,
+    2.8
+   ],
+   "creditos": 72
+  },
+  "chefe_01/chase_2": {
+   "escolhido": "chase_2_t1.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    3.35,
+    3.5,
+    3.35
+   ],
+   "creditos": 84
+  },
+  "chefe_01/contact_1": {
+   "escolhido": "contact_1_t2.mp3",
+   "alvo": 1.57,
+   "duracoes": [
+    3.5,
+    3.27,
+    3.35
+   ],
+   "creditos": 57
+  },
+  "chefe_01/contact_2": {
+   "escolhido": "contact_2_t3.mp3",
+   "alvo": 1.4,
+   "duracoes": [
+    2.95,
+    2.88,
+    2.8
+   ],
+   "creditos": 63
+  },
+  "chefe_01/sign_1": {
+   "escolhido": "sign_1_t2.mp3",
+   "alvo": 1.4,
+   "duracoes": [
+    2.3,
+    2.22,
+    2.61
+   ],
+   "creditos": 54
+  },
+  "chefe_01/sign_2": {
+   "escolhido": "sign_2_t2.mp3",
+   "alvo": 2.07,
+   "duracoes": [
+    4.7,
+    3.66,
+    4.47
+   ],
+   "creditos": 57
+  },
+  "chefe_01/horn_1": {
+   "escolhido": "horn_1_t2.mp3",
+   "alvo": 2.19,
+   "duracoes": [
+    4.31,
+    3.89,
+    4.55
+   ],
+   "creditos": 75
+  },
+  "chefe_01/adapt_1": {
+   "escolhido": "adapt_1_t1.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    3.19,
+    3.35,
+    3.27
+   ],
+   "creditos": 69
+  },
+  "chefe_01/adapt_2": {
+   "escolhido": "adapt_2_t2.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    3.42,
+    3.19,
+    3.35
+   ],
+   "creditos": 84
+  },
+  "chefe_02/chase_1": {
+   "escolhido": "chase_1_t3.mp3",
+   "alvo": 1.15,
+   "duracoes": [
+    1.75,
+    1.83,
+    1.67
+   ],
+   "creditos": 75
+  },
+  "chefe_02/chase_2": {
+   "escolhido": "chase_2_t2.mp3",
+   "alvo": 1.4,
+   "duracoes": [
+    2.14,
+    1.99,
+    2.22
+   ],
+   "creditos": 69
+  },
+  "chefe_02/contact_1": {
+   "escolhido": "contact_1_t2.mp3",
+   "alvo": 1.07,
+   "duracoes": [
+    2.14,
+    1.91,
+    2.14
+   ],
+   "creditos": 45
+  },
+  "chefe_02/contact_2": {
+   "escolhido": "contact_2_t3.mp3",
+   "alvo": 1.65,
+   "duracoes": [
+    2.38,
+    2.22,
+    2.14
+   ],
+   "creditos": 69
+  },
+  "chefe_02/sign_1": {
+   "escolhido": "sign_1_t1.mp3",
+   "alvo": 1.52,
+   "duracoes": [
+    2.3,
+    2.46,
+    2.46
+   ],
+   "creditos": 69
+  },
+  "chefe_02/sign_2": {
+   "escolhido": "sign_2_t3.mp3",
+   "alvo": 1.65,
+   "duracoes": [
+    2.38,
+    2.88,
+    2.22
+   ],
+   "creditos": 81
+  },
+  "chefe_02/horn_1": {
+   "escolhido": "horn_1_t2.mp3",
+   "alvo": 2.08,
+   "duracoes": [
+    2.61,
+    2.46,
+    2.54
+   ],
+   "creditos": 66
+  },
+  "chefe_02/adapt_1": {
+   "escolhido": "adapt_1_t1.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    2.22,
+    2.3,
+    2.72
+   ],
+   "creditos": 69
+  },
+  "chefe_02/adapt_2": {
+   "escolhido": "adapt_2_t2.mp3",
+   "alvo": 1.7,
+   "duracoes": [
+    2.95,
+    2.22,
+    2.38
+   ],
+   "creditos": 72
+  },
+  "chefe_03/chase_1": {
+   "escolhido": "chase_1_t2.mp3",
+   "alvo": 1.73,
+   "duracoes": [
+    2.46,
+    2.14,
+    3.66
+   ],
+   "creditos": 60
+  },
+  "chefe_03/chase_2": {
+   "escolhido": "chase_2_t2.mp3",
+   "alvo": 1.67,
+   "duracoes": [
+    2.72,
+    2.54,
+    2.54
+   ],
+   "creditos": 63
+  },
+  "chefe_03/contact_1": {
+   "escolhido": "contact_1_t2.mp3",
+   "alvo": 1.85,
+   "duracoes": [
+    3.42,
+    3.11,
+    3.19
+   ],
+   "creditos": 63
+  },
+  "chefe_03/contact_2": {
+   "escolhido": "contact_2_t1.mp3",
+   "alvo": 1.68,
+   "duracoes": [
+    1.67,
+    2.38,
+    3.5
+   ],
+   "creditos": 63
+  },
+  "chefe_03/sign_1": {
+   "escolhido": "sign_1_t1.mp3",
+   "alvo": 2.29,
+   "duracoes": [
+    3.35,
+    3.74,
+    3.5
+   ],
+   "creditos": 66
+  },
+  "chefe_03/sign_2": {
+   "escolhido": "sign_2_t2.mp3",
+   "alvo": 1.81,
+   "duracoes": [
+    2.95,
+    2.3,
+    2.54
+   ],
+   "creditos": 66
+  },
+  "chefe_03/horn_1": {
+   "escolhido": "horn_1_t3.mp3",
+   "alvo": 1.67,
+   "duracoes": [
+    2.8,
+    3.11,
+    2.72
+   ],
+   "creditos": 66
+  },
+  "chefe_03/adapt_1": {
+   "escolhido": "adapt_1_t3.mp3",
+   "alvo": 2.16,
+   "duracoes": [
+    4.08,
+    3.35,
+    2.54
+   ],
+   "creditos": 69
+  },
+  "chefe_03/adapt_2": {
+   "escolhido": "adapt_2_t1.mp3",
+   "alvo": 1.85,
+   "duracoes": [
+    2.95,
+    3.11,
+    3.11
+   ],
+   "creditos": 69
+  },
+  "chefe_04/chase_1": {
+   "escolhido": "chase_1_t3.mp3",
+   "alvo": 1.5,
+   "duracoes": [
+    2.3,
+    2.38,
+    2.22
+   ],
+   "creditos": 66
+  },
+  "chefe_04/chase_2": {
+   "escolhido": "chase_2_t2.mp3",
+   "alvo": 1.73,
+   "duracoes": [
+    3.66,
+    3.42,
+    3.58
+   ],
+   "creditos": 57
+  },
+  "chefe_04/contact_1": {
+   "escolhido": "contact_1_t1.mp3",
+   "alvo": 1.25,
+   "duracoes": [
+    1.6,
+    1.75,
+    1.99
+   ],
+   "creditos": 60
+  },
+  "chefe_04/contact_2": {
+   "escolhido": "contact_2_t2.mp3",
+   "alvo": 1.25,
+   "duracoes": [
+    1.91,
+    1.83,
+    1.91
+   ],
+   "creditos": 63
+  },
+  "chefe_04/sign_1": {
+   "escolhido": "sign_1_t1.mp3",
+   "alvo": 1.13,
+   "duracoes": [
+    1.99,
+    1.99,
+    2.22
+   ],
+   "creditos": 57
+  },
+  "chefe_04/sign_2": {
+   "escolhido": "sign_2_t2.mp3",
+   "alvo": 2.22,
+   "duracoes": [
+    4.0,
+    3.5,
+    4.0
+   ],
+   "creditos": 69
+  },
+  "chefe_04/horn_1": {
+   "escolhido": "horn_1_t3.mp3",
+   "alvo": 1.43,
+   "duracoes": [
+    2.14,
+    2.07,
+    1.91
+   ],
+   "creditos": 57
+  },
+  "chefe_04/adapt_1": {
+   "escolhido": "adapt_1_t2.mp3",
+   "alvo": 1.92,
+   "duracoes": [
+    2.61,
+    2.3,
+    2.46
+   ],
+   "creditos": 78
+  },
+  "chefe_04/adapt_2": {
+   "escolhido": "adapt_2_t1.mp3",
+   "alvo": 1.86,
+   "duracoes": [
+    2.14,
+    2.61,
+    2.54
+   ],
+   "creditos": 78
+  },
+  "chefe_05/chase_1": {
+   "escolhido": "chase_1_t3.mp3",
+   "alvo": 1.95,
+   "duracoes": [
+    2.22,
+    2.22,
+    2.14
+   ],
+   "creditos": 69
+  },
+  "chefe_05/chase_2": {
+   "escolhido": "chase_2_t1.mp3",
+   "alvo": 2.07,
+   "duracoes": [
+    2.3,
+    2.46,
+    3.66
+   ],
+   "creditos": 75
+  },
+  "chefe_05/contact_1": {
+   "escolhido": "contact_1_t2.mp3",
+   "alvo": 1.69,
+   "duracoes": [
+    3.42,
+    2.22,
+    2.3
+   ],
+   "creditos": 60
+  },
+  "chefe_05/contact_2": {
+   "escolhido": "contact_2_t2.mp3",
+   "alvo": 1.18,
+   "duracoes": [
+    2.46,
+    2.22,
+    2.38
+   ],
+   "creditos": 57
+  },
+  "chefe_05/sign_1": {
+   "escolhido": "sign_1_t1.mp3",
+   "alvo": 1.56,
+   "duracoes": [
+    3.5,
+    3.58,
+    3.58
+   ],
+   "creditos": 60
+  },
+  "chefe_05/sign_2": {
+   "escolhido": "sign_2_t3.mp3",
+   "alvo": 1.44,
+   "duracoes": [
+    3.5,
+    3.03,
+    1.75
+   ],
+   "creditos": 57
+  },
+  "chefe_05/horn_1": {
+   "escolhido": "horn_1_t1.mp3",
+   "alvo": 1.57,
+   "duracoes": [
+    1.83,
+    2.88,
+    3.42
+   ],
+   "creditos": 57
+  },
+  "chefe_05/adapt_1": {
+   "escolhido": "adapt_1_t1.mp3",
+   "alvo": 2.26,
+   "duracoes": [
+    3.11,
+    3.89,
+    3.35
+   ],
+   "creditos": 69
+  },
+  "chefe_05/adapt_2": {
+   "escolhido": "adapt_2_t1.mp3",
+   "alvo": 1.57,
+   "duracoes": [
+    1.83,
+    1.91,
+    1.83
+   ],
+   "creditos": 60
+  },
+  "chefe_06/chase_1": {
+   "escolhido": "chase_1_t1.mp3",
+   "alvo": 1.83,
+   "duracoes": [
+    3.03,
+    3.89,
+    4.08
+   ],
+   "creditos": 69
+  },
+  "chefe_06/chase_2": {
+   "escolhido": "chase_2_t2.mp3",
+   "alvo": 1.47,
+   "duracoes": [
+    1.91,
+    1.67,
+    2.3
+   ],
+   "creditos": 51
+  },
+  "chefe_06/contact_1": {
+   "escolhido": "contact_1_t1.mp3",
+   "alvo": 1.83,
+   "duracoes": [
+    2.07,
+    2.22,
+    2.38
+   ],
+   "creditos": 69
+  },
+  "chefe_06/contact_2": {
+   "escolhido": "contact_2_t3.mp3",
+   "alvo": 1.47,
+   "duracoes": [
+    1.83,
+    2.54,
+    1.67
+   ],
+   "creditos": 57
+  },
+  "chefe_06/sign_1": {
+   "escolhido": "sign_1_t3.mp3",
+   "alvo": 2.19,
+   "duracoes": [
+    3.19,
+    3.19,
+    2.8
+   ],
+   "creditos": 69
+  },
+  "chefe_06/sign_2": {
+   "escolhido": "sign_2_t3.mp3",
+   "alvo": 1.35,
+   "duracoes": [
+    1.83,
+    1.75,
+    1.6
+   ],
+   "creditos": 57
+  },
+  "chefe_06/horn_1": {
+   "escolhido": "horn_1_t1.mp3",
+   "alvo": 2.19,
+   "duracoes": [
+    2.8,
+    3.03,
+    3.19
+   ],
+   "creditos": 66
+  },
+  "chefe_06/adapt_1": {
+   "escolhido": "adapt_1_t1.mp3",
+   "alvo": 2.25,
+   "duracoes": [
+    2.61,
+    3.03,
+    2.72
+   ],
+   "creditos": 63
+  },
+  "chefe_06/adapt_2": {
+   "escolhido": "adapt_2_t2.mp3",
+   "alvo": 2.13,
+   "duracoes": [
+    3.19,
+    2.46,
+    2.61
+   ],
+   "creditos": 66
+  },
+  "chefe_07/chase_1": {
+   "escolhido": "chase_1_t3.mp3",
+   "alvo": 1.63,
+   "duracoes": [
+    3.19,
+    2.88,
+    2.8
+   ],
+   "creditos": 60
+  },
+  "chefe_07/chase_2": {
+   "escolhido": "chase_2_t1.mp3",
+   "alvo": 1.61,
+   "duracoes": [
+    2.88,
+    3.35,
+    3.5
+   ],
+   "creditos": 78
+  },
+  "chefe_07/contact_1": {
+   "escolhido": "contact_1_t3.mp3",
+   "alvo": 1.81,
+   "duracoes": [
+    3.82,
+    3.27,
+    2.46
+   ],
+   "creditos": 63
+  },
+  "chefe_07/contact_2": {
+   "escolhido": "contact_2_t3.mp3",
+   "alvo": 1.93,
+   "duracoes": [
+    3.74,
+    3.03,
+    2.46
+   ],
+   "creditos": 63
+  },
+  "chefe_07/sign_1": {
+   "escolhido": "sign_1_t3.mp3",
+   "alvo": 1.23,
+   "duracoes": [
+    2.61,
+    2.72,
+    1.75
+   ],
+   "creditos": 54
+  },
+  "chefe_07/sign_2": {
+   "escolhido": "sign_2_t1.mp3",
+   "alvo": 2.42,
+   "duracoes": [
+    3.11,
+    3.35,
+    3.89
+   ],
+   "creditos": 72
+  },
+  "chefe_07/horn_1": {
+   "escolhido": "horn_1_t3.mp3",
+   "alvo": 2.11,
+   "duracoes": [
+    3.58,
+    3.66,
+    3.42
+   ],
+   "creditos": 87
+  },
+  "chefe_07/horn_2": {
+   "escolhido": "horn_2_t2.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    3.11,
+    2.38,
+    2.95
+   ],
+   "creditos": 72
+  },
+  "chefe_07/adapt_1": {
+   "escolhido": "adapt_1_t1.mp3",
+   "alvo": 1.81,
+   "duracoes": [
+    3.19,
+    4.08,
+    3.58
+   ],
+   "creditos": 60
+  },
+  "chefe_07/adapt_2": {
+   "escolhido": "adapt_2_t1.mp3",
+   "alvo": 2.15,
+   "duracoes": [
+    3.03,
+    3.11,
+    3.35
+   ],
+   "creditos": 72
   }
  }
 }

@@ -17,9 +17,16 @@ timbre_pt = "Homem jovem-adulto, voz alta e clara, rápida e cheia de energia, m
 design_prompt = "Young adult Japanese man (about 28), higher than average male pitch, clear projecting voice, fast and very expressive delivery; speaks Kansai-ben in the game."
 overrides = {}
 audio_durations = {
+"adapt_1": 2.255,
+"adapt_2": 2.315,
 "boost_1": 2.175,
+"chase_1": 1.905,
+"chase_2": 2.595,
+"contact_1": 2.425,
+"contact_2": 2.235,
 "hit_1": 2.115,
 "hit_2": 1.975,
+"horn_1": 3.21,
 "intro_1": 2.155,
 "intro_2": 2.375,
 "lose_1": 2.885,
@@ -31,6 +38,8 @@ audio_durations = {
 "rematch_1": 2.395,
 "rematch_2": 2.525,
 "rematch_3": 1.975,
+"sign_1": 1.445,
+"sign_2": 2.63,
 "taunt_1": 1.995,
 "taunt_2": 3.575,
 "taunt_3": 2.065,

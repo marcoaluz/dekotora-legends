@@ -17,9 +17,16 @@ timbre_pt = "Mulher jovem, voz aguda e animada, ritmo médio, teatral."
 design_prompt = "Young Japanese woman (about 22), high bright lively voice, medium pace with theatrical rises; Tokyo speech."
 overrides = {}
 audio_durations = {
+"adapt_1": 2.105,
+"adapt_2": 2.005,
 "boost_1": 1.275,
+"chase_1": 1.465,
+"chase_2": 1.835,
+"contact_1": 1.755,
+"contact_2": 2.025,
 "hit_1": 2.495,
 "hit_2": 1.795,
+"horn_1": 2.305,
 "intro_1": 1.875,
 "intro_2": 2.345,
 "lose_1": 2.045,
@@ -31,6 +38,8 @@ audio_durations = {
 "rematch_1": 2.52,
 "rematch_2": 2.71,
 "rematch_3": 2.455,
+"sign_1": 1.825,
+"sign_2": 2.035,
 "taunt_1": 3.275,
 "taunt_2": 2.335,
 "taunt_3": 2.075,

@@ -17,9 +17,16 @@ timbre_pt = "Rapaz jovem, voz aguda e enérgica, rápida, melodia larga."
 design_prompt = "Young Japanese man (about 20), high energetic voice, fast loose delivery, lots of melody; cocky drift racer."
 overrides = {}
 audio_durations = {
+"adapt_1": 2.225,
+"adapt_2": 2.085,
 "boost_1": 1.485,
+"chase_1": 2.035,
+"chase_2": 3.365,
+"contact_1": 1.525,
+"contact_2": 1.765,
 "hit_1": 1.945,
 "hit_2": 2.555,
+"horn_1": 1.675,
 "intro_1": 2.8,
 "intro_2": 2.545,
 "lose_1": 2.81,
@@ -31,6 +38,8 @@ audio_durations = {
 "rematch_1": 2.495,
 "rematch_2": 2.49,
 "rematch_3": 2.155,
+"sign_1": 1.815,
+"sign_2": 3.165,
 "taunt_1": 2.725,
 "taunt_2": 2.525,
 "taunt_3": 2.285,

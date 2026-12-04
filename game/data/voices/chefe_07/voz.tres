@@ -17,11 +17,19 @@ timbre_pt = "Homem maduro, a voz mais grave e pesada, lenta, forte e centrada, d
 design_prompt = "Mature Japanese man (about 50), the deepest and darkest voice of the cast, strong and centred, slow, deep falls at the end of sentences; yakuza patriarch."
 overrides = {}
 audio_durations = {
+"adapt_1": 2.215,
+"adapt_2": 2.735,
 "boost_1": 1.785,
+"chase_1": 1.995,
+"chase_2": 2.065,
+"contact_1": 1.925,
+"contact_2": 1.785,
 "final_1": 2.485,
 "final_2": 2.195,
 "hit_1": 2.225,
 "hit_2": 2.415,
+"horn_1": 2.395,
+"horn_2": 2.015,
 "intro_1": 2.685,
 "intro_2": 2.505,
 "lose_1": 2.815,
@@ -30,6 +38,8 @@ audio_durations = {
 "pass_2": 2.915,
 "passed_1": 1.595,
 "passed_2": 2.025,
+"sign_1": 1.595,
+"sign_2": 3.015,
 "taunt_1": 2.465,
 "taunt_2": 2.545,
 "taunt_3": 2.67,
