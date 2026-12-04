@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
 [ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
@@ -46,7 +46,7 @@ ja = "ねえ、それで本気？ウケる！"
 romaji = "Nē, sore de honki? Ukeru!"
 pt = "Ei, isso é sério? Que piada!"
 tone = "D"
-triggers = PackedStringArray("behind_close", "pressing", "provoked")
+triggers = PackedStringArray("behind_close", "pressing", "provoked", "adapt_noticed")
 intensity = 2
 strong = true
 duration = 2.12
@@ -64,7 +64,7 @@ ja = "黒薔薇のトゲ、痛いよ？"
 romaji = "Kurobara no toge, itai yo?"
 pt = "Os espinhos da rosa negra doem, sabia?"
 tone = "D"
-triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape", "punish_error")
 intensity = 1
 strong = false
 duration = 1.65
@@ -82,7 +82,7 @@ ja = "紅蓮の牙、見せてあげる！"
 romaji = "Guren no kiba, misete ageru!"
 pt = "Vou te mostrar as presas carmesim!"
 tone = "C"
-triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked", "door_closed", "shove_given")
 intensity = 2
 strong = false
 duration = 1.77
@@ -100,7 +100,7 @@ ja = "燃えろ、鬼火！"
 romaji = "Moero, onibi!"
 pt = "Queima, fogo-fátuo!"
 tone = "G"
-triggers = PackedStringArray("boost", "rival_combo")
+triggers = PackedStringArray("boost", "rival_combo", "phase_two")
 intensity = 3
 strong = false
 duration = 1.02
@@ -118,7 +118,7 @@ ja = "バイバーイ！ネオンでも見てな！"
 romaji = "Baibāi! Neon demo mitena!"
 pt = "Tchauzinho! Fica olhando o meu neon!"
 tone = "D"
-triggers = PackedStringArray("overtake", "retake")
+triggers = PackedStringArray("overtake", "retake", "risk_taken")
 intensity = 2
 strong = false
 duration = 2.25
@@ -136,7 +136,7 @@ ja = "主役はあたし。わかった？"
 romaji = "Shuyaku wa atashi. Wakatta?"
 pt = "A estrela sou eu. Entendeu?"
 tone = "C"
-triggers = PackedStringArray("overtake", "retake", "given_way")
+triggers = PackedStringArray("overtake", "retake", "given_way", "risk_taken")
 intensity = 1
 strong = false
 duration = 1.7
@@ -345,7 +345,169 @@ eleven_text = "[firmly] 今度は手加減なし。覚悟して！"
 direction_pt = "séria, sem risada"
 file = "docs/Personagens/Reika Nakamura - Gotica/voz/rematch_3.mp3"
 
+[sub_resource type="Resource" id="ol_chase_1"]
+script = ExtResource("2_ol")
+id = "chase_1"
+ja = "逃げても無駄だよ？"
+romaji = "Nigete mo muda da yo?"
+pt = "Fugir não adianta, sabia?"
+tone = "C"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.15
+when_pt = "você abriu distância: ele vai atrás"
+en = "Running is pointless, you know?"
+situation = "chase"
+eleven_text = "[mischievously] 逃げても無駄だよ？"
+direction_pt = "provocante, sobe no fim"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/chase_1.mp3"
+
+[sub_resource type="Resource" id="ol_chase_2"]
+script = ExtResource("2_ol")
+id = "chase_2"
+ja = "ちょっと、待ちなさいよ！"
+romaji = "Chotto, machinasai yo!"
+pt = "Ei, espera aí!"
+tone = "G"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.4
+when_pt = "você abriu distância: ele vai atrás"
+en = "Hey, wait up!"
+situation = "chase"
+eleven_text = "[shouting] ちょっと、待ちなさいよ！"
+direction_pt = "mandona, meio irritada"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/chase_2.mp3"
+
+[sub_resource type="Resource" id="ol_contact_1"]
+script = ExtResource("2_ol")
+id = "contact_1"
+ja = "見ーつけた！"
+romaji = "Mītsuketa!"
+pt = "Achei você!"
+tone = "D"
+triggers = PackedStringArray("recovered_contact")
+intensity = 2
+strong = false
+duration = 1.07
+when_pt = "voltou a encostar em você"
+en = "Found you!"
+situation = "contact"
+eleven_text = "[laughs] 見ーつけた！"
+direction_pt = "esconde-esconde, cantado e assustador"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/contact_1.mp3"
+
+[sub_resource type="Resource" id="ol_contact_2"]
+script = ExtResource("2_ol")
+id = "contact_2"
+ja = "ほら、すぐ後ろにいるよ。"
+romaji = "Hora, sugu ushiro ni iru yo."
+pt = "Olha, tô logo atrás."
+tone = "C"
+triggers = PackedStringArray("recovered_contact")
+intensity = 1
+strong = false
+duration = 1.65
+when_pt = "voltou a encostar em você"
+en = "Look, I'm right behind you."
+situation = "contact"
+eleven_text = "[whispers] ほら、すぐ後ろにいるよ。"
+direction_pt = "sussurrado, fantasma no ouvido"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/contact_2.mp3"
+
+[sub_resource type="Resource" id="ol_sign_1"]
+script = ExtResource("2_ol")
+id = "sign_1"
+ja = "ミラーから消えてあげる。"
+romaji = "Mirā kara kiete ageru."
+pt = "Vou sumir do seu retrovisor."
+tone = "C"
+triggers = PackedStringArray("vanish_mirror")
+intensity = 1
+strong = false
+duration = 1.52
+when_pt = "assinatura dele na pista"
+en = "I'll vanish from your mirror."
+situation = "sign"
+eleven_text = "[whispers] ミラーから消えてあげる。"
+direction_pt = "sussurro teatral, sorrindo"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/sign_1.mp3"
+
+[sub_resource type="Resource" id="ol_sign_2"]
+script = ExtResource("2_ol")
+id = "sign_2"
+ja = "鬼火は背後から来るの。"
+romaji = "Onibi wa haigo kara kuru no."
+pt = "O fogo-fátuo vem por trás."
+tone = "C"
+triggers = PackedStringArray("vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.65
+when_pt = "assinatura dele na pista"
+en = "The will-o'-wisp comes from behind."
+situation = "sign"
+eleven_text = "[mischievously] 鬼火は背後から来るの。"
+direction_pt = "história de fantasma, devagar no fim"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/sign_2.mp3"
+
+[sub_resource type="Resource" id="ol_horn_1"]
+script = ExtResource("2_ol")
+id = "horn_1"
+ja = "うるさい！耳障りなんだけど！"
+romaji = "Urusai! Mimizawari nan da kedo!"
+pt = "Que barulho! Que irritante!"
+tone = "G"
+triggers = PackedStringArray("horn_annoyed", "horn_ignored")
+intensity = 2
+strong = false
+duration = 2.08
+when_pt = "reação à sua buzina e farol"
+en = "So loud! That's annoying!"
+situation = "horn"
+eleven_text = "[angry] うるさい！耳障りなんだけど！"
+direction_pt = "explode de verdade, a buzina tira ela do sério"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/horn_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_1"]
+script = ExtResource("2_ol")
+id = "adapt_1"
+ja = "また左？バレバレだよ。"
+romaji = "Mata hidari? Barebare da yo."
+pt = "De novo pela esquerda? Tá na cara."
+tone = "D"
+triggers = PackedStringArray("adapt_left")
+intensity = 2
+strong = false
+duration = 1.7
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Left again? So obvious."
+situation = "adapt"
+eleven_text = "[mockingly] また左？バレバレだよ。"
+direction_pt = "debochada, revira os olhos"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/adapt_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_2"]
+script = ExtResource("2_ol")
+id = "adapt_2"
+ja = "右ばっかり。つまんない！"
+romaji = "Migi bakkari. Tsumannai!"
+pt = "Só pela direita. Que tédio!"
+tone = "D"
+triggers = PackedStringArray("adapt_right")
+intensity = 2
+strong = false
+duration = 1.7
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Always the right. Boring!"
+situation = "adapt"
+eleven_text = "[mockingly] 右ばっかり。つまんない！"
+direction_pt = "entediada e teatral"
+file = "docs/Personagens/Reika Nakamura - Gotica/voz/adapt_2.mp3"
+
 [resource]
 script = ExtResource("1_vl")
 voice_id = "chefe_02"
-lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3"), SubResource("ol_chase_1"), SubResource("ol_chase_2"), SubResource("ol_contact_1"), SubResource("ol_contact_2"), SubResource("ol_sign_1"), SubResource("ol_sign_2"), SubResource("ol_horn_1"), SubResource("ol_adapt_1"), SubResource("ol_adapt_2")]

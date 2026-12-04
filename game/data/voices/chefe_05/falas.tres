@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
 [ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
@@ -46,7 +46,7 @@ ja = "あら、足元がお留守どすえ。"
 romaji = "Ara, ashimoto ga orusu dosu e."
 pt = "Ara, olha onde pisa."
 tone = "E"
-triggers = PackedStringArray("behind_close", "pressing", "provoked")
+triggers = PackedStringArray("behind_close", "pressing", "provoked", "adapt_noticed")
 intensity = 1
 strong = false
 duration = 1.95
@@ -82,7 +82,7 @@ ja = "扇の風で、飛ばしてしまいますえ。"
 romaji = "Ōgi no kaze de, tobashite shimaimasu e."
 pt = "Vou te soprar longe com o vento do meu leque."
 tone = "F"
-triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked", "door_closed", "shove_given")
 intensity = 2
 strong = false
 duration = 2.46
@@ -100,7 +100,7 @@ ja = "舞いますえ。"
 romaji = "Maimasu e."
 pt = "Agora eu danço."
 tone = "C"
-triggers = PackedStringArray("boost", "rival_combo")
+triggers = PackedStringArray("boost", "rival_combo", "phase_two")
 intensity = 2
 strong = false
 duration = 0.79
@@ -118,7 +118,7 @@ ja = "お先に失礼しますえ。"
 romaji = "Osaki ni shitsurei shimasu e."
 pt = "Com licença, vou na frente."
 tone = "E"
-triggers = PackedStringArray("overtake", "retake")
+triggers = PackedStringArray("overtake", "retake", "risk_taken")
 intensity = 1
 strong = false
 duration = 1.7
@@ -136,7 +136,7 @@ ja = "花は、散り際が一番きれいどす。"
 romaji = "Hana wa, chirigiwa ga ichiban kirei dosu."
 pt = "A flor é mais bonita quando cai."
 tone = "F"
-triggers = PackedStringArray("overtake", "retake", "given_way")
+triggers = PackedStringArray("overtake", "retake", "given_way", "risk_taken")
 intensity = 1
 strong = false
 duration = 2.46
@@ -345,7 +345,169 @@ eleven_text = "[coldly] 扇は二度、開きますえ。"
 direction_pt = "fria e lenta, a frase mais ameaçadora dela"
 file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/rematch_3.mp3"
 
+[sub_resource type="Resource" id="ol_chase_1"]
+script = ExtResource("2_ol")
+id = "chase_1"
+ja = "お待ちやす、踊りはまだどす。"
+romaji = "Omachiyasu, odori wa mada dosu."
+pt = "Espere, a dança ainda não acabou."
+tone = "E"
+triggers = PackedStringArray("chase_start")
+intensity = 1
+strong = false
+duration = 1.95
+when_pt = "você abriu distância: ele vai atrás"
+en = "Wait, the dance isn't over."
+situation = "chase"
+eleven_text = "[calmly] お待ちやす、踊りはまだどす。"
+direction_pt = "devagar e cortês, sem pressa"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/chase_1.mp3"
+
+[sub_resource type="Resource" id="ol_chase_2"]
+script = ExtResource("2_ol")
+id = "chase_2"
+ja = "そない急いで、どこ行かはるの？"
+romaji = "Sonai isoide, doko ikaharu no?"
+pt = "Com tanta pressa, vai aonde?"
+tone = "E"
+triggers = PackedStringArray("chase_start")
+intensity = 1
+strong = false
+duration = 2.07
+when_pt = "você abriu distância: ele vai atrás"
+en = "Where are you off to in such a hurry?"
+situation = "chase"
+eleven_text = "[sweetly] そない急いで、どこ行かはるの？"
+direction_pt = "doce, ironia leve"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/chase_2.mp3"
+
+[sub_resource type="Resource" id="ol_contact_1"]
+script = ExtResource("2_ol")
+id = "contact_1"
+ja = "ほら、すぐお隣どすえ。"
+romaji = "Hora, sugu otonari dosu e."
+pt = "Olha, estou bem ao lado."
+tone = "E"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 1
+strong = false
+duration = 1.69
+when_pt = "voltou a encostar em você"
+en = "Look, I'm right beside you."
+situation = "contact"
+eleven_text = "[softly] ほら、すぐお隣どすえ。"
+direction_pt = "quase sussurrado, gentil demais"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/contact_1.mp3"
+
+[sub_resource type="Resource" id="ol_contact_2"]
+script = ExtResource("2_ol")
+id = "contact_2"
+ja = "追いつきましたえ。"
+romaji = "Oitsukimashita e."
+pt = "Alcancei."
+tone = "E"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 1
+strong = false
+duration = 1.18
+when_pt = "voltou a encostar em você"
+en = "I've caught up."
+situation = "contact"
+eleven_text = "[teasing] 追いつきましたえ。"
+direction_pt = "sorriso na voz"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/contact_2.mp3"
+
+[sub_resource type="Resource" id="ol_sign_1"]
+script = ExtResource("2_ol")
+id = "sign_1"
+ja = "その隙、いただきます。"
+romaji = "Sono suki, itadakimasu."
+pt = "Essa brecha é minha."
+tone = "F"
+triggers = PackedStringArray("punish_error")
+intensity = 2
+strong = false
+duration = 1.56
+when_pt = "assinatura dele na pista"
+en = "I'll take that opening."
+situation = "sign"
+eleven_text = "[coldly] その隙、いただきます。"
+direction_pt = "fria e exata, a lâmina por trás do leque"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/sign_1.mp3"
+
+[sub_resource type="Resource" id="ol_sign_2"]
+script = ExtResource("2_ol")
+id = "sign_2"
+ja = "間違えはりましたな。"
+romaji = "Machigae harimashita na."
+pt = "Errou, não foi?"
+tone = "F"
+triggers = PackedStringArray("punish_error")
+intensity = 2
+strong = false
+duration = 1.44
+when_pt = "assinatura dele na pista"
+en = "You slipped, didn't you?"
+situation = "sign"
+eleven_text = "[coldly] 間違えはりましたな。"
+direction_pt = "calma, pune sem levantar a voz"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/sign_2.mp3"
+
+[sub_resource type="Resource" id="ol_horn_1"]
+script = ExtResource("2_ol")
+id = "horn_1"
+ja = "騒がしいお方やこと。"
+romaji = "Sawagashii okata ya koto."
+pt = "Que pessoa barulhenta."
+tone = "E"
+triggers = PackedStringArray("horn_ignored", "horn_annoyed")
+intensity = 1
+strong = false
+duration = 1.57
+when_pt = "reação à sua buzina e farol"
+en = "What a noisy one."
+situation = "horn"
+eleven_text = "[calmly] 騒がしいお方やこと。"
+direction_pt = "ignora com elegância"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/horn_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_1"]
+script = ExtResource("2_ol")
+id = "adapt_1"
+ja = "また左どすか。覚えましたえ。"
+romaji = "Mata hidari dosu ka. Oboemashita e."
+pt = "Pela esquerda de novo? Já aprendi."
+tone = "E"
+triggers = PackedStringArray("adapt_left")
+intensity = 1
+strong = false
+duration = 2.26
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "The left again? I've learned that."
+situation = "adapt"
+eleven_text = "[softly] また左どすか。覚えましたえ。"
+direction_pt = "suave, avisa com educação"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/adapt_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_2"]
+script = ExtResource("2_ol")
+id = "adapt_2"
+ja = "右がお好きなんどすな。"
+romaji = "Migi ga osuki nan dosu na."
+pt = "Gosta mesmo da direita."
+tone = "E"
+triggers = PackedStringArray("adapt_right")
+intensity = 1
+strong = false
+duration = 1.57
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "You do like the right side."
+situation = "adapt"
+eleven_text = "[softly] 右がお好きなんどすな。"
+direction_pt = "observadora, doce"
+file = "docs/Personagens/Miyuki Kanzaki - Queixa/voz/adapt_2.mp3"
+
 [resource]
 script = ExtResource("1_vl")
 voice_id = "chefe_05"
-lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3"), SubResource("ol_chase_1"), SubResource("ol_chase_2"), SubResource("ol_contact_1"), SubResource("ol_contact_2"), SubResource("ol_sign_1"), SubResource("ol_sign_2"), SubResource("ol_horn_1"), SubResource("ol_adapt_1"), SubResource("ol_adapt_2")]

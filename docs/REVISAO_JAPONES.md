@@ -84,6 +84,15 @@ Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fa
 | rematch_1 | 待っとったで！リベンジの時間や！ | Mattotta de! Ribenji no jikan ya! | Tava te esperando! Hora da revanche! | [ ] |
 | rematch_2 | 新しい爪や、今度は逃がさへん！ | Atarashii tsume ya, kondo wa nigasahen! | Garras novas: desta vez não escapa! | [ ] |
 | rematch_3 | 夕焼けのうちに決着つけたる！ | Yūyake no uchi ni kecchaku tsuketaru! | Vamos acertar as contas antes do sol se pôr! | [ ] |
+| chase_1 | 逃がさへんで、待たんかい！ | Nigasahen de, matan kai! | Não vai fugir, espera aí! | [ ] |
+| chase_2 | オレの龍は、獲物を逃がさへん！ | Ore no ryū wa, emono o nigasahen! | O meu dragão não deixa a presa fugir! | [ ] |
+| contact_1 | ほら、追いついたで！ | Hora, oitsuita de! | Viu? Te alcancei! | [ ] |
+| contact_2 | 背中、丸見えやで！ | Senaka, marumie ya de! | Tô vendo as suas costas! | [ ] |
+| sign_1 | ここは通行止めや！ | Koko wa tsūkōdome ya! | Aqui tá fechado! | [ ] |
+| sign_2 | 扉は閉めたで、残念！ | Tobira wa shimeta de, zannen! | Fechei a porta, que pena! | [ ] |
+| horn_1 | そんなクラクション、効かへんわ！ | Sonna kurakushon, kikahen wa! | Essa buzina não me assusta! | [ ] |
+| adapt_1 | また左か？読めとるで！ | Mata hidari ka? Yometoru de! | De novo pela esquerda? Já saquei! | [ ] |
+| adapt_2 | 右ばっかりやな、ワンパターンや！ | Migi bakkari ya na, wanpatān ya! | Sempre pela direita, que manjado! | [ ] |
 
 ### `chefe_02` — Reika Nakamura · padrão (Tóquio)
 
@@ -108,6 +117,15 @@ Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fa
 | rematch_1 | 雷が合図よ。第二幕！ | Kaminari ga aizu yo. Dainimaku! | O trovão é o sinal. Segundo ato! | [ ] |
 | rematch_2 | 雨の夜はね、ネオンが映えるの。 | Ame no yoru wa ne, neon ga haeru no. | Em noite de chuva, o neon brilha mais. | [ ] |
 | rematch_3 | 今度は手加減なし。覚悟して！ | Kondo wa tekagen nashi. Kakugo shite! | Agora sem dó. Se prepara! | [ ] |
+| chase_1 | 逃げても無駄だよ？ | Nigete mo muda da yo? | Fugir não adianta, sabia? | [ ] |
+| chase_2 | ちょっと、待ちなさいよ！ | Chotto, machinasai yo! | Ei, espera aí! | [ ] |
+| contact_1 | 見ーつけた！ | Mītsuketa! | Achei você! | [ ] |
+| contact_2 | ほら、すぐ後ろにいるよ。 | Hora, sugu ushiro ni iru yo. | Olha, tô logo atrás. | [ ] |
+| sign_1 | ミラーから消えてあげる。 | Mirā kara kiete ageru. | Vou sumir do seu retrovisor. | [ ] |
+| sign_2 | 鬼火は背後から来るの。 | Onibi wa haigo kara kuru no. | O fogo-fátuo vem por trás. | [ ] |
+| horn_1 | うるさい！耳障りなんだけど！ | Urusai! Mimizawari nan da kedo! | Que barulho! Que irritante! | [ ] |
+| adapt_1 | また左？バレバレだよ。 | Mata hidari? Barebare da yo. | De novo pela esquerda? Tá na cara. | [ ] |
+| adapt_2 | 右ばっかり。つまんない！ | Migi bakkari. Tsumannai! | Só pela direita. Que tédio! | [ ] |
 
 ### `chefe_03` — Takeshi Mori · padrão (Tóquio)
 
@@ -132,6 +150,15 @@ Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fa
 | rematch_1 | 新しい心臓じゃ。言い訳無用！ | Atarashii shinzō ja. Iiwake muyō! | Coração novo. Sem desculpas! | [ ] |
 | rematch_2 | 晴れじゃ。雨のせいにはできんぞ。 | Hare ja. Ame no sei ni wa dekin zo. | Tem sol. Não dá pra culpar a chuva. | [ ] |
 | rematch_3 | 経験の分、重いぞ！ | Keiken no bun, omoi zo! | Tô mais pesado: é a experiência! | [ ] |
+| chase_1 | 逃げ足は速いのう。 | Nigeashi wa hayai nō. | Rápido pra fugir, hein. | [ ] |
+| chase_2 | 待て待て、まだ走れるぞ！ | Mate mate, mada hashireru zo! | Espera, ainda tenho fôlego! | [ ] |
+| contact_1 | ほっほ、追いついたわい！ | Hohho, oitsuita wai! | Ho-ho, te alcancei! | [ ] |
+| contact_2 | 年寄りをなめるでないぞ。 | Toshiyori o nameru de nai zo. | Não subestime um velho. | [ ] |
+| sign_1 | どすこい！重さが違うわい！ | Dosukoi! Omosa ga chigau wai! | Dosukoi! O peso é outro! | [ ] |
+| sign_2 | 鉄龍丸の体当たりじゃ！ | Tetsuryū-maru no taiatari ja! | Trombada do Tetsuryū-maru! | [ ] |
+| horn_1 | やかましいのう、若いの！ | Yakamashii nō, wakai no! | Que barulheira, jovem! | [ ] |
+| adapt_1 | また左か。読めとるわい。 | Mata hidari ka. Yometoru wai. | De novo pela esquerda. Já sei. | [ ] |
+| adapt_2 | 右ばかりじゃのう、ふむ。 | Migi bakari ja nō, fumu. | Sempre pela direita, hmm. | [ ] |
 
 ### `chefe_04` — Ren Kurogane · padrão (Tóquio)
 
@@ -156,6 +183,15 @@ Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fa
 | rematch_1 | 一か月、今夜のために走ってきた！ | Ikkagetsu, kon'ya no tame ni hashitte kita! | Treinei um mês inteiro só pra hoje! | [ ] |
 | rematch_2 | 今夜はコーナー一つも外さねえ！ | Kon'ya wa kōnā hitotsu mo hazusanee! | Hoje não erro nenhuma curva! | [ ] |
 | rematch_3 | 今度は飛ぶぜ。見逃すなよ！ | Kondo wa tobu ze. Minogasu na yo! | Agora eu voo. Não pisca! | [ ] |
+| chase_1 | 逃がすかよ、追いつくぜ！ | Nigasu ka yo, oitsuku ze! | Não vai fugir, eu te alcanço! | [ ] |
+| chase_2 | 鬼ごっこ？乗ったぜ！ | Onigokko? Notta ze! | Pega-pega? Tô dentro! | [ ] |
+| contact_1 | はい、追いついたー！ | Hai, oitsuitā! | Pronto, alcancei! | [ ] |
+| contact_2 | 背中、もらったぜ。 | Senaka, moratta ze. | As suas costas são minhas. | [ ] |
+| sign_1 | ギリギリ最高ォ！ | Girigiri saikō! | No limite é demais! | [ ] |
+| sign_2 | 今の見た？ノーブレーキだぜ！ | Ima no mita? Nō burēki da ze! | Viu essa? Sem freio! | [ ] |
+| horn_1 | うっせえ！ビビるかよ！ | Ussē! Biburu ka yo! | Fica quieto! Não tenho medo! | [ ] |
+| adapt_1 | また左？ワンパターンじゃん！ | Mata hidari? Wanpatān jan! | De novo pela esquerda? Manjado! | [ ] |
+| adapt_2 | 右から来んの、バレてるって！ | Migi kara kun no, bareteru tte! | Vem pela direita, eu já saquei! | [ ] |
 
 ### `chefe_05` — Miyuki Kanzaki · Kyoto (kyō-kotoba leve)
 
@@ -180,6 +216,15 @@ Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fa
 | rematch_1 | 雨の舞も、乙なもんどすえ。 | Ame no mai mo, otsu na mon dosu e. | Dançar na chuva também tem seu charme. | [ ] |
 | rematch_2 | 濡れた道、お気をつけやす。 | Nureta michi, okiotsukeyasu. | Estrada molhada... tome cuidado. | [ ] |
 | rematch_3 | 扇は二度、開きますえ。 | Ōgi wa nido, hirakimasu e. | O leque se abre duas vezes. | [ ] |
+| chase_1 | お待ちやす、踊りはまだどす。 | Omachiyasu, odori wa mada dosu. | Espere, a dança ainda não acabou. | [ ] |
+| chase_2 | そない急いで、どこ行かはるの？ | Sonai isoide, doko ikaharu no? | Com tanta pressa, vai aonde? | [ ] |
+| contact_1 | ほら、すぐお隣どすえ。 | Hora, sugu otonari dosu e. | Olha, estou bem ao lado. | [ ] |
+| contact_2 | 追いつきましたえ。 | Oitsukimashita e. | Alcancei. | [ ] |
+| sign_1 | その隙、いただきます。 | Sono suki, itadakimasu. | Essa brecha é minha. | [ ] |
+| sign_2 | 間違えはりましたな。 | Machigae harimashita na. | Errou, não foi? | [ ] |
+| horn_1 | 騒がしいお方やこと。 | Sawagashii okata ya koto. | Que pessoa barulhenta. | [ ] |
+| adapt_1 | また左どすか。覚えましたえ。 | Mata hidari dosu ka. Oboemashita e. | Pela esquerda de novo? Já aprendi. | [ ] |
+| adapt_2 | 右がお好きなんどすな。 | Migi ga osuki nan dosu na. | Gosta mesmo da direita. | [ ] |
 
 ### `chefe_06` — Renji Kuroda · padrão (Tóquio)
 
@@ -203,6 +248,15 @@ Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fa
 | lose_2 | 過ぎた季節は戻らない、か。 | Sugita kisetsu wa modoranai, ka. | A estação que passou não volta, hein. | [ ] |
 | final_1 | あなたは、実に高くつく。 | Anata wa, jitsu ni takaku tsuku. | Você sai muito caro. | [ ] |
 | final_2 | ここから先は、役員専用です。 | Koko kara saki wa, yakuin sen'yō desu. | Daqui pra frente, só a diretoria. | [ ] |
+| chase_1 | 逃げても、損をするだけです。 | Nigete mo, son o suru dake desu. | Fugir só dá prejuízo. | [ ] |
+| chase_2 | 追跡を開始します。 | Tsuiseki o kaishi shimasu. | Iniciando a perseguição. | [ ] |
+| contact_1 | 予定どおり、追いつきました。 | Yotei dōri, oitsukimashita. | Como previsto, alcancei. | [ ] |
+| contact_2 | ここから回収します。 | Koko kara kaishū shimasu. | Agora eu recupero o investimento. | [ ] |
+| sign_1 | あなたの手口は、分析済みです。 | Anata no teguchi wa, bunsekizumi desu. | O seu método já foi analisado. | [ ] |
+| sign_2 | データは揃いました。 | Dēta wa soroimashita. | Os dados estão completos. | [ ] |
+| horn_1 | 雑音は、議事録に残しません。 | Zatsuon wa, gijiroku ni nokoshimasen. | Ruído não entra na ata. | [ ] |
+| adapt_1 | また左ですか。想定内です。 | Mata hidari desu ka. Sōteinai desu. | Esquerda de novo? Previsto. | [ ] |
+| adapt_2 | 右からですね。対策済みです。 | Migi kara desu ne. Taisakuzumi desu. | Pela direita, não é? Já tenho a resposta. | [ ] |
 
 ### `chefe_07` — Daichi Shirogane · padrão (Tóquio)
 
@@ -226,6 +280,16 @@ Escritas pelo Claude (não nativo). Conferir: naturalidade, registro (yankii, fa
 | lose_2 | 借りは返したと、伝えい。 | Kari wa kaeshita to, tsutaei. | Diz a ele que a dívida tá paga. | [ ] |
 | final_1 | 最後の王じゃ。覚悟はええか。 | Saigo no ō ja. Kakugo wa ee ka. | Sou o último rei. Está pronto? | [ ] |
 | final_2 | 王朝は、ワシそのものじゃ。 | Ōchō wa, washi sono mono ja. | A Dinastia sou eu. | [ ] |
+| chase_1 | 逃げ切れると思うたか。 | Nigekireru to omōta ka. | Achou que ia escapar? | [ ] |
+| chase_2 | ワシからは、逃げられん。 | Washi kara wa, nigeraren. | De mim ninguém foge. | [ ] |
+| contact_1 | 追いついたぞ。覚悟せい。 | Oitsuita zo. Kakugo sei. | Te alcancei. Prepare-se. | [ ] |
+| contact_2 | 背中が震えとるのう。 | Senaka ga furuetoru nō. | As suas costas estão tremendo. | [ ] |
+| sign_1 | 遊びは終わりじゃ。 | Asobi wa owari ja. | A brincadeira acabou. | [ ] |
+| sign_2 | ここからが、本当の王の道じゃ。 | Koko kara ga, hontō no ō no michi ja. | Agora começa o verdadeiro caminho do rei. | [ ] |
+| horn_1 | クラクションか…いい度胸じゃ。 | Kurakushon ka… ii dokyō ja. | Buzina? Que coragem. | [ ] |
+| horn_2 | 吠えるだけなら、犬でもできる。 | Hoeru dake nara, inu demo dekiru. | Latir até cachorro sabe. | [ ] |
+| adapt_1 | また左か。見えとるぞ。 | Mata hidari ka. Mietoru zo. | Esquerda de novo. Estou vendo. | [ ] |
+| adapt_2 | 右から来るのは、お見通しじゃ。 | Migi kara kuru no wa, omitōshi ja. | Que vem pela direita, eu já sei. | [ ] |
 
 
 <!-- Fonte das seções extras de docs/REVISAO_JAPONES.md (o gerador tools_dev/gen_voice_docs_t276.gd cola este arquivo no fim). -->
@@ -281,7 +345,6 @@ caminhão, letreiro); a interface continua sem kanji. Fonte: `tools/gen_t370_dat
 Caminhões renomeados por conflito com nomes novos: `Naniwa Ryū-maru` → `Naniwa Tatsu-maru` (tatsu também é "dragão");
 `Kurogane-maru` (do Yakuza) → `Shirogane-maru` (Kurogane agora é o sobrenome do Ren). Romaji, sem kanji na interface.
 
-
 ## T-479: kanji dos selos das molduras dos chefes (PENDENTE DE NATIVO)
 
 Proposta do Claude, **não conferida por falante nativo**. Aparece no selo redondo da moldura N2 (e da moldura única)
@@ -298,3 +361,4 @@ precisa aprovar a exceção (`docs/MOLDURAS_CHEFES.md`).
 | Miyuki Kanzaki | 花 | hana | flor; da música 花よ、もう一度 | não |
 | Renji Kuroda | 季 | ki | estação do ano; da música 帰らぬ季節 | não |
 | Daichi Shirogane | 黒 | kuro | preto; da música 黒い旅路 | não |
+

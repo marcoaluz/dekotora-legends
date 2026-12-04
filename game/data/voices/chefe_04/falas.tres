@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
 [ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
@@ -46,7 +46,7 @@ ja = "遅っ！寝てんの？"
 romaji = "Osso! Neten no?"
 pt = "Que lerdeza! Tá dormindo?"
 tone = "D"
-triggers = PackedStringArray("behind_close", "pressing", "provoked")
+triggers = PackedStringArray("behind_close", "pressing", "provoked", "adapt_noticed")
 intensity = 2
 strong = true
 duration = 1.49
@@ -64,7 +64,7 @@ ja = "横向きでも余裕で勝てるっしょ！"
 romaji = "Yokomuki demo yoyū de kateru ssho!"
 pt = "Até de lado eu ganho fácil!"
 tone = "D"
-triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape", "punish_error")
 intensity = 2
 strong = true
 duration = 1.99
@@ -82,7 +82,7 @@ ja = "風を追い越すぜ、ついてこれる？"
 romaji = "Kaze o oikosu ze, tsuite koreru?"
 pt = "Vou passar o vento. Consegue acompanhar?"
 tone = "C"
-triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked", "door_closed", "shove_given")
 intensity = 2
 strong = false
 duration = 1.99
@@ -100,7 +100,7 @@ ja = "限界突破ァ！"
 romaji = "Genkai toppaa!"
 pt = "Superando o limite!"
 tone = "G"
-triggers = PackedStringArray("boost", "rival_combo")
+triggers = PackedStringArray("boost", "rival_combo", "phase_two")
 intensity = 3
 strong = false
 duration = 1.13
@@ -345,7 +345,169 @@ eleven_text = "[confident] 今度は飛ぶぜ。見逃すなよ！"
 direction_pt = "sorriso confiante"
 file = "docs/Personagens/Ren Kurogane - Jovem/voz/rematch_3.mp3"
 
+[sub_resource type="Resource" id="ol_chase_1"]
+script = ExtResource("2_ol")
+id = "chase_1"
+ja = "逃がすかよ、追いつくぜ！"
+romaji = "Nigasu ka yo, oitsuku ze!"
+pt = "Não vai fugir, eu te alcanço!"
+tone = "C"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.5
+when_pt = "você abriu distância: ele vai atrás"
+en = "No escape, I'm catching up!"
+situation = "chase"
+eleven_text = "[excited] 逃がすかよ、追いつくぜ！"
+direction_pt = "acelerado, empolgado"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/chase_1.mp3"
+
+[sub_resource type="Resource" id="ol_chase_2"]
+script = ExtResource("2_ol")
+id = "chase_2"
+ja = "鬼ごっこ？乗ったぜ！"
+romaji = "Onigokko? Notta ze!"
+pt = "Pega-pega? Tô dentro!"
+tone = "D"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.73
+when_pt = "você abriu distância: ele vai atrás"
+en = "Tag? I'm in!"
+situation = "chase"
+eleven_text = "[laughs] 鬼ごっこ？乗ったぜ！"
+direction_pt = "rindo, adora a brincadeira"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/chase_2.mp3"
+
+[sub_resource type="Resource" id="ol_contact_1"]
+script = ExtResource("2_ol")
+id = "contact_1"
+ja = "はい、追いついたー！"
+romaji = "Hai, oitsuitā!"
+pt = "Pronto, alcancei!"
+tone = "D"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.25
+when_pt = "voltou a encostar em você"
+en = "Aaand caught up!"
+situation = "contact"
+eleven_text = "[excited] はい、追いついたー！"
+direction_pt = "cantado, arrasta o fim"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/contact_1.mp3"
+
+[sub_resource type="Resource" id="ol_contact_2"]
+script = ExtResource("2_ol")
+id = "contact_2"
+ja = "背中、もらったぜ。"
+romaji = "Senaka, moratta ze."
+pt = "As suas costas são minhas."
+tone = "C"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.25
+when_pt = "voltou a encostar em você"
+en = "Your back is mine."
+situation = "contact"
+eleven_text = "[confident] 背中、もらったぜ。"
+direction_pt = "baixo e convencido"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/contact_2.mp3"
+
+[sub_resource type="Resource" id="ol_sign_1"]
+script = ExtResource("2_ol")
+id = "sign_1"
+ja = "ギリギリ最高ォ！"
+romaji = "Girigiri saikō!"
+pt = "No limite é demais!"
+tone = "G"
+triggers = PackedStringArray("risk_taken")
+intensity = 3
+strong = false
+duration = 1.13
+when_pt = "assinatura dele na pista"
+en = "Right on the edge, awesome!"
+situation = "sign"
+eleven_text = "[shouting] ギリギリ最高ォ！"
+direction_pt = "grito de adrenalina"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/sign_1.mp3"
+
+[sub_resource type="Resource" id="ol_sign_2"]
+script = ExtResource("2_ol")
+id = "sign_2"
+ja = "今の見た？ノーブレーキだぜ！"
+romaji = "Ima no mita? Nō burēki da ze!"
+pt = "Viu essa? Sem freio!"
+tone = "D"
+triggers = PackedStringArray("risk_taken")
+intensity = 2
+strong = false
+duration = 2.22
+when_pt = "assinatura dele na pista"
+en = "See that? No brakes!"
+situation = "sign"
+eleven_text = "[laughs] 今の見た？ノーブレーキだぜ！"
+direction_pt = "rindo de nervoso e orgulho"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/sign_2.mp3"
+
+[sub_resource type="Resource" id="ol_horn_1"]
+script = ExtResource("2_ol")
+id = "horn_1"
+ja = "うっせえ！ビビるかよ！"
+romaji = "Ussē! Biburu ka yo!"
+pt = "Fica quieto! Não tenho medo!"
+tone = "G"
+triggers = PackedStringArray("horn_annoyed", "horn_ignored")
+intensity = 2
+strong = false
+duration = 1.43
+when_pt = "reação à sua buzina e farol"
+en = "Shut up! You don't scare me!"
+situation = "horn"
+eleven_text = "[angry] うっせえ！ビビるかよ！"
+direction_pt = "irritado, pisa mais fundo"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/horn_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_1"]
+script = ExtResource("2_ol")
+id = "adapt_1"
+ja = "また左？ワンパターンじゃん！"
+romaji = "Mata hidari? Wanpatān jan!"
+pt = "De novo pela esquerda? Manjado!"
+tone = "D"
+triggers = PackedStringArray("adapt_left")
+intensity = 2
+strong = false
+duration = 1.92
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Left again? Same old trick!"
+situation = "adapt"
+eleven_text = "[mockingly] また左？ワンパターンじゃん！"
+direction_pt = "debochado e rápido"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/adapt_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_2"]
+script = ExtResource("2_ol")
+id = "adapt_2"
+ja = "右から来んの、バレてるって！"
+romaji = "Migi kara kun no, bareteru tte!"
+pt = "Vem pela direita, eu já saquei!"
+tone = "D"
+triggers = PackedStringArray("adapt_right")
+intensity = 2
+strong = false
+duration = 1.86
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Coming on the right? I know!"
+situation = "adapt"
+eleven_text = "[mockingly] 右から来んの、バレてるって！"
+direction_pt = "esperto, rindo"
+file = "docs/Personagens/Ren Kurogane - Jovem/voz/adapt_2.mp3"
+
 [resource]
 script = ExtResource("1_vl")
 voice_id = "chefe_04"
-lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3"), SubResource("ol_chase_1"), SubResource("ol_chase_2"), SubResource("ol_contact_1"), SubResource("ol_contact_2"), SubResource("ol_sign_1"), SubResource("ol_sign_2"), SubResource("ol_horn_1"), SubResource("ol_adapt_1"), SubResource("ol_adapt_2")]

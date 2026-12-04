@@ -66,6 +66,7 @@ func step(sim: RaceSim, evs: Array[Dictionary], dt: float = RaceSim.FIXED_DT) ->
 			_next_talk[main] = now + START_QUIET_S
 	_triggers.from_events(sim, evs, reqs)
 	_triggers.from_state(sim, dt, rules.check_every, reqs)
+	DisputeVoice.collect(sim, drivers, evs, reqs)        # T-606: the dispute brains (nothing without ritmo_disputa)
 	reqs.append_array(_injected)
 	_injected.clear()
 	var keep: Array[Dictionary] = []

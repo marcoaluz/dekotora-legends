@@ -18,6 +18,15 @@ chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,lose_2,"覚えとけよ、次は�
 chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,rematch_1,"待っとったで！リベンジの時間や！","Mattotta de! Ribenji no jikan ya!","Tava te esperando! Hora da revanche!",2.2,chefe_01/chefe_01_rematch_1.ogg,0
 chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,rematch_2,"新しい爪や、今度は逃がさへん！","Atarashii tsume ya, kondo wa nigasahen!","Garras novas: desta vez não escapa!",2.4,chefe_01/chefe_01_rematch_2.ogg,0
 chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,rematch_3,"夕焼けのうちに決着つけたる！","Yūyake no uchi ni kecchaku tsuketaru!","Vamos acertar as contas antes do sol se pôr!",2.1,chefe_01/chefe_01_rematch_3.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,chase_1,"逃がさへんで、待たんかい！","Nigasahen de, matan kai!","Não vai fugir, espera aí!",1.6,chefe_01/chefe_01_chase_1.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,chase_2,"オレの龍は、獲物を逃がさへん！","Ore no ryū wa, emono o nigasahen!","O meu dragão não deixa a presa fugir!",2.1,chefe_01/chefe_01_chase_2.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,contact_1,"ほら、追いついたで！","Hora, oitsuita de!","Viu? Te alcancei!",1.6,chefe_01/chefe_01_contact_1.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,contact_2,"背中、丸見えやで！","Senaka, marumie ya de!","Tô vendo as suas costas!",1.4,chefe_01/chefe_01_contact_2.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,sign_1,"ここは通行止めや！","Koko wa tsūkōdome ya!","Aqui tá fechado!",1.4,chefe_01/chefe_01_sign_1.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,sign_2,"扉は閉めたで、残念！","Tobira wa shimeta de, zannen!","Fechei a porta, que pena!",2.1,chefe_01/chefe_01_sign_2.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,horn_1,"そんなクラクション、効かへんわ！","Sonna kurakushon, kikahen wa!","Essa buzina não me assusta!",2.2,chefe_01/chefe_01_horn_1.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,adapt_1,"また左か？読めとるで！","Mata hidari ka? Yometoru de!","De novo pela esquerda? Já saquei!",1.7,chefe_01/chefe_01_adapt_1.ogg,0
+chefe_01,chefe,pronta,m,28,agudo,rapido,kansai,adapt_2,"右ばっかりやな、ワンパターンや！","Migi bakkari ya na, wanpatān ya!","Sempre pela direita, que manjado!",2.1,chefe_01/chefe_01_adapt_2.ogg,0
 chefe_02,chefe,pronta,f,22,agudo,medio,padrao,intro_1,"ようこそ、あたしの舞台へ！","Yōkoso, atashi no butai e!","Sobe no meu palco!",1.8,chefe_02/chefe_02_intro_1.ogg,0
 chefe_02,chefe,pronta,f,22,agudo,medio,padrao,intro_2,"鬼火みたいに燃やしてあげる！","Onibi mitai ni moyashite ageru!","Vou te queimar como um fogo-fátuo!",1.9,chefe_02/chefe_02_intro_2.ogg,0
 chefe_02,chefe,pronta,f,22,agudo,medio,padrao,taunt_1,"ねえ、それで本気？ウケる！","Nē, sore de honki? Ukeru!","Ei, isso é sério? Que piada!",2.1,chefe_02/chefe_02_taunt_1.ogg,0
@@ -37,6 +46,15 @@ chefe_02,chefe,pronta,f,22,agudo,medio,padrao,lose_2,"…次はもっと派手�
 chefe_02,chefe,pronta,f,22,agudo,medio,padrao,rematch_1,"雷が合図よ。第二幕！","Kaminari ga aizu yo. Dainimaku!","O trovão é o sinal. Segundo ato!",2.1,chefe_02/chefe_02_rematch_1.ogg,0
 chefe_02,chefe,pronta,f,22,agudo,medio,padrao,rematch_2,"雨の夜はね、ネオンが映えるの。","Ame no yoru wa ne, neon ga haeru no.","Em noite de chuva, o neon brilha mais.",2.1,chefe_02/chefe_02_rematch_2.ogg,0
 chefe_02,chefe,pronta,f,22,agudo,medio,padrao,rematch_3,"今度は手加減なし。覚悟して！","Kondo wa tekagen nashi. Kakugo shite!","Agora sem dó. Se prepara!",2.2,chefe_02/chefe_02_rematch_3.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,chase_1,"逃げても無駄だよ？","Nigete mo muda da yo?","Fugir não adianta, sabia?",1.1,chefe_02/chefe_02_chase_1.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,chase_2,"ちょっと、待ちなさいよ！","Chotto, machinasai yo!","Ei, espera aí!",1.4,chefe_02/chefe_02_chase_2.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,contact_1,"見ーつけた！","Mītsuketa!","Achei você!",1.1,chefe_02/chefe_02_contact_1.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,contact_2,"ほら、すぐ後ろにいるよ。","Hora, sugu ushiro ni iru yo.","Olha, tô logo atrás.",1.6,chefe_02/chefe_02_contact_2.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,sign_1,"ミラーから消えてあげる。","Mirā kara kiete ageru.","Vou sumir do seu retrovisor.",1.5,chefe_02/chefe_02_sign_1.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,sign_2,"鬼火は背後から来るの。","Onibi wa haigo kara kuru no.","O fogo-fátuo vem por trás.",1.6,chefe_02/chefe_02_sign_2.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,horn_1,"うるさい！耳障りなんだけど！","Urusai! Mimizawari nan da kedo!","Que barulho! Que irritante!",2.1,chefe_02/chefe_02_horn_1.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,adapt_1,"また左？バレバレだよ。","Mata hidari? Barebare da yo.","De novo pela esquerda? Tá na cara.",1.7,chefe_02/chefe_02_adapt_1.ogg,0
+chefe_02,chefe,pronta,f,22,agudo,medio,padrao,adapt_2,"右ばっかり。つまんない！","Migi bakkari. Tsumannai!","Só pela direita. Que tédio!",1.7,chefe_02/chefe_02_adapt_2.ogg,0
 chefe_03,chefe,pronta,m,45,medio,medio,padrao,intro_1,"海風が呼んどる。行くぞ！","Umikaze ga yondoru. Iku zo!","O vento do mar tá chamando. Vamos!",1.9,chefe_03/chefe_03_intro_1.ogg,0
 chefe_03,chefe,pronta,m,45,medio,medio,padrao,intro_2,"鉄の龍は、まだ錆びとらんぞ！","Tetsu no ryū wa, mada sabitoran zo!","O dragão de aço ainda não enferrujou!",2.1,chefe_03/chefe_03_intro_2.ogg,0
 chefe_03,chefe,pronta,m,45,medio,medio,padrao,taunt_1,"焦るな、道は逃げんわい。","Aseru na, michi wa nigen wai.","Calma, a estrada não foge.",2.1,chefe_03/chefe_03_taunt_1.ogg,0
@@ -56,6 +74,15 @@ chefe_03,chefe,pronta,m,45,medio,medio,padrao,lose_2,"月影の駅で、また�
 chefe_03,chefe,pronta,m,45,medio,medio,padrao,rematch_1,"新しい心臓じゃ。言い訳無用！","Atarashii shinzō ja. Iiwake muyō!","Coração novo. Sem desculpas!",2.5,chefe_03/chefe_03_rematch_1.ogg,0
 chefe_03,chefe,pronta,m,45,medio,medio,padrao,rematch_2,"晴れじゃ。雨のせいにはできんぞ。","Hare ja. Ame no sei ni wa dekin zo.","Tem sol. Não dá pra culpar a chuva.",2.4,chefe_03/chefe_03_rematch_2.ogg,0
 chefe_03,chefe,pronta,m,45,medio,medio,padrao,rematch_3,"経験の分、重いぞ！","Keiken no bun, omoi zo!","Tô mais pesado: é a experiência!",2.0,chefe_03/chefe_03_rematch_3.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,chase_1,"逃げ足は速いのう。","Nigeashi wa hayai nō.","Rápido pra fugir, hein.",1.7,chefe_03/chefe_03_chase_1.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,chase_2,"待て待て、まだ走れるぞ！","Mate mate, mada hashireru zo!","Espera, ainda tenho fôlego!",1.7,chefe_03/chefe_03_chase_2.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,contact_1,"ほっほ、追いついたわい！","Hohho, oitsuita wai!","Ho-ho, te alcancei!",1.9,chefe_03/chefe_03_contact_1.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,contact_2,"年寄りをなめるでないぞ。","Toshiyori o nameru de nai zo.","Não subestime um velho.",1.7,chefe_03/chefe_03_contact_2.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,sign_1,"どすこい！重さが違うわい！","Dosukoi! Omosa ga chigau wai!","Dosukoi! O peso é outro!",2.3,chefe_03/chefe_03_sign_1.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,sign_2,"鉄龍丸の体当たりじゃ！","Tetsuryū-maru no taiatari ja!","Trombada do Tetsuryū-maru!",1.8,chefe_03/chefe_03_sign_2.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,horn_1,"やかましいのう、若いの！","Yakamashii nō, wakai no!","Que barulheira, jovem!",1.7,chefe_03/chefe_03_horn_1.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,adapt_1,"また左か。読めとるわい。","Mata hidari ka. Yometoru wai.","De novo pela esquerda. Já sei.",2.2,chefe_03/chefe_03_adapt_1.ogg,0
+chefe_03,chefe,pronta,m,45,medio,medio,padrao,adapt_2,"右ばかりじゃのう、ふむ。","Migi bakari ja nō, fumu.","Sempre pela direita, hmm.",1.9,chefe_03/chefe_03_adapt_2.ogg,0
 chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,intro_1,"月が出たな。下りの時間だぜ！","Tsuki ga deta na. Kudari no jikan da ze!","A lua saiu. Hora da descida!",2.2,chefe_04/chefe_04_intro_1.ogg,0
 chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,intro_2,"限界なんて、超えるためにあんだよ！","Genkai nante, koeru tame ni an da yo!","Limite existe pra ser superado!",2.4,chefe_04/chefe_04_intro_2.ogg,0
 chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,taunt_1,"遅っ！寝てんの？","Osso! Neten no?","Que lerdeza! Tá dormindo?",1.5,chefe_04/chefe_04_taunt_1.ogg,0
@@ -75,6 +102,15 @@ chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,lose_2,"次は限界の先で待�
 chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,rematch_1,"一か月、今夜のために走ってきた！","Ikkagetsu, kon'ya no tame ni hashitte kita!","Treinei um mês inteiro só pra hoje!",2.5,chefe_04/chefe_04_rematch_1.ogg,0
 chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,rematch_2,"今夜はコーナー一つも外さねえ！","Kon'ya wa kōnā hitotsu mo hazusanee!","Hoje não erro nenhuma curva!",2.2,chefe_04/chefe_04_rematch_2.ogg,0
 chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,rematch_3,"今度は飛ぶぜ。見逃すなよ！","Kondo wa tobu ze. Minogasu na yo!","Agora eu voo. Não pisca!",1.9,chefe_04/chefe_04_rematch_3.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,chase_1,"逃がすかよ、追いつくぜ！","Nigasu ka yo, oitsuku ze!","Não vai fugir, eu te alcanço!",1.5,chefe_04/chefe_04_chase_1.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,chase_2,"鬼ごっこ？乗ったぜ！","Onigokko? Notta ze!","Pega-pega? Tô dentro!",1.7,chefe_04/chefe_04_chase_2.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,contact_1,"はい、追いついたー！","Hai, oitsuitā!","Pronto, alcancei!",1.3,chefe_04/chefe_04_contact_1.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,contact_2,"背中、もらったぜ。","Senaka, moratta ze.","As suas costas são minhas.",1.3,chefe_04/chefe_04_contact_2.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,sign_1,"ギリギリ最高ォ！","Girigiri saikō!","No limite é demais!",1.1,chefe_04/chefe_04_sign_1.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,sign_2,"今の見た？ノーブレーキだぜ！","Ima no mita? Nō burēki da ze!","Viu essa? Sem freio!",2.2,chefe_04/chefe_04_sign_2.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,horn_1,"うっせえ！ビビるかよ！","Ussē! Biburu ka yo!","Fica quieto! Não tenho medo!",1.4,chefe_04/chefe_04_horn_1.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,adapt_1,"また左？ワンパターンじゃん！","Mata hidari? Wanpatān jan!","De novo pela esquerda? Manjado!",1.9,chefe_04/chefe_04_adapt_1.ogg,0
+chefe_04,chefe,pronta,m,20,agudo,rapido,padrao,adapt_2,"右から来んの、バレてるって！","Migi kara kun no, bareteru tte!","Vem pela direita, eu já saquei!",1.9,chefe_04/chefe_04_adapt_2.ogg,0
 chefe_05,chefe,pronta,f,30,medio,medio,kyoto,intro_1,"ほな、一曲踊りまひょか。","Hona, ikkyoku odorimahyo ka.","Então, vamos dançar uma música?",1.8,chefe_05/chefe_05_intro_1.ogg,0
 chefe_05,chefe,pronta,f,30,medio,medio,kyoto,intro_2,"夕陽が沈むまで、お相手しますえ。","Yūhi ga shizumu made, oaite shimasu e.","Danço com você até o sol se pôr.",2.5,chefe_05/chefe_05_intro_2.ogg,0
 chefe_05,chefe,pronta,f,30,medio,medio,kyoto,taunt_1,"あら、足元がお留守どすえ。","Ara, ashimoto ga orusu dosu e.","Ara, olha onde pisa.",2.0,chefe_05/chefe_05_taunt_1.ogg,0
@@ -94,6 +130,15 @@ chefe_05,chefe,pronta,f,30,medio,medio,kyoto,lose_2,"花よ、もう一度…咲
 chefe_05,chefe,pronta,f,30,medio,medio,kyoto,rematch_1,"雨の舞も、乙なもんどすえ。","Ame no mai mo, otsu na mon dosu e.","Dançar na chuva também tem seu charme.",2.1,chefe_05/chefe_05_rematch_1.ogg,0
 chefe_05,chefe,pronta,f,30,medio,medio,kyoto,rematch_2,"濡れた道、お気をつけやす。","Nureta michi, okiotsukeyasu.","Estrada molhada... tome cuidado.",1.8,chefe_05/chefe_05_rematch_2.ogg,0
 chefe_05,chefe,pronta,f,30,medio,medio,kyoto,rematch_3,"扇は二度、開きますえ。","Ōgi wa nido, hirakimasu e.","O leque se abre duas vezes.",1.8,chefe_05/chefe_05_rematch_3.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,chase_1,"お待ちやす、踊りはまだどす。","Omachiyasu, odori wa mada dosu.","Espere, a dança ainda não acabou.",2.0,chefe_05/chefe_05_chase_1.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,chase_2,"そない急いで、どこ行かはるの？","Sonai isoide, doko ikaharu no?","Com tanta pressa, vai aonde?",2.1,chefe_05/chefe_05_chase_2.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,contact_1,"ほら、すぐお隣どすえ。","Hora, sugu otonari dosu e.","Olha, estou bem ao lado.",1.7,chefe_05/chefe_05_contact_1.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,contact_2,"追いつきましたえ。","Oitsukimashita e.","Alcancei.",1.2,chefe_05/chefe_05_contact_2.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,sign_1,"その隙、いただきます。","Sono suki, itadakimasu.","Essa brecha é minha.",1.6,chefe_05/chefe_05_sign_1.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,sign_2,"間違えはりましたな。","Machigae harimashita na.","Errou, não foi?",1.4,chefe_05/chefe_05_sign_2.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,horn_1,"騒がしいお方やこと。","Sawagashii okata ya koto.","Que pessoa barulhenta.",1.6,chefe_05/chefe_05_horn_1.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,adapt_1,"また左どすか。覚えましたえ。","Mata hidari dosu ka. Oboemashita e.","Pela esquerda de novo? Já aprendi.",2.3,chefe_05/chefe_05_adapt_1.ogg,0
+chefe_05,chefe,pronta,f,30,medio,medio,kyoto,adapt_2,"右がお好きなんどすな。","Migi ga osuki nan dosu na.","Gosta mesmo da direita.",1.6,chefe_05/chefe_05_adapt_2.ogg,0
 chefe_06,chefe,pronta,m,32,grave,lento,padrao,intro_1,"契約です。負けたら退場。","Keiyaku desu. Maketara taijō.","É contrato: perdeu, tá fora.",2.0,chefe_06/chefe_06_intro_1.ogg,0
 chefe_06,chefe,pronta,m,32,grave,lento,padrao,intro_2,"時は金なり。手短に済ませましょう。","Toki wa kane nari. Temijika ni sumasemashō.","Tempo é dinheiro. Vamos ser breves.",2.5,chefe_06/chefe_06_intro_2.ogg,0
 chefe_06,chefe,pronta,m,32,grave,lento,padrao,taunt_1,"その走り、赤字ですね。","Sono hashiri, akaji desu ne.","Essa corrida só dá prejuízo.",1.6,chefe_06/chefe_06_taunt_1.ogg,0
@@ -112,6 +157,15 @@ chefe_06,chefe,pronta,m,32,grave,lento,padrao,lose_1,"…これは予算外だ�
 chefe_06,chefe,pronta,m,32,grave,lento,padrao,lose_2,"過ぎた季節は戻らない、か。","Sugita kisetsu wa modoranai, ka.","A estação que passou não volta, hein.",1.8,chefe_06/chefe_06_lose_2.ogg,0
 chefe_06,chefe,pronta,m,32,grave,lento,padrao,final_1,"あなたは、実に高くつく。","Anata wa, jitsu ni takaku tsuku.","Você sai muito caro.",1.7,chefe_06/chefe_06_final_1.ogg,0
 chefe_06,chefe,pronta,m,32,grave,lento,padrao,final_2,"ここから先は、役員専用です。","Koko kara saki wa, yakuin sen'yō desu.","Daqui pra frente, só a diretoria.",2.3,chefe_06/chefe_06_final_2.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,chase_1,"逃げても、損をするだけです。","Nigete mo, son o suru dake desu.","Fugir só dá prejuízo.",1.8,chefe_06/chefe_06_chase_1.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,chase_2,"追跡を開始します。","Tsuiseki o kaishi shimasu.","Iniciando a perseguição.",1.5,chefe_06/chefe_06_chase_2.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,contact_1,"予定どおり、追いつきました。","Yotei dōri, oitsukimashita.","Como previsto, alcancei.",1.8,chefe_06/chefe_06_contact_1.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,contact_2,"ここから回収します。","Koko kara kaishū shimasu.","Agora eu recupero o investimento.",1.5,chefe_06/chefe_06_contact_2.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,sign_1,"あなたの手口は、分析済みです。","Anata no teguchi wa, bunsekizumi desu.","O seu método já foi analisado.",2.2,chefe_06/chefe_06_sign_1.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,sign_2,"データは揃いました。","Dēta wa soroimashita.","Os dados estão completos.",1.4,chefe_06/chefe_06_sign_2.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,horn_1,"雑音は、議事録に残しません。","Zatsuon wa, gijiroku ni nokoshimasen.","Ruído não entra na ata.",2.2,chefe_06/chefe_06_horn_1.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,adapt_1,"また左ですか。想定内です。","Mata hidari desu ka. Sōteinai desu.","Esquerda de novo? Previsto.",2.3,chefe_06/chefe_06_adapt_1.ogg,0
+chefe_06,chefe,pronta,m,32,grave,lento,padrao,adapt_2,"右からですね。対策済みです。","Migi kara desu ne. Taisakuzumi desu.","Pela direita, não é? Já tenho a resposta.",2.1,chefe_06/chefe_06_adapt_2.ogg,0
 chefe_07,chefe,pronta,m,50,grave,lento,padrao,intro_1,"ここが、ワシの頂じゃ。","Koko ga, washi no itadaki ja.","Aqui é o meu topo.",1.8,chefe_07/chefe_07_intro_1.ogg,0
 chefe_07,chefe,pronta,m,50,grave,lento,padrao,intro_2,"仁義を通すなら、走りで語れ。","Jingi o tōsu nara, hashiri de katare.","Se tem honra, fala correndo.",2.4,chefe_07/chefe_07_intro_2.ogg,0
 chefe_07,chefe,pronta,m,50,grave,lento,padrao,taunt_1,"軽いのう。覚悟の重さが足らん。","Karui nō. Kakugo no omosa ga taran.","Leve demais. Falta peso na coragem.",2.5,chefe_07/chefe_07_taunt_1.ogg,0
@@ -130,6 +184,16 @@ chefe_07,chefe,pronta,m,50,grave,lento,padrao,lose_1,"道は、誰にでも教�
 chefe_07,chefe,pronta,m,50,grave,lento,padrao,lose_2,"借りは返したと、伝えい。","Kari wa kaeshita to, tsutaei.","Diz a ele que a dívida tá paga.",1.9,chefe_07/chefe_07_lose_2.ogg,0
 chefe_07,chefe,pronta,m,50,grave,lento,padrao,final_1,"最後の王じゃ。覚悟はええか。","Saigo no ō ja. Kakugo wa ee ka.","Sou o último rei. Está pronto?",2.2,chefe_07/chefe_07_final_1.ogg,0
 chefe_07,chefe,pronta,m,50,grave,lento,padrao,final_2,"王朝は、ワシそのものじゃ。","Ōchō wa, washi sono mono ja.","A Dinastia sou eu.",1.9,chefe_07/chefe_07_final_2.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,chase_1,"逃げ切れると思うたか。","Nigekireru to omōta ka.","Achou que ia escapar?",1.6,chefe_07/chefe_07_chase_1.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,chase_2,"ワシからは、逃げられん。","Washi kara wa, nigeraren.","De mim ninguém foge.",1.6,chefe_07/chefe_07_chase_2.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,contact_1,"追いついたぞ。覚悟せい。","Oitsuita zo. Kakugo sei.","Te alcancei. Prepare-se.",1.8,chefe_07/chefe_07_contact_1.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,contact_2,"背中が震えとるのう。","Senaka ga furuetoru nō.","As suas costas estão tremendo.",1.9,chefe_07/chefe_07_contact_2.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,sign_1,"遊びは終わりじゃ。","Asobi wa owari ja.","A brincadeira acabou.",1.2,chefe_07/chefe_07_sign_1.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,sign_2,"ここからが、本当の王の道じゃ。","Koko kara ga, hontō no ō no michi ja.","Agora começa o verdadeiro caminho do rei.",2.4,chefe_07/chefe_07_sign_2.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,horn_1,"クラクションか…いい度胸じゃ。","Kurakushon ka… ii dokyō ja.","Buzina? Que coragem.",2.1,chefe_07/chefe_07_horn_1.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,horn_2,"吠えるだけなら、犬でもできる。","Hoeru dake nara, inu demo dekiru.","Latir até cachorro sabe.",2.1,chefe_07/chefe_07_horn_2.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,adapt_1,"また左か。見えとるぞ。","Mata hidari ka. Mietoru zo.","Esquerda de novo. Estou vendo.",1.8,chefe_07/chefe_07_adapt_1.ogg,0
+chefe_07,chefe,pronta,m,50,grave,lento,padrao,adapt_2,"右から来るのは、お見通しじゃ。","Migi kara kuru no wa, omitōshi ja.","Que vem pela direita, eu já sei.",2.1,chefe_07/chefe_07_adapt_2.ogg,0
 rival_01,rival,aguardando,m,24,medio,rapido,padrao,01,"どけっ！","Doke!","Sai da frente!",0.7,rival_01/rival_01_01.ogg,1
 rival_01,rival,aguardando,m,24,medio,rapido,padrao,02,"邪魔だ、どけよ！","Jama da, doke yo!","Tá atrapalhando, sai!",1.3,rival_01/rival_01_02.ogg,1
 rival_01,rival,aguardando,m,24,medio,rapido,padrao,03,"死にてえのか、てめえ！","Shinitee no ka, temee!","Tá querendo morrer, seu...!",1.6,rival_01/rival_01_03.ogg,1

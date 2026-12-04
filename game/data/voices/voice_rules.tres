@@ -31,5 +31,18 @@ chances = {
 "retake": 0.8,
 "rival_close_pass": 0.45,
 "rival_scrape": 0.5,
-"rival_combo": 0.7
+"rival_combo": 0.7,
+"chase_start": 0.7,
+"recovered_contact": 0.8,
+"door_closed": 0.6,
+"vanish_mirror": 0.5,
+"shove_given": 0.8,
+"risk_taken": 0.7,
+"punish_error": 0.8,
+"adapt_noticed": 1.0,
+"adapt_left": 1.0,
+"adapt_right": 1.0,
+"phase_two": 1.0,
+"horn_annoyed": 0.7,
+"horn_ignored": 0.5
 }

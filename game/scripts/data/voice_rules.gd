@@ -7,9 +7,17 @@ extends Resource
 const TRIGGERS: Array[String] = ["behind_close", "blocked_traffic", "cut_suffered", "front_braking", "crash_suffered",
 	"crash_side", "crash_given", "traffic_hit", "heavy_damage", "rival_crash", "overtake", "overtaken", "lead_pressured",
 	"lead_comfortable", "pressing", "target_slow", "given_way", "boost", "duel_start", "win", "lose", "provoked",
-	"retake", "rival_close_pass", "rival_scrape", "rival_combo"]     # T-308 etapa 2 (A2: the rival reacts)
+	"retake", "rival_close_pass", "rival_scrape", "rival_combo",     # T-308 etapa 2 (A2: the rival reacts)
+	# T-606 (corrida intensa): raised ONLY by the dispute brain (DisputeVoice), i.e. with the switch ritmo_disputa on;
+	# off, nothing asks for them and the voices are the ones of before.
+	"chase_start", "recovered_contact", "door_closed", "vanish_mirror", "shove_given", "risk_taken", "punish_error",
+	"adapt_noticed", "adapt_left", "adapt_right", "phase_two", "horn_annoyed", "horn_ignored"]
+## T-606: the triggers of the dispute brain (subset of TRIGGERS).
+const DISPUTE_TRIGGERS: Array[String] = ["chase_start", "recovered_contact", "door_closed", "vanish_mirror", "shove_given",
+	"risk_taken", "punish_error", "adapt_noticed", "adapt_left", "adapt_right", "phase_two", "horn_annoyed", "horn_ignored"]
 ## Triggers that wait (up to `pending_s`) when the channel is busy instead of being dropped.
-const MUST: Array[String] = ["duel_start", "win", "lose"]
+## (T-606: Daichi's second phase is said once per race and must be heard: it waits like the start, win and lose.)
+const MUST: Array[String] = ["duel_start", "win", "lose", "phase_two"]
 
 @export var rival_cooldown: float = 8.0        # s between two lines of the same rival
 @export var player_cooldown: float = 4.0       # s between two presses of the player's voice button

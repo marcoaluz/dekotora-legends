@@ -42,6 +42,15 @@ const PATH := "res://data/ai/dispute.tres"
 @export var boss_power_diff: PackedFloat32Array = PackedFloat32Array([-0.05, 0.0, 0.04, 0.06])
 @export var defend_closing_mps: float = 0.5             # DEFEND only when the player is coming up (faster than me by this)...
 @export var defend_close_m: float = 12.0                # ... or already this close behind
+## T-606: when the rival SAYS something (voice only; DisputeBrain._voice_marks, DisputeVoice). Never a decision.
+@export var chase_call_m: float = 40.0                  # the player ahead pulled out of contact: "chase_start"
+@export var chase_call_cool_s: float = 20.0
+@export var lost_contact_m: float = 60.0                # lost the player ahead (this far, this long)...
+@export var lost_contact_s: float = 3.0
+@export var regained_m: float = 15.0                    # ... and back on his tail: "recovered_contact"
+@export var risk_call: float = 0.05                     # passed in a curve with at least this curve tolerance: "risk_taken"
+@export var shove_mass_ratio: float = 1.15              # side contact, heavier than the other by this: "shove_given"
+@export var shove_min_dv: float = 1.5                   # m/s of the contact (lighter touches say nothing)
 @export var reward_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.0, 1.0, 1.0])     # hook only (economy decides later)
 
 

@@ -8,7 +8,11 @@ extends VoiceLineDef
 
 ## intro (duel opening), taunt, boost, pass (he overtakes), passed (he is overtaken), hit (damage/crash), win (he wins),
 ## lose (he loses), rematch (opening of the 2nd encounter, stages 6-10), final (opening of the last bosses, 11-12).
-const SITUATIONS: Array[String] = ["intro", "taunt", "boost", "pass", "passed", "hit", "win", "lose", "rematch", "final"]
+## T-606 (corrida intensa): chase (the player pulled away, he goes after him), contact (he got back on the player's tail),
+## sign (his signature on the road: closes the door, vanishes from the mirror, shoves...), horn (reaction to the player's
+## horn/high beam), adapt (he noticed the side the player always passes on).
+const SITUATIONS: Array[String] = ["intro", "taunt", "boost", "pass", "passed", "hit", "win", "lose", "rematch", "final",
+	"chase", "contact", "sign", "horn", "adapt"]
 ## Situations said only at the duel opening (no race trigger: VoiceBank.opening_line picks them by context).
 const OPENING_ONLY: Array[String] = ["rematch", "final"]
 

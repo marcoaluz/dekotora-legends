@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=21 format=3]
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
 [ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
@@ -46,7 +46,7 @@ ja = "軽いのう。覚悟の重さが足らん。"
 romaji = "Karui nō. Kakugo no omosa ga taran."
 pt = "Leve demais. Falta peso na coragem."
 tone = "F"
-triggers = PackedStringArray("behind_close", "pressing", "provoked")
+triggers = PackedStringArray("behind_close", "pressing", "provoked", "adapt_noticed")
 intensity = 1
 strong = true
 duration = 2.48
@@ -64,7 +64,7 @@ ja = "このシロガネ丸、止められるか？"
 romaji = "Kono Shirogane-maru, tomerareru ka?"
 pt = "Consegue parar o Shirogane-maru?"
 tone = "C"
-triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape", "punish_error")
 intensity = 2
 strong = false
 duration = 2.15
@@ -82,7 +82,7 @@ ja = "黒い旅路に、終わりはないんじゃ。"
 romaji = "Kuroi tabiji ni, owari wa nai n ja."
 pt = "A viagem negra não tem fim."
 tone = "F"
-triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked", "door_closed", "shove_given")
 intensity = 1
 strong = false
 duration = 2.29
@@ -118,7 +118,7 @@ ja = "道を譲るのも、礼儀じゃ。"
 romaji = "Michi o yuzuru no mo, reigi ja."
 pt = "Dar passagem também é educação."
 tone = "F"
-triggers = PackedStringArray("overtake", "retake")
+triggers = PackedStringArray("overtake", "retake", "risk_taken")
 intensity = 1
 strong = false
 duration = 1.88
@@ -136,7 +136,7 @@ ja = "ワシの背中が、お前の限界じゃ。"
 romaji = "Washi no senaka ga, omae no genkai ja."
 pt = "As minhas costas são o seu limite."
 tone = "F"
-triggers = PackedStringArray("overtake", "retake", "given_way")
+triggers = PackedStringArray("overtake", "retake", "given_way", "risk_taken")
 intensity = 2
 strong = false
 duration = 2.42
@@ -327,7 +327,187 @@ eleven_text = "[firmly] 王朝は、ワシそのものじゃ。"
 direction_pt = "último chefe: a frase mais forte do jogo, grave e lenta"
 file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/final_2.mp3"
 
+[sub_resource type="Resource" id="ol_chase_1"]
+script = ExtResource("2_ol")
+id = "chase_1"
+ja = "逃げ切れると思うたか。"
+romaji = "Nigekireru to omōta ka."
+pt = "Achou que ia escapar?"
+tone = "F"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.63
+when_pt = "você abriu distância: ele vai atrás"
+en = "You thought you could escape?"
+situation = "chase"
+eleven_text = "[slowly] 逃げ切れると思うたか。"
+direction_pt = "devagar, voz de sentença"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/chase_1.mp3"
+
+[sub_resource type="Resource" id="ol_chase_2"]
+script = ExtResource("2_ol")
+id = "chase_2"
+ja = "ワシからは、逃げられん。"
+romaji = "Washi kara wa, nigeraren."
+pt = "De mim ninguém foge."
+tone = "F"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.61
+when_pt = "você abriu distância: ele vai atrás"
+en = "Nobody escapes me."
+situation = "chase"
+eleven_text = "[threatening] ワシからは、逃げられん。"
+direction_pt = "grave e baixo, ameaça calma"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/chase_2.mp3"
+
+[sub_resource type="Resource" id="ol_contact_1"]
+script = ExtResource("2_ol")
+id = "contact_1"
+ja = "追いついたぞ。覚悟せい。"
+romaji = "Oitsuita zo. Kakugo sei."
+pt = "Te alcancei. Prepare-se."
+tone = "F"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.81
+when_pt = "voltou a encostar em você"
+en = "Caught you. Brace yourself."
+situation = "contact"
+eleven_text = "[coldly] 追いついたぞ。覚悟せい。"
+direction_pt = "frio, pausa no meio"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/contact_1.mp3"
+
+[sub_resource type="Resource" id="ol_contact_2"]
+script = ExtResource("2_ol")
+id = "contact_2"
+ja = "背中が震えとるのう。"
+romaji = "Senaka ga furuetoru nō."
+pt = "As suas costas estão tremendo."
+tone = "D"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.93
+when_pt = "voltou a encostar em você"
+en = "Your back is trembling."
+situation = "contact"
+eleven_text = "[chuckles] 背中が震えとるのう。"
+direction_pt = "ri baixo, intimida"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/contact_2.mp3"
+
+[sub_resource type="Resource" id="ol_sign_1"]
+script = ExtResource("2_ol")
+id = "sign_1"
+ja = "遊びは終わりじゃ。"
+romaji = "Asobi wa owari ja."
+pt = "A brincadeira acabou."
+tone = "F"
+triggers = PackedStringArray("phase_two")
+intensity = 3
+strong = false
+duration = 1.23
+when_pt = "assinatura dele na pista"
+en = "Playtime is over."
+situation = "sign"
+eleven_text = "[slowly] 遊びは終わりじゃ。"
+direction_pt = "muito devagar, a segunda fase começa aqui"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/sign_1.mp3"
+
+[sub_resource type="Resource" id="ol_sign_2"]
+script = ExtResource("2_ol")
+id = "sign_2"
+ja = "ここからが、本当の王の道じゃ。"
+romaji = "Koko kara ga, hontō no ō no michi ja."
+pt = "Agora começa o verdadeiro caminho do rei."
+tone = "F"
+triggers = PackedStringArray("phase_two")
+intensity = 3
+strong = false
+duration = 2.42
+when_pt = "assinatura dele na pista"
+en = "Now begins the true king's road."
+situation = "sign"
+eleven_text = "[firmly] ここからが、本当の王の道じゃ。"
+direction_pt = "firme, cada palavra pesa"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/sign_2.mp3"
+
+[sub_resource type="Resource" id="ol_horn_1"]
+script = ExtResource("2_ol")
+id = "horn_1"
+ja = "クラクションか…いい度胸じゃ。"
+romaji = "Kurakushon ka… ii dokyō ja."
+pt = "Buzina? Que coragem."
+tone = "F"
+triggers = PackedStringArray("horn_annoyed")
+intensity = 3
+strong = false
+duration = 2.11
+when_pt = "reação à sua buzina e farol"
+en = "A horn? Bold."
+situation = "horn"
+eleven_text = "[threatening] クラクションか…いい度胸じゃ。"
+direction_pt = "pausa longa, depois a ameaça"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/horn_1.mp3"
+
+[sub_resource type="Resource" id="ol_horn_2"]
+script = ExtResource("2_ol")
+id = "horn_2"
+ja = "吠えるだけなら、犬でもできる。"
+romaji = "Hoeru dake nara, inu demo dekiru."
+pt = "Latir até cachorro sabe."
+tone = "F"
+triggers = PackedStringArray("horn_ignored")
+intensity = 2
+strong = false
+duration = 2.15
+when_pt = "reação à sua buzina e farol"
+en = "Any dog can bark."
+situation = "horn"
+eleven_text = "[coldly] 吠えるだけなら、犬でもできる。"
+direction_pt = "gelado, na segunda fase nada o abala"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/horn_2.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_1"]
+script = ExtResource("2_ol")
+id = "adapt_1"
+ja = "また左か。見えとるぞ。"
+romaji = "Mata hidari ka. Mietoru zo."
+pt = "Esquerda de novo. Estou vendo."
+tone = "F"
+triggers = PackedStringArray("adapt_left")
+intensity = 2
+strong = false
+duration = 1.81
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Left again. I see it."
+situation = "adapt"
+eleven_text = "[slowly] また左か。見えとるぞ。"
+direction_pt = "calmo, olha pelo retrovisor"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/adapt_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_2"]
+script = ExtResource("2_ol")
+id = "adapt_2"
+ja = "右から来るのは、お見通しじゃ。"
+romaji = "Migi kara kuru no wa, omitōshi ja."
+pt = "Que vem pela direita, eu já sei."
+tone = "F"
+triggers = PackedStringArray("adapt_right")
+intensity = 2
+strong = false
+duration = 2.15
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "I saw your right-side move coming."
+situation = "adapt"
+eleven_text = "[slowly] 右から来るのは、お見通しじゃ。"
+direction_pt = "sentença, sem pressa"
+file = "docs/Personagens/Daichi Shirogane - Yakuza/voz/adapt_2.mp3"
+
 [resource]
 script = ExtResource("1_vl")
 voice_id = "chefe_07"
-lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_final_1"), SubResource("ol_final_2")]
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_final_1"), SubResource("ol_final_2"), SubResource("ol_chase_1"), SubResource("ol_chase_2"), SubResource("ol_contact_1"), SubResource("ol_contact_2"), SubResource("ol_sign_1"), SubResource("ol_sign_2"), SubResource("ol_horn_1"), SubResource("ol_horn_2"), SubResource("ol_adapt_1"), SubResource("ol_adapt_2")]

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
 [ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
@@ -46,7 +46,7 @@ ja = "なんや、そのへっぴり腰は！"
 romaji = "Nan ya, sono heppirigoshi wa!"
 pt = "Que é isso, dirigindo com medo?!"
 tone = "D"
-triggers = PackedStringArray("behind_close", "pressing", "provoked")
+triggers = PackedStringArray("behind_close", "pressing", "provoked", "adapt_noticed")
 intensity = 2
 strong = true
 duration = 1.77
@@ -64,7 +64,7 @@ ja = "鋼の魂、見せたろか！"
 romaji = "Hagane no tamashii, misetaro ka!"
 pt = "Quer ver uma alma de aço?"
 tone = "D"
-triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape", "punish_error")
 intensity = 2
 strong = true
 duration = 2.19
@@ -82,7 +82,7 @@ ja = "ほんま、ぬるい走りやなぁ！"
 romaji = "Honma, nurui hashiri ya nā!"
 pt = "Sério, que corrida mole!"
 tone = "D"
-triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked", "shove_given")
 intensity = 1
 strong = true
 duration = 1.77
@@ -100,7 +100,7 @@ ja = "いくでぇ、龍の咆哮や！"
 romaji = "Iku dē, ryū no hōkō ya!"
 pt = "Lá vou eu! O rugido do dragão!"
 tone = "G"
-triggers = PackedStringArray("boost", "rival_combo")
+triggers = PackedStringArray("boost", "rival_combo", "phase_two")
 intensity = 3
 strong = false
 duration = 1.77
@@ -118,7 +118,7 @@ ja = "お先ぃ！ほな、さいならー！"
 romaji = "Osakii! Hona, sainarā!"
 pt = "Vou na frente! Tchauzinho!"
 tone = "C"
-triggers = PackedStringArray("overtake", "retake")
+triggers = PackedStringArray("overtake", "retake", "risk_taken")
 intensity = 2
 strong = false
 duration = 2.12
@@ -136,7 +136,7 @@ ja = "よう見とけ、龍の背中や！"
 romaji = "Yō mitoke, ryū no senaka ya!"
 pt = "Olha bem as costas do dragão!"
 tone = "C"
-triggers = PackedStringArray("overtake", "retake", "given_way")
+triggers = PackedStringArray("overtake", "retake", "given_way", "risk_taken")
 intensity = 2
 strong = false
 duration = 1.77
@@ -345,7 +345,169 @@ eleven_text = "[firmly] 夕焼けのうちに決着つけたる！"
 direction_pt = "sério, olhando o entardecer (fase 6)"
 file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/rematch_3.mp3"
 
+[sub_resource type="Resource" id="ol_chase_1"]
+script = ExtResource("2_ol")
+id = "chase_1"
+ja = "逃がさへんで、待たんかい！"
+romaji = "Nigasahen de, matan kai!"
+pt = "Não vai fugir, espera aí!"
+tone = "G"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.65
+when_pt = "você abriu distância: ele vai atrás"
+en = "You're not getting away, wait up!"
+situation = "chase"
+eleven_text = "[shouting] 逃がさへんで、待たんかい！"
+direction_pt = "grita do peito, kansai rápido, pisando fundo"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/chase_1.mp3"
+
+[sub_resource type="Resource" id="ol_chase_2"]
+script = ExtResource("2_ol")
+id = "chase_2"
+ja = "オレの龍は、獲物を逃がさへん！"
+romaji = "Ore no ryū wa, emono o nigasahen!"
+pt = "O meu dragão não deixa a presa fugir!"
+tone = "C"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 2.15
+when_pt = "você abriu distância: ele vai atrás"
+en = "My dragon never lets its prey escape!"
+situation = "chase"
+eleven_text = "[determined] オレの龍は、獲物を逃がさへん！"
+direction_pt = "firme, sorriso de caçador"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/chase_2.mp3"
+
+[sub_resource type="Resource" id="ol_contact_1"]
+script = ExtResource("2_ol")
+id = "contact_1"
+ja = "ほら、追いついたで！"
+romaji = "Hora, oitsuita de!"
+pt = "Viu? Te alcancei!"
+tone = "C"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.57
+when_pt = "voltou a encostar em você"
+en = "See? I caught up!"
+situation = "contact"
+eleven_text = "[laughs] ほら、追いついたで！"
+direction_pt = "ri curto, satisfeito"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/contact_1.mp3"
+
+[sub_resource type="Resource" id="ol_contact_2"]
+script = ExtResource("2_ol")
+id = "contact_2"
+ja = "背中、丸見えやで！"
+romaji = "Senaka, marumie ya de!"
+pt = "Tô vendo as suas costas!"
+tone = "D"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.4
+when_pt = "voltou a encostar em você"
+en = "I can see your back!"
+situation = "contact"
+eleven_text = "[mockingly] 背中、丸見えやで！"
+direction_pt = "deboche alto, colado atrás"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/contact_2.mp3"
+
+[sub_resource type="Resource" id="ol_sign_1"]
+script = ExtResource("2_ol")
+id = "sign_1"
+ja = "ここは通行止めや！"
+romaji = "Koko wa tsūkōdome ya!"
+pt = "Aqui tá fechado!"
+tone = "C"
+triggers = PackedStringArray("door_closed")
+intensity = 2
+strong = false
+duration = 1.4
+when_pt = "assinatura dele na pista"
+en = "Road closed!"
+situation = "sign"
+eleven_text = "[firmly] ここは通行止めや！"
+direction_pt = "seco e orgulhoso, como quem bate a porta"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/sign_1.mp3"
+
+[sub_resource type="Resource" id="ol_sign_2"]
+script = ExtResource("2_ol")
+id = "sign_2"
+ja = "扉は閉めたで、残念！"
+romaji = "Tobira wa shimeta de, zannen!"
+pt = "Fechei a porta, que pena!"
+tone = "D"
+triggers = PackedStringArray("door_closed")
+intensity = 2
+strong = false
+duration = 2.07
+when_pt = "assinatura dele na pista"
+en = "Door's shut. Too bad!"
+situation = "sign"
+eleven_text = "[laughs] 扉は閉めたで、残念！"
+direction_pt = "rindo, cantado no zannen"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/sign_2.mp3"
+
+[sub_resource type="Resource" id="ol_horn_1"]
+script = ExtResource("2_ol")
+id = "horn_1"
+ja = "そんなクラクション、効かへんわ！"
+romaji = "Sonna kurakushon, kikahen wa!"
+pt = "Essa buzina não me assusta!"
+tone = "D"
+triggers = PackedStringArray("horn_ignored", "horn_annoyed")
+intensity = 1
+strong = false
+duration = 2.19
+when_pt = "reação à sua buzina e farol"
+en = "That horn doesn't scare me!"
+situation = "horn"
+eleven_text = "[laughs] そんなクラクション、効かへんわ！"
+direction_pt = "ri de desdém, não se abala"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/horn_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_1"]
+script = ExtResource("2_ol")
+id = "adapt_1"
+ja = "また左か？読めとるで！"
+romaji = "Mata hidari ka? Yometoru de!"
+pt = "De novo pela esquerda? Já saquei!"
+tone = "D"
+triggers = PackedStringArray("adapt_left")
+intensity = 2
+strong = false
+duration = 1.7
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Left again? I see it coming!"
+situation = "adapt"
+eleven_text = "[mockingly] また左か？読めとるで！"
+direction_pt = "esperto, como quem pegou o truque"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/adapt_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_2"]
+script = ExtResource("2_ol")
+id = "adapt_2"
+ja = "右ばっかりやな、ワンパターンや！"
+romaji = "Migi bakkari ya na, wanpatān ya!"
+pt = "Sempre pela direita, que manjado!"
+tone = "D"
+triggers = PackedStringArray("adapt_right")
+intensity = 2
+strong = false
+duration = 2.15
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Always the right. So predictable!"
+situation = "adapt"
+eleven_text = "[mockingly] 右ばっかりやな、ワンパターンや！"
+direction_pt = "debochado, arrasta o na"
+file = "docs/Personagens/Daigo Tanaka - Primeiro Chefe/voz/adapt_2.mp3"
+
 [resource]
 script = ExtResource("1_vl")
 voice_id = "chefe_01"
-lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3"), SubResource("ol_chase_1"), SubResource("ol_chase_2"), SubResource("ol_contact_1"), SubResource("ol_contact_2"), SubResource("ol_sign_1"), SubResource("ol_sign_2"), SubResource("ol_horn_1"), SubResource("ol_adapt_1"), SubResource("ol_adapt_2")]

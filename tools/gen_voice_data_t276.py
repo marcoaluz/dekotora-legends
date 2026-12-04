@@ -74,6 +74,21 @@ TRIGGERS = {
     "rival_close_pass": ["08", "22", "15"],        # the player squeezes past traffic right next to the rival
     "rival_scrape": ["16", "21"],                  # the player scrapes the wall / guard rail near the rival
     "rival_combo": ["15", "28", "22"],             # the player's style combo reaches x10, x20...
+    # T-606 (corrida intensa): the dispute brain's triggers (only with ritmo_disputa on). The common rivals reuse the
+    # lines they have (no new audio); the bosses have their own new lines (tools/falas_chefes_t606.py).
+    "chase_start": ["22", "01", "04", "27"],             # the player pulled away ahead: he goes after him
+    "recovered_contact": ["15", "11", "29"],       # he lost contact and got back on the player's tail
+    "door_closed": ["19", "11", "10", "15"],             # he closed the door (defend move)
+    "vanish_mirror": ["22", "15", "10"],           # he lines up in the player's slipstream
+    "shove_given": ["16", "15", "12"],             # he shoved the player with his mass (side contact, heavier)
+    "risk_taken": ["17", "12", "28"],              # he passed the player in a curve, above the safe speed
+    "punish_error": ["21", "29", "12", "17"],            # he attacks right after the player's mistake
+    "adapt_noticed": ["15", "29", "21"],           # he noticed a pattern of the player (abrupt moves, always attacking)
+    "adapt_left": ["15", "29", "21"],              # ... the player always passes on the left
+    "adapt_right": ["15", "29", "21"],             # ... on the right
+    "phase_two": ["28", "20", "15"],               # Daichi's second phase (bosses only in practice)
+    "horn_annoyed": ["07", "10", "29", "15"],            # the player's horn/high beam annoys him (hot/provoker)
+    "horn_ignored": ["18", "21", "12", "17"],            # ... he ignores it (cold/precise)
 }
 
 CHANCES = {
@@ -82,6 +97,10 @@ CHANCES = {
     "overtake": 0.7, "overtaken": 0.8, "lead_pressured": 0.35, "lead_comfortable": 0.3, "pressing": 0.35,
     "target_slow": 0.35, "given_way": 0.7, "boost": 0.6, "duel_start": 1.0, "win": 1.0, "lose": 1.0, "provoked": 1.0,
     "retake": 0.8, "rival_close_pass": 0.45, "rival_scrape": 0.5, "rival_combo": 0.7,
+    # T-606: the dispute brain (adapt_* and phase_two always: the rival must "warn" that he learned, rule B)
+    "chase_start": 0.7, "recovered_contact": 0.8, "door_closed": 0.6, "vanish_mirror": 0.5, "shove_given": 0.8,
+    "risk_taken": 0.7, "punish_error": 0.8, "adapt_noticed": 1.0, "adapt_left": 1.0, "adapt_right": 1.0,
+    "phase_two": 1.0, "horn_annoyed": 0.7, "horn_ignored": 0.5,
 }
 
 # archetype -> the 24 lines of its profile (6 of the 30 do not fit the personality)
@@ -513,7 +532,8 @@ def main():
             'uso = "jogador"', "pitch = %s" % q(TRAITS[vid][0]), "rhythm = %s" % q(TRAITS[vid][1]),
             "dialect = %s" % q(TRAITS[vid][2])])
     ch = "{\n" + ",\n".join("%s: %s" % (q(k), v) for k, v in CHANCES.items()) + "\n}"
-    write(os.path.join(ROOT, "voice_rules.tres"), "VoiceRules", "voice_rules.gd", ["chances = %s" % ch])
+    write(os.path.join(ROOT, "voice_rules.tres"), "VoiceRules", "voice_rules.gd",
+          ["duel_range_m = 700.0", "chances = %s" % ch])   # T-461 duel range (was hand-written; T-606 keeps it here)
     print("T276_DATA lines=%d voices=%d audio_durations=%d" % (len(LINES), len(VOICES),
                                                                 sum(len(v) for v in real.values())))
 

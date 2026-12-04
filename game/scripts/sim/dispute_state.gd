@@ -61,6 +61,12 @@ var _punished_t: float = -INF
 var _attack_pending: float = 0.0
 var _adapt_last: Dictionary = {}      # pattern -> last time its reaction was on
 var _def_moves: int = 0               # DEFEND moves in this approach (reset when the player drops back or gets past)
+# T-606: voice marks (DisputeBrain._voice_marks; they never change a decision)
+var _call_gap: float = 0.0            # last gap to the player ahead (-1 = he was not ahead)
+var _chase_call_t: float = 0.0
+var _lost_s: float = 0.0
+var _lost: bool = false
+const MAX_EVENTS: int = 64            # nobody drained the events (no voice director): keep only the last ones
 
 
 func _init(behavior_: RivalBehavior = null, ctx_: DisputeContext = null, seed_: int = 1) -> void:
@@ -83,6 +89,8 @@ func _emit(sim: RaceSim, index: int, what: String, extra: Dictionary = {}) -> vo
 	var e: Dictionary = {"type": "ai", "truck": index, "what": what, "time": sim.time, "prey": prey}
 	e.merge(extra)
 	events.append(e)
+	if events.size() > MAX_EVENTS:
+		events.pop_front()
 
 
 func _reset_outputs() -> void:

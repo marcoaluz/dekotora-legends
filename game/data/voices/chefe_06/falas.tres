@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=21 format=3]
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
 [ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
@@ -64,7 +64,7 @@ ja = "無駄な動きが多すぎます。"
 romaji = "Muda na ugoki ga ōsugimasu."
 pt = "Movimento desperdiçado demais."
 tone = "F"
-triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape", "punish_error")
 intensity = 1
 strong = false
 duration = 1.71
@@ -82,7 +82,7 @@ ja = "このコースは、私の資産です。"
 romaji = "Kono kōsu wa, watashi no shisan desu."
 pt = "Esta pista é patrimônio meu."
 tone = "F"
-triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked", "door_closed", "shove_given")
 intensity = 2
 strong = false
 duration = 2.07
@@ -100,7 +100,7 @@ ja = "投資の時間です。"
 romaji = "Tōshi no jikan desu."
 pt = "Hora de investir."
 tone = "C"
-triggers = PackedStringArray("boost", "rival_combo")
+triggers = PackedStringArray("boost", "rival_combo", "phase_two")
 intensity = 2
 strong = false
 duration = 1.23
@@ -118,7 +118,7 @@ ja = "計算どおりです。"
 romaji = "Keisan dōri desu."
 pt = "Exatamente como calculei."
 tone = "C"
-triggers = PackedStringArray("overtake", "retake")
+triggers = PackedStringArray("overtake", "retake", "risk_taken")
 intensity = 1
 strong = false
 duration = 1.23
@@ -136,7 +136,7 @@ ja = "追い越し車線は有料ですよ。"
 romaji = "Oikoshi shasen wa yūryō desu yo."
 pt = "A faixa de ultrapassagem é paga."
 tone = "E"
-triggers = PackedStringArray("overtake", "retake", "given_way")
+triggers = PackedStringArray("overtake", "retake", "given_way", "risk_taken")
 intensity = 1
 strong = false
 duration = 1.95
@@ -327,7 +327,169 @@ eleven_text = "[dryly] ここから先は、役員専用です。"
 direction_pt = "último chefe: a porta do topo, ironia seca"
 file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/final_2.mp3"
 
+[sub_resource type="Resource" id="ol_chase_1"]
+script = ExtResource("2_ol")
+id = "chase_1"
+ja = "逃げても、損をするだけです。"
+romaji = "Nigete mo, son o suru dake desu."
+pt = "Fugir só dá prejuízo."
+tone = "F"
+triggers = PackedStringArray("chase_start")
+intensity = 1
+strong = false
+duration = 1.83
+when_pt = "você abriu distância: ele vai atrás"
+en = "Running away is just a loss."
+situation = "chase"
+eleven_text = "[coldly] 逃げても、損をするだけです。"
+direction_pt = "frio, tom de reunião"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/chase_1.mp3"
+
+[sub_resource type="Resource" id="ol_chase_2"]
+script = ExtResource("2_ol")
+id = "chase_2"
+ja = "追跡を開始します。"
+romaji = "Tsuiseki o kaishi shimasu."
+pt = "Iniciando a perseguição."
+tone = "F"
+triggers = PackedStringArray("chase_start")
+intensity = 1
+strong = false
+duration = 1.47
+when_pt = "você abriu distância: ele vai atrás"
+en = "Commencing pursuit."
+situation = "chase"
+eleven_text = "[dryly] 追跡を開始します。"
+direction_pt = "seco, como um anúncio"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/chase_2.mp3"
+
+[sub_resource type="Resource" id="ol_contact_1"]
+script = ExtResource("2_ol")
+id = "contact_1"
+ja = "予定どおり、追いつきました。"
+romaji = "Yotei dōri, oitsukimashita."
+pt = "Como previsto, alcancei."
+tone = "F"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 1
+strong = false
+duration = 1.83
+when_pt = "voltou a encostar em você"
+en = "As planned, I've caught up."
+situation = "contact"
+eleven_text = "[calmly] 予定どおり、追いつきました。"
+direction_pt = "sem emoção, relatório"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/contact_1.mp3"
+
+[sub_resource type="Resource" id="ol_contact_2"]
+script = ExtResource("2_ol")
+id = "contact_2"
+ja = "ここから回収します。"
+romaji = "Koko kara kaishū shimasu."
+pt = "Agora eu recupero o investimento."
+tone = "F"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.47
+when_pt = "voltou a encostar em você"
+en = "Now I collect."
+situation = "contact"
+eleven_text = "[coldly] ここから回収します。"
+direction_pt = "ameaça educada"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/contact_2.mp3"
+
+[sub_resource type="Resource" id="ol_sign_1"]
+script = ExtResource("2_ol")
+id = "sign_1"
+ja = "あなたの手口は、分析済みです。"
+romaji = "Anata no teguchi wa, bunsekizumi desu."
+pt = "O seu método já foi analisado."
+tone = "F"
+triggers = PackedStringArray("adapt_noticed")
+intensity = 2
+strong = false
+duration = 2.19
+when_pt = "assinatura dele na pista"
+en = "Your methods have been analyzed."
+situation = "sign"
+eleven_text = "[dryly] あなたの手口は、分析済みです。"
+direction_pt = "seco, um degrau mais grave no fim"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/sign_1.mp3"
+
+[sub_resource type="Resource" id="ol_sign_2"]
+script = ExtResource("2_ol")
+id = "sign_2"
+ja = "データは揃いました。"
+romaji = "Dēta wa soroimashita."
+pt = "Os dados estão completos."
+tone = "F"
+triggers = PackedStringArray("adapt_noticed")
+intensity = 2
+strong = false
+duration = 1.35
+when_pt = "assinatura dele na pista"
+en = "The data is complete."
+situation = "sign"
+eleven_text = "[coldly] データは揃いました。"
+direction_pt = "frio, sentença"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/sign_2.mp3"
+
+[sub_resource type="Resource" id="ol_horn_1"]
+script = ExtResource("2_ol")
+id = "horn_1"
+ja = "雑音は、議事録に残しません。"
+romaji = "Zatsuon wa, gijiroku ni nokoshimasen."
+pt = "Ruído não entra na ata."
+tone = "E"
+triggers = PackedStringArray("horn_ignored", "horn_annoyed")
+intensity = 1
+strong = false
+duration = 2.19
+when_pt = "reação à sua buzina e farol"
+en = "Noise doesn't go in the minutes."
+situation = "horn"
+eleven_text = "[dryly] 雑音は、議事録に残しません。"
+direction_pt = "ignora, ironia de escritório"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/horn_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_1"]
+script = ExtResource("2_ol")
+id = "adapt_1"
+ja = "また左ですか。想定内です。"
+romaji = "Mata hidari desu ka. Sōteinai desu."
+pt = "Esquerda de novo? Previsto."
+tone = "F"
+triggers = PackedStringArray("adapt_left")
+intensity = 1
+strong = false
+duration = 2.25
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "The left again? As expected."
+situation = "adapt"
+eleven_text = "[dryly] また左ですか。想定内です。"
+direction_pt = "monótono, sem surpresa"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/adapt_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_2"]
+script = ExtResource("2_ol")
+id = "adapt_2"
+ja = "右からですね。対策済みです。"
+romaji = "Migi kara desu ne. Taisakuzumi desu."
+pt = "Pela direita, não é? Já tenho a resposta."
+tone = "F"
+triggers = PackedStringArray("adapt_right")
+intensity = 1
+strong = false
+duration = 2.13
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "From the right? Countermeasure ready."
+situation = "adapt"
+eleven_text = "[dryly] 右からですね。対策済みです。"
+direction_pt = "seco, confirma um item da pauta"
+file = "docs/Personagens/Renji Kuroda - Homem com terno/voz/adapt_2.mp3"
+
 [resource]
 script = ExtResource("1_vl")
 voice_id = "chefe_06"
-lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_final_1"), SubResource("ol_final_2")]
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_final_1"), SubResource("ol_final_2"), SubResource("ol_chase_1"), SubResource("ol_chase_2"), SubResource("ol_contact_1"), SubResource("ol_contact_2"), SubResource("ol_sign_1"), SubResource("ol_sign_2"), SubResource("ol_horn_1"), SubResource("ol_adapt_1"), SubResource("ol_adapt_2")]

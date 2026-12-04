@@ -71,6 +71,7 @@ func think(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, dt: float)
 		_fight_behind(sim, driver, me, index, p, b, r, model, dz, aggr, fight_margin, margin_base, risk_eff, dt)
 	else:
 		_fight_ahead(sim, driver, me, index, p, b, r, dz, err_mult, curve_ahead)
+	_voice_marks(sim, index, me, p, r, dz, curve_ahead, risk_eff, dt)
 	_apply_error(margin_base)
 	if _horn_t > 0.0:
 		horn = true
@@ -151,6 +152,31 @@ func _fight_ahead(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p: 
 		state = State.CRUISE
 	if gap_b < r.pressure_m:
 		_maybe_error(sim, me, index, b, r, err_mult, curve_ahead)
+
+
+## T-606: moments the rival SAYS something about (voice only: nothing here changes a decision, the RNG or the outputs).
+##   chase_start        the player ahead pulled out of contact (crossed chase_call_m upwards), at most every chase_call_cool_s
+##   recovered_contact  he had lost the player (> lost_contact_m for lost_contact_s) and is back on his tail (< regained_m)
+##   risk_taken         he just passed the player in a curve with extra curve tolerance (risk_call or more)
+func _voice_marks(sim: RaceSim, index: int, me: TruckSim, p: TruckSim, r: DisputeRules, dz: float, curve_ahead: float,
+		risk_eff: float, dt: float) -> void:
+	if dz > 0.0:
+		var gap: float = p.z - (me.z + me.length)
+		if gap > r.chase_call_m and _call_gap <= r.chase_call_m and sim.time >= _chase_call_t:
+			_chase_call_t = sim.time + r.chase_call_cool_s
+			_emit(sim, index, "chase_start")
+		_lost_s = _lost_s + dt if gap > r.lost_contact_m else 0.0
+		if _lost_s >= r.lost_contact_s:
+			_lost = true
+		if _lost and gap < r.regained_m:
+			_lost = false
+			_emit(sim, index, "recovered_contact")
+		_call_gap = gap
+	else:
+		_call_gap = -1.0
+		_lost_s = 0.0
+		if _prev_dz != NO_DZ and _prev_dz > 0.0 and absf(curve_ahead) > r.error_curve_min and risk_eff >= r.risk_call:
+			_emit(sim, index, "risk_taken")
 
 
 ## Attack right after a player's mistake (adaptation "errors", "late brake"; Miyuki's signature without adaptation).

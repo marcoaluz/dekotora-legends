@@ -466,3 +466,19 @@ LINES = {
          "último chefe: a frase mais forte do jogo, grave e lenta"),
     ],
 }
+
+# ---------------------------------------------------------------------------------------------------------- T-606
+# Falas da corrida intensa (PROMPT 32 Parte 2, etapa 2): fonte em tools/falas_chefes_t606.py, mesma voz de cada chefe.
+import falas_chefes_t606 as _t606  # noqa: E402
+
+for _vid, _rows in _t606.LINES.items():
+    LINES[_vid] = LINES[_vid] + _rows
+TRIGGERS.update(_t606.TRIGGERS)
+SITUATION_PT.update(_t606.SITUATION_PT)
+_BASE_TRIGGERS = dict(TRIGGERS)
+
+
+def triggers_of(vid, lid):
+    """Gatilhos da fala `lid` da voz `vid` (T-606: o sign_/horn_ muda por chefe e os gatilhos novos sem fala própria
+    caem numa fala parecida que a voz já tem)."""
+    return _t606.triggers_of(vid, lid, _BASE_TRIGGERS)

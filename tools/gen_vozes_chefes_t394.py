@@ -158,7 +158,7 @@ def own_lines_tres(vid, folder, rows, durs):
         ids.append(sub)
         out += ['[sub_resource type="Resource" id="%s"]' % sub, 'script = ExtResource("2_ol")',
                 "id = %s" % esc(lid), "ja = %s" % esc(ja), "romaji = %s" % esc(romaji), "pt = %s" % esc(pt),
-                "tone = %s" % esc(tone), "triggers = %s" % base.psa(falas.TRIGGERS[lid]), "intensity = %d" % inten,
+                "tone = %s" % esc(tone), "triggers = %s" % base.psa(falas.triggers_of(vid, lid)), "intensity = %d" % inten,
                 "strong = %s" % ("true" if strong else "false"), "duration = %s" % d,
                 "when_pt = %s" % esc(falas.SITUATION_PT[sit]), "en = %s" % esc(en), "situation = %s" % esc(sit),
                 "eleven_text = %s" % esc("[%s] %s" % (tag, ja)), "direction_pt = %s" % esc(direction),
@@ -240,7 +240,7 @@ def main():
             f.write(own_lines_tres(vid, folder, rows, durs))
         for r, d in zip(rows, durs):
             rows_csv.append([r[0], vid, cid, eleven, r[0].rsplit("_", 1)[0], "[%s] %s" % (r[1], r[2]), r[2], r[3], r[4],
-                             r[5], " ".join(falas.TRIGGERS[r[0]]) or "abertura (%s)" % r[0].rsplit("_", 1)[0], r[7],
+                             r[5], " ".join(falas.triggers_of(vid, r[0])) or "abertura (%s)" % r[0].rsplit("_", 1)[0], r[7],
                              "sim" if r[8] else "não", d, "docs/Personagens/%s/voz/%s.mp3" % (folder, r[0]),
                              "game/assets/audio/voices/%s/%s_%s.ogg" % (vid, vid, r[0])])
         users[vid] = (cid, rid)

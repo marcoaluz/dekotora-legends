@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="VoiceLinesDef" load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/voice_lines_def.gd" id="1_vl"]
 [ext_resource type="Script" path="res://scripts/data/voice_own_line.gd" id="2_ol"]
@@ -46,7 +46,7 @@ ja = "焦るな、道は逃げんわい。"
 romaji = "Aseru na, michi wa nigen wai."
 pt = "Calma, a estrada não foge."
 tone = "E"
-triggers = PackedStringArray("behind_close", "pressing", "provoked")
+triggers = PackedStringArray("behind_close", "pressing", "provoked", "adapt_noticed")
 intensity = 1
 strong = false
 duration = 2.1
@@ -64,7 +64,7 @@ ja = "この腹は経験の重さじゃ！"
 romaji = "Kono hara wa keiken no omosa ja!"
 pt = "Esta barriga é o peso da experiência!"
 tone = "D"
-triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape")
+triggers = PackedStringArray("lead_comfortable", "target_slow", "front_braking", "rival_crash", "rival_scrape", "punish_error")
 intensity = 2
 strong = false
 duration = 2.24
@@ -82,7 +82,7 @@ ja = "あの日のように、まだ走れるわい！"
 romaji = "Ano hi no yō ni, mada hashireru wai!"
 pt = "Ainda corro como naquele dia!"
 tone = "C"
-triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked")
+triggers = PackedStringArray("lead_pressured", "crash_given", "rival_close_pass", "provoked", "door_closed")
 intensity = 2
 strong = false
 duration = 2.18
@@ -100,7 +100,7 @@ ja = "老いぼれの底力、見せたるわい！"
 romaji = "Oibore no sokojikara, misetaru wai!"
 pt = "Vou mostrar a força escondida deste velho!"
 tone = "G"
-triggers = PackedStringArray("boost", "rival_combo")
+triggers = PackedStringArray("boost", "rival_combo", "phase_two")
 intensity = 3
 strong = false
 duration = 2.31
@@ -118,7 +118,7 @@ ja = "ほっほ、年寄りに抜かれたのう。"
 romaji = "Hohho, toshiyori ni nukareta nō."
 pt = "Ho-ho, um velho te passou, hein."
 tone = "D"
-triggers = PackedStringArray("overtake", "retake")
+triggers = PackedStringArray("overtake", "retake", "risk_taken")
 intensity = 1
 strong = false
 duration = 2.36
@@ -136,7 +136,7 @@ ja = "お先に。潮風でも浴びとれ。"
 romaji = "Osaki ni. Shiokaze demo abitore."
 pt = "Vou na frente. Aproveita a brisa do mar."
 tone = "C"
-triggers = PackedStringArray("overtake", "retake", "given_way")
+triggers = PackedStringArray("overtake", "retake", "given_way", "risk_taken")
 intensity = 1
 strong = false
 duration = 2.12
@@ -345,7 +345,169 @@ eleven_text = "[laughs] 経験の分、重いぞ！"
 direction_pt = "piada com a própria barriga"
 file = "docs/Personagens/Takeshi Mori - Gordinho/voz/rematch_3.mp3"
 
+[sub_resource type="Resource" id="ol_chase_1"]
+script = ExtResource("2_ol")
+id = "chase_1"
+ja = "逃げ足は速いのう。"
+romaji = "Nigeashi wa hayai nō."
+pt = "Rápido pra fugir, hein."
+tone = "D"
+triggers = PackedStringArray("chase_start")
+intensity = 1
+strong = false
+duration = 1.73
+when_pt = "você abriu distância: ele vai atrás"
+en = "Quick to run away, eh?"
+situation = "chase"
+eleven_text = "[chuckles] 逃げ足は速いのう。"
+direction_pt = "ri pelo nariz, sem pressa"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/chase_1.mp3"
+
+[sub_resource type="Resource" id="ol_chase_2"]
+script = ExtResource("2_ol")
+id = "chase_2"
+ja = "待て待て、まだ走れるぞ！"
+romaji = "Mate mate, mada hashireru zo!"
+pt = "Espera, ainda tenho fôlego!"
+tone = "C"
+triggers = PackedStringArray("chase_start")
+intensity = 2
+strong = false
+duration = 1.67
+when_pt = "você abriu distância: ele vai atrás"
+en = "Wait, I've still got legs!"
+situation = "chase"
+eleven_text = "[firmly] 待て待て、まだ走れるぞ！"
+direction_pt = "teimoso, sobe o volume"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/chase_2.mp3"
+
+[sub_resource type="Resource" id="ol_contact_1"]
+script = ExtResource("2_ol")
+id = "contact_1"
+ja = "ほっほ、追いついたわい！"
+romaji = "Hohho, oitsuita wai!"
+pt = "Ho-ho, te alcancei!"
+tone = "D"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.85
+when_pt = "voltou a encostar em você"
+en = "Ho-ho, caught up!"
+situation = "contact"
+eleven_text = "[laughs] ほっほ、追いついたわい！"
+direction_pt = "risada de bonachão"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/contact_1.mp3"
+
+[sub_resource type="Resource" id="ol_contact_2"]
+script = ExtResource("2_ol")
+id = "contact_2"
+ja = "年寄りをなめるでないぞ。"
+romaji = "Toshiyori o nameru de nai zo."
+pt = "Não subestime um velho."
+tone = "C"
+triggers = PackedStringArray("recovered_contact", "vanish_mirror")
+intensity = 2
+strong = false
+duration = 1.68
+when_pt = "voltou a encostar em você"
+en = "Don't underestimate an old man."
+situation = "contact"
+eleven_text = "[warmly] 年寄りをなめるでないぞ。"
+direction_pt = "conselho de avô, com orgulho"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/contact_2.mp3"
+
+[sub_resource type="Resource" id="ol_sign_1"]
+script = ExtResource("2_ol")
+id = "sign_1"
+ja = "どすこい！重さが違うわい！"
+romaji = "Dosukoi! Omosa ga chigau wai!"
+pt = "Dosukoi! O peso é outro!"
+tone = "D"
+triggers = PackedStringArray("shove_given")
+intensity = 3
+strong = false
+duration = 2.29
+when_pt = "assinatura dele na pista"
+en = "Dosukoi! I'm heavier!"
+situation = "sign"
+eleven_text = "[laughs] どすこい！重さが違うわい！"
+direction_pt = "grito de sumô e risada, empurrando"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/sign_1.mp3"
+
+[sub_resource type="Resource" id="ol_sign_2"]
+script = ExtResource("2_ol")
+id = "sign_2"
+ja = "鉄龍丸の体当たりじゃ！"
+romaji = "Tetsuryū-maru no taiatari ja!"
+pt = "Trombada do Tetsuryū-maru!"
+tone = "G"
+triggers = PackedStringArray("shove_given")
+intensity = 3
+strong = false
+duration = 1.81
+when_pt = "assinatura dele na pista"
+en = "Tetsuryu-maru body slam!"
+situation = "sign"
+eleven_text = "[shouting] 鉄龍丸の体当たりじゃ！"
+direction_pt = "grito de guerra, peito estufado"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/sign_2.mp3"
+
+[sub_resource type="Resource" id="ol_horn_1"]
+script = ExtResource("2_ol")
+id = "horn_1"
+ja = "やかましいのう、若いの！"
+romaji = "Yakamashii nō, wakai no!"
+pt = "Que barulheira, jovem!"
+tone = "G"
+triggers = PackedStringArray("horn_annoyed", "horn_ignored")
+intensity = 2
+strong = false
+duration = 1.67
+when_pt = "reação à sua buzina e farol"
+en = "So noisy, youngster!"
+situation = "horn"
+eleven_text = "[annoyed] やかましいのう、若いの！"
+direction_pt = "ranzinza, mas se diverte"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/horn_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_1"]
+script = ExtResource("2_ol")
+id = "adapt_1"
+ja = "また左か。読めとるわい。"
+romaji = "Mata hidari ka. Yometoru wai."
+pt = "De novo pela esquerda. Já sei."
+tone = "D"
+triggers = PackedStringArray("adapt_left")
+intensity = 1
+strong = false
+duration = 2.16
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Left again. I can read that."
+situation = "adapt"
+eleven_text = "[chuckles] また左か。読めとるわい。"
+direction_pt = "ri de leve, esperto"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/adapt_1.mp3"
+
+[sub_resource type="Resource" id="ol_adapt_2"]
+script = ExtResource("2_ol")
+id = "adapt_2"
+ja = "右ばかりじゃのう、ふむ。"
+romaji = "Migi bakari ja nō, fumu."
+pt = "Sempre pela direita, hmm."
+tone = "D"
+triggers = PackedStringArray("adapt_right")
+intensity = 1
+strong = false
+duration = 1.85
+when_pt = "percebeu o seu lado de ultrapassagem"
+en = "Always the right side, hmm."
+situation = "adapt"
+eleven_text = "[chuckles] 右ばかりじゃのう、ふむ。"
+direction_pt = "pensativo, coça o queixo"
+file = "docs/Personagens/Takeshi Mori - Gordinho/voz/adapt_2.mp3"
+
 [resource]
 script = ExtResource("1_vl")
 voice_id = "chefe_03"
-lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3")]
+lines = [SubResource("ol_intro_1"), SubResource("ol_intro_2"), SubResource("ol_taunt_1"), SubResource("ol_taunt_2"), SubResource("ol_taunt_3"), SubResource("ol_boost_1"), SubResource("ol_pass_1"), SubResource("ol_pass_2"), SubResource("ol_passed_1"), SubResource("ol_passed_2"), SubResource("ol_hit_1"), SubResource("ol_hit_2"), SubResource("ol_win_1"), SubResource("ol_win_2"), SubResource("ol_lose_1"), SubResource("ol_lose_2"), SubResource("ol_rematch_1"), SubResource("ol_rematch_2"), SubResource("ol_rematch_3"), SubResource("ol_chase_1"), SubResource("ol_chase_2"), SubResource("ol_contact_1"), SubResource("ol_contact_2"), SubResource("ol_sign_1"), SubResource("ol_sign_2"), SubResource("ol_horn_1"), SubResource("ol_adapt_1"), SubResource("ol_adapt_2")]
