@@ -895,6 +895,8 @@ func _spawn_field() -> void:
 			var bot: BotDriver = _bots[_bots.size() - 1]
 			var prof: BossProfile = BossProfile.find(rival.id) if i == 1 and is_boss and RaceAISetup.on("chefes_personalidade") else null
 			var lv_n: int = int(rtruck.get("level", 1)) if i == 1 and not rtruck.is_empty() else 1
+			if not (i == 1 and is_boss) and RaceAISetup.light_rivals():   # T-606: pecas do rival comum pesam como as suas
+				RaceAISetup.match_parts_weight(t, sim.trucks[0])
 			if prof != null and not rtruck.is_empty():          # T-604: chefe com o caminhao da tela e o perfil dele
 				var bt: Dictionary = RaceAISetup.boss_truck(t, bot, prof, lv_n, rtruck, sim.trucks[0], gs.truck_descriptor(),
 					int(Settings.boss_difficulty), perf_on, String(_stage().id), wet)

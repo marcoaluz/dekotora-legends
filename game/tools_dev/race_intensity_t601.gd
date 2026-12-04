@@ -212,9 +212,12 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 			rival_lv = str(blv)
 		else:
 			rival_lv = "copia+%d%%" % int(round(float(BossTuning.current().params(boss_diff)["power_bonus"]) * 100.0))
-	elif flag_on:
-		PerfApply.apply(t1, RivalPerf.rival_levels(pdesc["perf"]))
-		rival_lv = str(RivalPerf.rival_level(pdesc["perf"]))
+	else:
+		if RaceAISetup.light_rivals():              # T-606: as race_scene_3d (common rival: parts weigh what the player's do)
+			RaceAISetup.match_parts_weight(t1, sim.trucks[0])
+		if flag_on:
+			PerfApply.apply(t1, RivalPerf.rival_levels(pdesc["perf"]))
+			rival_lv = str(RivalPerf.rival_level(pdesc["perf"]))
 	var ctx: DisputeContext = RaceAISetup.context(boss_diff, is_boss)   # T-604: null = ritmo_disputa off
 	if ctx != null and not proto:
 		var beh: RivalBehavior = prof.behavior(lv1) if prof != null else RaceAISetup.behavior_for(rv, 101)

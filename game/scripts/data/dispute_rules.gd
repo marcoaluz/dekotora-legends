@@ -38,7 +38,8 @@ const PATH := "res://data/ai/dispute.tres"
 ## chefes_personalidade, workshop OFF: the boss copies the player's engine + this (by difficulty) + BossProfile.power_add.
 ## (The old BossTuning.power_bonus +4/10/16% made up for the 0,6-1,9 t of extra parts he carried; now his parts weigh what
 ## the player's weigh, so the bonus is the boss's own, small, and the difficulty comes mostly from how he drives.)
-@export var boss_power_diff: PackedFloat32Array = PackedFloat32Array([-0.04, 0.0, 0.04, 0.06])
+## T-606: Facil -5% (Marco, 2026-12-04; was -4%). Normal/Dificil/Chefao unchanged.
+@export var boss_power_diff: PackedFloat32Array = PackedFloat32Array([-0.05, 0.0, 0.04, 0.06])
 @export var defend_closing_mps: float = 0.5             # DEFEND only when the player is coming up (faster than me by this)...
 @export var defend_close_m: float = 12.0                # ... or already this close behind
 @export var reward_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.0, 1.0, 1.0])     # hook only (economy decides later)

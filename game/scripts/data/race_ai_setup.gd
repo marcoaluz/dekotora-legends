@@ -57,6 +57,28 @@ static func attach(bot: BotDriver, behavior: RivalBehavior, ctx: DisputeContext,
 	return br
 
 
+## T-606 (decision 4 of Marco, 2026-12-04): COMMON rivals too (route rival, quick race bots) carry decorative parts that
+## weigh what the PLAYER's weigh, like the bosses. Behind `ritmo_disputa` (the switch of the common rivals' fight); off =
+## their parts weigh as before. Online the bots keep their weight (several humans, no single reference).
+static func light_rivals() -> bool:
+	return on("ritmo_disputa")
+
+
+## The decorative parts of `t` scaled so that, together, they weigh what the player's weigh (each part keeps its share,
+## so a part that falls off weighs right); the engine and the cargo stay. Returns the player's parts kg.
+static func match_parts_weight(t: TruckSim, player: TruckSim) -> float:
+	var player_parts: float = maxf(player.mass - player.base_mass - player.cargo_kg - player.engine_kg, 0.0)
+	var own: float = 0.0
+	for p in t.loadout:
+		if not bool(p.get("broken", false)):
+			own += float(p["weight"])
+	var k: float = player_parts / own if own > 0.0 else 0.0
+	for p in t.loadout:
+		p["weight"] = float(p["weight"]) * k
+	t.set_mass(player_parts + t.engine_kg, t.cargo_kg)
+	return player_parts
+
+
 ## chefes_personalidade: the boss's truck = the model of his level + his decorative parts weighing what the player's weigh
 ## + the engine (workshop off: the player's engine + DisputeRules.boss_power_diff + BossProfile.power_add of the level; on: the
 ## RivalPerf level, PROMPT 31 formula untouched) + the fixed attributes of BossProfile. Then BotDriver.set_boss as before.
@@ -64,15 +86,7 @@ static func attach(bot: BotDriver, behavior: RivalBehavior, ctx: DisputeContext,
 static func boss_truck(t: TruckSim, bot: BotDriver, prof: BossProfile, level: int, built: Dictionary, player: TruckSim,
 		player_desc: Dictionary, difficulty: int, perf_on: bool, stage_id: String, rain: bool) -> Dictionary:
 	TruckConfig.apply(t, built["descriptor"])
-	var player_parts: float = maxf(player.mass - player.base_mass - player.cargo_kg - player.engine_kg, 0.0)
-	var own: float = 0.0
-	for p in t.loadout:
-		if not bool(p.get("broken", false)):
-			own += float(p["weight"])
-	var k: float = player_parts / own if own > 0.0 else 0.0
-	for p in t.loadout:                                   # each part keeps its share: a part that falls off weighs right
-		p["weight"] = float(p["weight"]) * k
-	t.set_mass(player_parts + t.engine_kg, t.cargo_kg)
+	var player_parts: float = match_parts_weight(t, player)
 	var p_tuning: Dictionary = BossSetup.apply(t, bot, player_desc, difficulty, false)
 	var out: Dictionary = {"power_bonus": 0.0, "perf_level": 0, "parts_kg": player_parts}
 	if perf_on:
