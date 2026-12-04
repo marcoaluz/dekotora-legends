@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_profile.gd" id="1_bp"]
+[ext_resource type="Resource" path="res://data/ai/bosses/boss_suit_n1.tres" id="2_n1"]
+
+[resource]
+script = ExtResource("1_bp")
+rival_id = &"boss_suit"
+style_key = "boss.boss_suit.style"
+hint_key = "boss.boss_suit.hint"
+signature_key = "boss.boss_suit.signature"
+weakness_key = "boss.boss_suit.weakness"
+behavior_n1 = ExtResource("2_n1")
+damage_mult = 0.9
+escape_add = 0.04
+draft_range_m = 32.0
+power_add = PackedFloat32Array(0.04)
+bars = Vector3(0.6, 0.6, 0.8)
+reward_hook = {
+"diary": "diary.boss_suit",
+"frame": "boss_suit",
+"kit": "kit_renji",
+"title": "title.boss_suit"
+}

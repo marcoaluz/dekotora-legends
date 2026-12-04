@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RivalBehavior" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_behavior.gd" id="1_rb"]
+
+[resource]
+script = ExtResource("1_rb")
+id = &"boss_oyabun_p2"
+aggression = 0.6
+lane_defense = 0.95
+patience = 0.7
+draft_use = 0.9
+risk = 0.06
+error_pressure = 0.1
+horn_reaction = -1.0
+temperament = &"cold"
+persistence_s = 120.0
+can_block = true
+block_range_m = 40.0
+defend_every_s = 2.0
+defend_moves = 2
+adapt_scale = 1.2
+both_sides = true

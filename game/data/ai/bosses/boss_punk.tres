@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_profile.gd" id="1_bp"]
+[ext_resource type="Resource" path="res://data/ai/bosses/boss_punk_n1.tres" id="2_n1"]
+[ext_resource type="Resource" path="res://data/ai/bosses/boss_punk_n2.tres" id="3_n2"]
+
+[resource]
+script = ExtResource("1_bp")
+rival_id = &"boss_punk"
+style_key = "boss.boss_punk.style"
+hint_key = "boss.boss_punk.hint"
+signature_key = "boss.boss_punk.signature"
+weakness_key = "boss.boss_punk.weakness"
+behavior_n1 = ExtResource("2_n1")
+behavior_n2 = ExtResource("3_n2")
+top_speed_mult = 1.02
+damage_mult = 1.15
+rain_grip_mult = 0.92
+draft_range_m = 26.0
+power_add = PackedFloat32Array(-0.04, 0.0)
+bars = Vector3(0.6, 0.5, 0.4)
+reward_hook = {
+"diary": "diary.boss_punk",
+"frame": "boss_punk",
+"kit": "kit_reika",
+"title": "title.boss_punk"
+}

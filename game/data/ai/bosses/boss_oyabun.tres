@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_profile.gd" id="1_bp"]
+[ext_resource type="Resource" path="res://data/ai/bosses/boss_oyabun_n1.tres" id="2_n1"]
+
+[resource]
+script = ExtResource("1_bp")
+rival_id = &"boss_oyabun"
+style_key = "boss.boss_oyabun.style"
+hint_key = "boss.boss_oyabun.hint"
+signature_key = "boss.boss_oyabun.signature"
+weakness_key = "boss.boss_oyabun.weakness"
+behavior_n1 = ExtResource("2_n1")
+damage_mult = 0.85
+brake_mult = 0.9
+escape_add = 0.03
+draft_range_m = 34.0
+power_add = PackedFloat32Array(0.06)
+bars = Vector3(0.7, 0.6, 0.9)
+reward_hook = {
+"diary": "diary.boss_oyabun",
+"frame": "boss_oyabun",
+"kit": "kit_daichi",
+"title": "title.boss_oyabun"
+}

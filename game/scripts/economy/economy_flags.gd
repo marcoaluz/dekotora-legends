@@ -10,7 +10,8 @@ extends Resource
 const PATH := "res://data/economy/flags.tres"
 const USER_PATH := "user://economy_flags.json"
 const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "estrelas", "ganchos_anuncio", "ganchos_gemas",
-		"perfil_troca_nome_custo", "progressao_desempenho", "progressao_travas_campanha", "progressao_sala_igual"]
+		"perfil_troca_nome_custo", "progressao_desempenho", "progressao_travas_campanha", "progressao_sala_igual",
+		"ritmo_disputa", "rivais_adaptativos", "chefes_personalidade", "dificuldade_ajustavel"]
 
 @export var combustivel: bool = false        # fuel tank: freight/stage races spend 1, refill over real time
 @export var reparo_tempo: bool = false       # repair: free with a wait (queue) or paid now (cheaper factor)
@@ -23,6 +24,11 @@ const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "est
 @export var progressao_desempenho: bool = false      # OFICINA tab (6 categories, levels 1..5), levels in the race and online
 @export var progressao_travas_campanha: bool = false  # level 3/4/5 asks to win stage 3/6/10 first (padlock with the reason)
 @export var progressao_sala_igual: bool = false      # online room rule "Desempenho: livre / igual para todos" (everyone N3)
+## T-604 (PROMPT 32, docs/CORRIDA_E_CHEFES.md): the intense race. Off = the race of before, bit for bit (RaceAISetup).
+@export var ritmo_disputa: bool = false              # rivals fight to the end: chase, draft, attack, defend, recover, block
+@export var rivais_adaptativos: bool = false         # rivals learn the player's recent driving (PlayerModel; needs ritmo_disputa)
+@export var chefes_personalidade: bool = false       # boss races with the truck on screen + his own profile (BossProfile)
+@export var dificuldade_ajustavel: bool = false      # Opcoes "Dificuldade dos rivais" (Facil/Normal/Dificil/Chefao) for every rival
 
 ## Tests: true = only flags.tres (or the instance given to use_for_tests); no user file, no command line.
 static var testing: bool = false

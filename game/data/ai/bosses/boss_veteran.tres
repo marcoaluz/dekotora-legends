@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BossProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_profile.gd" id="1_bp"]
+[ext_resource type="Resource" path="res://data/ai/bosses/boss_veteran_n1.tres" id="2_n1"]
+[ext_resource type="Resource" path="res://data/ai/bosses/boss_veteran_n2.tres" id="3_n2"]
+
+[resource]
+script = ExtResource("1_bp")
+rival_id = &"boss_veteran"
+style_key = "boss.boss_veteran.style"
+hint_key = "boss.boss_veteran.hint"
+signature_key = "boss.boss_veteran.signature"
+weakness_key = "boss.boss_veteran.weakness"
+behavior_n1 = ExtResource("2_n1")
+behavior_n2 = ExtResource("3_n2")
+damage_mult = 0.8
+draft_range_m = 34.0
+power_add = PackedFloat32Array(-0.05, -0.01)
+bars = Vector3(0.45, 0.5, 0.7)
+reward_hook = {
+"diary": "diary.boss_veteran",
+"frame": "boss_veteran",
+"kit": "kit_takeshi",
+"title": "title.boss_veteran"
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RivalBehavior" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_behavior.gd" id="1_rb"]
+
+[resource]
+script = ExtResource("1_rb")
+id = &"frio"
+aggression = 0.3
+lane_defense = 0.7
+patience = 0.8
+draft_use = 0.8
+risk = 0.02
+error_pressure = 0.1
+horn_reaction = -1.0
+temperament = &"cold"
+persistence_s = 45.0

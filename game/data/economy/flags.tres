@@ -14,3 +14,7 @@ perfil_troca_nome_custo = false
 progressao_desempenho = false
 progressao_travas_campanha = false
 progressao_sala_igual = false
+ritmo_disputa = false
+rivais_adaptativos = false
+chefes_personalidade = false
+dificuldade_ajustavel = false

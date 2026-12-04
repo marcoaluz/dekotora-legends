@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RivalBehavior" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_behavior.gd" id="1_rb"]
+
+[resource]
+script = ExtResource("1_rb")
+id = &"boss_punk_n2"
+aggression = 0.7
+lane_defense = 0.6
+patience = 0.3
+draft_use = 0.95
+risk = 0.06
+error_pressure = 0.35
+horn_reaction = 1.0
+temperament = &"hot"
+persistence_s = 80.0
+defend_every_s = 3.0
+adapt_scale = 1.0
+defend_inside = true

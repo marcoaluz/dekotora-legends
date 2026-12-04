@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RivalBehavior" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_behavior.gd" id="1_rb"]
+
+[resource]
+script = ExtResource("1_rb")
+id = &"boss_kanto_02_n1"
+aggression = 0.45
+lane_defense = 0.85
+patience = 0.6
+draft_use = 0.3
+risk = 0.02
+error_pressure = 0.35
+horn_reaction = -1.0
+temperament = &"cold"
+persistence_s = 40.0
+can_block = true
+block_range_m = 30.0
+defend_every_s = 3.0
+adapt_scale = 0.8
+outside_react_add_s = 0.3

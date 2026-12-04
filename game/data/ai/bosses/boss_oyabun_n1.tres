@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RivalBehavior" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/rival_behavior.gd" id="1_rb"]
+[ext_resource type="Resource" path="res://data/ai/bosses/boss_oyabun_p2.tres" id="2_p2"]
+
+[resource]
+script = ExtResource("1_rb")
+id = &"boss_oyabun_n1"
+aggression = 0.85
+lane_defense = 0.7
+patience = 0.3
+draft_use = 0.6
+risk = 0.07
+error_pressure = 0.2
+horn_reaction = 1.0
+temperament = &"provoker"
+persistence_s = 120.0
+can_block = true
+block_range_m = 36.0
+defend_every_s = 2.5
+adapt_scale = 1.2
+phase2_at = 0.6
+phase2 = ExtResource("2_p2")

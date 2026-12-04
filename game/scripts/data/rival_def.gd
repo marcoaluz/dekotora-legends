@@ -29,7 +29,10 @@ extends Resource
 ## `kanji` = name on the truck sign (WORLD only, never in the UI, T-309). `portrait` = res:// image ("" = figure/drawn).
 @export var kanji: String = ""
 @export var portrait: String = ""
-@export var aggression: float = 0.5            # 0..1, base aggression (stored; the AI still uses `difficulty`)
+@export var aggression: float = 0.5            # 0..1, base aggression (T-604: with ritmo_disputa = the aggression of his profile)
+## T-604 (PROMPT 32): fighting profile (RivalBehavior id in data/ai/behavior_<id>.tres; "" = "estradeiro" with `aggression`).
+## Bosses use data/ai/bosses/<id>.tres (BossProfile) when chefes_personalidade is on.
+@export var behavior: StringName = &""
 @export var slot: int = 0                      # position in the editor list (1..30; 0 = after the others)
 @export var boss_rank: int = 0                 # "truck of boss N" (0 = not a boss truck)
 @export var planned_stage: String = ""         # CampaignStageDef id where the creator plans to use the rival ("" = none)
