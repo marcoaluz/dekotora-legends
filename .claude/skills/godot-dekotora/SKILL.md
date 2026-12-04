@@ -2562,3 +2562,16 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
 - Tabela final: `godot --headless --path game -s res://tools_dev/perf_table_t600.gd -- --out=ABS.md` (em `docs/BALANCEAMENTO.md`).
 - Armadilha: teste que confere "a categoria X não mexe em Y" precisa de `PerfStats.split = false` (senão lê a corrida
   compartilhada do cache e passa sem medir).
+
+## Medição da corrida (T-601)
+
+- Medidor de intensidade (headless, sementes fixas, não muda nada do jogo):
+  `godot --headless --path game -s res://tools_dev/race_intensity_t601.gd -- --who=chefes|rivais --styles=forte --seeds=3 [--flag=on] [--rival=proto --proto=v2 --proto-risk=0.08] [--rival-light] --out=ABS_DIR`
+  - `--who=chefes` (12 fases contra o chefe) ou `rivais` (3 rotas de frete); `--flag=off` é o jogo de hoje (padrão), `on` liga a Oficina.
+  - `--rival=proto` usa o protótipo da proposta (`tools_dev/rival_proto_t601.gd`); `--proto=v1|v2`; `--rival-light` = peças decorativas com o peso do jogador.
+  - Saída em `ABS_DIR`: `intensidade_<tag>.csv`, `distancia_<tag>.csv` e `vozes_<tag>.csv`. Use caminho absoluto.
+- Custo da simulação com 12 adversários (13 caminhões, por tick de 1/30 s): `godot --headless --path game -s res://tools_dev/sim12_cost_t601.gd -- [--routes=...] [--secs=120] [--bots=12] [--out=ABS.csv]`.
+- Armadilhas:
+  1. `game/scenes/dev/` entra no APK; só `tools_dev/*` fica de fora (filtro de exportação). Não ponha ferramenta de medição em `scenes/dev/`.
+  2. O bot "jogador" é pior que um humano. Use o estilo `forte` para medir e compare regras entre si (mesmo bot, regra antiga × nova), não contra um humano imaginado.
+  3. Não meça tempo de quadro com outro agente rodando Godot ao mesmo tempo (`tasklist | grep -i godot` antes).
