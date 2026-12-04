@@ -127,7 +127,9 @@ func test_figure_next_to_the_rival_truck_in_the_opening() -> void:
 		di.rival_figure = "rival1"
 		_root().add_child(di)
 		di.setup(DuelPlan.FULL, TimeOfDay.by_id(&"night"), [] as Array[TruckNode], [0, 1] as Array[int], [{}, {}] as Array[Dictionary], "")
-		if q < DuelIntro.FIGURE_MIN_QUALITY:
+		if not DuelIntro.SHOW_3D_FIGURE:
+			check(di.figure == null, "T-607: chefe pela imagem, sem a figura 3D (qualidade %d)" % q)
+		elif q < DuelIntro.FIGURE_MIN_QUALITY:
 			check(di.figure == null, "Baixa: sem a figura 3D (so a foto na faixa)")
 		else:
 			check(di.figure != null and di.figure.get_parent() == di.stage, "Media: figura 3D no estudio")

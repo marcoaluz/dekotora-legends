@@ -38,6 +38,9 @@ var guardians: Array[Dictionary] = DuelGuardians.classic()   # T-441: [player, r
 var figure: RivalFigure
 ## T-301: the 3D figure from this quality up (Baixa = only the portrait on the band).
 const FIGURE_MIN_QUALITY: int = 1
+## T-607: Marco wants every boss (Daigo included) shown by his concept image in the opening, like the others; the 3D
+## figure stays in the code but is off (true = old T-301 behaviour).
+const SHOW_3D_FIGURE: bool = false
 ## Where the figure stands (studio space): beside the rival's nose, outside, turned a little towards the centre.
 const FIGURE_POS := Vector3(6.6, 0.0, 3.2)
 const FIGURE_YAW_DEG: float = -22.0
@@ -91,7 +94,7 @@ func setup(kind_: String, _tod: TimeOfDay, trucks_: Array[TruckNode], pair_: Arr
 		add_child(stage)
 		var q: int = int(st.get("quality")) if st != null else 1
 		stage.build(q)
-		if rival_figure != "" and q >= FIGURE_MIN_QUALITY:
+		if SHOW_3D_FIGURE and rival_figure != "" and q >= FIGURE_MIN_QUALITY:
 			figure = RivalFigure.create(rival_figure)
 			if figure != null:
 				figure.position = FIGURE_POS
