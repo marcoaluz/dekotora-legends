@@ -65,7 +65,7 @@ nas versões COM HUD.
 | `play-cockpit-960.webp` | 83.288 | 960x540 | **refazer** ("FPS 75") |
 | `play-mobile-960.webp` | 81.612 | 960x432 (20:9) | **refazer** ("FPS 75") |
 | `menu-1600/960.webp` | 159.146 / 77.856 | 1600x900 / 960x540 | **refazer** (dinheiro do modo de teste 100.024.533 ¥ e "4 de 4 etapas") |
-| `freight-1600/960.webp` | 102.886 / 54.380 | 1600x900 / 960x540 | **refazer** (mercado antigo: 2 contratos, "Rival: Ryū", sem as rotas da T-513) |
+| `freight-1600/960.webp` | 102.886 / 54.380 | 1600x900 / 960x540 | **refazer** (mercado antigo: 2 contratos, "Rival: Daigo Tanaka", sem as rotas da T-513) |
 | `result-1600/960.webp` | 107.674 / 54.792 | 1600x900 / 960x540 | refazer junto (pedido do item 9) |
 | `boss-day-1440.webp`, `boss-night-1440.webp`, `boss-night-960.webp` | 69.454 / 74.212 / 39.868 | 1440x810, 960x540 | manter (comparação dia/noite; sem FPS) |
 | `g-cab-1600/960`, `g-int-day-1600/960`, `g-int-night-1600/960`, `g-mech-1600/960`, `g-slots-1600/960`, `g-tarp-960` | 56–139 KB | 1600x900 / 960x540 | manter (garagem atual, sem FPS); `g-cab`, `g-int-*`, `g-mech`, `g-tarp` não são usados pelo `index.html` hoje |

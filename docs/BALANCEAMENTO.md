@@ -798,7 +798,7 @@ T-354: só o dinheiro subiu 50%; a Fama ficou igual (é ela que libera trechos e
 
 O rival ainda pode recusar pela Fama/Destaque dele (`RivalDef.min_fame`/`min_destaque`). T-518: o chefe 1 (Daigo Tanaka,
 `boss_kanto_02`) pede **0 / 0** (a fase 1 abre num perfil novo); os outros chefes pedem a Fama da 1ª fase deles e um Destaque
-um pouco acima (Reika 15/25, Takeshi 35/50, Ren 60/80, Miyuki 90/110, Renji 130/140, Daichi 180/180).
+um pouco acima (Reika Nakamura 15/25, Takeshi 35/50, Ren 60/80, Miyuki 90/110, Renji 130/140, Daichi 180/180).
 
 Peças exclusivas do chefe (não estão na loja; `PartDef.reward_of = "boss_kanto"`): Mural "Dragão de Naniwa"
 (destaque 46, valor 60.000 ¥ só para revenda/repintura) e Traseira "Dragão de Naniwa" (destaque 26, valor 30.000 ¥).

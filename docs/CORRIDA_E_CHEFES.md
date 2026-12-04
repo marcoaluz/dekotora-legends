@@ -313,7 +313,7 @@ divergem no caminhão de 4 chefes (pergunta 5); a tabela usa **o que está no jo
 **Legibilidade:** a intro do duelo mostra o apelido do estilo ("O muro"), o perfil do caminhão em 3 barras (aceleração,
 curva, peso) e a dica; o Diário revela a dica completa ao vencer.
 
-**Falas ligadas ao comportamento (gatilhos novos):** `door_closed` (Daigo ao fechar a porta), `vanish_mirror` (Reika ao
+**Falas ligadas ao comportamento (gatilhos novos):** `door_closed` (Daigo ao fechar a porta), `vanish_mirror` (Reika Nakamura ao
 entrar no seu vácuo), `shove_given` (Takeshi ao empurrar), `risk_taken` (Ren ao passar no risco), `punish_error` (Miyuki
 depois do seu erro), `adapt_noticed` (Renji: "já entendi você"), `phase_two` (Daichi aos 60%), `chase_start`,
 `recovered_contact`, `horn_annoyed`, `horn_ignored`. ~2 variações por chefe por gatilho.
@@ -341,7 +341,7 @@ Oficina por fase (`tuning.tres`, `boss_band`) continua como está; o perfil do c
    alubox. Na `CAMPANHA_HISTORIA.md`: Takeshi = caçamba, Ren = tanque, Miyuki = pinkbox, Daichi = longo. Com o caminhão
    entrando na física, o modelo define o jeito de correr. Recomendo escolher pela personalidade: **Takeshi = caçamba**
    (a da história: 14,6 t, o "touro"; a graneleira dele hoje pesa 12,1 t, menos que o seu), **Ren = Canter** (o do jogo:
-   leve e ágil), **Reika = baú leve** (o do jogo; não há outro caminhão pequeno além do Canter), **Miyuki = baú longo**,
+   leve e ágil), **Reika Nakamura = baú leve** (o do jogo; não há outro caminhão pequeno além do Canter), **Miyuki = baú longo**,
    **Daichi = alubox com V8** (os do jogo), e corrigir o texto da história onde divergir.
 6. **No chefe, as peças decorativas pesam o mesmo que as suas (o N2 com 28 peças não carrega 1,5–1,9 t a mais; o modelo, Canter leve ou alubox pesado, continua valendo como perfil com prós e contras), e o N2 muda o comportamento (não fica mais pesado)?** É a mudança de **maior efeito medido**: corrida morta 149 → 60 s, contato 15% → 33%, um evento a cada 17 s (seção 1.4, E). Não mexe no seu caminhão nem na fórmula de nível do PROMPT 31. Recomendo **sim, e fazer primeiro**.
 7. **Câmera lenta:** o prompt pede 0,5–0,8 s ao vivo, mas mudar o tempo da corrida quebra a regra G e a sua decisão da

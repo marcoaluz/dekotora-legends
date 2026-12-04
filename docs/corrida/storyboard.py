@@ -173,7 +173,7 @@ def momento2(y):
     c += r
     c += f'<rect x="{COLS_X[0] + PW * 0.30}" y="{y + 10}" width="{PW * 0.4}" height="70" rx="6" fill="#0c0c14" stroke="#8a93a8"/>'
     c += caminhao_tras(COLS_X[0] + PW * 0.5, y + 76, 0.45, "#ff2e88", "#fff4c0", "#ff2e88")
-    c += t(COLS_X[0] + PW * 0.5, y + 98, "retrovisor: Reika a 6 m, pisca à esquerda", 14, "#ff2e88", "middle", "bold")
+    c += t(COLS_X[0] + PW * 0.5, y + 98, "retrovisor: Reika Nakamura a 6 m, pisca à esquerda", 14, "#ff2e88", "middle", "bold")
     c += f'<rect x="{COLS_X[0] + PW / 2 - 70}" y="{y + PH - 52}" width="140" height="10" rx="5" fill="#ff2e88" opacity="0.7"/>'
     c += t(COLS_X[0] + PW / 2, y + PH - 58, "PRESSÃO", 13, "#ff2e88", "middle", "bold") + hud(COLS_X[0], y, 109, "1º")
     out += quadro(COLS_X[0], y, c, "4", "Ela cola atrás e liga o pisca (aviso legível)")
