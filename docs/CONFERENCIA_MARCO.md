@@ -7,6 +7,23 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-604 · A CONFERIR (PC)
+
+1. Abra o projeto `game/` no Godot e rode com F5 (build de teste: a aba Avançado só aparece assim).
+2. Opções > Avançado > "Economia nova (teste)": ligue **Corrida intensa: rivais lutam até o fim**, **Rivais aprendem o seu
+   jeito de correr**, **Chefes com personalidade e o caminhão que aparece na tela** e **Dificuldade dos rivais vale para
+   todos**. (Ou rode com `-- --eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel`.)
+   A dificuldade continua em Opções > Controles > "Dificuldade dos chefes" (Fácil / Normal / Difícil).
+3. Campanha > fase 1 (Daigo). No painel Output aparece `CHEFE_T604 boss_kanto_02 nivel=1 massa=... pecas_kg=...`.
+4. O que deve acontecer na pista:
+   - chegando por trás dele, o Daigo **fecha a porta uma vez** (entra na sua faixa); troque de faixa de novo e passe;
+   - quando ele está atrás, ele **cola no seu vácuo**, dá **seta antes** de sair para atacar e, se você passar, ele
+     **tenta voltar** (Recuperar) em vez de sumir;
+   - se você abrir muita vantagem jogando bem, ele não é puxado de volta: a vitória é sua;
+   - fase 4 (Ren): o Canter pequeno troca de faixa sozinho e contorna bem, mas erra quando você cola atrás e sai voando
+     num encostão.
+5. Desligue os interruptores e jogue a mesma fase: deve ser a corrida de antes.
+
 ## T-541 · idade, regras, responsável, termos e aviso de luzes (2026-11-30) — A CONFERIR (PC e celular)
 - Folha para olhar primeiro: `docs/capturas_t541/comparativo_t541.png` (a tela de título e a de entrada ao lado de cada
   tela nova, PC 16:9 e celular 20:9). Prints soltos na mesma pasta (`_en` = inglês).
