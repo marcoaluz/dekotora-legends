@@ -26,6 +26,12 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
 - Garagem: 1ª abertura da Oficina ~130 ms, tocar em Motor ~85 ms, em Pneus ~14 ms (PC, com outros Godot rodando;
   `tools_dev/measure_garage_perf_t600.gd`). Celular NÃO medido (sem adb).
 
+## Corrida intensa e chefes (T-601, 2026-12-03): Parte 1 pronta, esperando o Marco
+
+- Causa da corrida morta: `docs/CORRIDA_ATUAL.md`.
+- Proposta com 17 perguntas para o Marco: `docs/CORRIDA_E_CHEFES.md` (quadro de aprovação no topo).
+- Medições: `docs/corrida/`. Commits 8753dfbc e 589e8a72. Celular NÃO medido (falta adb).
+
 ## Progressão de desempenho, Oficina com níveis (T-593, 2026-12-03): Parte 1 (aprovada; Parte 2 = T-600 acima)
 
 - Leia `docs/PROGRESSAO.md` (12 perguntas para o Marco na seção 12) e `docs/PROGRESSAO_ATUAL.md`.
