@@ -2,8 +2,10 @@
 
 > **APROVADO pelo Marco em 2026-12-03: "aprovo recomendado"** (todas as 12 perguntas como recomendado; nome nos creditos: GDM Game Development Studio). Parte 2 liberada (T-600).
 
-> **Status: PROPOSTA para o Marco aprovar. Nada disto está no jogo.** A Parte 2 (implementar) só começa depois que o Marco
-> escrever a aprovação aqui no topo. O que existe hoje está em `docs/PROGRESSAO_ATUAL.md`.
+> **Status: IMPLEMENTADO na T-600 (Parte 2), atrás dos interruptores `progressao_desempenho`,
+> `progressao_travas_campanha` e `progressao_sala_igual` (desligados = jogo de antes).** O texto abaixo é a proposta
+> aprovada; a tabela final medida com o código do jogo está na seção 13 e em `docs/BALANCEAMENTO.md` ("Oficina com níveis").
+> O que existia antes está em `docs/PROGRESSAO_ATUAL.md`.
 
 Feita para a **próxima demo aberta** (níveis 1 a 3, fases 1 a 5) e já pensada para o jogo completo (níveis 4 e 5).
 Números medidos na simulação real do jogo (Godot headless) com um protótipo que fica só em `game/tools_dev/`
@@ -365,3 +367,11 @@ Mockups (rascunho, não é o jogo): `docs/progressao/oficina_pc.png` (PC, demo d
 11. **P11 — Pneu de chuva:** opção A (nada, recomendado), B ou C (seção 9)?
 12. **P12 — Nomes dos níveis** (ex.: Pneus "de estrada / esportivo / competição / kaidō"; Motor "I6 preparado / I6 de
     competição"): quer escolher, ou deixo nomes simples "Nível 2…5"?
+
+## 13. Tabela final (T-600, medida com o código do jogo)
+
+A tabela de níveis, preços, travas e ganhos medida com `PerfApply` + `PerfStats` (o mesmo código da corrida) está em
+`docs/BALANCEAMENTO.md`, seção "Oficina com níveis". Gerar de novo:
+`godot --headless --path game -s res://tools_dev/perf_table_t600.gd -- --out=ARQ.md`.
+Diferenças em relação à proposta acima: nenhuma de regra; os números da seção 3 vinham do protótipo
+(`progression_proto_t593.gd`), os da tabela final vêm do jogo. Fase 5 na demo: ainda não (demo continua f01–f04).

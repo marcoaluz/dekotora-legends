@@ -297,7 +297,9 @@ Próximas tarefas (copiadas da seção 4 do `docs/DIAG_CELULAR_2026-11.md`):
 ## Progressão de desempenho: Oficina com níveis (PROMPT 31, T-593)
 
 - [x] Parte 1 (T-593, 2026-12-03): levantamento (`docs/PROGRESSAO_ATUAL.md`), proposta com números e 12 perguntas (`docs/PROGRESSAO.md`), medição na simulação (`game/tools_dev/measure_progression_t593.gd`, `measure_progression_campaign_t593.gd`), Oficina no simulador da economia (`docs/economia/oficina_sim.py`) e mockups PC/celular (`docs/progressao/`). **Esperando o Marco aprovar.**
-- [ ] Parte 2 (só depois da aprovação escrita no topo de `docs/PROGRESSAO.md`): dados, simulação num ponto só, save com migração, servidor, chefes, aba OFICINA, flags e testes; demo com níveis 1 a 3 e fases 1 a 5.
+- [x] Parte 2 (T-600, 2026-12-03; Marco aprovou tudo "como recomendado"): dados (`game/data/performance/`), simulação num ponto só (`PerfApply`), save por caminhão com migração versionada, servidor valida a compra e usa os níveis dele (protocolo 39), chefes e rivais acompanham, aba OFICINA (PC e celular, Oyassan, barras antes/depois, MELHORAR fixo, trava com motivo), interruptores em `flags.tres` (desligados), demo com níveis 1 a 3, testes (`-- --only=_t600`) e regressão com os interruptores ligados e desligados. Capturas em `docs/capturas_t600/`.
+- [ ] Ligar os interruptores (`progressao_desempenho`, `progressao_travas_campanha`; `progressao_sala_igual` quando houver sala pública) depois do Marco testar no PC e no celular; AAB/APK novo (protocolo 39) quando o Marco pedir.
+- [ ] Depois: fase 5 na demo (hoje f01–f04, confirmar com o Marco); peças da Temporada 2 (EUA); pneu de chuva (opção B/C) só com aprovação nova.
 
 ## Corrida intensa e chefes com personalidade (PROMPT 32, T-601)
 

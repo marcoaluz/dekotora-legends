@@ -2537,3 +2537,28 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
   - Com 1 semente o trânsito domina o tempo: use `--no-traffic`.
   - `boss_s` = tempo do jogador quando o jogador vence (não é o tempo do chefe).
 - Documentos: `docs/PROGRESSAO.md` (12 perguntas na seção 12), `docs/PROGRESSAO_ATUAL.md`.
+
+## Oficina com níveis (T-600)
+
+- Interruptores em `data/economy/flags.tres`: `progressao_desempenho` (aba OFICINA, níveis na corrida/online),
+  `progressao_travas_campanha` (N3/N4/N5 pedem f03/f06/f10), `progressao_sala_igual` (sala "igual" = N3). Desligados =
+  jogo de antes (MECÂNICA). No jogo: Opções > Avançado (build de teste); linha de comando `-- --eco=progressao_desempenho,...`.
+- Código: dados `data/performance/` (`PerfLevelDef`, `tuning.tres` = `PerfTuning`), regras `PerfRules` (interruptor, edição,
+  preço), `PerfCatalog` (níveis), `PerfProfile` (níveis no perfil, por caminhão, migração versionada), `PerfOps` (compra/trava,
+  a MESMA regra no cliente e no servidor: ação `perf_up <categoria>`), `PerfApply` (UM ponto aplica na `TruckSim`, chamado pelo
+  `TruckConfig.apply` com a chave `perf` do descritor), `RivalPerf` (chefe/rival acompanha), `RoomPerf` (sala livre/igual).
+- UI: `ui/garage_perf.gd` (lista + ficha), `perf_bar.gd`, `perf_segments.gd`; `GarageCategories.tabs()` troca MECÂNICA por
+  OFICINA e põe escape/som/buzina na DECORAÇÃO. Textos `perf.*` e falas `mechanic.tab_perf_*`/`perf_*` no i18n.
+- `PerfStats.measure(desc, with_lane, with_brake)` roda o `TruckSim` de verdade; as corridas ficam em cache SEPARADO por parte
+  (aceleração = motor/turbo; frenagem = + freios; troca de faixa = tudo menos chassi). Na garagem: 1ª abertura ~130 ms e
+  tocar em Motor ~85 ms no PC (`tools_dev/measure_garage_perf_t600.gd`); Pneus/Suspensão/Chassi ~14 ms. Teste que prova
+  que o cache dividido dá o mesmo número: `test_shared_runs_are_exactly_the_own_runs`. Escala das barras: `bar_ref` no tuning.
+- Testes: `-- --only=_t600` (34). Regressão com os interruptores ligados sem mexer no flags.tres:
+  `-- --eco-base=progressao_desempenho,progressao_travas_campanha,progressao_sala_igual` (runner) ou
+  `ECO_BASE=... bash tools/run_tests_parts.sh SAIDA.txt`. Rede: `PERF=1 bash tools/net_test.sh` (linha `T600_REDE: OK`).
+- Capturas: `bash tools/capture_t600.sh PASTA {1|1.3|1.35} 1200x540 [lock ready demo engine exhaust oyassan]`; flags de
+  depuração da garagem (só com `--demo`): `--perf-flags`, `--perf=tires:2,engine:3`, `--perf-won=f03,f06`, `--perf-money=N`,
+  `--sel=<categoria>`, `--mech-say=perf_<categoria>` (fala aparece 3,2 s depois, para sair no print dos 6 s).
+- Tabela final: `godot --headless --path game -s res://tools_dev/perf_table_t600.gd -- --out=ABS.md` (em `docs/BALANCEAMENTO.md`).
+- Armadilha: teste que confere "a categoria X não mexe em Y" precisa de `PerfStats.split = false` (senão lê a corrida
+  compartilhada do cache e passa sem medir).

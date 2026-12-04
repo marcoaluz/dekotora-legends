@@ -1037,3 +1037,66 @@ sementes por rota; a direção é sempre a do bot, só os pedais mudam). Médias
 - Pneu raspando (`curve_ratio > 1`): manual 5–42 s por corrida, fundo 16–88 s; **escapar da faixa: 0 s** nos três (o
   caminhão padrão não passa de +30% da velocidade segura). Conclusão: não frear **não custa tempo**, custa carga e conserto.
 - Rodar: `godot --headless --path game -s res://tools_dev/measure_auto_throttle_t465.gd -- --seeds=6 [--solo]`.
+
+## Oficina com níveis (T-600, PROMPT 31 Parte 2, aprovado pelo Marco em 2026-12-03)
+
+Atrás dos interruptores `progressao_desempenho` (aba OFICINA, níveis na corrida e no online), `progressao_travas_campanha`
+(N3/N4/N5 pedem vencer as fases 3/6/10) e `progressao_sala_igual` (regra de sala "igual para todos" = todos em N3), em
+`game/data/economy/flags.tres` (todos desligados = jogo de antes). Dados: `game/data/performance/<categoria>_n<k>.tres`
+(`PerfLevelDef`) e `game/data/performance/tuning.tres` (`PerfTuning`: faixa do chefe por fase, sala igual). Um ponto só
+aplica os níveis na simulação: `PerfApply` (chamado pelo `TruckConfig.apply`), igual no cliente e no servidor.
+
+- **Preço:** o `.tres` guarda o preço base (economia de hoje e a demo: 6.500 / 16.500 / 39.500 / 82.500 ¥); com a
+  `curva_preco` ligada vale ×4 (26.000 / 66.000 / 158.000 / 330.000 ¥ = ×0,3 do PROMPT 31, aprovado). Pago só em iene:
+  gema, VIP e Passe nunca compram nível, nunca dão desconto e nunca pulam trava.
+- **Demo:** níveis 1 a 3 (`perf_max_level = 3` em `data/edition/demo.tres`), economia antiga (preço base).
+- **Velocidade final:** 140 km/h para todos (o turbo melhora a retomada, não o limite).
+- **Escapes, Som e Buzina:** só visual e som; com a Oficina ligada aparecem na DECORAÇÃO.
+- **Chefe acompanha:** nível do chefe = média dos níveis do jogador − 1 + dificuldade (−1/0/+1), preso entre o piso e o
+  teto da fase (tabela da seção 5.2 de `docs/PROGRESSAO.md`); rivais de frete e da corrida rápida = jogador − 1 (mínimo 1).
+
+Tabela medida com o código do jogo (`PerfApply` + `PerfStats`, caminhão `bot_descriptor(3, "base")`, carga padrão; cada
+linha mexe só naquela categoria, as outras em N1; "Tudo junto" = todas no mesmo nível). Gerar de novo:
+`godot --headless --path game -s res://tools_dev/perf_table_t600.gd -- --out=ARQ.md`.
+
+| Categoria | Nível | Nome | Preço base (.tres) | Preço com a curva nova (×4) | Trava | 0–100 | 60–120 | 100–0 | Aderência | Curva fechada | Dano |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pneus | N1 | Pneu de fábrica | 0 ¥ | 0 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 100% |
+| Pneus | N2 | Pneu de estrada | 6.500 ¥ | 26.000 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 104% | 105 km/h | 100% |
+| Pneus | N3 | Pneu esportivo | 16.500 ¥ | 66.000 ¥ | f03 | 25,1 s | 25,0 s | 80,3 m | 110% | 108 km/h | 100% |
+| Pneus | N4 | Pneu de competição | 39.500 ¥ | 158.000 ¥ | f06 | 25,1 s | 25,0 s | 80,3 m | 117% | 112 km/h | 100% |
+| Pneus | N5 | Pneu kaidō | 82.500 ¥ | 330.000 ¥ | f10 | 25,1 s | 25,0 s | 80,3 m | 123% | 114 km/h | 100% |
+| Motor | N1 | 6 cilindros padrão | 0 ¥ | 0 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 100% |
+| Motor | N2 | 6 cilindros acertado | 6.500 ¥ | 26.000 ¥ | - | 23,2 s | 22,2 s | 80,6 m | 98% | 102 km/h | 100% |
+| Motor | N3 | 6 cilindros preparado | 16.500 ¥ | 66.000 ¥ | f03 | 20,4 s | 19,1 s | 79,5 m | 98% | 102 km/h | 100% |
+| Motor | N4 | 6 cilindros de competição | 39.500 ¥ | 158.000 ¥ | f06 | 19,2 s | 17,0 s | 80,2 m | 98% | 102 km/h | 100% |
+| Motor | N5 | V8 | 82.500 ¥ | 330.000 ¥ | f10 | 18,7 s | 15,2 s | 83,0 m | 98% | 102 km/h | 100% |
+| Turbo e escape | N1 | Sem turbo | 0 ¥ | 0 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 100% |
+| Turbo e escape | N2 | Turbo pequeno | 6.500 ¥ | 26.000 ¥ | - | 23,6 s | 22,9 s | 80,3 m | 98% | 102 km/h | 100% |
+| Turbo e escape | N3 | Turbo simples | 16.500 ¥ | 66.000 ¥ | f03 | 22,7 s | 21,4 s | 80,3 m | 98% | 102 km/h | 100% |
+| Turbo e escape | N4 | Turbo grande | 39.500 ¥ | 158.000 ¥ | f06 | 21,9 s | 20,3 s | 80,2 m | 98% | 102 km/h | 100% |
+| Turbo e escape | N5 | Turbo duplo | 82.500 ¥ | 330.000 ¥ | f10 | 21,3 s | 19,3 s | 80,2 m | 98% | 102 km/h | 100% |
+| Freios | N1 | Freio de fábrica | 0 ¥ | 0 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 100% |
+| Freios | N2 | Freio reforçado + freio-motor | 6.500 ¥ | 26.000 ¥ | - | 25,1 s | 25,0 s | 75,6 m | 98% | 102 km/h | 100% |
+| Freios | N3 | Freio a disco | 16.500 ¥ | 66.000 ¥ | f03 | 25,1 s | 25,0 s | 71,7 m | 98% | 102 km/h | 100% |
+| Freios | N4 | Freio ventilado | 39.500 ¥ | 158.000 ¥ | f06 | 25,1 s | 25,0 s | 67,6 m | 98% | 102 km/h | 100% |
+| Freios | N5 | Freio de competição | 82.500 ¥ | 330.000 ¥ | f10 | 25,1 s | 25,0 s | 64,4 m | 98% | 102 km/h | 100% |
+| Suspensão | N1 | Suspensão de fábrica | 0 ¥ | 0 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 100% |
+| Suspensão | N2 | Molas reforçadas | 6.500 ¥ | 26.000 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 104 km/h | 100% |
+| Suspensão | N3 | Amortecedor a gás | 16.500 ¥ | 66.000 ¥ | f03 | 25,1 s | 25,0 s | 80,3 m | 98% | 106 km/h | 100% |
+| Suspensão | N4 | Suspensão a ar | 39.500 ¥ | 158.000 ¥ | f06 | 25,1 s | 25,0 s | 80,3 m | 98% | 108 km/h | 100% |
+| Suspensão | N5 | Suspensão de competição | 82.500 ¥ | 330.000 ¥ | f10 | 25,1 s | 25,0 s | 80,3 m | 98% | 110 km/h | 100% |
+| Chassi e proteção | N1 | Chassi de fábrica | 0 ¥ | 0 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 100% |
+| Chassi e proteção | N2 | Chassi reforçado | 6.500 ¥ | 26.000 ¥ | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 94% |
+| Chassi e proteção | N3 | Longarinas reforçadas | 16.500 ¥ | 66.000 ¥ | f03 | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 88% |
+| Chassi e proteção | N4 | Proteção de aço | 39.500 ¥ | 158.000 ¥ | f06 | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 81% |
+| Chassi e proteção | N5 | Gaiola de proteção | 82.500 ¥ | 330.000 ¥ | f10 | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 75% |
+| Tudo junto | N1 | - | - | - | - | 25,1 s | 25,0 s | 80,3 m | 98% | 102 km/h | 100% |
+| Tudo junto | N2 | - | - | - | - | 22,0 s | 20,3 s | 75,9 m | 104% | 107 km/h | 94% |
+| Tudo junto | N3 | - | - | - | - | 18,8 s | 16,4 s | 70,6 m | 110% | 112 km/h | 88% |
+| Tudo junto | N4 | - | - | - | - | 17,4 s | 14,0 s | 67,2 m | 117% | 118 km/h | 81% |
+| Tudo junto | N5 | - | - | - | - | 17,2 s | 12,2 s | 66,8 m | 122% | 123 km/h | 75% |
+
+Leitura: Pneus mexem só na aderência e na curva; Motor na aceleração e na retomada (o V8 pesa: freia 2,7 m mais longe);
+Turbo na retomada; Freios na frenagem; Suspensão só na curva (perdoa o erro); Chassi só no dano. "Curva fechada" = maior
+velocidade sem perder a faixa na curva de teste; "Dano" = dano recebido numa batida igual.
