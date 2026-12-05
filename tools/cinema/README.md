@@ -45,6 +45,9 @@ Saída em `video/raw/` (fora do Git): `<nome>.avi` (MJPEG + áudio PCM, cortado 
 | `lang` | idioma da interface | `"pt-BR"`, `"en"` |
 | `res` | resolução (padrão 2560x1440) | `"1920x1080"` |
 | `args` | flags extras do jogo | `["--strike-at=4.5"]` (raio aos 4,5 s) |
+| `ff_s` | T-606 vitrine: corre a corrida REAL mais rápido que o tempo até este segundo antes de gravar (mesmos quadros de 1/60 s) | `21.4` |
+| `find`, `scan` | T-606 vitrine: tipo de momento procurado (`rente`, `encostao`, `batida`, `duelo`, `tunel`) e `true` = varre a corrida inteira, anota os momentos e fecha (quem usa é o `tools_dev/showcase_t606.gd`) | `"rente"`, `true` |
+| `out` | T-606: arquivo onde a varredura grava os momentos | caminho absoluto |
 
 ### Câmeras (`cameras`: lista `{"at": segundo, "cam": tipo, ...}`)
 
@@ -65,6 +68,14 @@ lento `ahead_m` metros à frente e segue reto por `dur` segundos: batida com fa�
 Garagem: `tab`, `sub`, `cab`, `body`, `paint`, `slot`, `preview`, `buy` (as mesmas funções dos botões), `view`, `night`,
 `ui`, `spin` (câmera girando, graus/s), `zoom`, `wheels`, e para as fotos `truck`, `frame`, `photo`, `check`.
 Menu: `focus` (lugar do pátio: campaign, freight, garage, multiplayer, quick, shop, settings, diary), `horn`, `ui`.
+
+### Cenas da vitrine (T-606)
+
+`godot --headless --path game -s res://tools_dev/showcase_t606.gd [-- --only=s01 --seeds=6]` roda a corrida real de cada
+cenário (passada rente na serra à noite, encostão e revanche, batida do chefe, duelo na chuva, túnel, largada) com algumas
+sementes, acha o momento no que a simulação contou e grava `shots/s0N_*.json` começando 3 s antes, sem HUD. Tabela em
+`docs/corrida/t606/vitrine/momentos.csv`. Depois grave como qualquer roteiro (`python tools/cinema/record.py shots/s01_....json`).
+Cenário sem momento nas sementes tentadas não gera roteiro (aumente `--seeds`).
 
 ## Arquivos
 

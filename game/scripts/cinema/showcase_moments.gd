@@ -1,0 +1,78 @@
+extends RefCounted
+## T-606 (PROMPT 32 Parte 2 item 13; docs/CORRIDA_E_CHEFES.md 7 "Cenas de trailer"): finds the MOMENTS of a real race for
+## the showcase shots, from what the simulation already reported (never a fabricated crash or overtake). Fed by
+## RaceCinema.on_events every tick of the race (cinema mode, debug builds only; scripts/cinema is not exported).
+## Kinds ("find" of the shot):
+##   rente     an overtake between the player and the rival with < 0.9 m of side clearance (the "apertada" of section 5)
+##   encostao  a side contact between the two followed by an overtake between them within 15 s (the revanche)
+##   batida    the boss (truck 1) hits traffic, an obstacle or the player hard (>= 3 m/s)
+##   duelo     any overtake between the two (the shot picks a rainy stage for "duelo na chuva")
+##   tunel     the player enters a tunnel with the rival less than 40 m away
+## Times are race seconds (sim.time). Every pass and contact between the two is also printed (SHOWCASE_PASS with the side
+## clearance, SHOWCASE_CONTACT) so the showcase can pick the tightest pass when none is under 0.9 m.
+
+const M_PER_X: float = StyleCombo.X_TO_M  # x units -> metres (one lane 0.5 = 3.6 m), like the combo and PassKinds
+const TIGHT_M: float = 0.9
+const REVENGE_S: float = 15.0
+
+var kind: String = ""
+var found: Array[float] = []
+var _contact_t: float = -999.0
+var _contact_victim: int = -1
+var _tunnel_in: Dictionary = {}
+var lines: PackedStringArray = []          # every SHOWCASE_PASS / SHOWCASE_CONTACT line (RaceCinema writes them to "out")
+
+
+func _init(kind_: String) -> void:
+	kind = kind_
+
+
+func feed(sim: RaceSim, evs: Array[Dictionary], route: RouteDef) -> void:
+	if sim.trucks.size() < 2:
+		return
+	var p: TruckSim = sim.trucks[0]
+	var r: TruckSim = sim.trucks[1]
+	for e in evs:
+		var ty: String = String(e.get("type", ""))
+		if ty == "overtake" and _pair(int(e["truck"]), int(e["over"])):
+			var clear_m: float = (absf(p.x - r.x) - TruckSim.WIDTH_X) * M_PER_X
+			_say("SHOWCASE_PASS t=%.1f por=%d folga=%.2f m" % [sim.time, int(e["truck"]), clear_m])
+			if kind == "rente" and clear_m < TIGHT_M:
+				_add(sim.time)
+			elif kind == "duelo":
+				_add(sim.time)
+			elif kind == "encostao" and _contact_victim >= 0 and sim.time - _contact_t <= REVENGE_S:
+				_add(_contact_t)
+				_contact_victim = -1
+		elif ty == "truck" and _pair(int(e["a"]), int(e["b"])):
+			var side: bool = String(e.get("zone_a", "")) in ["left", "right"] or String(e.get("zone_b", "")) in ["left", "right"]
+			_say("SHOWCASE_CONTACT t=%.1f zonas=%s/%s forca=%.1f" % [sim.time, e.get("zone_a", ""), e.get("zone_b", ""), float(e.get("force", 0.0))])
+			if side and float(e.get("force", 0.0)) >= 1.0:
+				_contact_t = sim.time
+				_contact_victim = 0 if r.mass >= p.mass else 1      # the lighter one is shoved
+			if kind == "batida" and float(e.get("force", 0.0)) >= 3.0:
+				_add(sim.time)
+		elif ty == "traffic" and kind == "batida" and int(e.get("truck", -1)) == 1 and float(e.get("force", 0.0)) >= 3.0:
+			_add(sim.time)
+	if kind == "tunel" and route != null:
+		for i in route.tunnels.size():
+			var tn: Vector2 = route.tunnels[i]
+			var inside: bool = p.z >= tn.x and p.z <= tn.x + tn.y
+			if inside and not _tunnel_in.has(i) and absf(r.z - p.z) < 40.0:
+				_add(sim.time)
+			if inside:
+				_tunnel_in[i] = true
+
+
+func _say(line: String) -> void:
+	print(line)
+	lines.append(line)
+
+
+static func _pair(a: int, b: int) -> bool:
+	return (a == 0 and b == 1) or (a == 1 and b == 0)
+
+
+func _add(t: float) -> void:
+	if found.is_empty() or t - found[found.size() - 1] > 5.0:
+		found.append(t)

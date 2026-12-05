@@ -9,6 +9,14 @@ extends RefCounted
 ## Presentation only: the simulation is the normal one (same rules), it just receives the bot's commands.
 
 const CinemaCams := preload("res://scripts/cinema/cinema_cams.gd")
+const ShowcaseMoments := preload("res://scripts/cinema/showcase_moments.gd")   # T-606
+## T-606 showcase (tools_dev/showcase_t606.gd writes the shots): "find" = kind of moment to look for; "scan": true = run
+## the whole race faster than real time, print SHOWCASE_MOMENT lines and quit; "ff_s" = run the race faster than real
+## time up to this race second before drawing (the moment found by the scan minus 3 s). The fast frames are the SAME
+## frames of the race (RaceScene3D._race_frame, 1/60 s each, like the recording at 60 fps), so the race is identical.
+const FF_STEP: float = 1.0 / 60.0
+const SCAN_FRAMES_PER_TICK: int = 900
+const SCAN_LIMIT_S: float = 900.0
 
 var shot: CinemaShot
 var race: Node
@@ -22,6 +30,8 @@ var _going: bool = false
 var _ended: bool = false
 var _quit_in: int = -1
 var _crash_until: float = -1.0
+var _moments: RefCounted = null            # T-606 ShowcaseMoments ("find" of the shot)
+var _ff_done: bool = false
 
 
 func setup(owner: Node, path: String) -> bool:
@@ -30,6 +40,8 @@ func setup(owner: Node, path: String) -> bool:
 	if shot == null:
 		return false
 	cams = CinemaCams.new(self)
+	if String(shot.get_value("find", "")) != "":
+		_moments = ShowcaseMoments.new(String(shot.get_value("find", "")))
 	print("CINEMA shot=%s cena=%s duracao=%.1f s pre=%.1f s inicio=%s" % [shot.name, shot.scene, shot.duration_s, shot.pre_s, shot.start])
 	return true
 
@@ -75,6 +87,10 @@ func tick(dt: float) -> void:
 	if not _going and countdown <= 0.0 and not intro_on:
 		_going = true
 		_rt = 0.0
+		if bool(shot.get_value("scan", false)) or float(shot.get_value("ff_s", 0.0)) > 0.0:
+			_fast_forward()                       # T-606: showcase (scan quits at the end)
+			if _ended:
+				return
 		if shot.start == "go":
 			_mark(shot.pre_s)
 	elif _going:
@@ -89,6 +105,55 @@ func tick(dt: float) -> void:
 			_ended = true
 			_quit_in = 3
 			print("CINEMA_MARK end=%d" % Engine.get_process_frames())
+
+
+## T-606: the race frames up to "ff_s" (or the whole race with "scan") in this one real frame. The last frame is left
+## to the race's own _process (it runs right after this tick), so the sequence of frames is the one of a normal run.
+func _fast_forward() -> void:
+	if _ff_done:
+		return
+	_ff_done = true
+	var scan: bool = bool(shot.get_value("scan", false))
+	var target: float = SCAN_LIMIT_S if scan else float(shot.get_value("ff_s", 0.0))
+	var feel: Object = race.get("_feel")
+	var first: bool = true
+	var t0: int = Time.get_ticks_msec()
+	while _rt + FF_STEP < target and not (_sim().is_over() and scan):
+		if not first:
+			_rt += FF_STEP
+		first = false
+		if feel != null and bool(feel.call("consume_hitstop", FF_STEP)):
+			continue
+		race.call("_race_frame", FF_STEP, FF_STEP)
+	if not first:
+		_rt += FF_STEP
+	var rd: RouteDef = race.get("route") as RouteDef
+	print("SHOWCASE_FF ate=%.2f s em %d ms rota=%s z=%.0f/%.0f m" % [_rt, Time.get_ticks_msec() - t0, rd.id if rd != null else "-",
+		_sim().trucks[_player()].z, _sim().finish_z])
+	if scan:
+		var found: Array = _moments.get("found") if _moments != null else []
+		var out: PackedStringArray = _moments.get("lines") if _moments != null else PackedStringArray()
+		for t in found:
+			out.append("SHOWCASE_MOMENT kind=%s t=%.2f" % [String(shot.get_value("find", "")), float(t)])
+		out.append("SHOWCASE_DONE n=%d fim=%.1f" % [found.size(), _sim().time])
+		for l in out.slice(out.size() - found.size() - 1):
+			print(l)
+		var path: String = String(shot.get_value("out", ""))   # the showcase reads this file (it can stop a stuck run)
+		if path != "":
+			var f := FileAccess.open(path, FileAccess.WRITE)
+			if f != null:
+				f.store_string("
+".join(out) + "
+")
+				f.close()
+		_ended = true
+		_quit_in = 1
+
+
+## T-606: every tick of the race (RaceScene3D._race_frame): the showcase looks for its moment.
+func on_events(evs: Array[Dictionary]) -> void:
+	if _moments != null:
+		_moments.call("feed", _sim(), evs, race.get("route") as RouteDef)
 
 
 func _mark(pre: float) -> void:

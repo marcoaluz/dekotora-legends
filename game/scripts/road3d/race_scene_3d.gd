@@ -1156,30 +1156,7 @@ func _process(delta: float) -> void:
 		return
 	var racing: bool = _countdown <= 0.0 and (not sim.is_over() or _over_time < _end_delay())
 	if racing:
-		var cmd: Commands = input.poll()
-		if _autoplay:
-			cmd = Commands.make(0.0, 1.0, 0.0)
-		if _demo.active():
-			cmd = _demo.command(sim.time)
-		if _cine != null:
-			cmd = _cine.call("command", delta)          # T-515: bot de referencia + eventos do roteiro
-		if sim.is_over():
-			cmd = Commands.make(0.0, 0.0, 0.35)          # passou da linha: deixa o caminhao frear sozinho
-		sim.set_command(player, cmd)
-		_steer_smooth = lerpf(_steer_smooth, cmd.steer, minf(8.0 * dt, 1.0))
-		_acc += dt                                   # T-594: a corrida nunca espera na ultrapassagem (era dt * escala da pausa)
-		while _acc >= RaceSim.FIXED_DT:
-			for k in _prev.size():
-				_prev[k] = Vector2(sim.trucks[k].z, sim.trucks[k].x)
-			for b in _bots.size():
-				sim.set_command(b + 1, _bots[b].command_for(sim, b + 1, RaceSim.FIXED_DT))
-			sim.step()
-			var evs: Array[Dictionary] = sim.drain_events()
-			if _dopamine != null:
-				evs.append_array(_dopamine.after_step(evs))   # T-321: combo (le a sim; o rival reage a ele na fala)
-			evs.append_array(_voice.after_step(evs))      # T-276: quem fala (offline; online e o servidor)
-			_handle_events(evs)
-			_acc -= RaceSim.FIXED_DT
+		_race_frame(delta, dt)
 	elif _countdown <= 0.0 and sim.is_over():
 		sim.park_all()                               # T-353: no more ticks: wheels stop and engines idle with the trucks
 	var alpha: float = clampf(_acc / RaceSim.FIXED_DT, 0.0, 1.0)
@@ -1232,6 +1209,38 @@ func _refresh_auto_throttle() -> void:
 	var on: bool = AutoThrottle.active(bool(Settings.auto_throttle), online, gs.profile)
 	input.auto_throttle = on
 	_hud.auto_throttle = on
+
+
+## One frame of the offline race: the player's command and the fixed ticks of the simulation with their events.
+## T-606: its own function so the showcase (cinema mode, debug builds only) can run the SAME frames faster than real
+## time (RaceCinema fast-forward); the game calls it once per frame, exactly as before.
+func _race_frame(delta: float, dt: float) -> void:
+	var cmd: Commands = input.poll()
+	if _autoplay:
+		cmd = Commands.make(0.0, 1.0, 0.0)
+	if _demo.active():
+		cmd = _demo.command(sim.time)
+	if _cine != null:
+		cmd = _cine.call("command", delta)          # T-515: bot de referencia + eventos do roteiro
+	if sim.is_over():
+		cmd = Commands.make(0.0, 0.0, 0.35)          # passou da linha: deixa o caminhao frear sozinho
+	sim.set_command(player, cmd)
+	_steer_smooth = lerpf(_steer_smooth, cmd.steer, minf(8.0 * dt, 1.0))
+	_acc += dt                                   # T-594: a corrida nunca espera na ultrapassagem (era dt * escala da pausa)
+	while _acc >= RaceSim.FIXED_DT:
+		for k in _prev.size():
+			_prev[k] = Vector2(sim.trucks[k].z, sim.trucks[k].x)
+		for b in _bots.size():
+			sim.set_command(b + 1, _bots[b].command_for(sim, b + 1, RaceSim.FIXED_DT))
+		sim.step()
+		var evs: Array[Dictionary] = sim.drain_events()
+		if _dopamine != null:
+			evs.append_array(_dopamine.after_step(evs))   # T-321: combo (le a sim; o rival reage a ele na fala)
+		evs.append_array(_voice.after_step(evs))      # T-276: quem fala (offline; online e o servidor)
+		_handle_events(evs)
+		if _cine != null:
+			_cine.call("on_events", evs)            # T-606: the showcase looks for its moment (debug builds only)
+		_acc -= RaceSim.FIXED_DT
 
 
 func _process_online(dt: float) -> void:
