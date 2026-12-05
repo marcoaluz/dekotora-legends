@@ -122,6 +122,7 @@ static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:
 		OptionsKit.toggle(grid, Tr.t("options.fx_motion_blur"), s.fx_motion_blur, func(on: bool) -> void: s.fx_motion_blur = on)
 	OptionsKit.hint(g, Tr.t("options.fx_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.comfort"))
+	g.name = "ComfortGroup"                      # T-610: capturas (--options-scroll=comfort) acham o grupo
 	var all_sw: MetalSwitch = null
 	if ReduceEffects.enabled():                  # T-606: "Reduzir efeitos" (chave unica; so com corrida_cinematica)
 		all_sw = OptionsKit.toggle(g, Tr.t("options.fx_reduce_all"), s.fx_reduce_all, func(on: bool) -> void:

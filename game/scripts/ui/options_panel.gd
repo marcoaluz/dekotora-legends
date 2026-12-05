@@ -7,7 +7,7 @@ extends Control
 ## metal, barras de LED, blocos de nível, teclas); VOLTAR em tecla no rodapé, sempre visível. Sem neon: nenhuma ação
 ## aqui é "a" ação da tela. As opções, os valores padrão, as chaves do Settings e o que cada uma faz não mudaram.
 ## Na pausa (árvore pausada) a corrida fica escurecida atrás das placas. Textos via Tr.t (game/data/i18n/).
-## Depuração/capturas: --options-tab=controls|graphics|audio|account|advanced, --options-scroll=end.
+## Depuração/capturas: --options-tab=controls|graphics|audio|account|advanced, --options-scroll=end|comfort (comfort = grupo Conforto, T-610).
 
 signal back_pressed
 signal profile_changed
@@ -77,7 +77,22 @@ func _ready() -> void:
 	(_tabs[first] as Button).grab_focus.call_deferred()
 	if "--options-scroll=end" in OS.get_cmdline_user_args():   # T-314 capturas: o fim da aba (Modo Criador)
 		get_tree().create_timer(0.5).timeout.connect(func() -> void: (ui["scroll"] as ScrollContainer).scroll_vertical = 100000)
+	if "--options-scroll=comfort" in OS.get_cmdline_user_args():   # T-610 capturas: rola ate o grupo Conforto (Reduzir efeitos)
+		get_tree().create_timer(0.5).timeout.connect(_scroll_to_comfort)
 	GarageKitBars.intro.call_deferred(ui)
+
+
+## T-610 (depuração/capturas): rola a aba até o grupo Conforto, com o título do grupo visível no topo.
+func _scroll_to_comfort() -> void:
+	var scroll: ScrollContainer = ui.get("scroll") as ScrollContainer
+	var group: Node = find_child("ComfortGroup", true, false)
+	if scroll == null or group == null or not (group.get_parent() is Control):
+		return
+	var panel: Control = group.get_parent() as Control     # o painel do grupo
+	var head: Node = panel.get_parent().get_child(panel.get_index() - 1)   # o título gravado, logo acima
+	var target: Control = head as Control if head is Control else panel
+	var offset: float = target.get_global_rect().position.y - scroll.get_global_rect().position.y
+	scroll.scroll_vertical = int(scroll.scroll_vertical + offset) - 4
 
 
 ## The steel plate on the left with one panel key per tab.
