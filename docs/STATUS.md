@@ -37,8 +37,8 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   rare_roofs_t382, t347_exhaust, text_tone_t362 glifo, truck_feel_t219) + 1 desta tarefa (exclamação em
   `race.pass.tight`, corrigida: `text_tone` volta a só a falha antiga). `old_names_t380` agora passa. Vitrine: 3 de 6
   cenas acharam o momento em 5 sementes (`docs/corrida/t606/vitrine/momentos.csv`).
-- Falta: whoosh com som próprio (hoje o do
-  Passing mais grave); online não classifica as ultrapassagens (a sala do servidor não liga `PassKinds`); vitrine: com 2
+- Falta: (whoosh com som próprio: FEITO na T-612, `pass_whoosh`;
+  erro get_visible_rect da corrida fora da árvore: corrigido na T-613); online não classifica as ultrapassagens (a sala do servidor não liga `PassKinds`); vitrine: com 2
   caminhões nas rotas reais a passada rente e o encostão quase não acontecem nas sementes tentadas (ver
   `docs/corrida/t606/vitrine/momentos.csv`). Etapa 3: ajuste fino com o Marco jogando.
 - Commits "corrida (7/N)…(18/N)", sem push.

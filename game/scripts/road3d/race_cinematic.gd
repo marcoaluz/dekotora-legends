@@ -15,7 +15,7 @@ extends Node
 ##   lightning lights the nearest rival when he is < 40 m (RainStorm.flash) ................... fx_reduce_flash
 ##   at most 1 dramatic moment (whoosh + slow sound) every 20 s, never in the second after a hit of yours or during
 ##   your lane change. Rule F: nothing covers the road, the mirrors or the rival; the camera never changes angle.
-## Real slow motion only in the replay (item 9). The whoosh reuses passing_flash (pitch down) until a sound of its own.
+## Real slow motion only in the replay (item 9). T-612: the whoosh is its own ElevenLabs sound (pass_whoosh).
 
 const KICK_FOV: float = 3.0
 const KICK_S: float = 0.4
@@ -25,7 +25,8 @@ const TIGHT_M: float = 0.9
 const M_PER_X: float = StyleCombo.X_TO_M  # x units -> metres (one lane 0.5 = 3.6 m), like the combo and PassKinds
 const HAPTIC_TIGHT_MS: float = 22.0
 const DOPPLER_MAX: float = 0.10
-const WHOOSH := "passing_flash"
+const WHOOSH := "pass_whoosh"
+const WHOOSH_DB: float = -14.0             # T-612: the file is ~17 dB louder than passing_flash
 const SLOW_S: float = 0.6
 const SLOW_SCALE: float = 0.8
 const DRAMA_GAP_S: float = 20.0
@@ -174,7 +175,7 @@ func _drama() -> void:
 	if not quiet and is_inside_tree():
 		var bus: Node = get_tree().root.get_node_or_null("AudioBus")
 		if bus != null:
-			bus.play_sfx(WHOOSH, -6.0, 0.72)
+			bus.play_sfx(WHOOSH, WHOOSH_DB)
 
 
 func _update_slow(dt: float) -> void:

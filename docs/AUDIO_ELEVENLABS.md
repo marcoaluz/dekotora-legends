@@ -115,6 +115,7 @@ Mapa no código: `ExhaustDef.sound_profile` (`game/data/engines/exh_*.tres`) e `
 | `horn_dual_tone.wav` | 3 s | Two-tone truck air horn with a high trumpet and a low trumpet sounding together, long sustained loud blast, steady |
 | `horn_musical_dekotora.wav` | 3 s | Japanese dekotora truck musical air horn playing a fast festive melody of eight rising and falling notes, loud bright trumpets |
 | `passing_flash.wav` | 0,5 s | Quick electric click and whoosh of high beam headlights flashing |
+| `pass_whoosh.wav` | 1 s | Huge truck passing extremely close at high speed, short deep air whoosh pass-by with a doppler sweep from left to right, heavy wind rush, no engine, no horn, silence after |
 | `cargo_rattle_loop.wav` | 3 s | Loose cargo shaking and rattling inside a metal truck box, steady, seamless loop |
 | `steel_plate_clank.wav` | 0,5 s | Heavy truck tire rolling fast over a loose steel road plate at road works, loud metallic clank and bang |
 | `turn_signal_tick.wav` | 0,5 s | Single click of a truck turn signal flasher relay heard inside the cab, one short dry plastic tick at the very start, isolated, no reverb, silence after the click |

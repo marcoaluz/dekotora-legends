@@ -68,7 +68,8 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
    - chegada com menos de 0,3 s de diferença: **PHOTO-FINISH** com a foto da chegada no canto da tela de resultado.
    - Opções > Gráficos > Conforto: **Reduzir efeitos** liga tudo de uma vez (sem linhas de velocidade, vibração, faíscas
      e pausa dramática; tremor, clarões e efeitos da interface reduzidos). Desligar volta cada chave ao padrão.
-   - O "whoosh" usa por enquanto o som do Passing mais grave (não gastei créditos): se quiser um som próprio, me avise.
+   - T-612: o "whoosh" agora é um som próprio (`pass_whoosh`, ElevenLabs). Se estiver alto, baixo ou feio, me diga;
+     as outras 2 versões geradas estão em `docs/corrida/t612/` (v2 e v3) para você ouvir e escolher.
 7. **Ultrapassagens com peso**: ao passar um caminhão aparece a faixa **ULTRAPASSAGEM LIMPA** (mais de 1,5 m de folga),
    **APERTADA** (menos de 0,9 m sem encostar: vale +2 no combo) ou **FORÇADA · −CARGA** (encostou: vale −2 e custa 1% de
    carga a quem passou). Passar na faixa do lado, no centro dela, dá 1,08 m: é "normal" e não mostra faixa. Arco no canto
