@@ -21,6 +21,8 @@ var _dialog: FileDialog
 var _view: String = ""
 var quiet: bool = false                        # tests: no sounds
 
+const RivalEditorDebug := preload("res://scripts/creator/rival_editor_debug.gd")   # T-609: debug flags
+
 
 func _ready() -> void:
 	gs = get_node("/root/GameState")
@@ -63,17 +65,8 @@ func _ready() -> void:
 		say(Tr.t("creator.msg.read_only"))
 	DebugShot.force_window(self)
 	DebugShot.arm(self)
-	if "--editor-sizes" in OS.get_cmdline_user_args():   # depuracao: o que alarga a tela
-		get_tree().create_timer(1.0).timeout.connect(_print_sizes)
-
-
-func _print_sizes() -> void:
-	var all: Array = []
-	for c in find_children("*", "Control", true, false):
-		all.append([(c as Control).get_combined_minimum_size().x, String(get_path_to(c))])
-	all.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
-	for i in mini(40, all.size()):
-		print("SIZE %.0f %s" % [float(all[i][0]), String(all[i][1])])
+	if RivalEditorDebug.wants_sizes():   # depuracao: o que alarga a tela (T-609: em rival_editor_debug.gd)
+		get_tree().create_timer(1.0).timeout.connect(RivalEditorDebug.print_sizes.bind(self))
 
 
 ## The game theme in a smaller size: this screen is for the PC with a mouse (lots of fields).
@@ -105,12 +98,13 @@ static func dense_theme() -> Theme:
 	return t
 
 
+## Applies --editor-select / --editor-view (parsed in rival_editor_debug.gd).
 func _args() -> void:
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--editor-select="):
-			RivalSession.current_id = a.substr(16)
-		elif a.begins_with("--editor-view="):
-			_view = a.substr(14)
+	var args: Dictionary = RivalEditorDebug.parse_args(OS.get_cmdline_user_args())
+	if args.has("select"):
+		RivalSession.current_id = String(args["select"])
+	if args.has("view"):
+		_view = String(args["view"])
 
 
 func _toolbar() -> HBoxContainer:
