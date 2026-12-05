@@ -243,7 +243,7 @@ func test_freeze_writes_the_report() -> void:
 	var out: Dictionary = RivalReport.freeze(TMP + "REPORT_RIVAIS.md")
 	check(bool(out["ok"]), "grava o relatorio")
 	var md: String = FileAccess.get_file_as_string(TMP + "REPORT_RIVAIS.md")
-	for t in ["Trovão Rosa", "Daigo Tanaka", "Poder de cada nível", "cap. 1 etapa 4 chefe", "Problemas"]:
+	for t in ["Sakura Tachibana", "Daigo Tanaka", "Poder de cada nível", "cap. 1 etapa 4 chefe", "Problemas"]:
 		check(t in md, "relatorio cita %s" % t)
 	check_eq(int(out["result"]["total"]), RivalCatalog.ids().size(), "todos os rivais")
 	_done()

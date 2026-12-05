@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_cd")
 id = &"trovao_rosa"
-display_name = "Trovão Rosa"
-nickname = ""
+display_name = "Sakura Tachibana"
+nickname = "Trovão Rosa"
 kanji = "桜"
 role = &"rival"
 model = ""

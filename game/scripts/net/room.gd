@@ -208,7 +208,7 @@ func _build_race(seed_: int) -> void:
 		race_loadouts[idx] = RoomPerf.loadout_for(m.loadout, perf_rule)   # T-600: "igual" = todos no N3 (copia)
 		TruckConfig.apply(sim.trucks[idx], race_loadouts[idx])
 		slot += 1
-	var names: Array[String] = ["Trovão Rosa", "Dragão de Aço", "Lua Cromada"]
+	var names: Array[String] = ["Sakura Tachibana", "Tetsuji Tatsumi", "Hikaru Tsukishima"]   # T-615: name; the nickname is the title
 	# T-604: the server's switch ritmo_disputa (and rivais_adaptativos): the BOTS fight to the end and learn from the humans.
 	# Between humans nothing of this applies (only bots get a brain; the model only watches humans). The clients only see
 	# the bots' positions, signals and lights in the snapshot, as before: no protocol change.

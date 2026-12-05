@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_4qyxq")
 id = &"rival_urban"
-display_name = "Dragão de Aço"
+display_name = "Tetsuji Tatsumi"
 paint = Color(0.22745098, 0.4509804, 0.8392157, 1)
 part_ids = PackedStringArray("fb_box_amber", "mirror_stay_box", "deck_cap_trio", "rb_torpedo", "visor_lamp_row", "underglow_dash")
 taunt_key = "rival.rival_urban.taunt"
@@ -14,6 +14,7 @@ crest = "T"
 min_fame = 20
 min_destaque = 40
 refuse_key = "rival.rival_urban.refuse"
+title_key = "rival.rival_urban.title"
 body = "dump"
 voice = "yankii_m35"
 slot = 10

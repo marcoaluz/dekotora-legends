@@ -4747,7 +4747,7 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 ## Nomes dos 3 rivais comuns (T-614, Marco 2026-12-05)
 
 - Um jovem, uma mulher e um homem mais velho. O nome antigo vira apelido, como nos chefes:
-  Sakura Tachibana "Trovão Rosa" (mulher, ~30), Tetsuji Ryūzaki "Dragão de Aço" (mais velho, ~58) e
+  Sakura Tachibana "Trovão Rosa" (mulher, ~30), Tetsuji Tatsumi "Dragão de Aço" (mais velho, ~58) e
   Hikaru Tsukishima "Lua Cromada" (jovem, ~20). Prompts das imagens ajustados em docs/IMAGENS_RIVAIS.md.
 - Por enquanto só nos documentos; no jogo aparecem só os apelidos até o Marco pedir. As vozes de hoje
   (yankii_m35 e reigi_m30) são de 35 e 30 anos e não batem com as idades novas de Tetsuji e Hikaru.
