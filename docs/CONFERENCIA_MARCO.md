@@ -46,6 +46,41 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 6. Desligue os interruptores: nenhuma dessas falas toca e a corrida é a de antes.
 7. Japonês das 64 falas: pendente de revisão de nativo (`docs/REVISAO_JAPONES.md`).
 
+### T-606 (etapa 2, resto: telas, efeitos e ultrapassagens) · A CONFERIR (PC)
+
+1. Rode com F5. Opções > Avançado > "Economia nova (teste)": ligue os 4 de antes e também **Corrida cinematográfica** e
+   **Ultrapassagens com peso** (ou `-- --eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa`).
+2. **Abertura do duelo** (Campanha > fase 1): acima da faixa do jogador aparece o quadro **ESTILO DO CHEFE** com o nome
+   do estilo do Daigo, 3 barras (aceleração, curva, peso) e a dica de como vencer. Print: `docs/corrida/t606/`.
+3. **Diário**: nova página dos chefes, na ordem da Campanha. Chefe ainda não vencido mostra só a dica; vencido ganha o
+   carimbo VENCIDO, a assinatura dele e "Como vencer".
+4. **Dificuldade dos rivais** (Opções > Controles; também na Corrida Rápida e no briefing da Campanha): Fácil, Normal,
+   Difícil e **Chefão**. O Chefão fica apagado (passe o mouse: diz por quê) até você zerar a Campanha.
+5. **Editor de rivais** (Criador): abra a ficha de um rival, role até **COMPORTAMENTO**. Mude agressividade, defesa de
+   faixa etc. (o que fica igual ao perfil não é gravado), escolha uma fase e clique **▶ Testar**: em poucos segundos sai
+   um gráfico de 60 s (linha amarela = distância; risquinhos rosa = o que o rival fez) e a lista dos eventos.
+6. **Corrida cinematográfica** (só imagem e som; a corrida é a mesma, testado bit a bit):
+   - a câmera abre um pouco (+3°) quando você entra no vácuo e quando termina uma ultrapassagem; na contagem ela se aproxima;
+   - colado atrás de outro caminhão o vento sobe;
+   - passada rente (menos de 0,9 m) contra caminhão: vibração (celular), um "whoosh" e o som fica lento por 0,6 s
+     (no máximo 1 vez a cada 20 s, nunca logo depois de você bater nem trocando de faixa);
+   - entrando no túnel a tela escurece um instante; na chuva o raio ilumina o rival se ele estiver a menos de 40 m;
+   - chegada com menos de 0,3 s de diferença: **PHOTO-FINISH** com a foto da chegada no canto da tela de resultado.
+   - Opções > Gráficos > Conforto: **Reduzir efeitos** liga tudo de uma vez (sem linhas de velocidade, vibração, faíscas
+     e pausa dramática; tremor, clarões e efeitos da interface reduzidos). Desligar volta cada chave ao padrão.
+   - O "whoosh" usa por enquanto o som do Passing mais grave (não gastei créditos): se quiser um som próprio, me avise.
+7. **Ultrapassagens com peso**: ao passar um caminhão aparece a faixa **ULTRAPASSAGEM LIMPA** (mais de 1,5 m de folga),
+   **APERTADA** (menos de 0,9 m sem encostar: vale +2 no combo) ou **FORÇADA · −CARGA** (encostou: vale −2 e custa 1% de
+   carga a quem passou). Passar na faixa do lado, no centro dela, dá 1,08 m: é "normal" e não mostra faixa. Arco no canto
+   do retrovisor: **vermelho** quando alguém fica colado atrás (menos de 15 m, mais de 1,5 s), **laranja** quando você está
+   colado em alguém; ícone de **vento** ao lado do velocímetro no vácuo (e a câmera abre 2°). Print: `docs/corrida/t606/hud_pressao_vacuo.png`
+   (arcos e ícone acesos à força para a foto).
+8. **Vitrine** (cenas de trailer, só no PC): `godot --headless --path game -s res://tools_dev/showcase_t606.gd` procura os
+   momentos em corridas reais e grava os roteiros `tools/cinema/shots/s0N_*.json` (tabela: `docs/corrida/t606/vitrine/momentos.csv`).
+   Gravar o vídeo: `python tools/cinema/record.py tools/cinema/shots/s03_batida_chefe.json` (o mesmo do trailer).
+9. Desligue os interruptores: nada disso aparece e a corrida é a de antes.
+10. **Replay de 8 s** na tela de resultado: ainda não feito (é o último item da etapa 2).
+
 
 ## T-541 · idade, regras, responsável, termos e aviso de luzes (2026-11-30) — A CONFERIR (PC e celular)
 - Folha para olhar primeiro: `docs/capturas_t541/comparativo_t541.png` (a tela de título e a de entrada ao lado de cada

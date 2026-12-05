@@ -2638,3 +2638,35 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
   5. Fala nova de chefe sem áudio deixa `test_voices_t461`/`boss_voices_t483` vermelhos até importar o áudio
      (`VoiceReady.complete` exige duração de toda fala da corrida).
 
+
+### Etapa 2 (T-606), resto: telas, editor, vitrine, efeitos, ultrapassagens
+
+- Interruptores novos: `corrida_cinematica` e `corrida_intensa` (`EconomyFlags.NAMES`, `flags.tres`, Opções > Avançado
+  com `options.eco.<nome>`). Todos os 6 da corrida juntos: `--eco-base=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa`.
+- Telas: `DuelStyleCard` (quadro ESTILO DO CHEFE na abertura; `DuelCards.style_of`), `DiaryBosses` (`--diary-demo=bosses`),
+  `RivalDifficulty` (perfil `rival_difficulty` 0..3, Chefão = 3 só com a Campanha zerada; grava também o
+  `Settings.boss_difficulty` antigo) + `RivalDifficultyRow` (Opções, Corrida Rápida, briefing).
+- Editor: `RivalDef.behavior_tweaks` (só o que difere do perfil base) -> `RivalBehavior.with_tweaks`; `RaceAISetup.boss_behavior(prof, nivel, rv)`.
+  `RivalBehaviorView` (seção COMPORTAMENTO) e `RivalBehaviorTest.run(rv, fase, 60)` (corrida pura, semente 7001, piloto =
+  `BotDriver` HARD). Print: `-- --creator --editor-select=boss_kanto_02 --editor-view=behavior --shot=ARQ`.
+- Vitrine: `RaceScene3D._race_frame(delta, dt)` = um quadro da corrida offline (o modo cinema chama várias vezes por
+  quadro real para avançar a corrida REAL: chaves `ff_s`, `scan`, `find`, `out` do roteiro; `RaceCinema.on_events` +
+  `scripts/cinema/showcase_moments.gd`). Orquestrador `tools_dev/showcase_t606.gd` (processo filho por semente, para em 150 s).
+- Efeitos: `RaceCinematic` (road3d, anexado em `_setup_dopamine` só com o interruptor; `fov_offset`, `on_event`, `update`,
+  `add_photo`); `DieselMix.doppler_max` (0,06 -> 0,10 enquanto anexado, volta no `_exit_tree`); `RaceAudio.extra_wind_db`
+  / `slip_wind_db`; som "lento" = `AudioServer.playback_speed_scale` (volta a 1,0 sozinho). `ReduceEffects.apply(settings, on)`
+  = "Reduzir efeitos" (`Settings.fx_reduce_all`).
+- Ultrapassagens: `PassKinds` (sim; `RaceSim.pass_kinds`, null = desligado) põe `kind`/`clear_m` no evento `overtake`;
+  `StyleCombo` lê `kind` (tight +2, forced −2); `RaceIntense` (banner, FOV +2 no vácuo) + `IntenseHud` (arco de pressão no
+  canto do retrovisor, vento ao lado do velocímetro; `--intense-demo` acende tudo para print). Online a sala não classifica.
+- Testes: `-- --only=t606` (33), `cinematica_t606` (bit a bit com e sem efeitos), `intensa_t606`.
+- Armadilhas:
+  6. Corrida do `race3d.tscn` em teste NÃO é determinística entre instâncias: os eventos de pista saem de `randi()`
+     (`RaceDemo.track_events`). Para comparar duas corridas, `seed(N)` antes de instanciar a cena.
+  7. `gs.new_profile()` recarrega os interruptores: chame `EconomyFlags.use_for_tests` DEPOIS dele.
+  8. Objeto liberado vira `null` na comparação: leia `race.get("_x") != null` ANTES do `race.free()`.
+  9. `RaceSim.add_truck(z, x)` (z primeiro). Faixa vizinha no centro = 1,08 m de folga (`StyleCombo.X_TO_M` 7,2;
+     `TruckSim.WIDTH_X` 0,35): "limpa" (> 1,5 m) só pulando faixa ou fora do centro.
+  10. O modo cinema sem `route` usa a pista de TESTE (2,9 km): todo roteiro de corrida precisa de `route` (e `--route=` no processo).
+  11. Mexer num `class_name` novo com um processo do Godot rodando em segundo plano: o filho pode abrir antes do `--import`
+      e travar no erro de script (parece "corrida travada").

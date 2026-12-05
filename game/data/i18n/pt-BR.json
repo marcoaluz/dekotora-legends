@@ -2992,6 +2992,6 @@
  "options.eco.corrida_intensa": "Ultrapassagens com peso: limpa, apertada, forçada; aviso de pressão no retrovisor e ícone de vácuo",
  "race.photo_finish": "PHOTO-FINISH · %s s",
  "race.pass.clean": "ULTRAPASSAGEM LIMPA",
- "race.pass.tight": "ULTRAPASSAGEM APERTADA!",
+ "race.pass.tight": "ULTRAPASSAGEM APERTADA",
  "race.pass.forced": "ULTRAPASSAGEM FORÇADA · −CARGA"
 }

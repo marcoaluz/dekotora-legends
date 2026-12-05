@@ -2992,6 +2992,6 @@
  "options.eco.corrida_intensa": "Weighty overtakes: clean, tight, forced; pressure warning on the mirror and slipstream icon",
  "race.photo_finish": "PHOTO FINISH · %s s",
  "race.pass.clean": "CLEAN OVERTAKE",
- "race.pass.tight": "TIGHT OVERTAKE!",
+ "race.pass.tight": "TIGHT OVERTAKE",
  "race.pass.forced": "FORCED OVERTAKE · −CARGO"
 }
