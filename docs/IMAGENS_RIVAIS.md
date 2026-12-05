@@ -7,8 +7,12 @@ intocável é de 150. Gerar quando houver créditos, pela sessão do Claude (MCP
 Nomes (Marco 2026-12-05, T-614): um jovem, uma mulher e um homem mais velho. Cada rival ganha nome e sobrenome,
 e o nome antigo vira o apelido, como nos chefes (ex.: Reika Nakamura, apelido "Gótica"):
 Sakura Tachibana "Trovão Rosa" (mulher, ~30), Tetsuji Tatsumi "Dragão de Aço" (mais velho, ~58; tetsu = ferro,
-tatsu = dragão) e Hikaru Tsukishima "Lua Cromada" (jovem, ~20; tsuki = lua, hikaru = brilhar). Ainda só no documento:
-no jogo continuam aparecendo só os apelidos.
+tatsu = dragão) e Hikaru Tsukishima "Lua Cromada" (jovem, ~20; tsuki = lua, hikaru = brilhar). No jogo desde a T-615
+(nome em cima, apelido embaixo).
+
+**Sem expressões (Marco 2026-12-05):** os rivais comuns terão só UMA imagem cada, usada como foto pequena (retrato
+recortado no busto) e foto grande (abertura da corrida). Custo: 6 créditos por rival = **18 os 3** (até ~36 se
+precisar repetir). A seção 2 (expressões) não se aplica a eles.
 
 Limite: não existe limite de imagens por tipo de personagem. O único limite são os créditos.
 
