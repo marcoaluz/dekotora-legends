@@ -22,6 +22,7 @@ const DRAFT_BUILD: float = 0.7         # por segundo
 var traffic: TrafficSim
 var collision := Collision.new()
 var events: Array[Dictionary] = []     # eventos para a apresentacao (esvazie com drain_events)
+var pass_kinds: PassKinds = null       # T-606 (corrida_intensa): tipo de cada ultrapassagem; null = desligado
 
 
 func _init(track_: Track = null, traffic_density: int = -1, seed_: int = 1234) -> void:
@@ -77,6 +78,8 @@ func step(dt: float = FIXED_DT) -> void:
 			for c in traffic.cars:
 				c.x = EventContact.wall_x(track.events, c.x, c.z, c.length, c.width_x * 0.5, dt)
 	_update_draft_and_passing(dt)
+	if pass_kinds != null:
+		pass_kinds.observe(self, events)
 	_update_overtakes()
 	_update_finish()
 	time += dt
@@ -158,6 +161,8 @@ func _update_overtakes() -> void:
 			if _prev_ahead.has(key) and not bool(_prev_ahead[key]) and ahead_now:
 				trucks[i].overtakes += 1
 				events.append({"type": "overtake", "truck": i, "over": j})
+				if pass_kinds != null:
+					pass_kinds.classify(self, events[events.size() - 1])
 			if ahead_now:
 				_prev_ahead[key] = true
 			elif behind_now:

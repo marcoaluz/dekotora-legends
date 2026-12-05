@@ -110,6 +110,7 @@ var _voice: VoiceRace                   # T-276: vozes dos rivais e botao de voz
 var _rival_wanted: int = 0              # T-394: nivel pedido do caminhao do rival (RivalAppearance.duel_context)
 var _dopamine: RaceDopamine             # T-321: combo de estilo, pausa dramatica e vibracao (so apresentacao)
 var _cinematic: RaceCinematic           # T-606: momentos cinematograficos (corrida_cinematica; so imagem e som)
+var _intense: RaceIntense               # T-606: tipos de ultrapassagem, pressao e vacuo (corrida_intensa)
 var _fov_punch: float = 0.0             # T-321: graus tirados do FOV neste quadro (soco da pausa dramatica)
 var _cockpit: CockpitGlue               # T-325: camera de dentro da cabine (F / botao do volante); so apresentacao, local
 # T-462: the build runs in steps (StagedBuild); these were the locals of the one long _ready they share
@@ -754,6 +755,9 @@ func _setup_dopamine(tunnels: Array[Vector2]) -> void:
 		_cinematic.storm = _storm
 		_cinematic.tunnel = _tunnel
 		_cinematic.trucks = _trucks
+	_intense = RaceIntense.attach(self, sim, player, _hud, online)   # T-606: null com corrida_intensa desligado
+	if _intense != null:
+		_intense.audio = _audio
 
 
 ## Corrida online: monta os caminhoes do grid recebido do servidor (pecas, tinta, bots).
@@ -1158,6 +1162,8 @@ func _process(delta: float) -> void:
 		_dopamine.update(dt)                         # T-321 soco da camera; T-594: a corrida nunca espera (sem congelar)
 	if _cinematic != null:
 		_cinematic.update(dt)                        # T-606: kick de FOV, vento, som lento, tunel, raio no rival
+	if _intense != null and sim != null:
+		_intense.update(dt)                          # T-606: arco de pressao, icone e FOV do vacuo
 	if online:
 		_process_online(dt)
 		return
@@ -1328,6 +1334,8 @@ func _handle_events(events: Array[Dictionary]) -> void:
 			_dopamine.on_event(e)                    # T-321: combo no HUD, sons, vibracao e pausa dramatica
 		if _cinematic != null:
 			_cinematic.on_event(e)                   # T-606: momentos cinematograficos (so imagem e som)
+		if _intense != null:
+			_intense.on_event(e)                     # T-606: faixa do tipo de ultrapassagem
 		if _debug_events:
 			print("EVENTO frame=%d %s" % [Engine.get_frames_drawn(), e])
 		match String(e["type"]):
@@ -1440,8 +1448,9 @@ func _update_camera(dt: float) -> void:
 	if _dopamine != null and _countdown <= 0.0 and not _result_shown:
 		_fov_punch = _dopamine.fov_punch()               # T-321: soco da pausa dramatica (so a camera)
 		_cam.fov -= _fov_punch
-	if _cinematic != null and not _result_shown and (_intro == null or not _intro.running()):
-		var kick: float = _cinematic.fov_offset(_countdown)   # T-606: kick de FOV e travelling da contagem (so a camera)
+	if (_cinematic != null or _intense != null) and not _result_shown and (_intro == null or not _intro.running()):
+		var kick: float = _cinematic.fov_offset(_countdown) if _cinematic != null else 0.0   # T-606: kick e travelling
+		kick += _intense.fov_offset() if _intense != null and _countdown <= 0.0 else 0.0     # T-606: vacuo +2 graus
 		_fov_punch -= kick
 		_cam.fov += kick
 

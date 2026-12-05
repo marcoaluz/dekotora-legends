@@ -22,6 +22,8 @@ const PASS_POINTS: int = 1
 const CLOSE_POINTS: int = 3
 const RIVAL_POINTS: int = 3
 const BOSS_POINTS: int = 5
+const TIGHT_BONUS: int = 2                # T-606 (corrida_intensa): tight overtake (< 0.9 m, no contact) +2
+const FORCED_MINUS: int = 2               # T-606: forced overtake (with contact) -2 (never below 1)
 const TUNNEL_MUL: int = 2
 const DRIFT_SKID: float = 0.55
 const DRIFT_EVERY: float = 1.0
@@ -98,7 +100,13 @@ func step(sim: RaceSim, evs: Array[Dictionary], dt: float = RaceSim.FIXED_DT) ->
 				var i: int = int(e["truck"])
 				if _counts(sim, i):
 					var b: bool = int(e["over"]) == boss
-					_gain(sim, i, BOSS_POINTS if b else RIVAL_POINTS, "boss" if b else "rival", b, out)
+					var pts: int = BOSS_POINTS if b else RIVAL_POINTS
+					match String(e.get("kind", "")):       # T-606: only with corrida_intensa (PassKinds)
+						"tight":
+							pts += TIGHT_BONUS
+						"forced":
+							pts = maxi(pts - FORCED_MINUS, 1)
+					_gain(sim, i, pts, "boss" if b else "rival", b, out)
 	for i in sim.trucks.size():
 		if not _counts(sim, i):
 			continue
