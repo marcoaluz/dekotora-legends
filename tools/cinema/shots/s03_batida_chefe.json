@@ -1,0 +1,34 @@
+{
+ "args": [
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade"
+ ],
+ "cameras": [
+  {
+   "at": 278.33,
+   "blend": 0.0,
+   "cam": "drone"
+  },
+  {
+   "at": 280.93,
+   "blend": 0.5,
+   "cam": "rival"
+  }
+ ],
+ "climate": "day",
+ "duration_s": 8.0,
+ "event_seed": 15,
+ "events": [],
+ "ff_s": 278.33,
+ "hud": false,
+ "intro": "none",
+ "music": false,
+ "name": "s03_batida_chefe",
+ "pre_s": 0.0,
+ "route": "kanto_3_mountain",
+ "scene": "race",
+ "seed": 11,
+ "stage": "f04",
+ "start": "go",
+ "title": "Batida do chefe (Ren Kurogane) (T-606, corrida real)",
+ "truck": "hero"
+}

@@ -70,6 +70,9 @@ func _initialize() -> void:
 				print("SHOWCASE %s: a passada mais apertada foi a %.2f m (longe demais para a cena)" % [sc["name"], float(tight[2])])
 		if int(best[0]) < 0:
 			csv.append("%s,%s,%s,-,-,-,-" % [sc["name"], sc["stage"], sc["find"]])
+			var stale: String = root_dir.path_join("tools/cinema/shots/%s.json" % sc["name"])
+			if FileAccess.file_exists(stale):                # a shot of an older run would not be this race any more
+				DirAccess.remove_absolute(stale)
 			continue
 		var path: String = _write_shot(sc, int(best[0]), float(best[1]))
 		csv.append("%s,%s,%s,%d,%.2f,%.2f,%s" % [sc["name"], sc["stage"], sc["find"] if String(sc["find"]) != "" else "largada",

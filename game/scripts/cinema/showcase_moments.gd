@@ -3,10 +3,11 @@ extends RefCounted
 ## the showcase shots, from what the simulation already reported (never a fabricated crash or overtake). Fed by
 ## RaceCinema.on_events every tick of the race (cinema mode, debug builds only; scripts/cinema is not exported).
 ## Kinds ("find" of the shot):
-##   rente     an overtake between the player and the rival with < 0.9 m of side clearance (the "apertada" of section 5)
+##   rente     an overtake between the player and the rival with < 0.9 m of side clearance while side by side (PassKinds
+##             "tight", the smallest clearance during the pass, not the one at the end)
 ##   encostao  a side contact between the two followed by an overtake between them within 15 s (the revanche)
 ##   batida    the boss (truck 1) hits traffic, an obstacle or the player hard (>= 3 m/s)
-##   duelo     any overtake between the two (the shot picks a rainy stage for "duelo na chuva")
+##   duelo     any overtake between the two, or both within 12 m of each other for 3 s (the shot picks a rainy stage)
 ##   tunel     the player enters a tunnel with the rival less than 40 m away
 ## Times are race seconds (sim.time). Every pass and contact between the two is also printed (SHOWCASE_PASS with the side
 ## clearance, SHOWCASE_CONTACT) so the showcase can pick the tightest pass when none is under 0.9 m.
@@ -14,12 +15,16 @@ extends RefCounted
 const M_PER_X: float = StyleCombo.X_TO_M  # x units -> metres (one lane 0.5 = 3.6 m), like the combo and PassKinds
 const TIGHT_M: float = 0.9
 const REVENGE_S: float = 15.0
+const DUEL_M: float = 12.0
+const DUEL_S: float = 3.0
 
 var kind: String = ""
 var found: Array[float] = []
 var _contact_t: float = -999.0
 var _contact_victim: int = -1
 var _tunnel_in: Dictionary = {}
+var _kinds := PassKinds.new()              # smallest side clearance of each pass (the same rule as corrida_intensa)
+var _close_t: float = 0.0
 var lines: PackedStringArray = []          # every SHOWCASE_PASS / SHOWCASE_CONTACT line (RaceCinema writes them to "out")
 
 
@@ -32,12 +37,15 @@ func feed(sim: RaceSim, evs: Array[Dictionary], route: RouteDef) -> void:
 		return
 	var p: TruckSim = sim.trucks[0]
 	var r: TruckSim = sim.trucks[1]
+	_kinds.observe(sim, evs)
 	for e in evs:
 		var ty: String = String(e.get("type", ""))
 		if ty == "overtake" and _pair(int(e["truck"]), int(e["over"])):
-			var clear_m: float = (absf(p.x - r.x) - TruckSim.WIDTH_X) * M_PER_X
+			var k: Dictionary = e.duplicate()            # a copy: the race's own event is never touched
+			_kinds.classify(sim, k)
+			var clear_m: float = float(k["clear_m"]) if float(k["clear_m"]) >= 0.0 else (absf(p.x - r.x) - TruckSim.WIDTH_X) * M_PER_X
 			_say("SHOWCASE_PASS t=%.1f por=%d folga=%.2f m" % [sim.time, int(e["truck"]), clear_m])
-			if kind == "rente" and clear_m < TIGHT_M:
+			if kind == "rente" and String(k["kind"]) == "tight":
 				_add(sim.time)
 			elif kind == "duelo":
 				_add(sim.time)
@@ -54,6 +62,10 @@ func feed(sim: RaceSim, evs: Array[Dictionary], route: RouteDef) -> void:
 				_add(sim.time)
 		elif ty == "traffic" and kind == "batida" and int(e.get("truck", -1)) == 1 and float(e.get("force", 0.0)) >= 3.0:
 			_add(sim.time)
+	if kind == "duelo":
+		_close_t = _close_t + RaceSim.FIXED_DT if absf(p.z - r.z) < DUEL_M and p.finish_time < 0.0 else 0.0
+		if absf(_close_t - DUEL_S) < RaceSim.FIXED_DT * 0.5:
+			_add(sim.time - DUEL_S)
 	if kind == "tunel" and route != null:
 		for i in route.tunnels.size():
 			var tn: Vector2 = route.tunnels[i]
