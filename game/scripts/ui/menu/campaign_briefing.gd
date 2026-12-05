@@ -198,6 +198,9 @@ func _info(gs: Node) -> Control:
 	when.add_child(UiTheme.label(Tr.t("campaign.at_time", [Tr.t("scenery." + String(r.scenery)) if r != null else "",
 		Tr.t(RaceClimate.key(stage.climate_id())).to_lower()]), 13, UiTheme.TEXT_DIM))
 	info.add_child(when)
+	var diff_row: Control = RivalDifficultyRow.row(gs)  # T-606: Dificuldade dos rivais (switch dificuldade_ajustavel)
+	if diff_row != null:
+		info.add_child(diff_row)
 	var lvl: String = stage.rival_level_label()
 	if lvl != "":
 		var ll2: Label = UiTheme.label(" · " + (Tr.t("campaign.level_final") if lvl == "final" else Tr.t("campaign.level_n", [lvl])), 13, UiTheme.TEXT_DIM)

@@ -75,6 +75,11 @@ func _ready() -> void:
 		cnames.append(Tr.t(RaceClimate.key(c)))
 	ui["climate_keys"] = OptionsKit.choice(g2, Tr.t("quick.climate"), cnames, climates.find(climate),
 		func(i: int) -> void: _pick_climate(climates[i]))
+	if RivalDifficulty.enabled():                     # T-606: Dificuldade dos rivais (switch dificuldade_ajustavel)
+		var g3: VBoxContainer = OptionsKit.group(box, Tr.t("options.rival_difficulty"))
+		var side: HBoxContainer = OptionsKit.row(g3, Tr.t("options.rival_difficulty"), "Level")
+		ui["difficulty"] = RivalDifficultyRow.selector(_gs)
+		side.add_child(ui["difficulty"])
 	OptionsKit.hint(box, Tr.t("quick.hint"))
 	var foot := HBoxContainer.new()
 	foot.name = "Footer"

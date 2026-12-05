@@ -110,3 +110,42 @@ func test_diary_reveals_the_full_hint_only_after_a_win() -> void:
 		row.free()
 	gs.free()
 	EconomyFlags.use_for_tests(null)
+
+
+func test_rival_difficulty_off_is_the_old_boss_option() -> void:
+	_flags([])
+	var old: int = int(Settings.boss_difficulty)
+	Settings.boss_difficulty = 2
+	check_eq(RivalDifficulty.option({"rival_difficulty": 0}), 2, "dificuldade_ajustavel desligado: vale Settings.boss_difficulty (perfil ignorado)")
+	check(not RivalDifficulty.enabled(), "desligado: a opção antiga \"Dificuldade dos chefes\" aparece")
+	Settings.boss_difficulty = old
+	EconomyFlags.use_for_tests(null)
+
+
+func test_rival_difficulty_on_saves_in_profile_and_chefao_needs_the_campaign() -> void:
+	_flags(["dificuldade_ajustavel"])
+	var old: int = int(Settings.boss_difficulty)
+	Settings.boss_difficulty = 1
+	var prof: Dictionary = {}
+	check_eq(RivalDifficulty.option(prof), 1, "perfil antigo (sem a chave): migra do valor da opção antiga")
+	check(not RivalDifficulty.chefao_unlocked(prof), "perfil novo: Chefão travado")
+	check_eq(RivalDifficulty.choose(prof, 3), 2, "Chefão travado: escolher 3 grava Difícil")
+	check_eq(int(prof["rival_difficulty"]), 2, "gravado no perfil")
+	check_eq(int(Settings.boss_difficulty), 2, "a opção antiga acompanha (0..2) para o BossTuning/PROMPT 31")
+	var stages: Dictionary = {}
+	for s in CampaignDef.main().all_stages():
+		stages[String(s.id)] = {"won": true}
+	prof["campaign"] = {"ids": CampaignProgress.IDS_VERSION, "stages": stages, "rewarded": {}}
+	check(RivalDifficulty.chefao_unlocked(prof), "Campanha inteira vencida: Chefão liberado")
+	check_eq(RivalDifficulty.choose(prof, 3), 3, "Chefão escolhido")
+	check_eq(RivalDifficulty.option(prof), 3, "Chefão em vigor (linha 3 da tabela de dificuldade)")
+	check_eq(RivalDifficulty.legacy(3), 2, "PROMPT 31 intocado: Chefão = Difícil na fórmula de nível")
+	check_eq(int(Settings.boss_difficulty), 2, "opção antiga = 2 com Chefão")
+	check_eq(RaceAISetup.difficulty_for(0, RivalDifficulty.option(prof)), 3, "todos os rivais usam a opção (rival comum fácil -> Chefão)")
+	check_near(DisputeRules.current().at(DisputeRules.current().boss_power_diff, 3, 0.0), 0.06, 0.0001, "Chefão: motor do chefe +6% (dados)")
+	var lv: LevelSelector = RivalDifficultyRow.selector(null)
+	check_eq(lv.cells.size(), 4, "4 níveis no seletor")
+	check(lv.cells[3].disabled, "sem perfil: bloco Chefão desligado")
+	lv.free()
+	Settings.boss_difficulty = old
+	EconomyFlags.use_for_tests(null)

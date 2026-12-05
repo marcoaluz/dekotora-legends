@@ -2931,5 +2931,9 @@
  "diary.boss_hint": "Hint: %s",
  "diary.boss_locked": "Beat this boss to reveal the full hint.",
  "diary.boss_signature": "Signature: %s",
- "diary.boss_weakness": "How to win: %s"
+ "diary.boss_weakness": "How to win: %s",
+ "options.rival_difficulty": "Rival difficulty",
+ "options.rival_diff.3": "Big Boss",
+ "options.rival_difficulty_hint": "Applies to every rival (Campaign, freights and quick race): it changes how they drive, never the truck. Big Boss unlocks after winning the whole Campaign.",
+ "options.rival_diff_locked": "Big Boss: win the whole Campaign to unlock."
 }

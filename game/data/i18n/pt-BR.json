@@ -2931,5 +2931,9 @@
  "diary.boss_hint": "Dica: %s",
  "diary.boss_locked": "Vença este chefe para revelar a dica completa.",
  "diary.boss_signature": "Assinatura: %s",
- "diary.boss_weakness": "Como vencer: %s"
+ "diary.boss_weakness": "Como vencer: %s",
+ "options.rival_difficulty": "Dificuldade dos rivais",
+ "options.rival_diff.3": "Chefão",
+ "options.rival_difficulty_hint": "Vale para todos os rivais (Campanha, fretes e corrida rápida): muda como eles pilotam, nunca o caminhão. Chefão libera depois de vencer a Campanha inteira.",
+ "options.rival_diff_locked": "Chefão: vença a Campanha inteira para liberar."
 }

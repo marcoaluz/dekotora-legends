@@ -35,10 +35,15 @@ static func _controls(p: OptionsPanel, box: VBoxContainer) -> void:
 					p.language_changed.emit())
 	OptionsKit.hint(g, Tr.t("options.language_hint"))
 	var diff_cols: Array[Color] = [KitPalette.LED_GREEN, KitPalette.LED_AMBER, KitPalette.LED_RED]
-	var set_diff: Callable = func(i: int) -> void: s.boss_difficulty = i   # T-313
-	OptionsKit.level(g, Tr.t("options.boss_difficulty"), [Tr.t("options.boss_diff.0"), Tr.t("options.boss_diff.1"), Tr.t("options.boss_diff.2")],
-			clampi(int(s.boss_difficulty), 0, 2), set_diff, diff_cols)
-	OptionsKit.hint(g, Tr.t("options.boss_difficulty_hint"))
+	if RivalDifficulty.enabled():                                     # T-606: "Dificuldade dos rivais" (all rivals, profile)
+		var rside: HBoxContainer = OptionsKit.row(g, Tr.t("options.rival_difficulty"), "Level")
+		rside.add_child(RivalDifficultyRow.selector(p.get_node_or_null("/root/GameState"), func(_i: int) -> void: OptionsKit.save()))
+		OptionsKit.hint(g, Tr.t("options.rival_difficulty_hint"))
+	else:
+		var set_diff: Callable = func(i: int) -> void: s.boss_difficulty = i   # T-313
+		OptionsKit.level(g, Tr.t("options.boss_difficulty"), [Tr.t("options.boss_diff.0"), Tr.t("options.boss_diff.1"), Tr.t("options.boss_diff.2")],
+				clampi(int(s.boss_difficulty), 0, 2), set_diff, diff_cols)
+		OptionsKit.hint(g, Tr.t("options.boss_difficulty_hint"))
 	OptionsKit.toggle(g, Tr.t("options.auto_throttle"), s.auto_throttle, func(on: bool) -> void: s.auto_throttle = on)   # T-465
 	var gsn: Node = p.get_node_or_null("/root/GameState")
 	var prof: Dictionary = gsn.get("profile") if gsn != null and gsn.get("profile") is Dictionary else {}

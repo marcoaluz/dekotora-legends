@@ -829,7 +829,9 @@ func _spawn_field() -> void:
 	var base_diff: int = rival.difficulty if rival != null else BotDriver.Difficulty.NORMAL
 	var n: int = StartGrid.CAMPAIGN_TRUCKS if rival != null else StartGrid.QUICK_TRUCKS
 	var is_boss: bool = rival != null and rival.boss and _stage() != null
-	var ai_ctx: DisputeContext = RaceAISetup.context(int(Settings.boss_difficulty), is_boss)   # T-604: null = switch off
+	var opt_diff: int = RivalDifficulty.option(gs.profile)   # T-606: 0..3 with dificuldade_ajustavel, else boss_difficulty
+	var boss_diff: int = RivalDifficulty.legacy(opt_diff)   # BossTuning / PROMPT 31 formula (Chefao = Dificil there)
+	var ai_ctx: DisputeContext = RaceAISetup.context(opt_diff, is_boss)   # T-604: null = switch off
 	var wet: bool = RaceClimate.rain(climate)          # T-604: chuva do CLIMA da corrida (a opcao visual nao muda a simulacao)
 	for i in n:
 		var g: Vector2 = StartGrid.slot(i, n)
@@ -899,23 +901,22 @@ func _spawn_field() -> void:
 				RaceAISetup.match_parts_weight(t, sim.trucks[0])
 			if prof != null and not rtruck.is_empty():          # T-604: chefe com o caminhao da tela e o perfil dele
 				var bt: Dictionary = RaceAISetup.boss_truck(t, bot, prof, lv_n, rtruck, sim.trucks[0], gs.truck_descriptor(),
-					int(Settings.boss_difficulty), perf_on, String(_stage().id), wet)
+					opt_diff, perf_on, String(_stage().id), wet)
 				print("CHEFE_T604 %s nivel=%d massa=%.0f pecas_kg=%.0f motor+%.0f%% oficina=%d" % [rival.id, lv_n, float(bt["mass"]),
 					float(bt["parts_kg"]), float(bt["power_bonus"]) * 100.0, int(bt["perf_level"])])
 			elif i == 1 and is_boss:                             # T-313: chefe da Campanha
-				var bp: Dictionary = BossSetup.apply(t, _bots[_bots.size() - 1], gs.truck_descriptor(), int(Settings.boss_difficulty), not perf_on)
+				var bp: Dictionary = BossSetup.apply(t, _bots[_bots.size() - 1], gs.truck_descriptor(), boss_diff, not perf_on)
 				if perf_on:
-					var blv: int = RivalPerf.boss_level(player_lv, String(_stage().id), int(Settings.boss_difficulty))
+					var blv: int = RivalPerf.boss_level(player_lv, String(_stage().id), boss_diff)
 					PerfApply.apply(t, PerfCatalog.uniform(blv))
-					print("CHEFE_T600 %s dificuldade=%d nivel_oficina=%d" % [rival.id, int(Settings.boss_difficulty), blv])
+					print("CHEFE_T600 %s dificuldade=%d nivel_oficina=%d" % [rival.id, boss_diff, blv])
 				else:
-					print("CHEFE_T313 %s nivel=%d torque+%.0f%%" % [rival.id, int(Settings.boss_difficulty), float(bp["power_bonus"]) * 100.0])
+					print("CHEFE_T313 %s nivel=%d torque+%.0f%%" % [rival.id, boss_diff, float(bp["power_bonus"]) * 100.0])
 			elif perf_on:                                    # T-600: rival de frete / corrida rapida = nivel do jogador - 1
 				PerfApply.apply(t, RivalPerf.rival_levels(player_lv))
 			if ai_ctx != null:                               # T-604: disputa ate o fim (perfil do chefe ou do rival)
 				var beh: RivalBehavior = prof.behavior(lv_n) if prof != null else RaceAISetup.behavior_for(rival if i == 1 else null, 100 + i)
-				var bdiff: int = RaceAISetup.difficulty_for(int(Settings.boss_difficulty) if i == 1 and is_boss else diff,
-					int(Settings.boss_difficulty))
+				var bdiff: int = RaceAISetup.difficulty_for(boss_diff if i == 1 and is_boss else diff, opt_diff)
 				RaceAISetup.attach(bot, beh, ai_ctx, 100 + i, bdiff)
 		node.set_headlights(tod.headlights)
 		var pattern: String = LightPatterns.IDS[i % LightPatterns.IDS.size()]
