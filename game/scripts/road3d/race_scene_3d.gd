@@ -565,7 +565,7 @@ func _b_camera_hud() -> void:
 	_hud.mirror = _camv.mirror
 	_camv.layout(get_viewport().get_visible_rect().size.x / 2.0)
 	RearMirror.hide_from_mirror(_cam)              # chuva, folhas e borrao presos na camera nao aparecem no espelho
-	get_viewport().size_changed.connect(func() -> void: _camv.layout(get_viewport().get_visible_rect().size.x / 2.0))
+	get_viewport().size_changed.connect(_on_view_resized)
 	_setup_cockpit(q, world["env"])
 	_build_pause_menu()
 	_setup_auto_throttle(args)                      # T-465: before the hint (it says AUTO on the throttle row)
@@ -1098,6 +1098,14 @@ func _exit_tree() -> void:
 		_bopp.finish_build()
 		_bopp.free()
 	RouteAmbience.release()                       # T-217: as tabelas da rota nao vazam para outra cena/teste
+
+
+## T-613: the viewport keeps this connection while the race is out of the tree (tests remove it before freeing),
+## and get_viewport() is null then.
+func _on_view_resized() -> void:
+	if not is_inside_tree() or _camv == null or not is_instance_valid(_camv):
+		return
+	_camv.layout(get_viewport().get_visible_rect().size.x / 2.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
