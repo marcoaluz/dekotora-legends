@@ -2628,8 +2628,9 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
 - Armadilhas:
   1. Arquivo com CRLF (a maioria): editar com Python em modo texto troca tudo para LF e o diff vira o arquivo inteiro.
      Leia/escreva em binário ou use o Edit; confira `git diff --stat`.
-  2. O `test_old_names_t380` procura "Ryū" (e outros nomes antigos) em TODO o repositório, inclusive no romaji das falas:
-     o dragão do Daigo se escreve 龍 / "ryū" minúsculo no meio da frase, nunca "Ryū" no começo.
+  2. O `test_old_names_t380` procura os nomes antigos (o do dragão com R maiúsculo, o nome da chefe 2 sem sobrenome...) em TODO o
+     repositório, inclusive no romaji das falas e nesta skill: o dragão do Daigo se escreve 龍 / "ryū" minúsculo no meio
+     da frase; a chefe 2 é sempre "Reika Nakamura" por extenso.
   3. Cada voz do banco precisa de uma fala NÃO forte para cada gatilho novo (senão, com "Falas fortes" desligado, o
      `test_corrida_vozes_t606` falha).
   4. Uma corrida de teste de 90 s quase não gera fala de disputa com as regras reais (8 s por rival, uma por vez): o teste

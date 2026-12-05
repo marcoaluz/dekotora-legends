@@ -86,7 +86,8 @@ static func _block(vid: String, md: PackedStringArray, csv: PackedStringArray) -
 		var dur: String = "%s s" % _n(ol.duration, 1)
 		if v.audio_durations.has(ol.id):
 			dur += " (real %s)" % _n(float(v.audio_durations[ol.id]))
-		md.append("| `%s.mp3` | %s | %s | %s | %s | %s | %s | %d | %s | %s | %s |" % [ol.id, SIT.get(ol.situation, ol.situation), ol.eleven_text,
+		var sit: String = String(SIT.get(ol.situation, preload("res://tools_dev/voice_docs_t606.gd").SIT_PT.get(ol.situation, ol.situation)))
+		md.append("| `%s.mp3` | %s | %s | %s | %s | %s | %s | %d | %s | %s | %s |" % [ol.id, sit, ol.eleven_text,
 			ol.ja, ol.romaji, ol.pt, trig, ol.intensity, "sim" if ol.strong else "não", dur, ol.direction_pt])
 		csv.append(",".join(PackedStringArray([vid, v.uso, v.status, v.gender, str(v.age), v.pitch, v.rhythm, v.dialect, ol.id, _q(ol.ja),
 			_q(ol.romaji), _q(ol.pt), "%.1f" % ol.duration, VoiceBank.file_name(vid, ol.id), "0"])))
@@ -109,6 +110,8 @@ static func review_section() -> String:
 		L.append("| --- | --- | --- | --- | --- |")
 		for l in own.lines:
 			var ol: VoiceOwnLine = l as VoiceOwnLine
+			if ol.situation in preload("res://tools_dev/voice_docs_t606.gd").NEW_SITUATIONS:
+				continue                                  # T-606: the dispute lines are in section 5
 			L.append("| %s | %s | %s | %s | [ ] |" % [ol.id, ol.ja, ol.romaji, ol.pt])
 		L.append("")
 	return "\n".join(L)

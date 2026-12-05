@@ -10,7 +10,9 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   as do jogador (`RaceAISetup.match_parts_weight`, com `ritmo_disputa`; bots do servidor online não mudam); vozes da
   disputa: 13 gatilhos novos (`VoiceRules.DISPUTE_TRIGGERS`) ditos pelo cérebro do rival (`sim/dispute_voice.gd`), vozes
   do banco reaproveitam falas existentes, cada chefe ganhou 9 falas próprias com a voz dele (64 áudios ElevenLabs, 1.713
-  créditos). Registro em `docs/AUDIO_VOZES.md`, CSV e `docs/REVISAO_JAPONES.md` (japonês pendente de nativo).
+  créditos). Registro (corrigido na retomada: antes as falas estavam só misturadas nas tabelas dos chefes): `docs/AUDIO_VOZES.md`
+  seção "Vozes da disputa (T-606)" (13 gatilhos, quando tocam, chance, as 64 falas com texto e duração) e
+  `docs/REVISAO_JAPONES.md` seção 5 (as 64 falas, japonês pendente de nativo); gerador `tools_dev/voice_docs_t606.gd`.
 - Medido: Fácil −5% quase não muda (vitória 14% → 14%); rivais leves: evento a cada 34 → 28 s, corrida morta igual
   (93 → 95 s); 12,5 falas por corrida, 22% das situações novas. Detalhes em `docs/CORRIDA_RESULTADO.md` (Etapa 2).
 - Testes: `-- --only=t606` 8/8; vozes (`voices`, `t461`, `boss_voices_t483`, `t375`, `combo_t308`, `old_names`) e `_t604` ok.

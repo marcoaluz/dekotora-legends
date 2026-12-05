@@ -4,6 +4,7 @@ extends RefCounted
 ## Called by tools_dev/gen_voice_docs_t276.gd (do not edit the docs by hand).
 
 const VoiceDocsT394 = preload("res://tools_dev/voice_docs_t394.gd")   # T-394: the 7 boss voices and their own lines
+const VoiceDocsT606 = preload("res://tools_dev/voice_docs_t606.gd")   # T-606: the voices of the dispute
 
 const BAND := {"young": "jovem", "adult": "adulto(a)", "old": "veterano(a)"}
 const PITCH := {"grave": "grave", "medio": "médio", "agudo": "agudo"}
@@ -33,6 +34,7 @@ static func _g(v: VoiceDef) -> String:
 static func sections(md: PackedStringArray, csv: PackedStringArray) -> void:
 	md.append("")
 	VoiceDocsT394.boss_section(md, csv)                       # T-394: the bosses are no longer drafts
+	VoiceDocsT606.audio_section(md)                           # T-606: the 13 dispute triggers and the 64 new boss lines
 	md.append("## ⏳ Vozes de rival comum — PROVISÓRIO (aguardando o Marco)\n")
 	md.append("Tudo nesta parte é **rascunho**: o Marco vai ajustar os áudios e dizer qual voz é de quem; só então as falas próprias de cada voz serão escritas (com o registro e o dialeto dela). Até lá:")
 	md.append("- \"Pensada para\" é só o personagem que inspirou a descrição, **não** é atribuição. Quem decide é o seletor de voz da ficha (Modo Criador).")
@@ -153,6 +155,7 @@ static func review_doc() -> String:
 		L.append("| `%s` | %s |" % row)
 	L.append("")
 	L.append(VoiceDocsT394.review_section())                 # T-394: the new lines of the 7 bosses (pending native review)
+	L.append(VoiceDocsT606.review_section())                 # T-606: the dispute lines (section 5)
 	var extra: String = ProjectSettings.globalize_path("res://../tools/revisao_japones_extra.md")   # T-380: T-362 rules + kanji of the bosses
 	if FileAccess.file_exists(extra):
 		L.append("\n" + FileAccess.get_file_as_string(extra))

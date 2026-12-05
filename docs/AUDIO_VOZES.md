@@ -706,15 +706,15 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 | `rematch_1.mp3` | REVANCHE (abertura) | [excited] 待っとったで！リベンジの時間や！ | 待っとったで！リベンジの時間や！ | Mattotta de! Ribenji no jikan ya! | Tava te esperando! Hora da revanche! | abertura do duelo | 3 | não | 2,2 s (real 2,40) | empolgado, quase pulando |
 | `rematch_2.mp3` | REVANCHE (abertura) | [confident] 新しい爪や、今度は逃がさへん！ | 新しい爪や、今度は逃がさへん！ | Atarashii tsume ya, kondo wa nigasahen! | Garras novas: desta vez não escapa! | abertura do duelo | 2 | não | 2,4 s (real 2,52) | ameaça confiante, o dragão voltou mais forte |
 | `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 夕焼けのうちに決着つけたる！ | 夕焼けのうちに決着つけたる！ | Yūyake no uchi ni kecchaku tsuketaru! | Vamos acertar as contas antes do sol se pôr! | abertura do duelo | 2 | não | 2,1 s (real 1,98) | sério, olhando o entardecer (fase 6) |
-| `chase_1.mp3` | chase | [shouting] 逃がさへんで、待たんかい！ | 逃がさへんで、待たんかい！ | Nigasahen de, matan kai! | Não vai fugir, espera aí! | chase_start | 2 | não | 1,6 s (real 1,91) | grita do peito, kansai rápido, pisando fundo |
-| `chase_2.mp3` | chase | [determined] オレの龍は、獲物を逃がさへん！ | オレの龍は、獲物を逃がさへん！ | Ore no ryū wa, emono o nigasahen! | O meu dragão não deixa a presa fugir! | chase_start | 2 | não | 2,1 s (real 2,60) | firme, sorriso de caçador |
-| `contact_1.mp3` | contact | [laughs] ほら、追いついたで！ | ほら、追いついたで！ | Hora, oitsuita de! | Viu? Te alcancei! | recovered_contact vanish_mirror | 2 | não | 1,6 s (real 2,42) | ri curto, satisfeito |
-| `contact_2.mp3` | contact | [mockingly] 背中、丸見えやで！ | 背中、丸見えやで！ | Senaka, marumie ya de! | Tô vendo as suas costas! | recovered_contact vanish_mirror | 2 | não | 1,4 s (real 2,23) | deboche alto, colado atrás |
-| `sign_1.mp3` | sign | [firmly] ここは通行止めや！ | ここは通行止めや！ | Koko wa tsūkōdome ya! | Aqui tá fechado! | door_closed | 2 | não | 1,4 s (real 1,45) | seco e orgulhoso, como quem bate a porta |
-| `sign_2.mp3` | sign | [laughs] 扉は閉めたで、残念！ | 扉は閉めたで、残念！ | Tobira wa shimeta de, zannen! | Fechei a porta, que pena! | door_closed | 2 | não | 2,1 s (real 2,63) | rindo, cantado no zannen |
-| `horn_1.mp3` | horn | [laughs] そんなクラクション、効かへんわ！ | そんなクラクション、効かへんわ！ | Sonna kurakushon, kikahen wa! | Essa buzina não me assusta! | horn_ignored horn_annoyed | 1 | não | 2,2 s (real 3,21) | ri de desdém, não se abala |
-| `adapt_1.mp3` | adapt | [mockingly] また左か？読めとるで！ | また左か？読めとるで！ | Mata hidari ka? Yometoru de! | De novo pela esquerda? Já saquei! | adapt_left | 2 | não | 1,7 s (real 2,25) | esperto, como quem pegou o truque |
-| `adapt_2.mp3` | adapt | [mockingly] 右ばっかりやな、ワンパターンや！ | 右ばっかりやな、ワンパターンや！ | Migi bakkari ya na, wanpatān ya! | Sempre pela direita, que manjado! | adapt_right | 2 | não | 2,1 s (real 2,31) | debochado, arrasta o na |
+| `chase_1.mp3` | persegue (T-606) | [shouting] 逃がさへんで、待たんかい！ | 逃がさへんで、待たんかい！ | Nigasahen de, matan kai! | Não vai fugir, espera aí! | chase_start | 2 | não | 1,6 s (real 1,91) | grita do peito, kansai rápido, pisando fundo |
+| `chase_2.mp3` | persegue (T-606) | [determined] オレの龍は、獲物を逃がさへん！ | オレの龍は、獲物を逃がさへん！ | Ore no ryū wa, emono o nigasahen! | O meu dragão não deixa a presa fugir! | chase_start | 2 | não | 2,1 s (real 2,60) | firme, sorriso de caçador |
+| `contact_1.mp3` | voltou a encostar (T-606) | [laughs] ほら、追いついたで！ | ほら、追いついたで！ | Hora, oitsuita de! | Viu? Te alcancei! | recovered_contact vanish_mirror | 2 | não | 1,6 s (real 2,42) | ri curto, satisfeito |
+| `contact_2.mp3` | voltou a encostar (T-606) | [mockingly] 背中、丸見えやで！ | 背中、丸見えやで！ | Senaka, marumie ya de! | Tô vendo as suas costas! | recovered_contact vanish_mirror | 2 | não | 1,4 s (real 2,23) | deboche alto, colado atrás |
+| `sign_1.mp3` | assinatura (T-606) | [firmly] ここは通行止めや！ | ここは通行止めや！ | Koko wa tsūkōdome ya! | Aqui tá fechado! | door_closed | 2 | não | 1,4 s (real 1,45) | seco e orgulhoso, como quem bate a porta |
+| `sign_2.mp3` | assinatura (T-606) | [laughs] 扉は閉めたで、残念！ | 扉は閉めたで、残念！ | Tobira wa shimeta de, zannen! | Fechei a porta, que pena! | door_closed | 2 | não | 2,1 s (real 2,63) | rindo, cantado no zannen |
+| `horn_1.mp3` | buzina/farol (T-606) | [laughs] そんなクラクション、効かへんわ！ | そんなクラクション、効かへんわ！ | Sonna kurakushon, kikahen wa! | Essa buzina não me assusta! | horn_ignored horn_annoyed | 1 | não | 2,2 s (real 3,21) | ri de desdém, não se abala |
+| `adapt_1.mp3` | aprendeu o seu lado (T-606) | [mockingly] また左か？読めとるで！ | また左か？読めとるで！ | Mata hidari ka? Yometoru de! | De novo pela esquerda? Já saquei! | adapt_left | 2 | não | 1,7 s (real 2,25) | esperto, como quem pegou o truque |
+| `adapt_2.mp3` | aprendeu o seu lado (T-606) | [mockingly] 右ばっかりやな、ワンパターンや！ | 右ばっかりやな、ワンパターンや！ | Migi bakkari ya na, wanpatān ya! | Sempre pela direita, que manjado! | adapt_right | 2 | não | 2,1 s (real 2,31) | debochado, arrasta o na |
 
 ### `chefe_02` — Reika Nakamura (Gótica) · voz `Mulher_jovem_animada`
 
@@ -746,15 +746,15 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 | `rematch_1.mp3` | REVANCHE (abertura) | [dramatically] 雷が合図よ。第二幕！ | 雷が合図よ。第二幕！ | Kaminari ga aizu yo. Dainimaku! | O trovão é o sinal. Segundo ato! | abertura do duelo | 3 | não | 2,1 s (real 2,52) | teatral ao máximo, fase 8 na tempestade |
 | `rematch_2.mp3` | REVANCHE (abertura) | [mischievously] 雨の夜はね、ネオンが映えるの。 | 雨の夜はね、ネオンが映えるの。 | Ame no yoru wa ne, neon ga haeru no. | Em noite de chuva, o neon brilha mais. | abertura do duelo | 1 | não | 2,1 s (real 2,71) | sedutora e perigosa, devagar |
 | `rematch_3.mp3` | REVANCHE (abertura) | [firmly] 今度は手加減なし。覚悟して！ | 今度は手加減なし。覚悟して！ | Kondo wa tekagen nashi. Kakugo shite! | Agora sem dó. Se prepara! | abertura do duelo | 2 | não | 2,2 s (real 2,46) | séria, sem risada |
-| `chase_1.mp3` | chase | [mischievously] 逃げても無駄だよ？ | 逃げても無駄だよ？ | Nigete mo muda da yo? | Fugir não adianta, sabia? | chase_start | 2 | não | 1,1 s (real 1,47) | provocante, sobe no fim |
-| `chase_2.mp3` | chase | [shouting] ちょっと、待ちなさいよ！ | ちょっと、待ちなさいよ！ | Chotto, machinasai yo! | Ei, espera aí! | chase_start | 2 | não | 1,4 s (real 1,84) | mandona, meio irritada |
-| `contact_1.mp3` | contact | [laughs] 見ーつけた！ | 見ーつけた！ | Mītsuketa! | Achei você! | recovered_contact | 2 | não | 1,1 s (real 1,75) | esconde-esconde, cantado e assustador |
-| `contact_2.mp3` | contact | [whispers] ほら、すぐ後ろにいるよ。 | ほら、すぐ後ろにいるよ。 | Hora, sugu ushiro ni iru yo. | Olha, tô logo atrás. | recovered_contact | 1 | não | 1,6 s (real 2,02) | sussurrado, fantasma no ouvido |
-| `sign_1.mp3` | sign | [whispers] ミラーから消えてあげる。 | ミラーから消えてあげる。 | Mirā kara kiete ageru. | Vou sumir do seu retrovisor. | vanish_mirror | 1 | não | 1,5 s (real 1,83) | sussurro teatral, sorrindo |
-| `sign_2.mp3` | sign | [mischievously] 鬼火は背後から来るの。 | 鬼火は背後から来るの。 | Onibi wa haigo kara kuru no. | O fogo-fátuo vem por trás. | vanish_mirror | 2 | não | 1,6 s (real 2,04) | história de fantasma, devagar no fim |
-| `horn_1.mp3` | horn | [angry] うるさい！耳障りなんだけど！ | うるさい！耳障りなんだけど！ | Urusai! Mimizawari nan da kedo! | Que barulho! Que irritante! | horn_annoyed horn_ignored | 2 | não | 2,1 s (real 2,31) | explode de verdade, a buzina tira ela do sério |
-| `adapt_1.mp3` | adapt | [mockingly] また左？バレバレだよ。 | また左？バレバレだよ。 | Mata hidari? Barebare da yo. | De novo pela esquerda? Tá na cara. | adapt_left | 2 | não | 1,7 s (real 2,11) | debochada, revira os olhos |
-| `adapt_2.mp3` | adapt | [mockingly] 右ばっかり。つまんない！ | 右ばっかり。つまんない！ | Migi bakkari. Tsumannai! | Só pela direita. Que tédio! | adapt_right | 2 | não | 1,7 s (real 2,00) | entediada e teatral |
+| `chase_1.mp3` | persegue (T-606) | [mischievously] 逃げても無駄だよ？ | 逃げても無駄だよ？ | Nigete mo muda da yo? | Fugir não adianta, sabia? | chase_start | 2 | não | 1,1 s (real 1,47) | provocante, sobe no fim |
+| `chase_2.mp3` | persegue (T-606) | [shouting] ちょっと、待ちなさいよ！ | ちょっと、待ちなさいよ！ | Chotto, machinasai yo! | Ei, espera aí! | chase_start | 2 | não | 1,4 s (real 1,84) | mandona, meio irritada |
+| `contact_1.mp3` | voltou a encostar (T-606) | [laughs] 見ーつけた！ | 見ーつけた！ | Mītsuketa! | Achei você! | recovered_contact | 2 | não | 1,1 s (real 1,75) | esconde-esconde, cantado e assustador |
+| `contact_2.mp3` | voltou a encostar (T-606) | [whispers] ほら、すぐ後ろにいるよ。 | ほら、すぐ後ろにいるよ。 | Hora, sugu ushiro ni iru yo. | Olha, tô logo atrás. | recovered_contact | 1 | não | 1,6 s (real 2,02) | sussurrado, fantasma no ouvido |
+| `sign_1.mp3` | assinatura (T-606) | [whispers] ミラーから消えてあげる。 | ミラーから消えてあげる。 | Mirā kara kiete ageru. | Vou sumir do seu retrovisor. | vanish_mirror | 1 | não | 1,5 s (real 1,83) | sussurro teatral, sorrindo |
+| `sign_2.mp3` | assinatura (T-606) | [mischievously] 鬼火は背後から来るの。 | 鬼火は背後から来るの。 | Onibi wa haigo kara kuru no. | O fogo-fátuo vem por trás. | vanish_mirror | 2 | não | 1,6 s (real 2,04) | história de fantasma, devagar no fim |
+| `horn_1.mp3` | buzina/farol (T-606) | [angry] うるさい！耳障りなんだけど！ | うるさい！耳障りなんだけど！ | Urusai! Mimizawari nan da kedo! | Que barulho! Que irritante! | horn_annoyed horn_ignored | 2 | não | 2,1 s (real 2,31) | explode de verdade, a buzina tira ela do sério |
+| `adapt_1.mp3` | aprendeu o seu lado (T-606) | [mockingly] また左？バレバレだよ。 | また左？バレバレだよ。 | Mata hidari? Barebare da yo. | De novo pela esquerda? Tá na cara. | adapt_left | 2 | não | 1,7 s (real 2,11) | debochada, revira os olhos |
+| `adapt_2.mp3` | aprendeu o seu lado (T-606) | [mockingly] 右ばっかり。つまんない！ | 右ばっかり。つまんない！ | Migi bakkari. Tsumannai! | Só pela direita. Que tédio! | adapt_right | 2 | não | 1,7 s (real 2,00) | entediada e teatral |
 
 ### `chefe_03` — Takeshi Mori (Gordinho) · voz `Homem_Adulto_gord`
 
@@ -786,15 +786,15 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 | `rematch_1.mp3` | REVANCHE (abertura) | [confident] 新しい心臓じゃ。言い訳無用！ | 新しい心臓じゃ。言い訳無用！ | Atarashii shinzō ja. Iiwake muyō! | Coração novo. Sem desculpas! | abertura do duelo | 2 | não | 2,5 s (real 2,36) | orgulho do motor novo (fase 7) |
 | `rematch_2.mp3` | REVANCHE (abertura) | [chuckles] 晴れじゃ。雨のせいにはできんぞ。 | 晴れじゃ。雨のせいにはできんぞ。 | Hare ja. Ame no sei ni wa dekin zo. | Tem sol. Não dá pra culpar a chuva. | abertura do duelo | 1 | não | 2,4 s (real 2,56) | provocação mansa, risinho |
 | `rematch_3.mp3` | REVANCHE (abertura) | [laughs] 経験の分、重いぞ！ | 経験の分、重いぞ！ | Keiken no bun, omoi zo! | Tô mais pesado: é a experiência! | abertura do duelo | 2 | não | 2,0 s (real 2,54) | piada com a própria barriga |
-| `chase_1.mp3` | chase | [chuckles] 逃げ足は速いのう。 | 逃げ足は速いのう。 | Nigeashi wa hayai nō. | Rápido pra fugir, hein. | chase_start | 1 | não | 1,7 s (real 1,99) | ri pelo nariz, sem pressa |
-| `chase_2.mp3` | chase | [firmly] 待て待て、まだ走れるぞ！ | 待て待て、まだ走れるぞ！ | Mate mate, mada hashireru zo! | Espera, ainda tenho fôlego! | chase_start | 2 | não | 1,7 s (real 2,11) | teimoso, sobe o volume |
-| `contact_1.mp3` | contact | [laughs] ほっほ、追いついたわい！ | ほっほ、追いついたわい！ | Hohho, oitsuita wai! | Ho-ho, te alcancei! | recovered_contact vanish_mirror | 2 | não | 1,9 s (real 2,21) | risada de bonachão |
-| `contact_2.mp3` | contact | [warmly] 年寄りをなめるでないぞ。 | 年寄りをなめるでないぞ。 | Toshiyori o nameru de nai zo. | Não subestime um velho. | recovered_contact vanish_mirror | 2 | não | 1,7 s (real 1,59) | conselho de avô, com orgulho |
-| `sign_1.mp3` | sign | [laughs] どすこい！重さが違うわい！ | どすこい！重さが違うわい！ | Dosukoi! Omosa ga chigau wai! | Dosukoi! O peso é outro! | shove_given | 3 | não | 2,3 s (real 2,94) | grito de sumô e risada, empurrando |
-| `sign_2.mp3` | sign | [shouting] 鉄龍丸の体当たりじゃ！ | 鉄龍丸の体当たりじゃ！ | Tetsuryū-maru no taiatari ja! | Trombada do Tetsuryū-maru! | shove_given | 3 | não | 1,8 s (real 2,04) | grito de guerra, peito estufado |
-| `horn_1.mp3` | horn | [annoyed] やかましいのう、若いの！ | やかましいのう、若いの！ | Yakamashii nō, wakai no! | Que barulheira, jovem! | horn_annoyed horn_ignored | 2 | não | 1,7 s (real 2,04) | ranzinza, mas se diverte |
-| `adapt_1.mp3` | adapt | [chuckles] また左か。読めとるわい。 | また左か。読めとるわい。 | Mata hidari ka. Yometoru wai. | De novo pela esquerda. Já sei. | adapt_left | 1 | não | 2,2 s (real 2,06) | ri de leve, esperto |
-| `adapt_2.mp3` | adapt | [chuckles] 右ばかりじゃのう、ふむ。 | 右ばかりじゃのう、ふむ。 | Migi bakari ja nō, fumu. | Sempre pela direita, hmm. | adapt_right | 1 | não | 1,9 s (real 2,17) | pensativo, coça o queixo |
+| `chase_1.mp3` | persegue (T-606) | [chuckles] 逃げ足は速いのう。 | 逃げ足は速いのう。 | Nigeashi wa hayai nō. | Rápido pra fugir, hein. | chase_start | 1 | não | 1,7 s (real 1,99) | ri pelo nariz, sem pressa |
+| `chase_2.mp3` | persegue (T-606) | [firmly] 待て待て、まだ走れるぞ！ | 待て待て、まだ走れるぞ！ | Mate mate, mada hashireru zo! | Espera, ainda tenho fôlego! | chase_start | 2 | não | 1,7 s (real 2,11) | teimoso, sobe o volume |
+| `contact_1.mp3` | voltou a encostar (T-606) | [laughs] ほっほ、追いついたわい！ | ほっほ、追いついたわい！ | Hohho, oitsuita wai! | Ho-ho, te alcancei! | recovered_contact vanish_mirror | 2 | não | 1,9 s (real 2,21) | risada de bonachão |
+| `contact_2.mp3` | voltou a encostar (T-606) | [warmly] 年寄りをなめるでないぞ。 | 年寄りをなめるでないぞ。 | Toshiyori o nameru de nai zo. | Não subestime um velho. | recovered_contact vanish_mirror | 2 | não | 1,7 s (real 1,59) | conselho de avô, com orgulho |
+| `sign_1.mp3` | assinatura (T-606) | [laughs] どすこい！重さが違うわい！ | どすこい！重さが違うわい！ | Dosukoi! Omosa ga chigau wai! | Dosukoi! O peso é outro! | shove_given | 3 | não | 2,3 s (real 2,94) | grito de sumô e risada, empurrando |
+| `sign_2.mp3` | assinatura (T-606) | [shouting] 鉄龍丸の体当たりじゃ！ | 鉄龍丸の体当たりじゃ！ | Tetsuryū-maru no taiatari ja! | Trombada do Tetsuryū-maru! | shove_given | 3 | não | 1,8 s (real 2,04) | grito de guerra, peito estufado |
+| `horn_1.mp3` | buzina/farol (T-606) | [annoyed] やかましいのう、若いの！ | やかましいのう、若いの！ | Yakamashii nō, wakai no! | Que barulheira, jovem! | horn_annoyed horn_ignored | 2 | não | 1,7 s (real 2,04) | ranzinza, mas se diverte |
+| `adapt_1.mp3` | aprendeu o seu lado (T-606) | [chuckles] また左か。読めとるわい。 | また左か。読めとるわい。 | Mata hidari ka. Yometoru wai. | De novo pela esquerda. Já sei. | adapt_left | 1 | não | 2,2 s (real 2,06) | ri de leve, esperto |
+| `adapt_2.mp3` | aprendeu o seu lado (T-606) | [chuckles] 右ばかりじゃのう、ふむ。 | 右ばかりじゃのう、ふむ。 | Migi bakari ja nō, fumu. | Sempre pela direita, hmm. | adapt_right | 1 | não | 1,9 s (real 2,17) | pensativo, coça o queixo |
 
 ### `chefe_04` — Ren Kurogane (Jovem) · voz `Homem_voz_energica_jovem`
 
@@ -826,15 +826,15 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 | `rematch_1.mp3` | REVANCHE (abertura) | [excited] 一か月、今夜のために走ってきた！ | 一か月、今夜のために走ってきた！ | Ikkagetsu, kon'ya no tame ni hashitte kita! | Treinei um mês inteiro só pra hoje! | abertura do duelo | 3 | não | 2,5 s (real 2,50) | ansioso, quase sem fôlego (fase 9) |
 | `rematch_2.mp3` | REVANCHE (abertura) | [firmly] 今夜はコーナー一つも外さねえ！ | 今夜はコーナー一つも外さねえ！ | Kon'ya wa kōnā hitotsu mo hazusanee! | Hoje não erro nenhuma curva! | abertura do duelo | 2 | não | 2,2 s (real 2,49) | sério pela primeira vez |
 | `rematch_3.mp3` | REVANCHE (abertura) | [confident] 今度は飛ぶぜ。見逃すなよ！ | 今度は飛ぶぜ。見逃すなよ！ | Kondo wa tobu ze. Minogasu na yo! | Agora eu voo. Não pisca! | abertura do duelo | 2 | não | 1,9 s (real 2,15) | sorriso confiante |
-| `chase_1.mp3` | chase | [excited] 逃がすかよ、追いつくぜ！ | 逃がすかよ、追いつくぜ！ | Nigasu ka yo, oitsuku ze! | Não vai fugir, eu te alcanço! | chase_start | 2 | não | 1,5 s (real 2,04) | acelerado, empolgado |
-| `chase_2.mp3` | chase | [laughs] 鬼ごっこ？乗ったぜ！ | 鬼ごっこ？乗ったぜ！ | Onigokko? Notta ze! | Pega-pega? Tô dentro! | chase_start | 2 | não | 1,7 s (real 3,37) | rindo, adora a brincadeira |
-| `contact_1.mp3` | contact | [excited] はい、追いついたー！ | はい、追いついたー！ | Hai, oitsuitā! | Pronto, alcancei! | recovered_contact vanish_mirror | 2 | não | 1,3 s (real 1,52) | cantado, arrasta o fim |
-| `contact_2.mp3` | contact | [confident] 背中、もらったぜ。 | 背中、もらったぜ。 | Senaka, moratta ze. | As suas costas são minhas. | recovered_contact vanish_mirror | 2 | não | 1,3 s (real 1,76) | baixo e convencido |
-| `sign_1.mp3` | sign | [shouting] ギリギリ最高ォ！ | ギリギリ最高ォ！ | Girigiri saikō! | No limite é demais! | risk_taken | 3 | não | 1,1 s (real 1,81) | grito de adrenalina |
-| `sign_2.mp3` | sign | [laughs] 今の見た？ノーブレーキだぜ！ | 今の見た？ノーブレーキだぜ！ | Ima no mita? Nō burēki da ze! | Viu essa? Sem freio! | risk_taken | 2 | não | 2,2 s (real 3,17) | rindo de nervoso e orgulho |
-| `horn_1.mp3` | horn | [angry] うっせえ！ビビるかよ！ | うっせえ！ビビるかよ！ | Ussē! Biburu ka yo! | Fica quieto! Não tenho medo! | horn_annoyed horn_ignored | 2 | não | 1,4 s (real 1,68) | irritado, pisa mais fundo |
-| `adapt_1.mp3` | adapt | [mockingly] また左？ワンパターンじゃん！ | また左？ワンパターンじゃん！ | Mata hidari? Wanpatān jan! | De novo pela esquerda? Manjado! | adapt_left | 2 | não | 1,9 s (real 2,23) | debochado e rápido |
-| `adapt_2.mp3` | adapt | [mockingly] 右から来んの、バレてるって！ | 右から来んの、バレてるって！ | Migi kara kun no, bareteru tte! | Vem pela direita, eu já saquei! | adapt_right | 2 | não | 1,9 s (real 2,09) | esperto, rindo |
+| `chase_1.mp3` | persegue (T-606) | [excited] 逃がすかよ、追いつくぜ！ | 逃がすかよ、追いつくぜ！ | Nigasu ka yo, oitsuku ze! | Não vai fugir, eu te alcanço! | chase_start | 2 | não | 1,5 s (real 2,04) | acelerado, empolgado |
+| `chase_2.mp3` | persegue (T-606) | [laughs] 鬼ごっこ？乗ったぜ！ | 鬼ごっこ？乗ったぜ！ | Onigokko? Notta ze! | Pega-pega? Tô dentro! | chase_start | 2 | não | 1,7 s (real 3,37) | rindo, adora a brincadeira |
+| `contact_1.mp3` | voltou a encostar (T-606) | [excited] はい、追いついたー！ | はい、追いついたー！ | Hai, oitsuitā! | Pronto, alcancei! | recovered_contact vanish_mirror | 2 | não | 1,3 s (real 1,52) | cantado, arrasta o fim |
+| `contact_2.mp3` | voltou a encostar (T-606) | [confident] 背中、もらったぜ。 | 背中、もらったぜ。 | Senaka, moratta ze. | As suas costas são minhas. | recovered_contact vanish_mirror | 2 | não | 1,3 s (real 1,76) | baixo e convencido |
+| `sign_1.mp3` | assinatura (T-606) | [shouting] ギリギリ最高ォ！ | ギリギリ最高ォ！ | Girigiri saikō! | No limite é demais! | risk_taken | 3 | não | 1,1 s (real 1,81) | grito de adrenalina |
+| `sign_2.mp3` | assinatura (T-606) | [laughs] 今の見た？ノーブレーキだぜ！ | 今の見た？ノーブレーキだぜ！ | Ima no mita? Nō burēki da ze! | Viu essa? Sem freio! | risk_taken | 2 | não | 2,2 s (real 3,17) | rindo de nervoso e orgulho |
+| `horn_1.mp3` | buzina/farol (T-606) | [angry] うっせえ！ビビるかよ！ | うっせえ！ビビるかよ！ | Ussē! Biburu ka yo! | Fica quieto! Não tenho medo! | horn_annoyed horn_ignored | 2 | não | 1,4 s (real 1,68) | irritado, pisa mais fundo |
+| `adapt_1.mp3` | aprendeu o seu lado (T-606) | [mockingly] また左？ワンパターンじゃん！ | また左？ワンパターンじゃん！ | Mata hidari? Wanpatān jan! | De novo pela esquerda? Manjado! | adapt_left | 2 | não | 1,9 s (real 2,23) | debochado e rápido |
+| `adapt_2.mp3` | aprendeu o seu lado (T-606) | [mockingly] 右から来んの、バレてるって！ | 右から来んの、バレてるって！ | Migi kara kun no, bareteru tte! | Vem pela direita, eu já saquei! | adapt_right | 2 | não | 1,9 s (real 2,09) | esperto, rindo |
 
 ### `chefe_05` — Miyuki Kanzaki (Gueixa) · voz `MUlher_voz_normal`
 
@@ -866,15 +866,15 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 | `rematch_1.mp3` | REVANCHE (abertura) | [softly] 雨の舞も、乙なもんどすえ。 | 雨の舞も、乙なもんどすえ。 | Ame no mai mo, otsu na mon dosu e. | Dançar na chuva também tem seu charme. | abertura do duelo | 1 | não | 2,1 s (real 2,52) | serena, fase 10 na chuva |
 | `rematch_2.mp3` | REVANCHE (abertura) | [sweetly] 濡れた道、お気をつけやす。 | 濡れた道、お気をつけやす。 | Nureta michi, okiotsukeyasu. | Estrada molhada... tome cuidado. | abertura do duelo | 1 | não | 1,8 s (real 1,93) | conselho doce com ameaça por baixo |
 | `rematch_3.mp3` | REVANCHE (abertura) | [coldly] 扇は二度、開きますえ。 | 扇は二度、開きますえ。 | Ōgi wa nido, hirakimasu e. | O leque se abre duas vezes. | abertura do duelo | 2 | não | 1,8 s (real 2,35) | fria e lenta, a frase mais ameaçadora dela |
-| `chase_1.mp3` | chase | [calmly] お待ちやす、踊りはまだどす。 | お待ちやす、踊りはまだどす。 | Omachiyasu, odori wa mada dosu. | Espere, a dança ainda não acabou. | chase_start | 1 | não | 2,0 s (real 1,92) | devagar e cortês, sem pressa |
-| `chase_2.mp3` | chase | [sweetly] そない急いで、どこ行かはるの？ | そない急いで、どこ行かはるの？ | Sonai isoide, doko ikaharu no? | Com tanta pressa, vai aonde? | chase_start | 1 | não | 2,1 s (real 2,23) | doce, ironia leve |
-| `contact_1.mp3` | contact | [softly] ほら、すぐお隣どすえ。 | ほら、すぐお隣どすえ。 | Hora, sugu otonari dosu e. | Olha, estou bem ao lado. | recovered_contact vanish_mirror | 1 | não | 1,7 s (real 2,02) | quase sussurrado, gentil demais |
-| `contact_2.mp3` | contact | [teasing] 追いつきましたえ。 | 追いつきましたえ。 | Oitsukimashita e. | Alcancei. | recovered_contact vanish_mirror | 1 | não | 1,2 s (real 1,29) | sorriso na voz |
-| `sign_1.mp3` | sign | [coldly] その隙、いただきます。 | その隙、いただきます。 | Sono suki, itadakimasu. | Essa brecha é minha. | punish_error | 2 | não | 1,6 s (real 1,96) | fria e exata, a lâmina por trás do leque |
-| `sign_2.mp3` | sign | [coldly] 間違えはりましたな。 | 間違えはりましたな。 | Machigae harimashita na. | Errou, não foi? | punish_error | 2 | não | 1,4 s (real 1,65) | calma, pune sem levantar a voz |
-| `horn_1.mp3` | horn | [calmly] 騒がしいお方やこと。 | 騒がしいお方やこと。 | Sawagashii okata ya koto. | Que pessoa barulhenta. | horn_ignored horn_annoyed | 1 | não | 1,6 s (real 1,77) | ignora com elegância |
-| `adapt_1.mp3` | adapt | [softly] また左どすか。覚えましたえ。 | また左どすか。覚えましたえ。 | Mata hidari dosu ka. Oboemashita e. | Pela esquerda de novo? Já aprendi. | adapt_left | 1 | não | 2,3 s (real 2,44) | suave, avisa com educação |
-| `adapt_2.mp3` | adapt | [softly] 右がお好きなんどすな。 | 右がお好きなんどすな。 | Migi ga osuki nan dosu na. | Gosta mesmo da direita. | adapt_right | 1 | não | 1,6 s (real 1,76) | observadora, doce |
+| `chase_1.mp3` | persegue (T-606) | [calmly] お待ちやす、踊りはまだどす。 | お待ちやす、踊りはまだどす。 | Omachiyasu, odori wa mada dosu. | Espere, a dança ainda não acabou. | chase_start | 1 | não | 2,0 s (real 1,92) | devagar e cortês, sem pressa |
+| `chase_2.mp3` | persegue (T-606) | [sweetly] そない急いで、どこ行かはるの？ | そない急いで、どこ行かはるの？ | Sonai isoide, doko ikaharu no? | Com tanta pressa, vai aonde? | chase_start | 1 | não | 2,1 s (real 2,23) | doce, ironia leve |
+| `contact_1.mp3` | voltou a encostar (T-606) | [softly] ほら、すぐお隣どすえ。 | ほら、すぐお隣どすえ。 | Hora, sugu otonari dosu e. | Olha, estou bem ao lado. | recovered_contact vanish_mirror | 1 | não | 1,7 s (real 2,02) | quase sussurrado, gentil demais |
+| `contact_2.mp3` | voltou a encostar (T-606) | [teasing] 追いつきましたえ。 | 追いつきましたえ。 | Oitsukimashita e. | Alcancei. | recovered_contact vanish_mirror | 1 | não | 1,2 s (real 1,29) | sorriso na voz |
+| `sign_1.mp3` | assinatura (T-606) | [coldly] その隙、いただきます。 | その隙、いただきます。 | Sono suki, itadakimasu. | Essa brecha é minha. | punish_error | 2 | não | 1,6 s (real 1,96) | fria e exata, a lâmina por trás do leque |
+| `sign_2.mp3` | assinatura (T-606) | [coldly] 間違えはりましたな。 | 間違えはりましたな。 | Machigae harimashita na. | Errou, não foi? | punish_error | 2 | não | 1,4 s (real 1,65) | calma, pune sem levantar a voz |
+| `horn_1.mp3` | buzina/farol (T-606) | [calmly] 騒がしいお方やこと。 | 騒がしいお方やこと。 | Sawagashii okata ya koto. | Que pessoa barulhenta. | horn_ignored horn_annoyed | 1 | não | 1,6 s (real 1,77) | ignora com elegância |
+| `adapt_1.mp3` | aprendeu o seu lado (T-606) | [softly] また左どすか。覚えましたえ。 | また左どすか。覚えましたえ。 | Mata hidari dosu ka. Oboemashita e. | Pela esquerda de novo? Já aprendi. | adapt_left | 1 | não | 2,3 s (real 2,44) | suave, avisa com educação |
+| `adapt_2.mp3` | aprendeu o seu lado (T-606) | [softly] 右がお好きなんどすな。 | 右がお好きなんどすな。 | Migi ga osuki nan dosu na. | Gosta mesmo da direita. | adapt_right | 1 | não | 1,6 s (real 1,76) | observadora, doce |
 
 ### `chefe_06` — Renji Kuroda (Homem de terno) · voz `Homem_Jovem_boa`
 
@@ -905,15 +905,15 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 | `lose_2.mp3` | derrota dele | [softly] 過ぎた季節は戻らない、か。 | 過ぎた季節は戻らない、か。 | Sugita kisetsu wa modoranai, ka. | A estação que passou não volta, hein. | lose | 1 | não | 1,8 s (real 2,08) | a frase da música, quase para si mesmo |
 | `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [coldly] あなたは、実に高くつく。 | あなたは、実に高くつく。 | Anata wa, jitsu ni takaku tsuku. | Você sai muito caro. | abertura do duelo | 2 | não | 1,7 s (real 2,62) | último chefe: frio, avaliando o jogador |
 | `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [dryly] ここから先は、役員専用です。 | ここから先は、役員専用です。 | Koko kara saki wa, yakuin sen'yō desu. | Daqui pra frente, só a diretoria. | abertura do duelo | 2 | não | 2,3 s (real 2,47) | último chefe: a porta do topo, ironia seca |
-| `chase_1.mp3` | chase | [coldly] 逃げても、損をするだけです。 | 逃げても、損をするだけです。 | Nigete mo, son o suru dake desu. | Fugir só dá prejuízo. | chase_start | 1 | não | 1,8 s (real 2,59) | frio, tom de reunião |
-| `chase_2.mp3` | chase | [dryly] 追跡を開始します。 | 追跡を開始します。 | Tsuiseki o kaishi shimasu. | Iniciando a perseguição. | chase_start | 1 | não | 1,5 s (real 1,53) | seco, como um anúncio |
-| `contact_1.mp3` | contact | [calmly] 予定どおり、追いつきました。 | 予定どおり、追いつきました。 | Yotei dōri, oitsukimashita. | Como previsto, alcancei. | recovered_contact vanish_mirror | 1 | não | 1,8 s (real 1,88) | sem emoção, relatório |
-| `contact_2.mp3` | contact | [coldly] ここから回収します。 | ここから回収します。 | Koko kara kaishū shimasu. | Agora eu recupero o investimento. | recovered_contact vanish_mirror | 2 | não | 1,5 s (real 1,55) | ameaça educada |
-| `sign_1.mp3` | sign | [dryly] あなたの手口は、分析済みです。 | あなたの手口は、分析済みです。 | Anata no teguchi wa, bunsekizumi desu. | O seu método já foi analisado. | adapt_noticed | 2 | não | 2,2 s (real 2,62) | seco, um degrau mais grave no fim |
-| `sign_2.mp3` | sign | [coldly] データは揃いました。 | データは揃いました。 | Dēta wa soroimashita. | Os dados estão completos. | adapt_noticed | 2 | não | 1,4 s (real 1,53) | frio, sentença |
-| `horn_1.mp3` | horn | [dryly] 雑音は、議事録に残しません。 | 雑音は、議事録に残しません。 | Zatsuon wa, gijiroku ni nokoshimasen. | Ruído não entra na ata. | horn_ignored horn_annoyed | 1 | não | 2,2 s (real 2,40) | ignora, ironia de escritório |
-| `adapt_1.mp3` | adapt | [dryly] また左ですか。想定内です。 | また左ですか。想定内です。 | Mata hidari desu ka. Sōteinai desu. | Esquerda de novo? Previsto. | adapt_left | 1 | não | 2,3 s (real 2,46) | monótono, sem surpresa |
-| `adapt_2.mp3` | adapt | [dryly] 右からですね。対策済みです。 | 右からですね。対策済みです。 | Migi kara desu ne. Taisakuzumi desu. | Pela direita, não é? Já tenho a resposta. | adapt_right | 1 | não | 2,1 s (real 2,10) | seco, confirma um item da pauta |
+| `chase_1.mp3` | persegue (T-606) | [coldly] 逃げても、損をするだけです。 | 逃げても、損をするだけです。 | Nigete mo, son o suru dake desu. | Fugir só dá prejuízo. | chase_start | 1 | não | 1,8 s (real 2,59) | frio, tom de reunião |
+| `chase_2.mp3` | persegue (T-606) | [dryly] 追跡を開始します。 | 追跡を開始します。 | Tsuiseki o kaishi shimasu. | Iniciando a perseguição. | chase_start | 1 | não | 1,5 s (real 1,53) | seco, como um anúncio |
+| `contact_1.mp3` | voltou a encostar (T-606) | [calmly] 予定どおり、追いつきました。 | 予定どおり、追いつきました。 | Yotei dōri, oitsukimashita. | Como previsto, alcancei. | recovered_contact vanish_mirror | 1 | não | 1,8 s (real 1,88) | sem emoção, relatório |
+| `contact_2.mp3` | voltou a encostar (T-606) | [coldly] ここから回収します。 | ここから回収します。 | Koko kara kaishū shimasu. | Agora eu recupero o investimento. | recovered_contact vanish_mirror | 2 | não | 1,5 s (real 1,55) | ameaça educada |
+| `sign_1.mp3` | assinatura (T-606) | [dryly] あなたの手口は、分析済みです。 | あなたの手口は、分析済みです。 | Anata no teguchi wa, bunsekizumi desu. | O seu método já foi analisado. | adapt_noticed | 2 | não | 2,2 s (real 2,62) | seco, um degrau mais grave no fim |
+| `sign_2.mp3` | assinatura (T-606) | [coldly] データは揃いました。 | データは揃いました。 | Dēta wa soroimashita. | Os dados estão completos. | adapt_noticed | 2 | não | 1,4 s (real 1,53) | frio, sentença |
+| `horn_1.mp3` | buzina/farol (T-606) | [dryly] 雑音は、議事録に残しません。 | 雑音は、議事録に残しません。 | Zatsuon wa, gijiroku ni nokoshimasen. | Ruído não entra na ata. | horn_ignored horn_annoyed | 1 | não | 2,2 s (real 2,40) | ignora, ironia de escritório |
+| `adapt_1.mp3` | aprendeu o seu lado (T-606) | [dryly] また左ですか。想定内です。 | また左ですか。想定内です。 | Mata hidari desu ka. Sōteinai desu. | Esquerda de novo? Previsto. | adapt_left | 1 | não | 2,3 s (real 2,46) | monótono, sem surpresa |
+| `adapt_2.mp3` | aprendeu o seu lado (T-606) | [dryly] 右からですね。対策済みです。 | 右からですね。対策済みです。 | Migi kara desu ne. Taisakuzumi desu. | Pela direita, não é? Já tenho a resposta. | adapt_right | 1 | não | 2,1 s (real 2,10) | seco, confirma um item da pauta |
 
 ### `chefe_07` — Daichi Shirogane (Yakuza) · voz `Homem_voz_forte_centrada`
 
@@ -944,16 +944,137 @@ Leitura: **Daigo e Ren** são as duas vozes mais parecidas no original (homens j
 | `lose_2.mp3` | derrota dele | [softly] 借りは返したと、伝えい。 | 借りは返したと、伝えい。 | Kari wa kaeshita to, tsutaei. | Diz a ele que a dívida tá paga. | lose | 1 | não | 1,9 s (real 2,26) | respeito, quase sorrindo |
 | `final_1.mp3` | ÚLTIMO CHEFE (abertura) | [slowly] 最後の王じゃ。覚悟はええか。 | 最後の王じゃ。覚悟はええか。 | Saigo no ō ja. Kakugo wa ee ka. | Sou o último rei. Está pronto? | abertura do duelo | 2 | não | 2,2 s (real 2,48) | último chefe: solene, cada palavra pesa |
 | `final_2.mp3` | ÚLTIMO CHEFE (abertura) | [firmly] 王朝は、ワシそのものじゃ。 | 王朝は、ワシそのものじゃ。 | Ōchō wa, washi sono mono ja. | A Dinastia sou eu. | abertura do duelo | 3 | não | 1,9 s (real 2,19) | último chefe: a frase mais forte do jogo, grave e lenta |
-| `chase_1.mp3` | chase | [slowly] 逃げ切れると思うたか。 | 逃げ切れると思うたか。 | Nigekireru to omōta ka. | Achou que ia escapar? | chase_start | 2 | não | 1,6 s (real 2,00) | devagar, voz de sentença |
-| `chase_2.mp3` | chase | [threatening] ワシからは、逃げられん。 | ワシからは、逃げられん。 | Washi kara wa, nigeraren. | De mim ninguém foge. | chase_start | 2 | não | 1,6 s (real 2,06) | grave e baixo, ameaça calma |
-| `contact_1.mp3` | contact | [coldly] 追いついたぞ。覚悟せい。 | 追いついたぞ。覚悟せい。 | Oitsuita zo. Kakugo sei. | Te alcancei. Prepare-se. | recovered_contact vanish_mirror | 2 | não | 1,8 s (real 1,93) | frio, pausa no meio |
-| `contact_2.mp3` | contact | [chuckles] 背中が震えとるのう。 | 背中が震えとるのう。 | Senaka ga furuetoru nō. | As suas costas estão tremendo. | recovered_contact vanish_mirror | 2 | não | 1,9 s (real 1,78) | ri baixo, intimida |
-| `sign_1.mp3` | sign | [slowly] 遊びは終わりじゃ。 | 遊びは終わりじゃ。 | Asobi wa owari ja. | A brincadeira acabou. | phase_two | 3 | não | 1,2 s (real 1,60) | muito devagar, a segunda fase começa aqui |
-| `sign_2.mp3` | sign | [firmly] ここからが、本当の王の道じゃ。 | ここからが、本当の王の道じゃ。 | Koko kara ga, hontō no ō no michi ja. | Agora começa o verdadeiro caminho do rei. | phase_two | 3 | não | 2,4 s (real 3,02) | firme, cada palavra pesa |
-| `horn_1.mp3` | horn | [threatening] クラクションか…いい度胸じゃ。 | クラクションか…いい度胸じゃ。 | Kurakushon ka… ii dokyō ja. | Buzina? Que coragem. | horn_annoyed | 3 | não | 2,1 s (real 2,40) | pausa longa, depois a ameaça |
-| `horn_2.mp3` | horn | [coldly] 吠えるだけなら、犬でもできる。 | 吠えるだけなら、犬でもできる。 | Hoeru dake nara, inu demo dekiru. | Latir até cachorro sabe. | horn_ignored | 2 | não | 2,1 s (real 2,02) | gelado, na segunda fase nada o abala |
-| `adapt_1.mp3` | adapt | [slowly] また左か。見えとるぞ。 | また左か。見えとるぞ。 | Mata hidari ka. Mietoru zo. | Esquerda de novo. Estou vendo. | adapt_left | 2 | não | 1,8 s (real 2,21) | calmo, olha pelo retrovisor |
-| `adapt_2.mp3` | adapt | [slowly] 右から来るのは、お見通しじゃ。 | 右から来るのは、お見通しじゃ。 | Migi kara kuru no wa, omitōshi ja. | Que vem pela direita, eu já sei. | adapt_right | 2 | não | 2,1 s (real 2,73) | sentença, sem pressa |
+| `chase_1.mp3` | persegue (T-606) | [slowly] 逃げ切れると思うたか。 | 逃げ切れると思うたか。 | Nigekireru to omōta ka. | Achou que ia escapar? | chase_start | 2 | não | 1,6 s (real 2,00) | devagar, voz de sentença |
+| `chase_2.mp3` | persegue (T-606) | [threatening] ワシからは、逃げられん。 | ワシからは、逃げられん。 | Washi kara wa, nigeraren. | De mim ninguém foge. | chase_start | 2 | não | 1,6 s (real 2,06) | grave e baixo, ameaça calma |
+| `contact_1.mp3` | voltou a encostar (T-606) | [coldly] 追いついたぞ。覚悟せい。 | 追いついたぞ。覚悟せい。 | Oitsuita zo. Kakugo sei. | Te alcancei. Prepare-se. | recovered_contact vanish_mirror | 2 | não | 1,8 s (real 1,93) | frio, pausa no meio |
+| `contact_2.mp3` | voltou a encostar (T-606) | [chuckles] 背中が震えとるのう。 | 背中が震えとるのう。 | Senaka ga furuetoru nō. | As suas costas estão tremendo. | recovered_contact vanish_mirror | 2 | não | 1,9 s (real 1,78) | ri baixo, intimida |
+| `sign_1.mp3` | assinatura (T-606) | [slowly] 遊びは終わりじゃ。 | 遊びは終わりじゃ。 | Asobi wa owari ja. | A brincadeira acabou. | phase_two | 3 | não | 1,2 s (real 1,60) | muito devagar, a segunda fase começa aqui |
+| `sign_2.mp3` | assinatura (T-606) | [firmly] ここからが、本当の王の道じゃ。 | ここからが、本当の王の道じゃ。 | Koko kara ga, hontō no ō no michi ja. | Agora começa o verdadeiro caminho do rei. | phase_two | 3 | não | 2,4 s (real 3,02) | firme, cada palavra pesa |
+| `horn_1.mp3` | buzina/farol (T-606) | [threatening] クラクションか…いい度胸じゃ。 | クラクションか…いい度胸じゃ。 | Kurakushon ka… ii dokyō ja. | Buzina? Que coragem. | horn_annoyed | 3 | não | 2,1 s (real 2,40) | pausa longa, depois a ameaça |
+| `horn_2.mp3` | buzina/farol (T-606) | [coldly] 吠えるだけなら、犬でもできる。 | 吠えるだけなら、犬でもできる。 | Hoeru dake nara, inu demo dekiru. | Latir até cachorro sabe. | horn_ignored | 2 | não | 2,1 s (real 2,02) | gelado, na segunda fase nada o abala |
+| `adapt_1.mp3` | aprendeu o seu lado (T-606) | [slowly] また左か。見えとるぞ。 | また左か。見えとるぞ。 | Mata hidari ka. Mietoru zo. | Esquerda de novo. Estou vendo. | adapt_left | 2 | não | 1,8 s (real 2,21) | calmo, olha pelo retrovisor |
+| `adapt_2.mp3` | aprendeu o seu lado (T-606) | [slowly] 右から来るのは、お見通しじゃ。 | 右から来るのは、お見通しじゃ。 | Migi kara kuru no wa, omitōshi ja. | Que vem pela direita, eu já sei. | adapt_right | 2 | não | 2,1 s (real 2,73) | sentença, sem pressa |
+
+## Vozes da disputa (T-606): 13 gatilhos novos e 64 falas novas dos chefes
+
+Só tocam com o interruptor **`ritmo_disputa`** ligado (Opções > Avançado > "Economia nova (teste)"): é o cérebro de disputa do rival que decide. Desligado, nenhuma destas falas toca e as vozes são as de antes. A voz nunca muda a corrida (teste `test_corrida_vozes_t606`). Regras de sempre: 8 s entre falas do mesmo rival, uma fala por vez, chance por gatilho (`voice_rules.tres`).
+
+Fontes: falas dos chefes em `tools/falas_chefes_t606.py` (somadas em `tools/falas_chefes_t394.py`); gatilhos do banco em `tools/gen_voice_data_t276.py`. Áudio gerado no ElevenLabs (eleven_v3, voz de cada chefe), 1.713 créditos (`docs/audio_falas_chefes_t422/ledger.json`).
+
+### Os 13 gatilhos
+
+| Gatilho | Quando toca | Chance | Quem tem fala própria |
+| --- | --- | --- | --- |
+| `chase_start` | você abriu mais de 40 m na frente dele e ele vai atrás (no máximo a cada 20 s) | 70% | Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi Shirogane |
+| `recovered_contact` | ele tinha te perdido (mais de 60 m por 3 s) e voltou a colar (menos de 15 m) | 80% | Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi Shirogane |
+| `door_closed` | ele fechou a faixa por onde você vinha (estado Defender) | 60% | Daigo Tanaka |
+| `vanish_mirror` | ele entrou no seu vácuo, colado atrás de você na mesma faixa | 50% | Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi Shirogane |
+| `shove_given` | encostou de lado em você sendo pelo menos 15% mais pesado (contato da física, ≥ 1,5 m/s) | 80% | Takeshi Mori |
+| `risk_taken` | te passou numa curva arriscando (5% ou mais acima da velocidade segura) | 70% | Ren Kurogane |
+| `punish_error` | atacou logo depois de um erro seu (batida, escape, freada tarde) | 80% | Miyuki Kanzaki |
+| `adapt_noticed` | percebeu um padrão seu (buzina demais, troca brusca, ataque demais) | 100% | Renji Kuroda |
+| `adapt_left` | percebeu que você sempre passa pela esquerda (avisa ANTES de reagir) | 100% | Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi Shirogane |
+| `adapt_right` | percebeu que você sempre passa pela direita (avisa ANTES de reagir) | 100% | Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi Shirogane |
+| `phase_two` | Daichi muda de postura aos 60% do trecho (uma vez por corrida, espera o canal livre) | 100% | Daichi Shirogane |
+| `horn_annoyed` | você buzinou/farolou perto e ele se irrita (temperamento esquentado ou provocador) | 70% | Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi Shirogane |
+| `horn_ignored` | você buzinou/farolou perto e ele finge que não ouviu (frio ou preciso) | 50% | Daigo Tanaka, Reika Nakamura, Takeshi Mori, Ren Kurogane, Miyuki Kanzaki, Renji Kuroda, Daichi Shirogane |
+
+**Assinatura de cada chefe** (falas `sign_*`): Daigo `door_closed` (fecha a porta), Reika Nakamura `vanish_mirror` (some do retrovisor), Takeshi `shove_given` (empurra), Ren `risk_taken` (passa no risco), Miyuki `punish_error` (pune o seu erro), Renji `adapt_noticed` ("já entendi você"), Daichi `phase_two` (segunda fase aos 60%). Gatilho sem fala própria do chefe usa uma fala parecida que ele já tem (`GENERIC` em `tools/falas_chefes_t606.py`, sem áudio novo).
+
+### Vozes do banco (rivais comuns e jogador): falas que já existem respondem aos gatilhos novos
+
+| Fala do banco | Português | Forte | Gatilhos novos |
+| --- | --- | --- | --- |
+| 01 | Sai da frente! | sim | `chase_start` |
+| 04 | Com licença, vou passar. | não | `chase_start` |
+| 07 | Tá de brincadeira?! | sim | `horn_annoyed` |
+| 10 | Some daqui! | sim | `door_closed`, `vanish_mirror`, `horn_annoyed` |
+| 11 | Se atrapalhar, eu esmago! | sim | `recovered_contact`, `door_closed` |
+| 12 | Você é lento! | sim | `shove_given`, `risk_taken`, `punish_error`, `horn_ignored` |
+| 15 | Beleza, vem! | não | `recovered_contact`, `door_closed`, `vanish_mirror`, `shove_given`, `adapt_noticed`, `adapt_left`, `adapt_right`, `phase_two`, `horn_annoyed` |
+| 16 | Haha, bem feito! | sim | `shove_given` |
+| 17 | Foi mal, vou na frente. | não | `risk_taken`, `punish_error`, `horn_ignored` |
+| 18 | Tão lento que nem dá conversa. | sim | `horn_ignored` |
+| 19 | A estrada é minha! | sim | `door_closed` |
+| 20 | Vamos nessa! | não | `phase_two` |
+| 21 | Já acabou? | sim | `punish_error`, `adapt_noticed`, `adapt_left`, `adapt_right`, `horn_ignored` |
+| 22 | Espera, seu...! | sim | `chase_start`, `vanish_mirror` |
+| 27 | Deixa passar, tô com pressa. | não | `chase_start` |
+| 28 | Abre caminho, vou mostrar a alma do Dekotora! | não | `risk_taken`, `phase_two` |
+| 29 | Tá com medo? | sim | `recovered_contact`, `punish_error`, `adapt_noticed`, `adapt_left`, `adapt_right`, `horn_annoyed` |
+
+### As 64 falas novas dos chefes (texto exato, arquivo e duração)
+
+Arquivo no jogo: `game/assets/audio/voices/<voz>/<voz>_<id>.ogg`. Japonês **pendente de revisão de nativo** (`docs/REVISAO_JAPONES.md`, seção 5). Direção de interpretação e o resto das falas de cada chefe: seção "As 7 vozes dos chefes" acima.
+
+| Voz | Chefe | Id | Situação | Gatilho | Texto para colar (Eleven v3) | Romaji | Legenda (pt-BR) | Dur. alvo | Dur. real |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `chefe_01` | Daigo Tanaka | `chase_1` | persegue (T-606) | chase_start | [shouting] 逃がさへんで、待たんかい！ | Nigasahen de, matan kai! | Não vai fugir, espera aí! | 1,6 s | 1,91 s |
+| `chefe_01` | Daigo Tanaka | `chase_2` | persegue (T-606) | chase_start | [determined] オレの龍は、獲物を逃がさへん！ | Ore no ryū wa, emono o nigasahen! | O meu dragão não deixa a presa fugir! | 2,1 s | 2,60 s |
+| `chefe_01` | Daigo Tanaka | `contact_1` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [laughs] ほら、追いついたで！ | Hora, oitsuita de! | Viu? Te alcancei! | 1,6 s | 2,42 s |
+| `chefe_01` | Daigo Tanaka | `contact_2` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [mockingly] 背中、丸見えやで！ | Senaka, marumie ya de! | Tô vendo as suas costas! | 1,4 s | 2,23 s |
+| `chefe_01` | Daigo Tanaka | `sign_1` | assinatura (T-606) | door_closed | [firmly] ここは通行止めや！ | Koko wa tsūkōdome ya! | Aqui tá fechado! | 1,4 s | 1,45 s |
+| `chefe_01` | Daigo Tanaka | `sign_2` | assinatura (T-606) | door_closed | [laughs] 扉は閉めたで、残念！ | Tobira wa shimeta de, zannen! | Fechei a porta, que pena! | 2,1 s | 2,63 s |
+| `chefe_01` | Daigo Tanaka | `horn_1` | buzina/farol (T-606) | horn_ignored horn_annoyed | [laughs] そんなクラクション、効かへんわ！ | Sonna kurakushon, kikahen wa! | Essa buzina não me assusta! | 2,2 s | 3,21 s |
+| `chefe_01` | Daigo Tanaka | `adapt_1` | aprendeu o seu lado (T-606) | adapt_left | [mockingly] また左か？読めとるで！ | Mata hidari ka? Yometoru de! | De novo pela esquerda? Já saquei! | 1,7 s | 2,25 s |
+| `chefe_01` | Daigo Tanaka | `adapt_2` | aprendeu o seu lado (T-606) | adapt_right | [mockingly] 右ばっかりやな、ワンパターンや！ | Migi bakkari ya na, wanpatān ya! | Sempre pela direita, que manjado! | 2,1 s | 2,31 s |
+| `chefe_02` | Reika Nakamura | `chase_1` | persegue (T-606) | chase_start | [mischievously] 逃げても無駄だよ？ | Nigete mo muda da yo? | Fugir não adianta, sabia? | 1,1 s | 1,47 s |
+| `chefe_02` | Reika Nakamura | `chase_2` | persegue (T-606) | chase_start | [shouting] ちょっと、待ちなさいよ！ | Chotto, machinasai yo! | Ei, espera aí! | 1,4 s | 1,84 s |
+| `chefe_02` | Reika Nakamura | `contact_1` | voltou a encostar (T-606) | recovered_contact | [laughs] 見ーつけた！ | Mītsuketa! | Achei você! | 1,1 s | 1,75 s |
+| `chefe_02` | Reika Nakamura | `contact_2` | voltou a encostar (T-606) | recovered_contact | [whispers] ほら、すぐ後ろにいるよ。 | Hora, sugu ushiro ni iru yo. | Olha, tô logo atrás. | 1,6 s | 2,02 s |
+| `chefe_02` | Reika Nakamura | `sign_1` | assinatura (T-606) | vanish_mirror | [whispers] ミラーから消えてあげる。 | Mirā kara kiete ageru. | Vou sumir do seu retrovisor. | 1,5 s | 1,83 s |
+| `chefe_02` | Reika Nakamura | `sign_2` | assinatura (T-606) | vanish_mirror | [mischievously] 鬼火は背後から来るの。 | Onibi wa haigo kara kuru no. | O fogo-fátuo vem por trás. | 1,6 s | 2,04 s |
+| `chefe_02` | Reika Nakamura | `horn_1` | buzina/farol (T-606) | horn_annoyed horn_ignored | [angry] うるさい！耳障りなんだけど！ | Urusai! Mimizawari nan da kedo! | Que barulho! Que irritante! | 2,1 s | 2,31 s |
+| `chefe_02` | Reika Nakamura | `adapt_1` | aprendeu o seu lado (T-606) | adapt_left | [mockingly] また左？バレバレだよ。 | Mata hidari? Barebare da yo. | De novo pela esquerda? Tá na cara. | 1,7 s | 2,11 s |
+| `chefe_02` | Reika Nakamura | `adapt_2` | aprendeu o seu lado (T-606) | adapt_right | [mockingly] 右ばっかり。つまんない！ | Migi bakkari. Tsumannai! | Só pela direita. Que tédio! | 1,7 s | 2,00 s |
+| `chefe_03` | Takeshi Mori | `chase_1` | persegue (T-606) | chase_start | [chuckles] 逃げ足は速いのう。 | Nigeashi wa hayai nō. | Rápido pra fugir, hein. | 1,7 s | 1,99 s |
+| `chefe_03` | Takeshi Mori | `chase_2` | persegue (T-606) | chase_start | [firmly] 待て待て、まだ走れるぞ！ | Mate mate, mada hashireru zo! | Espera, ainda tenho fôlego! | 1,7 s | 2,11 s |
+| `chefe_03` | Takeshi Mori | `contact_1` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [laughs] ほっほ、追いついたわい！ | Hohho, oitsuita wai! | Ho-ho, te alcancei! | 1,9 s | 2,21 s |
+| `chefe_03` | Takeshi Mori | `contact_2` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [warmly] 年寄りをなめるでないぞ。 | Toshiyori o nameru de nai zo. | Não subestime um velho. | 1,7 s | 1,59 s |
+| `chefe_03` | Takeshi Mori | `sign_1` | assinatura (T-606) | shove_given | [laughs] どすこい！重さが違うわい！ | Dosukoi! Omosa ga chigau wai! | Dosukoi! O peso é outro! | 2,3 s | 2,94 s |
+| `chefe_03` | Takeshi Mori | `sign_2` | assinatura (T-606) | shove_given | [shouting] 鉄龍丸の体当たりじゃ！ | Tetsuryū-maru no taiatari ja! | Trombada do Tetsuryū-maru! | 1,8 s | 2,04 s |
+| `chefe_03` | Takeshi Mori | `horn_1` | buzina/farol (T-606) | horn_annoyed horn_ignored | [annoyed] やかましいのう、若いの！ | Yakamashii nō, wakai no! | Que barulheira, jovem! | 1,7 s | 2,04 s |
+| `chefe_03` | Takeshi Mori | `adapt_1` | aprendeu o seu lado (T-606) | adapt_left | [chuckles] また左か。読めとるわい。 | Mata hidari ka. Yometoru wai. | De novo pela esquerda. Já sei. | 2,2 s | 2,06 s |
+| `chefe_03` | Takeshi Mori | `adapt_2` | aprendeu o seu lado (T-606) | adapt_right | [chuckles] 右ばかりじゃのう、ふむ。 | Migi bakari ja nō, fumu. | Sempre pela direita, hmm. | 1,9 s | 2,17 s |
+| `chefe_04` | Ren Kurogane | `chase_1` | persegue (T-606) | chase_start | [excited] 逃がすかよ、追いつくぜ！ | Nigasu ka yo, oitsuku ze! | Não vai fugir, eu te alcanço! | 1,5 s | 2,04 s |
+| `chefe_04` | Ren Kurogane | `chase_2` | persegue (T-606) | chase_start | [laughs] 鬼ごっこ？乗ったぜ！ | Onigokko? Notta ze! | Pega-pega? Tô dentro! | 1,7 s | 3,37 s |
+| `chefe_04` | Ren Kurogane | `contact_1` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [excited] はい、追いついたー！ | Hai, oitsuitā! | Pronto, alcancei! | 1,3 s | 1,52 s |
+| `chefe_04` | Ren Kurogane | `contact_2` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [confident] 背中、もらったぜ。 | Senaka, moratta ze. | As suas costas são minhas. | 1,3 s | 1,76 s |
+| `chefe_04` | Ren Kurogane | `sign_1` | assinatura (T-606) | risk_taken | [shouting] ギリギリ最高ォ！ | Girigiri saikō! | No limite é demais! | 1,1 s | 1,81 s |
+| `chefe_04` | Ren Kurogane | `sign_2` | assinatura (T-606) | risk_taken | [laughs] 今の見た？ノーブレーキだぜ！ | Ima no mita? Nō burēki da ze! | Viu essa? Sem freio! | 2,2 s | 3,17 s |
+| `chefe_04` | Ren Kurogane | `horn_1` | buzina/farol (T-606) | horn_annoyed horn_ignored | [angry] うっせえ！ビビるかよ！ | Ussē! Biburu ka yo! | Fica quieto! Não tenho medo! | 1,4 s | 1,68 s |
+| `chefe_04` | Ren Kurogane | `adapt_1` | aprendeu o seu lado (T-606) | adapt_left | [mockingly] また左？ワンパターンじゃん！ | Mata hidari? Wanpatān jan! | De novo pela esquerda? Manjado! | 1,9 s | 2,23 s |
+| `chefe_04` | Ren Kurogane | `adapt_2` | aprendeu o seu lado (T-606) | adapt_right | [mockingly] 右から来んの、バレてるって！ | Migi kara kun no, bareteru tte! | Vem pela direita, eu já saquei! | 1,9 s | 2,09 s |
+| `chefe_05` | Miyuki Kanzaki | `chase_1` | persegue (T-606) | chase_start | [calmly] お待ちやす、踊りはまだどす。 | Omachiyasu, odori wa mada dosu. | Espere, a dança ainda não acabou. | 2,0 s | 1,92 s |
+| `chefe_05` | Miyuki Kanzaki | `chase_2` | persegue (T-606) | chase_start | [sweetly] そない急いで、どこ行かはるの？ | Sonai isoide, doko ikaharu no? | Com tanta pressa, vai aonde? | 2,1 s | 2,23 s |
+| `chefe_05` | Miyuki Kanzaki | `contact_1` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [softly] ほら、すぐお隣どすえ。 | Hora, sugu otonari dosu e. | Olha, estou bem ao lado. | 1,7 s | 2,02 s |
+| `chefe_05` | Miyuki Kanzaki | `contact_2` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [teasing] 追いつきましたえ。 | Oitsukimashita e. | Alcancei. | 1,2 s | 1,29 s |
+| `chefe_05` | Miyuki Kanzaki | `sign_1` | assinatura (T-606) | punish_error | [coldly] その隙、いただきます。 | Sono suki, itadakimasu. | Essa brecha é minha. | 1,6 s | 1,96 s |
+| `chefe_05` | Miyuki Kanzaki | `sign_2` | assinatura (T-606) | punish_error | [coldly] 間違えはりましたな。 | Machigae harimashita na. | Errou, não foi? | 1,4 s | 1,65 s |
+| `chefe_05` | Miyuki Kanzaki | `horn_1` | buzina/farol (T-606) | horn_ignored horn_annoyed | [calmly] 騒がしいお方やこと。 | Sawagashii okata ya koto. | Que pessoa barulhenta. | 1,6 s | 1,77 s |
+| `chefe_05` | Miyuki Kanzaki | `adapt_1` | aprendeu o seu lado (T-606) | adapt_left | [softly] また左どすか。覚えましたえ。 | Mata hidari dosu ka. Oboemashita e. | Pela esquerda de novo? Já aprendi. | 2,3 s | 2,44 s |
+| `chefe_05` | Miyuki Kanzaki | `adapt_2` | aprendeu o seu lado (T-606) | adapt_right | [softly] 右がお好きなんどすな。 | Migi ga osuki nan dosu na. | Gosta mesmo da direita. | 1,6 s | 1,76 s |
+| `chefe_06` | Renji Kuroda | `chase_1` | persegue (T-606) | chase_start | [coldly] 逃げても、損をするだけです。 | Nigete mo, son o suru dake desu. | Fugir só dá prejuízo. | 1,8 s | 2,59 s |
+| `chefe_06` | Renji Kuroda | `chase_2` | persegue (T-606) | chase_start | [dryly] 追跡を開始します。 | Tsuiseki o kaishi shimasu. | Iniciando a perseguição. | 1,5 s | 1,53 s |
+| `chefe_06` | Renji Kuroda | `contact_1` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [calmly] 予定どおり、追いつきました。 | Yotei dōri, oitsukimashita. | Como previsto, alcancei. | 1,8 s | 1,88 s |
+| `chefe_06` | Renji Kuroda | `contact_2` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [coldly] ここから回収します。 | Koko kara kaishū shimasu. | Agora eu recupero o investimento. | 1,5 s | 1,55 s |
+| `chefe_06` | Renji Kuroda | `sign_1` | assinatura (T-606) | adapt_noticed | [dryly] あなたの手口は、分析済みです。 | Anata no teguchi wa, bunsekizumi desu. | O seu método já foi analisado. | 2,2 s | 2,62 s |
+| `chefe_06` | Renji Kuroda | `sign_2` | assinatura (T-606) | adapt_noticed | [coldly] データは揃いました。 | Dēta wa soroimashita. | Os dados estão completos. | 1,4 s | 1,53 s |
+| `chefe_06` | Renji Kuroda | `horn_1` | buzina/farol (T-606) | horn_ignored horn_annoyed | [dryly] 雑音は、議事録に残しません。 | Zatsuon wa, gijiroku ni nokoshimasen. | Ruído não entra na ata. | 2,2 s | 2,40 s |
+| `chefe_06` | Renji Kuroda | `adapt_1` | aprendeu o seu lado (T-606) | adapt_left | [dryly] また左ですか。想定内です。 | Mata hidari desu ka. Sōteinai desu. | Esquerda de novo? Previsto. | 2,3 s | 2,46 s |
+| `chefe_06` | Renji Kuroda | `adapt_2` | aprendeu o seu lado (T-606) | adapt_right | [dryly] 右からですね。対策済みです。 | Migi kara desu ne. Taisakuzumi desu. | Pela direita, não é? Já tenho a resposta. | 2,1 s | 2,10 s |
+| `chefe_07` | Daichi Shirogane | `chase_1` | persegue (T-606) | chase_start | [slowly] 逃げ切れると思うたか。 | Nigekireru to omōta ka. | Achou que ia escapar? | 1,6 s | 2,00 s |
+| `chefe_07` | Daichi Shirogane | `chase_2` | persegue (T-606) | chase_start | [threatening] ワシからは、逃げられん。 | Washi kara wa, nigeraren. | De mim ninguém foge. | 1,6 s | 2,06 s |
+| `chefe_07` | Daichi Shirogane | `contact_1` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [coldly] 追いついたぞ。覚悟せい。 | Oitsuita zo. Kakugo sei. | Te alcancei. Prepare-se. | 1,8 s | 1,93 s |
+| `chefe_07` | Daichi Shirogane | `contact_2` | voltou a encostar (T-606) | recovered_contact vanish_mirror | [chuckles] 背中が震えとるのう。 | Senaka ga furuetoru nō. | As suas costas estão tremendo. | 1,9 s | 1,78 s |
+| `chefe_07` | Daichi Shirogane | `sign_1` | assinatura (T-606) | phase_two | [slowly] 遊びは終わりじゃ。 | Asobi wa owari ja. | A brincadeira acabou. | 1,2 s | 1,60 s |
+| `chefe_07` | Daichi Shirogane | `sign_2` | assinatura (T-606) | phase_two | [firmly] ここからが、本当の王の道じゃ。 | Koko kara ga, hontō no ō no michi ja. | Agora começa o verdadeiro caminho do rei. | 2,4 s | 3,02 s |
+| `chefe_07` | Daichi Shirogane | `horn_1` | buzina/farol (T-606) | horn_annoyed | [threatening] クラクションか…いい度胸じゃ。 | Kurakushon ka… ii dokyō ja. | Buzina? Que coragem. | 2,1 s | 2,40 s |
+| `chefe_07` | Daichi Shirogane | `horn_2` | buzina/farol (T-606) | horn_ignored | [coldly] 吠えるだけなら、犬でもできる。 | Hoeru dake nara, inu demo dekiru. | Latir até cachorro sabe. | 2,1 s | 2,02 s |
+| `chefe_07` | Daichi Shirogane | `adapt_1` | aprendeu o seu lado (T-606) | adapt_left | [slowly] また左か。見えとるぞ。 | Mata hidari ka. Mietoru zo. | Esquerda de novo. Estou vendo. | 1,8 s | 2,21 s |
+| `chefe_07` | Daichi Shirogane | `adapt_2` | aprendeu o seu lado (T-606) | adapt_right | [slowly] 右から来るのは、お見通しじゃ。 | Migi kara kuru no wa, omitōshi ja. | Que vem pela direita, eu já sei. | 2,1 s | 2,73 s |
+
+Total: 64 falas novas.
 
 ## ⏳ Vozes de rival comum — PROVISÓRIO (aguardando o Marco)
 
