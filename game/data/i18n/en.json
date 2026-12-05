@@ -2991,6 +2991,8 @@
  "options.eco.corrida_cinematica": "Cinematic race: camera kick, slipstream wind, slow sound, photo-finish, lightning on the rival",
  "options.eco.corrida_intensa": "Weighty overtakes: clean, tight, forced; pressure warning on the mirror and slipstream icon",
  "race.photo_finish": "PHOTO FINISH · %s s",
+ "race.replay": "REPLAY",
+ "race.replay_slow": "REPLAY · SLOW MOTION",
  "race.pass.clean": "CLEAN OVERTAKE",
  "race.pass.tight": "TIGHT OVERTAKE",
  "race.pass.forced": "FORCED OVERTAKE · −CARGO"

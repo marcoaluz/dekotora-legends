@@ -111,6 +111,7 @@ var _rival_wanted: int = 0              # T-394: nivel pedido do caminhao do riv
 var _dopamine: RaceDopamine             # T-321: combo de estilo, pausa dramatica e vibracao (so apresentacao)
 var _cinematic: RaceCinematic           # T-606: momentos cinematograficos (corrida_cinematica; so imagem e som)
 var _intense: RaceIntense               # T-606: tipos de ultrapassagem, pressao e vacuo (corrida_intensa)
+var _replay: RaceReplay                 # T-611: replay de 8 s do melhor momento na tela de resultado (corrida_cinematica)
 var _fov_punch: float = 0.0             # T-321: graus tirados do FOV neste quadro (soco da pausa dramatica)
 var _cockpit: CockpitGlue               # T-325: camera de dentro da cabine (F / botao do volante); so apresentacao, local
 # T-462: the build runs in steps (StagedBuild); these were the locals of the one long _ready they share
@@ -755,6 +756,7 @@ func _setup_dopamine(tunnels: Array[Vector2]) -> void:
 		_cinematic.storm = _storm
 		_cinematic.tunnel = _tunnel
 		_cinematic.trucks = _trucks
+	_replay = RaceReplay.attach(self, sim, player, _trucks, _traffic3d)   # T-611: null com corrida_cinematica desligado
 	_intense = RaceIntense.attach(self, sim, player, _hud, online)   # T-606: null com corrida_intensa desligado
 	if _intense != null:
 		_intense.audio = _audio
@@ -1180,7 +1182,7 @@ func _process(delta: float) -> void:
 	_update_hud()
 	_update_audio(dt)
 	_demo.update(get_viewport(), sim.trucks[player], dt)
-	_tunnel.track_player(_player_z(), _trucks[player].global_position)
+	_tunnel.track_player(_replay.player_z() if _replay != null and _replay.playing else _player_z(), _trucks[player].global_position)   # T-611
 	_adapt_exposure(dt)
 	if _toll3d != null:
 		_toll3d.update(sim, _player_z(), sim.trucks[player].x, dt)
@@ -1281,7 +1283,7 @@ func _process_online(dt: float) -> void:
 		_update_camera(dt)
 	_update_hud()
 	_update_audio(dt)
-	_tunnel.track_player(_player_z(), _trucks[player].global_position)
+	_tunnel.track_player(_replay.player_z() if _replay != null and _replay.playing else _player_z(), _trucks[player].global_position)   # T-611
 	_adapt_exposure(dt)
 	if _toll3d != null:
 		_toll3d.update(sim, _player_z(), sim.trucks[player].x, dt)
@@ -1336,6 +1338,8 @@ func _handle_events(events: Array[Dictionary]) -> void:
 			_cinematic.on_event(e)                   # T-606: momentos cinematograficos (so imagem e som)
 		if _intense != null:
 			_intense.on_event(e)                     # T-606: faixa do tipo de ultrapassagem
+		if _replay != null:
+			_replay.on_event(e)                      # T-611: nota do momento (o melhor vira o replay)
 		if _debug_events:
 			print("EVENTO frame=%d %s" % [Engine.get_frames_drawn(), e])
 		match String(e["type"]):
@@ -1374,6 +1378,25 @@ func _spawn_debris(truck_index: int, broken: Array, zone: String) -> void:
 
 
 func _update_visuals(alpha: float, dt: float) -> void:
+	if _replay == null or not _replay.drive(dt):     # T-611: no resultado o replay poe caminhoes e carros
+		_update_truck_nodes(alpha, dt)
+		_traffic3d.refresh()
+		if _replay != null:
+			_replay.record(dt, _countdown <= 0.0 and not _result_shown and (_intro == null or not _intro.running()))
+	if _cam != null:
+		_rail.update(dt, _player_z(), sim.trucks[player].speed, _cam.global_position)
+	if _speed_blur != null:
+		_speed_blur.update(sim.trucks[player].speed)
+	if _rain_fx != null:
+		var speeds: Array[float] = []
+		for t in sim.trucks:
+			speeds.append(t.speed)
+		_rain_fx.update(speeds)
+	if _life != null and _cam != null:
+		_life.update(dt, _player_z(), _cam.global_position, _tunnel.amount, sim.trucks[player].speed)
+
+
+func _update_truck_nodes(alpha: float, dt: float) -> void:
 	for k in sim.trucks.size():
 		var t: TruckSim = sim.trucks[k]
 		var z: float = lerpf(_prev[k].x, t.z, alpha)
@@ -1396,18 +1419,6 @@ func _update_visuals(alpha: float, dt: float) -> void:
 		node.set_brake(t.brake_lamp, dt)                 # T-239: freio = todas as luzes vermelhas
 		if _cam != null:
 			_brake_fx.update_truck(k, node, t, _cam.global_position, dt, tod.headlights, _feel.tire_smoke(k), _feel.offroad_dust(t))
-	_traffic3d.refresh()
-	if _cam != null:
-		_rail.update(dt, _player_z(), sim.trucks[player].speed, _cam.global_position)
-	if _speed_blur != null:
-		_speed_blur.update(sim.trucks[player].speed)
-	if _rain_fx != null:
-		var speeds: Array[float] = []
-		for t in sim.trucks:
-			speeds.append(t.speed)
-		_rain_fx.update(speeds)
-	if _life != null and _cam != null:
-		_life.update(dt, _player_z(), _cam.global_position, _tunnel.amount, sim.trucks[player].speed)
 
 
 func _cam_target(z: float, x: float) -> Array[Vector3]:
@@ -1466,6 +1477,8 @@ func _update_camera_base(dt: float) -> void:
 	if _demo.camera(_cam, path, _player_z(), _player_x(), t.length):
 		return
 	if _align_camera():
+		return
+	if _replay != null and _replay.camera(dt, _cam):   # T-611: camera do replay na tela de resultado
 		return
 	if _cinema.apply_cut(dt, _cam, _trucks[player]):
 		_speed_fx.update(t.speed, dt)
@@ -1724,6 +1737,8 @@ func _open_result(res: Dictionary, next_scene: String, stage: CampaignStageDef =
 	screen.continue_pressed.connect(func() -> void: SceneFader.go(get_tree(), next_scene))
 	if _cinematic != null:
 		_cinematic.add_photo(layer)                  # T-606: photo-finish (chegada com menos de 0,3 s)
+	if _replay != null:
+		_replay.play(layer)                          # T-611: replay do melhor momento atras do painel
 
 
 ## T-434: tipo da corrida para a economia (pagamento, combustivel, cansaco do trecho).

@@ -152,10 +152,27 @@ func refresh() -> void:
 			wreck_fx.show_wreck(i, _nodes[i], _models[i], c, dt)
 		elif wreck_fx.has_kit(i):
 			wreck_fx.clear(i)
-		var ws: Array = _wheels[i]
-		for k in ws.size():
-			var w: Node3D = ws[k]
-			# altura do pivo = raio da roda; giro = distancia / raio (frente = -Z, por isso o sinal)
-			var spin: float = fmod(c.z / maxf(w.position.y, 0.1), TAU)
-			w.transform.basis = Basis(Vector3.RIGHT, -spin) * (_wheel_rest[i][k] as Basis)
+		_spin(i, c.z)
 	wreck_fx.blink(SignalBlink.now())
+
+
+func _spin(i: int, dist: float) -> void:
+	var ws: Array = _wheels[i]
+	for k in ws.size():
+		var w: Node3D = ws[k]
+		# altura do pivo = raio da roda; giro = distancia / raio (frente = -Z, por isso o sinal)
+		var spin: float = fmod(dist / maxf(w.position.y, 0.1), TAU)
+		w.transform.basis = Basis(Vector3.RIGHT, -spin) * (_wheel_rest[i][k] as Basis)
+
+
+## T-611: the car nodes as drawn (the replay records them; read only).
+func nodes() -> Array[Node3D]:
+	return _nodes
+
+
+## T-611: the replay of the result screen places car `i` (recorded transform and distance, for the wheels).
+func pose_car(i: int, xf: Transform3D, dist: float) -> void:
+	if i < 0 or i >= _nodes.size():
+		return
+	_nodes[i].transform = xf
+	_spin(i, dist)

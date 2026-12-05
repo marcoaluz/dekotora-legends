@@ -2991,6 +2991,8 @@
  "options.eco.corrida_cinematica": "Corrida cinematográfica: kick de câmera, vento no vácuo, som lento, photo-finish, raio no rival",
  "options.eco.corrida_intensa": "Ultrapassagens com peso: limpa, apertada, forçada; aviso de pressão no retrovisor e ícone de vácuo",
  "race.photo_finish": "PHOTO-FINISH · %s s",
+ "race.replay": "REPLAY",
+ "race.replay_slow": "REPLAY · CÂMERA LENTA",
  "race.pass.clean": "ULTRAPASSAGEM LIMPA",
  "race.pass.tight": "ULTRAPASSAGEM APERTADA",
  "race.pass.forced": "ULTRAPASSAGEM FORÇADA · −CARGA"
