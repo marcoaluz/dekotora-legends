@@ -16,6 +16,6 @@ min_destaque = 90
 refuse_key = "rival.rival_mountain.refuse"
 title_key = "rival.rival_mountain.title"
 body = "tanker"
-voice = "reigi_m30"
+voice = "rookie_m18"
 slot = 11
 win_rewards = PackedStringArray()

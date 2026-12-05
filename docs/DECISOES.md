@@ -4752,3 +4752,6 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - No jogo (T-615): nome em cima, apelido embaixo (RivalDef.title_key, como nos chefes). "Ryūzaki" trocado por Tatsumi
   (o teste de nomes antigos proíbe "Ryū"). Imagens: uma por rival, sem expressões (18 créditos). As vozes de hoje
   (yankii_m35 e reigi_m30) são de 35 e 30 anos e não batem com as idades novas de Tetsuji e Hikaru.
+- T-616: vozes trocadas pelas do banco, sem gastar créditos: Tetsuji → `oyaji_m60` (veterano, 60 anos) e
+  Hikaru → `rookie_m18` (novato, 18 anos; fala de calouro, mais esquentado que o Hikaru "educado" do prompt).
+  Antes, o Dragão usava a mesma voz padrão do jogador (`yankii_m35`).
