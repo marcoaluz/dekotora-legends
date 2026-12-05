@@ -4757,3 +4757,7 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
   Antes, o Dragão usava a mesma voz padrão do jogador (`yankii_m35`).
 - T-617: rival comum com foto também ganha a foto grande na abertura (antes só os chefes; `DuelIntro`). Retratos sem fundo e
   no mesmo enquadramento 512×640 dos chefes (pedido do Marco); a etiqueta em cima da faixa mostra o apelido (sem "CHEFE").
+- T-619 (Marco 2026-12-05): "já tem muito dragão". O rival comum `rival_urban` / `dragao_aco` passa a ser Tetsuji Tatsumi
+  "Oni de Aço" (en "Steel Oni"), kanji 鉄鬼, caminhão Tekki-maru (Tetsuryū-maru fica só do chefe Takeshi Mori). Os ids
+  internos continuam `dragao_aco`/`rival_urban`. Lua Cromada fica. T-618: rosto inteiro na moldura pequena
+  (`CharacterPortrait.FACE`, recorte por retrato).

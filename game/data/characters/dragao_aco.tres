@@ -6,8 +6,8 @@
 script = ExtResource("1_cd")
 id = &"dragao_aco"
 display_name = "Tetsuji Tatsumi"
-nickname = "Dragão de Aço"
-kanji = "鉄竜"
+nickname = "Oni de Aço"
+kanji = "鉄鬼"
 role = &"rival"
 model = ""
 portrait = "res://assets/ui/portraits/dragao_aco.png"

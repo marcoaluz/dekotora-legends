@@ -6,8 +6,7 @@ docs/MESHY_CRIADOS.md). Foto pequena na faixa e foto grande na abertura da corri
 
 Nomes (Marco 2026-12-05, T-614): um jovem, uma mulher e um homem mais velho. Cada rival ganha nome e sobrenome,
 e o nome antigo vira o apelido, como nos chefes (ex.: Reika Nakamura, apelido "Gótica"):
-Sakura Tachibana "Trovão Rosa" (mulher, ~30), Tetsuji Tatsumi "Dragão de Aço" (mais velho, ~58; tetsu = ferro,
-tatsu = dragão) e Hikaru Tsukishima "Lua Cromada" (jovem, ~20; tsuki = lua, hikaru = brilhar). No jogo desde a T-615
+Sakura Tachibana "Trovão Rosa" (mulher, ~30), Tetsuji Tatsumi "Oni de Aço" (mais velho, ~58; era "Dragão de Aço" até a T-619) e Hikaru Tsukishima "Lua Cromada" (jovem, ~20; tsuki = lua, hikaru = brilhar). No jogo desde a T-615
 (nome em cima, apelido embaixo).
 
 **Sem expressões (Marco 2026-12-05):** os rivais comuns terão só UMA imagem cada, usada como foto pequena (retrato
@@ -42,7 +41,7 @@ Same style as a set of boss portraits for a Japanese truck racing game.
 | Rival | Linha do personagem (acrescente ao bloco comum) |
 | --- | --- |
 | **Sakura Tachibana**, apelido **Trovão Rosa** (`trovao_rosa`, a mulher, ~30 anos, caminhão baú rosa, kanji 桜, voz durona de 30 anos) | `Japanese woman about 30, tough "big sister" (anego) attitude, confident half smile, sharp eyes, long black hair with bright pink streaks tied in a high ponytail, small cherry-blossom tattoo on the neck. Cropped white tokkō-fuku style jacket with pink cherry blossoms and the kanji 桜 embroidered on the back, pink sarashi wrap, black wide work pants, white sneakers, pink headband.` |
-| **Tetsuji Tatsumi**, apelido **Dragão de Aço** (`dragao_aco`, o homem mais velho, ~58 anos, caçamba, kanji 鉄竜, voz oyaji_m60 de 60 anos desde a T-616) | `Japanese man about 58, veteran ex-yankii trucker, weathered tanned face with deep wrinkles and a confident, intimidating grin, grey slicked-back pompadour with a few dark strands, thick grey moustache, broad heavy shoulders, small scar on the eyebrow. Dark steel-grey jinbei work jacket open over a white tank top, embroidered silver dragon on the jacket, baggy black tobi work pants tucked into steel-toe boots, thick gold chain, work gloves hanging from the belt.` |
+| **Tetsuji Tatsumi**, apelido **Oni de Aço** (`dragao_aco`, o homem mais velho, ~58 anos, caçamba, kanji 鉄鬼, voz oyaji_m60 de 60 anos desde a T-616) | `Japanese man about 58, veteran ex-yankii trucker, weathered tanned face with deep wrinkles and a confident, intimidating grin, grey slicked-back pompadour with a few dark strands, thick grey moustache, broad heavy shoulders, small scar on the eyebrow. Dark steel-grey jinbei work jacket open over a white tank top, embroidered silver dragon on the jacket, baggy black tobi work pants tucked into steel-toe boots, thick gold chain, work gloves hanging from the belt.` |
 | **Hikaru Tsukishima**, apelido **Lua Cromada** (`lua_cromada`, o jovem, ~20 anos, caminhão-tanque, kanji 月光, voz rookie_m18 de 18 anos desde a T-616) | `Japanese young man about 20, calm, polite and elegant rookie, cool focused eyes, youthful smooth face, neat medium-length black hair with a silver-dyed fringe parted to one side, thin silver-rimmed glasses, slim build. Clean navy blue driver uniform jacket with a silver crescent moon emblem on the chest, white shirt, dark tie loosened slightly, grey work pants, polished black shoes, white driving gloves.` |
 
 ## 2. As 5 expressões (imagem para imagem, nano-banana-2, 3:4, referência = imagem base aprovada)
