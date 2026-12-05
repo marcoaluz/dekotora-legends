@@ -265,5 +265,5 @@ Corrigidos por `build_t420_props.py` (opcoes `tex_fix`, `arm`, `shrink`, `sx`); 
   - `dragao_aco` (Tetsuji Tatsumi): tarefa 01a2485c-7a51-7655-b417-f8c4adfdb8c0
   - `lua_cromada` (Hikaru Tsukishima): tarefa 01a2485c-7c3c-7724-8ef2-de6469255e9d
 - Originais em docs/Personagens/<Nome> - Rival/ (896×1200). Sem expressões (decisão do Marco).
-- Retrato 512×640 com o fundo escuro original (`KEEP_BACKGROUND` em make_portraits_t366.gd; o recorte sem fundo deixava
-  pontinhos soltos perto do cabelo). Prints em docs/capturas_t617/.
+- Retrato 512×640 SEM FUNDO, como os chefes (build_t393_semfundo.py com `keep_main`: só o pedaço ligado ao corpo,
+  tira as manchas soltas do fundo de estúdio). Recorte de busto em RECTS de make_portraits_t366.gd. Prints em docs/capturas_t617/.

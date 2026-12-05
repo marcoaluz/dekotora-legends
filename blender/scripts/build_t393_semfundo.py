@@ -39,7 +39,26 @@ OPTS: dict[str, dict] = {
     # (a calça cinza dele tem o tom do chão)
     "mechanic": {"shadow_g": 1.3, "border_sides": "tlrb"},
     "boss_suit*": {"shadow_g": 3.0},
+    # T-617: rivais comuns, corpo inteiro em 896x1200 num fundo de estúdio com textura: chão vira fundo e só fica
+    # o pedaço ligado ao corpo (o fundo granulado deixava manchas soltas perto do cabelo e dos braços).
+    "trovao_rosa": {"shadow": True, "border_sides": "tlrb", "keep_main": True},
+    "dragao_aco": {"shadow": True, "border_sides": "tlrb", "keep_main": True},
+    "lua_cromada": {"shadow": True, "border_sides": "tlrb", "keep_main": True},
 }
+
+
+def keep_main(rgba: np.ndarray) -> np.ndarray:
+    """T-617: zera o alfa de tudo que não está ligado ao maior pedaço opaco (o personagem)."""
+    solid = rgba[..., 3] > 0.5
+    lab, n = M.label(M.dilate(solid, 2))
+    if n < 2:
+        return rgba
+    sizes = np.bincount(lab.ravel())
+    sizes[0] = 0
+    main = lab == int(sizes.argmax())
+    out = rgba.copy()
+    out[..., 3] = np.where(main, out[..., 3], 0.0)
+    return out
 
 
 def opts_for(name: str, w: int) -> dict:
@@ -111,6 +130,8 @@ def main() -> None:
         name = os.path.basename(p)[:-4]
         rgb = load_rgb(p)
         rgba, info = M.matte(rgb, opts_for(name, rgb.shape[1]))
+        if opts_for(name, rgb.shape[1]).get("keep_main"):
+            rgba = keep_main(rgba)
         dst_dir = out_dir or os.path.dirname(p)
         dst = os.path.join(dst_dir, name + SUFFIX + ".png")
         save_png(rgba, dst)

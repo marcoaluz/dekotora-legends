@@ -26,12 +26,8 @@ static func src_of(file: String) -> String:
 static var use_cutout: bool = true
 
 
-## T-617: the 3 common rivals keep the dark studio background (the cutout leaves loose specks around the hair).
-const KEEP_BACKGROUND: Array[String] = ["trovao_rosa", "dragao_aco", "lua_cromada"]
-
-
 static func pick(file: String) -> String:
-	if use_cutout and not KEEP_BACKGROUND.has(file.get_basename()):
+	if use_cutout:
 		var cut: String = src_of(file.get_basename() + "_semfundo.png")
 		if FileAccess.file_exists(cut):
 			return cut
@@ -58,7 +54,7 @@ const RECTS: Dictionary = {
 	"chefe1": [296, 0, 560],
 	"trovao_rosa": [325, 45, 260],   # T-617: 896x1200 full body, head and shoulders like the bosses
 	"dragao_aco": [320, 35, 260],
-	"lua_cromada": [322, 45, 260],
+	"lua_cromada": [333, 55, 238],
 }
 
 

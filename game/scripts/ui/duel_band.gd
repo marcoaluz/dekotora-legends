@@ -200,15 +200,15 @@ func _band(i: int, slide: float, w: float, h: float) -> void:
 	_text(_jf, Vector2(tx, r.position.y + 27), String(c.get("truck", "")), 9, accent.lerp(Color.WHITE, 0.45), al, tw)
 	var dest: String = "%s %d" % [Tr.t("intro.destaque"), int(c.get("destaque", 0))]
 	_text(_bf, Vector2(tx, r.position.y + 37), dest, 8, CYAN, al, tw)
-	if boss:
-		var tag: String = Tr.t("intro.boss_tag")
-		var title: String = String(c.get("title", ""))
-		if title != "":
-			tag = "%s · %s" % [tag, title]
+	var nick: String = String(c.get("title", ""))
+	if boss or nick != "":                         # T-617: a common rival shows his nickname in the same tag (no CHEFE)
+		var tag: String = nick
+		if boss:
+			tag = Tr.t("intro.boss_tag") if nick == "" else "%s · %s" % [Tr.t("intro.boss_tag"), nick]
 		var tag_w: float = minf(_bf.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 14.0, bw)
 		var tr_ := Rect2(r.end.x - tag_w, r.position.y - 13.0, tag_w, 11.0)
-		draw_rect(tr_, Color(0.55, 0.02, 0.04, 0.92))
-		draw_rect(tr_, BOSS_RED, false, 1.0)
+		draw_rect(tr_, Color(0.55, 0.02, 0.04, 0.92) if boss else Color(0.06, 0.04, 0.1, 0.92))
+		draw_rect(tr_, BOSS_RED if boss else accent, false, 1.0)
 		_text(_bf, Vector2(tr_.position.x, tr_.position.y + 8.5), tag, 8, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, tag_w)
 
 
