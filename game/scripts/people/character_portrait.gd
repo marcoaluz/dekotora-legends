@@ -48,3 +48,20 @@ static func has(id: String) -> bool:
 static func texture(id: String) -> Texture2D:
 	var p: String = path(id)
 	return load(p) as Texture2D if p != "" else null
+
+
+## T-618: where the FACE is in a portrait, for the small square frames (duel band, compact plates): x and side in
+## fractions of the width, y in fractions of the height. The bosses' busts are close-ups (face high and big); the
+## common rivals are cut from full-body images (T-617), so their face sits lower and smaller.
+const FACE_DEFAULT := Rect2(0.23, 0.09, 0.55, 0.55)
+const FACE: Dictionary = {
+	"trovao_rosa": Rect2(0.17, 0.22, 0.66, 0.66),
+	"dragao_aco": Rect2(0.18, 0.15, 0.66, 0.66),
+	"lua_cromada": Rect2(0.17, 0.086, 0.66, 0.66),
+}
+
+
+## Square face region (pixels) of the portrait at `path` (w x h); `fallback` for the portraits not listed in FACE.
+static func face_region(path: String, w: float, h: float, fallback: Rect2 = FACE_DEFAULT) -> Rect2:
+	var f: Rect2 = FACE.get(path.get_file().get_basename(), fallback) as Rect2
+	return Rect2(w * f.position.x, h * f.position.y, w * f.size.x, w * f.size.y)

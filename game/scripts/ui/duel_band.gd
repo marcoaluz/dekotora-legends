@@ -243,7 +243,7 @@ func _crest(c: Vector2, r: float, col: Color, letter: String, edge: Color, right
 			_photos[portrait] = load(portrait) as Texture2D
 		var ph: Texture2D = _photos[portrait]
 		draw_rect(sq.grow(-1.0), col.darkened(0.55).lerp(Color(0.1, 0.1, 0.16), 0.4))
-		var src := Rect2(ph.get_width() * 0.23, ph.get_height() * 0.09, ph.get_width() * 0.55, ph.get_width() * 0.55)
+		var src: Rect2 = CharacterPortrait.face_region(portrait, ph.get_width(), ph.get_height())   # T-618: per portrait
 		draw_texture_rect_region(ph, sq.grow(-1.0), src)
 		draw_rect(sq, edge, false, 1.5)
 		return

@@ -83,7 +83,12 @@ func _ready() -> void:
 		var at := AtlasTexture.new()
 		at.atlas = picture.texture
 		var tw: float = float(picture.texture.get_width())
+		var th: float = float(picture.texture.get_height())
 		at.region = Rect2(tw * 0.25, tw * 0.1, tw * 0.5, tw * 0.6)
+		var key: String = path.get_file().get_basename()
+		if CharacterPortrait.FACE.has(key):            # T-618: the common rivals' face sits lower (full-body source)
+			var f: Rect2 = CharacterPortrait.face_region(path, tw, th)
+			at.region = Rect2(f.position, Vector2(f.size.x, f.size.x * 1.2))
 		picture.texture = at
 	if rival == null:
 		return
