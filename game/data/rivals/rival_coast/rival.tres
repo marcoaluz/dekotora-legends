@@ -16,5 +16,6 @@ refuse_key = "rival.rival_coast.refuse"
 title_key = "rival.rival_coast.title"
 body = "pinkbox"
 voice = "anego_f30"
+figure = "trovao_rosa"
 slot = 9
 win_rewards = PackedStringArray()

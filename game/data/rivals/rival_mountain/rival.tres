@@ -17,5 +17,6 @@ refuse_key = "rival.rival_mountain.refuse"
 title_key = "rival.rival_mountain.title"
 body = "tanker"
 voice = "rookie_m18"
+figure = "lua_cromada"
 slot = 11
 win_rewards = PackedStringArray()

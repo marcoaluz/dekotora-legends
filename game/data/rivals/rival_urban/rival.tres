@@ -17,5 +17,6 @@ refuse_key = "rival.rival_urban.refuse"
 title_key = "rival.rival_urban.title"
 body = "dump"
 voice = "oyaji_m60"
+figure = "dragao_aco"
 slot = 10
 win_rewards = PackedStringArray()

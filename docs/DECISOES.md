@@ -4755,3 +4755,5 @@ Registrado pelo coordenador (T-431). Conferência: `docs/CONFERENCIA_MARCO.md` (
 - T-616: vozes trocadas pelas do banco, sem gastar créditos: Tetsuji → `oyaji_m60` (veterano, 60 anos) e
   Hikaru → `rookie_m18` (novato, 18 anos; fala de calouro, mais esquentado que o Hikaru "educado" do prompt).
   Antes, o Dragão usava a mesma voz padrão do jogador (`yankii_m35`).
+- T-617: rival comum com foto também ganha a foto grande na abertura (antes só os chefes; `DuelIntro`). Retratos com o
+  fundo escuro original, como os chefes.

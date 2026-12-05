@@ -1,8 +1,8 @@
 # Imagens dos 3 rivais comuns (T-607)
 
 Pedido do Marco (2026-12-04): as imagens de Trovão Rosa, Dragão de Aço e Lua Cromada estão feias. Vamos fazer imagens
-novas no mesmo estilo dos chefes. **Ainda não foram geradas**: em 2026-12-04 a Meshy tinha 161 créditos, e a reserva
-intocável é de 150. Gerar quando houver créditos, pela sessão do Claude (MCP da Meshy) ou pelo Marco no site.
+novas no mesmo estilo dos chefes. **GERADAS na T-617 (2026-12-05)**: uma imagem por rival, 18 créditos (registro em
+docs/MESHY_CRIADOS.md). Foto pequena na faixa e foto grande na abertura da corrida.
 
 Nomes (Marco 2026-12-05, T-614): um jovem, uma mulher e um homem mais velho. Cada rival ganha nome e sobrenome,
 e o nome antigo vira o apelido, como nos chefes (ex.: Reika Nakamura, apelido "Gótica"):

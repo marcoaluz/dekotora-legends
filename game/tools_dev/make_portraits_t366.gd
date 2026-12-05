@@ -26,8 +26,12 @@ static func src_of(file: String) -> String:
 static var use_cutout: bool = true
 
 
+## T-617: the 3 common rivals keep the dark studio background (the cutout leaves loose specks around the hair).
+const KEEP_BACKGROUND: Array[String] = ["trovao_rosa", "dragao_aco", "lua_cromada"]
+
+
 static func pick(file: String) -> String:
-	if use_cutout:
+	if use_cutout and not KEEP_BACKGROUND.has(file.get_basename()):
 		var cut: String = src_of(file.get_basename() + "_semfundo.png")
 		if FileAccess.file_exists(cut):
 			return cut
@@ -38,7 +42,8 @@ const OUT_DIR: String = "res://assets/ui/portraits/"
 const OUT_W: int = 512
 const OUT_H: int = 640
 const IDS: Array[String] = ["mechanic", "male_protagonist", "female_protagonist", "boss_kimono", "boss_yakuza",
-	"boss_night_drift", "boss_veteran", "boss_punk_goth", "boss_suit", "chefe1"]
+	"boss_night_drift", "boss_veteran", "boss_punk_goth", "boss_suit", "chefe1",
+	"trovao_rosa", "dragao_aco", "lua_cromada"]   # T-617: the 3 common rivals (one image each, no expressions)
 const EXPRESSIONS: Array[String] = ["talk", "win", "lose", "angry"]
 const RECTS: Dictionary = {
 	"mechanic": [186, 0, 480],
@@ -51,6 +56,9 @@ const RECTS: Dictionary = {
 	"boss_punk_goth": [285, 0, 560],
 	"boss_suit": [260, 0, 620],
 	"chefe1": [296, 0, 560],
+	"trovao_rosa": [325, 45, 260],   # T-617: 896x1200 full body, head and shoulders like the bosses
+	"dragao_aco": [320, 35, 260],
+	"lua_cromada": [322, 45, 260],
 }
 
 

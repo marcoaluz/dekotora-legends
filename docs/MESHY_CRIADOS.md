@@ -257,3 +257,13 @@ Corrigidos por `build_t420_props.py` (opcoes `tex_fix`, `arm`, `shrink`, `sx`); 
 - 6 placas e 15 objetos de fase nas 3 rotas (`game/scripts/road3d/meshy_props/`).
 - 8 `truck_*` sem uso; excluídos da exportação.
 - Nenhum crédito gasto.
+
+## T-617 (2026-12-05): imagens dos 3 rivais comuns (18 créditos, saldo 161 → 143, abaixo da reserva com aval do Marco)
+
+- Texto para imagem, nano-banana-2, 3:4, prompts de docs/IMAGENS_RIVAIS.md (bloco comum + linha de cada um), 6 créditos cada:
+  - `trovao_rosa` (Sakura Tachibana): tarefa 01a2485c-05c5-7402-a768-4fd4b54201ab
+  - `dragao_aco` (Tetsuji Tatsumi): tarefa 01a2485c-7a51-7655-b417-f8c4adfdb8c0
+  - `lua_cromada` (Hikaru Tsukishima): tarefa 01a2485c-7c3c-7724-8ef2-de6469255e9d
+- Originais em docs/Personagens/<Nome> - Rival/ (896×1200). Sem expressões (decisão do Marco).
+- Retrato 512×640 com o fundo escuro original (`KEEP_BACKGROUND` em make_portraits_t366.gd; o recorte sem fundo deixava
+  pontinhos soltos perto do cabelo). Prints em docs/capturas_t617/.

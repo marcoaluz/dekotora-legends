@@ -58,7 +58,9 @@ func test_boss_uses_the_figure_others_the_drawn_driver() -> void:
 	var boss := RivalPortrait.make(_rival("boss_kanto_02"), "x")
 	_root().add_child(boss)
 	check(boss.uses_figure and boss.picture.texture != null, "foto do Rival1 na placa do chefe")
-	var coast := RivalPortrait.make(_rival("rival_coast"), "x")
+	var plain: RivalDef = _rival("rival_coast").duplicate() as RivalDef   # T-617: the common rivals have photos now
+	plain.figure = ""
+	var coast := RivalPortrait.make(plain, "x")
 	_root().add_child(coast)
 	check(not coast.uses_figure and coast.picture.texture != null, "rival sem figura: desenho do piloto")
 	var small := RivalPortrait.make(_rival("boss_kanto_02"), "x", 0.0, true)
@@ -69,7 +71,9 @@ func test_boss_uses_the_figure_others_the_drawn_driver() -> void:
 		n.free()
 	var card: Dictionary = DuelCards.rival(_rival("boss_kanto_02"), TruckSim.new())
 	check_eq(String(card.get("portrait", "")), RivalFigure.portrait_path("rival1"), "faixa do duelo com a foto")
-	check_eq(String(DuelCards.rival(_rival("rival_coast"), TruckSim.new()).get("portrait", "")), "", "outros rivais: desenho")
+	check_eq(String(DuelCards.rival(plain, TruckSim.new()).get("portrait", "")), "", "rival sem figura: desenho")
+	check_eq(String(DuelCards.rival(_rival("rival_coast"), TruckSim.new()).get("portrait", "")),
+			"res://assets/ui/portraits/trovao_rosa.png", "T-617: rival comum com a foto da Sakura")
 
 
 func test_campaign_screen() -> void:

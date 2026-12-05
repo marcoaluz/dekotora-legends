@@ -101,7 +101,7 @@ func setup(kind_: String, _tod: TimeOfDay, trucks_: Array[TruckNode], pair_: Arr
 				figure.rotation_degrees.y = FIGURE_YAW_DEG
 				figure.scale = Vector3.ONE * FIGURE_SCALE
 				stage.add_child(figure)
-		if figure == null and cards.size() > 1 and bool(cards[1].get("boss", false)):   # T-313: no 3D -> big 2D boss
+		if figure == null and cards.size() > 1:   # T-313: no 3D -> big 2D boss; T-617: also a common rival with a photo
 			var ph: String = String(cards[1].get("portrait", ""))
 			band.boss_photo = load(ph) as Texture2D if ph != "" else null
 		for k in pair:
