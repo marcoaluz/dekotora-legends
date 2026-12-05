@@ -72,6 +72,8 @@ func _draw() -> void:
 			_title_layer(w, h)
 			_band(0, 1.0, w, h)
 			_band(1, 1.0, w, h)
+			if cards.size() > 1:
+				DuelStyleCard.draw(self, cards[1], 1.0, w, h, h - BAR_H - 46.0, _hf, _bf)
 		draw_rect(Rect2(0, 0, w, h), Color(0, 0, 0, 1))
 		LoadingFog.draw_on(self, Vector2(w, h), LoadingFog.now(), 1.0)
 		if waiting != "":
@@ -84,6 +86,8 @@ func _draw() -> void:
 		if slide > 0.0:
 			if boss_photo != null:
 				_boss_photo(slide, w, h)
+			if cards.size() > 1:                               # T-606: the boss's style, truck bars and hint
+				DuelStyleCard.draw(self, cards[1], slide, w, h, h - BAR_H - 46.0, _hf, _bf)
 			_band(0, slide, w, h)
 			_band(1, slide, w, h)
 	if letterbox > 0.0:

@@ -2922,5 +2922,9 @@
  "mechanic.perf_up_1": "Done, it is on the truck. You will feel it in the first curve.",
  "mechanic.perf_up_2": "Job done. Now it is up to you at the wheel.",
  "lobby.perf_free": "Performance: free (everyone with their own levels)",
- "lobby.perf_equal": "Performance: same for everyone (all at level %d)"
+ "lobby.perf_equal": "Performance: same for everyone (all at level %d)",
+ "intro.style_label": "BOSS STYLE",
+ "intro.bar_accel": "Acceleration",
+ "intro.bar_curve": "Cornering",
+ "intro.bar_weight": "Weight"
 }

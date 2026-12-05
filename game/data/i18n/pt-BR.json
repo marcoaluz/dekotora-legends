@@ -2922,5 +2922,9 @@
  "mechanic.perf_up_1": "Pronto, já está no caminhão. Vai sentir na primeira curva.",
  "mechanic.perf_up_2": "Serviço feito. Agora é com você no volante.",
  "lobby.perf_free": "Desempenho: livre (cada um com os seus níveis)",
- "lobby.perf_equal": "Desempenho: igual para todos (todos no nível %d)"
+ "lobby.perf_equal": "Desempenho: igual para todos (todos no nível %d)",
+ "intro.style_label": "ESTILO DO CHEFE",
+ "intro.bar_accel": "Aceleração",
+ "intro.bar_curve": "Curva",
+ "intro.bar_weight": "Peso"
 }

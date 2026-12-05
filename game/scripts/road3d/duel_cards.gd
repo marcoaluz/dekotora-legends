@@ -23,11 +23,26 @@ static func player(gs: Node, line_seed: int) -> Dictionary:
 
 ## Card of the route rival: its RivalDef (name, truck, crest, paint, taunt) and the destaque of its parts in the sim.
 static func rival(rv: RivalDef, truck: TruckSim) -> Dictionary:
-	return {"driver": RivalDef.shown_name(rv), "truck": Tr.t(rv.truck_key) if rv.truck_key != "" else "", "crest": rv.crest,
+	var card: Dictionary = {"driver": RivalDef.shown_name(rv), "truck": Tr.t(rv.truck_key) if rv.truck_key != "" else "", "crest": rv.crest,
 		"color": rv.paint, "destaque": roundi(RaceRules.intact_fame(truck)),
 		"line": Tr.t(rv.taunt_key) if rv.taunt_key != "" else "",
 		"portrait": RivalFigure.portrait_path(rv.figure),     # T-301: photo of the 3D figure ("" = drawn driver)
 		"boss": rv.boss, "title": Tr.t(rv.title_key) if rv.title_key != "" else ""}   # T-313: CHEFE tag on the band
+	style_of(rv, card)
+	return card
+
+
+## T-606 (docs/CORRIDA_E_CHEFES.md 8.2): with the switch chefes_personalidade, the boss's card also carries the nickname of
+## his style, the 3 bars of his truck (acceleration, curve, weight) and the hint (DuelStyleCard). Off = nothing added.
+static func style_of(rv: RivalDef, card: Dictionary) -> void:
+	if rv == null or not rv.boss or not EconomyFlags.is_on("chefes_personalidade"):
+		return
+	var prof: BossProfile = BossProfile.find(rv.id)
+	if prof == null or prof.style_key == "":
+		return
+	card["style"] = Tr.t(prof.style_key)
+	card["hint"] = Tr.t(prof.hint_key) if prof.hint_key != "" else ""
+	card["bars"] = prof.bars
 
 
 ## Card of a grid entry online (humans and bots): name, paint and the destaque of the truck in the sim.
