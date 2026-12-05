@@ -41,8 +41,13 @@ static func behavior_for(rv: RivalDef, seed_: int) -> RivalBehavior:
 	if rv.behavior != &"":
 		var b: RivalBehavior = RivalBehavior.find(rv.behavior)
 		if b != null:
-			return b
-	return RivalBehavior.from_aggression(rv.aggression)
+			return RivalBehavior.with_tweaks(b, rv.behavior_tweaks)
+	return RivalBehavior.with_tweaks(RivalBehavior.from_aggression(rv.aggression), rv.behavior_tweaks)
+
+
+## T-606: a boss's profile of the level with the editor's adjustments of his RivalDef (none = BossProfile as it is).
+static func boss_behavior(prof: BossProfile, level: int, rv: RivalDef) -> RivalBehavior:
+	return RivalBehavior.with_tweaks(prof.behavior(level), rv.behavior_tweaks if rv != null else {})
 
 
 ## Gives `bot` a brain (no-op without a context). Returns the brain (or null).

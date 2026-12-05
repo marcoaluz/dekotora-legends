@@ -67,6 +67,7 @@ static func build(box: VBoxContainer, ed: Node, rv: RivalDef) -> void:
 	_choice(g, ed, "creator.f.planned", stages.map(func(s: Variant) -> String: return Tr.t("creator.none") if String(s) == "" else String(s)),
 		maxi(stages.find(rv.planned_stage), 0), func(r: RivalDef, i: int) -> void: r.planned_stage = String(stages[i]))
 	RivalVoiceView.build(box, ed, rv)                         # T-375: OUVIR, falas da voz, Banco de vozes, volume do editor
+	RivalBehaviorView.build(box, ed, rv)                      # T-606: Comportamento (perfil, ajustes, 2a fase, Testar)
 	_appears(box, ed, rv)
 	var notes := LineEdit.new()
 	notes.name = "Notes"

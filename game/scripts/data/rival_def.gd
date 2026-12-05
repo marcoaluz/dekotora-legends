@@ -33,6 +33,9 @@ extends Resource
 ## T-604 (PROMPT 32): fighting profile (RivalBehavior id in data/ai/behavior_<id>.tres; "" = "estradeiro" with `aggression`).
 ## Bosses use data/ai/bosses/<id>.tres (BossProfile) when chefes_personalidade is on.
 @export var behavior: StringName = &""
+## T-606 (editor, aba Comportamento): adjustments over the profile above, {field: value} (RivalBehavior.TWEAKABLE).
+## Empty = the profile as it is. Only read with ritmo_disputa on (the brain), like `behavior`.
+@export var behavior_tweaks: Dictionary = {}
 @export var slot: int = 0                      # position in the editor list (1..30; 0 = after the others)
 @export var boss_rank: int = 0                 # "truck of boss N" (0 = not a boss truck)
 @export var planned_stage: String = ""         # CampaignStageDef id where the creator plans to use the rival ("" = none)

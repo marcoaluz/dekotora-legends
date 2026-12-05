@@ -102,6 +102,8 @@ static func line_row(ev: EditorVoice, vid: String, lid: String, cap: Label) -> H
 	var own: VoiceOwnLine = VoiceBank.line_of(vid, lid) as VoiceOwnLine     # T-394: "Revanche · rematch_2"
 	if own != null:
 		name = "%s · %s" % [Tr.t("creator.voice.sit." + own.situation), lid]
+		if own.situation in ["chase", "contact", "sign", "horn", "adapt"]:   # T-606: the dispute triggers it answers
+			name += " [%s]" % ", ".join(own.triggers)
 	var tx: Dictionary = VoiceBank.text(vid, lid)
 	var body: String = String(tx.get("pt", "")) if has_text else Tr.t("creator.voice.no_text")
 	var l: Label = GarageStyle.text("%s  %s" % [name, body], 11, GarageStyle.TEXT if has_audio else GarageStyle.DIM, false)

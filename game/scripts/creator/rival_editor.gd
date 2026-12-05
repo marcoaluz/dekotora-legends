@@ -220,8 +220,10 @@ func _build_sheet() -> void:
 		return
 	RivalSheetView.build(_sheet_box, self, rv)
 	RivalLevelsView.build(_sheet_box, self, rv, _view == "compare")
-	if _view in ["levels", "compare", "voice"]:                 # T-375: --editor-view=voice (block of the voice)
-		var target: Node = _sheet_box.find_child({"compare": "CompareTable", "voice": "VoiceBlock"}.get(_view, "Levels"), true, false)
+	if _view in ["levels", "compare", "voice", "behavior"]:     # T-375: --editor-view=voice; T-606: =behavior (runs Testar)
+		var target: Node = _sheet_box.find_child({"compare": "CompareTable", "voice": "VoiceBlock", "behavior": "BehaviorTest"}.get(_view, "Levels"), true, false)
+		if _view == "behavior" and target != null:
+			(target.find_child("TestBehavior", true, false) as Button).pressed.emit()
 		_scroll_to.call_deferred(target)
 		_view = "" if _view != "compare" else _view
 

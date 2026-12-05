@@ -915,7 +915,7 @@ func _spawn_field() -> void:
 			elif perf_on:                                    # T-600: rival de frete / corrida rapida = nivel do jogador - 1
 				PerfApply.apply(t, RivalPerf.rival_levels(player_lv))
 			if ai_ctx != null:                               # T-604: disputa ate o fim (perfil do chefe ou do rival)
-				var beh: RivalBehavior = prof.behavior(lv_n) if prof != null else RaceAISetup.behavior_for(rival if i == 1 else null, 100 + i)
+				var beh: RivalBehavior = RaceAISetup.boss_behavior(prof, lv_n, rival) if prof != null else RaceAISetup.behavior_for(rival if i == 1 else null, 100 + i)
 				var bdiff: int = RaceAISetup.difficulty_for(boss_diff if i == 1 and is_boss else diff, opt_diff)
 				RaceAISetup.attach(bot, beh, ai_ctx, 100 + i, bdiff)
 		node.set_headlights(tod.headlights)

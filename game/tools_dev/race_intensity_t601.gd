@@ -15,7 +15,8 @@ extends SceneTree
 ##   --rival-light : the rival's decorative parts weigh what the player's weigh (proposal 8.1, question 6), same physics
 ##   --out=ABS_DIR : writes intensidade_<tag>.csv (one line per race), distancia_<tag>.csv (gap every 1 s, first seed
 ##                 only) and vozes_<tag>.csv (voice lines by trigger, per stage). <tag> = <who>_<flag>[_d<diff>]
-##   --eco=p32 | --eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel : T-604 switches on
+##   --eco=p32 | --eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel : T-604 switches on
+
 ##   --forte-draft : the "forte" pilot closes into the rival's slipstream (8 m) before pulling out (T-604; tag "_fd")
 ##                 for this run (EconomyFlags.use_for_tests), the rival is built by RaceAISetup EXACTLY as race_scene_3d does
 ##                 (boss truck by model + equal part weight + BossProfile, DisputeBrain). Tag gets "_<abbr>" (p32 = all 4)
@@ -220,7 +221,7 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 			rival_lv = str(RivalPerf.rival_level(pdesc["perf"]))
 	var ctx: DisputeContext = RaceAISetup.context(boss_diff, is_boss)   # T-604: null = ritmo_disputa off
 	if ctx != null and not proto:
-		var beh: RivalBehavior = prof.behavior(lv1) if prof != null else RaceAISetup.behavior_for(rv, 101)
+		var beh: RivalBehavior = RaceAISetup.boss_behavior(prof, lv1, rv) if prof != null else RaceAISetup.behavior_for(rv, 101)
 		RaceAISetup.attach(bot, beh, ctx, 101, RaceAISetup.difficulty_for(boss_diff if is_boss else rv.difficulty, boss_diff))
 	if rival_light:
 		var p0: TruckSim = sim.trucks[0]

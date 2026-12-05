@@ -46,6 +46,32 @@ static func from_aggression(a: float) -> RivalBehavior:
 	return b
 
 
+## T-606 (editor de rivais, aba Comportamento): the fields a rival may adjust over his base profile
+## (RivalDef.behavior_tweaks). "phase2_id" = the profile of the second phase ("" = none).
+const TWEAKABLE: Array[String] = ["aggression", "lane_defense", "patience", "draft_use", "risk", "error_pressure",
+	"horn_reaction", "persistence_s", "temperament", "can_block", "phase2_at", "phase2_id"]
+
+
+## A copy of `base` with the editor's adjustments (empty = `base` itself, untouched: the race of before).
+static func with_tweaks(base: RivalBehavior, tweaks: Dictionary) -> RivalBehavior:
+	if tweaks.is_empty() or base == null:
+		return base
+	var b: RivalBehavior = base.duplicate() as RivalBehavior
+	for k in tweaks:
+		var key: String = String(k)
+		if not key in TWEAKABLE:
+			continue
+		if key == "phase2_id":
+			b.phase2 = find(StringName(String(tweaks[k]))) if String(tweaks[k]) != "" else null
+		elif key == "temperament":
+			b.temperament = StringName(String(tweaks[k]))
+		elif key == "can_block":
+			b.can_block = bool(tweaks[k])
+		else:
+			b.set(key, float(tweaks[k]))
+	return b
+
+
 const DIR := "res://data/ai/"
 const COMMON: Array[StringName] = [&"estradeiro", &"esquentado", &"frio", &"bloqueador"]
 
