@@ -2926,5 +2926,10 @@
  "intro.style_label": "BOSS STYLE",
  "intro.bar_accel": "Acceleration",
  "intro.bar_curve": "Cornering",
- "intro.bar_weight": "Weight"
+ "intro.bar_weight": "Weight",
+ "diary.bosses_title": "Bosses · hints",
+ "diary.boss_hint": "Hint: %s",
+ "diary.boss_locked": "Beat this boss to reveal the full hint.",
+ "diary.boss_signature": "Signature: %s",
+ "diary.boss_weakness": "How to win: %s"
 }

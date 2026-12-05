@@ -66,3 +66,47 @@ func test_common_rival_never_gets_a_style_card() -> void:
 func test_style_card_labels_exist_in_both_languages() -> void:
 	for k in ["intro.style_label", "intro.bar_accel", "intro.bar_curve", "intro.bar_weight"]:
 		check(Tr.t(k) != k, "texto %s existe" % k)
+
+
+
+class FakeGS extends Node:
+	var profile: Dictionary = {}
+
+
+func test_diary_has_no_boss_page_without_the_switch() -> void:
+	_flags([])
+	var gs := FakeGS.new()
+	check(DiaryBosses.entries(gs).is_empty(), "chefes_personalidade desligado: Diário sem página de chefes")
+	gs.free()
+	EconomyFlags.use_for_tests(null)
+
+
+func test_diary_reveals_the_full_hint_only_after_a_win() -> void:
+	_flags(["chefes_personalidade"])
+	var gs := FakeGS.new()
+	var first_boss: String = ""
+	for s in CampaignDef.main().all_stages():
+		if s.boss:
+			first_boss = String(s.id)
+			break
+	var before: Array[Dictionary] = DiaryBosses.entries(gs)
+	check_eq(before.size(), 7, "perfil novo: 7 chefes no Diário (ordem da Campanha)")
+	if before.size() > 0:
+		check_eq(String(before[0]["id"]), "boss_kanto_02", "o primeiro é o Daigo")
+		check(not bool(before[0]["beaten"]) and String(before[0]["weakness"]) == "" and String(before[0]["hint"]) != "",
+			"antes de vencer: só a dica curta, sem a fraqueza")
+		var row0: HBoxContainer = DiaryBosses.entry(before[0])
+		check(row0.find_child("Stamp", true, false) == null, "sem carimbo antes de vencer")
+		row0.free()
+	gs.profile = {"campaign": {"ids": CampaignProgress.IDS_VERSION, "stages": {first_boss: {"won": true}}, "rewarded": {}}}
+	var after: Array[Dictionary] = DiaryBosses.entries(gs)
+	if after.size() > 0:
+		check(bool(after[0]["beaten"]), "estágio %s vencido = Daigo vencido" % first_boss)
+		check_eq(String(after[0]["weakness"]), Tr.t("boss.boss_kanto_02.weakness"), "depois de vencer: a dica completa (fraqueza)")
+		check(String(after[0]["signature"]) != "", "depois de vencer: a assinatura")
+		check(not bool(after[1]["beaten"]), "o chefe 2 continua com a dica escondida")
+		var row: HBoxContainer = DiaryBosses.entry(after[0])
+		check(row.find_child("Stamp", true, false) != null, "carimbo VENCIDO na entrada do chefe vencido")
+		row.free()
+	gs.free()
+	EconomyFlags.use_for_tests(null)

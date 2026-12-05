@@ -2926,5 +2926,10 @@
  "intro.style_label": "ESTILO DO CHEFE",
  "intro.bar_accel": "Aceleração",
  "intro.bar_curve": "Curva",
- "intro.bar_weight": "Peso"
+ "intro.bar_weight": "Peso",
+ "diary.bosses_title": "Chefes · dicas",
+ "diary.boss_hint": "Dica: %s",
+ "diary.boss_locked": "Vença este chefe para revelar a dica completa.",
+ "diary.boss_signature": "Assinatura: %s",
+ "diary.boss_weakness": "Como vencer: %s"
 }

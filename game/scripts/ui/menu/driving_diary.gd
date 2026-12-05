@@ -76,6 +76,8 @@ func build(gs: Node) -> void:
 	_start_intro.call_deferred()
 	if DiaryDebug.arg() == "career":                   # --diary-demo=career (capturas)
 		DiaryDebug.after.call_deferred(self)
+	elif DiaryDebug.arg() == "bosses":                 # T-606: --diary-demo=bosses rola ate os chefes (capturas)
+		DiaryBosses.scroll_debug.call_deferred(self)
 
 
 func _header(gs: Node) -> HBoxContainer:
@@ -121,6 +123,7 @@ func _log_plate(gs: Node) -> PanelContainer:
 	v.add_child(top)
 	v.add_child(GarageKit.groove())
 	var page: PanelContainer = DiaryKit.page(list)
+	DiaryBosses.append(page, gs)                       # T-606: the bosses' hints (switch chefes_personalidade)
 	v.add_child(page)
 	ui.merge({"left_panel": plate, "page": page, "scroll": page.get_meta("scroll"), "list": page.get_meta("list"), "count": count})
 	return plate
