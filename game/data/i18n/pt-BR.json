@@ -2985,5 +2985,13 @@
  "creator.voice.sit.contact": "Voltou a encostar",
  "creator.voice.sit.sign": "Assinatura",
  "creator.voice.sit.horn": "Buzina/farol",
- "creator.voice.sit.adapt": "Aprendeu o seu lado"
+ "creator.voice.sit.adapt": "Aprendeu o seu lado",
+ "options.fx_reduce_all": "Reduzir efeitos (liga todas as chaves de conforto de uma vez)",
+ "options.fx_reduce_all_hint": "Desliga linhas de velocidade, vibração, faíscas e pausa dramática; reduz tremor, clarões e efeitos da interface. Desligar volta cada chave ao padrão.",
+ "options.eco.corrida_cinematica": "Corrida cinematográfica: kick de câmera, vento no vácuo, som lento, photo-finish, raio no rival",
+ "options.eco.corrida_intensa": "Ultrapassagens com peso: limpa, apertada, forçada; aviso de pressão no retrovisor e ícone de vácuo",
+ "race.photo_finish": "PHOTO-FINISH · %s s",
+ "race.pass.clean": "ULTRAPASSAGEM LIMPA",
+ "race.pass.tight": "ULTRAPASSAGEM APERTADA!",
+ "race.pass.forced": "ULTRAPASSAGEM FORÇADA · −CARGA"
 }

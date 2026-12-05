@@ -2985,5 +2985,13 @@
  "creator.voice.sit.contact": "Back in contact",
  "creator.voice.sit.sign": "Signature",
  "creator.voice.sit.horn": "Horn/high beam",
- "creator.voice.sit.adapt": "Learned your side"
+ "creator.voice.sit.adapt": "Learned your side",
+ "options.fx_reduce_all": "Reduce effects (turns on every comfort key at once)",
+ "options.fx_reduce_all_hint": "Turns off speed lines, vibration, sparks and the dramatic pause; reduces shake, flashes and interface effects. Turning it off puts every key back to its default.",
+ "options.eco.corrida_cinematica": "Cinematic race: camera kick, slipstream wind, slow sound, photo-finish, lightning on the rival",
+ "options.eco.corrida_intensa": "Weighty overtakes: clean, tight, forced; pressure warning on the mirror and slipstream icon",
+ "race.photo_finish": "PHOTO FINISH · %s s",
+ "race.pass.clean": "CLEAN OVERTAKE",
+ "race.pass.tight": "TIGHT OVERTAKE!",
+ "race.pass.forced": "FORCED OVERTAKE · −CARGO"
 }

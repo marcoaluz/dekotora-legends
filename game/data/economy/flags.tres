@@ -18,3 +18,5 @@ ritmo_disputa = false
 rivais_adaptativos = false
 chefes_personalidade = false
 dificuldade_ajustavel = false
+corrida_cinematica = false
+corrida_intensa = false

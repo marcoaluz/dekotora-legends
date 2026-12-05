@@ -15,6 +15,7 @@ const SHIFT_DROP_RPM_S: float = 1500.0
 const SHIFT_CUT_S: float = 0.25
 const SOUND_SPEED: float = 343.0
 const DOPPLER_MAX: float = 0.06
+static var doppler_max: float = DOPPLER_MAX   # T-606: RaceCinematic raises it to 0.10 (corrida_cinematica), back on exit
 
 
 ## Loop file of a voice: <src>_<voice>_<kind>_<rpm> (kind = on | off | jake | open; src = syn (synthesized, T-197) or
@@ -67,4 +68,4 @@ static func jake_active(has_jake: bool, throttle: float, rpm: float, speed: floa
 ## Doppler pitch for a radial speed (m/s, + = going away from the listener), limited to +-6%.
 static func doppler(radial_speed: float) -> float:
 	var v: float = clampf(radial_speed, -0.5 * SOUND_SPEED, 0.5 * SOUND_SPEED)
-	return clampf(SOUND_SPEED / (SOUND_SPEED + v), 1.0 - DOPPLER_MAX, 1.0 + DOPPLER_MAX)
+	return clampf(SOUND_SPEED / (SOUND_SPEED + v), 1.0 - doppler_max, 1.0 + doppler_max)

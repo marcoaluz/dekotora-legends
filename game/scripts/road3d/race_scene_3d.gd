@@ -109,6 +109,7 @@ var _world_env: Environment
 var _voice: VoiceRace                   # T-276: vozes dos rivais e botao de voz (V / botao VOZ)
 var _rival_wanted: int = 0              # T-394: nivel pedido do caminhao do rival (RivalAppearance.duel_context)
 var _dopamine: RaceDopamine             # T-321: combo de estilo, pausa dramatica e vibracao (so apresentacao)
+var _cinematic: RaceCinematic           # T-606: momentos cinematograficos (corrida_cinematica; so imagem e som)
 var _fov_punch: float = 0.0             # T-321: graus tirados do FOV neste quadro (soco da pausa dramatica)
 var _cockpit: CockpitGlue               # T-325: camera de dentro da cabine (F / botao do volante); so apresentacao, local
 # T-462: the build runs in steps (StagedBuild); these were the locals of the one long _ready they share
@@ -747,6 +748,12 @@ func _setup_voices() -> void:
 func _setup_dopamine(tunnels: Array[Vector2]) -> void:
 	var boss: int = 1 if not online and _route_rival() != null and sim.trucks.size() > 1 else -1
 	_dopamine = RaceDopamine.attach(self, sim, player, online, _hud, _hud_layer, tunnels, boss)
+	_cinematic = RaceCinematic.attach(self, sim, player, _hud_layer)   # T-606: null com corrida_cinematica desligado
+	if _cinematic != null:
+		_cinematic.audio = _audio
+		_cinematic.storm = _storm
+		_cinematic.tunnel = _tunnel
+		_cinematic.trucks = _trucks
 
 
 ## Corrida online: monta os caminhoes do grid recebido do servidor (pecas, tinta, bots).
@@ -1149,6 +1156,8 @@ func _process(delta: float) -> void:
 	_cinema.update_flash(dt)
 	if _dopamine != null:
 		_dopamine.update(dt)                         # T-321 soco da camera; T-594: a corrida nunca espera (sem congelar)
+	if _cinematic != null:
+		_cinematic.update(dt)                        # T-606: kick de FOV, vento, som lento, tunel, raio no rival
 	if online:
 		_process_online(dt)
 		return
@@ -1317,6 +1326,8 @@ func _handle_events(events: Array[Dictionary]) -> void:
 		_voice.on_event(e)                           # T-276: fala (legenda + som)
 		if _dopamine != null:
 			_dopamine.on_event(e)                    # T-321: combo no HUD, sons, vibracao e pausa dramatica
+		if _cinematic != null:
+			_cinematic.on_event(e)                   # T-606: momentos cinematograficos (so imagem e som)
 		if _debug_events:
 			print("EVENTO frame=%d %s" % [Engine.get_frames_drawn(), e])
 		match String(e["type"]):
@@ -1429,6 +1440,10 @@ func _update_camera(dt: float) -> void:
 	if _dopamine != null and _countdown <= 0.0 and not _result_shown:
 		_fov_punch = _dopamine.fov_punch()               # T-321: soco da pausa dramatica (so a camera)
 		_cam.fov -= _fov_punch
+	if _cinematic != null and not _result_shown and (_intro == null or not _intro.running()):
+		var kick: float = _cinematic.fov_offset(_countdown)   # T-606: kick de FOV e travelling da contagem (so a camera)
+		_fov_punch -= kick
+		_cam.fov += kick
 
 
 func _update_camera_base(dt: float) -> void:
@@ -1698,6 +1713,8 @@ func _open_result(res: Dictionary, next_scene: String, stage: CampaignStageDef =
 				if i == 0 and is_instance_valid(vp):
 					vp.stop())
 	screen.continue_pressed.connect(func() -> void: SceneFader.go(get_tree(), next_scene))
+	if _cinematic != null:
+		_cinematic.add_photo(layer)                  # T-606: photo-finish (chegada com menos de 0,3 s)
 
 
 ## T-434: tipo da corrida para a economia (pagamento, combustivel, cansaco do trecho).

@@ -11,7 +11,8 @@ const PATH := "res://data/economy/flags.tres"
 const USER_PATH := "user://economy_flags.json"
 const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "estrelas", "ganchos_anuncio", "ganchos_gemas",
 		"perfil_troca_nome_custo", "progressao_desempenho", "progressao_travas_campanha", "progressao_sala_igual",
-		"ritmo_disputa", "rivais_adaptativos", "chefes_personalidade", "dificuldade_ajustavel"]
+		"ritmo_disputa", "rivais_adaptativos", "chefes_personalidade", "dificuldade_ajustavel", "corrida_cinematica",
+		"corrida_intensa"]
 
 @export var combustivel: bool = false        # fuel tank: freight/stage races spend 1, refill over real time
 @export var reparo_tempo: bool = false       # repair: free with a wait (queue) or paid now (cheaper factor)
@@ -28,6 +29,8 @@ const NAMES: Array[String] = ["combustivel", "reparo_tempo", "curva_preco", "est
 @export var ritmo_disputa: bool = false              # rivals fight to the end: chase, draft, attack, defend, recover, block
 @export var rivais_adaptativos: bool = false         # rivals learn the player's recent driving (PlayerModel; needs ritmo_disputa)
 @export var chefes_personalidade: bool = false       # boss races with the truck on screen + his own profile (BossProfile)
+@export var corrida_cinematica: bool = false        # T-606: cinematic moments of the race (RaceCinematic, picture/sound only) + "Reduzir efeitos"
+@export var corrida_intensa: bool = false           # T-606: overtake types (clean/tight/forced), pressure arc, slipstream icon
 @export var dificuldade_ajustavel: bool = false      # Opcoes "Dificuldade dos rivais" (Facil/Normal/Dificil/Chefao) for every rival
 
 ## Tests: true = only flags.tres (or the instance given to use_for_tests); no user file, no command line.

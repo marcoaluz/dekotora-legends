@@ -110,20 +110,31 @@ static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:
 		OptionsKit.hint(g, Tr.t("options.quality_ultra_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.effects"))
 	var grid: GridContainer = OptionsKit.grid(g)
-	OptionsKit.toggle(grid, Tr.t("options.fx_speed"), s.fx_speed, func(on: bool) -> void: s.fx_speed = on)
+	var fx_sw: Dictionary = {}                   # T-606: chaves que o "Reduzir efeitos" atualiza na tela
+	fx_sw["fx_speed"] = OptionsKit.toggle(grid, Tr.t("options.fx_speed"), s.fx_speed, func(on: bool) -> void: s.fx_speed = on)
 	OptionsKit.toggle(grid, Tr.t("options.fx_reflections"), s.fx_reflections, func(on: bool) -> void: s.fx_reflections = on)
 	OptionsKit.toggle(grid, Tr.t("options.fx_trails"), s.fx_trails, func(on: bool) -> void: s.fx_trails = on)
-	OptionsKit.toggle(grid, Tr.t("options.fx_impact"), s.fx_impact, func(on: bool) -> void: s.fx_impact = on)
+	fx_sw["fx_impact"] = OptionsKit.toggle(grid, Tr.t("options.fx_impact"), s.fx_impact, func(on: bool) -> void: s.fx_impact = on)
 	OptionsKit.toggle(grid, Tr.t("options.fx_life"), s.fx_life, func(on: bool) -> void: s.fx_life = on)
 	OptionsKit.toggle(grid, Tr.t("options.combo_hud"), s.combo_hud, func(on: bool) -> void: s.combo_hud = on)   # T-321
-	OptionsKit.toggle(grid, Tr.t("options.fx_drama"), s.fx_drama, func(on: bool) -> void: s.fx_drama = on)      # T-321
+	fx_sw["fx_drama"] = OptionsKit.toggle(grid, Tr.t("options.fx_drama"), s.fx_drama, func(on: bool) -> void: s.fx_drama = on)      # T-321
 	if UltraLook.available():
 		OptionsKit.toggle(grid, Tr.t("options.fx_motion_blur"), s.fx_motion_blur, func(on: bool) -> void: s.fx_motion_blur = on)
 	OptionsKit.hint(g, Tr.t("options.fx_hint"))
 	g = OptionsKit.group(box, Tr.t("options.grp.comfort"))
-	OptionsKit.toggle(g, Tr.t("options.fx_reduce_flash"), s.fx_reduce_flash, func(on: bool) -> void: s.fx_reduce_flash = on)   # T-204
-	OptionsKit.toggle(g, Tr.t("options.fx_reduce_shake"), s.fx_reduce_shake, func(on: bool) -> void: s.fx_reduce_shake = on)   # T-219
-	OptionsKit.toggle(g, Tr.t("options.fx_ui_reduce"), s.fx_ui_reduce, func(on: bool) -> void: s.fx_ui_reduce = on)   # T-328
+	var all_sw: MetalSwitch = null
+	if ReduceEffects.enabled():                  # T-606: "Reduzir efeitos" (chave unica; so com corrida_cinematica)
+		all_sw = OptionsKit.toggle(g, Tr.t("options.fx_reduce_all"), s.fx_reduce_all, func(on: bool) -> void:
+			var vals: Dictionary = ReduceEffects.apply(s, on)   # antes do save() do OptionsKit; a tela mostra as chaves novas
+			for k in fx_sw:
+				if vals.has(k) and is_instance_valid(fx_sw[k]):
+					(fx_sw[k] as MetalSwitch).set_pressed_no_signal(bool(vals[k]))
+					(fx_sw[k] as MetalSwitch).queue_redraw())
+		all_sw.name = "ReduceAll"
+		OptionsKit.hint(g, Tr.t("options.fx_reduce_all_hint"))
+	fx_sw["fx_reduce_flash"] = OptionsKit.toggle(g, Tr.t("options.fx_reduce_flash"), s.fx_reduce_flash, func(on: bool) -> void: s.fx_reduce_flash = on)   # T-204
+	fx_sw["fx_reduce_shake"] = OptionsKit.toggle(g, Tr.t("options.fx_reduce_shake"), s.fx_reduce_shake, func(on: bool) -> void: s.fx_reduce_shake = on)   # T-219
+	fx_sw["fx_ui_reduce"] = OptionsKit.toggle(g, Tr.t("options.fx_ui_reduce"), s.fx_ui_reduce, func(on: bool) -> void: s.fx_ui_reduce = on)   # T-328
 	LegalOptions.lights_key(p, g)                # T-541: o aviso de luzes da 1a abertura
 	g = OptionsKit.group(box, Tr.t("options.grp.camera"))
 	var cams: Array[String] = RaceCamRig.IDS                 # T-198: camera da corrida e retrovisor

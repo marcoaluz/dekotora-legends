@@ -52,6 +52,7 @@ var voice_strong: bool = true           # T-276: "Falas fortes" (desligado = so 
 var boss_difficulty: int = 1           # T-313: Campanha, chefes 0 facil, 1 normal, 2 dificil (BossTuning)
 var combo_hud: bool = true              # T-321: combo de estilo na tela da corrida (o combo e o bonus contam mesmo escondido)
 var fx_drama: bool = true               # T-321: pausa dramatica (T-594: so soco da camera e clarao na ultrapassagem; a corrida nao para)
+var fx_reduce_all: bool = false         # T-606: "Reduzir efeitos" (corrida_cinematica): liga todas as chaves de efeito de uma vez
 var fx_ui_reduce: bool = false          # T-328: reduzir efeitos da interface (sem tremor, piscar de neon, reflexo que passeia)
 var ui_size: int = 0                    # T-586: tamanho da interface (UiScale.SIZES): 0 automatico (celular maior, PC 1.0)
 var voice_subs: int = 1                 # T-309: legenda das falas 0 desligada, 1 portugues, 2 ingles (nunca japones na tela)
@@ -204,6 +205,7 @@ func load_settings(path: String = PATH) -> void:
 	combo_hud = bool(cfg.get_value("graphics", "combo_hud", combo_hud))
 	fx_drama = bool(cfg.get_value("graphics", "fx_drama", fx_drama))
 	fx_ui_reduce = bool(cfg.get_value("graphics", "fx_ui_reduce", fx_ui_reduce))
+	fx_reduce_all = bool(cfg.get_value("graphics", "fx_reduce_all", fx_reduce_all))
 	race_cam = String(cfg.get_value("camera", "race_cam", race_cam))
 	var per_route: Variant = cfg.get_value("camera", "race_cam_routes", {})
 	race_cam_routes = per_route if per_route is Dictionary else {}
@@ -273,6 +275,7 @@ func save_settings(path: String = PATH) -> void:
 	cfg.set_value("graphics", "combo_hud", combo_hud)
 	cfg.set_value("graphics", "fx_drama", fx_drama)
 	cfg.set_value("graphics", "fx_ui_reduce", fx_ui_reduce)
+	cfg.set_value("graphics", "fx_reduce_all", fx_reduce_all)
 	cfg.set_value("graphics", "version", GRAPHICS_VERSION)
 	cfg.set_value("camera", "race_cam", race_cam)
 	cfg.set_value("camera", "race_cam_routes", race_cam_routes)

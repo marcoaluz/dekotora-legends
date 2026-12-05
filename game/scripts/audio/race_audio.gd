@@ -27,6 +27,7 @@ const AMBIENT_LOOPS: Array[String] = ["wind_speed_loop", "tyre_road_loop"]   # T
 const AMBIENT_BED: float = 0.22        # peso minimo do vento/estrada depois do verde (sempre um "leito" de som)
 ## T-463: level of the stage music = AudioMixDef.music_player_db + the track gain (MusicGainDef, -14 LUFS). Was -4 dB.
 var music_db: float = -2.0
+var extra_wind_db: float = 0.0        # T-606: RaceCinematic (corrida_cinematica): wind up in the slipstream
 var _duck_db: float = 0.0              # T-380: light ducking of the stage music (thunder), back to 0 by itself
 const DUCK_BACK_DB_S: float = 6.0      # dB per second the duck recovers
 var sim: RaceSim                       # T-141: para o volume das batidas dos outros pela distancia (null = so as do jogador)
@@ -107,7 +108,7 @@ func update(dt: float, t: TruckSim, countdown: float) -> void:
 	var v01: float = clampf(t.speed / 38.9, 0.0, 1.0)
 	var amb_db: float = ambient_db()
 	var bed: float = AMBIENT_BED if _music_started else 0.0     # T-370: leito de ambiente (a transicao nao vira silencio)
-	_set_loop("wind_speed_loop", maxf(v01 * 0.55, bed), -8.0 + TruckFeel.current().wind_gain_db + amb_db, 0.85 + 0.3 * v01)   # T-219: ganho no feel
+	_set_loop("wind_speed_loop", maxf(v01 * 0.55, bed), -8.0 + TruckFeel.current().wind_gain_db + amb_db + extra_wind_db, 0.85 + 0.3 * v01)   # T-219: ganho no feel
 	_set_loop("tyre_road_loop", maxf(clampf(t.speed / 6.0, 0.0, 1.0) * (0.25 + 0.5 * v01), bed * 0.7), -9.0 + amb_db, 0.75 + 0.55 * v01)   # T-197: rodagem dos pneus
 	# pneu cantando: so quando passa da velocidade segura da curva (TruckSim.skid); escapando, no maximo
 	_set_loop("tire_screech_loop", 1.0 if t.escaping else t.skid * 0.85, -6.0)
