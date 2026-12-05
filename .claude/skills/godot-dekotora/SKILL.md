@@ -2670,3 +2670,30 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
   10. O modo cinema sem `route` usa a pista de TESTE (2,9 km): todo roteiro de corrida precisa de `route` (e `--route=` no processo).
   11. Mexer num `class_name` novo com um processo do Godot rodando em segundo plano: o filho pode abrir antes do `--import`
       e travar no erro de script (parece "corrida travada").
+
+### Replay de 8 s na tela de resultado (T-611)
+
+- Interruptor: `corrida_cinematica` (o mesmo dos efeitos). Desligado = `RaceReplay.attach` devolve null e a cena é a de antes.
+- Código (`scripts/road3d/`): `RaceReplay` (fachada: grava, nota os eventos, toca, câmera, etiqueta REPLAY),
+  `RaceReplayRecorder` (anel de 8 s a 30 Hz; clipe = 6 s antes e 2 s depois do melhor momento; `finish()` corta o pendente
+  ou cai nos últimos 8 s), `RaceReplayClip` (quadros + busca/mistura; carro que renasceu > 30 m não é arrastado),
+  `RaceReplayMoment` (notas dos eventos; empate = o mais recente). `Traffic3D.nodes()` / `pose_car(i, xf, dist)`.
+- Ganchos na `race_scene_3d` (todos `if _replay != null`): attach em `_setup_dopamine`; `_update_visuals` chama
+  `_replay.drive(dt)` (tocando, ele põe caminhões e carros e a cena pula `_update_truck_nodes` + `_traffic3d.refresh()`),
+  senão `record(dt, correndo)`; `on_event` em `_handle_events`; câmera em `_update_camera_base` antes do corte do resultado;
+  túnel segue `_replay.player_z()`; `play(layer)` no fim de `_open_result`.
+- Grava o que foi DESENHADO (transform dos nós), não a sim: interpolado, com tranco e balanço já aplicados.
+- Print/depuração: `godot --path game res://scenes/race/race3d.tscn -- --window=1920x1080 --route=kanto_3_mountain
+  --demo=close --start=3900 --start-speed=22 --eco=corrida_cinematica,corrida_intensa --replay-shot=ABS.png
+  [--replay-shot-at=S] --replay-shot-quit` (o rival começa ao lado: sai "passed_tight"). Console: `REPLAY_T611 gravacao: ...`
+  (média/pico em µs por quadro gravado, tamanho do anel e do clipe) e `REPLAY_T611 momento=...`.
+- Custo medido (PC, janela 1920x1080, sem outro Godot aberto): ~22 µs por quadro gravado (1 a cada 2 quadros a 60 FPS),
+  pico ~0,14–0,23 ms no corte do clipe (fatias nativas do `PackedFloat32Array`, nada de laço por float); anel 129 KB.
+- Testes: `-- --only=replay_t611` (8; inclui a mesma corrida de 20 s bit a bit com e sem o replay e com ele tocando).
+- Armadilhas:
+  1. `--start=` além do fim da corrida termina na hora e gera um "photo" falso (todos cruzam juntos): use um z antes da chegada.
+  2. A câmera do resultado deixa o caminhão sob o painel quando são dois caminhões lado a lado: o enquadramento usa
+     `unproject_position` e vira a câmera até o ponto mais à direita ficar em 42% da tela (`FIT_X`).
+  3. O "Parse Error" em `race_scene_3d.gd` / `rain_drops.gdshader` / `race3d.tscn:6` ao fechar um print do menu é o mesmo
+     problema antigo da leitura em segundo plano cortada pela saída (aparece depois do `CAPTURA:`; com `--shot-delay=6`
+     não aparece). Não é erro do jogo.

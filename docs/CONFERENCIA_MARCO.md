@@ -79,7 +79,17 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
    momentos em corridas reais e grava os roteiros `tools/cinema/shots/s0N_*.json` (tabela: `docs/corrida/t606/vitrine/momentos.csv`).
    Gravar o vídeo: `python tools/cinema/record.py tools/cinema/shots/s03_batida_chefe.json` (o mesmo do trailer).
 9. Desligue os interruptores: nada disso aparece e a corrida é a de antes.
-10. **Replay de 8 s** na tela de resultado: ainda não feito (é o último item da etapa 2).
+10. **Replay de 8 s** na tela de resultado (T-611, com **Corrida cinematográfica** ligado): jogue uma corrida até o fim
+    (Corrida Rápida serve). Quando a tela de resultado aparece, atrás do painel, do lado esquerdo, o jogo repete o
+    **melhor momento** da sua corrida com os caminhões e os carros onde estavam: os 6 s antes e os 2 s depois. No
+    momento em si fica em **câmera lenta** (0,35×) e no canto de baixo aparece **REPLAY · CÂMERA LENTA**; fora dele,
+    **REPLAY**. Repete sem parar até você clicar CONTINUAR (não precisa esperar nem pular nada).
+    - Qual é o melhor momento: photo-finish (chegada com menos de 0,3 s) > a sua ultrapassagem apertada > o encostão
+      mais forte > a sua ultrapassagem > o rival passando você > batida no trânsito > a sua chegada. Empate: o mais recente.
+    - Corrida sem nada disso: repete a sua chegada.
+    - Print: `docs/corrida/t606/replay.png` (o rival passando rente, em câmera lenta).
+    - Diga se gostou de: a câmera (de frente, de lado, baixa, como a do resultado), a velocidade da câmera lenta, repetir
+      sem parar e a ordem dos momentos. Tudo isso é número fácil de mudar.
 
 
 ## T-541 · idade, regras, responsável, termos e aviso de luzes (2026-11-30) — A CONFERIR (PC e celular)
