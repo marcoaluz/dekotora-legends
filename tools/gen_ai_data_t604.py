@@ -47,7 +47,7 @@ CHEFES = {
                    horn_reaction=-1.0, temperament="cold", persistence_s=60.0, can_block=True, block_range_m=34.0,
                    defend_every_s=2.5, defend_moves=2, adapt_scale=1.0, both_sides=True),
         "truck": dict(damage_mult=0.85, draft_range_m=30.0),
-        "power_add": [-0.05, 0.06], "top_add": [0.0, 0.02], "bars": (0.5, 0.5, 0.6), "kit": "kit_daigo",
+        "power_add": [-0.05, 0.09], "top_add": [0.0, 0.03], "bars": (0.5, 0.5, 0.6), "kit": "kit_daigo",
     },
     "boss_punk": {       # 2 Reika Nakamura, "A assombracao"
         "n1": dict(aggression=0.6, lane_defense=0.4, patience=0.3, draft_use=0.95, risk=0.05, error_pressure=0.45,
@@ -56,7 +56,7 @@ CHEFES = {
                    horn_reaction=1.0, temperament="hot", persistence_s=80.0, defend_every_s=3.0, adapt_scale=1.0,
                    defend_inside=True),
         "truck": dict(top_speed_mult=1.02, damage_mult=1.15, rain_grip_mult=0.92, draft_range_m=26.0),
-        "power_add": [-0.04, 0.05], "top_add": [0.0, 0.01], "bars": (0.6, 0.5, 0.4), "kit": "kit_reika",
+        "power_add": [-0.04, 0.07], "top_add": [0.0, 0.01], "bars": (0.6, 0.5, 0.4), "kit": "kit_reika",
     },
     "boss_veteran": {    # 3 Takeshi Mori, "O touro"
         "n1": dict(aggression=0.5, lane_defense=0.75, patience=0.7, draft_use=0.2, risk=0.01, error_pressure=0.35,
@@ -66,7 +66,7 @@ CHEFES = {
                    horn_reaction=0.5, temperament="provoker", persistence_s=45.0, can_block=True, block_range_m=36.0,
                    defend_every_s=3.0, adapt_scale=1.0),
         "truck": dict(damage_mult=0.8, draft_range_m=34.0),
-        "power_add": [-0.14, -0.08], "top_add": [-0.02, 0.0], "bars": (0.45, 0.5, 0.7), "kit": "kit_takeshi",
+        "power_add": [-0.14, -0.04], "top_add": [-0.02, 0.01], "bars": (0.45, 0.5, 0.7), "kit": "kit_takeshi",
     },
     "boss_drift": {      # 4 Ren Kurogane, "O relampago" (Canter)
         "n1": dict(aggression=0.8, lane_defense=0.3, patience=0.15, draft_use=0.5, risk=0.08, error_pressure=0.6,
@@ -75,7 +75,7 @@ CHEFES = {
                    horn_reaction=1.0, temperament="hot", persistence_s=80.0, defend_every_s=3.5, adapt_scale=1.0, weave=0.3),
         "truck": dict(top_speed_mult=1.03, grip_mult=0.85, brake_mult=0.55, escape_add=-0.05, damage_mult=1.25,
                       draft_range_m=20.0),
-        "power_add": [-0.10, -0.04], "bars": (0.6, 0.9, 0.2), "kit": "kit_ren",
+        "power_add": [-0.10, -0.03], "bars": (0.6, 0.9, 0.2), "kit": "kit_ren",
     },
     "boss_geisha": {     # 5 Miyuki Kanzaki, "A precisa"
         "n1": dict(aggression=0.5, lane_defense=0.5, patience=0.3, draft_use=0.85, risk=0.04, error_pressure=0.15,
@@ -85,14 +85,14 @@ CHEFES = {
                    horn_reaction=-1.0, temperament="precise", persistence_s=60.0, defend_every_s=2.5, adapt_scale=1.0,
                    punish_error_s=5.0),
         "truck": dict(grip_mult=1.05, draft_range_m=30.0),
-        "power_add": [-0.03, 0.03], "top_add": [0.0, 0.01], "bars": (0.5, 0.7, 0.5), "kit": "kit_miyuki",
+        "power_add": [-0.03, 0.06], "top_add": [0.0, 0.01], "bars": (0.5, 0.7, 0.5), "kit": "kit_miyuki",
     },
     "boss_suit": {       # 6 Renji Kuroda, "O executivo" (nivel unico)
         "n1": dict(aggression=0.65, lane_defense=0.8, patience=0.6, draft_use=0.7, risk=0.07, error_pressure=0.15,
                    horn_reaction=-1.0, temperament="cold", persistence_s=90.0, can_block=True, block_range_m=30.0,
                    defend_every_s=2.5, defend_moves=2, adapt_scale=1.5, forget_mult=2.0),
         "truck": dict(top_speed_mult=1.02, damage_mult=0.9, escape_add=0.04, draft_range_m=32.0),
-        "power_add": [0.14], "bars": (0.6, 0.6, 0.8), "kit": "kit_renji",
+        "power_add": [0.16], "bars": (0.6, 0.6, 0.8), "kit": "kit_renji",
     },
     "boss_oyabun": {     # 7 Daichi Shirogane, "O Oyabun" (nivel unico; 2a fase aos 60%)
         "n1": dict(aggression=0.85, lane_defense=0.8, patience=0.3, draft_use=0.7, risk=0.08, error_pressure=0.15,
@@ -102,7 +102,7 @@ CHEFES = {
                    horn_reaction=-1.0, temperament="cold", persistence_s=120.0, can_block=True, block_range_m=40.0,
                    defend_every_s=2.0, defend_moves=2, adapt_scale=1.2, both_sides=True),
         "truck": dict(top_speed_mult=1.04, grip_mult=1.03, damage_mult=0.85, brake_mult=0.9, escape_add=0.03, draft_range_m=34.0),
-        "power_add": [0.16], "bars": (0.7, 0.6, 0.9), "kit": "kit_daichi",
+        "power_add": [0.18], "bars": (0.7, 0.6, 0.9), "kit": "kit_daichi",
     },
 }
 

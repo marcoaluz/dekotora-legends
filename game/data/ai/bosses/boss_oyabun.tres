@@ -17,7 +17,7 @@ damage_mult = 0.85
 brake_mult = 0.9
 escape_add = 0.03
 draft_range_m = 34.0
-power_add = PackedFloat32Array(0.16)
+power_add = PackedFloat32Array(0.18)
 bars = Vector3(0.7, 0.6, 0.9)
 reward_hook = {
 "diary": "diary.boss_oyabun",
