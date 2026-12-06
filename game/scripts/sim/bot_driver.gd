@@ -476,6 +476,11 @@ func _duel(sim: RaceSim, me: TruckSim, index: int, dt: float, desired: float, ob
 	if _pressing_t > 0.0:
 		_pressing_t -= dt
 		var lane_p: int = clampi(prey.lane, Lanes.FIRST, Lanes.LAST)
+		if brain != null:                               # T-621 (dispute AI only): one lane at a time and never into a
+			lane_p = clampi(me.lane + signi(lane_p - me.lane), Lanes.FIRST, Lanes.LAST)   # closed one (the toll island:
+			if not _open(sim, me, lane_p):              # the Dificil boss used to cross it pressing you at the start)
+				lane_p = me.lane
+				_pressing_t = 0.0
 		if lane_p != target_lane:
 			target_lane = lane_p
 		_closing_lane = lane_p
