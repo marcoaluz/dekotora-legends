@@ -179,6 +179,7 @@ func _ready() -> void:
 		if not fake.is_empty():
 			gs.pending_contract = fake
 		sim = RaceSim.new(track, density)
+		sim.set_traffic_groups(RaceAISetup.fixed_traffic(route))   # T-621: fixed traffic of the stretch (ritmo_disputa)
 		sim.freight = route.freight if route != null and not _quick() else EcoGame.quick_freight()   # T-354 (T-434: 1.500 na curva nova)
 		if not gs.pending_contract.is_empty():         # contrato do Mercado: o valor dele e o frete da corrida
 			sim.freight = int(gs.pending_contract["reward"])

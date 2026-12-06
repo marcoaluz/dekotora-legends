@@ -39,6 +39,8 @@ func setup(setup_: Dictionary, my_truck: int) -> void:
 	elif route != null:
 		track.events = route.build_events(track, int(setup_["seed"]))
 	sim = RaceSim.new(track, int(rules["traffic"]), int(setup_["seed"]))
+	if setup_.has("traffic_groups"):                          # T-621: transito fixo do trecho, o do servidor
+		sim.set_traffic_groups(TrafficGroups.sanitize(setup_["traffic_groups"]))
 	sim.freight = route.freight if route != null else 25000
 	sim.deadline = (route.deadline() + track.events.time_allowance()) if route != null else 0.0   # T-139: folga dos eventos
 	var grid: Array = setup_["grid"]

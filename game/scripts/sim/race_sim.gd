@@ -41,6 +41,12 @@ func set_events(evs: TrackEvents) -> void:
 		traffic.set_events(evs)
 
 
+## T-621: fixed traffic of the stretch (TrafficGroups; RaceAISetup.fixed_traffic). Before the start; [] = nothing.
+func set_traffic_groups(list: Array[Dictionary]) -> void:
+	if traffic != null:
+		traffic.set_groups(list)
+
+
 func add_truck(start_z: float = 0.0, start_x: float = 0.0) -> int:
 	var t := TruckSim.new()
 	t.z = start_z

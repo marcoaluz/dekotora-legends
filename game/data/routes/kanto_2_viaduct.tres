@@ -86,4 +86,5 @@ rival_id = &"rival_urban"
 fame_required = 20
 deadline_s = 303.0
 events = Array[Dictionary]([{"kind": "accident", "z": 2000.0, "length": 110.0, "lanes": [2, 3]}, {"kind": "works", "z": 5550.0, "length": 170.0, "lanes": [3]}])
+traffic_groups = Array[Dictionary]([{"z": 1000.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}, {"z": 3000.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}, {"z": 4900.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}])
 lane_sections = Array[Dictionary]([{"start": 2270.0, "end": 2510.0, "lanes": 2, "taper": 130.0, "look": "old_viaduct"}])

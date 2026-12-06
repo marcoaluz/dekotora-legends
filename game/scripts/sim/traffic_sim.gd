@@ -9,6 +9,9 @@ extends RefCounted
 ## mandar nada pela rede. Quem alcanca um veiculo mais lento na mesma faixa tenta trocar de faixa e,
 ## se nao der, segue atras dele (ninguem atravessa o onibus).
 ## T-183: carro arremessado vira carro ACIDENTADO (Wreck): para, fica atravessado, e os outros desviam ou freiam.
+## T-621: TRANSITO FIXO do trecho (TrafficGroups, RouteDef.traffic_groups): carros extras no fim de `cars`, estacionados
+## longe ate o caminhao da frente chegar perto do ponto da rota; seguram a faixa e a velocidade, nao cedem a buzina e nao
+## renascem. Sem grupos (null) a corrida e a de antes, bit a bit.
 
 enum Density { LIGHT, NORMAL, HEAVY }
 enum Kind { CAR, BUS, SPORT }
@@ -66,6 +69,8 @@ class Car:
 	## Crashed (T-183): never drives again; obstacle until it is Wreck.DESPAWN_BEHIND m behind the last truck.
 	var wrecked: bool = false
 	var crash_t: float = 0.0             # s since the crash (visual: smoke, warning triangle; in the snapshot)
+	## T-621: index of its fixed traffic group (TrafficGroups); -1 = ordinary traffic.
+	var group: int = -1
 
 
 var cars: Array[Car] = []
@@ -76,6 +81,7 @@ var throws: int = 0                        # carros arremessados por caminhoes (
 var wrecks: int = 0                        # carros que viraram acidentados (T-183, testes)
 var wreck_bumps: int = 0                   # contatos de carro do transito com um acidentado (T-183, testes)
 var events: TrackEvents = null             # eventos de pista (T-139); null = pista livre
+var groups: TrafficGroups = null           # T-621: transito fixo do trecho; null = nenhum
 var _rng := RandomNumberGenerator.new()
 
 
@@ -133,7 +139,21 @@ func _place(c: Car, z: float) -> void:
 func set_events(evs: TrackEvents) -> void:
 	events = evs if not evs.is_empty() else null
 	for c in cars:
-		_reseat(c)
+		if c.group < 0:
+			_reseat(c)
+
+
+## T-621: transito fixo do trecho (TrafficGroups.sanitize/for_stretch). Chame uma vez, antes da largada. Lista vazia = nada.
+func set_groups(list: Array[Dictionary]) -> void:
+	if list.is_empty() or groups != null:
+		return
+	groups = TrafficGroups.new()
+	groups.build(self, list)
+
+
+## T-621: a car of a fixed group entering the road on a closed lane moves to the nearest open one (as at the start).
+func reseat(c: Car) -> void:
+	_reseat(c)
 
 
 ## Carro numa faixa que fecha logo ali: passa para a faixa aberta mais proxima (sem sortear: deterministico).
@@ -195,7 +215,11 @@ func wreck_count() -> int:
 
 
 func step(dt: float, leader_z: float, rear_z: float, trucks: Array = []) -> void:
+	if groups != null:
+		groups.update(self, leader_z)
 	for c in cars:
+		if c.group >= 0 and TrafficGroups.is_parked(c):
+			continue                     # T-621: a fixed group car not on the road (yet, or any more)
 		if c.cruise < 0.0:
 			c.cruise = c.speed
 		if c.wrecked or is_thrown(c):    # T-183: acidentado so desliza ate parar (nao volta a dirigir)
@@ -215,7 +239,7 @@ func step(dt: float, leader_z: float, rear_z: float, trucks: Array = []) -> void
 		if not blk.is_empty() and float(blk["speed"]) < c.cruise:
 			# alcancou alguem mais lento: tenta a faixa da esquerda, depois a da direita; senao, segue atras
 			var moved: bool = false
-			if absf(c.x - LANES[c.lane]) < 0.05:
+			if absf(c.x - LANES[c.lane]) < 0.05 and c.group < 0:     # T-621: a fixed group holds its lane
 				for nl in [c.lane - 1, c.lane + 1]:
 					if nl >= 0 and nl < LANES.size() and TrafficLook.lane_free(cars, nl, c.z, c) and not TrafficLook.truck_beside(nl, c, trucks) \
 							and not _closed(nl, c.z, c.z + CLOSURE_LOOK):
@@ -224,7 +248,7 @@ func step(dt: float, leader_z: float, rear_z: float, trucks: Array = []) -> void
 						break
 			if not moved:
 				target_speed = minf(target_speed, float(blk["speed"]))
-		elif absf(c.x - LANES[c.lane]) < 0.05 and TrafficLook.honked(c, trucks):
+		elif absf(c.x - LANES[c.lane]) < 0.05 and c.group < 0 and TrafficLook.honked(c, trucks):
 			# buzina de um caminhao logo atras (T-144): sai da frente mais cedo, para o lado que estiver livre
 			for nl in [c.lane - 1, c.lane + 1]:
 				if nl >= 0 and nl < LANES.size() and TrafficLook.lane_free(cars, nl, c.z, c) and not TrafficLook.truck_beside(nl, c, trucks) \
@@ -239,7 +263,7 @@ func step(dt: float, leader_z: float, rear_z: float, trucks: Array = []) -> void
 		if events != null:
 			EventContact.car(events, c, dt)
 		c.timer -= dt
-		if c.timer <= 0.0:
+		if c.timer <= 0.0 and c.group < 0:
 			c.timer = _rng.randf_range(4.0, 12.0)
 			var dir: int = -1 if _rng.randf() < 0.5 else 1
 			var nl2: int = c.lane + dir
@@ -250,6 +274,10 @@ func step(dt: float, leader_z: float, rear_z: float, trucks: Array = []) -> void
 
 
 func _respawn_if_behind(c: Car, leader_z: float, rear_z: float) -> void:
+	if c.group >= 0:                     # T-621: the fixed traffic never respawns: parked once every truck is past it
+		if c.z < rear_z - (Wreck.DESPAWN_BEHIND if c.wrecked else DESPAWN_BEHIND):
+			TrafficGroups.park(c)
+		return
 	if c.z < rear_z - (Wreck.DESPAWN_BEHIND if c.wrecked else DESPAWN_BEHIND):
 		Wreck.clear(c)
 		c.out_t = 0.0

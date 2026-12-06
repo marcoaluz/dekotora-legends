@@ -34,6 +34,7 @@ var drivers: Dictionary = {}                    # truck_idx -> BotDriver
 var events: Array[Dictionary] = []              # eventos do tick (colisao, ultrapassagem, chegada...)
 var damage_updates: Array[int] = []             # indices de caminhoes cujo dano mudou neste tick
 var seed_value: int = 0
+var traffic_groups: Array[Dictionary] = []   # T-621: fixed traffic of this race (sent in the setup)
 var countdown: float = 0.0
 var end_timer: float = -1.0
 var results: Dictionary = {}                    # peer_id -> resultado final
@@ -187,6 +188,8 @@ func _build_race(seed_: int) -> void:
 	race_rules[RoomPerf.RULE_KEY] = RoomPerf.sanitize_rule(rules.get(RoomPerf.RULE_KEY, RoomPerf.FREE))   # T-600
 	var perf_rule: String = String(race_rules[RoomPerf.RULE_KEY])
 	sim = RaceSim.new(track, int(race_rules["traffic"]), seed_)
+	traffic_groups = RaceAISetup.fixed_traffic(route)     # T-621: fixed traffic of the stretch (server switch ritmo_disputa)
+	sim.set_traffic_groups(traffic_groups)
 	sim.freight = route.freight if route != null else 25000
 	sim.deadline = (route.deadline() + track.events.time_allowance()) if route != null else 0.0   # T-139: folga dos eventos
 	combo = StyleCombo.new()                    # T-321: online nao ha chefe da Campanha (boss -1); tunel x2 da rota
@@ -421,4 +424,5 @@ func race_setup() -> Dictionary:
 		e["loadout"] = race_loadouts.get(m.truck_idx, m.loadout)   # T-600: o que o servidor simula (regra Desempenho)
 	return {"seed": seed_value, "rules": race_rules if not race_rules.is_empty() else rules, "grid": grid, "countdown": countdown,
 		"tick": sim.tick, "events": sim.track.events.to_array(), "lane_sections": sim.track.lane_sections,   # T-153: trechos de 2 faixas
-		"intro": intro, "countdown_total": countdown_total}                      # T-156: abertura e relogio da largada
+		"intro": intro, "countdown_total": countdown_total,                      # T-156: abertura e relogio da largada
+		"traffic_groups": traffic_groups}                                        # T-621: transito fixo do trecho ([] = nenhum)

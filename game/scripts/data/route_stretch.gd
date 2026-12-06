@@ -109,6 +109,8 @@ static func extended(route: RouteDef, extra_m: float, limit_s: float = 0.0) -> R
 				last["length"] = l2 - cut
 				cut = 0.0
 	r.sections = secs
+	if absf(extra_m) > 1.0:                                # T-621: fixed traffic groups follow the new length
+		r.traffic_groups = TrafficGroups.for_stretch(route.traffic_groups, route.length_m(), r.length_m(), EDGE_END_M)
 	if extra_m < -1.0:                                     # T-380: events past the new end (minus the arrival area) leave
 		var end_ok: float = r.length_m() - EDGE_END_M
 		var evs: Array[Dictionary] = []

@@ -26,6 +26,10 @@ extends Resource
 @export var lane_sections: Array[Dictionary] = []
 ## Pontes (T-153): (inicio m, comprimento m), so visual (pilares, guarda-corpo, mar embaixo): SectionStructures3D.
 @export var bridges: Array[Vector2] = []
+## T-621: transito FIXO do trecho (TrafficGroups): grupos de carros lentos que entram na pista num ponto fixo quando o
+## caminhao da frente chega perto, iguais para todos. Formato em TrafficGroups. So valem com o interruptor ritmo_disputa
+## (RaceAISetup.fixed_traffic); desligado, a corrida e a de antes.
+@export var traffic_groups: Array[Dictionary] = []
 
 const DEADLINE_REF_SPEED: float = 27.0           # m/s (~97 km/h) de referencia para o prazo
 const DEADLINE_SLACK: float = 1.2                # folga sobre o tempo de referencia

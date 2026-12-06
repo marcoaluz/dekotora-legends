@@ -241,7 +241,7 @@ func _spawn_crash(sim: RaceSim, t: TruckSim, ahead_m: float, v: float) -> void:
 	var lane_t: int = clampi(t.lane - 1, 0, 2)
 	var best: TrafficSim.Car = null
 	for c in sim.traffic.cars:                 # the car farthest behind the truck (out of sight) is moved
-		if c.wrecked:
+		if c.wrecked or c.group >= 0:            # T-621: never a fixed group car (parked far away)
 			continue
 		if best == null or c.z < best.z:
 			best = c

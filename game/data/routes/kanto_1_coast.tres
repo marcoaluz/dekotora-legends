@@ -88,5 +88,6 @@ rival_id = &"rival_coast"
 traffic = 0
 deadline_s = 248.0
 events = Array[Dictionary]([{"kind": "narrow", "z": 1650.0, "length": 420.0, "lanes": [3]}, {"kind": "accident", "z": 4600.0, "length": 110.0, "lanes": [1]}])
+traffic_groups = Array[Dictionary]([{"z": 1000.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}, {"z": 2900.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}, {"z": 4800.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}])
 lane_sections = Array[Dictionary]([{"start": 2400.0, "end": 2760.0, "lanes": 2, "taper": 130.0, "look": "bridge"}])
 bridges = Array[Vector2]([Vector2(2440, 305)])

@@ -24,6 +24,7 @@ static func run(rv: RivalDef, stage_id: String, seconds: float = 60.0) -> Dictio
 	var track: Track = route.build_track()
 	track.events = route.build_events(track, SEED)
 	var sim := RaceSim.new(track, route.traffic, SEED)
+	sim.set_traffic_groups(RaceAISetup.fixed_traffic(route))   # T-621: as the race (ritmo_disputa)
 	var g0: Vector2 = StartGrid.slot(0, 2)
 	sim.add_truck(g0.x, g0.y)
 	var pdesc: Dictionary = TruckConfig.basic_descriptor()

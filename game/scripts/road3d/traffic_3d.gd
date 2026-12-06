@@ -143,6 +143,11 @@ func refresh() -> void:
 	_last_ms = now_ms
 	for i in traffic.cars.size():
 		var c: TrafficSim.Car = traffic.cars[i]
+		if c.group >= 0:                           # T-621: a fixed group car parked off the road (waiting or done)
+			var parked: bool = TrafficGroups.is_parked(c)
+			_nodes[i].visible = not parked
+			if parked:
+				continue
 		var xf: Transform3D = path.vehicle_transform(c.z, c.x, c.length, TrafficSim.body_yaw(c))
 		if c.y > 0.0 or c.out_t > 0.0:            # arremessado (T-141): pulo e rolagem pela velocidade lateral/pulo
 			var roll: float = clampf(-c.vx * 0.35, -0.5, 0.5) + clampf(c.vy * 0.06, -0.25, 0.25) * signf(c.yaw_rate)
@@ -174,5 +179,6 @@ func nodes() -> Array[Node3D]:
 func pose_car(i: int, xf: Transform3D, dist: float) -> void:
 	if i < 0 or i >= _nodes.size():
 		return
+	_nodes[i].visible = dist > TrafficGroups.PARKED_BELOW   # T-621: a fixed group car that was parked stays hidden
 	_nodes[i].transform = xf
 	_spin(i, dist)

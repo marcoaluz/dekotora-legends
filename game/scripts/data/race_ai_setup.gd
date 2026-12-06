@@ -62,6 +62,14 @@ static func attach(bot: BotDriver, behavior: RivalBehavior, ctx: DisputeContext,
 	return br
 
 
+## T-621 (etapa 3, question 3): the route's FIXED traffic groups (TrafficGroups), the same for everyone, behind
+## `ritmo_disputa` (the switch of the fight to the end). Off = no group: the race of before, bit for bit.
+static func fixed_traffic(route: RouteDef) -> Array[Dictionary]:
+	if route == null or not on("ritmo_disputa"):
+		return [] as Array[Dictionary]
+	return TrafficGroups.sanitize(route.traffic_groups)
+
+
 ## T-606 (decision 4 of Marco, 2026-12-04): COMMON rivals too (route rival, quick race bots) carry decorative parts that
 ## weigh what the PLAYER's weigh, like the bosses. Behind `ritmo_disputa` (the switch of the common rivals' fight); off =
 ## their parts weigh as before. Online the bots keep their weight (several humans, no single reference).

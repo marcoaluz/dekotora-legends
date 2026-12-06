@@ -75,4 +75,5 @@ rival_id = &"boss_kanto_02"
 fame_required = 60
 deadline_s = 228.0
 events = Array[Dictionary]([{"kind": "works", "z": 2450.0, "length": 170.0, "lanes": [3]}, {"kind": "accident", "z": 3320.0, "length": 110.0, "lanes": [1]}])
+traffic_groups = Array[Dictionary]([{"z": 900.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}, {"z": 2500.0, "appear_m": 320.0, "cars": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0}, {"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}]}])
 lane_sections = Array[Dictionary]([{"start": 780.0, "end": 1060.0, "lanes": 2, "taper": 130.0, "look": "tunnel"}])
