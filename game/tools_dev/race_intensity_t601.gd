@@ -17,6 +17,12 @@ extends SceneTree
 ##                 only) and vozes_<tag>.csv (voice lines by trigger, per stage). <tag> = <who>_<flag>[_d<diff>]
 ##   --eco=p32 | --eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel : T-604 switches on
 
+##   --groups=PAT@START+EVERY : T-621 experiment: fixed traffic groups made here (PAT = ele|xad|tam, see PATTERNS) every
+##                 EVERY m from START, in place of the route's (RouteDef.traffic_groups); --groups=none = no group even with
+##                 ritmo_disputa on. Without --groups: exactly what race_scene_3d gives (RaceAISetup.fixed_traffic). Tag "_g..."
+##   --rule=FIELD[:IDX]=V | --prof=RIVAL:FIELD[:IDX]=V | --beh=RIVAL_nN:FIELD=V : T-621 tuning EXPERIMENTS: change, in
+##                 memory only, a DisputeRules value, a BossProfile value or a boss behavior (data/ai/bosses/<id>.tres)
+##                 for this run (the files are not touched; the final numbers go to tools/gen_ai_data_t604.py). Tag "_x"
 ##   --forte-draft : the "forte" pilot closes into the rival's slipstream (8 m) before pulling out (T-604; tag "_fd")
 ##                 for this run (EconomyFlags.use_for_tests), the rival is built by RaceAISetup EXACTLY as race_scene_3d does
 ##                 (boss truck by model + equal part weight + BossProfile, DisputeBrain). Tag gets "_<abbr>" (p32 = all 4)
@@ -43,6 +49,18 @@ var proto: bool = false                # --rival=proto: the rival is the PROTOTY
 var commit: String = "?"
 var eco: PackedStringArray = []        # T-604: switches on for this run
 var forte_draft: bool = false          # T-604: --forte-draft = the "forte" pilot closes into the rival's slipstream to pass
+var pokes: PackedStringArray = []     # T-621: --rule/--prof/--beh experiments (in memory)
+var _poked: Array[Object] = []       # keeps the poked resources alive (a freed resource is re-read from disk: poke lost)
+var group_spec: String = ""            # T-621: --groups=PAT@START+EVERY | none ("" = the route's, as the game)
+## T-621: experimental group shapes (lane 1..3, dz m, kind, km/h). The final ones live in the route data.
+const PATTERNS: Dictionary = {
+	"ele": [{"lane": 2, "dz": 0.0, "kind": "bus", "kmh": 50.0}, {"lane": 3, "dz": 2.0, "kind": "bus", "kmh": 52.0},
+		{"lane": 1, "dz": 30.0, "kind": "car", "kmh": 62.0}],
+	"xad": [{"lane": 1, "dz": 0.0, "kind": "car", "kmh": 60.0}, {"lane": 2, "dz": 35.0, "kind": "bus", "kmh": 52.0},
+		{"lane": 3, "dz": 70.0, "kind": "car", "kmh": 60.0}],
+	"tam": [{"lane": 1, "dz": 0.0, "kind": "bus", "kmh": 50.0}, {"lane": 2, "dz": 0.0, "kind": "car", "kmh": 56.0},
+		{"lane": 3, "dz": 0.0, "kind": "bus", "kmh": 50.0}],
+}
 const P32: PackedStringArray = ["ritmo_disputa", "rivais_adaptativos", "chefes_personalidade", "dificuldade_ajustavel"]
 var version: String = ""
 var rows: PackedStringArray = []
@@ -89,6 +107,10 @@ func _initialize() -> void:
 			commit = a.substr(9)
 		elif a == "--forte-draft":
 			forte_draft = true
+		elif a.begins_with("--groups="):
+			group_spec = a.substr(9)
+		elif a.begins_with("--rule=") or a.begins_with("--prof=") or a.begins_with("--beh="):
+			pokes.append(a.substr(2))
 		elif a.begins_with("--eco="):
 			var v: String = a.substr(6)
 			eco = P32 if v == "p32" else v.split(",", false)
@@ -101,6 +123,8 @@ func _initialize() -> void:
 	for n in eco:
 		ef.set(n, true)
 	EconomyFlags.use_for_tests(ef)
+	for pk in pokes:
+		_poke(pk)
 	rows.append(HEAD)
 	traces.append("fase,estilo,seed,t,gap_m,jogador_kmh,rival_kmh,faixa_jogador,faixa_rival")
 	var t0: int = Time.get_ticks_msec()
@@ -115,6 +139,10 @@ func _initialize() -> void:
 		tag += "_p32" if eco == P32 else "_" + "-".join(Array(eco).map(func(n: String) -> String: return n.substr(0, 5)))
 	if forte_draft:
 		tag += "_fd"
+	if group_spec != "":
+		tag += "_g" + group_spec.replace("@", "").replace("+", "_")
+	if not pokes.is_empty():
+		tag += "_x"
 	print("T601 %d corridas em %.0f s; custo medio por tick (2 caminhoes): IA %.1f us, fisica %.1f us, observadores %.1f us" % [
 		rows.size() - 1, (Time.get_ticks_msec() - t0) / 1000.0, ai_us / maxf(ticks, 1), sim_us / maxf(ticks, 1), obs_us / maxf(ticks, 1)])
 	if out_dir != "":
@@ -162,6 +190,7 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 	track.events = route.build_events(track, seed_)
 	var sim := RaceSim.new(track, route.traffic, seed_)
 	sim.deadline = route.deadline() + track.events.time_allowance()
+	sim.set_traffic_groups(_groups(route, track))     # T-621: as race_scene_3d (or the --groups experiment)
 	# player (slot 0): stock truck (flag off) or the typical workshop level of the stage (flag on)
 	var pl: int = int(TYPICAL.get(sid, 2)) if flag_on else 0
 	var pdesc: Dictionary = TruckConfig.basic_descriptor()
@@ -262,6 +291,8 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 		vb[k] = int(vb.get(k, 0)) + int(m.voice_by_trigger[k])
 	voices[sid] = vb
 	var ev_txt: String = "rival_pecas=%d;jog_massa=%d;rival_massa=%d;rival_corpo=%s" % [t1.loadout.size(), int(p.mass), int(t1.mass), String(built["body"])]
+	if sim.traffic != null and sim.traffic.groups != null:     # T-621: fixed traffic groups that entered the road
+		ev_txt += ";grupos=%d/%d" % [sim.traffic.groups.entries, sim.traffic.groups.defs.size()]
 	if proto:
 		ev_txt += ";proto_perseguindo_s=%.0f;proto_vacuo=%d;proto_ataques=%d;proto_defesas=%d" % [float(bot.get("chase_s")),
 			int(bot.get("draft_moves")), int(bot.get("attacks")), int(bot.get("defends"))]
@@ -307,3 +338,62 @@ func _race(sid: String, style: String, seed_: int, keep_trace: bool) -> void:
 	if keep_trace:
 		for tl in m.trace:
 			traces.append("%s,%s,%d,%s" % [sid, style, seed_, tl])
+
+
+## T-621: the fixed traffic of this race: the route's (RaceAISetup.fixed_traffic, as the game) or the --groups experiment.
+func _groups(route: RouteDef, track: Track) -> Array[Dictionary]:
+	if group_spec == "":
+		return RaceAISetup.fixed_traffic(route)
+	var out: Array[Dictionary] = []
+	if group_spec == "none":
+		return out
+	var pat: String = group_spec.get_slice("@", 0)
+	var rest: String = group_spec.get_slice("@", 1)
+	var z: float = float(rest.get_slice("+", 0))
+	var every: float = maxf(float(rest.get_slice("+", 1)), 200.0)
+	while z < track.length_m - 500.0:
+		out.append({"z": z, "cars": PATTERNS.get(pat, PATTERNS["ele"])})
+		z += every
+	return TrafficGroups.sanitize(out)
+
+
+## T-621: one tuning experiment, in memory only ("rule=fight_ease:0=0.94", "prof=boss_punk:power_add:1=0.08",
+## "beh=boss_punk_n2:risk=0.08"). The loaded resources are cached, so the race builders see the change.
+func _poke(spec: String) -> void:
+	var kind: String = spec.get_slice("=", 0)
+	var head: String = spec.substr(kind.length() + 1)          # after "rule=" / "prof=" / "beh="
+	var target: Object = null
+	var rest: String = head
+	if kind == "rule":
+		target = DisputeRules.current()
+	elif kind == "prof":
+		target = BossProfile.find(StringName(head.get_slice(":", 0)))
+		rest = head.substr(head.get_slice(":", 0).length() + 1)
+	elif kind == "beh":
+		target = load("res://data/ai/bosses/%s.tres" % head.get_slice(":", 0))
+		rest = head.substr(head.get_slice(":", 0).length() + 1)
+	var lhs: String = rest.get_slice("=", 0)
+	var val: float = float(rest.get_slice("=", 1))
+	var field: String = lhs.get_slice(":", 0)
+	if target == null or not field in target:
+		push_error("T621 --%s: nao achei %s" % [kind, lhs])
+		return
+	if lhs.contains(":"):
+		var arr: Variant = target.get(field)
+		var i: int = int(lhs.get_slice(":", 1))
+		if arr is PackedFloat32Array:
+			var pa: PackedFloat32Array = arr
+			pa[i] = val
+			target.set(field, pa)
+		elif arr is PackedInt32Array:
+			var pi: PackedInt32Array = arr
+			pi[i] = int(val)
+			target.set(field, pi)
+	elif typeof(target.get(field)) == TYPE_INT:
+		target.set(field, int(val))
+	elif typeof(target.get(field)) == TYPE_BOOL:
+		target.set(field, val != 0.0)
+	else:
+		target.set(field, val)
+	_poked.append(target)
+	print("T621 experimento %s -> %s" % [spec, str(target.get(field))])
