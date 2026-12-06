@@ -1,7 +1,7 @@
 class_name CinemaProfile
 extends RefCounted
 ## T-515: the throwaway profile of a cinema run (user://cinema_profile.json; the real profile is never loaded into a
-## screen that saves). "truck": "<rival>:<level>" = that rival truck; "truck": "factory" = a new player (factory truck,
+## screen that saves). "truck": "<rival>:<level>" = that rival truck; "truck": "marco" = the Marco's real saved truck (T-623); "truck": "factory" = a new player (factory truck,
 ## used by the garage build clip); "money"/"fame" override. The Marco's test mode (Settings.dev_unlock) is switched off
 ## IN MEMORY only (nothing calls save_settings), so menus show a normal player.
 
@@ -25,6 +25,8 @@ static func apply(gs: Node, shot: CinemaShot) -> void:
 			gs.new_profile()
 	elif truck == "hero":
 		_hero(gs)
+	elif truck == "marco":
+		_marco(gs)
 	elif truck == "factory" or truck == "":
 		gs.new_profile()
 	gs.profile["money"] = int(shot.get_value("money", 250000))
@@ -32,9 +34,26 @@ static func apply(gs: Node, shot: CinemaShot) -> void:
 	var prot: String = String(shot.get_value("protagonist", ""))
 	if prot != "":
 		gs.profile["protagonist"] = prot
-	var name: String = String(shot.get_value("player_name", "Kaito"))
+	var name: String = String(shot.get_value("player_name", "" if truck == "marco" else "Kaito"))
 	if name != "":
 		Settings.player_name = name
+
+
+## T-623: "marco" = the truck saved in the real profile (user://profile.json: body, cab, paints, parts, decals), read once
+## and copied into the throwaway profile; the real file is never written (save_path points to the cinema profile first)
+## and the player name stays the one in the settings unless the shot gives "player_name".
+static func _marco(gs: Node) -> void:
+	var parsed: Variant = null
+	if FileAccess.file_exists(GameState.SAVE_PATH):
+		parsed = JSON.parse_string(FileAccess.get_file_as_string(GameState.SAVE_PATH))
+	if not (parsed is Dictionary):
+		push_warning("CINEMA: perfil real nao encontrado, usando o caminhao heroi")
+		_hero(gs)
+		return
+	gs.profile = (parsed as Dictionary).duplicate(true)     # no migrate_profile(): it would drop a body that only the
+	# Marco's test mode (Settings.dev_unlock, off in the cinema) owns back to "base"; the real save is already migrated
+	print("CINEMA caminhao=marco (o do perfil real) cabine=%s bau=%s pecas=%d" % [
+			gs.profile.get("cab", "?"), gs.profile.get("body", "?"), gs.installed_part_defs().size()])
 
 
 ## The HERO truck of the trailer: the same truck the garage clip (g01_montagem) builds from zero, so the video shows the
