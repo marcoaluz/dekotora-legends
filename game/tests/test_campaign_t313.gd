@@ -179,10 +179,10 @@ func test_dialogue_box_lines_and_expressions() -> void:
 	for n in 10:
 		d.advance()
 	check_eq(done.size(), 1, "terminou uma vez")
-	var r := DialogueBox.make(RivalCatalog.find("rival_urban"), _stages()[0].intro)      # rival sem figura = piloto desenhado
+	var r := DialogueBox.make(RivalCatalog.find("rival_urban"), _stages()[0].intro)      # T-617: rival_urban tem foto (dragao_aco.png)
 	r.quiet = true
 	_root().add_child(r)
-	check(r._pic.texture.resource_path.ends_with("driver_base_taunt.png"), "rival desenhado tambem tem expressao")
+	check(r._pic.texture.resource_path.ends_with("dragao_aco.png"), "rival com foto (T-617) mostra o retrato")
 	r.finish()
 
 

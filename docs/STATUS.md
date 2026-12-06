@@ -89,7 +89,7 @@ Atualize ao fim de CADA tarefa. Leia antes: `CLAUDE.md`, `docs/AGENTES.md`, `doc
   3/6/10), `progressao_sala_igual` (sala online "igual para todos" = N3). Desligados = jogo de antes (testes conferem).
 - Demo: níveis 1 a 3, economia antiga (preço base 6.500 / 16.500 ¥). Para a demo ter a Oficina, ligar no `flags.tres`
   (a demo ignora Opções e `--eco=`). Fase 5 na demo: NÃO feita (textos "chefes 1 a 4"), confirmar com o Marco.
-- Online: protocolo 39 (APK e servidor novos). Servidor confere preço, saldo e trava pelo perfil dele.
+- Online: protocolo 40 (T-621) (APK e servidor novos). Servidor confere preço, saldo e trava pelo perfil dele.
 - Capturas: `docs/capturas_t600/` (1200x540 com UiScale 1 / 1,3 / 1,35: lock, ready, demo, engine, exhaust, oyassan).
 - Testes: `-- --only=_t600` 34/34 com os interruptores desligados e 34/34 ligados (`--eco-base=` com os 3).
   Regressão (2026-12-03): com tudo desligado, letras a–f da suíte (`tools/run_tests_parts.sh`) = 529 testes, 7 falhas,
