@@ -33,6 +33,7 @@ var react_add: float = 0.0      # + s of reaction to a signal towards `react_add
 var react_add_side: int = 0
 var mirror_range: float = -1.0  # BLOCK range (-1 = BotDriver's)
 var follow_gap: float = -1.0    # behind the player in the fight: follows down to this gap instead of braking at the horizon
+var cruise_cap: float = 1.0     # T-621: pedal in CRUISE (not fighting), fraction of HIS truck (DisputeRules.cruise_pace)
 # telemetry (tests, measuring tool)
 var counts: Dictionary = {"attack": 0, "defend": 0, "draft": 0, "recover": 0, "error": 0, "weave": 0, "closed": 0}
 var adapt_hits: Dictionary = {}

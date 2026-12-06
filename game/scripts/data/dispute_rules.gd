@@ -29,6 +29,8 @@ const PATH := "res://data/ai/dispute.tres"
 @export var error_cool_s: float = 4.0                   # at most one mistake per this many s
 @export var weave_min_s: float = 2.5                    # Ren: at least this between two weave moves
 ## Difficulty table (docs/CORRIDA_E_CHEFES.md secao 3). Only decisions; never physics, attributes or grip.
+## cruise_pace: pedal while NOT fighting (DisputeState.cruise_cap; wired in T-621, before it was not read). Measured: almost
+## no effect (the curves, not the top speed, set the pace), kept as approved.
 @export var cruise_pace: PackedFloat32Array = PackedFloat32Array([0.72, 0.86, 0.97, 1.0])
 @export var chase_risk: PackedFloat32Array = PackedFloat32Array([0.0, 0.03, 0.06, 0.08])   # cap of the profile's risk
 @export var persistence_frac: PackedFloat32Array = PackedFloat32Array([0.6, 1.0, 1.0, 1.0])
@@ -40,6 +42,19 @@ const PATH := "res://data/ai/dispute.tres"
 ## the player's weigh, so the bonus is the boss's own, small, and the difficulty comes mostly from how he drives.)
 ## T-606: Facil -5% (Marco, 2026-12-04; was -4%). Normal/Dificil/Chefao unchanged.
 @export var boss_power_diff: PackedFloat32Array = PackedFloat32Array([-0.05, 0.0, 0.04, 0.06])
+## T-621 (etapa 3): how hard the rival FIGHTS, by difficulty (only decisions: never above his own truck, rule C).
+##   fight_ease    x the pedal and x the curve tolerance while fighting (chasing you, or holding you off with you in
+##                 his mirror). Facil: he drives the fight less hard (lifts earlier, enters the curves with room).
+##   aggr_mult     x the profile's aggression (attack distance, Passing when attacking).
+##   defense_mult  x the profile's lane defense (chance of closing the door) ...
+##   defend_cap    ... and at most this many door closings per approach.
+@export var fight_ease: PackedFloat32Array = PackedFloat32Array([0.93, 1.0, 1.0, 1.0])
+@export var aggr_mult: PackedFloat32Array = PackedFloat32Array([0.6, 1.0, 1.0, 1.0])
+@export var defense_mult: PackedFloat32Array = PackedFloat32Array([0.5, 1.0, 1.0, 1.0])
+@export var defend_cap: PackedInt32Array = PackedInt32Array([1, 9, 9, 9])
+##   lead_duel_slow 1 = ahead of you in the fight, he may still lift (down to 80%) to stay alongside you in a duel (the old
+##                 T-156 duel); 0 = he never lifts for that: alongside, he presses but keeps his pace.
+@export var lead_duel_slow: PackedFloat32Array = PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
 @export var defend_closing_mps: float = 0.5             # DEFEND only when the player is coming up (faster than me by this)...
 @export var defend_close_m: float = 12.0                # ... or already this close behind
 ## T-606: when the rival SAYS something (voice only; DisputeBrain._voice_marks, DisputeVoice). Never a decision.

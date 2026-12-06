@@ -294,6 +294,8 @@ func command_for(sim: RaceSim, index: int, dt: float) -> Commands:
 	var frac: float = float(_bp("speed_fraction", SPEED_FRACTION[difficulty]))
 	if fight and brain.pace > 0.0:
 		frac = brain.pace                              # up to 100% of HIS OWN truck (same limiter as anyone)
+	elif brain != null:
+		frac = minf(frac, brain.cruise_cap)            # T-621: CRUISE pedal of the difficulty (1.0 = as before)
 	_margin_override = brain.curve_margin if fight else -1.0
 	var vmax: float = me.engine.max_speed() * frac     # T-604: his own top speed (BossProfile.top_speed_mult; 1 = before)
 	# velocidade segura para a curva mais forte a frente

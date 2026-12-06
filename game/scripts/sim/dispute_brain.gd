@@ -40,6 +40,7 @@ func think(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, dt: float)
 	_recover_t -= dt
 	_horn_t -= dt
 	_attack_pending -= dt
+	cruise_cap = ctx.rules.at(ctx.rules.cruise_pace, _diff(), 1.0)
 	prey = _prey(sim, index, me)
 	if prey < 0 or sim.time < start_grace or me.finish_position > 0:
 		state = State.CRUISE
@@ -50,7 +51,8 @@ func think(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, dt: float)
 	var p: TruckSim = sim.trucks[prey]
 	var dz: float = p.z - me.z
 	var model: PlayerModel = ctx.model(prey)
-	var aggr: float = b.aggression
+	var aggr: float = b.aggression * r.at(r.aggr_mult, diff, 1.0)          # T-621: Facil fights less aggressively
+	var ease: float = r.at(r.fight_ease, diff, 1.0)
 	var err_mult: float = r.at(r.error_mult, diff, 1.0)
 	var a_scale: float = b.adapt_scale * r.at(r.adapt_frac, diff, 0.5) if model != null else 0.0
 	if a_scale > 0.0:
@@ -60,7 +62,7 @@ func think(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, dt: float)
 	var cap_n: float = r.at(r.chase_risk, 1, 0.03)
 	var risk_eff: float = clampf(b.risk + r.at(r.chase_risk, diff, cap_n) - cap_n, 0.0, 0.08)
 	var margin_base: float = BotDriver.CURVE_MARGIN[driver.difficulty]
-	var fight_margin: float = maxf(margin_base, r.chase_curve_floor) + risk_eff
+	var fight_margin: float = (maxf(margin_base, r.chase_curve_floor) + risk_eff) * ease
 	var curve_ahead: float = _curve_ahead(sim, me, 120.0)
 	if b.outside_react_add_s > 0.0 and absf(curve_ahead) > r.error_curve_min:
 		react_add = b.outside_react_add_s                 # Daigo: a pass on the OUTSIDE of the curve surprises him
@@ -68,9 +70,9 @@ func think(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, dt: float)
 	if b.can_block:
 		mirror_range = b.block_range_m
 	if dz > 0.0:
-		_fight_behind(sim, driver, me, index, p, b, r, model, dz, aggr, fight_margin, margin_base, risk_eff, dt)
+		_fight_behind(sim, driver, me, index, p, b, r, model, dz, aggr, fight_margin, margin_base, risk_eff, ease, dt)
 	else:
-		_fight_ahead(sim, driver, me, index, p, b, r, dz, err_mult, curve_ahead)
+		_fight_ahead(sim, driver, me, index, p, b, r, dz, err_mult, curve_ahead, margin_base, ease)
 	_voice_marks(sim, index, me, p, r, dz, curve_ahead, risk_eff, dt)
 	_apply_error(margin_base)
 	if _horn_t > 0.0:
@@ -82,7 +84,8 @@ func think(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, dt: float)
 
 ## The player is AHEAD: chase, draft, attack, recover.
 func _fight_behind(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p: TruckSim, b: RivalBehavior, r: DisputeRules,
-		model: PlayerModel, dz: float, aggr: float, fight_margin: float, margin_base: float, risk_eff: float, dt: float) -> void:
+		model: PlayerModel, dz: float, aggr: float, fight_margin: float, margin_base: float, risk_eff: float, ease: float,
+		dt: float) -> void:
 	var diff: int = _diff()
 	if _prev_dz != NO_DZ and _prev_dz <= 0.0 and dz > 1.0:      # he just passed me
 		_def_moves = 0
@@ -102,14 +105,14 @@ func _fight_behind(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p:
 		state = State.CRUISE
 		return
 	active = true
-	pace = 1.0
+	pace = ease                                                  # 1.0 = all of HIS truck (T-621: less in Facil)
 	curve_margin = fight_margin
 	stuck_scale = lerpf(0.35, 1.0, b.patience)
 	duel_pace = false
 	state = State.CHASE
 	if _recover_t > 0.0:
 		state = State.RECOVER
-		curve_margin = maxf(margin_base, r.chase_curve_floor) + clampf(maxf(risk_eff, r.at(r.chase_risk, diff, 0.03)), 0.0, 0.08)
+		curve_margin = (maxf(margin_base, r.chase_curve_floor) + clampf(maxf(risk_eff, r.at(r.chase_risk, diff, 0.03)), 0.0, 0.08)) * ease
 		stuck_scale = 0.35
 	if not sees:
 		return
@@ -131,7 +134,7 @@ func _fight_behind(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p:
 
 ## The player is BEHIND: does not relax, defends, blocks, can make mistakes under pressure.
 func _fight_ahead(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p: TruckSim, b: RivalBehavior, r: DisputeRules,
-		dz: float, err_mult: float, curve_ahead: float) -> void:
+		dz: float, err_mult: float, curve_ahead: float, margin_base: float, ease: float) -> void:
 	var gap_b: float = me.z - (p.z + p.length)                  # my tail ahead of his nose
 	if gap_b < r.mirror_m:
 		_pushed = true
@@ -139,7 +142,11 @@ func _fight_ahead(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p: 
 		_pushed = false
 	if _pushed:
 		active = true
-		pace = r.pressured_pace
+		pace = r.pressured_pace * ease
+		if ease < 1.0:                                          # T-621 Facil: holds you off with less in the curves
+			curve_margin = margin_base * ease
+		if r.at(r.lead_duel_slow, _diff(), 1.0) <= 0.0:
+			duel_pace = false                                   # T-621: never lifts just to stay alongside you
 	if gap_b > r.defend_gap.y + 10.0:
 		_def_moves = 0                                         # he dropped back: a new approach
 	if gap_b < r.defend_gap.y and b.lane_defense > 0.0:

@@ -84,7 +84,8 @@ func _defend(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p: Truck
 	if p.lane == me.lane and Lanes.is_road_lane(me.lane) and not b.defend_inside:
 		lane_wish = me.lane                                       # the door is closed: holds it
 		wish_hold = 0.5
-	if _def_t > 0.0 or gap_b < r.defend_gap.x or _def_moves >= maxi(b.defend_moves, 1):
+	var diff: int = _diff()
+	if _def_t > 0.0 or gap_b < r.defend_gap.x or _def_moves >= mini(maxi(b.defend_moves, 1), maxi(r.defend_cap[clampi(diff, 0, r.defend_cap.size() - 1)], 1)):
 		return
 	if p.speed < me.speed + r.defend_closing_mps and gap_b > r.defend_close_m:
 		return                                                    # he is not coming up: nothing to defend yet
@@ -107,7 +108,7 @@ func _defend(sim: RaceSim, driver: BotDriver, me: TruckSim, index: int, p: Truck
 	if not Lanes.is_road_lane(l) or l == me.lane:
 		return
 	_def_t = 0.5
-	if _rng.randf() >= b.lane_defense:
+	if _rng.randf() >= b.lane_defense * r.at(r.defense_mult, diff, 1.0):   # T-621: Facil closes the door less often
 		return
 	if driver._lane_side_clear(sim, me, index, l, -1) and driver._open(sim, me, l) \
 			and driver._obstacle_ahead(sim, me, index, Lanes.X[l], 30.0).is_empty():
