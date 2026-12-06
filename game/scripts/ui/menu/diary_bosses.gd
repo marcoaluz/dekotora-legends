@@ -17,7 +17,8 @@ static func entries(gs: Node) -> Array[Dictionary]:
 		return out
 	var order: Array[String] = []
 	var won: Dictionary = {}
-	for s in camp.all_stages():
+	var save: Dictionary = (gs.profile as Dictionary).duplicate(true)   # T-621: CampaignProgress.won may migrate old ids:
+	for s in camp.all_stages():                                         # on a copy, so the Diary never writes the profile
 		if not s.boss:
 			continue
 		var rid: String = String(s.rival_id)
@@ -28,7 +29,7 @@ static func entries(gs: Node) -> Array[Dictionary]:
 			continue
 		if not rid in order:
 			order.append(rid)
-		if CampaignProgress.won(gs.profile, String(s.id)):
+		if CampaignProgress.won(save, String(s.id)):
 			won[rid] = true
 	for rid in order:
 		var prof: BossProfile = BossProfile.find(StringName(rid))

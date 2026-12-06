@@ -83,7 +83,8 @@ func test_plate_page_and_no_neon() -> void:
 func test_entries_match_rows() -> void:
 	var d: DrivingDiary = _open()
 	var rows: Array = DrivingDiary.rows(_gs())
-	var n: int = (d.ui["page"].get_meta("rows") as Array).size()
+	var bosses: int = DiaryBosses.entries(_gs()).size()   # T-621: chefes_personalidade ON = the bosses' page under the stretches
+	var n: int = (d.ui["page"].get_meta("rows") as Array).size() - bosses
 	check_eq(n, rows.size(), "uma entrada por trecho")
 	for i in n:
 		var e: HBoxContainer = _entry(d, i)
@@ -226,8 +227,9 @@ func test_fits_960x540_and_phone_both_languages() -> void:
 				var vp := Rect2(Vector2.ZERO, screen)
 				check(vp.grow(1.0).encloses((d.ui["back"] as Control).get_parent().get_global_rect()), "%s: rodape dentro da tela" % where)
 				var content: float = 0.0
-				for r in d.ui["page"].get_meta("rows"):
-					content += (r as Control).get_combined_minimum_size().y
+				var all_rows: Array = d.ui["page"].get_meta("rows")
+				for ri in DrivingDiary.rows(_gs()).size():         # T-621: the stretches fit; the bosses' page below scrolls
+					content += (all_rows[ri] as Control).get_combined_minimum_size().y
 				check(content <= (d.ui["scroll"] as Control).size.y + 1.0, "%s: as entradas cabem sem rolar (%.0f de %.0f)" % [where, content, (d.ui["scroll"] as Control).size.y])
 				_close(d)
 	Settings.language = "pt-BR"
