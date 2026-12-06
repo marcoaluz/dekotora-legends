@@ -190,6 +190,8 @@ func _build_race(seed_: int) -> void:
 	sim = RaceSim.new(track, int(race_rules["traffic"]), seed_)
 	traffic_groups = RaceAISetup.fixed_traffic(route)     # T-621: fixed traffic of the stretch (server switch ritmo_disputa)
 	sim.set_traffic_groups(traffic_groups)
+	if RaceAISetup.on("corrida_intensa"):                  # T-621: online the SERVER classifies the overtakes too (clean /
+		sim.pass_kinds = PassKinds.new()                   # tight / forced); the "overtake" events carry the kind to the clients
 	sim.freight = route.freight if route != null else 25000
 	sim.deadline = (route.deadline() + track.events.time_allowance()) if route != null else 0.0   # T-139: folga dos eventos
 	combo = StyleCombo.new()                    # T-321: online nao ha chefe da Campanha (boss -1); tunel x2 da rota
@@ -353,6 +355,9 @@ func _track_damage_changes(evs: Array[Dictionary]) -> void:
 				_mark_damage(int(e["b"]))
 			"traffic", "event_obstacle", "event_cone", "event_scrape", "event_plates":   # T-139: dano/carga dos eventos
 				_mark_damage(int(e["truck"]))
+			"overtake":                                  # T-621: a forced overtake costs a little cargo (PassKinds)
+				if String(e.get("kind", "")) == "forced":
+					_mark_damage(int(e["truck"]))
 
 
 func _mark_damage(idx: int) -> void:

@@ -3,7 +3,8 @@ extends Node
 ## T-606 (switch corrida_intensa; docs/CORRIDA_E_CHEFES.md 5): weighty overtakes in the race scene.
 ##  - Offline the simulation classifies every overtake (RaceSim.pass_kinds = PassKinds): clean / tight / forced. Your
 ##    overtake shows its band (RaceHud banner) and counts in the combo by its kind (StyleCombo: tight +2, forced -2 and
-##    a little cargo). Online the server would have to set pass_kinds too (not done: online keeps the plain overtake).
+##    a little cargo). Online the SERVER sets pass_kinds (T-621, its own corrida_intensa switch) and the kind comes in
+##    the "overtake" event.
 ##  - IntenseHud: pressure arc on the mirror corner, slipstream sign by the speedometer.
 ##  - While the physics slipstream is on: FOV +2° (only the camera; off with fx_speed) and wind in the sound.
 ## Off = not attached (null): the race exactly as before.
