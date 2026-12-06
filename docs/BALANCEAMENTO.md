@@ -1111,7 +1111,8 @@ jogador 4–30 m atrás e chegando (+0,5 m/s ou a 12 m), intervalo mínimo 2 s, 
 Recuperar 5 s depois de ser passado; erro sob pressão (jogador a 15 m) na entrada da curva: freia cedo (×0,82) ou abre
 (+12%), 1,4 s, no máximo 1 a cada 4 s.
 
-**Dificuldade (só decisões):**
+**Dificuldade (só decisões):** (T-621: o pedal em cruzeiro passou a valer — fração de 140 km/h fora da briga; medido, quase não
+muda nada porque as curvas mandam no ritmo. O chefe aperta uma faixa por vez e nunca para faixa fechada, como a ilha do pedágio.)
 
 | | Fácil | Normal | Difícil | Chefão |
 | --- | --- | --- | --- | --- |
@@ -1122,8 +1123,16 @@ Recuperar 5 s depois de ser passado; erro sob pressão (jogador a 15 m) na entra
 | Erro sob pressão (×) | 1,6 | 1 | 0,6 | 0,6 |
 | Reação à seta (s) | 0,7 | 0,35 | 0,15 | 0,1 |
 | Motor do chefe, Oficina desligada | −5% (T-606; era −4%) | 0 | +4% | +6% |
+| Na briga: pedal e folga de curva (T-621) | ×0,93 | ×1 | ×1 | ×1 |
+| Agressividade / defesa do perfil (T-621) | ×0,6 / ×0,5 | ×1 | ×1 | ×1 |
+| Portas fechadas por aproximação, no máximo (T-621) | 1 | perfil | perfil | perfil |
 
 (T-606: `boss_power_diff` fica no próprio `scripts/data/dispute_rules.gd`, não no `dispute.tres`.)
+
+**Trânsito fixo da rota (T-621, com `ritmo_disputa`; `RouteDef.traffic_groups`):** grupo "escada" = carro 60 km/h na
+faixa 1, ônibus 52 km/h na faixa 2 35 m à frente, carro 60 km/h na faixa 3 70 m à frente; entra quando o caminhão da frente
+chega a 320 m. Litoral z 1000/2900/4800, Viaduto 1000/3000/4900, Montanha 900/2500 (as fases mais longas repetem a cada
+comprimento da rota). Medido: não encurta o maior trecho sem disputa (ver `docs/CORRIDA_RESULTADO.md`, T-621).
 
 **Rivais comuns, peso das peças (T-606, com `ritmo_disputa`):** as peças decorativas do rival comum passam a pesar o
 mesmo total que as do jogador (`RaceAISetup.match_parts_weight`: cada peça × peças do jogador / peças do rival; motor e
@@ -1149,13 +1158,13 @@ de 40 m (no máximo 1 a cada 20 s); "recovered_contact" depois de ficar 3 s a ma
 
 | Chefe | Caminhão | Atributos fixos do perfil | Motor N1 / N2 | Velocidade final N1 / N2 | Comportamento N1 → N2 |
 | --- | --- | --- | --- | --- | --- |
-| Daigo | baú leve/base, JAC | dano ×0,85, vácuo 30 m | −5% / +6% | ×1,00 / ×1,02 | defesa 0,85, risco +2%, 1 movimento, reage +0,3 s por fora → defesa 0,95, risco +5%, 2 movimentos, fecha os dois lados |
-| Reika Nakamura | baú leve, cabine curta | final ×1,02, dano ×1,15, aderência na chuva ×0,92, vácuo 26 m | −4% / +5% | ×1,02 / ×1,03 | vácuo 0,95, quente, risco +5% → risco +7%, defende o lado de dentro |
-| Takeshi | graneleira (11,7 t, mais leve que o seu) | dano ×0,8, vácuo 34 m | −14% / −8% (acelera mal: a fraqueza dele) | ×0,98 / ×1,00 | defesa 0,75, bloqueia a 30 m, provocador → defesa 0,85, 36 m |
-| Ren | Canter (7 m, 5,7 t) | final ×1,03, aderência ×0,85, freio ×0,55, escape −0,05, dano ×1,25, vácuo 20 m | −10% / −4% | ×1,03 / ×1,03 | risco +8%, erro 0,6, troca de faixa sozinho → erro 0,35 |
-| Miyuki | baú longo, JAC | aderência ×1,05 | −3% / +3% | ×1,00 / ×1,01 | precisa, pune erro por 3 s → 5 s, erra quase nada |
-| Renji | alubox | dano ×0,9, escape +0,04, vácuo 32 m | +14% | ×1,02 | frio, risco +7%, adaptação ×1,5, esquece devagar (×2), 2 movimentos |
-| Daichi | alubox, V8 | aderência ×1,03, dano ×0,85, freio ×0,9, escape +0,03, vácuo 34 m | +16% | ×1,04 | provocador, agressão 0,85, risco +8%, 2 movimentos → aos 60% vira frio e fecha os dois lados |
+| Daigo | baú leve/base, JAC | dano ×0,85, vácuo 30 m | −5% / +9% (T-621; era +6%) | ×1,00 / ×1,03 | defesa 0,85, risco +2%, 1 movimento, reage +0,3 s por fora → defesa 0,95, risco +5%, 2 movimentos, fecha os dois lados |
+| Reika Nakamura | baú leve, cabine curta | final ×1,02, dano ×1,15, aderência na chuva ×0,92, vácuo 26 m | −4% / +7% (T-621) | ×1,02 / ×1,03 | vácuo 0,95, quente, risco +5% → risco +7%, defende o lado de dentro |
+| Takeshi | graneleira (11,7 t, mais leve que o seu) | dano ×0,8, vácuo 34 m | −14% / −4% (T-621; acelera mal: a fraqueza dele) | ×0,98 / ×1,01 | defesa 0,75, bloqueia a 30 m, provocador → defesa 0,85, 36 m |
+| Ren | Canter (7 m, 5,7 t) | final ×1,03, aderência ×0,85, freio ×0,55, escape −0,05, dano ×1,25, vácuo 20 m | −10% / −3% (T-621) | ×1,03 / ×1,03 | risco +8%, erro 0,6, troca de faixa sozinho → erro 0,35 |
+| Miyuki | baú longo, JAC | aderência ×1,05 | −3% / +6% (T-621) | ×1,00 / ×1,01 | precisa, pune erro por 3 s → 5 s, erra quase nada |
+| Renji | alubox | dano ×0,9, escape +0,04, vácuo 32 m | +16% (T-621) | ×1,02 | frio, risco +7%, adaptação ×1,5, esquece devagar (×2), 2 movimentos |
+| Daichi | alubox, V8 | aderência ×1,03, dano ×0,85, freio ×0,9, escape +0,03, vácuo 34 m | +18% (T-621) | ×1,04 | provocador, agressão 0,85, risco +8%, 2 movimentos → aos 60% vira frio e fecha os dois lados |
 
 (Ren: o Canter leve freia e contorna melhor por física; o freio ×0,55, a aderência ×0,85 e o motor menor equilibram, e ele
 perde em dano e no encostão. Renji e Daichi: motor bem acima do de fábrica de propósito, "chefes finais exigem

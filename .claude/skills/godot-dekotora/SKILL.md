@@ -2697,3 +2697,32 @@ Toda abertura nova do app mostra a imagem do título (`title_screen.gd`) com ENT
   3. O "Parse Error" em `race_scene_3d.gd` / `rain_drops.gdshader` / `race3d.tscn:6` ao fechar um print do menu é o mesmo
      problema antigo da leitura em segundo plano cortada pela saída (aparece depois do `CAPTURA:`; com `--shot-delay=6`
      não aparece). Não é erro do jogo.
+
+### Etapa 3 (T-621): trânsito fixo, dificuldade e interruptores ligados
+
+- **Trânsito fixo da rota** (`RouteDef.traffic_groups`, só com `ritmo_disputa`): `TrafficGroups` (`scripts/sim/`) põe carros
+  "estacionados" (z = −100000) no FIM de `TrafficSim.cars`; cada grupo entra na pista quando o caminhão da FRENTE chega a
+  `appear_m` (320 m) do seu z, cada carro na sua faixa e velocidade, nunca troca de faixa, não cede à buzina, não renasce
+  (estaciona de vez quando todos passaram). Sem RNG: a sequência do trânsito comum não muda. Liga em `RaceAISetup.fixed_traffic(route)` →
+  `sim.set_traffic_groups(list)` (cena, sala do servidor, ferramenta de medição, teste de rival). Online: `traffic_groups`
+  no setup (protocolo 40), o cliente monta a mesma lista (o snapshot casa os carros por índice). Trecho mais longo
+  (`RouteStretch`): os grupos repetem a cada comprimento da rota (`TrafficGroups.for_stretch`). Visual: `Traffic3D` esconde
+  os estacionados; `RaceCinema._spawn_crash` ignora carro de grupo.
+- **Dificuldade (só decisões, `DisputeRules`):** `fight_ease`, `aggr_mult`, `defense_mult`, `defend_cap`, `lead_duel_slow`
+  (1 = como antes) e `cruise_pace` agora LIGADO (`DisputeState.cruise_cap`: pedal fora da briga, fração de 140 km/h; quase
+  não muda nada porque as curvas mandam). Fácil é a única linha dos botões novos que muda.
+- **Pedágio:** o chefe com IA de disputa aperta o jogador UMA faixa por vez e nunca para uma faixa fechada (`BotDriver._duel`,
+  só com `brain`): antes o chefe do Difícil atravessava a ilha do pedágio na largada (Difícil ficava mais FÁCIL que o Normal).
+- **Online classifica as ultrapassagens:** a `Room` liga `sim.pass_kinds` com `corrida_intensa` do servidor; ultrapassagem
+  forçada marca o dano (carga) para o snapshot.
+- Ferramenta: `race_intensity_t601.gd -- --groups=PAT@INICIO+CADA|none`, `--rule=CAMPO[:IDX]=V`, `--prof=RIVAL:CAMPO[:IDX]=V`,
+  `--beh=RIVAL_nN:CAMPO=V` (só na memória; tag `_g…`/`_x`; use uma pasta `--out` por experimento). Resumo:
+  `python -I docs/corrida/resumo_t621.py A.csv B.csv --por=fase|chefe|estilo|nivel|rota`.
+- Testes: `-- --only=_t621` (transito_fixo, dificuldade).
+- Armadilhas:
+  1. Grupo que "parede" as 3 faixas devagar não aproxima ninguém: atrasa os dois igual (o bot-jogador perde mais que o chefe).
+  2. `race_sim.gd`, `bot_driver.gd`, `dispute_*.gd`, `traffic_3d.gd` são CRLF: edite lendo em binário e regrave CRLF.
+  4. `--prof`/`--beh`/`--rule` só valem porque a ferramenta guarda o recurso alterado (`_poked`): recurso sem referência é
+     liberado e o próximo `load()` relê do disco (a alteração some sem aviso). Confira que o resultado MUDA.
+  3. Mudou `game/data/ai/` → regenere com `python -I tools/gen_ai_data_t604.py` (não edite os .tres à mão) e só depois
+     de nenhum Godot estar rodando uma medição (o processo lê os .tres ao começar).

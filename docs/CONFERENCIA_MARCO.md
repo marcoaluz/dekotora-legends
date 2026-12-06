@@ -7,6 +7,31 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-621 · A CONFERIR (PC)
+
+Os 6 interruptores da corrida agora vêm **LIGADOS** de fábrica (`flags.tres`). Se você já mexeu neles em Opções >
+Avançado, a escolha salva no seu PC vale mais que a de fábrica: confira que os 6 estão ligados lá.
+
+1. Abra o projeto `game/` no Godot e rode com F5.
+2. Opções > Controles > "Dificuldade dos rivais": deixe **Normal**.
+3. Campanha > fase 1 (Daigo). Na largada, o chefe **não bate mais na ilha do pedágio** (antes, no Difícil, ele cruzava a
+   ilha apertando você e ficava para trás logo no começo).
+4. No meio da fase aparecem **grupos fixos de carros lentos** (um carro na faixa da esquerda, um ônibus no meio um pouco à
+   frente e outro carro na direita mais à frente: uma "escada"). Eles aparecem sempre nos mesmos lugares da rota, não trocam
+   de faixa e não saem da frente com a buzina. Use para passar o chefe (ou para ele te alcançar).
+5. Repita a fase 1 no **Fácil** e no **Difícil**:
+   - Fácil: o chefe briga com menos força (tira o pé antes, fecha a porta no máximo 1 vez por aproximação);
+   - Difícil: ele aperta mais, mas agora vai **uma faixa por vez**.
+   Diga se a diferença entre os três dá para sentir.
+6. Online (se quiser): crie uma sala com 1 bot. A faixa "Ultrapassagem limpa / rente / forçada" agora aparece também no
+   online, e os grupos fixos aparecem iguais para todos.
+7. Me diga: (a) os grupos de carros ajudam ou atrapalham a disputa? (b) a ordem dos chefes (fase 1 mais fácil, Daichi o
+   mais difícil) bate com o que você sente? (c) o Fácil está fácil o bastante?
+
+Se algo der errado: em Opções > Avançado, desligue um interruptor por vez e me diga qual resolveu.
+
+---
+
 ## T-604 · A CONFERIR (PC)
 
 1. Abra o projeto `game/` no Godot e rode com F5 (build de teste: a aba Avançado só aparece assim).

@@ -246,3 +246,118 @@ testes provam que cada uma toca quando a situação acontece). A voz nunca muda 
 O cérebro custa ~35 µs por bot por tick (+0,4 ms no tick com 12 bots, de 33 ms disponíveis). Os picos de 30–60 ms
 aparecem nos dois casos (sistema operacional), não são do cérebro. No celular deve ser 3–5× mais lento: ainda ~1 ms
 por tick na corrida offline (1 chefe + poucos rivais); o servidor (12 bots) roda no PC/Linux.
+
+## T-621 · Etapa 3: ajuste fino pela medição, trânsito fixo e interruptores ligados (2026-12-06)
+
+Ferramenta: `game/tools_dev/race_intensity_t601.gd` (`--eco=p32`, Oficina desligada), resumo
+`python -I docs/corrida/resumo_t621.py`. CSVs: `docs/corrida/t621/antes/` (Difícil, código antigo) e `docs/corrida/t621/depois/`
+(código final, com os grupos das rotas). As linhas "antes" do Normal e do Fácil são as da T-604/T-606 (o código antigo
+reproduz esses CSVs bit a bit, conferido). Os pilotos são bots: só o "forte" (com `--forte-draft`) ataca de verdade.
+
+**Resumo honesto**
+
+1. **Meta ≤ 40 s sem disputa: NÃO fechou.** O maior trecho sem evento ficou igual (forte Normal 83 → 84 s; 7 estilos
+   ~120–127 s). O trânsito fixo (pergunta 3) foi feito em dados, determinístico e igual no servidor, mas não aproxima os
+   dois caminhões: um grupo lento atrasa os dois quase igual; só aproximaria se segurasse o líder até o outro chegar, e isso
+   seria borracha. Testei 3 formatos (parede de 2 ônibus, escada, muro de 3); parede e muro custaram vitórias ao
+   jogador (o chefe contorna melhor), a escada foi neutra e ficou (2–3 grupos por rota) para o Marco julgar jogando.
+   Com a escada, os 7 estilos ganham mais (os bots fracos ultrapassam o chefe preso atrás do grupo) e o tempo em contato sobe.
+2. **Erro achado e corrigido:** o chefe com IA de disputa apertava o jogador atravessando a faixa do meio na largada e batia na
+   ilha do pedágio (z 150). No Difícil ele começa a apertar antes (5 s), por isso o **Difícil ficava mais fácil que o Normal**
+   (7 estilos: 40% × 14% de vitória do jogador). Agora aperta uma faixa por vez e nunca para faixa fechada.
+3. **Fácil ajuda de verdade agora** (só decisões): 7 estilos Fácil 48% → Normal 30% → Difícil 25%; só os botões do Fácil
+   valem 31% → 48% (mesmo código, com e sem eles) e o forte no Fácil 69% → 78%.
+4. **Curva dos chefes:** no Normal, 7 estilos N1 40% > N2 29% > Renji 14% > Daichi 0%; forte (6 sementes) N1 73% > N2 63%,
+   Renji 58% e Daichi 33% com 12 sementes. Ainda há troca dentro do N2 por chefe (amostra pequena: 6 corridas por fase).
+5. **Rivais comuns (frete):** ficaram mais difíceis (37% → 22%), quase tudo no Litoral (62% → 10%), onde os grupos caem perto
+   do estreitamento e o rival contorna melhor. Ponto para o Marco conferir jogando.
+6. Assistência numérica: 0 em todas as corridas.
+7. **Regressão com os 6 interruptores ligados** (`flags.tres`, a–w, 1879 testes): as 17 falhas antigas + `campaign_t313`
+   (falha igual desligado; vem das fotos novas dos rivais, T-617). Corrigidas: `finish_stop_t353` ×2 (o replay da T-611 mexe as
+   rodas na tela de resultado: teste ajustado), `diary_t335` ×3 (o Diário com os chefes gravava a migração de ids no perfil:
+   agora lê uma cópia; o teste conta só os trechos).
+
+#### 1. Forte (bot que ataca, com vácuo), Normal, 6 sementes: antes (T-604) → depois
+
+| Grupo | Corridas | Vitória | Margem média (s) | Maior trecho sem evento (média / pior) [≤ 40] | Corridas ≤ 40 s | Maior trecho sem contato (s) | Corrida morta (s) | Em contato | s entre eventos | Assist. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f01 Daigo N1 | 6 → 6 | 33% → 83% | +6.3 → +24.5 | 69 → 91 / 133 → 185 | 0/6 → 1/6 | 87 → 118 | 48 → 64 | 39% → 43% | 14 → 11 | 0 → 0 |
+| f02 Reika Nakamura N1 | 6 → 6 | 67% → 50% | +19.5 → +14.0 | 74 → 72 / 106 → 170 | 1/6 → 2/6 | 98 → 67 | 67 → 40 | 39% → 56% | 15 → 11 | 0 → 0 |
+| f03 Takeshi N1 | 6 → 6 | 17% → 50% | -1.3 → +2.1 | 90 → 117 / 175 → 225 | 1/6 → 0/6 | 114 → 129 | 120 → 118 | 21% → 29% | 23 → 21 | 0 → 0 |
+| f04 Ren N1 | 6 → 6 | 83% → 100% | +24.3 → +30.0 | 93 → 64 / 168 → 122 | 1/6 → 1/6 | 96 → 80 | 43 → 48 | 37% → 46% | 15 → 13 | 0 → 0 |
+| f05 Miyuki N1 | 6 → 6 | 50% → 83% | +8.1 → +24.9 | 118 → 81 / 214 → 128 | 0/6 → 0/6 | 146 → 130 | 119 → 135 | 22% → 24% | 24 → 25 | 0 → 0 |
+| f06 Daigo N2 | 6 → 6 | 100% → 67% | +30.0 → +19.8 | 102 → 102 / 133 → 169 | 0/6 → 1/6 | 126 → 87 | 89 → 53 | 44% → 56% | 12 → 10 | 0 → 0 |
+| f07 Takeshi N2 | 6 → 6 | 67% → 50% | +16.9 → +2.6 | 89 → 88 / 132 → 131 | 0/6 → 0/6 | 119 → 102 | 131 → 113 | 24% → 34% | 22 → 19 | 0 → 0 |
+| f08 Reika Nakamura N2 | 6 → 6 | 50% → 50% | +14.5 → +14.9 | 54 → 49 / 85 → 85 | 3/6 → 3/6 | 53 → 45 | 23 → 21 | 69% → 66% | 7 → 10 | 0 → 0 |
+| f09 Ren N2 | 6 → 6 | 67% → 67% | +19.6 → +2.7 | 57 → 85 / 85 → 210 | 1/6 → 0/6 | 70 → 102 | 29 → 53 | 44% → 46% | 14 → 14 | 0 → 0 |
+| f10 Miyuki N2 | 6 → 6 | 50% → 83% | +10.6 → +24.3 | 53 → 87 / 71 → 155 | 1/6 → 0/6 | 86 → 88 | 70 → 93 | 39% → 36% | 13 → 22 | 0 → 0 |
+| f11 Renji N1 | 6 → 6 | 33% → 83% | -10.8 → +22.8 | 88 → 68 / 166 → 110 | 0/6 → 0/6 | 119 → 71 | 103 → 57 | 47% → 50% | 13 → 14 | 0 → 0 |
+| f12 Daichi N1 | 6 → 6 | 17% → 33% | +2.2 → +4.9 | 113 → 109 / 170 → 155 | 1/6 → 0/6 | 115 → 112 | 57 → 71 | 50% → 39% | 12 → 22 | 0 → 0 |
+| **todas** | 72 → 72 | 53% → 67% | +11.7 → +15.6 | 83 → 84 / 214 → 225 | 9/72 → 8/72 | 102 → 94 | 75 → 72 | 40% → 44% | 15 → 16 | 0 → 0 |
+
+#### 2. Efeito do trânsito fixo sozinho (forte, Normal, 3 sementes, código final): sem grupos → com grupos
+
+| Grupo | Corridas | Vitória | Margem média (s) | Maior trecho sem evento (média / pior) [≤ 40] | Corridas ≤ 40 s | Maior trecho sem contato (s) | Corrida morta (s) | Em contato | s entre eventos | Assist. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| N1 | 15 → 15 | 80% → 73% | +20.8 → +16.7 | 86 → 81 / 135 → 225 | 0/15 → 1/15 | 109 → 98 | 99 → 76 | 38% → 42% | 16 → 16 | 0 → 0 |
+| N2 | 15 → 15 | 53% → 60% | +13.7 → +6.1 | 73 → 89 / 139 → 210 | 1/15 → 2/15 | 91 → 88 | 62 → 66 | 44% → 46% | 14 → 15 | 0 → 0 |
+| Renji | 3 → 3 | 33% → 67% | -29.0 → +15.5 | 141 → 58 / 179 → 70 | 0/3 → 0/3 | 196 → 41 | 172 → 28 | 26% → 62% | 19 → 9 | 0 → 0 |
+| Daichi | 3 → 3 | 67% → 33% | +18.2 → +3.2 | 123 → 104 / 155 → 154 | 0/3 → 0/3 | 177 → 123 | 66 → 82 | 21% → 29% | 28 → 28 | 0 → 0 |
+| **todas** | 36 → 36 | 64% → 64% | +13.5 → +11.0 | 88 → 84 / 179 → 225 | 1/36 → 3/36 | 114 → 91 | 87 → 68 | 37% → 44% | 17 → 16 | 0 → 0 |
+
+#### 3. Padrões de grupo testados (forte, Normal, 2 sementes, antes do conserto do pedágio): sem → parede (ele) → escada (xad) → muro (tam)
+
+| **todas** | 24 → 24 → 24 → 24 | 50% → 17% → 50% → 21% | +8.4 → -6.9 → +4.6 → -7.3 | 90 → 103 → 98 → 114 / 168 → 283 → 247 → 268 | 2/24 → 0/24 → 1/24 → 0/24 | 105 → 96 → 114 → 103 | 78 → 79 → 87 → 81 | 39% → 52% → 39% → 51% | 15 → 17 → 17 → 15 | 0 → 0 → 0 → 0 |
+
+#### 4. Os 7 estilos, 1 semente (7001), por dificuldade: antes Fácil → Normal → Difícil (código antigo)
+
+| Grupo | Corridas | Vitória | Margem média (s) | Maior trecho sem evento (média / pior) [≤ 40] | Corridas ≤ 40 s | Maior trecho sem contato (s) | Corrida morta (s) | Em contato | s entre eventos | Assist. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| N1 | 35 → 35 → 35 | 9% → 14% → 43% | -3.9 → -2.0 → +9.3 | 115 → 118 → 107 / 228 → 225 → 228 | 0/35 → 0/35 → 0/35 | 142 → 143 → 130 | 74 → 91 → 85 | 20% → 21% → 21% | 37 → 31 → 45 | 0 → 0 → 0 |
+| N2 | 35 → 35 → 35 | 20% → 17% → 43% | +1.0 → -0.9 → +5.4 | 104 → 119 → 117 / 243 → 251 → 251 | 2/35 → 0/35 → 0/35 | 121 → 136 → 141 | 66 → 72 → 102 | 27% → 21% → 19% | 34 → 37 → 46 | 0 → 0 → 0 |
+| Renji | 7 → 7 → 7 | 0% → 14% → 14% | -7.7 → -4.6 → -2.1 | 94 → 119 → 82 / 119 → 158 → 146 | 0/7 → 0/7 → 0/7 | 165 → 141 → 109 | 115 → 83 → 91 | 17% → 20% → 32% | 27 → 39 → 25 | 0 → 0 → 0 |
+| Daichi | 7 → 7 → 7 | 29% → 0% → 43% | +4.1 → -6.1 → +9.4 | 186 → 217 → 105 / 292 → 292 → 149 | 0/7 → 0/7 → 0/7 | 196 → 252 → 127 | 94 → 142 → 57 | 15% → 10% → 30% | 59 → 50 → 22 | 0 → 0 → 0 |
+| **todas** | 84 → 84 → 84 | 14% → 14% → 40% | -1.5 → -2.1 → +6.7 | 114 → 127 → 109 / 292 → 292 → 251 | 2/84 → 0/84 → 0/84 | 140 → 149 → 133 | 76 → 86 → 90 | 22% → 19% → 22% | 37 → 36 → 42 | 0 → 0 → 0 |
+
+#### 5. Os 7 estilos, 1 semente, depois: Fácil → Normal → Difícil
+
+| Grupo | Corridas | Vitória | Margem média (s) | Maior trecho sem evento (média / pior) [≤ 40] | Corridas ≤ 40 s | Maior trecho sem contato (s) | Corrida morta (s) | Em contato | s entre eventos | Assist. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| N1 | 35 → 35 → 35 | 54% → 40% → 34% | +9.9 → +8.8 → +6.7 | 116 → 117 → 119 / 264 → 222 → 255 | 1/35 → 1/35 → 0/35 | 123 → 126 → 131 | 77 → 61 → 75 | 28% → 21% → 21% | 26 → 30 → 32 | 0 → 0 → 0 |
+| N2 | 35 → 35 → 35 | 43% → 29% → 14% | +8.9 → -1.2 → -5.1 | 112 → 128 → 122 / 210 → 260 → 242 | 1/35 → 1/35 → 0/35 | 121 → 145 → 133 | 84 → 86 → 85 | 26% → 20% → 21% | 27 → 34 → 27 | 0 → 0 → 0 |
+| Renji | 7 → 7 → 7 | 71% → 14% → 29% | +20.9 → -1.9 → +5.8 | 110 → 128 → 129 / 184 → 218 → 179 | 0/7 → 0/7 → 0/7 | 125 → 123 → 119 | 58 → 91 → 73 | 22% → 18% → 26% | 31 → 29 → 20 | 0 → 0 → 0 |
+| Daichi | 7 → 7 → 7 | 14% → 0% → 29% | -1.3 → -4.9 → +3.7 | 176 → 174 → 161 / 254 → 304 → 253 | 0/7 → 0/7 → 0/7 | 173 → 160 → 157 | 109 → 102 → 87 | 21% → 16% → 26% | 37 → 62 → 30 | 0 → 0 → 0 |
+| **todas** | 84 → 84 → 84 | 48% → 30% → 25% | +9.5 → +2.6 → +1.4 | 119 → 127 → 125 / 264 → 304 → 255 | 2/84 → 2/84 → 0/84 | 126 → 137 → 133 | 81 → 77 → 80 | 26% → 20% → 22% | 28 → 34 → 29 | 0 → 0 → 0 |
+
+| Grupo | Corridas | Vitória | Margem média (s) | Maior trecho sem evento (média / pior) [≤ 40] | Corridas ≤ 40 s | Maior trecho sem contato (s) | Corrida morta (s) | Em contato | s entre eventos | Assist. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| limpo | 12 → 12 → 12 | 33% → 25% → 8% | -0.0 → -5.1 → -7.6 | 125 → 128 → 144 / 254 → 210 → 255 | 0/12 → 0/12 → 0/12 | 130 → 142 → 145 | 99 → 87 → 86 | 23% → 15% → 18% | 34 → 37 → 34 | 0 → 0 → 0 |
+| agressivo | 12 → 12 → 12 | 83% → 58% → 42% | +24.7 → +14.2 → +9.2 | 114 → 144 → 113 / 210 → 260 → 238 | 0/12 → 0/12 → 0/12 | 131 → 143 → 130 | 106 → 92 → 93 | 31% → 21% → 24% | 20 → 29 → 23 | 0 → 0 → 0 |
+| defensivo | 12 → 12 → 12 | 50% → 8% → 33% | +9.1 → -4.0 → +4.4 | 127 → 162 → 123 / 184 → 304 → 239 | 0/12 → 0/12 → 0/12 | 134 → 185 → 142 | 64 → 97 → 68 | 23% → 15% → 24% | 32 → 47 → 34 | 0 → 0 → 0 |
+| esquerda | 12 → 12 → 12 | 17% → 8% → 8% | -0.1 → -1.1 → -5.6 | 156 → 134 → 144 / 264 → 221 → 242 | 0/12 → 0/12 → 0/12 | 158 → 164 → 171 | 102 → 79 → 99 | 18% → 16% → 15% | 41 → 43 → 38 | 0 → 0 → 0 |
+| freia_tarde | 12 → 12 → 12 | 67% → 33% → 25% | +18.2 → +5.6 → +5.3 | 80 → 93 → 102 / 139 → 176 → 206 | 2/12 → 2/12 → 0/12 | 89 → 84 → 114 | 62 → 55 → 70 | 40% → 36% → 26% | 16 → 18 → 21 | 0 → 0 → 0 |
+| buzina_farol | 12 → 12 → 12 | 42% → 42% → 33% | +3.9 → +2.7 → +6.9 | 117 → 118 → 101 / 187 → 210 → 202 | 0/12 → 0/12 → 0/12 | 123 → 121 → 93 | 78 → 71 → 62 | 24% → 19% → 22% | 27 → 35 → 25 | 0 → 0 → 0 |
+| foge | 12 → 12 → 12 | 42% → 33% → 25% | +10.6 → +5.9 → -2.4 | 114 → 113 → 144 / 185 → 205 → 253 | 0/12 → 0/12 → 0/12 | 119 → 119 → 135 | 54 → 61 → 82 | 25% → 18% → 24% | 23 → 30 → 26 | 0 → 0 → 0 |
+| **todas** | 84 → 84 → 84 | 48% → 30% → 25% | +9.5 → +2.6 → +1.4 | 119 → 127 → 125 / 264 → 304 → 255 | 2/84 → 2/84 → 0/84 | 126 → 137 → 133 | 81 → 77 → 80 | 26% → 20% → 22% | 28 → 34 → 29 | 0 → 0 → 0 |
+
+#### 6. Os botões do Fácil sozinhos (código final): Fácil sem os botões → com os botões
+
+| **todas** | 84 → 84 | 31% → 48% | +4.4 → +9.5 | 123 → 119 / 313 → 264 | 1/84 → 2/84 | 124 → 126 | 74 → 81 | 23% → 26% | 33 → 28 | 0 → 0 |
+| **todas** | 36 → 36 | 69% → 78% | +18.4 → +18.7 | 90 → 92 / 156 → 193 | 1/36 → 3/36 | 110 → 120 | 89 → 95 | 37% → 37% | 17 → 16 | 0 → 0 |
+
+#### 7. Rivais comuns (frete), 3 sementes: antes (T-606) → depois
+
+| Grupo | Corridas | Vitória | Margem média (s) | Maior trecho sem evento (média / pior) [≤ 40] | Corridas ≤ 40 s | Maior trecho sem contato (s) | Corrida morta (s) | Em contato | s entre eventos | Assist. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| kanto_1_coast | 21 → 21 | 62% → 10% | +16.5 → +2.9 | 91 → 97 / 138 → 220 | 0/21 → 0/21 | 109 → 116 | 101 → 85 | 26% → 26% | 22 → 24 | 0 → 0 |
+| kanto_2_viaduct | 21 → 21 | 24% → 38% | -4.4 → +7.5 | 132 → 111 / 256 → 222 | 0/21 → 0/21 | 170 → 129 | 144 → 113 | 19% → 29% | 35 → 29 | 0 → 0 |
+| kanto_3_mountain | 21 → 21 | 24% → 19% | +2.9 → -0.2 | 99 → 117 / 184 → 193 | 0/21 → 0/21 | 109 → 127 | 40 → 66 | 32% → 23% | 26 → 30 | 0 → 0 |
+| **todas** | 63 → 63 | 37% → 22% | +5.0 → +3.4 | 107 → 109 / 256 → 222 | 0/63 → 0/63 | 130 → 124 | 95 → 88 | 25% → 26% | 28 → 28 | 0 → 0 |
+#### 8. Renji e Daichi com 12 sementes (forte, Normal, depois)
+
+| Grupo | Corridas | Vitória | Margem média (s) | Maior trecho sem evento (média / pior) [≤ 40] | Corridas ≤ 40 s | Maior trecho sem contato (s) | Corrida morta (s) | Em contato | s entre eventos | Assist. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f11 Renji N1 | 12 | 58% | +15.4 | 66 / 110 | 1/12 | 77 | 62 | 48% | 15 | 0 |
+| f12 Daichi N1 | 12 | 33% | +0.4 | 120 / 281 | 0/12 | 140 | 91 | 34% | 23 | 0 |
+| **todas** | 24 | 46% | +7.9 | 93 / 281 | 1/24 | 108 | 77 | 40% | 19 | 0 |
+
