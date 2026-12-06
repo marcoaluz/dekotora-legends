@@ -63,7 +63,7 @@ func test_switches_off_nothing_attached() -> void:
 	check(RaceAISetup.context(1, true) == null, "ritmo_disputa desligado: nenhum rival ganha cerebro")
 	for n in RaceAISetup.FLAGS:
 		check(n in EconomyFlags.NAMES, "interruptor %s listado nas Opcoes > Avancado" % n)
-		check(not bool((load(EconomyFlags.PATH) as EconomyFlags).get(n)), "%s desligado no flags.tres" % n)
+		check(bool((load(EconomyFlags.PATH) as EconomyFlags).get(n)), "%s LIGADO no flags.tres (T-621, etapa 3)" % n)
 	_flags(["ritmo_disputa"])
 	var ctx: DisputeContext = RaceAISetup.context(1, false)
 	check(ctx != null and not ctx.adapt, "so ritmo_disputa: cerebro sem adaptacao")

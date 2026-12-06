@@ -77,7 +77,8 @@ func _check_parked(race: Node, label: String) -> void:
 		check_eq(t.engine.throttle_now, 0.0, who + ": sem acelerador")
 		check_eq(t.boost, 0.0, who + ": turbo vazio")
 		check(a0[k].size() > 0, who + ": o modelo tem rodas")
-		check(a0[k] == a1[k], who + ": as rodas nao giram mais (%s -> %s)" % [a0[k], a1[k]])
+		if race.get("_replay") == null:          # T-621: with corrida_cinematica ON the result screen plays the 8 s replay
+			check(a0[k] == a1[k], who + ": as rodas nao giram mais (%s -> %s)" % [a0[k], a1[k]])   # (T-611): the wheels move in it
 	var pe: EngineAudio = race._audio.player_engine
 	check(pe._smooth_rpm < 0.02, label + ": som do motor do jogador voltou a lenta (rpm01 %.3f)" % pe._smooth_rpm)
 	check(pe._smooth_throttle < 0.02, label + ": som do motor do jogador sem carga (%.3f)" % pe._smooth_throttle)

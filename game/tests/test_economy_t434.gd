@@ -15,13 +15,19 @@ func _proposal() -> Dictionary:
 	return ((v as Dictionary)["cenarios"] as Dictionary)["proposta"] if v is Dictionary else {}
 
 
+## T-621 (PROMPT 32 Parte 2, etapa 3): the race switches were turned on; every other one stays off.
+const ON_BY_DEFAULT: Array[String] = ["ritmo_disputa", "rivais_adaptativos", "chefes_personalidade", "dificuldade_ajustavel",
+		"corrida_cinematica", "corrida_intensa"]
+
+
 func test_flags_load_and_are_all_off() -> void:
 	var f: EconomyFlags = load(EconomyFlags.PATH) as EconomyFlags
 	check(f != null, "flags.tres carrega")
 	for n in EconomyFlags.NAMES:
-		check(not bool(f.get(n)), "interruptor %s desligado por padrao" % n)
+		var race: bool = n in ON_BY_DEFAULT                     # T-621: the 6 race switches are ON in flags.tres
+		check(bool(f.get(n)) == race, "interruptor %s %s por padrao" % [n, "ligado" if race else "desligado"])
 		var forced: bool = EconomyFlags.base_override != null and bool(EconomyFlags.base_override.get(n))   # T-600: --eco-base=
-		check(not EconomyFlags.is_on(n) or forced, "nos testes, %s desligado" % n)
+		check(EconomyFlags.is_on(n) == race or forced, "nos testes, %s como no flags.tres" % n)
 	EconomyFlags.use_for_tests(EconomyFlags.all_on())
 	check(EconomyFlags.is_on("combustivel"), "use_for_tests liga")
 	EconomyFlags.reset_cache()
