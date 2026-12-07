@@ -1,0 +1,45 @@
+GDM Game Development Studio - site do estúdio
+=============================================
+Esta pasta é o site completo. Não precisa instalar nada nem compilar (HTML, CSS e JavaScript puros).
+
+- index.html            = página do estúdio: "SELECIONE O JOGO", diário de desenvolvimento, sobre, contato
+- caramelo/index.html   = página do jogo Caramelo e os Lendários (em desenvolvimento)
+- assets/               = imagens (webp), ícones, imagens de compartilhamento (og-*.jpg) e fontes
+- assets/fonts/         = fontes do kit do Chrome Dynasty (licença SIL OFL, arquivos -OFL.txt ao lado)
+- vercel.json           = configuração simples para a Vercel (endereços sem .html e cache das imagens)
+- _capturas/            = capturas de tela para revisão (NÃO vão para a internet nem para o Git)
+
+Para ver no seu computador
+--------------------------
+Dê dois cliques no index.html. Funciona direto do disco, sem internet (só o botão do Chrome Dynasty
+precisa de internet, porque leva ao site do jogo, https://chrome-dynasty.vercel.app).
+
+Como funciona a tela "SELECIONE O JOGO"
+---------------------------------------
+- Mouse: passe por cima de um jogo para ver o clima dele; clique para entrar.
+- Celular: toque num jogo para ver; toque de novo (ou no botão) para entrar.
+- Teclado: setas esquerda/direita escolhem, Enter entra. Tab também funciona.
+- Botão PT / EN no topo troca o idioma (o padrão é português). O idioma vai junto no link entre as páginas.
+- Para abrir já com um jogo escolhido: index.html?jogo=cd (Chrome Dynasty) ou index.html?jogo=cl (Caramelo).
+
+Para colocar na internet (quando o Marco decidir)
+-------------------------------------------------
+Envie a pasta inteira (index.html, caramelo/, assets/, vercel.json) para a hospedagem.
+Na Vercel: crie um projeto novo apontando para esta pasta (ou "vercel deploy" dentro dela).
+Atenção: o plano grátis da Vercel é só para uso não comercial. Alternativas: Netlify ou Cloudflare Pages.
+
+Depois de ter o endereço (para a prévia no WhatsApp, Facebook, X):
+- index.html: procure  assets/og-gdm.jpg  e troque por  https://SEU-ENDERECO/assets/og-gdm.jpg
+- caramelo/index.html: procure  ../assets/og-caramelo.jpg  e troque por  https://SEU-ENDERECO/assets/og-caramelo.jpg
+As redes sociais só mostram a imagem com o endereço completo.
+
+Textos
+------
+Os textos em português estão direto no HTML. Os textos em inglês ficam no fim de cada arquivo, no bloco
+var EN = { ... }  (cada linha tem a mesma chave do atributo data-i18n do texto em português).
+O texto "Sobre o estúdio" (index.html, procure  about.p1 ) é um RASCUNHO para o Marco corrigir.
+
+Privacidade
+-----------
+Sem cookies, sem rastreamento, sem formulário, sem fonte ou script de outros sites. O único link externo é o
+do site do Chrome Dynasty e o e-mail de contato.

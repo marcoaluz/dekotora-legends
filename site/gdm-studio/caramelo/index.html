@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caramelo e os Lendários · GDM Game Development Studio</title>
+<meta name="description" content="Caramelo e os Lendários: puzzle tático por turnos com guardiões do folclore brasileiro e um cachorro caramelo contra os invasores da mata. Jogo em desenvolvimento pelo estúdio GDM.">
+<meta name="theme-color" content="#1d3f26">
+<!-- Quando o site tiver endereço, troque "../assets/og-caramelo.jpg" pela URL completa. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GDM Game Development Studio">
+<meta property="og:title" content="Caramelo e os Lendários">
+<meta property="og:description" content="Posicione os guardiões do folclore, aperte Resolver e assista à reação em cadeia. Em desenvolvimento.">
+<meta property="og:image" content="../assets/og-caramelo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O cachorro Caramelo, de bandana vermelha, numa mata em aquarela">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/cl-icon-180.png">
+<link rel="apple-touch-icon" href="../assets/cl-icon-180.png">
+<style>
+@font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:swap;src:url("../assets/fonts/BarlowSemiCondensed-Medium.ttf") format("truetype")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url("../assets/fonts/BarlowSemiCondensed-Bold.ttf") format("truetype")}
+/* Clima do jogo: aquarela, papel, madeira, folha. Títulos com fonte arredondada do sistema (sem fonte externa). */
+:root{
+  color-scheme:light;
+  --paper:#f6ecd6; --paper-2:#efe0bf; --ink:#33261a; --ink-2:#5c4a36; --leaf:#2f6b3a; --leaf-dk:#17321f; --leaf-lt:#7fd38a;
+  --caramel:#e39a3b; --caramel-dk:#a8621c; --bandana:#c9402f; --river:#2f7f99; --wood:#9a6436; --wood-dk:#5b3518; --gold:#ffd36a;
+  --f-title:ui-rounded,"Arial Rounded MT Bold","Varela Round","Trebuchet MS","Segoe UI",sans-serif;
+  --f-text:"Barlow Semi Condensed","Segoe UI",Roboto,system-ui,sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--leaf-dk)}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--leaf)}
+button{font:inherit;color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--bandana);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:var(--gut)}
+/* textura de papel (só CSS) */
+.paper{background:radial-gradient(120% 80% at 10% 0%,rgba(255,255,255,.55),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(168,98,28,.10),transparent 70%),var(--paper)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:50;background:rgba(23,50,31,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-bottom:3px solid var(--caramel)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.back{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;min-height:44px;padding-right:6px}
+.back img{width:64px}
+.back span{font-size:.92rem;opacity:.9}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;min-width:46px;min-height:40px;font-weight:700;letter-spacing:.06em;color:#fff;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--leaf-dk)}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;min-height:min(calc(100svh - 56px),860px);display:flex;align-items:center;padding-block:40px 60px}
+.hero>picture img,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,30,18,.82),rgba(12,30,18,.45) 55%,rgba(12,30,18,.15)),linear-gradient(0deg,rgba(12,30,18,.75),transparent 40%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--paper);-webkit-mask:radial-gradient(28px 22px at 28px 0,transparent 96%,#000) 0 0/56px 46px repeat-x;mask:radial-gradient(28px 22px at 28px 0,transparent 96%,#000) 0 0/56px 46px repeat-x}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;width:100%}
+.hero-copy{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.9rem;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--caramel);box-shadow:0 0 0 3px rgba(227,154,59,.3);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(227,154,59,0)}}
+/* placa de madeira com o título (texto de verdade, não imagem) */
+.sign{position:relative;margin:6px 0 0;padding:18px 28px 20px;border-radius:22px;background:repeating-linear-gradient(176deg,rgba(255,255,255,.05) 0 3px,transparent 3px 11px),linear-gradient(180deg,#c48d55,#9a6436 60%,#7e4f28);border:4px solid var(--wood-dk);box-shadow:inset 0 3px 0 rgba(255,230,180,.35),inset 0 -4px 0 rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.4);transform:rotate(-1.5deg);font:900 clamp(2.5rem,7vw,4.6rem)/.95 var(--f-title);color:var(--gold);text-shadow:0 3px 0 #4a2a12,0 0 1px #4a2a12;-webkit-text-stroke:1.5px #4a2a12;letter-spacing:.01em}
+.sign small{display:block;margin-top:6px;font-size:.52em;color:#fff4dc}
+.sign::before{content:"";position:absolute;left:-18px;top:-14px;width:54px;height:54px;background:radial-gradient(circle at 40% 40%,#e05a46,var(--bandana) 60%,#8f2a1f);clip-path:polygon(0 30%,60% 0,100% 40%,70% 100%,20% 80%);transform:rotate(-12deg);box-shadow:0 0 0 2px #5b1a12}
+.sign::after{content:"🐾";position:absolute;right:-6px;bottom:-12px;font-size:.42em;-webkit-text-stroke:0;text-shadow:none;filter:sepia(1) saturate(4) hue-rotate(-10deg)}
+.hero .lead{max-width:44ch;font-size:clamp(1.05rem,1.8vw,1.25rem);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:14px;font-weight:700;font-size:1.05rem;text-decoration:none;border:0;cursor:pointer;box-shadow:0 5px 0 var(--caramel-dk),0 10px 20px rgba(0,0,0,.25);background:linear-gradient(180deg,#f3b45a,var(--caramel));color:#3b1f08;transition:transform .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--caramel-dk)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn.ghost:active{transform:translateY(2px)}
+.dog-wrap{position:relative;justify-self:center;width:min(440px,100%)}
+.dog{width:100%;aspect-ratio:256/220;background:url("../assets/cl-caramelo-idle.webp") 0 0/600% 200% no-repeat;animation:dogx .75s steps(6) infinite,dogy 1.5s steps(2) infinite;filter:drop-shadow(0 14px 10px rgba(0,0,0,.35))}
+@keyframes dogx{to{background-position-x:120%}}
+@keyframes dogy{to{background-position-y:200%}}
+.bubble{position:absolute;top:2%;right:4%;padding:8px 14px;border-radius:16px 16px 16px 4px;background:#fff;color:var(--ink);font:900 1.2rem/1 var(--f-title);box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(4deg)}
+
+/* seções */
+section{padding-block:clamp(56px,8vw,96px)}
+.eyebrow{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel-dk)}
+h2{margin:8px 0 12px;font:900 clamp(2rem,5vw,3.2rem)/1 var(--f-title);color:var(--leaf-dk)}
+h3{margin:0;font:900 1.35rem/1.1 var(--f-title);color:var(--ink)}
+.intro{max-width:62ch;color:var(--ink-2);font-size:1.08rem;margin-bottom:clamp(26px,4vw,40px)}
+.card{background:#fffaf0;border-radius:18px;border:2px solid #e2cfa6;box-shadow:0 2px 0 #e2cfa6,0 14px 30px rgba(91,53,24,.12)}
+
+/* como se joga */
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--leaf);color:#fff;font:900 1.5rem/1 var(--f-title);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.steps p{color:var(--ink-2);font-size:1rem;margin-top:4px}
+.rules-note{margin-top:14px;font-size:.92rem;color:var(--ink-2)}
+
+/* tabuleiro de demonstração */
+.demo{padding:16px;display:flex;flex-direction:column;gap:12px}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo-head b{font:900 1.15rem/1.1 var(--f-title)}
+.board{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:6px solid var(--wood);box-shadow:inset 0 0 0 2px var(--wood-dk),0 8px 18px rgba(0,0,0,.2);background:#5f9a4c;touch-action:manipulation}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)}
+.cell{position:relative;background:#6aa553;box-shadow:inset 0 0 0 1px rgba(30,60,20,.18)}
+.cell:nth-child(odd){background:#629e4c}
+.cell.rock{background:radial-gradient(60% 55% at 50% 55%,#a9a39a,#7b756d 70%,#5e5952);box-shadow:inset 0 0 0 1px rgba(30,60,20,.18),inset 0 -6px 0 rgba(0,0,0,.18)}
+.cell.river{background:linear-gradient(180deg,#5aa7c0,#3b8aa6)}
+.cell.hit{animation:hit .5s ease-out}
+.cell.bark::after,.cell.swirl::after{content:"";position:absolute;inset:6%;border-radius:10px;opacity:.85}
+.cell.bark::after{background:rgba(255,211,106,.75);box-shadow:0 0 12px #ffd36a}
+.cell.swirl::after{background:rgba(196,240,255,.7);border-radius:50%;box-shadow:0 0 12px #c4f0ff}
+@keyframes hit{from{filter:brightness(1.6)}to{filter:none}}
+.piece{position:absolute;width:calc(100%/6);height:calc(100%/6);left:calc(var(--c)*100%/6);top:calc(var(--r)*100%/6);transition:left .45s var(--ease),top .45s var(--ease),transform .6s var(--ease),opacity .6s}
+.piece img{position:absolute;left:6%;top:4%;width:88%;height:80%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.piece .ord{position:absolute;top:4%;left:4%;width:22%;aspect-ratio:1;border-radius:50%;background:#1d1d1d;color:#fff;font:700 clamp(.55rem,1.6vw,.8rem)/1 var(--f-text);display:grid;place-items:center}
+.piece .hp{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;gap:3px}
+.piece .hp i{width:clamp(5px,1.3vw,8px);height:clamp(5px,1.3vw,8px);border-radius:50%;background:#e33;box-shadow:0 0 0 1px #fff}
+.piece .hp i.off{background:#555;opacity:.5}
+.piece.act img{animation:bounce .4s ease-out 2}
+.piece.spin img{animation:spin .6s ease-in-out}
+.piece.shake img{animation:shake .35s linear}
+.piece.gone{transform:translateY(-140%) rotate(-25deg) scale(.7);opacity:0}
+@keyframes bounce{50%{transform:translateY(-14%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{25%{transform:translateX(-8%)}75%{transform:translateX(8%)}}
+.pop{position:absolute;z-index:5;left:calc((var(--c) + .5)*100%/6);top:calc(var(--r)*100%/6);transform:translate(-50%,0);font:900 clamp(.8rem,2.4vw,1.15rem)/1 var(--f-title);color:#fff;-webkit-text-stroke:1px #2a1406;text-shadow:0 2px 0 #2a1406;white-space:nowrap;pointer-events:none;animation:pop 1.1s ease-out forwards}
+.pop.dmg{color:#ff5a4a}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1;transform:translate(-50%,-4px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-28px)}}
+.win{position:absolute;inset:auto 6% 38%;z-index:6;padding:10px 12px;border-radius:14px;background:rgba(255,250,240,.96);border:3px solid var(--caramel);text-align:center;font:900 clamp(1rem,3vw,1.5rem)/1.15 var(--f-title);color:var(--leaf-dk);box-shadow:0 10px 24px rgba(0,0,0,.3);opacity:0;transform:scale(.8);transition:.35s var(--ease);pointer-events:none}
+.win small{display:block;font-size:.62em;color:var(--caramel-dk);letter-spacing:.08em}
+.board.won .win{opacity:1;transform:none}
+.demo-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-foot .btn{min-width:150px;justify-content:center}
+.status{flex:1;min-width:180px;font-size:.95rem;color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--ink-2)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .l1::before{background:#6aa553}.legend .l2::before{background:#8a847b}.legend .l3::before{background:#4a9ab4}
+
+/* guardiões e invasores */
+.dark{background:radial-gradient(80% 60% at 20% 0%,#2c5a36,transparent 70%),var(--leaf-dk);color:#f3ead6}
+.dark h2{color:#fff}
+.dark .intro{color:#d9d0bb}
+.dark .eyebrow{color:var(--gold)}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.char{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#f6ecd6;color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.char .pic{position:relative;height:230px;padding:16px 16px 0;background:radial-gradient(60% 70% at 50% 70%,rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,#cfe6c1,#9cc98a)}
+.char.water .pic{background:radial-gradient(60% 70% at 50% 70%,rgba(255,255,255,.6),transparent 70%),linear-gradient(180deg,#bfe4ee,#6fb3c8)}
+.char.wind .pic{background:radial-gradient(60% 70% at 50% 70%,rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,#f3e2b8,#d7b97a)}
+.char .pic img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.char .txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.char .txt small{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:var(--caramel-dk)}
+.char .txt p{color:var(--ink-2);font-size:.98rem}
+.more{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.more>span{font-weight:700;margin-right:4px}
+.pill{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);font-size:.95rem}
+.note{margin-top:12px;font-size:.9rem;color:#c9bfa8}
+.foes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.foe{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 12px 18px;gap:8px}
+.foe .pic{height:170px;width:100%}
+.foe .pic img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.foe .hpl{display:flex;gap:4px;justify-content:center}
+.foe .hpl i{width:10px;height:10px;border-radius:50%;background:#e33;box-shadow:0 0 0 1px #7a1d14}
+.foe p{font-size:.95rem;color:var(--ink-2)}
+.foes-more{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.foes-more div{padding:12px 14px;border-radius:14px;background:var(--paper-2);border:1px dashed #c9b38a;font-size:.95rem;color:var(--ink-2)}
+.foes-more b{display:block;color:var(--ink)}
+
+/* capítulos */
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.chap{position:relative;padding:20px 18px 22px;border-radius:20px;color:#fff;overflow:hidden;min-height:180px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.chap.c1{background:linear-gradient(160deg,#3f8a49,#1f4d2a)}
+.chap.c2{background:linear-gradient(160deg,#3a93ad,#1c4f63)}
+.chap.c3{background:linear-gradient(160deg,#5a4a8a,#1e1838)}
+.chap .n{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;opacity:.85}
+.chap h3{color:#fff;font-size:1.7rem}
+.chap p{font-size:.98rem;opacity:.95}
+.chap .big{position:absolute;right:12px;bottom:-14px;font:900 5.5rem/1 var(--f-title);opacity:.13}
+
+/* estado atual */
+.now{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.phone{position:relative;padding:12px;border-radius:30px;background:#1b1b1b;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 2px #3a3a3a;max-width:300px}
+.phone img{border-radius:20px;width:100%}
+.phone figcaption{margin-top:10px;color:#ddd;font-size:.85rem;text-align:center;padding:0 6px 4px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lists .card{padding:18px}
+.lists ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.lists li{position:relative;padding-left:26px;font-size:.98rem;color:var(--ink-2)}
+.lists li::before{position:absolute;left:0;top:0;font-weight:700}
+.ok li::before{content:"✓";color:var(--leaf)}
+.todo li::before{content:"…";color:var(--caramel-dk)}
+.honest{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--leaf-dk);color:#f3ead6;font-size:1rem}
+.timeline{margin-top:18px;list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.timeline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:.95rem;color:var(--ink-2)}
+.timeline time{font-weight:700;color:var(--caramel-dk)}
+
+footer{background:var(--leaf-dk);color:#d9d0bb;padding-block:32px 40px;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+footer img{width:96px}
+footer a{color:#fff}
+
+@media (max-width:900px){
+  .hero .wrap,.play,.now{grid-template-columns:minmax(0,1fr)}
+  .dog-wrap{width:min(320px,80%);order:-1;margin-top:-10px}
+  .chars,.chapters{grid-template-columns:minmax(0,1fr)}
+  .char{flex-direction:row}
+  .char .pic{height:auto;min-height:150px;width:40%;flex:none;padding:12px 8px 0}
+  .char .pic img{position:absolute;inset:12px 8px 0;width:calc(100% - 16px);height:calc(100% - 12px)}
+  .foes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foes-more{grid-template-columns:minmax(0,1fr)}
+  .phone{margin-inline:auto}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .hero{padding-block:24px 56px;min-height:0}
+  .sign{padding:14px 18px 16px;border-radius:16px;margin-left:10px}
+  .sign::before{left:-12px;top:-12px;width:40px;height:40px}
+  .lists{grid-template-columns:minmax(0,1fr)}
+  .back span{display:none}
+  .foe .pic{height:130px}
+  .char .pic{min-height:140px}
+  .timeline li{grid-template-columns:86px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../index.html?jogo=cl" data-back><img src="../assets/gdm-logo-256.webp" width="256" height="158" alt="GDM"><span data-i18n="back">◂ Voltar ao estúdio</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" aria-labelledby="titulo">
+  <img src="../assets/cl-forest-600.webp" srcset="../assets/cl-forest-600.webp 600w, ../assets/cl-forest-1080.webp 1080w" sizes="100vw" alt="">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="badge"><i aria-hidden="true"></i><span data-i18n="badge">Em desenvolvimento · protótipo</span></span>
+      <h1 class="sign" id="titulo">Caramelo <small>e os Lendários</small></h1>
+      <p class="lead" data-i18n="lead">Um puzzle tático por turnos com os guardiões do folclore brasileiro e um cachorro caramelo de bandana. Posicione, aperte Resolver e assista à reação em cadeia que expulsa os invasores da mata.</p>
+      <div class="cta">
+        <a class="btn" href="#como" data-i18n="cta1">Ver como se joga</a>
+        <a class="btn ghost" href="#agora" data-i18n="cta2">Em que pé está</a>
+      </div>
+    </div>
+    <div class="dog-wrap">
+      <div class="dog" role="img" aria-label="O Caramelo, cachorro caramelo de bandana vermelha, parado e abanando o rabo" data-i18n-aria="dog.alt"></div>
+      <span class="bubble" aria-hidden="true">Au!</span>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="como" aria-labelledby="como-t">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="how.eye">Como se joga</span>
+    <h2 id="como-t" data-i18n="how.h">Posicione. Resolva. Assista.</h2>
+    <p class="intro" data-i18n="how.intro">Cada fase é um tabuleiro 6×6 com mata, rio, pedras e invasores. Você tem uma mão de guardiões e precisa decidir onde cada um fica antes de apertar Resolver.</p>
+    <div class="play">
+      <div>
+        <ol class="steps">
+          <li class="card"><div><h3 data-i18n="s1.h">Posicione os guardiões</h3><p data-i18n="s1.p">Um guardião por linha e por coluna. A Iara só fica no rio e ninguém fica na pedra. As casas coloridas mostram o alcance de cada um.</p></div></li>
+          <li class="card"><div><h3 data-i18n="s2.h">Aperte Resolver</h3><p data-i18n="s2.p">Os guardiões agem sempre na mesma ordem. O Caramelo late em linha reta e empurra; o Saci gira o redemoinho nas diagonais.</p></div></li>
+          <li class="card"><div><h3 data-i18n="s3.h">Assista à reação em cadeia</h3><p data-i18n="s3.p">Invasor empurrado contra pedra leva “Bateu!”. Invasor empurrado para o rio cai na água, e a Iara agradece. Vence quem limpa a mata.</p></div></li>
+        </ol>
+        <p class="rules-note" data-i18n="how.note">Estrelas para quem vence com menos guardiões, fases de dia e de noite e um Desafio do Dia.</p>
+      </div>
+      <div class="card demo" aria-labelledby="demo-t">
+        <div class="demo-head"><b id="demo-t" data-i18n="demo.h">Experimente uma jogada</b><div class="legend" aria-hidden="true"><span class="l1" data-i18n="lg.1">mata</span><span class="l2" data-i18n="lg.2">pedra</span><span class="l3" data-i18n="lg.3">rio</span></div></div>
+        <div class="board" id="board">
+          <div class="cells" id="cells"></div>
+          <div class="win" id="win"><span data-i18n="demo.win">A mata está a salvo!</span><small>COMBO ×2</small></div>
+        </div>
+        <div class="demo-foot">
+          <button type="button" class="btn" id="resolve" data-i18n="demo.btn">Resolver</button>
+          <p class="status" id="status" aria-live="polite" data-i18n="demo.idle">O Caramelo (1) e o Saci (2) já estão no lugar. Aperte Resolver.</p>
+        </div>
+        <p class="rules-note" data-i18n="demo.note">Demonstração simplificada feita para o site, com as regras do jogo. No jogo, quem escolhe as casas é você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="g-t">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="g.eye">Os guardiões</span>
+    <h2 id="g-t" data-i18n="g.h">Lendas do Brasil e um vira-lata caramelo</h2>
+    <p class="intro" data-i18n="g.intro">Cada guardião tem um jeito próprio de agir no tabuleiro. Combinar os jeitos é o quebra-cabeça.</p>
+    <div class="chars">
+      <article class="char"><div class="pic"><img src="../assets/cl-caramelo.webp" width="437" height="360" alt="Caramelo, cachorro caramelo de bandana vermelha" data-i18n-alt="c1.alt" loading="lazy"></div><div class="txt"><small data-i18n="c1.k">O cachorro</small><h3>Caramelo</h3><p data-i18n="c1.p">Late em linha reta até a pedra, um guardião ou a borda. Acerta todos na linha e empurra cada um uma casa.</p></div></article>
+      <article class="char water"><div class="pic"><img src="../assets/cl-iara.webp" width="360" height="360" alt="Iara, sereia de cabelo longo e cauda verde" data-i18n-alt="c2.alt" loading="lazy"></div><div class="txt"><small data-i18n="c2.k">A sereia do rio</small><h3>Iara</h3><p data-i18n="c2.p">Só fica no rio. Afoga quem está na água, com dano dobrado, e acerta quem está colado nela.</p></div></article>
+      <article class="char wind"><div class="pic"><img src="../assets/cl-saci.webp" width="267" height="400" alt="Saci, menino de uma perna só e gorro vermelho" data-i18n-alt="c3.alt" loading="lazy"></div><div class="txt"><small data-i18n="c3.k">O redemoinho</small><h3>Saci</h3><p data-i18n="c3.p">Gira um redemoinho nas quatro diagonais, até duas casas. É o único, junto do Batatão, que alcança o drone.</p></div></article>
+    </div>
+    <div class="more"><span data-i18n="g.more">E ainda:</span><span class="pill">Curupira</span><span class="pill">Mula sem Cabeça</span><span class="pill">Cobra Grande</span><span class="pill">Boto</span><span class="pill">Boitatá</span><span class="pill">Batatão</span><span class="pill">Galafuz</span><span class="pill">Lobisomem</span><span class="pill">Mãe-de-Ouro</span></div>
+    <p class="note" data-i18n="g.note">A arte final dos outros guardiões ainda está sendo feita.</p>
+  </div>
+</section>
+
+<section class="paper" aria-labelledby="i-t">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="i.eye">Os invasores</span>
+    <h2 id="i-t" data-i18n="i.h">Quem quer a mata para si</h2>
+    <p class="intro" data-i18n="i.intro">Cada invasor tem vida e um jeito de reagir aos empurrões. Os pontos vermelhos são a vida.</p>
+    <div class="foes">
+      <div class="card foe"><div class="pic"><img src="../assets/cl-lenhador.webp" width="368" height="360" alt="Lenhador barbudo com uma motosserra de brinquedo" data-i18n-alt="f1.alt" loading="lazy"></div><h3 data-i18n="f1.n">Lenhador</h3><span class="hpl" aria-label="1 de vida" data-i18n-aria="hp1"><i></i></span><p data-i18n="f1.p">Cai com um golpe.</p></div>
+      <div class="card foe"><div class="pic"><img src="../assets/cl-grileiro.webp" width="217" height="400" alt="Grileiro de terno com papéis e maleta" data-i18n-alt="f2.alt" loading="lazy"></div><h3 data-i18n="f2.n">Grileiro</h3><span class="hpl" aria-label="2 de vida" data-i18n-aria="hp2"><i></i><i></i></span><p data-i18n="f2.p">Aguenta dois golpes.</p></div>
+      <div class="card foe"><div class="pic"><img src="../assets/cl-turista.webp" width="208" height="400" alt="Turista de camisa florida e chinelo" data-i18n-alt="f3.alt" loading="lazy"></div><h3 data-i18n="f3.n">Turista</h3><span class="hpl" aria-label="2 de vida" data-i18n-aria="hp2"><i></i><i></i></span><p data-i18n="f3.p">Empurrado, desliza até parar em algo.</p></div>
+      <div class="card foe"><div class="pic"><img src="../assets/cl-trator.webp" width="360" height="300" alt="Tratorzão amarelo soltando fumaça" data-i18n-alt="f4.alt" loading="lazy"></div><h3 data-i18n="f4.n">Tratorzão</h3><span class="hpl" aria-label="3 de vida" data-i18n-aria="hp3"><i></i><i></i><i></i></span><p data-i18n="f4.p">Não é empurrado por ninguém.</p></div>
+    </div>
+    <div class="foes-more">
+      <div><b data-i18n="f5.n">Garimpeiro de Draga</b><span data-i18n="f5.p">Suja o rio por onde passa.</span></div>
+      <div><b data-i18n="f6.n">Influencer do Mato</b><span data-i18n="f6.p">Dá escudo aos vizinhos.</span></div>
+      <div><b data-i18n="f7.n">Caçador de Drone</b><span data-i18n="f7.p">Voa: quase ninguém o alcança.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" style="padding-top:0" aria-labelledby="cap-t">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="cap.eye">A jornada</span>
+    <h2 id="cap-t" data-i18n="cap.h">Três capítulos, sessenta fases</h2>
+    <p class="intro" data-i18n="cap.intro">Antes deles, dez fases de introdução ensinam o básico. Cada capítulo traz guardiões, invasores e terrenos novos.</p>
+    <div class="chapters">
+      <div class="chap c1"><span class="n" data-i18n="cap.1n">Capítulo 1 · 20 fases</span><h3 data-i18n="cap.1h">A Mata</h3><p data-i18n="cap.1p">Trilhas, pedras e as primeiras reações em cadeia.</p><span class="big" aria-hidden="true">1</span></div>
+      <div class="chap c2"><span class="n" data-i18n="cap.2n">Capítulo 2 · 20 fases</span><h3 data-i18n="cap.2h">O Rio</h3><p data-i18n="cap.2p">Água, rio sujo e guardiões que só vivem nela.</p><span class="big" aria-hidden="true">2</span></div>
+      <div class="chap c3"><span class="n" data-i18n="cap.3n">Capítulo 3 · 20 fases</span><h3 data-i18n="cap.3h">O Interior</h3><p data-i18n="cap.3p">Dia e noite: à noite, o Lobisomem bate com o triplo da força.</p><span class="big" aria-hidden="true">3</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="agora" style="padding-top:0" aria-labelledby="now-t">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="now.eye">Diário de desenvolvimento</span>
+    <h2 id="now-t" data-i18n="now.h">Em que pé está</h2>
+    <p class="intro" data-i18n="now.intro">O jogo é um protótipo jogável. As regras, as fases e a interface estão prontas; a arte final está chegando aos poucos e ninguém de fora jogou ainda.</p>
+    <div class="now">
+      <figure class="phone"><img src="../assets/cl-proto-480.webp" width="480" height="1067" alt="Tela do protótipo: tabuleiro verde 6×6 com peças marcadas por letras e o aviso COMBO x2" data-i18n-alt="now.alt" loading="lazy"><figcaption data-i18n="now.cap">Como o jogo está hoje: arte provisória, feita de formas e letras.</figcaption></figure>
+      <div>
+        <div class="lists">
+          <div class="card ok"><h3 data-i18n="now.okh">Pronto</h3><ul>
+            <li data-i18n="now.ok1">Regras e 12 guardiões funcionando</li>
+            <li data-i18n="now.ok2">60 fases em 3 capítulos, mais 10 de introdução</li>
+            <li data-i18n="now.ok3">Estrelas, dia e noite, Desafio do Dia</li>
+            <li data-i18n="now.ok4">Interface completa no formato de celular em pé</li>
+          </ul></div>
+          <div class="card todo"><h3 data-i18n="now.todoh">Em andamento</h3><ul>
+            <li data-i18n="now.td1">Arte final em aquarela: personagens e menu já aprovados, o resto em produção</li>
+            <li data-i18n="now.td2">Sons do jogo</li>
+            <li data-i18n="now.td3">Primeiro teste com jogadores</li>
+          </ul></div>
+        </div>
+        <ol class="timeline" aria-label="Marcos" data-i18n-aria="log">
+          <li><time datetime="2026-10-21">21/10/2026</time><span data-i18n="tl.1">Primeiro protótipo jogável.</span></li>
+          <li><time datetime="2026-10-22">22/10/2026</time><span data-i18n="tl.2">Capítulo 1, A Mata.</span></li>
+          <li><time datetime="2026-12-03">03/12/2026</time><span data-i18n="tl.3">Capítulo 2, O Rio.</span></li>
+          <li><time datetime="2026-12-05">05/12/2026</time><span data-i18n="tl.4">Capítulo 3, O Interior, e Desafio do Dia.</span></li>
+          <li><time datetime="2026-12-06">06/12/2026</time><span data-i18n="tl.5">Primeiros personagens com a arte final.</span></li>
+        </ol>
+        <p class="honest" data-i18n="now.honest">Ainda não há data de lançamento, preço nem loja definidos. Quando houver, aparece aqui primeiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../index.html?jogo=cl" data-back><img src="../assets/gdm-logo-256.webp" width="256" height="158" alt="GDM Game Development Studio, voltar ao início" data-i18n-alt="foot.alt" loading="lazy"></a>
+    <p><span data-i18n="foot.c">Contato:</span> <a href="mailto:gamedevm.ltda@gmail.com">gamedevm.ltda@gmail.com</a></p>
+    <p data-i18n="foot.p">© 2026 GDM Game Development Studio. Sem cookies e sem rastreamento.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var EN = {
+    "skip":"Skip to content","back":"◂ Back to the studio","badge":"In development · prototype",
+    "lead":"A turn-based tactics puzzle with guardians from Brazilian folklore and a caramel mutt in a bandana. Place them, press Resolve and watch the chain reaction drive the invaders out of the forest.",
+    "cta1":"See how it plays","cta2":"Where it stands","dog.alt":"Caramelo, a caramel-colored dog in a red bandana, standing and wagging his tail",
+    "how.eye":"How it plays","how.h":"Place. Resolve. Watch.",
+    "how.intro":"Every stage is a 6×6 board with forest, river, rocks and invaders. You hold a hand of guardians and decide where each one goes before pressing Resolve.",
+    "s1.h":"Place the guardians","s1.p":"One guardian per row and per column. Iara only stays in the river and nobody stands on rock. Colored tiles show each one's reach.",
+    "s2.h":"Press Resolve","s2.p":"Guardians always act in the same order. Caramelo barks in a straight line and pushes; Saci spins his whirlwind along the diagonals.",
+    "s3.h":"Watch the chain reaction","s3.p":"An invader pushed into a rock takes a “Bump!”. One pushed into the river falls in the water, and Iara is grateful. Clear the forest to win.",
+    "how.note":"Stars for winning with fewer guardians, day and night stages and a Daily Challenge.",
+    "demo.h":"Try one move","lg.1":"forest","lg.2":"rock","lg.3":"river","demo.win":"The forest is safe!","demo.btn":"Resolve",
+    "demo.idle":"Caramelo (1) and Saci (2) are already in place. Press Resolve.",
+    "demo.note":"Simplified demo made for this site, using the game's rules. In the game, you choose the tiles.",
+    "g.eye":"The guardians","g.h":"Brazilian legends and a caramel mutt","g.intro":"Each guardian acts on the board in its own way. Combining them is the puzzle.",
+    "c1.alt":"Caramelo, a caramel-colored dog in a red bandana","c1.k":"The dog","c1.p":"Barks in a straight line up to a rock, a guardian or the edge. Hits everyone in the line and pushes each one tile.",
+    "c2.alt":"Iara, a long-haired mermaid with a green tail","c2.k":"The river mermaid","c2.p":"Only stays in the river. Drowns whoever is in the water, for double damage, and hits whoever is right next to her.",
+    "c3.alt":"Saci, a one-legged boy in a red cap","c3.k":"The whirlwind","c3.p":"Spins a whirlwind along the four diagonals, up to two tiles. Along with Batatão, he is the only one who reaches the drone.",
+    "g.more":"And also:","g.note":"Final art for the other guardians is still in the works.",
+    "i.eye":"The invaders","i.h":"Who wants the forest for themselves","i.intro":"Each invader has health and its own way of reacting to pushes. Red dots are health.",
+    "f1.alt":"Bearded lumberjack with a toy chainsaw","f1.n":"Lumberjack","f1.p":"Goes down in one hit.","hp1":"1 health","hp2":"2 health","hp3":"3 health",
+    "f2.alt":"Land grabber in a suit with papers and a briefcase","f2.n":"Land Grabber","f2.p":"Takes two hits.",
+    "f3.alt":"Tourist in a flowered shirt and flip-flops","f3.n":"Tourist","f3.p":"When pushed, slides until it hits something.",
+    "f4.alt":"Big yellow bulldozer puffing smoke","f4.n":"Bulldozer","f4.p":"Nobody can push it.",
+    "f5.n":"Dredge Miner","f5.p":"Dirties the river wherever it goes.","f6.n":"Bush Influencer","f6.p":"Gives shields to its neighbors.","f7.n":"Drone Hunter","f7.p":"Flies: almost nobody can reach it.",
+    "cap.eye":"The journey","cap.h":"Three chapters, sixty stages","cap.intro":"Before them, ten intro stages teach the basics. Each chapter brings new guardians, invaders and terrain.",
+    "cap.1n":"Chapter 1 · 20 stages","cap.1h":"The Forest","cap.1p":"Trails, rocks and the first chain reactions.",
+    "cap.2n":"Chapter 2 · 20 stages","cap.2h":"The River","cap.2p":"Water, polluted river and guardians who only live in it.",
+    "cap.3n":"Chapter 3 · 20 stages","cap.3h":"The Backlands","cap.3p":"Day and night: at night, the Werewolf hits three times as hard.",
+    "now.eye":"Development log","now.h":"Where it stands",
+    "now.intro":"The game is a playable prototype. Rules, stages and interface are done; the final art is arriving bit by bit and nobody outside has played it yet.",
+    "now.alt":"Prototype screen: green 6×6 board with pieces marked by letters and a COMBO x2 message","now.cap":"How the game looks today: placeholder art made of shapes and letters.",
+    "now.okh":"Done","now.ok1":"Rules and 12 guardians working","now.ok2":"60 stages in 3 chapters, plus 10 intro stages","now.ok3":"Stars, day and night, Daily Challenge","now.ok4":"Full interface in portrait phone format",
+    "now.todoh":"In progress","now.td1":"Final watercolor art: characters and menu approved, the rest in production","now.td2":"Game sounds","now.td3":"First test with players",
+    "log":"Milestones","tl.1":"First playable prototype.","tl.2":"Chapter 1, The Forest.","tl.3":"Chapter 2, The River.","tl.4":"Chapter 3, The Backlands, and Daily Challenge.","tl.5":"First characters in final art.",
+    "now.honest":"There is no release date, price or store yet. When there is, it shows up here first.",
+    "foot.alt":"GDM Game Development Studio, back to home","foot.c":"Contact:","foot.p":"© 2026 GDM Game Development Studio. No cookies, no tracking."
+  };
+  var TITLE = {pt:document.title, en:"Caramelo e os Lendários · GDM Game Development Studio"};
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang = "pt", store = [];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ store.push([el,"html",el.innerHTML,el.getAttribute("data-i18n")]); });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ store.push([el,"alt",el.alt,el.getAttribute("data-i18n-alt")]); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ store.push([el,"aria",el.getAttribute("aria-label"),el.getAttribute("data-i18n-aria")]); });
+  function t(pt, en){ return lang === "en" ? en : pt; }
+  function setLang(l){
+    lang = l;
+    store.forEach(function(s){
+      var v = l === "en" && EN[s[3]] !== undefined ? EN[s[3]] : s[2];
+      if (s[1] === "html") s[0].innerHTML = v; else if (s[1] === "alt") s[0].alt = v; else s[0].setAttribute("aria-label", v);
+    });
+    document.documentElement.lang = l === "en" ? "en" : "pt-BR";
+    document.title = TITLE[l];
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
+    document.querySelectorAll("a[data-back]").forEach(function(a){ a.href = "../index.html?jogo=cl" + (l === "en" ? "&lang=en" : ""); });
+    try { history.replaceState(null, "", (l === "en" ? "?lang=en" : location.pathname) + location.hash); } catch(e) {}
+    if (!busy) reset();
+  }
+
+  /* ---------- tabuleiro de demonstração (regras do jogo: RULES 4.1 latido, 4.2 redemoinho) ---------- */
+  var ROCK = {"2,4":1,"0,5":1,"5,4":1}, RIVER = {"0,0":1,"0,1":1,"1,0":1,"4,5":1,"5,5":1,"3,5":1};
+  var cellsEl = document.getElementById("cells"), board = document.getElementById("board");
+  var statusEl = document.getElementById("status"), btn = document.getElementById("resolve");
+  for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++) {
+    var d = document.createElement("div");
+    d.className = "cell" + (ROCK[r + "," + c] ? " rock" : RIVER[r + "," + c] ? " river" : "");
+    d.dataset.k = r + "," + c;
+    cellsEl.appendChild(d);
+  }
+  function cell(r, c){ return cellsEl.querySelector('[data-k="' + r + "," + c + '"]'); }
+  var START = [
+    {id:"caramelo", img:"cl-caramelo.webp", r:2, c:0, ord:1, alt:["Caramelo, virado para a direita","Caramelo, facing right"]},
+    {id:"saci", img:"cl-saci.webp", r:4, c:1, ord:2, alt:["Saci","Saci"]},
+    {id:"grileiro", img:"cl-grileiro.webp", r:2, c:2, hp:2, alt:["Grileiro, 2 de vida","Land Grabber, 2 health"]},
+    {id:"lenhador", img:"cl-lenhador.webp", r:3, c:0, hp:1, alt:["Lenhador, 1 de vida","Lumberjack, 1 health"]}
+  ];
+  var pieces = {}, timers = [], busy = false, done = false;
+  function place(p, el){ el.style.setProperty("--r", p.r); el.style.setProperty("--c", p.c); }
+  function hpDots(p){ var h = ""; for (var i = 0; i < p.max; i++) h += '<i class="' + (i < p.hp ? "" : "off") + '"></i>'; return h; }
+  function reset(){
+    timers.forEach(clearTimeout); timers = []; busy = false; done = false;
+    board.querySelectorAll(".piece,.pop").forEach(function(e){ e.remove(); });
+    board.classList.remove("won");
+    cellsEl.querySelectorAll(".bark,.swirl").forEach(function(e){ e.classList.remove("bark","swirl"); });
+    START.forEach(function(s){
+      var p = {id:s.id, r:s.r, c:s.c, hp:s.hp || 0, max:s.hp || 0};
+      var el = document.createElement("div");
+      el.className = "piece";
+      el.innerHTML = '<img src="../assets/' + s.img + '" alt="' + s.alt[lang === "en" ? 1 : 0] + '">' + (s.ord ? '<span class="ord">' + s.ord + "</span>" : "") + (p.max ? '<span class="hp">' + hpDots(p) + "</span>" : "");
+      place(p, el); board.appendChild(el); p.el = el; pieces[s.id] = p;
+    });
+    btn.textContent = t("Resolver", "Resolve"); btn.disabled = false;
+    statusEl.textContent = t("O Caramelo (1) e o Saci (2) já estão no lugar. Aperte Resolver.", "Caramelo (1) and Saci (2) are already in place. Press Resolve.");
+  }
+  function at(ms, fn){ timers.push(setTimeout(fn, reduce ? Math.min(ms, ms / 4) : ms)); }
+  function pop(r, c, text, cls){
+    var e = document.createElement("span"); e.className = "pop " + (cls || ""); e.textContent = text;
+    e.style.setProperty("--r", r); e.style.setProperty("--c", c); board.appendChild(e);
+    setTimeout(function(){ e.remove(); }, 1200);
+  }
+  function damage(p, txt){
+    p.hp -= 1; p.el.querySelector(".hp").innerHTML = hpDots(p);
+    p.el.classList.remove("shake"); void p.el.offsetWidth; p.el.classList.add("shake");
+    pop(p.r, p.c, "-1", "dmg");
+    if (p.hp <= 0) { setTimeout(function(){ pop(p.r, p.c, t("Derrotado!", "Defeated!")); p.el.classList.add("gone"); }, 250); }
+  }
+  function run(){
+    if (busy) return;
+    if (done) { reset(); return; }
+    busy = true; btn.disabled = true;
+    var car = pieces.caramelo, saci = pieces.saci, gri = pieces.grileiro, len = pieces.lenhador;
+    /* 1. Caramelo late para a direita: linha (2,1)..(2,3), para na pedra em (2,4) */
+    at(150, function(){
+      car.el.classList.add("act");
+      pop(2, 0, "Au!");
+      [1, 2, 3].forEach(function(c){ cell(2, c).classList.add("bark"); });
+      statusEl.textContent = t("1. O Caramelo late em linha reta até a pedra.", "1. Caramelo barks in a straight line up to the rock.");
+    });
+    at(750, function(){ damage(gri); statusEl.textContent = t("O Grileiro leva 1 e é empurrado uma casa.", "The Land Grabber takes 1 and is pushed one tile."); });
+    at(1050, function(){ gri.c = 3; place(gri, gri.el); });
+    at(1600, function(){ [1, 2, 3].forEach(function(c){ cell(2, c).classList.remove("bark"); }); car.el.classList.remove("act"); });
+    /* 2. Saci: quatro diagonais até 2 casas; nenhuma pedra no caminho */
+    at(1800, function(){
+      saci.el.classList.add("spin");
+      [[3,0],[3,2],[2,3],[5,0],[5,2]].forEach(function(k){ cell(k[0], k[1]).classList.add("swirl"); });
+      statusEl.textContent = t("2. O Saci gira o redemoinho nas diagonais e acerta quem parou nelas.", "2. Saci spins his whirlwind along the diagonals and hits whoever stopped there.");
+    });
+    at(2350, function(){ damage(len); damage(gri); });
+    at(3100, function(){
+      cellsEl.querySelectorAll(".swirl").forEach(function(e){ e.classList.remove("swirl"); });
+      board.classList.add("won");
+      statusEl.textContent = t("Dois invasores derrotados numa jogada só. A mata está a salvo!", "Two invaders defeated in a single move. The forest is safe!");
+      btn.textContent = t("De novo", "Again"); btn.disabled = false; busy = false; done = true;
+    });
+  }
+  btn.addEventListener("click", run);
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
+  reset();
+  if (/[?&]lang=en\b/.test(location.search)) setLang("en");
+  if (/[?&]demo=1\b/.test(location.search)) run();   /* usado nas capturas */
+})();
+</script>
+</body>
+</html>

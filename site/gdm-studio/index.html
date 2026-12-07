@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GDM Game Development Studio · Selecione o jogo</title>
+<meta name="description" content="GDM Game Development Studio: estúdio independente com dois jogos em desenvolvimento, Chrome Dynasty: Truck Dekotora e Caramelo e os Lendários. Escolha o jogo e entre no mundo dele.">
+<meta name="theme-color" content="#05060b">
+<!-- Quando o site tiver endereço, troque "assets/og-gdm.jpg" pela URL completa (https://SEU-SITE/assets/og-gdm.jpg) e preencha og:url. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GDM Game Development Studio">
+<meta property="og:title" content="GDM Game Development Studio">
+<meta property="og:description" content="Dois jogos em desenvolvimento: a noite neon de Kantō e a mata em aquarela. Escolha o seu.">
+<meta property="og:image" content="assets/og-gdm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo GDM entre uma estrada noturna com caminhão Dekotora e uma mata em aquarela">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/gdm-icon-64.png">
+<link rel="apple-touch-icon" href="assets/gdm-icon-180.png">
+<link rel="preload" as="image" href="assets/gdm-logo-512.webp" type="image/webp">
+<style>
+@font-face{font-family:"Saira Extra Condensed";font-weight:900;font-display:swap;src:url("assets/fonts/SairaExtraCondensed-Black.ttf") format("truetype")}
+@font-face{font-family:"Share Tech Mono";font-weight:400;font-display:swap;src:url("assets/fonts/ShareTechMono-Regular.ttf") format("truetype")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:swap;src:url("assets/fonts/BarlowSemiCondensed-Medium.ttf") format("truetype")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url("assets/fonts/BarlowSemiCondensed-Bold.ttf") format("truetype")}
+/* Paleta do logo GDM (preto, azul elétrico, vermelho, prata). Cada jogo troca as variáveis --acc/--acc2 quando é escolhido. */
+:root{
+  color-scheme:dark;
+  --void:#05060b; --ink:#0a0d17; --panel:#0e1322; --line:#24304d;
+  --blue:#2f8cff; --blue-dk:#0f3d9e; --red:#ff2a3d; --silver:#d5dceb; --text:#e8edf7; --mute:#a3adc6;
+  --acc:var(--blue); --acc2:var(--red); --glow:rgba(47,140,255,.45);
+  --f-display:"Saira Extra Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --f-text:"Barlow Semi Condensed","Segoe UI",Roboto,system-ui,sans-serif;
+  --f-mono:"Share Tech Mono",Consolas,Menlo,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+body[data-world="cd"]{--acc:#ff2e88; --acc2:#21e6ff; --glow:rgba(255,46,136,.5)}
+body[data-world="cl"]{--acc:#f2a23a; --acc2:#7fd38a; --glow:rgba(242,162,58,.45)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--void)}
+body{margin:0;background:var(--void);color:var(--text);font:500 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .6s}
+body[data-world="cl"]{background:#08120d}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--acc2)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+p{margin:0}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--silver);color:var(--void);padding:10px 14px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gut)}
+
+/* ---------- topo ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(5,6,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--acc) 30%,var(--acc2) 70%,transparent);opacity:.7;transition:background .6s}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;flex:none;min-height:44px}
+.brand img{width:76px;height:auto}
+.top nav{flex:1;display:flex;gap:4px;justify-content:flex-end;min-width:0;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font:900 1rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:12px 9px;white-space:nowrap}
+.top nav a:hover{color:var(--text)}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:transparent;min-width:44px;min-height:40px;font:400 .9rem/1 var(--f-mono);letter-spacing:.08em;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--void)}
+
+/* ---------- SELECIONE O JOGO ---------- */
+.select{position:relative;isolation:isolate;overflow:hidden;min-height:min(calc(100svh - 60px),1000px);display:flex;align-items:center;padding-block:28px 36px}
+.worlds{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.world{position:absolute;inset:0}
+.w-studio{background:radial-gradient(60% 55% at 22% 40%,rgba(47,140,255,.28),transparent 70%),radial-gradient(55% 55% at 80% 45%,rgba(255,42,61,.22),transparent 70%),linear-gradient(180deg,#070914,#05060b);}
+.w-studio::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 4px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.world img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.w-cd{clip-path:inset(0 100% 0 0);transition:clip-path .75s var(--ease)}
+.w-cd img{object-position:58% 50%;filter:saturate(1.15)}
+.w-cd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,11,.55),rgba(5,6,11,.35) 40%,rgba(5,6,11,.92)),radial-gradient(70% 60% at 50% 40%,transparent,rgba(5,6,11,.5))}
+.w-cl{clip-path:circle(0% at 78% 62%);transition:clip-path .9s var(--ease)}
+.w-cl img{object-position:50% 62%}
+.w-cl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,13,.45),rgba(8,18,13,.15) 40%,rgba(8,18,13,.9))}
+body[data-world="cd"] .w-cd{clip-path:inset(0 0 0 0)}
+body[data-world="cl"] .w-cl{clip-path:circle(150% at 78% 62%)}
+/* chuva neon (Chrome Dynasty) */
+.fx-rain{position:absolute;inset:-20% 0 0;opacity:0;transition:opacity .6s;background:repeating-linear-gradient(105deg,transparent 0 18px,rgba(150,200,255,.16) 18px 19px,transparent 19px 47px),repeating-linear-gradient(103deg,transparent 0 31px,rgba(255,120,200,.12) 31px 32px,transparent 32px 83px);animation:rain .9s linear infinite}
+body[data-world="cd"] .fx-rain{opacity:1}
+@keyframes rain{to{background-position:-60px 240px,-90px 330px}}
+/* vaga-lumes (Caramelo) */
+.fx-flies{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+body[data-world="cl"] .fx-flies{opacity:1}
+.fx-flies i{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff7c8 0 30%,rgba(255,214,102,.8) 50%,transparent 72%);box-shadow:0 0 12px 3px rgba(255,214,102,.45);animation:fly 7s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(0,0);opacity:.2}35%{opacity:1}100%{transform:translate(var(--dx,30px),var(--dy,-60px));opacity:.35}}
+
+.select-in{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.hero-logo{margin:0;line-height:0}
+.hero-logo img{width:min(270px,62vw);filter:drop-shadow(0 10px 30px rgba(0,0,0,.7));transition:filter .6s}
+body[data-world] .hero-logo img{filter:drop-shadow(0 10px 30px rgba(0,0,0,.8)) drop-shadow(0 0 22px var(--glow))}
+.kicker{font:400 .9rem/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--silver);text-shadow:0 1px 8px #000}
+.press{margin:0;font:900 clamp(2rem,5.6vw,3.6rem)/.95 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px var(--glow),0 3px 0 #000}
+.caret{display:inline-block;width:.42em;height:.12em;margin-left:.15em;background:var(--acc);vertical-align:.08em;animation:blink 1s steps(1) infinite;box-shadow:0 0 12px var(--acc)}
+@keyframes blink{50%{opacity:0}}
+
+.carts{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:clamp(12px,3vw,40px);justify-content:center;width:100%;margin-top:4px}
+.cart{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid rgba(255,255,255,.14);border-radius:16px;background:#0b0f1b;cursor:pointer;overflow:hidden;text-align:left;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s,opacity .45s,filter .45s;box-shadow:0 18px 40px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.cart .art{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
+.cart .art>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cart .name{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.cart .name b{font:900 clamp(1.15rem,2.6vw,1.6rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.cart .name span{font:400 clamp(.7rem,1.6vw,.82rem)/1.3 var(--f-mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.cart .tag{position:absolute;top:10px;left:10px;font:400 .72rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:4px;background:rgba(5,6,11,.8);border:1px solid rgba(255,255,255,.18);color:#fff}
+.cart .p1{position:absolute;top:10px;right:10px;font:400 .72rem/1 var(--f-mono);letter-spacing:.1em;padding:6px 8px;border-radius:4px;background:var(--acc);color:#05060b;opacity:0;transform:translateY(-6px);transition:.3s}
+/* cartucho do Chrome Dynasty */
+.cart-cd .art>img.bg{object-position:62% 50%;filter:brightness(.8) saturate(1.1)}
+.cart-cd .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,11,.1),rgba(5,6,11,.7))}
+.cart-cd .logo{position:absolute;left:8%;bottom:9%;z-index:1;width:84%;filter:drop-shadow(0 4px 10px #000)}
+.cart-cd .name b{color:#ffe1ef}
+/* cartucho do Caramelo */
+.cart-cl{background:#132519}
+.cart-cl .art>img.bg{object-position:50% 70%}
+.cart-cl .dog{position:absolute;left:50%;bottom:3%;z-index:1;width:56%;transform:translateX(-50%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.cart-cl .name b{color:#ffe0b0}
+/* estados */
+.cart:hover,.cart[aria-pressed="true"]{border-color:var(--acc)}
+.cart[aria-pressed="true"]{transform:translateY(-8px) scale(1.04);box-shadow:0 0 0 2px var(--acc),0 0 40px var(--glow),0 26px 50px rgba(0,0,0,.6)}
+.cart[aria-pressed="true"] .art>img.bg{transform:scale(1.06)}
+.cart[aria-pressed="true"] .p1{opacity:1;transform:none}
+body[data-world] .cart[aria-pressed="false"]{opacity:.55;filter:saturate(.4) brightness(.8);transform:scale(.96)}
+
+.hud{width:min(720px,100%);min-height:128px;padding:14px 18px;border-radius:14px;background:rgba(5,6,11,.78);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 30px rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:left;display:grid;align-items:center}
+.hud>div{grid-area:1/1;display:flex;flex-direction:column;gap:10px;transition:opacity .35s,transform .35s}
+.hud>div[aria-hidden="true"]{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}
+.hud h3{margin:0;font:900 clamp(1.4rem,3.4vw,2rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;color:#fff}
+.hud p{color:var(--silver);font-size:1rem;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:400 .74rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.2);color:var(--text)}
+.chip.live{border-color:var(--acc);color:var(--acc);box-shadow:0 0 10px var(--glow)}
+.hud-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.enter{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:10px;border:2px solid var(--acc);background:rgba(0,0,0,.35);color:#fff;font:900 1.15rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 16px var(--glow),inset 0 0 12px var(--glow);white-space:nowrap}
+.enter:hover{background:var(--acc);color:#05060b}
+.enter svg{width:16px;height:16px;fill:currentColor}
+.hint{font:400 .82rem/1.4 var(--f-mono);letter-spacing:.08em;color:var(--mute);text-shadow:0 1px 6px #000}
+.hint kbd{font:inherit;padding:2px 6px;border:1px solid rgba(255,255,255,.3);border-bottom-width:3px;border-radius:4px;color:#fff}
+.scroll{font:400 .8rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:12px}
+.scroll:hover{color:#fff}
+
+/* transição ao entrar */
+.warp{position:fixed;inset:0;z-index:300;pointer-events:none;opacity:0}
+.warp.cd{background:repeating-linear-gradient(0deg,rgba(255,46,136,.0) 0 6px,rgba(255,46,136,.55) 6px 8px),linear-gradient(90deg,#05060b,#160616 50%,#05060b);}
+.warp.cl{background:radial-gradient(circle at 50% 55%,#fbf3e0,#e9d3a6 70%,#c99a5b);clip-path:circle(0% at 50% 55%)}
+.warp.go.cd{animation:warpcd .7s var(--ease) forwards}
+.warp.go.cl{animation:warpcl .8s var(--ease) forwards}
+@keyframes warpcd{0%{opacity:0;transform:scaleY(.02)}40%{opacity:1;transform:scaleY(.02)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes warpcl{0%{opacity:1;clip-path:circle(0% at 50% 55%)}100%{opacity:1;clip-path:circle(120% at 50% 55%)}}
+.warp .msg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 1rem/1 var(--f-mono);letter-spacing:.3em;text-transform:uppercase;color:#fff}
+.warp.cl .msg{color:#4a2a12}
+
+/* ---------- seções ---------- */
+section.block{padding-block:clamp(64px,9vw,110px);position:relative}
+.eyebrow{font:400 .85rem/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);transition:color .6s}
+h2.title{margin:10px 0 14px;font:900 clamp(2.3rem,6vw,4rem)/.95 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.lead{max-width:62ch;color:var(--silver);font-size:clamp(1.02rem,1.5vw,1.15rem)}
+.head{margin-bottom:clamp(28px,4vw,44px)}
+
+/* diário: dois "slots de memória" */
+.diary{background:linear-gradient(180deg,var(--void),#080b16 30%,var(--void))}
+body[data-world="cl"] .diary{background:linear-gradient(180deg,#08120d,#0c1a13 30%,#08120d)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.slot{--s:#ff2e88;--s2:#21e6ff;position:relative;display:flex;flex-direction:column;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:opacity .4s,transform .4s,box-shadow .4s}
+.slot[data-game="cl"]{--s:#f2a23a;--s2:#7fd38a;background:#0f1c16;border-color:#24402f}
+body[data-world="cd"] .slot[data-game="cd"],body[data-world="cl"] .slot[data-game="cl"]{box-shadow:0 0 0 2px var(--s),0 0 36px color-mix(in srgb,var(--s) 35%,transparent)}
+body[data-world="cd"] .slot[data-game="cl"],body[data-world="cl"] .slot[data-game="cd"]{opacity:.72}
+.slot-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.slot-head img{width:44px;height:44px;border-radius:10px;flex:none;object-fit:cover}
+.slot-head .no{font:400 .74rem/1 var(--f-mono);letter-spacing:.14em;color:var(--s);display:block;margin-bottom:4px}
+.slot-head h3{margin:0;font:900 clamp(1.3rem,2.4vw,1.7rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.slot figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.slot figure img{width:100%;height:100%;object-fit:cover}
+.slot figure.tall img{object-position:50% 40%}
+.slot figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:.84rem;color:#dfe5f2;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
+.slot-body{padding:18px 16px 20px;display:flex;flex-direction:column;gap:18px}
+.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;counter-reset:st}
+.stages li{position:relative;padding-top:14px;font:400 .72rem/1.25 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.stages li::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;border-radius:3px;background:#2a3350}
+.stages li.done::before{background:color-mix(in srgb,var(--s) 55%,#2a3350)}
+.stages li.now{color:#fff}
+.stages li.now::before{background:var(--s);box-shadow:0 0 12px var(--s)}
+.stages li.now::after{content:"";position:absolute;top:-4px;left:calc(100% - 14px);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--s),0 0 14px var(--s);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--s) 40%,transparent),0 0 18px var(--s)}}
+.now-line{font-size:1rem;color:var(--text)}
+.now-line b{color:var(--s)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.facts div{padding:10px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);min-width:0}
+.facts dt{font:400 1.45rem/1 var(--f-mono);color:var(--s2)}
+.facts dd{margin:4px 0 0;font-size:.82rem;line-height:1.25;color:var(--mute)}
+.log{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid color-mix(in srgb,var(--s) 50%,transparent);display:flex;flex-direction:column;gap:12px}
+.log li{position:relative;font-size:.96rem;color:var(--silver);line-height:1.4}
+.log li::before{content:"";position:absolute;left:-20px;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--s)}
+.log time{display:block;font:400 .78rem/1.3 var(--f-mono);letter-spacing:.06em;color:var(--s)}
+.slot .go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 16px;border-radius:9px;border:2px solid var(--s);color:#fff;text-decoration:none;font:900 1.05rem/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.slot .go:hover{background:var(--s);color:#05060b}
+.note{margin-top:18px;font-size:.9rem;color:var(--mute)}
+
+/* sobre */
+.about{background:var(--void)}
+body[data-world="cl"] .about{background:#08120d}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about-text{display:flex;flex-direction:column;gap:16px;max-width:62ch}
+.about-text p{color:var(--silver);font-size:1.08rem}
+.about-text p:first-child{font-size:1.25rem;color:#fff}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.how li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+body[data-world="cl"] .how li{background:#0f1c16;border-color:#24402f}
+.how .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid var(--acc);color:var(--acc);transition:.6s}
+.how .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.how b{display:block;font:900 1.2rem/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.how span{font-size:.95rem;color:var(--mute)}
+
+/* contato */
+.contact{text-align:center;background:radial-gradient(60% 80% at 50% 100%,var(--glow),transparent 70%),var(--void);transition:background .6s}
+body[data-world="cl"] .contact{background:radial-gradient(60% 80% at 50% 100%,var(--glow),transparent 70%),#08120d}
+.contact .wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.mail{display:inline-flex;align-items:center;gap:10px;font:400 clamp(1rem,3.4vw,1.5rem)/1.2 var(--f-mono);color:#fff;text-decoration:none;padding:14px 18px;border:2px solid var(--acc);border-radius:12px;background:rgba(0,0,0,.4);word-break:break-all}
+.mail:hover{background:var(--acc);color:#05060b}
+footer{border-top:1px solid rgba(255,255,255,.08);padding-block:28px 36px;font-size:.9rem;color:var(--mute);background:#030408}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer img{width:110px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer nav a{color:var(--silver);padding:6px 0}
+
+@media (max-width:900px){
+  .slots,.about-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .top nav{display:none}
+  .top .wrap{justify-content:space-between}
+  .select{min-height:0;padding-block:18px 24px}
+  .select-in{gap:12px}
+  .kicker{font-size:.72rem;letter-spacing:.08em}
+  .cart{border-radius:12px}
+  .cart .art{aspect-ratio:1/1}
+  .cart .name{padding:9px 10px 10px}
+  .cart .tag,.cart .p1{font-size:.62rem;padding:5px 6px;top:7px}
+  .cart .tag{left:7px}.cart .p1{right:7px}
+  .cart[aria-pressed="true"]{transform:translateY(-4px) scale(1.02)}
+  .hud{padding:14px;min-height:0}
+  .hud p{font-size:.95rem}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stages li{font-size:.64rem}
+  .enter{width:100%;justify-content:center}
+  .hint .k{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .w-cd,.w-cl{clip-path:none!important;opacity:0}
+  body[data-world="cd"] .w-cd,body[data-world="cl"] .w-cl{opacity:1}
+  .fx-rain,.fx-flies{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="GDM Game Development Studio, início"><img src="assets/gdm-logo-256.webp" width="256" height="158" alt=""></a>
+    <nav aria-label="Seções" data-i18n-aria="nav">
+      <a href="#inicio" data-i18n="nav.games">Jogos</a>
+      <a href="#diario" data-i18n="nav.diary">Diário</a>
+      <a href="#sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="select" id="inicio" aria-labelledby="sel-title">
+  <div class="worlds" aria-hidden="true">
+    <div class="world w-studio"></div>
+    <div class="world w-cd"><img src="assets/cd-world-960.webp" srcset="assets/cd-world-960.webp 960w, assets/cd-world-1600.webp 1600w" sizes="100vw" alt=""></div>
+    <div class="world w-cl"><img src="assets/cl-forest-600.webp" srcset="assets/cl-forest-600.webp 600w, assets/cl-forest-1080.webp 1080w" sizes="100vw" alt=""></div>
+    <div class="fx-rain"></div>
+    <div class="fx-flies"></div>
+  </div>
+  <div class="wrap select-in">
+    <h1 class="hero-logo"><img src="assets/gdm-logo-512.webp" width="512" height="317" alt="GDM Game Development Studio" fetchpriority="high"></h1>
+    <p class="kicker" data-i18n="kicker">Estúdio independente · dois jogos em desenvolvimento</p>
+    <h2 class="press" id="sel-title"><span data-i18n="select">Selecione o jogo</span><span class="caret" aria-hidden="true"></span></h2>
+
+    <div class="carts" role="group" aria-labelledby="sel-title">
+      <button type="button" class="cart cart-cd" data-game="cd" aria-pressed="false" aria-describedby="hud-cd">
+        <span class="art">
+          <img class="bg" src="assets/cd-world-960.webp" width="960" height="540" alt="">
+          <img class="logo" src="assets/cd-logo-480.webp" width="480" height="80" alt="">
+          <span class="tag" data-i18n="cd.tag">Demo 0.1</span>
+          <span class="p1">P1 ▸</span>
+        </span>
+        <span class="name"><b>Chrome Dynasty</b><span data-i18n="cd.genre">Corrida arcade · Android e PC</span></span>
+      </button>
+      <button type="button" class="cart cart-cl" data-game="cl" aria-pressed="false" aria-describedby="hud-cl">
+        <span class="art">
+          <img class="bg" src="assets/cl-forest-600.webp" width="600" height="1043" alt="">
+          <img class="dog" src="assets/cl-caramelo.webp" width="437" height="360" alt="">
+          <span class="tag" data-i18n="cl.tag">Protótipo</span>
+          <span class="p1">P1 ▸</span>
+        </span>
+        <span class="name"><b>Caramelo e os Lendários</b><span data-i18n="cl.genre">Puzzle tático · celular</span></span>
+      </button>
+    </div>
+
+    <div class="hud" aria-live="polite">
+      <div id="hud-none" aria-hidden="false">
+        <h3 data-i18n="none.h">Dois mundos, um estúdio</h3>
+        <p data-i18n="none.p">A noite neon das estradas de Kantō ou a mata brasileira em aquarela. Escolha um jogo: a página entra no clima dele e leva você até o site do jogo.</p>
+      </div>
+      <div id="hud-cd" aria-hidden="true">
+        <h3>Chrome Dynasty: Truck Dekotora</h3>
+        <p data-i18n="cd.p">Corrida arcade de caminhões japoneses decorados. Cromo, neon e diesel nas estradas de Kantō: pegue o frete, vença o rival no meio do trânsito e transforme o caminhão numa obra de arte.</p>
+        <div class="hud-row">
+          <div class="chips"><span class="chip live" data-i18n="cd.c1">Demo 0.1 em teste</span><span class="chip">Android</span><span class="chip">Windows</span></div>
+          <a class="enter" href="https://chrome-dynasty.vercel.app/" data-enter="cd"><span data-i18n="cd.enter">Entrar no site do jogo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l8 6-8 6z"/></svg></a>
+        </div>
+      </div>
+      <div id="hud-cl" aria-hidden="true">
+        <h3>Caramelo e os Lendários</h3>
+        <p data-i18n="cl.p">Puzzle tático por turnos: posicione os guardiões do folclore brasileiro e o cachorro Caramelo num tabuleiro 6×6, aperte Resolver e assista à reação em cadeia que expulsa os invasores da mata.</p>
+        <div class="hud-row">
+          <div class="chips"><span class="chip live" data-i18n="cl.c1">Em desenvolvimento</span><span class="chip" data-i18n="cl.c2">Celular em pé</span></div>
+          <a class="enter" href="caramelo/index.html" data-enter="cl"><span data-i18n="cl.enter">Conhecer o jogo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l8 6-8 6z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><span class="k"><kbd>◀</kbd> <kbd>▶</kbd> <span data-i18n="hint.k">escolher</span> · <kbd>Enter</kbd> <span data-i18n="hint.e">entrar</span> · </span><span data-i18n="hint.t">toque num jogo para ver, toque de novo para entrar</span></p>
+    <a class="scroll" href="#diario" data-i18n="scroll">▼ Diário de desenvolvimento</a>
+  </div>
+</section>
+
+<section class="block diary" id="diario" aria-labelledby="diary-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" data-i18n="diary.eye">Salvar progresso</span>
+      <h2 class="title" id="diary-title" data-i18n="diary.h">Diário de desenvolvimento</h2>
+      <p class="lead" data-i18n="diary.lead">Em que pé cada jogo está hoje, sem promessa de data. Os dois estão em desenvolvimento e ainda podem mudar bastante.</p>
+    </div>
+    <div class="slots">
+      <article class="slot" data-game="cd" aria-labelledby="slot-cd">
+        <div class="slot-head"><img src="assets/cd-mark-128.webp" width="128" height="128" alt="" loading="lazy"><div><span class="no">SLOT 01</span><h3 id="slot-cd">Chrome Dynasty</h3></div></div>
+        <figure><img src="assets/cd-duel-960.webp" width="960" height="540" alt="Tela de duelo do Chrome Dynasty: o caminhão do jogador contra a rival Sakura Tachibana" data-i18n-alt="cd.alt" loading="lazy"><figcaption data-i18n="cd.cap">Captura do jogo: abertura de um duelo contra uma rival.</figcaption></figure>
+        <div class="slot-body">
+          <ol class="stages" aria-label="Etapas" data-i18n-aria="stages">
+            <li class="done" data-i18n="st.1">Ideia</li><li class="done" data-i18n="st.2">Protótipo</li><li class="done now" aria-current="step" data-i18n="st.3">Demo em teste</li><li data-i18n="st.4">Lançamento</li>
+          </ol>
+          <p class="now-line" data-i18n="cd.now"><b>Agora:</b> demo 0.1 de teste para Android e Windows. Teste fechado na Google Play; o lançamento ainda não tem data.</p>
+          <dl class="facts">
+            <div><dt>12</dt><dd data-i18n="cd.f1">fases na Campanha</dd></div>
+            <div><dt>7</dt><dd data-i18n="cd.f2">chefes</dd></div>
+            <div><dt>275</dt><dd data-i18n="cd.f3">peças na garagem</dd></div>
+            <div><dt>3</dt><dd data-i18n="cd.f4">trechos de Kantō</dd></div>
+            <div><dt>2–4</dt><dd data-i18n="cd.f5">jogadores online</dd></div>
+            <div><dt>2</dt><dd data-i18n="cd.f6">idiomas (PT e EN)</dd></div>
+          </dl>
+          <ol class="log" aria-label="Marcos" data-i18n-aria="log">
+            <li><time datetime="2026-10-15">15/10/2026</time><span data-i18n="cd.l1">Começo do projeto.</span></li>
+            <li><time datetime="2026-10-16">16/10/2026</time><span data-i18n="cd.l2">Primeira corrida online: celular e PC na mesma sala.</span></li>
+            <li><time datetime="2026-11-27">27/11/2026</time><span data-i18n="cd.l3">Demo com os 4 primeiros chefes da Campanha.</span></li>
+            <li><time datetime="2026-12-01">01/12/2026</time><span data-i18n="cd.l4">Site do jogo no ar.</span></li>
+            <li><time datetime="2026-12-05">05/12/2026</time><span data-i18n="cd.l5">Corridas mais disputadas e replay do melhor momento na tela de resultado.</span></li>
+          </ol>
+          <a class="go" href="https://chrome-dynasty.vercel.app/" data-enter="cd"><span data-i18n="cd.go">Site do Chrome Dynasty</span> ▸</a>
+        </div>
+      </article>
+
+      <article class="slot" data-game="cl" aria-labelledby="slot-cl">
+        <div class="slot-head"><img src="assets/cl-icon-192.webp" width="192" height="192" alt="" loading="lazy"><div><span class="no">SLOT 02</span><h3 id="slot-cl">Caramelo e os Lendários</h3></div></div>
+        <figure class="tall"><img src="assets/cl-forest-600.webp" width="600" height="1043" alt="Mata em aquarela ao amanhecer, arte do menu do Caramelo e os Lendários" data-i18n-alt="cl.alt" loading="lazy"><figcaption data-i18n="cl.cap">Arte nova do menu, em aquarela. O jogo ainda usa arte provisória.</figcaption></figure>
+        <div class="slot-body">
+          <ol class="stages" aria-label="Etapas" data-i18n-aria="stages">
+            <li class="done" data-i18n="st.1">Ideia</li><li class="done now" aria-current="step" data-i18n="st.2">Protótipo</li><li data-i18n="st.3">Demo em teste</li><li data-i18n="st.4">Lançamento</li>
+          </ol>
+          <p class="now-line" data-i18n="cl.now"><b>Agora:</b> protótipo jogável, com a arte final começando a entrar. Ainda não foi testado por jogadores.</p>
+          <dl class="facts">
+            <div><dt>6×6</dt><dd data-i18n="cl.f1">tabuleiro</dd></div>
+            <div><dt>3</dt><dd data-i18n="cl.f2">capítulos de 20 fases</dd></div>
+            <div><dt>12</dt><dd data-i18n="cl.f3">guardiões do folclore</dd></div>
+            <div><dt>7</dt><dd data-i18n="cl.f4">tipos de invasor</dd></div>
+            <div><dt>☾</dt><dd data-i18n="cl.f5">fases de dia e de noite</dd></div>
+            <div><dt>1</dt><dd data-i18n="cl.f6">desafio novo por dia</dd></div>
+          </dl>
+          <ol class="log" aria-label="Marcos" data-i18n-aria="log">
+            <li><time datetime="2026-10-21">21/10/2026</time><span data-i18n="cl.l1">Primeiro protótipo: posicionar, resolver, assistir à reação em cadeia.</span></li>
+            <li><time datetime="2026-10-22">22/10/2026</time><span data-i18n="cl.l2">Capítulo 1, A Mata: 20 fases.</span></li>
+            <li><time datetime="2026-12-03">03/12/2026</time><span data-i18n="cl.l3">Capítulo 2, O Rio: 20 fases.</span></li>
+            <li><time datetime="2026-12-05">05/12/2026</time><span data-i18n="cl.l4">Capítulo 3, O Interior, com dia e noite; Desafio do Dia.</span></li>
+            <li><time datetime="2026-12-06">06/12/2026</time><span data-i18n="cl.l5">Primeiros personagens com a arte final e primeiros sons.</span></li>
+          </ol>
+          <a class="go" href="caramelo/index.html" data-enter="cl"><span data-i18n="cl.go">Página do Caramelo</span> ▸</a>
+        </div>
+      </article>
+    </div>
+    <p class="note" data-i18n="diary.note">Datas tiradas do histórico de desenvolvimento de cada projeto.</p>
+  </div>
+</section>
+
+<section class="block about" id="sobre" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow" data-i18n="about.eye">Quem faz</span>
+      <h2 class="title" id="about-title" data-i18n="about.h">Sobre o estúdio</h2>
+      <div class="about-text">
+        <p data-i18n="about.p1">Eu venho da programação corporativa, do mundo do SQL e do PL/SQL. Fazer jogos era outra coisa: eu nunca tinha feito um.</p>
+        <p data-i18n="about.p2">O GDM é onde isso mudou. Hoje eu desenvolvo dois jogos pelo estúdio: dirijo a criação, decido como cada coisa deve ser e testo tudo no celular e no PC.</p>
+        <p data-i18n="about.p3">No código e na arte eu trabalho com ferramentas de inteligência artificial, como o Claude. Elas constroem comigo; a direção, as escolhas e os testes são meus.</p>
+        <p data-i18n="about.p4">Este site mostra em que pé cada jogo está, do jeito que está.</p>
+      </div>
+    </div>
+    <ul class="how">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.4l-4 4 1 5.6-5-2.8-5 2.8 1-5.6-4-4 5.4-.8z"/></svg></span><div><b data-i18n="how.1b">Direção criativa</b><span data-i18n="how.1">O que cada jogo é, como deve parecer e como deve ser jogado.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span><div><b data-i18n="how.2b">Código e arte com IA</b><span data-i18n="how.2">Ferramentas de IA (Claude) escrevem e desenham junto, sempre com revisão.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span><div><b data-i18n="how.3b">Testado no celular e no PC</b><span data-i18n="how.3">Cada versão passa pelas minhas mãos antes de sair.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block contact" id="contato" aria-labelledby="contact-title">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="contact.eye">Contato</span>
+    <h2 class="title" id="contact-title" data-i18n="contact.h">Fale com o estúdio</h2>
+    <p class="lead" data-i18n="contact.p">Dúvidas, ideias ou vontade de testar um dos jogos: escreva.</p>
+    <a class="mail" href="mailto:gamedevm.ltda@gmail.com">gamedevm.ltda@gmail.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/gdm-logo-256.webp" width="256" height="158" alt="GDM Game Development Studio" loading="lazy">
+    <nav aria-label="Jogos" data-i18n-aria="nav.games">
+      <a href="https://chrome-dynasty.vercel.app/">Chrome Dynasty</a>
+      <a href="caramelo/index.html" data-keep-lang>Caramelo e os Lendários</a>
+    </nav>
+    <p data-i18n="foot">© 2026 GDM Game Development Studio. Este site não usa cookies nem rastreamento.</p>
+  </div>
+</footer>
+
+<div class="warp" aria-hidden="true"><span class="msg">Loading</span></div>
+
+<script>
+(function(){
+  "use strict";
+  var EN = {
+    "skip":"Skip to content","nav":"Sections","nav.games":"Games","nav.diary":"Devlog","nav.about":"About","nav.contact":"Contact",
+    "kicker":"Independent studio · two games in development","select":"Select your game",
+    "cd.tag":"Demo 0.1","cd.genre":"Arcade racing · Android and PC",
+    "cl.tag":"Prototype","cl.genre":"Tactics puzzle · mobile",
+    "none.h":"Two worlds, one studio",
+    "none.p":"The neon night of Kantō's highways or the Brazilian forest in watercolor. Pick a game: the page takes on its mood and leads you to the game's site.",
+    "cd.p":"Arcade racing with decorated Japanese trucks. Chrome, neon and diesel on the roads of Kantō: take the freight job, beat your rival through traffic and turn your truck into a work of art.",
+    "cd.c1":"Demo 0.1 in testing","cd.enter":"Enter the game's site",
+    "cl.p":"Turn-based tactics puzzle: place guardians from Brazilian folklore and Caramelo the dog on a 6×6 board, press Resolve and watch the chain reaction drive the invaders out of the forest.",
+    "cl.c1":"In development","cl.c2":"Portrait phone","cl.enter":"Meet the game",
+    "hint.k":"choose","hint.e":"enter","hint.t":"tap a game to preview, tap again to enter","scroll":"▼ Development log",
+    "diary.eye":"Save progress","diary.h":"Development log",
+    "diary.lead":"Where each game stands today, with no promised dates. Both are in development and can still change a lot.",
+    "cd.alt":"Chrome Dynasty duel screen: the player's truck against rival Sakura Tachibana","cd.cap":"In-game capture: the opening of a duel against a rival.",
+    "stages":"Stages","st.1":"Idea","st.2":"Prototype","st.3":"Test demo","st.4":"Launch",
+    "cd.now":"<b>Now:</b> test demo 0.1 for Android and Windows. Closed test on Google Play; launch has no date yet.",
+    "cd.f1":"Campaign stages","cd.f2":"bosses","cd.f3":"garage parts","cd.f4":"Kantō routes","cd.f5":"online players","cd.f6":"languages (PT and EN)",
+    "log":"Milestones","cd.l1":"Project kick-off.","cd.l2":"First online race: phone and PC in the same room.","cd.l3":"Demo with the first 4 Campaign bosses.","cd.l4":"Game website goes live.","cd.l5":"Tighter races and a replay of the best moment on the results screen.",
+    "cd.go":"Chrome Dynasty site",
+    "cl.alt":"Watercolor forest at dawn, menu art for Caramelo e os Lendários","cl.cap":"New menu art, in watercolor. The game still uses placeholder art.",
+    "cl.now":"<b>Now:</b> playable prototype, with the final art starting to come in. Not yet tested by players.",
+    "cl.f1":"board","cl.f2":"chapters of 20 stages","cl.f3":"folklore guardians","cl.f4":"invader types","cl.f5":"day and night stages","cl.f6":"new challenge per day",
+    "cl.l1":"First prototype: place, resolve, watch the chain reaction.","cl.l2":"Chapter 1, The Forest: 20 stages.","cl.l3":"Chapter 2, The River: 20 stages.","cl.l4":"Chapter 3, The Backlands, with day and night; Daily Challenge.","cl.l5":"First characters in final art and first sound effects.",
+    "cl.go":"Caramelo page","diary.note":"Dates taken from each project's development history.",
+    "about.eye":"Who makes it","about.h":"About the studio",
+    "about.p1":"I come from corporate programming, the world of SQL and PL/SQL. Making games was something else: I had never made one.",
+    "about.p2":"GDM is where that changed. Today I develop two games through the studio: I direct the creative work, decide how each thing should be and test everything on phone and PC.",
+    "about.p3":"For code and art I work with artificial intelligence tools such as Claude. They build with me; the direction, the choices and the testing are mine.",
+    "about.p4":"This site shows where each game stands, exactly as it is.",
+    "how.1b":"Creative direction","how.1":"What each game is, how it should look and how it should play.",
+    "how.2b":"Code and art with AI","how.2":"AI tools (Claude) write and draw alongside, always reviewed.",
+    "how.3b":"Tested on phone and PC","how.3":"Every build goes through my hands before it ships.",
+    "contact.eye":"Contact","contact.h":"Talk to the studio","contact.p":"Questions, ideas or want to playtest one of the games: write to us.",
+    "foot":"© 2026 GDM Game Development Studio. This site uses no cookies and no tracking."
+  };
+  var TITLE = {pt:document.title, en:"GDM Game Development Studio · Select your game"};
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang = /[?&]lang=en\b/.test(location.search) ? "en" : "pt";
+  var store = [];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ store.push([el,"html",el.innerHTML,el.getAttribute("data-i18n")]); });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ store.push([el,"alt",el.alt,el.getAttribute("data-i18n-alt")]); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ store.push([el,"aria",el.getAttribute("aria-label"),el.getAttribute("data-i18n-aria")]); });
+
+  function setLang(l){
+    lang = l;
+    store.forEach(function(s){
+      var v = l === "en" && EN[s[3]] !== undefined ? EN[s[3]] : s[2];
+      if (s[1] === "html") s[0].innerHTML = v; else if (s[1] === "alt") s[0].alt = v; else s[0].setAttribute("aria-label", v);
+    });
+    document.documentElement.lang = l === "en" ? "en" : "pt-BR";
+    document.title = TITLE[l];
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
+    document.querySelectorAll('a[href^="caramelo/"]').forEach(function(a){ a.href = "caramelo/index.html" + (l === "en" ? "?lang=en" : ""); });
+    try { history.replaceState(null, "", (l === "en" ? "?lang=en" : location.pathname) + location.hash); } catch(e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
+  if (lang === "en") setLang("en");
+
+  /* ---- SELECIONE O JOGO ---- */
+  var body = document.body, carts = [].slice.call(document.querySelectorAll(".cart"));
+  var panels = {none:document.getElementById("hud-none"), cd:document.getElementById("hud-cd"), cl:document.getElementById("hud-cl")};
+  var current = "";
+  function select(g){
+    if (g === current) return;
+    current = g;
+    if (g) body.setAttribute("data-world", g); else body.removeAttribute("data-world");
+    carts.forEach(function(c){ c.setAttribute("aria-pressed", String(c.dataset.game === g)); });
+    Object.keys(panels).forEach(function(k){
+      var on = (g || "none") === k;
+      panels[k].setAttribute("aria-hidden", String(!on));
+      panels[k].querySelectorAll("a").forEach(function(a){ if (on) a.removeAttribute("tabindex"); else a.setAttribute("tabindex","-1"); });
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    meta.content = g === "cd" ? "#160616" : g === "cl" ? "#0f2418" : "#05060b";
+  }
+  select("");
+  function urlFor(g){ return g === "cd" ? "https://chrome-dynasty.vercel.app/" : "caramelo/index.html" + (lang === "en" ? "?lang=en" : ""); }
+  var warp = document.querySelector(".warp"), warping = false;
+  function enter(g){
+    if (warping) return;
+    var url = urlFor(g);
+    if (reduce) { location.href = url; return; }
+    warping = true;
+    select(g);
+    warp.className = "warp " + g;
+    warp.querySelector(".msg").textContent = g === "cd" ? (lang === "en" ? "Kantō · loading" : "Kantō · carregando") : (lang === "en" ? "Into the forest" : "Entrando na mata");
+    void warp.offsetWidth;
+    warp.classList.add("go");
+    setTimeout(function(){ location.href = url; }, g === "cd" ? 720 : 820);
+  }
+  window.addEventListener("pageshow", function(){ warping = false; warp.className = "warp"; });
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  carts.forEach(function(c){
+    /* no toque, o foco chega antes do clique: guardamos se o jogo JÁ estava escolhido quando o dedo/mouse desceu */
+    var wasSelected = false;
+    c.addEventListener("pointerdown", function(){ wasSelected = current === c.dataset.game; });
+    c.addEventListener("click", function(e){
+      var already = e.detail > 0 ? wasSelected : current === c.dataset.game;
+      if (already) enter(c.dataset.game); else select(c.dataset.game);
+      wasSelected = false;
+    });
+    c.addEventListener("focus", function(){ select(c.dataset.game); });
+    if (finePointer) c.addEventListener("mouseenter", function(){ select(c.dataset.game); });
+  });
+  document.querySelectorAll("a[data-enter]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); enter(a.dataset.enter);
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var sel = document.getElementById("inicio").getBoundingClientRect();
+    if (sel.bottom < 120) return;  /* só enquanto a tela de seleção está à vista */
+    var a = document.activeElement, onCart = a && a.classList && a.classList.contains("cart");
+    if (!onCart && a && a !== body && a.tagName !== "MAIN") return;
+    var k = e.key;
+    if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown") {
+      e.preventDefault();
+      var idx = (k === "ArrowLeft" || k === "ArrowUp") ? 0 : 1;   /* esquerda = Chrome Dynasty, direita = Caramelo */
+      carts[idx].focus();
+      select(carts[idx].dataset.game);
+    } else if (k === "Enter" && current && !onCart) {
+      e.preventDefault(); enter(current);
+    }
+  });
+
+  /* vaga-lumes */
+  if (!reduce) {
+    var flies = document.querySelector(".fx-flies");
+    for (var n = 0; n < 16; n++) {
+      var f = document.createElement("i");
+      f.style.left = (5 + (n * 37) % 90) + "%";
+      f.style.top = (12 + (n * 53) % 76) + "%";
+      f.style.setProperty("--dx", ((n % 2 ? 1 : -1) * (20 + (n * 7) % 40)) + "px");
+      f.style.setProperty("--dy", (-30 - (n * 11) % 60) + "px");
+      f.style.animationDelay = (-(n * 0.7)) + "s";
+      f.style.animationDuration = (5 + (n % 5)) + "s";
+      flies.appendChild(f);
+    }
+  }
+  /* ?jogo=cd|cl abre já escolhido (usado nas capturas) */
+  var pre = /[?&]jogo=(cd|cl)\b/.exec(location.search);
+  if (pre) select(pre[1]);
+})();
+</script>
+</body>
+</html>
