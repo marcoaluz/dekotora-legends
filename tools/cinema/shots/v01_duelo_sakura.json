@@ -1,0 +1,32 @@
+{
+ "scene": "race",
+ "truck": "marco",
+ "seed": 7,
+ "event_seed": 11,
+ "res": "1920x1080",
+ "args": [
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa"
+ ],
+ "title": "T-608: abertura do duelo com a rival comum Sakura Tachibana (Trovao Rosa), foto grande, costa ao entardecer",
+ "route": "kanto_1_coast",
+ "climate": "dusk",
+ "hud": true,
+ "intro": "full",
+ "start": "open",
+ "pre_s": 0.0,
+ "duration_s": 19,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  }
+ ],
+ "events": [
+  {
+   "at": 2,
+   "do": "horn",
+   "dur": 1.0
+  }
+ ],
+ "name": "v01_duelo_sakura"
+}

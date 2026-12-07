@@ -8,7 +8,7 @@
  "title": "Duelo com o chefe 5 (Miyuki Kanzaki): abertura, guardiao, largada",
  "stage": "f05",
  "route": "kanto_1_coast",
- "truck": "hero",
+ "truck": "marco",
  "intro": "full",
  "start": "open",
  "duration_s": 19,

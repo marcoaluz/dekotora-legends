@@ -7,7 +7,7 @@
  "pre_s": 2.0,
  "title": "Frete: corrida da rota r03 (prazo no HUD)",
  "route": "kanto_2_viaduct",
- "truck": "hero",
+ "truck": "marco",
  "args": [
   "--froute=r03"
  ],

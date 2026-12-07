@@ -9,7 +9,7 @@
  "route": "kanto_1_coast",
  "climate": "night",
  "quick": true,
- "truck": "hero",
+ "truck": "marco",
  "duration_s": 20,
  "cameras": [
   {

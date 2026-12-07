@@ -1,0 +1,37 @@
+{
+ "args": [
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa"
+ ],
+ "cameras": [
+  {
+   "at": 28.73,
+   "blend": 0.0,
+   "cam": "chase"
+  },
+  {
+   "at": 31.23,
+   "blend": 0.5,
+   "cam": "side_low"
+  }
+ ],
+ "climate": "night_rain",
+ "duration_s": 8.0,
+ "event_seed": 11,
+ "events": [],
+ "ff_s": 28.73,
+ "hud": false,
+ "intro": "none",
+ "music": false,
+ "name": "s04_duelo_chuva",
+ "no_events": true,
+ "pre_s": 0.0,
+ "route": "kanto_2_viaduct",
+ "scene": "race",
+ "seed": 7,
+ "stage": "f08",
+ "start": "go",
+ "start_m": 600,
+ "start_speed": 22.0,
+ "title": "Duelo na chuva à noite (Reika Nakamura, nível 2) (T-606, corrida real)",
+ "truck": "marco"
+}

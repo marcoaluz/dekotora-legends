@@ -8,7 +8,7 @@
  "title": "Entardecer na costa, ponte",
  "route": "kanto_1_coast",
  "climate": "dusk",
- "truck": "hero",
+ "truck": "marco",
  "start_m": 2150,
  "start_speed": 24,
  "duration_s": 22,

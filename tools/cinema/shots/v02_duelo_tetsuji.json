@@ -1,0 +1,26 @@
+{
+ "scene": "race",
+ "truck": "marco",
+ "seed": 7,
+ "event_seed": 11,
+ "res": "1920x1080",
+ "args": [
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa"
+ ],
+ "title": "T-608: abertura do duelo com o rival comum Tetsuji Tatsumi (Oni de Aco), viaduto a noite",
+ "route": "kanto_2_viaduct",
+ "climate": "night",
+ "hud": true,
+ "intro": "full",
+ "start": "open",
+ "pre_s": 0.0,
+ "duration_s": 12,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  }
+ ],
+ "events": [],
+ "name": "v02_duelo_tetsuji"
+}

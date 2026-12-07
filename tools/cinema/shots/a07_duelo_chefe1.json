@@ -8,7 +8,7 @@
  "title": "Duelo com o chefe 1 (Daigo Tanaka): abertura, guardiao, largada",
  "stage": "f01",
  "route": "kanto_3_mountain",
- "truck": "hero",
+ "truck": "marco",
  "intro": "full",
  "start": "open",
  "duration_s": 19,

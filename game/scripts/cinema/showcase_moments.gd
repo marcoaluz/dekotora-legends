@@ -9,6 +9,7 @@ extends RefCounted
 ##   batida    the boss (truck 1) hits traffic, an obstacle or the player hard (>= 3 m/s)
 ##   duelo     any overtake between the two, or both within 12 m of each other for 3 s (the shot picks a rainy stage)
 ##   tunel     the player enters a tunnel with the rival less than 40 m away
+##   vacuo     T-608: the player in the rival's slipstream (vacuo_any: behind anyone, traffic too) (TruckSim.draft >= 0.25, the HUD icon, rival 0..35 m ahead) for 1.5 s
 ## Times are race seconds (sim.time). Every pass and contact between the two is also printed (SHOWCASE_PASS with the side
 ## clearance, SHOWCASE_CONTACT) so the showcase can pick the tightest pass when none is under 0.9 m.
 
@@ -17,6 +18,9 @@ const TIGHT_M: float = 0.9
 const REVENGE_S: float = 15.0
 const DUEL_M: float = 12.0
 const DUEL_S: float = 3.0
+const DRAFT_MIN: float = IntenseHud.DRAFT_ON   # T-608 vacuo: the same 0.25 that lights the HUD icon
+const DRAFT_GAP_M: float = 35.0
+const DRAFT_S: float = 1.5
 
 var kind: String = ""
 var found: Array[float] = []
@@ -25,6 +29,8 @@ var _contact_victim: int = -1
 var _tunnel_in: Dictionary = {}
 var _kinds := PassKinds.new()              # smallest side clearance of each pass (the same rule as corrida_intensa)
 var _close_t: float = 0.0
+var _draft_t: float = 0.0                  # T-608: seconds in the rival's slipstream
+var _draft_max: float = 0.0                # T-608: the strongest slipstream so far (SHOWCASE_DRAFT lines)
 var lines: PackedStringArray = []          # every SHOWCASE_PASS / SHOWCASE_CONTACT line (RaceCinema writes them to "out")
 
 
@@ -66,6 +72,16 @@ func feed(sim: RaceSim, evs: Array[Dictionary], route: RouteDef) -> void:
 		_close_t = _close_t + RaceSim.FIXED_DT if absf(p.z - r.z) < DUEL_M and p.finish_time < 0.0 else 0.0
 		if absf(_close_t - DUEL_S) < RaceSim.FIXED_DT * 0.5:
 			_add(sim.time - DUEL_S)
+	if kind == "vacuo" or kind == "vacuo_any":
+		if p.draft > _draft_max + 0.05:
+			_draft_max = p.draft
+			_say("SHOWCASE_DRAFT t=%.1f vacuo=%.2f v=%.1f m/s rival=%+.0f m" % [sim.time, p.draft, p.speed, r.z - p.z])
+		var gap: float = r.z - p.z
+		var behind_rival: bool = gap > 0.0 and gap < DRAFT_GAP_M
+		var in_draft: bool = p.draft >= DRAFT_MIN and p.finish_time < 0.0 and (behind_rival or kind == "vacuo_any")
+		_draft_t = _draft_t + RaceSim.FIXED_DT if in_draft else 0.0
+		if absf(_draft_t - DRAFT_S) < RaceSim.FIXED_DT * 0.5:
+			_add(sim.time - DRAFT_S)
 	if kind == "tunel" and route != null:
 		for i in route.tunnels.size():
 			var tn: Vector2 = route.tunnels[i]

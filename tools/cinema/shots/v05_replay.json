@@ -1,0 +1,29 @@
+{
+ "scene": "race",
+ "truck": "marco",
+ "seed": 7,
+ "event_seed": 11,
+ "res": "1920x1080",
+ "args": [
+  "--demo=close",
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa"
+ ],
+ "title": "T-608: chegada, tela de resultado e o replay de 8 s do melhor momento (montagem da T-611: rival comeca ao lado, --demo=close)",
+ "route": "kanto_3_mountain",
+ "climate": "day",
+ "hud": true,
+ "intro": "none",
+ "start": "go",
+ "pre_s": 0.0,
+ "duration_s": 40,
+ "start_m": 3900,
+ "start_speed": 22,
+ "cameras": [
+  {
+   "at": 0,
+   "cam": "chase"
+  }
+ ],
+ "events": [],
+ "name": "v05_replay"
+}

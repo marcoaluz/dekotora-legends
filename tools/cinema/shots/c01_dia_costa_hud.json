@@ -4,7 +4,7 @@
  "title": "Captura do site: dia na costa com HUD (PT e EN)",
  "route": "kanto_1_coast",
  "climate": "day",
- "truck": "hero",
+ "truck": "marco",
  "hud": true,
  "seed": 7,
  "no_events": true,

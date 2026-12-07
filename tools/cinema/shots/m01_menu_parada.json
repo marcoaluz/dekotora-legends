@@ -2,7 +2,7 @@
  "name": "m01_menu_parada",
  "scene": "menu",
  "title": "Menu principal: parada 24h com a camera passeando",
- "truck": "boss_geisha:2",
+ "truck": "marco",
  "duration_s": 28,
  "settle_s": 2.5,
  "args": [

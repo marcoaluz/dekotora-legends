@@ -1,0 +1,37 @@
+{
+ "args": [
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa"
+ ],
+ "cameras": [
+  {
+   "at": 32.1,
+   "blend": 0.0,
+   "cam": "chase"
+  },
+  {
+   "at": 35.6,
+   "blend": 0.5,
+   "cam": "tele_rear"
+  }
+ ],
+ "climate": "day",
+ "duration_s": 8.0,
+ "event_seed": 11,
+ "events": [],
+ "ff_s": 32.1,
+ "hud": false,
+ "intro": "none",
+ "music": false,
+ "name": "s08_vacuo_transito",
+ "no_events": true,
+ "pre_s": 0.0,
+ "route": "kanto_1_coast",
+ "scene": "race",
+ "seed": 7,
+ "stage": "",
+ "start": "go",
+ "start_m": 600,
+ "start_speed": 22.0,
+ "title": "Vácuo no trânsito (costa de dia, rival comum Sakura Tachibana) (T-606, corrida real)",
+ "truck": "marco"
+}

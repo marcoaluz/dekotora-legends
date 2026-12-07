@@ -1,7 +1,10 @@
 cena,fase,momento,semente,t_momento_s,ff_s,arquivo
-s01_rente_serra_noite,f01,rente,7,17.80,14.80,s01_rente_serra_noite.json
+s01_rente_serra_noite,f01,rente,-,-,-,-
 s02_encostao_revanche,f07,encostao,-,-,-,-
-s03_batida_chefe,f04,batida,11,281.33,278.33,s03_batida_chefe.json
-s04_duelo_chuva,f08,duelo,-,-,-,-
+s03_batida_chefe,f04,batida,-,-,-,-
 s05_tunel,f01,tunel,-,-,-,-
+s07_vacuo,f03,vacuo,-,-,-,-
+s09_rente_rival,,rente,7,48.80,45.80,s09_rente_rival.json
+s04_duelo_chuva,f08,duelo,7,31.73,28.73,s04_duelo_chuva.json
+s08_vacuo_transito,,vacuo_any,7,35.10,32.10,s08_vacuo_transito.json
 s06_largada,f12,largada,7,0.00,0.00,s06_largada.json

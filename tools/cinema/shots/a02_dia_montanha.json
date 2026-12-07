@@ -8,7 +8,7 @@
  "title": "Dia na montanha, entrada do tunel com buzina",
  "route": "kanto_3_mountain",
  "climate": "day",
- "truck": "hero",
+ "truck": "marco",
  "start_m": 450,
  "start_speed": 22,
  "duration_s": 26,

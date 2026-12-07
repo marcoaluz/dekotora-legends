@@ -8,7 +8,7 @@
  "title": "Corrida noturna na costa: combo, ultrapassagens, farol alto, buzina e batida com dano",
  "route": "kanto_1_coast",
  "climate": "night",
- "truck": "hero",
+ "truck": "marco",
  "start_m": 1400,
  "start_speed": 24,
  "duration_s": 32,

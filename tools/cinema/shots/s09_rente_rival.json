@@ -1,0 +1,37 @@
+{
+ "args": [
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa"
+ ],
+ "cameras": [
+  {
+   "at": 45.8,
+   "blend": 0.0,
+   "cam": "chase"
+  },
+  {
+   "at": 48.2,
+   "blend": 0.5,
+   "cam": "overtake"
+  }
+ ],
+ "climate": "day",
+ "duration_s": 8.0,
+ "event_seed": 11,
+ "events": [],
+ "ff_s": 45.8,
+ "hud": false,
+ "intro": "none",
+ "music": false,
+ "name": "s09_rente_rival",
+ "no_events": true,
+ "pre_s": 0.0,
+ "route": "kanto_1_coast",
+ "scene": "race",
+ "seed": 7,
+ "stage": "",
+ "start": "go",
+ "start_m": 600,
+ "start_speed": 22.0,
+ "title": "Passada rente com a rival comum Sakura Tachibana (costa de dia) (T-606, corrida real)",
+ "truck": "marco"
+}

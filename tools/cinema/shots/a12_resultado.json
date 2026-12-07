@@ -8,7 +8,7 @@
  "title": "Tela de resultado (vitoria, recibo do frete)",
  "route": "kanto_1_coast",
  "climate": "dusk",
- "truck": "hero",
+ "truck": "marco",
  "start": "open",
  "duration_s": 11,
  "args": [

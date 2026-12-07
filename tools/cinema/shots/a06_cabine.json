@@ -8,7 +8,7 @@
  "title": "Dentro da cabine com o painel, noite no viaduto",
  "route": "kanto_2_viaduct",
  "climate": "night",
- "truck": "hero",
+ "truck": "marco",
  "start_m": 300,
  "start_speed": 22,
  "duration_s": 20,

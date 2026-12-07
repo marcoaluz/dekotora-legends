@@ -31,7 +31,7 @@ Saída em `video/raw/` (fora do Git): `<nome>.avi` (MJPEG + áudio PCM, cortado 
 | `scene` | `race` (corrida), `garage`, `menu` | `"race"` |
 | `route` | trecho | `"kanto_1_coast"`, `"kanto_2_viaduct"`, `"kanto_3_mountain"` |
 | `climate` | hora/clima | `night`, `night_rain`, `day`, `dusk`, `day_rain`, `dusk_rain` |
-| `truck` | caminhão do jogador | `"hero"` (o do clipe da garagem), `"boss_punk:2"` (nível 2 de um rival), `"factory"`, `"keep"` |
+| `truck` | caminhão do jogador | `"marco"` (T-623: o caminhão salvo no perfil real do Marco, só lido; padrão dos roteiros desde a T-624), `"hero"` (o do clipe da garagem), `"boss_punk:2"` (nível 2 de um rival), `"factory"`, `"keep"` |
 | `stage` | fase da Campanha (duelo de chefe) | `"f01"` (use junto `"intro": "full"` e o `route` da fase) |
 | `quick` | corrida rápida (1 + 3 bots) | `true` |
 | `intro` | abertura do duelo | `none`, `short`, `full` |
@@ -71,11 +71,12 @@ Menu: `focus` (lugar do pátio: campaign, freight, garage, multiplayer, quick, s
 
 ### Cenas da vitrine (T-606)
 
-`godot --headless --path game -s res://tools_dev/showcase_t606.gd [-- --only=s01 --seeds=6]` roda a corrida real de cada
+`godot --headless --path game -s res://tools_dev/showcase_t606.gd [-- --only=s01 --seeds=6 --truck=hero]` roda a corrida real de cada
 cenário (passada rente na serra à noite, encostão e revanche, batida do chefe, duelo na chuva, túnel, largada) com algumas
 sementes, acha o momento no que a simulação contou e grava `shots/s0N_*.json` começando 3 s antes, sem HUD. Tabela em
 `docs/corrida/t606/vitrine/momentos.csv`. Depois grave como qualquer roteiro (`python tools/cinema/record.py shots/s01_....json`).
-Cenário sem momento nas sementes tentadas não gera roteiro (aumente `--seeds`).
+Cenário sem momento nas sementes tentadas não gera roteiro (aumente `--seeds`). O caminhão (`--truck=`, padrão `marco`) muda a
+corrida: trocou o caminhão, varra de novo (os `ff_s` antigos não valem).
 
 ## Arquivos
 

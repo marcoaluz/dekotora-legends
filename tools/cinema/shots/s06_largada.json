@@ -1,6 +1,6 @@
 {
  "args": [
-  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade"
+  "--eco=ritmo_disputa,rivais_adaptativos,chefes_personalidade,dificuldade_ajustavel,corrida_cinematica,corrida_intensa"
  ],
  "cameras": [
   {
@@ -23,6 +23,7 @@
  "intro": "none",
  "music": false,
  "name": "s06_largada",
+ "no_events": true,
  "pre_s": 3.0,
  "route": "kanto_3_mountain",
  "scene": "race",
@@ -30,5 +31,5 @@
  "stage": "f12",
  "start": "go",
  "title": "Largada contra o Daichi Shirogane (T-606, corrida real)",
- "truck": "hero"
+ "truck": "marco"
 }
