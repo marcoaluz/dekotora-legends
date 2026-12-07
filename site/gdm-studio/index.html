@@ -532,8 +532,8 @@ footer nav a{color:var(--silver);padding:6px 0}
     meta.content = g === "cd" ? "#160616" : g === "cl" ? "#0f2418" : "#05060b";
   }
   select("");
-  /* no ar o jogo fica em /chrome-dynasty/ (ver vercel.json); aberto direto do disco, usa o endereço antigo */
-  var CD = location.protocol === "file:" ? "https://chrome-dynasty.vercel.app/" : "/chrome-dynasty/";
+  /* o site do jogo é a pasta chrome-dynasty/; aberto direto do disco, precisa do index.html no fim */
+  var CD = location.protocol === "file:" ? "chrome-dynasty/index.html" : "/chrome-dynasty/";
   document.querySelectorAll("a[data-cd]").forEach(function(a){ a.href = CD; });
   function urlFor(g){ return g === "cd" ? CD : "caramelo/index.html" + (lang === "en" ? "?lang=en" : ""); }
   var warp = document.querySelector(".warp"), warping = false;

@@ -2563,3 +2563,13 @@ Formato em `docs/AGENTES.md`.
 - Feito: vercel.json de site/gdm-studio com /chrome-dynasty/ buscando do projeto chrome-dynasty, /legal/ e /baixar/demo-pc redirecionados; links e og:image ajustados. Push para origin/main.
 - Falta (Marco): projeto novo na Vercel com Root Directory site/gdm-studio, conferir, mover o domínio. Depois: conferir os endereços no ar (rewrites ainda não testados).
 - Manter o projeto chrome-dynasty: o jogo instalado abre as páginas legais em chrome-dynasty.vercel.app/legal/ (game/data/legal/legal_links.json).
+
+## 2026-12-07 · T-628 · coordenador · por que o domínio ainda mostra o site antigo
+- Visto (painel da Vercel, só leitura): o projeto antigo virou gamedev-m, Root Directory já é site/gdm-studio, mas a publicação no ar (773c4ea) é anterior à mudança. Falta Redeploy.
+- Problema: não existe mais projeto chrome-dynasty; chrome-dynasty.vercel.app responde DEPLOYMENT_NOT_FOUND (links legais do jogo e /chrome-dynasty/ dependem dele).
+- Ordem: 1) criar projeto chrome-dynasty (Root site/chrome-dynasty-site-v3/chrome-dynasty-site; nada publicado ali usa LFS); 2) Redeploy do gamedev-m; 3) conferir endereços.
+
+## 2026-12-07 · T-629 · coordenador · site do jogo dentro do site da GDM
+- Feito (local, sem commit): site/chrome-dynasty-site-v3/chrome-dynasty-site movido para site/gdm-studio/chrome-dynasty; vercel.json sem rewrites externos e sem cleanUrls (quebraria os links relativos das páginas legais); caminhos em tools/build_legal_pages.py e tools/cinema/deliver.py.
+- Validação: 374 links relativos conferidos, 0 quebrados; 105,6 MB em 202 arquivos; nada em LFS. Redirects só testáveis no ar.
+- Falta: OK do Marco para commit+push (publica sozinho); adicionar chrome-dynasty.vercel.app em Domains do projeto gamedevm; conferir endereços.

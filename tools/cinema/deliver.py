@@ -14,7 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, "video", "raw")
-SITE_A = os.path.join(ROOT, "site", "chrome-dynasty-site-v3", "chrome-dynasty-site", "a")
+SITE_A = os.path.join(ROOT, "site", "gdm-studio", "chrome-dynasty", "a")
 FFMPEG = os.environ.get("FFMPEG", r"C:\Program Files\DownloadHelper CoApp\ffmpeg.exe")
 
 # (gravacao, segundo, nome no site sem extensao, [(largura, altura), ...])

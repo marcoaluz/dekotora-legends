@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "docs", "legal")
-SITE = os.path.join(ROOT, "site", "chrome-dynasty-site-v3", "chrome-dynasty-site")
+SITE = os.path.join(ROOT, "site", "gdm-studio", "chrome-dynasty")
 OUT = os.path.join(SITE, "legal")
 INSTALLER = os.path.join(ROOT, "tools", "installer")
 GAME_CREDITS = os.path.join(ROOT, "game", "data", "legal", "credits.json")

@@ -26,9 +26,10 @@ Na internet: https://www.gamedevm.com/
 --------------------------------------
 - Projeto próprio na Vercel, ligado ao GitHub, com "Root Directory" = site/gdm-studio .
   Cada envio (push) para o GitHub publica sozinho.
-- O jogo aparece em https://www.gamedevm.com/chrome-dynasty/ . Os arquivos continuam no projeto "chrome-dynasty"
-  da Vercel; o vercel.json daqui só busca de lá. NÃO apague o projeto chrome-dynasty: além disso, o jogo já
-  instalado abre os termos, a privacidade e a exclusão de conta em https://chrome-dynasty.vercel.app/legal/ .
+- O site do jogo é a pasta chrome-dynasty/ (um projeto só na Vercel), em https://www.gamedevm.com/chrome-dynasty/ .
+- O jogo já instalado abre os termos, a privacidade e a exclusão de conta em
+  https://chrome-dynasty.vercel.app/legal/ . Por isso o endereço chrome-dynasty.vercel.app precisa estar em
+  Settings > Domains deste projeto. NÃO o remova.
 - /legal/... e /baixar/demo-pc também funcionam neste domínio (redirecionados no vercel.json).
 - Atenção: o plano grátis da Vercel é só para uso não comercial.
 
