@@ -2573,3 +2573,8 @@ Formato em `docs/AGENTES.md`.
 - Feito (local, sem commit): site/chrome-dynasty-site-v3/chrome-dynasty-site movido para site/gdm-studio/chrome-dynasty; vercel.json sem rewrites externos e sem cleanUrls (quebraria os links relativos das páginas legais); caminhos em tools/build_legal_pages.py e tools/cinema/deliver.py.
 - Validação: 374 links relativos conferidos, 0 quebrados; 105,6 MB em 202 arquivos; nada em LFS. Redirects só testáveis no ar.
 - Falta: OK do Marco para commit+push (publica sozinho); adicionar chrome-dynasty.vercel.app em Domains do projeto gamedevm; conferir endereços.
+
+## 2026-12-07 · T-629 · coordenador · CONCLUÍDA
+- Com o "pode" do Marco: push de 5151af71 (publicação Ready) e chrome-dynasty.vercel.app adicionado aos domínios do projeto gamedevm.
+- Conferido no ar: início, /caramelo/, /chrome-dynasty/, links legais nos dois endereços, botão da demo (instalador responde 200) e 196 arquivos sem erro.
+- Projeto único na Vercel: gamedevm (Root site/gdm-studio). Não remover o domínio chrome-dynasty.vercel.app.
