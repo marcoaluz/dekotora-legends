@@ -2578,3 +2578,8 @@ Formato em `docs/AGENTES.md`.
 - Com o "pode" do Marco: push de 5151af71 (publicação Ready) e chrome-dynasty.vercel.app adicionado aos domínios do projeto gamedevm.
 - Conferido no ar: início, /caramelo/, /chrome-dynasty/, links legais nos dois endereços, botão da demo (instalador responde 200) e 196 arquivos sem erro.
 - Projeto único na Vercel: gamedevm (Root site/gdm-studio). Não remover o domínio chrome-dynasty.vercel.app.
+
+## 2026-12-07 · coordenador · quadro atualizado
+- Pedido do Marco: atualizar o quadro; login Google corrigido por ele no Google Cloud (T-580).
+- 21 linhas fechadas com prova no git/LOG ou substituídas; 6 com status ajustado; resumo "Pendências principais" no topo.
+- Visto: o repositório marcoaluz/dekotora-legends responde como público (API do GitHub). Busca no conteúdo: só chaves falsas de teste. Commit do quadro local, sem push, até o Marco decidir.
