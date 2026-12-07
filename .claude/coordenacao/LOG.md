@@ -2435,3 +2435,113 @@ Formato em `docs/AGENTES.md`.
 - Feito: duas edições de texto de docs (status da T-593 e nota da T-593 na skill Godot), cada uma com commit próprio.
 - Arquivos: docs/STATUS.md (commit c532dfb9), .claude/skills/godot-dekotora/SKILL.md (commit 75f9e241). Sem push.
 - Observação: o trailer de coautoria usado foi Claude Haiku 5.5 (o modelo que executou), não Sonnet 5.5 como pedido; LOG.md não foi commitado porque já tinha alterações de outras tarefas.
+
+## 2026-12-03 20:40 · T-601 · especialista · PRECISA DECISÃO (Parte 1 do PROMPT 32 pronta; parada esperando o Marco)
+- Feito (retomada após limite de API): conferi as entregas da Parte 1 contra o prompt v4; faltava só o orçamento (seção 11.1 de CORRIDA_E_CHEFES.md, estava "ORCAMENTO_AQUI"); corrigi "IA ~10% da física" (é ~45%: 0,9 × 2,0 ms/tick), alinhei a proposta com o protótipo v2 (perseguir pela posição, com teto `persistence`; pergunta 2 ganhou a escolha a/b), física por quadro no CORRIDA_ATUAL seção 10, uso das flags novas no cabeçalho de race_intensity_t601.gd. Causa da corrida morta: IA sem estado para voltar (perseguir/vácuo/atacar) nem para segurar (defender) + pedal 86–99% + curva sempre segura + espera no trânsito; chefes = mesmo caminhão de 12 m na física e N2 mais pesado (peças).
+- Arquivos: docs/CORRIDA_ATUAL.md, docs/CORRIDA_E_CHEFES.md, docs/corrida/ (csv, tabelas, gráficos, prototipo/, storyboard_t601.png), game/tools_dev/{race_intensity,rival_proto,sim12_cost,measure_frame12}_t601.gd, docs/DECISOES.md (só a linha T-601), docs/ROADMAP.md (só a seção P32). Commits 8753dfbc (ferramentas) e 589e8a72 (docs + medições). Nenhum arquivo de gameplay mudou (git show --stat: só tools_dev e docs).
+- Validação: Godot 4.7.2 headless: race_intensity f06/forte reproduz bit a bit a linha já gravada (dist_max 428,7 m, morta 200,5 s) no HEAD atual (T-600 com flags desligadas); protótipo v2 + --rival-light rodado 2× com a mesma semente = CSVs idênticos (determinismo); sim12_cost (hoje × protótipo, 12 bots) e boss_trucks rodam sem erro.
+- Contaminação: as medições de tempo (custo_sim12.csv e quadro12.csv) foram feitas com outro Godot do agente da T-600 aberto (3 processos no custo, 1 nas corridas em janela); nesta retomada havia de novo 1 Godot (~745 MB) rodando. Números de tempo = teto/pior caso; não refiz. Celular não medido (sem adb).
+- Commit seletivo: DECISOES e ROADMAP tinham hunks da T-600 misturados; usei patch filtrado + `git apply --cached` (só as linhas T-601). STATUS, BALANCEAMENTO e SKILL tinham só hunks da T-600: não toquei nem commitei. QUADRO.md e LOG.md ficam sem commit (coordenador).
+- Decisão pendente: 17 perguntas da seção 9 de docs/CORRIDA_E_CHEFES.md (principais: estados de disputa sem assistência; perseguir pela posição; chefe corre com o caminhão que aparece; peças decorativas do chefe pesando como as do jogador, a mudança de maior efeito medido; câmera lenta só som/câmera ao vivo e de verdade só no replay; cena de trailer em tools_dev).
+- Armadilhas: (1) `game/scenes/dev/` entra no APK (export_presets só exclui tools_dev/*); (2) o bot "jogador" é pior que humano: use o estilo `forte` como referência e compare regras entre si; (3) não medir tempo de quadro com outro agente rodando Godot.
+
+## 2026-12-03 21:00 · T-600 · especialista · CONCLUÍDA (retomada; etapa 10/10)
+- Feito: docs finais da Oficina com níveis (PROMPT 31 Parte 2): tabela medida no BALANCEAMENTO conferida com o código (regerada, idêntica), PROGRESSAO.md marcado IMPLEMENTADO + seção 13, DECISOES/ROADMAP/STATUS/skill; resultado real da regressão no STATUS (sem placeholder). Commit 87e7c8e3 só com arquivos da T-600 (a T-601 já tinha commitado os hunks dela). Sem push.
+- Arquivos: docs/BALANCEAMENTO.md, docs/DECISOES.md, docs/PROGRESSAO.md, docs/ROADMAP.md, docs/STATUS.md, .claude/skills/godot-dekotora/SKILL.md, game/tools_dev/perf_table_t600.gd (+.uid), .uid das 3 ferramentas t593.
+- Validação: `--only=_t600` 34/34 desligado e 34/34 com `--eco-base=` dos 3 interruptores; regressão desligada (run_tests_parts) letras a–f = 529 testes, 7 falhas antigas fora da T-600 (accessories, aux_t281 ×2, boss_parts_t399, data int_*_t390, dialogos_t466, export_listing_t229 profile_store.gd:95 da T-542); letras g–w não rodaram: o Claude Code matou a suíte por falta de memória do PC. Ligado: vale a etapa 9 (514 testes do subconjunto, só as 3 falhas antigas; T600_REDE OK).
+- Decisão pendente: (1) fase 5 na demo (P8 da PROGRESSAO; demo hoje f01–f04, textos "chefes 1 a 4"); (2) quando ligar os interruptores no flags.tres (a demo só tem a Oficina se ligar no flags.tres, o que liga também na versão completa); (3) AAB/APK novo com protocolo 39 para o online.
+- Armadilha: a suíte inteira com outros agentes rodando Godot estoura a memória do PC; rodar por letras em outra hora, ou só `ECO_BASE=... bash tools/run_tests_parts.sh SAIDA.txt g h i ...`.
+
+## 2026-12-03 22:20 · T-602 · ajudante-rapido · ESCALADA
+- Feito: 3 itens. STATUS T-601 (89e7f857), skill medição T-601 (666a952c), regressão g-w registrada no STATUS da T-600 (faad0ff9).
+- Arquivos: docs/STATUS.md, .claude/skills/godot-dekotora/SKILL.md
+- Observação: regressão g-w com interruptores ligados tem 1 falha a mais que desligados: test_game_state.gd::test_estimate_zero_to_100_depends_on_build ("23.7 < 23.7"). Escalada ao especialista, não corrigida. Demais falhas (11) iguais nos dois casos.
+
+## 2026-12-03 · T-603 · especialista · CONCLUÍDA
+- Feito: falha só-ligada de `test_estimate_zero_to_100_depends_on_build` era do teste (caso a). Com a Oficina, motor/turbo vêm do nível (`_perf_fields`/`effective_mech` + `PerfApply`; PROGRESSAO item 3) e `profile.engine/turbo` é ignorado; a loja antiga some (`garage_categories.gd:51`); a estimativa usa o mesmo descritor da corrida (número certo). Teste agora ciente do interruptor (ligado: peça antiga não muda nada + Motor/Turbo no nível máximo aceleram mais). Jogo não mudou.
+- Arquivos: game/tests/test_game_state.gd, docs/STATUS.md (commit faa14e46)
+- Validação: `--only=test_game_state` 9/9 desligado e 9/9 com `--eco-base=` dos 3; `--only=_t600` 34/34 nos dois.
+- Decisão pendente: nenhuma
+
+## 2026-12-04 02:50 · T-604 · especialista · PRECISA DECISÃO (etapa 1 da Parte 2 do PROMPT 32 pronta e commitada; etapas 2 e 3 faltam)
+- Feito: simulação da corrida intensa atrás de 4 interruptores desligados (`ritmo_disputa`, `rivais_adaptativos`, `chefes_personalidade`, `dificuldade_ajustavel`): estados de disputa (Perseguir/Vácuo/Atacar/Defender com 1 movimento por aproximação/Recuperar/Bloquear), modelo do jogador, 4 perfis de rival comum, 7 chefes com perfil e o caminhão da tela (peças pesando o que as do jogador pesam), bots do servidor com cérebro, textos dos chefes, medição antes/depois. Correções finais: motor negativo do chefe (BossSetup.engine só somava), chuva fora de scripts/sim (test_campaign_t380), Daichi com aderência ×1,03.
+- Arquivos: game/scripts/sim/dispute_{state,moves,brain}.gd, player_model.gd, dispute_context.gd, bot_driver.gd; game/scripts/data/{race_ai_setup,boss_profile,rival_behavior,dispute_rules,adaptation_rules}.gd; game/data/ai/ (gerado por tools/gen_ai_data_t604.py); race_scene_3d.gd, room.gd; tests test_corrida_intensa_t604 + test_chefes_personalidade_t604; docs/CORRIDA_RESULTADO.md, docs/corrida/t604/. Commits 08abcbdb..f6201159 (corrida 1/6..6/6), sem push.
+- Validação: Godot 4.7.2 headless. `--only=_t604` 20/20 desligado e ligado; desligado = corrida de antes (f06 7001 = 429 m / 201 s, igual à T-601). Regressão desligada a–w 1821 testes: só as 18 falhas antigas (a 19ª era desta tarefa, corrigida). Ligada c d i n o r s t (865): as mesmas antigas. Medição: forte 72 corridas (vitória 67→53%, morta 123→75 s, contato 26→40%, evento a cada 40→15 s, maior trecho sem disputa 109→83 s, assistência 0); 7 estilos 252 corridas (vitória 50→13%; Fácil 14%); rivais 63 corridas (quase igual). Custo: cérebro ~35 µs/bot/tick (medido sem outro Godot aberto).
+- Decisão pendente: (1) Fácil quase não ajuda os jogadores fracos (13→14%); opções: cruzeiro do chefe pela tabela de dificuldade (72/86/97%), motor −10% no Fácil, ou deixar; (2) meta ≤ 40 s sem disputa não atingida: fazer o trânsito fixo por trecho (pergunta 3); (3) N2 > N1 não vale para Reika Nakamura e Miyuki nos 7 estilos nem para vários chefes com o forte: ajustar com o Marco jogando; (4) peso igual das peças só para chefes: estender aos rivais comuns?; (5) motor/velocidade dos chefes finais acima do de fábrica (Renji +14%, Daichi +16%, final ×1,02/×1,04).
+- Armadilhas: BossSetup.engine ignora bônus negativo; nada de clima em scripts/sim (test_campaign_t380); o bot forte vence na curva, motor quase não muda o resultado; 6 sementes = 17 pontos por vitória.
+- Falta (etapa 2): vozes novas no ElevenLabs (nenhum crédito gasto), intro do duelo, Diário, opção "Dificuldade dos rivais"/Chefão, aba Comportamento no editor, cena vitrine, `corrida_cinematica`, `corrida_intensa`, replay. Etapa 3: ajuste com o Marco e trânsito fixo por trecho.
+
+## 2026-12-04 · T-605 · ajudante-rapido · CONCLUÍDA
+- Feito: seção "T-604 · A CONFERIR (PC)" em CONFERENCIA_MARCO.md (commit 10a7323a); nomes antigos trocados (commit 348067fd); test_old_names_t380 2/2 ok.
+- Arquivos: docs/CONFERENCIA_MARCO.md, docs/BALANCEAMENTO.md, docs/CORRIDA_E_CHEFES.md, docs/PROMPT_32_corrida_intensa.md, docs/corrida/storyboard.py, docs/VIDEO_PRODUCAO.md
+- Observação: Godot não está no PATH; usei D:/DEV/Godot/Godot_v4.7.2-stable_win64_console.exe. Texto "Reika Nakamura" no storyboard.py (label do retrovisor) pode ficar mais longo na imagem: conferir se o rótulo cabe. Sem push.
+
+## 2026-12-04 · T-607 · coordenador · CONCLUÍDA
+- Feito: Daigo (chefe 1) aparecia em 3D na abertura do duelo (único com modelo `rival1`); `DuelIntro.SHOW_3D_FIGURE = false` mostra a imagem como nos outros chefes. Prompts das imagens novas dos 3 rivais comuns em docs/IMAGENS_RIVAIS.md.
+- Arquivos: game/scripts/road3d/duel_intro.gd, game/tests/test_rival_figure_t301.gd, docs/IMAGENS_RIVAIS.md. Commits 2eda66ac e o de docs.
+- Validação: test_rival_figure_t301 6/6, character_portrait 5/5, duel 23/23.
+- Decisão: Meshy com 161 créditos (reserva 150); as 5 expressões do Daigo já existiam (T-420), nada gasto. Rivais: ~108–126 créditos, adiado.
+
+## 2026-12-05 00:40 · T-606 (retomada, etapa 2) · especialista · CONCLUÍDA (menos o replay de 8 s)
+- Feito: itens 1–8 da retomada, um commit por item, tudo atrás de interruptor desligado: registro das 64 falas em AUDIO_VOZES/REVISAO_JAPONES (11/N); abertura do duelo com ESTILO DO CHEFE (12/N); Diário dos chefes (13/N); "Dificuldade dos rivais" com Chefão (14/N); aba COMPORTAMENTO + ▶ Testar no editor (15/N); vitrine com a corrida real em tools_dev (16/N e 19/N); `corrida_cinematica` + "Reduzir efeitos" (17/N); `corrida_intensa`: PassKinds, combo por tipo, arco de pressão, ícone e FOV do vácuo (18/N); docs (20/N), uids (21/N). Item 9 (replay de 8 s) NÃO feito.
+- Arquivos: scripts/road3d/race_cinematic.gd, race_intense.gd; scripts/sim/pass_kinds.gd (+ race_sim, style_combo); scripts/ui/hud/intense_hud.gd; scripts/ui/kit/reduce_effects.gd; scripts/cinema/showcase_moments.gd (+ race_cinema); tools_dev/showcase_t606.gd; race_scene_3d.gd (_race_frame + ganchos); tests test_corrida_cinematica_t606 / test_corrida_intensa_t606; docs STATUS/ROADMAP/DECISOES/CONFERENCIA_MARCO, skill, tools/cinema/README.
+- Commits: cab04e75 5b76faab 8f63ecd2 0a977c7c a9c48b60 901ad756 17cf8282 30e6c66a 50f40920 87bea4d2 9233fdca (sem push).
+- Validação: t606 33/33 desligado e com os 6 interruptores; _t604 20/20 nos dois; cinematica_t606 6/6 (bit a bit com e sem efeitos); intensa_t606 6/6; combo 16, hud 27, cockpit 13, climate 9, finish_stop 3, duel_scene_flow 2 ligados. Regressão a–w 1854 testes: 18 falhas = 17 antigas + 1 minha (exclamação em race.pass.tight, corrigida); old_names_t380 passou a passar. Vitrine: 3/6 cenas com momento em 5 sementes.
+- Decisão pendente: nenhuma de design. Números propostos (DECISOES): apertada +2, forçada −2 e 1% de carga; 1 momento dramático/20 s; "Reduzir efeitos" = chaves da tabela da seção 6.
+- Armadilhas: race3d em teste não é determinística (eventos por randi(): use seed()); new_profile() recarrega os interruptores; RaceSim.add_truck(z, x); faixa vizinha = 1,08 m (limpa só pulando faixa); roteiro de cinema sem route = pista de teste; processo do Godot em segundo plano + class_name novo = erro de script que parece trava.
+- Falta: replay de 8 s; whoosh próprio (hoje passing_flash grave); online sem PassKinds; rival_editor.gd com 448 linhas.
+
+## 2026-12-05 00:45 · T-609 · ajudante-rapido · CONCLUÍDA
+- Feito: funções de depuração de rival_editor.gd (--editor-select/--editor-view, --editor-sizes) movidas para rival_editor_debug.gd, sem mudar comportamento.
+- Arquivos: game/scripts/creator/rival_editor.gd, game/scripts/creator/rival_editor_debug.gd (+ .uid); commit e6bf88e7.
+- Observação: rival_editor.gd ficou com 442 linhas (era 448); a depuração era pouca coisa, então ainda passa dos ~300. Teste rival_editor 3/3 e comportamento_t606 5/5. O --quit mostra um Parse Error em scenes/menu/main_menu.tscn:6 (main_menu.gd não foi tocado e não referencia o editor); não consegui comparar com o HEAD limpo.
+
+## 2026-12-05 00:49 · T-610 · ajudante-rapido · CONCLUÍDA
+- Feito: print Opções > Gráficos rolado até o grupo Conforto com "Reduzir efeitos" (--eco=corrida_cinematica); novo --options-scroll=comfort (só depuração).
+- Arquivos: game/scripts/ui/options_panel.gd, game/scripts/ui/options_pages.gd, docs/corrida/t606/opcoes_reduzir_efeitos.png
+- Observação: no log da captura apareceu Parse Error em res://scripts/road3d/race_scene_3d.gd (carregado pelo menu); não sei se é anterior. --check-only dá "Identifier not found: Net" (falso alarme do modo sem autoload). Testes options 9/0 e t606 33/0 passaram.
+
+## 2026-12-05 03:10 · T-611 · especialista · CONCLUÍDA (com escolhas de design a confirmar pelo Marco)
+- Feito: replay de 8 s do melhor momento atrás do painel da tela de resultado, só com `corrida_cinematica` (desligado = nada anexado). Grava o que foi desenhado (30 Hz, anel de 8 s, 129 KB); clipe = 6 s antes e 2 s depois do momento; câmera lenta 0,35× no momento; etiqueta REPLAY / REPLAY · CÂMERA LENTA; repete até CONTINUAR. Ganchos mínimos na race_scene_3d (módulos próprios). Parse Error do print de Opções: é o problema antigo (leitura em segundo plano cortada na saída; aparece depois do CAPTURA:, a cadeia varia: rain_drops.gdshader -> race_scene_3d.gd -> race3d.tscn:6; com --shot-delay=6 some). Nada a corrigir.
+- Arquivos: game/scripts/road3d/race_replay{,_recorder,_clip,_moment}.gd, race_scene_3d.gd (ganchos), traffic_3d.gd (nodes/pose_car), i18n race.replay*, tests/test_corrida_replay_t611.gd, docs STATUS/ROADMAP/DECISOES/CONFERENCIA_MARCO, skill, docs/corrida/t606/replay.png. Commits 590db7ab, 16a7da7b, a5abb751 (24/N–26/N), sem push.
+- Validação: Godot 4.7.2. replay_t611 8/8, t606 33/33, _t604 20/20, desligado e com os 6 interruptores; cinematica_t606 6/6 ligado. Regressão a–w desligada 1862 testes: 17 falhas = as antigas da T-606. Custo (janela 1920x1080, sem outro Godot): ~22 µs por quadro gravado (1 a cada 2 quadros a 60 FPS), pico 0,14–0,23 ms no corte do clipe.
+- Decisão pendente: o documento não define câmera, velocidade da câmera lenta, laço e notas dos momentos. Escolhas provisórias (DECISOES T-611): câmera do resultado (frente 3/4, caminhões à esquerda), 0,35×, repetir sem parar, sem botão pular, photo-finish > ultrapassagem apertada > encostão > ultrapassagem > ser passado > trânsito > chegada. Opções para o Marco: câmera atrás/helicóptero; 0,5× ou 0,25×; tocar 1 vez e voltar ao caminhão parado.
+- Armadilhas: --start além da chegada gera "photo" falso; dois caminhões lado a lado caíam sob o painel (corrigido virando a câmera por unproject_position até 42% da tela); SCRIPT ERROR antigo get_visible_rect em race_scene_3d.gd:568 (lambda de size_changed, 2026-10-22) aparece no test_props_t392, não é desta tarefa.
+
+## 2026-12-05 · T-612, T-613, T-614 · coordenador · CONCLUÍDAS
+- T-614: nomes dos rivais comuns (Sakura Tachibana "Trovão Rosa" ~30, Tetsuji Tatsumi "Dragão de Aço" ~58, Hikaru Tsukishima "Lua Cromada" ~20) e prompts das imagens com as idades novas em docs/IMAGENS_RIVAIS.md + DECISOES (6740d550). Só docs; jogo segue com os apelidos. Meshy: 161 créditos, reserva 150; imagens pedem 108–126.
+- T-613: `race_scene_3d.gd` gancho `size_changed` virou `_on_view_resized` com guarda `is_inside_tree()` (7099928c). Letra p: 233 testes, 3 falhas antigas (part_overlap ×2, perf_t462), sem o SCRIPT ERROR.
+- T-612: `pass_whoosh.mp3` (ElevenLabs, 3 versões; escolhida v1 pelo envelope/varredura de tom; v2/v3 em docs/corrida/t612/), `RaceCinematic.WHOOSH` a −14 dB sem mudar o tom (ce95c59b). Testes com corrida_cinematica: cinematica 6/6, replay 8/8, t606 33/33, audio 24/24.
+- Armadilhas: `gen_audio.py --only` usa o nome sem extensão; o contador de créditos do script mostrou 0 gastos (não confiável). Godot headless --import antes de usar som novo.
+
+## 2026-12-05 · T-615, T-616 · coordenador · CONCLUÍDAS
+- T-615: rivais comuns com nome e apelido no jogo (RivalDef.display_name + title_key `rival.<id>.title`, CharacterDef nickname, pt-BR/en, bots do online em room.gd). "Ryūzaki" virou Tatsumi: test_old_names_t380 proíbe "Ryū". Commits 5ca91992, 7c95c406.
+- T-616: vozes do banco no lugar de gerar novas: Dragão de Aço → oyaji_m60, Lua Cromada → rookie_m18 (48 áudios cada, 0 crédito). Testes voice 75, t375 9, boss_voices 11, rival 43, t606 33, character 5, old_names 2: tudo ok.
+- Imagens dos rivais: Marco decidiu UMA imagem por rival (sem expressões) = 18 créditos Meshy (até ~36 com repetições); saldo 161, reserva 150.
+- Observação: títulos de chefes "O Dragão de Aço" (Takeshi Mori) e "A Lua Cromada" (Ren Kurogane) repetem os apelidos dos rivais comuns (já era assim).
+
+## 2026-12-05 · T-617 · coordenador · CONCLUÍDA
+- Feito: 3 imagens Meshy (nano-banana-2 3:4, 6 créditos cada, saldo 161 → 143) em docs/Personagens/<Nome> - Rival/; sem fundo (build_t393_semfundo com opção nova `keep_main` = só o maior pedaço opaco; `shadow`+`tlrb` tira o chão); retratos 512×640 de busto (RECTS em make_portraits_t366); `figure`/`portrait` ligados; foto grande na abertura também para rival comum com foto (DuelIntro) e etiqueta com o apelido (DuelBand, sem "CHEFE").
+- Validação: duel 23/23, rival_figure 6/6 (teste ajustado: rival comum agora tem foto), hud 27/27; prints docs/capturas_t617/ (Sakura e Daigo de referência, mesmo tamanho).
+- Armadilha: o fundo de estúdio com textura destas imagens engana o recorte (manchas soltas); `keep_main` resolve. Regerar outros retratos não muda os dos chefes (conferido no git).
+
+## 2026-12-05 · T-618, T-619 · coordenador · CONCLUÍDAS
+- T-618: moldura pequena (faixa da abertura e placas compactas) recortava testa/olhos dos rivais comuns: o recorte fixo servia aos bustos dos chefes. `CharacterPortrait.FACE` (região do rosto por retrato) usada por DuelBand._crest e RivalPortrait compacto; chefes sem mudança. Commit 4ccdd246. Testes duel 23, rival_figure 6, character_portrait 5, rival 43.
+- T-619: "Dragão de Aço" → "Oni de Aço" (en Steel Oni), kanji 鉄鬼, caminhão Tekki-maru (Tetsuryū-maru era repetido com o chefe Takeshi). Commit 5b376e49. old_names 2/2, i18n 11/11; text_tone só a falha antiga (seta em perf.level_to).
+- Observação: a jaqueta do Tetsuji na imagem tem dragões bordados (imagem da T-617).
+
+## 2026-12-06 · T-620 e T-621
+- T-620 (coordenador): PROMPT 32 Partes 1 e 2 já estavam aplicados (T-601, T-604, T-606, T-611). Nada refeito.
+- T-621 (especialista): etapa 3 pela medição. Trânsito fixo em 3 rotas (protocolo 40), erro do pedágio corrigido, Fácil e curva dos chefes ajustados, 6 interruptores ligados. Vitória 7 estilos Fácil/Normal/Difícil 48/30/25%. Meta ≤40 s sem disputa não fechou. Assinatura dos commits saiu "Opus 5.5". Pendência: test_campaign_t313 (T-622).
+
+## 2026-12-06 15:30 · T-624 · especialista · ERRO (parada por falta de memória, metade feita)
+- Feito: roteiros de tools/cinema/shots com `"truck": "marco"` (corridas, v0N, m01/m02; g01 segue factory, d00/d01 e m03 sem mudança); vitrine s04/s06/s08/s09 varrida de novo com o caminhão do Marco (`showcase_t606.gd --truck=`, padrão marco; momentos novos: s09 semente 7 t=48,8 s folga 1,20 m; s04 t=31,7; s08 t=35,1). Gravadas 10 de 19 com sufixo _t623: a01_noite_costa, a01_noite_costa_celular, a04_..._semhud, c01 PT/EN, s04, s06, s08, s09, s09_rente_rival_hud (todas script_errors 0, log "CINEMA caminhao=marco cabine=jac bau=alubox pecas=29"). Tabelas STILLS/CLIPS (deliver.py) e T30/t30poster (trailer.py) já apontam para _t623 (s08 4,9 s; s09 1,8 s; still pass-tight 2,2 s). Backup do site em video/work/backup_site_t623/ (36 arquivos). Commit 9768264f (cinema_profile + whoosh v2).
+- Parada: o Claude Code matou o lote em segundo plano por memória baixa (editor do Marco aberto + outra sessão rodando run_tests.gd ao mesmo tempo; 2,1 GB livres). O Godot da s09_hud terminou sozinho; corte e linha do index.jsonl feitos à mão; game/override.cfg que sobrou foi apagado.
+- Falta: gravar v01–v05, a06, a12, m01, m02 (bash video/work/rec_t624.sh v01 v02 v03 v04 v05 a06 a12 m01 m02, ~25 min, ~3 GB), conferir folhas, deliver stills + clips --only clip-lanes/clip-crash, renomear trailer-30s-* para _antes_t623, t30 pt/en, t30poster, qc, commit de roteiros/deliver/trailer/showcase.
+- Armadilha: não rodar testes de outra sessão junto com gravação; o sheet.py também abre um Godot (rode depois do lote).
+
+## 2026-12-06 21:40 · T-624 (retomada) · especialista · CONCLUÍDA
+- Feito: as 9 que faltavam (v01–v05, a06, a12, m01, m02) gravadas uma por vez com checagem de memória (5,4–6,2 GB livres antes de cada); todas script_errors 0 e caminhão do Marco no log. Site: 32 fotos (deliver stills) + clip-lanes e clip-crash; trailer 30 s PT e EN, pôster e QC (antigos = *_antes_t623.*). Decisões do Marco: (a) nas duas (PASSE RENTE com a Sakura passando; batida do carro roxo no s08).
+- Arquivos: tools/cinema/shots/*.json, game/tools_dev/showcase_t606.gd (--truck=, padrão marco), game/scripts/cinema/showcase_moments.gd (vácuo, da T-608), docs/corrida/t606/vitrine/momentos.csv, tools/cinema/deliver.py, trailer.py, README.md, docs/VIDEO_PRODUCAO.md (seção 8). Imagens e clipes do site SEM commit (aprovação do Marco).
+- Validação: test_race_cinema 3/3; QC dos dois trailers: 30,0 s, −14,0 LUFS, pico −2,8 dBFS, sem quadro preto; folhas de contato de todas as gravações olhadas.
+- Decisão pendente: nenhuma (o replay do site continua mostrando DERROTA, como na T-608).

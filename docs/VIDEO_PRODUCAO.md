@@ -169,3 +169,14 @@ Quadros pretos só nas cartelas de propósito (41–44 s "7 chefes. 12 fases."; 
 pico −1,5 dBFS; 15 s = −14,9 LUFS; vertical = −14,2 LUFS. Sem FPS/depuração; textos inteiros. Duração exata 75,0 / 15,0 / 20,0 s.
 Pontos fracos conhecidos: letreiros do terço de baixo caem perto da legenda de fala do rival em 2 tomadas; a batida acontece
 um pouco de lado; o letreiro "KAIDO GARAGE" aparece no giro da garagem (fica, decisão do Marco).
+
+## 8. T-624 (2026-12-06): site e trailer de 30 s com o caminhão do Marco
+
+Roteiros com `"truck": "marco"` (caminhão salvo no perfil real, Raio de Osaka: cabine jac, baú alubox, 29 peças), rivais
+arrumados pelo Marco e whoosh v2. 19 gravações novas com sufixo `_t623` em `video/raw/` (as antigas ficaram), mesmas
+configurações da T-608 (1920x1080; celular 2400x1080; a06/a12/m01/m02 em 2560x1440). A vitrine (s04, s06, s08, s09) foi
+varrida de novo com esse caminhão: s09 = a Sakura passa rente (1,20 m) aos 48,8 s; s08 = batida de um carro roxo ao lado
+no vácuo; o T30 e a foto `pass-tight` mudaram de segundo (tabelas em `deliver.py`/`trailer.py`). Site: 32 fotos e
+`clip-lanes`/`clip-crash` refeitos (backup em `video/work/backup_site_t623/`), sem commit até o Marco aprovar. Trailer:
+`video/work/trailer-30s-{pt,en}.mp4` (30,0 s, −14 LUFS, sem quadro preto), pôster e folhas `_qc.png`; os anteriores
+ficaram `*_antes_t623.*`. Roteiro das gravações: `video/work/rec_t624.sh`.
