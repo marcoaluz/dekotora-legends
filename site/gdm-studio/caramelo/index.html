@@ -107,10 +107,10 @@ h3{margin:0;font:900 1.35rem/1.1 var(--f-title);color:var(--ink)}
 .demo-head b{font:900 1.15rem/1.1 var(--f-title)}
 .board{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:6px solid var(--wood);box-shadow:inset 0 0 0 2px var(--wood-dk),0 8px 18px rgba(0,0,0,.2);background:#5f9a4c;touch-action:manipulation}
 .cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)}
-.cell{position:relative;background:#6aa553;box-shadow:inset 0 0 0 1px rgba(30,60,20,.18)}
-.cell:nth-child(odd){background:#629e4c}
-.cell.rock{background:radial-gradient(60% 55% at 50% 55%,#a9a39a,#7b756d 70%,#5e5952);box-shadow:inset 0 0 0 1px rgba(30,60,20,.18),inset 0 -6px 0 rgba(0,0,0,.18)}
-.cell.river{background:linear-gradient(180deg,#5aa7c0,#3b8aa6)}
+.cell{position:relative;background:#6aa553 url("../assets/cl-tile-mata.webp") center/cover;box-shadow:inset 0 0 0 1px rgba(30,60,20,.18)}
+.cell:nth-child(odd){filter:brightness(.95)}
+.cell.rock{background:#8a847b url("../assets/cl-tile-pedra.webp") center/cover;box-shadow:inset 0 0 0 1px rgba(30,60,20,.18),inset 0 -6px 0 rgba(0,0,0,.18)}
+.cell.river{background:#4a9ab4 url("../assets/cl-tile-rio.webp") center/cover}
 .cell.hit{animation:hit .5s ease-out}
 .cell.bark::after,.cell.swirl::after{content:"";position:absolute;inset:6%;border-radius:10px;opacity:.85}
 .cell.bark::after{background:rgba(255,211,106,.75);box-shadow:0 0 12px #ffd36a}
@@ -345,9 +345,9 @@ footer a{color:#fff}
   <div class="wrap">
     <span class="eyebrow" data-i18n="now.eye">Diário de desenvolvimento</span>
     <h2 id="now-t" data-i18n="now.h">Em que pé está</h2>
-    <p class="intro" data-i18n="now.intro">O jogo é um protótipo jogável. As regras, as fases e a interface estão prontas; a arte final está chegando aos poucos e ninguém de fora jogou ainda.</p>
+    <p class="intro" data-i18n="now.intro">O jogo é um protótipo jogável. As regras, as fases e a interface estão prontas; a arte final já chegou ao tabuleiro das dez primeiras fases e ninguém de fora jogou ainda.</p>
     <div class="now">
-      <figure class="phone"><img src="../assets/cl-proto-480.webp" width="480" height="1067" alt="Tela do protótipo: tabuleiro verde 6×6 com peças marcadas por letras e o aviso COMBO x2" data-i18n-alt="now.alt" loading="lazy"><figcaption data-i18n="now.cap">Como o jogo está hoje: arte provisória, feita de formas e letras.</figcaption></figure>
+      <figure class="phone"><img src="../assets/cl-proto-480.webp" width="480" height="1067" alt="Tela do jogo: tabuleiro 6×6 em aquarela, com Caramelo, Saci, Iara e quatro invasores" data-i18n-alt="now.alt" loading="lazy"><figcaption data-i18n="now.cap">Como o jogo está hoje: as dez fases de introdução já com a arte nova. Os capítulos ainda usam arte provisória.</figcaption></figure>
       <div>
         <div class="lists">
           <div class="card ok"><h3 data-i18n="now.okh">Pronto</h3><ul>
@@ -357,7 +357,7 @@ footer a{color:#fff}
             <li data-i18n="now.ok4">Interface completa no formato de celular em pé</li>
           </ul></div>
           <div class="card todo"><h3 data-i18n="now.todoh">Em andamento</h3><ul>
-            <li data-i18n="now.td1">Arte final em aquarela: personagens e menu já aprovados, o resto em produção</li>
+            <li data-i18n="now.td1">Arte final em aquarela: fases de introdução prontas; capítulos e animações de ação em produção</li>
             <li data-i18n="now.td2">Sons do jogo</li>
             <li data-i18n="now.td3">Primeiro teste com jogadores</li>
           </ul></div>
@@ -368,6 +368,7 @@ footer a{color:#fff}
           <li><time datetime="2026-12-03">03/12/2026</time><span data-i18n="tl.3">Capítulo 2, O Rio.</span></li>
           <li><time datetime="2026-12-05">05/12/2026</time><span data-i18n="tl.4">Capítulo 3, O Interior, e Desafio do Dia.</span></li>
           <li><time datetime="2026-12-06">06/12/2026</time><span data-i18n="tl.5">Primeiros personagens com a arte final.</span></li>
+          <li><time datetime="2026-12-07">07/12/2026</time><span data-i18n="tl.6">Personagens animados no tabuleiro das dez primeiras fases.</span></li>
         </ol>
         <p class="honest" data-i18n="now.honest">Ainda não há data de lançamento, preço nem loja definidos. Quando houver, aparece aqui primeiro.</p>
       </div>
@@ -416,11 +417,11 @@ footer a{color:#fff}
     "cap.2n":"Chapter 2 · 20 stages","cap.2h":"The River","cap.2p":"Water, polluted river and guardians who only live in it.",
     "cap.3n":"Chapter 3 · 20 stages","cap.3h":"The Backlands","cap.3p":"Day and night: at night, the Werewolf hits three times as hard.",
     "now.eye":"Development log","now.h":"Where it stands",
-    "now.intro":"The game is a playable prototype. Rules, stages and interface are done; the final art is arriving bit by bit and nobody outside has played it yet.",
-    "now.alt":"Prototype screen: green 6×6 board with pieces marked by letters and a COMBO x2 message","now.cap":"How the game looks today: placeholder art made of shapes and letters.",
+    "now.intro":"The game is a playable prototype. Rules, stages and interface are done; the final art has reached the board in the first ten stages and nobody outside has played it yet.",
+    "now.alt":"Game screen: watercolor 6×6 board with Caramelo, Saci, Iara and four invaders","now.cap":"How the game looks today: the ten intro stages already use the new art. The chapters still use placeholder art.",
     "now.okh":"Done","now.ok1":"Rules and 12 guardians working","now.ok2":"60 stages in 3 chapters, plus 10 intro stages","now.ok3":"Stars, day and night, Daily Challenge","now.ok4":"Full interface in portrait phone format",
-    "now.todoh":"In progress","now.td1":"Final watercolor art: characters and menu approved, the rest in production","now.td2":"Game sounds","now.td3":"First test with players",
-    "log":"Milestones","tl.1":"First playable prototype.","tl.2":"Chapter 1, The Forest.","tl.3":"Chapter 2, The River.","tl.4":"Chapter 3, The Backlands, and Daily Challenge.","tl.5":"First characters in final art.",
+    "now.todoh":"In progress","now.td1":"Final watercolor art: intro stages done; chapters and action animations in production","now.td2":"Game sounds","now.td3":"First test with players",
+    "log":"Milestones","tl.1":"First playable prototype.","tl.2":"Chapter 1, The Forest.","tl.3":"Chapter 2, The River.","tl.4":"Chapter 3, The Backlands, and Daily Challenge.","tl.5":"First characters in final art.","tl.6":"Animated characters on the board in the first ten stages.",
     "now.honest":"There is no release date, price or store yet. When there is, it shows up here first.",
     "foot.alt":"GDM Game Development Studio, back to home","foot.c":"Contact:","foot.p":"© 2026 GDM Game Development Studio. No cookies, no tracking."
   };
