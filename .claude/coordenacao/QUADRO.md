@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-625 | Foto `crash` com a batida de verdade e foto `replay` sem o painel de DERROTA; commit das imagens e clipes do site (Marco 2026-12-07: "pode fazer o recomendado") | Marco | médio | coordenador | concluída (local, sem publicar; o trailer da página ainda é o antigo de 75 s) | 2026-12-07 | 2026-12-07 |
 | T-624 | Regravar as tomadas do site e do trailer de 30 s do canal (T-608) com o caminhão do Marco, os rivais arrumados por ele e o whoosh v2; refazer stills, clipes e trailer PT/EN; nada publicado | Marco 2026-12-06 | difícil | especialista | concluída (19 gravações _t623, site local sem commit aguardando o Marco, trailer 30 s PT/EN) | 2026-12-06 | 2026-12-06 |
 | T-623 | Preset de cinema `"truck": "marco"` (copia o caminhão do perfil real, Raio de Osaka, para o perfil descartável do cinema) + whoosh v2 no jogo (Marco: "v2 funcionou melhor") | Marco 2026-12-06 | médio | coordenador | concluída (cinema_profile.gd; testado: cabine jac, baú alubox, 29 peças; sem commit) | 2026-12-06 | 2026-12-06 |
 | T-622 | Delegado da T-621: corrigir test_campaign_t313 (rival_urban agora tem foto) e STATUS.md "protocolo 39" → "protocolo 40 (T-621)" na seção Oficina | T-621 | fácil | ajudante-rapido | concluída (commit 6803a214) | 2026-12-06 | 2026-12-06 |

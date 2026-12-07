@@ -38,8 +38,8 @@ STILLS = [
     ("s09_rente_rival_t623", 2.2, "pass-tight", [(1600, 900), (960, 540)]),
     ("s04_duelo_chuva_t623", 2.0, "rain-duel", [(1600, 900), (960, 540)]),
     ("a04_chuva_viaduto_tunel_semhud_t623", 17.0, "tunnel", [(1600, 900), (960, 540)]),
-    ("a01_noite_costa_t623", 18.0, "crash", [(1600, 900), (960, 540)]),
-    ("v05_replay_t623", 33.0, "replay", [(1600, 900), (960, 540)]),
+    ("a01_noite_costa_t623", 20.25, "crash", [(1600, 900), (960, 540)]),          # batida de lado, faiscas
+    ("v05_replay_t623", 33.0, "replay", [(1600, 900), (960, 540)], "874:492:0:410"),   # sem o painel (como no trailer)
 ]
 
 # (gravacao, inicio s, fim s, nome no site, opcoes)
@@ -65,7 +65,7 @@ def src(name):
 
 
 def stills(dry, only=""):
-    for name, t, out, sizes in STILLS:
+    for name, t, out, sizes, *crop in STILLS:          # 5th item (optional): ffmpeg crop "w:h:x:y" before scaling
         if not out.startswith(only):
             continue
         s = src(name)
@@ -75,6 +75,8 @@ def stills(dry, only=""):
         for w, h in sizes:
             dest = os.path.join(SITE_A, "%s-%d.webp" % (out, w))
             vf = "scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d" % (w, h, w, h)
+            if crop:
+                vf = "crop=%s,%s" % (crop[0], vf)
             run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-ss", "%.3f" % t, "-i", s, "-frames:v", "1",
                  "-vf", vf, "-c:v", "libwebp", "-quality", "85", dest], dry)
             print("CAPTURA", os.path.basename(dest), "de", name, "t=%.1f" % t)

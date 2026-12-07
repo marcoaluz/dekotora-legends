@@ -2545,3 +2545,8 @@ Formato em `docs/AGENTES.md`.
 - Arquivos: tools/cinema/shots/*.json, game/tools_dev/showcase_t606.gd (--truck=, padrão marco), game/scripts/cinema/showcase_moments.gd (vácuo, da T-608), docs/corrida/t606/vitrine/momentos.csv, tools/cinema/deliver.py, trailer.py, README.md, docs/VIDEO_PRODUCAO.md (seção 8). Imagens e clipes do site SEM commit (aprovação do Marco).
 - Validação: test_race_cinema 3/3; QC dos dois trailers: 30,0 s, −14,0 LUFS, pico −2,8 dBFS, sem quadro preto; folhas de contato de todas as gravações olhadas.
 - Decisão pendente: nenhuma (o replay do site continua mostrando DERROTA, como na T-608).
+
+## 2026-12-07 · T-625 · coordenador · CONCLUÍDA
+- Feito: `crash` agora aos 20,25 s (batida de lado); `replay` recortado "874:492:0:410" (deliver.py stills ganhou o 5o item opcional de recorte); imagens e clipes do site commitados, sem push e sem publicar.
+- Tentativa: v05 com start_speed=32 continuou em DERROTA (o piloto do --demo=close encosta no rival); gravação extra apagada.
+- Pendente: index.html ainda mostra o trailer-pt.mp4 antigo (75 s) e não usa duel-*, pass-tight, rain-duel, tunnel, crash e replay; ajustes dos rivais do Marco (game/data/rivals/*.tres) sem commit.
