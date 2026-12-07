@@ -12,3 +12,6 @@
 
 # PNG de sprite são pequenos: ficam no Git normal
 *.png binary
+
+# Fontes dos sites ficam no Git normal: a Vercel não baixa o LFS por padrão
+site/**/*.ttf -filter -diff -merge -text
