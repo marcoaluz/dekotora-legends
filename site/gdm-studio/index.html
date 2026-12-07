@@ -6,12 +6,13 @@
 <title>GDM Game Development Studio · Selecione o jogo</title>
 <meta name="description" content="GDM Game Development Studio: estúdio independente com dois jogos em desenvolvimento, Chrome Dynasty: Truck Dekotora e Caramelo e os Lendários. Escolha o jogo e entre no mundo dele.">
 <meta name="theme-color" content="#05060b">
-<!-- Quando o site tiver endereço, troque "assets/og-gdm.jpg" pela URL completa (https://SEU-SITE/assets/og-gdm.jpg) e preencha og:url. -->
+<!-- A prévia em redes sociais precisa do endereço completo do site. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GDM Game Development Studio">
 <meta property="og:title" content="GDM Game Development Studio">
 <meta property="og:description" content="Dois jogos em desenvolvimento: a noite neon de Kantō e a mata em aquarela. Escolha o seu.">
-<meta property="og:image" content="assets/og-gdm.jpg">
+<meta property="og:url" content="https://www.gamedevm.com/">
+<meta property="og:image" content="https://www.gamedevm.com/assets/og-gdm.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo GDM entre uma estrada noturna com caminhão Dekotora e uma mata em aquarela">
@@ -325,7 +326,7 @@ footer nav a{color:var(--silver);padding:6px 0}
         <p data-i18n="cd.p">Corrida arcade de caminhões japoneses decorados. Cromo, neon e diesel nas estradas de Kantō: pegue o frete, vença o rival no meio do trânsito e transforme o caminhão numa obra de arte.</p>
         <div class="hud-row">
           <div class="chips"><span class="chip live" data-i18n="cd.c1">Demo 0.1 em teste</span><span class="chip">Android</span><span class="chip">Windows</span></div>
-          <a class="enter" href="https://chrome-dynasty.vercel.app/" data-enter="cd"><span data-i18n="cd.enter">Entrar no site do jogo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l8 6-8 6z"/></svg></a>
+          <a class="enter" href="/chrome-dynasty/" data-cd data-enter="cd"><span data-i18n="cd.enter">Entrar no site do jogo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l8 6-8 6z"/></svg></a>
         </div>
       </div>
       <div id="hud-cl" aria-hidden="true">
@@ -373,7 +374,7 @@ footer nav a{color:var(--silver);padding:6px 0}
             <li><time datetime="2026-12-01">01/12/2026</time><span data-i18n="cd.l4">Site do jogo no ar.</span></li>
             <li><time datetime="2026-12-05">05/12/2026</time><span data-i18n="cd.l5">Corridas mais disputadas e replay do melhor momento na tela de resultado.</span></li>
           </ol>
-          <a class="go" href="https://chrome-dynasty.vercel.app/" data-enter="cd"><span data-i18n="cd.go">Site do Chrome Dynasty</span> ▸</a>
+          <a class="go" href="/chrome-dynasty/" data-cd data-enter="cd"><span data-i18n="cd.go">Site do Chrome Dynasty</span> ▸</a>
         </div>
       </article>
 
@@ -442,7 +443,7 @@ footer nav a{color:var(--silver);padding:6px 0}
   <div class="wrap">
     <img src="assets/gdm-logo-256.webp" width="256" height="158" alt="GDM Game Development Studio" loading="lazy">
     <nav aria-label="Jogos" data-i18n-aria="nav.games">
-      <a href="https://chrome-dynasty.vercel.app/">Chrome Dynasty</a>
+      <a href="/chrome-dynasty/" data-cd>Chrome Dynasty</a>
       <a href="caramelo/index.html" data-keep-lang>Caramelo e os Lendários</a>
     </nav>
     <p data-i18n="foot">© 2026 GDM Game Development Studio. Este site não usa cookies nem rastreamento.</p>
@@ -531,7 +532,10 @@ footer nav a{color:var(--silver);padding:6px 0}
     meta.content = g === "cd" ? "#160616" : g === "cl" ? "#0f2418" : "#05060b";
   }
   select("");
-  function urlFor(g){ return g === "cd" ? "https://chrome-dynasty.vercel.app/" : "caramelo/index.html" + (lang === "en" ? "?lang=en" : ""); }
+  /* no ar o jogo fica em /chrome-dynasty/ (ver vercel.json); aberto direto do disco, usa o endereço antigo */
+  var CD = location.protocol === "file:" ? "https://chrome-dynasty.vercel.app/" : "/chrome-dynasty/";
+  document.querySelectorAll("a[data-cd]").forEach(function(a){ a.href = CD; });
+  function urlFor(g){ return g === "cd" ? CD : "caramelo/index.html" + (lang === "en" ? "?lang=en" : ""); }
   var warp = document.querySelector(".warp"), warping = false;
   function enter(g){
     if (warping) return;

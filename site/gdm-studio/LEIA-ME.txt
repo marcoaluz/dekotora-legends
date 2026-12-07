@@ -12,7 +12,7 @@ Esta pasta é o site completo. Não precisa instalar nada nem compilar (HTML, CS
 Para ver no seu computador
 --------------------------
 Dê dois cliques no index.html. Funciona direto do disco, sem internet (só o botão do Chrome Dynasty
-precisa de internet, porque leva ao site do jogo, https://chrome-dynasty.vercel.app).
+precisa de internet, porque leva ao site do jogo na internet).
 
 Como funciona a tela "SELECIONE O JOGO"
 ---------------------------------------
@@ -22,16 +22,15 @@ Como funciona a tela "SELECIONE O JOGO"
 - Botão PT / EN no topo troca o idioma (o padrão é português). O idioma vai junto no link entre as páginas.
 - Para abrir já com um jogo escolhido: index.html?jogo=cd (Chrome Dynasty) ou index.html?jogo=cl (Caramelo).
 
-Para colocar na internet (quando o Marco decidir)
--------------------------------------------------
-Envie a pasta inteira (index.html, caramelo/, assets/, vercel.json) para a hospedagem.
-Na Vercel: crie um projeto novo apontando para esta pasta (ou "vercel deploy" dentro dela).
-Atenção: o plano grátis da Vercel é só para uso não comercial. Alternativas: Netlify ou Cloudflare Pages.
-
-Depois de ter o endereço (para a prévia no WhatsApp, Facebook, X):
-- index.html: procure  assets/og-gdm.jpg  e troque por  https://SEU-ENDERECO/assets/og-gdm.jpg
-- caramelo/index.html: procure  ../assets/og-caramelo.jpg  e troque por  https://SEU-ENDERECO/assets/og-caramelo.jpg
-As redes sociais só mostram a imagem com o endereço completo.
+Na internet: https://www.gamedevm.com/
+--------------------------------------
+- Projeto próprio na Vercel, ligado ao GitHub, com "Root Directory" = site/gdm-studio .
+  Cada envio (push) para o GitHub publica sozinho.
+- O jogo aparece em https://www.gamedevm.com/chrome-dynasty/ . Os arquivos continuam no projeto "chrome-dynasty"
+  da Vercel; o vercel.json daqui só busca de lá. NÃO apague o projeto chrome-dynasty: além disso, o jogo já
+  instalado abre os termos, a privacidade e a exclusão de conta em https://chrome-dynasty.vercel.app/legal/ .
+- /legal/... e /baixar/demo-pc também funcionam neste domínio (redirecionados no vercel.json).
+- Atenção: o plano grátis da Vercel é só para uso não comercial.
 
 Textos
 ------

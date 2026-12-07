@@ -5,6 +5,7 @@ Mais recente no topo. Status: `fila` · `em andamento` · `escalada` · `precisa
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-628 | Colocar o site da GDM em www.gamedevm.com, com o Chrome Dynasty abaixo (/chrome-dynasty/), e enviar ao GitHub para configurar na Vercel (Marco 2026-12-07) | Marco | médio | coordenador | precisa Marco (criar o projeto na Vercel e mover o domínio) | 2026-12-07 | |
 | T-627 | Trocar o trailer da página do Chrome Dynasty (75 s) pelo novo de 30 s e commitar os caminhões dos rivais arrumados pelo Marco ("sim trocar pelo novo") | Marco 2026-12-07 | médio | coordenador | concluída (local, sem publicar; versões 15 s e vertical ainda antigas) | 2026-12-07 | 2026-12-07 |
 | T-626 | Site da empresa GDM (principal): logo, sobre o Marco, os dois jogos em desenvolvimento (Chrome Dynasty e Caramelo e os Lendários) e direcionar para o site de cada jogo; algo inovador (Marco 2026-12-07) | Marco | difícil | especialista | concluída (site/gdm-studio: estúdio com SELECIONE O JOGO + página do Caramelo, PT/EN, capturas em _capturas; local, sem publicar; "sobre" é rascunho para o Marco) | 2026-12-07 | 2026-12-07 |
 | T-625 | Foto `crash` com a batida de verdade e foto `replay` sem o painel de DERROTA; commit das imagens e clipes do site (Marco 2026-12-07: "pode fazer o recomendado") | Marco | médio | coordenador | concluída (local, sem publicar; o trailer da página ainda é o antigo de 75 s) | 2026-12-07 | 2026-12-07 |
