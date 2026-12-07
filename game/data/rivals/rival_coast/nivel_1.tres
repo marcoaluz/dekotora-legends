@@ -4,23 +4,104 @@
 
 [resource]
 script = ExtResource("1_6nfua")
-body = "pinkbox"
-cab = "flat_wide"
+body = "base"
+cab = "flat_quad"
 installed = {
-"andon": "deck_led_cyan",
-"box_light_l": "boxlight_dash_l",
-"box_light_r": "boxlight_dash_r",
-"box_light_top": "boxlight_dash_top",
-"front_bumper": "fb_fan_stripe",
-"mural": "mural_geisha_pinkbox",
-"rear_bumper": "rb_neon_rows",
-"rear_paint": "rearpaint_bijin",
+"andon": "deck_led_box",
+"aux_lights": "aux_led_bar",
+"box_light_l": "boxlight_bulb_l",
+"box_light_r": "boxlight_bulb_r",
+"box_light_rear": "boxlight_bulb_rear",
+"box_light_top": "boxlight_bulb_top",
+"cargo_sign": "csign_neon",
+"exhaust_stacks": "stack_shield_chrome",
+"fenders": "fender_extension",
+"front_bumper": "fb_box_steps",
+"front_lip": "lip_led_wing",
+"grille": "grille_panel_louver",
+"horn": "horn_triple",
+"hubcaps": "hub_chrome",
+"interior": "interior_chandelier",
+"ladder": "ladder_neon",
+"mirror_stay": "mirror_stay_box",
+"mural": "wall_anime_lua",
+"plate": "plate_wing_rear",
+"plate_front": "plate_wing_front",
+"rear_bumper": "rb_square_grid",
+"rear_paint": "wallrear_anime_neon_a",
 "rocket": "rocket_neon_dash",
-"roof_paint": "roofpaint_07",
-"side_skirts": "skirt_neon_twin",
-"underglow": "underglow_tube",
-"visor": "visor_v_chevron"
+"roof_box": "roofcyl_horns",
+"roof_paint": "roofpaint_02",
+"side_skirts": "skirt_neon_arch",
+"steps": "step_metal_led",
+"underglow": "underglow_dash",
+"visor": "visor_v_step"
 }
-paint = "#ff6fb1"
-cab_paint = "#ff6fb1"
+part_style = {
+"aux_led_bar": {
+"color": "roxo_rosa"
+},
+"boxlight_bulb_l": {
+"color": "rosa_branco"
+},
+"boxlight_bulb_r": {
+"color": "rosa_branco"
+},
+"boxlight_bulb_rear": {
+"color": "rosa_branco"
+},
+"boxlight_bulb_top": {
+"color": "rosa_branco"
+},
+"csign_neon": {
+"pos": "rear"
+},
+"deck_led_box": {
+"color": "rosa_branco",
+"pattern": "sequential"
+},
+"fb_box_steps": {
+"color": "rosa_branco",
+"pattern": "sequential"
+},
+"grille_panel_louver": {
+"color": "rosa_branco",
+"pattern": "sequential"
+},
+"ladder_neon": {
+"color": "cromo_rosa",
+"pattern": "sequential"
+},
+"lip_led_wing": {
+"color": "rosa_branco",
+"pattern": "sequential"
+},
+"mirror_stay_box": {
+"color": "rosa_branco",
+"ledopt": 1,
+"pattern": "sequential"
+},
+"rb_square_grid": {
+"color": "rosa_branco",
+"neon": "branco",
+"pattern": "sequential"
+},
+"rocket_neon_dash": {
+"color": "cromo_rosa",
+"pattern": "sequential"
+},
+"skirt_neon_arch": {
+"color": "cromo_rosa"
+},
+"step_metal_led": {
+"led": "rosa",
+"pattern": "sequential"
+},
+"visor_v_step": {
+"color": "rosa_branco",
+"neon": "branco",
+"pattern": "sequential"
+}
+}
+paint = "#2b2f3a"
 light_pattern = "sequential"

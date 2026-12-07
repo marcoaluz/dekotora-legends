@@ -6,15 +6,81 @@
 script = ExtResource("1_wg4q4")
 level = 2
 body = "dump"
-cab = "flat_quad"
+cab = "chata"
 installed = {
-"andon": "deck_cap_trio",
-"front_bumper": "fb_box_amber",
-"mirror_stay": "mirror_stay_box",
-"rear_bumper": "rb_torpedo",
+"andon": "deck_kanji_rail",
+"aux_lights": "aux_square_pair",
+"box_light_l": "boxlight_block_l",
+"box_light_r": "boxlight_block_r",
+"box_light_rear": "boxlight_block_rear",
+"exhaust_stacks": "stack_shield_chrome",
+"fenders": "fender_chrome_ribs",
+"front_bumper": "fb_fan_chrome",
+"front_lip": "bumper_extension_lip",
+"front_trim": "front_trim_set",
+"horn": "horn_triple",
+"hubcaps": "jac_steel_rims",
+"interior": "interior_curtain",
+"ladder": "ladder_chrome",
+"mirror_stay": "mirror_stay_l",
+"mural": "mural_musha",
+"plate": "rear_plate_custom",
+"plate_front": "plate_led_front",
+"rear_bumper": "rb_double_deck",
+"rear_paint": "rearpaint_kabuki",
+"roof_box": "roofcyl_stand_row",
+"side_skirts": "skirt_chrome_rails",
+"steps": "step_metal",
 "underglow": "underglow_dash",
-"visor": "visor_lamp_row"
+"visor": "visor_chrome_v"
 }
-paint = "#3a73d6"
-cab_paint = "#3a73d6"
+part_style = {
+"aux_square_pair": {
+"neon": "azul",
+"pattern": "alternate"
+},
+"boxlight_block_l": {
+"color": "azul_cromo",
+"led": "azul",
+"pattern": "alternate"
+},
+"boxlight_block_r": {
+"color": "azul_cromo",
+"led": "azul",
+"pattern": "alternate"
+},
+"boxlight_block_rear": {
+"color": "azul_cromo",
+"led": "azul",
+"pattern": "alternate"
+},
+"bumper_extension_lip": {
+"color": "cromo_ciano",
+"pattern": "alternate"
+},
+"deck_kanji_rail": {
+"color": "prata_marinho"
+},
+"fb_fan_chrome": {
+"color": "cromo_ciano",
+"pattern": "sequential"
+},
+"front_trim_set": {
+"color": "branco_azul"
+},
+"ladder_chrome": {
+"color": "azul_cromo",
+"pattern": "alternate"
+},
+"mirror_stay_l": {
+"color": "preto_ciano",
+"led": "azul",
+"ledopt": 1,
+"pattern": "alternate"
+},
+"skirt_chrome_rails": {
+"color": "cromo_ciano"
+}
+}
+cab_paint = "#1d3f8a"
 light_pattern = "sequential"

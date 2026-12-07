@@ -5,17 +5,119 @@
 [resource]
 script = ExtResource("1_dncvv")
 level = 2
-body = "tanker"
+body = "canter"
 cab = "flat_wide"
 installed = {
-"andon": "deck_pods_round",
-"front_bumper": "fb_smooth_chrome",
-"mirror_stay": "mirror_stay_frame",
-"rear_bumper": "rb_target",
-"side_skirts": "skirt_chrome_rails",
-"underglow": "underglow_led",
-"visor": "visor_twin_line"
+"andon": "deck_led_panel",
+"aux_lights": "aux_led_bar",
+"box_light_l": "boxlight_bulb_l",
+"box_light_r": "boxlight_bulb_r",
+"box_light_rear": "boxlight_bulb_rear",
+"box_light_top": "boxlight_dash_top",
+"cargo_sign": "csign_neon",
+"exhaust_stacks": "stack_side_triple",
+"fenders": "fender_chrome_ribs",
+"front_bumper": "fb_wrap_lamps",
+"front_lip": "lip_neon_splitter",
+"grille": "grille_bars_led",
+"horn": "horn_ship",
+"hubcaps": "wheel_spike_chrome",
+"interior": "interior_tufted",
+"ladder": "ladder_neon",
+"mirror_stay": "mirror_stay_truss",
+"mural": "wall_praia_raposa_tropical",
+"plate": "plate_led_rear",
+"plate_front": "plate_bulbs_front",
+"rear_bumper": "rb_neon_rows",
+"rear_paint": "wallrear_anime_cyber",
+"rocket": "rocket_square",
+"roof_box": "roofcyl_pods_quad",
+"roof_paint": "roofpaint_01",
+"side_skirts": "skirt_neon_green",
+"steps": "step_metal_led",
+"underglow": "underglow_twin",
+"visor": "visor_dash_short"
 }
-paint = "#3fb26f"
-cab_paint = "#3fb26f"
+part_style = {
+"boxlight_bulb_l": {
+"color": "preto_ciano",
+"pattern": "sequential"
+},
+"boxlight_bulb_r": {
+"color": "preto_ciano",
+"pattern": "sequential"
+},
+"boxlight_bulb_rear": {
+"color": "preto_ciano",
+"pattern": "sequential"
+},
+"boxlight_dash_top": {
+"pattern": "sequential"
+},
+"csign_neon": {
+"color": "preto_verde",
+"pattern": "sequential",
+"sign": 3
+},
+"deck_led_panel": {
+"color": "preto_ciano",
+"pattern": "sequential"
+},
+"fb_wrap_lamps": {
+"neon": "verde",
+"pattern": "sequential"
+},
+"grille_bars_led": {
+"art": 12,
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"horn_ship": {
+"color": "verde_dourado",
+"pattern": "sequential",
+"side": "left"
+},
+"ladder_neon": {
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"lip_neon_splitter": {
+"neon": "verde",
+"pattern": "sequential"
+},
+"mirror_stay_truss": {
+"color": "preto_ciano",
+"ledopt": 1,
+"pattern": "sequential"
+},
+"rb_neon_rows": {
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"rocket_square": {
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"roofcyl_pods_quad": {
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"skirt_neon_green": {
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"stack_side_triple": {
+"color": "preto_verde",
+"pattern": "sequential"
+},
+"underglow_twin": {
+"pattern": "sequential"
+},
+"visor_dash_short": {
+"neon": "verde",
+"pattern": "sequential"
+}
+}
+paint = "#1d3f8a"
+cab_paint = "#1fa37a"
 light_pattern = "sequential"
