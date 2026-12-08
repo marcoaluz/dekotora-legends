@@ -15,7 +15,9 @@ As demais linhas `precisa Marco` são decisões antigas de arte, som, loja e pre
 
 | ID | Tarefa | Prompt | Nível | Agente | Status | Aberta | Fechada |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T-630 | Tutorial guiado para a demo e o jogo completo: corridas, garagem, equipamentos e melhoria do motor (Marco 2026-12-07) | Marco | difícil | especialista | em andamento | 2026-12-07 | |
+| T-632 | Auditoria de qualidade e experiência de jogo (rivais/IA, pilotagem, dificuldade, diversão, modos, economia, técnica), SÓ diagnóstico, sem modificar o projeto (Marco 2026-12-08, /tarefa) | Marco | difícil | especialista | em andamento (texto do pedido em docs/PROMPT_33_auditoria_qualidade.md) | 2026-12-08 | |
+| T-631 | Site do Chrome Dynasty: só o trailer de 30 s (sem opções 30/15/vertical), setas transparentes nos chefes, "Futuro · sem data" vira "Em breve" e "Em estudo" vira "Em planejamento" (Marco 2026-12-08) | Marco | médio | coordenador | precisa Marco (pronto e commitado no PC; falta o OK para publicar) | 2026-12-08 | |
+| T-630 | Tutorial guiado para a demo e o jogo completo: corridas, garagem, equipamentos e melhoria do motor (Marco 2026-12-07) | Marco | difícil | especialista | concluída (falta o Marco conferir) | 2026-12-07 | 2026-12-08 · commits e1242986, 9f2f95a9, 79e96d5a + docs; CONFERENCIA_MARCO T-630 |
 | T-629 | Site do Chrome Dynasty como pasta do site da GDM, igual ao Caramelo, num projeto só na Vercel (Marco 2026-12-07) | Marco | médio | coordenador | concluída (commit 5151af71, no ar; chrome-dynasty.vercel.app em Domains) | 2026-12-07 | 2026-12-07 |
 | T-628 | Colocar o site da GDM em www.gamedevm.com, com o Chrome Dynasty abaixo (/chrome-dynasty/), e enviar ao GitHub para configurar na Vercel (Marco 2026-12-07) | Marco | médio | coordenador | concluída (resolvida com a T-629) | 2026-12-07 | 2026-12-07 |
 | T-627 | Trocar o trailer da página do Chrome Dynasty (75 s) pelo novo de 30 s e commitar os caminhões dos rivais arrumados pelo Marco ("sim trocar pelo novo") | Marco 2026-12-07 | médio | coordenador | concluída (local, sem publicar; versões 15 s e vertical ainda antigas) | 2026-12-07 | 2026-12-07 |
