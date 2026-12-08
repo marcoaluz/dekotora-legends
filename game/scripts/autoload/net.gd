@@ -408,6 +408,7 @@ func _adopt_profile(p: Dictionary) -> void:
 	var renamed: String = NameChange.on_server_profile(gs.profile, p, get_node_or_null("/root/Settings"))   # T-496
 	if renamed != "":
 		player_name = renamed
+	TutorialProgress.carry(gs.profile, p)            # T-630: o que este aparelho ja viu do tutorial continua visto
 	gs.profile = p
 	gs.save_profile_cache_only()
 	gs.profile_changed.emit()

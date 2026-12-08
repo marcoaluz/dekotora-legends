@@ -102,6 +102,7 @@ func new_profile() -> void:
 	ProfileInfo.ensure(profile)                        # T-485: avatar, trocas de nome, campos reservados
 	CareerStats.fresh(profile)                         # T-485: Carreira conta tudo desde o comeco
 	Wallet.ensure(profile)                             # T-489: carteira (gemas 0, historico vazio)
+	TutorialProgress.fresh(profile)                    # T-630: tutorial guiado ainda nao visto (nada a migrar)
 	for id in DEFAULT_PARTS:
 		var d: PartDef = part(id)
 		if d != null:
@@ -200,6 +201,8 @@ func migrate_profile() -> bool:
 	if EngineSoundShop.sanitize(profile):            # T-506: som de motor que nao existe nesta versao = o padrao
 		changed = true
 	if FreightPlays.migrate(profile):                # T-518: rotas de frete ja jogadas (do historico de entregas, uma vez)
+		changed = true
+	if TutorialProgress.migrate(profile):            # T-630: save antigo com progresso = tutorial marcado como visto (legacy)
 		changed = true
 	if PerfRules.on() and PerfProfile.migrate(profile):   # T-600: Oficina com niveis (versao propria perf.schema; itens antigos -> nivel)
 		changed = true

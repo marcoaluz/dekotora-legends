@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="TutorialPartDef" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/tutorial/tutorial_part_def.gd" id="1_part"]
+[ext_resource type="Script" path="res://scripts/tutorial/tutorial_step_def.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("2_step")
+line = "race_go"
+auto_line = "race_go_auto"
+target = "touch:throttle"
+keys = PackedStringArray("throttle", "brake")
+delay_s = 1.5
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("2_step")
+line = "race_lane"
+target = "touch:steer"
+keys = PackedStringArray("steer")
+delay_s = 3.0
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("2_step")
+line = "race_draft"
+target = "touch:passing"
+wait_event = "draft"
+keys = PackedStringArray("passing")
+delay_s = 25.0
+
+[sub_resource type="Resource" id="Step_4"]
+script = ExtResource("2_step")
+line = "race_damage"
+target = "hud:damage"
+wait_event = "hit"
+delay_s = 25.0
+
+[resource]
+script = ExtResource("1_part")
+id = "race"
+steps = Array[ExtResource("2_step")]([SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3"), SubResource("Step_4")])
