@@ -124,11 +124,8 @@ figure{margin:0;position:relative;min-width:0}
 /* monitor do trailer */
 .screen{padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .screen-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
-.versions{display:flex;gap:6px;flex-wrap:wrap}
-.versions .keycap{min-height:44px;padding:8px 12px 9px;font-size:.98rem;gap:8px;text-transform:none}
 .tv{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #05070b;background:#000}
 .tv video{width:100%;height:100%;object-fit:contain;background:#000}
-.screen.vertical .tv{aspect-ratio:auto;height:min(72vh,640px)}
 .tv-play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;background:radial-gradient(40% 50% at 50% 50%,rgba(7,8,12,.15),rgba(7,8,12,.45));cursor:pointer}
 .tv-play span{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:3px solid #ff5aa2;background:radial-gradient(circle,#2c0719,#110209);box-shadow:0 0 0 1px #4a0a1c,0 0 18px rgba(255,46,136,.85),0 0 46px rgba(255,46,136,.4),inset 0 0 16px rgba(255,46,136,.6);transition:transform .2s}
 .tv-play svg{width:38px;height:38px;margin-left:6px;fill:var(--pink-core);filter:drop-shadow(0 0 6px var(--pink))}
@@ -240,6 +237,12 @@ kbd{display:inline-block;min-width:28px;text-align:center;font:400 .84rem/1 var(
 .boss dt{font:800 .8rem/1.6 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#c9a57a}
 .boss dd{margin:0;color:var(--chrome)}
 .car-ui{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
+.car-arrow{position:absolute;top:min(185px,44vw);transform:translateY(-50%);z-index:3;width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(7,8,12,.42);color:#fff;cursor:pointer;transition:background .2s,opacity .2s}
+.car-arrow svg{width:26px;height:26px}
+.car-arrow:hover,.car-arrow:focus-visible{background:rgba(7,8,12,.82)}
+.car-arrow.prev{left:8px}
+.car-arrow.next{right:8px}
+.car-arrow:disabled{opacity:0;pointer-events:none}
 .car-ui .btns{display:flex;gap:8px}
 .car-ui .keycap{width:50px;padding:0}
 .dots{display:flex;gap:2px;flex-wrap:wrap}
@@ -480,11 +483,6 @@ footer .brand img+img{width:200px}
     <div class="screen steel" id="trailer">
       <div class="screen-head">
         <span class="engraved" data-i18n="tr.h">Trailer</span>
-        <div class="versions" role="group" aria-label="Versão do trailer" data-i18n-aria="tr.ver">
-          <button class="keycap" type="button" data-tv="full" aria-pressed="true"><span class="lamp"></span><span data-i18n="tr.full">30 s</span></button>
-          <button class="keycap" type="button" data-tv="s15" aria-pressed="false"><span class="lamp"></span><span data-i18n="tr.short">15 s</span></button>
-          <button class="keycap" type="button" data-tv="vert" aria-pressed="false"><span class="lamp"></span><span data-i18n="tr.vert">Vertical</span></button>
-        </div>
       </div>
       <div class="tv">
         <video id="trailerVid" playsinline preload="none" poster="a/trailer-poster.webp" width="1920" height="1080" data-video="a/trailer-pt.mp4"></video>
@@ -705,6 +703,8 @@ footer .brand img+img{width:200px}
             <dl><dt data-i18n="b.truck">Caminhão</dt><dd>Shirogane-maru</dd><dt data-i18n="b.where">Duelo</dt><dd data-i18n="b7.w">Topo da serra de Hakone, noite</dd><dt data-i18n="b.re">Revanche</dt><dd data-i18n="b.final">Duelo único</dd></dl></div>
         </article>
       </div>
+      <button class="car-arrow prev" type="button" id="arrPrev" aria-label="Chefe anterior" data-i18n-aria="car.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button class="car-arrow next" type="button" id="arrNext" aria-label="Próximo chefe" data-i18n-aria="car.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
       <div class="car-ui">
         <div class="dots" id="dots" role="group" aria-label="Escolher chefe" data-i18n-aria="car.dots"></div>
         <div class="btns">
@@ -936,14 +936,14 @@ footer .brand img+img{width:200px}
     <div class="head">
       <span class="band"><svg class="kmn" aria-hidden="true"><use href="#k-clock"/></svg><span>Roadmap</span></span>
       <h2><span data-i18n="rm.h">O que vem pela estrada</span></h2>
-      <p class="lead" data-i18n="rm.lead">O plano de hoje, sem datas. Os itens marcados "em estudo" ainda dependem de testes e podem mudar.</p>
+      <p class="lead" data-i18n="rm.lead">O plano de hoje, sem datas. Os itens marcados "em planejamento" ainda dependem de testes e podem mudar.</p>
     </div>
     <div class="road reveal">
       <div class="exit sign"><small class="st-now"><span class="lamp"></span><span data-i18n="rm.s1">Agora</span></small><h3>Android</h3><ul>
         <li data-i18n="rm.1a">Teste fechado na Google Play</li>
         <li data-i18n="rm.1b">Depois, lançamento na Google Play</li>
         <li data-i18n="rm.1c">Perfil salvo na nuvem</li></ul></div>
-      <div class="exit sign"><small class="st-later"><span class="lamp"></span><span data-i18n="rm.s2">Futuro · sem data</span></small><h3>iOS</h3><ul>
+      <div class="exit sign"><small class="st-later"><span class="lamp"></span><span data-i18n="rm.s2">Em breve</span></small><h3>iOS</h3><ul>
         <li data-i18n="rm.2a">Versão para iPhone e iPad, mais para a frente</li></ul></div>
       <div class="exit sign"><small class="st-ok"><span class="lamp"></span><span data-i18n="rm.s3">Temporadas</span></small><h3 data-i18n="rm.t3">Novas regiões</h3><ul>
         <li data-i18n="rm.3a"><b>Temporada 1 (hoje):</b> Japão, região de Kantō</li>
@@ -958,12 +958,12 @@ footer .brand img+img{width:200px}
         <p data-i18n="rk.p">Partidas ranqueadas com pontuação ELO, guildas para correr em grupo e bate-papo da sala, geral e da guilda. Sem data: tudo chega com regras de convivência, denúncia e bloqueio.</p>
       </div>
       <div class="box steel precious">
-        <span class="study"><span data-i18n="rm.b">Em estudo</span></span>
+        <span class="study"><span data-i18n="rm.b">Em planejamento</span></span>
         <h3 data-i18n="rm.m.h">Novo modo: carga preciosa</h3>
         <p data-i18n="rm.m.p">Uma entrega de alto valor, uma vez por dia. Quatro carros tunados com neon verde vêm bater no caminhão para impedir a chegada. Se o dano da carga passar de 70%, a entrega falha na hora e você perde tudo; para vencer, chegue ao destino com a carga inteira o bastante. Aqui o peso do caminhão, o dano por zona, a carga viva, o farol alto e a buzina fazem toda a diferença.</p>
       </div>
       <div class="box steel">
-        <span class="study"><span data-i18n="rm.b">Em estudo</span></span>
+        <span class="study"><span data-i18n="rm.b">Em planejamento</span></span>
         <h3 data-i18n="rm.i.h">Mais ideias na estrada</h3>
         <ul class="warn">
           <li data-i18n="rm.i1">Frete do dia: a mesma rota e a mesma carga para todos, com ranking</li>
@@ -1036,7 +1036,7 @@ footer .brand img+img{width:200px}
     "hero.eyebrow":"Arcade Dekotora truck racing · Android & PC",
     "hero.lead":"Chrome, neon and diesel on the highways of Kantō. Take the job, beat your rival through live traffic and turn your truck into a work of art on wheels.",
     "cta.trailer":"Watch the trailer","cta.win":"Download for PC","cta.android":"Android on Google Play","hero.badge":"Demo 0.1","hero.note":"In development · test build for Android and PC",
-    "tr.h":"Trailer","tr.ver":"Trailer version","tr.full":"30 s","tr.short":"15 s","tr.vert":"Vertical","tr.play":"Watch the trailer (with sound)",
+    "tr.h":"Trailer","tr.play":"Watch the trailer (with sound)",
     "dash.aria":"Demo in numbers","d.parts":"parts in the shop","d.slots":"slots","d.bodies":"truck bodies","d.cabs":"cabs","d.bosses":"bosses","d.stages":"Campaign stages","d.routes":"Kantō stretches","d.players":"online players",
     "p.play":"Gameplay","play.h":"Three lanes. One rival. One deadline.",
     "play.lead":"Every race is a duel of a few minutes through live traffic. You change lanes with taps: the first turns on the signal, the second moves. There's no ram button. Steering into an occupied lane is the hit.",
@@ -1114,11 +1114,11 @@ footer .brand img+img{width:200px}
     "dl.3":"Install from the Play Store","dl.3d":"Stay opted in and play for at least 14 days: that's what helps unlock the game for everyone.","dl.3b":"Open on Google Play",
     "vip.more":"Purchase, VIP and refund rules","vip.h":"VIP subscription and in-game purchases","vip.p":"Chrome Dynasty has a VIP subscription and in-game purchases, both optional, on phones and PC. The demo has no purchases, and they aren't switched on in the test build: nothing is charged.",
     "rk.soon":"Coming soon","rk.h":"Ranked, guilds and chat","rk.p":"Ranked matches with an ELO rating, guilds to race as a crew, and room, global and guild chat. No date yet: it all arrives with community rules, reporting and blocking.",
-    "rm.h":"What's coming down the road","rm.lead":"Today's plan, with no dates. Items marked \"under study\" still depend on testing and may change.",
+    "rm.h":"What's coming down the road","rm.lead":"Today's plan, with no dates. Items marked \"in planning\" still depend on testing and may change.",
     "rm.s1":"Now","rm.1a":"Closed test on Google Play","rm.1b":"Then, launch on Google Play","rm.1c":"Cloud-saved profile",
-    "rm.s2":"Future · no date","rm.2a":"A version for iPhone and iPad, further down the road",
+    "rm.s2":"Coming soon","rm.2a":"A version for iPhone and iPad, further down the road",
     "rm.s3":"Seasons","rm.t3":"New regions","rm.3a":"<b>Season 1 (today):</b> Japan, the Kantō region","rm.3b":"<b>Season 2:</b> United States","rm.3c":"<b>Seasons 3 and 4:</b> Brazil and Europe, in whichever order the game calls for","rm.3d":"In each region: new bosses, stretches and trucks, and parts styled after the place",
-    "rm.b":"Under study","rm.m.h":"New mode: precious cargo","rm.m.p":"A high-value delivery, once a day. Four tuned cars with green neon come to ram your truck so it never arrives. If cargo damage goes past 70%, the delivery fails on the spot and you lose everything; to win, reach the destination with the cargo intact enough. Here your truck's weight, zone damage, live cargo, high beams and horn make all the difference.",
+    "rm.b":"In planning","rm.m.h":"New mode: precious cargo","rm.m.p":"A high-value delivery, once a day. Four tuned cars with green neon come to ram your truck so it never arrives. If cargo damage goes past 70%, the delivery fails on the spot and you lose everything; to win, reach the destination with the cargo intact enough. Here your truck's weight, zone damage, live cargo, high beams and horn make all the difference.",
     "rm.i.h":"More ideas on the road","rm.i1":"Daily freight: the same route and cargo for everyone, with a leaderboard","rm.i2":"Friends' ghosts: race a friend's best time","rm.i3":"Group escort: in multiplayer, one hauls the cargo and the others protect it","rm.i4":"Truck meet: a show with voting for the best-looking truck","rm.i5":"Crews: a shared garage and a leaderboard among friends","rm.i6":"More weather and times of day, like snow and fog","rm.i7":"Photo mode, to show off your truck",
     "fin.p":"Next exit","fin.h":"The road is calling","fin.lead":"Build your truck, take the job and challenge the Chrome Dynasty.",
     "ft.p":"Chrome Dynasty - Truck Dekotora is an independent game in development. Every image and video on this page is an in-game capture. The soundtrack is original to the game and only plays inside it.",
@@ -1192,9 +1192,8 @@ footer .brand img+img{width:200px}
   });
 
   /* ---------- trailer (hero) ---------- */
-  var TRV = {full:"", s15:"-15s", vert:"-vertical"}, trv = "full";
   var scr = document.getElementById("trailer"), tv = document.getElementById("trailerVid"), tvPlay = document.getElementById("tvPlay");
-  function trailerSrc(){ return "a/trailer-" + lang + TRV[trv] + ".mp4"; }
+  function trailerSrc(){ return "a/trailer-" + lang + ".mp4"; }
   function trailerReset(){ tv.pause(); tv.removeAttribute("src"); tv.load(); tv.controls = false; scr.classList.remove("on"); tv.dataset.video = trailerSrc(); }
   function playTrailer(){
     var src = trailerSrc();
@@ -1204,14 +1203,6 @@ footer .brand img+img{width:200px}
   }
   function trailerLang(){ if (tv.paused) trailerReset(); }
   tvPlay.addEventListener("click", playTrailer);
-  document.querySelectorAll("[data-tv]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var was = !tv.paused; trv = b.dataset.tv;
-      document.querySelectorAll("[data-tv]").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
-      scr.classList.toggle("vertical", trv === "vert");
-      trailerReset(); if (was) playTrailer();
-    });
-  });
   document.querySelectorAll("[data-trailer]").forEach(function(b){
     b.addEventListener("click", function(){ scr.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"}); playTrailer(); });
   });
@@ -1292,11 +1283,17 @@ footer .brand img+img{width:200px}
       b.setAttribute("aria-label", cards[i].querySelector(".name").textContent);
     });
   }
-  track.addEventListener("scroll", function(){ window.requestAnimationFrame(syncDots); }, {passive:true});
+  var arrPrev = document.getElementById("arrPrev"), arrNext = document.getElementById("arrNext");
+  /* a seta some quando nao ha mais para onde ir */
+  function syncArrows(){ arrPrev.disabled = track.scrollLeft <= 4; arrNext.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4; }
+  arrPrev.addEventListener("click", function(){ goCard(curCard() - 1); });
+  arrNext.addEventListener("click", function(){ goCard(curCard() + 1); });
+  window.addEventListener("resize", syncArrows);
+  track.addEventListener("scroll", function(){ window.requestAnimationFrame(function(){ syncDots(); syncArrows(); }); }, {passive:true});
   document.getElementById("carPrev").addEventListener("click", function(){ goCard(curCard() - 1); });
   document.getElementById("carNext").addEventListener("click", function(){ goCard(curCard() + 1); });
   track.addEventListener("keydown", function(e){ if (e.target !== track) return; if (e.key === "ArrowLeft"){ goCard(curCard() - 1); e.preventDefault(); } else if (e.key === "ArrowRight"){ goCard(curCard() + 1); e.preventDefault(); } });
-  syncDots();
+  syncDots(); syncArrows();
 
   /* ---------- caminhões dos chefes: foto grande ---------- */
   var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lbClose = document.getElementById("lbClose"), lbLast = null;
