@@ -29,6 +29,11 @@ func set_hole(r: Rect2) -> void:
 		queue_redraw()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		queue_redraw()
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if hole.has_area() and not reduced:

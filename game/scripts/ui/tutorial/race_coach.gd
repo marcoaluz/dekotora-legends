@@ -152,7 +152,16 @@ func _text_w(bw: float) -> float:
 
 
 func _chips(step: TutorialStepDef) -> bool:
-	return step != null and not step.keys.is_empty() and kind != InputDevice.Kind.TOUCH
+	return step != null and not _keys(step).is_empty() and kind != InputDevice.Kind.TOUCH
+
+
+## The step's controls; with auto-throttle on there is nothing to press to accelerate.
+func _keys(step: TutorialStepDef) -> PackedStringArray:
+	var out := PackedStringArray()
+	for act in step.keys:
+		if not (act == "throttle" and run != null and run.auto_throttle):
+			out.append(act)
+	return out
 
 
 ## Box height for width `bw` with the line on the screen.
@@ -189,7 +198,7 @@ func _draw() -> void:
 
 func _draw_chips(step: TutorialStepDef, at: Vector2) -> void:
 	var x: float = at.x
-	for act in step.keys:
+	for act in _keys(step):
 		for leg in TutorialControls.legends(act, kind):
 			var lw: float = maxf(_mono.get_string_size(leg, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x + 5.0, CHIP_H)
 			var r := Rect2(x, at.y, lw, CHIP_H - 1.0)
@@ -213,10 +222,11 @@ func _rings(step: TutorialStepDef) -> void:
 	var col := Color(KitPalette.GOLD, 0.95 * k)
 	if kind == InputDevice.Kind.TOUCH:
 		var ids: Array = []
-		for act in step.keys:
+		for act in _keys(step):
 			ids.append_array(TutorialControls.touch_ids(act))
 		if step.target.begins_with("touch:"):
-			ids.append_array(TutorialControls.touch_ids(step.target.substr(6)))
+			var t: String = step.target.substr(6)
+			ids.append_array(TutorialControls.touch_ids("brake" if t == "throttle" and run.auto_throttle else t))
 		for id in ids:
 			if lay.buttons.has(id):
 				var b: Dictionary = lay.buttons[id]

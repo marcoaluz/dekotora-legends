@@ -4,7 +4,8 @@ extends RefCounted
 ## Pure (tested). The box stands in the left column, right of the radar, and never covers: the player's truck and the
 ## lanes right in front of it (HudLayout truck column / lanes), the cluster, clocks, combo, position, camera icon,
 ## mirror, the event warnings, the curve warning, the voice subtitle band and any touch button. It tries the widest box
-## first and goes from the bottom up; nothing fits = Rect2() (the line waits).
+## first and goes from the top down (up there it covers scenery, low down it would cover the road and the rivals);
+## nothing fits = Rect2() (the line waits).
 
 const WIDTHS: Array[float] = [190.0, 176.0, 164.0, 150.0, 140.0, 130.0, 120.0]
 const SUB_HALF_W: float = 110.0              # voice subtitle: typical half width (it is centred)
@@ -53,10 +54,10 @@ static func place(lay: HudLayout, height_of: Callable) -> Rect2:
 		for bw in WIDTHS:
 			var bh: float = float(height_of.call(bw))
 			for x0 in [left, right]:
-				var y: float = lay.size.y - lay.inset_b - HudLayout.M - bh
-				while y >= lay.inset_t + HudLayout.M:
+				var y: float = lay.inset_t + HudLayout.M
+				while y + bh <= lay.size.y - lay.inset_b - HudLayout.M:
 					var r := Rect2(x0, y, bw, bh)
 					if fits(lay, r, obs):
 						return r
-					y -= STEP
+					y += STEP
 	return Rect2()

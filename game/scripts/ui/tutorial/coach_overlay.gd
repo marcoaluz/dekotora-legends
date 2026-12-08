@@ -83,7 +83,8 @@ func show_step(i: int) -> void:
 	var s: TutorialStepDef = steps[i]
 	if s.action != "" and act.is_valid():
 		act.call(s.action)
-	box.show_line(TutorialCatalog.text(s.line), i, steps.size(), TutorialCatalog.duration(s.line), _reduced)
+	box.show_line(TutorialCatalog.text(s.line), i, steps.size(), TutorialCatalog.duration(s.line),
+			_reduced or TutorialGate.is_forced())   # captures: whole line at once
 	_play_voice(s.line)
 	_place.call_deferred()
 	box.next_button.grab_focus.call_deferred()
@@ -163,7 +164,10 @@ func _place() -> void:
 		return
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	var ins: Rect2 = SafeArea.insets(vp)
+	shade.position = Vector2.ZERO
+	shade.size = vp                                          # (the anchors alone left it 0x0 under the CanvasLayer)
 	var w: float = minf(BOX_W, vp.x - ins.position.x - ins.size.x - EDGE * 2.0)
+	box.text_label.custom_minimum_size.x = w - box.pic.custom_minimum_size.x - 14.0 - 30.0   # wrapped height is right
 	box.size = Vector2(w, 0.0)
 	box.reset_size()
 	var h: float = box.get_combined_minimum_size().y

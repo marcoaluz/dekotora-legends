@@ -23,7 +23,7 @@ garage() {
 	shift 3
 	echo "== $name"
 	timeout 90 "$GODOT" --path game --resolution "$res" res://scenes/garage/garage.tscn -- --ui-scale="$sc" --no-prefetch \
-		--no-signature --demo --no-mechanic-talk "$@" --shot="$ABS/$name.png" 2>&1 | filter
+		--no-signature --demo --no-mechanic-talk --eco=off "$@" --shot="$ABS/$name.png" 2>&1 | filter
 }
 race() {
 	local name="$1" res="$2"
