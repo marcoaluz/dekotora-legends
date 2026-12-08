@@ -25,6 +25,7 @@ var _show_t: float = 0.0
 var _show_len: float = 0.0
 var _event: bool = false
 var _hits0: int = -1
+var first_delay: float = -1.0              # captures: the first line shown waits this long instead (-1 = its delay_s)
 var durations: Dictionary = {}             # line -> seconds (tests can fill it; else TutorialCatalog.duration)
 
 
@@ -64,7 +65,8 @@ func tick(dt: float, racing: bool, draft: float, hits: int) -> String:
 		_event = true
 	elif s.wait_event == "hit" and hits > _hits0:
 		_event = true
-	var ready: bool = _wait >= s.delay_s or (_event and _wait >= EVENT_SETTLE_S)
+	var need: float = first_delay if first_delay >= 0.0 and shown_count == 0 else s.delay_s
+	var ready: bool = _wait >= need or (_event and _wait >= EVENT_SETTLE_S)
 	if not ready:
 		return ""
 	showing = true

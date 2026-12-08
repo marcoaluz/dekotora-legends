@@ -82,6 +82,7 @@ static func _controls(p: OptionsPanel, box: VBoxContainer) -> void:
 	rv.custom_minimum_size.x = 260
 	g.add_child(rv)
 	rv.pressed.connect(func() -> void: ControlsHint.open_review(p))
+	TutorialOptions.add_review(p, g)                # T-630: Rever o tutorial
 
 
 static func _graphics(p: OptionsPanel, box: VBoxContainer) -> void:

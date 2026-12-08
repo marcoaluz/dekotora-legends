@@ -63,6 +63,22 @@ static func wants_now(part_id: String, profile: Dictionary) -> bool:
 	return wants(TutorialCatalog.part(part_id), profile, DisplayServer.get_name() == "headless", OS.get_cmdline_user_args(), features())
 
 
+## Captures: `--tutorial-step=N` starts the forced part on line N (0 = the first).
+static func forced_step(args: PackedStringArray) -> int:
+	for a in args:
+		if a.begins_with("--tutorial-step="):
+			return maxi(int(a.substr(16)), 0)
+	return 0
+
+
+## Captures: `--tutorial-device=keyboard|gamepad|touch` = the controls of that device in the race box (-1 = the real one).
+static func forced_device(args: PackedStringArray) -> int:
+	for a in args:
+		if a.begins_with("--tutorial-device="):
+			return InputDevice.IDS.find(a.substr(18))
+	return -1
+
+
 ## Forced by the command line: the result is not written in the profile.
 static func is_forced() -> bool:
 	return forced(OS.get_cmdline_user_args()) != ""

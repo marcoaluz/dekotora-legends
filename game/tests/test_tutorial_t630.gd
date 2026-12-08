@@ -1,7 +1,12 @@
 extends TestCase
 ## T-630: guided tutorial. Logic only (what shows when, skip, review, old save not interrupted, demo, texts, data).
 
+const IN_TREE := true
 const PARTS: Array[String] = ["race", "result", "garage", "mech", "modes"]
+
+
+func _root() -> Node:
+	return Engine.get_main_loop().root
 
 
 func _profile_new() -> Dictionary:
@@ -171,3 +176,66 @@ func test_controls_follow_the_device() -> void:
 	check_eq(TutorialControls.legends("passing", InputDevice.Kind.GAMEPAD), ["A"] as Array[String], "controle: A")
 	check(TutorialControls.legends("throttle", InputDevice.Kind.TOUCH).is_empty(), "toque: sem tecla (o botao ganha o anel)")
 	check_eq(TutorialControls.touch_ids("steer"), ["left", "right"], "toque: as duas setas")
+
+
+func _layout(sz: Vector2, touch: bool) -> HudLayout:
+	var lay := HudLayout.new()
+	lay.size = sz
+	lay.touch = touch
+	lay.buttons = TouchControls.live_layout(sz) if touch else {}
+	return lay.compute()
+
+
+func test_race_box_never_covers_truck_lanes_hud_or_buttons() -> void:
+	InputDevice.force(InputDevice.Kind.KEYBOARD)
+	for cfg in [[Vector2(480, 270), false, "PC 16:9"], [Vector2(600, 270), true, "celular 20:9"], [Vector2(480, 270), true, "toque 16:9"]]:
+		var lay: HudLayout = _layout(cfg[0], cfg[1])
+		var steps: Array[TutorialStepDef] = TutorialCatalog.part("race").steps_for({"mech_tab": true})
+		for i in steps.size():
+			for auto in [false, true]:
+				var c := RaceCoach.new()
+				c.run = RaceTutorialRun.new(steps, auto)
+				c.run.index = i
+				c.run.showing = true
+				c.lay = lay
+				c.kind = InputDevice.Kind.TOUCH if cfg[1] else InputDevice.Kind.KEYBOARD
+				var r: Rect2 = RaceCoachPlace.place(lay, c._height_for)
+				check(r.has_area(), "%s fala %d: a caixa cabe" % [cfg[2], i])
+				check(RaceCoachPlace.fits(lay, r, RaceCoachPlace.obstacles(lay, false)), "%s fala %d: longe do caminhao, faixas, HUD e botoes" % [cfg[2], i])
+				var truck := Rect2(lay.size.x * 0.5 - HudLayout.TRUCK_HALF_W, 0, HudLayout.TRUCK_HALF_W * 2.0, lay.size.y * HudLayout.TRUCK_BOTTOM)
+				check(not r.intersects(truck), "%s: nunca em cima do caminhao" % cfg[2])
+				c.free()
+	InputDevice.force(InputDevice.Kind.KEYBOARD)
+
+
+func test_menu_overlay_next_skip_and_back_write_the_profile() -> void:
+	var gs: Node = _root().get_node("/root/GameState")
+	var saved: Variant = gs.profile.get(TutorialProgress.KEY, null)
+	TutorialProgress.reset(gs.profile)
+	var host := Control.new()
+	_root().add_child(host)
+	var o: CoachOverlay = CoachOverlay.open(host, TutorialCatalog.part("result"), func(_t: String) -> Control: return null)
+	o.quiet = true
+	check_eq(o.index, 0, "abre na 1a fala")
+	o.box.finish_typing()
+	o.next()
+	check_eq(o.index, 1, "PROXIMA: 2a fala")
+	o.next()
+	check_eq(o.index, 1, "PROXIMA com a fala digitando: mostra a fala inteira primeiro")
+	o.next()
+	o.box.finish_typing()
+	o.next()
+	check(o.done, "ENTENDI na ultima: acabou")
+	check_eq(TutorialProgress.state(gs.profile, "result"), "done", "gravado como visto")
+	var o2: CoachOverlay = CoachOverlay.open(host, TutorialCatalog.part("garage"), func(_t: String) -> Control: return null)
+	var ev := InputEventAction.new()
+	ev.action = "ui_cancel"
+	ev.pressed = true
+	o2._input(ev)
+	check(o2.done, "Esc / Voltar do Android = PULAR")
+	check_eq(TutorialProgress.state(gs.profile, "garage"), "skipped", "gravado como pulado")
+	host.queue_free()
+	if saved == null:
+		gs.profile.erase(TutorialProgress.KEY)
+	else:
+		gs.profile[TutorialProgress.KEY] = saved

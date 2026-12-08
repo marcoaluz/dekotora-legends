@@ -17,6 +17,7 @@ const PLATE_W: float = 348.0
 var first_button: Button
 var freecam_enabled: bool = false  # set BEFORE entering the tree (_ready builds the buttons)
 var keys: Dictionary = {}          # id -> Button (tests)
+var _col: VBoxContainer
 
 
 func _ready() -> void:
@@ -52,7 +53,26 @@ func _ready() -> void:
 	_row(col, [["options", Tr.t("menu.settings"), options_pressed], ["controls", Tr.t("race.review_controls"), controls_pressed]])
 	if freecam_enabled:                            # T-181: way into the free camera on the phone (PC: also F1)
 		_row(col, [["freecam", Tr.t("race.freecam"), freecam_pressed]])
+	_col = col
 	col.add_child(HudTrim.make("wave", 12.0))                           # T-410: seigaiha band at the foot of the plate
+
+
+## T-630: "PULAR DICAS" while Oyassan's race tips are on (the key leaves when they end). Returns the key.
+func add_tips_key(on_press: Callable) -> Button:
+	var sig_holder := Keycap.make(Tr.t("tutorial.pause_skip"), "", Vector2(0, 42))
+	sig_holder.name = "Key_tips"
+	sig_holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sig_holder.add_theme_font_size_override("font_size", 17)
+	sig_holder.clip_text = false
+	sig_holder.pressed.connect(func() -> void:
+		on_press.call()
+		sig_holder.visible = false
+		if first_button != null:
+			first_button.grab_focus())
+	_col.add_child(sig_holder)
+	_col.move_child(sig_holder, _col.get_child_count() - 2)              # above the seigaiha band
+	keys["tips"] = sig_holder
+	return sig_holder
 
 
 func _row(col: VBoxContainer, items: Array) -> void:

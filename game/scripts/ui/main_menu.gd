@@ -218,6 +218,7 @@ func _show_main(focus: String = "") -> void:
 		home.banner(focus).grab_focus.call_deferred()
 	else:
 		home.focus_first.call_deferred("campaign")
+	ScreenTutorials.menu_shown(self, home)           # T-630: Campanha x Fretes, depois da 1a corrida
 
 
 ## O que cada faixa abre (depois da animacao de confirmacao).

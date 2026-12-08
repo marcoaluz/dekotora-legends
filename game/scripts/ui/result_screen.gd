@@ -48,6 +48,8 @@ var _fame_label: Label
 var _frozen: bool = false
 var _guard: float = 0.0
 var quiet: bool = false                     # testes: sem sons nem vibracao
+var finance_card: Control                    # T-630: o tutorial aponta o recibo, os danos e o CONTINUAR
+var damage_card: Control
 var reaction: ReactionBox                    # T-369: o rosto do chefe reagindo (so em etapa da Campanha)
 const REACTION_DELAY_S: float = 1.4          # depois que a placa assenta
 const REACTION_W: float = 400.0
@@ -170,10 +172,12 @@ func _panel(res: Dictionary) -> MetalPlate:
 	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 6)
-	right.add_child(ResultKitCards.finance(res, anim))
+	finance_card = ResultKitCards.finance(res, anim)
+	right.add_child(finance_card)
 	recover_slot = _recover_slot(res)
 	right.add_child(recover_slot)
-	right.add_child(ResultKitCards.damage(res, anim))
+	damage_card = ResultKitCards.damage(res, anim)
+	right.add_child(damage_card)
 	cols.add_child(right)
 	var rule: HudTrim = HudTrim.make("rule", 0.0)            # T-410: replaces the spacer: gold rule with a diamond and LEDs in the free
 	rule.size_flags_vertical = Control.SIZE_EXPAND_FILL     # space above the summary (nothing drawn, and no height taken, when it is full)

@@ -78,6 +78,7 @@ func _ready() -> void:
 	if StagedBuild.wanted(get_tree(), false, OS.get_cmdline_user_args()) and ShaderWarmup.enabled():
 		_building = true                              # T-462: the 1st frames (shaders of the shed) behind the loading screen
 		_warm_behind_screen.call_deferred()
+	ScreenTutorials.garage_opened(self)              # T-630: tutorial guiado (1a vez na garagem)
 
 
 func _warm_behind_screen() -> void:
@@ -148,6 +149,8 @@ func _update_controls() -> void:
 func set_tab(t: String) -> void:
 	_tab = t
 	_set_sub(GarageCategories.default_sub(t), false)
+	if ScreenTutorials.garage_tab(self, t):            # T-630: 1a vez na MECANICA = a parte do tutorial (no lugar da fala)
+		_told_tabs[t] = true
 	if not _told_tabs.has(t):                          # T-368: Oyassan comenta cada aba na primeira vez
 		_told_tabs[t] = true
 		mechanic_say("tab_" + t)
@@ -183,7 +186,7 @@ func _setup_mechanic() -> void:
 
 ## Diz a proxima fala do contexto (sem atropelar a que esta na tela; pausa de 2,5 s entre falas, exceto `force`).
 func mechanic_say(ctx: String, force: bool = false) -> void:
-	if _talk == null:
+	if _talk == null or ScreenTutorials.busy(self):     # T-630: calado enquanto o tutorial fala
 		return
 	var now: int = Time.get_ticks_msec()
 	if not force and (_talk.busy() or now - _last_line_ms < 2500):

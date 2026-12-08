@@ -63,6 +63,7 @@ var _fps_age: float = 0.0              # s desde o 1o quadro (--fps-log: picos s
 var _pause_first: Button
 var _touch: TouchControls            # T-362: controles na tela (pedais); visiveis conforme o ultimo dispositivo
 var _hint: ControlsHint              # T-362: dica de controles na contagem (3 primeiras corridas)
+var _coach: RaceCoach                # T-630: tutorial guiado da corrida (1a corrida, depois do GO)
 var _warm: ShaderWarmup              # T-362: pre-aquecimento dos shaders na abertura/contagem (sem travadinha na corrida)
 var _audio: RaceAudio
 var _rival_audio: Array[EngineAudio] = []
@@ -571,6 +572,7 @@ func _b_camera_hud() -> void:
 	_build_pause_menu()
 	_setup_auto_throttle(args)                      # T-465: before the hint (it says AUTO on the throttle row)
 	_hint = ControlsHint.for_race(layer, _touch, _debug_start or _demo.active() or "--autoplay" in args or _cine != null)
+	_setup_coach(layer, args)
 	_warm = ShaderWarmup.start(self)
 	_fps_log = "--fps-log" in args
 	if PerfProbe.enabled():                      # T-289: medidor de desempenho (APK de teste; so le o motor)
@@ -1027,6 +1029,23 @@ func _build_pause_menu() -> void:
 				_pause_first.grab_focus()))
 	_pause_first = menu.first_button
 	_pause_root = menu
+
+
+## T-630: Oyassan's race tips (offline only, never in a debug race, editor test or cinema); read-only state.
+func _setup_coach(layer: CanvasLayer, args: PackedStringArray) -> void:
+	var ok: bool = not online and (TutorialGate.is_forced() or (gs.rival_test.is_empty() and not _debug_start 			and not _demo.active() and _cine == null and not "--autoplay" in args))
+	var state := func() -> Dictionary:
+		var t: TruckSim = sim.trucks[player]
+		return {"racing": _countdown <= 0.0 and not _result_shown and not sim.is_over() and not (_intro != null and _intro.running()),
+			"draft": t.draft, "hits": t.side_hits + t.jolts + t.cargo_hits + t.cargo_touches}
+	_coach = RaceCoach.for_race(layer, _hud, _touch, state, ok)
+	if _coach != null:
+		var key: Button = (_pause_root as PauseMenu).add_tips_key(func() -> void:
+			if is_instance_valid(_coach):
+				_coach.skip_all())
+		_coach.finished.connect(func(_s: bool) -> void:
+			if is_instance_valid(key):
+				key.visible = false)
 
 
 ## Revanche: recomeca a mesma corrida (mesma rota e contrato); o dano so entra no perfil ao terminar, entao volta ao estado de antes.
@@ -1736,6 +1755,7 @@ func _open_result(res: Dictionary, next_scene: String, stage: CampaignStageDef =
 	var screen := ResultScreen.new()
 	layer.add_child(screen)
 	screen.show_result(res)
+	ScreenTutorials.result_opened(screen, not online and gs.rival_test.is_empty() and not _debug_start and _cine == null)   # T-630
 	if stage != null:                            # T-369: o chefe reage (bravo e serio / debochando) no canto da tela
 		screen.add_reaction(stage, String(res.get("outcome", "win")) == "win" and int(res.get("position", 1)) == 1)
 		if screen.reaction != null and _voice != null and _voice.vplayer != null:   # T-483: the boss's reaction never
