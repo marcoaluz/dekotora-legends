@@ -7,6 +7,29 @@ de peças (`docs/REFERENCIA_PECAS.md`, seção 18). Você pode aceitar ou mudar.
 
 ---
 
+## T-630 · A CONFERIR (PC e celular)
+
+Tutorial guiado do Oyassan. Para ver do começo: **Opções > Controles > REVER O TUTORIAL** (ou uma carreira nova).
+Save antigo com corridas feitas NÃO mostra sozinho (de propósito): use o botão.
+
+1. **Corrida**: entre numa corrida. Uma caixa pequena do Oyassan aparece no canto (nunca em cima do caminhão,
+   das faixas ou dos botões) com 4 dicas: acelerar e frear, trocar de faixa, vácuo e pedir passagem (aparece quando
+   você pega o vácuo), dano (na 1ª batida). Embaixo da fala vêm as teclas do SEU aparelho (teclado: W/S, A/D, ESPAÇO;
+   controle: botões do controle; celular: anel dourado no botão da tela). Clique/toque na caixa para passar; Esc
+   abre a pausa, que tem **PULAR DICAS**. Confira: dá para dirigir normalmente com a caixa aberta.
+2. **Resultado**: depois da corrida, tela escura com um buraco no recibo, depois nos danos, depois no CONTINUAR.
+   PRÓXIMA / PULAR; Esc ou Voltar do Android = PULAR.
+3. **Menu**: volta ao menu: aponta CAMPANHA e FRETES (3 falas).
+4. **Garagem**: na 1ª visita: MODELO, DECORAÇÃO, Pintura e, por fim, aponta a aba MECÂNICA.
+5. **Mecânica**: tocando na aba MECÂNICA: Motor, Turbo, Escape e aba REPARO.
+6. Leia as **19 falas** (estão em `docs/AUDIO_MECANICO.md`, seção T-630) e diga o que mudar. Se aprovar, gere as
+   vozes no ElevenLabs com os nomes da tabela; sem arquivo a fala só aparece escrita.
+7. No celular (2400x1080): veja se a caixa da corrida fica legível e se não tapa nada.
+
+Folha lado a lado (tela do início × caixas do tutorial): `docs/capturas_t630/comparativo_t630.png`.
+
+---
+
 ## T-621 · A CONFERIR (PC)
 
 Os 6 interruptores da corrida agora vêm **LIGADOS** de fábrica (`flags.tres`). Se você já mexeu neles em Opções >

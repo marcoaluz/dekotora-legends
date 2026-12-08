@@ -2583,3 +2583,9 @@ Formato em `docs/AGENTES.md`.
 - Pedido do Marco: atualizar o quadro; login Google corrigido por ele no Google Cloud (T-580).
 - 21 linhas fechadas com prova no git/LOG ou substituídas; 6 com status ajustado; resumo "Pendências principais" no topo.
 - Visto: o repositório marcoaluz/dekotora-legends responde como público (API do GitHub). Busca no conteúdo: só chaves falsas de teste. Commit do quadro local, sem push, até o Marco decidir.
+
+## 2026-12-08 · T-630 · especialista · CONCLUÍDA
+- Feito: tutorial guiado do Oyassan em 5 partes (corrida no HUD sem bloquear; resultado, garagem, mecânica e menu com sombra+buraco e placa PULAR/PRÓXIMA), estado no perfil com migração e carry online, REVER em Opções > Controles, PULAR DICAS na pausa, 19 falas pt/en + lista de voz.
+- Arquivos: game/scripts/tutorial/*, game/scripts/ui/tutorial/*, game/data/tutorial/*.tres, i18n, race_scene_3d/garage/result/main_menu/options_pages/pause_menu, tests/test_tutorial_t630.gd, tools/capture_t630.sh, tools/compare_sheet_t630.ps1, docs (STATUS, ROADMAP, CONFERENCIA_MARCO, AUDIO_MECANICO).
+- Validação: --only=tutorial_t630 12/12; telas tocadas sem falha nova (garage_ 51, result_t 22, hud_ 27, profile_ 21, i18n 11, main_menu_t300 11, options_t336 9, account_onboard 5, duel_scene_flow 2, finish_stop 3). 41 capturas PC 960x540 e celular 1200x540 + comparativo_t630.png olhado. "Parent node is busy" na corrida já existia sem o tutorial.
+- Decisão pendente: nenhuma (Marco aprova as falas e confere no celular).
