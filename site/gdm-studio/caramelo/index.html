@@ -183,10 +183,11 @@ h3{margin:0;font:900 1.35rem/1.1 var(--f-title);color:var(--ink)}
 .chap .big{position:absolute;right:12px;bottom:-14px;font:900 5.5rem/1 var(--f-title);opacity:.13}
 
 /* estado atual */
-.now{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.phone{position:relative;padding:12px;border-radius:30px;background:#1b1b1b;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 2px #3a3a3a;max-width:300px}
-.phone img{border-radius:20px;width:100%}
-.phone figcaption{margin-top:10px;color:#ddd;font-size:.85rem;text-align:center;padding:0 6px 4px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,26px);margin:0 0 clamp(28px,4vw,44px);align-items:start}
+.now{display:block}
+.phone{position:relative;margin:0;padding:10px;border-radius:28px;background:#1b1b1b;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 2px #3a3a3a;max-width:300px}
+.phone img{border-radius:19px;width:100%}
+.phone figcaption{margin-top:10px;color:#ddd;font-size:.85rem;line-height:1.35;text-align:center;padding:0 4px 4px}
 .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .lists .card{padding:18px}
 .lists ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -214,6 +215,7 @@ footer a{color:#fff}
   .foes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foes-more{grid-template-columns:minmax(0,1fr)}
   .phone{margin-inline:auto}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -225,6 +227,10 @@ footer a{color:#fff}
   .foe .pic{height:130px}
   .char .pic{min-height:140px}
   .timeline li{grid-template-columns:86px minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .shots{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .phone{width:min(280px,100%)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -276,7 +282,7 @@ footer a{color:#fff}
           <li class="card"><div><h3 data-i18n="s2.h">Aperte Resolver</h3><p data-i18n="s2.p">Os guardiões agem sempre na mesma ordem. O Caramelo late em linha reta e empurra; o Saci gira o redemoinho nas diagonais.</p></div></li>
           <li class="card"><div><h3 data-i18n="s3.h">Assista à reação em cadeia</h3><p data-i18n="s3.p">Invasor empurrado contra pedra leva “Bateu!”. Invasor empurrado para o rio cai na água, e a Iara agradece. Vence quem limpa a mata.</p></div></li>
         </ol>
-        <p class="rules-note" data-i18n="how.note">Estrelas para quem vence com menos guardiões, fases de dia e de noite e um Desafio do Dia.</p>
+        <p class="rules-note" data-i18n="how.note">Estrelas para quem vence com menos guardiões, fases de dia e de noite, um Desafio do Dia e um Modo Infinito.</p>
       </div>
       <div class="card demo" aria-labelledby="demo-t">
         <div class="demo-head"><b id="demo-t" data-i18n="demo.h">Experimente uma jogada</b><div class="legend" aria-hidden="true"><span class="l1" data-i18n="lg.1">mata</span><span class="l2" data-i18n="lg.2">pedra</span><span class="l3" data-i18n="lg.3">rio</span></div></div>
@@ -305,7 +311,7 @@ footer a{color:#fff}
       <article class="char wind"><div class="pic"><img src="../assets/cl-saci.webp" width="267" height="400" alt="Saci, menino de uma perna só e gorro vermelho" data-i18n-alt="c3.alt" loading="lazy"></div><div class="txt"><small data-i18n="c3.k">O redemoinho</small><h3>Saci</h3><p data-i18n="c3.p">Gira um redemoinho nas quatro diagonais, até duas casas. É o único, junto do Batatão, que alcança o drone.</p></div></article>
     </div>
     <div class="more"><span data-i18n="g.more">E ainda:</span><span class="pill">Curupira</span><span class="pill">Mula sem Cabeça</span><span class="pill">Cobra Grande</span><span class="pill">Boto</span><span class="pill">Boitatá</span><span class="pill">Batatão</span><span class="pill">Galafuz</span><span class="pill">Lobisomem</span><span class="pill">Mãe-de-Ouro</span></div>
-    <p class="note" data-i18n="g.note">A arte final dos outros guardiões ainda está sendo feita.</p>
+    <p class="note" data-i18n="g.note">Os outros guardiões já estão no jogo, com arte e retrato; as apresentações deles ainda não chegaram a esta página.</p>
   </div>
 </section>
 
@@ -345,19 +351,24 @@ footer a{color:#fff}
   <div class="wrap">
     <span class="eyebrow" data-i18n="now.eye">Diário de desenvolvimento</span>
     <h2 id="now-t" data-i18n="now.h">Em que pé está</h2>
-    <p class="intro" data-i18n="now.intro">O jogo é um protótipo jogável. As regras, as fases e a interface estão prontas; a arte final já chegou ao tabuleiro das dez primeiras fases e ninguém de fora jogou ainda.</p>
+    <p class="intro" data-i18n="now.intro">O jogo é um protótipo jogável. As regras, as fases e a interface estão prontas; a arte final já cobre a interface, o tabuleiro de todas as fases e os personagens dos três capítulos. Ninguém de fora jogou ainda.</p>
+    <div class="shots">
+        <figure class="phone"><img src="../assets/cl-tela-inicio.webp" width="360" height="640" alt="Tela inicial do jogo: o título numa placa de madeira, sobre a mata em aquarela, e os botões Jogar, Desafio do Dia, Modo Infinito, Guardiões e Configurações" data-i18n-alt="sh1.alt" loading="lazy"><figcaption data-i18n="sh1.cap">A tela inicial, com o logo e os botões de madeira e folha.</figcaption></figure>
+        <figure class="phone"><img src="../assets/cl-fase-dia.webp" width="360" height="640" alt="Fase de dia do capítulo 3: Saci e Mãe-de-Ouro no tabuleiro, com Lenhador e dois Grileiros" data-i18n-alt="sh2.alt" loading="lazy"><figcaption data-i18n="sh2.cap">Uma fase do Interior, de dia: Saci e Mãe-de-Ouro contra Lenhador e Grileiros.</figcaption></figure>
+        <figure class="phone"><img src="../assets/cl-fase-noite.webp" width="360" height="640" alt="Fase de noite do capítulo 3: o Lobisomem no tabuleiro escuro, ao lado de Grileiro, Lenhador e Tratorzão" data-i18n-alt="sh3.alt" loading="lazy"><figcaption data-i18n="sh3.cap">Lua cheia: à noite o tabuleiro escurece e o Lobisomem bate triplo.</figcaption></figure>
+        <figure class="phone"><img src="../assets/cl-guardioes.webp" width="360" height="640" alt="Lista de guardiões com retrato e uma frase sobre o que cada um faz: Boto, Galafuz, Mula sem Cabeça, Lobisomem e Mãe-de-Ouro" data-i18n-alt="sh4.alt" loading="lazy"><figcaption data-i18n="sh4.cap">A lista de guardiões: um retrato e uma frase para cada um.</figcaption></figure>
+    </div>
     <div class="now">
-      <figure class="phone"><img src="../assets/cl-proto-480.webp" width="480" height="1067" alt="Tela do jogo: tabuleiro 6×6 em aquarela, com Caramelo, Saci, Iara e quatro invasores" data-i18n-alt="now.alt" loading="lazy"><figcaption data-i18n="now.cap">Como o jogo está hoje: as dez fases de introdução já com a arte nova. Os capítulos ainda usam arte provisória.</figcaption></figure>
       <div>
         <div class="lists">
           <div class="card ok"><h3 data-i18n="now.okh">Pronto</h3><ul>
             <li data-i18n="now.ok1">Regras e 12 guardiões funcionando</li>
-            <li data-i18n="now.ok2">60 fases em 3 capítulos, mais 10 de introdução</li>
+            <li data-i18n="now.ok2">70 fases de campanha (3 capítulos e 10 de introdução) e o Modo Infinito, com 300 fases</li>
             <li data-i18n="now.ok3">Estrelas, dia e noite, Desafio do Dia</li>
-            <li data-i18n="now.ok4">Interface completa no formato de celular em pé</li>
+            <li data-i18n="now.ok4">Interface completa no formato de celular em pé, com retrato e uma frase para cada guardião</li>
           </ul></div>
           <div class="card todo"><h3 data-i18n="now.todoh">Em andamento</h3><ul>
-            <li data-i18n="now.td1">Arte final em aquarela: fases de introdução prontas; capítulos e animações de ação em produção</li>
+            <li data-i18n="now.td1">Arte final em aquarela: interface, tabuleiros e personagens dos três capítulos já no jogo; animações de ação e acabamento em produção</li>
             <li data-i18n="now.td2">Sons do jogo</li>
             <li data-i18n="now.td3">Primeiro teste com jogadores</li>
           </ul></div>
@@ -369,6 +380,8 @@ footer a{color:#fff}
           <li><time datetime="2026-12-05">05/12/2026</time><span data-i18n="tl.4">Capítulo 3, O Interior, e Desafio do Dia.</span></li>
           <li><time datetime="2026-12-06">06/12/2026</time><span data-i18n="tl.5">Primeiros personagens com a arte final.</span></li>
           <li><time datetime="2026-12-07">07/12/2026</time><span data-i18n="tl.6">Personagens animados no tabuleiro das dez primeiras fases.</span></li>
+          <li><time datetime="2026-12-07">07/12/2026</time><span data-i18n="tl.7">Modo Infinito, com 300 fases.</span></li>
+          <li><time datetime="2026-12-09">09/12/2026</time><span data-i18n="tl.8">Tela inicial nova, interface e tabuleiros pintados em todas as fases, e a arte dos personagens dos três capítulos.</span></li>
         </ol>
         <p class="honest" data-i18n="now.honest">Ainda não há data de lançamento, preço nem loja definidos. Quando houver, aparece aqui primeiro.</p>
       </div>
@@ -397,7 +410,7 @@ footer a{color:#fff}
     "s1.h":"Place the guardians","s1.p":"One guardian per row and per column. Iara only stays in the river and nobody stands on rock. Colored tiles show each one's reach.",
     "s2.h":"Press Resolve","s2.p":"Guardians always act in the same order. Caramelo barks in a straight line and pushes; Saci spins his whirlwind along the diagonals.",
     "s3.h":"Watch the chain reaction","s3.p":"An invader pushed into a rock takes a “Bump!”. One pushed into the river falls in the water, and Iara is grateful. Clear the forest to win.",
-    "how.note":"Stars for winning with fewer guardians, day and night stages and a Daily Challenge.",
+    "how.note":"Stars for winning with fewer guardians, day and night stages, a Daily Challenge and an Infinite Mode.",
     "demo.h":"Try one move","lg.1":"forest","lg.2":"rock","lg.3":"river","demo.win":"The forest is safe!","demo.btn":"Resolve",
     "demo.idle":"Caramelo (1) and Saci (2) are already in place. Press Resolve.",
     "demo.note":"Simplified demo made for this site, using the game's rules. In the game, you choose the tiles.",
@@ -405,7 +418,7 @@ footer a{color:#fff}
     "c1.alt":"Caramelo, a caramel-colored dog in a red bandana","c1.k":"The dog","c1.p":"Barks in a straight line up to a rock, a guardian or the edge. Hits everyone in the line and pushes each one tile.",
     "c2.alt":"Iara, a long-haired mermaid with a green tail","c2.k":"The river mermaid","c2.p":"Only stays in the river. Drowns whoever is in the water, for double damage, and hits whoever is right next to her.",
     "c3.alt":"Saci, a one-legged boy in a red cap","c3.k":"The whirlwind","c3.p":"Spins a whirlwind along the four diagonals, up to two tiles. Along with Batatão, he is the only one who reaches the drone.",
-    "g.more":"And also:","g.note":"Final art for the other guardians is still in the works.",
+    "g.more":"And also:","g.note":"The other guardians are already in the game, with art and a portrait; their introductions have not reached this page yet.",
     "i.eye":"The invaders","i.h":"Who wants the forest for themselves","i.intro":"Each invader has health and its own way of reacting to pushes. Red dots are health.",
     "f1.alt":"Bearded lumberjack with a toy chainsaw","f1.n":"Lumberjack","f1.p":"Goes down in one hit.","hp1":"1 health","hp2":"2 health","hp3":"3 health",
     "f2.alt":"Land grabber in a suit with papers and a briefcase","f2.n":"Land Grabber","f2.p":"Takes two hits.",
@@ -417,11 +430,14 @@ footer a{color:#fff}
     "cap.2n":"Chapter 2 · 20 stages","cap.2h":"The River","cap.2p":"Water, polluted river and guardians who only live in it.",
     "cap.3n":"Chapter 3 · 20 stages","cap.3h":"The Backlands","cap.3p":"Day and night: at night, the Werewolf hits three times as hard.",
     "now.eye":"Development log","now.h":"Where it stands",
-    "now.intro":"The game is a playable prototype. Rules, stages and interface are done; the final art has reached the board in the first ten stages and nobody outside has played it yet.",
-    "now.alt":"Game screen: watercolor 6×6 board with Caramelo, Saci, Iara and four invaders","now.cap":"How the game looks today: the ten intro stages already use the new art. The chapters still use placeholder art.",
-    "now.okh":"Done","now.ok1":"Rules and 12 guardians working","now.ok2":"60 stages in 3 chapters, plus 10 intro stages","now.ok3":"Stars, day and night, Daily Challenge","now.ok4":"Full interface in portrait phone format",
-    "now.todoh":"In progress","now.td1":"Final watercolor art: intro stages done; chapters and action animations in production","now.td2":"Game sounds","now.td3":"First test with players",
-    "log":"Milestones","tl.1":"First playable prototype.","tl.2":"Chapter 1, The Forest.","tl.3":"Chapter 2, The River.","tl.4":"Chapter 3, The Backlands, and Daily Challenge.","tl.5":"First characters in final art.","tl.6":"Animated characters on the board in the first ten stages.",
+    "now.intro":"The game is a playable prototype. Rules, stages and interface are done; the final art now covers the interface, the board in every stage and the characters of all three chapters. Nobody outside has played it yet.",
+    "sh1.alt":"Title screen: the title on a wooden sign over the watercolor forest, with the Play, Daily Challenge, Infinite Mode, Guardians and Settings buttons","sh1.cap":"The title screen, with the logo and the wood-and-leaf buttons.",
+    "sh2.alt":"Chapter 3 daytime stage: Saci and Mãe-de-Ouro on the board, with a Lumberjack and two Land Grabbers","sh2.cap":"A Backlands stage by day: Saci and Mãe-de-Ouro against a Lumberjack and Land Grabbers.",
+    "sh3.alt":"Chapter 3 night stage: the Werewolf on the dark board, next to a Land Grabber, a Lumberjack and a Bulldozer","sh3.cap":"Full moon: at night the board goes dark and the Werewolf hits three times as hard.",
+    "sh4.alt":"Guardian list with a portrait and one sentence on what each one does: Boto, Galafuz, Headless Mule, Werewolf and Mãe-de-Ouro","sh4.cap":"The guardian list: a portrait and one sentence for each.",
+    "now.okh":"Done","now.ok1":"Rules and 12 guardians working","now.ok2":"70 campaign stages (3 chapters and 10 intro stages) and Infinite Mode, with 300 stages","now.ok3":"Stars, day and night, Daily Challenge","now.ok4":"Full interface in portrait phone format, with a portrait and one sentence for each guardian",
+    "now.todoh":"In progress","now.td1":"Final watercolor art: interface, boards and characters of all three chapters are in the game; action animations and polish in production","now.td2":"Game sounds","now.td3":"First test with players",
+    "log":"Milestones","tl.1":"First playable prototype.","tl.2":"Chapter 1, The Forest.","tl.3":"Chapter 2, The River.","tl.4":"Chapter 3, The Backlands, and Daily Challenge.","tl.5":"First characters in final art.","tl.6":"Animated characters on the board in the first ten stages.","tl.7":"Infinite Mode, with 300 stages.","tl.8":"New title screen, painted interface and boards in every stage, and the art for the characters of all three chapters.",
     "now.honest":"There is no release date, price or store yet. When there is, it shows up here first.",
     "foot.alt":"GDM Game Development Studio, back to home","foot.c":"Contact:","foot.p":"© 2026 GDM Game Development Studio. No cookies, no tracking."
   };
