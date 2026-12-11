@@ -171,6 +171,16 @@ h3{margin:0;font:900 1.35rem/1.1 var(--f-title);color:var(--ink)}
 .foes-more div{padding:12px 14px;border-radius:14px;background:var(--paper-2);border:1px dashed #c9b38a;font-size:.95rem;color:var(--ink-2)}
 .foes-more b{display:block;color:var(--ink)}
 
+/* cartas dos guardiões */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#f3ead6;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#3b1f08}
+.deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.deck figure{margin:0;display:flex;flex-direction:column;gap:8px;text-align:center}
+.deck img{width:100%;aspect-ratio:400/522;border-radius:14px;border:2px solid rgba(255,255,255,.16);transition:transform .25s var(--ease),box-shadow .25s}.deck img:hover{transform:translateY(-6px) scale(1.12);position:relative;z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 28px rgba(255,211,106,.45)}
+.deck figcaption{font-size:.9rem;line-height:1.35;color:#d9d0bb}
+.deck figcaption b{display:block;color:#fff;font:900 1.1rem/1.3 var(--f-title)}
+
 /* capítulos */
 .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .chap{position:relative;padding:20px 18px 22px;border-radius:20px;color:#fff;overflow:hidden;min-height:180px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
@@ -206,6 +216,8 @@ footer img{width:96px}
 footer a{color:#fff}
 
 @media (max-width:900px){
+  .deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .deck figure{flex:0 0 min(240px,70%);scroll-snap-align:center}
   .hero .wrap,.play,.now{grid-template-columns:minmax(0,1fr)}
   .dog-wrap{width:min(320px,80%);order:-1;margin-top:-10px}
   .chars,.chapters{grid-template-columns:minmax(0,1fr)}
@@ -315,6 +327,27 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="dark" id="cartas" style="padding-top:0" aria-labelledby="k-t">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="k.eye">Novidade</span>
+    <h2 id="k-t" data-i18n="k.h">Cartas que evoluem</h2>
+    <p class="intro" data-i18n="k.intro">Cada guardião ganha uma carta de coleção com cinco níveis. A cada nível ela fica mais enfeitada e brilhante. Escolha um guardião e compare.</p>
+    <div class="tabs" role="group" aria-label="Guardião da carta" data-i18n-aria="k.pick">
+      <button type="button" data-card="caramelo" aria-pressed="true">Caramelo</button>
+      <button type="button" data-card="saci" aria-pressed="false">Saci</button>
+      <button type="button" data-card="iara" aria-pressed="false">Iara</button>
+    </div>
+    <div class="deck">
+      <figure><img src="../assets/cl-carta-caramelo-bronze.webp" data-level="bronze" width="400" height="522" alt="Carta do Caramelo, nível Bronze" loading="lazy"><figcaption><b data-i18n="kn.bronze">Bronze</b><span data-i18n="kd.bronze">A carta de partida, com moldura de madeira.</span></figcaption></figure>
+      <figure><img src="../assets/cl-carta-caramelo-prata.webp" data-level="prata" width="400" height="522" alt="Carta do Caramelo, nível Prata" loading="lazy"><figcaption><b data-i18n="kn.prata">Prata</b><span data-i18n="kd.prata">Ganha medalhões prateados e mais luz.</span></figcaption></figure>
+      <figure><img src="../assets/cl-carta-caramelo-ouro.webp" data-level="ouro" width="400" height="522" alt="Carta do Caramelo, nível Ouro" loading="lazy"><figcaption><b data-i18n="kn.ouro">Ouro</b><span data-i18n="kd.ouro">A natureza cresce em volta da moldura.</span></figcaption></figure>
+      <figure><img src="../assets/cl-carta-caramelo-platina.webp" data-level="platina" width="400" height="522" alt="Carta do Caramelo, nível Platina" loading="lazy"><figcaption><b data-i18n="kn.platina">Platina</b><span data-i18n="kd.platina">Cristais e brilho holográfico.</span></figcaption></figure>
+      <figure><img src="../assets/cl-carta-caramelo-ultimate.webp" data-level="ultimate" width="400" height="522" alt="Carta do Caramelo, nível Ultimate" loading="lazy"><figcaption><b data-i18n="kn.ultimate">Ultimate</b><span data-i18n="kd.ultimate">Pose nova e um cenário épico em volta.</span></figcaption></figure>
+    </div>
+    <p class="note" data-i18n="k.note">Prévia: as cartas ainda não estão dentro do jogo, e os números nelas são de exemplo. Os outros guardiões vêm depois.</p>
+  </div>
+</section>
+
 <section class="paper" aria-labelledby="i-t">
   <div class="wrap">
     <span class="eyebrow" data-i18n="i.eye">Os invasores</span>
@@ -356,7 +389,7 @@ footer a{color:#fff}
         <figure class="phone"><img src="../assets/cl-tela-inicio.webp" width="360" height="640" alt="Tela inicial do jogo: o título numa placa de madeira, sobre a mata em aquarela, e os botões Jogar, Desafio do Dia, Modo Infinito, Guardiões e Configurações" data-i18n-alt="sh1.alt" loading="lazy"><figcaption data-i18n="sh1.cap">A tela inicial, com o logo e os botões de madeira e folha.</figcaption></figure>
         <figure class="phone"><img src="../assets/cl-fase-dia.webp" width="360" height="640" alt="Fase de dia do capítulo 3: Saci e Mãe-de-Ouro no tabuleiro, com Lenhador e dois Grileiros" data-i18n-alt="sh2.alt" loading="lazy"><figcaption data-i18n="sh2.cap">Uma fase do Interior, de dia: Saci e Mãe-de-Ouro contra Lenhador e Grileiros.</figcaption></figure>
         <figure class="phone"><img src="../assets/cl-fase-noite.webp" width="360" height="640" alt="Fase de noite do capítulo 3: o Lobisomem no tabuleiro escuro, ao lado de Grileiro, Lenhador e Tratorzão" data-i18n-alt="sh3.alt" loading="lazy"><figcaption data-i18n="sh3.cap">Lua cheia: à noite o tabuleiro escurece e o Lobisomem bate triplo.</figcaption></figure>
-        <figure class="phone"><img src="../assets/cl-guardioes.webp" width="360" height="640" alt="Lista de guardiões com retrato e uma frase sobre o que cada um faz: Boto, Galafuz, Mula sem Cabeça, Lobisomem e Mãe-de-Ouro" data-i18n-alt="sh4.alt" loading="lazy"><figcaption data-i18n="sh4.cap">A lista de guardiões: um retrato e uma frase para cada um.</figcaption></figure>
+        <figure class="phone"><img src="../assets/cl-guardioes-v2.webp" width="360" height="640" alt="Lista de guardiões: o Caramelo e o Curupira aparecem com retrato, e os guardiões bloqueados são silhuetas pretas com cadeado" data-i18n-alt="sh4.alt" loading="lazy"><figcaption data-i18n="sh4.cap">Quem ainda não foi desbloqueado aparece em silhueta, com cadeado.</figcaption></figure>
     </div>
     <div class="now">
       <div>
@@ -365,11 +398,14 @@ footer a{color:#fff}
             <li data-i18n="now.ok1">Regras e 12 guardiões funcionando</li>
             <li data-i18n="now.ok2">70 fases de campanha (3 capítulos e 10 de introdução) e o Modo Infinito, com 300 fases</li>
             <li data-i18n="now.ok3">Estrelas, dia e noite, Desafio do Dia</li>
-            <li data-i18n="now.ok4">Interface completa no formato de celular em pé, com retrato e uma frase para cada guardião</li>
+            <li data-i18n="now.ok4">Interface completa no formato de celular em pé, com letras próprias do jogo e uma frase para cada guardião</li>
+            <li data-i18n="now.ok5">Golpes animados e uma derrota que explica o que deu errado</li>
+            <li data-i18n="now.ok6">Cartas do Caramelo, do Saci e da Iara nos cinco níveis (prévia)</li>
           </ul></div>
           <div class="card todo"><h3 data-i18n="now.todoh">Em andamento</h3><ul>
-            <li data-i18n="now.td1">Arte final em aquarela: interface, tabuleiros e personagens dos três capítulos já no jogo; animações de ação e acabamento em produção</li>
-            <li data-i18n="now.td2">Sons do jogo</li>
+            <li data-i18n="now.td1">Estrelas dos guardiões e a galeria de cartas dentro do jogo</li>
+            <li data-i18n="now.td4">Cartas dos outros guardiões</li>
+            <li data-i18n="now.td2">Sons e música</li>
             <li data-i18n="now.td3">Primeiro teste com jogadores</li>
           </ul></div>
         </div>
@@ -382,6 +418,8 @@ footer a{color:#fff}
           <li><time datetime="2026-12-07">07/12/2026</time><span data-i18n="tl.6">Personagens animados no tabuleiro das dez primeiras fases.</span></li>
           <li><time datetime="2026-12-07">07/12/2026</time><span data-i18n="tl.7">Modo Infinito, com 300 fases.</span></li>
           <li><time datetime="2026-12-09">09/12/2026</time><span data-i18n="tl.8">Tela inicial nova, interface e tabuleiros pintados em todas as fases, e a arte dos personagens dos três capítulos.</span></li>
+          <li><time datetime="2026-12-10">10/12/2026</time><span data-i18n="tl.9">Animações dos personagens no jogo e fases do Capítulo 2 refeitas em volta do Caramelo.</span></li>
+          <li><time datetime="2026-12-11">11/12/2026</time><span data-i18n="tl.10">Golpes animados, letras novas e as primeiras cartas dos guardiões.</span></li>
         </ol>
         <p class="honest" data-i18n="now.honest">Ainda não há data de lançamento, preço nem loja definidos. Quando houver, aparece aqui primeiro.</p>
       </div>
@@ -419,6 +457,9 @@ footer a{color:#fff}
     "c2.alt":"Iara, a long-haired mermaid with a green tail","c2.k":"The river mermaid","c2.p":"Only stays in the river. Drowns whoever is in the water, for double damage, and hits whoever is right next to her.",
     "c3.alt":"Saci, a one-legged boy in a red cap","c3.k":"The whirlwind","c3.p":"Spins a whirlwind along the four diagonals, up to two tiles. Along with Batatão, he is the only one who reaches the drone.",
     "g.more":"And also:","g.note":"The other guardians are already in the game, with art and a portrait; their introductions have not reached this page yet.",
+    "k.eye":"New","k.h":"Cards that level up","k.intro":"Each guardian gets a collectible card with five levels. Each level is more ornate and shinier. Pick a guardian and compare.","k.pick":"Guardian on the card",
+    "k.note":"Preview: the cards are not inside the game yet, and the numbers on them are examples. The other guardians come later.",
+    "kn.bronze":"Bronze","kd.bronze":"The starting card, with a wooden frame.","kn.prata":"Silver","kd.prata":"Gains silver medallions and more light.","kn.ouro":"Gold","kd.ouro":"Nature grows around the frame.","kn.platina":"Platinum","kd.platina":"Crystals and a holographic shine.","kn.ultimate":"Ultimate","kd.ultimate":"A new pose and an epic backdrop around it.",
     "i.eye":"The invaders","i.h":"Who wants the forest for themselves","i.intro":"Each invader has health and its own way of reacting to pushes. Red dots are health.",
     "f1.alt":"Bearded lumberjack with a toy chainsaw","f1.n":"Lumberjack","f1.p":"Goes down in one hit.","hp1":"1 health","hp2":"2 health","hp3":"3 health",
     "f2.alt":"Land grabber in a suit with papers and a briefcase","f2.n":"Land Grabber","f2.p":"Takes two hits.",
@@ -434,10 +475,10 @@ footer a{color:#fff}
     "sh1.alt":"Title screen: the title on a wooden sign over the watercolor forest, with the Play, Daily Challenge, Infinite Mode, Guardians and Settings buttons","sh1.cap":"The title screen, with the logo and the wood-and-leaf buttons.",
     "sh2.alt":"Chapter 3 daytime stage: Saci and Mãe-de-Ouro on the board, with a Lumberjack and two Land Grabbers","sh2.cap":"A Backlands stage by day: Saci and Mãe-de-Ouro against a Lumberjack and Land Grabbers.",
     "sh3.alt":"Chapter 3 night stage: the Werewolf on the dark board, next to a Land Grabber, a Lumberjack and a Bulldozer","sh3.cap":"Full moon: at night the board goes dark and the Werewolf hits three times as hard.",
-    "sh4.alt":"Guardian list with a portrait and one sentence on what each one does: Boto, Galafuz, Headless Mule, Werewolf and Mãe-de-Ouro","sh4.cap":"The guardian list: a portrait and one sentence for each.",
-    "now.okh":"Done","now.ok1":"Rules and 12 guardians working","now.ok2":"70 campaign stages (3 chapters and 10 intro stages) and Infinite Mode, with 300 stages","now.ok3":"Stars, day and night, Daily Challenge","now.ok4":"Full interface in portrait phone format, with a portrait and one sentence for each guardian",
-    "now.todoh":"In progress","now.td1":"Final watercolor art: interface, boards and characters of all three chapters are in the game; action animations and polish in production","now.td2":"Game sounds","now.td3":"First test with players",
-    "log":"Milestones","tl.1":"First playable prototype.","tl.2":"Chapter 1, The Forest.","tl.3":"Chapter 2, The River.","tl.4":"Chapter 3, The Backlands, and Daily Challenge.","tl.5":"First characters in final art.","tl.6":"Animated characters on the board in the first ten stages.","tl.7":"Infinite Mode, with 300 stages.","tl.8":"New title screen, painted interface and boards in every stage, and the art for the characters of all three chapters.",
+    "sh4.alt":"Guardian list: Caramelo and Curupira show a portrait, and locked guardians are black silhouettes with a padlock","sh4.cap":"Guardians you have not unlocked show up as silhouettes, with a padlock.",
+    "now.okh":"Done","now.ok1":"Rules and 12 guardians working","now.ok2":"70 campaign stages (3 chapters and 10 intro stages) and Infinite Mode, with 300 stages","now.ok3":"Stars, day and night, Daily Challenge","now.ok4":"Full interface in portrait phone format, with the game's own lettering and one sentence for each guardian","now.ok5":"Animated attacks and a defeat screen that explains what went wrong","now.ok6":"Caramelo, Saci and Iara cards in all five levels (preview)",
+    "now.todoh":"In progress","now.td1":"Guardian stars and the card gallery inside the game","now.td4":"Cards for the other guardians","now.td2":"Sound and music","now.td3":"First test with players",
+    "log":"Milestones","tl.1":"First playable prototype.","tl.2":"Chapter 1, The Forest.","tl.3":"Chapter 2, The River.","tl.4":"Chapter 3, The Backlands, and Daily Challenge.","tl.5":"First characters in final art.","tl.6":"Animated characters on the board in the first ten stages.","tl.7":"Infinite Mode, with 300 stages.","tl.8":"New title screen, painted interface and boards in every stage, and the art for the characters of all three chapters.","tl.9":"Character animations in the game and Chapter 2 stages rebuilt around Caramelo.","tl.10":"Animated attacks, new lettering and the first guardian cards.",
     "now.honest":"There is no release date, price or store yet. When there is, it shows up here first.",
     "foot.alt":"GDM Game Development Studio, back to home","foot.c":"Contact:","foot.p":"© 2026 GDM Game Development Studio. No cookies, no tracking."
   };
@@ -539,6 +580,16 @@ footer a{color:#fff}
     });
   }
   btn.addEventListener("click", run);
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var who = b.dataset.card;
+      document.querySelectorAll(".tabs button").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+      document.querySelectorAll(".deck img").forEach(function(i){
+        i.src = "../assets/cl-carta-" + who + "-" + i.dataset.level + ".webp";
+        i.alt = t("Carta de ", "Card: ") + b.textContent + ", " + i.dataset.level;
+      });
+    });
+  });
   document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
   reset();
   if (/[?&]lang=en\b/.test(location.search)) setLang("en");
